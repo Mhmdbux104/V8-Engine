@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d3627eb_6043f1ca",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-17T12:24:39Z",
+      "side": 1,
+      "message": "In general, this sounds like a useful helper, but `kInputCount` only exists for `FixedInputNodeTMixin`, and even then is protected (although I guess it wouldn\u0027t hurt to make it public). But this means that `NodeForOpcode\u003cOpcode\u003e::kInputCount` is only defined for FixedInputNodeTMixin, so to make this work, I think that OverwriteWith and CheckCanOverwriteWith would have to take the opcode as a template argument, and use `if constexpr` to not call `NodeForOpcode\u003cOpcode\u003e::kInputCount` on things that don\u0027t have an InputCount. So I propose to keep `static_input_count` as it is. What do you think?",
+      "parentUuid": "e74ab239_5c7ac74f",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "79055c8a996601f18b9c35900a60fd6d971a9c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a406e5b_3ebca323",
         "filename": "src/maglev/maglev-ir.cc",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-17T10:57:52Z",
       "side": 1,
       "message": "make this `UNREACHABLE()` and you won\u0027t have to check for it.",
+      "range": {
+        "startLine": 43,
+        "startChar": 36,
+        "endLine": 43,
+        "endChar": 46
+      },
+      "revId": "79055c8a996601f18b9c35900a60fd6d971a9c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f35a9f_ee3ecd23",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-17T12:24:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a406e5b_3ebca323",
       "range": {
         "startLine": 43,
         "startChar": 36,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00952e91_1b3300fb",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-17T12:24:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7110709_3e871bc7",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 48
+      },
+      "revId": "79055c8a996601f18b9c35900a60fd6d971a9c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10bedc4f_5a933dd7",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-17T10:57:52Z",
       "side": 1,
       "message": "this is not a trivial accessor, so PascalCase",
+      "range": {
+        "startLine": 1252,
+        "startChar": 7,
+        "endLine": 1252,
+        "endChar": 21
+      },
+      "revId": "79055c8a996601f18b9c35900a60fd6d971a9c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2379b66d_c28fe112",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-17T12:24:39Z",
+      "side": 1,
+      "message": "whups my bad, I saw snake_case everywhere around this function so I got carried away 😄",
+      "parentUuid": "10bedc4f_5a933dd7",
       "range": {
         "startLine": 1252,
         "startChar": 7,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42896ab7_8fa40fdb",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-17T12:24:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b9727ee_4dbca97e",
+      "range": {
+        "startLine": 1259,
+        "startChar": 4,
+        "endLine": 1259,
+        "endChar": 24
+      },
+      "revId": "79055c8a996601f18b9c35900a60fd6d971a9c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aaa0a316_ea6d3fbb",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-02-17T10:57:52Z",
       "side": 1,
       "message": "accessing fields on a class you\u0027ve just changed the opcode of is not safe, since we might not have allocated space for those fields.\n\nThis reminds me, you should also add a DCHECK that `sizeof` of the node C++ classes match on overwrite.",
+      "range": {
+        "startLine": 206,
+        "startChar": 53,
+        "endLine": 206,
+        "endChar": 71
+      },
+      "revId": "79055c8a996601f18b9c35900a60fd6d971a9c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68894a62_82010151",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-17T12:24:39Z",
+      "side": 1,
+      "message": "There is a `static_assert(sizeof(TruncateUint32ToInt32) \u003d\u003d sizeof(UnsafeSmiUntag))` which should ensure that this is safe.\n(and I\u0027ve added the DCHECK(sizeof) to the overwrite checks :) )",
+      "parentUuid": "aaa0a316_ea6d3fbb",
       "range": {
         "startLine": 206,
         "startChar": 53,

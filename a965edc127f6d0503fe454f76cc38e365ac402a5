@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "11e2c559_54811cc9",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-17T12:24:39Z",
+      "side": 1,
+      "message": "Yes I thought of that, and I added a `insert_debug_check` field to `TruncateFloat64ToInt32`, which is only set to true when TruncateFloat64ToInt32 is used to replace a UnsafeSmiUntag.",
+      "parentUuid": "afd0b437_9166a854",
+      "range": {
+        "startLine": 196,
+        "startChar": 22,
+        "endLine": 196,
+        "endChar": 32
+      },
+      "revId": "a965edc127f6d0503fe454f76cc38e365ac402a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a19ec0c4_7672b7b0",
         "filename": "src/maglev/maglev-phi-representation-selector.cc",
         "patchSetId": 3
