@@ -1661,6 +1661,24 @@ void Float64Negate::GenerateCode(MaglevAssembler* masm,
   __ Negpd(value, value, kScratchRegister);
 }
 
+void Float64Round::GenerateCode(MaglevAssembler* masm,
+                                const ProcessingState& state) {
+  DoubleRegister in = ToDoubleRegister(input());
+  DoubleRegister out = ToDoubleRegister(result());
+  MaglevAssembler::ScratchRegisterScope temps(masm);
+  DoubleRegister temp = temps.AcquireDouble();
+  __ Move(temp, in);
+  __ roundsd(out, in, kRoundToNearest);
+  __ Subsd(temp, out);
+  __ Move(kScratchDoubleReg, 0.5);
+  Label done;
+  __ Ucomisd(temp, kScratchDoubleReg);
+  __ JumpIf(not_equal, &done);
+  __ Addsd(out, kScratchDoubleReg);
+  __ roundsd(out, out, kRoundUp);
+  __ bind(&done);
+}
+
 int Float64Exponentiate::MaxCallStackArgs() const {
   return MaglevAssembler::ArgumentStackSlotsForCFunctionCall(2);
 }
