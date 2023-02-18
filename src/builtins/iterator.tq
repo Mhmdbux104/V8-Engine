@@ -5,6 +5,10 @@
 #include 'src/builtins/builtins-iterator-gen.h'
 
 namespace iterator {
+extern enum GetIteratorHint { kSync, kAsync }
+extern operator '==' macro IteratorBuiltinsAssembler::GetIteratorHintEqual(
+    constexpr GetIteratorHint, constexpr GetIteratorHint): constexpr bool;
+
 // Returned from IteratorBuiltinsAssembler::GetIterator().
 @export
 struct IteratorRecord {
@@ -90,11 +94,21 @@ transitioning builtin GetIteratorBaseline(
 }
 
 extern macro CreateAsyncFromSyncIterator(Context, JSAny): JSAny;
+extern macro CreateAsyncFromSyncIterator(Context, JSReceiver, JSAny): JSObject;
 
 transitioning builtin CreateAsyncFromSyncIteratorBaseline(syncIterator: JSAny):
     JSAny {
   const context: Context = LoadContextFromBaseline();
   return CreateAsyncFromSyncIterator(context, syncIterator);
+}
+
+transitioning macro CreateAsyncFromSyncIteratorRecord(
+    implicit context: Context)(syncIterator: IteratorRecord): IteratorRecord {
+  const asyncIterator = CreateAsyncFromSyncIterator(
+      context, syncIterator.object, syncIterator.next);
+  // TODO(syg): Cache the AsyncFromSyncIterator.prototype.next somewhere?
+  const next = GetProperty(asyncIterator, kNextString);
+  return IteratorRecord{object: asyncIterator, next: next};
 }
 
 macro GetLazyReceiver(receiver: JSAny): JSAny {
@@ -138,4 +152,25 @@ transitioning macro IteratorCloseOnException(implicit context: Context)(
 
   // (If completion.[[Type]] is throw) return Completion(completion).
 }
+
+// https://tc39.es/proposal-iterator-helpers/#sec-iterator
+transitioning javascript builtin IteratorConstructor(
+    js-implicit context: NativeContext, receiver: JSAny, newTarget: JSAny,
+    target: JSFunction)(): JSObject {
+  const methodName: constexpr string = 'Iterator';
+
+  // 1. If NewTarget is undefined or the active function object, throw a
+  //    TypeError exception.
+  if (newTarget == Undefined) {
+    ThrowTypeError(MessageTemplate::kConstructorNotFunction, methodName);
+  }
+  if (newTarget == target) {
+    ThrowTypeError(MessageTemplate::kConstructAbstractClass, methodName);
+  }
+
+  // 2. Return ? OrdinaryCreateFromConstructor(NewTarget,
+  //    "%Iterator.prototype%").
+  const map = GetDerivedMap(target, UnsafeCast<JSReceiver>(newTarget));
+  return AllocateFastOrSlowJSObjectFromMap(map);
 }
+}  // namespace iterator
