@@ -139,6 +139,7 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(arguments_to_string, arguments_to_string, ArgumentsToString)             \
   V(Array_string, Array_string, ArrayString)                                 \
   V(array_to_string, array_to_string, ArrayToString)                         \
+  V(async_iterator_symbol, async_iterator_symbol, AsyncIteratorSymbol)       \
   V(BooleanMap, boolean_map, BooleanMap)                                     \
   V(boolean_to_string, boolean_to_string, BooleanToString)                   \
   V(class_fields_symbol, class_fields_symbol, ClassFieldsSymbol)             \
@@ -3326,6 +3327,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   TNode<Object> CreateAsyncFromSyncIterator(TNode<Context> context,
                                             TNode<Object> sync_iterator);
+  TNode<JSObject> CreateAsyncFromSyncIterator(TNode<Context> context,
+                                              TNode<JSReceiver> sync_iterator,
+                                              TNode<Object> next);
 
   template <class... TArgs>
   TNode<Object> CallBuiltin(Builtin id, TNode<Object> context, TArgs... args) {

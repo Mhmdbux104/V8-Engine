@@ -390,8 +390,10 @@ extern enum MessageTemplate {
   kTypedArrayTooShort,
   kTypedArrayTooLargeToSort,
   kInvalidCountValue,
+  kConstructAbstractClass,
   kConstructorNotFunction,
   kSymbolToString,
+  kSymbolAsyncIteratorInvalid,
   kSymbolIteratorInvalid,
   kPropertyNotFunction,
   kBigIntTooBig,
@@ -527,6 +529,7 @@ type Boolean = True|False;
 
 type NumberOrUndefined = Number|Undefined;
 
+extern macro AsyncIteratorSymbolConstant(): Symbol;
 extern macro DefaultStringConstant(): String;
 extern macro EmptyStringConstant(): EmptyString;
 extern macro ErrorsStringConstant(): String;
@@ -1391,6 +1394,9 @@ macro GetArrayBufferFunction(implicit context: Context)(): Constructor {
 }
 macro GetArrayBufferNoInitFunction(implicit context: Context)(): JSFunction {
   return *NativeContextSlot(ContextSlot::ARRAY_BUFFER_NOINIT_FUN_INDEX);
+}
+macro GetIteratorFunction(implicit context: Context)(): JSFunction {
+  return *NativeContextSlot(ContextSlot::ITERATOR_FUNCTION_INDEX);
 }
 macro GetFastPackedElementsJSArrayMap(implicit context: Context)(): Map {
   return *NativeContextSlot(ContextSlot::JS_ARRAY_PACKED_ELEMENTS_MAP_INDEX);
