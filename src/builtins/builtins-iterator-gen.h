@@ -12,6 +12,8 @@ namespace internal {
 
 class GrowableFixedArray;
 
+enum class GetIteratorHint { kSync, kAsync };
+
 class IteratorBuiltinsAssembler : public CodeStubAssembler {
  public:
   explicit IteratorBuiltinsAssembler(compiler::CodeAssemblerState* state)
@@ -84,6 +86,10 @@ class IteratorBuiltinsAssembler : public CodeStubAssembler {
                           TVariable<JSArray>* var_result, Label* slow);
   TNode<JSArray> FastIterableToList(TNode<Context> context,
                                     TNode<Object> iterable, Label* slow);
+
+  bool GetIteratorHintEqual(GetIteratorHint a, GetIteratorHint b) {
+    return a == b;
+  }
 };
 
 }  // namespace internal
