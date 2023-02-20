@@ -9,6 +9,7 @@
   'wpt/idlharness': [SKIP],
   # Failing WPT tests
   'wpt/exception/type.tentative': [FAIL],
+  'wpt/exception/getArg.tentative': [FAIL],
   'wpt/function/constructor.tentative': [FAIL],
   'wpt/function/table.tentative': [FAIL],
   'wpt/function/type.tentative': [FAIL],
