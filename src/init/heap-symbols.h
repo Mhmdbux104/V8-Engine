@@ -152,7 +152,15 @@
 #define INTERNALIZED_STRING_LIST_GENERATOR_INTL(V, _)
 #endif  // V8_INTL_SUPPORT
 
+#define INTERNALIZED_HOT_STRINGS 7
 #define INTERNALIZED_STRING_LIST_GENERATOR(V, _)                     \
+  V(_, length_string, "length")                                      \
+  V(_, prototype_string, "prototype")                                \
+  V(_, name_string, "name")                                          \
+  V(_, enumerable_string, "enumerable")                              \
+  V(_, configurable_string, "configurable")                          \
+  V(_, value_string, "value")                                        \
+  V(_, writable_string, "writable")                                  \
   INTERNALIZED_STRING_LIST_GENERATOR_INTL(V, _)                      \
   V(_, add_string, "add")                                            \
   V(_, AggregateError_string, "AggregateError")                      \
@@ -197,7 +205,6 @@
   V(_, code_string, "code")                                          \
   V(_, column_string, "column")                                      \
   V(_, computed_string, "<computed>")                                \
-  V(_, configurable_string, "configurable")                          \
   V(_, conjunction_string, "conjunction")                            \
   V(_, console_string, "console")                                    \
   V(_, constrain_string, "constrain")                                \
@@ -236,7 +243,6 @@
   V(_, dotAll_string, "dotAll")                                      \
   V(_, Error_string, "Error")                                        \
   V(_, EvalError_string, "EvalError")                                \
-  V(_, enumerable_string, "enumerable")                              \
   V(_, element_string, "element")                                    \
   V(_, epochMicroseconds_string, "epochMicroseconds")                \
   V(_, epochMilliseconds_string, "epochMilliseconds")                \
@@ -306,7 +312,6 @@
   V(_, keys_string, "keys")                                          \
   V(_, largestUnit_string, "largestUnit")                            \
   V(_, lastIndex_string, "lastIndex")                                \
-  V(_, length_string, "length")                                      \
   V(_, let_string, "let")                                            \
   V(_, line_string, "line")                                          \
   V(_, linear_string, "linear")                                      \
@@ -333,7 +338,6 @@
   V(_, monthsInYear_string, "monthsInYear")                          \
   V(_, monthCode_string, "monthCode")                                \
   V(_, multiline_string, "multiline")                                \
-  V(_, name_string, "name")                                          \
   V(_, NaN_string, "NaN")                                            \
   V(_, nanosecond_string, "nanosecond")                              \
   V(_, nanoseconds_string, "nanoseconds")                            \
@@ -369,7 +373,6 @@
   V(_, private_constructor_string, "#constructor")                   \
   V(_, Promise_string, "Promise")                                    \
   V(_, proto_string, "__proto__")                                    \
-  V(_, prototype_string, "prototype")                                \
   V(_, proxy_string, "proxy")                                        \
   V(_, Proxy_string, "Proxy")                                        \
   V(_, query_colon_string, "(?:)")                                   \
@@ -444,7 +447,6 @@
   V(_, unit_string, "unit")                                          \
   V(_, URIError_string, "URIError")                                  \
   V(_, UTC_string, "UTC")                                            \
-  V(_, value_string, "value")                                        \
   V(_, valueOf_string, "valueOf")                                    \
   V(_, WeakMap_string, "WeakMap")                                    \
   V(_, WeakRef_string, "WeakRef")                                    \
@@ -453,11 +455,17 @@
   V(_, weeks_string, "weeks")                                        \
   V(_, weekOfYear_string, "weekOfYear")                              \
   V(_, word_string, "word")                                          \
-  V(_, writable_string, "writable")                                  \
   V(_, yearMonthFromFields_string, "yearMonthFromFields")            \
   V(_, year_string, "year")                                          \
   V(_, years_string, "years")                                        \
   V(_, zero_string, "0")
+
+#define PRIVATE_SYMBOL_HOT_LIST(V) \
+  V(not_mapped_symbol)             \
+  V(uninitialized_symbol)          \
+  V(megamorphic_symbol)            \
+  V(elements_transition_symbol)    \
+  V(mega_dom_symbol)
 
 #define PRIVATE_SYMBOL_LIST_GENERATOR(V, _)         \
   V(_, array_buffer_wasm_memory_symbol)             \

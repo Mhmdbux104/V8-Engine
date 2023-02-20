@@ -1786,6 +1786,7 @@ class Heap {
   void CreateInternalAccessorInfoObjects();
   void CreateInitialMutableObjects();
   void CreateInitialReadOnlyObjects();
+  bool CreateInitialExtraEarlyReadOnlyObjects();
 
   // Zaps the memory of a code object.
   V8_EXPORT_PRIVATE void ZapCodeObject(Address start_address,

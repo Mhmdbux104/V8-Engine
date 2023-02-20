@@ -366,12 +366,15 @@ bool Heap::CreateInitialReadOnlyMaps() {
   // Set preliminary exception sentinel value before actually initializing it.
   set_exception(roots.null_value());
 
-  // Setup the struct maps first (needed for the EnumCache).
-  for (unsigned i = 0; i < arraysize(struct_table); i++) {
-    const StructTable& entry = struct_table[i];
+  // Some special cases for structs
+  {
     Map map;
-    if (!AllocatePartialMap(entry.type, entry.size).To(&map)) return false;
-    roots_table()[entry.index] = map.ptr();
+    if (!AllocatePartialMap(ENUM_CACHE_TYPE, EnumCache::kSize).To(&map))
+      return false;
+    set_enum_cache_map(map);
+    if (!AllocatePartialMap(CALL_SITE_INFO_TYPE, CallSiteInfo::kSize).To(&map))
+      return false;
+    set_call_site_info_map(map);
   }
 
   // Allocate the empty enum cache.
@@ -407,10 +410,8 @@ bool Heap::CreateInitialReadOnlyMaps() {
   FinalizePartialMap(roots.null_map());
   roots.null_map().set_is_undetectable(true);
   FinalizePartialMap(roots.the_hole_map());
-  for (unsigned i = 0; i < arraysize(struct_table); ++i) {
-    const StructTable& entry = struct_table[i];
-    FinalizePartialMap(Map::cast(Object(roots_table()[entry.index])));
-  }
+  FinalizePartialMap(roots.enum_cache_map());
+  FinalizePartialMap(roots.call_site_info_map());
 
 #define ALLOCATE_MAP(instance_type, size, field_name)                  \
   {                                                                    \
@@ -484,6 +485,70 @@ bool Heap::CreateInitialReadOnlyMaps() {
     ALLOCATE_VARSIZE_MAP(SMALL_ORDERED_HASH_SET_TYPE, small_ordered_hash_set)
     ALLOCATE_VARSIZE_MAP(SMALL_ORDERED_NAME_DICTIONARY_TYPE,
                          small_ordered_name_dictionary)
+    ALLOCATE_VARSIZE_MAP(NUMBER_DICTIONARY_TYPE, number_dictionary)
+
+    ALLOCATE_VARSIZE_MAP(HASH_TABLE_TYPE, hash_table)
+    ALLOCATE_VARSIZE_MAP(ORDERED_HASH_MAP_TYPE, ordered_hash_map)
+    ALLOCATE_VARSIZE_MAP(ORDERED_HASH_SET_TYPE, ordered_hash_set)
+    ALLOCATE_VARSIZE_MAP(ORDERED_NAME_DICTIONARY_TYPE, ordered_name_dictionary)
+    ALLOCATE_VARSIZE_MAP(NAME_DICTIONARY_TYPE, name_dictionary)
+    ALLOCATE_VARSIZE_MAP(SWISS_NAME_DICTIONARY_TYPE, swiss_name_dictionary)
+    ALLOCATE_VARSIZE_MAP(REGISTERED_SYMBOL_TABLE_TYPE, registered_symbol_table)
+
+    if (!CreateInitialExtraEarlyReadOnlyObjects()) return false;
+
+    ALLOCATE_MAP(CODE_TYPE, Code::kSize, code)
+    ALLOCATE_MAP(ACCESSOR_INFO_TYPE, AccessorInfo::kSize, accessor_info)
+    ALLOCATE_VARSIZE_MAP(TRANSITION_ARRAY_TYPE, transition_array)
+    ALLOCATE_MAP(FILLER_TYPE, kTaggedSize, one_pointer_filler)
+    ALLOCATE_MAP(FILLER_TYPE, 2 * kTaggedSize, two_pointer_filler)
+    ALLOCATE_MAP(SHARED_FUNCTION_INFO_TYPE, SharedFunctionInfo::kAlignedSize,
+                 shared_function_info)
+    ALLOCATE_VARSIZE_MAP(FIXED_ARRAY_TYPE, array_list)
+
+    // The "no closures" and "one closure" FeedbackCell maps need
+    // to be marked unstable because their objects can change maps.
+    ALLOCATE_MAP(FEEDBACK_CELL_TYPE, FeedbackCell::kAlignedSize,
+                 no_closures_cell)
+    roots.no_closures_cell_map().mark_unstable();
+    ALLOCATE_MAP(FEEDBACK_CELL_TYPE, FeedbackCell::kAlignedSize,
+                 one_closure_cell)
+    roots.one_closure_cell_map().mark_unstable();
+    ALLOCATE_MAP(FEEDBACK_CELL_TYPE, FeedbackCell::kAlignedSize,
+                 many_closures_cell)
+
+    ALLOCATE_VARSIZE_MAP(PREPARSE_DATA_TYPE, preparse_data)
+
+    ALLOCATE_MAP(CELL_TYPE, Cell::kSize, cell);
+    {
+      // The invalid_prototype_validity_cell is needed for JSObject maps.
+      Smi value = Smi::FromInt(Map::kPrototypeChainInvalid);
+      AllocationResult alloc =
+          AllocateRaw(Cell::kSize, AllocationType::kReadOnly);
+      if (!alloc.To(&obj)) return false;
+      obj.set_map_after_allocation(roots.cell_map(), SKIP_WRITE_BARRIER);
+      Cell::cast(obj).set_value(value);
+      set_invalid_prototype_validity_cell(Cell::cast(obj));
+    }
+
+#if V8_STATIC_ROOTS_BOOL
+    // Heap is sorted such that critical objects are allocated before this
+    // cutoff, for them to fit into 12bit arm immediates.
+    DCHECK(V8HeapCompressionScheme::CompressTagged(
+               roots.invalid_prototype_validity_cell().ptr()) < 0xfff);
+#endif
+
+    // Setup the struct maps.
+    for (unsigned i = 0; i < arraysize(struct_table); i++) {
+      const StructTable& entry = struct_table[i];
+      if (entry.type == ENUM_CACHE_TYPE || entry.type == CALL_SITE_INFO_TYPE)
+        continue;
+      Map map;
+      if (!AllocateMap(AllocationType::kReadOnly, entry.type, entry.size)
+               .To(&map))
+        return false;
+      roots_table()[entry.index] = map.ptr();
+    }
 
 #define TORQUE_ALLOCATE_MAP(NAME, Name, name) \
   ALLOCATE_MAP(NAME, Name::SizeFor(), name)
@@ -500,53 +565,16 @@ bool Heap::CreateInitialReadOnlyMaps() {
 
     ALLOCATE_VARSIZE_MAP(INSTRUCTION_STREAM_TYPE, instruction_stream)
 
-    ALLOCATE_MAP(CELL_TYPE, Cell::kSize, cell);
-    {
-      // The invalid_prototype_validity_cell is needed for JSObject maps.
-      Smi value = Smi::FromInt(Map::kPrototypeChainInvalid);
-      AllocationResult alloc =
-          AllocateRaw(Cell::kSize, AllocationType::kReadOnly);
-      if (!alloc.To(&obj)) return false;
-      obj.set_map_after_allocation(roots.cell_map(), SKIP_WRITE_BARRIER);
-      Cell::cast(obj).set_value(value);
-      set_invalid_prototype_validity_cell(Cell::cast(obj));
-    }
-
     ALLOCATE_MAP(PROPERTY_CELL_TYPE, PropertyCell::kSize, global_property_cell)
-    ALLOCATE_MAP(FILLER_TYPE, kTaggedSize, one_pointer_filler)
-    ALLOCATE_MAP(FILLER_TYPE, 2 * kTaggedSize, two_pointer_filler)
 
-    // The "no closures" and "one closure" FeedbackCell maps need
-    // to be marked unstable because their objects can change maps.
-    ALLOCATE_MAP(FEEDBACK_CELL_TYPE, FeedbackCell::kAlignedSize,
-                 no_closures_cell)
-    roots.no_closures_cell_map().mark_unstable();
-    ALLOCATE_MAP(FEEDBACK_CELL_TYPE, FeedbackCell::kAlignedSize,
-                 one_closure_cell)
-    roots.one_closure_cell_map().mark_unstable();
-    ALLOCATE_MAP(FEEDBACK_CELL_TYPE, FeedbackCell::kAlignedSize,
-                 many_closures_cell)
-
-    ALLOCATE_VARSIZE_MAP(TRANSITION_ARRAY_TYPE, transition_array)
-
-    ALLOCATE_VARSIZE_MAP(HASH_TABLE_TYPE, hash_table)
-    ALLOCATE_VARSIZE_MAP(ORDERED_HASH_MAP_TYPE, ordered_hash_map)
-    ALLOCATE_VARSIZE_MAP(ORDERED_HASH_SET_TYPE, ordered_hash_set)
-    ALLOCATE_VARSIZE_MAP(ORDERED_NAME_DICTIONARY_TYPE, ordered_name_dictionary)
-    ALLOCATE_VARSIZE_MAP(NAME_DICTIONARY_TYPE, name_dictionary)
-    ALLOCATE_VARSIZE_MAP(SWISS_NAME_DICTIONARY_TYPE, swiss_name_dictionary)
     ALLOCATE_VARSIZE_MAP(GLOBAL_DICTIONARY_TYPE, global_dictionary)
-    ALLOCATE_VARSIZE_MAP(NUMBER_DICTIONARY_TYPE, number_dictionary)
     ALLOCATE_VARSIZE_MAP(SIMPLE_NUMBER_DICTIONARY_TYPE,
                          simple_number_dictionary)
     ALLOCATE_VARSIZE_MAP(NAME_TO_INDEX_HASH_TABLE_TYPE,
                          name_to_index_hash_table)
-    ALLOCATE_VARSIZE_MAP(REGISTERED_SYMBOL_TABLE_TYPE, registered_symbol_table)
 
     ALLOCATE_VARSIZE_MAP(EMBEDDER_DATA_ARRAY_TYPE, embedder_data_array)
     ALLOCATE_VARSIZE_MAP(EPHEMERON_HASH_TABLE_TYPE, ephemeron_hash_table)
-
-    ALLOCATE_VARSIZE_MAP(FIXED_ARRAY_TYPE, array_list)
 
     ALLOCATE_VARSIZE_MAP(SCRIPT_CONTEXT_TABLE_TYPE, script_context_table)
 
@@ -555,8 +583,6 @@ bool Heap::CreateInitialReadOnlyMaps() {
 
     ALLOCATE_VARSIZE_MAP(COVERAGE_INFO_TYPE, coverage_info);
 
-    ALLOCATE_MAP(ACCESSOR_INFO_TYPE, AccessorInfo::kSize, accessor_info)
-
     ALLOCATE_MAP(CALL_HANDLER_INFO_TYPE, CallHandlerInfo::kSize,
                  side_effect_call_handler_info)
     ALLOCATE_MAP(CALL_HANDLER_INFO_TYPE, CallHandlerInfo::kSize,
@@ -564,14 +590,10 @@ bool Heap::CreateInitialReadOnlyMaps() {
     ALLOCATE_MAP(CALL_HANDLER_INFO_TYPE, CallHandlerInfo::kSize,
                  next_call_side_effect_free_call_handler_info)
 
-    ALLOCATE_VARSIZE_MAP(PREPARSE_DATA_TYPE, preparse_data)
-    ALLOCATE_MAP(SHARED_FUNCTION_INFO_TYPE, SharedFunctionInfo::kAlignedSize,
-                 shared_function_info)
     ALLOCATE_MAP(SOURCE_TEXT_MODULE_TYPE, SourceTextModule::kSize,
                  source_text_module)
     ALLOCATE_MAP(SYNTHETIC_MODULE_TYPE, SyntheticModule::kSize,
                  synthetic_module)
-    ALLOCATE_MAP(CODE_TYPE, Code::kSize, code)
 
     IF_WASM(ALLOCATE_MAP, WASM_API_FUNCTION_REF_TYPE, WasmApiFunctionRef::kSize,
             wasm_api_function_ref)
@@ -609,24 +631,6 @@ bool Heap::CreateInitialReadOnlyMaps() {
   set_empty_array_list(ArrayList::unchecked_cast(obj));
 
   {
-    AllocationResult alloc =
-        AllocateRaw(ScopeInfo::SizeFor(ScopeInfo::kVariablePartIndex),
-                    AllocationType::kReadOnly);
-    if (!alloc.To(&obj)) return false;
-    obj.set_map_after_allocation(roots.scope_info_map(), SKIP_WRITE_BARRIER);
-    int flags = ScopeInfo::IsEmptyBit::encode(true);
-    DCHECK_EQ(ScopeInfo::LanguageModeBit::decode(flags), LanguageMode::kSloppy);
-    DCHECK_EQ(ScopeInfo::ReceiverVariableBits::decode(flags),
-              VariableAllocationInfo::NONE);
-    DCHECK_EQ(ScopeInfo::FunctionVariableBits::decode(flags),
-              VariableAllocationInfo::NONE);
-    ScopeInfo::cast(obj).set_flags(flags);
-    ScopeInfo::cast(obj).set_context_local_count(0);
-    ScopeInfo::cast(obj).set_parameter_count(0);
-  }
-  set_empty_scope_info(ScopeInfo::cast(obj));
-
-  {
     // Empty boilerplate needs a field for literal_flags
     AllocationResult alloc =
         AllocateRaw(FixedArray::SizeFor(1), AllocationType::kReadOnly);
@@ -656,42 +660,7 @@ bool Heap::CreateInitialReadOnlyMaps() {
   set_empty_array_boilerplate_description(
       ArrayBoilerplateDescription::cast(obj));
 
-  {
-    AllocationResult allocation =
-        Allocate(roots.boolean_map_handle(), AllocationType::kReadOnly);
-    if (!allocation.To(&obj)) return false;
-  }
-  set_true_value(Oddball::cast(obj));
-  Oddball::cast(obj).set_kind(Oddball::kTrue);
-
-  {
-    AllocationResult allocation =
-        Allocate(roots.boolean_map_handle(), AllocationType::kReadOnly);
-    if (!allocation.To(&obj)) return false;
-  }
-  set_false_value(Oddball::cast(obj));
-  Oddball::cast(obj).set_kind(Oddball::kFalse);
-
   // Empty arrays.
-  {
-    if (!AllocateRaw(ByteArray::SizeFor(0), AllocationType::kReadOnly).To(&obj))
-      return false;
-    obj.set_map_after_allocation(roots.byte_array_map(), SKIP_WRITE_BARRIER);
-    ByteArray::cast(obj).set_length(0);
-    set_empty_byte_array(ByteArray::cast(obj));
-  }
-
-  {
-    if (!AllocateRaw(FixedArray::SizeFor(0), AllocationType::kReadOnly)
-             .To(&obj)) {
-      return false;
-    }
-    obj.set_map_after_allocation(roots.property_array_map(),
-                                 SKIP_WRITE_BARRIER);
-    PropertyArray::cast(obj).initialize_length(0);
-    set_empty_property_array(PropertyArray::cast(obj));
-  }
-
   {
     if (!AllocateRaw(FixedArray::SizeFor(0), AllocationType::kReadOnly)
              .To(&obj)) {
@@ -727,10 +696,9 @@ void Heap::CreateReadOnlyApiObjects() {
   set_noop_interceptor_info(*info);
 }
 
-void Heap::CreateInitialReadOnlyObjects() {
-  HandleScope initial_objects_handle_scope(isolate());
-  Factory* factory = isolate()->factory();
-  ReadOnlyRoots roots(this);
+bool Heap::CreateInitialExtraEarlyReadOnlyObjects() {
+  HeapObject obj;
+  ReadOnlyRoots roots(isolate());
 
   // For static roots we need the r/o space to have identical layout on all
   // compile targets. Varying objects are padded to their biggest size.
@@ -750,6 +718,143 @@ void Heap::CreateInitialReadOnlyObjects() {
       CHECK_EQ(filler.address() + filler.Size(), obj.address() + required);
     }
   };
+
+  // Allocate some objects early to get addreses to fit as arm64 immediates
+  HandleScope initial_objects_handle_scope(isolate());
+  {
+    AllocationResult allocation =
+        Allocate(roots.boolean_map_handle(), AllocationType::kReadOnly);
+    if (!allocation.To(&obj)) return false;
+  }
+  set_true_value(Oddball::cast(obj));
+  Oddball::cast(obj).set_kind(Oddball::kTrue);
+
+  {
+    AllocationResult allocation =
+        Allocate(roots.boolean_map_handle(), AllocationType::kReadOnly);
+    if (!allocation.To(&obj)) return false;
+  }
+  set_false_value(Oddball::cast(obj));
+  Oddball::cast(obj).set_kind(Oddball::kFalse);
+
+  Factory* factory = isolate()->factory();
+  set_hash_seed(*factory->NewByteArray(kInt64Size, AllocationType::kReadOnly));
+  InitializeHashSeed();
+
+  for (unsigned i = 0; i < INTERNALIZED_HOT_STRINGS + 1; i++) {
+    Handle<String> str =
+        factory->InternalizeUtf8String(constant_string_table[i].contents);
+    roots_table()[constant_string_table[i].index] = str->ptr();
+  }
+
+  {
+#define SYMBOL_INIT(name)                                                   \
+  {                                                                         \
+    Handle<Symbol> symbol(                                                  \
+        isolate()->factory()->NewPrivateSymbol(AllocationType::kReadOnly)); \
+    roots_table()[RootIndex::k##name] = symbol->ptr();                      \
+  }
+      PRIVATE_SYMBOL_HOT_LIST(SYMBOL_INIT)
+#undef SYMBOL_INIT
+  }
+
+  set_optimized_out(*factory->NewOddball(factory->optimized_out_map(),
+                                         "optimized_out",
+                                         handle(Smi::FromInt(-6), isolate()),
+                                         "undefined", Oddball::kOptimizedOut));
+
+  set_termination_exception(*factory->NewOddball(
+      factory->termination_exception_map(), "termination_exception",
+      handle(Smi::FromInt(-3), isolate()), "undefined", Oddball::kOther));
+
+  set_arguments_marker(
+      *factory->NewOddball(factory->arguments_marker_map(), "arguments_marker",
+                           handle(Smi::FromInt(-4), isolate()), "undefined",
+                           Oddball::kArgumentsMarker));
+
+  // Empty elements
+  Handle<NameDictionary> empty_property_dictionary = NameDictionary::New(
+      isolate(), 1, AllocationType::kReadOnly, USE_CUSTOM_MINIMUM_CAPACITY);
+  DCHECK(!empty_property_dictionary->HasSufficientCapacityToAdd(1));
+
+  set_empty_property_dictionary(*empty_property_dictionary);
+
+  Handle<RegisteredSymbolTable> empty_symbol_table = RegisteredSymbolTable::New(
+      isolate(), 1, AllocationType::kReadOnly, USE_CUSTOM_MINIMUM_CAPACITY);
+  DCHECK(!empty_symbol_table->HasSufficientCapacityToAdd(1));
+  set_empty_symbol_table(*empty_symbol_table);
+
+  // Allocate the empty OrderedHashMap.
+  Handle<OrderedHashMap> empty_ordered_hash_map =
+      OrderedHashMap::AllocateEmpty(isolate(), AllocationType::kReadOnly)
+          .ToHandleChecked();
+  set_empty_ordered_hash_map(*empty_ordered_hash_map);
+
+  // Allocate the empty OrderedHashSet.
+  Handle<OrderedHashSet> empty_ordered_hash_set =
+      OrderedHashSet::AllocateEmpty(isolate(), AllocationType::kReadOnly)
+          .ToHandleChecked();
+  set_empty_ordered_hash_set(*empty_ordered_hash_set);
+
+  // Allocate the empty OrderedNameDictionary
+  Handle<OrderedNameDictionary> empty_ordered_property_dictionary =
+      OrderedNameDictionary::AllocateEmpty(isolate(), AllocationType::kReadOnly)
+          .ToHandleChecked();
+  set_empty_ordered_property_dictionary(*empty_ordered_property_dictionary);
+
+  // Allocate the empty SwissNameDictionary
+  Handle<SwissNameDictionary> empty_swiss_property_dictionary =
+      factory->CreateCanonicalEmptySwissNameDictionary();
+  set_empty_swiss_property_dictionary(*empty_swiss_property_dictionary);
+  StaticRootsEnsureAllocatedSize(*empty_swiss_property_dictionary,
+                                 8 * kTaggedSize);
+
+  // Allocate the empty FeedbackMetadata.
+  Handle<FeedbackMetadata> empty_feedback_metadata =
+      factory->NewFeedbackMetadata(0, 0, AllocationType::kReadOnly);
+  set_empty_feedback_metadata(*empty_feedback_metadata);
+
+  Handle<NumberDictionary> slow_element_dictionary = NumberDictionary::New(
+      isolate(), 1, AllocationType::kReadOnly, USE_CUSTOM_MINIMUM_CAPACITY);
+  DCHECK(!slow_element_dictionary->HasSufficientCapacityToAdd(1));
+  set_empty_slow_element_dictionary(*slow_element_dictionary);
+
+  {
+    if (!AllocateRaw(ByteArray::SizeFor(0), AllocationType::kReadOnly).To(&obj))
+      return false;
+    obj.set_map_after_allocation(roots.byte_array_map(), SKIP_WRITE_BARRIER);
+    ByteArray::cast(obj).set_length(0);
+    set_empty_byte_array(ByteArray::cast(obj));
+  }
+
+  {
+    AllocationResult alloc =
+        AllocateRaw(ScopeInfo::SizeFor(ScopeInfo::kVariablePartIndex),
+                    AllocationType::kReadOnly);
+    if (!alloc.To(&obj)) return false;
+    obj.set_map_after_allocation(roots.scope_info_map(), SKIP_WRITE_BARRIER);
+    int flags = ScopeInfo::IsEmptyBit::encode(true);
+    DCHECK_EQ(ScopeInfo::LanguageModeBit::decode(flags), LanguageMode::kSloppy);
+    DCHECK_EQ(ScopeInfo::ReceiverVariableBits::decode(flags),
+              VariableAllocationInfo::NONE);
+    DCHECK_EQ(ScopeInfo::FunctionVariableBits::decode(flags),
+              VariableAllocationInfo::NONE);
+    ScopeInfo::cast(obj).set_flags(flags);
+    ScopeInfo::cast(obj).set_context_local_count(0);
+    ScopeInfo::cast(obj).set_parameter_count(0);
+  }
+  set_empty_scope_info(ScopeInfo::cast(obj));
+
+  {
+    if (!AllocateRaw(FixedArray::SizeFor(0), AllocationType::kReadOnly)
+             .To(&obj)) {
+      return false;
+    }
+    obj.set_map_after_allocation(roots.property_array_map(),
+                                 SKIP_WRITE_BARRIER);
+    PropertyArray::cast(obj).initialize_length(0);
+    set_empty_property_array(PropertyArray::cast(obj));
+  }
 
   // The -0 value must be set before NewNumber works.
   set_minus_zero_value(
@@ -773,8 +878,13 @@ void Heap::CreateInitialReadOnlyObjects() {
   set_smi_max_value_plus_one(
       *factory->NewHeapNumber<AllocationType::kReadOnly>(0.0 - kSmiMinValue));
 
-  set_hash_seed(*factory->NewByteArray(kInt64Size, AllocationType::kReadOnly));
-  InitializeHashSeed();
+  return true;
+}
+
+void Heap::CreateInitialReadOnlyObjects() {
+  HandleScope initial_objects_handle_scope(isolate());
+  Factory* factory = isolate()->factory();
+  ReadOnlyRoots roots(this);
 
   // Allocate and initialize table for single character one byte strings.
   int table_size = String::kMaxOneByteCharCode + 1;
@@ -788,7 +898,8 @@ void Heap::CreateInitialReadOnlyObjects() {
     single_character_string_table().set(i, *str);
   }
 
-  for (unsigned i = 0; i < arraysize(constant_string_table); i++) {
+  for (unsigned i = INTERNALIZED_HOT_STRINGS + 1;
+       i < arraysize(constant_string_table); i++) {
     Handle<String> str =
         factory->InternalizeUtf8String(constant_string_table[i].contents);
     roots_table()[constant_string_table[i].index] = str->ptr();
@@ -824,23 +935,9 @@ void Heap::CreateInitialReadOnlyObjects() {
                            handle(Smi::FromInt(-1), isolate()), "undefined",
                            Oddball::kUninitialized));
 
-  set_arguments_marker(
-      *factory->NewOddball(factory->arguments_marker_map(), "arguments_marker",
-                           handle(Smi::FromInt(-4), isolate()), "undefined",
-                           Oddball::kArgumentsMarker));
-
-  set_termination_exception(*factory->NewOddball(
-      factory->termination_exception_map(), "termination_exception",
-      handle(Smi::FromInt(-3), isolate()), "undefined", Oddball::kOther));
-
   set_exception(*factory->NewOddball(factory->exception_map(), "exception",
                                      handle(Smi::FromInt(-5), isolate()),
                                      "undefined", Oddball::kException));
-
-  set_optimized_out(*factory->NewOddball(factory->optimized_out_map(),
-                                         "optimized_out",
-                                         handle(Smi::FromInt(-6), isolate()),
-                                         "undefined", Oddball::kOptimizedOut));
 
   set_stale_register(
       *factory->NewOddball(factory->stale_register_map(), "stale_register",
@@ -853,11 +950,13 @@ void Heap::CreateInitialReadOnlyObjects() {
 
   {
     HandleScope handle_scope(isolate());
-#define SYMBOL_INIT(_, name)                                                \
-  {                                                                         \
-    Handle<Symbol> symbol(                                                  \
-        isolate()->factory()->NewPrivateSymbol(AllocationType::kReadOnly)); \
-    roots_table()[RootIndex::k##name] = symbol->ptr();                      \
+#define SYMBOL_INIT(_, name)                                                  \
+  {                                                                           \
+    if (!roots.is_initialized(RootIndex::k##name)) {                          \
+      Handle<Symbol> symbol(                                                  \
+          isolate()->factory()->NewPrivateSymbol(AllocationType::kReadOnly)); \
+      roots_table()[RootIndex::k##name] = symbol->ptr();                      \
+    }                                                                         \
   }
     PRIVATE_SYMBOL_LIST_GENERATOR(SYMBOL_INIT, /* not used */)
 #undef SYMBOL_INIT
@@ -923,52 +1022,6 @@ void Heap::CreateInitialReadOnlyObjects() {
 #undef PUBLIC_SYMBOL_INIT
 #undef WELL_KNOWN_SYMBOL_INIT
   }
-
-  Handle<NameDictionary> empty_property_dictionary = NameDictionary::New(
-      isolate(), 1, AllocationType::kReadOnly, USE_CUSTOM_MINIMUM_CAPACITY);
-  DCHECK(!empty_property_dictionary->HasSufficientCapacityToAdd(1));
-
-  set_empty_property_dictionary(*empty_property_dictionary);
-
-  Handle<RegisteredSymbolTable> empty_symbol_table = RegisteredSymbolTable::New(
-      isolate(), 1, AllocationType::kReadOnly, USE_CUSTOM_MINIMUM_CAPACITY);
-  DCHECK(!empty_symbol_table->HasSufficientCapacityToAdd(1));
-  set_empty_symbol_table(*empty_symbol_table);
-
-  Handle<NumberDictionary> slow_element_dictionary = NumberDictionary::New(
-      isolate(), 1, AllocationType::kReadOnly, USE_CUSTOM_MINIMUM_CAPACITY);
-  DCHECK(!slow_element_dictionary->HasSufficientCapacityToAdd(1));
-  set_empty_slow_element_dictionary(*slow_element_dictionary);
-
-  // Allocate the empty OrderedHashMap.
-  Handle<OrderedHashMap> empty_ordered_hash_map =
-      OrderedHashMap::AllocateEmpty(isolate(), AllocationType::kReadOnly)
-          .ToHandleChecked();
-  set_empty_ordered_hash_map(*empty_ordered_hash_map);
-
-  // Allocate the empty OrderedHashSet.
-  Handle<OrderedHashSet> empty_ordered_hash_set =
-      OrderedHashSet::AllocateEmpty(isolate(), AllocationType::kReadOnly)
-          .ToHandleChecked();
-  set_empty_ordered_hash_set(*empty_ordered_hash_set);
-
-  // Allocate the empty OrderedNameDictionary
-  Handle<OrderedNameDictionary> empty_ordered_property_dictionary =
-      OrderedNameDictionary::AllocateEmpty(isolate(), AllocationType::kReadOnly)
-          .ToHandleChecked();
-  set_empty_ordered_property_dictionary(*empty_ordered_property_dictionary);
-
-  // Allocate the empty SwissNameDictionary
-  Handle<SwissNameDictionary> empty_swiss_property_dictionary =
-      factory->CreateCanonicalEmptySwissNameDictionary();
-  set_empty_swiss_property_dictionary(*empty_swiss_property_dictionary);
-  StaticRootsEnsureAllocatedSize(*empty_swiss_property_dictionary,
-                                 8 * kTaggedSize);
-
-  // Allocate the empty FeedbackMetadata.
-  Handle<FeedbackMetadata> empty_feedback_metadata =
-      factory->NewFeedbackMetadata(0, 0, AllocationType::kReadOnly);
-  set_empty_feedback_metadata(*empty_feedback_metadata);
 
   // Canonical scope arrays.
   Handle<ScopeInfo> global_this_binding =
