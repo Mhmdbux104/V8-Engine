@@ -607,24 +607,25 @@ DEFINE_BOOL_READONLY(allocation_site_tracking, V8_ALLOCATION_SITE_TRACKING_BOOL,
 DEFINE_NEG_NEG_IMPLICATION(allocation_site_tracking,
                            allocation_site_pretenuring)
 
-// Flags for experimental implementation features.
 DEFINE_BOOL(allocation_site_pretenuring, true,
             "pretenure with allocation sites")
 DEFINE_BOOL(page_promotion, true, "promote pages based on utilization")
 DEFINE_INT(page_promotion_threshold, 70,
            "min percentage of live bytes on a page to enable fast evacuation")
-DEFINE_BOOL(trace_pretenuring, false,
-            "trace pretenuring decisions of HAllocate instructions")
-DEFINE_BOOL(trace_pretenuring_statistics, false,
-            "trace allocation site pretenuring statistics")
 DEFINE_BOOL(track_field_types, true, "track field types")
-DEFINE_BOOL(trace_block_coverage, false,
-            "trace collected block coverage information")
-DEFINE_BOOL(trace_protector_invalidation, false,
-            "trace protector cell invalidations")
 
-DEFINE_BOOL(feedback_normalization, false,
-            "feed back normalization to constructors")
+// Flags for experimental implementation features.
+DEFINE_EXPERIMENTAL_FEATURE(
+    trace_pretenuring, "trace pretenuring decisions of HAllocate instructions")
+DEFINE_EXPERIMENTAL_FEATURE(trace_pretenuring_statistics,
+                            "trace allocation site pretenuring statistics")
+DEFINE_EXPERIMENTAL_FEATURE(trace_block_coverage,
+                            "trace collected block coverage information")
+DEFINE_EXPERIMENTAL_FEATURE(trace_protector_invalidation,
+                            "trace protector cell invalidations")
+DEFINE_EXPERIMENTAL_FEATURE(feedback_normalization,
+                            "feed back normalization to constructors")
+
 // TODO(jkummerow): This currently adds too much load on the stub cache.
 DEFINE_BOOL_READONLY(internalize_on_the_fly, true,
                      "internalize string keys for generic keyed ICs on the fly")
@@ -1008,8 +1009,8 @@ DEFINE_BOOL(
     "simulate GC/compiler thread race related to https://crbug.com/v8/8520")
 DEFINE_BOOL(turbo_fast_api_calls, true, "enable fast API calls from TurboFan")
 #ifdef V8_USE_ZLIB
-DEFINE_BOOL(turbo_compress_translation_arrays, false,
-            "compress translation arrays (experimental)")
+DEFINE_EXPERIMENTAL_FEATURE(turbo_compress_translation_arrays,
+                            "compress translation arrays")
 #else
 DEFINE_BOOL_READONLY(turbo_compress_translation_arrays, false,
                      "compress translation arrays (experimental)")
@@ -1024,8 +1025,9 @@ DEFINE_BOOL(turbo_optimize_apply, true, "optimize Function.prototype.apply")
 DEFINE_BOOL(turbo_optimize_math_minmax, true,
             "optimize call math.min/max with double array")
 
-DEFINE_BOOL(turbo_collect_feedback_in_generic_lowering, false,
-            "enable experimental feedback collection in generic lowering.")
+DEFINE_EXPERIMENTAL_FEATURE(
+    turbo_collect_feedback_in_generic_lowering,
+    "enable experimental feedback collection in generic lowering.")
 DEFINE_BOOL(isolate_script_cache_ageing, true,
             "enable ageing of the isolate script cache.")
 
@@ -1144,11 +1146,11 @@ DEFINE_INT(wasm_debug_mask_for_testing, 0,
            "tier is Liftoff")
 // TODO(clemensb): Introduce experimental_wasm_pgo to read from a custom section
 // instead of from a local file.
-DEFINE_BOOL(
-    experimental_wasm_pgo_to_file, false,
+DEFINE_EXPERIMENTAL_FEATURE(
+    experimental_wasm_pgo_to_file,
     "experimental: dump Wasm PGO information to a local file (for testing)")
-DEFINE_BOOL(
-    experimental_wasm_pgo_from_file, false,
+DEFINE_EXPERIMENTAL_FEATURE(
+    experimental_wasm_pgo_from_file,
     "experimental: read and use Wasm PGO data from a local file (for testing)")
 
 DEFINE_BOOL(validate_asm, true, "validate asm.js modules before compiling")
@@ -1210,15 +1212,14 @@ DEFINE_NEG_NEG_IMPLICATION(wasm_bounds_checks, wasm_enforce_bounds_checks)
 DEFINE_BOOL(wasm_math_intrinsics, true,
             "intrinsify some Math imports into wasm")
 
-DEFINE_BOOL(
-    wasm_inlining, false,
-    "enable inlining of wasm functions into wasm functions (experimental)")
+DEFINE_EXPERIMENTAL_FEATURE(
+    wasm_inlining, "enable inlining of wasm functions into wasm functions")
 DEFINE_SIZE_T(wasm_inlining_budget, 5000,
               "maximum graph size (in TF nodes) that allows inlining more")
 DEFINE_SIZE_T(wasm_inlining_max_size, 500,
               "maximum function size (in wire bytes) that may be inlined")
-DEFINE_BOOL(wasm_speculative_inlining, false,
-            "enable speculative inlining of call_ref targets (experimental)")
+DEFINE_EXPERIMENTAL_FEATURE(wasm_speculative_inlining,
+                            "enable speculative inlining of call_ref targets")
 DEFINE_BOOL(trace_wasm_inlining, false, "trace wasm inlining")
 DEFINE_BOOL(trace_wasm_speculative_inlining, false,
             "trace wasm speculative inlining")
@@ -1286,8 +1287,9 @@ DEFINE_DEBUG_BOOL(trace_wasm_instances, false,
 
 // Flags for WASM SIMD256 revectorize
 #ifdef V8_ENABLE_WASM_SIMD256_REVEC
-DEFINE_BOOL(experimental_wasm_revectorize, false,
-            "enable 128 to 256 bit revectorization for Webassembly SIMD")
+DEFINE_EXPERIMENTAL_FEATURE(
+    experimental_wasm_revectorize,
+    "enable 128 to 256 bit revectorization for Webassembly SIMD")
 DEFINE_BOOL(trace_wasm_revectorize, false, "trace wasm revectorize")
 #endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
@@ -1685,8 +1687,9 @@ DEFINE_BOOL(expose_ignition_statistics, false,
 DEFINE_INT(stack_trace_limit, 10, "number of stack frames to capture")
 DEFINE_BOOL(builtins_in_stack_traces, false,
             "show built-in functions in stack traces")
-DEFINE_BOOL(experimental_stack_trace_frames, false,
-            "enable experimental frames (API/Builtins) and stack trace layout")
+DEFINE_EXPERIMENTAL_FEATURE(
+    experimental_stack_trace_frames,
+    "enable experimental frames (API/Builtins) and stack trace layout")
 DEFINE_BOOL(disallow_code_generation_from_strings, false,
             "disallow eval and friends")
 DEFINE_BOOL(expose_async_hooks, false, "expose async_hooks object")
@@ -1786,8 +1789,8 @@ DEFINE_BOOL(
 DEFINE_BOOL(hard_abort, true, "abort by crashing")
 DEFINE_NEG_IMPLICATION(fuzzing, hard_abort)
 
-DEFINE_BOOL(experimental_value_unavailable, false,
-            "enable experimental <value unavailable> in scopes")
+DEFINE_EXPERIMENTAL_FEATURE(experimental_value_unavailable,
+                            "enable experimental <value unavailable> in scopes")
 
 // disassembler
 DEFINE_BOOL(log_colour, ENABLE_LOG_COLOUR,
@@ -2004,8 +2007,9 @@ DEFINE_BOOL(trace_regexp_parser, false, "trace regexp parsing")
 DEFINE_BOOL(trace_regexp_tier_up, false, "trace regexp tiering up execution")
 DEFINE_BOOL(trace_regexp_graph, false, "trace the regexp graph")
 
-DEFINE_BOOL(enable_experimental_regexp_engine, false,
-            "recognize regexps with 'l' flag, run them on experimental engine")
+DEFINE_EXPERIMENTAL_FEATURE(
+    enable_experimental_regexp_engine,
+    "recognize regexps with 'l' flag, run them on experimental engine")
 DEFINE_BOOL(default_to_experimental_regexp_engine, false,
             "run regexps with the experimental engine where possible")
 DEFINE_IMPLICATION(default_to_experimental_regexp_engine,
@@ -2013,9 +2017,10 @@ DEFINE_IMPLICATION(default_to_experimental_regexp_engine,
 DEFINE_BOOL(trace_experimental_regexp_engine, false,
             "trace execution of experimental regexp engine")
 
-DEFINE_BOOL(enable_experimental_regexp_engine_on_excessive_backtracks, false,
-            "fall back to a breadth-first regexp engine on excessive "
-            "backtracking")
+DEFINE_EXPERIMENTAL_FEATURE(
+    enable_experimental_regexp_engine_on_excessive_backtracks,
+    "fall back to a breadth-first regexp engine on excessive "
+    "backtracking")
 DEFINE_UINT(regexp_backtracks_before_fallback, 50000,
             "number of backtracks during regexp execution before fall back "
             "to experimental engine if "
@@ -2320,9 +2325,9 @@ DEFINE_STRING(redirect_code_traces_to, nullptr,
 DEFINE_BOOL(print_opt_source, false,
             "print source code of optimized and inlined functions")
 
-DEFINE_BOOL(vtune_prof_annotate_wasm, false,
-            "Used when v8_enable_vtunejit is enabled, load wasm source map and "
-            "provide annotate support (experimental).")
+DEFINE_EXPERIMENTAL_FEATURE(vtune_prof_annotate_wasm,
+                            "Used when v8_enable_vtunejit is enabled, load "
+                            "wasm source map and provide annotate support.")
 
 DEFINE_BOOL(win64_unwinding_info, true, "Enable unwinding info for Windows/x64")
 
