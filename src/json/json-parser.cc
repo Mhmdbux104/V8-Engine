@@ -75,10 +75,6 @@ using EscapeKindField = base::BitField8<EscapeKind, 0, 3>;
 using MayTerminateStringField = EscapeKindField::Next<bool, 1>;
 using NumberPartField = MayTerminateStringField::Next<bool, 1>;
 
-constexpr bool MayTerminateJsonString(uint8_t flags) {
-  return MayTerminateStringField::decode(flags);
-}
-
 constexpr EscapeKind GetEscapeKind(uint8_t flags) {
   return EscapeKindField::decode(flags);
 }
@@ -121,6 +117,17 @@ static const constexpr uint8_t character_json_scan_flags[256] = {
         INT_0_TO_127_LIST(CALL_GET_SCAN_FLAGS)
 #undef CALL_GET_SCAN_FLAGS
 };
+
+static constexpr std::array<bool, 256> character_may_terminate_string = [] {
+  std::array<bool, 256> chars{false};
+  for (size_t i = 0; i < 0x20; ++i) {
+    chars[i] = true;
+    if (i < 0x20 || i == '"' || i == '\\') chars[i] = true;
+  }
+  chars[static_cast<size_t>('"')] = true;
+  chars[static_cast<size_t>('\\')] = true;
+  return chars;
+}();
 
 }  // namespace
 
@@ -1528,7 +1535,7 @@ JsonString JsonParser<Char>::ScanJsonString(bool needs_internalization) {
         bits |= c;
         return false;
       }
-      return MayTerminateJsonString(character_json_scan_flags[c]);
+      return character_may_terminate_string[c];
     });
 
     if (V8_UNLIKELY(is_at_end())) {
