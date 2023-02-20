@@ -33,6 +33,24 @@
       "message": "That\u0027s ... a lot. Seems reasonable and I presume you know what you\u0027re doing.",
       "revId": "5cc087d93eead08e29220dd183fa0e2e3d2ae49c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca8ba52_7324839d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-02-20T12:37:07Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "e9b77aad_598fb94e",
+      "revId": "5cc087d93eead08e29220dd183fa0e2e3d2ae49c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
