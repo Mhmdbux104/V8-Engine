@@ -71,6 +71,7 @@ class V8_EXPORT_PRIVATE MacroAssemblerBase : public Assembler {
   virtual void LoadRootRelative(Register destination, int32_t offset) = 0;
 
   Tagged_t ReadOnlyRootPtr(RootIndex index);
+  static Tagged_t ReadOnlyRootPtr(RootIndex index, Isolate* isolate);
   virtual void LoadRoot(Register destination, RootIndex index) = 0;
 
   static int32_t RootRegisterOffsetForRootIndex(RootIndex root_index);
