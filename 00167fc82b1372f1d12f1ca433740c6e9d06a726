@@ -50,6 +50,24 @@
       "message": "Maybe add a TODO here saying it should pass once https://github.com/WebAssembly/exception-handling/pull/257 is merged?",
       "revId": "00167fc82b1372f1d12f1ca433740c6e9d06a726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29dc5773_53b7e19f",
+        "filename": "test/wasm-js/wasm-js.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-02-20T14:15:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c465fd65_e30a1c84",
+      "revId": "00167fc82b1372f1d12f1ca433740c6e9d06a726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
