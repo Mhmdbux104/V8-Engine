@@ -700,6 +700,8 @@ class V8_NODISCARD ManualGCScope {
  public:
   explicit ManualGCScope(
       i::Isolate* isolate = reinterpret_cast<i::Isolate*>(CcTest::isolate_));
+  explicit ManualGCScope(v8::Isolate* isolate)
+      : ManualGCScope(reinterpret_cast<i::Isolate*>(isolate)) {}
   ~ManualGCScope();
 
  private:

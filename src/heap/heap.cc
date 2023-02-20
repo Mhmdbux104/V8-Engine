@@ -3798,17 +3798,8 @@ void Heap::NotifyObjectLayoutChange(
     HeapObject object, const DisallowGarbageCollection&,
     InvalidateRecordedSlots invalidate_recorded_slots, int new_size) {
   if (invalidate_recorded_slots == InvalidateRecordedSlots::kYes) {
-    const bool may_contain_recorded_slots = MayContainRecordedSlots(object);
-
-    if (incremental_marking()->IsMarking()) {
-      incremental_marking()->MarkBlackAndVisitObjectDueToLayoutChange(object);
-      if (may_contain_recorded_slots && incremental_marking()->IsCompacting()) {
-        MemoryChunk::FromHeapObject(object)
-            ->RegisterObjectWithInvalidatedSlots<OLD_TO_OLD>(object, new_size);
-      }
-    }
-
-    if (may_contain_recorded_slots) {
+    CHECK(!incremental_marking()->IsMarking());
+    if (MayContainRecordedSlots(object)) {
       MemoryChunk::FromHeapObject(object)
           ->RegisterObjectWithInvalidatedSlots<OLD_TO_NEW>(object, new_size);
       MemoryChunk::FromHeapObject(object)

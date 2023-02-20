@@ -7495,7 +7495,6 @@ bool v8::String::MakeExternal(
 
 bool v8::String::CanMakeExternal() const {
   i::String obj = *Utils::OpenHandle(this);
-
   if (obj.IsThinString()) {
     obj = i::ThinString::cast(obj).actual();
   }
@@ -7503,6 +7502,11 @@ bool v8::String::CanMakeExternal() const {
   if (!obj.SupportsExternalization()) {
     return false;
   }
+
+  // Object is not in RO space, so we can get the Heap.
+  auto* heap = i::Heap::FromWritableHeapObject(obj);
+  // Not externalize during concurrent marking.
+  if (heap->incremental_marking()->IsMarking()) return false;
 
   // Only old space strings should be externalized.
   return !i::Heap::InYoungGeneration(obj);

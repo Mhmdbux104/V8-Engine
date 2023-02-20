@@ -5955,24 +5955,14 @@ TEST(Regress631969) {
       factory->NewStringFromStaticChars("01234", AllocationType::kOld);
   heap::ForceEvacuationCandidate(Page::FromHeapObject(*s1));
 
-  heap::SimulateIncrementalMarking(heap, false);
-
-  // Allocate a cons string and promote it to a fresh page in the old space.
+  // Allocate a cons string on a fresh old space page.
   heap::SimulateFullSpace(heap->old_space());
-  Handle<String> s3 = factory->NewConsString(s1, s2).ToHandleChecked();
-  CcTest::CollectGarbage(NEW_SPACE);
-  CcTest::CollectGarbage(NEW_SPACE);
-
-  // Finish incremental marking.
-  const double kStepSizeInMs = 100;
-  IncrementalMarking* marking = heap->incremental_marking();
-  while (!marking->IsMajorMarkingComplete()) {
-    marking->AdvanceForTesting(kStepSizeInMs);
-  }
+  Handle<String> s3 =
+      factory->NewConsString(s1, s2, AllocationType::kOld).ToHandleChecked();
 
   {
     StaticOneByteResource external_string("12345678901234");
-    s3->MakeExternal(&external_string);
+    CHECK(s3->MakeExternal(&external_string));
     CcTest::CollectGarbage(OLD_SPACE);
     // This avoids the GC from trying to free stack allocated resources.
     i::Handle<i::ExternalOneByteString>::cast(s3)->SetResource(isolate,

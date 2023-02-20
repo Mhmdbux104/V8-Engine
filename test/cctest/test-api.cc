@@ -648,6 +648,7 @@ THREADED_TEST(ScriptMakingExternalOneByteString) {
   {
     LocalContext env;
     v8::HandleScope scope(env->GetIsolate());
+    ManualGCScope manual_gc(env->GetIsolate());
     Local<String> source = v8_str(c_source);
     // Trigger GCs so that the newly allocated string moves to old gen.
     CcTest::CollectGarbage(i::NEW_SPACE);  // in survivor space now
@@ -733,11 +734,10 @@ TEST(MakingExternalOneByteStringConditions) {
   CHECK(local_string->CanMakeExternal());
 }
 
-
 TEST(MakingExternalUnalignedOneByteString) {
-  i::v8_flags.stress_concurrent_allocation = false;  // For SimulateFullSpace.
   LocalContext env;
   v8::HandleScope scope(env->GetIsolate());
+  ManualGCScope manual_gc(env->GetIsolate());
 
   CompileRun("function cons(a, b) { return a + b; }"
              "function slice(a) { return a.substring(1); }");
@@ -16935,7 +16935,9 @@ TEST(ExternalStringCollectedAtTearDown) {
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   v8::Isolate* isolate = v8::Isolate::New(create_params);
-  { v8::Isolate::Scope isolate_scope(isolate);
+  {
+    v8::Isolate::Scope isolate_scope(isolate);
+    ManualGCScope manual_gc(isolate);
     v8::HandleScope handle_scope(isolate);
     const char* s = "One string to test them all, one string to find them.";
     TestOneByteResource* inscription =
@@ -16958,7 +16960,9 @@ TEST(ExternalInternalizedStringCollectedAtTearDown) {
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   v8::Isolate* isolate = v8::Isolate::New(create_params);
-  { v8::Isolate::Scope isolate_scope(isolate);
+  {
+    v8::Isolate::Scope isolate_scope(isolate);
+    ManualGCScope manual_gc(isolate);
     LocalContext env(isolate);
     v8::HandleScope handle_scope(isolate);
     CompileRun("var ring = 'One string to test them all';");
