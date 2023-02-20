@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d9333a6_8f11697e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6209,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-02-20T11:38:23Z",
+      "side": 0,
+      "message": "This causes different code to be generated, so the loop unrolling doesn\u0027t see a `kRelocatableInt32Constant` for the built-in-call.\nAs discussed internally, `CallRuntimeStub` is the better choice anyways.",
+      "range": {
+        "startLine": 6209,
+        "startChar": 21,
+        "endLine": 6209,
+        "endChar": 32
+      },
+      "revId": "f8e5108b4f4605c9c29f15c60b03e6dbe732f35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
