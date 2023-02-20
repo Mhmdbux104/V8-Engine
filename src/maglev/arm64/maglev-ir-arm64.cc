@@ -271,6 +271,17 @@ void CheckedTruncateFloat64ToUint32::GenerateCode(
   __ Bind(&check_done);
 }
 
+void TruncateFloat64ToUint32::SetValueLocationConstraints() {
+  UseRegister(input());
+  DefineAsRegister(this);
+}
+void TruncateFloat64ToUint32::GenerateCode(MaglevAssembler* masm,
+                                           const ProcessingState& state) {
+  DoubleRegister input_reg = ToDoubleRegister(input());
+  Register result_reg = ToRegister(result()).W();
+  __ Fcvtzu(result_reg, input_reg);
+}
+
 namespace {
 
 void EmitTruncateNumberToInt32(MaglevAssembler* masm, Register value,
