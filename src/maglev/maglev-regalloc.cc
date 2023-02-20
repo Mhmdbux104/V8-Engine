@@ -1459,13 +1459,13 @@ void StraightForwardRegisterAllocator::AllocateSpillSlot(ValueNode* node) {
   } else {
     NodeIdT start = node->live_range().start;
     auto it =
-        std::upper_bound(slots.free_slots.begin(), slots.free_slots.end(),
+        std::upper_bound(slots.free_slots.rbegin(), slots.free_slots.rend(),
                          start, [](NodeIdT s, const SpillSlotInfo& slot_info) {
                            return slot_info.freed_at_position < s;
                          });
-    if (it != slots.free_slots.end()) {
+    if (it != slots.free_slots.rend()) {
       free_slot = it->slot_index;
-      slots.free_slots.erase(it);
+      slots.free_slots.erase((it + 1).base());
     } else {
       free_slot = slots.top++;
     }
