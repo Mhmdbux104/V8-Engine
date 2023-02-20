@@ -298,6 +298,7 @@ class CollectorBase {
   void StartSweepSpace(PagedSpace* space);
   void StartSweepNewSpace();
   void SweepLargeSpace(LargeObjectSpace* space);
+  void SweepEmptyNewSpacePage(Page* page);
 
   bool IsCppHeapMarkingFinished() const;
 
