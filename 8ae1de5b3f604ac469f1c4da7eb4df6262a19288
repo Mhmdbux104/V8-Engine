@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3762b973_dc5b3590",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-02-20T12:30:18Z",
+      "side": 1,
+      "message": "Hey Igor, WDYT of this? If you think it makes sense, I can add some more reviewers (folks who added the respective flags) to this CL",
+      "revId": "8ae1de5b3f604ac469f1c4da7eb4df6262a19288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28718f02_3b98c347",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-02-20T12:30:18Z",
+      "side": 1,
+      "message": "Is this comment still accurate/needed? There were some default-enabled flags below it which I\u0027ve now moved above.",
+      "revId": "8ae1de5b3f604ac469f1c4da7eb4df6262a19288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c537e14e_dcf132fd",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-02-20T12:30:18Z",
+      "side": 1,
+      "message": "Maybe we should add a `DEFINE_READONLY_EXPERIMENTAL_FEATURE`?",
+      "revId": "8ae1de5b3f604ac469f1c4da7eb4df6262a19288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
