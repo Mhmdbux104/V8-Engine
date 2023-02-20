@@ -110,6 +110,30 @@
       },
       "revId": "6a1f22637598ff8a7fe10b017a9d932f7bace804",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b155b3c_416c5615",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-20T09:40:41Z",
+      "side": 1,
+      "message": "I see. So to double check, this is roughly equivalent to `std::lower_bound(begin(), end(), [](slot, s) { return slot.freed_at_position \u003c s; }`?",
+      "parentUuid": "3c3e6219_7665371c",
+      "range": {
+        "startLine": 1462,
+        "startChar": 13,
+        "endLine": 1462,
+        "endChar": 24
+      },
+      "revId": "6a1f22637598ff8a7fe10b017a9d932f7bace804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
