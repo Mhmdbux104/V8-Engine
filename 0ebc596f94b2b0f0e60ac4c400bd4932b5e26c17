@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6effaeab_01f82752",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-20T17:24:26Z",
+      "side": 1,
+      "message": "as discussed offline, I believe this needs to call `Builtins::DoubleToI` on failure just like `TruncateFloat64ToInt32` does.",
+      "range": {
+        "startLine": 2094,
+        "startChar": 5,
+        "endLine": 2094,
+        "endChar": 14
+      },
+      "revId": "0ebc596f94b2b0f0e60ac4c400bd4932b5e26c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
