@@ -1940,13 +1940,22 @@ DEFINE_BOOL(short_builtin_calls, V8_SHORT_BUILTIN_CALLS_BOOL,
             "builtin calls/jumps if system has >=4GB memory")
 DEFINE_BOOL(trace_code_range_allocation, false,
             "Trace code range allocation process.")
-DEFINE_BOOL(better_code_range_allocation, false,
+
+#ifdef V8_TARGET_OS_CHROMEOS
+// TODO(ishell): Enable on ChromeOS once issue is fixed
+#define V8_BETTER_CODE_RANGE_ALLOCATION_BOOL false
+#error V8_TARGET_OS_CHROMEOS is set!
+#else
+#define V8_BETTER_CODE_RANGE_ALLOCATION_BOOL true
+#endif  // V8_TARGET_OS_CHROMEOS
+DEFINE_BOOL(better_code_range_allocation, V8_BETTER_CODE_RANGE_ALLOCATION_BOOL,
             "This mode tries harder to allocate code range near .text section. "
             "Works only for configurations with external code space and "
             "shared pointer compression cage.")
 DEFINE_BOOL(abort_on_far_code_range, false,
             "Abort if code range is allocated further away than 4GB from the"
             ".text section")
+DEFINE_IMPLICATION(better_code_range_allocation, abort_on_far_code_range)
 
 // runtime.cc
 DEFINE_BOOL(runtime_call_stats, false, "report runtime call counts and times")
