@@ -2933,14 +2933,17 @@ class ClearStringTableJobItem final : public ParallelClearingJob::ClearingItem {
   Isolate* const isolate_;
 };
 
+template <GarbageCollector collector>
 class StringForwardingTableCleaner final {
  public:
   explicit StringForwardingTableCleaner(Heap* heap)
       : heap_(heap),
         isolate_(heap_->isolate()),
         marking_state_(heap_->non_atomic_marking_state()),
-        transition_strings_(!heap_->IsGCWithStack() ||
-                            v8_flags.transition_strings_during_gc_with_stack) {}
+        transition_strings_(
+            collector == GarbageCollector::MARK_COMPACTOR &&
+            (!heap_->IsGCWithStack() ||
+             v8_flags.transition_strings_during_gc_with_stack)) {}
   void Run() {
     StringForwardingTable* forwarding_table =
         isolate_->string_forwarding_table();
@@ -2958,10 +2961,20 @@ class StringForwardingTableCleaner final {
       // case.
       // Instead we mark forward objects to keep them alive and update entries
       // of evacuated objects later.
-      forwarding_table->IterateElements(
-          [&](StringForwardingTable::Record* record) {
-            MarkForwardObject(record);
-          });
+      if constexpr (collector == GarbageCollector::MINOR_MARK_COMPACTOR) {
+        // For Minor MC we don't mark forward objects, because they are always
+        // in old generation.
+        // We only need to mark non-live objects as deleted.
+        forwarding_table->IterateElements(
+            [&](StringForwardingTable::Record* record) {
+              ClearNonLiveObjects(record);
+            });
+      } else {
+        forwarding_table->IterateElements(
+            [&](StringForwardingTable::Record* record) {
+              MarkForwardObject(record);
+            });
+      }
     }
   }
 
@@ -2981,6 +2994,19 @@ class StringForwardingTableCleaner final {
       }
       marking_state_->WhiteToBlack(HeapObject::cast(forward));
     } else {
+      DisposeExternalResource(record);
+      record->set_original_string(StringForwardingTable::deleted_element());
+    }
+  }
+
+  void ClearNonLiveObjects(StringForwardingTable::Record* record) {
+    Object original = record->OriginalStringObject(isolate_);
+    if (!original.IsHeapObject()) {
+      DCHECK_EQ(original, StringForwardingTable::deleted_element());
+      return;
+    }
+    String original_string = String::cast(original);
+    if (!marking_state_->IsBlack(original_string)) {
       DisposeExternalResource(record);
       record->set_original_string(StringForwardingTable::deleted_element());
     }
@@ -3088,7 +3114,8 @@ void MarkCompactCollector::ClearNonLiveReferences() {
     // Clearing the string forwarding table must happen before clearing the
     // string table, as entries in the forwarding table can keep internalized
     // strings alive.
-    StringForwardingTableCleaner forwarding_table_cleaner(heap());
+    StringForwardingTableCleaner<GarbageCollector::MARK_COMPACTOR>
+        forwarding_table_cleaner(heap());
     forwarding_table_cleaner.Run();
   }
 
@@ -6026,6 +6053,14 @@ void MinorMarkCompactCollector::MakeIterable(
 void MinorMarkCompactCollector::ClearNonLiveReferences() {
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_CLEAR);
 
+  if V8_UNLIKELY (v8_flags.always_use_string_forwarding_table) {
+    TRACE_GC(heap()->tracer(),
+             GCTracer::Scope::MINOR_MC_CLEAR_STRING_FORWARDING_TABLE);
+    // Clear non-live objects in the string fowarding table.
+    StringForwardingTableCleaner<GarbageCollector::MINOR_MARK_COMPACTOR>
+        forwarding_table_cleaner(heap());
+    forwarding_table_cleaner.Run();
+  }
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_CLEAR_STRING_TABLE);
     // Internalized strings are always stored in old space, so there is no
