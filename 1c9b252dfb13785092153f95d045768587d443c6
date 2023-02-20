@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "1c9b252dfb13785092153f95d045768587d443c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e83feb8_646746b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-20T09:44:34Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "1c9b252dfb13785092153f95d045768587d443c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac90c88e_1765f94b",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-20T09:44:34Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment that this will not catch e.g. concurrent jobs adding pages to the sweeper as this is a more high-level assert.",
+      "range": {
+        "startLine": 1099,
+        "startChar": 4,
+        "endLine": 1099,
+        "endChar": 38
+      },
+      "revId": "1c9b252dfb13785092153f95d045768587d443c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
