@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b09be93f_fcbbe344",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-20T20:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ac89650_fe2545c0",
+      "range": {
+        "startLine": 472,
+        "startChar": 20,
+        "endLine": 472,
+        "endChar": 42
+      },
+      "revId": "88f84672ece0cfbc7e30f21d8ffa5672d07f4252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cb7ff5b_f2cec3ca",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-20T18:38:12Z",
       "side": 1,
       "message": "This needs a description. Why only one page?",
+      "range": {
+        "startLine": 653,
+        "startChar": 7,
+        "endLine": 653,
+        "endChar": 30
+      },
+      "revId": "88f84672ece0cfbc7e30f21d8ffa5672d07f4252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f2daf2a_7509acc6",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-20T20:29:24Z",
+      "side": 1,
+      "message": "In practice I was aligning new space shrinking with what we already do for old space (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.cc;drc\u003d43791c82146cb9f99b5996f43cb41353779449e7;l\u003d366) because I figured it would also help avoid OOMs.\nI reimplemented it the same we it is implemented for old space, but I\u0027m actually doubting if it\u0027s a good idea at all. For full GCs it won\u0027t matter so it could only be beneficial for minor GCs with small heaps.\nI\u0027m leaning towards dropping it. wdyt?",
+      "parentUuid": "4cb7ff5b_f2cec3ca",
       "range": {
         "startLine": 653,
         "startChar": 7,
