@@ -16,6 +16,29 @@
       "message": "PTAL, thanks",
       "revId": "483e5b8b1906cd4ad5799b3eedb8ff108569ce49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "149da38c_5afe3b71",
+        "filename": "test/mjsunit/regress/regress-1416520.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-20T16:39:58Z",
+      "side": 1,
+      "message": "Wow, that\u0027s a large number :D",
+      "range": {
+        "startLine": 8,
+        "startChar": 15,
+        "endLine": 8,
+        "endChar": 324
+      },
+      "revId": "483e5b8b1906cd4ad5799b3eedb8ff108569ce49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
