@@ -16,6 +16,23 @@
       "message": "PTAL.\n(Selected you as reviewer because you were the last to touch the surrounding code in that function, as recently as 9 years ago 😊)",
       "revId": "dd87572c450a3053af5112195a9b06bebce65fe4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b462b3bb_91c5c79e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-02-20T12:50:23Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "dd87572c450a3053af5112195a9b06bebce65fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
