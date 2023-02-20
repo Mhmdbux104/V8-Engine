@@ -43,7 +43,7 @@ int32_t FeedbackMetadata::slot_count(AcquireLoadTag) const {
 }
 
 int32_t FeedbackMetadata::get(int index) const {
-  DCHECK(index >= 0 && index < length());
+  CHECK(index >= 0 && index < length());
   int offset = kHeaderSize + index * kInt32Size;
   return ReadField<int32_t>(offset);
 }
