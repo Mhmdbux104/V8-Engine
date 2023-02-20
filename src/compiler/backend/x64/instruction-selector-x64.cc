@@ -2784,9 +2784,29 @@ void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
       case IrOpcode::kInt64LessThan:
         cont->OverwriteAndNegateIfEqual(kSignedLessThan);
         return VisitWordCompare(this, value, kX64Cmp, cont);
-      case IrOpcode::kInt64LessThanOrEqual:
-        cont->OverwriteAndNegateIfEqual(kSignedLessThanOrEqual);
-        return VisitWordCompare(this, value, kX64Cmp, cont);
+      case IrOpcode::kInt64LessThanOrEqual: {
+        Int64BinopMatcher m(value);
+        if (m.right().Is(0)) {
+          Node* const user = m.node();
+          Node* const left = m.left().node();
+          if (left->opcode() == IrOpcode::kInt64Add && CanCover(user, left)) {
+            cont->OverwriteAndNegateIfEqual(kSignedLessThanOrEqual);
+            return VisitBinop(this, left, kX64Add, cont);
+          }
+        } else if (m.left().Is(0)) {
+          Node* const user = m.node();
+          Node* const right = m.right().node();
+          if (right->opcode() == IrOpcode::kInt64Add) {
+            // if (right->opcode() == IrOpcode::kInt64Add
+            //      && CanCover(user, right)) {
+            cont->OverwriteAndNegateIfEqual(kSignedGreaterThanOrEqual);
+            return VisitBinop(this, right, kX64Add, cont);
+          }
+        } else {
+          cont->OverwriteAndNegateIfEqual(kSignedLessThanOrEqual);
+          return VisitWordCompare(this, value, kX64Cmp, cont);
+        }
+      }
       case IrOpcode::kUint64LessThan:
         cont->OverwriteAndNegateIfEqual(kUnsignedLessThan);
         return VisitWordCompare(this, value, kX64Cmp, cont);
