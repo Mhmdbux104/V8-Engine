@@ -118,30 +118,36 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
   }
 }
 
-bool MaglevPhiRepresentationSelector::IsUntagging(Opcode op) {
-  switch (op) {
-    case Opcode::kCheckedSmiUntag:
-    case Opcode::kUnsafeSmiUntag:
-    case Opcode::kCheckedObjectToIndex:
-    case Opcode::kCheckedTruncateNumberToInt32:
-    case Opcode::kTruncateNumberToInt32:
-    case Opcode::kCheckedFloat64Unbox:
-      return true;
-    default:
-      return false;
-  }
-}
+namespace {
+
+// Currently, there are no unsafe conversions from Tagged to Uint32. If this
+// changes, that the following static assert would break,
+// GetOpcodeForCheckedConversion would have to handle the Float64->Uint32 and
+// Int32->Uint32 cases. Int32->Uint32 could probably be a no-op, but
+// Float64->Uint32 requires a litte bit of work, similar to
+// MaglevAssembler::TruncateDoubleToInt32.
+#define CHECK_OPCODE(op)                                               \
+  static_assert(                                                       \
+      !(MaglevPhiRepresentationSelector::IsUntagging(Opcode::k##op) && \
+        op::kProperties.value_representation() ==                      \
+            ValueRepresentation::kUint32 &&                            \
+        !op::kProperties.can_eager_deopt()));
+VALUE_NODE_LIST(CHECK_OPCODE)
+#undef CHECK_OPCODE
 
 base::Optional<Opcode> GetOpcodeForCheckedConversion(ValueRepresentation from,
-                                                     ValueRepresentation to) {
+                                                     ValueRepresentation to,
+                                                     bool unchecked) {
   static_assert(static_cast<int>(ValueRepresentation::kTagged) == 0);
   static_assert(static_cast<int>(ValueRepresentation::kInt32) == 1);
   static_assert(static_cast<int>(ValueRepresentation::kUint32) == 2);
   static_assert(static_cast<int>(ValueRepresentation::kFloat64) == 3);
 
   constexpr int kNumberOfValueRepresentation = 4;
+  constexpr int kUncheckedOffset = kNumberOfValueRepresentation * 3;
 
   static base::Optional<Opcode> conversion_table[] = {
+      // Checked
       // Int32 ->
       Opcode::kInt32ToNumber,         // -> Tagged
       base::nullopt,                  // -> Int32
@@ -156,13 +162,33 @@ base::Optional<Opcode> GetOpcodeForCheckedConversion(ValueRepresentation from,
       Opcode::kFloat64Box,                      // -> Tagged
       Opcode::kCheckedTruncateFloat64ToInt32,   // -> Int32
       Opcode::kCheckedTruncateFloat64ToUint32,  // -> Uint32
-      base::nullopt                             // -> Float64
+      base::nullopt,                            // -> Float64
+      // Unchecked
+      // Int32 ->
+      Opcode::kInt32ToNumber,         // -> Tagged
+      base::nullopt,                  // -> Int32
+      base::nullopt,                  // -> Uint32
+      Opcode::kChangeInt32ToFloat64,  // -> Float64
+      // Uint32 ->
+      Opcode::kUint32ToNumber,         // -> Tagged
+      Opcode::kTruncateUint32ToInt32,  // -> Int32
+      base::nullopt,                   // -> Uint32
+      Opcode::kChangeUint32ToFloat64,  // -> Float64
+      // Float64 ->
+      Opcode::kFloat64Box,              // -> Tagged
+      Opcode::kTruncateFloat64ToInt32,  // -> Int32
+      base::nullopt,                    // -> Uint32
+      base::nullopt                     // -> Float64
+
   };
 
-  return conversion_table[(static_cast<int>(from) - 1) *
+  return conversion_table[kUncheckedOffset * unchecked +
+                          (static_cast<int>(from) - 1) *
                               kNumberOfValueRepresentation +
                           static_cast<int>(to)];
 }
+
+}  // namespace
 
 ValueNode* MaglevPhiRepresentationSelector::GetInputReplacement(
     ValueNode* old_conversion) {
@@ -185,27 +211,9 @@ ValueNode* MaglevPhiRepresentationSelector::GetInputReplacement(
     return old_conversion->input(0).node();
   }
 
-  if (old_conversion->Is<UnsafeSmiUntag>()) {
-    // UnsafeSmiTag are only inserted when the node is a known Smi. If the
-    // current phi has a Float64/Uint32 representation, then we can safely
-    // truncate it to Int32, because we know that the Float64/Uint32 fits in a
-    // Smi, and therefore in a Int32.
-    if (from_repr == ValueRepresentation::kFloat64) {
-      old_conversion->OverwriteWith(Opcode::kUnsafeTruncateFloat64ToInt32,
-                                    UnsafeTruncateFloat64ToInt32::kProperties);
-      return old_conversion;
-    } else if (from_repr == ValueRepresentation::kUint32) {
-      old_conversion->OverwriteWith(Opcode::kUnsafeTruncateUint32ToInt32,
-                                    UnsafeTruncateUint32ToInt32::kProperties);
-    } else {
-      DCHECK_EQ(from_repr, ValueRepresentation::kInt32);
-      old_conversion->kill();
-      return old_conversion->input(0).node();
-    }
-  }
-
+  bool conversion_is_checked = old_conversion->properties().can_eager_deopt();
   base::Optional<Opcode> needed_conversion =
-      GetOpcodeForCheckedConversion(from_repr, to_repr);
+      GetOpcodeForCheckedConversion(from_repr, to_repr, !conversion_is_checked);
 
   DCHECK(needed_conversion.has_value());
 

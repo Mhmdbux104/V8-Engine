@@ -39,6 +39,9 @@ class MaglevPhiRepresentationSelector {
     UpdateNodeInputs(node);
   }
 
+  // Returns true if {op} is an untagging node.
+  static constexpr bool IsUntagging(Opcode op);
+
  private:
   // Update the inputs of {phi} so that they all have {repr} representation, and
   // updates {phi}'s representation to {repr}.
@@ -80,9 +83,6 @@ class MaglevPhiRepresentationSelector {
 
   void EnsurePhiInputsTagged(Phi* phi);
 
-  // Returns true if {op} is an untagging node.
-  bool IsUntagging(Opcode op);
-
   // GetInputReplacement should be called with {old_input} being an untagging
   // operation whose input is a Phi that we've decided shouldn't be tagged. Now
   // that the Phi isn't tagged, the untagging isn't needed anymore and should
@@ -120,6 +120,20 @@ class MaglevPhiRepresentationSelector {
   ZoneVector<Node*> new_nodes_current_block_start_;
   ZoneVector<Node*> new_nodes_current_block_end_;
 };
+
+constexpr bool MaglevPhiRepresentationSelector::IsUntagging(Opcode op) {
+  switch (op) {
+    case Opcode::kCheckedSmiUntag:
+    case Opcode::kUnsafeSmiUntag:
+    case Opcode::kCheckedObjectToIndex:
+    case Opcode::kCheckedTruncateNumberToInt32:
+    case Opcode::kTruncateNumberToInt32:
+    case Opcode::kCheckedFloat64Unbox:
+      return true;
+    default:
+      return false;
+  }
+}
 
 }  // namespace maglev
 }  // namespace internal
