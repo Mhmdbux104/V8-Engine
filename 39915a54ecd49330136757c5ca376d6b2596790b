@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f61429c8_05e12ca7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-02-20T03:18:10Z",
+      "side": 1,
+      "message": "I looked with DevTools/Performance tool, and this is really what is happening: there are a number of minor-GCs but no major GCs.\n\nI don\u0027t totally understand what is going on in the failing repro, but what I see is that there is an HTML page that defines a larger number of DOM elements organized in sections, with code to selectively expand or hide each session. (The page represents a detailed report of some customer data).\n\nThe repro runs code like this:\n\n\n            function window_onload() {\n                    let all \u003d document.body.getElementsByTagName(\"*\");\n                    if (all  \u003d\u003d\u003d null) return;\n                    for (let i \u003d 0; i \u003c all.length; i++) {\n                        if (isSectionHeader(all[i])) {\n                            if (isSectionExpandedByDefault(all[i])) {\n                                setSectionState(all[i], \"show\");\n                            } else {\n                                setSectionState(all[i], \"hide\");\n                            }\n                        }\n                    }\n                }\n            }\n\n            function setSectionState(header, state) {\n                let i \u003d 0;\n                let j \u003d 0;\n                let all \u003d header.parentElement.ownerDocument.all;\n\n                for (j \u003d 0; j \u003c all.length; j++) {\n                    if (all[j] \u003d\u003d\u003d header) break;\n                    i \u003d i + 1;\n                }\n\n                for (j \u003d i; j \u003c all.length; j++) {\n                    if (all[i].className \u003d\u003d\u003d \"container\") break;\n                    i \u003d i + 1;\n                }\n\n                var container \u003d all[i];\n                if (state \u003d\u003d\u003d \"show\") {\n                    container.style.display \u003d \"block\";\n                } else {\n                    container.style.display \u003d \"none\";\n                }\n            }\n\n\nWhen this function runs I see `ExternalPointerTable::Grow` being called because the interpreter calls `LoadIndexedInterceptorIC` -\u003e `Runtime_LoadElementWithInterceptor`:\n\n\n    v8.dll!v8::Object::SetAlignedPointerInInternalFields(...)\n    blink_platform.dll!blink::V8DOMWrapper::SetNativeInfoInternal(...)\n    blink_platform.dll!blink::V8DOMWrapper::SetNativeInfo(...) \t \n    blink_platform.dll!blink::V8DOMWrapper::AssociateObjectWithWrapper(...)\n    blink_platform.dll!blink::ScriptWrappable::AssociateWithWrapper(...)\n    blink_platform.dll!blink::ScriptWrappable::Wrap(...)\n    blink_core.dll!blink::bindings::V8ReturnValue::\n        SetWrapper\u003cv8::PropertyCallbackInfo\u003cv8::Value\u003e\u003e(...) \t \n    blink_core.dll!blink::bindings::\n        V8SetReturnValue\u003cv8::PropertyCallbackInfo\u003cv8::Value\u003e\u003e(...)\n    blink_core.dll!blink::V8HTMLCollection::IndexedPropertyGetterCallback(...)\n    v8.dll!v8::internal::PropertyCallbackArguments::\n        BasicCallIndexedGetterCallback(...)\n    v8.dll!v8::internal::PropertyCallbackArguments::CallIndexedGetter(...)\n    v8.dll!v8::internal::__RT_impl_Runtime_LoadElementWithInterceptor(...)\n    v8.dll!v8::internal::Runtime_LoadElementWithInterceptor(...)\n    [External Code]\t\n    v8.dll!v8::internal::GeneratedCode\u003c...\u003e::Call(...)\n\n\nIn `PropertyCallbackArguments::CallIndexedGetter` the receiver is a `JS_SPECIAL_API_OBJECT_TYPE`.\n\nIn `blink::bindings::V8SetReturnValue` `value` is a `HTMLTableElement`, `receiver` is a `HTMLTagCollection`.\n\nThe Performance tool shows that all the time is spent executing this `setSectionState` function, and between a couple of calls there is always a \"Minor GC\" event, but no \"Major GC\"s, until the page crashes because the EPT is full.\n\nThe memory tool does not show any significant memory increase, only a number of `Text` objects being created.\n\nThis seems to show that we cannot just rely on Major GCs, there are code paths that can lead to EPT exhaustion with only Minor GCs.",
+      "parentUuid": "d31c5653_71b13f04",
+      "revId": "39915a54ecd49330136757c5ca376d6b2596790b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fba96af_9063a009",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 9
