@@ -406,14 +406,13 @@ void CollectorBase::StartSweepNewSpace() {
   paged_space->ClearAllocatorState();
 
   int will_be_swept = 0;
+  bool unused_page_present = false;
 
   DCHECK_EQ(Heap::ResizeNewSpaceMode::kNone, resize_new_space_);
   resize_new_space_ = heap()->ShouldResizeNewSpace();
   if (resize_new_space_ == Heap::ResizeNewSpaceMode::kShrink) {
     paged_space->StartShrinking();
   }
-
-  Sweeper* sweeper = heap()->sweeper();
 
   for (auto it = paged_space->begin(); it != paged_space->end();) {
     Page* p = *(it++);
@@ -424,11 +423,13 @@ void CollectorBase::StartSweepNewSpace() {
       continue;
     }
 
-    if ((resize_new_space_ == ResizeNewSpaceMode::kShrink) &&
-        paged_space->ShouldReleasePage()) {
+    if (unused_page_present &&
+        (resize_new_space_ == ResizeNewSpaceMode::kShrink) &&
+        paged_space->ShouldReleaseEmptyPage()) {
       paged_space->ReleasePage(p);
     } else {
-      sweeper->AddNewSpacePage(p);
+      unused_page_present = true;
+      heap()->sweeper()->SweepEmptyNewSpacePage(p);
     }
     will_be_swept++;
   }
@@ -4802,10 +4803,10 @@ void MarkCompactCollector::Evacuate() {
         DCHECK(p->SweepingDone());
         PagedNewSpace* space = heap()->paged_new_space();
         if ((resize_new_space_ == ResizeNewSpaceMode::kShrink) &&
-            space->ShouldReleasePage()) {
+            space->ShouldReleaseEmptyPage()) {
           space->ReleasePage(p);
         } else {
-          sweeper()->AddNewSpacePage(p);
+          sweeper()->SweepEmptyNewSpacePage(p);
         }
       }
     }
