@@ -206,6 +206,30 @@
       },
       "revId": "6a1f22637598ff8a7fe10b017a9d932f7bace804",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "190311e2_494c6d0d",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-20T11:17:36Z",
+      "side": 1,
+      "message": "Much more readable thanks!",
+      "parentUuid": "dd9eca88_c18ef4db",
+      "range": {
+        "startLine": 1462,
+        "startChar": 13,
+        "endLine": 1462,
+        "endChar": 24
+      },
+      "revId": "6a1f22637598ff8a7fe10b017a9d932f7bace804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
