@@ -158,6 +158,30 @@
       },
       "revId": "6a1f22637598ff8a7fe10b017a9d932f7bace804",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66842a36_6a97c5ad",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-20T10:43:53Z",
+      "side": 1,
+      "message": "What about with `\u003c\u003d`? I\u0027m trying to avoid the reverse iteration if possible since it\u0027s harder to reason about.",
+      "parentUuid": "2dc435f2_a6be80ad",
+      "range": {
+        "startLine": 1462,
+        "startChar": 13,
+        "endLine": 1462,
+        "endChar": 24
+      },
+      "revId": "6a1f22637598ff8a7fe10b017a9d932f7bace804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
