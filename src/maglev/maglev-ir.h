@@ -208,6 +208,7 @@ class MergePointInterpreterFrameState;
   V(TruncateNumberToInt32)                   \
   V(TruncateUint32ToInt32)                   \
   V(TruncateFloat64ToInt32)                  \
+  V(TruncateFloat64ToUint32)                 \
   V(UnsafeTruncateUint32ToInt32)             \
   V(UnsafeTruncateFloat64ToInt32)            \
   V(Int32ToNumber)                           \
@@ -2570,6 +2571,7 @@ class CheckedTruncateFloat64ToUint32
 
 DEFINE_TRUNCATE_NODE(TruncateUint32ToInt32, Uint32, OpProperties::Int32())
 DEFINE_TRUNCATE_NODE(TruncateFloat64ToInt32, Float64, OpProperties::Int32())
+DEFINE_TRUNCATE_NODE(TruncateFloat64ToUint32, Float64, OpProperties::Uint32())
 DEFINE_TRUNCATE_NODE(UnsafeTruncateUint32ToInt32, Uint32, OpProperties::Int32())
 DEFINE_TRUNCATE_NODE(UnsafeTruncateFloat64ToInt32, Float64,
                      OpProperties::Int32())

@@ -2082,6 +2082,18 @@ void CheckedTruncateFloat64ToUint32::GenerateCode(
   __ bind(&check_done);
 }
 
+void TruncateFloat64ToUint32::SetValueLocationConstraints() {
+  UseRegister(input());
+  DefineAsRegister(this);
+}
+void TruncateFloat64ToUint32::GenerateCode(MaglevAssembler* masm,
+                                           const ProcessingState& state) {
+  DoubleRegister input_reg = ToDoubleRegister(input());
+  Register result_reg = ToRegister(result());
+
+  __ Cvttsd2ui(result_reg, input_reg);
+}
+
 void IncreaseInterruptBudget::SetValueLocationConstraints() {
   set_temporaries_needed(1);
 }
