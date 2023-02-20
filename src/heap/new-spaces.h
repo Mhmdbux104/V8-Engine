@@ -636,7 +636,7 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
   void ClearUnusedObjectStartBitmaps() {}
 #endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_OSB
 
-  bool ShouldReleasePage() const;
+  bool ShouldReleasePage();
 
   void RefillFreeList() final;
 
@@ -649,6 +649,8 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
   size_t current_capacity_ = 0;
 
   size_t allocated_linear_areas_ = 0;
+
+  bool should_keep_empty_page_ = false;
 };
 
 // TODO(v8:12612): PagedNewSpace is a bridge between the NewSpace interface and
@@ -809,7 +811,7 @@ class V8_EXPORT_PRIVATE PagedNewSpace final : public NewSpace {
   // All operations on `memory_chunk_list_` should go through `paged_space_`.
   heap::List<MemoryChunk>& memory_chunk_list() final { UNREACHABLE(); }
 
-  bool ShouldReleasePage() const { return paged_space_.ShouldReleasePage(); }
+  bool ShouldReleasePage() { return paged_space_.ShouldReleasePage(); }
   void ReleasePage(Page* page) { paged_space_.ReleasePage(page); }
 
  private:
