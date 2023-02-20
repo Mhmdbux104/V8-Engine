@@ -1455,7 +1455,12 @@ BytecodeArrayRef::incoming_new_target_or_generator_register() const {
   return object()->incoming_new_target_or_generator_register();
 }
 
-BIMODAL_ACCESSOR(HeapObject, Map, map)
+MapRef HeapObjectRef ::map(JSHeapBroker* broker) const {
+  if (data_->should_access_heap()) {
+    return MakeRef(broker, Map ::cast(object()->map()));
+  };
+  return MapRef(ObjectRef ::data()->AsHeapObject()->map());
+}
 
 HEAP_ACCESSOR_C(HeapNumber, double, value)
 

@@ -158,6 +158,16 @@ void BuiltinStringPrototypeCharCodeAt::GenerateCode(
   __ Bind(&done);
 }
 
+void FoldedAllocation::SetValueLocationConstraints() {
+  UseRegister(input(0));
+  DefineAsRegister(this);
+}
+
+void FoldedAllocation::GenerateCode(MaglevAssembler* masm,
+                                    const ProcessingState& state) {
+  __ Add(ToRegister(result()), ToRegister(input(0)), offset());
+}
+
 int CreateEmptyObjectLiteral::MaxCallStackArgs() const {
   return AllocateDescriptor::GetStackParameterCount();
 }
