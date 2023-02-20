@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c4c35ef_a2dabecc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-02-20T11:49:50Z",
+      "side": 1,
+      "message": "@tebbi@chromium.org: I\u0027ll need component-sign-off, thanks!",
+      "revId": "2275d2132824e217cc220cbc579f82bc6463e876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
