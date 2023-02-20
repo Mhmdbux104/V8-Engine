@@ -46,6 +46,30 @@
       },
       "revId": "fe2b9500cfce4f330ee6c1fb86fe435bc38c2592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25af3358_553e2e6a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6601,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-20T11:16:35Z",
+      "side": 0,
+      "message": "Okay. I think we should generally remove dead code when it becomes dead to help with git history. Merging of phases doesn\u0027t make the evacuator obsolete but rather this CL.",
+      "parentUuid": "77a5e1a3_355f6dbf",
+      "range": {
+        "startLine": 6601,
+        "startChar": 40,
+        "endLine": 6601,
+        "endChar": 64
+      },
+      "revId": "fe2b9500cfce4f330ee6c1fb86fe435bc38c2592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
