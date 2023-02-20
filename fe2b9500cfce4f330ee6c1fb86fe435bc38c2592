@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c53855f3_aaa4bdcc",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6601,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-20T09:51:19Z",
+      "side": 0,
+      "message": "Can we remove `YoungGenerationEvacuator`?",
+      "range": {
+        "startLine": 6601,
+        "startChar": 40,
+        "endLine": 6601,
+        "endChar": 64
+      },
+      "revId": "fe2b9500cfce4f330ee6c1fb86fe435bc38c2592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
