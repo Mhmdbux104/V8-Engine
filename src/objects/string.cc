@@ -437,6 +437,8 @@ bool String::MakeExternal(v8::String::ExternalStringResource* resource) {
   // string.
   if (IsReadOnlyHeapObject(*this)) return false;
   Isolate* isolate = GetIsolateFromWritableObject(*this);
+  // Not externalize during concurrent marking.
+  if (isolate->heap()->incremental_marking()->IsMarking()) return false;
   if (IsShared(isolate)) {
     return MarkForExternalizationDuringGC(isolate, resource);
   }
@@ -527,6 +529,8 @@ bool String::MakeExternal(v8::String::ExternalOneByteStringResource* resource) {
   // string.
   if (IsReadOnlyHeapObject(*this)) return false;
   Isolate* isolate = GetIsolateFromWritableObject(*this);
+  // Not externalize during concurrent marking.
+  if (isolate->heap()->incremental_marking()->IsMarking()) return false;
   if (IsShared(isolate)) {
     return MarkForExternalizationDuringGC(isolate, resource);
   }
