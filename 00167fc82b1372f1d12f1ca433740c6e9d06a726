@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "00167fc82b1372f1d12f1ca433740c6e9d06a726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dae45a6_100d6144",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-02-20T11:31:34Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "00167fc82b1372f1d12f1ca433740c6e9d06a726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c465fd65_e30a1c84",
+        "filename": "test/wasm-js/wasm-js.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-02-20T11:31:34Z",
+      "side": 1,
+      "message": "Maybe add a TODO here saying it should pass once https://github.com/WebAssembly/exception-handling/pull/257 is merged?",
+      "revId": "00167fc82b1372f1d12f1ca433740c6e9d06a726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
