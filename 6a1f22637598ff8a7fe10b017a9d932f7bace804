@@ -134,6 +134,30 @@
       },
       "revId": "6a1f22637598ff8a7fe10b017a9d932f7bace804",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc435f2_a6be80ad",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-02-20T09:55:22Z",
+      "side": 1,
+      "message": "Roughly, yes, the lower_bound version would return an iterator one past the one we want (if it exists). So in addition to checking if it is \u003d\u003d end, we would also need to check if it has a predecessor before accessing it.",
+      "parentUuid": "4b155b3c_416c5615",
+      "range": {
+        "startLine": 1462,
+        "startChar": 13,
+        "endLine": 1462,
+        "endChar": 24
+      },
+      "revId": "6a1f22637598ff8a7fe10b017a9d932f7bace804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
