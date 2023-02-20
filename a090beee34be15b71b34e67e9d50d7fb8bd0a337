@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08cb52e9_07a8af34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-20T13:35:06Z",
+      "side": 1,
+      "message": "ptal.",
+      "revId": "a090beee34be15b71b34e67e9d50d7fb8bd0a337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e23d7997_68d71339",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-20T13:35:06Z",
+      "side": 1,
+      "message": "Drive-by: No reason to try allocate again if we didn\u0027t refilled the free list.",
+      "range": {
+        "startLine": 876,
+        "startChar": 10,
+        "endLine": 876,
+        "endChar": 39
+      },
+      "revId": "a090beee34be15b71b34e67e9d50d7fb8bd0a337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
