@@ -1382,6 +1382,7 @@ class V8_EXPORT_PRIVATE CodeAssembler {
 
   Node* Projection(int index, Node* value);
 
+ public:  // FIXME
   RawMachineAssembler* raw_assembler() const;
   JSGraph* jsgraph() const;
 

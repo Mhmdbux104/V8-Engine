@@ -18,6 +18,7 @@
 #include "src/execution/protectors.h"
 #include "src/heap/heap-inl.h"  // For MemoryChunk. TODO(jkummerow): Drop.
 #include "src/heap/memory-chunk.h"
+#include "src/ic/accessor-assembler.h"
 #include "src/logging/counters.h"
 #include "src/numbers/integer-literal-inl.h"
 #include "src/objects/api-callbacks.h"
@@ -9809,11 +9810,31 @@ void CodeStubAssembler::Lookup(TNode<Name> unique_name, TNode<Array> array,
   }
 }
 
+void CodeStubAssembler::TryProbeHasOwnPropertyCache(TNode<Object> object,
+                                                    TNode<Name> name,
+                                                    Label* found_yes,
+                                                    Label* found_no,
+                                                    Label* miss) {
+  TVARIABLE(MaybeObject, cache_result);
+  Label found(this);
+
+  AccessorAssembler accessor_assembler(state());
+  accessor_assembler.TryProbeStubCache(isolate()->has_own_property_cache(),
+                                       object, name, &found, &cache_result,
+                                       miss);
+
+  BIND(&found);
+  {
+    Branch(TaggedEqual(cache_result.value(), SmiConstant(0)), found_no,
+           found_yes);
+  }
+}
+
 void CodeStubAssembler::TryLookupPropertyInSimpleObject(
     TNode<JSObject> object, TNode<Map> map, TNode<Name> unique_name,
     Label* if_found_fast, Label* if_found_dict,
     TVariable<HeapObject>* var_meta_storage, TVariable<IntPtrT>* var_name_index,
-    Label* if_not_found, Label* bailout) {
+    Label* if_not_found, Label* bailout, bool for_has_own_property) {
   CSA_DCHECK(this, IsSimpleObjectMap(map));
   CSA_DCHECK(this, IsUniqueNameNoCachedIndex(unique_name));
 
@@ -9823,11 +9844,42 @@ void CodeStubAssembler::TryLookupPropertyInSimpleObject(
          &if_isfastmap);
   BIND(&if_isfastmap);
   {
-    TNode<DescriptorArray> descriptors = LoadMapDescriptors(map);
-    *var_meta_storage = descriptors;
+    if (for_has_own_property) {
+      Label cache_miss(this), insert_yes(this), insert_no(this);
+      // FIXME: maybe transmit the map
+      TryProbeHasOwnPropertyCache(object, unique_name, if_found_fast,
+                                  if_not_found, &cache_miss);
+      BIND(&cache_miss);
+      {
+        TNode<DescriptorArray> descriptors = LoadMapDescriptors(map);
+        *var_meta_storage = descriptors;
 
-    DescriptorLookup(unique_name, descriptors, bit_field3, if_found_fast,
-                     var_name_index, if_not_found);
+        DescriptorLookup(unique_name, descriptors, bit_field3, &insert_yes,
+                         var_name_index, &insert_no);
+      }
+      BIND(&insert_yes);
+      {
+        AccessorAssembler accessor_assembler(state());
+        accessor_assembler.StoreToStubCache(isolate()->has_own_property_cache(),
+                                            unique_name, map, SmiConstant(1));
+        Goto(if_found_fast);
+      }
+      BIND(&insert_no);
+      {
+        AccessorAssembler accessor_assembler(state());
+        accessor_assembler.StoreToStubCache(isolate()->has_own_property_cache(),
+                                            unique_name, map, SmiConstant(0));
+
+        Goto(if_not_found);
+      }
+
+    } else {
+      TNode<DescriptorArray> descriptors = LoadMapDescriptors(map);
+      *var_meta_storage = descriptors;
+
+      DescriptorLookup(unique_name, descriptors, bit_field3, if_found_fast,
+                       var_name_index, if_not_found);
+    }
   }
   BIND(&if_isslowmap);
   {
@@ -9843,14 +9895,15 @@ void CodeStubAssembler::TryLookupProperty(
     TNode<HeapObject> object, TNode<Map> map, TNode<Int32T> instance_type,
     TNode<Name> unique_name, Label* if_found_fast, Label* if_found_dict,
     Label* if_found_global, TVariable<HeapObject>* var_meta_storage,
-    TVariable<IntPtrT>* var_name_index, Label* if_not_found,
-    Label* if_bailout) {
+    TVariable<IntPtrT>* var_name_index, Label* if_not_found, Label* if_bailout,
+    bool for_has_own_property) {
   Label if_objectisspecial(this);
   GotoIf(IsSpecialReceiverInstanceType(instance_type), &if_objectisspecial);
 
   TryLookupPropertyInSimpleObject(CAST(object), map, unique_name, if_found_fast,
                                   if_found_dict, var_meta_storage,
-                                  var_name_index, if_not_found, if_bailout);
+                                  var_name_index, if_not_found, if_bailout,
+                                  for_has_own_property);
 
   BIND(&if_objectisspecial);
   {
@@ -9884,9 +9937,10 @@ void CodeStubAssembler::TryHasOwnProperty(TNode<HeapObject> object,
   TVARIABLE(IntPtrT, var_name_index);
 
   Label if_found_global(this);
+  constexpr bool kForHasOwnProperty = true;
   TryLookupProperty(object, map, instance_type, unique_name, if_found, if_found,
                     &if_found_global, &var_meta_storage, &var_name_index,
-                    if_not_found, if_bailout);
+                    if_not_found, if_bailout, kForHasOwnProperty);
 
   BIND(&if_found_global);
   {

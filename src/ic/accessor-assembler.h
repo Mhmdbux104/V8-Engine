@@ -75,6 +75,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void GenerateStoreInArrayLiteralIC();
   void GenerateStoreInArrayLiteralICBaseline();
 
+ public:  // FIXME
   void TryProbeStubCache(StubCache* stub_cache,
                          TNode<Object> lookup_start_object, TNode<Name> name,
                          Label* if_handler, TVariable<MaybeObject>* var_handler,
@@ -546,6 +547,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
 
   // This enum is used here as a replacement for StubCache::Table to avoid
   // including stub cache header.
+ public:  // FIXME
   enum StubCacheTable : int;
 
   TNode<IntPtrT> StubCachePrimaryOffset(TNode<Name> name, TNode<Map> map);
@@ -556,6 +558,12 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
                               TNode<Map> map, Label* if_handler,
                               TVariable<MaybeObject>* var_handler,
                               Label* if_miss);
+  void StoreToStubCache(StubCache* stub_cache, TNode<Name> name, TNode<Map> map,
+                        TNode<Object> value);
+
+  void StoreStubCacheEntry(TNode<ExternalReference> key_base,
+                           TNode<IntPtrT> entry_offset, TNode<Object> key,
+                           TNode<Object> map, TNode<Object> value);
 
   void BranchIfPrototypesHaveNoElements(TNode<Map> receiver_map,
                                         Label* definitely_no_elements,
