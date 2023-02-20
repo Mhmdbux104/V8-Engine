@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "9655ebc495834a99c7fbe0e0ab9595cade393554",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "494f2ca8_c24ef318",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-20T13:55:39Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9655ebc495834a99c7fbe0e0ab9595cade393554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5659b163_80f4551b",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2097,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-20T13:55:39Z",
+      "side": 1,
+      "message": "I would move the implication to the c_s_s flag.",
+      "range": {
+        "startLine": 2097,
+        "startChar": 0,
+        "endLine": 2097,
+        "endChar": 18
+      },
+      "revId": "9655ebc495834a99c7fbe0e0ab9595cade393554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
