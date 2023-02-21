@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e7a38f3_44d055e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-02-21T14:14:17Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: PTAL.\n@clemensb@chromium.org: FYI.",
+      "revId": "72a592132211391e97eefb4a49ec61f3715e067c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c483a679_85153de4",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-02-21T14:14:17Z",
+      "side": 1,
+      "message": "I\u0027ll address this in another change.",
+      "range": {
+        "startLine": 1229,
+        "startChar": 4,
+        "endLine": 1231,
+        "endChar": 42
+      },
+      "revId": "72a592132211391e97eefb4a49ec61f3715e067c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c725d3_b476e321",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6244,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-02-21T14:14:17Z",
+      "side": 1,
+      "message": "I\u0027m loving it that for `BrOnNull` `true` means \"keep the value\", while for `BrOnNonNull` `true` means \"drop the value\"...\nAnd on top of that in one case the flag is about the branch, in the other case for the fallthrough and it is not clear to me what that means for the other case that is not configurable...",
+      "range": {
+        "startLine": 6244,
+        "startChar": 29,
+        "endLine": 6244,
+        "endChar": 53
+      },
+      "revId": "72a592132211391e97eefb4a49ec61f3715e067c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
