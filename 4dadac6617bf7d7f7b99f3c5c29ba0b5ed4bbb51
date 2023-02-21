@@ -16,6 +16,108 @@
       "message": "PTAL",
       "revId": "4dadac6617bf7d7f7b99f3c5c29ba0b5ed4bbb51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed0154e_9f785f6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-21T13:17:24Z",
+      "side": 1,
+      "message": "lgtm with suggestions",
+      "revId": "4dadac6617bf7d7f7b99f3c5c29ba0b5ed4bbb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abaf830f_7c00089e",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-21T13:17:24Z",
+      "side": 1,
+      "message": "How about moving them up to other ALLOCATE_PARTIAL_MAPs?",
+      "revId": "4dadac6617bf7d7f7b99f3c5c29ba0b5ed4bbb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a3de8c_84bd3fe0",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-21T13:17:24Z",
+      "side": 1,
+      "message": "This might not be necessary if you used the V_P0,V_P1 approach mentioned in a comment below.",
+      "revId": "4dadac6617bf7d7f7b99f3c5c29ba0b5ed4bbb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fce85ae_35906d4f",
+        "filename": "src/init/heap-symbols.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-21T13:17:24Z",
+      "side": 1,
+      "message": "If you define important strings as another list then you can compute the count using something like `#define COUNT_ACCESSOR(...) +1`.",
+      "revId": "4dadac6617bf7d7f7b99f3c5c29ba0b5ed4bbb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc49353b_e81dee52",
+        "filename": "src/init/heap-symbols.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-21T13:17:24Z",
+      "side": 1,
+      "message": "Please add a comment explaining importance.",
+      "revId": "4dadac6617bf7d7f7b99f3c5c29ba0b5ed4bbb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16ae9b5d_57a7ab56",
+        "filename": "src/init/heap-symbols.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-21T13:17:24Z",
+      "side": 1,
+      "message": "Another option would be to make PRIVATE_SYMBOL_LIST_GENERATOR accept two Vs instead of duplicating the lists: PRIVATE_SYMBOL_LIST_GENERATOR(V_P0, V_P1, _), where V_P0 would be applied to P0 symbols while P1 is for the rest.\nSee `BUILTIN_LIST` macro.",
+      "revId": "4dadac6617bf7d7f7b99f3c5c29ba0b5ed4bbb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
