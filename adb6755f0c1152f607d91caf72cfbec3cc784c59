@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e32a7736_88cf4bb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-02-21T18:10:30Z",
+      "side": 1,
+      "message": "lgtm % typos\n\nThanks for the comments!",
+      "revId": "adb6755f0c1152f607d91caf72cfbec3cc784c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c85381d_a86906c6",
+        "filename": "src/objects/js-iterator-helpers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-02-21T18:10:30Z",
+      "side": 1,
+      "message": "Typo: missing \"as\"?",
+      "range": {
+        "startLine": 27,
+        "startChar": 48,
+        "endLine": 27,
+        "endChar": 50
+      },
+      "revId": "adb6755f0c1152f607d91caf72cfbec3cc784c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e4f28e_fbae4acd",
+        "filename": "src/objects/js-iterator-helpers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-02-21T18:10:30Z",
+      "side": 1,
+      "message": "Typo: Builtin",
+      "range": {
+        "startLine": 46,
+        "startChar": 45,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "adb6755f0c1152f607d91caf72cfbec3cc784c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
