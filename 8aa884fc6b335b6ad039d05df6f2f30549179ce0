@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "319a42cd_0a002f6e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4157,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-21T10:09:44Z",
+      "side": 1,
+      "message": "This is used by `ShouldMovePage`. I moved it out of `Evacuator` and closer to the usage.",
+      "parentUuid": "61f5d02f_56da33d1",
+      "range": {
+        "startLine": 4157,
+        "startChar": 18,
+        "endLine": 4157,
+        "endChar": 49
+      },
+      "revId": "8aa884fc6b335b6ad039d05df6f2f30549179ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41e543e6_c61c7102",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c114eaf_eb399192",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6295,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-21T10:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41e543e6_c61c7102",
+      "range": {
+        "startLine": 6295,
+        "startChar": 4,
+        "endLine": 6295,
+        "endChar": 12
+      },
+      "revId": "8aa884fc6b335b6ad039d05df6f2f30549179ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7774776d_4e2ebc61",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-02-21T09:21:36Z",
       "side": 1,
       "message": "has_promoted_pages",
+      "range": {
+        "startLine": 6359,
+        "startChar": 7,
+        "endLine": 6359,
+        "endChar": 21
+      },
+      "revId": "8aa884fc6b335b6ad039d05df6f2f30549179ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e5ae69_b4297a64",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6359,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-21T10:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7774776d_4e2ebc61",
       "range": {
         "startLine": 6359,
         "startChar": 7,
