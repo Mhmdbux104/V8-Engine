@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6110de3a_e0f12690",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-02-21T15:23:35Z",
+      "side": 1,
+      "message": "@dlehmann@chromium.org: FYI. This should clarify why you had issues with merging the Liftoff and the decoder stack. Feel free to take another look after this change, also note the `num_exceptions_` as exceptions only appear in the liftoff stack.",
+      "revId": "c688c8a3c2f6068df30825e463132af7e9b1063b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7db97f6_0a2ec33b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5308,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-02-21T15:23:35Z",
+      "side": 1,
+      "message": "This is covered by tests. They however don\u0027t seem to be bothered too much by the state of the liftoff stack. With the assertion fixed in the `NextInstruction`, we get failing test cases but without, it doesn\u0027t matter for the test cases...",
+      "revId": "c688c8a3c2f6068df30825e463132af7e9b1063b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6a2aaa7_d86e77e1",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5395,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-02-21T15:23:35Z",
+      "side": 1,
+      "message": "The old branch instruction has the same bug...",
+      "revId": "c688c8a3c2f6068df30825e463132af7e9b1063b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
