@@ -23,6 +23,10 @@ std::ostream& operator<<(std::ostream& os, BranchHint hint) {
       return os << "True";
     case BranchHint::kFalse:
       return os << "False";
+    case BranchHint::kWeakTrue:
+      return os << "WeakTrue";
+    case BranchHint::kWeakFalse:
+      return os << "WeakFalse";
   }
   UNREACHABLE();
 }

@@ -37,7 +37,7 @@ import sys
 
 PARSER = argparse.ArgumentParser(
     description="A script that generates the branch hints for profile-guided \
-                optimization"                             ,
+                optimization",
     epilog="Example:\n\tget_hints.py --min n1 --ratio n2 branches_file log_file output_file\""
 )
 PARSER.add_argument(
@@ -45,14 +45,14 @@ PARSER.add_argument(
     type=int,
     default=1000,
     help="The minimum count at which a basic block will be taken as a valid \
-          destination of a hinted branch decision"                                                  )
+          destination of a hinted branch decision")
 PARSER.add_argument(
     '--ratio',
     type=int,
     default=40,
     help="The ratio at which, when compared to the alternative destination's \
           count,a branch destination's count is considered sufficient to \
-          require a branch hint to be produced"                                               )
+          require a branch hint to be produced")
 PARSER.add_argument(
     'log_file',
     help="The v8.log file produced after running v8 with the \
@@ -61,6 +61,8 @@ PARSER.add_argument(
 PARSER.add_argument(
     'output_file',
     help="The file which the hints and builtin hashes are written to")
+
+weak_ratio = 10
 
 ARGS = vars(PARSER.parse_args())
 
@@ -124,6 +126,12 @@ def get_branch_hints(block_counts, branches, min_count, threshold_ratio):
       elif (false_block_count >= min_count) and (
           false_block_count / threshold_ratio >= true_block_count):
         hint = 0
+      elif (false_block_count >= min_count) and (false_block_count / weak_ratio
+                                                 >= true_block_count):
+        hint = 2
+      elif (true_block_count >= min_count) and (true_block_count / weak_ratio >=
+                                                false_block_count):
+        hint = 3
       if hint >= 0:
         branch_hints[(builtin_name, true_block_id, false_block_id)] = hint
   return branch_hints
