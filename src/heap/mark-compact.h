@@ -452,7 +452,13 @@ class MarkCompactCollector final : public CollectorBase {
   // `kNullAddress` if the parameter does not point to (the interior of) a valid
   // heap object, or if it points to (the interior of) some object that is
   // already marked as live (black or grey).
-  V8_EXPORT_PRIVATE Address FindBasePtrForMarking(Address maybe_inner_ptr);
+  // The GarbageCollector parameter is only used to determine which kind of
+  // heap objects we are interested in. For MARK_COMPACTOR all heap objects are
+  // considered, whereas for young generation collectors we only consider
+  // objects in the young generation.
+  V8_EXPORT_PRIVATE Address FindBasePtrForMarking(
+      Address maybe_inner_ptr,
+      GarbageCollector collector = GarbageCollector::MARK_COMPACTOR);
 #endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_MB
 
  private:

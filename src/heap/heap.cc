@@ -4578,7 +4578,8 @@ class ClearStaleLeftTrimmedHandlesVisitor : public RootVisitor {
 #endif  // V8_COMPRESS_POINTERS
 };
 
-void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options) {
+void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options,
+                        GarbageCollector collector) {
   v->VisitRootPointers(Root::kStrongRootList, nullptr,
                        roots_table().strong_roots_begin(),
                        roots_table().strong_roots_end());
@@ -4649,7 +4650,7 @@ void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options) {
           options.contains(SkipRoot::kConservativeStack) ? ScanStackMode::kNone
           : options.contains(SkipRoot::kTopOfStack) ? ScanStackMode::kFromMarker
                                                     : ScanStackMode::kComplete;
-      IterateStackRoots(v, stack_mode);
+      IterateStackRoots(v, stack_mode, collector);
       v->Synchronize(VisitorSynchronization::kStackRoots);
     }
 
@@ -4768,8 +4769,9 @@ class ClientRootVisitor : public RootVisitor {
 };
 
 void Heap::IterateRootsIncludingClients(RootVisitor* v,
-                                        base::EnumSet<SkipRoot> options) {
-  IterateRoots(v, options);
+                                        base::EnumSet<SkipRoot> options,
+                                        GarbageCollector collector) {
+  IterateRoots(v, options, collector);
 
   if (isolate()->is_shared_heap_isolate()) {
     ClientRootVisitor client_root_visitor(v);
@@ -4777,24 +4779,25 @@ void Heap::IterateRootsIncludingClients(RootVisitor* v,
     // stack markers will not be correct.
     options.Add(SkipRoot::kConservativeStack);
     isolate()->global_safepoint()->IterateClientIsolates(
-        [v = &client_root_visitor, options](Isolate* client) {
+        [v = &client_root_visitor, options, collector](Isolate* client) {
           if (client->is_shared_heap_isolate()) return;
-          client->heap()->IterateRoots(v, options);
+          client->heap()->IterateRoots(v, options, collector);
         });
   }
 }
 
 void Heap::IterateStackRootsIncludingClients(RootVisitor* v,
-                                             ScanStackMode stack_mode) {
-  IterateStackRoots(v, stack_mode);
+                                             ScanStackMode stack_mode,
+                                             GarbageCollector collector) {
+  IterateStackRoots(v, stack_mode, collector);
 
   if (isolate()->is_shared_heap_isolate()) {
     ClientRootVisitor client_root_visitor(v);
     isolate()->global_safepoint()->IterateClientIsolates(
-        [v = &client_root_visitor](Isolate* client) {
+        [v = &client_root_visitor, collector](Isolate* client) {
           // TODO(v8:13257): We cannot run CSS on client isolates now, as the
           // stack markers will not be correct.
-          client->heap()->IterateStackRoots(v, ScanStackMode::kNone);
+          client->heap()->IterateStackRoots(v, ScanStackMode::kNone, collector);
         });
   }
 }
@@ -4822,13 +4825,14 @@ void Heap::IterateBuiltins(RootVisitor* v) {
   static_assert(Builtins::AllBuiltinsAreIsolateIndependent());
 }
 
-void Heap::IterateStackRoots(RootVisitor* v, ScanStackMode stack_mode) {
+void Heap::IterateStackRoots(RootVisitor* v, ScanStackMode stack_mode,
+                             GarbageCollector collector) {
   isolate_->Iterate(v);
 
 #ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
   if (stack_mode == ScanStackMode::kNone || !IsGCWithStack()) return;
 
-  ConservativeStackVisitor stack_visitor(isolate_, v);
+  ConservativeStackVisitor stack_visitor(isolate_, v, collector);
   if (stack_mode == ScanStackMode::kComplete) {
     stack().IteratePointers(&stack_visitor);
   } else {

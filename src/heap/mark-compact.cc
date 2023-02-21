@@ -106,8 +106,8 @@ class MarkingVerifier : public ObjectVisitorWithCageBases, public RootVisitor {
   virtual void Run() = 0;
 
  protected:
-  explicit MarkingVerifier(Heap* heap)
-      : ObjectVisitorWithCageBases(heap), heap_(heap) {}
+  MarkingVerifier(Heap* heap, GarbageCollector collector)
+      : ObjectVisitorWithCageBases(heap), heap_(heap), collector_(collector) {}
 
   virtual ConcurrentBitmap<AccessMode::NON_ATOMIC>* bitmap(
       const MemoryChunk* chunk) = 0;
@@ -150,11 +150,13 @@ class MarkingVerifier : public ObjectVisitorWithCageBases, public RootVisitor {
   void VerifyMarking(LargeObjectSpace* lo_space);
 
   Heap* heap_;
+  GarbageCollector collector_;
 };
 
 void MarkingVerifier::VerifyRoots() {
   heap_->IterateRootsIncludingClients(
-      this, base::EnumSet<SkipRoot>{SkipRoot::kWeak, SkipRoot::kTopOfStack});
+      this, base::EnumSet<SkipRoot>{SkipRoot::kWeak, SkipRoot::kTopOfStack},
+      collector_);
 }
 
 void MarkingVerifier::VerifyMarkingOnPage(const Page* page, Address start,
@@ -224,7 +226,7 @@ void MarkingVerifier::VerifyMarking(LargeObjectSpace* lo_space) {
 class FullMarkingVerifier : public MarkingVerifier {
  public:
   explicit FullMarkingVerifier(Heap* heap)
-      : MarkingVerifier(heap),
+      : MarkingVerifier(heap, GarbageCollector::MARK_COMPACTOR),
         marking_state_(heap->non_atomic_marking_state()) {}
 
   void Run() override {
@@ -2112,7 +2114,8 @@ Address FindPreviousObjectForConservativeMarking(const Page* page,
 
 }  // namespace
 
-Address MarkCompactCollector::FindBasePtrForMarking(Address maybe_inner_ptr) {
+Address MarkCompactCollector::FindBasePtrForMarking(
+    Address maybe_inner_ptr, GarbageCollector collector) {
   // Check if the pointer is contained by a normal or large page owned by this
   // heap. Bail out if it is not.
   const MemoryChunk* chunk =
@@ -2129,6 +2132,10 @@ Address MarkCompactCollector::FindBasePtrForMarking(Address maybe_inner_ptr) {
   }
   // Otherwise, we have a pointer inside a normal page.
   const Page* page = static_cast<const Page*>(chunk);
+  // If it is not in the young generation and we're only interested in young
+  // generation pointers, we must ignore it.
+  if (Heap::IsYoungGenerationCollector(collector) && !page->InYoungGeneration())
+    return kNullAddress;
   // If it is in the young generation "from" semispace, it is not used and we
   // must ignore it, as its markbits may not be clean.
   if (page->IsFromPage()) return kNullAddress;
@@ -5552,7 +5559,7 @@ namespace {
 class YoungGenerationMarkingVerifier : public MarkingVerifier {
  public:
   explicit YoungGenerationMarkingVerifier(Heap* heap)
-      : MarkingVerifier(heap),
+      : MarkingVerifier(heap, GarbageCollector::MINOR_MARK_COMPACTOR),
         marking_state_(heap->non_atomic_marking_state()) {}
 
   ConcurrentBitmap<AccessMode::NON_ATOMIC>* bitmap(
@@ -6079,7 +6086,8 @@ void MinorMarkCompactCollector::MarkLiveObjectsInParallel(
     heap()->IterateRoots(root_visitor,
                          base::EnumSet<SkipRoot>{SkipRoot::kExternalStringTable,
                                                  SkipRoot::kGlobalHandles,
-                                                 SkipRoot::kOldGeneration});
+                                                 SkipRoot::kOldGeneration},
+                         GarbageCollector::MINOR_MARK_COMPACTOR);
     isolate()->global_handles()->IterateYoungStrongAndDependentRoots(
         root_visitor);
     if (auto* cpp_heap = CppHeap::From(heap_->cpp_heap());
