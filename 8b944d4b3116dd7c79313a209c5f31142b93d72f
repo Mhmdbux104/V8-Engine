@@ -34,6 +34,24 @@
       "parentUuid": "c9b732d0_77b1b009",
       "revId": "8b944d4b3116dd7c79313a209c5f31142b93d72f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9badb6ba_bf4a7835",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-02-21T10:03:20Z",
+      "side": 1,
+      "message": "I\u0027ll also let Jakob decide for turbo_compress_translation_arrays.\nI had just disabled it for when we do not use zlib (such as in G3).",
+      "parentUuid": "d248a96b_2b5ee81c",
+      "revId": "8b944d4b3116dd7c79313a209c5f31142b93d72f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
