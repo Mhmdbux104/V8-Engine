@@ -209,6 +209,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c6c7c5fe_c3eb4cc2",
+        "filename": "src/heap/conservative-stack-visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-02-21T21:02:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7a2663dd_0dc88a26",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "5d070d00de396f88c2cd5172043b1abdd1093ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "79545d2a_d1ed1f8d",
         "filename": "src/heap/heap-verifier.cc",
         "patchSetId": 1
@@ -237,6 +261,30 @@
       "writtenOn": "2023-02-21T20:42:00Z",
       "side": 1,
       "message": "While we\u0027re here, can we move `FindBasePtrForMarking` out of `MarkCompactCollector`?\nIt is very confusing imo to see it on a stacktrace as reachable from MinorMC.",
+      "range": {
+        "startLine": 459,
+        "startChar": 28,
+        "endLine": 459,
+        "endChar": 49
+      },
+      "revId": "5d070d00de396f88c2cd5172043b1abdd1093ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5208b257_4fed7f6e",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-02-21T21:02:55Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the plan now. I\u0027m moving it to the conservative stack visitor, where it belongs.",
+      "parentUuid": "b9d8a813_bc2eccf0",
       "range": {
         "startLine": 459,
         "startChar": 28,
