@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "40410a5b_e24ed45d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-21T08:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9df6eb22_52206eea",
+      "revId": "ee67b6622298f4404c1e9b4e4a954467c73d9ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "baeb6b9b_7c7e0d74",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5b94bde_f16f8a1f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3009,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-21T08:59:57Z",
+      "side": 1,
+      "message": "Good catch! I missed that part.\nAlso renamed this method now to be clear we are dealing with young objects only.",
+      "parentUuid": "6f1c256c_f907d9b5",
+      "revId": "ee67b6622298f4404c1e9b4e4a954467c73d9ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90a60702_dc13f318",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-02-21T08:07:31Z",
       "side": 1,
       "message": "Nit: Feels like we usually use this like `if (V8_UNLIKELY(...))`.",
+      "revId": "ee67b6622298f4404c1e9b4e4a954467c73d9ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "213ebaa5_a0c3071f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6056,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-21T08:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90a60702_dc13f318",
       "revId": "ee67b6622298f4404c1e9b4e4a954467c73d9ee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
