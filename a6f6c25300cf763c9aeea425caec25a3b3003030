@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28242fde_6af456f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-21T16:36:18Z",
+      "side": 1,
+      "message": "LGTM.\n\nClemens, do you have opinions on interactive fuzzer flags?",
+      "revId": "a6f6c25300cf763c9aeea425caec25a3b3003030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a002f041_a9595649",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-21T16:36:18Z",
+      "side": 1,
+      "message": "I\u0027m fine with this, it\u0027s the least-amount-of-new-code solution, by a small margin.\n\nThe alternative would be to add a new function to wasm-disassembler.h, which is implemented as:\n```\nvoid DisassembleToOstream(const WasmModule* module, \n                          ModuleWireBytes wire_bytes, \n                          NamesProvider* names,\n                          std::ostream\u0026 output) {\n  MultiLineStringBuilder out;\n  AccountingAllocator allocator;\n  ModuleDisassembler md(out, module, names, wire_bytes, \u0026allocator);\n  md.PrintModule({0, 2}, v8_flags.wasm_disassembly_max_mb);\n  out.WriteTo(output);\n}\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 30
+      },
+      "revId": "a6f6c25300cf763c9aeea425caec25a3b3003030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c31fa85d_aca4f6ca",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-21T16:36:18Z",
+      "side": 1,
+      "message": "Why not stack-allocate this?",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 53
+      },
+      "revId": "a6f6c25300cf763c9aeea425caec25a3b3003030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c8011aa_75ced215",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-21T16:36:18Z",
+      "side": 1,
+      "message": "You can pass `nullptr` here if you don\u0027t need the offsets.",
+      "range": {
+        "startLine": 80,
+        "startChar": 49,
+        "endLine": 80,
+        "endChar": 71
+      },
+      "revId": "a6f6c25300cf763c9aeea425caec25a3b3003030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

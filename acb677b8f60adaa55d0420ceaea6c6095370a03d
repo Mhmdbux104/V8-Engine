@@ -39,6 +39,30 @@
       },
       "revId": "acb677b8f60adaa55d0420ceaea6c6095370a03d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3327b336_2ce07943",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-21T16:36:18Z",
+      "side": 1,
+      "message": "I\u0027m fine with using a single flag.",
+      "parentUuid": "f64d872e_26d1a4c1",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 34
+      },
+      "revId": "acb677b8f60adaa55d0420ceaea6c6095370a03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
