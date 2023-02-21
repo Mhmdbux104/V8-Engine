@@ -183,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a2663dd_0dc88a26",
+        "filename": "src/heap/conservative-stack-visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-21T20:42:00Z",
+      "side": 1,
+      "message": "I like the idea of customizing the `RootVisitor`. An alternative to the `void*` method is to have the root visitor return the type of GC we\u0027re doing or more explicitly whether we care about references to old space, and then `VisitConservativelyIfPointer` could pass that to `FindBasePtrForMarking`. `RootVisitor` could have a default implementation for the general case of caring about all pointers and only the visitors for MinorMC would need to override it.\nThat way I suppose you won\u0027t need any of the new parameters.",
+      "parentUuid": "1181d2d3_f57333c9",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "5d070d00de396f88c2cd5172043b1abdd1093ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "79545d2a_d1ed1f8d",
@@ -196,6 +220,29 @@
       "writtenOn": "2023-02-21T16:52:25Z",
       "side": 1,
       "message": "This is a reminder for a future task that was missing.",
+      "revId": "5d070d00de396f88c2cd5172043b1abdd1093ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d8a813_bc2eccf0",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-21T20:42:00Z",
+      "side": 1,
+      "message": "While we\u0027re here, can we move `FindBasePtrForMarking` out of `MarkCompactCollector`?\nIt is very confusing imo to see it on a stacktrace as reachable from MinorMC.",
+      "range": {
+        "startLine": 459,
+        "startChar": 28,
+        "endLine": 459,
+        "endChar": 49
+      },
       "revId": "5d070d00de396f88c2cd5172043b1abdd1093ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
