@@ -9,7 +9,7 @@ scripts."""
 import subprocess
 import sys
 
-result = subprocess.call(sys.argv[1:])
+result = subprocess.run(sys.argv[1:], capture_output=True)
 if result != 0:
   # Windows error codes such as 0xC0000005 and 0xC0000409 are much easier
   # to recognize and differentiate in hex.
@@ -18,4 +18,8 @@ if result != 0:
     print('Return code is %08X' % (result + 2**32))
   else:
     print('Return code is %d' % result)
+  print('=== stdout ===')
+  print(result.stdout)
+  print('=== stderr ===')
+  print(result.stderr)
 sys.exit(result)
