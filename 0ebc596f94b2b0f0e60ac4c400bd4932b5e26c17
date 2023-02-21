@@ -22,6 +22,30 @@
       },
       "revId": "0ebc596f94b2b0f0e60ac4c400bd4932b5e26c17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66286ada_ab1d9dff",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-21T15:04:12Z",
+      "side": 1,
+      "message": "As discussed offline, we actually don\u0027t have to handle the XXX-\u003eUint32 case, because the graph builder never produces Tagged-\u003eUint32 conversions. I\u0027ve thus removed this new TruncateFloat64ToUint32, and added a DCHECK that we don\u0027t have -\u003eUint32 conversions.",
+      "parentUuid": "6effaeab_01f82752",
+      "range": {
+        "startLine": 2094,
+        "startChar": 5,
+        "endLine": 2094,
+        "endChar": 14
+      },
+      "revId": "0ebc596f94b2b0f0e60ac4c400bd4932b5e26c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
