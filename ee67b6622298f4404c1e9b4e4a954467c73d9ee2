@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df6eb22_52206eea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-21T08:07:31Z",
+      "side": 1,
+      "message": "Nit: generation",
+      "revId": "ee67b6622298f4404c1e9b4e4a954467c73d9ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "baeb6b9b_7c7e0d74",
@@ -14,6 +31,40 @@
       "writtenOn": "2023-02-20T16:01:26Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "ee67b6622298f4404c1e9b4e4a954467c73d9ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f1c256c_f907d9b5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3009,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-21T08:07:31Z",
+      "side": 1,
+      "message": "Should we check whether the string is in the young gen first? (Only objects in the young gen will have markbits set.) Or is this string guaranteed to be young? If so I think DCHECKing this invariant would be nice.",
+      "revId": "ee67b6622298f4404c1e9b4e4a954467c73d9ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a60702_dc13f318",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6056,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-21T08:07:31Z",
+      "side": 1,
+      "message": "Nit: Feels like we usually use this like `if (V8_UNLIKELY(...))`.",
       "revId": "ee67b6622298f4404c1e9b4e4a954467c73d9ee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
