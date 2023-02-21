@@ -694,7 +694,8 @@ CodeGenerator::MoveType::Type CodeGenerator::MoveType::InferSwap(
 }
 
 RpoNumber CodeGenerator::ComputeBranchInfo(BranchInfo* branch,
-                                           Instruction* instr) {
+                                           Instruction* instr,
+                                           const InstructionBlock* block) {
   // Assemble a branch after this instruction.
   InstructionOperandConverter i(this, instr);
   RpoNumber true_rpo = i.InputRpo(instr->InputCount() - 2);
@@ -704,7 +705,8 @@ RpoNumber CodeGenerator::ComputeBranchInfo(BranchInfo* branch,
     return true_rpo;
   }
   FlagsCondition condition = FlagsConditionField::decode(instr->opcode());
-  if (IsNextInAssemblyOrder(true_rpo)) {
+  if (IsNextInAssemblyOrder(true_rpo) ||
+      instructions()->InstructionBlockAt(false_rpo)->ShouldAlignLoopHeader()) {
     // true block is next, can fall through if condition negated.
     std::swap(true_rpo, false_rpo);
     condition = NegateFlagsCondition(condition);
@@ -754,7 +756,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleInstruction(
   switch (mode) {
     case kFlags_branch: {
       BranchInfo branch;
-      RpoNumber target = ComputeBranchInfo(&branch, instr);
+      RpoNumber target = ComputeBranchInfo(&branch, instr, block);
       if (target.IsValid()) {
         // redundant branch.
         if (!IsNextInAssemblyOrder(target)) {

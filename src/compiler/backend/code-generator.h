@@ -249,7 +249,8 @@ class V8_EXPORT_PRIVATE CodeGenerator final : public GapResolver::Assembler {
   // Compute branch info from given instruction. Returns a valid rpo number
   // if the branch is redundant, the returned rpo number point to the target
   // basic block.
-  RpoNumber ComputeBranchInfo(BranchInfo* branch, Instruction* instr);
+  RpoNumber ComputeBranchInfo(BranchInfo* branch, Instruction* instr,
+                              const InstructionBlock* block);
 
   // Returns true if a instruction is a tail call that needs to adjust the stack
   // pointer before execution. The stack slot index to the empty slot above the
