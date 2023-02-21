@@ -5638,7 +5638,8 @@ YoungGenerationMainMarkingVisitor::YoungGenerationMainMarkingVisitor(
       marking_state_(marking_state) {}
 
 bool YoungGenerationMainMarkingVisitor::ShouldVisit(HeapObject object) {
-  return marking_state_->GreyToBlack(object);
+  CHECK(marking_state_->GreyToBlack(object));
+  return true;
 }
 
 MinorMarkCompactCollector::~MinorMarkCompactCollector() = default;

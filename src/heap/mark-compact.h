@@ -203,7 +203,8 @@ class MainMarkingVisitor final
 
   // HeapVisitor override.
   bool ShouldVisit(HeapObject object) {
-    return marking_state_->GreyToBlack(object);
+    CHECK(marking_state_->GreyToBlack(object));
+    return true;
   }
 
  private:

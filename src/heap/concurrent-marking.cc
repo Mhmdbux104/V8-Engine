@@ -223,7 +223,8 @@ class YoungGenerationConcurrentMarkingVisitor final
   // HeapVisitor override.
 
   bool ShouldVisit(HeapObject object) {
-    return marking_state_.GreyToBlack(object);
+    CHECK(marking_state_.GreyToBlack(object));
+    return true;
   }
 
   template <typename TSlot>
@@ -354,7 +355,8 @@ class ConcurrentMarkingVisitor final
 
   // HeapVisitor override.
   bool ShouldVisit(HeapObject object) {
-    return marking_state_.GreyToBlack(object);
+    CHECK(marking_state_.GreyToBlack(object));
+    return true;
   }
 
   template <typename TSlot>
