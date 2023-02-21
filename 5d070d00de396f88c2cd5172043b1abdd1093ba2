@@ -159,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1181d2d3_f57333c9",
+        "filename": "src/heap/conservative-stack-visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-21T18:22:50Z",
+      "side": 1,
+      "message": "You can try to add something here [1] with taking a `void*` parameter and processing that accordingly.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/visitors.h;l\u003d65?q\u003dv8::internal::RootVisitor\u0026ss\u003dchromium",
+      "parentUuid": "8f0f34a2_aaf21800",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "5d070d00de396f88c2cd5172043b1abdd1093ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "79545d2a_d1ed1f8d",
