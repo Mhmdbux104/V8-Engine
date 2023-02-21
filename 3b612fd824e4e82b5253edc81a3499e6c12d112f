@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e56aa2c_682e7b98",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2936,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-21T10:04:54Z",
+      "side": 1,
+      "message": "Do we gain anything from templatizing this? There should only be one branch before the loop but no branch in the loop afaics?",
+      "revId": "3b612fd824e4e82b5253edc81a3499e6c12d112f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f47f826_c01b7d67",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2944,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-21T10:04:54Z",
+      "side": 1,
+      "message": "Nit: It\u0027s a bit tricky to read this condition, wdyt about moving the condition `collector \u003d\u003d MARK_COMPACTOR` down into the `if(collector \u003d\u003d MC \u0026\u0026 transition_strings_)` or so. I belive it\u0027s then easier to understand from Run() alone when we transition strings and this conditions gets simpler.",
+      "revId": "3b612fd824e4e82b5253edc81a3499e6c12d112f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7940c92_3fc9220f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2965,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-21T10:04:54Z",
+      "side": 1,
+      "message": "Nit: IMHO that comment is a bit confusing. Wdyt about mentioning that Minor MC doesn\u0027t compact and old objects are considered live, so we only need to remove entries with dead young objects?",
+      "revId": "3b612fd824e4e82b5253edc81a3499e6c12d112f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "985d27c3_1a40ab50",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3003,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-21T10:04:54Z",
+      "side": 1,
+      "message": "Nit: Maybe `DCHECK_EQ(collector, MINOR_MC)`",
+      "revId": "3b612fd824e4e82b5253edc81a3499e6c12d112f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
