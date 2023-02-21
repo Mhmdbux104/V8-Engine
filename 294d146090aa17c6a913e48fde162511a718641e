@@ -104,6 +104,23 @@
       "parentUuid": "722c43dc_94fe3478",
       "revId": "294d146090aa17c6a913e48fde162511a718641e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1632e90_c79f0622",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-02-21T20:58:38Z",
+      "side": 1,
+      "message": "I suggest you have an existing owner vouch.",
+      "revId": "294d146090aa17c6a913e48fde162511a718641e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
