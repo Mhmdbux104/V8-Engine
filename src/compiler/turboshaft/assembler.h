@@ -1057,7 +1057,7 @@ class AssemblerOpInterface {
           WriteBarrierKind::kNoWriteBarrier, offset, rep.SizeInBytesLog2());
   }
 
-  OpIndex Allocate(OpIndex size, AllocationType type,
+  OpIndex Allocate(V<WordPtr> size, AllocationType type,
                    AllowLargeObjects allow_large_objects) {
     if (V8_UNLIKELY(stack().generating_unreachable_operations())) {
       return OpIndex::Invalid();

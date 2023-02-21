@@ -763,6 +763,18 @@ OpIndex GraphBuilder::Process(
           RegisterRepresentation::Float64(),
           ConvertToObjectOp::InputInterpretation::kSigned,
           CheckMinusZeroModeOf(node->op()));
+    case IrOpcode::kStringFromSingleCharCode:
+      return assembler.ConvertToObject(
+          Map(node->InputAt(0)), ConvertToObjectOp::Kind::kString,
+          RegisterRepresentation::Word32(),
+          ConvertToObjectOp::InputInterpretation::kCharCode,
+          CheckForMinusZeroMode::kDontCheckForMinusZero);
+    case IrOpcode::kStringFromSingleCodePoint:
+      return assembler.ConvertToObject(
+          Map(node->InputAt(0)), ConvertToObjectOp::Kind::kString,
+          RegisterRepresentation::Word32(),
+          ConvertToObjectOp::InputInterpretation::kCodePoint,
+          CheckForMinusZeroMode::kDontCheckForMinusZero);
 #undef CHANGE_CASE
 
     case IrOpcode::kSelect: {
