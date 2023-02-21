@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3ff6a90_6ce10fd6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2936,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-21T11:45:02Z",
+      "side": 1,
+      "message": "Yeah the branch is only executed once per GC. But the collector is statically known so why not use that fact. I haven\u0027t tested it but I think it will be hard for clang to determine that at compile time. Also we would need to store the collector so the object gets a bit larger (again very minor so not worth it just for perf).\nIf you don\u0027t like it I can change it.",
+      "parentUuid": "9e56aa2c_682e7b98",
+      "revId": "3b612fd824e4e82b5253edc81a3499e6c12d112f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f47f826_c01b7d67",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-21T10:04:54Z",
       "side": 1,
       "message": "Nit: It\u0027s a bit tricky to read this condition, wdyt about moving the condition `collector \u003d\u003d MARK_COMPACTOR` down into the `if(collector \u003d\u003d MC \u0026\u0026 transition_strings_)` or so. I belive it\u0027s then easier to understand from Run() alone when we transition strings and this conditions gets simpler.",
+      "revId": "3b612fd824e4e82b5253edc81a3499e6c12d112f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db1ff12e_5e888efe",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2944,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-21T11:45:02Z",
+      "side": 1,
+      "message": "I would like to keep `transition_strings_` as is. I think it is confusing to have a member indicating something that you need to combine with other conditions.\nI instead moved enabling `transition_strings_` to the constructor body with comments.",
+      "parentUuid": "4f47f826_c01b7d67",
       "revId": "3b612fd824e4e82b5253edc81a3499e6c12d112f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f8485f1_0a06b274",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2965,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-21T11:45:02Z",
+      "side": 1,
+      "message": "I would find the mentioning of compaction confusing here, as the `StringForwardingTableCleaner` doesn\u0027t deal with compaction. We have separate methods in the `StringForwardingTable` that deal with compaction (`UpdateAfterYoungEvacuation`/`UpdateAfterFullEvacuation`).\nI made it clear that forward objects are considered live and removed the amiguous \u0027mark\u0027 for deleted objects.",
+      "parentUuid": "b7940c92_3fc9220f",
+      "revId": "3b612fd824e4e82b5253edc81a3499e6c12d112f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "985d27c3_1a40ab50",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 3
@@ -65,6 +119,24 @@
       "writtenOn": "2023-02-21T10:04:54Z",
       "side": 1,
       "message": "Nit: Maybe `DCHECK_EQ(collector, MINOR_MC)`",
+      "revId": "3b612fd824e4e82b5253edc81a3499e6c12d112f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a009170b_5553a4d7",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3003,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-21T11:45:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "985d27c3_1a40ab50",
       "revId": "3b612fd824e4e82b5253edc81a3499e6c12d112f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
