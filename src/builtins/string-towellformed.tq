@@ -32,6 +32,12 @@ StringPrototypeToWellFormed(
   // 4. Let k be 0.
   // 5. Let result be the empty String.
   const flat = Flatten(s);
+
+  // TODO(v8:13557): Thin strings currently do not track 1-byteness; check again
+  // here in case s was a ThinString. Consider having ThinStrings track
+  // 1-byteness.
+  if (flat.StringInstanceType().is_one_byte) return flat;
+
   let result = flat;
 
   // 6. Repeat, while k < strLen,

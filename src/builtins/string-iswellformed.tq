@@ -35,6 +35,12 @@ StringPrototypeIsWellFormed(
   // InstanceType. See
   // https://docs.google.com/document/d/15f-1c_Ysw3lvjy_Gx0SmmD9qeO8UuXuAbWIpWCnTDO8/
   const flat = Flatten(s);
+
+  // TODO(v8:13557): Thin strings currently do not track 1-byteness; check again
+  // here in case s was a ThinString. Consider having ThinStrings track
+  // 1-byteness.
+  if (flat.StringInstanceType().is_one_byte) return True;
+
   try {
     const illFormed = HasUnpairedSurrogate(flat) otherwise Indirect;
     return illFormed ? False : True;
