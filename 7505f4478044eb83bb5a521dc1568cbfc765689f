@@ -16,6 +16,24 @@
       "message": "Toon, with https://chromium-review.googlesource.com/c/v8/v8/+/4256026 `StringInstanceType.is_one_byte` diverges from `String::IsOneByteRepresentation` for `ThinString`s. The instance type bit was being used in `isWellFormed` and `toWellFormed` (and resulted in an OOB reads bug after that CL landed).\n\nCan we add 1-byte `ThinString`s back? What was the motivation for the removal?\n\nAt the very least we should rename the field in the `StringInstanceType` to not warn about its not being correct for `ThinString`s.",
       "revId": "7505f4478044eb83bb5a521dc1568cbfc765689f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a2451eb_a24872b7",
+        "filename": "src/objects/string.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-02-21T23:19:27Z",
+      "side": 1,
+      "message": "Err, s/to not warn about/to warn about/",
+      "parentUuid": "8e0114a0_5c2d5c29",
+      "revId": "7505f4478044eb83bb5a521dc1568cbfc765689f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
