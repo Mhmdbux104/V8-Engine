@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee8c457e_52301837",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-02-21T16:52:25Z",
+      "side": 1,
+      "message": "This fixes most of the failing tests for minor-mc on the CSS bot.\nA couple of individual tests failing for different reasons will come separately.",
+      "revId": "5d070d00de396f88c2cd5172043b1abdd1093ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79545d2a_d1ed1f8d",
+        "filename": "src/heap/heap-verifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-02-21T16:52:25Z",
+      "side": 1,
+      "message": "This is a reminder for a future task that was missing.",
+      "revId": "5d070d00de396f88c2cd5172043b1abdd1093ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
