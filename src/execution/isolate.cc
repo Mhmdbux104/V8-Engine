@@ -40,6 +40,7 @@
 #include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
 #include "src/date/date.h"
 #include "src/debug/debug-frames.h"
+#include "src/objects/instance-type-inl.h"
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/debug/debug-wasm-objects.h"
 #include "src/wasm/stacks.h"
@@ -100,7 +101,6 @@
 #include "src/profiler/heap-profiler.h"
 #include "src/profiler/tracing-cpu-profiler.h"
 #include "src/regexp/regexp-stack.h"
-#include "src/roots/static-roots.h"
 #include "src/snapshot/embedded/embedded-data-inl.h"
 #include "src/snapshot/embedded/embedded-file-writer-interface.h"
 #include "src/snapshot/read-only-deserializer.h"
@@ -116,6 +116,7 @@
 #include "src/utils/version.h"
 #include "src/zone/accounting-allocator.h"
 #include "src/zone/type-stats.h"
+#include "v8-static-roots.h"
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/intl-objects.h"
 #include "unicode/locid.h"
@@ -4044,7 +4045,7 @@ void Isolate::VerifyStaticRoots() {
                 "shared read only space per cage");
 #define STATIC_ROOTS_FAILED_MSG                                            \
   "Read-only heap layout changed. Run `tools/dev/gen-static-roots.py` to " \
-  "update static-roots.h."
+  "update v8-static-roots.h."
   static_assert(static_cast<int>(RootIndex::kReadOnlyRootsCount) ==
                     StaticReadOnlyRootsPointerTable.size(),
                 STATIC_ROOTS_FAILED_MSG);
@@ -4083,7 +4084,7 @@ void Isolate::VerifyStaticRoots() {
   // more maps.
   //
   // If this check fails either re-arrange allocations in the read-only heap
-  // such that the static map range is restored (consult static-roots.h for a
+  // such that the static map range is restored (consult v8-static-roots.h for a
   // sorted list of addresses) or remove the offending entry from the list.
   for (auto idx = RootIndex::kFirstRoot; idx <= RootIndex::kLastRoot; ++idx) {
     Object obj = roots_table().slot(idx).load(this);
@@ -4102,7 +4103,9 @@ void Isolate::VerifyStaticRoots() {
     INSTANCE_TYPE_CHECKERS_RANGE(INSTANCE_TYPE_CHECKER_RANGE)
 #undef INSTANCE_TYPE_CHECKER_RANGE
 
-    if (InstanceTypeChecker::IsString(map)) {
+    if (InstanceTypeChecker::IsString(map.instance_type())) {
+      CHECK_EQ(InstanceTypeChecker::IsString(map),
+               InstanceTypeChecker::IsString(map.instance_type()));
       CHECK_EQ(InstanceTypeChecker::IsExternalString(map),
                InstanceTypeChecker::IsExternalString(map.instance_type()));
       CHECK_EQ(InstanceTypeChecker::IsInternalizedString(map),

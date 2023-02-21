@@ -25,7 +25,7 @@
 #include "src/objects/string.h"
 #include "src/objects/swiss-name-dictionary.h"
 #include "src/roots/roots.h"
-#include "src/roots/static-roots.h"
+#include "v8-static-roots.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/wasm-objects.h"

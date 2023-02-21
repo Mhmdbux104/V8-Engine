@@ -10,6 +10,8 @@ per-file v8-internal.h=file:../COMMON_OWNERS
 
 per-file v8-debug.h=file:../src/debug/OWNERS
 
+per-file v8-static-roots.h=file:../COMMON_OWNERS
+
 per-file js_protocol.pdl=file:../src/inspector/OWNERS
 per-file v8-inspector*=file:../src/inspector/OWNERS
 per-file v8-inspector*=file:../src/inspector/OWNERS

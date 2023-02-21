@@ -9,6 +9,7 @@
 #include "v8-internal.h"      // NOLINT(build/include_directory)
 #include "v8-local-handle.h"  // NOLINT(build/include_directory)
 #include "v8-maybe.h"         // NOLINT(build/include_directory)
+#include "v8-static-roots.h"  // NOLINT(build/include_directory)
 #include "v8config.h"         // NOLINT(build/include_directory)
 
 /**
@@ -473,11 +474,15 @@ bool Value::IsUndefined() const {
 
 bool Value::QuickIsUndefined() const {
   using A = internal::Address;
-  using I = internal::Internals;
   A obj = *reinterpret_cast<const A*>(this);
+#if V8_STATIC_ROOTS_BOOL
+  return static_cast<uint32_t>(obj) == StaticReadOnlyRoot::kUndefinedValue;
+#else
+  using I = internal::Internals;
   if (!I::HasHeapObjectTag(obj)) return false;
   if (I::GetInstanceType(obj) != I::kOddballType) return false;
   return (I::GetOddballKind(obj) == I::kUndefinedOddballKind);
+#endif  // V8_STATIC_ROOTS_BOOL
 }
 
 bool Value::IsNull() const {
@@ -490,11 +495,15 @@ bool Value::IsNull() const {
 
 bool Value::QuickIsNull() const {
   using A = internal::Address;
-  using I = internal::Internals;
   A obj = *reinterpret_cast<const A*>(this);
+#if V8_STATIC_ROOTS_BOOL
+  return static_cast<uint32_t>(obj) == StaticReadOnlyRoot::kNullValue;
+#else
+  using I = internal::Internals;
   if (!I::HasHeapObjectTag(obj)) return false;
   if (I::GetInstanceType(obj) != I::kOddballType) return false;
   return (I::GetOddballKind(obj) == I::kNullOddballKind);
+#endif  // V8_STATIC_ROOTS_BOOL
 }
 
 bool Value::IsNullOrUndefined() const {
@@ -506,6 +515,9 @@ bool Value::IsNullOrUndefined() const {
 }
 
 bool Value::QuickIsNullOrUndefined() const {
+#if V8_STATIC_ROOTS_BOOL
+  return QuickIsNull() || QuickIsUndefined();
+#else
   using A = internal::Address;
   using I = internal::Internals;
   A obj = *reinterpret_cast<const A*>(this);
@@ -513,6 +525,7 @@ bool Value::QuickIsNullOrUndefined() const {
   if (I::GetInstanceType(obj) != I::kOddballType) return false;
   int kind = I::GetOddballKind(obj);
   return kind == I::kNullOddballKind || kind == I::kUndefinedOddballKind;
+#endif  // V8_STATIC_ROOTS_BOOL
 }
 
 bool Value::IsString() const {
@@ -525,10 +538,17 @@ bool Value::IsString() const {
 
 bool Value::QuickIsString() const {
   using A = internal::Address;
-  using I = internal::Internals;
   A obj = *reinterpret_cast<const A*>(this);
+  using I = internal::Internals;
   if (!I::HasHeapObjectTag(obj)) return false;
+#if V8_STATIC_ROOTS_BOOL && !V8_MAP_PACKING
+  auto map = I::ReadRawField<StaticReadOnlyRoot::Tagged_t>(
+      obj, I::kHeapObjectMapOffset);
+  return map >= StaticReadOnlyRoot::kFirstStringMap &&
+         map <= StaticReadOnlyRoot::kLastStringMap;
+#else
   return (I::GetInstanceType(obj) < I::kFirstNonstringType);
+#endif  // V8_STATIC_ROOTS_BOOL
 }
 
 }  // namespace v8

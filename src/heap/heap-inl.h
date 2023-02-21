@@ -49,10 +49,10 @@
 #include "src/objects/struct-inl.h"
 #include "src/objects/visitors-inl.h"
 #include "src/profiler/heap-profiler.h"
-#include "src/roots/static-roots.h"
 #include "src/strings/string-hasher.h"
 #include "src/utils/ostreams.h"
 #include "src/zone/zone-list-inl.h"
+#include "v8-static-roots.h"
 
 namespace v8 {
 namespace internal {
@@ -132,7 +132,7 @@ FixedArray Heap::single_character_string_table() {
 
 #define STATIC_ROOTS_FAILED_MSG                                            \
   "Read-only heap layout changed. Run `tools/dev/gen-static-roots.py` to " \
-  "update static-roots.h."
+  "update v8-static-roots.h."
 #if V8_STATIC_ROOTS_BOOL
 // Check all read only roots are allocated where we expect it. Skip `Exception`
 // which changes during setup-heap-internal.
