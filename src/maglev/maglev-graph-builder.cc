@@ -253,7 +253,11 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
       // exit when needed.
       merge_states_(zone()->NewArray<MergePointInterpreterFrameState*>(
           bytecode().length() + 1)),
-      current_interpreter_frame_(*compilation_unit_),
+      current_interpreter_frame_(
+          *compilation_unit_,
+          is_inline() ? parent->current_interpreter_frame_.known_node_aspects()
+                      : compilation_unit_->zone()->New<KnownNodeAspects>(
+                            compilation_unit_->zone())),
       catch_block_stack_(zone()) {
   memset(merge_states_, 0,
          (bytecode().length() + 1) * sizeof(InterpreterFrameState*));

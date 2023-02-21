@@ -1579,7 +1579,7 @@ class MaglevGraphBuilder {
   int parameter_count_without_receiver() { return parameter_count() - 1; }
   int register_count() const { return compilation_unit_->register_count(); }
   KnownNodeAspects& known_node_aspects() {
-    return current_interpreter_frame_.known_node_aspects();
+    return *current_interpreter_frame_.known_node_aspects();
   }
 
   // True when this graph builder is building the subgraph of an inlined
