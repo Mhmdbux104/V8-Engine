@@ -17,6 +17,7 @@
 #include "src/wasm/function-body-decoder-impl.h"
 #include "src/wasm/module-decoder-impl.h"
 #include "src/wasm/module-instantiate.h"
+#include "src/wasm/wasm-disassembler.h"
 #include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-feature-flags.h"
 #include "src/wasm/wasm-module-builder.h"
@@ -30,6 +31,17 @@
 #include "test/fuzzer/fuzzer-support.h"
 
 namespace v8::internal::wasm::fuzzer {
+
+namespace {
+class DisassemblyCollectorImpl final : public debug::DisassemblyCollector {
+ public:
+  void ReserveLineCount(size_t count) override {}
+  void AddLine(const char* src, size_t length,
+               uint32_t bytecode_offset) override {
+    std::cerr << std::string_view(src, length) << '\n';
+  }
+};
+}  // namespace
 
 // Compile a baseline module. We pass a pointer to a max step counter and a
 // nondeterminsm flag that are updated during execution by Liftoff.
@@ -57,6 +69,17 @@ Handle<WasmModuleObject> CompileReferenceModule(
   WasmCodeRefScope code_ref_scope;
   auto env = native_module->CreateCompilationEnv();
   ModuleWireBytes wire_bytes_accessor{wire_bytes};
+
+  // TODO(mliedtke): Does this need its own flag for disassembling?
+  if (v8_flags.dump_wasm_module) {
+    std::unique_ptr<DisassemblyCollectorImpl> collector =
+        std::make_unique<DisassemblyCollectorImpl>();
+    std::vector<int> function_body_offsets;
+    internal::wasm::Disassemble(module.get(), wire_bytes_accessor,
+                                native_module->GetNamesProvider(),
+                                collector.get(), &function_body_offsets);
+  }
+
   for (size_t i = module->num_imported_functions; i < module->functions.size();
        ++i) {
     auto& func = module->functions[i];
