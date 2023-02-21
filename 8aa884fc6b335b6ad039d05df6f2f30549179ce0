@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f5d02f_56da33d1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4157,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-21T09:21:36Z",
+      "side": 1,
+      "message": "Dead code?",
+      "range": {
+        "startLine": 4157,
+        "startChar": 18,
+        "endLine": 4157,
+        "endChar": 49
+      },
+      "revId": "8aa884fc6b335b6ad039d05df6f2f30549179ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41e543e6_c61c7102",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6295,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-21T09:21:36Z",
+      "side": 1,
+      "message": "The full GC has this block in the \"Finish()\" part. Can we do the same here?",
+      "range": {
+        "startLine": 6295,
+        "startChar": 4,
+        "endLine": 6295,
+        "endChar": 12
+      },
+      "revId": "8aa884fc6b335b6ad039d05df6f2f30549179ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7774776d_4e2ebc61",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6359,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-21T09:21:36Z",
+      "side": 1,
+      "message": "has_promoted_pages",
+      "range": {
+        "startLine": 6359,
+        "startChar": 7,
+        "endLine": 6359,
+        "endChar": 21
+      },
+      "revId": "8aa884fc6b335b6ad039d05df6f2f30549179ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
