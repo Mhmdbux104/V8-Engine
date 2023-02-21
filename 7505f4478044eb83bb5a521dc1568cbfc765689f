@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c92cb68a_84955462",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-02-21T23:20:09Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "7505f4478044eb83bb5a521dc1568cbfc765689f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e0114a0_5c2d5c29",
@@ -32,6 +49,23 @@
       "side": 1,
       "message": "Err, s/to not warn about/to warn about/",
       "parentUuid": "8e0114a0_5c2d5c29",
+      "revId": "7505f4478044eb83bb5a521dc1568cbfc765689f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "206932f4_146c24b7",
+        "filename": "src/objects/string.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-02-21T23:20:09Z",
+      "side": 1,
+      "message": "Hard to say whether this TODO makes sense without knowing the reason the removal. I\u0027d either self-assign this or remove it for now.",
       "revId": "7505f4478044eb83bb5a521dc1568cbfc765689f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
