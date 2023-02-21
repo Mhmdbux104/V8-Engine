@@ -33,6 +33,24 @@
       "message": "Unrelated to the CL, but when should we use scratch registers and when temporary from the instruction\u0027s params? Why don\u0027t you allocate one more registers for scratch here for example?",
       "revId": "7a6c8bf00fb29c73742b81aef85e63c489d197f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec8a2cf6_c9f139f5",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2485,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2023-02-21T23:26:15Z",
+      "side": 1,
+      "message": "Good question, my understanding from here (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm/assembler-arm.cc;l\u003d539;drc\u003de1591f7e48004bf610e6e53a4f213d032e221f23;bpv\u003d1;bpt\u003d1) is that there\u0027s just the one Q scratch register, and you could have more than one D register. For anything more than one register, we would need to allocate more temp registers. Thibaud, or Arm folks should correct me if that\u0027s incorrect.",
+      "parentUuid": "3c3b9424_89707d99",
+      "revId": "7a6c8bf00fb29c73742b81aef85e63c489d197f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
