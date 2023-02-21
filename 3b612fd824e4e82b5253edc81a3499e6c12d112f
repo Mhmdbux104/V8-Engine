@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f82ef4d_d0d03fa8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2936,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-21T15:36:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3ff6a90_6ce10fd6",
+      "revId": "3b612fd824e4e82b5253edc81a3499e6c12d112f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f47f826_c01b7d67",
@@ -89,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79d4a713_688b197f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2944,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-21T15:36:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c6921fe_4b10bc03",
+      "revId": "3b612fd824e4e82b5253edc81a3499e6c12d112f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7940c92_3fc9220f",
@@ -120,6 +156,24 @@
       "side": 1,
       "message": "I would find the mentioning of compaction confusing here, as the `StringForwardingTableCleaner` doesn\u0027t deal with compaction. We have separate methods in the `StringForwardingTable` that deal with compaction (`UpdateAfterYoungEvacuation`/`UpdateAfterFullEvacuation`).\nI made it clear that forward objects are considered live and removed the amiguous \u0027mark\u0027 for deleted objects.",
       "parentUuid": "b7940c92_3fc9220f",
+      "revId": "3b612fd824e4e82b5253edc81a3499e6c12d112f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72085c89_7300a1f3",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2965,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-21T15:36:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f8485f1_0a06b274",
       "revId": "3b612fd824e4e82b5253edc81a3499e6c12d112f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
