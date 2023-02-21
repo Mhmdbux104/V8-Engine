@@ -112,7 +112,7 @@ void FreeListCategory::Relink(FreeList* owner) {
 FreeList* FreeList::CreateFreeList() { return new FreeListManyCachedOrigin(); }
 
 FreeList* FreeList::CreateFreeListForNewSpace() {
-  return new FreeListManyCachedFastPathForNewSpace();
+  return new FreeListManyReverseCachedWorstFitForNewSpace();
 }
 
 FreeSpace FreeList::TryFindNodeIn(FreeListCategoryType type,
@@ -237,46 +237,55 @@ FreeSpace FreeListMany::Allocate(size_t size_in_bytes, size_t* node_size,
 }
 
 // ------------------------------------------------
-// FreeListManyCached implementation
+// FreeListManyCachedBase implementation
 
-FreeListManyCached::FreeListManyCached() { ResetCache(); }
+template <typename Concrete>
+FreeListManyCachedBase<Concrete>::FreeListManyCachedBase() {
+  static_cast<Concrete*>(this)->ResetCache();
+}
 
-void FreeListManyCached::Reset() {
-  ResetCache();
+template <typename Concrete>
+void FreeListManyCachedBase<Concrete>::Reset() {
+  static_cast<Concrete*>(this)->ResetCache();
   FreeListMany::Reset();
 }
 
-bool FreeListManyCached::AddCategory(FreeListCategory* category) {
+template <typename Concrete>
+bool FreeListManyCachedBase<Concrete>::AddCategory(FreeListCategory* category) {
   bool was_added = FreeList::AddCategory(category);
 
   // Updating cache
   if (was_added) {
-    UpdateCacheAfterAddition(category->type_);
+    static_cast<Concrete*>(this)->UpdateCacheAfterAddition(category->type_);
   }
 
 #ifdef DEBUG
-  CheckCacheIntegrity();
+  static_cast<Concrete*>(this)->CheckCacheIntegrity();
 #endif
 
   return was_added;
 }
 
-void FreeListManyCached::RemoveCategory(FreeListCategory* category) {
+template <typename Concrete>
+void FreeListManyCachedBase<Concrete>::RemoveCategory(
+    FreeListCategory* category) {
   FreeList::RemoveCategory(category);
 
   // Updating cache
   int type = category->type_;
   if (categories_[type] == nullptr) {
-    UpdateCacheAfterRemoval(type);
+    static_cast<Concrete*>(this)->UpdateCacheAfterRemoval(type);
   }
 
 #ifdef DEBUG
-  CheckCacheIntegrity();
+  static_cast<Concrete*>(this)->CheckCacheIntegrity();
 #endif
 }
 
-size_t FreeListManyCached::Free(Address start, size_t size_in_bytes,
-                                FreeMode mode) {
+template <typename Concrete>
+size_t FreeListManyCachedBase<Concrete>::Free(Address start,
+                                              size_t size_in_bytes,
+                                              FreeMode mode) {
   Page* page = Page::FromAddress(start);
   page->DecreaseAllocatedBytes(size_in_bytes);
 
@@ -294,20 +303,27 @@ size_t FreeListManyCached::Free(Address start, size_t size_in_bytes,
 
   // Updating cache
   if (mode == kLinkCategory) {
-    UpdateCacheAfterAddition(type);
+    static_cast<Concrete*>(this)->UpdateCacheAfterAddition(type);
+  }
 
 #ifdef DEBUG
-    CheckCacheIntegrity();
+  static_cast<Concrete*>(this)->CheckCacheIntegrity();
 #endif
-  }
 
   DCHECK_EQ(page->AvailableInFreeList(),
             page->AvailableInFreeListFromAllocatedBytes());
   return 0;
 }
 
-FreeSpace FreeListManyCached::Allocate(size_t size_in_bytes, size_t* node_size,
-                                       AllocationOrigin origin) {
+template class FreeListManyCachedBase<FreeListManyCachedBestFit>;
+template class FreeListManyCachedBase<FreeListManyReverseCachedWorstFit>;
+
+// ------------------------------------------------
+// FreeListManyCachedBestFit implementation
+
+FreeSpace FreeListManyCachedBestFit::Allocate(size_t size_in_bytes,
+                                              size_t* node_size,
+                                              AllocationOrigin origin) {
   USE(origin);
   DCHECK_GE(kMaxBlockSize, size_in_bytes);
 
@@ -343,11 +359,58 @@ FreeSpace FreeListManyCached::Allocate(size_t size_in_bytes, size_t* node_size,
 }
 
 // ------------------------------------------------
-// FreeListManyCachedFastPathBase implementation
+// FreeListManyReverseCachedWorstFit implementation
 
-FreeSpace FreeListManyCachedFastPathBase::Allocate(size_t size_in_bytes,
-                                                   size_t* node_size,
-                                                   AllocationOrigin origin) {
+FreeSpace FreeListManyReverseCachedWorstFit::Allocate(size_t size_in_bytes,
+                                                      size_t* node_size,
+                                                      AllocationOrigin origin) {
+  USE(origin);
+  DCHECK_GE(kMaxBlockSize, size_in_bytes);
+
+  FreeSpace node;
+  FreeListCategoryType smallest_type =
+      SelectFreeListCategoryType(size_in_bytes);
+  FreeListCategoryType type = prev_nonempty_category[last_category_];
+  for (; type >= smallest_type; type = prev_nonempty_category[type - 1]) {
+    node = TryFindNodeIn(type, size_in_bytes, node_size);
+    if (!node.is_null()) break;
+  }
+
+  if (type < smallest_type) {
+    DCHECK(node.is_null());
+    return node;
+  }
+
+  if (node.is_null() &&
+      (prev_nonempty_category[smallest_type] == smallest_type)) {
+    // Searching each element of the smallest category if it is not empty.
+    type = smallest_type;
+    node = SearchForNodeInList(type, size_in_bytes, node_size);
+  }
+
+  if (node.is_null()) return node;
+
+  // Updating cache
+  if (categories_[type] == nullptr) {
+    UpdateCacheAfterRemoval(type);
+  }
+
+#ifdef DEBUG
+  CheckCacheIntegrity();
+#endif
+
+  Page::FromHeapObject(node)->IncreaseAllocatedBytes(*node_size);
+
+  DCHECK(IsVeryLong() || Available() == SumFreeLists());
+  return node;
+}
+
+// ------------------------------------------------
+// FreeListManyCachedFastPath implementation
+
+FreeSpace FreeListManyCachedFastPath::Allocate(size_t size_in_bytes,
+                                               size_t* node_size,
+                                               AllocationOrigin origin) {
   USE(origin);
   DCHECK_GE(kMaxBlockSize, size_in_bytes);
   FreeSpace node;
@@ -363,18 +426,16 @@ FreeSpace FreeListManyCachedFastPathBase::Allocate(size_t size_in_bytes,
   }
 
   // Fast path part 2: searching the medium categories for tiny objects
-  if (small_blocks_mode_ == SmallBlocksMode::kAllow) {
-    if (node.is_null()) {
-      if (size_in_bytes <= kTinyObjectMaxSize) {
-        DCHECK_EQ(kFastPathFirstCategory, first_category);
-        for (type = next_nonempty_category[kFastPathFallBackTiny];
-             type < kFastPathFirstCategory;
-             type = next_nonempty_category[type + 1]) {
-          node = TryFindNodeIn(type, size_in_bytes, node_size);
-          if (!node.is_null()) break;
-        }
-        first_category = kFastPathFallBackTiny;
+  if (node.is_null()) {
+    if (size_in_bytes <= kTinyObjectMaxSize) {
+      DCHECK_EQ(kFastPathFirstCategory, first_category);
+      for (type = next_nonempty_category[kFastPathFallBackTiny];
+           type < kFastPathFirstCategory;
+           type = next_nonempty_category[type + 1]) {
+        node = TryFindNodeIn(type, size_in_bytes, node_size);
+        if (!node.is_null()) break;
       }
+      first_category = kFastPathFallBackTiny;
     }
   }
 
@@ -415,7 +476,8 @@ FreeSpace FreeListManyCachedOrigin::Allocate(size_t size_in_bytes,
                                              size_t* node_size,
                                              AllocationOrigin origin) {
   if (origin == AllocationOrigin::kGC) {
-    return FreeListManyCached::Allocate(size_in_bytes, node_size, origin);
+    return FreeListManyCachedBestFit::Allocate(size_in_bytes, node_size,
+                                               origin);
   } else {
     return FreeListManyCachedFastPath::Allocate(size_in_bytes, node_size,
                                                 origin);
