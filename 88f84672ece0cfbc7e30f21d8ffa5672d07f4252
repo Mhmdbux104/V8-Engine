@@ -93,6 +93,30 @@
       },
       "revId": "88f84672ece0cfbc7e30f21d8ffa5672d07f4252",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d79e01f1_ee813e93",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-21T08:29:39Z",
+      "side": 1,
+      "message": "For full GC we want to actually free memory. For the minor version you would want to sweep the memory as you need to preallocate (as of today). I think we can remove it for now and should only add it if shrinking has issues.",
+      "parentUuid": "1f2daf2a_7509acc6",
+      "range": {
+        "startLine": 653,
+        "startChar": 7,
+        "endLine": 653,
+        "endChar": 30
+      },
+      "revId": "88f84672ece0cfbc7e30f21d8ffa5672d07f4252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
