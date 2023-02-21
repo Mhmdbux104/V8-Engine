@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fead351d_4471f2d7",
+        "filename": "src/heap/conservative-stack-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-02-21T17:27:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8de7255c_f91be9b6",
+      "range": {
+        "startLine": 36,
+        "startChar": 31,
+        "endLine": 36,
+        "endChar": 53
+      },
+      "revId": "5d070d00de396f88c2cd5172043b1abdd1093ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bde2f47f_083570cf",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95fa588b_0c8fc236",
+        "filename": "src/heap/conservative-stack-visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-02-21T17:27:25Z",
+      "side": 1,
+      "message": "OK. You mean just the constructor of `ConservativeStackVisitor`, not all the `Iterate*Roots` methods, right?",
+      "parentUuid": "bde2f47f_083570cf",
+      "range": {
+        "startLine": 26,
+        "startChar": 33,
+        "endLine": 26,
+        "endChar": 34
+      },
+      "revId": "5d070d00de396f88c2cd5172043b1abdd1093ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a27b378a_d99d4f81",
         "filename": "src/heap/conservative-stack-visitor.h",
         "patchSetId": 1
@@ -77,6 +125,30 @@
       "writtenOn": "2023-02-21T16:58:36Z",
       "side": 1,
       "message": "Instead of threading this through everywhere, we already have a `RootVisitor` that\u0027s GC specific. How about just introducing an abstract method there that young and old GC can override?",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "5d070d00de396f88c2cd5172043b1abdd1093ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f0f34a2_aaf21800",
+        "filename": "src/heap/conservative-stack-visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-02-21T17:27:25Z",
+      "side": 1,
+      "message": "This is a good idea but the `ConservativeStackVisitor` is used with all kinds of `RootVisitor`s and I\u0027m not so sure if we\u0027ll get an abstraction that makes sense.\nI will try this and come back.",
+      "parentUuid": "a27b378a_d99d4f81",
       "range": {
         "startLine": 35,
         "startChar": 19,
