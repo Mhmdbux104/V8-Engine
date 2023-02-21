@@ -1783,10 +1783,13 @@ class Heap {
 
   inline void UpdateOldSpaceLimits();
 
-  bool CreateInitialReadOnlyMaps();
+  bool CreateEarlyReadOnlyMaps();
+  bool CreateImportantReadOnlyObjects();
+  bool CreateLateReadOnlyMaps();
+  bool CreateReadOnlyObjects();
+
   void CreateInternalAccessorInfoObjects();
   void CreateInitialMutableObjects();
-  void CreateInitialReadOnlyObjects();
 
   // Zaps the memory of a code object.
   V8_EXPORT_PRIVATE void ZapCodeObject(Address start_address,
