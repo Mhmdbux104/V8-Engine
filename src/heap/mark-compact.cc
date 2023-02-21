@@ -2364,10 +2364,6 @@ void MarkCompactCollector::MarkWaiterQueueNode(Isolate* isolate) {
 #endif  // V8_COMPRESS_POINTERS
 }
 
-void MarkCompactCollector::VisitObject(HeapObject obj) {
-  marking_visitor_->Visit(obj.map(), obj);
-}
-
 bool MarkCompactCollector::MarkTransitiveClosureUntilFixpoint() {
   int iterations = 0;
   int max_iterations = v8_flags.ephemeron_fixpoint_iterations;
@@ -5760,10 +5756,6 @@ void MinorMarkCompactCollector::CleanupPromotedPages() {
     p->ProgressBar().ResetIfEnabled();
   }
   promoted_large_pages_.clear();
-}
-
-void MinorMarkCompactCollector::VisitObject(HeapObject obj) {
-  main_marking_visitor_->Visit(obj.map(), obj);
 }
 
 void MinorMarkCompactCollector::SweepArrayBufferExtensions() {
