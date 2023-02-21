@@ -874,7 +874,8 @@ class V8_EXPORT_PRIVATE CodeAssembler {
 
 // Basic arithmetic operations.
 #define DECLARE_CODE_ASSEMBLER_BINARY_OP(name, ResType, Arg1Type, Arg2Type) \
-  TNode<ResType> name(TNode<Arg1Type> a, TNode<Arg2Type> b);
+  TNode<ResType> name(TNode<Arg1Type> a, TNode<Arg2Type> b);                \
+  TNode<ResType> name(LazyNode<Arg1Type> a, LazyNode<Arg2Type> b);
   CODE_ASSEMBLER_BINARY_OP_LIST(DECLARE_CODE_ASSEMBLER_BINARY_OP)
 #undef DECLARE_CODE_ASSEMBLER_BINARY_OP
 
@@ -942,10 +943,23 @@ class V8_EXPORT_PRIVATE CodeAssembler {
     return Signed(WordAnd(static_cast<TNode<WordT>>(left),
                           static_cast<TNode<WordT>>(right)));
   }
+  // TNode<IntPtrT> WordAnd(LazyNode<IntPtrT> left, LazyNode<IntPtrT> right) {
+  //   TNode<IntPtrT> val_left = left();
+  //   TNode<IntPtrT> val_right = right();
+  //   return Signed(WordAnd(static_cast<TNode<WordT>>(val_left),
+  //                         static_cast<TNode<WordT>>(val_right)));
+  // }
   TNode<UintPtrT> WordAnd(TNode<UintPtrT> left, TNode<UintPtrT> right) {
     return Unsigned(WordAnd(static_cast<TNode<WordT>>(left),
                             static_cast<TNode<WordT>>(right)));
   }
+  // TNode<UintPtrT> WordAnd(LazyNode<UintPtrT> left, LazyNode<UintPtrT> right)
+  // {
+  //   TNode<UintPtrT> val_left = left();
+  //   TNode<UintPtrT> val_right = right();
+  //   return Unsigned(WordAnd(static_cast<TNode<WordT>>(val_left),
+  //                           static_cast<TNode<WordT>>(val_right)));
+  // }
 
   TNode<Int32T> Word32And(TNode<Int32T> left, TNode<Int32T> right) {
     return Signed(Word32And(static_cast<TNode<Word32T>>(left),
@@ -971,12 +985,19 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   }
 
   TNode<BoolT> IntPtrEqual(TNode<WordT> left, TNode<WordT> right);
+  TNode<BoolT> IntPtrEqual(LazyNode<WordT> left, LazyNode<WordT> right);
   TNode<BoolT> WordEqual(TNode<WordT> left, TNode<WordT> right);
+  TNode<BoolT> WordEqual(LazyNode<WordT> left, LazyNode<WordT> right);
   TNode<BoolT> WordNotEqual(TNode<WordT> left, TNode<WordT> right);
+  TNode<BoolT> WordNotEqual(LazyNode<WordT> left, LazyNode<WordT> right);
   TNode<BoolT> Word32Equal(TNode<Word32T> left, TNode<Word32T> right);
+  TNode<BoolT> Word32Equal(LazyNode<Word32T> left, LazyNode<Word32T> right);
   TNode<BoolT> Word32NotEqual(TNode<Word32T> left, TNode<Word32T> right);
+  TNode<BoolT> Word32NotEqual(LazyNode<Word32T> left, LazyNode<Word32T> right);
   TNode<BoolT> Word64Equal(TNode<Word64T> left, TNode<Word64T> right);
+  TNode<BoolT> Word64Equal(LazyNode<Word64T> left, LazyNode<Word64T> right);
   TNode<BoolT> Word64NotEqual(TNode<Word64T> left, TNode<Word64T> right);
+  TNode<BoolT> Word64NotEqual(LazyNode<Word64T> left, LazyNode<Word64T> right);
 
   TNode<IntPtrT> WordNot(TNode<IntPtrT> a) {
     return Signed(WordNot(static_cast<TNode<WordT>>(a)));
@@ -1043,13 +1064,31 @@ class V8_EXPORT_PRIVATE CodeAssembler {
     return Signed(IntPtrAdd(static_cast<TNode<WordT>>(left),
                             static_cast<TNode<WordT>>(right)));
   }
+  // TNode<IntPtrT> IntPtrAdd(LazyNode<IntPtrT> left, LazyNode<IntPtrT> right) {
+  //   TNode<IntPtrT> val_left = left();
+  //   TNode<IntPtrT> val_right = right();
+  //   return Signed(IntPtrAdd(static_cast<TNode<WordT>>(val_left),
+  //                           static_cast<TNode<WordT>>(val_right)));
+  // }
   TNode<IntPtrT> IntPtrSub(TNode<IntPtrT> left, TNode<IntPtrT> right) {
     return Signed(IntPtrSub(static_cast<TNode<WordT>>(left),
                             static_cast<TNode<WordT>>(right)));
   }
+  // TNode<IntPtrT> IntPtrSub(LazyNode<IntPtrT> left, LazyNode<IntPtrT> right) {
+  //   TNode<IntPtrT> val_left = left();
+  //   TNode<IntPtrT> val_right = right();
+  //   return Signed(IntPtrSub(static_cast<TNode<WordT>>(val_left),
+  //                           static_cast<TNode<WordT>>(val_right)));
+  // }
   TNode<IntPtrT> IntPtrMul(TNode<IntPtrT> left, TNode<IntPtrT> right) {
     return Signed(IntPtrMul(static_cast<TNode<WordT>>(left),
                             static_cast<TNode<WordT>>(right)));
+  }
+  TNode<IntPtrT> IntPtrMul(LazyNode<IntPtrT> left, LazyNode<IntPtrT> right) {
+    TNode<IntPtrT> val_left = left();
+    TNode<IntPtrT> val_right = right();
+    return Signed(IntPtrMul(static_cast<TNode<WordT>>(val_left),
+                            static_cast<TNode<WordT>>(val_right)));
   }
   TNode<UintPtrT> UintPtrAdd(TNode<UintPtrT> left, TNode<UintPtrT> right) {
     return Unsigned(IntPtrAdd(static_cast<TNode<WordT>>(left),

@@ -550,6 +550,12 @@ TNode<RawPtrT> CodeAssembler::LoadParentFramePointer() {
 #define DEFINE_CODE_ASSEMBLER_BINARY_OP(name, ResType, Arg1Type, Arg2Type)   \
   TNode<ResType> CodeAssembler::name(TNode<Arg1Type> a, TNode<Arg2Type> b) { \
     return UncheckedCast<ResType>(raw_assembler()->name(a, b));              \
+  }                                                                          \
+  TNode<ResType> CodeAssembler::name(LazyNode<Arg1Type> a,                   \
+                                     LazyNode<Arg2Type> b) {                 \
+    TNode<Arg1Type> val_a = a();                                             \
+    TNode<Arg2Type> val_b = b();                                             \
+    return UncheckedCast<ResType>(raw_assembler()->name(val_a, val_b));      \
   }
 CODE_ASSEMBLER_BINARY_OP_LIST(DEFINE_CODE_ASSEMBLER_BINARY_OP)
 #undef DEFINE_CODE_ASSEMBLER_BINARY_OP
@@ -581,6 +587,12 @@ TNode<Word32T> CodeAssembler::Word32Sar(TNode<Word32T> value, int shift) {
       return BoolConstant(lhs op rhs);                                    \
     }                                                                     \
     return UncheckedCast<BoolT>(raw_assembler()->Name(left, right));      \
+  }                                                                       \
+  TNode<BoolT> CodeAssembler::Name(LazyNode<ArgT> left,                   \
+                                   LazyNode<ArgT> right) {                \
+    TNode<ArgT> val_left = left();                                        \
+    TNode<ArgT> val_right = right();                                      \
+    return Name(val_left, val_right);                                     \
   }
 
 CODE_ASSEMBLER_COMPARE(IntPtrEqual, WordT, intptr_t, TryToIntPtrConstant, ==)

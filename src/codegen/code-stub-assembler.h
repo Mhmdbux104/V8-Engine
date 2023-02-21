@@ -247,6 +247,31 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
 #define CSA_CHECK(csa, x) (csa)->FastCheck(x)
 #endif
 
+// Make a FOREACH macro
+#define FE_0(WHAT)
+#define FE_1(WHAT, X) WHAT(X)
+#define FE_2(WHAT, X, ...) WHAT(X), FE_1(WHAT, __VA_ARGS__)
+#define FE_3(WHAT, X, ...) WHAT(X), FE_2(WHAT, __VA_ARGS__)
+#define FE_4(WHAT, X, ...) WHAT(X), FE_3(WHAT, __VA_ARGS__)
+#define FE_5(WHAT, X, ...) WHAT(X), FE_4(WHAT, __VA_ARGS__)
+//... repeat as needed
+
+#define GET_MACRO(_0, _1, _2, _3, _4, _5, NAME, ...) NAME
+#define FOR_EACH(action, ...)                                    \
+  GET_MACRO(_0, __VA_ARGS__, FE_5, FE_4, FE_3, FE_2, FE_1, FE_0) \
+  (action, __VA_ARGS__)
+
+// Example
+// Some actions
+#define QUALIFIER(X) X::
+#define OPEN_NS(X) namespace X {
+#define CLOSE_NS(X) }
+#define WRAP_LAZY_NODE(X) [=, this] { return X; }
+// #define WRAP_LAZY_NODE(X) X
+//  Helper function
+#define QUALIFIED(NAME, ...) FOR_EACH(QUALIFIER, __VA_ARGS__) NAME
+#define LAZY_NODED(...) FOR_EACH(WRAP_LAZY_NODE, __VA_ARGS__)
+
 #ifdef DEBUG
 // CSA_DCHECK_ARGS generates an
 // std::initializer_list<CodeStubAssembler::ExtraNode> from __VA_ARGS__. It
@@ -331,9 +356,6 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       public TorqueGeneratedExportedMacrosAssembler {
  public:
   using ScopedExceptionHandler = compiler::ScopedExceptionHandler;
-
-  template <typename T>
-  using LazyNode = std::function<TNode<T>()>;
 
   explicit CodeStubAssembler(compiler::CodeAssemblerState* state);
 
@@ -528,9 +550,19 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       return WordEqual(ReinterpretCast<WordT>(a), ReinterpretCast<WordT>(b));
     }
   }
+  TNode<BoolT> TaggedEqual(LazyNode<AnyTaggedT> a, LazyNode<AnyTaggedT> b) {
+    TNode<AnyTaggedT> val_a = a();
+    TNode<AnyTaggedT> val_b = b();
+    return TaggedEqual(val_a, val_b);
+  }
 
   TNode<BoolT> TaggedNotEqual(TNode<AnyTaggedT> a, TNode<AnyTaggedT> b) {
     return Word32BinaryNot(TaggedEqual(a, b));
+  }
+  TNode<BoolT> TaggedNotEqual(LazyNode<AnyTaggedT> a, LazyNode<AnyTaggedT> b) {
+    TNode<AnyTaggedT> val_a = a();
+    TNode<AnyTaggedT> val_b = b();
+    return TaggedNotEqual(val_a, val_b);
   }
 
   TNode<Smi> NoContextConstant();
@@ -608,18 +640,20 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Int32T> SmiToInt32(TNode<Smi> value);
 
   // Smi operations.
-#define SMI_ARITHMETIC_BINOP(SmiOpName, IntPtrOpName, Int32OpName)          \
-  TNode<Smi> SmiOpName(TNode<Smi> a, TNode<Smi> b) {                        \
-    if (SmiValuesAre32Bits()) {                                             \
-      return BitcastWordToTaggedSigned(                                     \
-          IntPtrOpName(BitcastTaggedToWordForTagAndSmiBits(a),              \
-                       BitcastTaggedToWordForTagAndSmiBits(b)));            \
-    } else {                                                                \
-      DCHECK(SmiValuesAre31Bits());                                         \
-      return BitcastWordToTaggedSigned(ChangeInt32ToIntPtr(Int32OpName(     \
-          TruncateIntPtrToInt32(BitcastTaggedToWordForTagAndSmiBits(a)),    \
-          TruncateIntPtrToInt32(BitcastTaggedToWordForTagAndSmiBits(b))))); \
-    }                                                                       \
+#define SMI_ARITHMETIC_BINOP(SmiOpName, IntPtrOpName, Int32OpName)           \
+  TNode<Smi> SmiOpName(TNode<Smi> a, TNode<Smi> b) {                         \
+    if (SmiValuesAre32Bits()) {                                              \
+      return BitcastWordToTaggedSigned(                                      \
+          IntPtrOpName(LAZY_NODED(BitcastTaggedToWordForTagAndSmiBits(a),    \
+                                  BitcastTaggedToWordForTagAndSmiBits(b)))); \
+    } else {                                                                 \
+      DCHECK(SmiValuesAre31Bits());                                          \
+      return BitcastWordToTaggedSigned(                                      \
+          ChangeInt32ToIntPtr(Int32OpName(LAZY_NODED(                        \
+              TruncateIntPtrToInt32(BitcastTaggedToWordForTagAndSmiBits(a)), \
+              TruncateIntPtrToInt32(                                         \
+                  BitcastTaggedToWordForTagAndSmiBits(b))))));               \
+    }                                                                        \
   }
   SMI_ARITHMETIC_BINOP(SmiAdd, IntPtrAdd, Int32Add)
   SMI_ARITHMETIC_BINOP(SmiSub, IntPtrSub, Int32Sub)
@@ -658,18 +692,18 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Smi> SmiShr(TNode<Smi> a, int shift) {
     TNode<Smi> result;
     if (kTaggedSize == kInt64Size) {
-      result = BitcastWordToTaggedSigned(
-          WordAnd(WordShr(BitcastTaggedToWordForTagAndSmiBits(a), shift),
-                  BitcastTaggedToWordForTagAndSmiBits(SmiConstant(-1))));
+      result = BitcastWordToTaggedSigned(WordAnd(
+          LAZY_NODED(WordShr(BitcastTaggedToWordForTagAndSmiBits(a), shift),
+                     BitcastTaggedToWordForTagAndSmiBits(SmiConstant(-1)))));
     } else {
       // For pointer compressed Smis, we want to make sure that we truncate to
       // int32 before shifting, to avoid the values of the top 32-bits from
       // leaking into the sign bit of the smi.
-      result = BitcastWordToTaggedSigned(WordAnd(
+      result = BitcastWordToTaggedSigned(WordAnd(LAZY_NODED(
           ChangeInt32ToIntPtr(Word32Shr(
               TruncateWordToInt32(BitcastTaggedToWordForTagAndSmiBits(a)),
               shift)),
-          BitcastTaggedToWordForTagAndSmiBits(SmiConstant(-1))));
+          BitcastTaggedToWordForTagAndSmiBits(SmiConstant(-1)))));
     }
     // Smi shift have different result to int32 shift when the inputs are not
     // strictly limited. The CSA_DCHECK is to ensure valid inputs.
@@ -684,18 +718,18 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     // 32| for 32-bits value. The DCHECK is to ensure valid inputs.
     DCHECK_LT(shift, 32);
     if (kTaggedSize == kInt64Size) {
-      return BitcastWordToTaggedSigned(
-          WordAnd(WordSar(BitcastTaggedToWordForTagAndSmiBits(a), shift),
-                  BitcastTaggedToWordForTagAndSmiBits(SmiConstant(-1))));
+      return BitcastWordToTaggedSigned(WordAnd(
+          LAZY_NODED(WordSar(BitcastTaggedToWordForTagAndSmiBits(a), shift),
+                     BitcastTaggedToWordForTagAndSmiBits(SmiConstant(-1)))));
     } else {
       // For pointer compressed Smis, we want to make sure that we truncate to
       // int32 before shifting, to avoid the values of the top 32-bits from
       // changing the sign bit of the smi.
-      return BitcastWordToTaggedSigned(WordAnd(
+      return BitcastWordToTaggedSigned(WordAnd(LAZY_NODED(
           ChangeInt32ToIntPtr(Word32Sar(
               TruncateWordToInt32(BitcastTaggedToWordForTagAndSmiBits(a)),
               shift)),
-          BitcastTaggedToWordForTagAndSmiBits(SmiConstant(-1))));
+          BitcastTaggedToWordForTagAndSmiBits(SmiConstant(-1)))));
     }
   }
 
@@ -705,18 +739,18 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     return WordShr(a, shift);
   }
 
-#define SMI_COMPARISON_OP(SmiOpName, IntPtrOpName, Int32OpName)           \
-  TNode<BoolT> SmiOpName(TNode<Smi> a, TNode<Smi> b) {                    \
-    if (kTaggedSize == kInt64Size) {                                      \
-      return IntPtrOpName(BitcastTaggedToWordForTagAndSmiBits(a),         \
-                          BitcastTaggedToWordForTagAndSmiBits(b));        \
-    } else {                                                              \
-      DCHECK_EQ(kTaggedSize, kInt32Size);                                 \
-      DCHECK(SmiValuesAre31Bits());                                       \
-      return Int32OpName(                                                 \
-          TruncateIntPtrToInt32(BitcastTaggedToWordForTagAndSmiBits(a)),  \
-          TruncateIntPtrToInt32(BitcastTaggedToWordForTagAndSmiBits(b))); \
-    }                                                                     \
+#define SMI_COMPARISON_OP(SmiOpName, IntPtrOpName, Int32OpName)                \
+  TNode<BoolT> SmiOpName(TNode<Smi> a, TNode<Smi> b) {                         \
+    if (kTaggedSize == kInt64Size) {                                           \
+      return IntPtrOpName(LAZY_NODED(BitcastTaggedToWordForTagAndSmiBits(a),   \
+                                     BitcastTaggedToWordForTagAndSmiBits(b))); \
+    } else {                                                                   \
+      DCHECK_EQ(kTaggedSize, kInt32Size);                                      \
+      DCHECK(SmiValuesAre31Bits());                                            \
+      return Int32OpName(LAZY_NODED(                                           \
+          TruncateIntPtrToInt32(BitcastTaggedToWordForTagAndSmiBits(a)),       \
+          TruncateIntPtrToInt32(BitcastTaggedToWordForTagAndSmiBits(b))));     \
+    }                                                                          \
   }
   SMI_COMPARISON_OP(SmiEqual, WordEqual, Word32Equal)
   SMI_COMPARISON_OP(SmiNotEqual, WordNotEqual, Word32NotEqual)
@@ -2956,14 +2990,14 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   // Returns true if any of the mask's bits in given |word32| are set.
   TNode<BoolT> IsSetWord32(TNode<Word32T> word32, uint32_t mask) {
-    return Word32NotEqual(Word32And(word32, Int32Constant(mask)),
-                          Int32Constant(0));
+    return Word32NotEqual(
+        LAZY_NODED(Word32And(word32, Int32Constant(mask)), Int32Constant(0)));
   }
 
   // Returns true if none of the mask's bits in given |word32| are set.
   TNode<BoolT> IsNotSetWord32(TNode<Word32T> word32, uint32_t mask) {
-    return Word32Equal(Word32And(word32, Int32Constant(mask)),
-                       Int32Constant(0));
+    return Word32Equal(
+        LAZY_NODED(Word32And(word32, Int32Constant(mask)), Int32Constant(0)));
   }
 
   // Returns true if all of the mask's bits in a given |word32| are set.
@@ -3753,7 +3787,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   void BranchIfStringEqual(TNode<String> lhs, TNode<String> rhs, Label* if_true,
                            Label* if_false,
                            TVariable<Oddball>* result = nullptr) {
-    return BranchIfStringEqual(lhs, LoadStringLengthAsWord(lhs), rhs,
+    TNode<IntPtrT> lhs_length = LoadStringLengthAsWord(lhs);
+    return BranchIfStringEqual(lhs, lhs_length, rhs,
                                LoadStringLengthAsWord(rhs), if_true, if_false,
                                result);
   }

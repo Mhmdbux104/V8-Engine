@@ -1416,9 +1416,10 @@ CollectionsBuiltinsAssembler::Transition(
       GotoIf(TaggedIsSmi(next_table), &done_loop);
 
       var_table = CAST(next_table);
-      var_index = SmiUntag(CAST(CallBuiltin(Builtin::kOrderedHashTableHealIndex,
-                                            NoContextConstant(), current_table,
-                                            SmiTag(current_index))));
+      TNode<Smi> no_context = NoContextConstant();
+      var_index = SmiUntag(
+          CAST(CallBuiltin(Builtin::kOrderedHashTableHealIndex, no_context,
+                           current_table, SmiTag(current_index))));
       Goto(&loop);
     }
     BIND(&done_loop);
@@ -1436,9 +1437,10 @@ template <typename IteratorType, typename TableType>
 std::pair<TNode<TableType>, TNode<IntPtrT>>
 CollectionsBuiltinsAssembler::TransitionAndUpdate(
     const TNode<IteratorType> iterator) {
+  TNode<TableType> table =
+      CAST(LoadObjectField(iterator, IteratorType::kTableOffset));
   return Transition<TableType>(
-      CAST(LoadObjectField(iterator, IteratorType::kTableOffset)),
-      LoadAndUntagObjectField(iterator, IteratorType::kIndexOffset),
+      table, LoadAndUntagObjectField(iterator, IteratorType::kIndexOffset),
       [this, iterator](const TNode<TableType> table,
                        const TNode<IntPtrT> index) {
         // Update the {iterator} with the new state.

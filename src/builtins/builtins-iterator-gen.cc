@@ -365,10 +365,10 @@ void IteratorBuiltinsAssembler::FastIterableToList(
   // active, to ensure we capture side-effects correctly.
   GotoIf(IsDebugActive(), slow);
 
-  GotoIfNot(
-      Word32Or(IsFastJSArrayWithNoCustomIteration(context, iterable),
-               IsFastJSArrayForReadWithNoCustomIteration(context, iterable)),
-      &check_string);
+  GotoIfNot(Word32Or(LAZY_NODED(
+                IsFastJSArrayWithNoCustomIteration(context, iterable),
+                IsFastJSArrayForReadWithNoCustomIteration(context, iterable))),
+            &check_string);
 
   // Fast path for fast JSArray.
   *var_result = CAST(

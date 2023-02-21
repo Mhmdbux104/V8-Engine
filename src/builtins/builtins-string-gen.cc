@@ -1605,8 +1605,9 @@ TNode<Int32T> StringBuiltinsAssembler::LoadSurrogatePairAt(
             Int32Constant(0x10000 - (0xD800 << 10) - 0xDC00);
 
         // (lead << 10) + trail + SURROGATE_OFFSET
-        var_result = Int32Add(Word32Shl(lead, Int32Constant(10)),
-                              Int32Add(trail, surrogate_offset));
+        var_result =
+            Signed(Int32Add(LAZY_NODED(Word32Shl(lead, Int32Constant(10)),
+                                       Int32Add(trail, surrogate_offset))));
         break;
       }
     }
@@ -1682,10 +1683,10 @@ void StringBuiltinsAssembler::BranchIfStringPrimitiveWithNoCustomIteration(
   // affect iteration.
   TNode<PropertyCell> protector_cell = StringIteratorProtectorConstant();
   DCHECK(isolate()->heap()->string_iterator_protector().IsPropertyCell());
-  Branch(
-      TaggedEqual(LoadObjectField(protector_cell, PropertyCell::kValueOffset),
-                  SmiConstant(Protectors::kProtectorValid)),
-      if_true, if_false);
+  Branch(TaggedEqual(LAZY_NODED(
+             LoadObjectField(protector_cell, PropertyCell::kValueOffset),
+             SmiConstant(Protectors::kProtectorValid))),
+         if_true, if_false);
 }
 
 // Instantiate template due to shared library requirements.

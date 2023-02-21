@@ -385,6 +385,9 @@ class TNode {
   compiler::Node* node_;
 };
 
+template <typename T>
+using LazyNode = std::function<TNode<T>()>;
+
 // SloppyTNode<T> is a variant of TNode<T> and allows implicit casts from
 // Node*. It is intended for function arguments as long as some call sites
 // still use untyped Node* arguments.

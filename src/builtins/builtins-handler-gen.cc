@@ -157,8 +157,10 @@ void HandlerBuiltinsAssembler::Generate_ElementsTransitionAndStore(
     Goto(&miss);
   } else {
     // TODO(v8:8481): Pass from_kind and to_kind in feedback vector slots.
+    TNode<Int32T> receiver_el_kind = LoadElementsKind(receiver);
+    TNode<Int32T> map_el_kind = LoadMapElementsKind(map);
     DispatchForElementsKindTransition(
-        LoadElementsKind(receiver), LoadMapElementsKind(map),
+        receiver_el_kind, map_el_kind,
         [=, &miss](ElementsKind from_kind, ElementsKind to_kind) {
           TransitionElementsKind(receiver, map, from_kind, to_kind, &miss);
           EmitElementStore(receiver, key, value, to_kind, store_mode, &miss,

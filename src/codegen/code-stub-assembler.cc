@@ -59,7 +59,7 @@ Builtin BigIntComparisonBuiltinOf(Operation const& op) {
 CodeStubAssembler::CodeStubAssembler(compiler::CodeAssemblerState* state)
     : compiler::CodeAssembler(state),
       TorqueGeneratedExportedMacrosAssembler(state) {
-  if (DEBUG_BOOL && v8_flags.csa_trap_on_node != nullptr) {
+  if (v8_flags.csa_trap_on_node != nullptr) {
     HandleBreakOnNode();
   }
 }
@@ -237,7 +237,9 @@ TNode<IntPtrT> CodeStubAssembler::SelectIntPtrConstant(TNode<BoolT> condition,
 
 TNode<Oddball> CodeStubAssembler::SelectBooleanConstant(
     TNode<BoolT> condition) {
-  return SelectConstant<Oddball>(condition, TrueConstant(), FalseConstant());
+  TNode<Oddball> true_value = TrueConstant();
+  TNode<Oddball> false_value = FalseConstant();
+  return SelectConstant<Oddball>(condition, true_value, false_value);
 }
 
 TNode<Smi> CodeStubAssembler::SelectSmiConstant(TNode<BoolT> condition,
@@ -980,9 +982,9 @@ TNode<Smi> CodeStubAssembler::TrySmiAdd(TNode<Smi> lhs, TNode<Smi> rhs,
                      BitcastTaggedToWordForTagAndSmiBits(rhs), if_overflow));
   } else {
     DCHECK(SmiValuesAre31Bits());
-    TNode<PairT<Int32T, BoolT>> pair = Int32AddWithOverflow(
+    TNode<PairT<Int32T, BoolT>> pair = Int32AddWithOverflow(LAZY_NODED(
         TruncateIntPtrToInt32(BitcastTaggedToWordForTagAndSmiBits(lhs)),
-        TruncateIntPtrToInt32(BitcastTaggedToWordForTagAndSmiBits(rhs)));
+        TruncateIntPtrToInt32(BitcastTaggedToWordForTagAndSmiBits(rhs))));
     TNode<BoolT> overflow = Projection<1>(pair);
     GotoIf(overflow, if_overflow);
     TNode<Int32T> result = Projection<0>(pair);
@@ -993,18 +995,18 @@ TNode<Smi> CodeStubAssembler::TrySmiAdd(TNode<Smi> lhs, TNode<Smi> rhs,
 TNode<Smi> CodeStubAssembler::TrySmiSub(TNode<Smi> lhs, TNode<Smi> rhs,
                                         Label* if_overflow) {
   if (SmiValuesAre32Bits()) {
-    TNode<PairT<IntPtrT, BoolT>> pair =
-        IntPtrSubWithOverflow(BitcastTaggedToWordForTagAndSmiBits(lhs),
-                              BitcastTaggedToWordForTagAndSmiBits(rhs));
+    TNode<PairT<IntPtrT, BoolT>> pair = IntPtrSubWithOverflow(
+        LAZY_NODED(BitcastTaggedToWordForTagAndSmiBits(lhs),
+                   BitcastTaggedToWordForTagAndSmiBits(rhs)));
     TNode<BoolT> overflow = Projection<1>(pair);
     GotoIf(overflow, if_overflow);
     TNode<IntPtrT> result = Projection<0>(pair);
     return BitcastWordToTaggedSigned(result);
   } else {
     DCHECK(SmiValuesAre31Bits());
-    TNode<PairT<Int32T, BoolT>> pair = Int32SubWithOverflow(
+    TNode<PairT<Int32T, BoolT>> pair = Int32SubWithOverflow(LAZY_NODED(
         TruncateIntPtrToInt32(BitcastTaggedToWordForTagAndSmiBits(lhs)),
-        TruncateIntPtrToInt32(BitcastTaggedToWordForTagAndSmiBits(rhs)));
+        TruncateIntPtrToInt32(BitcastTaggedToWordForTagAndSmiBits(rhs))));
     TNode<BoolT> overflow = Projection<1>(pair);
     GotoIf(overflow, if_overflow);
     TNode<Int32T> result = Projection<0>(pair);
@@ -1267,10 +1269,11 @@ TNode<Int32T> CodeStubAssembler::TruncateIntPtrToInt32(TNode<IntPtrT> value) {
 
 TNode<BoolT> CodeStubAssembler::TaggedIsSmi(TNode<MaybeObject> a) {
   static_assert(kSmiTagMask < kMaxUInt32);
-  return Word32Equal(
-      Word32And(TruncateIntPtrToInt32(BitcastTaggedToWordForTagAndSmiBits(a)),
-                Int32Constant(kSmiTagMask)),
-      Int32Constant(0));
+  return Word32Equal(LAZY_NODED(
+      Word32And(LAZY_NODED(
+          TruncateIntPtrToInt32(BitcastTaggedToWordForTagAndSmiBits(a)),
+          Int32Constant(kSmiTagMask))),
+      Int32Constant(0)));
 }
 
 TNode<BoolT> CodeStubAssembler::TaggedIsNotSmi(TNode<MaybeObject> a) {
@@ -1279,15 +1282,16 @@ TNode<BoolT> CodeStubAssembler::TaggedIsNotSmi(TNode<MaybeObject> a) {
 
 TNode<BoolT> CodeStubAssembler::TaggedIsPositiveSmi(TNode<Object> a) {
 #if defined(V8_HOST_ARCH_32_BIT) || defined(V8_31BIT_SMIS_ON_64BIT_ARCH)
-  return Word32Equal(
-      Word32And(
+  return Word32Equal(LAZY_NODED(
+      Word32And(LAZY_NODED(
           TruncateIntPtrToInt32(BitcastTaggedToWordForTagAndSmiBits(a)),
-          Uint32Constant(static_cast<uint32_t>(kSmiTagMask | kSmiSignMask))),
-      Int32Constant(0));
+          Uint32Constant(static_cast<uint32_t>(kSmiTagMask | kSmiSignMask)))),
+      Int32Constant(0)));
 #else
-  return WordEqual(WordAnd(BitcastTaggedToWordForTagAndSmiBits(a),
-                           IntPtrConstant(kSmiTagMask | kSmiSignMask)),
-                   IntPtrConstant(0));
+  return WordEqual(LAZY_NODED(
+      WordAnd(LAZY_NODED(BitcastTaggedToWordForTagAndSmiBits(a),
+                         IntPtrConstant(kSmiTagMask | kSmiSignMask))),
+      IntPtrConstant(0)));
 #endif
 }
 
@@ -1296,9 +1300,10 @@ TNode<BoolT> CodeStubAssembler::WordIsAligned(TNode<WordT> word,
   DCHECK(base::bits::IsPowerOfTwo(alignment));
   DCHECK_LE(alignment, kMaxUInt32);
   return Word32Equal(
-      Int32Constant(0),
-      Word32And(TruncateWordToInt32(word),
-                Uint32Constant(static_cast<uint32_t>(alignment) - 1)));
+      LAZY_NODED(Int32Constant(0),
+                 Word32And(LAZY_NODED(
+                     TruncateWordToInt32(word),
+                     Uint32Constant(static_cast<uint32_t>(alignment) - 1)))));
 }
 
 #if DEBUG
@@ -1418,14 +1423,13 @@ TNode<HeapObject> CodeStubAssembler::AllocateRaw(TNode<IntPtrT> size_in_bytes,
     TNode<Smi> runtime_flags = SmiConstant(Smi::FromInt(
         AllocateDoubleAlignFlag::encode(needs_double_alignment) |
         AllowLargeObjectAllocationFlag::encode(allow_large_object_allocation)));
+    TNode<Smi> no_context = NoContextConstant();
     if (flags & AllocationFlag::kPretenured) {
-      result =
-          CallRuntime(Runtime::kAllocateInOldGeneration, NoContextConstant(),
-                      SmiTag(size_in_bytes), runtime_flags);
+      result = CallRuntime(Runtime::kAllocateInOldGeneration, no_context,
+                           SmiTag(size_in_bytes), runtime_flags);
     } else {
-      result =
-          CallRuntime(Runtime::kAllocateInYoungGeneration, NoContextConstant(),
-                      SmiTag(size_in_bytes), runtime_flags);
+      result = CallRuntime(Runtime::kAllocateInYoungGeneration, no_context,
+                           SmiTag(size_in_bytes), runtime_flags);
     }
     Goto(&out);
   }
@@ -1628,8 +1632,8 @@ void CodeStubAssembler::BranchIfToBooleanIsTrue(TNode<Object> value,
           LoadObjectField<Float64T>(value_heapobject, HeapNumber::kValueOffset);
 
       // Check if the floating point {value} is neither 0.0, -0.0 nor NaN.
-      Branch(Float64LessThan(Float64Constant(0.0), Float64Abs(value_value)),
-             if_true, if_false);
+      TNode<Float64T> zero = Float64Constant(0.0);
+      Branch(Float64LessThan(zero, Float64Abs(value_value)), if_true, if_false);
     }
 
     BIND(&if_bigint);
@@ -1880,7 +1884,8 @@ TNode<BoolT> CodeStubAssembler::DoesntHaveInstanceType(
       return TaggedNotEqual(map, LoadRoot(*expected_map));
     }
   }
-  return Word32NotEqual(LoadInstanceType(object), Int32Constant(instance_type));
+  return Word32NotEqual(
+      LAZY_NODED(LoadInstanceType(object), Int32Constant(instance_type)));
 }
 
 TNode<BoolT> CodeStubAssembler::TaggedDoesntHaveInstanceType(
@@ -1907,9 +1912,9 @@ TNode<BoolT> CodeStubAssembler::IsSpecialReceiverMap(TNode<Map> map) {
 
 TNode<Word32T> CodeStubAssembler::IsStringWrapperElementsKind(TNode<Map> map) {
   TNode<Int32T> kind = LoadMapElementsKind(map);
-  return Word32Or(
+  return Word32Or(LAZY_NODED(
       Word32Equal(kind, Int32Constant(FAST_STRING_WRAPPER_ELEMENTS)),
-      Word32Equal(kind, Int32Constant(SLOW_STRING_WRAPPER_ELEMENTS)));
+      Word32Equal(kind, Int32Constant(SLOW_STRING_WRAPPER_ELEMENTS))));
 }
 
 void CodeStubAssembler::GotoIfMapHasSlowProperties(TNode<Map> map,
@@ -2312,10 +2317,11 @@ TNode<HeapObject> CodeStubAssembler::GetHeapObjectIfStrong(
 }
 
 TNode<BoolT> CodeStubAssembler::IsWeakOrCleared(TNode<MaybeObject> value) {
-  return Word32Equal(Word32And(TruncateIntPtrToInt32(
-                                   BitcastTaggedToWordForTagAndSmiBits(value)),
-                               Int32Constant(kHeapObjectTagMask)),
-                     Int32Constant(kWeakHeapObjectTag));
+  return Word32Equal(LAZY_NODED(
+      Word32And(LAZY_NODED(
+          TruncateIntPtrToInt32(BitcastTaggedToWordForTagAndSmiBits(value)),
+          Int32Constant(kHeapObjectTagMask))),
+      Int32Constant(kWeakHeapObjectTag)));
 }
 
 TNode<BoolT> CodeStubAssembler::IsWeakOrCleared(
@@ -2326,16 +2332,17 @@ TNode<BoolT> CodeStubAssembler::IsWeakOrCleared(
 }
 
 TNode<BoolT> CodeStubAssembler::IsCleared(TNode<MaybeObject> value) {
-  return Word32Equal(TruncateIntPtrToInt32(BitcastMaybeObjectToWord(value)),
-                     Int32Constant(kClearedWeakHeapObjectLower32));
+  return Word32Equal(
+      LAZY_NODED(TruncateIntPtrToInt32(BitcastMaybeObjectToWord(value)),
+                 Int32Constant(kClearedWeakHeapObjectLower32)));
 }
 
 TNode<HeapObject> CodeStubAssembler::GetHeapObjectAssumeWeak(
     TNode<MaybeObject> value) {
   CSA_DCHECK(this, IsWeakOrCleared(value));
   CSA_DCHECK(this, IsNotCleared(value));
-  return UncheckedCast<HeapObject>(BitcastWordToTagged(WordAnd(
-      BitcastMaybeObjectToWord(value), IntPtrConstant(~kWeakHeapObjectMask))));
+  return UncheckedCast<HeapObject>(BitcastWordToTagged(WordAnd(LAZY_NODED(
+      BitcastMaybeObjectToWord(value), IntPtrConstant(~kWeakHeapObjectMask)))));
 }
 
 TNode<HeapObject> CodeStubAssembler::GetHeapObjectAssumeWeak(
@@ -2352,14 +2359,16 @@ TNode<BoolT> CodeStubAssembler::IsWeakReferenceToObject(
     TNode<MaybeObject> maybe_object, TNode<Object> value) {
   CSA_DCHECK(this, TaggedIsNotSmi(maybe_object));
   if (COMPRESS_POINTERS_BOOL) {
-    return Word32Equal(
-        Word32And(TruncateWordToInt32(BitcastMaybeObjectToWord(maybe_object)),
-                  Uint32Constant(~static_cast<uint32_t>(kWeakHeapObjectMask))),
-        TruncateWordToInt32(BitcastTaggedToWord(value)));
+    return Word32Equal(LAZY_NODED(
+        Word32And(LAZY_NODED(
+            TruncateWordToInt32(BitcastMaybeObjectToWord(maybe_object)),
+            Uint32Constant(~static_cast<uint32_t>(kWeakHeapObjectMask)))),
+        TruncateWordToInt32(BitcastTaggedToWord(value))));
   } else {
-    return WordEqual(WordAnd(BitcastMaybeObjectToWord(maybe_object),
-                             IntPtrConstant(~kWeakHeapObjectMask)),
-                     BitcastTaggedToWord(value));
+    return WordEqual(
+        LAZY_NODED(WordAnd(LAZY_NODED(BitcastMaybeObjectToWord(maybe_object),
+                                      IntPtrConstant(~kWeakHeapObjectMask))),
+                   BitcastTaggedToWord(value)));
   }
 }
 
@@ -2371,19 +2380,21 @@ TNode<BoolT> CodeStubAssembler::IsWeakReferenceTo(
     TNode<MaybeObject> maybe_object, TNode<HeapObject> heap_object) {
   if (COMPRESS_POINTERS_BOOL) {
     return Word32Equal(
-        TruncateWordToInt32(BitcastMaybeObjectToWord(maybe_object)),
-        Word32Or(TruncateWordToInt32(BitcastTaggedToWord(heap_object)),
-                 Int32Constant(kWeakHeapObjectMask)));
+        LAZY_NODED(TruncateWordToInt32(BitcastMaybeObjectToWord(maybe_object)),
+                   Word32Or(LAZY_NODED(
+                       TruncateWordToInt32(BitcastTaggedToWord(heap_object)),
+                       Int32Constant(kWeakHeapObjectMask)))));
   } else {
-    return WordEqual(BitcastMaybeObjectToWord(maybe_object),
-                     WordOr(BitcastTaggedToWord(heap_object),
-                            IntPtrConstant(kWeakHeapObjectMask)));
+    return WordEqual(
+        LAZY_NODED(BitcastMaybeObjectToWord(maybe_object),
+                   WordOr(LAZY_NODED(BitcastTaggedToWord(heap_object),
+                                     IntPtrConstant(kWeakHeapObjectMask)))));
   }
 }
 
 TNode<MaybeObject> CodeStubAssembler::MakeWeak(TNode<HeapObject> value) {
-  return ReinterpretCast<MaybeObject>(BitcastWordToTagged(
-      WordOr(BitcastTaggedToWord(value), IntPtrConstant(kWeakHeapObjectTag))));
+  return ReinterpretCast<MaybeObject>(BitcastWordToTagged(WordOr(LAZY_NODED(
+      BitcastTaggedToWord(value), IntPtrConstant(kWeakHeapObjectTag)))));
 }
 
 TNode<MaybeObject> CodeStubAssembler::ClearedValue() {
@@ -3594,9 +3605,9 @@ TNode<Object> CodeStubAssembler::CloneIfMutablePrimitive(TNode<Object> object) {
 
 TNode<BigInt> CodeStubAssembler::AllocateBigInt(TNode<IntPtrT> length) {
   TNode<BigInt> result = AllocateRawBigInt(length);
-  StoreBigIntBitfield(result,
-                      Word32Shl(TruncateIntPtrToInt32(length),
-                                Int32Constant(BigInt::LengthBits::kShift)));
+  StoreBigIntBitfield(
+      result, Word32Shl(LAZY_NODED(TruncateIntPtrToInt32(length),
+                                   Int32Constant(BigInt::LengthBits::kShift))));
   return result;
 }
 
@@ -6663,33 +6674,33 @@ TNode<BoolT> CodeStubAssembler::IsOneByteStringInstanceType(
     TNode<Int32T> instance_type) {
   CSA_DCHECK(this, IsStringInstanceType(instance_type));
   return Word32Equal(
-      Word32And(instance_type, Int32Constant(kStringEncodingMask)),
-      Int32Constant(kOneByteStringTag));
+      LAZY_NODED(Word32And(instance_type, Int32Constant(kStringEncodingMask)),
+                 Int32Constant(kOneByteStringTag)));
 }
 
 TNode<BoolT> CodeStubAssembler::IsSequentialStringInstanceType(
     TNode<Int32T> instance_type) {
   CSA_DCHECK(this, IsStringInstanceType(instance_type));
-  return Word32Equal(
+  return Word32Equal(LAZY_NODED(
       Word32And(instance_type, Int32Constant(kStringRepresentationMask)),
-      Int32Constant(kSeqStringTag));
+      Int32Constant(kSeqStringTag)));
 }
 
 TNode<BoolT> CodeStubAssembler::IsSeqOneByteStringInstanceType(
     TNode<Int32T> instance_type) {
   CSA_DCHECK(this, IsStringInstanceType(instance_type));
   return Word32Equal(
-      Word32And(instance_type,
-                Int32Constant(kStringRepresentationAndEncodingMask)),
-      Int32Constant(kSeqOneByteStringTag));
+      LAZY_NODED(Word32And(instance_type,
+                           Int32Constant(kStringRepresentationAndEncodingMask)),
+                 Int32Constant(kSeqOneByteStringTag)));
 }
 
 TNode<BoolT> CodeStubAssembler::IsConsStringInstanceType(
     TNode<Int32T> instance_type) {
   CSA_DCHECK(this, IsStringInstanceType(instance_type));
-  return Word32Equal(
+  return Word32Equal(LAZY_NODED(
       Word32And(instance_type, Int32Constant(kStringRepresentationMask)),
-      Int32Constant(kConsStringTag));
+      Int32Constant(kConsStringTag)));
 }
 
 TNode<BoolT> CodeStubAssembler::IsIndirectStringInstanceType(
@@ -6704,9 +6715,9 @@ TNode<BoolT> CodeStubAssembler::IsIndirectStringInstanceType(
 TNode<BoolT> CodeStubAssembler::IsExternalStringInstanceType(
     TNode<Int32T> instance_type) {
   CSA_DCHECK(this, IsStringInstanceType(instance_type));
-  return Word32Equal(
+  return Word32Equal(LAZY_NODED(
       Word32And(instance_type, Int32Constant(kStringRepresentationMask)),
-      Int32Constant(kExternalStringTag));
+      Int32Constant(kExternalStringTag)));
 }
 
 TNode<BoolT> CodeStubAssembler::IsUncachedExternalStringInstanceType(
@@ -6732,11 +6743,13 @@ TNode<BoolT> CodeStubAssembler::IsJSReceiver(TNode<HeapObject> object) {
 }
 
 TNode<BoolT> CodeStubAssembler::IsNullOrJSReceiver(TNode<HeapObject> object) {
-  return UncheckedCast<BoolT>(Word32Or(IsJSReceiver(object), IsNull(object)));
+  return UncheckedCast<BoolT>(
+      Word32Or(LAZY_NODED(IsJSReceiver(object), IsNull(object))));
 }
 
 TNode<BoolT> CodeStubAssembler::IsNullOrUndefined(TNode<Object> value) {
-  return UncheckedCast<BoolT>(Word32Or(IsUndefined(value), IsNull(value)));
+  return UncheckedCast<BoolT>(
+      Word32Or(LAZY_NODED(IsUndefined(value), IsNull(value))));
 }
 
 TNode<BoolT> CodeStubAssembler::IsJSGlobalProxyInstanceType(
@@ -7114,10 +7127,11 @@ void CodeStubAssembler::GotoIfLargeBigInt(TNode<BigInt> bigint,
       DecodeWord32<BigIntBase::LengthBits>(LoadBigIntBitfield(bigint));
   GotoIf(Word32Equal(length, Uint32Constant(0)), &false_label);
   GotoIfNot(Word32Equal(length, Uint32Constant(1)), true_label);
-  Branch(WordEqual(UintPtrConstant(0),
-                   WordAnd(LoadBigIntDigit(bigint, 0),
-                           UintPtrConstant(static_cast<uintptr_t>(
-                               1ULL << (sizeof(uintptr_t) * 8 - 1))))),
+  Branch(WordEqual(LAZY_NODED(
+             UintPtrConstant(0),
+             WordAnd(LAZY_NODED(LoadBigIntDigit(bigint, 0),
+                                UintPtrConstant(static_cast<uintptr_t>(
+                                    1ULL << (sizeof(uintptr_t) * 8 - 1))))))),
          &false_label, true_label);
   Bind(&false_label);
 }
@@ -7228,8 +7242,9 @@ TNode<BoolT> CodeStubAssembler::IsNumeric(TNode<Object> object) {
   return Select<BoolT>(
       TaggedIsSmi(object), [=] { return Int32TrueConstant(); },
       [=] {
-        return UncheckedCast<BoolT>(
-            Word32Or(IsHeapNumber(CAST(object)), IsBigInt(CAST(object))));
+        // TODO(ishell): use second Select.
+        return UncheckedCast<BoolT>(Word32Or(
+            LAZY_NODED(IsHeapNumber(CAST(object)), IsBigInt(CAST(object)))));
       });
 }
 
@@ -7705,8 +7720,8 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
       BIND(&store_to_cache);
       {
         // Generate string and update string hash field.
-        result = NumberToStringSmi(SmiToInt32(smi_input.value()),
-                                   Int32Constant(10), bailout);
+        TNode<Int32T> int32_input = SmiToInt32(smi_input.value());
+        result = NumberToStringSmi(int32_input, Int32Constant(10), bailout);
 
         // Store string into cache.
         StoreFixedArrayElement(number_string_cache, entry_index,
@@ -8276,8 +8291,9 @@ TNode<Uint32T> CodeStubAssembler::DecodeWord32(TNode<Word32T> word32,
       ((std::numeric_limits<uint32_t>::max() & mask) >> shift)) {
     return Unsigned(Word32Shr(word32, static_cast<int>(shift)));
   } else {
-    return Unsigned(Word32And(Word32Shr(word32, static_cast<int>(shift)),
-                              Int32Constant(mask >> shift)));
+    return Unsigned(
+        Word32And(LAZY_NODED(Word32Shr(word32, static_cast<int>(shift)),
+                             Int32Constant(mask >> shift))));
   }
 }
 
@@ -8288,8 +8304,8 @@ TNode<UintPtrT> CodeStubAssembler::DecodeWord(TNode<WordT> word, uint32_t shift,
       ((std::numeric_limits<uintptr_t>::max() & mask) >> shift)) {
     return Unsigned(WordShr(word, static_cast<int>(shift)));
   } else {
-    return Unsigned(WordAnd(WordShr(word, static_cast<int>(shift)),
-                            IntPtrConstant(mask >> shift)));
+    return Unsigned(WordAnd(LAZY_NODED(WordShr(word, static_cast<int>(shift)),
+                                       IntPtrConstant(mask >> shift))));
   }
 }
 
@@ -12132,17 +12148,18 @@ void CodeStubAssembler::TrapAllocationMemento(TNode<JSObject> object,
   {
     TNode<IntPtrT> page_flags =
         Load<IntPtrT>(object_page, IntPtrConstant(Page::kFlagsOffset));
-    GotoIf(WordEqual(
+    GotoIf(WordEqual(LAZY_NODED(
                WordAnd(page_flags,
                        IntPtrConstant(MemoryChunk::kIsInYoungGenerationMask)),
-               IntPtrConstant(0)),
+               IntPtrConstant(0))),
            &no_memento_found);
     // TODO(v8:11799): Support allocation memento for a large object by
     // allocating additional word for the memento after the large object.
-    GotoIf(WordNotEqual(WordAnd(page_flags,
-                                IntPtrConstant(MemoryChunk::kIsLargePageMask)),
-                        IntPtrConstant(0)),
-           &no_memento_found);
+    GotoIf(
+        WordNotEqual(LAZY_NODED(
+            WordAnd(page_flags, IntPtrConstant(MemoryChunk::kIsLargePageMask)),
+            IntPtrConstant(0))),
+        &no_memento_found);
   }
 
   TNode<IntPtrT> memento_last_word = IntPtrAdd(
@@ -13100,9 +13117,9 @@ TNode<Oddball> CodeStubAssembler::RelationalComparison(
 TNode<Smi> CodeStubAssembler::CollectFeedbackForString(
     TNode<Int32T> instance_type) {
   TNode<Smi> feedback = SelectSmiConstant(
-      Word32Equal(
+      Word32Equal(LAZY_NODED(
           Word32And(instance_type, Int32Constant(kIsNotInternalizedMask)),
-          Int32Constant(kInternalizedTag)),
+          Int32Constant(kInternalizedTag))),
       CompareOperationFeedback::kInternalizedString,
       CompareOperationFeedback::kString);
   return feedback;
@@ -13360,9 +13377,9 @@ TNode<Oddball> CodeStubAssembler::Equal(TNode<Object> left, TNode<Object> right,
                             &combine_feedback, &result);
         BIND(&combine_feedback);
         {
-          CombineFeedback(var_type_feedback,
-                          SmiOr(CollectFeedbackForString(left_type),
-                                CollectFeedbackForString(right_type)));
+          TNode<Smi> lhs_feedback = CollectFeedbackForString(left_type);
+          TNode<Smi> rhs_feedback = CollectFeedbackForString(right_type);
+          CombineFeedback(var_type_feedback, SmiOr(lhs_feedback, rhs_feedback));
           Goto(&end);
         }
       }
@@ -14726,8 +14743,8 @@ TNode<Number> CodeStubAssembler::NumberAdd(TNode<Number> a, TNode<Number> b) {
 
   BIND(&float_add);
   {
-    var_result = ChangeFloat64ToTagged(
-        Float64Add(ChangeNumberToFloat64(a), ChangeNumberToFloat64(b)));
+    var_result = ChangeFloat64ToTagged(Float64Add(
+        LAZY_NODED(ChangeNumberToFloat64(a), ChangeNumberToFloat64(b))));
     Goto(&end);
   }
 
@@ -14747,8 +14764,8 @@ TNode<Number> CodeStubAssembler::NumberSub(TNode<Number> a, TNode<Number> b) {
 
   BIND(&float_sub);
   {
-    var_result = ChangeFloat64ToTagged(
-        Float64Sub(ChangeNumberToFloat64(a), ChangeNumberToFloat64(b)));
+    var_result = ChangeFloat64ToTagged(Float64Sub(
+        LAZY_NODED(ChangeNumberToFloat64(a), ChangeNumberToFloat64(b))));
     Goto(&end);
   }
 
@@ -14822,8 +14839,10 @@ TNode<Number> CodeStubAssembler::BitwiseSmiOp(TNode<Smi> left, TNode<Smi> right,
     // Smi shift left and logical shift rihgt can have (Heap)Number output, so
     // perform int32 operation.
     case Operation::kShiftLeft:
-    case Operation::kShiftRightLogical:
-      return BitwiseOp(SmiToInt32(left), SmiToInt32(right), bitwise_op);
+    case Operation::kShiftRightLogical: {
+      TNode<Int32T> left32 = SmiToInt32(left);
+      return BitwiseOp(left32, SmiToInt32(right), bitwise_op);
+    }
     // Arithmetic shift right of a Smi can't overflow to the heap number, so
     // perform int32 operation but don't check for overflow.
     case Operation::kShiftRight: {

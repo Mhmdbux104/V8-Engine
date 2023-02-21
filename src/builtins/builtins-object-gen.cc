@@ -1398,12 +1398,12 @@ TF_BUILTIN(ObjectGetOwnPropertyDescriptor, ObjectBuiltinsAssembler) {
 // OrderedNameDictionary supported.
 void ObjectBuiltinsAssembler::AddToDictionaryIf(
     TNode<BoolT> condition, TNode<Context> context, TNode<Object> object,
-    TNode<HeapObject> name_dictionary, Handle<Name> name, TNode<Object> value,
-    Label* bailout) {
+    TNode<HeapObject> name_dictionary, Handle<Name> name,
+    LazyNode<Object> value, Label* bailout) {
   Label done(this);
   GotoIfNot(condition, &done);
 
-  Add<PropertyDictionary>(CAST(name_dictionary), HeapConstant(name), value,
+  Add<PropertyDictionary>(CAST(name_dictionary), HeapConstant(name), value(),
                           bailout);
   Goto(&done);
 
@@ -1435,21 +1435,31 @@ TNode<JSObject> ObjectBuiltinsAssembler::FromPropertyDescriptor(
 
   BIND(&if_accessor_desc);
   {
-    js_descriptor = ConstructAccessorDescriptor(
-        context, LoadObjectField(desc, PropertyDescriptorObject::kGetOffset),
-        LoadObjectField(desc, PropertyDescriptorObject::kSetOffset),
-        IsSetWord32<PropertyDescriptorObject::IsEnumerableBit>(flags),
-        IsSetWord32<PropertyDescriptorObject::IsConfigurableBit>(flags));
+    TNode<Object> get =
+        LoadObjectField(desc, PropertyDescriptorObject::kGetOffset);
+    TNode<Object> set =
+        LoadObjectField(desc, PropertyDescriptorObject::kSetOffset);
+    TNode<BoolT> is_enumerable =
+        IsSetWord32<PropertyDescriptorObject::IsEnumerableBit>(flags);
+    TNode<BoolT> is_configurable =
+        IsSetWord32<PropertyDescriptorObject::IsConfigurableBit>(flags);
+    js_descriptor = ConstructAccessorDescriptor(context, get, set,
+                                                is_enumerable, is_configurable);
     Goto(&return_desc);
   }
 
   BIND(&if_data_desc);
   {
-    js_descriptor = ConstructDataDescriptor(
-        context, LoadObjectField(desc, PropertyDescriptorObject::kValueOffset),
-        IsSetWord32<PropertyDescriptorObject::IsWritableBit>(flags),
-        IsSetWord32<PropertyDescriptorObject::IsEnumerableBit>(flags),
-        IsSetWord32<PropertyDescriptorObject::IsConfigurableBit>(flags));
+    TNode<Object> value =
+        LoadObjectField(desc, PropertyDescriptorObject::kValueOffset);
+    TNode<BoolT> is_writable =
+        IsSetWord32<PropertyDescriptorObject::IsWritableBit>(flags);
+    TNode<BoolT> is_enumerable =
+        IsSetWord32<PropertyDescriptorObject::IsEnumerableBit>(flags);
+    TNode<BoolT> is_configurable =
+        IsSetWord32<PropertyDescriptorObject::IsConfigurableBit>(flags);
+    js_descriptor = ConstructDataDescriptor(context, value, is_writable,
+                                            is_enumerable, is_configurable);
     Goto(&return_desc);
   }
 
@@ -1471,35 +1481,44 @@ TNode<JSObject> ObjectBuiltinsAssembler::FromPropertyDescriptor(
     Factory* factory = isolate()->factory();
     TNode<Object> value =
         LoadObjectField(desc, PropertyDescriptorObject::kValueOffset);
-    AddToDictionaryIf(IsNotTheHole(value), context, js_desc, properties,
-                      factory->value_string(), value, &bailout);
+    AddToDictionaryIf(
+        IsNotTheHole(value), context, js_desc, properties,
+        factory->value_string(), [&] { return value; }, &bailout);
     AddToDictionaryIf(
         IsSetWord32<PropertyDescriptorObject::HasWritableBit>(flags), context,
         js_desc, properties, factory->writable_string(),
-        SelectBooleanConstant(
-            IsSetWord32<PropertyDescriptorObject::IsWritableBit>(flags)),
+        [&] {
+          return SelectBooleanConstant(
+              IsSetWord32<PropertyDescriptorObject::IsWritableBit>(flags));
+        },
         &bailout);
 
     TNode<Object> get =
         LoadObjectField(desc, PropertyDescriptorObject::kGetOffset);
-    AddToDictionaryIf(IsNotTheHole(get), context, js_desc, properties,
-                      factory->get_string(), get, &bailout);
+    AddToDictionaryIf(
+        IsNotTheHole(get), context, js_desc, properties, factory->get_string(),
+        [&] { return get; }, &bailout);
     TNode<Object> set =
         LoadObjectField(desc, PropertyDescriptorObject::kSetOffset);
-    AddToDictionaryIf(IsNotTheHole(set), context, js_desc, properties,
-                      factory->set_string(), set, &bailout);
+    AddToDictionaryIf(
+        IsNotTheHole(set), context, js_desc, properties, factory->set_string(),
+        [&] { return set; }, &bailout);
 
     AddToDictionaryIf(
         IsSetWord32<PropertyDescriptorObject::HasEnumerableBit>(flags), context,
         js_desc, properties, factory->enumerable_string(),
-        SelectBooleanConstant(
-            IsSetWord32<PropertyDescriptorObject::IsEnumerableBit>(flags)),
+        [&] {
+          return SelectBooleanConstant(
+              IsSetWord32<PropertyDescriptorObject::IsEnumerableBit>(flags));
+        },
         &bailout);
     AddToDictionaryIf(
         IsSetWord32<PropertyDescriptorObject::HasConfigurableBit>(flags),
         context, js_desc, properties, factory->configurable_string(),
-        SelectBooleanConstant(
-            IsSetWord32<PropertyDescriptorObject::IsConfigurableBit>(flags)),
+        [&] {
+          return SelectBooleanConstant(
+              IsSetWord32<PropertyDescriptorObject::IsConfigurableBit>(flags));
+        },
         &bailout);
 
     js_descriptor = js_desc;
