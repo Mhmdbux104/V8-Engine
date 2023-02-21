@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a0f6741_b885d2a7",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-21T16:48:55Z",
+      "side": 1,
+      "message": "Nit: just `...`.",
+      "range": {
+        "startLine": 183,
+        "startChar": 14,
+        "endLine": 183,
+        "endChar": 24
+      },
+      "revId": "b06a1c7755db3813186476c1d367bede5c6f585c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bdf251b_5ab596cf",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-21T16:48:55Z",
+      "side": 1,
+      "message": "While you are here, I wonder, why didn\u0027t we mention `empty_string` in the INTERNALIZED_STRING_LIST_GENERATOR? It might be nicer to have it in one of the lists explicitly.",
+      "revId": "b06a1c7755db3813186476c1d367bede5c6f585c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4fc8ec_670cf7a1",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-21T16:48:55Z",
+      "side": 1,
+      "message": "`struct_table` is used only for AllocateMap/FinalizePartialMap things, you might as well generate the `struct_table` list from non-important structs only. This will simplify further modifications of the set of important objects should it ever happen.",
+      "revId": "b06a1c7755db3813186476c1d367bede5c6f585c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fd550fe_49ffaa4d",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-21T16:48:55Z",
+      "side": 1,
+      "message": "BTW, here you can play the `struct_table` trick too.",
+      "revId": "b06a1c7755db3813186476c1d367bede5c6f585c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb16d2c_32a5ba69",
+        "filename": "src/init/heap-symbols.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-21T16:48:55Z",
+      "side": 1,
+      "message": "It might still consider splitting the list into IMPORTANT_INTERNALIZED_STRING_LIST_GENERATOR and NON_IMPORTANT_INTERNALIZED_STRING_LIST_GENERATOR (or something).",
+      "revId": "b06a1c7755db3813186476c1d367bede5c6f585c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34813e52_4d1ed390",
+        "filename": "src/init/heap-symbols.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-21T16:48:55Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "b06a1c7755db3813186476c1d367bede5c6f585c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
