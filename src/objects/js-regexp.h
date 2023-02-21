@@ -9,6 +9,7 @@
 #include "src/objects/contexts.h"
 #include "src/objects/js-array.h"
 #include "src/regexp/regexp-flags.h"
+#include "src/zone/zone-containers.h"
 #include "torque-generated/bit-fields.h"
 
 // Has to be the last include (doesn't have include guards):
@@ -122,6 +123,9 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
 
   V8_EXPORT_PRIVATE static Handle<String> StringFromFlags(Isolate* isolate,
                                                           Flags flags);
+  template <typename T>
+  EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+  static const char* FlagsToString(Flags flags, T* out_buffer);
 
   inline String EscapedPattern();
 
@@ -251,7 +255,6 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
 
  private:
   using FlagsBuffer = base::EmbeddedVector<char, kFlagCount + 1>;
-  inline static const char* FlagsToString(Flags flags, FlagsBuffer* out_buffer);
 
   inline Object DataAt(int index) const;
   inline void SetDataAt(int index, Object value);
@@ -326,6 +329,12 @@ class JSRegExpResultIndices
 
   TQ_OBJECT_CONSTRUCTORS(JSRegExpResultIndices)
 };
+
+// clang-format off
+extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+const char* JSRegExp::FlagsToString(JSRegExp::Flags flags,
+                                    ZoneVector<char>* buffer);
+// clang-format on
 
 }  // namespace internal
 }  // namespace v8
