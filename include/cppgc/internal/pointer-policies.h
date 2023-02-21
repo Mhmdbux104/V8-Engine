@@ -143,6 +143,18 @@ class V8_EXPORT SameThreadEnabledCheckingPolicy
   };
 };
 
+class V8_EXPORT SameThreadTaggedEnabledCheckingPolicy
+    : SameThreadEnabledCheckingPolicyBase {
+ protected:
+  template <typename T>
+  void CheckPointer(const T* ptr) {
+    if (!ptr || (kSentinelPointer == ptr)) return;
+
+    CheckPointerImpl(ptr, /*points_to_payload=*/false,
+                     /*check_off_heap_assignments=*/false);
+  }
+};
+
 class DisabledCheckingPolicy {
  protected:
   V8_INLINE void CheckPointer(const void*) {}
