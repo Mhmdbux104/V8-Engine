@@ -9,13 +9,18 @@ scripts."""
 import subprocess
 import sys
 
-result = subprocess.call(sys.argv[1:])
-if result != 0:
+result = subprocess.run(sys.argv[1:], capture_output=True)
+rc = result.returncode
+if rc != 0:
   # Windows error codes such as 0xC0000005 and 0xC0000409 are much easier
   # to recognize and differentiate in hex.
-  if result < -100:
+  if rc < -100:
     # Print negative hex numbers as positive by adding 2^32.
-    print('Return code is %08X' % (result + 2**32))
+    print('Return code is %08X' % (rc + 2**32))
   else:
-    print('Return code is %d' % result)
-sys.exit(result)
+    print('Return code is %d' % rc)
+  print('=== stdout ===')
+  print(result.stdout)
+  print('=== stderr ===')
+  print(result.stderr)
+sys.exit(rc)
