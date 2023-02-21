@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "033c8dff_1671c4da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-21T15:36:21Z",
+      "side": 1,
+      "message": "Thanks a lot for fixing! LGTM\n\nCCing Omer since he is working on MinorMC. While this CL adds some processing to MinorMC, this is hidden behind a flag for testing and doesn\u0027t regress pause times in production.",
+      "revId": "9109ab3828120cf2eeb539d7d89af0cc33b29cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
