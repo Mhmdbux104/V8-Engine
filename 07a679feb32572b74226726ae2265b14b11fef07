@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "07a679feb32572b74226726ae2265b14b11fef07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ed9d24_4905060f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-21T12:25:03Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "07a679feb32572b74226726ae2265b14b11fef07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df4031bf_173f05d1",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2502,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-21T12:25:03Z",
+      "side": 1,
+      "message": "Given this `continue` on \"successful\" path, it might be nicer to restructure the code like this:\n```\n  if (!target-\u003eis_dictionary_map()) {\n    ...\n    if (...) {\n      ...\n      continue;\n    }\n  }\n  transitioning \u003d false;\n```",
+      "revId": "07a679feb32572b74226726ae2265b14b11fef07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
