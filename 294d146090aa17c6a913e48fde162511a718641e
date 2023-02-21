@@ -86,6 +86,24 @@
       "parentUuid": "2a61f949_e46050ae",
       "revId": "294d146090aa17c6a913e48fde162511a718641e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "137b21a7_928b6c32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-02-21T20:17:56Z",
+      "side": 1,
+      "message": "Thanks for the full background! I\u0027m not yet sure this is the right fix, and I wonder if there might be something on the Gerrit end to fix this (maybe George can comment here?).\n\nIf you go to https://chromium-review.googlesource.com/settings/, do you see an \"Email Addresses\" section? For my account I have multiple addresses and it lets me select between them to select which is \"preferred\".\n\nIn any case, just adding to OWNERS won\u0027t be sufficient to fix this; we\u0027d need to make sure the updated account is in the right groups. Another thing to look for on that settings page would be to search for \"v8-committers\" and see if you\u0027re in the expected permissions group (under \"Groups\").",
+      "parentUuid": "722c43dc_94fe3478",
+      "revId": "294d146090aa17c6a913e48fde162511a718641e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
