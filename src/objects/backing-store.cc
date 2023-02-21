@@ -156,7 +156,11 @@ BackingStore::BackingStore(void* buffer_start, size_t byte_length,
                            bool is_wasm_memory, bool free_on_destruct,
                            bool has_guard_regions, bool custom_deleter,
                            bool empty_deleter)
+#ifdef V8_ENABLE_SANDBOX
+    : buffer_start_(buffer_start ? buffer_start : EmptyBackingStoreBuffer()),
+#else
     : buffer_start_(buffer_start),
+#endif  // V8_ENABLE_SANDBOX
       byte_length_(byte_length),
       max_byte_length_(max_byte_length),
       byte_capacity_(byte_capacity),
@@ -183,7 +187,11 @@ BackingStore::BackingStore(void* buffer_start, size_t byte_length,
 BackingStore::~BackingStore() {
   GlobalBackingStoreRegistry::Unregister(this);
 
+#ifdef V8_ENABLE_SANDBOX
+  if (buffer_start_ == EmptyBackingStoreBuffer()) {
+#else
   if (buffer_start_ == nullptr) {
+#endif  // V8_ENABLE_SANDBOX
     Clear();
     return;
   }

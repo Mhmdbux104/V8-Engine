@@ -875,3 +875,21 @@ TEST(ArrayBuffer_FixedLength) {
   CHECK_EQ(32, sab->MaxByteLength());
   CHECK_EQ(sab->MaxByteLength(), sab->GetBackingStore()->MaxByteLength());
 }
+
+TEST(Regress13488) {
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  v8::HandleScope handle_scope(isolate);
+
+  v8::Local<v8::ArrayBuffer> ab =
+      CompileRun("new ArrayBuffer();").As<v8::ArrayBuffer>();
+
+  CHECK_EQ(ab->GetBackingStore()->Data(), ab->Data());
+
+  std::unique_ptr<v8::BackingStore> backing_store =
+      v8::ArrayBuffer::NewBackingStore(nullptr, 0,
+                                       v8::BackingStore::EmptyDeleter, nullptr);
+  v8::Local<v8::ArrayBuffer> buf =
+      v8::ArrayBuffer::New(isolate, std::move(backing_store));
+  CHECK_EQ(buf->Data(), buf->GetBackingStore()->Data());
+}
