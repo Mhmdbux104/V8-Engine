@@ -668,6 +668,7 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
       CASE(LoadStackCheckOffset)
       CASE(LoadFramePointer)
       CASE(LoadParentFramePointer)
+      CASE(LoadIsolateRoot)
       CASE(UnalignedLoad)
       CASE(UnalignedStore)
       CASE(Int32PairAdd)

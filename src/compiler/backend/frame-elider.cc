@@ -29,6 +29,13 @@ void FrameElider::MarkBlocks() {
         block->mark_needs_frame();
         break;
       }
+      if (instr->arch_opcode() == ArchOpcode::kArchStackSlot &&
+          instr->InputAt(0)->IsImmediate() &&
+          code_->GetImmediate(ImmediateOperand::cast(instr->InputAt(0)))
+                  .ToInt32() > 0) {
+        block->mark_needs_frame();
+        break;
+      }
     }
   }
 }

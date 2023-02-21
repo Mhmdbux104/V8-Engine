@@ -292,6 +292,10 @@ class WasmGraphAssembler : public GraphAssembler {
                              effect(), control()));
   }
 
+  Node* LoadIsolateRoot() {
+    return AddNode(graph()->NewNode(mcgraph()->machine()->LoadIsolateRoot()));
+  }
+
   SimplifiedOperatorBuilder* simplified() override { return &simplified_; }
 
  private:
