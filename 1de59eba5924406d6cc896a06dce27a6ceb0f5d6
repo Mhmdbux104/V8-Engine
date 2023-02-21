@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a5edea6_a362785a",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-21T15:55:50Z",
+      "side": 1,
+      "message": "Is it a good idea to drop ALIGN_TO_ALLOCATION_ALIGNMENT or shouldn\u0027t we still keep it around for 8gb cage experiments?",
+      "revId": "1de59eba5924406d6cc896a06dce27a6ceb0f5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb5e0a5_fd9fb302",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-21T15:55:50Z",
+      "side": 1,
+      "message": "We could put a filler object into `[limit, original_limit[` directly on allocation. Then we wouldn\u0027t need to handle this case here. I guess we could also just put a filler here for `[top, original_limit[` - but IMHO it\u0027s simpler to understand if only the LAB itself `[top, limit[` isn\u0027t iterable but everything else is.",
+      "revId": "1de59eba5924406d6cc896a06dce27a6ceb0f5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bce76ef_37789e3c",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-21T15:55:50Z",
+      "side": 1,
+      "message": "I guess we could bail out here as well, then we don\u0027t need `top()` condition in RawRefillLabMain.",
+      "revId": "1de59eba5924406d6cc896a06dce27a6ceb0f5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77867057_4b91c791",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-21T15:55:50Z",
+      "side": 1,
+      "message": "This seems to be dead code right now. I would simply DCHECK here that we are in the new space and add a comment that we don\u0027t need black allocation because of that right now.",
+      "revId": "1de59eba5924406d6cc896a06dce27a6ceb0f5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de82e76e_ab906f90",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-21T15:55:50Z",
+      "side": 1,
+      "message": "I guess we don\u0027t even need to check `SupportsExtendingLAB()`. TryExtendLAB will anyways fail when limit \u003d\u003d original_limit. Then this whole feature would be gated by the `SupportsExtendingLAB()` invocation in `TryAllocationFromFreeListMain` alone.",
+      "revId": "1de59eba5924406d6cc896a06dce27a6ceb0f5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
