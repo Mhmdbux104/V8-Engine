@@ -20,6 +20,8 @@ namespace cppgc {
 
 namespace subtle {
 class HeapConsistency;
+template <typename T>
+class TaggedMember;
 }  // namespace subtle
 
 class Visitor;
@@ -280,9 +282,7 @@ class V8_TRIVIAL_ABI BasicMember final : private MemberBase<StorageType>,
     return result;
   }
 
-  V8_INLINE const T** GetSlotForTesting() const {
-    return reinterpret_cast<const T**>(Base::GetRawSlot());
-  }
+  V8_INLINE const T** GetSlotForTesting() const { return GetSlot(); }
 
   V8_INLINE RawStorage GetRawStorage() const {
     return Base::GetRawStorage();
@@ -299,6 +299,10 @@ class V8_TRIVIAL_ABI BasicMember final : private MemberBase<StorageType>,
     AssigningWriteBarrier();
     this->CheckPointer(Get());
     return *this;
+  }
+
+  V8_INLINE const T** GetSlot() const {
+    return reinterpret_cast<const T**>(Base::GetRawSlot());
   }
 
   V8_INLINE const T* GetRawAtomic() const {
@@ -323,6 +327,8 @@ class V8_TRIVIAL_ABI BasicMember final : private MemberBase<StorageType>,
   V8_INLINE T* GetFromGC() const { return Get(); }
 
   friend class cppgc::subtle::HeapConsistency;
+  template <typename T1>
+  friend class cppgc::subtle::TaggedMember;
   friend class cppgc::Visitor;
   template <typename U>
   friend struct cppgc::TraceTrait;
