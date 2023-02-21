@@ -52,6 +52,46 @@
       "parentUuid": "d248a96b_2b5ee81c",
       "revId": "8b944d4b3116dd7c79313a209c5f31142b93d72f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b9a4b6_3daa45f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-21T10:58:05Z",
+      "side": 1,
+      "message": "Wasm flags LGTM; adding Jakob and Manos for inlining flags.",
+      "revId": "8b944d4b3116dd7c79313a209c5f31142b93d72f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd8eea75_35efdd5f",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-21T10:58:05Z",
+      "side": 1,
+      "message": "+Jakob / Manos: Since WasmGC is marked experimental, I guess it makes sense to also mark (speculative) inlining as experimental.",
+      "range": {
+        "startLine": 1218,
+        "startChar": 0,
+        "endLine": 1219,
+        "endChar": 75
+      },
+      "revId": "8b944d4b3116dd7c79313a209c5f31142b93d72f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
