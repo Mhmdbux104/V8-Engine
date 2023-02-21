@@ -704,7 +704,9 @@ RpoNumber CodeGenerator::ComputeBranchInfo(BranchInfo* branch,
     return true_rpo;
   }
   FlagsCondition condition = FlagsConditionField::decode(instr->opcode());
-  if (IsNextInAssemblyOrder(true_rpo)) {
+  if (IsNextInAssemblyOrder(true_rpo) || instructions()
+                                             ->InstructionBlockAt(false_rpo)
+                                             ->IsLoopHeaderInAssemblyOrder()) {
     // true block is next, can fall through if condition negated.
     std::swap(true_rpo, false_rpo);
     condition = NegateFlagsCondition(condition);
