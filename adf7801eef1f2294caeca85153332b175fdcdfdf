@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b03bfca5_40ee6c36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-21T15:01:33Z",
+      "side": 1,
+      "message": "Ad discussed offline I refactored `StringForwardingTableCleaner` now to not expose a single `Run` method. This should make it more obvious at the call-site what\u0027s happening.\nI think all the previous comments are obsoleted by this change.",
+      "revId": "adf7801eef1f2294caeca85153332b175fdcdfdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
