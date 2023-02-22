@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c933b9_298e992e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2023-02-22T06:07:21Z",
+      "side": 1,
+      "message": "Hi Yahan, Can you access the issue now?",
+      "parentUuid": "9d6f4a72_37ef4fcb",
+      "revId": "eee815cd7ee0a440971eb3e294cea71f3679049c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cba2f08_caf02ff3",
