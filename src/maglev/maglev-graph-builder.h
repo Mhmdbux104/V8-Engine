@@ -17,6 +17,7 @@
 #include "src/compiler/backend/code-generator.h"
 #include "src/compiler/bytecode-analysis.h"
 #include "src/compiler/bytecode-liveness-map.h"
+#include "src/compiler/feedback-source.h"
 #include "src/compiler/heap-refs.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/processed-feedback.h"
@@ -1406,10 +1407,14 @@ class MaglevGraphBuilder {
                                 CallArguments& args,
                                 const compiler::FeedbackSource& feedback_source,
                                 SpeculationMode speculation_mode);
-  ReduceResult TryBuildCallKnownJSFunction(compiler::JSFunctionRef function,
-                                           CallArguments& args);
-  ReduceResult TryBuildInlinedCall(compiler::JSFunctionRef function,
-                                   CallArguments& args);
+  ReduceResult TryBuildCallKnownJSFunction(
+      compiler::JSFunctionRef function, CallArguments& args,
+      const compiler::FeedbackSource& feedback_source);
+  bool ShouldInlineCall(compiler::JSFunctionRef function,
+                        const compiler::FeedbackSource& feedback_source);
+  ReduceResult TryBuildInlinedCall(
+      compiler::JSFunctionRef function, CallArguments& args,
+      const compiler::FeedbackSource& feedback_source);
   ValueNode* BuildGenericCall(ValueNode* target, ValueNode* context,
                               Call::TargetType target_type,
                               const CallArguments& args,
