@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db7dfd3_5b386967",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-02-22T11:41:07Z",
+      "side": 1,
+      "message": "LGTM with a couple of questions to check my understanding.",
+      "revId": "7a6c8bf00fb29c73742b81aef85e63c489d197f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c3b9424_89707d99",
@@ -49,6 +66,47 @@
       "side": 1,
       "message": "Good question, my understanding from here (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm/assembler-arm.cc;l\u003d539;drc\u003de1591f7e48004bf610e6e53a4f213d032e221f23;bpv\u003d1;bpt\u003d1) is that there\u0027s just the one Q scratch register, and you could have more than one D register. For anything more than one register, we would need to allocate more temp registers. Thibaud, or Arm folks should correct me if that\u0027s incorrect.",
       "parentUuid": "3c3b9424_89707d99",
+      "revId": "7a6c8bf00fb29c73742b81aef85e63c489d197f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1cc8061_e0a88505",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2485,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-02-22T11:41:07Z",
+      "side": 1,
+      "message": "That sounds correct to me.\nI am also wondering why this uses more temp registers than the Liftoff implementation. Is it expected to be more efficient (because of fewer data dependencies maybe?)",
+      "parentUuid": "ec8a2cf6_c9f139f5",
+      "revId": "7a6c8bf00fb29c73742b81aef85e63c489d197f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09de52ac_66886981",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2489,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-02-22T11:41:07Z",
+      "side": 1,
+      "message": "If I understand the spec correctly we would be expected to generate a vsdot instruction here and below, right? Is this temporary until vsdot is supported by the arm assembler?",
+      "range": {
+        "startLine": 2486,
+        "startChar": 0,
+        "endLine": 2489,
+        "endChar": 66
+      },
       "revId": "7a6c8bf00fb29c73742b81aef85e63c489d197f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
