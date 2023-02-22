@@ -39,6 +39,30 @@
       },
       "revId": "99f422bf3449e36b3e42aff5b5ef561651937256",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa1fe027_4c038e65",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3702,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-22T15:45:35Z",
+      "side": 1,
+      "message": "actually, you don\u0027t need to compare via `object()` here, refs have an `equals()` method too",
+      "parentUuid": "b61181cb_b52eb97e",
+      "range": {
+        "startLine": 3702,
+        "startChar": 27,
+        "endLine": 3702,
+        "endChar": 33
+      },
+      "revId": "99f422bf3449e36b3e42aff5b5ef561651937256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
