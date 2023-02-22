@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2609598e_ce9f11ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-02-22T08:46:36Z",
+      "side": 1,
+      "message": "Thanks Leszek. Liviu, PTAL!",
+      "revId": "894e39eb8fffecc52e4742b07953ab3e7ab5e4f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
