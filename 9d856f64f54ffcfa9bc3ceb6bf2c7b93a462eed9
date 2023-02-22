@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc68e8d_f163d654",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-22T10:32:05Z",
+      "side": 1,
+      "message": "Some code modernization that might even have an effect on performance; PTAL.",
+      "revId": "9d856f64f54ffcfa9bc3ceb6bf2c7b93a462eed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
