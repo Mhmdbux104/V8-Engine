@@ -19,10 +19,14 @@ class MaglevPhiRepresentationSelector {
   explicit MaglevPhiRepresentationSelector(MaglevGraphBuilder* builder)
       : builder_(builder),
         new_nodes_current_block_start_(builder->zone()),
-        new_nodes_current_block_end_(builder->zone()) {}
+        new_nodes_current_block_end_(builder->zone()),
+        required_conversions_(builder->zone()) {}
 
   void PreProcessGraph(Graph* graph) {}
-  void PostProcessGraph(Graph* graph) { MergeNewNodesInBlock(current_block_); }
+  void PostProcessGraph(Graph* graph) {
+    MergeNewNodesInBlock(current_block_);
+    FixRequiredConversions();
+  }
   void PreProcessBasicBlock(BasicBlock* block) {
     MergeNewNodesInBlock(current_block_);
     current_block_ = block;
@@ -52,6 +56,41 @@ class MaglevPhiRepresentationSelector {
   template <class NodeT>
   void UpdateNodeInputs(NodeT* n) {
     NodeBase* node = static_cast<NodeBase*>(n);
+
+    if (IsUntagging(NodeBase::opcode_of<NodeT>) &&
+        node->input(0).node()->Is<Phi>() &&
+        node->input(0).node()->value_representation() !=
+            ValueRepresentation::kTagged) {
+      // This node is an untagging of a Phi that was untagged. We don't update
+      // its input, because retagging the Phi would defeat the purpose of phi
+      // untagging. Users of this node will take care of changing it based on
+      // the Phi new representation. However, if this untagging is unused, then
+      // we need to kill it, because 1) it's unused and 2) its input it untagged
+      // even though the node expects it to be tagged. However, because we don't
+      // have uses yet, we always kill {node}, and we'll let the users revive it
+      // if they need it.
+      node->kill();
+      if constexpr (std::is_same_v<NodeT, CheckedSmiUntag>) {
+        // CheckedSmiUntag for untagged Float64 phi is an exception because it's
+        // sometimes used for truncations. For instance, consider:
+        //    phi = x || 0;
+        //    return phi | 0;
+        // Where `x` is a Float64, but which was always 0.0 during feedback
+        // collection. Then, `phi` was always a Smi during feedback collection,
+        // and the graph builder will insert a CheckedSmiUntag for `phi | 0`.
+        // However, given that `x` is a Float64, `phi` will be untagged to
+        // Float64 representation, and it could actually be something else than
+        // an int, which `phi | 0` should have truncated. In that case, a
+        // CheckedSmiUntag without uses should instead become a
+        // CheckedTruncateFloat64ToInt32, which will deopt if the Float64 cannot
+        // be converted to a Int32 without loosing precision.
+        if (node->input(0).node()->value_representation() ==
+            ValueRepresentation::kFloat64) {
+          required_conversions_.push_back(n);
+        }
+      }
+    }
+
     for (int i = 0; i < node->input_count(); i++) {
       ValueNode* input = node->input(i).node();
       if (IsUntagging(input->opcode()) && input->input(0).node()->Is<Phi>() &&
@@ -108,6 +147,11 @@ class MaglevPhiRepresentationSelector {
   // header.
   void FixLoopPhisBackedge(BasicBlock* block);
 
+  // Ensures that unused conversion that have a noticable side effect (like
+  // CheckedSmiUntag(float64_phi), which should ensure that float64_phi is a
+  // int) are kept in the graph, despite having no uses.
+  void FixRequiredConversions();
+
   MaglevGraphBuilder* builder_ = nullptr;
   BasicBlock* current_block_ = nullptr;
 
@@ -119,6 +163,12 @@ class MaglevPhiRepresentationSelector {
   // inserted respectively at the begining and the end of the current block.
   ZoneVector<Node*> new_nodes_current_block_start_;
   ZoneVector<Node*> new_nodes_current_block_end_;
+
+  // {required_conversions_} stores conversions from tagged Phis to something,
+  // which, if unused, should still be updated and kept in the graph. Such
+  // conversions usually act as truncations (such as CheckedSmiUntag or
+  // CheckedTruncateNumberToInt32).
+  ZoneVector<ValueNode*> required_conversions_;
 };
 
 }  // namespace maglev
