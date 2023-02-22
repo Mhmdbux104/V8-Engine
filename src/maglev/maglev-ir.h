@@ -1287,6 +1287,7 @@ class NodeBase : public ZoneObject {
 
   bool is_dead() const { return IsDeadField::decode(bitfield_); }
   void kill() { bitfield_ = IsDeadField::update(bitfield_, 1); }
+  void ensure_alive() { bitfield_ = IsDeadField::update(bitfield_, 0); }
 
  protected:
   explicit NodeBase(uint64_t bitfield) : bitfield_(bitfield) {}

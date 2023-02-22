@@ -191,6 +191,11 @@ ValueNode* MaglevPhiRepresentationSelector::GetInputReplacement(
   // don't handle them in GetOpcodeForCheckedConversion).
   DCHECK_NE(to_repr, ValueRepresentation::kUint32);
 
+  // The conversion should have been killed when it was first visited by
+  // UpdateNodeInputs, in anticipation that it could be unused. If we are here,
+  // then it's not actually unused, so we make it alive again.
+  old_conversion->ensure_alive();
+
   if (from_repr == ValueRepresentation::kTagged) {
     // The Phi hasn't been untagged, so we leave the conversion as it is.
     return old_conversion;
@@ -268,6 +273,26 @@ void MaglevPhiRepresentationSelector::FixLoopPhisBackedge(BasicBlock* block) {
                               current_block_, NewNodePosition::kEnd));
       }
     }
+  }
+}
+
+void MaglevPhiRepresentationSelector::FixRequiredConversions() {
+  for (ValueNode* node : required_conversions_) {
+    DCHECK(node->input(0).node()->Is<Phi>() &&
+           node->input(0).node()->value_representation() ==
+               ValueRepresentation::kFloat64);
+    if (!node->is_dead()) {
+      // This conversion is actually used and revived.
+      continue;
+    }
+    // Reviving the conversion.
+    node->ensure_alive();
+    // Changing the conversion to adapt to its input.
+    // For now, we only handle CheckedSmiUntag. If other similar conversions
+    // were added, we should here switch on the opcode.
+    DCHECK(node->Is<CheckedSmiUntag>());
+    node->OverwriteWith(Opcode::kCheckedTruncateFloat64ToInt32,
+                        CheckedTruncateFloat64ToInt32::kProperties);
   }
 }
 
