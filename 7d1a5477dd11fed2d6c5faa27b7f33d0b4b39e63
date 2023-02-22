@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9db83e5f_69196fef",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3235,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-02-22T16:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40f4147c_e0209523",
+      "revId": "7d1a5477dd11fed2d6c5faa27b7f33d0b4b39e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "267e834a_c5f6ff49",
@@ -88,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c122993_3d9e806f",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3597,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-02-22T16:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "719be717_d237257a",
+      "revId": "7d1a5477dd11fed2d6c5faa27b7f33d0b4b39e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f44f9ce5_acf03a94",
@@ -119,6 +155,24 @@
       "side": 1,
       "message": "Same here. I added `UpdateOnCentralStackFlag()` initially, but it caused a crash. I\u0027m still thinking why it happens.",
       "parentUuid": "f44f9ce5_acf03a94",
+      "revId": "7d1a5477dd11fed2d6c5faa27b7f33d0b4b39e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61fddc4_415a7d64",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4595,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-02-22T16:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad734942_9743fb66",
       "revId": "7d1a5477dd11fed2d6c5faa27b7f33d0b4b39e63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
