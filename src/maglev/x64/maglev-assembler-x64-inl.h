@@ -181,6 +181,8 @@ void MaglevAssembler::PushReverse(T... vals) {
   detail::PushAllHelper<T...>::PushReverse(this, vals...);
 }
 
+inline void MaglevAssembler::BindCallTarget(Label* label) { bind(label); }
+
 inline void MaglevAssembler::BindJumpTarget(Label* label) { bind(label); }
 
 inline void MaglevAssembler::BindBlock(BasicBlock* block) {
@@ -454,6 +456,10 @@ inline void MaglevAssembler::CompareInt32(Register reg, int32_t imm) {
 
 inline void MaglevAssembler::CompareInt32(Register src1, Register src2) {
   cmpl(src1, src2);
+}
+
+inline void MaglevAssembler::CallSelf() {
+  Call(code_gen_state()->entry_label());
 }
 
 inline void MaglevAssembler::Jump(Label* target, Label::Distance distance) {

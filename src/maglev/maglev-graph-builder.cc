@@ -3659,6 +3659,20 @@ ValueNode* MaglevGraphBuilder::BuildGenericCall(
   }
 }
 
+ValueNode* MaglevGraphBuilder::BuildCallSelf(compiler::JSFunctionRef function,
+                                             CallArguments& args) {
+  DCHECK(compilation_unit_->shared_function_info().object().equals(
+      function.shared(broker()).object()));
+  ValueNode* receiver = GetConvertReceiver(function, args);
+  size_t input_count = args.count() + CallSelf::kFixedInputCount;
+  CallSelf* call =
+      CreateNewNode<CallSelf>(input_count, broker(), function, receiver);
+  for (int i = 0; i < static_cast<int>(args.count()); i++) {
+    call->set_arg(i, GetTaggedValue(args[i]));
+  }
+  return AddNode(call);
+}
+
 ReduceResult MaglevGraphBuilder::TryBuildCallKnownJSFunction(
     compiler::JSFunctionRef function, CallArguments& args) {
   // Don't inline CallFunction stub across native contexts.
@@ -3669,6 +3683,10 @@ ReduceResult MaglevGraphBuilder::TryBuildCallKnownJSFunction(
     // TODO(victorgomes): Maybe inline the spread stub? Or call known function
     // directly if arguments list is an array.
     return ReduceResult::Fail();
+  }
+  if (compilation_unit_->shared_function_info().object().equals(
+          function.shared(broker()).object())) {
+    return BuildCallSelf(function, args);
   }
   if (v8_flags.maglev_inlining) {
     RETURN_IF_DONE(TryBuildInlinedCall(function, args));

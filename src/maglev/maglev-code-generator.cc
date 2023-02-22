@@ -608,6 +608,8 @@ class MaglevCodeGeneratingNodeProcessor {
     code_gen_state()->set_untagged_slots(graph->untagged_stack_slots());
     code_gen_state()->set_tagged_slots(graph->tagged_stack_slots());
 
+    __ BindCallTarget(code_gen_state()->entry_label());
+
     if (v8_flags.maglev_break_on_entry) {
       __ DebugBreak();
     }
