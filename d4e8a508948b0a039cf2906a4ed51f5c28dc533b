@@ -34,6 +34,24 @@
       "parentUuid": "9a5e80e5_ad22083c",
       "revId": "d4e8a508948b0a039cf2906a4ed51f5c28dc533b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f646c16_eeb51ff4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-02-22T15:31:33Z",
+      "side": 1,
+      "message": "Will do it in a different (small) CL, since it is unrelated to this.",
+      "parentUuid": "6d83c96f_b060e9cd",
+      "revId": "d4e8a508948b0a039cf2906a4ed51f5c28dc533b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
