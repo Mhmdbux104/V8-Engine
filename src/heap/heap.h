@@ -1035,10 +1035,18 @@ class Heap {
   // garbage collection and is usually only performed as part of
   // (de)serialization or heap verification.
 
+  // The GarbageCollector parameter (where applicable) is only used to determine
+  // which stack pointers to follow, in case of conservative stack scanning.
+  // For MARK_COMPACTOR all pointers are followed, whereas for young generation
+  // collectors only pointers to objects in the young generation are followed.
+
   // Iterates over the strong roots and the weak roots.
-  void IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options);
-  void IterateRootsIncludingClients(RootVisitor* v,
-                                    base::EnumSet<SkipRoot> options);
+  void IterateRoots(
+      RootVisitor* v, base::EnumSet<SkipRoot> options,
+      GarbageCollector collector = GarbageCollector::MARK_COMPACTOR);
+  void IterateRootsIncludingClients(
+      RootVisitor* v, base::EnumSet<SkipRoot> options,
+      GarbageCollector collector = GarbageCollector::MARK_COMPACTOR);
 
   // Iterates over entries in the smi roots list.  Only interesting to the
   // serializer/deserializer, since GC does not care about smis.
@@ -1049,9 +1057,12 @@ class Heap {
   void IterateBuiltins(RootVisitor* v);
 
   enum class ScanStackMode { kNone, kFromMarker, kComplete };
-  void IterateStackRoots(RootVisitor* v, ScanStackMode stack_mode);
-  void IterateStackRootsIncludingClients(RootVisitor* v,
-                                         ScanStackMode stack_mode);
+  void IterateStackRoots(
+      RootVisitor* v, ScanStackMode stack_mode,
+      GarbageCollector collector = GarbageCollector::MARK_COMPACTOR);
+  void IterateStackRootsIncludingClients(
+      RootVisitor* v, ScanStackMode stack_mode,
+      GarbageCollector collector = GarbageCollector::MARK_COMPACTOR);
 
   // ===========================================================================
   // Remembered set API. =======================================================

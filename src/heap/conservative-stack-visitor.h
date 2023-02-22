@@ -6,6 +6,7 @@
 #define V8_HEAP_CONSERVATIVE_STACK_VISITOR_H_
 
 #include "include/v8-internal.h"
+#include "src/common/globals.h"
 #include "src/heap/base/stack.h"
 
 namespace v8 {
@@ -16,7 +17,13 @@ class RootVisitor;
 class V8_EXPORT_PRIVATE ConservativeStackVisitor
     : public ::heap::base::StackVisitor {
  public:
-  ConservativeStackVisitor(Isolate* isolate, RootVisitor* delegate);
+  // The GarbageCollector parameter is only used to determine which stack
+  // pointers to follow. For MARK_COMPACTOR all pointers are followed, whereas
+  // for young generation collectors only pointers to objects in the young
+  // generation are followed.
+  ConservativeStackVisitor(
+      Isolate* isolate, RootVisitor* delegate,
+      GarbageCollector collector = GarbageCollector::MARK_COMPACTOR);
 
   void VisitPointer(const void* pointer) final;
 
@@ -25,6 +32,7 @@ class V8_EXPORT_PRIVATE ConservativeStackVisitor
 
   Isolate* isolate_ = nullptr;
   RootVisitor* delegate_ = nullptr;
+  GarbageCollector collector_;
 };
 
 }  // namespace internal

@@ -16,8 +16,9 @@ namespace v8 {
 namespace internal {
 
 ConservativeStackVisitor::ConservativeStackVisitor(Isolate* isolate,
-                                                   RootVisitor* delegate)
-    : isolate_(isolate), delegate_(delegate) {}
+                                                   RootVisitor* delegate,
+                                                   GarbageCollector collector)
+    : isolate_(isolate), delegate_(delegate), collector_(collector) {}
 
 void ConservativeStackVisitor::VisitPointer(const void* pointer) {
   auto address = reinterpret_cast<Address>(const_cast<void*>(pointer));
@@ -33,7 +34,7 @@ void ConservativeStackVisitor::VisitConservativelyIfPointer(Address address) {
   Address base_ptr;
 #ifdef V8_ENABLE_INNER_POINTER_RESOLUTION_MB
   base_ptr = isolate_->heap()->mark_compact_collector()->FindBasePtrForMarking(
-      address);
+      address, collector_);
 #else
 #error "Some inner pointer resolution mechanism is needed"
 #endif  // V8_ENABLE_INNER_POINTER_RESOLUTION_MB
