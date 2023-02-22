@@ -307,9 +307,9 @@ class HeapObjectsMap {
   Heap* heap() const { return heap_; }
 
   SnapshotObjectId FindEntry(Address addr);
-  SnapshotObjectId FindOrAddEntry(Address addr,
-                                  unsigned int size,
-                                  bool accessed = true);
+  SnapshotObjectId FindOrAddEntry(Address addr, unsigned int size,
+                                  bool accessed = true,
+                                  bool is_embedder_object = false);
   SnapshotObjectId FindMergedNativeEntry(NativeObject addr);
   void AddMergedNativeEntry(NativeObject addr, Address canonical_addr);
   bool MoveObject(Address from, Address to, int size);
@@ -320,6 +320,10 @@ class HeapObjectsMap {
   SnapshotObjectId get_next_id() {
     next_id_ += kObjectIdStep;
     return next_id_ - kObjectIdStep;
+  }
+  SnapshotObjectId get_next_embedder_id() {
+    next_embedder_id_ += kObjectIdStep;
+    return next_embedder_id_ - kObjectIdStep;
   }
 
   void StopHeapObjectsTracking();
@@ -332,6 +336,7 @@ class HeapObjectsMap {
   static const SnapshotObjectId kGcRootsObjectId;
   static const SnapshotObjectId kGcRootsFirstSubrootId;
   static const SnapshotObjectId kFirstAvailableObjectId;
+  static const SnapshotObjectId kFirstAvailableEmbedderId;
 
   void UpdateHeapObjectsMap();
   void RemoveDeadEntries();
@@ -348,6 +353,7 @@ class HeapObjectsMap {
   };
 
   SnapshotObjectId next_id_;
+  SnapshotObjectId next_embedder_id_;
   // TODO(jkummerow): Use a map that uses {Address} as the key type.
   base::HashMap entries_map_;
   std::vector<EntryInfo> entries_;

@@ -6,6 +6,7 @@
 
 #include "include/cppgc/allocation.h"
 #include "include/cppgc/cross-thread-persistent.h"
+#include "include/cppgc/custom-space.h"
 #include "include/cppgc/garbage-collected.h"
 #include "include/cppgc/name-provider.h"
 #include "include/cppgc/persistent.h"
@@ -23,6 +24,17 @@
 #include "test/unittests/heap/cppgc-js/unified-heap-utils.h"
 #include "test/unittests/heap/heap-utils.h"
 
+namespace cppgc {
+
+class CustomSpaceForTest : public CustomSpace<CustomSpaceForTest> {
+ public:
+  static constexpr size_t kSpaceIndex = 0;
+};
+
+constexpr size_t CustomSpaceForTest::kSpaceIndex;
+
+}  // namespace cppgc
+
 namespace v8 {
 namespace internal {
 
@@ -30,6 +42,10 @@ namespace {
 
 class UnifiedHeapSnapshotTest : public UnifiedHeapTest {
  public:
+  UnifiedHeapSnapshotTest() = default;
+  explicit UnifiedHeapSnapshotTest(
+      std::vector<std::unique_ptr<cppgc::CustomSpaceBase>> custom_spaces)
+      : UnifiedHeapTest(std::move(custom_spaces)) {}
   const v8::HeapSnapshot* TakeHeapSnapshot() {
     v8::HeapProfiler* heap_profiler = v8_isolate()->GetHeapProfiler();
     return heap_profiler->TakeHeapSnapshot(nullptr, nullptr,
@@ -52,6 +68,20 @@ bool IsValidSnapshot(const v8::HeapSnapshot* snapshot, int depth = 3) {
     }
   }
   return unretained_entries_count == 0;
+}
+
+// Returns the IDs of all entries in the snapshot with the given name.
+std::vector<SnapshotObjectId> GetIds(const v8::HeapSnapshot& snapshot,
+                                     std::string name) {
+  const HeapSnapshot& heap_snapshot =
+      reinterpret_cast<const HeapSnapshot&>(snapshot);
+  std::vector<SnapshotObjectId> result;
+  for (const HeapEntry& entry : heap_snapshot.entries()) {
+    if (entry.name() == name) {
+      result.push_back(entry.id());
+    }
+  }
+  return result;
 }
 
 bool ContainsRetainingPath(const v8::HeapSnapshot& snapshot,
@@ -142,6 +172,82 @@ TEST_F(UnifiedHeapSnapshotTest, RetainedByCppRoot) {
   EXPECT_TRUE(IsValidSnapshot(snapshot));
   EXPECT_TRUE(ContainsRetainingPath(
       *snapshot, {kExpectedCppRootsName, GetExpectedName<GCed>()}));
+}
+
+TEST_F(UnifiedHeapSnapshotTest, ConsistentId) {
+  cppgc::Persistent<GCed> gced =
+      cppgc::MakeGarbageCollected<GCed>(allocation_handle());
+  const v8::HeapSnapshot* snapshot1 = TakeHeapSnapshot();
+  EXPECT_TRUE(IsValidSnapshot(snapshot1));
+  const v8::HeapSnapshot* snapshot2 = TakeHeapSnapshot();
+  EXPECT_TRUE(IsValidSnapshot(snapshot2));
+  std::vector<SnapshotObjectId> ids1 =
+      GetIds(*snapshot1, GetExpectedName<GCed>());
+  std::vector<SnapshotObjectId> ids2 =
+      GetIds(*snapshot2, GetExpectedName<GCed>());
+  EXPECT_EQ(ids1.size(), size_t{1});
+  EXPECT_EQ(ids2.size(), size_t{1});
+  EXPECT_EQ(ids1[0], ids2[0]);
+}
+
+class UnifiedHeapWithCustomSpaceSnapshotTest : public UnifiedHeapSnapshotTest {
+ public:
+  static std::vector<std::unique_ptr<cppgc::CustomSpaceBase>>
+  GetCustomSpaces() {
+    std::vector<std::unique_ptr<cppgc::CustomSpaceBase>> custom_spaces;
+    custom_spaces.emplace_back(std::make_unique<cppgc::CustomSpaceForTest>());
+    return custom_spaces;
+  }
+  UnifiedHeapWithCustomSpaceSnapshotTest()
+      : UnifiedHeapSnapshotTest(GetCustomSpaces()) {}
+};
+
+TEST_F(UnifiedHeapWithCustomSpaceSnapshotTest, ConsistentIdAfterCompaction) {
+  // Allocate some objects that will be thrown away by the GC, so that there's
+  // somewhere for the compactor to move stuff to.
+  std::vector<cppgc::Persistent<GCed>> trash;
+  for (int i = 0; i < 10; ++i) {
+    trash.push_back(cppgc::MakeGarbageCollected<GCed>(allocation_handle()));
+  }
+
+  // Create the one object which we'll actually test.
+  cppgc::Persistent<GCed> gced =
+      cppgc::MakeGarbageCollected<GCed>(allocation_handle());
+
+  GCed* original_pointer = gced.Get();
+
+  // Release the persistent references to the other objects.
+  trash.clear();
+
+  // This first snapshot should not trigger compaction of the cppgc heap because
+  // the heap is still very small.
+  const v8::HeapSnapshot* snapshot1 = TakeHeapSnapshot();
+  EXPECT_TRUE(IsValidSnapshot(snapshot1));
+  EXPECT_EQ(original_pointer, gced.Get());
+
+  // Manually run a GC with compaction. The GCed object should move.
+  {
+    DisableConservativeStackScanningScopeForTesting allow_compaction(
+        isolate()->heap());
+    CppHeap::From(isolate()->heap()->cpp_heap())
+        ->compactor()
+        .EnableForNextGCForTesting();
+    isolate()->heap()->CollectAllGarbage(i::Heap::kReduceMemoryFootprintMask,
+                                         i::GarbageCollectionReason::kTesting);
+    EXPECT_NE(original_pointer, gced.Get());
+  }
+
+  // In the second heap snapshot, the moved object should still have the same
+  // ID.
+  const v8::HeapSnapshot* snapshot2 = TakeHeapSnapshot();
+  EXPECT_TRUE(IsValidSnapshot(snapshot2));
+  std::vector<SnapshotObjectId> ids1 =
+      GetIds(*snapshot1, GetExpectedName<GCed>());
+  std::vector<SnapshotObjectId> ids2 =
+      GetIds(*snapshot2, GetExpectedName<GCed>());
+  EXPECT_EQ(ids1.size(), size_t{1});
+  EXPECT_EQ(ids2.size(), size_t{1});
+  EXPECT_EQ(ids1[0], ids2[0]);
 }
 
 TEST_F(UnifiedHeapSnapshotTest, RetainedByCppCrossThreadRoot) {
