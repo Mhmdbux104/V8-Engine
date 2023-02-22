@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de72ee2_0c09976d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-22T15:10:22Z",
+      "side": 1,
+      "message": "Generally looks good",
+      "revId": "9018b8a9f6daad6d1bc05a3941e6158aa4fcf48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34d7ae5f_00065c13",
+        "filename": "src/base/platform/platform-darwin.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-22T15:10:22Z",
+      "side": 1,
+      "message": "I know I have been guiding towards using this header. However, now that I see it, I am not sure there will be any other usages for the forward decls other than from this file. How about we just move the decls here?",
+      "range": {
+        "startLine": 43,
+        "startChar": 23,
+        "endLine": 43,
+        "endChar": 30
+      },
+      "revId": "9018b8a9f6daad6d1bc05a3941e6158aa4fcf48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
