@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acf9cd37_4673db59",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-22T17:40:47Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 1963,
+        "startChar": 31,
+        "endLine": 1963,
+        "endChar": 33
+      },
+      "revId": "4654e1c7a4366c7922304d48d40e3fc5761c2c1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
