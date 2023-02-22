@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2276808e_24a55e69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-22T10:50:17Z",
+      "side": 1,
+      "message": "Because this is about the non-validating path? What would you propose? `Ensure valid immediate to select with type`?",
+      "parentUuid": "96b20ccf_a6d1c119",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "b0b6945e5dabb4dcd342d6b899371e4e357bc39b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "41007f65_c6b2d36e",
