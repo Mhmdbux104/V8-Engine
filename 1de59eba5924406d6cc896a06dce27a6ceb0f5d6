@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74dcb267_efedc2bb",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-22T08:27:16Z",
+      "side": 1,
+      "message": "Done. I don\u0027t even remember why I changed this.",
+      "parentUuid": "0a5edea6_a362785a",
+      "revId": "1de59eba5924406d6cc896a06dce27a6ceb0f5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bb5e0a5_fd9fb302",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-21T15:55:50Z",
       "side": 1,
       "message": "We could put a filler object into `[limit, original_limit[` directly on allocation. Then we wouldn\u0027t need to handle this case here. I guess we could also just put a filler here for `[top, original_limit[` - but IMHO it\u0027s simpler to understand if only the LAB itself `[top, limit[` isn\u0027t iterable but everything else is.",
+      "revId": "1de59eba5924406d6cc896a06dce27a6ceb0f5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc371130_81899ced",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-22T08:27:16Z",
+      "side": 1,
+      "message": "Creating a filler on allocation would make this more similar to what we currently do for Scavenger, so let\u0027s do that.",
+      "parentUuid": "6bb5e0a5_fd9fb302",
       "revId": "1de59eba5924406d6cc896a06dce27a6ceb0f5d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ee7c15_630d2f32",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-22T08:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bce76ef_37789e3c",
+      "revId": "1de59eba5924406d6cc896a06dce27a6ceb0f5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77867057_4b91c791",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00fbd467_d7552510",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-22T08:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77867057_4b91c791",
+      "revId": "1de59eba5924406d6cc896a06dce27a6ceb0f5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de82e76e_ab906f90",
@@ -82,6 +154,24 @@
       "writtenOn": "2023-02-21T15:55:50Z",
       "side": 1,
       "message": "I guess we don\u0027t even need to check `SupportsExtendingLAB()`. TryExtendLAB will anyways fail when limit \u003d\u003d original_limit. Then this whole feature would be gated by the `SupportsExtendingLAB()` invocation in `TryAllocationFromFreeListMain` alone.",
+      "revId": "1de59eba5924406d6cc896a06dce27a6ceb0f5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e60ccbb_50cbc890",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-22T08:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de82e76e_ab906f90",
       "revId": "1de59eba5924406d6cc896a06dce27a6ceb0f5d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
