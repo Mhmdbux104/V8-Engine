@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "966371a4b279dfaeca59429777f7660652e5b11a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84a15869_af9ab4dd",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2765,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-22T14:02:14Z",
+      "side": 1,
+      "message": "I was thinking about this, and I think you may after all have to load kUndefinedValue into NewTargetRegister if the current bytecode has a new.target use.",
+      "range": {
+        "startLine": 2765,
+        "startChar": 5,
+        "endLine": 2765,
+        "endChar": 13
+      },
+      "revId": "966371a4b279dfaeca59429777f7660652e5b11a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
