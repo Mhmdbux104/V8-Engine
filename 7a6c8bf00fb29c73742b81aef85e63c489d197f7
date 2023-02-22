@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46a03fc6_52027375",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2485,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-02-22T20:37:48Z",
+      "side": 1,
+      "message": "I meant both. I don\u0027t see a temp reg in Liftoff? It reuses the scratch reg for the \"low\" and the \"high\" part, which could be converted to TF as:\n\n      __ vmull(NeonS8, scratch, lhs.low(), rhs.low());\n      __ vpadd(Neon16, dst.low(), scratch.low(), scratch.high());\n      __ vmull(NeonS8, scratch, lhs.high(), rhs.high());\n      __ vpadd(Neon16, dst.high(), scratch.low(), scratch.high());",
+      "parentUuid": "3fc027be_65f1b7b5",
+      "revId": "7a6c8bf00fb29c73742b81aef85e63c489d197f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09de52ac_66886981",
         "filename": "src/compiler/backend/arm/code-generator-arm.cc",
         "patchSetId": 1
@@ -143,6 +161,30 @@
       "side": 1,
       "message": "So the problem with this is that I\u0027m not sure I know how to test this on our bots. The vsdot instruction is optional for Armv8.2, and only fully supported for Armv8.3+. While we can test it on the bots for Arm64 because we have an M1, for 32-bit devices, I don\u0027t think that we have anything that would catch issues (for feature detection as well as the instruction encoding). This probably needs more work as we don\u0027t do additional feature detection for Arm32 beyond v8, and maybe we should? Either way seems like we want to start with targeting the base subset of devices first, and feature detect + figure out bots in parallel.",
       "parentUuid": "09de52ac_66886981",
+      "range": {
+        "startLine": 2486,
+        "startChar": 0,
+        "endLine": 2489,
+        "endChar": 66
+      },
+      "revId": "7a6c8bf00fb29c73742b81aef85e63c489d197f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f192fb_d4103f25",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2489,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-02-22T20:37:48Z",
+      "side": 1,
+      "message": "Sounds good, thanks for clarifying!",
+      "parentUuid": "96e540ea_f35e9089",
       "range": {
         "startLine": 2486,
         "startChar": 0,
