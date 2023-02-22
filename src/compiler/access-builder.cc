@@ -232,6 +232,15 @@ FieldAccess AccessBuilder::ForJSFunctionCode() {
 }
 
 // static
+FieldAccess AccessBuilder::ForJSFunctionToString() {
+  FieldAccess access = {kTaggedBase,           JSFunction::kToStringOffset,
+                        Handle<Name>(),        MaybeHandle<Map>(),
+                        Type::OtherInternal(), MachineType::TaggedPointer(),
+                        kPointerWriteBarrier,  "JSFunctionToString"};
+  return access;
+}
+
+// static
 FieldAccess AccessBuilder::ForJSBoundFunctionBoundTargetFunction() {
   FieldAccess access = {
       kTaggedBase,          JSBoundFunction::kBoundTargetFunctionOffset,

@@ -4092,6 +4092,7 @@ Handle<JSFunction> Factory::JSFunctionBuilder::BuildRaw(Handle<Code> code) {
         ReadOnlyRoots(isolate).the_hole_value(), kReleaseStore,
         SKIP_WRITE_BARRIER);
   }
+  function.set_to_string(*factory->empty_string());
 
   // Potentially body initialization.
   factory->InitializeJSObjectBody(

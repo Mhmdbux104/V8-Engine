@@ -34,6 +34,7 @@ extern class JSFunction extends JSFunctionOrBoundFunctionOrWrappedFunction {
   context: Context;
   feedback_cell: FeedbackCell;
   code: Code;
+  to_string: String;
   // Space for the following field may or may not be allocated.
   prototype_or_initial_map: JSReceiver|Map;
 }

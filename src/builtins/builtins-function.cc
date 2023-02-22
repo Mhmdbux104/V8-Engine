@@ -230,7 +230,14 @@ BUILTIN(FunctionPrototypeToString) {
     return *JSBoundFunction::ToString(Handle<JSBoundFunction>::cast(receiver));
   }
   if (receiver->IsJSFunction()) {
-    return *JSFunction::ToString(Handle<JSFunction>::cast(receiver));
+    Handle<JSFunction> function = Handle<JSFunction>::cast(receiver);
+    String to_string = function->to_string();
+    if (to_string.length() > 0) {
+      return function->to_string();
+    }
+    to_string = *JSFunction::ToString(function);
+    function->set_to_string(to_string);
+    return to_string;
   }
   // With the revised toString behavior, all callable objects are valid
   // receivers for this method.

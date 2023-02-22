@@ -1727,6 +1727,7 @@ void JSFunction::JSFunctionPrint(std::ostream& os) {
       os << "\n - bytecode: " << shared().GetBytecodeArray(isolate);
     }
   }
+  os << "\n - to_string: " << Brief(to_string());
 #if V8_ENABLE_WEBASSEMBLY
   if (WasmExportedFunction::IsWasmExportedFunction(*this)) {
     WasmExportedFunction function = WasmExportedFunction::cast(*this);
