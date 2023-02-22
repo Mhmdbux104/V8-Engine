@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "872a5f8da1b72c2e212f4556e3eff26e0e9aa725",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae242573_2a6a547d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-22T09:19:37Z",
+      "side": 1,
+      "message": "Leszek can you PTAL since Camillo is OOO?",
+      "revId": "872a5f8da1b72c2e212f4556e3eff26e0e9aa725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
