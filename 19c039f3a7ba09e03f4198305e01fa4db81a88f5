@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3091ace5_5a0f4b0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-02-22T11:34:46Z",
+      "side": 1,
+      "message": "Credits to Thibaud and Jakob for their contributions to this CL.\nThibaud: PTAL.\nJakob: FYI.",
+      "revId": "19c039f3a7ba09e03f4198305e01fa4db81a88f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
