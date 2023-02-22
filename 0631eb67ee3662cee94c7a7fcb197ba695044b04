@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50632613_daa13aeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-22T09:52:18Z",
+      "side": 1,
+      "message": "well then, PTAL. Split all the macro lists (except structs, where order matters) and also moved all the arrays from heap.h to setup-heap-internal.cc",
+      "revId": "0631eb67ee3662cee94c7a7fcb197ba695044b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

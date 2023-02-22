@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d47cf50_0d371d1b",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-22T09:52:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e44d008_a0fa6075",
+      "revId": "b06a1c7755db3813186476c1d367bede5c6f585c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a0f6741_b885d2a7",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-02-21T16:48:55Z",
       "side": 1,
       "message": "Nit: just `...`.",
+      "range": {
+        "startLine": 183,
+        "startChar": 14,
+        "endLine": 183,
+        "endChar": 24
+      },
+      "revId": "b06a1c7755db3813186476c1d367bede5c6f585c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c127ca_fa1b62c6",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-22T09:52:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a0f6741_b885d2a7",
       "range": {
         "startLine": 183,
         "startChar": 14,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a9dadef_6df55000",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-22T09:52:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bdf251b_5ab596cf",
+      "revId": "b06a1c7755db3813186476c1d367bede5c6f585c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d4fc8ec_670cf7a1",
@@ -88,6 +148,24 @@
       "writtenOn": "2023-02-21T16:48:55Z",
       "side": 1,
       "message": "`struct_table` is used only for AllocateMap/FinalizePartialMap things, you might as well generate the `struct_table` list from non-important structs only. This will simplify further modifications of the set of important objects should it ever happen.",
+      "revId": "b06a1c7755db3813186476c1d367bede5c6f585c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "734c9b97_5dd6f741",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-22T09:52:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d4fc8ec_670cf7a1",
       "revId": "b06a1c7755db3813186476c1d367bede5c6f585c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4daa4dc6_429adfc5",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-22T09:52:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fd550fe_49ffaa4d",
+      "revId": "b06a1c7755db3813186476c1d367bede5c6f585c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fb16d2c_32a5ba69",
@@ -126,6 +222,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ae438c5_d4e0b5cf",
+        "filename": "src/init/heap-symbols.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-22T09:52:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fb16d2c_32a5ba69",
+      "revId": "b06a1c7755db3813186476c1d367bede5c6f585c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34813e52_4d1ed390",
@@ -139,6 +253,24 @@
       "writtenOn": "2023-02-21T16:48:55Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "b06a1c7755db3813186476c1d367bede5c6f585c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec3cfc6_aa26b9ae",
+        "filename": "src/init/heap-symbols.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-22T09:52:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34813e52_4d1ed390",
       "revId": "b06a1c7755db3813186476c1d367bede5c6f585c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
