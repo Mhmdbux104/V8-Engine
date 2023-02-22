@@ -72,6 +72,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d492b6_8891dc0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-02-22T17:06:57Z",
+      "side": 1,
+      "message": "After thorough testing, I can confirm that this fix solves the issue for our customers.\nIn my opinion, we should really consider landing this fix in V8, given that we have probably understood why it is possible to exhaust the EPT without triggering major GCs.\nWhat do you think?",
+      "revId": "39915a54ecd49330136757c5ca376d6b2596790b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fba96af_9063a009",
