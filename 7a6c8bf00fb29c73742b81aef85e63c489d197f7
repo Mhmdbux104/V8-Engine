@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3fc027be_65f1b7b5",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2485,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2023-02-22T19:26:36Z",
+      "side": 1,
+      "message": "Re. extra temp registers, did you mean for Dot or DotAdd? For this operation we use a scratch, and a temp in both liftoff and turbofan. For The DotAdd implementation below, we are using an extra temp because with DefineSameAsIndex, we\u0027re storing the accumulator in dst to use vpadal, and there doesn\u0027t seem to be a way to do that in liftoff.",
+      "parentUuid": "f1cc8061_e0a88505",
+      "revId": "7a6c8bf00fb29c73742b81aef85e63c489d197f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09de52ac_66886981",
         "filename": "src/compiler/backend/arm/code-generator-arm.cc",
         "patchSetId": 1
@@ -101,6 +119,30 @@
       "writtenOn": "2023-02-22T11:41:07Z",
       "side": 1,
       "message": "If I understand the spec correctly we would be expected to generate a vsdot instruction here and below, right? Is this temporary until vsdot is supported by the arm assembler?",
+      "range": {
+        "startLine": 2486,
+        "startChar": 0,
+        "endLine": 2489,
+        "endChar": 66
+      },
+      "revId": "7a6c8bf00fb29c73742b81aef85e63c489d197f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e540ea_f35e9089",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2489,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2023-02-22T19:26:36Z",
+      "side": 1,
+      "message": "So the problem with this is that I\u0027m not sure I know how to test this on our bots. The vsdot instruction is optional for Armv8.2, and only fully supported for Armv8.3+. While we can test it on the bots for Arm64 because we have an M1, for 32-bit devices, I don\u0027t think that we have anything that would catch issues (for feature detection as well as the instruction encoding). This probably needs more work as we don\u0027t do additional feature detection for Arm32 beyond v8, and maybe we should? Either way seems like we want to start with targeting the base subset of devices first, and feature detect + figure out bots in parallel.",
+      "parentUuid": "09de52ac_66886981",
       "range": {
         "startLine": 2486,
         "startChar": 0,
