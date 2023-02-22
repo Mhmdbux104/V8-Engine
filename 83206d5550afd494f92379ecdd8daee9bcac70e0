@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c65a58f_4c0a6cf5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-22T16:53:22Z",
+      "side": 1,
+      "message": "I ran Speedometer multiple times locally and got the same results.\nThese are improvements over ToT (including being able to extend the LAB without going through the free list).\nI\u0027m also doubtful about these results but the improvements were stable locally and I couldn\u0027t find anything wrong in the way I ran the benchmarks.\nWe should have results from pinpoint as well in the next few hours and that should hopefully tell us if this numbers are real or there\u0027s something off.\n\nI don\u0027t think this is just a result of increase the space size since we could already make use of the whole space with the best fit strategy we had in place, especially once we could extend the LAB).\n\nIf you prefer to wait until pinpoint returns, that\u0027s fine.",
+      "parentUuid": "61a1173d_39e1e52d",
+      "range": {
+        "startLine": 22,
+        "startChar": 45,
+        "endLine": 22,
+        "endChar": 50
+      },
+      "revId": "83206d5550afd494f92379ecdd8daee9bcac70e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "803754d6_376b5c3f",
