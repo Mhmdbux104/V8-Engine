@@ -58,7 +58,8 @@ class HeapProfiler : public HeapObjectAllocationTracker {
   void DeleteAllSnapshots();
   void RemoveSnapshot(HeapSnapshot* snapshot);
 
-  void ObjectMoveEvent(Address from, Address to, int size);
+  void ObjectMoveEvent(Address from, Address to, int size,
+                       bool is_embedder_object);
 
   void AllocationEvent(Address addr, int size) override;
 
@@ -92,6 +93,38 @@ class HeapProfiler : public HeapObjectAllocationTracker {
                     debug::QueryObjectPredicate* predicate,
                     std::vector<v8::Global<v8::Object>>* objects);
 
+  // A class which can notify this HeapProfiler when the embedder heap moves
+  // its objects to different locations, so that heap snapshots can generate
+  // consistent IDs for moved objects.
+  class EmbedderMoveListener {
+   public:
+    EmbedderMoveListener(HeapProfiler* profiler) : profiler_(profiler) {}
+    EmbedderMoveListener(const EmbedderMoveListener& other) = delete;
+    EmbedderMoveListener& operator=(const EmbedderMoveListener& other) = delete;
+
+    // The subclass's destructor implementation should stop listening.
+    virtual ~EmbedderMoveListener() = default;
+
+    // Functionality required in concrete subclass:
+    virtual void StartListening() = 0;
+    virtual void StopListening() = 0;
+
+   protected:
+    void ObjectMoveEvent(Address from, Address to, int size) {
+      profiler_->ObjectMoveEvent(from, to, size, /*is_embedder_object=*/true);
+    }
+
+   private:
+    HeapProfiler* profiler_;
+  };
+  void set_embedder_move_listener(
+      std::unique_ptr<EmbedderMoveListener> listener) {
+    embedder_move_listener_ = std::move(listener);
+    if (is_tracking_object_moves() && embedder_move_listener_) {
+      embedder_move_listener_->StartListening();
+    }
+  }
+
  private:
   void MaybeClearStringsStorage();
 
@@ -110,6 +143,7 @@ class HeapProfiler : public HeapObjectAllocationTracker {
       build_embedder_graph_callbacks_;
   std::pair<v8::HeapProfiler::GetDetachednessCallback, void*>
       get_detachedness_callback_;
+  std::unique_ptr<EmbedderMoveListener> embedder_move_listener_;
 };
 
 }  // namespace internal
