@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "07baae8e0f5e0272ef5419c61a1c3accd06ac430",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22cdeffb_919e983c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3314,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-22T14:59:59Z",
+      "side": 1,
+      "message": "you should also store the call frequency on the inlined graph builder, and multiply this by that (so that a 0.5 frequency inlined function inlining a 0.5 frequency function considers it as having frequency 0.25)",
+      "range": {
+        "startLine": 3314,
+        "startChar": 8,
+        "endLine": 3314,
+        "endChar": 26
+      },
+      "revId": "07baae8e0f5e0272ef5419c61a1c3accd06ac430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
