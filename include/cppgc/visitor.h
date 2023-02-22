@@ -14,6 +14,7 @@
 #include "cppgc/member.h"
 #include "cppgc/sentinel-pointer.h"
 #include "cppgc/source-location.h"
+#include "cppgc/tagged-member.h"
 #include "cppgc/trace-trait.h"
 #include "cppgc/type-traits.h"
 
@@ -112,6 +113,13 @@ class V8_EXPORT Visitor {
     TraceImpl(value);
   }
 #endif  // defined(CPPGC_POINTER_COMPRESSION)
+
+  template <typename T>
+  void Trace(const subtle::TaggedMember<T>& member) {
+    const T* value = member.GetPointerAtomic();
+    CPPGC_DCHECK(value != kSentinelPointer);
+    TraceImpl(value);
+  }
 
   /**
    * Trace method for inlined objects that are not allocated themselves but
