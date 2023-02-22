@@ -33,6 +33,29 @@
       "message": "Very nice, thanks!",
       "revId": "9d856f64f54ffcfa9bc3ceb6bf2c7b93a462eed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd987b49_b3a983b7",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-22T11:31:21Z",
+      "side": 1,
+      "message": "Nit: outdated comment. Please don\u0027t just drop it, but instead adapt it to make it very clear that the meaning of the `uint32_t` in the pair is the length.\n\nA bunch of other functions in this patch whose signatures changed from `(..., uint32_t* length, ...)` to just `\u003c..., uint32_t\u003e` probably deserve similar comments.",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 60
+      },
+      "revId": "9d856f64f54ffcfa9bc3ceb6bf2c7b93a462eed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
