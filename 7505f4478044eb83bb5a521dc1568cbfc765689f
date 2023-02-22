@@ -68,6 +68,24 @@
       "message": "Hard to say whether this TODO makes sense without knowing the reason the removal. I\u0027d either self-assign this or remove it for now.",
       "revId": "7505f4478044eb83bb5a521dc1568cbfc765689f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f36d4aa4_61031ae5",
+        "filename": "src/objects/string.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-22T08:44:28Z",
+      "side": 1,
+      "message": "The reason for the removal was that one-byte/two-byte for `ThinString` is unreliable and could be incorrect. The underlying `IntenralizedString` can change representation during externalization.",
+      "parentUuid": "3a2451eb_a24872b7",
+      "revId": "7505f4478044eb83bb5a521dc1568cbfc765689f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
