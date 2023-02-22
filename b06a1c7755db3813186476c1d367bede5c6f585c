@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e44d008_a0fa6075",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-22T08:11:22Z",
+      "side": 1,
+      "message": "Can we also do that in non-debug builds? I guess some embedders don\u0027t really use debug builds that much.",
+      "revId": "b06a1c7755db3813186476c1d367bede5c6f585c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a0f6741_b885d2a7",
         "filename": "src/heap/setup-heap-internal.cc",
         "patchSetId": 11
