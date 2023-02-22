@@ -39,6 +39,30 @@
       },
       "revId": "9018b8a9f6daad6d1bc05a3941e6158aa4fcf48c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6498499b_d0fc3e37",
+        "filename": "src/base/platform/platform-darwin.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1123071
+      },
+      "writtenOn": "2023-02-22T15:16:36Z",
+      "side": 1,
+      "message": "Personally I prefer a separate header. That is what we plan on doing in other areas, then we have an easy tally of missing APIs from the SDK. As opposed to trying to find it in various pieces of source code.",
+      "parentUuid": "34d7ae5f_00065c13",
+      "range": {
+        "startLine": 43,
+        "startChar": 23,
+        "endLine": 43,
+        "endChar": 30
+      },
+      "revId": "9018b8a9f6daad6d1bc05a3941e6158aa4fcf48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
