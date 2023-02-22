@@ -2487,8 +2487,8 @@ struct InstructionSelectionPhase {
 struct BitcastElisionPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(BitcastElision)
 
-  void Run(PipelineData* data, Zone* temp_zone, bool is_builtin) {
-    BitcastElider bitcast_optimizer(temp_zone, data->graph(), is_builtin);
+  void Run(PipelineData* data, Zone* temp_zone) {
+    BitcastElider bitcast_optimizer(temp_zone, data->graph());
     bitcast_optimizer.Reduce();
   }
 };
@@ -3930,7 +3930,9 @@ bool PipelineImpl::SelectInstructions(Linkage* linkage) {
                               data->debug_name(), &temp_zone);
   }
 
-  Run<BitcastElisionPhase>(Builtins::IsBuiltinId(data->info()->builtin()));
+  if (Builtins::IsBuiltinId(data->info()->builtin())) {
+    Run<BitcastElisionPhase>();
+  }
 
   data->InitializeInstructionSequence(call_descriptor);
 
