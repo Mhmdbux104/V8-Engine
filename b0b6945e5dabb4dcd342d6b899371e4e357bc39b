@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96b20ccf_a6d1c119",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-02-22T10:47:45Z",
+      "side": 1,
+      "message": "nit: I think the title does not reflect what this CL does.",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "b0b6945e5dabb4dcd342d6b899371e4e357bc39b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41007f65_c6b2d36e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-02-22T10:47:45Z",
+      "side": 1,
+      "message": "Thanks! LGTM with a nit.",
+      "revId": "b0b6945e5dabb4dcd342d6b899371e4e357bc39b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
