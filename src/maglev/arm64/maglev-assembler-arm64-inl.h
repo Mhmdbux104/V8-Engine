@@ -584,6 +584,8 @@ inline void MaglevAssembler::CompareInt32(Register src1, Register src2) {
   Cmp(src1.W(), src2.W());
 }
 
+inline void MaglevAssembler::CallSelf() { Bl(code_gen_state()->entry_label()); }
+
 inline void MaglevAssembler::Jump(Label* target, Label::Distance) { B(target); }
 
 inline void MaglevAssembler::JumpIf(Condition cond, Label* target,

@@ -307,6 +307,10 @@ void MaglevAssembler::Prologue(Graph* graph) {
 
   BailoutIfDeoptimized();
 
+  // TODO(victorgomes): This will emit a bti instruction, but we only need if
+  // we have emitted CallSelf.
+  BindCallTarget(code_gen_state()->entry_label());
+
   // Tiering support.
   // TODO(jgruber): Extract to a builtin.
   {
