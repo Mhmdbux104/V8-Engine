@@ -16,6 +16,23 @@
       "message": "PTAL, I think it\u0027s much nicer this way, after Michael\u0027s comment.\nI also moved FindBasePtrForMarking, as Omer suggested.\nThe compile flag v8_enable_inner_pointer_resolution_mb is not needed anymore but will be removed in a subsequent CL, because the CSS bot uses it.",
       "revId": "5626594959d25302ee11d1eaae28159b4fb7165c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0460ab3_90626889",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-22T16:30:40Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "5626594959d25302ee11d1eaae28159b4fb7165c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
