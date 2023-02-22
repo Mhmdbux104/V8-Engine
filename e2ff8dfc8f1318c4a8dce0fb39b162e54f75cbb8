@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57adbcef_38992231",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2023-02-22T03:19:29Z",
+      "side": 1,
+      "message": "Hi Tebbi, Thanks! the new patchset is uploaded, PTAL.",
+      "revId": "e2ff8dfc8f1318c4a8dce0fb39b162e54f75cbb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
