@@ -407,6 +407,14 @@ void EmitLoad(InstructionSelector* selector, InstructionCode opcode,
     }
   }
 
+  if (base != nullptr && base->opcode() == IrOpcode::kLoadIsolateRoot) {
+    input_count = 1;
+    inputs[0] = g.UseImmediate(index);
+    opcode |= AddressingModeField::encode(kMode_Root);
+    selector->Emit(opcode, 1, output, input_count, inputs);
+    return;
+  }
+
   inputs[0] = g.UseRegister(base);
   if (g.CanBeImmediate(index, opcode)) {
     inputs[1] = g.UseImmediate(index);
@@ -763,6 +771,16 @@ void VisitStoreCommon(InstructionSelector* selector, Node* node,
         selector->Emit(opcode, 0, nullptr, input_count, inputs);
         return;
       }
+    }
+
+    if (base != nullptr && base->opcode() == IrOpcode::kLoadIsolateRoot) {
+      int input_count = 2;
+      InstructionOperand inputs[2];
+      inputs[0] = g.UseRegister(value);
+      inputs[1] = g.UseImmediate(index);
+      opcode |= AddressingModeField::encode(kMode_Root);
+      selector->Emit(opcode, 0, nullptr, input_count, inputs);
+      return;
     }
 
     InstructionOperand inputs[4];
