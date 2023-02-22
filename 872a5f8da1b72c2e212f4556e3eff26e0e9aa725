@@ -33,6 +33,92 @@
       "message": "Leszek can you PTAL since Camillo is OOO?",
       "revId": "872a5f8da1b72c2e212f4556e3eff26e0e9aa725",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfcd21ad_6da51b6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-22T09:35:53Z",
+      "side": 1,
+      "message": "General +1, some comments",
+      "revId": "872a5f8da1b72c2e212f4556e3eff26e0e9aa725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7d80691_a2e25036",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-22T09:35:53Z",
+      "side": 1,
+      "message": "Smi, so that this becomes a simple Smi check?",
+      "range": {
+        "startLine": 220,
+        "startChar": 19,
+        "endLine": 220,
+        "endChar": 25
+      },
+      "revId": "872a5f8da1b72c2e212f4556e3eff26e0e9aa725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b74043d_1bddb963",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-22T09:35:53Z",
+      "side": 1,
+      "message": "DCHECK that this doesn\u0027t overflow (I don\u0027t think it can because of array length limits but it\u0027s good to be sure)",
+      "range": {
+        "startLine": 222,
+        "startChar": 50,
+        "endLine": 222,
+        "endChar": 59
+      },
+      "revId": "872a5f8da1b72c2e212f4556e3eff26e0e9aa725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6667878_b1c57b2c",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4742,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-22T09:35:53Z",
+      "side": 1,
+      "message": "can you fold this `if` and the `repeat_last \u003e 0` one into the branches inside `if (element_is_special)`? If not then don\u0027t worry about it.",
+      "range": {
+        "startLine": 4742,
+        "startChar": 4,
+        "endLine": 4742,
+        "endChar": 6
+      },
+      "revId": "872a5f8da1b72c2e212f4556e3eff26e0e9aa725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
