@@ -16,6 +16,24 @@
       "message": "PTAL again! I added the load if the bytecode array uses it.\nI wonder if we should do that as well in the CallKnownJSFunction?",
       "revId": "d4e8a508948b0a039cf2906a4ed51f5c28dc533b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d83c96f_b060e9cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-22T14:52:52Z",
+      "side": 1,
+      "message": "\u003e I wonder if we should do that as well in the CallKnownJSFunction?\n\nGood idea!",
+      "parentUuid": "9a5e80e5_ad22083c",
+      "revId": "d4e8a508948b0a039cf2906a4ed51f5c28dc533b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

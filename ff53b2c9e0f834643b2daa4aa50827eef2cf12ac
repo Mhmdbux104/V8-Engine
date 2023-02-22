@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a67b70c_564e710e",
+        "filename": "src/maglev/maglev-code-gen-state.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-22T14:52:52Z",
+      "side": 1,
+      "message": "please document",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 20
+      },
+      "revId": "ff53b2c9e0f834643b2daa4aa50827eef2cf12ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1d20362_b95b429a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3687,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-22T14:52:52Z",
+      "side": 1,
+      "message": "I think you also need to check `!is_inline()`",
+      "range": {
+        "startLine": 3687,
+        "startChar": 2,
+        "endLine": 3687,
+        "endChar": 4
+      },
+      "revId": "ff53b2c9e0f834643b2daa4aa50827eef2cf12ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81c24415_c90248c1",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3690,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-22T14:52:52Z",
+      "side": 1,
+      "message": "this isn\u0027t strong enough if function context specialization is enabled, for that case you\u0027ll need to compare the JSFunctions.",
+      "range": {
+        "startLine": 3687,
+        "startChar": 0,
+        "endLine": 3690,
+        "endChar": 3
+      },
+      "revId": "ff53b2c9e0f834643b2daa4aa50827eef2cf12ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
