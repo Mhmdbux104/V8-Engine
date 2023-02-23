@@ -135,6 +135,7 @@ class MergePointInterpreterFrameState;
   V(BuiltinStringPrototypeCharCodeAt)
 
 #define VALUE_NODE_LIST(V)                   \
+  V(Identity)                                \
   V(AllocateRaw)                             \
   V(Call)                                    \
   V(CallBuiltin)                             \
@@ -747,6 +748,12 @@ class OpProperties {
   static const size_t kSize = kNeedsRegisterSnapshotBit::kLastUsedBit + 1;
 };
 
+bool inline CanRemoveIfUnused(OpProperties properties) {
+  return properties.is_pure() && !properties.can_throw() &&
+         !properties.can_lazy_deopt() && !properties.can_eager_deopt() &&
+         !properties.is_call();
+}
+
 constexpr inline OpProperties StaticPropertiesForOpcode(Opcode opcode);
 
 class ValueLocation {
@@ -1083,8 +1090,9 @@ class NodeBase : public ZoneObject {
   using NumTemporariesNeededField = OpPropertiesField::Next<uint8_t, 2>;
   using NumDoubleTemporariesNeededField =
       NumTemporariesNeededField::Next<uint8_t, 1>;
-  using IsDeadField = NumDoubleTemporariesNeededField::Next<uint8_t, 1>;
-  using InputCountField = IsDeadField::Next<size_t, 17>;
+  // Align input count to 32-bit.
+  using UnusedField = NumDoubleTemporariesNeededField::Next<uint8_t, 1>;
+  using InputCountField = UnusedField::Next<size_t, 17>;
   static_assert(InputCountField::kShift == 32);
 
  protected:
@@ -1289,9 +1297,6 @@ class NodeBase : public ZoneObject {
     set_opcode(new_opcode);
     set_properties(new_properties);
   }
-
-  bool is_dead() const { return IsDeadField::decode(bitfield_); }
-  void kill() { bitfield_ = IsDeadField::update(bitfield_, 1); }
 
  protected:
   explicit NodeBase(uint64_t bitfield) : bitfield_(bitfield) {}
@@ -1794,6 +1799,20 @@ using FixedInputNodeT =
 template <size_t InputCount, class Derived>
 using FixedInputValueNodeT =
     FixedInputNodeTMixin<InputCount, ValueNodeT<Derived>, Derived>;
+
+class Identity : public FixedInputValueNodeT<1, Identity> {
+  using Base = FixedInputValueNodeT<1, Identity>;
+
+ public:
+  static constexpr OpProperties kProperties = OpProperties::Pure();
+
+  explicit Identity(uint64_t bitfield) : Base(bitfield) {}
+
+  void VerifyInputs(MaglevGraphLabeller*) const {}
+  void SetValueLocationConstraints() {}
+  void GenerateCode(MaglevAssembler*, const ProcessingState&) {}
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
 
 template <class Derived, Operation kOperation>
 class UnaryWithFeedbackNode : public FixedInputValueNodeT<1, Derived> {
