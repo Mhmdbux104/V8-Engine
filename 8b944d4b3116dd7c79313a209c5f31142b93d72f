@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "16f7a9d5_65334a09",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-23T08:48:00Z",
+      "side": 1,
+      "message": "Hmm.. IMO the current blacklist approach only makes sense if we have a small, very consciously selected set of \u0027experimental\u0027 flags. My original impression was that it was intended to be e.g. just --maglev and other high-profile unfinished projects.\n\nOtherwise it gets messy quickly and we\u0027d have to mark almost all flags \u0027experimental\u0027.",
+      "parentUuid": "1d8c5669_3ff7ef86",
+      "revId": "8b944d4b3116dd7c79313a209c5f31142b93d72f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bd8eea75_35efdd5f",
