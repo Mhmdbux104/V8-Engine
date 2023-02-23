@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d8c5669_3ff7ef86",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-02-23T08:13:34Z",
+      "side": 1,
+      "message": "Your understanding is correct. However, keep in mind that technically all flags are in scope for the VRP unless they are explicitly marked as experimental, even if they are not intended for production use. One other option though is to make such flags readonly-false in release builds, then they are also a Type-Bug since there\u0027s no security impact in practice.\n \nI mostly applied a simple algorithm here: search for \"experimental\" in a flags name or description and change its definition to use DEFINE_EXPERIMENTAL_FEATURE. These here were listed under the comment `Flags for experimental implementation features.`, but I agree, `trace_` doesn\u0027t sound like an experimental feature, so I can revert these changes and remove that comment instead. Do you think _all_ of the other flags should also not be experimental, or just some of them? If just some of them, could you mark the ones you\u0027d like to not become experimental with a comment? Thanks!",
+      "parentUuid": "08a3f3e0_36b8ab0e",
+      "revId": "8b944d4b3116dd7c79313a209c5f31142b93d72f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bd8eea75_35efdd5f",
