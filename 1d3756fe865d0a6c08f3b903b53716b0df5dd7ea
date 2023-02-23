@@ -56,6 +56,30 @@
       },
       "revId": "1d3756fe865d0a6c08f3b903b53716b0df5dd7ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc9c395b_2a0131aa",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-02-23T16:31:20Z",
+      "side": 1,
+      "message": "What I meant here was that while externalization can make a string go from 1-byte to 2-byte storage, it can\u0027t change that the actual character contents remain _representable_ using 1-byte storage. This is because there\u0027s a slow DCHECK that the external resource characters is equal to the current characters.",
+      "parentUuid": "b97ed552_b4614d6f",
+      "range": {
+        "startLine": 974,
+        "startChar": 22,
+        "endLine": 975,
+        "endChar": 47
+      },
+      "revId": "1d3756fe865d0a6c08f3b903b53716b0df5dd7ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

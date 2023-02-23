@@ -22,6 +22,30 @@
       },
       "revId": "fed838e766fc0c11ed1c9f3595fedbe2c6955b1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "921e8614_60429b0e",
+        "filename": "src/runtime/runtime-strings.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-02-23T16:31:20Z",
+      "side": 0,
+      "message": "This runtime function is only called from the Torque builtin, which calls the Torque version of `Flatten`. I\u0027ll add DCHECK.",
+      "parentUuid": "c34f7c50_d7aa3e73",
+      "range": {
+        "startLine": 471,
+        "startChar": 2,
+        "endLine": 471,
+        "endChar": 44
+      },
+      "revId": "fed838e766fc0c11ed1c9f3595fedbe2c6955b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
