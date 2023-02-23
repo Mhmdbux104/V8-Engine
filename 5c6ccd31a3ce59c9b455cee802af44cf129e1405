@@ -16,6 +16,23 @@
       "message": "PTAL! We seem to do some checks in NewTarget register if slow-assets is enabled.",
       "revId": "5c6ccd31a3ce59c9b455cee802af44cf129e1405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13893eae_74b07fcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-23T13:25:13Z",
+      "side": 1,
+      "message": "What\u0027s the failure? Could we relax that DCHECK instead of making a dcheck-dependent load here?",
+      "revId": "5c6ccd31a3ce59c9b455cee802af44cf129e1405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
