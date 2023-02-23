@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc505f18_5d52ac6f",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2023-02-23T12:23:39Z",
+      "side": 1,
+      "message": "I notice there are quite a lot uses of bit masks like \"g.UseImmediate(0b0101010101010101)\" in the two modified file. It might be better to use some macro defines to ease the reading of code.",
+      "revId": "4d43eb32e7dba2da7063c5befdb405ad8a32ac02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
