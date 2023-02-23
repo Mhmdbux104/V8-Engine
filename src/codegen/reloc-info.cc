@@ -471,8 +471,10 @@ void RelocInfo::Print(Isolate* isolate, std::ostream& os) {
        << ")";
   } else if (IsCodeTargetMode(rmode_)) {
     const Address code_target = target_address();
-    InstructionStream code = InstructionStream::FromTargetAddress(code_target);
-    DCHECK(code.IsInstructionStream());
+    InstructionStream istream =
+        InstructionStream::FromTargetAddress(code_target);
+    DCHECK(istream.IsInstructionStream());
+    Code code = istream.code(kAcquireLoad);
     os << " (" << CodeKindToString(code.kind());
     if (Builtins::IsBuiltin(code)) {
       os << " " << Builtins::name(code.builtin_id());
@@ -511,9 +513,8 @@ void RelocInfo::Verify(Isolate* isolate) {
       Address target = target_internal_reference();
       Address pc = target_internal_reference_address();
       Code lookup_result = isolate->heap()->FindCodeForInnerPointer(pc);
-      InstructionStream code = lookup_result.instruction_stream();
-      CHECK(target >= code.instruction_start());
-      CHECK(target < code.instruction_end());
+      CHECK(target >= lookup_result.instruction_start());
+      CHECK(target < lookup_result.instruction_end());
       break;
     }
     case OFF_HEAP_TARGET: {

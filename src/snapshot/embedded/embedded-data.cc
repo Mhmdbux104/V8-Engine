@@ -179,8 +179,7 @@ void OffHeapInstructionStream::FreeOffHeapOffHeapInstructionStream(
 
 namespace {
 
-bool BuiltinAliasesOffHeapTrampolineRegister(Isolate* isolate,
-                                             InstructionStream code) {
+bool BuiltinAliasesOffHeapTrampolineRegister(Isolate* isolate, Code code) {
   DCHECK(Builtins::IsIsolateIndependent(code.builtin_id()));
   switch (Builtins::KindOf(code.builtin_id())) {
     case Builtins::CPP:
@@ -243,7 +242,8 @@ void FinalizeEmbeddedCodeTargets(Isolate* isolate, EmbeddedData* blob) {
 
       // Do not emit write-barrier for off-heap writes.
       off_heap_it.rinfo()->set_off_heap_target_address(
-          blob->InstructionStartOfBuiltin(target.builtin_id()));
+          blob->InstructionStartOfBuiltin(
+              target.code(kAcquireLoad).builtin_id()));
 
       on_heap_it.next();
       off_heap_it.next();
@@ -288,7 +288,6 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
   for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
        ++builtin) {
     Code code = builtins->code(builtin);
-    InstructionStream istream = FromCode(code);
 
     // Sanity-check that the given builtin is isolate-independent and does not
     // use the trampoline register in its calling convention.
@@ -297,15 +296,14 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
       fprintf(stderr, "%s is not isolate-independent.\n",
               Builtins::name(builtin));
     }
-    if (BuiltinAliasesOffHeapTrampolineRegister(isolate, istream)) {
+    if (BuiltinAliasesOffHeapTrampolineRegister(isolate, code)) {
       saw_unsafe_builtin = true;
       fprintf(stderr, "%s aliases the off-heap trampoline register.\n",
               Builtins::name(builtin));
     }
 
-    uint32_t instruction_size =
-        static_cast<uint32_t>(istream.instruction_size());
-    uint32_t metadata_size = static_cast<uint32_t>(istream.metadata_size());
+    uint32_t instruction_size = static_cast<uint32_t>(code.instruction_size());
+    uint32_t metadata_size = static_cast<uint32_t>(code.metadata_size());
 
     DCHECK_EQ(0, raw_code_size % kCodeAlignment);
     {
@@ -318,16 +316,15 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
       layout_desc.metadata_length = metadata_size;
 
       layout_desc.handler_table_offset =
-          raw_data_size + static_cast<uint32_t>(istream.handler_table_offset());
+          raw_data_size + static_cast<uint32_t>(code.handler_table_offset());
 #if V8_EMBEDDED_CONSTANT_POOL_BOOL
       layout_desc.constant_pool_offset =
           raw_data_size + static_cast<uint32_t>(code.constant_pool_offset());
 #endif
       layout_desc.code_comments_offset_offset =
-          raw_data_size + static_cast<uint32_t>(istream.code_comments_offset());
+          raw_data_size + static_cast<uint32_t>(code.code_comments_offset());
       layout_desc.unwinding_info_offset_offset =
-          raw_data_size +
-          static_cast<uint32_t>(istream.unwinding_info_offset());
+          raw_data_size + static_cast<uint32_t>(code.unwinding_info_offset());
       layout_desc.stack_slots = static_cast<uint32_t>(code.stack_slots());
 
       CHECK_EQ(code.deoptimization_data().length(), 0);
@@ -375,7 +372,7 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
   static_assert(Builtins::kAllBuiltinsAreIsolateIndependent);
   for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
        ++builtin) {
-    InstructionStream code = FromCode(builtins->code(builtin));
+    Code code = builtins->code(builtin);
     uint32_t offset =
         layout_descriptions[static_cast<int>(builtin)].metadata_offset;
     uint8_t* dst = raw_metadata_start + offset;
@@ -393,7 +390,7 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
   static_assert(Builtins::kAllBuiltinsAreIsolateIndependent);
   for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
        ++builtin) {
-    InstructionStream code = FromCode(builtins->code(builtin));
+    Code code = builtins->code(builtin);
     uint32_t offset =
         layout_descriptions[static_cast<int>(builtin)].instruction_offset;
     uint8_t* dst = raw_code_start + offset;
