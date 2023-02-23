@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "689134cb_aa26dc9b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1596,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-23T11:48:17Z",
+      "side": 1,
+      "message": "Yes, plenty of other things as well (deoptimizer, etc..). I did only ResetFeedbackVectorOsrUrgency because then that function can be ifdef\u0027d out (in hindsight that\u0027s kinda confusing and I can remove these ifdefs).",
+      "parentUuid": "20521906_4cad0341",
+      "range": {
+        "startLine": 1596,
+        "startChar": 8,
+        "endLine": 1596,
+        "endChar": 18
+      },
+      "revId": "b946bfcd80b73335cc43fe8899aba8feb9066265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8ecb8e8_63f961ad",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 3
