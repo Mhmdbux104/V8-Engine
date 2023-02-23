@@ -606,6 +606,7 @@ class MarkCompactCollector final : public CollectorBase {
 
   void StartSweepNewSpace();
   void SweepLargeSpace(LargeObjectSpace* space);
+  void SweepNewLargeSpace();
 
   base::Mutex mutex_;
   base::Semaphore page_parallel_job_semaphore_{0};
