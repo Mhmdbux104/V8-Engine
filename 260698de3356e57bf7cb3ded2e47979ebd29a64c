@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "318c3448_5a197f56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-02-23T10:14:59Z",
+      "side": 1,
+      "message": "I took another stab at adding tests to prevent experimental features from accidentally being staged behind e.g. --future. WDYT?\nMy understanding is that each test gets a fresh state, and so changing the flags in one test doesn\u0027t \"leak\" them into other tests. I did briefly confirm that (--future isn\u0027t suddenly enabled in another test), but maybe confirm that this is also your understanding of how these tests work :)",
+      "revId": "260698de3356e57bf7cb3ded2e47979ebd29a64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
