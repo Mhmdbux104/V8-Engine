@@ -316,9 +316,10 @@ class RelocInfo {
   template <typename ObjectVisitor>
   void Visit(ObjectVisitor* visitor) {
     Mode mode = rmode();
+    // FIXME(mliedtke): Needs to be covered for wasm stub call!
     if (IsEmbeddedObjectMode(mode)) {
       visitor->VisitEmbeddedPointer(host(), this);
-    } else if (IsCodeTargetMode(mode)) {
+    } else if (IsCodeTargetMode(mode) || IsWasmStubCall(mode)) {
       visitor->VisitCodeTarget(host(), this);
     } else if (IsExternalReference(mode)) {
       visitor->VisitExternalReference(host(), this);
@@ -365,6 +366,7 @@ class RelocInfo {
            ModeMask(RelocInfo::COMPRESSED_EMBEDDED_OBJECT) |
            ModeMask(RelocInfo::FULL_EMBEDDED_OBJECT) |
            ModeMask(RelocInfo::NEAR_BUILTIN_ENTRY) |
+           ModeMask(RelocInfo::WASM_STUB_CALL) |
            ModeMask(RelocInfo::RELATIVE_CODE_TARGET) | kApplyMask;
   }
 
