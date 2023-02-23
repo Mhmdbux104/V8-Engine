@@ -211,16 +211,10 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitSharedFunctionInfo(
     // then we have to visit the bytecode but not the baseline code.
     DCHECK(IsBaselineCodeFlushingEnabled(code_flush_mode_));
     Code baseline_code = Code::cast(shared_info.function_data(kAcquireLoad));
-    // Safe to do a relaxed load here since the Code was
-    // acquire-loaded.
-    InstructionStream baseline_istream =
-        FromCode(baseline_code, ObjectVisitorWithCageBases::code_cage_base(),
-                 kRelaxedLoad);
     // Visit the bytecode hanging off baseline code.
-    VisitPointer(
-        baseline_istream,
-        baseline_istream.RawField(
-            InstructionStream::kDeoptimizationDataOrInterpreterDataOffset));
+    VisitPointer(baseline_code,
+                 baseline_code.RawField(
+                     Code::kDeoptimizationDataOrInterpreterDataOffset));
     local_weak_objects_->code_flushing_candidates_local.Push(shared_info);
   } else {
     // In other cases, record as a flushing candidate since we have old

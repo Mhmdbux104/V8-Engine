@@ -955,11 +955,6 @@ class CoverageInfo::BodyDescriptor final : public BodyDescriptorBase {
 
 class InstructionStream::BodyDescriptor final : public BodyDescriptorBase {
  public:
-  static_assert(kRelocationInfoOffset + kTaggedSize ==
-                kDeoptimizationDataOrInterpreterDataOffset);
-  static_assert(kDeoptimizationDataOrInterpreterDataOffset + kTaggedSize ==
-                kPositionTableOffset);
-  static_assert(kPositionTableOffset + kTaggedSize == kCodeOffset);
   static_assert(kCodeOffset + kTaggedSize == kDataStart);
 
   static bool IsValidSlot(Map map, HeapObject obj, int offset) {
@@ -980,7 +975,7 @@ class InstructionStream::BodyDescriptor final : public BodyDescriptorBase {
   template <typename ObjectVisitor>
   static inline void IterateBody(Map map, HeapObject obj, ObjectVisitor* v) {
     // GC does not visit data/code in the header and in the body directly.
-    IteratePointers(obj, kRelocationInfoOffset, kDataStart, v);
+    IteratePointers(obj, kCodeOffset, kDataStart, v);
 
     RelocIterator it(InstructionStream::cast(obj), kRelocModeMask);
     v->VisitRelocInfo(&it);
@@ -993,7 +988,7 @@ class InstructionStream::BodyDescriptor final : public BodyDescriptorBase {
   }
 
   static inline int SizeOf(Map map, HeapObject object) {
-    return InstructionStream::unchecked_cast(object).CodeSize();
+    return InstructionStream::unchecked_cast(object).allocated_size();
   }
 };
 
@@ -1074,9 +1069,12 @@ class Code::BodyDescriptor final : public BodyDescriptorBase {
   template <typename ObjectVisitor>
   static inline void IterateBody(Map map, HeapObject obj, int object_size,
                                  ObjectVisitor* v) {
+    IteratePointers(obj, HeapObject::kHeaderSize,
+                    Code::kPointerFieldsStrongEndOffset, v);
+
     // No strong pointers to iterate.
-    static_assert(static_cast<int>(HeapObject::kHeaderSize) ==
-                  static_cast<int>(Code::kPointerFieldsStrongEndOffset));
+    // static_assert(static_cast<int>(HeapObject::kHeaderSize) ==
+    //               static_cast<int>(Code::kPointerFieldsStrongEndOffset));
 
     v->VisitCodePointer(obj, obj.RawCodeField(kInstructionStreamOffset));
   }

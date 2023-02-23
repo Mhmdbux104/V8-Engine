@@ -118,14 +118,12 @@ class Code : public HeapObject {
   inline void UpdateCodeEntryPoint(Isolate* isolate_for_sandbox,
                                    InstructionStream code);
 
-  DECL_RELAXED_INT32_ACCESSORS(kind_specific_flags)
+  DECL_RELAXED_UINT16_ACCESSORS(kind_specific_flags)
 
   // Initializes internal flags field which stores cached values of some
   // properties of the respective InstructionStream object.
   inline void initialize_flags(CodeKind kind, Builtin builtin_id,
-                               bool is_turbofanned);
-
-  inline Address body_size() const;
+                               bool is_turbofanned, int stack_slots);
 
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic.
@@ -141,6 +139,38 @@ class Code : public HeapObject {
   DECL_PRIMITIVE_ACCESSORS(is_promise_rejection, bool)
 
   inline HandlerTable::CatchPrediction GetBuiltinCatchPrediction() const;
+
+  DECL_PRIMITIVE_ACCESSORS(instruction_size, int)
+  DECL_PRIMITIVE_ACCESSORS(metadata_size, int)
+  // [handler_table_offset]: The offset where the exception handler table
+  // starts.
+  DECL_PRIMITIVE_ACCESSORS(handler_table_offset, int)
+  // [unwinding_info_offset]: Offset of the unwinding info section.
+  DECL_PRIMITIVE_ACCESSORS(unwinding_info_offset, int32_t)
+  // [deoptimization_data]: Array containing data for deopt for non-baseline
+  // code.
+  DECL_ACCESSORS(deoptimization_data, FixedArray)
+  // [bytecode_or_interpreter_data]: BytecodeArray or InterpreterData for
+  // baseline code.
+  DECL_ACCESSORS(bytecode_or_interpreter_data, HeapObject)
+  // [source_position_table]: ByteArray for the source positions table for
+  // non-baseline code.
+  DECL_ACCESSORS(source_position_table, ByteArray)
+  // [bytecode_offset_table]: ByteArray for the bytecode offset for baseline
+  // code.
+  DECL_ACCESSORS(bytecode_offset_table, ByteArray)
+  // [relocation_info]: InstructionStream relocation information
+  DECL_ACCESSORS(relocation_info, ByteArray)
+  DECL_PRIMITIVE_ACCESSORS(inlined_bytecode_size, unsigned)
+  DECL_PRIMITIVE_ACCESSORS(osr_offset, BytecodeOffset)
+  // [code_comments_offset]: Offset of the code comment section.
+  DECL_PRIMITIVE_ACCESSORS(code_comments_offset, int)
+  // [constant_pool offset]: Offset of the constant pool.
+  DECL_PRIMITIVE_ACCESSORS(constant_pool_offset, int)
+
+  // Unchecked accessors to be used during GC.
+  inline ByteArray unchecked_relocation_info() const;
+  inline FixedArray unchecked_deoptimization_data() const;
 
   inline CodeKind kind() const;
   inline Builtin builtin_id() const;
@@ -177,11 +207,10 @@ class Code : public HeapObject {
   // reserved in the code prologue; otherwise 0.
   inline int stack_slots() const;
 
-  DECL_GETTER(deoptimization_data, FixedArray)
-  DECL_GETTER(bytecode_or_interpreter_data, HeapObject)
-  DECL_GETTER(source_position_table, ByteArray)
-  DECL_GETTER(bytecode_offset_table, ByteArray)
-
+  // If source positions have not been collected or an exception has been thrown
+  // this will return empty_byte_array.
+  // inline ByteArray SourcePositionTable(PtrComprCageBase cage_base,
+  //                                      SharedFunctionInfo sfi) const;
   inline ByteArray SourcePositionTable(PtrComprCageBase cage_base,
                                        SharedFunctionInfo sfi) const;
 
@@ -212,6 +241,19 @@ class Code : public HeapObject {
   inline byte* relocation_start() const;
   inline byte* relocation_end() const;
   inline int relocation_size() const;
+
+  // [safepoint_table_offset]: The offset where the safepoint table starts.
+  inline int safepoint_table_offset() const { return 0; }
+
+  inline Address body_start() const;
+  inline Address body_end() const;
+  inline int body_size() const;
+
+  inline Address instruction_start() const;
+  inline Address instruction_end() const;
+
+  inline int CodeSize() const;
+  inline int SizeIncludingMetadata() const;
 
   // When builtins un-embedding is enabled for the Isolate
   // (see Isolate::is_short_builtin_calls_enabled()) then both embedded and
@@ -258,19 +300,34 @@ class Code : public HeapObject {
   DECL_VERIFIER(Code)
 
 // Layout description.
-#define CODE_DATA_FIELDS(V)                                 \
-  /* Strong pointer fields. */                              \
-  V(kPointerFieldsStrongEndOffset, 0)                       \
-  /* Strong InstructionStream pointer fields. */            \
-  V(kInstructionStreamOffset, kTaggedSize)                  \
-  V(kCodePointerFieldsStrongEndOffset, 0)                   \
-  /* Raw data fields. */                                    \
-  V(kCodeEntryPointOffset, kSystemPointerSize)              \
-  V(kFlagsOffset, kUInt16Size)                              \
-  V(kBuiltinIdOffset, kInt16Size)                           \
-  V(kKindSpecificFlagsOffset, kInt32Size)                   \
-  V(kUnalignedSize, OBJECT_POINTER_PADDING(kUnalignedSize)) \
-  /* Total size. */                                         \
+#define CODE_DATA_FIELDS(V)                                                   \
+  /* Strong pointer fields. */                                                \
+  V(kRelocationInfoOffset, kTaggedSize)                                       \
+  V(kDeoptimizationDataOrInterpreterDataOffset, kTaggedSize)                  \
+  V(kPositionTableOffset, kTaggedSize)                                        \
+  V(kPointerFieldsStrongEndOffset, 0)                                         \
+  /* Strong InstructionStream pointer fields. */                              \
+  V(kInstructionStreamOffset, kTaggedSize)                                    \
+  V(kCodePointerFieldsStrongEndOffset, 0)                                     \
+  /* Raw data fields. */                                                      \
+  V(kCodeEntryPointOffset, kSystemPointerSize)                                \
+  /* Data or code not directly visited by GC directly starts here. */         \
+  /* The serializer needs to copy bytes starting from here verbatim. */       \
+  /* Objects embedded into code is visited via reloc info. */                 \
+  V(kFlagsOffset, kInt32Size)                                                 \
+  V(kBuiltinIdOffset, kInt16Size)                                             \
+  V(kKindSpecificFlagsOffset, kInt16Size)                                     \
+  V(kInstructionSizeOffset, kIntSize)                                         \
+  V(kMetadataSizeOffset, kIntSize)                                            \
+  V(kInlinedBytecodeSizeOffset, kIntSize)                                     \
+  V(kOsrOffsetOffset, kInt32Size)                                             \
+  /* Offsets describing inline metadata tables, relative to MetadataStart. */ \
+  V(kHandlerTableOffsetOffset, kIntSize)                                      \
+  V(kUnwindingInfoOffsetOffset, kInt32Size)                                   \
+  V(kConstantPoolOffsetOffset, V8_EMBEDDED_CONSTANT_POOL_BOOL ? kIntSize : 0) \
+  V(kCodeCommentsOffsetOffset, kIntSize)                                      \
+  V(kUnalignedSize, OBJECT_POINTER_PADDING(kUnalignedSize))                   \
+  /* Total size. */                                                           \
   V(kSize, 0)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize, CODE_DATA_FIELDS)
@@ -288,16 +345,34 @@ class Code : public HeapObject {
   class BodyDescriptor;
 
   // Flags layout.
-#define FLAGS_BIT_FIELDS(V, _) \
-  V(KindField, CodeKind, 4, _) \
-  V(IsTurbofannedField, bool, 1, _)
-  /* The other 10 bits are still free. */
+#define FLAGS_BIT_FIELDS(V, _)      \
+  V(KindField, CodeKind, 4, _)      \
+  V(IsTurbofannedField, bool, 1, _) \
+  V(StackSlotsField, int, 24, _)
+  /* The other 3 bits are still free. */
 
   DEFINE_BIT_FIELDS(FLAGS_BIT_FIELDS)
 #undef FLAGS_BIT_FIELDS
-  static_assert(FLAGS_BIT_FIELDS_Ranges::kBitsCount == 5);
+  static_assert(kCodeKindCount <= KindField::kNumValues);
+  static_assert(FLAGS_BIT_FIELDS_Ranges::kBitsCount == 29);
   static_assert(FLAGS_BIT_FIELDS_Ranges::kBitsCount <=
-                FIELD_SIZE(Code::kFlagsOffset) * kBitsPerByte);
+                FIELD_SIZE(kFlagsOffset) * kBitsPerByte);
+
+  // KindSpecificFlags layout.
+#define KIND_SPECIFIC_FLAGS_BIT_FIELDS(V, _)  \
+  V(MarkedForDeoptimizationField, bool, 1, _) \
+  V(EmbeddedObjectsClearedField, bool, 1, _)  \
+  V(CanHaveWeakObjectsField, bool, 1, _)      \
+  V(IsPromiseRejectionField, bool, 1, _)
+  DEFINE_BIT_FIELDS(KIND_SPECIFIC_FLAGS_BIT_FIELDS)
+#undef CODE_KIND_SPECIFIC_FLAGS_BIT_FIELDS
+  static_assert(KIND_SPECIFIC_FLAGS_BIT_FIELDS_Ranges::kBitsCount == 4);
+  static_assert(KIND_SPECIFIC_FLAGS_BIT_FIELDS_Ranges::kBitsCount <=
+                FIELD_SIZE(Code::kKindSpecificFlagsOffset) * kBitsPerByte);
+
+  // The {marked_for_deoptimization} field is accessed from generated code.
+  static const int kMarkedForDeoptimizationBit =
+      MarkedForDeoptimizationField::kShift;
 
  private:
   inline void init_code_entry_point(Isolate* isolate, Address initial_value);
@@ -380,6 +455,7 @@ class GcSafeCode : public HeapObject {
   inline int GetOffsetFromInstructionStart(Isolate* isolate, Address pc) const;
   inline Address InstructionStart(Isolate* isolate, Address pc) const;
   inline Address InstructionEnd(Isolate* isolate, Address pc) const;
+  inline bool CanDeoptAt(Isolate* isolate, Address pc) const;
 
   // Accessors that had to be modified to be used in GC settings.
   inline Address SafepointTableAddress() const;
@@ -438,12 +514,9 @@ class InstructionStream : public HeapObject {
   inline Address instruction_end() const;
 
   inline int instruction_size() const;
-  inline void set_instruction_size(int value);
 
   inline Address metadata_start() const;
   inline Address metadata_end() const;
-  inline int metadata_size() const;
-  inline void set_metadata_size(int value);
 
   // The metadata section is aligned to this value.
   static constexpr int kMetadataAlignment = kIntSize;
@@ -454,67 +527,40 @@ class InstructionStream : public HeapObject {
   inline int safepoint_table_size() const;
   inline bool has_safepoint_table() const;
 
-  // [handler_table_offset]: The offset where the exception handler table
-  // starts.
-  inline int handler_table_offset() const;
-  inline void set_handler_table_offset(int offset);
   inline Address handler_table_address() const;
   inline int handler_table_size() const;
   inline bool has_handler_table() const;
 
-  // [constant_pool offset]: Offset of the constant pool.
   inline int constant_pool_offset() const;
   inline void set_constant_pool_offset(int offset);
   inline Address constant_pool() const;
   inline int constant_pool_size() const;
   inline bool has_constant_pool() const;
 
-  // [code_comments_offset]: Offset of the code comment section.
   inline int code_comments_offset() const;
-  inline void set_code_comments_offset(int offset);
   inline Address code_comments() const;
   inline int code_comments_size() const;
   inline bool has_code_comments() const;
 
-  // [unwinding_info_offset]: Offset of the unwinding info section.
-  inline int32_t unwinding_info_offset() const;
-  inline void set_unwinding_info_offset(int32_t offset);
   inline Address unwinding_info_start() const;
   inline Address unwinding_info_end() const;
   inline int unwinding_info_size() const;
   inline bool has_unwinding_info() const;
 
-  // [relocation_info]: InstructionStream relocation information
-  DECL_ACCESSORS(relocation_info, ByteArray)
+  DECL_GETTER(relocation_info, ByteArray)
 
   // This function should be called only from GC.
   void ClearEmbeddedObjects(Heap* heap);
 
-  // [deoptimization_data]: Array containing data for deopt for non-baseline
-  // code.
-  DECL_ACCESSORS(deoptimization_data, FixedArray)
-  // [bytecode_or_interpreter_data]: BytecodeArray or InterpreterData for
-  // baseline code.
-  DECL_ACCESSORS(bytecode_or_interpreter_data, HeapObject)
+  DECL_GETTER(bytecode_or_interpreter_data, HeapObject)
 
-  // [source_position_table]: ByteArray for the source positions table for
-  // non-baseline code.
-  DECL_ACCESSORS(source_position_table, ByteArray)
-  // [bytecode_offset_table]: ByteArray for the bytecode offset for baseline
-  // code.
-  DECL_ACCESSORS(bytecode_offset_table, ByteArray)
-
-  // If source positions have not been collected or an exception has been thrown
-  // this will return empty_byte_array.
-  inline ByteArray SourcePositionTable(PtrComprCageBase cage_base,
-                                       SharedFunctionInfo sfi) const;
+  DECL_GETTER(bytecode_offset_table, ByteArray)
 
   // [code]: The associated Code object.
   DECL_RELEASE_ACQUIRE_ACCESSORS(code, Code)
   DECL_RELEASE_ACQUIRE_ACCESSORS(raw_code, HeapObject)
 
-  // Unchecked accessors to be used during GC.
-  inline ByteArray unchecked_relocation_info() const;
+  inline Code unchecked_code() const;
 
   inline int relocation_size() const;
 
@@ -548,14 +594,12 @@ class InstructionStream : public HeapObject {
   // has. The builtin index is a non-negative integer for builtins, and
   // Builtin::kNoBuiltinId (-1) otherwise.
   inline Builtin builtin_id() const;
-  inline void set_builtin_id(Builtin builtin);
+  // inline void set_builtin_id(Builtin builtin);
   inline bool is_builtin() const;
 
   inline unsigned inlined_bytecode_size() const;
-  inline void set_inlined_bytecode_size(unsigned size);
 
   inline BytecodeOffset osr_offset() const;
-  inline void set_osr_offset(BytecodeOffset offset);
 
   // [uses_safepoint_table]: Whether this InstructionStream object uses
   // safepoint tables (note the table may still be empty, see
@@ -564,7 +608,7 @@ class InstructionStream : public HeapObject {
 
   // [stack_slots]: If {uses_safepoint_table()}, the number of stack slots
   // reserved in the code prologue; otherwise 0.
-  inline int stack_slots() const;
+  // inline int stack_slots() const;
 
   // [marked_for_deoptimization]: If CodeKindCanDeoptimize(kind), tells whether
   // the code is going to be deoptimized.
@@ -599,17 +643,9 @@ class InstructionStream : public HeapObject {
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic. Depending on the V8 build mode there could be no padding.
   inline void clear_padding();
-  // Initialize the flags field. Similar to clear_padding above this ensure that
-  // the snapshot content is deterministic.
-  inline void initialize_flags(CodeKind kind, bool is_turbofanned,
-                               int stack_slots);
 
   static inline InstructionStream FromTargetAddress(Address address);
   static inline InstructionStream FromEntryAddress(Address location_of_address);
-
-  // Returns the size of code and its metadata. This includes the size of code
-  // relocation information, deoptimization data.
-  DECL_GETTER(SizeIncludingMetadata, int)
 
   // Returns the address of the first relocation info (read backwards!).
   inline byte* relocation_start() const;
@@ -673,7 +709,7 @@ class InstructionStream : public HeapObject {
   DECL_PRINTER(InstructionStream)
   DECL_VERIFIER(InstructionStream)
 
-  bool CanDeoptAt(Isolate* isolate, Address pc);
+  // bool CanDeoptAt(Isolate* isolate, Address pc);
 
   void SetMarkedForDeoptimization(const char* reason);
 
@@ -696,100 +732,30 @@ class InstructionStream : public HeapObject {
 
   class OptimizedCodeIterator;
 
+  // Accessors forwarding to code
+  inline int metadata_size() const;
+  inline int handler_table_offset() const;
+  inline int32_t unwinding_info_offset() const;
+
+  DECL_PRIMITIVE_ACCESSORS(allocated_size, uint32_t)
+
   // Layout description.
-#define ISTREAM_FIELDS(V)                                                     \
-  V(kRelocationInfoOffset, kTaggedSize)                                       \
-  V(kDeoptimizationDataOrInterpreterDataOffset, kTaggedSize)                  \
-  V(kPositionTableOffset, kTaggedSize)                                        \
-  V(kCodeOffset, kTaggedSize)                                                 \
-  /* Data or code not directly visited by GC directly starts here. */         \
-  /* The serializer needs to copy bytes starting from here verbatim. */       \
-  /* Objects embedded into code is visited via reloc info. */                 \
-  V(kDataStart, 0)                                                            \
-  V(kMainCageBaseUpper32BitsOffset,                                           \
-    V8_EXTERNAL_CODE_SPACE_BOOL ? kTaggedSize : 0)                            \
-  V(kInstructionSizeOffset, kIntSize)                                         \
-  V(kMetadataSizeOffset, kIntSize)                                            \
-  V(kFlagsOffset, kInt32Size)                                                 \
-  V(kBuiltinIndexOffset, kIntSize)                                            \
-  V(kInlinedBytecodeSizeOffset, kIntSize)                                     \
-  V(kOsrOffsetOffset, kInt32Size)                                             \
-  /* Offsets describing inline metadata tables, relative to MetadataStart. */ \
-  V(kHandlerTableOffsetOffset, kIntSize)                                      \
-  V(kConstantPoolOffsetOffset, V8_EMBEDDED_CONSTANT_POOL_BOOL ? kIntSize : 0) \
-  V(kCodeCommentsOffsetOffset, kIntSize)                                      \
-  V(kUnwindingInfoOffsetOffset, kInt32Size)                                   \
-  V(kUnalignedHeaderSize, 0)                                                  \
-  /* Add padding to align the instruction start following right after */      \
-  /* the InstructionStream object header. */                                  \
-  V(kOptionalPaddingOffset, CODE_POINTER_PADDING(kOptionalPaddingOffset))     \
+#define ISTREAM_FIELDS(V)                                                 \
+  V(kCodeOffset, kTaggedSize)                                             \
+  V(kDataStart, 0)                                                        \
+  V(kMainCageBaseUpper32BitsOffset,                                       \
+    V8_EXTERNAL_CODE_SPACE_BOOL ? kTaggedSize : 0)                        \
+  V(kAllocatedSizeOffset, kInt32Size)                                     \
+  V(kUnalignedHeaderSize, 0)                                              \
+  /* Add padding to align the instruction start following right after */  \
+  /* the InstructionStream object header. */                              \
+  V(kOptionalPaddingOffset, CODE_POINTER_PADDING(kOptionalPaddingOffset)) \
   V(kHeaderSize, 0)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize, ISTREAM_FIELDS)
 #undef ISTREAM_FIELDS
 
-  // This documents the amount of free space we have in each InstructionStream
-  // object header due to padding for code alignment.
-#if V8_TARGET_ARCH_ARM64
-  static constexpr int kHeaderPaddingSize =
-      V8_EXTERNAL_CODE_SPACE_BOOL ? 4 : (COMPRESS_POINTERS_BOOL ? 8 : 20);
-#elif V8_TARGET_ARCH_MIPS64
-  static constexpr int kHeaderPaddingSize = 20;
-#elif V8_TARGET_ARCH_LOONG64
-  static constexpr int kHeaderPaddingSize = 20;
-#elif V8_TARGET_ARCH_X64
-  static constexpr int kHeaderPaddingSize =
-      V8_EXTERNAL_CODE_SPACE_BOOL ? 4 : (COMPRESS_POINTERS_BOOL ? 8 : 52);
-#elif V8_TARGET_ARCH_ARM
-  static constexpr int kHeaderPaddingSize = 8;
-#elif V8_TARGET_ARCH_IA32
-  static constexpr int kHeaderPaddingSize = 8;
-#elif V8_TARGET_ARCH_MIPS
-  static constexpr int kHeaderPaddingSize = 8;
-#elif V8_TARGET_ARCH_PPC64
-  static constexpr int kHeaderPaddingSize =
-      V8_EMBEDDED_CONSTANT_POOL_BOOL ? (COMPRESS_POINTERS_BOOL ? 4 : 48)
-                                     : (COMPRESS_POINTERS_BOOL ? 8 : 52);
-#elif V8_TARGET_ARCH_S390X
-  static constexpr int kHeaderPaddingSize = COMPRESS_POINTERS_BOOL ? 8 : 20;
-#elif V8_TARGET_ARCH_RISCV64
-  static constexpr int kHeaderPaddingSize = (COMPRESS_POINTERS_BOOL ? 8 : 20);
-#elif V8_TARGET_ARCH_RISCV32
-  static constexpr int kHeaderPaddingSize = 8;
-#else
-#error Unknown architecture.
-#endif
-  static_assert(FIELD_SIZE(kOptionalPaddingOffset) == kHeaderPaddingSize);
-
   class BodyDescriptor;
-
-  // Flags layout.  base::BitField<type, shift, size>.
-#define ISTREAM_FLAGS_BIT_FIELDS(V, _) \
-  V(KindField, CodeKind, 4, _)         \
-  V(IsTurbofannedField, bool, 1, _)    \
-  V(StackSlotsField, int, 24, _)
-  DEFINE_BIT_FIELDS(ISTREAM_FLAGS_BIT_FIELDS)
-#undef ISTREAM_FLAGS_BIT_FIELDS
-  static_assert(kCodeKindCount <= KindField::kNumValues);
-  static_assert(ISTREAM_FLAGS_BIT_FIELDS_Ranges::kBitsCount == 29);
-  static_assert(ISTREAM_FLAGS_BIT_FIELDS_Ranges::kBitsCount <=
-                FIELD_SIZE(kFlagsOffset) * kBitsPerByte);
-
-  // KindSpecificFlags layout.
-#define ISTREAM_KIND_SPECIFIC_FLAGS_BIT_FIELDS(V, _) \
-  V(MarkedForDeoptimizationField, bool, 1, _)        \
-  V(EmbeddedObjectsClearedField, bool, 1, _)         \
-  V(CanHaveWeakObjectsField, bool, 1, _)             \
-  V(IsPromiseRejectionField, bool, 1, _)
-  DEFINE_BIT_FIELDS(ISTREAM_KIND_SPECIFIC_FLAGS_BIT_FIELDS)
-#undef ISTREAM_KIND_SPECIFIC_FLAGS_BIT_FIELDS
-  static_assert(ISTREAM_KIND_SPECIFIC_FLAGS_BIT_FIELDS_Ranges::kBitsCount == 4);
-  static_assert(ISTREAM_KIND_SPECIFIC_FLAGS_BIT_FIELDS_Ranges::kBitsCount <=
-                FIELD_SIZE(Code::kKindSpecificFlagsOffset) * kBitsPerByte);
-
-  // The {marked_for_deoptimization} field is accessed from generated code.
-  static const int kMarkedForDeoptimizationBit =
-      MarkedForDeoptimizationField::kShift;
 
   static const int kArgumentsBits = 16;
   // Reserve one argument count value as the "don't adapt arguments" sentinel.

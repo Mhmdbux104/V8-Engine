@@ -8,6 +8,7 @@
 #include "src/base/export-template.h"
 #include "src/base/strings.h"
 #include "src/common/globals.h"
+#include "src/objects/code-kind.h"
 #include "src/objects/fixed-array.h"
 #include "src/objects/function-kind.h"
 #include "src/objects/instance-type.h"
@@ -99,7 +100,9 @@ class FactoryBase : public TorqueGeneratedFactory<Impl> {
   Handle<AccessorPair> NewAccessorPair();
 
   // Creates a new Code for a InstructionStream object.
-  Handle<Code> NewCode(int flags, AllocationType allocation);
+  Handle<Code> NewCode(CodeKind kind, Builtin builtin, bool is_turbofanned,
+                       int stack_slots, int kind_specific_flags,
+                       AllocationType allocation);
 
   // Allocates a fixed array initialized with undefined values.
   Handle<FixedArray> NewFixedArray(

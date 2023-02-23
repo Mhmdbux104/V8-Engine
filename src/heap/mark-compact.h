@@ -585,6 +585,7 @@ class MarkCompactCollector final : public CollectorBase {
   void EvacuatePrologue();
   void EvacuateEpilogue();
   void Evacuate();
+  void EvacuateCodePagesInParallel();
   void EvacuatePagesInParallel();
   void UpdatePointersAfterEvacuation();
 
