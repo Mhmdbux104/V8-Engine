@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "654763a9_70c9e5f4",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1596,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-23T14:02:43Z",
+      "side": 1,
+      "message": "I\u0027ve left this as-is for now. There\u0027s quite a lot of dead code we *could* remove with jitless enabled at build-time, but imo the benefit isn\u0027t important enough to justify ifdefing all over the place. If there\u0027s more to discuss please just reopen this comment.",
+      "parentUuid": "689134cb_aa26dc9b",
+      "range": {
+        "startLine": 1596,
+        "startChar": 8,
+        "endLine": 1596,
+        "endChar": 18
+      },
+      "revId": "b946bfcd80b73335cc43fe8899aba8feb9066265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8ecb8e8_63f961ad",
@@ -191,6 +215,30 @@
       "side": 1,
       "message": "Hmm I see.. anyways here WEAK or strong implications are irrelevant since maglev never runs in jitless modes. But I\u0027ll change to DEFINE_IMPLICATION to avoid us wondering about this in the future.",
       "parentUuid": "3fb90575_c42a0bbe",
+      "range": {
+        "startLine": 579,
+        "startChar": 0,
+        "endLine": 579,
+        "endChar": 23
+      },
+      "revId": "b946bfcd80b73335cc43fe8899aba8feb9066265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c6ccae3_792e894d",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-23T14:02:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14fc7936_263ceaf1",
       "range": {
         "startLine": 579,
         "startChar": 0,
