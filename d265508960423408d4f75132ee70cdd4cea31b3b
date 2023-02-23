@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "545aa1f9_2edb54a2",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-23T15:28:18Z",
+      "side": 1,
+      "message": "If you play with the example on godbolt this actually has a quite big impact.\n\nV8_ASSUME_ALIGNED has almost not effect here. The reason seems to be that clang does not preserve the alignment information when you cast to an integer type (Address). This is actually the culprit why almost nothing was optimized when I started looking at this.\n\nPreviously, I tried to work around the problem by doing the decompression on a pointer type (i.e. `byte* cage_base; reinterpret_cast\u003cAddress\u003e(cage_base + raw_value)`). It kinda works, however seems to block some other optimizations.\n\nI also know it is redundant with `V8_ASSUME(static_cast\u003cuint32_t\u003e(result) \u003d\u003d raw_value)` but given that the produced code is so sensitive to these assumptions it seems more robust and future proof to just give it more hints than needed.",
+      "parentUuid": "c01dc3e2_9cd434c4",
+      "revId": "d265508960423408d4f75132ee70cdd4cea31b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89fd31ee_f9bed98a",
         "filename": "src/common/ptr-compr-inl.h",
         "patchSetId": 11
@@ -65,6 +83,24 @@
       "writtenOn": "2023-02-23T15:13:43Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "d265508960423408d4f75132ee70cdd4cea31b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceda5927_4e319984",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-23T15:28:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "89fd31ee_f9bed98a",
       "revId": "d265508960423408d4f75132ee70cdd4cea31b3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
