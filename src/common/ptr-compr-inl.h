@@ -59,7 +59,8 @@ V8_CONST Address V8HeapCompressionScheme::base() {
 
 // static
 Tagged_t V8HeapCompressionScheme::CompressTagged(Address tagged) {
-  V8_ASSUME((tagged & kPtrComprCageBaseMask) == base_ || HAS_SMI_TAG(tagged));
+  // V8_ASSUME((tagged & kPtrComprCageBaseMask) == base_ ||
+  // HAS_SMI_TAG(tagged));
   return static_cast<Tagged_t>(static_cast<uint32_t>(tagged));
 }
 
@@ -146,7 +147,8 @@ V8_CONST Address ExternalCodeCompressionScheme::base() {
 
 // static
 Tagged_t ExternalCodeCompressionScheme::CompressTagged(Address tagged) {
-  V8_ASSUME((tagged & kPtrComprCageBaseMask) == base_ || HAS_SMI_TAG(tagged));
+  // V8_ASSUME((tagged & kPtrComprCageBaseMask) == base_ ||
+  // HAS_SMI_TAG(tagged));
   return static_cast<Tagged_t>(static_cast<uint32_t>(tagged));
 }
 
