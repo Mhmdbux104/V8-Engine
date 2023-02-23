@@ -16,6 +16,69 @@
       "message": "Hi there, this CL wants to make ArrayBuffer.Data() and ArrayBuffer.GetBackingStore()-\u003eData() return same values when an ArrayBuffer is zero-sized.\nUnittests, cctests \u0026 mjsunit testcases have already passed.\nPTAL~",
       "revId": "9fb12ee618492287271b160ce8a0974234493895",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9f4545_a032930b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-02-23T14:05:51Z",
+      "side": 1,
+      "message": "This looks simple but there may be some lurking complexity. What if our embedders rely on the nullptr-ness of Data() or use it for something? Also this interacts with pointer compression in a subtle way, since EmptyBackingStoreBuffer() is nullptr for non-compressed builds. In addition, to verify the correctness of this we\u0027d need to make sure no other locations (not touched by this CL) check the data pointer against nullptr, too, so it\u0027s not enough to just look at the diff here.\n\n-\u003e I\u0027m not convinced our team wants to spend time on figuring out this complexity, in order to verify the correctness of this CL at this point. This is very low priority for us; as the original bug report says, this is a very niche use case.",
+      "revId": "9fb12ee618492287271b160ce8a0974234493895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "908c0604_4cd90cb0",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-02-23T14:05:51Z",
+      "side": 1,
+      "message": "Do you also want to check against EmptyBackingStoreBuffer() here?",
+      "range": {
+        "startLine": 287,
+        "startChar": 35,
+        "endLine": 287,
+        "endChar": 59
+      },
+      "revId": "9fb12ee618492287271b160ce8a0974234493895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9f68c93_83a66ba0",
+        "filename": "test/cctest/test-api-array-buffer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-02-23T14:05:51Z",
+      "side": 1,
+      "message": "Nit: typos (also below)",
+      "range": {
+        "startLine": 891,
+        "startChar": 40,
+        "endLine": 891,
+        "endChar": 64
+      },
+      "revId": "9fb12ee618492287271b160ce8a0974234493895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
