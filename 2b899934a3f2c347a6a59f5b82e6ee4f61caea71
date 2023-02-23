@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec50bc7_445c1b4f",
+        "filename": "src/base/threaded-list.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-23T16:07:08Z",
+      "side": 1,
+      "message": "I think this is the right way of solving this, but I can\u0027t help linking https://wiki.c2.com/?ThreeStarProgrammer",
+      "range": {
+        "startLine": 204,
+        "startChar": 5,
+        "endLine": 204,
+        "endChar": 8
+      },
+      "revId": "2b899934a3f2c347a6a59f5b82e6ee4f61caea71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cefa83a7_1dfb1e65",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1831,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-23T16:07:08Z",
+      "side": 1,
+      "message": "add a comment that this node explicitly doesn\u0027t check its inputs, because it\u0027s valid for all inputs.",
+      "range": {
+        "startLine": 1831,
+        "startChar": 7,
+        "endLine": 1831,
+        "endChar": 19
+      },
+      "revId": "2b899934a3f2c347a6a59f5b82e6ee4f61caea71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25027930_00081a98",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-23T16:07:08Z",
+      "side": 1,
+      "message": "don\u0027t the other operations here also have to preserve truncation?",
+      "range": {
+        "startLine": 172,
+        "startChar": 14,
+        "endLine": 172,
+        "endChar": 25
+      },
+      "revId": "2b899934a3f2c347a6a59f5b82e6ee4f61caea71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a24eb5f2_a6e504c3",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-23T16:07:08Z",
+      "side": 1,
+      "message": "float64",
+      "range": {
+        "startLine": 177,
+        "startChar": 27,
+        "endLine": 177,
+        "endChar": 33
+      },
+      "revId": "2b899934a3f2c347a6a59f5b82e6ee4f61caea71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "358da82e_755df001",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-23T16:07:08Z",
+      "side": 1,
+      "message": "maybe just `old_untagging-\u003eIs\u003cCheckedNumberToInt32\u003e()`, otherwise you have the weird state that e.g. `Float64Box` is considered `conversion_is_truncating_float64`",
+      "range": {
+        "startLine": 234,
+        "startChar": 61,
+        "endLine": 234,
+        "endChar": 76
+      },
+      "revId": "2b899934a3f2c347a6a59f5b82e6ee4f61caea71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5932b277_09747d5d",
+        "filename": "src/maglev/maglev-phi-representation-selector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-23T16:07:08Z",
+      "side": 1,
+      "message": "is it possible to remove this cast? You\u0027ll get better code for e.g. `node-\u003einput_count()` if the type of `node` is known.",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 47
+      },
+      "revId": "2b899934a3f2c347a6a59f5b82e6ee4f61caea71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eef1a148_73849270",
+        "filename": "src/maglev/maglev-phi-representation-selector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-23T16:07:08Z",
+      "side": 1,
+      "message": "nit: you can safely use `node-\u003eopcode()`, that\u0027s re-defined as a constexpr for all node subclasses",
+      "range": {
+        "startLine": 56,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "2b899934a3f2c347a6a59f5b82e6ee4f61caea71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee655533_43dae04f",
+        "filename": "src/maglev/maglev-phi-representation-selector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-23T16:07:08Z",
+      "side": 1,
+      "message": "also DCHECK that `node-\u003einput_count() \u003d\u003d 1`",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 22
+      },
+      "revId": "2b899934a3f2c347a6a59f5b82e6ee4f61caea71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
