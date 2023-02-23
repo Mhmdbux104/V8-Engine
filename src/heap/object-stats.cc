@@ -50,12 +50,22 @@ class FieldStatsCollector : public ObjectVisitorWithCageBases {
         raw_fields_count_(raw_fields_count) {}
 
   void RecordStats(HeapObject host) {
+    // We collect InstructionStream stats together with the Code.
+    if (host.IsInstructionStream()) return;
+
     size_t old_pointer_fields_count = *tagged_fields_count_;
     host.Iterate(cage_base(), this);
     size_t tagged_fields_count_in_object =
         *tagged_fields_count_ - old_pointer_fields_count;
 
     int object_size_in_words = host.Size(cage_base()) / kTaggedSize;
+    if (host.IsCode()) {
+      Code code = Code::cast(host);
+      if (code.has_instruction_stream()) {
+        object_size_in_words +=
+            code.instruction_stream().Size(cage_base()) / kTaggedSize;
+      }
+    }
     DCHECK_LE(tagged_fields_count_in_object, object_size_in_words);
     size_t raw_fields_count_in_object =
         object_size_in_words - tagged_fields_count_in_object;
@@ -102,12 +112,12 @@ class FieldStatsCollector : public ObjectVisitorWithCageBases {
     *tagged_fields_count_ += 1;
   }
 
-  void VisitCodeTarget(InstructionStream host, RelocInfo* rinfo) override {
+  void VisitCodeTarget(Code host, RelocInfo* rinfo) override {
     // InstructionStream target is most likely encoded as a relative 32-bit
     // offset and not as a full tagged value, so there's nothing to count.
   }
 
-  void VisitEmbeddedPointer(InstructionStream host, RelocInfo* rinfo) override {
+  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {
     *tagged_fields_count_ += 1;
   }
 

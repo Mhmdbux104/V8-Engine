@@ -65,8 +65,7 @@ void MarkingBarrier::WriteWithoutHost(HeapObject value) {
   MarkValueLocal(value);
 }
 
-void MarkingBarrier::Write(InstructionStream host, RelocInfo* reloc_info,
-                           HeapObject value) {
+void MarkingBarrier::Write(Code host, RelocInfo* reloc_info, HeapObject value) {
   DCHECK(IsCurrentMarkingBarrier(host));
   DCHECK(!host.InSharedWritableHeap());
   DCHECK(is_activated_ || shared_heap_worklist_.has_value());
@@ -156,7 +155,7 @@ void MarkingBarrier::Write(DescriptorArray descriptor_array,
   }
 }
 
-void MarkingBarrier::RecordRelocSlot(InstructionStream host, RelocInfo* rinfo,
+void MarkingBarrier::RecordRelocSlot(Code host, RelocInfo* rinfo,
                                      HeapObject target) {
   DCHECK(IsCurrentMarkingBarrier(host));
   if (!MarkCompactCollector::ShouldRecordRelocSlot(host, rinfo, target)) return;
@@ -168,7 +167,7 @@ void MarkingBarrier::RecordRelocSlot(InstructionStream host, RelocInfo* rinfo,
   if (!typed_slots) {
     typed_slots.reset(new TypedSlots());
   }
-  typed_slots->Insert(info.slot_type, info.offset);
+  typed_slots->Insert(info.slot_type, info.offset, info.address);
 }
 
 namespace {
