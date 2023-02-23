@@ -46,6 +46,30 @@
       },
       "revId": "fed838e766fc0c11ed1c9f3595fedbe2c6955b1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "639c9fa1_8cd76c93",
+        "filename": "src/runtime/runtime-strings.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-23T16:40:28Z",
+      "side": 0,
+      "message": "Ah I didn\u0027t check the call sites. In that case I think no additional DCHECK is required as it is redundant with `DCHECK(source_contents.IsFlat())`.",
+      "parentUuid": "921e8614_60429b0e",
+      "range": {
+        "startLine": 471,
+        "startChar": 2,
+        "endLine": 471,
+        "endChar": 44
+      },
+      "revId": "fed838e766fc0c11ed1c9f3595fedbe2c6955b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
