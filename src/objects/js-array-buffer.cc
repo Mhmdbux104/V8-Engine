@@ -79,12 +79,7 @@ void JSArrayBuffer::Attach(std::shared_ptr<BackingStore> backing_store) {
   DCHECK(!was_detached());
   Isolate* isolate = GetIsolate();
 
-  if (backing_store->IsEmpty()) {
-    set_backing_store(isolate, EmptyBackingStoreBuffer());
-  } else {
-    DCHECK_NE(nullptr, backing_store->buffer_start());
-    set_backing_store(isolate, backing_store->buffer_start());
-  }
+  set_backing_store(isolate, backing_store->buffer_start());
 
   // GSABs need to read their byte_length from the BackingStore. Maintain the
   // invariant that their byte_length field is always 0.

@@ -875,3 +875,37 @@ TEST(ArrayBuffer_FixedLength) {
   CHECK_EQ(32, sab->MaxByteLength());
   CHECK_EQ(sab->MaxByteLength(), sab->GetBackingStore()->MaxByteLength());
 }
+
+TEST(Regress13488) {
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  v8::HandleScope handle_scope(isolate);
+
+  void* data = CcTest::array_buffer_allocator()->Allocate(1);
+  {
+    // 1. Zero-sized ArrayBuffer from script evaluation.
+    v8::Local<v8::ArrayBuffer> buf0 =
+        CompileRun("new ArrayBuffer();").As<v8::ArrayBuffer>();
+    CHECK_EQ(buf0->GetBackingStore()->Data(), buf0->Data());
+
+    // 2. Zero-sized ArrayBuffer from a zero-szied BacktingStore with nullptr.
+    std::unique_ptr<v8::BackingStore> backing_store =
+        v8::ArrayBuffer::NewBackingStore(
+            nullptr, 0, v8::BackingStore::EmptyDeleter, nullptr);
+    v8::Local<v8::ArrayBuffer> buf1 =
+        v8::ArrayBuffer::New(isolate, std::move(backing_store));
+    CHECK_EQ(buf1->Data(), buf1->GetBackingStore()->Data());
+    if (!V8_ENABLE_SANDBOX_BOOL) CHECK_NULL(buf1->Data());
+
+    // 3. Zero-sized ArrayBuffer from a zero-szied BacktingStore with valid data
+    // pointer.
+    std::unique_ptr<v8::BackingStore> backing_store2 =
+        v8::ArrayBuffer::NewBackingStore(
+            data, 0, v8::BackingStore::EmptyDeleter, nullptr);
+    v8::Local<v8::ArrayBuffer> buf2 =
+        v8::ArrayBuffer::New(isolate, std::move(backing_store2));
+    CHECK_EQ(buf2->Data(), buf2->GetBackingStore()->Data());
+    CHECK_EQ(data, buf2->Data());
+  }
+  CcTest::array_buffer_allocator()->Free(data, 1);
+}

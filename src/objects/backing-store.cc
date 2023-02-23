@@ -183,7 +183,7 @@ BackingStore::BackingStore(void* buffer_start, size_t byte_length,
 BackingStore::~BackingStore() {
   GlobalBackingStoreRegistry::Unregister(this);
 
-  if (buffer_start_ == nullptr) {
+  if (buffer_start_ == EmptyBackingStoreBuffer()) {
     Clear();
     return;
   }
@@ -236,7 +236,7 @@ BackingStore::~BackingStore() {
 std::unique_ptr<BackingStore> BackingStore::Allocate(
     Isolate* isolate, size_t byte_length, SharedFlag shared,
     InitializedFlag initialized) {
-  void* buffer_start = nullptr;
+  void* buffer_start = EmptyBackingStoreBuffer();
   auto allocator = isolate->array_buffer_allocator();
   CHECK_NOT_NULL(allocator);
   if (byte_length != 0) {
@@ -284,6 +284,7 @@ std::unique_ptr<BackingStore> BackingStore::Allocate(
 #endif
   }
 
+  DCHECK_IMPLIES(byte_length != 0, buffer_start != nullptr);
   auto result = new BackingStore(buffer_start,                  // start
                                  byte_length,                   // length
                                  byte_length,                   // max length
@@ -416,6 +417,7 @@ std::unique_ptr<BackingStore> BackingStore::TryAllocateAndPartiallyCommitMemory(
   ResizableFlag resizable =
       is_wasm_memory ? ResizableFlag::kNotResizable : ResizableFlag::kResizable;
 
+  DCHECK_NOT_NULL(buffer_start);
   auto result = new BackingStore(buffer_start,     // start
                                  byte_length,      // length
                                  max_byte_length,  // max_byte_length
@@ -721,6 +723,9 @@ BackingStore::ResizeOrGrowResult BackingStore::GrowInPlace(
 std::unique_ptr<BackingStore> BackingStore::WrapAllocation(
     Isolate* isolate, void* allocation_base, size_t allocation_length,
     SharedFlag shared, bool free_on_destruct) {
+#ifdef V8_ENABLE_SANDBOX
+  if (allocation_base == nullptr) allocation_base = EmptyBackingStoreBuffer();
+#endif  // V8_ENABLE_SANDBOX
   auto result = new BackingStore(allocation_base,               // start
                                  allocation_length,             // length
                                  allocation_length,             // max length
@@ -743,6 +748,9 @@ std::unique_ptr<BackingStore> BackingStore::WrapAllocation(
     v8::BackingStore::DeleterCallback deleter, void* deleter_data,
     SharedFlag shared) {
   bool is_empty_deleter = (deleter == v8::BackingStore::EmptyDeleter);
+#ifdef V8_ENABLE_SANDBOX
+  if (allocation_base == nullptr) allocation_base = EmptyBackingStoreBuffer();
+#endif  // V8_ENABLE_SANDBOX
   auto result = new BackingStore(allocation_base,               // start
                                  allocation_length,             // length
                                  allocation_length,             // max length
@@ -762,7 +770,7 @@ std::unique_ptr<BackingStore> BackingStore::WrapAllocation(
 
 std::unique_ptr<BackingStore> BackingStore::EmptyBackingStore(
     SharedFlag shared) {
-  auto result = new BackingStore(nullptr,                       // start
+  auto result = new BackingStore(EmptyBackingStoreBuffer(),     // start
                                  0,                             // length
                                  0,                             // max length
                                  0,                             // capacity
@@ -825,7 +833,9 @@ inline GlobalBackingStoreRegistryImpl* impl() {
 
 void GlobalBackingStoreRegistry::Register(
     std::shared_ptr<BackingStore> backing_store) {
-  if (!backing_store || !backing_store->buffer_start()) return;
+  if (!backing_store ||
+      backing_store->buffer_start() == EmptyBackingStoreBuffer())
+    return;
   // Only wasm memory backing stores need to be registered globally.
   CHECK(backing_store->is_wasm_memory());
 
@@ -845,7 +855,7 @@ void GlobalBackingStoreRegistry::Unregister(BackingStore* backing_store) {
 
   CHECK(backing_store->is_wasm_memory());
 
-  DCHECK_NOT_NULL(backing_store->buffer_start());
+  DCHECK_NE(backing_store->buffer_start(), EmptyBackingStoreBuffer());
 
   base::MutexGuard scope_lock(&impl()->mutex_);
   const auto& result = impl()->map_.find(backing_store->buffer_start());
