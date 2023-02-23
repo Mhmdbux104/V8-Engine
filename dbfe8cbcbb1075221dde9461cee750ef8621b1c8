@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f947867c_c65a7f29",
+        "filename": "src/common/ptr-compr.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-23T14:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "764b0bbb_8eff9224",
+      "range": {
+        "startLine": 77,
+        "startChar": 28,
+        "endLine": 77,
+        "endChar": 42
+      },
+      "revId": "dbfe8cbcbb1075221dde9461cee750ef8621b1c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10ffbf05_0351ca1d",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-23T10:48:35Z",
       "side": 1,
       "message": "`std::is_base_of` should be safer in case it\u0027ll be used for MaybeObject subclass (HeapObjectReference). \n\nPlease consider adding a \u0027kIsObject \u003d is_base_of\u003cObject, T\u003e` constant to the class definition (similar to kIsSmi/kIsHeapObject) and use it here:\n```\n  if (kIsObject) {\n    return CompressTagged();\n  }\n  return CompressAny();\n```",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 18
+      },
+      "revId": "dbfe8cbcbb1075221dde9461cee750ef8621b1c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71569c9f_33bb4231",
+        "filename": "src/objects/tagged-field-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-23T14:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10ffbf05_0351ca1d",
       "range": {
         "startLine": 51,
         "startChar": 6,
