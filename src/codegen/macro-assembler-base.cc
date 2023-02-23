@@ -130,7 +130,7 @@ Tagged_t MacroAssemblerBase::ReadOnlyRootPtr(RootIndex index) {
   DCHECK(CanBeImmediate(index));
   Object obj = isolate_->root(index);
   CHECK(obj.IsHeapObject());
-  return V8HeapCompressionScheme::CompressTagged(obj.ptr());
+  return V8HeapCompressionScheme::CompressObject(obj.ptr());
 }
 
 }  // namespace internal

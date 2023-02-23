@@ -63,7 +63,7 @@ class X64OperandConverter : public InstructionOperandConverter {
       CHECK(gen_->isolate()->roots_table().IsRootHandle(constant.ToHeapObject(),
                                                         &root_index));
 #endif
-      return Immediate(V8HeapCompressionScheme::CompressTagged(
+      return Immediate(V8HeapCompressionScheme::CompressObject(
           constant.ToHeapObject()->ptr()));
     }
     if (constant.type() == Constant::kFloat64) {
