@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "d6de9155234e50194ec2bbea17015a9fb3313343",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cd49b8b_99f157d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-23T10:36:30Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "d6de9155234e50194ec2bbea17015a9fb3313343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "120af549_7627139b",
+        "filename": "src/objects/map.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-23T10:36:30Z",
+      "side": 1,
+      "message": "nit: similar to above, imo \u0027GetMapFor` would be slightly clearer, up to you.",
+      "revId": "d6de9155234e50194ec2bbea17015a9fb3313343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
