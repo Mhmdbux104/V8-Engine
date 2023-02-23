@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02db6d3f_51659382",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-02-23T13:04:48Z",
+      "side": 1,
+      "message": "Hi there, this CL wants to make ArrayBuffer.Data() and ArrayBuffer.GetBackingStore()-\u003eData() return same values when an ArrayBuffer is zero-sized.\nUnittests, cctests \u0026 mjsunit testcases have already passed.\nPTAL~",
+      "revId": "9fb12ee618492287271b160ce8a0974234493895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
