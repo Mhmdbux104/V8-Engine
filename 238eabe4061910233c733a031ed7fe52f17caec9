@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4db95d7_5cafe6d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521022
+      },
+      "writtenOn": "2023-02-23T17:51:28Z",
+      "side": 1,
+      "message": "I\u0027d like to revert this CL and cherry pick it into the v8 M111 release branch.\n\nLet me know if you have any opposition to this plan.",
+      "revId": "238eabe4061910233c733a031ed7fe52f17caec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
