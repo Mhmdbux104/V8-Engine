@@ -174,6 +174,8 @@ class V8_EXPORT_PRIVATE Revectorizer final
   void DetectCPUFeatures();
   bool TryRevectorize(const char* name);
 
+  bool support_simd256() const { return support_simd256_; }
+
  private:
   void CollectSeeds();
 

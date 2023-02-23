@@ -98,7 +98,7 @@ TEST_F(RevecTest, F32x8Add) {
 
   // Test whether the graph can be revectorized
   Revectorizer revec(zone(), graph(), mcgraph());
-  EXPECT_TRUE(revec.TryRevectorize(nullptr));
+  EXPECT_EQ(revec.support_simd256(), revec.TryRevectorize(nullptr));
 
   // Test whether the graph has been revectorized
   Node* store_256 = ret->InputAt(1);
@@ -162,7 +162,7 @@ TEST_F(RevecTest, F32x8Mul) {
   graph()->SetSimd(true);
 
   Revectorizer revec(zone(), graph(), mcgraph());
-  EXPECT_TRUE(revec.TryRevectorize(nullptr));
+  EXPECT_EQ(revec.support_simd256(), revec.TryRevectorize(nullptr));
 
   // Test whether the graph has been revectorized
   Node* store_256 = ret->InputAt(1);
@@ -225,7 +225,7 @@ TEST_F(RevecTest, ReorderLoadChain) {
 
   // Test whether the graph can be revectorized
   Revectorizer revec(zone(), graph(), mcgraph());
-  EXPECT_TRUE(revec.TryRevectorize(nullptr));
+  EXPECT_EQ(revec.support_simd256(), revec.TryRevectorize(nullptr));
 }
 
 }  // namespace compiler
