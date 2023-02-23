@@ -211,6 +211,30 @@
       },
       "revId": "7a6c8bf00fb29c73742b81aef85e63c489d197f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0485fab_e5a01b24",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2489,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-02-23T11:23:30Z",
+      "side": 1,
+      "message": "Hi!\n\nI\u0027m afraid I don\u0027t have such good news wrt 32-bit support for new extensions, the linux support for them was merged only last month: https://lore.kernel.org/linux-arm-kernel/20230111053706.13994-1-amit.kachhap@arm.com .\n\nThis means kernels before the next 6.2 release won\u0027t report these features to 32-bit tasks in user-space (64-bit tasks have had support for a long time, in version 4.15).\n\nWith regards to testing, while we can\u0027t test feature detection just yet on linux, our strategy in general has been to make sure that we had simulator support so we could do some testing against that, and easily do so on any HW. It\u0027s also very useful for debugging. However, by default, I believe the simulators target the baseline instruction sets that native code can support. I wonder if it\u0027d be a good idea to have a bot that raises them to the latest, to expand coverage:\n\n- For 32-bit, the --arm-arch flag controls the feature set: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm/assembler-arm.cc;l\u003d61;drc\u003df2c09421a32810230210bf6fe38e6fdfcfee9a43\n\n- For 64-bit, we added a --sim-arm64-optional-features\u003dall flag: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm64/assembler-arm64.cc;l\u003d51;drc\u003df2c09421a32810230210bf6fe38e6fdfcfee9a43\n\nMaybe a new test variant could be added, WDYT?",
+      "parentUuid": "b6f192fb_d4103f25",
+      "range": {
+        "startLine": 2486,
+        "startChar": 0,
+        "endLine": 2489,
+        "endChar": 66
+      },
+      "revId": "7a6c8bf00fb29c73742b81aef85e63c489d197f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
