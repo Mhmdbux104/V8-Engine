@@ -16,6 +16,23 @@
       "message": "Hi Jakob,\n\nCould you please review this patch?",
       "revId": "46361aa7ef9d9ac46b22643f05b1313305105c3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "996cd3ae_b5a8fcb8",
+        "filename": "src/objects/js-function.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-23T09:35:32Z",
+      "side": 1,
+      "message": "I\u0027m not sure it\u0027s reasonable to increase the JSFunction size for the cache. Wdyt about an out of line cache similar to NumberToStringCache?",
+      "revId": "46361aa7ef9d9ac46b22643f05b1313305105c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
