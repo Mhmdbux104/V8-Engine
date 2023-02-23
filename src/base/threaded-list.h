@@ -188,12 +188,20 @@ class ThreadedListBase final : public BaseClass {
       *entry_ = old_entry_value;
     }
 
-    Iterator() : entry_(nullptr) {}
+    void Delete() {
+      if (*tail_ == TLTraits::next(*entry_)) {
+        *tail_ = entry_;
+      }
+      *entry_ = *TLTraits::next(*entry_);
+    }
+
+    Iterator() : entry_(nullptr), tail_(nullptr) {}
 
    private:
-    explicit Iterator(T** entry) : entry_(entry) {}
+    explicit Iterator(T** entry, T*** tail) : entry_(entry), tail_(tail) {}
 
     T** entry_;
+    T*** tail_;
 
     friend class ThreadedListBase;
   };
@@ -231,10 +239,10 @@ class ThreadedListBase final : public BaseClass {
     friend class ThreadedListBase;
   };
 
-  Iterator begin() { return Iterator(TLTraits::start(&head_)); }
+  Iterator begin() { return Iterator(TLTraits::start(&head_), &tail_); }
   Iterator end() {
     EnsureValidTail();
-    return Iterator(tail_);
+    return Iterator(tail_, &tail_);
   }
 
   ConstIterator begin() const { return ConstIterator(TLTraits::start(&head_)); }

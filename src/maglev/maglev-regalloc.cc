@@ -522,25 +522,18 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
     VerifyRegisterState();
 
     node_it_ = block->nodes().begin();
-    for (; node_it_ != block->nodes().end(); ++node_it_) {
+    for (; node_it_ != block->nodes().end();) {
       Node* node = *node_it_;
-      if (node->is_dead()) continue;
 
-      if (node->properties().is_conversion() &&
-          !node->properties().can_eager_deopt()) {
-        if (!static_cast<ValueNode*>(node)->next_use()) {
-          // We kill conversion nodes with no uses. Those are probably left
-          // overs nodes to tag Phi inputs, that became dead in the phi
-          // untagging phase.
-          // Note that we don't do this for deopting conversions (like
-          // CheckedSmiTag) because they might have a purpose despite not being
-          // used.
-          node->kill();
-          continue;
-        }
+      if (node->Is<ValueNode>() && node->Cast<ValueNode>()->is_dead() &&
+          CanRemoveIfUnused(node->properties())) {
+        // We remove unused pure nodes.
+        node_it_.Delete();
+        continue;
       }
 
       AllocateNode(node);
+      ++node_it_;
     }
     AllocateControlNode(block->control_node(), block);
   }
