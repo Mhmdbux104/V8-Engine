@@ -178,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "702d579b_691bd4d2",
+        "filename": "src/objects/map.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-23T09:42:53Z",
+      "side": 1,
+      "message": "Hmm.. what about `TryGetMapInstanceTypeFor(InstanceType)`? IMO that nicely describes behavior, and Try seems a bit more appropriate (and shorter) than Maybe.",
+      "parentUuid": "a1038a03_eb16841d",
+      "revId": "885c1bc590341a4948d36b5f9890eb9c7f4710b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f292619_b0749a70",
         "filename": "src/objects/map.h",
         "patchSetId": 22
