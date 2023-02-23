@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8afd74ec_9338e67a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-23T23:06:28Z",
+      "side": 1,
+      "message": "first easy round will check in more detail once the brain fog is over",
+      "revId": "98fe68499ec1197fd375e6b0652f41b62ac45752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f95d960_fb2d19d0",
+        "filename": "src/builtins/iterator-from.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-23T23:06:28Z",
+      "side": 1,
+      "message": "Maybe dcheck?",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "98fe68499ec1197fd375e6b0652f41b62ac45752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f30232dd_625015ca",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4541,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-23T23:06:28Z",
+      "side": 1,
+      "message": "Can\u0027t you use InstallFunction here? (might have missed something)",
+      "range": {
+        "startLine": 4541,
+        "startChar": 41,
+        "endLine": 4541,
+        "endChar": 55
+      },
+      "revId": "98fe68499ec1197fd375e6b0652f41b62ac45752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "930d0d9c_5cd2d562",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-23T23:06:28Z",
+      "side": 1,
+      "message": "Not a huge fan of this name :P (though it\u0027s close to the spec). JSIteratorFromWrapper would be totally less confusing... not.",
+      "range": {
+        "startLine": 1291,
+        "startChar": 6,
+        "endLine": 1291,
+        "endChar": 28
+      },
+      "revId": "98fe68499ec1197fd375e6b0652f41b62ac45752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee8a3d3_415cca1e",
+        "filename": "test/mjsunit/harmony/iterator-constructor.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-23T23:06:28Z",
+      "side": 1,
+      "message": "nit: unused, maybe add an instanceof check for myIter and genIter as well?",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "98fe68499ec1197fd375e6b0652f41b62ac45752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e264ece_601bc709",
+        "filename": "test/mjsunit/harmony/iterator-from.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-23T23:06:28Z",
+      "side": 1,
+      "message": "ts ts ts, this inconsistent use of `let` is unacceptable! 😜",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 5
+      },
+      "revId": "98fe68499ec1197fd375e6b0652f41b62ac45752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "471fc422_585cca80",
+        "filename": "test/mjsunit/harmony/iterator-from.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-23T23:06:28Z",
+      "side": 1,
+      "message": "side-note: talking about speeding these things up, I haven\u0027t checked, but something like a simple boilerplate that we can basically memcopy (like literals) would be nice.",
+      "range": {
+        "startLine": 27,
+        "startChar": 15,
+        "endLine": 27,
+        "endChar": 38
+      },
+      "revId": "98fe68499ec1197fd375e6b0652f41b62ac45752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8cddde0_2fd8688a",
+        "filename": "test/mjsunit/harmony/iterator-from.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-23T23:06:28Z",
+      "side": 1,
+      "message": "nit: maybe also add a variant of this with \n```\nconst someObj \u003d {\n  *[Symbol.iterator]() {\n    yield \"a\";\n    yield \"b\";\n  },\n};\n```",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 4
+      },
+      "revId": "98fe68499ec1197fd375e6b0652f41b62ac45752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
