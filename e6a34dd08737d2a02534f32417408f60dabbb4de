@@ -115,6 +115,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccfd788a_7acc32b9",
+        "filename": "include/v8-context.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-23T22:01:05Z",
+      "side": 1,
+      "message": "nit: I\u0027d probably add a `delegate \u003d nullptr` default value for usability.",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 2
+      },
+      "revId": "e6a34dd08737d2a02534f32417408f60dabbb4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd25f028_0fcbcb98",
         "filename": "src/api/api.cc",
         "patchSetId": 11
@@ -298,6 +321,98 @@
         "startChar": 6,
         "endLine": 6742,
         "endChar": 37
+      },
+      "revId": "e6a34dd08737d2a02534f32417408f60dabbb4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85c4a744_0164ac7d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6896,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-23T22:01:05Z",
+      "side": 1,
+      "message": "maybe put this in a todo for now",
+      "range": {
+        "startLine": 6895,
+        "startChar": 17,
+        "endLine": 6896,
+        "endChar": 39
+      },
+      "revId": "e6a34dd08737d2a02534f32417408f60dabbb4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a80fe46_3b04aea4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6897,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-23T22:01:05Z",
+      "side": 1,
+      "message": "nit: please use long variable names",
+      "range": {
+        "startLine": 6897,
+        "startChar": 22,
+        "endLine": 6897,
+        "endChar": 24
+      },
+      "revId": "e6a34dd08737d2a02534f32417408f60dabbb4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30ef872c_f182d55d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6903,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-23T22:01:05Z",
+      "side": 1,
+      "message": "nit: you can use `isolate_-\u003efactory()-\u003eempty_string()` without having to create an additional handle.",
+      "range": {
+        "startLine": 6903,
+        "startChar": 12,
+        "endLine": 6903,
+        "endChar": 74
+      },
+      "revId": "e6a34dd08737d2a02534f32417408f60dabbb4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "796d9d1b_cd88d5b0",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 29773,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-23T22:01:05Z",
+      "side": 1,
+      "message": "nit: this seems to be unused, did you plan to CHECK this in the test?",
+      "range": {
+        "startLine": 29772,
+        "startChar": 0,
+        "endLine": 29773,
+        "endChar": 41
       },
       "revId": "e6a34dd08737d2a02534f32417408f60dabbb4de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
