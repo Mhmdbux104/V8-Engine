@@ -103,6 +103,30 @@
       },
       "revId": "b946bfcd80b73335cc43fe8899aba8feb9066265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40daf5d6_c1bb67f0",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-23T12:42:54Z",
+      "side": 1,
+      "message": "I don\u0027t get the point of the lower_tier_as_toptier flag at all, imo it should be removed. The only use site (in maglev) should be changed to \n\n```\n   bool is_toptier() { return !v8_flags.turbofan; }\n```",
+      "parentUuid": "e8ecb8e8_63f961ad",
+      "range": {
+        "startLine": 579,
+        "startChar": 0,
+        "endLine": 579,
+        "endChar": 23
+      },
+      "revId": "b946bfcd80b73335cc43fe8899aba8feb9066265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
