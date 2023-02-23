@@ -1758,14 +1758,12 @@ void OnStackReplacement(MacroAssembler* masm, OsrSourceTier source,
     __ LeaveFrame(StackFrame::STUB);
   }
 
-  __ LoadCodeInstructionStreamNonBuiltin(r0, r0);
-
   // Load deoptimization data from the code object.
   // <deopt_data> = <code>[#deoptimization_data_offset]
-  __ ldr(
-      r1,
-      FieldMemOperand(
-          r0, InstructionStream::kDeoptimizationDataOrInterpreterDataOffset));
+  __ ldr(r1,
+         FieldMemOperand(r0, Code::kDeoptimizationDataOrInterpreterDataOffset));
+
+  __ LoadCodeInstructionStreamNonBuiltin(r0, r0);
 
   {
     ConstantPoolUnavailableScope constant_pool_unavailable(masm);

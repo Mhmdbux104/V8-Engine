@@ -253,12 +253,13 @@ void RelocIterator::next() {
   done_ = true;
 }
 
-RelocIterator::RelocIterator(InstructionStream code, int mode_mask)
-    : RelocIterator(code, code.unchecked_relocation_info(), mode_mask) {}
+RelocIterator::RelocIterator(InstructionStream istream, int mode_mask)
+    : RelocIterator(istream,
+                    istream.code(kAcquireLoad).unchecked_relocation_info(),
+                    mode_mask) {}
 
 RelocIterator::RelocIterator(Code code, int mode_mask)
-    : RelocIterator(code.instruction_stream(),
-                    code.instruction_stream().unchecked_relocation_info(),
+    : RelocIterator(code.instruction_stream(), code.unchecked_relocation_info(),
                     mode_mask) {}
 
 RelocIterator::RelocIterator(InstructionStream code, ByteArray relocation_info,
