@@ -22,7 +22,7 @@ class WasmGraphAssembler;
 class WasmGCLowering final : public AdvancedReducer {
  public:
   WasmGCLowering(Editor* editor, MachineGraph* mcgraph,
-                 const wasm::WasmModule* module);
+                 const wasm::WasmModule* module, bool disable_trap_handler);
 
   const char* reducer_name() const override { return "WasmGCLowering"; }
 
