@@ -16,6 +16,97 @@
       "message": "Before I tag a bunch of owners, WDYT of this version?",
       "revId": "d265508960423408d4f75132ee70cdd4cea31b3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fbdeaa4_effeb1df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-23T15:13:43Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "d265508960423408d4f75132ee70cdd4cea31b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c01dc3e2_9cd434c4",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-23T15:13:43Z",
+      "side": 1,
+      "message": "Here and below, this V8_ASSUME seems to be redundant given the next line.",
+      "revId": "d265508960423408d4f75132ee70cdd4cea31b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89fd31ee_f9bed98a",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-23T15:13:43Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "d265508960423408d4f75132ee70cdd4cea31b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28928de3_7aba1fc8",
+        "filename": "src/objects/slots-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-23T15:13:43Z",
+      "side": 1,
+      "message": "CompressObject unless we are misusing this somehow. If that\u0027s the case, please add a comment why CompressAny is necessary.",
+      "range": {
+        "startLine": 268,
+        "startChar": 48,
+        "endLine": 268,
+        "endChar": 59
+      },
+      "revId": "d265508960423408d4f75132ee70cdd4cea31b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e48ccf68_4b2c8b28",
+        "filename": "test/cctest/test-mementos.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-23T15:13:43Z",
+      "side": 1,
+      "message": "Please add a comment why not `memento.set_allocation_site`().",
+      "revId": "d265508960423408d4f75132ee70cdd4cea31b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
