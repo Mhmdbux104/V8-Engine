@@ -2595,7 +2595,7 @@ void VisitWord32EqualImpl(InstructionSelector* selector, Node* node,
           (V8_STATIC_ROOTS_BOOL || !selector->isolate()->bootstrapper())) {
         return VisitCompare(
             selector, kX64Cmp32, g.UseRegister(left),
-            g.TempImmediate(V8HeapCompressionScheme::CompressTagged(
+            g.TempImmediate(V8HeapCompressionScheme::CompressObject(
                 selector->isolate()->root(root_index).ptr())),
             cont);
       }
