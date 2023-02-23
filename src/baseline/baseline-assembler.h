@@ -61,6 +61,8 @@ class BaselineAssembler {
 
   inline void JumpIf(Condition cc, Register lhs, const Operand& rhs,
                      Label* target, Label::Distance distance = Label::kFar);
+  inline void JumpIfNonJsReceiver(Register object, Label* target,
+                                  Label::Distance distance = Label::kFar);
   inline void JumpIfObjectType(Condition cc, Register object,
                                InstanceType instance_type, Register map,
                                Label* target,
