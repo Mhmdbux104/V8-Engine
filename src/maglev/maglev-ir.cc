@@ -2804,7 +2804,8 @@ void CallSelf::GenerateCode(MaglevAssembler* masm,
   __ Move(kJavaScriptCallTargetRegister, function_.object());
   compiler::BytecodeArrayRef bytecode =
       shared_function_info(broker).GetBytecodeArray(broker);
-  if (bytecode.incoming_new_target_or_generator_register().is_valid()) {
+  if (v8_flags.enable_slow_asserts ||
+      bytecode.incoming_new_target_or_generator_register().is_valid()) {
     __ LoadRoot(kJavaScriptCallNewTargetRegister, RootIndex::kUndefinedValue);
   }
   __ Move(kJavaScriptCallArgCountRegister, actual_parameter_count);
