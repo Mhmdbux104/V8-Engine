@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b32830_a0f35743",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-23T10:55:51Z",
+      "side": 1,
+      "message": "PTAL,\njakob, I renamed the function you suggested, you need to +1 again.\n+dominik, could you please stamp the change in setup-heap-internal?",
+      "revId": "d6de9155234e50194ec2bbea17015a9fb3313343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "120af549_7627139b",
@@ -48,6 +65,24 @@
       "writtenOn": "2023-02-23T10:36:30Z",
       "side": 1,
       "message": "nit: similar to above, imo \u0027GetMapFor` would be slightly clearer, up to you.",
+      "revId": "d6de9155234e50194ec2bbea17015a9fb3313343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "952a1ab7_05ee5dfd",
+        "filename": "src/objects/map.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-23T10:55:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "120af549_7627139b",
       "revId": "d6de9155234e50194ec2bbea17015a9fb3313343",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
