@@ -16,6 +16,24 @@
       "message": "Given that the kAsync path isn\u0027t user currently I\u0027d prefer that this CL stick to observable behavior. Feel free to leave TODOs around to re-add async support when it eventually gets specced.",
       "revId": "bea8684b4ac62aa3de2f8b82556c068a9213838f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea34247_19fa517a",
+        "filename": "src/builtins/builtins-iterator-gen.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-02-23T21:35:08Z",
+      "side": 1,
+      "message": "The async path is removed.",
+      "parentUuid": "9d5429b9_457a105d",
+      "revId": "bea8684b4ac62aa3de2f8b82556c068a9213838f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
