@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fa5790a_ee1a18ec",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1834,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-23T09:36:08Z",
+      "side": 1,
+      "message": "hmm, ok now we are getting into semantics. is an optional that is supposed to always be populated still not a value 😊 shall we just rely on the CHECK in value() then?",
+      "parentUuid": "9c048763_feaf3a92",
+      "revId": "885c1bc590341a4948d36b5f9890eb9c7f4710b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f22d076_b4dce08d",
         "filename": "src/objects/instance-type-inl.h",
         "patchSetId": 22
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-23T07:58:07Z",
       "side": 1,
       "message": "Please mention the end is inclusive.",
+      "revId": "885c1bc590341a4948d36b5f9890eb9c7f4710b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e406084_96313d85",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-23T09:36:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f22d076_b4dce08d",
       "revId": "885c1bc590341a4948d36b5f9890eb9c7f4710b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3933727a_5fb970be",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-23T09:36:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c747658_00b3e8b7",
+      "revId": "885c1bc590341a4948d36b5f9890eb9c7f4710b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00bdc4f7_477142d2",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-02-23T07:58:07Z",
       "side": 1,
       "message": "(the accessor I suggested could replace this)",
+      "revId": "885c1bc590341a4948d36b5f9890eb9c7f4710b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7800f6dc_a54781e0",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-23T09:36:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00bdc4f7_477142d2",
       "revId": "885c1bc590341a4948d36b5f9890eb9c7f4710b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1038a03_eb16841d",
+        "filename": "src/objects/map.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-23T09:36:08Z",
+      "side": 1,
+      "message": "in what sense? that it returns a root index? isn\u0027t this visible in the type? isn\u0027t MaybeGetInstanceTypeMapRootIndex a bit unwieldy, wdyt?",
+      "parentUuid": "4d83589c_34539ab2",
+      "revId": "885c1bc590341a4948d36b5f9890eb9c7f4710b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f292619_b0749a70",
         "filename": "src/objects/map.h",
         "patchSetId": 22
@@ -99,6 +189,24 @@
       "writtenOn": "2023-02-23T07:58:07Z",
       "side": 1,
       "message": "just `return RootIndex::k##Foo` (instead of {}).",
+      "revId": "885c1bc590341a4948d36b5f9890eb9c7f4710b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7291167_47e3ae39",
+        "filename": "src/objects/map.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-23T09:36:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f292619_b0749a70",
       "revId": "885c1bc590341a4948d36b5f9890eb9c7f4710b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55de2412_e3360c94",
+        "filename": "src/objects/map.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-23T09:36:08Z",
+      "side": 1,
+      "message": "blindly copied...",
+      "parentUuid": "71a352da_3ae890f5",
+      "revId": "885c1bc590341a4948d36b5f9890eb9c7f4710b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50991305_ac752ee3",
@@ -133,6 +259,24 @@
       "writtenOn": "2023-02-23T07:58:07Z",
       "side": 1,
       "message": "or these {}",
+      "revId": "885c1bc590341a4948d36b5f9890eb9c7f4710b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94fc9b08_5e813439",
+        "filename": "src/objects/map.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-23T09:36:08Z",
+      "side": 1,
+      "message": "um, this is not valid syntax otherwise. `Label at end of compound statement is a C++2b extension [-Wc++2b-extensions]`. But actually let me put a break there, it\u0027s safer if anybody decides to add stuff to the end...",
+      "parentUuid": "50991305_ac752ee3",
       "revId": "885c1bc590341a4948d36b5f9890eb9c7f4710b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3df4db3e_3afbc567",
+        "filename": "src/objects/objects-definitions.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-23T09:36:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90df2c8f_cc5b232c",
+      "revId": "885c1bc590341a4948d36b5f9890eb9c7f4710b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da73ce59_7191f1ea",
@@ -167,6 +329,24 @@
       "writtenOn": "2023-02-23T07:58:07Z",
       "side": 1,
       "message": "This doesn\u0027t really fit the comment above so please add an empty line between. Or alternatively remove the comment.\n\nWdyt about adding typed index accessors, also unhandlified: `Handle\u003cT\u003e handle_at`, also `object_at` and perhaps rename `at` to `address_of_object_at`.",
+      "revId": "885c1bc590341a4948d36b5f9890eb9c7f4710b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c591ec4_7f1b7322",
+        "filename": "src/roots/roots.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-23T09:36:08Z",
+      "side": 1,
+      "message": "yes, good suggestion!",
+      "parentUuid": "da73ce59_7191f1ea",
       "revId": "885c1bc590341a4948d36b5f9890eb9c7f4710b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
