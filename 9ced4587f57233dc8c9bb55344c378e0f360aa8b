@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e5b18d8_ca622d90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-23T14:59:17Z",
+      "side": 1,
+      "message": "I think you also need to get rid of the unreachable here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/ic-callable.tq;l\u003d221;drc\u003d39d0c5e7612dfdf19ecd7e7c7028e35763a400d3\n\nMaybe that\u0027s even a good enough bottleneck that you don\u0027t need the extra UpdateFeedbackMode enum value, and can unconditionally `goto Fallback` there?",
+      "revId": "9ced4587f57233dc8c9bb55344c378e0f360aa8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4e6953a_4910aa21",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-23T14:59:17Z",
+      "side": 1,
+      "message": "why guard this? It\u0027s still a useful check for bytecode arrays.",
+      "range": {
+        "startLine": 809,
+        "startChar": 8,
+        "endLine": 809,
+        "endChar": 18
+      },
+      "revId": "9ced4587f57233dc8c9bb55344c378e0f360aa8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f401b8a_c1dcdbf7",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-23T14:59:17Z",
+      "side": 1,
+      "message": "it\u0027s ok to have an never-linked label, instead of passing in nullptr --GetSharedFunctionInfoBytecodeOrBaseline could just never jump to it (saving us from having to guard this call too)",
+      "range": {
+        "startLine": 1044,
+        "startChar": 8,
+        "endLine": 1044,
+        "endChar": 19
+      },
+      "revId": "9ced4587f57233dc8c9bb55344c378e0f360aa8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f5a23d2_1784ee80",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 8967,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-23T14:59:17Z",
+      "side": 1,
+      "message": "is this intentionally part of this change? it seems to do the same as before?",
+      "range": {
+        "startLine": 8967,
+        "startChar": 12,
+        "endLine": 8967,
+        "endChar": 13
+      },
+      "revId": "9ced4587f57233dc8c9bb55344c378e0f360aa8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b43b8ae4_a7141c8f",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-23T14:59:17Z",
+      "side": 1,
+      "message": "could this be a single getter in the interpreter assembler (e.g. `DefaultUpdateFeedbackMode()`), to avoid sprinkling ifdefs throughout?",
+      "range": {
+        "startLine": 877,
+        "startChar": 40,
+        "endLine": 877,
+        "endChar": 44
+      },
+      "revId": "9ced4587f57233dc8c9bb55344c378e0f360aa8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9432dcc_fcfaeb9d",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-23T14:59:17Z",
+      "side": 1,
+      "message": "could LoadFeedbackVector unconditionally return UndefinedConstant in V8_JITLESS?",
+      "range": {
+        "startLine": 898,
+        "startChar": 46,
+        "endLine": 898,
+        "endChar": 63
+      },
+      "revId": "9ced4587f57233dc8c9bb55344c378e0f360aa8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
