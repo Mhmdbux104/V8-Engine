@@ -11,6 +11,7 @@
 #include "src/base/logging.h"
 #include "src/base/optional.h"
 #include "src/base/platform/platform.h"
+#include "src/base/sanitizer/tsan.h"
 #include "src/base/utils/random-number-generator.h"
 #include "src/base/v8-fallthrough.h"
 #include "src/codegen/compilation-cache.h"
@@ -1677,6 +1678,29 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
       base->heap_->CopyBlock(dst_addr, src_addr, size);
       if (mode != MigrationMode::kFast)
         base->ExecuteMigrationObservers(dest, src, dst, size);
+
+      if (dst.IsCode()) {
+        Code code = Code::cast(dst);
+        if (code.has_instruction_stream()) {
+          // Update the InstructionStream's code pointer since we'll need it for
+          // processing the relocation info.
+          InstructionStream istream =
+              InstructionStream::unchecked_cast(code.raw_instruction_stream());
+          istream.set_code(code, kReleaseStore);
+
+          // The istream might have moved too, update the new object.
+          // Note that this doesn't happen in parallel, so we don't have to
+          // worry about race conditions here.
+          MapWord map_word =
+              istream.map_word(code.code_cage_base(), kAcquireLoad);
+          if (map_word.IsForwardingAddress()) {
+            InstructionStream dst_istream =
+                InstructionStream::cast(map_word.ToForwardingAddress(istream));
+            dst_istream.set_code(code, kReleaseStore);
+          }
+        }
+      }
+
       // In case the object's map gets relocated during GC we load the old map
       // here. This is fine since they store the same content.
       dst.IterateFast(dst.map(cage_base), size, base->record_visitor_);
@@ -2470,12 +2494,12 @@ void MarkCompactCollector::ProcessTopOptimizedFrame(ObjectVisitor* visitor,
        it.Advance()) {
     if (it.frame()->is_unoptimized()) return;
     if (it.frame()->is_optimized()) {
-      GcSafeCode lookup_result = it.frame()->GcSafeLookupCode();
-      if (!lookup_result.has_instruction_stream()) return;
-      InstructionStream istream = InstructionStream::unchecked_cast(
-          lookup_result.raw_instruction_stream());
+      GcSafeCode code = it.frame()->GcSafeLookupCode();
+      if (!code.has_instruction_stream()) return;
+      InstructionStream istream =
+          InstructionStream::unchecked_cast(code.raw_instruction_stream());
       DCHECK_NE(istream, Smi::zero());
-      if (!istream.CanDeoptAt(isolate, it.frame()->pc())) {
+      if (!code.CanDeoptAt(isolate, it.frame()->pc())) {
         PtrComprCageBase cage_base(isolate);
         InstructionStream::BodyDescriptor::IterateBody(istream.map(cage_base),
                                                        istream, visitor);
@@ -4403,6 +4427,53 @@ void TraceEvacuation(Isolate* isolate, size_t pages_count,
 
 }  // namespace
 
+// TODO(sroettger): remove this once InstructionStreams are malloc'ed
+void MarkCompactCollector::EvacuateCodePagesInParallel() {
+  std::vector<std::pair<ParallelWorkItem, MemoryChunk*>> evacuation_items;
+
+  if (heap()->IsGCWithStack()) {
+    if (!v8_flags.compact_with_stack ||
+        !v8_flags.compact_code_space_with_stack) {
+      for (Page* page : old_space_evacuation_pages_) {
+        if (page->owner_identity() == CODE_SPACE) {
+          ReportAbortedEvacuationCandidateDueToFlags(page->area_start(), page);
+        }
+      }
+    }
+  }
+
+  if (v8_flags.stress_compaction || v8_flags.stress_compaction_random) {
+    // Stress aborting of evacuation by aborting ~10% of evacuation candidates
+    // when stress testing.
+    const double kFraction = 0.05;
+
+    for (Page* page : old_space_evacuation_pages_) {
+      if (page->IsFlagSet(Page::COMPACTION_WAS_ABORTED)) continue;
+      if (page->owner_identity() != CODE_SPACE) continue;
+
+      if (isolate()->fuzzer_rng()->NextDouble() < kFraction) {
+        ReportAbortedEvacuationCandidateDueToFlags(page->area_start(), page);
+      }
+    }
+  }
+
+  for (Page* page : old_space_evacuation_pages_) {
+    if (page->IsFlagSet(Page::COMPACTION_WAS_ABORTED)) continue;
+    if (page->owner_identity() != CODE_SPACE) continue;
+
+    evacuation_items.emplace_back(ParallelWorkItem{}, page);
+  }
+
+  if (!evacuation_items.empty()) {
+    TRACE_EVENT1(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+                 "MarkCompactCollector::EvacuatePagesInParallel", "pages",
+                 evacuation_items.size());
+
+    CreateAndExecuteEvacuationTasks<Evacuator>(heap(),
+                                               std::move(evacuation_items));
+  }
+}
+
 void MarkCompactCollector::EvacuatePagesInParallel() {
   std::vector<std::pair<ParallelWorkItem, MemoryChunk*>> evacuation_items;
   intptr_t live_bytes = 0;
@@ -4436,8 +4507,8 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
     if (!v8_flags.compact_with_stack ||
         !v8_flags.compact_code_space_with_stack) {
       for (Page* page : old_space_evacuation_pages_) {
-        if (!v8_flags.compact_with_stack ||
-            page->owner_identity() == CODE_SPACE) {
+        if (page->owner_identity() == CODE_SPACE) continue;
+        if (!v8_flags.compact_with_stack) {
           ReportAbortedEvacuationCandidateDueToFlags(page->area_start(), page);
         }
       }
@@ -4460,6 +4531,7 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
 
   for (Page* page : old_space_evacuation_pages_) {
     if (page->IsFlagSet(Page::COMPACTION_WAS_ABORTED)) continue;
+    if (page->owner_identity() == CODE_SPACE) continue;
 
     live_bytes += non_atomic_marking_state()->live_bytes(page);
     evacuation_items.emplace_back(ParallelWorkItem{}, page);
@@ -4587,6 +4659,7 @@ void MarkCompactCollector::Evacuate() {
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_EVACUATE_COPY);
     EvacuationScope evacuation_scope(heap());
+    EvacuateCodePagesInParallel();
     EvacuatePagesInParallel();
   }
 

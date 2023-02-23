@@ -190,7 +190,7 @@ void TestReturnMultipleValues(MachineType type, int min_count, int max_count) {
           handles.main_isolate(), istream->instruction_size());
       wasm::WasmCodeRefScope wasm_code_ref_scope;
       byte* code_start =
-          module->AddCodeForTesting(istream)->instructions().begin();
+          module->AddCodeForTesting(code)->instructions().begin();
 
       RawMachineAssemblerTester<int32_t> mt(CodeKind::JS_TO_WASM_FUNCTION);
       const int input_count = 2 + param_count;
@@ -288,8 +288,7 @@ void ReturnLastValue(MachineType type) {
     std::shared_ptr<wasm::NativeModule> module = AllocateNativeModule(
         handles.main_isolate(), istream->instruction_size());
     wasm::WasmCodeRefScope wasm_code_ref_scope;
-    byte* code_start =
-        module->AddCodeForTesting(istream)->instructions().begin();
+    byte* code_start = module->AddCodeForTesting(code)->instructions().begin();
 
     // Generate caller.
     int expect = return_count - 1;
@@ -354,8 +353,7 @@ void ReturnSumOfReturns(MachineType type) {
     std::shared_ptr<wasm::NativeModule> module = AllocateNativeModule(
         handles.main_isolate(), istream->instruction_size());
     wasm::WasmCodeRefScope wasm_code_ref_scope;
-    byte* code_start =
-        module->AddCodeForTesting(istream)->instructions().begin();
+    byte* code_start = module->AddCodeForTesting(code)->instructions().begin();
 
     // Generate caller.
     RawMachineAssemblerTester<int32_t> mt;
