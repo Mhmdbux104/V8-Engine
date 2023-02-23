@@ -390,8 +390,8 @@ void Deserializer<Isolate>::PostProcessNewJSReceiver(Map map,
       uint32_t store_index =
           typed_array.GetExternalBackingStoreRefForDeserialization();
       auto backing_store = backing_stores_[store_index];
-      void* start = backing_store ? backing_store->buffer_start() : nullptr;
-      if (!start) start = EmptyBackingStoreBuffer();
+      void* start = backing_store ? backing_store->buffer_start()
+                                  : EmptyBackingStoreBuffer();
       typed_array.SetOffHeapDataPtr(main_thread_isolate(), start,
                                     typed_array.byte_offset());
     }
