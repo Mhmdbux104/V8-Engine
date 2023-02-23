@@ -46,6 +46,30 @@
       },
       "revId": "e4d2704c44ce5b9123a3819fa734d33310ce3079",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36039779_554197e6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5436,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-23T10:20:17Z",
+      "side": 1,
+      "message": "Imho, it makes it non uniform for something that does the very same thing. You merely removed a branch for the color check afaics.",
+      "parentUuid": "76130c9e_7936df41",
+      "range": {
+        "startLine": 5436,
+        "startChar": 27,
+        "endLine": 5436,
+        "endChar": 45
+      },
+      "revId": "e4d2704c44ce5b9123a3819fa734d33310ce3079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
