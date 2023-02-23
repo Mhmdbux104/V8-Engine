@@ -33,6 +33,46 @@
       "message": "FYI, the FrameElider change is being reviewed separately at https://chromium-review.googlesource.com/c/v8/v8/+/4274360.",
       "revId": "19c039f3a7ba09e03f4198305e01fa4db81a88f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96be9715_bb48a772",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-02-23T14:52:20Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "19c039f3a7ba09e03f4198305e01fa4db81a88f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24cad50e_cf2ba147",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2426,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-02-23T14:52:20Z",
+      "side": 1,
+      "message": "Do we need to emit this nop?\nAnd as discussed offline, let\u0027s also add a comment here explaining that this doesn\u0027t actually return anything, but that the following Load/Store will use kMode_Root implicitly.",
+      "range": {
+        "startLine": 2424,
+        "startChar": 0,
+        "endLine": 2426,
+        "endChar": 0
+      },
+      "revId": "19c039f3a7ba09e03f4198305e01fa4db81a88f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
