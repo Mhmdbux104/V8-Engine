@@ -51,7 +51,7 @@ USE_GOMA = "true" if IS_GOMA_MACHINE else "false"
 STATIC_ROOT_CONFIGURATIONS = {
     "ptr-cmpr-wasm-intl": {
         "target":
-            "src/roots/static-roots.h",
+            "include/v8-static-roots.h",
         "gn_args":
             f"""\
 is_debug = false

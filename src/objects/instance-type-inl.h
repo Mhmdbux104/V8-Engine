@@ -9,7 +9,7 @@
 #include "src/execution/isolate-utils-inl.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/map-inl.h"
-#include "src/roots/static-roots.h"
+#include "v8-static-roots.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -65,40 +65,48 @@ inline constexpr base::Optional<RootIndex> UniqueMapOfInstanceType(
   return Map::TryGetMapRootIdxFor(type);
 }
 
-#if V8_STATIC_ROOTS_BOOL
-
 // Manually curated list of instance type ranges which are associated with a
 // unique range of map addresses on the read only heap. Both ranges are
 // inclusive.
 
 using InstanceTypeRange = std::pair<InstanceType, InstanceType>;
 using RootIndexRange = std::pair<RootIndex, RootIndex>;
-constexpr std::initializer_list<std::pair<InstanceTypeRange, RootIndexRange>>
+constexpr std::initializer_list<
+    std::tuple<const char*, InstanceTypeRange, RootIndexRange>>
     kUniqueMapRangeOfInstanceTypeRangeList = {
-        {{ALLOCATION_SITE_TYPE, ALLOCATION_SITE_TYPE},
+        {"AllocationSite",
+         {ALLOCATION_SITE_TYPE, ALLOCATION_SITE_TYPE},
          {RootIndex::kAllocationSiteWithWeakNextMap,
           RootIndex::kAllocationSiteWithoutWeakNextMap}},
-        {{FIRST_STRING_TYPE, LAST_STRING_TYPE},
+        {"String",
+         {FIRST_STRING_TYPE, LAST_STRING_TYPE},
          {RootIndex::kStringMap, RootIndex::kSharedOneByteStringMap}},
-        {{FIRST_NAME_TYPE, LAST_NAME_TYPE},
+        {"Name",
+         {FIRST_NAME_TYPE, LAST_NAME_TYPE},
          {RootIndex::kSymbolMap, RootIndex::kSharedOneByteStringMap}},
-        {{FIRST_SMALL_ORDERED_HASH_TABLE_TYPE,
+        {"SmallOrderedHashTable",
+         {FIRST_SMALL_ORDERED_HASH_TABLE_TYPE,
           LAST_SMALL_ORDERED_HASH_TABLE_TYPE},
          {RootIndex::kSmallOrderedHashMapMap,
           RootIndex::kSmallOrderedNameDictionaryMap}},
-        {{FIRST_ABSTRACT_INTERNAL_CLASS_TYPE,
+        {"AbstractInternalClass",
+         {FIRST_ABSTRACT_INTERNAL_CLASS_TYPE,
           LAST_ABSTRACT_INTERNAL_CLASS_TYPE},
          {RootIndex::kAbstractInternalClassSubclass1Map,
           RootIndex::kAbstractInternalClassSubclass2Map}},
-        {{FIRST_TURBOFAN_TYPE_TYPE, LAST_TURBOFAN_TYPE_TYPE},
+        {"TurbofanType",
+         {FIRST_TURBOFAN_TYPE_TYPE, LAST_TURBOFAN_TYPE_TYPE},
          {RootIndex::kTurbofanBitsetTypeMap,
           RootIndex::kTurbofanOtherNumberConstantTypeMap}}};
+
+#if V8_STATIC_ROOTS_BOOL
 
 inline constexpr base::Optional<RootIndexRange>
 UniqueMapRangeOfInstanceTypeRange(InstanceType first, InstanceType last) {
   for (auto& el : kUniqueMapRangeOfInstanceTypeRangeList) {
-    if (el.first.first == first && el.first.second == last) {
-      return {el.second};
+    auto& types = std::get<InstanceTypeRange>(el);
+    if (types.first == first && types.second == last) {
+      return {std::get<RootIndexRange>(el)};
     }
   }
   return {};
@@ -112,7 +120,8 @@ inline constexpr base::Optional<RootIndexRange> UniqueMapRangeOfInstanceType(
 inline bool MayHaveMapCheckFastCase(InstanceType type) {
   if (UniqueMapOfInstanceType(type)) return true;
   for (auto& el : kUniqueMapRangeOfInstanceTypeRangeList) {
-    if (el.first.first <= type && type <= el.first.second) {
+    auto& range = std::get<InstanceTypeRange>(el);
+    if (range.first <= type && type <= range.second) {
       return true;
     }
   }

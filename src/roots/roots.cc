@@ -8,7 +8,7 @@
 #include "src/objects/elements-kind.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/visitors.h"
-#include "src/roots/static-roots.h"
+#include "v8-static-roots.h"
 
 namespace v8 {
 namespace internal {
