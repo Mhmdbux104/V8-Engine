@@ -275,6 +275,7 @@ CODE_FWD_PRIMITIVE_ACCESSOR(int, instruction_size)
 CODE_FWD_PRIMITIVE_ACCESSOR(int, metadata_size)
 CODE_FWD_PRIMITIVE_ACCESSOR(int, code_comments_offset)
 CODE_FWD_PRIMITIVE_ACCESSOR(int, constant_pool_offset)
+CODE_FWD_PRIMITIVE_ACCESSOR(int, constant_pool_size)
 CODE_FWD_PRIMITIVE_ACCESSOR(int, handler_table_offset)
 CODE_FWD_PRIMITIVE_ACCESSOR(int32_t, unwinding_info_offset)
 CODE_FWD_PRIMITIVE_ACCESSOR(Builtin, builtin_id)
@@ -494,6 +495,10 @@ Address InstructionStream::instruction_end() const {
   return instruction_start() + instruction_size();
 }
 
+Address Code::instruction_end() const {
+  return instruction_start() + instruction_size();
+}
+
 Address Code::InstructionEnd() const {
   return V8_LIKELY(has_instruction_stream())
              ? instruction_stream().instruction_end()
@@ -602,7 +607,9 @@ int Code::handler_table_size() const {
 
 bool Code::has_handler_table() const { return handler_table_size() > 0; }
 
-int InstructionStream::constant_pool_size() const {
+int Code::constant_pool_size() const {
+  if V8_UNLIKELY (!has_instruction_stream()) return OffHeapConstantPoolSize();
+
   const int size = code_comments_offset() - constant_pool_offset();
   if (!V8_EMBEDDED_CONSTANT_POOL_BOOL) {
     DCHECK_EQ(size, 0);
@@ -614,12 +621,6 @@ int InstructionStream::constant_pool_size() const {
 
 bool InstructionStream::has_constant_pool() const {
   return constant_pool_size() > 0;
-}
-
-int Code::constant_pool_size() const {
-  return V8_LIKELY(has_instruction_stream())
-             ? instruction_stream().constant_pool_size()
-             : OffHeapConstantPoolSize();
 }
 
 bool Code::has_constant_pool() const { return constant_pool_size() > 0; }
@@ -671,6 +672,16 @@ int Code::relocation_size() const {
              : 0;
 }
 
+InstructionStream Code::instruction_stream_for_reloc() const {
+  HeapObject raw_istream = HeapObject::unchecked_cast(raw_instruction_stream());
+  MapWord map_word = raw_istream.map_word(code_cage_base(), kRelaxedLoad);
+  if (map_word.IsForwardingAddress()) {
+    raw_istream =
+        InstructionStream::cast(map_word.ToForwardingAddress(raw_istream));
+  }
+  return InstructionStream::cast(raw_istream);
+}
+
 Address InstructionStream::entry() const { return instruction_start(); }
 
 bool InstructionStream::contains(Isolate* isolate, Address inner_pointer) {
@@ -685,8 +696,7 @@ bool Code::contains(Isolate* isolate, Address inner_pointer) {
 }
 
 // static
-void InstructionStream::CopyRelocInfoToByteArray(ByteArray dest,
-                                                 const CodeDesc& desc) {
+void Code::CopyRelocInfoToByteArray(ByteArray dest, const CodeDesc& desc) {
   DCHECK_EQ(dest.length(), desc.reloc_size);
   CopyBytes(dest.GetDataStartAddress(),
             desc.buffer + desc.buffer_size - desc.reloc_size,
@@ -943,19 +953,18 @@ void InstructionStream::set_marked_for_deoptimization(bool flag) {
   code(kAcquireLoad).set_marked_for_deoptimization(flag);
 }
 
-bool InstructionStream::embedded_objects_cleared() const {
+bool Code::embedded_objects_cleared() const {
   DCHECK(CodeKindIsOptimizedJSFunction(kind()));
-  int16_t flags = code(kAcquireLoad).kind_specific_flags(kRelaxedLoad);
+  int16_t flags = kind_specific_flags(kRelaxedLoad);
   return Code::EmbeddedObjectsClearedField::decode(flags);
 }
 
-void InstructionStream::set_embedded_objects_cleared(bool flag) {
+void Code::set_embedded_objects_cleared(bool flag) {
   DCHECK(CodeKindIsOptimizedJSFunction(kind()));
   DCHECK_IMPLIES(flag, marked_for_deoptimization());
-  Code container = code(kAcquireLoad);
-  int16_t previous = container.kind_specific_flags(kRelaxedLoad);
+  int16_t previous = kind_specific_flags(kRelaxedLoad);
   int16_t updated = Code::EmbeddedObjectsClearedField::update(previous, flag);
-  container.set_kind_specific_flags(updated, kRelaxedStore);
+  set_kind_specific_flags(updated, kRelaxedStore);
 }
 
 bool InstructionStream::is_optimized_code() const {
@@ -1091,15 +1100,15 @@ InstructionStream InstructionStream::FromEntryAddress(
   return InstructionStream::unchecked_cast(code);
 }
 
-bool InstructionStream::CanContainWeakObjects() {
+bool Code::CanContainWeakObjects() {
   return is_optimized_code() && can_have_weak_objects();
 }
 
-bool InstructionStream::IsWeakObject(HeapObject object) {
+bool Code::IsWeakObject(HeapObject object) {
   return (CanContainWeakObjects() && IsWeakObjectInOptimizedCode(object));
 }
 
-bool InstructionStream::IsWeakObjectInOptimizedCode(HeapObject object) {
+bool Code::IsWeakObjectInOptimizedCode(HeapObject object) {
   Map map_object = object.map(kAcquireLoad);
   if (InstanceTypeChecker::IsMap(map_object)) {
     return Map::cast(object).CanTransition();
@@ -1109,15 +1118,13 @@ bool InstructionStream::IsWeakObjectInOptimizedCode(HeapObject object) {
          InstanceTypeChecker::IsContext(map_object);
 }
 
-bool InstructionStream::IsWeakObjectInDeoptimizationLiteralArray(
-    Object object) {
+bool Code::IsWeakObjectInDeoptimizationLiteralArray(Object object) {
   // Maps must be strong because they can be used as part of the description for
   // how to materialize an object upon deoptimization, in which case it is
   // possible to reach the code that requires the Map without anything else
   // holding a strong pointer to that Map.
   return object.IsHeapObject() && !object.IsMap() &&
-         InstructionStream::IsWeakObjectInOptimizedCode(
-             HeapObject::cast(object));
+         Code::IsWeakObjectInOptimizedCode(HeapObject::cast(object));
 }
 
 void InstructionStream::IterateDeoptimizationLiterals(RootVisitor* v) {
@@ -1509,7 +1516,7 @@ inline Object DeoptimizationLiteralArray::get(PtrComprCageBase cage_base,
 
 inline void DeoptimizationLiteralArray::set(int index, Object value) {
   MaybeObject maybe = MaybeObject::FromObject(value);
-  if (InstructionStream::IsWeakObjectInDeoptimizationLiteralArray(value)) {
+  if (Code::IsWeakObjectInDeoptimizationLiteralArray(value)) {
     maybe = MaybeObject::MakeWeak(maybe);
   }
   Set(index, maybe);
