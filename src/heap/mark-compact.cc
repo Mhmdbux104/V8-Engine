@@ -5433,6 +5433,19 @@ void MarkCompactCollector::SweepLargeSpace(LargeObjectSpace* space) {
   space->set_objects_size(surviving_object_size);
 }
 
+void MarkCompactCollector::SweepNewLargeSpace() {
+  NewLargeObjectSpace* space = heap()->new_lo_space();
+  for (auto it = space->begin(); it != space->end();) {
+    LargePage* current = *(it++);
+    // All live objects have been promoted.
+    DCHECK(heap()->non_atomic_marking_state()->IsWhite(current->GetObject()));
+    space->RemovePage(current);
+    heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kConcurrently,
+                                     current);
+  }
+  space->set_objects_size(0);
+}
+
 void MarkCompactCollector::Sweep() {
   DCHECK(!sweeper()->sweeping_in_progress());
   TRACE_GC_EPOCH(heap()->tracer(), GCTracer::Scope::MC_SWEEP,
