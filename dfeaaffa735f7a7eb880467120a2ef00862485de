@@ -16,6 +16,24 @@
       "message": "It seems that this CL broke builtins PGO: https://bugs.chromium.org/p/v8/issues/detail?id\u003d13760",
       "revId": "dfeaaffa735f7a7eb880467120a2ef00862485de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac23a5b_34e8eddd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-02-23T05:22:51Z",
+      "side": 1,
+      "message": "Thanks for pointing out this. I will create a revert/reland to fix this issue.",
+      "parentUuid": "f7175cfa_04f651e0",
+      "revId": "dfeaaffa735f7a7eb880467120a2ef00862485de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
