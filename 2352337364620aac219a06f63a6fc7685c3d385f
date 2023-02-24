@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c28c6fa1_16694329",
+        "filename": "src/base/threaded-list.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-24T15:30:49Z",
+      "side": 1,
+      "message": "Please consider introducing an `Iterator ThreadedListBase::RemoveAt(Iterator)` instead just like std::list has (with respective comments about what\u0027s invalidated and so on), it would be easier to support/maintain and there will be no questions about whether two iterators pointing to the same element but having different tail_ are equal or not.\nIt would be nice to clear the next field of deleted entry.\nPlease add respective unit tests.",
+      "revId": "2352337364620aac219a06f63a6fc7685c3d385f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c5e290c_d988b828",
         "filename": "src/maglev/maglev-regalloc.cc",
         "patchSetId": 13
