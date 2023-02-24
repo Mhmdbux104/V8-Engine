@@ -16,6 +16,24 @@
       "message": "Hi, a little modification is made to this CL.\nPlease take a look and kindly help to submit it to CQ.\nThanks for @jianxiao.lu@intel.com \u0027s advice.",
       "revId": "e62cfadaf6d4aa18400b284f5fa1c057fa6ecde1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbe4914e_771f8581",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-02-24T07:58:26Z",
+      "side": 1,
+      "message": "@Tobias PTAL.\n\nIt seems that I also have permission to give code review +1 to this file, do we need to wait for your confirmation again for a change like this?",
+      "parentUuid": "e300d044_da9a1cdd",
+      "revId": "e62cfadaf6d4aa18400b284f5fa1c057fa6ecde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
