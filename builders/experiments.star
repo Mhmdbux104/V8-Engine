@@ -85,6 +85,7 @@ in_category(
         parent_builder = "V8 Fuchsia - builder",
         execution_timeout = 19800,
         notifies = ["v8-infra-cc"],
+        work_in_progress = True,
     ),
 )
 
@@ -138,6 +139,7 @@ in_category(
         use_remoteexec = RECLIENT.NO,
         execution_timeout = 10800,
         notifies = ["sheriffs on new failure", "blamelist"],
+        work_in_progress = True,
     ),
     experiment_builder(
         name = "V8 Linux64 - coverage",
