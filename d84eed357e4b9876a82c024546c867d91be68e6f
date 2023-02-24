@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8a05369_be7dd9cb",
+        "filename": "builders/try.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-24T11:37:04Z",
+      "side": 1,
+      "message": "FYI, we usually don\u0027t set blocking to optional, but to 100% experiments, so that we can keep monitoring the builder.",
+      "range": {
+        "startLine": 101,
+        "startChar": 20,
+        "endLine": 101,
+        "endChar": 31
+      },
+      "revId": "d84eed357e4b9876a82c024546c867d91be68e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
