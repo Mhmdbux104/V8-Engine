@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f35134f6_cf5f0143",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-24T15:51:18Z",
+      "side": 1,
+      "message": "Rather use the bug of the msvc debug builder request here?",
+      "range": {
+        "startLine": 223,
+        "startChar": 15,
+        "endLine": 223,
+        "endChar": 33
+      },
+      "revId": "6cde380ad04cc19c70c3584bb7798c92fdc60836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
