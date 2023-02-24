@@ -16,6 +16,29 @@
       "message": "Thanks again :)",
       "revId": "2352337364620aac219a06f63a6fc7685c3d385f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c5e290c_d988b828",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-24T14:07:31Z",
+      "side": 1,
+      "message": "This is neat -- in a followup, can you extract this to a helper, and use it in all three locations that require this order?",
+      "range": {
+        "startLine": 614,
+        "startChar": 39,
+        "endLine": 614,
+        "endChar": 57
+      },
+      "revId": "2352337364620aac219a06f63a6fc7685c3d385f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
