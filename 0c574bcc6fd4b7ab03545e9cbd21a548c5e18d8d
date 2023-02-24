@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b17345a4_598b3e7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2023-02-24T01:52:51Z",
+      "side": 1,
+      "message": "Hi, I\u0027m trying to roll DEPS for V8 in PDFium, and all the JS-enabled bots are red. I bisected the failure to this CL. Any idea what\u0027s going wrong?",
+      "revId": "0c574bcc6fd4b7ab03545e9cbd21a548c5e18d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
