@@ -33,6 +33,24 @@
       "message": "I\u0027m not sure it\u0027s reasonable to increase the JSFunction size for the cache. Wdyt about an out of line cache similar to NumberToStringCache?",
       "revId": "46361aa7ef9d9ac46b22643f05b1313305105c3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb11a30_c160bb21",
+        "filename": "src/objects/js-function.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-02-24T06:49:37Z",
+      "side": 1,
+      "message": "Good question.\nThe situation is ***very few*** js functions do toString, once a js function does toString, it trends to do toString repeatedly.\nLet me describe my understanding of JSC\u0027s implementation firstly, JSC store FunctionToString cache in class JSFunction object\u0027s member m_executableOrRareData (it\u0027s by default null pointer) pointing class FunctionExecutable object\u0027s member m_rareData (it\u0027s by default null pointer) pointing struct RareData object\u0027s member class JSString m_asString. JSC use one pointer of class JSFunction to store all kinds of rare data in the rare cases.\nAn out of line cache means we need to pay the cost of search in the cache and relatively complex implementation. NumberToStringCache is a FixedArray, index is calculated by hash logic according to number\u0027s value.\n\nI prefer JSC\u0027s implementation that add a by default null pointer to JSFunction for pointing to rare data (only toString cache currently, to be extended) in the rare cases.\nI\u0027m also ok that add an out of line cache similar to NumberToStringCache, if so, the hash value can be calculated according to JSFunction\u0027s script id and SFI\u0027s start position.",
+      "parentUuid": "996cd3ae_b5a8fcb8",
+      "revId": "46361aa7ef9d9ac46b22643f05b1313305105c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
