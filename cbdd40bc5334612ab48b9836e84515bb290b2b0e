@@ -16,6 +16,23 @@
       "message": "Sorry, missed that! LGTM! 😊",
       "revId": "cbdd40bc5334612ab48b9836e84515bb290b2b0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "815c31db_d83e5a61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-24T16:41:28Z",
+      "side": 1,
+      "message": "Note, this broke the full gcc builder (building more than just d8):\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20gcc%20-%20builder/2872/overview",
+      "revId": "cbdd40bc5334612ab48b9836e84515bb290b2b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
