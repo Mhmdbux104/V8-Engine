@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09bec495_16368622",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-02-24T12:49:16Z",
+      "side": 1,
+      "message": "Thanks! LGTM!",
+      "revId": "c9fe3a5f09068d9570b06f11ee21d7310d91ce65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0163fdb_922b889d",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1928,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-02-24T12:49:16Z",
+      "side": 1,
+      "message": "This is a bit sad... :/\nI wonder if we could get the extra spilled registers in the safepoint info (similar to GC iterate). We could add this in a SLOW_DCHECK?",
+      "range": {
+        "startLine": 1928,
+        "startChar": 4,
+        "endLine": 1928,
+        "endChar": 12
+      },
+      "revId": "c9fe3a5f09068d9570b06f11ee21d7310d91ce65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe69d084_ddc7c492",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-02-24T12:49:16Z",
+      "side": 1,
+      "message": "Not for this CL, but I think this could be done in the generic code (maglev-ir.cc).",
+      "range": {
+        "startLine": 1517,
+        "startChar": 11,
+        "endLine": 1517,
+        "endChar": 36
+      },
+      "revId": "c9fe3a5f09068d9570b06f11ee21d7310d91ce65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
