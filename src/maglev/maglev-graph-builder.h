@@ -1037,6 +1037,12 @@ class MaglevGraphBuilder {
       case ValueRepresentation::kTagged: {
         NodeInfo* node_info = known_node_aspects().GetOrCreateInfoFor(value);
         if (node_info->float64_alternative == nullptr) {
+          if (value->Is<Constant>()) {
+            compiler::HeapObjectRef ref = value->Cast<Constant>()->object();
+            if (ref.IsHeapNumber()) {
+              return GetFloat64Constant(ref.AsHeapNumber().value());
+            }
+          }
           node_info->float64_alternative = BuildFloat64Unbox(value);
         }
         return node_info->float64_alternative;
