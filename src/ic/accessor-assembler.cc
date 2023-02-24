@@ -2905,10 +2905,13 @@ TNode<IntPtrT> AccessorAssembler::StubCachePrimaryOffset(TNode<Name> name,
   // 4Gb (and not at all if it isn't).
   TNode<IntPtrT> map_word = BitcastTaggedToWord(map);
 
-  TNode<Int32T> map32 = TruncateIntPtrToInt32(UncheckedCast<IntPtrT>(
-      WordXor(map_word, WordShr(map_word, StubCache::kMapKeyShift))));
+  TNode<Int32T> map32 = TruncateIntPtrToInt32(UncheckedCast<IntPtrT>(map_word));
+  TNode<Word32T> map32_part2 = Word32Shr(map32, Int32Constant(11));
+  TNode<Word32T> map32_part3 = Word32Shr(map32, Int32Constant(22));
+  TNode<Word32T> map_combined =
+      Word32Xor(map32, Word32Xor(map32_part2, map32_part3));
   // Base the offset on a simple combination of name and map.
-  TNode<Word32T> hash = Int32Add(raw_hash_field, map32);
+  TNode<Word32T> hash = Int32Add(raw_hash_field, map_combined);
   uint32_t mask = (StubCache::kPrimaryTableSize - 1)
                   << StubCache::kCacheIndexShift;
   TNode<UintPtrT> result =
