@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86e635a7_dae62ee7",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-24T13:27:31Z",
+      "side": 1,
+      "message": "Whups indeed thanks!",
+      "parentUuid": "4e069b82_8b90383a",
+      "range": {
+        "startLine": 162,
+        "startChar": 14,
+        "endLine": 162,
+        "endChar": 35
+      },
+      "revId": "393258a34f1e622292542d6267d6a41db0fab72f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "988eca55_df53d7d0",
@@ -77,6 +101,30 @@
       "writtenOn": "2023-02-24T11:07:38Z",
       "side": 1,
       "message": "Note that input iteration order is important (see UseMarkingProcessor::MarkInputUses), as is DCHECKing that we don\u0027t have eager or lazy deopt.\n\nI think right now all the skippable nodes are single-input conversion nodes, maybe you could DCHECK input_count and change the for-loop into a single input processing? Then you don\u0027t have to worry about preserving that input iteration order.",
+      "range": {
+        "startLine": 554,
+        "startChar": 54,
+        "endLine": 554,
+        "endChar": 55
+      },
+      "revId": "393258a34f1e622292542d6267d6a41db0fab72f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24060046_fd76ae71",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-24T13:27:31Z",
+      "side": 1,
+      "message": "As mentioned offline, I\u0027ve also see Loads being removed (and those have multiple inputs). I\u0027ve thus change added a UpdateAllInputUses helper that iterates over the inputs and calls UpdateUse in the correct order.\n(and I\u0027ve added the \"!.can_deopt()\" DCHECK)",
+      "parentUuid": "988eca55_df53d7d0",
       "range": {
         "startLine": 554,
         "startChar": 54,
