@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "970f6549_696e8180",
+        "filename": "src/base/threaded-list.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-24T10:37:59Z",
+      "side": 1,
+      "message": "Needless to say that I was very excited to have to write this, and once it\u0027s landed I\u0027ll definitely send some friends a link to this line of code 😄",
+      "parentUuid": "4ec50bc7_445c1b4f",
+      "range": {
+        "startLine": 204,
+        "startChar": 5,
+        "endLine": 204,
+        "endChar": 8
+      },
+      "revId": "2b899934a3f2c347a6a59f5b82e6ee4f61caea71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cefa83a7_1dfb1e65",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-23T16:07:08Z",
       "side": 1,
       "message": "add a comment that this node explicitly doesn\u0027t check its inputs, because it\u0027s valid for all inputs.",
+      "range": {
+        "startLine": 1831,
+        "startChar": 7,
+        "endLine": 1831,
+        "endChar": 19
+      },
+      "revId": "2b899934a3f2c347a6a59f5b82e6ee4f61caea71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "068e9567_d33b202e",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1831,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-24T10:37:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cefa83a7_1dfb1e65",
       "range": {
         "startLine": 1831,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0934634f_f47ada32",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-24T10:37:59Z",
+      "side": 1,
+      "message": "Actually, I think that I should remove all of the `-\u003e Tagged` cases: we are replacing an untagging, and Tagged-\u003eTagged isn\u0027t an untagging (well, it\u0027s really nothing since it doesn\u0027t exist).\nI\u0027ve removed all of the `-\u003e Tagged` and I\u0027ve added DCHECKs that `from` and `to` are not kTagged.",
+      "parentUuid": "25027930_00081a98",
+      "range": {
+        "startLine": 172,
+        "startChar": 14,
+        "endLine": 172,
+        "endChar": 25
+      },
+      "revId": "2b899934a3f2c347a6a59f5b82e6ee4f61caea71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a24eb5f2_a6e504c3",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "232e1715_0643094a",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-24T10:37:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a24eb5f2_a6e504c3",
+      "range": {
+        "startLine": 177,
+        "startChar": 27,
+        "endLine": 177,
+        "endChar": 33
+      },
+      "revId": "2b899934a3f2c347a6a59f5b82e6ee4f61caea71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "358da82e_755df001",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-02-23T16:07:08Z",
       "side": 1,
       "message": "maybe just `old_untagging-\u003eIs\u003cCheckedNumberToInt32\u003e()`, otherwise you have the weird state that e.g. `Float64Box` is considered `conversion_is_truncating_float64`",
+      "range": {
+        "startLine": 234,
+        "startChar": 61,
+        "endLine": 234,
+        "endChar": 76
+      },
+      "revId": "2b899934a3f2c347a6a59f5b82e6ee4f61caea71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9afaf58_71c15998",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-24T10:37:59Z",
+      "side": 1,
+      "message": "We don\u0027t have the Float64Box weirdness anymore (see earlier comment), but in general it\u0027s probably a good idea to have direct conditions rather than negated ones, so I\u0027ve replaced this as you suggest :)",
+      "parentUuid": "358da82e_755df001",
       "range": {
         "startLine": 234,
         "startChar": 61,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ada5570_2ff2eda0",
+        "filename": "src/maglev/maglev-phi-representation-selector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-24T10:37:59Z",
+      "side": 1,
+      "message": "Some nodes override the `input()` method, which makes the `node-\u003einput(i).node()` break later :/ (because the nodes that override `input` are nodes with a single input, and the overriding `input` function doesn\u0027t expect an input...)",
+      "parentUuid": "5932b277_09747d5d",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 47
+      },
+      "revId": "2b899934a3f2c347a6a59f5b82e6ee4f61caea71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eef1a148_73849270",
         "filename": "src/maglev/maglev-phi-representation-selector.h",
         "patchSetId": 10
@@ -152,6 +296,30 @@
       "writtenOn": "2023-02-23T16:07:08Z",
       "side": 1,
       "message": "nit: you can safely use `node-\u003eopcode()`, that\u0027s re-defined as a constexpr for all node subclasses",
+      "range": {
+        "startLine": 56,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "2b899934a3f2c347a6a59f5b82e6ee4f61caea71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27708417_cb6dfaf6",
+        "filename": "src/maglev/maglev-phi-representation-selector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-24T10:37:59Z",
+      "side": 1,
+      "message": "Ah cool, that\u0027s nicer. (`n-\u003eopcode()` rather than `node-\u003eopcode()`)",
+      "parentUuid": "eef1a148_73849270",
       "range": {
         "startLine": 56,
         "startChar": 20,
@@ -175,6 +343,30 @@
       "writtenOn": "2023-02-23T16:07:08Z",
       "side": 1,
       "message": "also DCHECK that `node-\u003einput_count() \u003d\u003d 1`",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 22
+      },
+      "revId": "2b899934a3f2c347a6a59f5b82e6ee4f61caea71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "032c6bca_95f1a4ba",
+        "filename": "src/maglev/maglev-phi-representation-selector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-24T10:37:59Z",
+      "side": 1,
+      "message": "There is already such DCHECK at the beginning of UpdateUntagging, but yeah, it never hurts to have too many DCHECKs :)",
+      "parentUuid": "ee655533_43dae04f",
       "range": {
         "startLine": 58,
         "startChar": 8,
