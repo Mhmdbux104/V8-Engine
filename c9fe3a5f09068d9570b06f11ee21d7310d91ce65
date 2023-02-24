@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6c5658fc_7a91c02a",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1928,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-24T13:58:28Z",
+      "side": 1,
+      "message": "Originally I thought it would be tricky to load the safepoint table here, but it seems we actually have everything we need. Done.",
+      "parentUuid": "e0163fdb_922b889d",
+      "range": {
+        "startLine": 1928,
+        "startChar": 4,
+        "endLine": 1928,
+        "endChar": 12
+      },
+      "revId": "c9fe3a5f09068d9570b06f11ee21d7310d91ce65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fe69d084_ddc7c492",
         "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
         "patchSetId": 1
