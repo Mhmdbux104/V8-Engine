@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00257976_e6f9e7bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-24T13:46:32Z",
+      "side": 1,
+      "message": "Michael, I assume this line is purely informational, or does any tool rely on this?\n\nThis CL prints it more concise, to save some lines on every test run.",
+      "revId": "2a617147b174ce9d70975b64ff7be7fe8e1a8df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
