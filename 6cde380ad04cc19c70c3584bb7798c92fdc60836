@@ -39,6 +39,52 @@
       },
       "revId": "6cde380ad04cc19c70c3584bb7798c92fdc60836",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06fb93c6_0533e2c5",
+        "filename": "generators.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-24T15:55:46Z",
+      "side": 1,
+      "message": "call wip_builder and maybe the other console_builder to avoid the name clash?",
+      "range": {
+        "startLine": 199,
+        "startChar": 79,
+        "endLine": 199,
+        "endChar": 86
+      },
+      "revId": "6cde380ad04cc19c70c3584bb7798c92fdc60836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7554671_883e46ef",
+        "filename": "generators.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-24T15:55:46Z",
+      "side": 1,
+      "message": "extract a function like\nname_suffix(builder)\nto improve readability.\n\nIdeally format the line in a way to make it less long.",
+      "range": {
+        "startLine": 199,
+        "startChar": 15,
+        "endLine": 199,
+        "endChar": 42
+      },
+      "revId": "6cde380ad04cc19c70c3584bb7798c92fdc60836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
