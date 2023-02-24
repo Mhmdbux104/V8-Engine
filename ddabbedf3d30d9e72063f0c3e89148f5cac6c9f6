@@ -33,6 +33,24 @@
       "message": "Good idea!\nVictor (as the bug owner), WDYT?",
       "revId": "ddabbedf3d30d9e72063f0c3e89148f5cac6c9f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d353022_ea9afddc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-02-24T14:10:15Z",
+      "side": 1,
+      "message": "Great! LGTM! Thanks for the idea, Marja!",
+      "parentUuid": "69d8f348_2d832059",
+      "revId": "ddabbedf3d30d9e72063f0c3e89148f5cac6c9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
