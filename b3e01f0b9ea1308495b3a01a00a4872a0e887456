@@ -33,6 +33,24 @@
       "message": "I don\u0027t quite understand the example. Could you give a more complete example?",
       "revId": "b3e01f0b9ea1308495b3a01a00a4872a0e887456",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c11fa7_e660e8eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-02-24T03:13:51Z",
+      "side": 1,
+      "message": "I\u0027m sorry that I didn\u0027t explain it clearly in commit message. I\u0027ve updated the example, PTAL.",
+      "parentUuid": "fcf82c83_8aaa62dc",
+      "revId": "b3e01f0b9ea1308495b3a01a00a4872a0e887456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
