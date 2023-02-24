@@ -16,6 +16,24 @@
       "message": "I\u0027m sorry, I\u0027m not following this change. How did my CL cause a breakage, and how does this fix it?",
       "revId": "65f30955d52d454fcc0a4662268699cf9d3bc713",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a436a7_bc873239",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2023-02-24T21:02:00Z",
+      "side": 1,
+      "message": "This is how your CL is causing the breakage: https://ci.chromium.org/ui/p/chromium/builders/ci/linux-headless-shell-rel/57734/overview\n\nIn your CL, you move the dependency on //v8:v8_snapshot from the group that it was explicitly listing on its `visibility` list (gn_visibility) to a different target that it\u0027s not listing. This is conditional upon `!v8_use_external_startup_data`, so it went unnoticed on most bots.\n\nMy CL is fixing it by removing the visibility restriction from v8_snapshot altogether.",
+      "parentUuid": "137c8853_0b891f6f",
+      "revId": "65f30955d52d454fcc0a4662268699cf9d3bc713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
