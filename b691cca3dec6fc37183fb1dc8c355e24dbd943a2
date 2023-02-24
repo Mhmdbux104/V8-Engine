@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d065d089_f646ca46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-02-24T08:16:22Z",
+      "side": 1,
+      "message": "Hi Tobias,\n\nZhang Haoyu and I have also done some investigation for optimizing String.prototype.replace. We suggest use a unified method to further optimize all String.prototype.xxx\nThe main latency comes from the operation GetProperty(context, object, symbol) which is needed only when setting [Symbol.xxx] to \\_\\_proto\\_\\_ or \\_\\_proto\\_\\_.\\_\\_proto\\_\\_. Our suggestion is using whether \\_\\_proto\\_\\_ (isolate-\u003enative_context()-\u003einitial_string_prototype()) and \\_\\_proto\\_\\_.\\_\\_proto\\_\\_ (isolate-\u003enative_context()-\u003eobject_function_prototype()) change as condition of doing GetProperty(context, object, symbol).\nBoth \\_\\_proto\\_\\_ and \\_\\_proto\\_\\_.\\_\\_proto\\_\\_ and their maps are deserialized from snapshot in isolate initialization and pointed by isolate-\u003enative_context(), if current maps are different with the initial maps, \\_\\_proto\\_\\_ or \\_\\_proto\\_\\_.\\_\\_proto\\_\\_ are changed. The logic is like:\n\n    NativeContext* native_context \u003d isolate-\u003enative_context();\n    if (native_context-\u003einitial_string_prototype().map() !\u003d\n        native_context-\u003estring_funciton_prototype_map() ||\n        native_context-\u003eobject_function_prototype().map() !\u003d\n        native_context-\u003eobject_function_prototype_map()) {\n      GetProperty(context, object, symbol);\n    }\n\nChanging \\_\\_proto\\_\\_ and \\_\\_proto\\_\\_.\\_\\_proto\\_\\_ is very unlikely operation. Even though other changes of \\_\\_proto\\_\\_ and \\_\\_proto\\_\\_.\\_\\_proto\\_\\_ except setting Symbol.xxx also need to pay the unneeded cost of GetProperty, we make sure likely case fast and there is not correctness problem.\nWhat do you think of the further optimization idea?",
+      "revId": "b691cca3dec6fc37183fb1dc8c355e24dbd943a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
