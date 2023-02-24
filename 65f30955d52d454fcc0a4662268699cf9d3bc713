@@ -34,6 +34,24 @@
       "parentUuid": "137c8853_0b891f6f",
       "revId": "65f30955d52d454fcc0a4662268699cf9d3bc713",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d79a27ba_5352f3f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2023-02-24T21:20:15Z",
+      "side": 1,
+      "message": "Ah, thanks for the link and the explanation. Yes, I missed that wrinkle.\n\nSorry!\n\nThis change lgtm, then.",
+      "parentUuid": "93a436a7_bc873239",
+      "revId": "65f30955d52d454fcc0a4662268699cf9d3bc713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
