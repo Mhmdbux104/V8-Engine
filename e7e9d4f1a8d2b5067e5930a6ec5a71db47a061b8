@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bc1c075_3c7bbb16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-24T16:30:12Z",
+      "side": 1,
+      "message": "Also add the other two bugs here.",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "e7e9d4f1a8d2b5067e5930a6ec5a71db47a061b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4926960f_cbd601c6",
@@ -14,6 +37,23 @@
       "writtenOn": "2023-02-24T16:17:46Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "e7e9d4f1a8d2b5067e5930a6ec5a71db47a061b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a58b145_02961a2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-24T16:30:12Z",
+      "side": 1,
+      "message": "Some more comments...",
       "revId": "e7e9d4f1a8d2b5067e5930a6ec5a71db47a061b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -36,6 +76,76 @@
         "startChar": 4,
         "endLine": 183,
         "endChar": 20
+      },
+      "revId": "e7e9d4f1a8d2b5067e5930a6ec5a71db47a061b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3f3d2f4_39a35eb5",
+        "filename": "generators.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-24T16:30:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5ebc5dba_ccc8272f",
+      "range": {
+        "startLine": 183,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 20
+      },
+      "revId": "e7e9d4f1a8d2b5067e5930a6ec5a71db47a061b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8853cbed_9d2840f5",
+        "filename": "generators.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-24T16:30:12Z",
+      "side": 1,
+      "message": "Can you format this, so that the line gets shorter? E.g. use ()?\nif (builder_suffix(console_builder) in wip_builders and\n    \"/luci.v8.ci/\" in console_builder.name):\n    \nUnless auto-format somehow forces you to these long lines...",
+      "range": {
+        "startLine": 207,
+        "startChar": 12,
+        "endLine": 207,
+        "endChar": 14
+      },
+      "revId": "e7e9d4f1a8d2b5067e5930a6ec5a71db47a061b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "348e9835_0549a1c8",
+        "filename": "generators.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-24T16:30:12Z",
+      "side": 1,
+      "message": "Use the new function here, too?",
+      "range": {
+        "startLine": 207,
+        "startChar": 15,
+        "endLine": 207,
+        "endChar": 50
       },
       "revId": "e7e9d4f1a8d2b5067e5930a6ec5a71db47a061b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
