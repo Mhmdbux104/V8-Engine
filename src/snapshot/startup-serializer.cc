@@ -88,7 +88,7 @@ namespace {
 bool IsUnexpectedCodeObject(Isolate* isolate, HeapObject obj) {
   if (!obj.IsInstructionStream()) return false;
 
-  InstructionStream code = InstructionStream::cast(obj);
+  Code code = InstructionStream::cast(obj).code(kAcquireLoad);
   if (code.kind() == CodeKind::REGEXP) return false;
   if (!code.is_builtin()) return true;
 
