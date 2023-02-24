@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b450c25_9a4141bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-02-24T01:16:17Z",
+      "side": 1,
+      "message": "Hi, Hao A Xu, PTAL~\nIf it looks good to you, please help to submit this CL~\nThanks 🙏",
+      "revId": "62ae8e405df416966ed7b66d995a96e1509d4503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
