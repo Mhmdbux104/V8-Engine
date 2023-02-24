@@ -196,11 +196,10 @@ def hide_wip_builders(ctx):
             continue
         filtered_builders = []
         for builder in console.builders:
-            for wip_builder in wip_builders:
-                if builder.name.endswith(wip_builder):
-                    wip_console.builders.append(builder)
-                else:
-                    filtered_builders.append(builder)
+            if builder.name.split("/")[-1] in wip_builders:
+                wip_console.builders.append(builder)
+            else:
+                filtered_builders.append(builder)
         console.builders = filtered_builders
 
 lucicfg.generator(aggregate_builder_tester_console)
