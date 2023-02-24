@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a39987a_4147a345",
+        "filename": "generators.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-02-24T14:45:13Z",
+      "side": 0,
+      "message": "this was adding the builder again for each wip builder.",
+      "range": {
+        "startLine": 199,
+        "startChar": 12,
+        "endLine": 199,
+        "endChar": 43
+      },
+      "revId": "67ddb747ba5d89bc2ea8d50cc1cceda3b3837c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
