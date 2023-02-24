@@ -34,6 +34,24 @@
       "parentUuid": "b17345a4_598b3e7b",
       "revId": "0c574bcc6fd4b7ab03545e9cbd21a548c5e18d8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e77522_126d9fd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-02-24T09:41:16Z",
+      "side": 1,
+      "message": "Hi, it looks like you are passing `JSGlobalObject` instead of `JSGlobalProxy` to the JS runtime somewhere in pdfium.",
+      "parentUuid": "53df5466_128403b8",
+      "revId": "0c574bcc6fd4b7ab03545e9cbd21a548c5e18d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
