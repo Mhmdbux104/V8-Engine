@@ -52,6 +52,41 @@
       "parentUuid": "53df5466_128403b8",
       "revId": "0c574bcc6fd4b7ab03545e9cbd21a548c5e18d8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ac5d2f_73d70852",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-24T11:58:51Z",
+      "side": 1,
+      "message": "Actually, I think it\u0027s the DCHECK who\u0027s wrong there. The dictionary might as well be a GlobalDictionary.",
+      "parentUuid": "e5e77522_126d9fd9",
+      "revId": "0c574bcc6fd4b7ab03545e9cbd21a548c5e18d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e769b3ea_e7d62d17",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-24T11:58:51Z",
+      "side": 1,
+      "message": "Or IsGlobalDictionary(CAST(properties)).",
+      "revId": "0c574bcc6fd4b7ab03545e9cbd21a548c5e18d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
