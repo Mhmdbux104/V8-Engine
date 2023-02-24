@@ -333,6 +333,7 @@ class ConcurrentMarkingVisitor final
   }
 
   int VisitExternalOneByteString(Map map, ExternalOneByteString object) {
+    CHECK(false);
     return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, map,
                                                               object);
   }
