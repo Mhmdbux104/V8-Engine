@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9fba6e59_2452d6e7",
+        "filename": "src/builtins/iterator-from.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-02-24T01:28:57Z",
+      "side": 1,
+      "message": "The Torque type for `obj` is already `JSReceiver`, so this should be checked at compile time. Do we need to also check at runtime, you think?",
+      "parentUuid": "7f95d960_fb2d19d0",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "98fe68499ec1197fd375e6b0652f41b62ac45752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c381c164_d006abf8",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 5
@@ -71,6 +95,24 @@
       "writtenOn": "2023-02-24T01:12:15Z",
       "side": 1,
       "message": "I don\u0027t think this is called anymore in this CL?",
+      "revId": "98fe68499ec1197fd375e6b0652f41b62ac45752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b56f855_fb473cd2",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3329,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-02-24T01:28:57Z",
+      "side": 1,
+      "message": "It is by the `CreateAsyncFromSyncIterator` overload above. I left this refactor in because it seems harmless and will be needed eventually for async iterator helpers.",
+      "parentUuid": "c381c164_d006abf8",
       "revId": "98fe68499ec1197fd375e6b0652f41b62ac45752",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
