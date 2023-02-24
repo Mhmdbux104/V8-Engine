@@ -232,7 +232,19 @@ class WasmGraphBuilder {
       : WasmGraphBuilder(env, zone, mcgraph, sig, spt, kInstanceMode, nullptr) {
   }
 
+  V8_EXPORT_PRIVATE WasmGraphBuilder(wasm::CompilationEnv* env, Zone* zone,
+                                     MachineGraph* mcgraph,
+                                     const wasm::FunctionSig* sig,
+                                     compiler::SourcePositionTable* spt,
+                                     Parameter0Mode parameter_mode,
+                                     Isolate* isolate);
+
   V8_EXPORT_PRIVATE ~WasmGraphBuilder();
+
+  // FIXME(mliedtke): Is there a good reason to have this in the Wasm compiler
+  // at all? Move out of wasmGraphBuilder...
+  bool TryWasmInlining(base::Optional<int> fct_index,
+                       wasm::NativeModule* native_module);
 
   //-----------------------------------------------------------------------
   // Operations independent of {control} or {effect}.
@@ -627,13 +639,6 @@ class WasmGraphBuilder {
   void ReserveCallCounts(size_t num_call_instructions);
 
  protected:
-  V8_EXPORT_PRIVATE WasmGraphBuilder(wasm::CompilationEnv* env, Zone* zone,
-                                     MachineGraph* mcgraph,
-                                     const wasm::FunctionSig* sig,
-                                     compiler::SourcePositionTable* spt,
-                                     Parameter0Mode parameter_mode,
-                                     Isolate* isolate);
-
   Node* NoContextConstant();
 
   Node* GetInstance();
@@ -877,7 +882,7 @@ V8_EXPORT_PRIVATE void BuildInlinedJSToWasmWrapper(
     Zone* zone, MachineGraph* mcgraph, const wasm::FunctionSig* signature,
     const wasm::WasmModule* module, Isolate* isolate,
     compiler::SourcePositionTable* spt, wasm::WasmFeatures features,
-    Node* frame_state);
+    Node* frame_state, bool set_in_wasm_flag);
 
 V8_EXPORT_PRIVATE CallDescriptor* GetWasmCallDescriptor(
     Zone* zone, const wasm::FunctionSig* signature,
