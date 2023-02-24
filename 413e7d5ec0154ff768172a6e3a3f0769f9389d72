@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "413e7d5ec0154ff768172a6e3a3f0769f9389d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb54eb2_74abccd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-02-24T19:01:33Z",
+      "side": 1,
+      "message": "lgtm % typo. But I\u0027d also like dpranke\u0027s +1 as well since my knowledge of this stuff is minimal.",
+      "revId": "413e7d5ec0154ff768172a6e3a3f0769f9389d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7952d758_e051f1aa",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 2379,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-02-24T19:01:33Z",
+      "side": 1,
+      "message": "Typo: depend",
+      "range": {
+        "startLine": 2379,
+        "startChar": 25,
+        "endLine": 2379,
+        "endChar": 30
+      },
+      "revId": "413e7d5ec0154ff768172a6e3a3f0769f9389d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
