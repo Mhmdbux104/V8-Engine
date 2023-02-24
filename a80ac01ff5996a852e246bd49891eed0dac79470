@@ -22,6 +22,29 @@
       },
       "revId": "a80ac01ff5996a852e246bd49891eed0dac79470",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e406866d_c4eadd7b",
+        "filename": "generated/luci-milo.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 7933,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-02-24T15:05:17Z",
+      "side": 1,
+      "message": "We should have this builder here at most once. Ideally just filter out all br.beta stable and similar. And the one above exists multiple times as well for some reason.\n\nAlso fuchsia is there twice.",
+      "range": {
+        "startLine": 7933,
+        "startChar": 11,
+        "endLine": 7933,
+        "endChar": 73
+      },
+      "revId": "a80ac01ff5996a852e246bd49891eed0dac79470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
