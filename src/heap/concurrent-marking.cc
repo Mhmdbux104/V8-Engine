@@ -38,6 +38,16 @@
 #include "src/utils/utils-inl.h"
 #include "src/utils/utils.h"
 
+// These strings can be sources of unsafe string transitions.
+#define UNSAFE_STRING_TRANSITION_SOURCES(V) \
+  V(ExternalString)                         \
+  V(ConsString)                             \
+  V(SlicedString)
+
+#define UNSAFE_STRING_TRANSITION_TARGETS(V) \
+  UNSAFE_STRING_TRANSITION_SOURCES(V)       \
+  V(ThinString)
+
 namespace v8 {
 namespace internal {
 
@@ -93,14 +103,30 @@ class ConcurrentMarkingVisitorUtility {
   }
 
   template <typename Visitor, typename T>
-  static int VisitStringLocked(Visitor* visitor, Map map, T object) {
+  static int VisitStringLocked(Visitor* visitor, T object) {
     SharedObjectLockGuard guard(object);
     CHECK(visitor->ShouldVisit(object));
-    int size = T::BodyDescriptor::SizeOf(map, object);
     if (visitor->ShouldVisitMapPointer()) {
       visitor->VisitMapPointer(object);
     }
-    T::BodyDescriptor::IterateBody(map, object, size, visitor);
+    // The object has been locked. At this point exclusive access is guaranteed
+    // but we must re-read the map and check whether the string has
+    // transitioned.
+    Map map = object.map();
+    int size;
+    switch (map.visitor_id()) {
+#define UNSAFE_STRING_TRANSITION_TARGET_CASE(TypeName)         \
+  case kVisit##TypeName:                                       \
+    size = TypeName::BodyDescriptor::SizeOf(map, object);      \
+    TypeName::BodyDescriptor::IterateBody(                     \
+        map, TypeName::unchecked_cast(object), size, visitor); \
+    break;
+
+      UNSAFE_STRING_TRANSITION_TARGETS(UNSAFE_STRING_TRANSITION_TARGET_CASE)
+#undef UNSAFE_STRING_TRANSITION_TARGET_CASE
+      default:
+        UNREACHABLE();
+    }
     return size;
   }
 };
@@ -198,15 +224,12 @@ class YoungGenerationConcurrentMarkingVisitor final
                                                                   object);
   }
 
-  int VisitConsString(Map map, ConsString object) {
-    return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, map,
-                                                              object);
+#define VISIT_AS_LOCKED_STRING(TypeName)                                     \
+  int Visit##TypeName(Map map, TypeName object) {                            \
+    return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, object); \
   }
-
-  int VisitSlicedString(Map map, SlicedString object) {
-    return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, map,
-                                                              object);
-  }
+  UNSAFE_STRING_TRANSITION_SOURCES(VISIT_AS_LOCKED_STRING)
+#undef VISIT_AS_LOCKED_STRING
 
   int VisitSeqOneByteString(Map map, SeqOneByteString object) {
     if (!ShouldVisit(object)) return 0;
@@ -310,15 +333,12 @@ class ConcurrentMarkingVisitor final
                                                                   object);
   }
 
-  int VisitConsString(Map map, ConsString object) {
-    return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, map,
-                                                              object);
+#define VISIT_AS_LOCKED_STRING(TypeName)                                     \
+  int Visit##TypeName(Map map, TypeName object) {                            \
+    return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, object); \
   }
-
-  int VisitSlicedString(Map map, SlicedString object) {
-    return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, map,
-                                                              object);
-  }
+  UNSAFE_STRING_TRANSITION_SOURCES(VISIT_AS_LOCKED_STRING)
+#undef VISIT_AS_LOCKED_STRING
 
   int VisitSeqOneByteString(Map map, SeqOneByteString object) {
     if (!ShouldVisit(object)) return 0;
@@ -330,16 +350,6 @@ class ConcurrentMarkingVisitor final
     if (!ShouldVisit(object)) return 0;
     VisitMapPointer(object);
     return SeqTwoByteString::SizeFor(object.length(kAcquireLoad));
-  }
-
-  int VisitExternalOneByteString(Map map, ExternalOneByteString object) {
-    return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, map,
-                                                              object);
-  }
-
-  int VisitExternalTwoByteString(Map map, ExternalTwoByteString object) {
-    return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, map,
-                                                              object);
   }
 
   // Implements ephemeron semantics: Marks value if key is already reachable.
