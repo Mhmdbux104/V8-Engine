@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f8d3f18_5fd4b0e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-24T14:16:33Z",
+      "side": 1,
+      "message": "@Igor, could you review/+1 src/base/threaded-list.h please? :)",
+      "revId": "2352337364620aac219a06f63a6fc7685c3d385f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c5e290c_d988b828",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-02-24T14:07:31Z",
       "side": 1,
       "message": "This is neat -- in a followup, can you extract this to a helper, and use it in all three locations that require this order?",
+      "range": {
+        "startLine": 614,
+        "startChar": 39,
+        "endLine": 614,
+        "endChar": 57
+      },
+      "revId": "2352337364620aac219a06f63a6fc7685c3d385f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7cebb6_04f89c8a",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-24T14:16:33Z",
+      "side": 1,
+      "message": "Sure, will do! :)\n(I didn\u0027t add a TODO in the code, but I have a maglev TODO-list on the side, and I\u0027ve written it there ;) )",
+      "parentUuid": "5c5e290c_d988b828",
       "range": {
         "startLine": 614,
         "startChar": 39,
