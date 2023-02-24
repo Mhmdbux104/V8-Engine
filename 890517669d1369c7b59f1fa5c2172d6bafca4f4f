@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "890517669d1369c7b59f1fa5c2172d6bafca4f4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f87bc405_843e41ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-24T15:27:22Z",
+      "side": 1,
+      "message": "Setting owners override since the fix is trivial and is closing the tree.",
+      "revId": "890517669d1369c7b59f1fa5c2172d6bafca4f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
