@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fa222f8_b2c57cc4",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-02-24T16:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f35134f6_cf5f0143",
+      "range": {
+        "startLine": 223,
+        "startChar": 15,
+        "endLine": 223,
+        "endChar": 33
+      },
+      "revId": "6cde380ad04cc19c70c3584bb7798c92fdc60836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06fb93c6_0533e2c5",
@@ -77,6 +101,54 @@
       "writtenOn": "2023-02-24T15:55:46Z",
       "side": 1,
       "message": "extract a function like\nname_suffix(builder)\nto improve readability.\n\nIdeally format the line in a way to make it less long.",
+      "range": {
+        "startLine": 199,
+        "startChar": 15,
+        "endLine": 199,
+        "endChar": 42
+      },
+      "revId": "6cde380ad04cc19c70c3584bb7798c92fdc60836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07eecce1_cf4ebf07",
+        "filename": "generators.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-02-24T16:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06fb93c6_0533e2c5",
+      "range": {
+        "startLine": 199,
+        "startChar": 79,
+        "endLine": 199,
+        "endChar": 86
+      },
+      "revId": "6cde380ad04cc19c70c3584bb7798c92fdc60836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9211ca3_0fcbb7ab",
+        "filename": "generators.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-02-24T16:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7554671_883e46ef",
       "range": {
         "startLine": 199,
         "startChar": 15,
