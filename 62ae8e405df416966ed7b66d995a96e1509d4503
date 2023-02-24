@@ -33,6 +33,24 @@
       "message": "Hi, I think it may be better to refer to this [1].\n\n[1]. https://source.chromium.org/chromium/chromium/src/+/main:v8/test/unittests/assembler/assembler-x64-unittest.cc;l\u003d2530;drc\u003d21553e2e499e3270c060a2fce861de99a49453a2;bpv\u003d0;bpt\u003d1",
       "revId": "62ae8e405df416966ed7b66d995a96e1509d4503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35859fbc_b9bf1aa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-02-24T07:38:46Z",
+      "side": 1,
+      "message": "Yes, this approach is more reasonable.\nThanks",
+      "parentUuid": "0c1a07ce_6bf266c0",
+      "revId": "62ae8e405df416966ed7b66d995a96e1509d4503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
