@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "753b8e6f_33d23933",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-24T09:45:40Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "4c0a021a220683cd0c2290184ee5bee87b82fbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "402af0c9_4dd756d2",
+        "filename": "src/init/heap-symbols.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-02-24T09:45:40Z",
+      "side": 1,
+      "message": "Please mention here that this EXTRA list is necessary only because the empty string is decided to have a root index less than 32.",
+      "revId": "4c0a021a220683cd0c2290184ee5bee87b82fbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
