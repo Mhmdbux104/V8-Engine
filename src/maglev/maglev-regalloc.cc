@@ -155,7 +155,7 @@ bool IsLiveAtTarget(ValueNode* node, ControlNode* source, BasicBlock* target) {
 }
 
 template <typename RegisterT>
-void ClearDeadFallthroughRegisters(RegisterFrameState<RegisterT> registers,
+void ClearDeadFallthroughRegisters(RegisterFrameState<RegisterT>& registers,
                                    ConditionalControlNode* control_node,
                                    BasicBlock* target) {
   RegListBase<RegisterT> list = registers.used();
@@ -168,6 +168,11 @@ void ClearDeadFallthroughRegisters(RegisterFrameState<RegisterT> registers,
       list.clear(registers.free());
     }
   }
+}
+
+bool IsDeadNodeToSkip(Node* node) {
+  return node->Is<ValueNode>() && node->Cast<ValueNode>()->is_dead() &&
+         !node->properties().is_required_when_unused();
 }
 }  // namespace
 
@@ -522,25 +527,31 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
     VerifyRegisterState();
 
     node_it_ = block->nodes().begin();
-    for (; node_it_ != block->nodes().end(); ++node_it_) {
+    for (; node_it_ != block->nodes().end();) {
       Node* node = *node_it_;
-      if (node->is_dead()) continue;
 
-      if (node->properties().is_conversion() &&
-          !node->properties().can_eager_deopt()) {
-        if (!static_cast<ValueNode*>(node)->next_use()) {
-          // We kill conversion nodes with no uses. Those are probably left
-          // overs nodes to tag Phi inputs, that became dead in the phi
-          // untagging phase.
-          // Note that we don't do this for deopting conversions (like
-          // CheckedSmiTag) because they might have a purpose despite not being
-          // used.
-          node->kill();
-          continue;
+      if (IsDeadNodeToSkip(node)) {
+        // We remove unused pure nodes.
+        if (v8_flags.trace_maglev_regalloc) {
+          printing_visitor_->os()
+              << "Removing unused node "
+              << PrintNodeLabel(graph_labeller(), node) << "\n";
         }
+
+        if (!node->Is<Identity>()) {
+          // Updating the uses of the inputs in order to free dead input
+          // registers. We don't do this for Identity nodes, because they were
+          // skipped during use marking, and their inputs are thus not aware
+          // that they were used by this node.
+          for (Input& input : *node) UpdateUse(&input);
+        }
+
+        node_it_.Delete();
+        continue;
       }
 
       AllocateNode(node);
+      ++node_it_;
     }
     AllocateControlNode(block->control_node(), block);
   }
@@ -1382,6 +1393,7 @@ void StraightForwardRegisterAllocator::VerifyRegisterState() {
       }
     }
     for (Node* node : block->nodes()) {
+      if (IsDeadNodeToSkip(node)) continue;
       if (ValueNode* value_node = node->TryCast<ValueNode>()) {
         ValidateValueNode(value_node);
       }
