@@ -51,6 +51,24 @@
       "parentUuid": "fcf82c83_8aaa62dc",
       "revId": "b3e01f0b9ea1308495b3a01a00a4872a0e887456",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5fb98a6_1ed6c847",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-02-24T08:20:08Z",
+      "side": 1,
+      "message": "Thanks for the explanation, LGTM.",
+      "parentUuid": "34c11fa7_e660e8eb",
+      "revId": "b3e01f0b9ea1308495b3a01a00a4872a0e887456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
