@@ -16,6 +16,23 @@
       "message": "this would reduce the time waste of several people looking into this bug and realizing it\u0027s a known problem - wdyt?",
       "revId": "ddabbedf3d30d9e72063f0c3e89148f5cac6c9f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69d8f348_2d832059",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-24T14:07:46Z",
+      "side": 1,
+      "message": "Good idea!\nVictor (as the bug owner), WDYT?",
+      "revId": "ddabbedf3d30d9e72063f0c3e89148f5cac6c9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
