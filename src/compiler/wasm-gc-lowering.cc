@@ -23,16 +23,19 @@ namespace internal {
 namespace compiler {
 
 WasmGCLowering::WasmGCLowering(Editor* editor, MachineGraph* mcgraph,
-                               const wasm::WasmModule* module)
+                               const wasm::WasmModule* module,
+                               bool disable_trap_handler)
     : AdvancedReducer(editor),
       null_check_strategy_(trap_handler::IsTrapHandlerEnabled() &&
-                                   V8_STATIC_ROOTS_BOOL
+                                   V8_STATIC_ROOTS_BOOL && !disable_trap_handler
                                ? kTrapHandler
                                : kExplicitNullChecks),
       gasm_(mcgraph, mcgraph->zone()),
       module_(module),
       dead_(mcgraph->Dead()),
       instance_node_(nullptr) {
+  // FIXME(mliedtke): This has to be adapted. In the JS inlining case the first
+  // parameter is not the instance node any more as we are inlining into JS!
   // Find and store the instance node.
   for (Node* start_use : mcgraph->graph()->start()->uses()) {
     if (start_use->opcode() == IrOpcode::kParameter &&
@@ -41,7 +44,7 @@ WasmGCLowering::WasmGCLowering(Editor* editor, MachineGraph* mcgraph,
       break;
     }
   }
-  DCHECK_NOT_NULL(instance_node_);
+  // DCHECK_NOT_NULL(instance_node_);
 }
 
 Reduction WasmGCLowering::Reduce(Node* node) {
@@ -334,8 +337,9 @@ Reduction WasmGCLowering::ReduceIsNotNull(Node* node) {
 Reduction WasmGCLowering::ReduceRttCanon(Node* node) {
   DCHECK_EQ(node->opcode(), IrOpcode::kRttCanon);
   int type_index = OpParameter<int>(node->op());
+  Node* instance_node = node->InputAt(0);
   Node* maps_list = gasm_.LoadImmutable(
-      MachineType::TaggedPointer(), instance_node_,
+      MachineType::TaggedPointer(), instance_node,
       WasmInstanceObject::kManagedObjectMapsOffset - kHeapObjectTag);
   return Replace(gasm_.LoadImmutable(
       MachineType::TaggedPointer(), maps_list,
