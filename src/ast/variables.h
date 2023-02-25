@@ -23,7 +23,11 @@ class Variable final : public ZoneObject {
            VariableKind kind, InitializationFlag initialization_flag,
            MaybeAssignedFlag maybe_assigned_flag = kNotAssigned,
            IsStaticFlag is_static_flag = IsStaticFlag::kNotStatic)
-      : scope_(scope),
+      : need_hole_check_in_current_block(
+            kind ==
+            THIS_VARIABLE),  // TODO(syg): this needs hole checks and won't be
+                             // marked as "force initialization".
+        scope_(scope),
         name_(name),
         local_if_not_shadowed_(nullptr),
         next_(nullptr),
@@ -170,6 +174,7 @@ class Variable final : public ZoneObject {
     DCHECK(IsLexicalVariableMode(mode()) ||
            IsPrivateMethodOrAccessorVariableMode(mode()));
     bit_field_ = ForceHoleInitializationField::update(bit_field_, true);
+    need_hole_check_in_current_block = true;
   }
 
   bool throw_on_const_assignment(LanguageMode language_mode) const {
@@ -246,6 +251,10 @@ class Variable final : public ZoneObject {
   void RewriteLocationForRepl();
 
   using List = base::ThreadedList<Variable>;
+
+  // For BytecodeGenerator use. TODO(syg): make this less state less leaky
+  // somehow?
+  bool need_hole_check_in_current_block;
 
  private:
   Scope* scope_;
