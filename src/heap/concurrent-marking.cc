@@ -108,6 +108,7 @@ class ConcurrentMarkingVisitorUtility {
                                                               object);
   }
 
+<<<<<<< HEAD   (e593f4 Version 10.7.21.1 (cherry-pick))
   template <typename Visitor>
   static void VisitPointersInSnapshot(Visitor* visitor, HeapObject host,
                                       const SlotSnapshot& snapshot) {
@@ -123,7 +124,17 @@ class ConcurrentMarkingVisitorUtility {
       if (!visitor->is_shared_heap() && target_page->InSharedHeap()) continue;
       visitor->MarkObject(host, heap_object);
       visitor->RecordSlot(host, slot, heap_object);
+=======
+  template <typename Visitor, typename T>
+  static int VisitStringLocked(Visitor* visitor, Map map, T object) {
+    SharedObjectLockGuard guard(object);
+    CHECK(visitor->ShouldVisit(object));
+    int size = T::BodyDescriptor::SizeOf(map, object);
+    if (visitor->ShouldVisitMapPointer()) {
+      visitor->VisitMapPointer(object);
+>>>>>>> CHANGE (7e2ac5 Combined revert for string transitions 1/2)
     }
+<<<<<<< HEAD   (e593f4 Version 10.7.21.1 (cherry-pick))
   }
 
   template <typename Visitor, typename T>
@@ -136,6 +147,9 @@ class ConcurrentMarkingVisitorUtility {
     if (!visitor->ShouldVisit(object)) return 0;
     ConcurrentMarkingVisitorUtility::VisitPointersInSnapshot(visitor, object,
                                                              snapshot);
+=======
+    T::BodyDescriptor::IterateBody(map, object, size, visitor);
+>>>>>>> CHANGE (7e2ac5 Combined revert for string transitions 1/2)
     return size;
   }
 
@@ -297,11 +311,17 @@ class YoungGenerationConcurrentMarkingVisitor final
   }
 
   int VisitConsString(Map map, ConsString object) {
+<<<<<<< HEAD   (e593f4 Version 10.7.21.1 (cherry-pick))
     return ConcurrentMarkingVisitorUtility::VisitFullyWithSnapshot(this, map,
                                                                    object);
+=======
+    return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, map,
+                                                              object);
+>>>>>>> CHANGE (7e2ac5 Combined revert for string transitions 1/2)
   }
 
   int VisitSlicedString(Map map, SlicedString object) {
+<<<<<<< HEAD   (e593f4 Version 10.7.21.1 (cherry-pick))
     return ConcurrentMarkingVisitorUtility::VisitFullyWithSnapshot(this, map,
                                                                    object);
   }
@@ -309,6 +329,10 @@ class YoungGenerationConcurrentMarkingVisitor final
   int VisitThinString(Map map, ThinString object) {
     return ConcurrentMarkingVisitorUtility::VisitFullyWithSnapshot(this, map,
                                                                    object);
+=======
+    return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, map,
+                                                              object);
+>>>>>>> CHANGE (7e2ac5 Combined revert for string transitions 1/2)
   }
 
   int VisitSeqOneByteString(Map map, SeqOneByteString object) {
@@ -434,11 +458,17 @@ class ConcurrentMarkingVisitor final
   }
 
   int VisitConsString(Map map, ConsString object) {
+<<<<<<< HEAD   (e593f4 Version 10.7.21.1 (cherry-pick))
     return ConcurrentMarkingVisitorUtility::VisitFullyWithSnapshot(this, map,
                                                                    object);
+=======
+    return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, map,
+                                                              object);
+>>>>>>> CHANGE (7e2ac5 Combined revert for string transitions 1/2)
   }
 
   int VisitSlicedString(Map map, SlicedString object) {
+<<<<<<< HEAD   (e593f4 Version 10.7.21.1 (cherry-pick))
     return ConcurrentMarkingVisitorUtility::VisitFullyWithSnapshot(this, map,
                                                                    object);
   }
@@ -446,6 +476,10 @@ class ConcurrentMarkingVisitor final
   int VisitThinString(Map map, ThinString object) {
     return ConcurrentMarkingVisitorUtility::VisitFullyWithSnapshot(this, map,
                                                                    object);
+=======
+    return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, map,
+                                                              object);
+>>>>>>> CHANGE (7e2ac5 Combined revert for string transitions 1/2)
   }
 
   int VisitSeqOneByteString(Map map, SeqOneByteString object) {
@@ -458,6 +492,16 @@ class ConcurrentMarkingVisitor final
     if (!ShouldVisit(object)) return 0;
     VisitMapPointer(object);
     return SeqTwoByteString::SizeFor(object.length(kAcquireLoad));
+  }
+
+  int VisitExternalOneByteString(Map map, ExternalOneByteString object) {
+    return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, map,
+                                                              object);
+  }
+
+  int VisitExternalTwoByteString(Map map, ExternalTwoByteString object) {
+    return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, map,
+                                                              object);
   }
 
   // Implements ephemeron semantics: Marks value if key is already reachable.
