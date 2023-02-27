@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d759bb3_8a3892eb",
+        "filename": "include/v8-version.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1123071
+      },
+      "writtenOn": "2023-02-27T16:34:29Z",
+      "side": 1,
+      "message": "Ugh, ya it cause I\u0027m working inside chromium... Fixed.",
+      "parentUuid": "8a5900bb_2a951f2e",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "revId": "3ff145dfca43b0cee6df9a494341fcd7b629b054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e30dab3e_09964226",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-27T16:20:49Z",
       "side": 1,
       "message": "I find this dance a little weird. How about just always delegating to `base::SetJitWriteProtected()` and provide an actual implementation in some Mac file that is not included on iOS?",
+      "range": {
+        "startLine": 45,
+        "startChar": 34,
+        "endLine": 45,
+        "endChar": 62
+      },
+      "revId": "3ff145dfca43b0cee6df9a494341fcd7b629b054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "495c2df3_c02943ff",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1123071
+      },
+      "writtenOn": "2023-02-27T16:34:29Z",
+      "side": 1,
+      "message": "Done. Although I placed it in platform-darwin.cc, hoping that this would eventually be part of the iOS SDK... but is controlled via a #define",
+      "parentUuid": "e30dab3e_09964226",
       "range": {
         "startLine": 45,
         "startChar": 34,
