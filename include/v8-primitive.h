@@ -786,7 +786,7 @@ String::ExternalStringResource* String::GetExternalStringResource() const {
   A obj = internal::ValueHelper::ValueToAddress(this);
 
   ExternalStringResource* result;
-  if (I::IsExternalTwoByteString(I::GetInstanceType(obj))) {
+  if (I::IsExternalTwoByteString(obj)) {
     Isolate* isolate = I::GetIsolateForSandbox(obj);
     A value = I::ReadExternalPointerField<internal::kExternalStringResourceTag>(
         isolate, obj, I::kStringResourceOffset);
