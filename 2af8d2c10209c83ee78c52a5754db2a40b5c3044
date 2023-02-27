@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86af7cc9_f302bf08",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-27T07:02:02Z",
+      "side": 1,
+      "message": "across",
+      "revId": "2af8d2c10209c83ee78c52a5754db2a40b5c3044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ae882b2_baefa609",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-27T07:02:02Z",
+      "side": 1,
+      "message": "across",
+      "revId": "2af8d2c10209c83ee78c52a5754db2a40b5c3044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0727235_35d88a6c",
+        "filename": "src/common/ptr-compr.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-27T07:02:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand.. if CompressAny is only necessary for `potentially invalid pointers`, when is it needed? (I see a few examples in this CL but IMO it\u0027d help to list a few usecases here.)\n\nActually, I wonder whether a different naming scheme would better:\n\n```\n// since it\u0027s the standard case, and preserves symmetry with Decompress\nCompressObject -\u003e CompressTagged  \n// not sure about this name but \u0027any\u0027 is too generic to understand\n// well if not so familar with the API.\nCompressAny -\u003e CompressPotentiallyInvalidPointer\n```\n\nAlso note that \n- this removes the symmetry between compression/decompression function names (De)CompressTagged{,Signed}\n- there\u0027s a weird impedance mismatch where \u0027any\u0027 for Decompress functions means \u0027HeapObject or Smi\u0027 and for Compress functions means \u0027valid or invalid ptr\u0027.\n\nIn any case, please clarify here and below that \u0027object\u0027 means any tagged object, i.e. {HeapObject,Smi}. ..the term \u0027Object\u0027 is quite clear in V8-language, but the sentence then refers to \u0027pointers\u0027 which is confusing wrt Smis.",
+      "revId": "2af8d2c10209c83ee78c52a5754db2a40b5c3044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
