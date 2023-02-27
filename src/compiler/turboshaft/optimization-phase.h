@@ -766,6 +766,9 @@ class GraphVisitor {
     return assembler().ReduceCheckTurboshaftTypeOf(
         MapToNewGraph(op.input()), op.rep, op.type, op.successful);
   }
+  OpIndex AssembleOutputGraphLoadRootRegister(const LoadRootRegisterOp& op) {
+    return assembler().ReduceLoadRootRegister();
+  }
 
   void CreateOldToNewMapping(OpIndex old_index, OpIndex new_index) {
     if (current_block_needs_variables_) {

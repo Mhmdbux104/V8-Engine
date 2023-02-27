@@ -115,7 +115,8 @@ class Graph;
   V(ObjectIs)                        \
   V(ConvertToObject)                 \
   V(Tag)                             \
-  V(Untag)
+  V(Untag)                           \
+  V(LoadRootRegister)
 
 enum class Opcode : uint8_t {
 #define ENUM_CONSTANT(Name) k##Name,
@@ -285,7 +286,7 @@ std::ostream& operator<<(std::ostream& os, OperationPrintStyle op);
 inline std::ostream& operator<<(std::ostream& os, const Operation& op) {
   return os << OperationPrintStyle{op};
 }
-inline void Print(const Operation& op) { std::cout << op << "\n"; }
+void Print(const Operation& op);
 
 OperationStorageSlot* AllocateOpStorage(Graph* graph, size_t slot_count);
 const Operation& Get(const Graph& graph, OpIndex index);
@@ -1589,7 +1590,8 @@ struct LoadOp : OperationT<LoadOp> {
             ? ValidOpInputRep(graph, base(), RegisterRepresentation::Tagged())
             : ValidOpInputRep(graph, base(),
                               {RegisterRepresentation::PointerSized(),
-                               RegisterRepresentation::Tagged()}));
+                               RegisterRepresentation::Tagged(),
+                               RegisterRepresentation::Word32()}));
     if (index().valid()) {
       DCHECK(ValidOpInputRep(graph, index(),
                              RegisterRepresentation::PointerSized()));
@@ -2497,6 +2499,17 @@ struct UntagOp : FixedArityOperationT<1, UntagOp> {
   void Validate(const Graph& graph) const { UNIMPLEMENTED(); }
 
   auto options() const { return std::tuple{kind, rep}; }
+};
+
+struct LoadRootRegisterOp : FixedArityOperationT<0, LoadRootRegisterOp> {
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Tagged()>();
+  }
+
+  LoadRootRegisterOp() : Base() {}
+  void Validate(const Graph& graph) const {}
+  std::tuple<> options() const { return {}; }
 };
 
 #define OPERATION_PROPERTIES_CASE(Name) Name##Op::PropertiesIfStatic(),
