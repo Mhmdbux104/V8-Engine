@@ -662,6 +662,12 @@ class V8_BASE_EXPORT Stack {
   }
 };
 
+// On the iOS simulator we can use the JIT but we need a thunk
+// to actually make it compile.
+#if V8_HAS_PTHREAD_JIT_WRITE_PROTECT && defined(V8_OS_IOS)
+V8_BASE_EXPORT void SetJitWriteProtected(int enable);
+#endif
+
 }  // namespace base
 }  // namespace v8
 
