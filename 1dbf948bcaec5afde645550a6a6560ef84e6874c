@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4430e68a_8604c61e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-27T15:12:06Z",
+      "side": 1,
+      "message": "It caught a legitimate bug though! (see point 2)",
+      "parentUuid": "fe63d9dd_5fb16ce8",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "1dbf948bcaec5afde645550a6a6560ef84e6874c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b451f5c2_1a25b246",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
