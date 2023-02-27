@@ -370,6 +370,11 @@ void Sweeper::StartSweeperTasks() {
     DCHECK(snapshot_large_pages_set_.empty());
     SnapshotPageSets();
 
+    // In fast promotion mode objects are not marked and thus all objects should
+    // be iterated.
+    ignore_mark_bits_ =
+        heap_->minor_mark_compact_collector()->IsFastPromotionMode();
+
     promoted_page_iteration_in_progress_.store(true, std::memory_order_release);
   }
   if (v8_flags.concurrent_sweeping && sweeping_in_progress_ &&
@@ -897,7 +902,6 @@ inline void HandlePromotedObject(
     PretenuringHandler* pretenuring_handler, PtrComprCageBase cage_base,
     PretenuringHandler::PretenuringFeedbackMap* local_pretenuring_feedback,
     PromotedPageRecordMigratedSlotVisitor* record_visitor) {
-  DCHECK(marking_state->IsBlack(object));
   pretenuring_handler->UpdateAllocationSite(object.map(), object,
                                             local_pretenuring_feedback);
   DCHECK(!IsCodeSpaceObject(object));
@@ -905,6 +909,20 @@ inline void HandlePromotedObject(
   if (object.IsJSArrayBuffer()) {
     JSArrayBuffer::cast(object).YoungMarkExtensionPromoted();
   }
+}
+
+inline void HandleFreeSpace(Address free_start, Address free_end, Heap* heap) {
+  if (!heap->ShouldZapGarbage()) return;
+  if (free_end == free_start) return;
+  size_t size = static_cast<size_t>(free_end - free_start);
+  DCHECK(
+      heap->non_atomic_marking_state()
+          ->bitmap(Page::FromAddress(free_start))
+          ->AllBitsClearInRange(
+              Page::FromAddress(free_start)->AddressToMarkbitIndex(free_start),
+              Page::FromAddress(free_start)->AddressToMarkbitIndex(free_end)));
+  AtomicZapBlock(free_start, size);
+  heap->CreateFillerObjectAtSweeper(free_start, static_cast<int>(size));
 }
 
 }  // namespace
@@ -932,40 +950,34 @@ void Sweeper::RawIteratePromotedPageForRememberedSets(
                          marking_state_, pretenuring_handler_, cage_base,
                          pretenuring_feedback, &record_visitor);
   } else {
-    bool should_make_iterable = heap_->ShouldZapGarbage();
     PtrComprCageBase cage_base(chunk->heap()->isolate());
     Address free_start = chunk->area_start();
-    for (auto object_and_size :
-         LiveObjectRange<kBlackObjects>(chunk, marking_state_->bitmap(chunk))) {
-      HeapObject object = object_and_size.first;
-      HandlePromotedObject(object, marking_state_, pretenuring_handler_,
-                           cage_base, pretenuring_feedback, &record_visitor);
-      Address free_end = object.address();
-      if (should_make_iterable && (free_end != free_start)) {
-        CHECK_GT(free_end, free_start);
-        size_t size = static_cast<size_t>(free_end - free_start);
-        DCHECK(
-            heap_->non_atomic_marking_state()
-                ->bitmap(chunk)
-                ->AllBitsClearInRange(chunk->AddressToMarkbitIndex(free_start),
-                                      chunk->AddressToMarkbitIndex(free_end)));
-        AtomicZapBlock(free_start, size);
-        heap_->CreateFillerObjectAtSweeper(free_start, static_cast<int>(size));
-      }
+    auto process_object = [&free_start, cage_base, pretenuring_feedback,
+                           &record_visitor, this](HeapObject object) {
       Map map = object.map(cage_base, kAcquireLoad);
       int size = object.SizeFromMap(map);
-      free_start = free_end + size;
+      if (!object.IsFreeSpaceOrFiller()) {
+        HandlePromotedObject(object, marking_state_, pretenuring_handler_,
+                             cage_base, pretenuring_feedback, &record_visitor);
+        Address free_end = object.address();
+        HandleFreeSpace(free_start, free_end, heap_);
+        free_start = free_end + size;
+      }
+      return size;
+    };
+    if (!ignore_mark_bits_) {
+      for (auto object_and_size : LiveObjectRange<kBlackObjects>(
+               chunk, marking_state_->bitmap(chunk))) {
+        process_object(object_and_size.first);
+      }
+    } else {
+      Address current_address = free_start;
+      while (current_address < chunk->area_end()) {
+        current_address +=
+            process_object(HeapObject::FromAddress(current_address));
+      }
     }
-    if (should_make_iterable && (free_start != chunk->area_end())) {
-      CHECK_GT(chunk->area_end(), free_start);
-      size_t size = static_cast<size_t>(chunk->area_end() - free_start);
-      DCHECK(
-          heap_->non_atomic_marking_state()->bitmap(chunk)->AllBitsClearInRange(
-              chunk->AddressToMarkbitIndex(free_start),
-              chunk->AddressToMarkbitIndex(chunk->area_end())));
-      AtomicZapBlock(free_start, size);
-      heap_->CreateFillerObjectAtSweeper(free_start, static_cast<int>(size));
-    }
+    HandleFreeSpace(free_start, chunk->area_end(), heap_);
   }
   marking_state_->ClearLiveness(chunk);
   chunk->set_concurrent_sweeping_state(Page::ConcurrentSweepingState::kDone);
