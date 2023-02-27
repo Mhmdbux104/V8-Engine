@@ -73,35 +73,37 @@ namespace internal {
   V(SLICED_STRING_TYPE, SlicedString::kSize, sliced_string, SlicedString)      \
   V(SLICED_ONE_BYTE_STRING_TYPE, SlicedString::kSize, sliced_one_byte_string,  \
     SlicedOneByteString)                                                       \
-  V(EXTERNAL_STRING_TYPE, ExternalTwoByteString::kSize, external_string,       \
-    ExternalString)                                                            \
+                                                                               \
   V(EXTERNAL_ONE_BYTE_STRING_TYPE, ExternalOneByteString::kSize,               \
     external_one_byte_string, ExternalOneByteString)                           \
-  V(UNCACHED_EXTERNAL_STRING_TYPE, ExternalTwoByteString::kUncachedSize,       \
-    uncached_external_string, UncachedExternalString)                          \
   V(UNCACHED_EXTERNAL_ONE_BYTE_STRING_TYPE,                                    \
     ExternalOneByteString::kUncachedSize, uncached_external_one_byte_string,   \
     UncachedExternalOneByteString)                                             \
-                                                                               \
-  V(SHARED_EXTERNAL_STRING_TYPE, ExternalTwoByteString::kSize,                 \
-    shared_external_string, SharedExternalString)                              \
   V(SHARED_EXTERNAL_ONE_BYTE_STRING_TYPE, ExternalOneByteString::kSize,        \
     shared_external_one_byte_string, SharedExternalOneByteString)              \
-  V(SHARED_UNCACHED_EXTERNAL_STRING_TYPE,                                      \
-    ExternalTwoByteString::kUncachedSize, shared_uncached_external_string,     \
-    SharedUncachedExternalString)                                              \
   V(SHARED_UNCACHED_EXTERNAL_ONE_BYTE_STRING_TYPE,                             \
     ExternalOneByteString::kUncachedSize,                                      \
     shared_uncached_external_one_byte_string,                                  \
     SharedUncachedExternalOneByteString)                                       \
                                                                                \
+  V(EXTERNAL_STRING_TYPE, ExternalTwoByteString::kSize, external_string,       \
+    ExternalString)                                                            \
+  V(UNCACHED_EXTERNAL_STRING_TYPE, ExternalTwoByteString::kUncachedSize,       \
+    uncached_external_string, UncachedExternalString)                          \
+  V(SHARED_EXTERNAL_STRING_TYPE, ExternalTwoByteString::kSize,                 \
+    shared_external_string, SharedExternalString)                              \
+  V(SHARED_UNCACHED_EXTERNAL_STRING_TYPE,                                      \
+    ExternalTwoByteString::kUncachedSize, shared_uncached_external_string,     \
+    SharedUncachedExternalString)                                              \
+                                                                               \
   V(EXTERNAL_INTERNALIZED_STRING_TYPE, ExternalTwoByteString::kSize,           \
     external_internalized_string, ExternalInternalizedString)                  \
-  V(EXTERNAL_ONE_BYTE_INTERNALIZED_STRING_TYPE, ExternalOneByteString::kSize,  \
-    external_one_byte_internalized_string, ExternalOneByteInternalizedString)  \
   V(UNCACHED_EXTERNAL_INTERNALIZED_STRING_TYPE,                                \
     ExternalTwoByteString::kUncachedSize,                                      \
     uncached_external_internalized_string, UncachedExternalInternalizedString) \
+                                                                               \
+  V(EXTERNAL_ONE_BYTE_INTERNALIZED_STRING_TYPE, ExternalOneByteString::kSize,  \
+    external_one_byte_internalized_string, ExternalOneByteInternalizedString)  \
   V(UNCACHED_EXTERNAL_ONE_BYTE_INTERNALIZED_STRING_TYPE,                       \
     ExternalOneByteString::kUncachedSize,                                      \
     uncached_external_one_byte_internalized_string,                            \
