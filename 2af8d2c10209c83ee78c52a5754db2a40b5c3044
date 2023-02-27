@@ -68,6 +68,24 @@
       "parentUuid": "e0727235_35d88a6c",
       "revId": "2af8d2c10209c83ee78c52a5754db2a40b5c3044",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f01751ba_013567b9",
+        "filename": "src/common/ptr-compr.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-27T09:24:14Z",
+      "side": 1,
+      "message": "I\u0027m happy as long as function names are consistent and easy to understand, and comments explain whatever one needs to know. +1 on this CL for now.",
+      "parentUuid": "f52758bb_e9f8e417",
+      "revId": "2af8d2c10209c83ee78c52a5754db2a40b5c3044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
