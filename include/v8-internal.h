@@ -12,8 +12,9 @@
 #include <atomic>
 #include <type_traits>
 
-#include "v8-version.h"  // NOLINT(build/include_directory)
-#include "v8config.h"    // NOLINT(build/include_directory)
+#include "v8-static-roots.h"  // NOLINT(build/include_directory)
+#include "v8-version.h"       // NOLINT(build/include_directory)
+#include "v8config.h"         // NOLINT(build/include_directory)
 
 namespace v8 {
 
@@ -630,6 +631,34 @@ class Internals {
     return PlatformSmiTagging::IsValidSmi(value);
   }
 
+#if V8_STATIC_ROOTS_BOOL
+  V8_INLINE static bool is_identical(const internal::Address obj,
+                                     StaticReadOnlyRoot::Tagged_t constant) {
+    return static_cast<StaticReadOnlyRoot::Tagged_t>(obj) == constant;
+  }
+
+  V8_INLINE static bool CheckInstanceMap(
+      const internal::Address obj, StaticReadOnlyRoot::Tagged_t expected) {
+    auto map =
+        ReadRawField<StaticReadOnlyRoot::Tagged_t>(obj, kHeapObjectMapOffset);
+#ifdef V8_MAP_PACKING
+    map = UnpackMapWord(map);
+#endif
+    return map == expected;
+  }
+
+  V8_INLINE static bool CheckInstanceMapRange(
+      const internal::Address obj, StaticReadOnlyRoot::Tagged_t first_map,
+      StaticReadOnlyRoot::Tagged_t last_map) {
+    auto map =
+        ReadRawField<StaticReadOnlyRoot::Tagged_t>(obj, kHeapObjectMapOffset);
+#ifdef V8_MAP_PACKING
+    map = UnpackMapWord(map);
+#endif
+    return map >= first_map && map <= last_map;
+  }
+#endif
+
   V8_INLINE static int GetInstanceType(const internal::Address obj) {
     typedef internal::Address A;
     A map = ReadTaggedPointerField(obj, kHeapObjectMapOffset);
@@ -643,9 +672,16 @@ class Internals {
     return SmiValue(ReadTaggedSignedField(obj, kOddballKindOffset));
   }
 
-  V8_INLINE static bool IsExternalTwoByteString(int instance_type) {
+  V8_INLINE static bool IsExternalTwoByteString(const internal::Address obj) {
+#if V8_STATIC_ROOTS_BOOL
+    return CheckInstanceMapRange(
+        obj, StaticReadOnlyRoot::kFirstExternalTwoByteStringMap,
+        StaticReadOnlyRoot::kLastExternalTwoByteStringMap);
+#else
+    int instance_type = GetInstanceType(obj);
     int representation = (instance_type & kStringRepresentationAndEncodingMask);
     return representation == kExternalTwoByteRepresentationTag;
+#endif
   }
 
   V8_INLINE static constexpr bool CanHaveInternalField(int instance_type) {
