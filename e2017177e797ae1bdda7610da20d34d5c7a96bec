@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cc1778f_7a84c5b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-02-27T12:12:04Z",
+      "side": 1,
+      "message": "This is a micro optimization for x64 addressing mode encoding. We observed some [const1 + index*scale + const2] patterns in CSA code, in this pattern \"const1 + const2\" can be folded to save instruction encoding size. This CL can save about 4KB (~0.2%) CSA code size on x64 platform. @Nico and @Jakob, please take a look, thanks!",
+      "revId": "e2017177e797ae1bdda7610da20d34d5c7a96bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
