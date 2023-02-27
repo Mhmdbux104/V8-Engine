@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "270f2a80_3fb4f72a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-02-27T09:10:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bc1c075_3c7bbb16",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "e7e9d4f1a8d2b5067e5930a6ec5a71db47a061b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4926960f_cbd601c6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -141,6 +165,54 @@
       "writtenOn": "2023-02-24T16:30:12Z",
       "side": 1,
       "message": "Use the new function here, too?",
+      "range": {
+        "startLine": 207,
+        "startChar": 15,
+        "endLine": 207,
+        "endChar": 50
+      },
+      "revId": "e7e9d4f1a8d2b5067e5930a6ec5a71db47a061b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "595a8734_a98b7488",
+        "filename": "generators.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-02-27T09:10:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8853cbed_9d2840f5",
+      "range": {
+        "startLine": 207,
+        "startChar": 12,
+        "endLine": 207,
+        "endChar": 14
+      },
+      "revId": "e7e9d4f1a8d2b5067e5930a6ec5a71db47a061b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36254ed9_a437b460",
+        "filename": "generators.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-02-27T09:10:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "348e9835_0549a1c8",
       "range": {
         "startLine": 207,
         "startChar": 15,
