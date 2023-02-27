@@ -16,6 +16,29 @@
       "message": "PTAL, thanks.\n\nThis needs more thorough review. The index computation is bug-risky.",
       "revId": "c88da0688714820e91dc9229f5e490fe00ba858f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63e5d1a2_491e4381",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2599,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-02-27T13:15:11Z",
+      "side": 1,
+      "message": "Good idea to add this comment here! In TF it was annoyingly hard to find how LoadFieldByIndex worked...",
+      "range": {
+        "startLine": 2593,
+        "startChar": 1,
+        "endLine": 2599,
+        "endChar": 68
+      },
+      "revId": "c88da0688714820e91dc9229f5e490fe00ba858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
