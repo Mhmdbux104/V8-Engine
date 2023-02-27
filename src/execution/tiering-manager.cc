@@ -203,23 +203,14 @@ bool SmallEnoughForOSR(Isolate* isolate, JSFunction function,
   // ended up at 42. See
   // https://chromium-review.googlesource.com/649149.
   //
-  // The allowance was originally chosen based on the Ignition-to-Turbofan
-  // interrupt budget. In the presence of multiple tiers and multiple budgets
-  // (which control how often ticks are incremented), it must be scaled to the
-  // currently active budget to somewhat preserve old behavior.
-  //
   // TODO(all): Since the origins of this constant are so arbitrary, this is
   // worth another re-evaluation. For now, we stick with 44 to preserve
   // behavior for comparability, but feel free to change this in the future.
   static const int kOSRBytecodeSizeAllowanceBase = 119;
   static const int kOSRBytecodeSizeAllowancePerTick = 44;
-  const double scale_factor_for_active_tier =
-      InterruptBudgetFor(code_kind, TieringState::kNone) /
-      static_cast<double>(v8_flags.interrupt_budget);
 
   const double raw_limit = kOSRBytecodeSizeAllowanceBase +
-                           scale_factor_for_active_tier *
-                               kOSRBytecodeSizeAllowancePerTick *
+                           kOSRBytecodeSizeAllowancePerTick *
                                function.feedback_vector().profiler_ticks();
   const int limit = raw_limit < BytecodeArray::kMaxLength
                         ? static_cast<int>(raw_limit)
