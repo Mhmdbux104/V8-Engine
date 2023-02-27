@@ -369,6 +369,7 @@
   V(_, Promise_string, "Promise")                                    \
   V(_, proto_string, "__proto__")                                    \
   V(_, prototype_string, "prototype")                                \
+  V(_, Object_prototype_string, "Object.prototype")                  \
   V(_, proxy_string, "proxy")                                        \
   V(_, Proxy_string, "Proxy")                                        \
   V(_, query_colon_string, "(?:)")                                   \
