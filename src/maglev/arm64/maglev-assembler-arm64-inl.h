@@ -576,7 +576,11 @@ inline void MaglevAssembler::CompareTagged(Register reg,
   ScratchRegisterScope temps(this);
   Register scratch = temps.Acquire();
   Move(scratch, obj);
-  Cmp(reg, scratch);
+  CmpTagged(reg, scratch);
+}
+
+inline void MaglevAssembler::CompareTagged(Register src1, Register src2) {
+  CmpTagged(src1, src2);
 }
 
 inline void MaglevAssembler::CompareInt32(Register reg, int32_t imm) {
