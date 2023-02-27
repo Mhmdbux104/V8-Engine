@@ -261,6 +261,22 @@ class ThreadedListBase final : public BaseClass {
     }
   }
 
+  Iterator RemoveAt(Iterator it) {
+    if (*it.entry_ == head_) {
+      DropHead();
+      return begin();
+    } else if (tail_ == TLTraits::next(*it.entry_)) {
+      tail_ = it.entry_;
+      *it.entry_ = nullptr;
+      return end();
+    } else {
+      T* old_entry = *it.entry_;
+      *it.entry_ = *TLTraits::next(*it.entry_);
+      *TLTraits::next(old_entry) = nullptr;
+      return Iterator(it.entry_);
+    }
+  }
+
   bool is_empty() const { return head_ == nullptr; }
 
   T* first() const { return head_; }
