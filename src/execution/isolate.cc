@@ -4327,13 +4327,20 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     // Ensure that ExternalCodeCompressionScheme is applicable to all objects
     // stored in the code cage.
     using ComprScheme = ExternalCodeCompressionScheme;
-    Address base = code_cage->base();
-    Address last = base + code_cage->size() - 1;
+    Address base = code_cage->base() + kHeapObjectTag;
+    Address last = base + code_cage->size() - kTaggedSize;
+    Address upper_bound = base + kPtrComprCageReservationSize - kTaggedSize;
     PtrComprCageBase code_cage_base{code_cage_base_};
-    CHECK_EQ(base, ComprScheme::DecompressTagged(
-                       code_cage_base, ComprScheme::CompressTagged(base)));
-    CHECK_EQ(last, ComprScheme::DecompressTagged(
-                       code_cage_base, ComprScheme::CompressTagged(last)));
+    volatile Tagged_t compressed_base = ComprScheme::CompressTagged(base);
+    CHECK_EQ(base,
+             ComprScheme::DecompressTagged(code_cage_base, compressed_base));
+    volatile Tagged_t compressed_last = ComprScheme::CompressTagged(last);
+    CHECK_EQ(last,
+             ComprScheme::DecompressTagged(code_cage_base, compressed_last));
+    volatile Tagged_t compressed_upper_bound =
+        ComprScheme::CompressTagged(upper_bound);
+    CHECK_EQ(upper_bound, ComprScheme::DecompressTagged(
+                              code_cage_base, compressed_upper_bound));
   }
 #endif  // V8_EXTERNAL_CODE_SPACE
 
