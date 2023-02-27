@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d632e5a_d8d3e296",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-27T11:45:33Z",
+      "side": 1,
+      "message": "Thanks! Comments addressed. I\u0027ll need a formal CR+1 too.",
+      "parentUuid": "50eadf55_c4677766",
+      "revId": "a0446c94f5035dd8a41fb147a3d6e05551b19805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10e2e1a5_bb55c630",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f21cf8_5d5b53aa",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-27T11:45:33Z",
+      "side": 1,
+      "message": "Yeah, I noticed that the StringEqual builtin handles more cases, which is why I wrote before that it might be interesting to unify the infrastructure. Not sure how much practical impact that would have though (in terms of both performance benefit and binary size cost), so I think doing this small improvement on its own is worthwhile either way.",
+      "parentUuid": "10e2e1a5_bb55c630",
+      "revId": "a0446c94f5035dd8a41fb147a3d6e05551b19805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99d78da2_d8f9bb8c",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-02-27T10:43:07Z",
       "side": 1,
       "message": "In the case of equality unrolling the first iteration helped with short strings (we are never calling equality on 0 sized strings). Not sure if it would help here?",
+      "revId": "a0446c94f5035dd8a41fb147a3d6e05551b19805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da7eaa7e_38a7d045",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-27T11:45:33Z",
+      "side": 1,
+      "message": "I\u0027m not sure either, but it\u0027s not much trouble, so: done.\nSince nothing prevents one of the strings being the empty string, the unrolled first iteration still needs a length check.",
+      "parentUuid": "99d78da2_d8f9bb8c",
       "revId": "a0446c94f5035dd8a41fb147a3d6e05551b19805",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
