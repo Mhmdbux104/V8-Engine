@@ -501,11 +501,23 @@ void MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitDescriptors(
 template <typename ConcreteVisitor, typename MarkingState>
 int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitDescriptorArray(
     Map map, DescriptorArray array) {
-  if (!concrete_visitor()->ShouldVisit(array)) return 0;
+  if (!concrete_visitor()->ShouldVisitUnchecked(array)) return 0;
   this->VisitMapPointer(array);
   int size = DescriptorArray::BodyDescriptor::SizeOf(map, array);
   VisitPointers(array, array.GetFirstPointerSlot(), array.GetDescriptorSlot(0));
   VisitDescriptors(array, array.number_of_descriptors());
+  return size;
+}
+
+template <typename ConcreteVisitor, typename MarkingState>
+int MarkingVisitorBase<ConcreteVisitor, MarkingState>::
+    VisitStrongDescriptorArray(Map map, StrongDescriptorArray array) {
+  if (!concrete_visitor()->ShouldVisitUnchecked(array)) return 0;
+  int size = StrongDescriptorArray::BodyDescriptor::SizeOf(map, array);
+  if (concrete_visitor()->ShouldVisitMapPointer()) {
+    VisitMapPointer(array);
+  }
+  StrongDescriptorArray::BodyDescriptor::IterateBody(map, array, size, this);
   return size;
 }
 
