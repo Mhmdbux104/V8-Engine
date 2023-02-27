@@ -101,6 +101,29 @@ class BasicBlockProfiler {
 
 std::ostream& operator<<(std::ostream& os, const BasicBlockProfilerData& s);
 
+class BuiltinsCallChainProfiler {
+ public:
+  using CallChainMap =
+      std::unordered_map<Builtin,
+                         std::unordered_map<int32_t, std::vector<Builtin>>>;
+
+  BuiltinsCallChainProfiler() = default;
+  ~BuiltinsCallChainProfiler() = default;
+  BuiltinsCallChainProfiler(const BuiltinsCallChainProfiler&) = delete;
+  BuiltinsCallChainProfiler& operator=(const BuiltinsCallChainProfiler&) =
+      delete;
+
+  V8_EXPORT_PRIVATE static BuiltinsCallChainProfiler* Get();
+  V8_EXPORT_PRIVATE void AddCallChain(Builtin builtin_a, Builtin builtin_b,
+                                      int32_t block_id);
+  V8_EXPORT_PRIVATE bool HasData();
+  V8_EXPORT_PRIVATE void ResetMap();
+  V8_EXPORT_PRIVATE void Log(std::ostream& os);
+
+ private:
+  CallChainMap call_chain_map_;
+};
+
 }  // namespace internal
 }  // namespace v8
 

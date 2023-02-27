@@ -17,6 +17,8 @@ namespace v8 {
 namespace internal {
 
 DEFINE_LAZY_LEAKY_OBJECT_GETTER(BasicBlockProfiler, BasicBlockProfiler::Get)
+DEFINE_LAZY_LEAKY_OBJECT_GETTER(BuiltinsCallChainProfiler,
+                                BuiltinsCallChainProfiler::Get)
 
 BasicBlockProfilerData::BasicBlockProfilerData(size_t n_blocks)
     : block_ids_(n_blocks), counts_(n_blocks, 0) {}
@@ -270,6 +272,38 @@ std::ostream& operator<<(std::ostream& os, const BasicBlockProfilerData& d) {
     os << d.code_.c_str() << std::endl;
   }
   return os;
+}
+
+void BuiltinsCallChainProfiler::AddCallChain(Builtin builtin_a,
+                                             Builtin builtin_b,
+                                             int32_t block_id) {
+  if (call_chain_map_.count(builtin_a) == 0) {
+    call_chain_map_.emplace(
+        builtin_a, std::unordered_map<int32_t, std::vector<Builtin>>());
+  }
+  if (call_chain_map_.at(builtin_a).count(block_id) == 0) {
+    call_chain_map_.at(builtin_a).emplace(block_id, std::vector<Builtin>());
+  }
+  call_chain_map_.at(builtin_a).at(block_id).push_back(builtin_b);
+}
+
+void BuiltinsCallChainProfiler::ResetMap() { call_chain_map_.clear(); }
+
+bool BuiltinsCallChainProfiler::HasData() { return call_chain_map_.size() > 0; }
+
+void BuiltinsCallChainProfiler::Log(std::ostream& os) {
+  for (auto& func_map : call_chain_map_) {
+    Builtin caller = func_map.first;
+    os << Builtins::name(caller) << " call:\n";
+    for (auto& block_map : func_map.second) {
+      int32_t block_id = block_map.first;
+      os << block_id << " block:\n";
+      for (auto& callee_builtin : block_map.second) {
+        os << Builtins::name(callee_builtin) << " which id is "
+           << static_cast<int>(callee_builtin) << "\n";
+      }
+    }
+  }
 }
 
 }  // namespace internal

@@ -161,6 +161,11 @@ declare_args() {
   # extension function getIgnitionDispatchCounters().
   v8_enable_ignition_dispatch_counting = false
 
+  # Runs mksnapshot --log-builtins-size. After building in the configuration
+  # it will generate a file which contains the size of builtins in
+  # "tools/builtins-pgo/sorting-builtins/function.size" by default.
+  v8_log_builtins_size = false
+
   # Runs mksnapshot with --turbo-profiling. After building in this
   # configuration, any subsequent run of d8 will output information about usage
   # of basic blocks in builtins.
@@ -176,20 +181,26 @@ declare_args() {
   # used for profile-guided optimization of builtins.
   #
   # To do profile-guided optimizations of builtins:
-  # 1. Build with v8_enable_builtins_profiling = true
-  # 2. Run your chosen workload with the --turbo-profiling-output flag.
+  # 1. Build with v8_log_builtins_size = true, which could log the size
+  #    of builtins.
+  # 2. Build with v8_enable_builtins_profiling = true.
+  # 3. Run your chosen workload with the --turbo-profiling-output flag.
   #    For Chrome, the invocation might look like this:
   #      chrome --no-sandbox --disable-extensions
   #        --js-flags="--turbo-profiling-output=v8.builtins.pgo"
   #        "http://localhost/test-suite"
-  # 3. Run tools/builtins-pgo/get_hints.py to produce the branch hints,
+  # 4. Run tools/builtins-pgo/get_hints.py to produce the branch hints,
+  #    inputing function_map and function_size file from step 1,
   #    selecting min_count and threshold_ratio as you wish.
-  # 4. Optionally repeat steps 2-3 for additional workloads, and use
+  # 5. Optionally repeat steps 2-3 for additional workloads, and use
   #    tools/builtins-pgo/combine_hints.py to combine the hints produced in
   #    step 3 into a single file.
-  # 5. Build again with v8_builtins_profiling_log_file set to the file created
-  #    in step 3 or 4.
+  # 6. Build again with v8_builtins_profiling_log_file and
+  #    v8_builtins_profiling_log_order_file set to the file created in
+  #    step 3 or 4.
   v8_builtins_profiling_log_file = "default"
+
+  v8_builtins_profiling_log_order_file = "default"
 
   # Enables various testing features.
   v8_enable_test_features = ""
@@ -474,7 +485,7 @@ if (v8_builtins_profiling_log_file == "default") {
   #    makes node IDs not predictable for subgraphs like Op1(Op2(), Op3()) and
   #    as a result different graph hash.
   if (!v8_enable_builtins_profiling && is_clang && !is_debug &&
-      !dcheck_always_on && v8_enable_webassembly) {
+      !v8_log_builtins_size && !dcheck_always_on && v8_enable_webassembly) {
     if ((v8_current_cpu == "x64" || v8_current_cpu == "arm64") &&
         v8_enable_pointer_compression && v8_enable_external_code_space) {
       # Note, currently x64 profile can be applied to arm64 but not the other
@@ -483,6 +494,21 @@ if (v8_builtins_profiling_log_file == "default") {
     } else if (v8_current_cpu == "x86" || v8_current_cpu == "arm") {
       # Note, x86 profile can be applied to arm but not the other way round.
       v8_builtins_profiling_log_file = "tools/builtins-pgo/x86.profile"
+    }
+  }
+}
+
+if (v8_builtins_profiling_log_order_file == "default") {
+  v8_builtins_profiling_log_order_file = ""
+
+  # the order was similar to basic builtin pgo.
+  if (!v8_enable_builtins_profiling && is_clang && !is_debug &&
+      !v8_log_builtins_size && !dcheck_always_on && v8_enable_webassembly) {
+    if ((v8_current_cpu == "x64" || v8_current_cpu == "arm64") &&
+        v8_enable_pointer_compression && v8_enable_external_code_space) {
+      v8_builtins_profiling_log_order_file = "tools/builtins-pgo/x64.order"
+    } else if (v8_current_cpu == "x86" || v8_current_cpu == "arm") {
+      v8_builtins_profiling_log_order_file = "tools/builtins-pgo/x86.order"
     }
   }
 }
@@ -2140,6 +2166,10 @@ action("generate_bytecode_builtins_list") {
     rebase_path("$target_gen_dir/builtins-generated/bytecodes-builtins-list.h",
                 root_build_dir),
   ]
+  sources = []
+  if (v8_builtins_profiling_log_order_file != "") {
+    sources += [ v8_builtins_profiling_log_order_file ]
+  }
 }
 
 # Template to generate different V8 snapshots based on different runtime flags.
@@ -2187,8 +2217,21 @@ template("run_mksnapshot") {
       rebase_path("$target_gen_dir/embedded${suffix}.S", root_build_dir),
     ]
 
+    if (v8_log_builtins_size) {
+      args += [
+        "--log_builtin_size",
+        rebase_path("tools/builtins-pgo/sorting-builtins/function.size",
+                    root_build_dir),
+      ]
+    }
     if (v8_enable_builtins_profiling) {
-      args += [ "--turbo-profiling" ]
+      args += [
+        "--turbo-profiling",
+
+        "--turbo-profiling-builtin-call",
+        rebase_path("tools/builtins-pgo/sorting-builtins/function.callgraph",
+                    root_build_dir),
+      ]
     }
     if (v8_enable_builtins_profiling_verbose) {
       args += [ "--turbo-profiling-verbose" ]
@@ -5413,6 +5456,13 @@ v8_source_set("v8_base_without_compiler") {
       "src/tracing/trace-categories.h",
     ]
   }
+
+  defines = []
+  if (v8_builtins_profiling_log_order_file != "") {
+    file_path =
+        rebase_path(v8_builtins_profiling_log_order_file, root_build_dir)
+    defines += [ "BUILTIN_ORDER=\"$file_path\"" ]
+  }
 }
 
 group("v8_base") {
@@ -6321,6 +6371,14 @@ if (current_toolchain == v8_generator_toolchain) {
 
     configs = [ ":internal_config" ]
 
+    defines = []
+
+    if (v8_builtins_profiling_log_order_file != "") {
+      file_path =
+          rebase_path(v8_builtins_profiling_log_order_file, root_build_dir)
+      defines += [ "BUILTIN_ORDER=\"$file_path\"" ]
+    }
+
     deps = [
       ":v8_libbase",
       ":v8_shared_internal_headers",
@@ -6358,6 +6416,13 @@ if (current_toolchain == v8_snapshot_toolchain) {
     }
 
     configs = [ ":internal_config" ]
+
+    defines = []
+    if (v8_builtins_profiling_log_order_file != "") {
+      file_path =
+          rebase_path(v8_builtins_profiling_log_order_file, root_build_dir)
+      defines += [ "BUILTIN_ORDER=\"$file_path\"" ]
+    }
 
     deps = [
       ":v8_base_without_compiler",
