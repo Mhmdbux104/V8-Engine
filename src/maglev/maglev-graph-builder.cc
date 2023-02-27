@@ -3270,10 +3270,6 @@ bool MaglevGraphBuilder::ShouldInlineCall(compiler::JSFunctionRef function,
     TRACE_CANNOT_INLINE("it has not been compiled yet");
     return false;
   }
-  if (code->object()->kind() == CodeKind::TURBOFAN) {
-    TRACE_CANNOT_INLINE("already turbofanned");
-    return false;
-  }
   if (!function.feedback_vector(broker()).has_value()) {
     TRACE_CANNOT_INLINE("no feedback vector");
     return false;
