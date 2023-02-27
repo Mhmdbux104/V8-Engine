@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f841f328_a78de96f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-27T09:36:13Z",
+      "side": 1,
+      "message": "Tobias: PTAL. The src/torque fix was necessary to make the src/builtins/wasm.tq change possible: without it, Torque would always emit an empty `TNode{}` to pass as context. I guess we don\u0027t have many builtins that take the NoContextConstant which is why this bug wasn\u0027t flushed out before; see the linked cleanup CL for an attempt to just drop some of these useless parameters.\n\nMatthias: FYI.",
+      "revId": "d4676e4793fdb4b285a9898a76b389e4d8746eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
