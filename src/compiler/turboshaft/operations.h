@@ -115,7 +115,8 @@ class Graph;
   V(ObjectIs)                        \
   V(ConvertToObject)                 \
   V(Tag)                             \
-  V(Untag)
+  V(Untag)                           \
+  V(LoadRootRegister)
 
 enum class Opcode : uint8_t {
 #define ENUM_CONSTANT(Name) k##Name,
@@ -2497,6 +2498,18 @@ struct UntagOp : FixedArityOperationT<1, UntagOp> {
   void Validate(const Graph& graph) const { UNIMPLEMENTED(); }
 
   auto options() const { return std::tuple{kind, rep}; }
+};
+
+struct LoadRootRegisterOp : FixedArityOperationT<0, LoadRootRegisterOp> {
+  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    // FIXME(mliedtke): Why is this Word32?
+    return RepVector<RegisterRepresentation::Word32()>();
+  }
+
+  LoadRootRegisterOp() : Base() {}
+  void Validate(const Graph& graph) const {}
+  std::tuple<> options() const { UNREACHABLE(); }
 };
 
 #define OPERATION_PROPERTIES_CASE(Name) Name##Op::PropertiesIfStatic(),

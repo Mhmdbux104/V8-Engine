@@ -2152,7 +2152,9 @@ void OptimizedFrame::Summarize(std::vector<FrameSummary>* frames) const {
     // summary which is a bit more aware of maglev behaviour and can e.g. handle
     // more compact safepointed frame information for both function entry and
     // loop stack checks.
-    if (code.is_maglevved()) {
+    // FIXME(mliedtke): Can we do the maglev hack for Wasm? How to ensure that
+    // we only do this for Wasm and not for all turbofan code?
+    if (code.is_maglevved() || code.kind() == CodeKind::TURBOFAN) {
       DCHECK(frames->empty());
       Handle<AbstractCode> abstract_code(
           AbstractCode::cast(function().shared().GetBytecodeArray(isolate())),

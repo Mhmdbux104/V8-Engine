@@ -229,6 +229,9 @@ class TypeInferenceAnalysis {
                     allow_narrowing, is_fallback_for_unsupported_operation);
           }
           break;
+        case Opcode::kLoadRootRegister:
+          // FIXME(mliedtke): Anything to be done here?
+          break;
       }
     }
 
