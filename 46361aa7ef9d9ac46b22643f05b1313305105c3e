@@ -51,6 +51,24 @@
       "parentUuid": "996cd3ae_b5a8fcb8",
       "revId": "46361aa7ef9d9ac46b22643f05b1313305105c3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a054e6e_e9a63a18",
+        "filename": "src/objects/js-function.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-27T08:31:19Z",
+      "side": 1,
+      "message": "Thanks for the investigation, and it\u0027s interesting data to know that toString is a bottleneck here.\n\nHowever, we\u0027re not happy to take this patch as-is. Firstly, toString is context-independent, so if we wanted an inline cache, it should be on the SharedFunctionInfo, or perhaps even the ScopeInfo. Secondly, if this is indeed a rare case, likely only a benchmark case, then we are not happy paying a memory cost for every function in the world just to make one Speedometer line item faster.\n\nFinally, caches should be an approach of last resort. The current toString implementation looks like it could be significantly optimised, if we figured out a way to store class positions without needing a field lookup on a JSFunction. I would want to do what we can to make the actual toString more efficient before spending memory budget on caching its result.",
+      "parentUuid": "7fb11a30_c160bb21",
+      "revId": "46361aa7ef9d9ac46b22643f05b1313305105c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
