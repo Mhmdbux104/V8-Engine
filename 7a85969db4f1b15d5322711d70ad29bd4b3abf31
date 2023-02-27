@@ -33,6 +33,23 @@
       "message": "Oli FYI",
       "revId": "7a85969db4f1b15d5322711d70ad29bd4b3abf31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6505dfa8_e5c6d3db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-27T10:47:29Z",
+      "side": 1,
+      "message": "Thanks, lgtm",
+      "revId": "7a85969db4f1b15d5322711d70ad29bd4b3abf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
