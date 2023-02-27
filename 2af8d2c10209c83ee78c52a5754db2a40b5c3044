@@ -50,6 +50,24 @@
       "message": "I\u0027m not sure I understand.. if CompressAny is only necessary for `potentially invalid pointers`, when is it needed? (I see a few examples in this CL but IMO it\u0027d help to list a few usecases here.)\n\nActually, I wonder whether a different naming scheme would better:\n\n```\n// since it\u0027s the standard case, and preserves symmetry with Decompress\nCompressObject -\u003e CompressTagged  \n// not sure about this name but \u0027any\u0027 is too generic to understand\n// well if not so familar with the API.\nCompressAny -\u003e CompressPotentiallyInvalidPointer\n```\n\nAlso note that \n- this removes the symmetry between compression/decompression function names (De)CompressTagged{,Signed}\n- there\u0027s a weird impedance mismatch where \u0027any\u0027 for Decompress functions means \u0027HeapObject or Smi\u0027 and for Compress functions means \u0027valid or invalid ptr\u0027.\n\nIn any case, please clarify here and below that \u0027object\u0027 means any tagged object, i.e. {HeapObject,Smi}. ..the term \u0027Object\u0027 is quite clear in V8-language, but the sentence then refers to \u0027pointers\u0027 which is confusing wrt Smis.",
       "revId": "2af8d2c10209c83ee78c52a5754db2a40b5c3044",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52758bb_e9f8e417",
+        "filename": "src/common/ptr-compr.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-27T08:56:40Z",
+      "side": 1,
+      "message": "Thanks for the comments.\n\nJust for context, the goal of all of this is to be able to add:\n`V8_ASSUME((tagged \u0026 kPtrComprCageBaseMask) \u003d\u003d base_ || HAS_SMI_TAG(tagged))`\nto compress. I.e. tell the compiler to assume it is compressing an on-heap addresses. I expect this to be in the range of 0.1% total score improvement on speedometer. (See pinpoint, plus the previous iteration of improving just decompression was also in this range on the bots.)\n\nIn the loosest sense the condition for compress is thus, \"if it is not a smi, it better be a pointer into the cage\". Literally anything withing the 4GB cage boundary will do.\n\nPersonally I already find `CompressTagged` a confusing name since it refers to the image of the function and not the pre-image. Also, people did not hesitate to pass values like zapped handle bitpattern, i.e. something where the upper bits are \"random\". In that sense a precise name would be `CompressTaggedEmbeddedInRandom64BitValue`. And my aim would be to split off `CompressSmiEmbeddedInRandom64BitValueOrOnHeapAddress`.\n\nSince this is a bit unwieldy we decided to pick a closely matching concept, which is being of type `Object`. This is good enough for all important use cases. (There are some cases where we pass e.g. a `Page` to decompress, but they don\u0027t matter for performance).\n\nI am a bit at a loss on how to proceed. The idea was to make it more clear... I absolutely don\u0027t have a strong opinion here. I am e.g. happy to follow your suggestion and keep `CompressTagged` and split off `CompressInvalidPtr`. The choice came out of a discussion with ishell@.\n\n\n\nOverflow:\n\nImho, part of the confusion comes from the fact that our implementation of de-/compress are *not* symmetric in the first place. `decompress(compress(x)) !\u003d x` for all `x` except the ones that happen to be valid pointers inside the cage. Unused bits in smi\u0027s are destructively modified and pointers outside the cage are normalized into the cage (or you could say decompress is undefined for ptrs outside the cage). My CL does not change this fact, nor do I think we can resolve it.\n\nThe ASSUME that I want to add enables optimization of `decompress(compress(...))`, but it (theoretically) also enables optimization of: `compress(x); decompress(y)`. I.e. inferring the cage base for the latter decompress by recycling it from the first compress. I am not claiming this is important for optimizations, but it is what happens when we add this assumption. That\u0027s why it really has to always hold.\n\n`DecompressAny` does not exist (anymore?).",
+      "parentUuid": "e0727235_35d88a6c",
+      "revId": "2af8d2c10209c83ee78c52a5754db2a40b5c3044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
