@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "805e2317_5793850c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-27T11:31:23Z",
+      "side": 1,
+      "message": "The documentation [1] says:\n\n    Definitely keep the \"(cherry picked from commit XXX)\" line, as this \n    is needed by some tools to relate merges to original CLs.\n\nIf you add that back, LGTM.\n\n[1] https://v8.dev/docs/merge-patch#option-1%3A-using-gerrit",
+      "revId": "51643d22d55773a240dc9fe4b2135d2fd77fce26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
