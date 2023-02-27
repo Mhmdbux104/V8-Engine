@@ -682,6 +682,22 @@ class MinorMarkCompactCollector final : public CollectorBase {
     return static_cast<MinorMarkCompactCollector*>(collector);
   }
 
+  class FastPromotionModeScope {
+   public:
+    FastPromotionModeScope(MinorMarkCompactCollector* collector)
+        : collector_(collector),
+          previous_value_(collector_->fast_promotion_mode_) {
+      collector_->fast_promotion_mode_ = true;
+    }
+    ~FastPromotionModeScope() {
+      collector_->fast_promotion_mode_ = previous_value_;
+    }
+
+   private:
+    MinorMarkCompactCollector* collector_;
+    bool previous_value_;
+  };
+
   explicit MinorMarkCompactCollector(Heap* heap);
   ~MinorMarkCompactCollector() final;
 
@@ -700,6 +716,8 @@ class MinorMarkCompactCollector final : public CollectorBase {
 
   // Perform Wrapper Tracing if in use.
   void PerformWrapperTracing();
+
+  bool IsFastPromotionMode() const { return fast_promotion_mode_; }
 
  private:
   class RootMarkingVisitor;
@@ -729,6 +747,8 @@ class MinorMarkCompactCollector final : public CollectorBase {
   std::unique_ptr<YoungGenerationMainMarkingVisitor> main_marking_visitor_;
 
   Sweeper* const sweeper_;
+
+  bool fast_promotion_mode_ = false;
 
   friend class YoungGenerationMarkingTask;
   friend class YoungGenerationMarkingJob;

@@ -5724,14 +5724,16 @@ void MinorMarkCompactCollector::CollectGarbage() {
 
   heap()->new_space()->FreeLinearAllocationArea();
 
-  MarkLiveObjects();
-  ClearNonLiveReferences();
+  if (!fast_promotion_mode_) {
+    MarkLiveObjects();
+    ClearNonLiveReferences();
 #ifdef VERIFY_HEAP
-  if (v8_flags.verify_heap) {
-    YoungGenerationMarkingVerifier verifier(heap());
-    verifier.Run();
-  }
+    if (v8_flags.verify_heap) {
+      YoungGenerationMarkingVerifier verifier(heap());
+      verifier.Run();
+    }
 #endif  // VERIFY_HEAP
+  }
 
   Sweep();
   Finish();
@@ -6224,7 +6226,9 @@ bool MinorMarkCompactCollector::StartSweepNewSpace() {
     Page* p = *(it++);
     DCHECK(p->SweepingDone());
 
-    intptr_t live_bytes_on_page = non_atomic_marking_state()->live_bytes(p);
+    intptr_t live_bytes_on_page =
+        fast_promotion_mode_ ? p->allocated_bytes()
+                             : non_atomic_marking_state()->live_bytes(p);
     if (live_bytes_on_page == 0) {
       if ((resize_new_space_ == ResizeNewSpaceMode::kShrink) &&
           paged_space->ShouldReleaseEmptyPage()) {
@@ -6235,7 +6239,8 @@ bool MinorMarkCompactCollector::StartSweepNewSpace() {
       continue;
     }
 
-    if (ShouldMovePage(p, live_bytes_on_page, p->wasted_memory(),
+    if (fast_promotion_mode_ ||
+        ShouldMovePage(p, live_bytes_on_page, p->wasted_memory(),
                        MemoryReductionMode::kNone, AlwaysPromoteYoung::kNo,
                        heap()->tracer()->IsCurrentGCDueToAllocationFailure()
                            ? PromoteUnusablePages::kYes
@@ -6275,7 +6280,7 @@ bool MinorMarkCompactCollector::SweepNewLargeSpace() {
     it++;
     HeapObject object = current->GetObject();
     DCHECK(!marking_state->IsGrey(object));
-    if (!marking_state->IsBlack(object)) {
+    if (!fast_promotion_mode_ && !marking_state->IsBlack(object)) {
       // Object is dead and page can be released.
       new_lo_space->RemovePage(current);
       heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kConcurrently,

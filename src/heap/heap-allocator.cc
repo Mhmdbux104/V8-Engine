@@ -87,6 +87,14 @@ AllocationResult HeapAllocator::AllocateRawWithLightRetrySlowPath(
                                   GarbageCollectionReason::kAllocationFailure);
     } else {
       AllocationSpace space_to_gc = AllocationTypeToGCSpace(allocation);
+      base::Optional<MinorMarkCompactCollector::FastPromotionModeScope>
+          fast_mode;
+      if (v8_flags.minor_mc && space_to_gc == NEW_SPACE && i > 0) {
+        // A second MinorMC collection would promote all pages as is leaving new
+        // space empty. Since object liveness has not changed since the previous
+        // GC, we can skip marking for consecutive GCs.
+        fast_mode.emplace(heap_->minor_mark_compact_collector());
+      }
       heap_->CollectGarbage(space_to_gc,
                             GarbageCollectionReason::kAllocationFailure);
     }
