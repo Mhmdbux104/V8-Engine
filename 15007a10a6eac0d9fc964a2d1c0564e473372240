@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70846b2d_9fe4b2f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-02-27T11:56:01Z",
+      "side": 1,
+      "message": "Yeah, I can\u0027t vote. So +victor who reviewed the equality variant.",
+      "revId": "15007a10a6eac0d9fc964a2d1c0564e473372240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
