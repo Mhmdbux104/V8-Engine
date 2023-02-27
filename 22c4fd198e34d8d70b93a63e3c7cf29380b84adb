@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "044c93f1_0ff40274",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-27T10:29:48Z",
+      "side": 1,
+      "message": "PTAL, will wait for your +1 before updating ports.",
+      "revId": "22c4fd198e34d8d70b93a63e3c7cf29380b84adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

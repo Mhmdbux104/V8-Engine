@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcc939fa_1e5380e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-27T10:29:48Z",
+      "side": 1,
+      "message": "Done - I kept the `unreachable` fallback so we at least fail at runtime when adding new enum values.",
+      "parentUuid": "2e5b18d8_ca622d90",
+      "revId": "9ced4587f57233dc8c9bb55344c378e0f360aa8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4e6953a_4910aa21",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-02-23T14:59:17Z",
       "side": 1,
       "message": "why guard this? It\u0027s still a useful check for bytecode arrays.",
+      "range": {
+        "startLine": 809,
+        "startChar": 8,
+        "endLine": 809,
+        "endChar": 18
+      },
+      "revId": "9ced4587f57233dc8c9bb55344c378e0f360aa8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d566ac5_b27be40a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-27T10:29:48Z",
+      "side": 1,
+      "message": "Because it\u0027s slightly less complex than ifdefing around GetSharedFunctionInfoBytecodeOrBaseline. But combined with your other suggestion it\u0027s indeed nicer, done.",
+      "parentUuid": "c4e6953a_4910aa21",
       "range": {
         "startLine": 809,
         "startChar": 8,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a3bd8a6_39938fdb",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-27T10:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f401b8a_c1dcdbf7",
+      "range": {
+        "startLine": 1044,
+        "startChar": 8,
+        "endLine": 1044,
+        "endChar": 19
+      },
+      "revId": "9ced4587f57233dc8c9bb55344c378e0f360aa8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f5a23d2_1784ee80",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-02-23T14:59:17Z",
       "side": 1,
       "message": "is this intentionally part of this change? it seems to do the same as before?",
+      "range": {
+        "startLine": 8967,
+        "startChar": 12,
+        "endLine": 8967,
+        "endChar": 13
+      },
+      "revId": "9ced4587f57233dc8c9bb55344c378e0f360aa8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5248d964_f5d2b840",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 8967,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-27T10:29:48Z",
+      "side": 1,
+      "message": "Yes.. git-cl upload complains about the excessive line length, but without\nthe ER alias, git-cl format can\u0027t reformat the line to avoid the warning.",
+      "parentUuid": "0f5a23d2_1784ee80",
       "range": {
         "startLine": 8967,
         "startChar": 12,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d621518_cc95d13a",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-27T10:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b43b8ae4_a7141c8f",
+      "range": {
+        "startLine": 877,
+        "startChar": 40,
+        "endLine": 877,
+        "endChar": 44
+      },
+      "revId": "9ced4587f57233dc8c9bb55344c378e0f360aa8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9432dcc_fcfaeb9d",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-02-23T14:59:17Z",
       "side": 1,
       "message": "could LoadFeedbackVector unconditionally return UndefinedConstant in V8_JITLESS?",
+      "range": {
+        "startLine": 898,
+        "startChar": 46,
+        "endLine": 898,
+        "endChar": 63
+      },
+      "revId": "9ced4587f57233dc8c9bb55344c378e0f360aa8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68de1741_bef3dd20",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-02-27T10:29:48Z",
+      "side": 1,
+      "message": "Some feedback is used (and not just collected) by ignition. I\u0027ll still wrap this in a function thought to avoid the ifdefs.",
+      "parentUuid": "f9432dcc_fcfaeb9d",
       "range": {
         "startLine": 898,
         "startChar": 46,
