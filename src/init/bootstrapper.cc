@@ -4568,8 +4568,15 @@ void Genesis::InitializeGlobal_harmony_iterator_helpers() {
 
   ITERATOR_HELPERS(INSTALL_ITERATOR_HELPER)
 
-#undef INSTALL_ITERATOR_HELPER
 #undef ITERATOR_HELPERS
+
+#define ITERATOR_HELPERS(V) V(filter, Filter, FILTER, 1)
+
+  ITERATOR_HELPERS(INSTALL_ITERATOR_HELPER)
+
+#undef ITERATOR_HELPERS
+
+#undef INSTALL_ITERATOR_HELPER
 }
 
 void Genesis::InitializeGlobal_harmony_json_parse_with_source() {
