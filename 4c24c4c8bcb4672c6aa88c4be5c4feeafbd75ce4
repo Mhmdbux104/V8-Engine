@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cead3330_f97226be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-27T12:57:56Z",
+      "side": 1,
+      "message": "ptal, I will wait until we have at least 1 Canary with the reverts",
+      "revId": "4c24c4c8bcb4672c6aa88c4be5c4feeafbd75ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
