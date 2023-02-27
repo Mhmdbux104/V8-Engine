@@ -117,19 +117,21 @@ void V8HeapCompressionScheme::ProcessIntermediatePointers(
 // ExternalCodeCompressionScheme
 //
 
+constexpr Address kMinExpectedOSPageSizeMask = ~(kMinExpectedOSPageSize - 1);
+
 // static
 Address ExternalCodeCompressionScheme::PrepareCageBaseAddress(
     Address on_heap_addr) {
-  return RoundDown<kPtrComprCageBaseAlignment>(on_heap_addr);
+  return RoundDown<kMinExpectedOSPageSize>(on_heap_addr);
 }
 
 // static
 Address ExternalCodeCompressionScheme::GetPtrComprCageBaseAddress(
     PtrComprCageBase cage_base) {
   Address base = cage_base.address();
-  V8_ASSUME((base & kPtrComprCageBaseMask) == base);
-  base = reinterpret_cast<Address>(V8_ASSUME_ALIGNED(
-      reinterpret_cast<void*>(base), kPtrComprCageBaseAlignment));
+  V8_ASSUME((base & kMinExpectedOSPageSizeMask) == base);
+  base = reinterpret_cast<Address>(
+      V8_ASSUME_ALIGNED(reinterpret_cast<void*>(base), kMinExpectedOSPageSize));
   return base;
 }
 
@@ -146,9 +148,9 @@ V8_CONST Address ExternalCodeCompressionScheme::base() {
   // V8_ASSUME_ALIGNED is often not preserved across ptr-to-int casts (i.e. when
   // casting to an Address). To increase our chances we additionally encode the
   // same information in this V8_ASSUME.
-  V8_ASSUME((base_ & kPtrComprCageBaseMask) == base_);
+  V8_ASSUME((base_ & kMinExpectedOSPageSizeMask) == base_);
   return reinterpret_cast<Address>(V8_ASSUME_ALIGNED(
-      reinterpret_cast<void*>(base_), kPtrComprCageBaseAlignment));
+      reinterpret_cast<void*>(base_), kMinExpectedOSPageSize));
 }
 #endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
 
@@ -176,14 +178,26 @@ Address ExternalCodeCompressionScheme::DecompressTaggedSigned(
 template <typename TOnHeapAddress>
 Address ExternalCodeCompressionScheme::DecompressTagged(
     TOnHeapAddress on_heap_addr, Tagged_t raw_value) {
+  if (HAS_SMI_TAG(raw_value)) return DecompressTaggedSigned(raw_value);
+    // if (raw_value == kClearedWeakHeapObjectLower32) return raw_value;
 #if defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE) && \
     !defined(V8_COMPRESS_POINTERS_DONT_USE_GLOBAL_BASE)
+  V8_ASSUME((base_ & kMinExpectedOSPageSizeMask) == base_);
   Address cage_base = base();
 #else
   Address cage_base = GetPtrComprCageBaseAddress(on_heap_addr);
 #endif
-  Address result = cage_base + static_cast<Address>(raw_value);
-  V8_ASSUME(static_cast<uint32_t>(result) == raw_value);
+  Address diff = static_cast<Address>(static_cast<uint32_t>(raw_value)) -
+                 static_cast<Address>(static_cast<uint32_t>(cage_base));
+  // The cage base value was chosen such that it's less or equal than any
+  // pointer in the cage, thus if we got a negative diff then it means that
+  // the decompressed value is off by 4GB.
+  if (static_cast<intptr_t>(diff) < 0) {
+    diff += size_t{4} * GB;
+  }
+  DCHECK(is_uint32(diff));
+  Address result = cage_base + diff;
+  DCHECK_EQ(static_cast<uint32_t>(result), raw_value);
   return result;
 }
 
