@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a5900bb_2a951f2e",
+        "filename": "include/v8-version.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-27T16:20:49Z",
+      "side": 1,
+      "message": "Stale edits? (Same with WATCHLIST below.)",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "revId": "3ff145dfca43b0cee6df9a494341fcd7b629b054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30dab3e_09964226",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-27T16:20:49Z",
+      "side": 1,
+      "message": "I find this dance a little weird. How about just always delegating to `base::SetJitWriteProtected()` and provide an actual implementation in some Mac file that is not included on iOS?",
+      "range": {
+        "startLine": 45,
+        "startChar": 34,
+        "endLine": 45,
+        "endChar": 62
+      },
+      "revId": "3ff145dfca43b0cee6df9a494341fcd7b629b054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
