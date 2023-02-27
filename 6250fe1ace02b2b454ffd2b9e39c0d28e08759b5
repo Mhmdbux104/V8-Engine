@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "396b3beb_4effbc97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-02-27T15:32:37Z",
+      "side": 1,
+      "message": "Manually unrolling a loop appears to be... harder than one might think :-)\n\nLet\u0027s try this again.",
+      "revId": "6250fe1ace02b2b454ffd2b9e39c0d28e08759b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
