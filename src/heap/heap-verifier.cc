@@ -666,13 +666,15 @@ void HeapVerification::VerifyRememberedSetFor(HeapObject object) {
       &heap()->ephemeron_remembered_set_);
   object.IterateBody(cage_base_, &old_to_new_visitor);
 
-  std::set<Address> old_to_shared;
-  std::set<std::pair<SlotType, Address>> typed_old_to_shared;
-  CollectSlots<OLD_TO_SHARED>(chunk, start, end, &old_to_shared,
-                              &typed_old_to_shared);
-  OldToSharedSlotVerifyingVisitor old_to_shared_visitor(
-      isolate(), &old_to_shared, &typed_old_to_shared);
-  object.IterateBody(cage_base_, &old_to_shared_visitor);
+  if (!isolate()->is_shared_space_isolate()) {
+    std::set<Address> old_to_shared;
+    std::set<std::pair<SlotType, Address>> typed_old_to_shared;
+    CollectSlots<OLD_TO_SHARED>(chunk, start, end, &old_to_shared,
+                                &typed_old_to_shared);
+    OldToSharedSlotVerifyingVisitor old_to_shared_visitor(
+        isolate(), &old_to_shared, &typed_old_to_shared);
+    object.IterateBody(cage_base_, &old_to_shared_visitor);
+  }
 
   if (object.InSharedWritableHeap()) {
     CHECK_NULL(chunk->slot_set<OLD_TO_SHARED>());
