@@ -233,6 +233,30 @@ void InstructionStream::RelocateFromDesc(ByteArray reloc_info, Heap* heap,
       it.rinfo()->set_target_address(p, UPDATE_WRITE_BARRIER,
                                      SKIP_ICACHE_FLUSH);
       DCHECK_EQ(p, it.rinfo()->target_address());
+    } else if (RelocInfo::IsWasmStubCall(mode)) {
+#if V8_ENABLE_WEBASSEMBLY
+      // FIXME(mliedtke): The built-ins assume that the instance is in a certain
+      // stack position (LoadInstanceFromFrame in wasm torque built-ins).
+      // This isn't true for JS! Note: The context is needed, not the instance
+      // itself.
+      uint32_t stub_call_tag = it.rinfo()->wasm_call_tag();
+      DCHECK_LT(stub_call_tag, wasm::WasmCode::kRuntimeStubCount);
+      // Map wasm stub id to builtin.
+#define RUNTIME_STUB(Name) Builtin::k##Name,
+#define RUNTIME_STUB_TRAP(Name) RUNTIME_STUB(ThrowWasm##Name)
+      Builtin stub_names[wasm::WasmCode::kRuntimeStubCount] = {
+          WASM_RUNTIME_STUB_LIST(RUNTIME_STUB, RUNTIME_STUB_TRAP)};
+#undef RUNTIME_STUB
+#undef RUNTIME_STUB_TRAP
+      static_assert(Builtins::kAllBuiltinsAreIsolateIndependent);
+      Builtin builtin = stub_names[stub_call_tag];
+      // Store the builtin address in relocation info.
+      Address entry =
+          heap->isolate()->builtin_entry_table()[Builtins::ToInt(builtin)];
+      it.rinfo()->set_wasm_stub_call_address(entry, SKIP_ICACHE_FLUSH);
+#else
+      UNREACHABLE();
+#endif
     } else {
       intptr_t delta =
           instruction_start() - reinterpret_cast<Address>(desc.buffer);

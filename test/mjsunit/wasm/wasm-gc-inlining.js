@@ -2,19 +2,20 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --experimental-wasm-gc --allow-natives-syntax
+// Flags: --experimental-wasm-gc --allow-natives-syntax --turbofan
+// Flags: --no-always-turbofan --no-always-sparkplug
 
 d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
 
 function testOptimized(run, fctToOptimize) {
+  fctToOptimize = fctToOptimize ?? run;
   %PrepareFunctionForOptimization(fctToOptimize);
   for (let i = 0; i < 10; ++i) {
     run();
   }
   %OptimizeFunctionOnNextCall(fctToOptimize);
-  for (let i = 0; i < 10; ++i) {
-    run();
-  }
+  run();
+  assertOptimized(fctToOptimize);
 }
 
 (function TestInliningStructGet() {
@@ -58,28 +59,21 @@ function testOptimized(run, fctToOptimize) {
 
   let instance = builder.instantiate({});
   let wasm = instance.exports;
-  let n = 100;
 
   for (let [create, get] of [
       [wasm.createStruct, wasm.getElement],
       [wasm.createStructNull, wasm.getElementNull]]) {
     let fct = () => {
-      let res = 0;
-      for (let i = 1; i <= n; ++i) {
+      for (let i = 1; i <= 10; ++i) {
         const struct = create(i);
-        res += get(struct);
+        assertEquals(i, get(struct));
       }
-      return res;
     };
-    testOptimized(() => assertEquals((n * n + n) / 2, fct()), fct);
+    testOptimized(fct);
 
     let getNull = () => get(null);
     let fctNullValue = () => {
-      for (let i = 1; i <= n; ++i) {
-        // Depending on the param type (ref / ref.null), either the wrapper or
-        // the cast inside the function will throw.
         assertThrows(getNull);
-      }
     };
     testOptimized(fctNullValue, getNull);
   }
