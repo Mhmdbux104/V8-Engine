@@ -7214,6 +7214,7 @@ void Heap::EnsureSweepingCompleted(SweepingForcedFinalizationMode mode) {
 
     tracer()->NotifyFullSweepingCompleted();
 
+    CHECK(!evacuation());
 #ifdef VERIFY_HEAP
     if (v8_flags.verify_heap && !evacuation()) {
       FullEvacuationVerifier verifier(this);
@@ -7260,6 +7261,7 @@ void Heap::PauseSweepingAndEnsureYoungSweepingCompleted() {
 
     tracer()->NotifyYoungSweepingCompleted();
 
+    CHECK(!evacuation());
 #ifdef VERIFY_HEAP
     if (v8_flags.verify_heap && !evacuation()) {
       YoungGenerationEvacuationVerifier verifier(this);
