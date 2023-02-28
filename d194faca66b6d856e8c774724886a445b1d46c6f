@@ -1,6 +1,75 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfa392cb_3a17c7bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-28T07:53:47Z",
+      "side": 1,
+      "message": "I think this is a pretty large diversion from the regular GC (no marking, sweeping ignores markbits). I don\u0027t think we should  reason across cycles (back to back GC that doesn\u0027t need to do work X).\n\nWhat\u0027s the cases (allocations) where we would need this? Do we have large fragmentation (1), or large overall liveness (2)? If we are in (2) we can just promote all pages in the first cycle.\n\nAlternatively, we can think about maintaining something like \"usable capacity\" instead of \"capacity\" which would also solve this I think",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "d194faca66b6d856e8c774724886a445b1d46c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46cbd94f_840577a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-28T07:53:47Z",
+      "side": 1,
+      "message": "What\u0027s the relation here? (%?)",
+      "range": {
+        "startLine": 16,
+        "startChar": 60,
+        "endLine": 16,
+        "endChar": 72
+      },
+      "revId": "d194faca66b6d856e8c774724886a445b1d46c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a18dc87_930600b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-28T07:53:47Z",
+      "side": 1,
+      "message": "score?",
+      "range": {
+        "startLine": 16,
+        "startChar": 45,
+        "endLine": 16,
+        "endChar": 50
+      },
+      "revId": "d194faca66b6d856e8c774724886a445b1d46c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d0176a12_ac456e8d",
@@ -14,6 +83,29 @@
       "writtenOn": "2023-02-27T22:58:08Z",
       "side": 1,
       "message": "ptal",
+      "revId": "d194faca66b6d856e8c774724886a445b1d46c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e9ccb1_277af764",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-28T07:53:47Z",
+      "side": 1,
+      "message": "nit: include",
+      "range": {
+        "startLine": 14,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 14
+      },
       "revId": "d194faca66b6d856e8c774724886a445b1d46c6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
