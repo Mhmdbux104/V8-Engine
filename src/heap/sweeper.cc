@@ -14,6 +14,7 @@
 #include "src/common/globals.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/flags/flags.h"
+#include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/base/active-system-pages.h"
 #include "src/heap/code-object-registry.h"
 #include "src/heap/free-list-inl.h"
@@ -360,6 +361,9 @@ int Sweeper::NumberOfConcurrentSweepers() const {
 
 namespace {
 bool ShouldUpdateRememberedSets(Heap* heap) {
+  if (heap->ShouldZapGarbage()) {
+    return true;
+  }
   if ((heap->new_space()->Size() > 0) || (heap->new_lo_space()->Size() > 0)) {
     // Keep track of OLD_TO_NEW slots
     return true;
@@ -382,12 +386,23 @@ void Sweeper::StartSweeperTasks() {
 
     DCHECK(snapshot_normal_pages_set_.empty());
     DCHECK(snapshot_large_pages_set_.empty());
-    SnapshotPageSets();
-
-    should_update_remembered_sets_ = ShouldUpdateRememberedSets(heap_);
 
     DCHECK(!promoted_page_iteration_in_progress_);
-    promoted_page_iteration_in_progress_.store(true, std::memory_order_release);
+    if (ShouldUpdateRememberedSets(heap_)) {
+      SnapshotPageSets();
+
+      promoted_page_iteration_in_progress_.store(true,
+                                                 std::memory_order_release);
+    } else {
+      for (MemoryChunk* chunk : sweeping_list_for_promoted_page_iteration_) {
+        marking_state_->ClearLiveness(chunk);
+        chunk->set_concurrent_sweeping_state(
+            Page::ConcurrentSweepingState::kDone);
+      }
+      sweeping_list_for_promoted_page_iteration_.clear();
+      promoted_pages_for_iteration_count_ = 0;
+      heap_->array_buffer_sweeper()->TreatAllYoungAsPromoted();
+    }
   }
   if (v8_flags.concurrent_sweeping && sweeping_in_progress_ &&
       !heap_->delay_sweeper_tasks_for_testing_) {
@@ -913,15 +928,12 @@ inline void HandlePromotedObject(
     HeapObject object, NonAtomicMarkingState* marking_state,
     PretenuringHandler* pretenuring_handler, PtrComprCageBase cage_base,
     PretenuringHandler::PretenuringFeedbackMap* local_pretenuring_feedback,
-    PromotedPageRecordMigratedSlotVisitor* record_visitor,
-    bool should_update_rememebered_sets) {
+    PromotedPageRecordMigratedSlotVisitor* record_visitor) {
   DCHECK(marking_state->IsBlack(object));
   pretenuring_handler->UpdateAllocationSite(object.map(), object,
                                             local_pretenuring_feedback);
   DCHECK(!IsCodeSpaceObject(object));
-  if (should_update_rememebered_sets) {
-    object.IterateFast(cage_base, record_visitor);
-  }
+  object.IterateFast(cage_base, record_visitor);
   if (object.IsJSArrayBuffer()) {
     JSArrayBuffer::cast(object).YoungMarkExtensionPromoted();
   }
@@ -950,8 +962,7 @@ void Sweeper::RawIteratePromotedPageForRememberedSets(
   if (chunk->IsLargePage()) {
     HandlePromotedObject(static_cast<LargePage*>(chunk)->GetObject(),
                          marking_state_, pretenuring_handler_, cage_base,
-                         pretenuring_feedback, &record_visitor,
-                         should_update_remembered_sets_);
+                         pretenuring_feedback, &record_visitor);
   } else {
     bool should_make_iterable = heap_->ShouldZapGarbage();
     PtrComprCageBase cage_base(chunk->heap()->isolate());
@@ -960,8 +971,7 @@ void Sweeper::RawIteratePromotedPageForRememberedSets(
          LiveObjectRange<kBlackObjects>(chunk, marking_state_->bitmap(chunk))) {
       HeapObject object = object_and_size.first;
       HandlePromotedObject(object, marking_state_, pretenuring_handler_,
-                           cage_base, pretenuring_feedback, &record_visitor,
-                           should_update_remembered_sets_);
+                           cage_base, pretenuring_feedback, &record_visitor);
       Address free_end = object.address();
       if (should_make_iterable && (free_end != free_start)) {
         CHECK_GT(free_end, free_start);

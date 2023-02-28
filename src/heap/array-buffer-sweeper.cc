@@ -84,8 +84,8 @@ struct ArrayBufferSweeper::SweepingJob final {
         old_(std::move(old)),
         type_(type) {}
 
-  void Sweep();
-  void SweepYoung();
+  void Sweep(bool treat_all_young_as_promoted);
+  void SweepYoung(bool treat_all_young_as_promoted);
   void SweepFull();
   ArrayBufferList SweepListFull(ArrayBufferList* list);
 
@@ -185,7 +185,8 @@ void ArrayBufferSweeper::DoSweep() {
   DCHECK_NOT_NULL(job_);
   local_sweeper_.ContributeAndWaitForPromotedPagesIteration();
   DCHECK(!heap_->sweeper()->IsIteratingPromotedPages());
-  job_->Sweep();
+  job_->Sweep(treat_all_young_as_promoted_);
+  treat_all_young_as_promoted_ = false;
 }
 
 void ArrayBufferSweeper::Prepare(SweepingType type) {
@@ -288,11 +289,11 @@ void ArrayBufferSweeper::DecrementExternalMemoryCounters(size_t bytes) {
   heap_->update_external_memory(-static_cast<int64_t>(bytes));
 }
 
-void ArrayBufferSweeper::SweepingJob::Sweep() {
+void ArrayBufferSweeper::SweepingJob::Sweep(bool treat_all_young_as_promoted) {
   CHECK_EQ(state_, SweepingState::kInProgress);
   switch (type_) {
     case SweepingType::kYoung:
-      SweepYoung();
+      SweepYoung(treat_all_young_as_promoted);
       break;
     case SweepingType::kFull:
       SweepFull();
@@ -334,7 +335,8 @@ ArrayBufferList ArrayBufferSweeper::SweepingJob::SweepListFull(
   return survivor_list;
 }
 
-void ArrayBufferSweeper::SweepingJob::SweepYoung() {
+void ArrayBufferSweeper::SweepingJob::SweepYoung(
+    bool treat_all_young_as_promoted) {
   DCHECK_EQ(SweepingType::kYoung, type_);
   ArrayBufferExtension* current = young_.head_;
 
@@ -348,7 +350,7 @@ void ArrayBufferSweeper::SweepingJob::SweepYoung() {
       size_t bytes = current->accounting_length();
       delete current;
       if (bytes) freed_bytes_ += bytes;
-    } else if (current->IsYoungPromoted()) {
+    } else if (treat_all_young_as_promoted || current->IsYoungPromoted()) {
       current->YoungUnmark();
       new_old.Append(current);
     } else {
