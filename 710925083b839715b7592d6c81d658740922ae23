@@ -16,6 +16,23 @@
       "message": "I would simply return true in this case, this will not regress the score in any way. IMHO recording slots isn\u0027t only useful for the heap verifier but e.g. also triggers code paths when invalidating objects, in the sweeper, etc.\n\nApart from that I don\u0027t think we should partly disable slot recording silently here (the write barrier would still record slots). Either they are fully enabled for the main isolate or not.",
       "revId": "710925083b839715b7592d6c81d658740922ae23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd3d4b22_eb3696d0",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-28T11:32:46Z",
+      "side": 1,
+      "message": "Nit: remembered",
+      "revId": "710925083b839715b7592d6c81d658740922ae23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
