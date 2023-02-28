@@ -777,7 +777,7 @@ Local<String> String::Empty(Isolate* isolate) {
   using I = internal::Internals;
   I::CheckInitialized(isolate);
   S* slot = I::GetRoot(isolate, I::kEmptyStringRootIndex);
-  return Local<String>::New(reinterpret_cast<String*>(slot));
+  return Local<String>::FromSlot(slot);
 }
 
 String::ExternalStringResource* String::GetExternalStringResource() const {
@@ -830,7 +830,7 @@ V8_INLINE Local<Primitive> Undefined(Isolate* isolate) {
   using I = internal::Internals;
   I::CheckInitialized(isolate);
   S* slot = I::GetRoot(isolate, I::kUndefinedValueRootIndex);
-  return Local<Primitive>::New(reinterpret_cast<Primitive*>(slot));
+  return Local<Primitive>::FromSlot(slot);
 }
 
 V8_INLINE Local<Primitive> Null(Isolate* isolate) {
@@ -838,7 +838,7 @@ V8_INLINE Local<Primitive> Null(Isolate* isolate) {
   using I = internal::Internals;
   I::CheckInitialized(isolate);
   S* slot = I::GetRoot(isolate, I::kNullValueRootIndex);
-  return Local<Primitive>::New(reinterpret_cast<Primitive*>(slot));
+  return Local<Primitive>::FromSlot(slot);
 }
 
 V8_INLINE Local<Boolean> True(Isolate* isolate) {
@@ -846,7 +846,7 @@ V8_INLINE Local<Boolean> True(Isolate* isolate) {
   using I = internal::Internals;
   I::CheckInitialized(isolate);
   S* slot = I::GetRoot(isolate, I::kTrueValueRootIndex);
-  return Local<Boolean>::New(reinterpret_cast<Boolean*>(slot));
+  return Local<Boolean>::FromSlot(slot);
 }
 
 V8_INLINE Local<Boolean> False(Isolate* isolate) {
@@ -854,7 +854,7 @@ V8_INLINE Local<Boolean> False(Isolate* isolate) {
   using I = internal::Internals;
   I::CheckInitialized(isolate);
   S* slot = I::GetRoot(isolate, I::kFalseValueRootIndex);
-  return Local<Boolean>::New(reinterpret_cast<Boolean*>(slot));
+  return Local<Boolean>::FromSlot(slot);
 }
 
 Local<Boolean> Boolean::New(Isolate* isolate, bool value) {
