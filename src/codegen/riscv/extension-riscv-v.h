@@ -356,13 +356,20 @@ class AssemblerRISCVV : public AssemblerRiscvBase {
 #undef DEFINE_OPMVV_VIE
 #undef DEFINE_OPFRED
 
+  void vfcvt_x_f_v(VRegister vd, VRegister vs2, MaskType mask = NoMask) {
+    if (vd == v1 && vs2 == v1 && mask == Mask) {
+      printf("vfcvt.x.f.v   v1, v1  v0.t");
+    }
+    GenInstrV(VFUNARY0_FUNCT6, OP_FVV, vd, VFCVT_X_F_V, vs2, mask);
+  }
+
 #define DEFINE_VFUNARY(name, funct6, vs1)                          \
   void name(VRegister vd, VRegister vs2, MaskType mask = NoMask) { \
     GenInstrV(funct6, OP_FVV, vd, vs1, vs2, mask);                 \
   }
 
   DEFINE_VFUNARY(vfcvt_xu_f_v, VFUNARY0_FUNCT6, VFCVT_XU_F_V)
-  DEFINE_VFUNARY(vfcvt_x_f_v, VFUNARY0_FUNCT6, VFCVT_X_F_V)
+  // DEFINE_VFUNARY(vfcvt_x_f_v, VFUNARY0_FUNCT6, VFCVT_X_F_V)
   DEFINE_VFUNARY(vfcvt_f_x_v, VFUNARY0_FUNCT6, VFCVT_F_X_V)
   DEFINE_VFUNARY(vfcvt_f_xu_v, VFUNARY0_FUNCT6, VFCVT_F_XU_V)
   DEFINE_VFUNARY(vfwcvt_xu_f_v, VFUNARY0_FUNCT6, VFWCVT_XU_F_V)
