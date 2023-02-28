@@ -213,36 +213,27 @@ GDB_EXTERNAL_EDITOR environment variable.
     super(Redirect, self).__init__("redirect", gdb.COMMAND_USER)
 
   def invoke(self, subcommand, from_tty):
-    old_stdout = gdb.execute("p (int)dup(1)",
-                             to_string=True).split("=")[-1].strip()
+    time_suffix = time.strftime("%Y%m%d-%H%M%S")
+    fd, file = tempfile.mkstemp(suffix=f"-{time_suffix}.gdbout")
     try:
-      time_suffix = time.strftime("%Y%m%d-%H%M%S")
-      fd, file = tempfile.mkstemp(suffix="-%s.gdbout" % time_suffix)
-      try:
-        # Temporarily redirect stdout to the created tmp file for the
-        # duration of the subcommand.
-        gdb.execute('p (int)dup2((int)open("%s", 1), 1)' % file,
-                    to_string=True)
-        # Execute subcommand non interactively.
-        result = gdb.execute(subcommand, from_tty=False, to_string=True)
-        # Write returned string results to the temporary file as well.
-        with open(file, 'a') as f:
-          f.write(result)
-        # Open generated result.
-        if 'GDB_EXTERNAL_EDITOR' in os.environ:
-          open_cmd = os.environ['GDB_EXTERNAL_EDITOR']
-          print("Opening '%s' with %s" % (file, open_cmd))
-          subprocess.call([open_cmd, file])
-        else:
-          print("Output written to:\n '%s'" % file)
-      finally:
-        # Restore original stdout.
-        gdb.execute("p (int)dup2(%s, 1)" % old_stdout, to_string=True)
-        # Close the temporary file.
-        os.close(fd)
+      # Temporarily redirect stdout to the created tmp file for the
+      # duration of the subcommand.
+      gdb.execute(f'p dup2({fd}, 1)', to_string=True)
+      # Execute subcommand non interactively.
+      result = gdb.execute(subcommand, from_tty=False, to_string=True)
+      # Write returned string results to the temporary file as well.
+      with open(file, 'a') as f:
+        f.write(result)
+      # Open generated result.
+      if 'GDB_EXTERNAL_EDITOR' in os.environ:
+        open_cmd = os.environ['GDB_EXTERNAL_EDITOR']
+        print(f"Opening output of `{subcommand}` in '{file}' with {open_cmd}")
+        subprocess.call([open_cmd, file])
+      else:
+        print(f"Output of `{subcommand}` written to:\n  {file}")
     finally:
-      # Close the originally duplicated stdout descriptor.
-      gdb.execute("p (int)close(%s)" % old_stdout, to_string=True)
+      # Restore original stdout and close fd
+      gdb.execute(f"p dup2(1, {fd})", to_string=True)
 
 
 Redirect()
