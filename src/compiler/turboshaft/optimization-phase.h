@@ -779,6 +779,9 @@ class GraphVisitor {
     return assembler().ReduceDoubleArrayMinMax(MapToNewGraph(op.array()),
                                                op.kind);
   }
+  OpIndex AssembleOutputGraphLoadRootRegister(const LoadRootRegisterOp& op) {
+    return assembler().ReduceLoadRootRegister();
+  }
 
   void CreateOldToNewMapping(OpIndex old_index, OpIndex new_index) {
     if (current_block_needs_variables_) {
