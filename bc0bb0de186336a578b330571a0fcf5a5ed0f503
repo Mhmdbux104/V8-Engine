@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70ca3812_a9caba13",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3738,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-02-28T09:54:21Z",
+      "side": 0,
+      "message": "this also means we won\u0027t collect non-call-count call feedback (e.g. what function was called). Could this cause issues?",
+      "range": {
+        "startLine": 3738,
+        "startChar": 34,
+        "endLine": 3738,
+        "endChar": 49
+      },
+      "revId": "bc0bb0de186336a578b330571a0fcf5a5ed0f503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
