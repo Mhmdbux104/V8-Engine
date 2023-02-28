@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "71a30a7facbf585dc1b66e32a770df8e85e01731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef56ee63_79e59899",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-02-28T09:46:38Z",
+      "side": 1,
+      "message": "Except if the initial size is bigger. Maybe just change to \"We try to never allocate more than 1GB initially.\".",
+      "range": {
+        "startLine": 793,
+        "startChar": 5,
+        "endLine": 793,
+        "endChar": 46
+      },
+      "revId": "71a30a7facbf585dc1b66e32a770df8e85e01731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
