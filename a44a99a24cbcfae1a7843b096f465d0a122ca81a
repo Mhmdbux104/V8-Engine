@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73b50ab8_780ae521",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-28T13:32:12Z",
+      "side": 0,
+      "message": "Would supporting a `const Address` cause problems? (In the past we often coverted around between void*/Address/T* and supporting const may avoid further casts.)",
+      "range": {
+        "startLine": 625,
+        "startChar": 41,
+        "endLine": 625,
+        "endChar": 46
+      },
+      "revId": "a44a99a24cbcfae1a7843b096f465d0a122ca81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
