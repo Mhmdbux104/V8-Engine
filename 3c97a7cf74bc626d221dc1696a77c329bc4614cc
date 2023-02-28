@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d109cc_bdb25973",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6927,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-28T17:08:15Z",
+      "side": 1,
+      "message": "Oh sorry, I missed the Disallow scope again.\nYou could have a separate static string for this, but that\u0027s maybe overkill.",
+      "parentUuid": "c6c36b98_c1ceae8b",
+      "range": {
+        "startLine": 6927,
+        "startChar": 28,
+        "endLine": 6927,
+        "endChar": 62
+      },
+      "revId": "3c97a7cf74bc626d221dc1696a77c329bc4614cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e79cd982_0755228a",
@@ -273,6 +297,30 @@
       "side": 1,
       "message": "FreezeEmbedderObjectAndVisitChildren can\u0027t allocate. We\u0027re in a `DisallowGarbageCollection` scope.",
       "parentUuid": "bddbd602_7eebc1b8",
+      "range": {
+        "startLine": 6963,
+        "startChar": 15,
+        "endLine": 6963,
+        "endChar": 51
+      },
+      "revId": "3c97a7cf74bc626d221dc1696a77c329bc4614cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07388374_10eea33c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6963,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-02-28T17:08:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "54e70002_7745876a",
       "range": {
         "startLine": 6963,
         "startChar": 15,
