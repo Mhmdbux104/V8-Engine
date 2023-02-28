@@ -16,6 +16,24 @@
       "message": "I would really like to keep this. Without any slot recording on the main thread, it becomes much harder to find issues with the remembered set.",
       "revId": "2d3a80137a786189b9dd924af1c3132bc1532024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eb3fa93_48ddfd20",
+        "filename": "src/heap/heap-verifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-28T10:47:02Z",
+      "side": 1,
+      "message": "Then I suggest that we force enable iteration when heap verification is enabled. We already have other similar branches in the code and that way you get verification coverage without paying for it when it\u0027s not needed. See latest patchset.",
+      "parentUuid": "4198715c_0326e57b",
+      "revId": "2d3a80137a786189b9dd924af1c3132bc1532024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
