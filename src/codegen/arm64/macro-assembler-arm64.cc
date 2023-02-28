@@ -817,6 +817,10 @@ void MacroAssembler::AddSubMacro(const Register& rd, const Register& rn,
   if (operand.NeedsRelocation(this)) {
     UseScratchRegisterScope temps(this);
     Register temp = temps.AcquireX();
+    if (RelocInfo::IsCompressedEmbeddedObject(operand.ImmediateRMode())) {
+      DCHECK(rn.IsW());
+      temp = temp.W();
+    }
     Ldr(temp, operand.immediate());
     AddSubMacro(rd, rn, temp, S, op);
   } else if ((operand.IsImmediate() &&
