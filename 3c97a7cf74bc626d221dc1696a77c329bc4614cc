@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d85332d1_82080060",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6884,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-02-28T15:30:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cbbad54_97dd6290",
+      "range": {
+        "startLine": 6884,
+        "startChar": 57,
+        "endLine": 6884,
+        "endChar": 67
+      },
+      "revId": "3c97a7cf74bc626d221dc1696a77c329bc4614cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb331062_1abbbb50",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a86beef_c4c49142",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6889,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-02-28T15:30:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb331062_1abbbb50",
+      "range": {
+        "startLine": 6889,
+        "startChar": 0,
+        "endLine": 6889,
+        "endChar": 19
+      },
+      "revId": "3c97a7cf74bc626d221dc1696a77c329bc4614cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3df6d14c_39416944",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-02-28T13:30:30Z",
       "side": 1,
       "message": "nit: missing braces for statement on a new line",
+      "range": {
+        "startLine": 6892,
+        "startChar": 8,
+        "endLine": 6892,
+        "endChar": 21
+      },
+      "revId": "3c97a7cf74bc626d221dc1696a77c329bc4614cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcc78fc8_91ce83ca",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6892,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-02-28T15:30:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3df6d14c_39416944",
       "range": {
         "startLine": 6892,
         "startChar": 8,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6c36b98_c1ceae8b",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6927,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-02-28T15:30:10Z",
+      "side": 1,
+      "message": "The trick here is that we can\u0027t allocate -- we\u0027re in a `DisallowGarbageCollection` scope. We\u0027ll either have to allocate the error message ahead of time or change the way we\u0027re passing error messages around.\n\nThis portion should only stay around until https://chromium-review.googlesource.com/c/v8/v8/+/4244760 lands and handles it more gracefully. That CL was split out because not only was it a big change, but I\u0027m having a hard time finding a good test case.",
+      "parentUuid": "a13e44a7_2de04cfd",
+      "range": {
+        "startLine": 6927,
+        "startChar": 28,
+        "endLine": 6927,
+        "endChar": 62
+      },
+      "revId": "3c97a7cf74bc626d221dc1696a77c329bc4614cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e79cd982_0755228a",
         "filename": "src/api/api.cc",
         "patchSetId": 14
@@ -106,6 +202,30 @@
       "writtenOn": "2023-02-28T13:30:30Z",
       "side": 1,
       "message": "nit: not needed, this happens as part of the cast below in debug builds already.",
+      "range": {
+        "startLine": 6947,
+        "startChar": 0,
+        "endLine": 6947,
+        "endChar": 61
+      },
+      "revId": "3c97a7cf74bc626d221dc1696a77c329bc4614cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b5379a0_b0fa9043",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6947,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-02-28T15:30:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e79cd982_0755228a",
       "range": {
         "startLine": 6947,
         "startChar": 0,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54e70002_7745876a",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6963,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-02-28T15:30:10Z",
+      "side": 1,
+      "message": "FreezeEmbedderObjectAndVisitChildren can\u0027t allocate. We\u0027re in a `DisallowGarbageCollection` scope.",
+      "parentUuid": "bddbd602_7eebc1b8",
+      "range": {
+        "startLine": 6963,
+        "startChar": 15,
+        "endLine": 6963,
+        "endChar": 51
+      },
+      "revId": "3c97a7cf74bc626d221dc1696a77c329bc4614cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f9a8eaa_3f5c2efd",
         "filename": "src/api/api.cc",
         "patchSetId": 14
@@ -152,6 +296,30 @@
       "writtenOn": "2023-02-28T13:30:30Z",
       "side": 1,
       "message": "nit: maybe let\u0027s add a documenting DCHECK for completeness\n\n```\n} else {\n  DCHECK_EQ(js_obj-\u003eGetEmbedderFieldCount(), 0);\n}\n\n```",
+      "range": {
+        "startLine": 6966,
+        "startChar": 8,
+        "endLine": 6966,
+        "endChar": 9
+      },
+      "revId": "3c97a7cf74bc626d221dc1696a77c329bc4614cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e7d3bd_259ff97e",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6966,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-02-28T15:30:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f9a8eaa_3f5c2efd",
       "range": {
         "startLine": 6966,
         "startChar": 8,
@@ -185,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "147d88a7_2b65afaf",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6971,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-02-28T15:30:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ba77527_98447dc2",
+      "range": {
+        "startLine": 6968,
+        "startChar": 7,
+        "endLine": 6971,
+        "endChar": 19
+      },
+      "revId": "3c97a7cf74bc626d221dc1696a77c329bc4614cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "766723f1_4805e3db",
@@ -198,6 +390,30 @@
       "writtenOn": "2023-02-28T13:30:30Z",
       "side": 1,
       "message": "nit: separate DCHECKs for `\u0026\u0026`-ed clauses make this a bit easier to debug in case of a failure.",
+      "range": {
+        "startLine": 6986,
+        "startChar": 0,
+        "endLine": 6988,
+        "endChar": 62
+      },
+      "revId": "3c97a7cf74bc626d221dc1696a77c329bc4614cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6150fdd9_2892c1d4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6988,
+      "author": {
+        "id": 1444807
+      },
+      "writtenOn": "2023-02-28T15:30:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "766723f1_4805e3db",
       "range": {
         "startLine": 6986,
         "startChar": 0,
