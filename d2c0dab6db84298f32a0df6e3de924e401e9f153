@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e26613_75509252",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-02-28T08:20:33Z",
+      "side": 1,
+      "message": "Thanks for your reminder, I fixed these typos, and we could discuss the build steps in the design doc, after that, I will update this CL.",
+      "revId": "d2c0dab6db84298f32a0df6e3de924e401e9f153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
