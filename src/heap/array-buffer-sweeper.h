@@ -73,6 +73,8 @@ class ArrayBufferSweeper final {
     return job_.get();
   }
 
+  void TreatAllYoungAsPromoted() { treat_all_young_as_promoted_ = true; }
+
  private:
   struct SweepingJob;
 
@@ -100,6 +102,7 @@ class ArrayBufferSweeper final {
   ArrayBufferList young_;
   ArrayBufferList old_;
   Sweeper::LocalSweeper local_sweeper_;
+  bool treat_all_young_as_promoted_ = false;
 };
 
 }  // namespace internal
