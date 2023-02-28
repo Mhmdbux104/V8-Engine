@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a0e50eb_ffdbdaf3",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-28T11:57:29Z",
+      "side": 1,
+      "message": "I don\u0027t see anything in the code enabled by this that would be useful apart from recording the slot itself, but I also didn\u0027t consider that the write barrier would record anyway.\nI\u0027ll return true to keep everything aligned.\n(Unfortunately this might reduce the gains from this CL)",
+      "parentUuid": "c35bddf6_7564e079",
+      "revId": "710925083b839715b7592d6c81d658740922ae23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd3d4b22_eb3696d0",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-28T11:32:46Z",
       "side": 1,
       "message": "Nit: remembered",
+      "revId": "710925083b839715b7592d6c81d658740922ae23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c1ed48_004ed561",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-02-28T11:57:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd3d4b22_eb3696d0",
       "revId": "710925083b839715b7592d6c81d658740922ae23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
