@@ -16,6 +16,24 @@
       "message": "Here and below, would you prefer one `#ifdef` per function?",
       "revId": "2aafb57fcbf9ae92cc9d5b6061df7463df6d267d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0505728f_04dd2e52",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-28T16:44:24Z",
+      "side": 1,
+      "message": "I think having the macros per block is fine.",
+      "parentUuid": "f06c7819_7bf9de00",
+      "revId": "2aafb57fcbf9ae92cc9d5b6061df7463df6d267d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

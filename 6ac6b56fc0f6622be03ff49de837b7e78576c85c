@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff869136_0ef68db6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-28T16:44:24Z",
+      "side": 1,
+      "message": "Few suggestions on the naming",
+      "revId": "6ac6b56fc0f6622be03ff49de837b7e78576c85c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4877c955_84a249df",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-28T16:44:24Z",
+      "side": 1,
+      "message": "`ValueAsAddress`",
+      "range": {
+        "startLine": 865,
+        "startChar": 27,
+        "endLine": 865,
+        "endChar": 41
+      },
+      "revId": "6ac6b56fc0f6622be03ff49de837b7e78576c85c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "946c3bb8_484a2439",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-28T16:44:24Z",
+      "side": 1,
+      "message": "slot",
+      "range": {
+        "startLine": 875,
+        "startChar": 37,
+        "endLine": 875,
+        "endChar": 42
+      },
+      "revId": "6ac6b56fc0f6622be03ff49de837b7e78576c85c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50fb834d_c759a8aa",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-28T16:44:24Z",
+      "side": 1,
+      "message": "Also just `SlotToValue()`?",
+      "range": {
+        "startLine": 875,
+        "startChar": 22,
+        "endLine": 875,
+        "endChar": 33
+      },
+      "revId": "6ac6b56fc0f6622be03ff49de837b7e78576c85c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12611c3c_326750f4",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-28T16:44:24Z",
+      "side": 1,
+      "message": "`SlotAsValue()` maybe?",
+      "range": {
+        "startLine": 885,
+        "startChar": 22,
+        "endLine": 885,
+        "endChar": 35
+      },
+      "revId": "6ac6b56fc0f6622be03ff49de837b7e78576c85c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
