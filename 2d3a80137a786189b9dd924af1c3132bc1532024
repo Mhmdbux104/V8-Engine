@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4198715c_0326e57b",
+        "filename": "src/heap/heap-verifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-02-28T08:05:58Z",
+      "side": 1,
+      "message": "I would really like to keep this. Without any slot recording on the main thread, it becomes much harder to find issues with the remembered set.",
+      "revId": "2d3a80137a786189b9dd924af1c3132bc1532024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
