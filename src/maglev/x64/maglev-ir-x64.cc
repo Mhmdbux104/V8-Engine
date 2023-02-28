@@ -78,6 +78,7 @@ void GeneratorStore::GenerateCode(MaglevAssembler* masm,
           ASM_CODE_COMMENT_STRING(masm, "Write barrier slow path");
           // Use WriteBarrierDescriptor::SlotAddressRegister() as the scratch
           // register, see comment above.
+          __ DecompressTagged(value, value);
           __ CheckPageFlag(
               value, WriteBarrierDescriptor::SlotAddressRegister(),
               MemoryChunk::kPointersToHereAreInterestingOrInSharedHeapMask,
@@ -128,6 +129,7 @@ void GeneratorStore::GenerateCode(MaglevAssembler* masm,
         // TODO(leszeks): The context is almost always going to be in
         // old-space, consider moving this check to the fast path, maybe even
         // as the first bailout.
+        __ DecompressTagged(context, context);
         __ CheckPageFlag(
             context, WriteBarrierDescriptor::SlotAddressRegister(),
             MemoryChunk::kPointersToHereAreInterestingOrInSharedHeapMask, zero,
@@ -699,9 +701,14 @@ void LoadFixedArrayElement::GenerateCode(MaglevAssembler* masm,
     __ cmpq(index, Immediate(0));
     __ Assert(above_equal, AbortReason::kUnexpectedNegativeValue);
   }
-  __ DecompressTagged(result_reg,
-                      FieldOperand(elements, index, times_tagged_size,
-                                   FixedArray::kHeaderSize));
+  if (this->tagged_result_needs_decompress()) {
+    __ DecompressTagged(result_reg,
+                        FieldOperand(elements, index, times_tagged_size,
+                                     FixedArray::kHeaderSize));
+  } else {
+    __ mov_tagged(result_reg, FieldOperand(elements, index, times_tagged_size,
+                                           FixedArray::kHeaderSize));
+  }
 }
 
 void LoadFixedDoubleArrayElement::SetValueLocationConstraints() {
@@ -1143,6 +1150,9 @@ void StoreTaggedFieldWithWriteBarrier::GenerateCode(
       [](MaglevAssembler* masm, ZoneLabelRef done, Register value,
          Register object, StoreTaggedFieldWithWriteBarrier* node) {
         ASM_CODE_COMMENT_STRING(masm, "Write barrier slow path");
+        if (node->value_input().node()->tagged_result_needs_decompress()) {
+          __ DecompressTagged(value, value);
+        }
         __ CheckPageFlag(
             value, kScratchRegister,
             MemoryChunk::kPointersToHereAreInterestingOrInSharedHeapMask, zero,
