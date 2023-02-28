@@ -7,6 +7,7 @@
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/codegen/code-stub-assembler.h"
 #include "src/codegen/interface-descriptors.h"
+#include "src/objects/map-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/wasm/wasm-objects.h"
 
@@ -15,6 +16,33 @@ namespace internal {
 
 TNode<WasmInstanceObject> WasmBuiltinsAssembler::LoadInstanceFromFrame() {
   return CAST(LoadFromParentFrame(WasmFrameConstants::kWasmInstanceOffset));
+}
+
+TNode<NativeContext> WasmBuiltinsAssembler::LoadContextFromWasmOrJsFrame() {
+  static_assert(BuiltinFrameConstants::kFunctionOffset ==
+                WasmFrameConstants::kWasmInstanceOffset);
+  TNode<HeapObject> function_or_instance =
+      CAST(LoadFromParentFrame(WasmFrameConstants::kWasmInstanceOffset));
+  Label js(this);
+  Label done(this);
+  GotoIf(IsJSFunction(function_or_instance), &js);
+  TNode<NativeContext> context_wasm =
+      LoadContextFromInstance(CAST(function_or_instance));
+  TVARIABLE(NativeContext, context_result, context_wasm);
+  Goto(&done);
+
+  BIND(&js);
+  TNode<JSFunction> function = CAST(function_or_instance);
+  TNode<Context> context =
+      LoadObjectField<Context>(function, JSFunction::kContextOffset);
+  TNode<Map> context_map = LoadMap(context);
+  TNode<NativeContext> context_js = LoadObjectField<NativeContext>(
+      context_map, Map::kConstructorOrBackPointerOrNativeContextOffset);
+  context_result = context_js;
+  Goto(&done);
+
+  BIND(&done);
+  return context_result.value();
 }
 
 TNode<NativeContext> WasmBuiltinsAssembler::LoadContextFromInstance(
