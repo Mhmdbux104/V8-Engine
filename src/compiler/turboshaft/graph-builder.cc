@@ -1219,6 +1219,10 @@ OpIndex GraphBuilder::Process(
       return assembler.LoadFieldByIndex(Map(node->InputAt(0)),
                                         Map(node->InputAt(1)));
 
+    case IrOpcode::kLoadRootRegister:
+      // Inlined usage of wasm root register operation in JS.
+      return assembler.ReduceLoadRootRegister();
+
     case IrOpcode::kBeginRegion:
       return OpIndex::Invalid();
     case IrOpcode::kFinishRegion:
