@@ -670,6 +670,8 @@ DEFINE_INT(interrupt_budget_for_maglev, 30 * KB,
 // Tiering: Turbofan.
 DEFINE_INT(interrupt_budget, 66 * KB,
            "interrupt budget which should be used for the profiler counter")
+DEFINE_INT(simulated_osr_interrupt_budget, 66 * KB,
+           "scale OSR speed as if the interrupt budget was as given")
 DEFINE_INT(ticks_before_optimization, 3,
            "the number of times we have to go through the interrupt budget "
            "before considering this function for optimization")

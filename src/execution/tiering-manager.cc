@@ -214,8 +214,8 @@ bool SmallEnoughForOSR(Isolate* isolate, JSFunction function,
   static const int kOSRBytecodeSizeAllowanceBase = 119;
   static const int kOSRBytecodeSizeAllowancePerTick = 44;
   const double scale_factor_for_active_tier =
-      InterruptBudgetFor(code_kind, TieringState::kNone) /
-      static_cast<double>(v8_flags.interrupt_budget);
+      InterruptBudgetFor(code_kind, function.tiering_state()) /
+      static_cast<double>(v8_flags.simulated_osr_interrupt_budget);
 
   const double raw_limit = kOSRBytecodeSizeAllowanceBase +
                            scale_factor_for_active_tier *
