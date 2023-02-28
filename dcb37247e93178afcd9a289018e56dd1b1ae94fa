@@ -16,6 +16,46 @@
       "message": "I\u0027m sending this as a draft now.\nIt\u0027s mostly refactoring, with 2-3 fixes.\nI don\u0027t like at all the names I gave the helper functions in `v8-internal.h`.\nThe CSS build bot is now failing for independent reasons.",
       "revId": "dcb37247e93178afcd9a289018e56dd1b1ae94fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e771bd39_a1f59079",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-28T07:49:38Z",
+      "side": 1,
+      "message": "Looks great, just a few nits",
+      "revId": "dcb37247e93178afcd9a289018e56dd1b1ae94fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6bd1f32_3146ebdb",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-02-28T07:49:38Z",
+      "side": 1,
+      "message": "Can we keep this code close to handles? It\u0027s not related to the helper.",
+      "range": {
+        "startLine": 931,
+        "startChar": 24,
+        "endLine": 931,
+        "endChar": 36
+      },
+      "revId": "dcb37247e93178afcd9a289018e56dd1b1ae94fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
