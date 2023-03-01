@@ -33,6 +33,24 @@
       "message": "LGTM, although I find the `V8_ASSUME` a bit confusing, since since it intuits some performance benefit, even though it really only seems to be an assertion here, right?",
       "revId": "e29b3224109e5f4394c09a36eb2b5abbc233c7b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc2708d2_69a8bb25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-01T13:59:08Z",
+      "side": 1,
+      "message": "It\u0027s a `DCHECK` in debug builds and in release builds it tells the compiler that this code path is impossible. This should be mostly redundant, but it\u0027s different than an `UNREACHABLE()` in that it does not produce any code, but is a hint to the compiler (like `__builtin_unreachable`).",
+      "parentUuid": "7e93df82_a093fda2",
+      "revId": "e29b3224109e5f4394c09a36eb2b5abbc233c7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
