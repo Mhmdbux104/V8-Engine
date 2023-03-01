@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3479d43_7e1288c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-01T10:33:00Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: PTAL. We can\na) Split this CL. This is somewhat tough as this is somewhat all required to be able to inline some usable wasm function into JS.\nb) Change the `wasm-gc-inlining.js` test to actually not do any inlining. This would reduce the chance of having to revert this change.\n\nNote: There is a simple follow-up CL demonstrating that with the given infrastructure it actually isn\u0027t that complicated to extend the wasm instructions supported by the inlining: https://chromium-review.googlesource.com/c/v8/v8/+/4294926",
+      "revId": "f33b1c369367ba3dd6b39a51c1ee4f2fae1b196e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
