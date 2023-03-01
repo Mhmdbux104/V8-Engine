@@ -16,6 +16,24 @@
       "message": "Suggestion: wrap this and the inverse below (Decommit) in methods on the WasmNull object, and define WasmNull::kPayloadSize, clarifying what the `- kTaggedSize` is. I suppose we don\u0027t decommit the header because we need access to the map word?",
       "revId": "007ec172763db8efdb27ea0b7fbcb841c005b5c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e555f0ce_3e1b9e19",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-03-01T13:00:41Z",
+      "side": 1,
+      "message": "Do you mind if I do this in a later CL, to not create conflicts with upcoming CLs?\nRe header: Correct, we need to be able to access the map word, both for GC and wasm type-checking purposes.",
+      "parentUuid": "834701ba_ec7de5bb",
+      "revId": "007ec172763db8efdb27ea0b7fbcb841c005b5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
