@@ -213,3 +213,130 @@ function testOptimized(run, fctToOptimize) {
   };
   testOptimized(testTrap, getTrap);
 })();
+
+(function TestInliningStructGet() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  let struct = builder.addStruct([makeField(kWasmI32, true)]);
+
+  builder.addFunction('createStructNull', makeSig([kWasmI32], [kWasmExternRef]))
+    .addBody([
+      kExprLocalGet, 0,
+      kGCPrefix, kExprStructNew, struct,
+      kGCPrefix, kExprExternExternalize,
+    ])
+    .exportFunc();
+
+  builder.addFunction('getElementNull', makeSig([kWasmExternRef], [kWasmI32]))
+    .addBody([
+      kExprLocalGet, 0,
+      kGCPrefix, kExprExternInternalize,
+      kGCPrefix, kExprRefCast, struct,
+      kGCPrefix, kExprStructGet, struct, 0])
+    .exportFunc();
+
+  builder.addFunction('createStruct',
+                      makeSig([kWasmI32], [wasmRefType(kWasmExternRef)]))
+    .addBody([
+      kExprLocalGet, 0,
+      kGCPrefix, kExprStructNew, struct,
+      kGCPrefix, kExprExternExternalize,
+    ])
+    .exportFunc();
+
+  builder.addFunction('getElement',
+                      makeSig([wasmRefType(kWasmExternRef)], [kWasmI32]))
+    .addBody([
+      kExprLocalGet, 0,
+      kGCPrefix, kExprExternInternalize,
+      kGCPrefix, kExprRefCast, struct,
+      kGCPrefix, kExprStructGet, struct, 0])
+    .exportFunc();
+
+  let instance = builder.instantiate({});
+  let wasm = instance.exports;
+
+  for (let [create, get] of [
+      [wasm.createStruct, wasm.getElement],
+      [wasm.createStructNull, wasm.getElementNull]]) {
+    let fct = () => {
+      for (let i = 1; i <= 10; ++i) {
+        const struct = create(i);
+        assertEquals(i, get(struct));
+      }
+    };
+    testOptimized(fct);
+
+    // While these cases will all trap on the ref.cast, they cover very
+    // different code paths in extern.internalize.
+    print("Test exceptional cases");
+    const trap = kTrapIllegalCast;
+    print("- test get null");
+    const getNull = () => get(null);
+    testOptimized(() => assertTraps(trap, getNull), getNull);
+    print("- test undefined");
+    const getUndefined = () => get(undefined);
+    testOptimized(() => assertTraps(trap, getUndefined), getUndefined);
+    print("- test Smi");
+    const getSmi = () => get(1);
+    testOptimized(() => assertTraps(trap, getSmi), getSmi);
+    print("- test -0");
+    const getNZero = () => get(-0);
+    testOptimized(() => assertTraps(trap, getNZero), getNZero);
+    print("- test HeapNumber with fractional digits");
+    const getFractional = () => get(0.5);
+    testOptimized(() => assertTraps(trap, getFractional), getFractional);
+    print("- test Smi/HeapNumber too large for i31ref");
+    const getLargeNumber = () => get(0x4000_000);
+    testOptimized(() => assertTraps(trap, getLargeNumber), getLargeNumber);
+  }
+})();
+
+(function TestInliningExternExternalize() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  let struct = builder.addStruct([
+    makeField(wasmRefNullType(0), true),
+    makeField(kWasmI32, true),
+  ]);
+
+  builder.addFunction('createStruct',
+      makeSig([kWasmExternRef, kWasmI32], [kWasmExternRef]))
+    .addBody([
+      kExprLocalGet, 0,
+      kGCPrefix, kExprExternInternalize,
+      kGCPrefix, kExprRefCastNull, struct,
+      kExprLocalGet, 1,
+      kGCPrefix, kExprStructNew, struct,
+      kGCPrefix, kExprExternExternalize,
+    ])
+    .exportFunc();
+
+  builder.addFunction('getRef', makeSig([kWasmExternRef], [kWasmExternRef]))
+    .addBody([
+      kExprLocalGet, 0,
+      kGCPrefix, kExprExternInternalize,
+      kGCPrefix, kExprRefCast, struct,
+      kGCPrefix, kExprStructGet, struct, 0,
+      kGCPrefix, kExprExternExternalize,
+    ])
+    .exportFunc();
+  builder.addFunction('getVal', makeSig([kWasmExternRef], [kWasmI32]))
+    .addBody([
+      kExprLocalGet, 0,
+      kGCPrefix, kExprExternInternalize,
+      kGCPrefix, kExprRefCast, struct,
+      kGCPrefix, kExprStructGet, struct, 1,
+    ])
+    .exportFunc();
+
+  let instance = builder.instantiate({});
+  let wasm = instance.exports;
+
+  let structA = wasm.createStruct(null, 1);
+  let structB = wasm.createStruct(structA, 2);
+  let getRef = () => assertSame(structA, wasm.getRef(structB));
+  testOptimized(getRef);
+  let getRefGetVal = () => assertSame(1, wasm.getVal(wasm.getRef(structB)));
+  testOptimized(getRefGetVal);
+})();
