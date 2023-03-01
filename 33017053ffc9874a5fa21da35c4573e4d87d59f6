@@ -16,6 +16,57 @@
       "message": "Thanks for the comments. Applied all of them.",
       "revId": "33017053ffc9874a5fa21da35c4573e4d87d59f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc221cdc_e82eff14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-01T21:50:06Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "33017053ffc9874a5fa21da35c4573e4d87d59f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a3ff648_ce4a6189",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4575,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-01T21:50:06Z",
+      "side": 1,
+      "message": "Nit: accidentally moved the `#undef`?",
+      "revId": "33017053ffc9874a5fa21da35c4573e4d87d59f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "320e94b4_2b962993",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2525,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-01T21:50:06Z",
+      "side": 1,
+      "message": "Nit: let\u0027s put this next to `JS_ITERATOR_MAP_HELPER_TYPE` below.",
+      "revId": "33017053ffc9874a5fa21da35c4573e4d87d59f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
