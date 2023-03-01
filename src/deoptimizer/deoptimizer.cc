@@ -1984,8 +1984,7 @@ unsigned Deoptimizer::ComputeIncomingArgumentSize(SharedFunctionInfo shared) {
   return parameter_slots * kSystemPointerSize;
 }
 
-Deoptimizer::DeoptInfo Deoptimizer::GetDeoptInfo(InstructionStream code,
-                                                 Address pc) {
+Deoptimizer::DeoptInfo Deoptimizer::GetDeoptInfo(Code code, Address pc) {
   CHECK(code.instruction_start() <= pc && pc <= code.instruction_end());
   SourcePosition last_position = SourcePosition::Unknown();
   DeoptimizeReason last_reason = DeoptimizeReason::kUnknown;
@@ -2014,6 +2013,10 @@ Deoptimizer::DeoptInfo Deoptimizer::GetDeoptInfo(InstructionStream code,
     }
   }
   return DeoptInfo(last_position, last_reason, last_node_id, last_deopt_id);
+}
+
+Deoptimizer::DeoptInfo Deoptimizer::GetDeoptInfo() const {
+  return Deoptimizer::GetDeoptInfo(compiled_code_.code(kAcquireLoad), from_);
 }
 
 // static

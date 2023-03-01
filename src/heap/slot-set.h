@@ -264,7 +264,7 @@ class V8_EXPORT_PRIVATE TypedSlots {
   static const int kMaxOffset = 1 << 29;
   TypedSlots() = default;
   virtual ~TypedSlots();
-  void Insert(SlotType type, uint32_t offset);
+  void Insert(SlotType type, uint32_t offset, Address addr);
   void Merge(TypedSlots* other);
 
  protected:
@@ -272,6 +272,7 @@ class V8_EXPORT_PRIVATE TypedSlots {
   using TypeField = base::BitField<SlotType, 29, 3>;
   struct TypedSlot {
     uint32_t type_and_offset;
+    Address address;
   };
   struct Chunk {
     Chunk* next;
@@ -318,10 +319,11 @@ class V8_EXPORT_PRIVATE TypedSlotSet : public TypedSlots {
       bool empty = true;
       for (TypedSlot& slot : chunk->buffer) {
         SlotType type = TypeField::decode(slot.type_and_offset);
+        uint32_t offset = OffsetField::decode(slot.type_and_offset);
+        Address code_addr = page_start_ + offset;
         if (type != SlotType::kCleared) {
-          uint32_t offset = OffsetField::decode(slot.type_and_offset);
-          Address addr = page_start_ + offset;
-          if (callback(type, addr) == KEEP_SLOT) {
+          Address addr = slot.address;
+          if (callback(type, code_addr, addr) == KEEP_SLOT) {
             new_count++;
             empty = false;
           } else {
@@ -375,8 +377,8 @@ class V8_EXPORT_PRIVATE TypedSlotSet : public TypedSlots {
     base::AsAtomicPointer::Relaxed_Store(&head_, chunk);
   }
   static TypedSlot ClearedTypedSlot() {
-    return TypedSlot{TypeField::encode(SlotType::kCleared) |
-                     OffsetField::encode(0)};
+    return TypedSlot{
+        TypeField::encode(SlotType::kCleared) | OffsetField::encode(0), 0};
   }
 
   Address page_start_;
