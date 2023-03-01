@@ -1,0 +1,14 @@
+turbofan    func:     0:0xae    load from 0000004294967300 val: i32:0 / 00000000
+turbofan    func:     1:0xbb    load from 0000004294967297 val:  i8:0 / 00
+turbofan    func:     3:0xd7     store to 0000004294967300 val: i32:305419896 / 12345678
+turbofan    func:     0:0xae    load from 0000004294967298 val: i32:1450704896 / 56780000
+turbofan    func:     1:0xbb    load from 0000004294967302 val:  i8:52 / 34
+turbofan    func:     2:0xc8    load from 0000004294967298 val: f32:68169720922112.000000 / 56780000
+turbofan    func:     4:0xe5     store to 0000004294967300 val:  i8:171 / ab
+turbofan    func:     0:0xae    load from 0000004294967298 val: i32:1454047232 / 56ab0000
+turbofan    func:     2:0xc8    load from 0000004294967298 val: f32:94008244174848.000000 / 56ab0000
+turbofan    func:     6:0x103    store to 0000004294967300 val: s128:48879 48879 48879 48879 / 0000beef 0000beef 0000beef 0000beef
+turbofan    func:     5:0xf1    load from 0000004294967298 val: s128:-1091633152 -1091633152 -1091633152 -1091633152 / beef0000 beef0000 beef0000 beef0000
+turbofan    func:     7:0x110   load from 0000004294967300 val: i16:48879 / beef
+turbofan    func:     8:0x11d   load from 0000004294967298 val: i64:-4688528683866062848 / beef0000beef0000
+turbofan    func:     9:0x12a   load from 0000004294967298 val: f64:-0.000015 / beef0000beef0000
