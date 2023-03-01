@@ -33,6 +33,24 @@
       "message": "Can you add the version when we stage the proposal, the same as for `type_reflection`?",
       "revId": "8e4472d098aa08054765d0ac31f93e553387cda3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb7ea074_64f578b2",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-03-01T09:07:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee0b45af_7f6544a0",
+      "revId": "8e4472d098aa08054765d0ac31f93e553387cda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
