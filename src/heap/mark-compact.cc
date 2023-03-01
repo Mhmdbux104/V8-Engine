@@ -4835,6 +4835,7 @@ class RememberedSetUpdatingItem : public UpdatingItem {
     using THeapObjectSlot = typename TSlot::THeapObjectSlot;
     if (Heap::InFromPage(heap_object)) {
       if (v8_flags.minor_mc) {
+        CHECK(false);
         DCHECK(!heap_object.map_word(kRelaxedLoad).IsForwardingAddress());
         DCHECK(Page::FromHeapObject(heap_object)->IsLargePage());
         DCHECK(!marking_state_->IsBlack(heap_object));
@@ -4876,6 +4877,7 @@ class RememberedSetUpdatingItem : public UpdatingItem {
         }
         return REMOVE_SLOT;
       }
+      CHECK(false);
       if (Page::FromHeapObject(heap_object)
               ->IsFlagSet(Page::PAGE_NEW_NEW_PROMOTION)) {
         if (marking_state_->IsBlack(heap_object)) {
@@ -4906,28 +4908,27 @@ class RememberedSetUpdatingItem : public UpdatingItem {
                                   : InvalidatedSlotsFilter::LivenessCheck::kNo;
       InvalidatedSlotsFilter filter =
           InvalidatedSlotsFilter::OldToNew(chunk_, liveness_check);
-      int slots = RememberedSet<OLD_TO_NEW>::Iterate(
+      RememberedSet<OLD_TO_NEW>::Iterate(
           chunk_,
           [this, &filter, cage_base](MaybeObjectSlot slot) {
             if (!filter.IsValid(slot.address())) return REMOVE_SLOT;
-            SlotCallbackResult result = CheckAndUpdateOldToNewSlot(slot);
+            CheckAndUpdateOldToNewSlot(slot);
             // A new space string might have been promoted into the shared heap
             // during GC.
             if (record_old_to_shared_slots_) {
               CheckSlotForOldToSharedUntyped(cage_base, chunk_, slot);
             }
-            return result;
+            // Always keep slot since all slots are dropped at once after
+            // iteration.
+            return KEEP_SLOT;
           },
-          SlotSet::FREE_EMPTY_BUCKETS);
-
-      if (slots == 0) {
-        chunk_->ReleaseSlotSet<OLD_TO_NEW>();
-      }
+          SlotSet::KEEP_EMPTY_BUCKETS);
     }
 
     // The invalidated slots are not needed after old-to-new slots were
     // processed.
     chunk_->ReleaseInvalidatedSlots<OLD_TO_NEW>();
+    chunk_->ReleaseSlotSet<OLD_TO_NEW>();
   }
 
   void UpdateUntypedOldToOldPointers() {
@@ -5023,15 +5024,18 @@ class RememberedSetUpdatingItem : public UpdatingItem {
     RememberedSet<OLD_TO_NEW>::IterateTyped(
         chunk_, [this, &check_and_update_old_to_new_slot_fn](SlotType slot_type,
                                                              Address slot) {
-          SlotCallbackResult result = UpdateTypedSlotHelper::UpdateTypedSlot(
+          UpdateTypedSlotHelper::UpdateTypedSlot(
               heap_, slot_type, slot, check_and_update_old_to_new_slot_fn);
           // A new space string might have been promoted into the shared heap
           // during GC.
           if (record_old_to_shared_slots_) {
             CheckSlotForOldToSharedTyped(chunk_, slot_type, slot);
           }
-          return result;
+          // Always keep slot since all slots are dropped at once after
+          // iteration.
+          return KEEP_SLOT;
         });
+    chunk_->ReleaseTypedSlotSet<OLD_TO_NEW>();
   }
 
   void UpdateTypedOldToOldPointers() {
