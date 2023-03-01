@@ -16,6 +16,23 @@
       "message": "ptal, I refactored in one +1 too many in my original CL...",
       "revId": "9e88bfa66b4077789563605ec624be75b7f1ad7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be78e841_e8e8b65d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-03-01T13:55:24Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9e88bfa66b4077789563605ec624be75b7f1ad7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
