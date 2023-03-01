@@ -51,6 +51,24 @@
       "parentUuid": "8b68cdf7_974c9e1f",
       "revId": "cf4937590d5f110604d1667410764cc6cdcdbdc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6619f19a_8b8e37dd",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-01T08:17:08Z",
+      "side": 1,
+      "message": "Yes builtin setup during mksnapshot first constructs on-heap InstructionStream objects before moving them into the embedded .text section.\n\nI think we should change this ctor to take `Code code` instead (and remove the FromCode call in FinalizeEmbeddedCodeTargets). It\u0027s possible you\u0027ll run into more issues, hard to say without trying it myself.",
+      "parentUuid": "b6464a3e_fb803d9f",
+      "revId": "cf4937590d5f110604d1667410764cc6cdcdbdc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
