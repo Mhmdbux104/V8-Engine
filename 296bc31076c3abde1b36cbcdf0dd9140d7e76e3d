@@ -63,6 +63,30 @@
       },
       "revId": "296bc31076c3abde1b36cbcdf0dd9140d7e76e3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fae6f66_a66c01ab",
+        "filename": "tools/gdb-v8-support.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-01T15:57:19Z",
+      "side": 1,
+      "message": "hm, reading the definition of `dup2`, that doesn\u0027t seem right tbh -- might be working by accident, doing some sort of use after free that happens to succeed or something like that. People on SO seem to use `dup()` to save `stdout` same as the old code did (https://stackoverflow.com/questions/4832603/how-could-i-temporary-redirect-stdout-to-a-file-in-a-c-program)",
+      "parentUuid": "47cec306_69dde6bb",
+      "range": {
+        "startLine": 221,
+        "startChar": 33,
+        "endLine": 221,
+        "endChar": 34
+      },
+      "revId": "296bc31076c3abde1b36cbcdf0dd9140d7e76e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
