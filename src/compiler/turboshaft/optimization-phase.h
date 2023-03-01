@@ -783,6 +783,9 @@ class GraphVisitor {
     return assembler().ReduceLoadFieldByIndex(MapToNewGraph(op.object()),
                                               MapToNewGraph(op.index()));
   }
+  OpIndex AssembleOutputGraphLoadRootRegister(const LoadRootRegisterOp& op) {
+    return assembler().ReduceLoadRootRegister();
+  }
 
   void CreateOldToNewMapping(OpIndex old_index, OpIndex new_index) {
     if (current_block_needs_variables_) {
