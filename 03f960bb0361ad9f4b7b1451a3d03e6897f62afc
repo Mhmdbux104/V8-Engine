@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd88ef26_259d4302",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-01T09:24:40Z",
+      "side": 1,
+      "message": "This could be `struct_val.type.is_nullable()`. For simplicity, I\u0027d just change this on my upcoming change adding `struct.get_s` and `struct.get_u`",
+      "range": {
+        "startLine": 159,
+        "startChar": 28,
+        "endLine": 159,
+        "endChar": 32
+      },
+      "revId": "03f960bb0361ad9f4b7b1451a3d03e6897f62afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
