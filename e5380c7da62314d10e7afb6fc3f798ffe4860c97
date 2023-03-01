@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18cf1672_5ea4e800",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123071
+      },
+      "writtenOn": "2023-03-01T22:12:21Z",
+      "side": 1,
+      "message": "This doesn\u0027t work for the simulator. The value for mksnapshot really needs to match the target otherwise you get a build failure.\n\nBut I\u0027m uploading it for ideas/comments.",
+      "revId": "e5380c7da62314d10e7afb6fc3f798ffe4860c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
