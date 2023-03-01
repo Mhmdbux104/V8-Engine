@@ -16,6 +16,46 @@
       "message": "I hope this helps!",
       "revId": "dce861f609feb04e5bbe6ca0b8ab33812aad0d77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8f45ffd_badedb36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-01T06:04:37Z",
+      "side": 1,
+      "message": "This CL changes the semantics of the code, please see the comment for the `AllowHandleDereference`.",
+      "revId": "dce861f609feb04e5bbe6ca0b8ab33812aad0d77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "558bd4ae_d64c3f40",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2264,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-01T06:04:37Z",
+      "side": 1,
+      "message": "This sentry is not created in the original `else if` branch.",
+      "range": {
+        "startLine": 2264,
+        "startChar": 4,
+        "endLine": 2264,
+        "endChar": 26
+      },
+      "revId": "dce861f609feb04e5bbe6ca0b8ab33812aad0d77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
