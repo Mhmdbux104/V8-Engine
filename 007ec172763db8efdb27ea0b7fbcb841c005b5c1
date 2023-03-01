@@ -34,6 +34,24 @@
       "parentUuid": "834701ba_ec7de5bb",
       "revId": "007ec172763db8efdb27ea0b7fbcb841c005b5c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da7fe9d_2835414f",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-01T13:13:40Z",
+      "side": 1,
+      "message": "Sure sg. Until then, please extend the comments to explain 1) how SetPermission and DecommitPages are related (it\u0027s not obvious from the names), and 2) why we call DecommitPages on payload and why the special kSize-kTaggedSize. Thanks!",
+      "parentUuid": "e555f0ce_3e1b9e19",
+      "revId": "007ec172763db8efdb27ea0b7fbcb841c005b5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
