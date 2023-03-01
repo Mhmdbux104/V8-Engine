@@ -2521,6 +2521,8 @@ int JSObject::GetHeaderSize(InstanceType type,
       return JSFinalizationRegistry::kHeaderSize;
     case JS_WEAK_MAP_TYPE:
       return JSWeakMap::kHeaderSize;
+    case JS_ITERATOR_FILTER_HELPER_TYPE:
+      return JSIteratorFilterHelper::kHeaderSize;
     case JS_WEAK_SET_TYPE:
       return JSWeakSet::kHeaderSize;
     case JS_PROMISE_TYPE:
