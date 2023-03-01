@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6c3f3ac_90534ad4",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-01T12:38:16Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed. For builtins, code_entry_point is already initialized to OffHeapInstructionStart. Did you run into issues?",
+      "revId": "ea99b535f65acffa994f2804d6ca326121b01c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -87,6 +87,24 @@
       "parentUuid": "6619f19a_8b8e37dd",
       "revId": "cf4937590d5f110604d1667410764cc6cdcdbdc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b97cca79_bf06e9e5",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-01T12:38:16Z",
+      "side": 1,
+      "message": "You know, I think we should wait for the sroettger\u0027s in-progress CL chain to land, specifically crrev.com/c/4249538?usp\u003ddashboard. Until then, we could simplify this fix and just do\n\n```\n // TODO(jgruber): Update this once relocations are based on Code, not \n // InstructionStream objects.\n if (code.has_instruction_stream()) {\n      for (RelocIterator it(code.instruction_stream()); !it.done();\n         it.next()) {\n      it.rinfo()-\u003ePrint(isolate, os);\n    }\n```\n\n(and revert the rest of this change). Does that make sense?",
+      "parentUuid": "b33e8d89_d6e1b9ec",
+      "revId": "cf4937590d5f110604d1667410764cc6cdcdbdc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
