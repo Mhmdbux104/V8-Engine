@@ -1403,6 +1403,7 @@ void GeneratorStore::GenerateCode(MaglevAssembler* masm,
         [](MaglevAssembler* masm, ZoneLabelRef done, Register value,
            Register array, GeneratorStore* node, int32_t offset) {
           ASM_CODE_COMMENT_STRING(masm, "Write barrier slow path");
+          __ DecompressTagged(value, value);
           __ CheckPageFlag(
               value, MemoryChunk::kPointersToHereAreInterestingMask, eq, *done);
 
@@ -1447,6 +1448,7 @@ void GeneratorStore::GenerateCode(MaglevAssembler* masm,
         // TODO(leszeks): The context is almost always going to be in
         // old-space, consider moving this check to the fast path, maybe even
         // as the first bailout.
+        __ DecompressTagged(context, context);
         __ CheckPageFlag(
             context, MemoryChunk::kPointersToHereAreInterestingMask, eq, *done);
 
@@ -1789,8 +1791,13 @@ void LoadFixedArrayElement::GenerateCode(MaglevAssembler* masm,
   }
   Register result_reg = ToRegister(result());
   __ Add(result_reg, elements, Operand(index, LSL, kTaggedSizeLog2));
-  __ DecompressTagged(result_reg,
-                      FieldMemOperand(result_reg, FixedArray::kHeaderSize));
+  if (this->tagged_result_needs_decompress()) {
+    __ DecompressTagged(result_reg,
+                        FieldMemOperand(result_reg, FixedArray::kHeaderSize));
+  } else {
+    __ Ldr(result_reg.W(),
+           FieldMemOperand(result_reg, FixedArray::kHeaderSize));
+  }
 }
 
 void LoadFixedDoubleArrayElement::SetValueLocationConstraints() {
@@ -2146,6 +2153,9 @@ void StoreTaggedFieldWithWriteBarrier::GenerateCode(
       [](MaglevAssembler* masm, ZoneLabelRef done, Register value,
          Register object, StoreTaggedFieldWithWriteBarrier* node) {
         ASM_CODE_COMMENT_STRING(masm, "Write barrier slow path");
+        if (!node->value_input().node()->tagged_result_needs_decompress()) {
+          __ DecompressTagged(value, value);
+        }
         __ CheckPageFlag(value, MemoryChunk::kPointersToHereAreInterestingMask,
                          eq, *done);
 
