@@ -312,21 +312,6 @@ int AbstractCode::SourceStatementPosition(PtrComprCageBase cage_base,
   return statement_position;
 }
 
-bool InstructionStream::CanDeoptAt(Isolate* isolate, Address pc) {
-  DeoptimizationData deopt_data =
-      DeoptimizationData::cast(deoptimization_data());
-  Address code_start_address = instruction_start();
-  for (int i = 0; i < deopt_data.DeoptCount(); i++) {
-    if (deopt_data.Pc(i).value() == -1) continue;
-    Address address = code_start_address + deopt_data.Pc(i).value();
-    if (address == pc &&
-        deopt_data.GetBytecodeOffset(i) != BytecodeOffset::None()) {
-      return true;
-    }
-  }
-  return false;
-}
-
 bool InstructionStream::IsIsolateIndependent(Isolate* isolate) {
   static constexpr int kModeMask =
       RelocInfo::AllRealModesMask() &
@@ -382,7 +367,7 @@ bool InstructionStream::Inlines(SharedFunctionInfo sfi) {
   DCHECK(is_optimized_code());
   DisallowGarbageCollection no_gc;
   DeoptimizationData const data =
-      DeoptimizationData::cast(deoptimization_data());
+      DeoptimizationData::cast(code(kAcquireLoad).deoptimization_data());
   if (data.length() == 0) return false;
   if (data.SharedFunctionInfo() == sfi) return true;
   DeoptimizationLiteralArray const literals = data.LiteralArray();
