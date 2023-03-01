@@ -39,6 +39,30 @@
       },
       "revId": "296bc31076c3abde1b36cbcdf0dd9140d7e76e3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47cec306_69dde6bb",
+        "filename": "tools/gdb-v8-support.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-01T09:03:59Z",
+      "side": 1,
+      "message": "I thought so too when I simplified the code. But it magically seems to work 😎 (tried on our linux workstation only)",
+      "parentUuid": "1134ffda_5eb33c2d",
+      "range": {
+        "startLine": 221,
+        "startChar": 33,
+        "endLine": 221,
+        "endChar": 34
+      },
+      "revId": "296bc31076c3abde1b36cbcdf0dd9140d7e76e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
