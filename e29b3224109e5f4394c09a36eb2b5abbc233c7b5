@@ -69,6 +69,24 @@
       "parentUuid": "bc2708d2_69a8bb25",
       "revId": "e29b3224109e5f4394c09a36eb2b5abbc233c7b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fecd581_4fda6a2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-01T18:04:41Z",
+      "side": 1,
+      "message": "I added a comment about the intention now. I am still not sure what you would prefer instead of the assumption.\nAs we are evaluating a constant here, a DCHECK does not seem right. It could be a `CHECK`, or the construct we had before, which makes the intention a bit more clear IMO (`if constexpr (...) { UNREACHABLE(); }`). We can go back to that if you prefer. If we have (or introduce) calls to `DecodeError` even in non-validation mode, the compiler will then have to execute the condition leading to the call, to properly execute the `UNREACHABLE` (resulting in a crash). With the assumption, it can skip the condition because it knows that it must evaluate to `false`.",
+      "parentUuid": "cc2b3491_ea4ea555",
+      "revId": "e29b3224109e5f4394c09a36eb2b5abbc233c7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
