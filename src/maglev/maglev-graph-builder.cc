@@ -3310,9 +3310,9 @@ bool MaglevGraphBuilder::ShouldInlineCall(compiler::JSFunctionRef function,
         break;
     }
   }
-  if (call_frequency < v8_flags.min_inlining_frequency) {
+  if (call_frequency < v8_flags.min_maglev_inlining_frequency) {
     TRACE_CANNOT_INLINE("call frequency ("
-                        << call_frequency << ") < minimum thredshold ("
+                        << call_frequency << ") < minimum threshold ("
                         << v8_flags.min_maglev_inlining_frequency << ")");
     return false;
   }
@@ -3344,7 +3344,10 @@ bool MaglevGraphBuilder::ShouldInlineCall(compiler::JSFunctionRef function,
 ReduceResult MaglevGraphBuilder::TryBuildInlinedCall(
     compiler::JSFunctionRef function, CallArguments& args,
     const compiler::FeedbackSource& feedback_source) {
-  float feedback_frequency = 0.0f;
+  // If {feedback_source} is invalid, we assume max call frequency. That can
+  // only happens if we call ReduceCall without a feedback_source, ie., for
+  // getters and setters.
+  float feedback_frequency = 1.0f;
   if (feedback_source.IsValid()) {
     compiler::ProcessedFeedback const& feedback =
         broker()->GetFeedbackForCall(feedback_source);
