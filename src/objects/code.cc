@@ -630,12 +630,17 @@ void Disassemble(const char* name, std::ostream& os, Isolate* isolate,
   }
 
   os << "RelocInfo (size = " << code.relocation_size() << ")\n";
-  if (code.IsInstructionStream()) {
-    for (RelocIterator it(InstructionStream::cast(code)); !it.done();
-         it.next()) {
-      it.rinfo()->Print(isolate, os);
-    }
+
+  const int reloc_mask =
+      code.has_instruction_stream()
+          ? -1
+          : RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
+                RelocInfo::ModeMask(RelocInfo::RELATIVE_CODE_TARGET);
+
+  for (RelocIterator it(code, reloc_mask); !it.done(); it.next()) {
+    it.rinfo()->Print(isolate, os);
   }
+
   os << "\n";
 
   if (code.has_unwinding_info()) {

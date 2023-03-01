@@ -1222,7 +1222,10 @@ void Code::UpdateCodeEntryPoint(Isolate* isolate_for_sandbox,
   set_code_entry_point(isolate_for_sandbox, code.instruction_start());
 }
 
-Address Code::InstructionStart() const { return code_entry_point(); }
+Address Code::InstructionStart() const {
+  return V8_LIKELY(has_instruction_stream()) ? code_entry_point()
+                                             : OffHeapInstructionStart();
+}
 
 Address Code::body_size() const { return instruction_stream().body_size(); }
 
