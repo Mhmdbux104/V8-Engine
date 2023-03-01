@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "64af74c2931737c0f4df64847a34c9f29444eb5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04abddef_9cac77c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T18:05:23Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "64af74c2931737c0f4df64847a34c9f29444eb5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cc284e2_891b6603",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T18:05:23Z",
+      "side": 1,
+      "message": "The bots are unhappy because we already have such an operator (with slightly different definition though). So either reuse that, or maybe define this as a function `static void PrintSig(std::ostream\u0026, const FunctionSig*)` instead?\n\n(Or, if you wanted to minimize code duplication, you could make the cut at ```\nvoid SortAndPrintSigUses(std::map\u003cuint32_t, uint32_t\u003e uses,\n                         const WasmModule* module, const char* kind,\n                         std::ostream\u0026 out)\n```\nand call that once for `(sig_uses, m, \"functions\")` and once for `(export_sig_uses, m, \"exported functions\")`.)",
+      "range": {
+        "startLine": 720,
+        "startChar": 0,
+        "endLine": 720,
+        "endChar": 66
+      },
+      "revId": "64af74c2931737c0f4df64847a34c9f29444eb5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
