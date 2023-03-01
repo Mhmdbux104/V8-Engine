@@ -123,6 +123,24 @@
       "parentUuid": "73feeaac_4ae35e83",
       "revId": "e29b3224109e5f4394c09a36eb2b5abbc233c7b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b54960b0_7756312b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-01T18:51:43Z",
+      "side": 1,
+      "message": "If I am not mistaken, the compiler can indeed use the `V8_ASSUME` to eliminate code around the `DecodeError` in release builds. And it can avoid evaluating the condition under which we would call `DecodeError`.\n\nAn expression like `if (foo) DecodeError();` is equivalent to `V8_ASSUME(!foo);` in release builds. If we keep the old code, that\u0027s not the case, as it translates to `if (foo) UNREACHABLE();`, for which the compiler has to generate code.\n\nDoes that make sense?",
+      "parentUuid": "9263c2ef_b6379725",
+      "revId": "e29b3224109e5f4394c09a36eb2b5abbc233c7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
