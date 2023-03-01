@@ -105,6 +105,24 @@
       "parentUuid": "6fecd581_4fda6a2c",
       "revId": "e29b3224109e5f4394c09a36eb2b5abbc233c7b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9263c2ef_b6379725",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-03-01T18:40:56Z",
+      "side": 1,
+      "message": "(Sorry, typo in the previous comment: I meant `DCHECK(ValidationTag::validate)`.)\n\nTo phrase it differently: In debug builds, the `V8_ASSUME` is exactly equivalent to a `DCHECK`, and in release builds, the compiler cannot perform additional optimizations based on the assumption anyway, right?",
+      "parentUuid": "73feeaac_4ae35e83",
+      "revId": "e29b3224109e5f4394c09a36eb2b5abbc233c7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
