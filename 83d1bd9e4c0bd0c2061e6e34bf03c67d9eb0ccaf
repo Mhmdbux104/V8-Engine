@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "afe0d6ff_706be5f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-01T11:10:08Z",
+      "side": 1,
+      "message": "sorry, sorry, I should have set this to WIP.\n\nThe immediate fix for the crash is now in https://chromium-review.googlesource.com/c/v8/v8/+/4295323/1..2\n\nHowever, there might be more issues in this part of the code. So I still want to go through and make sure we never store things in ObjectSlot which are actually (non-smi) embedder data.\n\nAlso, maybe I should actually use some other kind of store instead of abusing MaybeObject...",
+      "parentUuid": "1da5409e_e3927c2a",
+      "revId": "83d1bd9e4c0bd0c2061e6e34bf03c67d9eb0ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "dedda364_2cd30454",
