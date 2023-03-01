@@ -22,6 +22,30 @@
       },
       "revId": "27fc38e232b30a79cfe364e4331e4c33111d11dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69ea6e47_a7a317ea",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5472,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-01T09:47:36Z",
+      "side": 1,
+      "message": "yes I think so. Maybe we should refactor the constructors to take the interrupt budget correction immediately, and do something like\n\n```\n  int true_correction, false_correction;\n  if (jump_type \u003d\u003d kJumpIfTrue) {\n    true_correction \u003d iterator_.GetRelativeJumpTargetOffset();\n    false_correction \u003d 0;\n  } else {\n    true_correction \u003d 0;\n    false_correction \u003d iterator_.GetRelativeJumpTargetOffset();\n  }\n  ...\n  FinishBlock\u003cBranchIfInt32Compare\u003e({\n    node, GetInt32Constant(0)}, Operation::kEqual,\n    false_target, false_correction, true_target, true_correction);\n```",
+      "parentUuid": "b7bd4f1e_14cdd216",
+      "range": {
+        "startLine": 5462,
+        "startChar": 2,
+        "endLine": 5472,
+        "endChar": 3
+      },
+      "revId": "27fc38e232b30a79cfe364e4331e4c33111d11dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

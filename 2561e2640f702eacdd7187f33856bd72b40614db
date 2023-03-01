@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d1a96f2_330b3714",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-01T09:47:36Z",
+      "side": 1,
+      "message": "we normally want to avoid calling this, so call it something like \"GetRawAccumulator\" or \"GetAccumulatorWithUnknownRepresentation\"",
+      "range": {
+        "startLine": 1080,
+        "startChar": 13,
+        "endLine": 1080,
+        "endChar": 27
+      },
+      "revId": "2561e2640f702eacdd7187f33856bd72b40614db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
