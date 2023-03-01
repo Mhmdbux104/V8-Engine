@@ -121,6 +121,23 @@
       "message": "I suggest you have an existing owner vouch.",
       "revId": "294d146090aa17c6a913e48fde162511a718641e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3885019_bc334075",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2023-03-01T11:44:18Z",
+      "side": 1,
+      "message": "It seems that my new gerrit account qiuji@iscas.ac.cn now works. \nI had successfully triggered CQ+2 and launched try-job. \nSo I close this CL. \nThanks to everyone who helped me!",
+      "revId": "294d146090aa17c6a913e48fde162511a718641e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
