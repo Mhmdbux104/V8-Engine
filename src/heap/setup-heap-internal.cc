@@ -1073,14 +1073,15 @@ bool Heap::CreateReadOnlyObjects() {
   constexpr int kOffsetAfterMapWord = HeapObject::kMapOffset + kTaggedSize;
   constexpr size_t kLargestPossibleOSPageSize = 64 * KB;
   static_assert(kLargestPossibleOSPageSize >= kMinimumOSPageSize);
-  read_only_space_->EnsureSpaceForAllocation(
-      kLargestPossibleOSPageSize + WasmNull::kSize - kOffsetAfterMapWord);
-  Address next_page =
-      RoundUp(read_only_space_->top(), kLargestPossibleOSPageSize);
-  CHECK_EQ(kOffsetAfterMapWord % kObjectAlignment, 0);
 
-  // Add some filler to end up right before an OS page boundary.
-  {
+  if (V8_STATIC_ROOTS_BOOL) {
+    read_only_space_->EnsureSpaceForAllocation(
+        kLargestPossibleOSPageSize + WasmNull::kSize - kOffsetAfterMapWord);
+    Address next_page =
+        RoundUp(read_only_space_->top(), kLargestPossibleOSPageSize);
+    CHECK_EQ(kOffsetAfterMapWord % kObjectAlignment, 0);
+
+    // Add some filler to end up right before an OS page boundary.
     int filler_size = static_cast<int>(next_page - read_only_space_->top() -
                                        kOffsetAfterMapWord);
     HeapObject filler =
@@ -1101,8 +1102,9 @@ bool Heap::CreateReadOnlyObjects() {
         reinterpret_cast<uint32_t*>(obj.ptr() - kHeapObjectTag + kTaggedSize),
         0, (WasmNull::kSize - kTaggedSize) / sizeof(uint32_t));
     set_wasm_null(WasmNull::cast(obj));
-
-    CHECK_EQ(read_only_space_->top() % kLargestPossibleOSPageSize, 0);
+    if (V8_STATIC_ROOTS_BOOL) {
+      CHECK_EQ(read_only_space_->top() % kLargestPossibleOSPageSize, 0);
+    }
   }
 #endif
 
