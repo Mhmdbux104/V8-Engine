@@ -13,6 +13,7 @@ namespace cppgc {
 namespace internal {
 
 using FinalizationCallback = void (*)(void*);
+using TryFinalizeCallback = bool (*)(void*);
 
 template <typename T, typename = void>
 struct HasFinalizeGarbageCollectedObject : std::false_type {};

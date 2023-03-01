@@ -15,8 +15,39 @@
 #include "cppgc/trace-trait.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
 
+#if 0
+namespace blink {
+class ScriptStreamer;
+class ResourceScriptStreamer;
+}  // namespace blink
+#endif
+
 namespace cppgc {
 namespace internal {
+
+#if 0
+enum class FinalizationType : uint8_t {
+  kMainThread,
+  kConcurrent,
+};
+#endif
+
+template <typename T>
+struct TryFinalizeCallbackForType {
+  static constexpr TryFinalizeCallback callback = nullptr;
+};
+
+#if 0
+template <>
+struct FinalizationTypeForType<blink::ResourceScriptStreamer> {
+  static constexpr auto value = FinalizationType::kConcurrent;
+};
+
+template <>
+struct FinalizationTypeForType<blink::ScriptStreamer> {
+  static constexpr auto value = FinalizationType::kConcurrent;
+};
+#endif
 
 using GCInfoIndex = uint16_t;
 
@@ -35,24 +66,28 @@ struct V8_EXPORT EnsureGCInfoIndexTrait final {
             bool = NameTrait<T>::HasNonHiddenName()>
   struct EnsureGCInfoIndexTraitDispatch;
 
+  static void V8_PRESERVE_MOST EnsureGCInfoIndexPolymorphic(
+      std::atomic<GCInfoIndex>&, TraceCallback, FinalizationCallback,
+      NameCallback, TryFinalizeCallback);
   static void V8_PRESERVE_MOST
   EnsureGCInfoIndexPolymorphic(std::atomic<GCInfoIndex>&, TraceCallback,
-                               FinalizationCallback, NameCallback);
-  static void V8_PRESERVE_MOST EnsureGCInfoIndexPolymorphic(
-      std::atomic<GCInfoIndex>&, TraceCallback, FinalizationCallback);
-  static void V8_PRESERVE_MOST EnsureGCInfoIndexPolymorphic(
-      std::atomic<GCInfoIndex>&, TraceCallback, NameCallback);
+                               FinalizationCallback, TryFinalizeCallback);
   static void V8_PRESERVE_MOST
-  EnsureGCInfoIndexPolymorphic(std::atomic<GCInfoIndex>&, TraceCallback);
+  EnsureGCInfoIndexPolymorphic(std::atomic<GCInfoIndex>&, TraceCallback,
+                               NameCallback, TryFinalizeCallback);
+  static void V8_PRESERVE_MOST EnsureGCInfoIndexPolymorphic(
+      std::atomic<GCInfoIndex>&, TraceCallback, TryFinalizeCallback);
+  static void V8_PRESERVE_MOST EnsureGCInfoIndexNonPolymorphic(
+      std::atomic<GCInfoIndex>&, TraceCallback, FinalizationCallback,
+      NameCallback, TryFinalizeCallback);
   static void V8_PRESERVE_MOST
   EnsureGCInfoIndexNonPolymorphic(std::atomic<GCInfoIndex>&, TraceCallback,
-                                  FinalizationCallback, NameCallback);
-  static void V8_PRESERVE_MOST EnsureGCInfoIndexNonPolymorphic(
-      std::atomic<GCInfoIndex>&, TraceCallback, FinalizationCallback);
-  static void V8_PRESERVE_MOST EnsureGCInfoIndexNonPolymorphic(
-      std::atomic<GCInfoIndex>&, TraceCallback, NameCallback);
+                                  FinalizationCallback, TryFinalizeCallback);
   static void V8_PRESERVE_MOST
-  EnsureGCInfoIndexNonPolymorphic(std::atomic<GCInfoIndex>&, TraceCallback);
+  EnsureGCInfoIndexNonPolymorphic(std::atomic<GCInfoIndex>&, TraceCallback,
+                                  NameCallback, TryFinalizeCallback);
+  static void V8_PRESERVE_MOST EnsureGCInfoIndexNonPolymorphic(
+      std::atomic<GCInfoIndex>&, TraceCallback, TryFinalizeCallback);
 };
 
 #define DISPATCH(is_polymorphic, has_finalizer, has_non_hidden_name, function) \
@@ -67,38 +102,54 @@ struct V8_EXPORT EnsureGCInfoIndexTrait final {
 // --------------------------------------------------------------------- //
 // DISPATCH(is_polymorphic, has_finalizer, has_non_hidden_name, function)
 // --------------------------------------------------------------------- //
-DISPATCH(true, true, true,                                               //
-         EnsureGCInfoIndexPolymorphic(registered_index,                  //
-                                      TraceTrait<T>::Trace,              //
-                                      FinalizerTrait<T>::kCallback,      //
-                                      NameTrait<T>::GetName))            //
-DISPATCH(true, true, false,                                              //
-         EnsureGCInfoIndexPolymorphic(registered_index,                  //
-                                      TraceTrait<T>::Trace,              //
-                                      FinalizerTrait<T>::kCallback))     //
-DISPATCH(true, false, true,                                              //
-         EnsureGCInfoIndexPolymorphic(registered_index,                  //
-                                      TraceTrait<T>::Trace,              //
-                                      NameTrait<T>::GetName))            //
-DISPATCH(true, false, false,                                             //
-         EnsureGCInfoIndexPolymorphic(registered_index,                  //
-                                      TraceTrait<T>::Trace))             //
-DISPATCH(false, true, true,                                              //
-         EnsureGCInfoIndexNonPolymorphic(registered_index,               //
-                                         TraceTrait<T>::Trace,           //
-                                         FinalizerTrait<T>::kCallback,   //
-                                         NameTrait<T>::GetName))         //
-DISPATCH(false, true, false,                                             //
-         EnsureGCInfoIndexNonPolymorphic(registered_index,               //
-                                         TraceTrait<T>::Trace,           //
-                                         FinalizerTrait<T>::kCallback))  //
-DISPATCH(false, false, true,                                             //
-         EnsureGCInfoIndexNonPolymorphic(registered_index,               //
-                                         TraceTrait<T>::Trace,           //
-                                         NameTrait<T>::GetName))         //
-DISPATCH(false, false, false,                                            //
-         EnsureGCInfoIndexNonPolymorphic(registered_index,               //
-                                         TraceTrait<T>::Trace))          //
+DISPATCH(
+    true, true, true,                                                       //
+    EnsureGCInfoIndexPolymorphic(registered_index,                          //
+                                 TraceTrait<T>::Trace,                      //
+                                 FinalizerTrait<T>::kCallback,              //
+                                 NameTrait<T>::GetName,                     //
+                                 TryFinalizeCallbackForType<T>::callback))  //
+DISPATCH(
+    true, true, false,                                                      //
+    EnsureGCInfoIndexPolymorphic(registered_index,                          //
+                                 TraceTrait<T>::Trace,                      //
+                                 FinalizerTrait<T>::kCallback,              //
+                                 TryFinalizeCallbackForType<T>::callback))  //
+DISPATCH(
+    true, false, true,                                                      //
+    EnsureGCInfoIndexPolymorphic(registered_index,                          //
+                                 TraceTrait<T>::Trace,                      //
+                                 NameTrait<T>::GetName,                     //
+                                 TryFinalizeCallbackForType<T>::callback))  //
+DISPATCH(
+    true, false, false,                                                     //
+    EnsureGCInfoIndexPolymorphic(registered_index,                          //
+                                 TraceTrait<T>::Trace,                      //
+                                 TryFinalizeCallbackForType<T>::callback))  //
+DISPATCH(false, true, true,                                                 //
+         EnsureGCInfoIndexNonPolymorphic(
+             registered_index,                          //
+             TraceTrait<T>::Trace,                      //
+             FinalizerTrait<T>::kCallback,              //
+             NameTrait<T>::GetName,                     //
+             TryFinalizeCallbackForType<T>::callback))  //
+DISPATCH(false, true, false,                            //
+         EnsureGCInfoIndexNonPolymorphic(
+             registered_index,                          //
+             TraceTrait<T>::Trace,                      //
+             FinalizerTrait<T>::kCallback,              //
+             TryFinalizeCallbackForType<T>::callback))  //
+DISPATCH(false, false, true,                            //
+         EnsureGCInfoIndexNonPolymorphic(
+             registered_index,                          //
+             TraceTrait<T>::Trace,                      //
+             NameTrait<T>::GetName,                     //
+             TryFinalizeCallbackForType<T>::callback))  //
+DISPATCH(false, false, false,                           //
+         EnsureGCInfoIndexNonPolymorphic(
+             registered_index,                          //
+             TraceTrait<T>::Trace,                      //
+             TryFinalizeCallbackForType<T>::callback))  //
 
 #undef DISPATCH
 
@@ -120,14 +171,16 @@ struct GCInfoFolding {
 #else   // !CPPGC_SUPPORTS_OBJECT_NAMES
   static constexpr bool kWantsDetailedObjectNames = false;
 #endif  // !CPPGC_SUPPORTS_OBJECT_NAMES
+  static constexpr bool kCanBeConcurrentlyFinalized =
+      internal::TryFinalizeCallbackForType<T>::callback;
 
   // Folding would regresses name resolution when deriving names from C++
   // class names as it would just folds a name to the base class name.
-  using ResultType = std::conditional_t<(kHasVirtualDestructorAtBase ||
-                                         kBothTypesAreTriviallyDestructible ||
-                                         kHasCustomFinalizerDispatchAtBase) &&
-                                            !kWantsDetailedObjectNames,
-                                        ParentMostGarbageCollectedType, T>;
+  using ResultType = std::conditional_t<
+      (kHasVirtualDestructorAtBase || kBothTypesAreTriviallyDestructible ||
+       kHasCustomFinalizerDispatchAtBase) &&
+          !kWantsDetailedObjectNames && !kCanBeConcurrentlyFinalized,
+      ParentMostGarbageCollectedType, T>;
 };
 
 // Trait determines how the garbage collector treats objects wrt. to traversing,

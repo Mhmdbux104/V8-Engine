@@ -25,6 +25,7 @@ struct GCInfo final {
   FinalizationCallback finalize;
   TraceCallback trace;
   NameCallback name;
+  TryFinalizeCallback can_finalize_concurrently;
   bool has_v_table;
 };
 
