@@ -5433,8 +5433,32 @@ void MaglevGraphBuilder::BuildBranchIfToBooleanTrue(ValueNode* node,
                                     ? &jump_targets_[jump_offset]
                                     : &jump_targets_[fallthrough_offset];
 
-  BasicBlock* block =
-      FinishBlock<BranchIfToBooleanTrue>({node}, true_target, false_target);
+  BasicBlock* block;
+  if (node->value_representation() == ValueRepresentation::kInt32) {
+    block = FinishBlock<BranchIfInt32Compare>({node, GetInt32Constant(0)},
+                                              Operation::kEqual, false_target,
+                                              true_target);
+  } else if (node->value_representation() == ValueRepresentation::kFloat64) {
+    block = FinishBlock<BranchIfFloat64Compare>({node, GetFloat64Constant(0)},
+                                                Operation::kEqual, false_target,
+                                                true_target);
+  } else {
+    NodeInfo* node_info = known_node_aspects().GetOrCreateInfoFor(node);
+    if (ValueNode* as_int32 = node_info->int32_alternative) {
+      block = FinishBlock<BranchIfInt32Compare>({as_int32, GetInt32Constant(0)},
+                                                Operation::kEqual, false_target,
+                                                true_target);
+    } else if (ValueNode* as_float64 = node_info->float64_alternative) {
+      block = FinishBlock<BranchIfFloat64Compare>(
+          {as_float64, GetFloat64Constant(0)}, Operation::kEqual, false_target,
+          true_target);
+    } else {
+      DCHECK_NE(node, node_info->int32_alternative);
+      block =
+          FinishBlock<BranchIfToBooleanTrue>({node}, true_target, false_target);
+    }
+  }
+
   if (jump_type == kJumpIfTrue) {
     block->control_node()
         ->Cast<BranchControlNode>()
@@ -5450,10 +5474,10 @@ void MaglevGraphBuilder::BuildBranchIfToBooleanTrue(ValueNode* node,
   StartFallthroughBlock(fallthrough_offset, block);
 }
 void MaglevGraphBuilder::VisitJumpIfToBooleanTrue() {
-  BuildBranchIfToBooleanTrue(GetAccumulatorTagged(), kJumpIfTrue);
+  BuildBranchIfToBooleanTrue(GetAccumulator(), kJumpIfTrue);
 }
 void MaglevGraphBuilder::VisitJumpIfToBooleanFalse() {
-  BuildBranchIfToBooleanTrue(GetAccumulatorTagged(), kJumpIfFalse);
+  BuildBranchIfToBooleanTrue(GetAccumulator(), kJumpIfFalse);
 }
 void MaglevGraphBuilder::VisitJumpIfTrue() {
   BuildBranchIfTrue(GetAccumulatorTagged(), kJumpIfTrue);
