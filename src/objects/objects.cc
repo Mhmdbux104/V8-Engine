@@ -2036,10 +2036,11 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {
       break;
     }
     case INSTRUCTION_STREAM_TYPE: {
-      InstructionStream code = InstructionStream::cast(*this);
-      os << "<InstructionStream " << CodeKindToString(code.kind());
-      if (code.is_builtin()) {
-        os << " " << Builtins::name(code.builtin_id());
+      InstructionStream istream = InstructionStream::cast(*this);
+      os << "<InstructionStream "
+         << CodeKindToString(istream.code(kAcquireLoad).kind());
+      if (istream.code(kAcquireLoad).is_builtin()) {
+        os << " " << Builtins::name(istream.code(kAcquireLoad).builtin_id());
       }
       os << ">";
       break;

@@ -1043,14 +1043,13 @@ class MarkCompactCollector::RootMarkingVisitor final : public RootVisitor {
     Object istream_or_smi_zero = *istream_or_smi_zero_slot;
     DCHECK(istream_or_smi_zero == Smi::zero() ||
            istream_or_smi_zero.IsInstructionStream());
-    DCHECK_EQ(Code::cast(*code_slot).raw_instruction_stream(),
-              istream_or_smi_zero);
+    Code code = Code::cast(*code_slot);
+    DCHECK_EQ(code.raw_instruction_stream(), istream_or_smi_zero);
 
     if (istream_or_smi_zero != Smi::zero()) {
-      InstructionStream istream = InstructionStream::cast(istream_or_smi_zero);
       // We must not remove deoptimization literals which may be needed in
       // order to successfully deoptimize.
-      istream.IterateDeoptimizationLiterals(this);
+      code.IterateDeoptimizationLiterals(this);
       VisitRootPointer(Root::kStackRoots, nullptr, istream_or_smi_zero_slot);
     }
 
@@ -1660,27 +1659,28 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
       if (mode != MigrationMode::kFast)
         base->ExecuteMigrationObservers(dest, src, dst, size);
 
-      if (dst.IsCode()) {
-        Code code = Code::cast(dst);
-        if (code.has_instruction_stream()) {
-          // Update the InstructionStream's code pointer since we'll need it for
-          // processing the relocation info.
-          InstructionStream istream =
-              InstructionStream::unchecked_cast(code.raw_instruction_stream());
-          istream.set_code(code, kReleaseStore);
+      // if (dst.IsCode()) {
+      //   Code code = Code::cast(dst);
+      //   if (code.has_instruction_stream()) {
+      //     // Update the InstructionStream's code pointer since we'll need it
+      //     for
+      //     // processing the relocation info.
+      //     InstructionStream istream =
+      //         InstructionStream::unchecked_cast(code.raw_instruction_stream());
+      //     istream.set_code(code, kReleaseStore);
 
-          // The istream might have moved too, update the new object.
-          // Note that this doesn't happen in parallel, so we don't have to
-          // worry about race conditions here.
-          MapWord map_word =
-              istream.map_word(code.code_cage_base(), kAcquireLoad);
-          if (map_word.IsForwardingAddress()) {
-            InstructionStream dst_istream =
-                InstructionStream::cast(map_word.ToForwardingAddress(istream));
-            dst_istream.set_code(code, kReleaseStore);
-          }
-        }
-      }
+      //     // The istream might have moved too, update the new object.
+      //     // Note that this doesn't happen in parallel, so we don't have to
+      //     // worry about race conditions here.
+      //     MapWord map_word =
+      //         istream.map_word(code.code_cage_base(), kAcquireLoad);
+      //     if (map_word.IsForwardingAddress()) {
+      //       InstructionStream dst_istream =
+      //           InstructionStream::cast(map_word.ToForwardingAddress(istream));
+      //       dst_istream.set_code(code, kReleaseStore);
+      //     }
+      //   }
+      // }
 
       // In case the object's map gets relocated during GC we load the old map
       // here. This is fine since they store the same content.
@@ -3177,7 +3177,7 @@ void MarkCompactCollector::ProcessOldCodeCandidates() {
       // acquire-loaded.
       baseline_istream = FromCode(baseline_code, isolate(), kRelaxedLoad);
       baseline_bytecode_or_interpreter_data =
-          baseline_istream.bytecode_or_interpreter_data(isolate());
+          baseline_code.bytecode_or_interpreter_data();
     }
     // During flushing a BytecodeArray is transformed into an UncompiledData in
     // place. Seeing an UncompiledData here implies that another
