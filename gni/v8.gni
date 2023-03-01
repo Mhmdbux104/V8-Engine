@@ -119,6 +119,13 @@ declare_args() {
 
   # TODO: macros for determining endian type are clang specific.
   v8_use_libm_trig_functions = is_clang
+
+  # This works for the device.... But doesn't work for the simulator.
+  # As we want mksnapshot to match what we are going to generate for the
+  # target, and target_environment isn't defined for mksnapshot
+  is_ios_device_or_mksnapshot =
+      target_os == "ios" &&
+      !(defined(target_environment) && target_environment == "simulator")
 }
 
 if (v8_use_external_startup_data == "") {
@@ -139,14 +146,18 @@ if (build_with_chromium && use_perfetto_client_library) {
 
 # WebAssembly is enabled by default, except in lite mode.
 if (v8_enable_webassembly == "") {
-  v8_enable_webassembly = !v8_enable_lite_mode
+  # iOS (non-simulator) does not have executable pages for 3rd party
+  # applications yet so disable webassembly.
+  v8_enable_webassembly = !v8_enable_lite_mode && !is_ios_device_or_mksnapshot
 }
 assert(!(v8_enable_webassembly && v8_enable_lite_mode),
        "Webassembly is not available in lite mode.")
 
 # Turbofan is enabled by default, except in lite mode.
 if (v8_enable_turbofan == "") {
-  v8_enable_turbofan = !v8_enable_lite_mode
+  # iOS (non-simulator) does not have executable pages for 3rd party
+  # applications yet so disable turbofan.
+  v8_enable_turbofan = !v8_enable_lite_mode && !is_ios_device_or_mksnapshot
 }
 assert(v8_enable_turbofan || !v8_enable_webassembly,
        "Webassembly is not available when Turbofan is disabled.")
