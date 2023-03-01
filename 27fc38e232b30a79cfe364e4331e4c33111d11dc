@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7bd4f1e_14cdd216",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5472,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-01T09:25:18Z",
+      "side": 1,
+      "message": "Should I invert those 2 conditions when I generated a BranchIfInt32Compare/branchIfFloat64Compare? (because I\u0027ve inverted the if/else destinations in those cases)",
+      "range": {
+        "startLine": 5462,
+        "startChar": 2,
+        "endLine": 5472,
+        "endChar": 3
+      },
+      "revId": "27fc38e232b30a79cfe364e4331e4c33111d11dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
