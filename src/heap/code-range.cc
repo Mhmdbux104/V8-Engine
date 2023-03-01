@@ -279,7 +279,7 @@ base::AddressRegion CodeRange::GetPreferredRegion(size_t radius_in_megabytes,
   }
 
   // Fulfil requirement (b).
-  constexpr size_t k4GB = size_t{4} * GB;
+  constexpr size_t k4GB = size_t{2} * GB;
   Address four_gb_cage_start = RoundDown(embedded_blob_code_start, k4GB);
   Address four_gb_cage_end = four_gb_cage_start + k4GB;
 
@@ -290,9 +290,10 @@ base::AddressRegion CodeRange::GetPreferredRegion(size_t radius_in_megabytes,
   // If ExternalCodeCompressionScheme ever changes then the requirements might
   // need to be updated.
   static_assert(k4GB <= kPtrComprCageReservationSize);
-  DCHECK_EQ(four_gb_cage_start,
-            ExternalCodeCompressionScheme::PrepareCageBaseAddress(
-                embedded_blob_code_start));
+  DCHECK_EQ(
+      ExternalCodeCompressionScheme::PrepareCageBaseAddress(four_gb_cage_start),
+      ExternalCodeCompressionScheme::PrepareCageBaseAddress(
+          embedded_blob_code_start));
 #endif  // V8_EXTERNAL_CODE_SPACE
 
   return base::AddressRegion(region_start, region_end - region_start);
