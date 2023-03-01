@@ -6177,19 +6177,17 @@ class ConditionalControlNode : public ControlNode {
 class BranchControlNode : public ConditionalControlNode {
  public:
   BranchControlNode(uint64_t bitfield, BasicBlockRef* if_true_refs,
-                    BasicBlockRef* if_false_refs)
+                    BasicBlockRef* if_false_refs, int true_correction,
+                    int false_correction)
       : ConditionalControlNode(bitfield),
         if_true_(if_true_refs),
-        if_false_(if_false_refs) {}
+        if_false_(if_false_refs) {
+    if_true_.set_interrupt_budget_correction(true_correction);
+    if_false_.set_interrupt_budget_correction(false_correction);
+  }
 
   BasicBlock* if_true() const { return if_true_.block_ptr(); }
   BasicBlock* if_false() const { return if_false_.block_ptr(); }
-  void set_true_interrupt_correction(int interrupt_budget_correction) {
-    if_true_.set_interrupt_budget_correction(interrupt_budget_correction);
-  }
-  void set_false_interrupt_correction(int interrupt_budget_correction) {
-    if_false_.set_interrupt_budget_correction(interrupt_budget_correction);
-  }
 
  private:
   BasicBlockRef if_true_;
@@ -6219,9 +6217,12 @@ class BranchControlNodeT
 
  protected:
   explicit BranchControlNodeT(uint64_t bitfield, BasicBlockRef* if_true_refs,
-                              BasicBlockRef* if_false_refs)
+                              BasicBlockRef* if_false_refs,
+                              int true_interrupt_correction,
+                              int false_interrupt_correction)
       : FixedInputNodeTMixin<InputCount, BranchControlNode, Derived>(
-            bitfield, if_true_refs, if_false_refs) {}
+            bitfield, if_true_refs, if_false_refs, true_interrupt_correction,
+            false_interrupt_correction) {}
 };
 
 class Jump : public UnconditionalControlNodeT<Jump> {
@@ -6403,8 +6404,12 @@ class BranchIfRootConstant
  public:
   explicit BranchIfRootConstant(uint64_t bitfield, BasicBlockRef* if_true_refs,
                                 BasicBlockRef* if_false_refs,
-                                RootIndex root_index)
-      : Base(bitfield, if_true_refs, if_false_refs), root_index_(root_index) {}
+                                RootIndex root_index,
+                                int true_interrupt_correction,
+                                int false_interrupt_correction)
+      : Base(bitfield, if_true_refs, if_false_refs, true_interrupt_correction,
+             false_interrupt_correction),
+        root_index_(root_index) {}
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
@@ -6428,7 +6433,7 @@ class BranchIfUndefinedOrNull
   explicit BranchIfUndefinedOrNull(uint64_t bitfield,
                                    BasicBlockRef* if_true_refs,
                                    BasicBlockRef* if_false_refs)
-      : Base(bitfield, if_true_refs, if_false_refs) {}
+      : Base(bitfield, if_true_refs, if_false_refs, 0, 0) {}
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
@@ -6446,7 +6451,7 @@ class BranchIfJSReceiver : public BranchControlNodeT<1, BranchIfJSReceiver> {
  public:
   explicit BranchIfJSReceiver(uint64_t bitfield, BasicBlockRef* if_true_refs,
                               BasicBlockRef* if_false_refs)
-      : Base(bitfield, if_true_refs, if_false_refs) {}
+      : Base(bitfield, if_true_refs, if_false_refs, 0, 0) {}
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
@@ -6464,8 +6469,11 @@ class BranchIfToBooleanTrue
 
  public:
   explicit BranchIfToBooleanTrue(uint64_t bitfield, BasicBlockRef* if_true_refs,
-                                 BasicBlockRef* if_false_refs)
-      : Base(bitfield, if_true_refs, if_false_refs) {}
+                                 BasicBlockRef* if_false_refs,
+                                 int true_interrupt_correction,
+                                 int false_interrupt_correction)
+      : Base(bitfield, if_true_refs, if_false_refs, true_interrupt_correction,
+             false_interrupt_correction) {}
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
@@ -6489,8 +6497,12 @@ class BranchIfInt32Compare
 
   explicit BranchIfInt32Compare(uint64_t bitfield, Operation operation,
                                 BasicBlockRef* if_true_refs,
-                                BasicBlockRef* if_false_refs)
-      : Base(bitfield, if_true_refs, if_false_refs), operation_(operation) {}
+                                BasicBlockRef* if_false_refs,
+                                int true_interrupt_correction,
+                                int false_interrupt_correction)
+      : Base(bitfield, if_true_refs, if_false_refs, true_interrupt_correction,
+             false_interrupt_correction),
+        operation_(operation) {}
 
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kInt32, ValueRepresentation::kInt32};
@@ -6515,8 +6527,12 @@ class BranchIfFloat64Compare
 
   explicit BranchIfFloat64Compare(uint64_t bitfield, Operation operation,
                                   BasicBlockRef* if_true_refs,
-                                  BasicBlockRef* if_false_refs)
-      : Base(bitfield, if_true_refs, if_false_refs), operation_(operation) {}
+                                  BasicBlockRef* if_false_refs,
+                                  int true_interrupt_correction,
+                                  int false_interrupt_correction)
+      : Base(bitfield, if_true_refs, if_false_refs, true_interrupt_correction,
+             false_interrupt_correction),
+        operation_(operation) {}
 
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kFloat64, ValueRepresentation::kFloat64};
@@ -6541,8 +6557,12 @@ class BranchIfReferenceCompare
 
   explicit BranchIfReferenceCompare(uint64_t bitfield, Operation operation,
                                     BasicBlockRef* if_true_refs,
-                                    BasicBlockRef* if_false_refs)
-      : Base(bitfield, if_true_refs, if_false_refs), operation_(operation) {}
+                                    BasicBlockRef* if_false_refs,
+                                    int true_interrupt_correction,
+                                    int false_interrupt_correction)
+      : Base(bitfield, if_true_refs, if_false_refs, true_interrupt_correction,
+             false_interrupt_correction),
+        operation_(operation) {}
 
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
@@ -6565,8 +6585,12 @@ class BranchIfTypeOf : public BranchControlNodeT<1, BranchIfTypeOf> {
   explicit BranchIfTypeOf(uint64_t bitfield,
                           interpreter::TestTypeOfFlags::LiteralFlag literal,
                           BasicBlockRef* if_true_refs,
-                          BasicBlockRef* if_false_refs)
-      : Base(bitfield, if_true_refs, if_false_refs), literal_(literal) {}
+                          BasicBlockRef* if_false_refs,
+                          int true_interrupt_correction,
+                          int false_interrupt_correction)
+      : Base(bitfield, if_true_refs, if_false_refs, true_interrupt_correction,
+             false_interrupt_correction),
+        literal_(literal) {}
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};

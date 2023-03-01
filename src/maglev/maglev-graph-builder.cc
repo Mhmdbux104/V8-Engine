@@ -929,20 +929,19 @@ bool MaglevGraphBuilder::TryBuildBranchFor(
       return false;
   }
 
+  int true_correction, false_correction;
+  if (true_offset == iterator_.GetJumpTargetOffset()) {
+    true_correction = iterator_.GetRelativeJumpTargetOffset();
+    false_correction = 0;
+  } else {
+    true_correction = 0;
+    false_correction = iterator_.GetRelativeJumpTargetOffset();
+  }
+
   BasicBlock* block = FinishBlock<BranchControlNodeT>(
       control_inputs, std::forward<Args>(args)..., &jump_targets_[true_offset],
-      &jump_targets_[false_offset]);
-  if (true_offset == iterator_.GetJumpTargetOffset()) {
-    block->control_node()
-        ->Cast<BranchControlNode>()
-        ->set_true_interrupt_correction(
-            iterator_.GetRelativeJumpTargetOffset());
-  } else {
-    block->control_node()
-        ->Cast<BranchControlNode>()
-        ->set_false_interrupt_correction(
-            iterator_.GetRelativeJumpTargetOffset());
-  }
+      &jump_targets_[false_offset], true_correction, false_correction);
+
   MergeIntoFrameState(block, iterator_.GetJumpTargetOffset());
   StartFallthroughBlock(next_offset(), block);
   return true;
@@ -5380,19 +5379,19 @@ void MaglevGraphBuilder::BuildBranchIfRootConstant(ValueNode* node,
                                     ? &jump_targets_[jump_offset]
                                     : &jump_targets_[fallthrough_offset];
 
-  BasicBlock* block = FinishBlock<BranchIfRootConstant>(
-      {node}, true_target, false_target, root_index);
+  int true_correction, false_correction;
   if (jump_type == kJumpIfTrue) {
-    block->control_node()
-        ->Cast<BranchControlNode>()
-        ->set_true_interrupt_correction(
-            iterator_.GetRelativeJumpTargetOffset());
+    true_correction = iterator_.GetRelativeJumpTargetOffset();
+    false_correction = 0;
   } else {
-    block->control_node()
-        ->Cast<BranchControlNode>()
-        ->set_false_interrupt_correction(
-            iterator_.GetRelativeJumpTargetOffset());
+    true_correction = 0;
+    false_correction = iterator_.GetRelativeJumpTargetOffset();
   }
+
+  BasicBlock* block = FinishBlock<BranchIfRootConstant>(
+      {node}, true_target, false_target, root_index, true_correction,
+      false_correction);
+
   MergeIntoFrameState(block, jump_offset);
   StartFallthroughBlock(fallthrough_offset, block);
 }
@@ -5433,27 +5432,73 @@ void MaglevGraphBuilder::BuildBranchIfToBooleanTrue(ValueNode* node,
                                     ? &jump_targets_[jump_offset]
                                     : &jump_targets_[fallthrough_offset];
 
-  BasicBlock* block =
-      FinishBlock<BranchIfToBooleanTrue>({node}, true_target, false_target);
+  // Note that this function generates either a BranchIfToBooleanTrue, or a
+  // BranchIfFloat64Compare/BranchIfInt32Compare comparing the {node} with 0. In
+  // the former case, the jump is taken if {node} is non-zero, while in the
+  // latter cases, the jump is taken if {node} is zero. The {true_target} and
+  // {false_target} are thus swapped when we generate a BranchIfFloat64Compare
+  // or a BranchIfInt32Compare.
+
+  int true_correction, false_correction;
   if (jump_type == kJumpIfTrue) {
-    block->control_node()
-        ->Cast<BranchControlNode>()
-        ->set_true_interrupt_correction(
-            iterator_.GetRelativeJumpTargetOffset());
+    true_correction = iterator_.GetRelativeJumpTargetOffset();
+    false_correction = 0;
   } else {
-    block->control_node()
-        ->Cast<BranchControlNode>()
-        ->set_false_interrupt_correction(
-            iterator_.GetRelativeJumpTargetOffset());
+    true_correction = 0;
+    false_correction = iterator_.GetRelativeJumpTargetOffset();
   }
+
+  auto make_specialized_branch_if_compare = [&](ValueRepresentation repr,
+                                                ValueNode* cond) {
+    switch (repr) {
+      case ValueRepresentation::kFloat64:
+        return FinishBlock<BranchIfFloat64Compare>(
+            {cond, GetFloat64Constant(0)}, Operation::kEqual, false_target,
+            true_target, false_correction, true_correction);
+      case ValueRepresentation::kInt32:
+        return FinishBlock<BranchIfInt32Compare>(
+            {cond, GetInt32Constant(0)}, Operation::kEqual, false_target,
+            true_target, false_correction, true_correction);
+      default:
+        UNREACHABLE();
+    }
+  };
+
+  BasicBlock* block;
+  if (node->value_representation() == ValueRepresentation::kInt32) {
+    block =
+        make_specialized_branch_if_compare(ValueRepresentation::kInt32, node);
+  } else if (node->value_representation() == ValueRepresentation::kFloat64) {
+    block =
+        make_specialized_branch_if_compare(ValueRepresentation::kFloat64, node);
+  } else {
+    NodeInfo* node_info = known_node_aspects().GetOrCreateInfoFor(node);
+    if (ValueNode* as_int32 = node_info->int32_alternative) {
+      block = make_specialized_branch_if_compare(ValueRepresentation::kInt32,
+                                                 as_int32);
+    } else if (ValueNode* as_float64 = node_info->float64_alternative) {
+      block = make_specialized_branch_if_compare(ValueRepresentation::kFloat64,
+                                                 as_float64);
+    } else {
+      DCHECK(node->value_representation() == ValueRepresentation::kTagged ||
+             node->value_representation() == ValueRepresentation::kUint32);
+      // Uint32 should be rare enough that tagging them shouldn't be too
+      // expensive (we don't have a `BranchIfUint32Compare` node, and adding one
+      // doesn't seem worth it at this point).
+      node = GetTaggedValue(node);
+      block = FinishBlock<BranchIfToBooleanTrue>(
+          {node}, true_target, false_target, true_correction, false_correction);
+    }
+  }
+
   MergeIntoFrameState(block, jump_offset);
   StartFallthroughBlock(fallthrough_offset, block);
 }
 void MaglevGraphBuilder::VisitJumpIfToBooleanTrue() {
-  BuildBranchIfToBooleanTrue(GetAccumulatorTagged(), kJumpIfTrue);
+  BuildBranchIfToBooleanTrue(GetRawAccumulator(), kJumpIfTrue);
 }
 void MaglevGraphBuilder::VisitJumpIfToBooleanFalse() {
-  BuildBranchIfToBooleanTrue(GetAccumulatorTagged(), kJumpIfFalse);
+  BuildBranchIfToBooleanTrue(GetRawAccumulator(), kJumpIfFalse);
 }
 void MaglevGraphBuilder::VisitJumpIfTrue() {
   BuildBranchIfTrue(GetAccumulatorTagged(), kJumpIfTrue);
@@ -5756,7 +5801,7 @@ void MaglevGraphBuilder::VisitSwitchOnGeneratorState() {
   BasicBlock* block_is_generator_undefined = FinishBlock<BranchIfRootConstant>(
       {maybe_generator}, &jump_targets_[next_offset()],
       &jump_targets_[generator_prologue_block_offset],
-      RootIndex::kUndefinedValue);
+      RootIndex::kUndefinedValue, 0, 0);
   MergeIntoFrameState(block_is_generator_undefined, next_offset());
 
   // We create the generator prologue block.
