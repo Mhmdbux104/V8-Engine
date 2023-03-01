@@ -233,13 +233,13 @@ class ConcurrentMarkingVisitorUtility {
       slot_snapshot_->add(slot, tag);
     }
 
-    void VisitCodeTarget(InstructionStream host, RelocInfo* rinfo) final {
+    void VisitCodeTarget(Code host, RelocInfo* rinfo) final {
       // This should never happen, because snapshotting is performed only on
       // some String subclasses.
       UNREACHABLE();
     }
 
-    void VisitEmbeddedPointer(InstructionStream host, RelocInfo* rinfo) final {
+    void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) final {
       // This should never happen, because snapshotting is performed only on
       // some String subclasses.
       UNREACHABLE();
@@ -512,8 +512,7 @@ class ConcurrentMarkingVisitor final
         ConcurrentMarkingVisitor, T, TBodyDescriptor>(this, map, object);
   }
 
-  void RecordRelocSlot(InstructionStream host, RelocInfo* rinfo,
-                       HeapObject target) {
+  void RecordRelocSlot(Code host, RelocInfo* rinfo, HeapObject target) {
     if (!MarkCompactCollector::ShouldRecordRelocSlot(host, rinfo, target))
       return;
 
@@ -524,7 +523,7 @@ class ConcurrentMarkingVisitor final
     if (!data.typed_slots) {
       data.typed_slots.reset(new TypedSlots());
     }
-    data.typed_slots->Insert(info.slot_type, info.offset);
+    data.typed_slots->Insert(info.slot_type, info.offset, info.address);
   }
 
   ConcurrentMarkingState* marking_state() { return &marking_state_; }
