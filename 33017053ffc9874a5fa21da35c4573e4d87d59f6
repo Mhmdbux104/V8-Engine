@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ae8da1_5e5946e6",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4575,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-01T22:11:33Z",
+      "side": 1,
+      "message": "I moved it intentionally based on my understanding of nested #define and #undef. Now, I changed it to what it was previously.",
+      "parentUuid": "3a3ff648_ce4a6189",
+      "revId": "33017053ffc9874a5fa21da35c4573e4d87d59f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "320e94b4_2b962993",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-03-01T21:50:06Z",
       "side": 1,
       "message": "Nit: let\u0027s put this next to `JS_ITERATOR_MAP_HELPER_TYPE` below.",
+      "revId": "33017053ffc9874a5fa21da35c4573e4d87d59f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc4986dd_f7ddf906",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2525,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-01T22:11:33Z",
+      "side": 1,
+      "message": "It was meant to be there. Thanks for catching it.",
+      "parentUuid": "320e94b4_2b962993",
       "revId": "33017053ffc9874a5fa21da35c4573e4d87d59f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
