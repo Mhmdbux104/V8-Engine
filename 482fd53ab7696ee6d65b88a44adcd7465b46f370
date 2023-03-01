@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "482fd53ab7696ee6d65b88a44adcd7465b46f370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "018d13fd_ed3fe5cd",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2603,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-01T16:52:28Z",
+      "side": 1,
+      "message": "nit: `kNearest`",
+      "range": {
+        "startLine": 2603,
+        "startChar": 17,
+        "endLine": 2603,
+        "endChar": 23
+      },
+      "revId": "482fd53ab7696ee6d65b88a44adcd7465b46f370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
