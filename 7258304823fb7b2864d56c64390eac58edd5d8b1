@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde75f7d_5e9d59b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516057
+      },
+      "writtenOn": "2023-03-01T08:39:04Z",
+      "side": 1,
+      "message": "Tests passing locally:\n\n$ tools/dev/gm.py x64.release.check\n...\n\u003e\u003e\u003e Running tests for x64.release\n\u003e\u003e\u003e Running with test processors\n08:37:27 No LUCI_CONTEXT found. No results will be sent to ResutDB.\n[00:31|%  97|+ 18746|-   0]: Done                                             \n\u003e\u003e\u003e 19311 base tests produced 18746 (97%) non-filtered tests\n\u003e\u003e\u003e 18746 tests ran",
+      "revId": "7258304823fb7b2864d56c64390eac58edd5d8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
