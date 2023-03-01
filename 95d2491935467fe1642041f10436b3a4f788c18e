@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a858cff2_172f8907",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-01T12:47:46Z",
+      "side": 1,
+      "message": "The implementation of `Local\u003cT\u003e::operator*` is still wrong, like we discussed offline, but let\u0027s land this now if you agree.",
+      "revId": "95d2491935467fe1642041f10436b3a4f788c18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
