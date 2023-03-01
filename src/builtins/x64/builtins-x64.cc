@@ -2650,23 +2650,12 @@ void OnStackReplacement(MacroAssembler* masm, OsrSourceTier source,
     return;
   }
 
-  // OSR entry tracing.
+  // OSR entry notification.
   {
-    Label next;
-    __ cmpb(
-        __ ExternalReferenceAsOperand(
-            ExternalReference::address_of_log_or_trace_osr(), kScratchRegister),
-        Immediate(0));
-    __ j(equal, &next, Label::kNear);
-
-    {
-      FrameScope scope(masm, StackFrame::INTERNAL);
-      __ Push(rax);  // Preserve the code object.
-      __ CallRuntime(Runtime::kLogOrTraceOptimizedOSREntry, 0);
-      __ Pop(rax);
-    }
-
-    __ bind(&next);
+    FrameScope scope(masm, StackFrame::INTERNAL);
+    __ Push(rax);  // Preserve the code object.
+    __ CallRuntime(Runtime::kNotifyOSREntry, 0);
+    __ Pop(rax);
   }
 
   if (source == OsrSourceTier::kInterpreter) {

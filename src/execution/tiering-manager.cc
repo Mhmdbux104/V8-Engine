@@ -194,40 +194,6 @@ int TieringManager::InitialInterruptBudget() {
 
 namespace {
 
-bool SmallEnoughForOSR(Isolate* isolate, JSFunction function,
-                       CodeKind code_kind) {
-  // "The answer to life the universe and everything.. 42? Or was it 44?"
-  //
-  // Note the OSR allowance's origin is somewhat accidental - with the advent
-  // of Ignition it started at 48 and through several rounds of micro-tuning
-  // ended up at 42. See
-  // https://chromium-review.googlesource.com/649149.
-  //
-  // The allowance was originally chosen based on the Ignition-to-Turbofan
-  // interrupt budget. In the presence of multiple tiers and multiple budgets
-  // (which control how often ticks are incremented), it must be scaled to the
-  // currently active budget to somewhat preserve old behavior.
-  //
-  // TODO(all): Since the origins of this constant are so arbitrary, this is
-  // worth another re-evaluation. For now, we stick with 44 to preserve
-  // behavior for comparability, but feel free to change this in the future.
-  static const int kOSRBytecodeSizeAllowanceBase = 119;
-  static const int kOSRBytecodeSizeAllowancePerTick = 44;
-  const double scale_factor_for_active_tier =
-      InterruptBudgetFor(code_kind, TieringState::kNone) /
-      static_cast<double>(v8_flags.interrupt_budget);
-
-  const double raw_limit = kOSRBytecodeSizeAllowanceBase +
-                           scale_factor_for_active_tier *
-                               kOSRBytecodeSizeAllowancePerTick *
-                               function.feedback_vector().profiler_ticks();
-  const int limit = raw_limit < BytecodeArray::kMaxLength
-                        ? static_cast<int>(raw_limit)
-                        : BytecodeArray::kMaxLength;
-  DCHECK_GT(limit, 0);
-  return function.shared().GetBytecodeArray(isolate).length() <= limit;
-}
-
 void TrySetOsrUrgency(Isolate* isolate, JSFunction function, int osr_urgency) {
   SharedFunctionInfo shared = function.shared();
   if (V8_UNLIKELY(!v8_flags.use_osr)) return;
@@ -308,7 +274,7 @@ void TieringManager::MaybeOptimizeFrame(JSFunction function,
       function.HasAvailableCodeKind(CodeKind::TURBOFAN)) {
     // OSR kicks in only once we've previously decided to tier up, but we are
     // still in a lower-tier frame (this implies a long-running loop).
-    if (SmallEnoughForOSR(isolate_, function, calling_code_kind)) {
+    if (function.feedback_vector().profiler_ticks() > v8_flags.ticks_for_osr) {
       TryIncrementOsrUrgency(isolate_, function);
     }
 

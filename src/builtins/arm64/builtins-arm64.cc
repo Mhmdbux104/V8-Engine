@@ -1965,22 +1965,12 @@ void OnStackReplacement(MacroAssembler* masm, OsrSourceTier source,
   __ Bind(&jump_to_optimized_code);
   DCHECK_EQ(maybe_target_code, x0);  // Already in the right spot.
 
-  // OSR entry tracing.
+  // OSR entry notification.
   {
-    Label next;
-    __ Mov(x1, ExternalReference::address_of_log_or_trace_osr());
-    __ Ldrsb(x1, MemOperand(x1));
-    __ Tst(x1, 0xFF);  // Mask to the LSB.
-    __ B(eq, &next);
-
-    {
-      FrameScope scope(masm, StackFrame::INTERNAL);
-      __ Push(x0, padreg);  // Preserve the code object.
-      __ CallRuntime(Runtime::kLogOrTraceOptimizedOSREntry, 0);
-      __ Pop(padreg, x0);
-    }
-
-    __ Bind(&next);
+    FrameScope scope(masm, StackFrame::INTERNAL);
+    __ Push(x0, padreg);  // Preserve the code object.
+    __ CallRuntime(Runtime::kNotifyOSREntry, 0);
+    __ Pop(padreg, x0);
   }
 
   if (source == OsrSourceTier::kInterpreter) {
