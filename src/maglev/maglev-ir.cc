@@ -250,21 +250,20 @@ void NodeBase::Print() const {
   std::cout << std::endl;
 }
 
-void ValueNode::SetNoSpillOrHint() {
-  DCHECK_EQ(state_, kLastUse);
+void ValueNode::SetNoSpill() {
   DCHECK(!IsConstantNode(opcode()));
 #ifdef DEBUG
-  state_ = kSpillOrHint;
+  state_ = kSpill;
 #endif  // DEBUG
-  spill_or_hint_ = compiler::InstructionOperand();
+  spill_ = compiler::InstructionOperand();
 }
 
 void ValueNode::SetConstantLocation() {
   DCHECK(IsConstantNode(opcode()));
 #ifdef DEBUG
-  state_ = kSpillOrHint;
+  state_ = kSpill;
 #endif  // DEBUG
-  spill_or_hint_ = compiler::ConstantOperand(
+  spill_ = compiler::ConstantOperand(
       compiler::UnallocatedOperand::cast(result().operand())
           .virtual_register());
 }
