@@ -1,0 +1,659 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23274802_3aba94d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "Nice work! I have a couple of comments, but nothing major.",
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64d2d15c_875946ad",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "I believe you need to manually create a merge/phi for any values you want merged at this label, i.e. `Label done(this, \u0026context_result);` (after pulling up the `TVARIABLE` declaration, of course).",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b04080b_ccecce04",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "just:\n```\n  TNode\u003cNativeContext\u003e context_js \u003d LoadNativeContext(context);\n```\n(`WasmBuiltinsAssembler` inherits from `CodeStubAssembler`, which defines this.)",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 30
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b3286a0_75926211",
+        "filename": "src/codegen/ia32/assembler-ia32-inl.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "Doesn\u0027t this need `|| IsWasmStubCall(rmode_)`?\n\nSame question for arm/arm64.",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 54
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc4bebf_3a18636c",
+        "filename": "src/codegen/ia32/assembler-ia32-inl.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "Doesn\u0027t this need `|| IsWasmStubCall(rmode_)`?",
+      "range": {
+        "startLine": 69,
+        "startChar": 33,
+        "endLine": 69,
+        "endChar": 43
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c113f2ce_62b58d3d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3609,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "Doesn\u0027t this need some sort of ` else { Don\u0027t inline; }`? Do you have a testcase for attempting to inline getters from two different modules?",
+      "range": {
+        "startLine": 3609,
+        "startChar": 2,
+        "endLine": 3609,
+        "endChar": 3
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5885ee37_e9286b46",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "Don\u0027t you mean `fct_index !\u003d -1`?",
+      "range": {
+        "startLine": 403,
+        "startChar": 6,
+        "endLine": 403,
+        "endChar": 15
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8edc043_f522d289",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "`sig`",
+      "range": {
+        "startLine": 428,
+        "startChar": 12,
+        "endLine": 428,
+        "endChar": 40
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cf98ce1_d7ddaeda",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "`sig`",
+      "range": {
+        "startLine": 438,
+        "startChar": 36,
+        "endLine": 438,
+        "endChar": 64
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6475cdef_82b49fbd",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "Isn\u0027t this the wrong node to check? IIUC, the call node created in the (inlined) wrapper is never \"exceptional\"; if that\u0027s right then this DCHECK won\u0027t hurt but also doesn\u0027t check any interesting property (and in particular not the property that we don\u0027t support inlining in try-catch blocks yet).",
+      "range": {
+        "startLine": 555,
+        "startChar": 44,
+        "endLine": 555,
+        "endChar": 48
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df090904_a8592dfa",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 7027,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "`base::Optional` should do the trick.",
+      "range": {
+        "startLine": 7027,
+        "startChar": 6,
+        "endLine": 7027,
+        "endChar": 56
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85c255d1_b652792f",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "Funky that this isn\u0027t UB. According to https://en.cppreference.com/w/cpp/language/operator_arithmetic (section \"Bitwise shift operators\", it\u0027s a narrow case of signed overflow that\u0027s legal.",
+      "range": {
+        "startLine": 416,
+        "startChar": 41,
+        "endLine": 416,
+        "endChar": 71
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2f8cb33_ab85c556",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "leftovers?",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "043da6d1_7132b674",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "You already have `graph_` for this.",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 16
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6954aeba_4c8b7487",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "I think a `base::SmallVector` would be a good fit. Probably an on-stack size of 4 or thereabouts would suffice?",
+      "range": {
+        "startLine": 85,
+        "startChar": 23,
+        "endLine": 85,
+        "endChar": 39
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df7f526_225c3df3",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "This and the three checks below can probably be DCHECKs.",
+      "range": {
+        "startLine": 91,
+        "startChar": 10,
+        "endLine": 91,
+        "endChar": 15
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41467d4b_3763e879",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "`stack.size()` would avoid the slightly awkward bool-to-int conversion.",
+      "range": {
+        "startLine": 111,
+        "startChar": 34,
+        "endLine": 111,
+        "endChar": 48
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f19ffaa2_1bc13549",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "DCHECK_LT",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 12
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "628b2013_c095be65",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "`graph_`",
+      "range": {
+        "startLine": 176,
+        "startChar": 16,
+        "endLine": 176,
+        "endChar": 33
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec48c26b_2647a6cc",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "This is used so rarely, I\u0027d just use `gasm_.temp_zone()` instead.",
+      "range": {
+        "startLine": 196,
+        "startChar": 8,
+        "endLine": 196,
+        "endChar": 13
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61ea2938_c7e50b9d",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "any reason this isn\u0027t a plain (inline-allocated) `WasmGraphAssembler`?",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 37
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f4dc3b8_ce592375",
+        "filename": "src/compiler/wasm-inlining-into-js.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "nit: useless empty line",
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4813186_112631fc",
+        "filename": "src/compiler/wasm-inlining-into-js.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 42
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "601cb56f_1cbbe040",
+        "filename": "src/compiler/wasm-inlining-into-js.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "nit: either insert `inlining` after \"support for\", or drop these two words.",
+      "range": {
+        "startLine": 28,
+        "startChar": 47,
+        "endLine": 28,
+        "endChar": 55
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bae074f_3fca05df",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "I think all this could be `Builtin builtin \u003d RuntimeStubIdToBuiltinName(stub_call_tag);` (with `#include \".../wasm-code-manager.h\"`, #if wasm).",
+      "range": {
+        "startLine": 240,
+        "startChar": 6,
+        "endLine": 249,
+        "endChar": 54
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e9c683_b155ed6c",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "nit: trailing underscore for member fields",
+      "range": {
+        "startLine": 110,
+        "startChar": 13,
+        "endLine": 110,
+        "endChar": 30
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "743757df_67e88ae7",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "For readability:\n```\n  ...wasmI64Const(Number.MAX_SAFE_INTEGER),\n  ...wasmF64Const(1),\n```\nCould even pull out the values as `const kI64Value \u003d ...` etc and use them here and in the `assertEquals()` expectations below.",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 113,
+        "endChar": 75
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27bb4e41_728691e1",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "`contain`",
+      "range": {
+        "startLine": 192,
+        "startChar": 51,
+        "endLine": 192,
+        "endChar": 58
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61098199_ae991d79",
+        "filename": "test/mjsunit/wasm/wasm-wrapper-inlining.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "Why this loop?",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

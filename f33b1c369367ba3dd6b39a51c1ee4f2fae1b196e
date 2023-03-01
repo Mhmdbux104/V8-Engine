@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "537c10b3_c10c84fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-01T14:20:23Z",
+      "side": 1,
+      "message": "May also want to mention that it\u0027s still off by default :-)",
+      "range": {
+        "startLine": 22,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "f33b1c369367ba3dd6b39a51c1ee4f2fae1b196e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3479d43_7e1288c9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 20
