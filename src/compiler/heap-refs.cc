@@ -2259,11 +2259,9 @@ OptionalPropertyCellRef JSGlobalObjectRef::GetPropertyCell(
 }
 
 std::ostream& operator<<(std::ostream& os, const ObjectRef& ref) {
-  if (!v8_flags.concurrent_recompilation) {
+  if (!v8_flags.concurrent_recompilation || ref.data_->should_access_heap()) {
     // We cannot be in a background thread so it's safe to read the heap.
     AllowHandleDereference allow_handle_dereference;
-    return os << ref.data() << " {" << ref.object() << "}";
-  } else if (ref.data_->should_access_heap()) {
     return os << ref.data() << " {" << ref.object() << "}";
   } else {
     return os << ref.data();
