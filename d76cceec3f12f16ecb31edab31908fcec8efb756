@@ -16,6 +16,57 @@
       "message": "Apologies, I forgot to cc: Jake here...",
       "revId": "d76cceec3f12f16ecb31edab31908fcec8efb756",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf476b7_2c4bd282",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2023-03-01T14:27:58Z",
+      "side": 1,
+      "message": "Looks good. I\u0027ve found a couple of places that look like they might allow the wrong handle conversion to sneak through. I doubt this is where the CSS build errors come from though.",
+      "revId": "d76cceec3f12f16ecb31edab31908fcec8efb756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31de91ac_ef8c426a",
+        "filename": "include/v8-persistent-handle.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2023-03-01T14:27:58Z",
+      "side": 1,
+      "message": "I think this needs a null check too?",
+      "revId": "d76cceec3f12f16ecb31edab31908fcec8efb756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e22863_29c9e4ef",
+        "filename": "include/v8-traced-handle.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2023-03-01T14:27:58Z",
+      "side": 1,
+      "message": "I think this needs a null check? If the `TracedReference` is empty this will break.",
+      "revId": "d76cceec3f12f16ecb31edab31908fcec8efb756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
