@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cead2e12_a336424c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6996,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-01T10:16:40Z",
+      "side": 1,
+      "message": "This seems a bit brittle / hacky.\n\nversion a) How bad would it if we limited it to a single native context? \nversion b) Iterate over JSReceivers inplace and push the accessorpairs into the accessor_pairs_to_instantiate_ and done list so we don\u0027t see them",
+      "range": {
+        "startLine": 6996,
+        "startChar": 0,
+        "endLine": 6996,
+        "endChar": 58
+      },
+      "revId": "c4fdb88f2f2ba18c84d9f17257ec55fbc0c85d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
