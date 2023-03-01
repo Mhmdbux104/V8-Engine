@@ -69,6 +69,24 @@
       "parentUuid": "7fb11a30_c160bb21",
       "revId": "46361aa7ef9d9ac46b22643f05b1313305105c3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "280ca671_21e8c15c",
+        "filename": "src/objects/js-function.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-03-01T05:39:53Z",
+      "side": 1,
+      "message": "Thanks for your comments!\n\"caches should be an approach of last resort\" is a good point of view.\nIt seems JS function\u0027s toString result is already in somewhere. We\u0027ll try to optimize toString implementation based on your idea.\nWe know toString is context-independent, we were hesitate that inline the cache in SFI or JSFunction, the reason we didn\u0027t inline the cache in SFI is SFI is more size sensitive as SFI is not only inner isolate, but also inter isolate and inter process (disk cache).\nPlease let me confirm, is adding a pointer (by default null, points to new allocated memory for saving some cache style data only in rare cases) unacceptable?",
+      "parentUuid": "9a054e6e_e9a63a18",
+      "revId": "46361aa7ef9d9ac46b22643f05b1313305105c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
