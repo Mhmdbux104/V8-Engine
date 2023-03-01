@@ -21,8 +21,9 @@ TypedSlots::~TypedSlots() {
   tail_ = nullptr;
 }
 
-void TypedSlots::Insert(SlotType type, uint32_t offset) {
-  TypedSlot slot = {TypeField::encode(type) | OffsetField::encode(offset)};
+void TypedSlots::Insert(SlotType type, uint32_t offset, Address addr) {
+  TypedSlot slot = {TypeField::encode(type) | OffsetField::encode(offset),
+                    addr};
   Chunk* chunk = EnsureChunk();
   DCHECK_LT(chunk->buffer.size(), chunk->buffer.capacity());
   chunk->buffer.push_back(slot);
@@ -85,7 +86,9 @@ void TypedSlotSet::IterateSlotsInRanges(Callback callback,
       SlotType type = TypeField::decode(slot.type_and_offset);
       if (type == SlotType::kCleared) continue;
       uint32_t offset = OffsetField::decode(slot.type_and_offset);
-      FreeRangesMap::const_iterator upper_bound = ranges.upper_bound(offset);
+      DCHECK(offset <= kMaxOffset);
+      FreeRangesMap::const_iterator upper_bound =
+          ranges.upper_bound(static_cast<uint32_t>(offset));
       if (upper_bound == ranges.begin()) continue;
       // upper_bounds points to the invalid range after the given slot. Hence,
       // we have to go to the previous element.
