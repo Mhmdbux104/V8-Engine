@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54196547_b868fd21",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3108,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-03-01T14:42:31Z",
+      "side": 1,
+      "message": "Yes, it does need to load a 64-bit value.\nI am not sure whether such simple loading a 64-bit value can work on 32-bit machines, it maybe. It looks like that `LiftoffRegister` can handle both the high part and the low part of 64-bit value on 32-bit machines in a proper way.",
+      "parentUuid": "5216ae93_9ee1fbd7",
+      "revId": "30c4dccc06b120829909f0d9a8ac3333f3788103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b31c619a_a29cbe03",
         "filename": "test/message/wasm-trace-memory64-liftoff.js",
         "patchSetId": 1
@@ -65,6 +83,24 @@
       "writtenOn": "2023-03-01T12:39:07Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "30c4dccc06b120829909f0d9a8ac3333f3788103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf2f21e_18085b11",
+        "filename": "test/message/wasm-trace-memory64-liftoff.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-03-01T14:42:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b31c619a_a29cbe03",
       "revId": "30c4dccc06b120829909f0d9a8ac3333f3788103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fb92693_27c2206c",
+        "filename": "test/message/wasm-trace-memory64-liftoff.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-03-01T14:42:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "675d236b_082b8572",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 60
+      },
+      "revId": "30c4dccc06b120829909f0d9a8ac3333f3788103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a30a182_93119e59",
@@ -105,6 +165,24 @@
       "writtenOn": "2023-03-01T12:39:07Z",
       "side": 1,
       "message": "This file is missing the `.out` file with the expected output.",
+      "revId": "30c4dccc06b120829909f0d9a8ac3333f3788103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5afaff0_c8be8684",
+        "filename": "test/message/wasm-trace-memory64.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-03-01T14:42:31Z",
+      "side": 1,
+      "message": "ACK~\n`.out` files like `wasm-trace-memory.out` are added.",
+      "parentUuid": "2a30a182_93119e59",
       "revId": "30c4dccc06b120829909f0d9a8ac3333f3788103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d5e4d62_3bd4e336",
+        "filename": "test/message/wasm-trace-memory64.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-03-01T14:42:31Z",
+      "side": 1,
+      "message": "Yeah, offsets of these test cases are now set to 0x100000000.",
+      "parentUuid": "f71d45f4_3711d347",
+      "revId": "30c4dccc06b120829909f0d9a8ac3333f3788103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "517aad2c_fc7e8831",
@@ -139,6 +235,30 @@
       "writtenOn": "2023-03-01T12:39:07Z",
       "side": 1,
       "message": "We should explicitly test some more \"big\" offsets (\u003e\u003d2^32).",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 27
+      },
+      "revId": "30c4dccc06b120829909f0d9a8ac3333f3788103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc7b54a_640f4aeb",
+        "filename": "test/message/wasm-trace-memory64.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-03-01T14:42:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "517aad2c_fc7e8831",
       "range": {
         "startLine": 49,
         "startChar": 0,

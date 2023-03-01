@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff51656b_79b846aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-03-01T14:42:31Z",
+      "side": 1,
+      "message": "Thanks for reviewing this CL.😊\nSome changes have been made according to the comments.\nPTAL",
+      "revId": "ca289a6bc47204ec30b27aedadfdfba2a7675619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
