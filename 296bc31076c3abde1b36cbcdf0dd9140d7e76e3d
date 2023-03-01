@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "296bc31076c3abde1b36cbcdf0dd9140d7e76e3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1134ffda_5eb33c2d",
+        "filename": "tools/gdb-v8-support.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-01T08:26:50Z",
+      "side": 1,
+      "message": "I don\u0027t understand how this is supposed to work, doesn\u0027t this close `stdout`?",
+      "range": {
+        "startLine": 221,
+        "startChar": 33,
+        "endLine": 221,
+        "endChar": 34
+      },
+      "revId": "296bc31076c3abde1b36cbcdf0dd9140d7e76e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
