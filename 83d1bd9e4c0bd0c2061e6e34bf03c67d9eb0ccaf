@@ -33,6 +33,23 @@
       "message": "src/wasm LGTM.",
       "revId": "83d1bd9e4c0bd0c2061e6e34bf03c67d9eb0ccaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab932bd5_d095e22b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-01T08:15:42Z",
+      "side": 1,
+      "message": "Can you please add that change in your CL as well? Otherwise Nikos has to reland/revert it after landing again: https://chromium-review.googlesource.com/c/v8/v8/+/4295939",
+      "revId": "83d1bd9e4c0bd0c2061e6e34bf03c67d9eb0ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
