@@ -87,6 +87,24 @@
       "parentUuid": "cc2b3491_ea4ea555",
       "revId": "e29b3224109e5f4394c09a36eb2b5abbc233c7b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73feeaac_4ae35e83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-03-01T18:35:05Z",
+      "side": 1,
+      "message": "(Preface: It\u0027s really not important, so I didn\u0027t mean to bikeshed too much over this. Let\u0027s keep the `V8_ASSUME`. To clarify my thoughts from before:)\nI very slightly preferred a `DCHECK(!ValidationTag::validate)` over the `V8_ASSUME` because I associate the latter with performance optimizations, and the code here doesn\u0027t profit from the additional information that `ValidationTag::validate \u003d\u003d true`, since it checks only `Validation::full_validation` later on.\nSince `ValidationTag::validate` is a template parameter, it is always known at compile time and thus I would think the compiler will replace the `DCHECK(!ValidationTag::validate)` with an unconditional crash (in debug builds), if we ever were to call `DecodeError` in non-validation mode.",
+      "parentUuid": "6fecd581_4fda6a2c",
+      "revId": "e29b3224109e5f4394c09a36eb2b5abbc233c7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
