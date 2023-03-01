@@ -519,7 +519,7 @@ Object CompileOptimizedOSR(Isolate* isolate, Handle<JSFunction> function,
     // based on number of ticks.
     function->reset_tiering_state();
   }
-  // First execution logging happens in LogOrTraceOptimizedOSREntry
+  // First execution logging happens in NotifyOSREntry
   return *result;
 }
 
@@ -573,14 +573,16 @@ RUNTIME_FUNCTION(Runtime_CompileOptimizedOSRFromMaglev) {
   return CompileOptimizedOSR(isolate, function, osr_offset);
 }
 
-RUNTIME_FUNCTION(Runtime_LogOrTraceOptimizedOSREntry) {
+RUNTIME_FUNCTION(Runtime_NotifyOSREntry) {
   HandleScope handle_scope(isolate);
   DCHECK_EQ(0, args.length());
-  CHECK(v8_flags.trace_osr || v8_flags.log_function_events);
 
   BytecodeOffset osr_offset = BytecodeOffset::None();
   Handle<JSFunction> function;
   GetOsrOffsetAndFunctionForOSR(isolate, &osr_offset, &function);
+
+  function->MarkForOptimization(isolate, CodeKind::TURBOFAN,
+                                ConcurrencyMode::kConcurrent);
 
   if (v8_flags.trace_osr) {
     PrintF(CodeTracer::Scope{isolate->GetCodeTracer()}.file(),
