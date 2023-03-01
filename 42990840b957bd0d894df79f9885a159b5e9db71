@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab1dfeff_887d8d1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-01T15:34:38Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "42990840b957bd0d894df79f9885a159b5e9db71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c169dd8f_ccf90e39",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-01T15:34:38Z",
+      "side": 1,
+      "message": "This code is currently not used but I\u0027d prefer to not break it for now.",
+      "range": {
+        "startLine": 260,
+        "startChar": 4,
+        "endLine": 260,
+        "endChar": 7
+      },
+      "revId": "42990840b957bd0d894df79f9885a159b5e9db71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a21e613_aa08591a",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-01T15:34:38Z",
+      "side": 1,
+      "message": "Specifically for Splay, this is the only Visit* method needed.\nI added the other 2 as well to have complete coverage of all JSObjects.",
+      "range": {
+        "startLine": 655,
+        "startChar": 36,
+        "endLine": 655,
+        "endChar": 53
+      },
+      "revId": "42990840b957bd0d894df79f9885a159b5e9db71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
