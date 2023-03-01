@@ -16,6 +16,166 @@
       "message": "This cl is ready for review.",
       "revId": "10640d11532740dfd4626791064d6cc5039e6cae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d04244_519bc3c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-01T01:09:19Z",
+      "side": 1,
+      "message": "Looks pretty good! A few changes requested below, but mostly nits.",
+      "revId": "10640d11532740dfd4626791064d6cc5039e6cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e3350ed_fcd80706",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-01T01:09:19Z",
+      "side": 1,
+      "message": "Name nit: this should be `filterHelper`",
+      "range": {
+        "startLine": 47,
+        "startChar": 10,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "10640d11532740dfd4626791064d6cc5039e6cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14a65ed5_384a07ae",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-01T01:09:19Z",
+      "side": 1,
+      "message": "Nit: capitalize Filter",
+      "range": {
+        "startLine": 169,
+        "startChar": 7,
+        "endLine": 169,
+        "endChar": 13
+      },
+      "revId": "10640d11532740dfd4626791064d6cc5039e6cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece81ae9_7227e40b",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-01T01:09:19Z",
+      "side": 1,
+      "message": "Nit: Remove * * around TypeError (I see it\u0027s in the map implementation above as well, please remove that as well if you don\u0027t mind.)",
+      "revId": "10640d11532740dfd4626791064d6cc5039e6cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10704af7_d232a80e",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-01T01:09:19Z",
+      "side": 1,
+      "message": "These two consts can be hoisted out of the loop for clarity.",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 41
+      },
+      "revId": "10640d11532740dfd4626791064d6cc5039e6cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6178f819_d8e9d1c6",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-01T01:09:19Z",
+      "side": 1,
+      "message": "The ToBoolean in the spec does coercion of `selected` to a boolean value (i.e. tests if `selected` is \"truthy\" or \"falsy\"), while `selected \u003d\u003d True` only tests if it is exactly the JS primitive `true`.\n\nThere\u0027s a `ToBoolean` macro that returns a machine boolean, so this should be `if (ToBoolean(selected))`.",
+      "revId": "10640d11532740dfd4626791064d6cc5039e6cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be7380f7_350521ae",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4573,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-01T01:09:19Z",
+      "side": 1,
+      "message": "You don\u0027t need to define a new macro list, but can add filter to the existing one like so:\n\n```\n#define ITERATOR_HELPERS(V) \\\nV(map, Map, MAP, 1) \\\nV(filter, Filter, FILTER, 1)\n```\n\nand then let `git cl format` fix the formatting for you.",
+      "revId": "10640d11532740dfd4626791064d6cc5039e6cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb9156f2_70f2d3f4",
+        "filename": "test/mjsunit/harmony/iterator-helpers.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-01T01:09:19Z",
+      "side": 1,
+      "message": "Nit: I don\u0027t think you need to test the \"surface\" stuff like function name and length in every test.",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 43
+      },
+      "revId": "10640d11532740dfd4626791064d6cc5039e6cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
