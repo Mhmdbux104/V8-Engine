@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf224235_b48f3aa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-01T13:36:02Z",
+      "side": 1,
+      "message": "PTAL at https://chromium-review.googlesource.com/c/v8/v8/+/4295323/1..4\n\nThe additional CHECK guards against the embedder passing a garbage Object through `SetEmbedderData`. Randomly checked chrome which does not use the api and nodejs which is well behaved.",
+      "revId": "f2be32b1b722edbf3556d9b6a46a26d94b656d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
