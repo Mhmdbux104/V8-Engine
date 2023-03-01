@@ -69,6 +69,24 @@
       "parentUuid": "b6464a3e_fb803d9f",
       "revId": "cf4937590d5f110604d1667410764cc6cdcdbdc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b33e8d89_d6e1b9ec",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-03-01T10:53:00Z",
+      "side": 1,
+      "message": "Hi Jakob, I submitted a new patch, PTAL.",
+      "parentUuid": "6619f19a_8b8e37dd",
+      "revId": "cf4937590d5f110604d1667410764cc6cdcdbdc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
