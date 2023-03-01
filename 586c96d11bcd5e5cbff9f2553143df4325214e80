@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "586c96d11bcd5e5cbff9f2553143df4325214e80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3158d5c_53172517",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-01T21:54:43Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "586c96d11bcd5e5cbff9f2553143df4325214e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab0f741_d2bf1961",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4831,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-01T21:54:43Z",
+      "side": 1,
+      "message": "nit: You can merge the 2 `CheckAndUpdateOldToNewSlot` methods. This one is only called from the other one.",
+      "range": {
+        "startLine": 4831,
+        "startChar": 14,
+        "endLine": 4831,
+        "endChar": 40
+      },
+      "revId": "586c96d11bcd5e5cbff9f2553143df4325214e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8321bfa_8883b13a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4842,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-01T21:54:43Z",
+      "side": 1,
+      "message": "nit: add else branch to DCHECK that the object is dead.",
+      "range": {
+        "startLine": 4842,
+        "startChar": 4,
+        "endLine": 4842,
+        "endChar": 6
+      },
+      "revId": "586c96d11bcd5e5cbff9f2553143df4325214e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
