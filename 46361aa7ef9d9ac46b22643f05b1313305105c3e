@@ -87,6 +87,24 @@
       "parentUuid": "9a054e6e_e9a63a18",
       "revId": "46361aa7ef9d9ac46b22643f05b1313305105c3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00f1b18c_244a9a11",
+        "filename": "src/objects/js-function.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-01T08:11:01Z",
+      "side": 1,
+      "message": "Correct, it\u0027s not acceptable until all other options are exhausted (and even then, we\u0027d want to be able to reason that this is a real world benefit, not just a benchmark one).",
+      "parentUuid": "280ca671_21e8c15c",
+      "revId": "46361aa7ef9d9ac46b22643f05b1313305105c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
