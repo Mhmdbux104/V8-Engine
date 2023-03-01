@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44fda017_5609463d",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-01T20:16:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83486c4d_3d4d4392",
+      "revId": "98fe68499ec1197fd375e6b0652f41b62ac45752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f95d960_fb2d19d0",
@@ -160,6 +178,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "02ba5029_5f10a437",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4541,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-01T20:16:04Z",
+      "side": 1,
+      "message": "Good call, done.",
+      "parentUuid": "f30232dd_625015ca",
+      "range": {
+        "startLine": 4541,
+        "startChar": 41,
+        "endLine": 4541,
+        "endChar": 55
+      },
+      "revId": "98fe68499ec1197fd375e6b0652f41b62ac45752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "930d0d9c_5cd2d562",
         "filename": "src/objects/js-objects.h",
         "patchSetId": 5
@@ -183,6 +225,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95958e34_ee64c99c",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-01T20:16:04Z",
+      "side": 1,
+      "message": "Yeah \"valid\" is not a great name. `JSIteratorFromWrapper` is worse because of the position of \"From\". Open to other suggestions... `JSWrappedValidIterator`?",
+      "parentUuid": "930d0d9c_5cd2d562",
+      "range": {
+        "startLine": 1291,
+        "startChar": 6,
+        "endLine": 1291,
+        "endChar": 28
+      },
+      "revId": "98fe68499ec1197fd375e6b0652f41b62ac45752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aee8a3d3_415cca1e",
         "filename": "test/mjsunit/harmony/iterator-constructor.js",
         "patchSetId": 5
@@ -194,6 +260,30 @@
       "writtenOn": "2023-02-23T23:06:28Z",
       "side": 1,
       "message": "nit: unused, maybe add an instanceof check for myIter and genIter as well?",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "98fe68499ec1197fd375e6b0652f41b62ac45752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c99c08a_35a938ec",
+        "filename": "test/mjsunit/harmony/iterator-constructor.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-01T20:16:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aee8a3d3_415cca1e",
       "range": {
         "startLine": 20,
         "startChar": 6,
