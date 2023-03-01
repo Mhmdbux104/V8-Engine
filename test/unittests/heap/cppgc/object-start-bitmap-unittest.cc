@@ -133,7 +133,7 @@ TEST_F(ObjectStartBitmapTest, AdjacentObjectsAtEnd) {
   AllocateObject(last_entry_index - 1);
   EXPECT_FALSE(CheckObjectAllocated(last_entry_index - 2));
   size_t count = 0;
-  bitmap().Iterate([&count, this](Address current) {
+  bitmap().Iterate([=, &count, this](Address current) {
     if (count == 0) {
       EXPECT_EQ(ObjectAddress(last_entry_index - 1), current);
     } else if (count == 1) {
