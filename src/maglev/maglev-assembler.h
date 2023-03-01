@@ -218,6 +218,7 @@ class MaglevAssembler : public MacroAssembler {
                                        InstanceType higher_limit);
 
   inline void CompareTagged(Register reg, Handle<HeapObject> obj);
+  inline void CompareTagged(Register src1, Register src2);
 
   inline void CompareInt32(Register reg, int32_t imm);
   inline void CompareInt32(Register src1, Register src2);
