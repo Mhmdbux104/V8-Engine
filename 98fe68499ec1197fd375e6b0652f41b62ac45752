@@ -361,6 +361,30 @@
       },
       "revId": "98fe68499ec1197fd375e6b0652f41b62ac45752",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ffc5c60_6f040dc2",
+        "filename": "test/mjsunit/harmony/iterator-from.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-01T20:16:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8cddde0_2fd8688a",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 4
+      },
+      "revId": "98fe68499ec1197fd375e6b0652f41b62ac45752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
