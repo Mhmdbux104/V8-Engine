@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2ab280d_e118395b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-01T14:43:27Z",
+      "side": 1,
+      "message": "LGTM! But have you run a pinpoint to see if there is any impact?",
+      "revId": "3eff4ae893df0cf39b230f9a3ef535f2d4368c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
