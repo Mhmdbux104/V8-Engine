@@ -16,6 +16,120 @@
       "message": "Hi, there~ PTAL, thanks",
       "revId": "30c4dccc06b120829909f0d9a8ac3333f3788103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15803155_077cb4bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-01T12:39:07Z",
+      "side": 1,
+      "message": "Thanks for working on this! I left some comments, and will trigger a dry-run which should fail for now, because of the missing files with expected output.",
+      "revId": "30c4dccc06b120829909f0d9a8ac3333f3788103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5216ae93_9ee1fbd7",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3108,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-01T12:39:07Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this need to load a 64-bit value in case of memory64?",
+      "revId": "30c4dccc06b120829909f0d9a8ac3333f3788103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b31c619a_a29cbe03",
+        "filename": "test/message/wasm-trace-memory64-liftoff.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-01T12:39:07Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "30c4dccc06b120829909f0d9a8ac3333f3788103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "675d236b_082b8572",
+        "filename": "test/message/wasm-trace-memory64-liftoff.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-01T12:39:07Z",
+      "side": 1,
+      "message": "This comment does not apply any more after https://crrev.com/c/3957636; please remove it, also from the original file (`wasm-trace-memory-liftoff.js`).",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 60
+      },
+      "revId": "30c4dccc06b120829909f0d9a8ac3333f3788103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a30a182_93119e59",
+        "filename": "test/message/wasm-trace-memory64.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-01T12:39:07Z",
+      "side": 1,
+      "message": "This file is missing the `.out` file with the expected output.",
+      "revId": "30c4dccc06b120829909f0d9a8ac3333f3788103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "517aad2c_fc7e8831",
+        "filename": "test/message/wasm-trace-memory64.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-01T12:39:07Z",
+      "side": 1,
+      "message": "We should explicitly test some more \"big\" offsets (\u003e\u003d2^32).",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 27
+      },
+      "revId": "30c4dccc06b120829909f0d9a8ac3333f3788103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
