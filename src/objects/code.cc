@@ -630,12 +630,10 @@ void Disassemble(const char* name, std::ostream& os, Isolate* isolate,
   }
 
   os << "RelocInfo (size = " << code.relocation_size() << ")\n";
-  if (code.IsInstructionStream()) {
-    for (RelocIterator it(InstructionStream::cast(code)); !it.done();
-         it.next()) {
-      it.rinfo()->Print(isolate, os);
-    }
+  for (RelocIterator it(code); !it.done(); it.next()) {
+    it.rinfo()->Print(isolate, os);
   }
+
   os << "\n";
 
   if (code.has_unwinding_info()) {
