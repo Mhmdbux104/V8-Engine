@@ -111,6 +111,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f71d45f4_3711d347",
+        "filename": "test/message/wasm-trace-memory64.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-01T12:46:30Z",
+      "side": 1,
+      "message": "Oh, also the offset encoded here should test offsets \u003e\u003d2^32.",
+      "revId": "30c4dccc06b120829909f0d9a8ac3333f3788103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "517aad2c_fc7e8831",
         "filename": "test/message/wasm-trace-memory64.js",
         "patchSetId": 1
