@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba68692_dc3dbbd7",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-02T08:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf40f4f7_830bb4e9",
+      "range": {
+        "startLine": 933,
+        "startChar": 31,
+        "endLine": 933,
+        "endChar": 50
+      },
+      "revId": "3685c01a0534157951cd12b09f7b9030d33f379e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42319d62_043957e1",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-01T15:40:14Z",
       "side": 1,
       "message": "move this caveat comment into `make_specialized_branch_if_compare` since that\u0027s where it\u0027s actually interesting.",
+      "range": {
+        "startLine": 5435,
+        "startChar": 0,
+        "endLine": 5440,
+        "endChar": 31
+      },
+      "revId": "3685c01a0534157951cd12b09f7b9030d33f379e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e2610c_4074aa58",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5440,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-02T08:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42319d62_043957e1",
       "range": {
         "startLine": 5435,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a0fb5f_11df6fad",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5443,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-02T08:07:56Z",
+      "side": 1,
+      "message": "Considered, and done :)",
+      "parentUuid": "3bbe3c2d_28590333",
+      "range": {
+        "startLine": 5443,
+        "startChar": 2,
+        "endLine": 5443,
+        "endChar": 4
+      },
+      "revId": "3685c01a0534157951cd12b09f7b9030d33f379e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6392e97_9ad390ce",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57e3de4c_178ff86e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5454,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-02T08:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6392e97_9ad390ce",
+      "range": {
+        "startLine": 5454,
+        "startChar": 6,
+        "endLine": 5454,
+        "endChar": 10
+      },
+      "revId": "3685c01a0534157951cd12b09f7b9030d33f379e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "583cd829_a9d95d28",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-03-01T15:40:14Z",
       "side": 1,
       "message": "stylistic nit: can you group the `true` and `false` together? i.e. `if_true_refs, true_correction, if_false_refs, false_correction` -- then it\u0027s a bit easier to see that they match when looking at `BranchControlNode(true_ref, true_correction, false_ref, false_correction)`",
+      "range": {
+        "startLine": 6180,
+        "startChar": 49,
+        "endLine": 6180,
+        "endChar": 70
+      },
+      "revId": "3685c01a0534157951cd12b09f7b9030d33f379e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99de6971_d8debae3",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 6180,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-02T08:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "583cd829_a9d95d28",
       "range": {
         "startLine": 6180,
         "startChar": 49,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2f15ea2_34a2bc7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-02T08:07:56Z",
+      "side": 1,
+      "message": "Thanks for the review, PTYetAnotherLook :)\nI\u0027ve also renamed `true_correction` to `true_interrupt_correction` everywhere (same thing for false of course).",
+      "revId": "c8cc04044c5f2e713694c659b143e8f2304302df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
