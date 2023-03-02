@@ -1368,6 +1368,30 @@
       },
       "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3fe8cb_a3a1a44c",
+        "filename": "test/mjsunit/wasm/wasm-wrapper-inlining.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T11:49:02Z",
+      "side": 1,
+      "message": "Ugh, confused it with `wasm-gc-inlining.js` that has the same `testOptimized` there but there I already removed the loop...",
+      "parentUuid": "8f04461c_4c1efa5d",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
