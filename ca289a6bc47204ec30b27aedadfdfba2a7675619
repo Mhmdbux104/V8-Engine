@@ -16,6 +16,120 @@
       "message": "Thanks for reviewing this CL.😊\nSome changes have been made according to the comments.\nPTAL",
       "revId": "ca289a6bc47204ec30b27aedadfdfba2a7675619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5594fad_6d2d36d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-02T08:26:30Z",
+      "side": 1,
+      "message": "Thanks, this looks mostly good now. Some last comments.",
+      "revId": "ca289a6bc47204ec30b27aedadfdfba2a7675619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b076539_cc7788f1",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3107,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-02T08:26:30Z",
+      "side": 1,
+      "message": "This could now just be a `DCHECK_GE` again, in the else branch below.",
+      "revId": "ca289a6bc47204ec30b27aedadfdfba2a7675619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "162e38b6_b94df4e6",
+        "filename": "test/message/wasm-trace-memory64.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-02T08:26:30Z",
+      "side": 1,
+      "message": "Can we express these constants via `wasmSignedLeb`, so the value in the output file is easier to verify?",
+      "range": {
+        "startLine": 14,
+        "startChar": 52,
+        "endLine": 14,
+        "endChar": 80
+      },
+      "revId": "ca289a6bc47204ec30b27aedadfdfba2a7675619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30091cee_cad7b264",
+        "filename": "test/message/wasm-trace-memory64.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-02T08:26:30Z",
+      "side": 1,
+      "message": "As the test uses SIMD, it needs to be skipped on non-SIMD hardware. Just add an entry here: https://source.chromium.org/chromium/chromium/src/+/main:v8/test/message/message.status;l\u003d86;drc\u003de2c41ae0dcd0745a868265883ff6fdc372d6e5a8\n\nI would suggest to just use a wildcard there: `\u0027wasm-trace-memory*\u0027: [SKIP]`.",
+      "revId": "ca289a6bc47204ec30b27aedadfdfba2a7675619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5907d36_dbd4c93c",
+        "filename": "test/message/wasm-trace-memory64.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-02T08:26:30Z",
+      "side": 1,
+      "message": "This can run OOM, in particular on 32-bit systems. We should allow this, using something like here: https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/wasm/memory64.js;l\u003d111;drc\u003d76a817e03a83414a5eb727e5f1c73cfa3831cf30",
+      "revId": "ca289a6bc47204ec30b27aedadfdfba2a7675619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adf75c0b_0010cfad",
+        "filename": "test/message/wasm-trace-memory64.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-02T08:26:30Z",
+      "side": 1,
+      "message": "As noted before, this should also test some big indexes, to test that both sides of the `offset + index` addition can handle 64-bit values.\nMaybe even test one big and one small index per function.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 27
+      },
+      "revId": "ca289a6bc47204ec30b27aedadfdfba2a7675619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
