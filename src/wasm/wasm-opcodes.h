@@ -24,7 +24,8 @@ namespace wasm {
 class WasmFeatures;
 struct WasmModule;
 
-std::ostream& operator<<(std::ostream& os, const FunctionSig& function);
+std::ostream& V8_EXPORT_PRIVATE operator<<(std::ostream& os,
+                                           const FunctionSig& function);
 bool V8_EXPORT_PRIVATE IsJSCompatibleSignature(const FunctionSig* sig);
 
 // Format of all opcode macros: kExprName, binary, signature, wat name
