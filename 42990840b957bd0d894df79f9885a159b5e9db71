@@ -41,6 +41,76 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac760a20_ebb8221b",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-02T09:30:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c169dd8f_ccf90e39",
+      "range": {
+        "startLine": 260,
+        "startChar": 4,
+        "endLine": 260,
+        "endChar": 7
+      },
+      "revId": "42990840b957bd0d894df79f9885a159b5e9db71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36537664_c54496ae",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-02T09:30:20Z",
+      "side": 1,
+      "message": "nit: final",
+      "range": {
+        "startLine": 801,
+        "startChar": 32,
+        "endLine": 801,
+        "endChar": 33
+      },
+      "revId": "42990840b957bd0d894df79f9885a159b5e9db71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b040f797_7940ac5a",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-02T09:30:20Z",
+      "side": 1,
+      "message": "Here and below: With the CL I just landed, I think this can never be 0 here.",
+      "range": {
+        "startLine": 646,
+        "startChar": 6,
+        "endLine": 646,
+        "endChar": 12
+      },
+      "revId": "42990840b957bd0d894df79f9885a159b5e9db71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a21e613_aa08591a",
@@ -59,6 +129,53 @@
         "startChar": 36,
         "endLine": 655,
         "endChar": 53
+      },
+      "revId": "42990840b957bd0d894df79f9885a159b5e9db71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6299ef98_56612ec3",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-02T09:30:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3a21e613_aa08591a",
+      "range": {
+        "startLine": 655,
+        "startChar": 36,
+        "endLine": 655,
+        "endChar": 53
+      },
+      "revId": "42990840b957bd0d894df79f9885a159b5e9db71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e6c5b6c_f0bfb9d3",
+        "filename": "src/heap/pretenuring-handler-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-02T09:30:20Z",
+      "side": 1,
+      "message": "Are you sure this always holds? For full GCs we do still update everywhere and not just in the intercepted visitors.",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 26
       },
       "revId": "42990840b957bd0d894df79f9885a159b5e9db71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
