@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c6831fd_2288bf1c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3108,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-03-02T09:49:27Z",
+      "side": 1,
+      "message": "On 32-bit machine, I think we may just use `emit_i32_add` instead of `emit_i64_add` when `kNeedI64RegPair` is true as the argument `offset` is actually only 32-bit wide.",
+      "parentUuid": "0e8e59f5_7a8ce4c1",
+      "revId": "30c4dccc06b120829909f0d9a8ac3333f3788103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b31c619a_a29cbe03",
         "filename": "test/message/wasm-trace-memory64-liftoff.js",
         "patchSetId": 1
