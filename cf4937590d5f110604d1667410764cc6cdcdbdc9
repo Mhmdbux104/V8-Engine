@@ -123,6 +123,24 @@
       "parentUuid": "b97cca79_bf06e9e5",
       "revId": "cf4937590d5f110604d1667410764cc6cdcdbdc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a18698_4a9f14a4",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-02T06:23:14Z",
+      "side": 1,
+      "message": "Thanks! lgtm",
+      "parentUuid": "b5edd23a_16f3e534",
+      "revId": "cf4937590d5f110604d1667410764cc6cdcdbdc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
