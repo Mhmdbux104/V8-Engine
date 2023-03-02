@@ -134,6 +134,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ac9b884_04353c35",
+        "filename": "test/message/wasm-trace-memory64.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-02T16:14:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1847f3bd_a17f9b96",
+      "range": {
+        "startLine": 14,
+        "startChar": 52,
+        "endLine": 14,
+        "endChar": 80
+      },
+      "revId": "ca289a6bc47204ec30b27aedadfdfba2a7675619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30091cee_cad7b264",
@@ -218,6 +242,24 @@
       "side": 1,
       "message": "It looks like that we may have to skip these test cases on 32-bit machines.",
       "parentUuid": "b0292fd7_e0c7b92d",
+      "revId": "ca289a6bc47204ec30b27aedadfdfba2a7675619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3006e00_a3a1c45c",
+        "filename": "test/message/wasm-trace-memory64.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-02T16:14:07Z",
+      "side": 1,
+      "message": "Yes, makes sense. Thanks!",
+      "parentUuid": "abeafe27_810d45b7",
       "revId": "ca289a6bc47204ec30b27aedadfdfba2a7675619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
