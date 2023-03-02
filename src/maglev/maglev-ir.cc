@@ -1682,8 +1682,7 @@ void ConvertReceiver::GenerateCode(MaglevAssembler* masm,
   Label convert_to_object, done;
   Register receiver = ToRegister(receiver_input());
   __ JumpIfSmi(receiver, &convert_to_object, Label::Distance::kNear);
-  static_assert(LAST_JS_RECEIVER_TYPE == LAST_TYPE);
-  __ CompareObjectType(receiver, FIRST_JS_RECEIVER_TYPE);
+  __ IsJsReceiver(receiver);
   __ JumpIf(kUnsignedGreaterThanEqual, &done);
 
   compiler::JSHeapBroker* broker = masm->compilation_info()->broker();
@@ -2505,7 +2504,7 @@ void ToObject::GenerateCode(MaglevAssembler* masm,
   Label call_builtin, done;
   // Avoid the builtin call if {value} is a JSReceiver.
   __ JumpIfSmi(value, &call_builtin, Label::Distance::kNear);
-  __ CompareObjectType(value, FIRST_JS_RECEIVER_TYPE);
+  __ IsJsReceiver(value);
   __ JumpIf(kUnsignedGreaterThanEqual, &done, Label::Distance::kNear);
   __ bind(&call_builtin);
   __ CallBuiltin(Builtin::kToObject);
@@ -3394,7 +3393,7 @@ void BranchIfJSReceiver::GenerateCode(MaglevAssembler* masm,
                                       const ProcessingState& state) {
   Register value = ToRegister(condition_input());
   __ JumpIfSmi(value, if_false()->label());
-  __ CompareObjectType(value, FIRST_JS_RECEIVER_TYPE);
+  __ IsJsReceiver(value);
   __ Branch(kUnsignedGreaterThanEqual, if_true(), if_false(),
             state.next_block());
 }
