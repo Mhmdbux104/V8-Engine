@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4db66fb_90c6f98c",
+        "filename": "include/v8-persistent-handle.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-02T10:03:37Z",
+      "side": 1,
+      "message": "You are right (about both comments). But `.address()` is only called from `HandleHelper::EqualHandles` [1] and only after we have checked that both sides are not empty, so it\u0027s not really a problem. If this method stays, I\u0027ll add a `DCHECK` in a subsequent cl. Thanks!\n\n[1] https://chromium-review.googlesource.com/c/v8/v8/+/4296134/6/include/v8-local-handle.h#150",
+      "parentUuid": "31de91ac_ef8c426a",
+      "revId": "d76cceec3f12f16ecb31edab31908fcec8efb756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3e22863_29c9e4ef",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-03-01T14:27:58Z",
       "side": 1,
       "message": "I think this needs a null check? If the `TracedReference` is empty this will break.",
+      "revId": "d76cceec3f12f16ecb31edab31908fcec8efb756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "893548f7_af45f339",
+        "filename": "include/v8-traced-handle.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-02T10:03:37Z",
+      "side": 1,
+      "message": "Same as my other reply. Thanks!",
+      "parentUuid": "a3e22863_29c9e4ef",
       "revId": "d76cceec3f12f16ecb31edab31908fcec8efb756",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
