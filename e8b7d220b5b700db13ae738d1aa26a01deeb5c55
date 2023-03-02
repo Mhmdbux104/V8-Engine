@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82a878f0_90ad31ce",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T11:06:15Z",
+      "side": 1,
+      "message": "As discussed offline, this is done by the label binding.",
+      "parentUuid": "68dd1f7f_9f4cd65b",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b04080b_ccecce04",
