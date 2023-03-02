@@ -61,6 +61,7 @@ class V8_EXPORT GCInfoTable final {
   const GCInfo& GCInfoFromIndex(GCInfoIndex index) const {
     DCHECK_GE(index, kMinIndex);
     DCHECK_LT(index, kMaxIndex);
+    DCHECK_LT(index, current_index_);
     DCHECK(table_);
     return table_[index];
   }
