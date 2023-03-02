@@ -50,6 +50,10 @@ inline BranchHint NegateBranchHint(BranchHint hint) {
       return BranchHint::kFalse;
     case BranchHint::kFalse:
       return BranchHint::kTrue;
+    case BranchHint::kWeakTrue:
+      return BranchHint::kWeakFalse;
+    case BranchHint::kWeakFalse:
+      return BranchHint::kWeakTrue;
   }
   UNREACHABLE();
 }
