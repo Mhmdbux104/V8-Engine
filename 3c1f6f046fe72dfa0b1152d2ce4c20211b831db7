@@ -16,6 +16,23 @@
       "message": "ptal, I had to add more temporary exceptions from the stricter check. These will all be gone with locked strings.\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/4300484/1..2",
       "revId": "3c1f6f046fe72dfa0b1152d2ce4c20211b831db7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a232e00f_c6f24643",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-02T10:20:49Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "3c1f6f046fe72dfa0b1152d2ce4c20211b831db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
