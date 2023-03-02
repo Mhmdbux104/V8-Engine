@@ -16,6 +16,24 @@
       "message": "This shouldn\u0027t be needed. For builtins, code_entry_point is already initialized to OffHeapInstructionStart. Did you run into issues?",
       "revId": "ea99b535f65acffa994f2804d6ca326121b01c23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c72ba923_67229e09",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-03-02T05:19:11Z",
+      "side": 1,
+      "message": "Thanks for reminding.\n\nI found \n```\ncode.constant_pool()\ncode.relocation_start()\ncode.relocation_size()\n```\nare all using this form. So I thought InstructionStart can also be implement like this.",
+      "parentUuid": "f6c3f3ac_90534ad4",
+      "revId": "ea99b535f65acffa994f2804d6ca326121b01c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
