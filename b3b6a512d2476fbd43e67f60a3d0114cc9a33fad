@@ -16,6 +16,52 @@
       "message": "PTAL, thanks",
       "revId": "b3b6a512d2476fbd43e67f60a3d0114cc9a33fad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4f0082a_ef889f94",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-02T07:43:39Z",
+      "side": 1,
+      "message": "This block of code is repeated 3 times, with very small differences: the label type, and the the Float64-\u003eXXX conversion. It could make sense to make it a macro that takes those 2 things as argument.",
+      "range": {
+        "startLine": 593,
+        "startChar": 0,
+        "endLine": 609,
+        "endChar": 22
+      },
+      "revId": "b3b6a512d2476fbd43e67f60a3d0114cc9a33fad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "395e5d34_691a98a3",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-02T07:43:39Z",
+      "side": 1,
+      "message": "Would it make sense to have a shorter way of writing this? Adding overloads for HeapConstant maybe so that we can write just `factory_-\u003etrue_value()` and let the assembler create the Constant? Or add a `TrueConstant` to the assembler?\n(feel free to do this later or not do it at all ;) )",
+      "range": {
+        "startLine": 614,
+        "startChar": 41,
+        "endLine": 614,
+        "endChar": 78
+      },
+      "revId": "b3b6a512d2476fbd43e67f60a3d0114cc9a33fad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
