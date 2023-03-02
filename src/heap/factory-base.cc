@@ -74,19 +74,37 @@ Handle<AccessorPair> FactoryBase<Impl>::NewAccessorPair() {
 }
 
 template <typename Impl>
-Handle<Code> FactoryBase<Impl>::NewCode(int flags, AllocationType allocation) {
+Handle<Code> FactoryBase<Impl>::NewCode(CodeKind kind, Builtin builtin,
+                                        bool is_turbofanned, int stack_slots,
+                                        int kind_specific_flags,
+                                        AllocationType allocation) {
   Map map = read_only_roots().code_map();
   int size = map.instance_size();
   DCHECK_NE(allocation, AllocationType::kYoung);
-  Code data_container =
-      Code::cast(AllocateRawWithImmortalMap(size, allocation, map));
+  Code code = Code::cast(AllocateRawWithImmortalMap(size, allocation, map));
   DisallowGarbageCollection no_gc;
-  data_container.set_kind_specific_flags(flags, kRelaxedStore);
+  code.initialize_flags(kind, builtin, is_turbofanned, stack_slots);
+  code.set_kind_specific_flags(kind_specific_flags, kRelaxedStore);
   Isolate* isolate_for_sandbox = impl()->isolate_for_sandbox();
-  data_container.set_raw_instruction_stream(Smi::zero(), SKIP_WRITE_BARRIER);
-  data_container.init_code_entry_point(isolate_for_sandbox, kNullAddress);
-  data_container.clear_padding();
-  return handle(data_container, isolate());
+  code.set_raw_instruction_stream(Smi::zero(), SKIP_WRITE_BARRIER);
+  code.init_code_entry_point(isolate_for_sandbox, kNullAddress);
+
+  code.set_relocation_info(read_only_roots().empty_byte_array(),
+                           SKIP_WRITE_BARRIER);
+  if (kind == CodeKind::BASELINE) {
+    code.set_bytecode_or_interpreter_data(read_only_roots().empty_fixed_array(),
+                                          SKIP_WRITE_BARRIER);
+    code.set_bytecode_offset_table(read_only_roots().empty_byte_array(),
+                                   SKIP_WRITE_BARRIER);
+  } else {
+    code.set_deoptimization_data(read_only_roots().empty_fixed_array(),
+                                 SKIP_WRITE_BARRIER);
+    code.set_source_position_table(read_only_roots().empty_byte_array(),
+                                   SKIP_WRITE_BARRIER);
+  }
+
+  code.clear_padding();
+  return handle(code, isolate());
 }
 
 template <typename Impl>
@@ -325,7 +343,7 @@ Handle<SharedFunctionInfo> FactoryBase<Impl>::NewSharedFunctionInfoForLiteral(
     FunctionLiteral* literal, Handle<Script> script, bool is_toplevel) {
   FunctionKind kind = literal->kind();
   Handle<SharedFunctionInfo> shared = NewSharedFunctionInfo(
-      literal->GetName(isolate()), MaybeHandle<InstructionStream>(),
+      literal->GetName(isolate()), MaybeHandle<HeapObject>(),
       Builtin::kCompileLazy, kind);
   SharedFunctionInfo::InitFromFunctionLiteral(isolate(), shared, literal,
                                               is_toplevel);
@@ -429,8 +447,7 @@ Handle<SharedFunctionInfo> FactoryBase<Impl>::NewSharedFunctionInfo(
     // If we pass function_data then we shouldn't pass a builtin index, and
     // the function_data should not be code with a builtin.
     DCHECK(!Builtins::IsBuiltinId(builtin));
-    DCHECK_IMPLIES(function_data->IsInstructionStream(),
-                   !InstructionStream::cast(*function_data).is_builtin());
+    DCHECK(!function_data->IsInstructionStream());
     raw.set_function_data(*function_data, kReleaseStore);
   } else if (Builtins::IsBuiltinId(builtin)) {
     raw.set_builtin_id(builtin);

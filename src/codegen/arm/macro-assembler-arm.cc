@@ -399,7 +399,7 @@ void MacroAssembler::Drop(Register count, Condition cond) {
 void MacroAssembler::TestCodeIsMarkedForDeoptimization(Register code,
                                                        Register scratch) {
   ldr(scratch, FieldMemOperand(code, Code::kKindSpecificFlagsOffset));
-  tst(scratch, Operand(1 << InstructionStream::kMarkedForDeoptimizationBit));
+  tst(scratch, Operand(1 << Code::kMarkedForDeoptimizationBit));
 }
 
 Operand MacroAssembler::ClearedValue() const {
