@@ -56,9 +56,34 @@ class ValueLocationConstraintProcessor {
   void PostProcessGraph(Graph* graph) {}
   void PreProcessBasicBlock(BasicBlock* block) {}
 
-#define DEF_PROCESS_NODE(NAME)                             \
-  void Process(NAME* node, const ProcessingState& state) { \
-    node->SetValueLocationConstraints();                   \
+  void Process(Phi* phi, const ProcessingState&) {
+    // Because of backedges, Identity nodes can be inputs of Phi: if a loop Phi
+    // p1 had a Phi p2 as backedge input, and we decided to untag p1 as Int32,
+    // then we would have replaced its backedge by a CheckedSmiUntag(p2). If p2
+    // was then untagged as Int32 itself, then when we would have later visited
+    // the CheckedSmiUntag(p2), it would have been replaced by Identity(p2). We
+    // remove those Identity inputs now.
+    for (int i = 0; i < phi->input_count(); i++) {
+      ValueNode* input = phi->input(i).node();
+      if (input->Is<Identity>()) {
+        while (input->Is<Identity>()) {
+          input = input->input(0).node();
+        }
+        phi->set_input(i, input);
+      }
+    }
+    SetValueLocationConstaints(phi);
+  }
+
+  template <typename NodeT>
+  void Process(NodeT* node, const ProcessingState&) {
+    SetValueLocationConstaints(node);
+  }
+
+ private:
+#define DEF_PROCESS_NODE(NAME)                  \
+  void SetValueLocationConstaints(NAME* node) { \
+    node->SetValueLocationConstraints();        \
   }
   NODE_BASE_LIST(DEF_PROCESS_NODE)
 #undef DEF_PROCESS_NODE
