@@ -67,6 +67,15 @@ inline constexpr base::Optional<RootIndex> UniqueMapOfInstanceType(
 
 #if V8_STATIC_ROOTS_BOOL
 
+// Maps for primitive objectsare allocated in r/o space. The upper limit of
+// these map addresses can be used to distinguish primitive objects from js
+// receiver types. Actual value chosen such that it can be encoded as arm64
+// immediate.
+constexpr Tagged_t kNonJsReceiverMapLimit = 0x10000;
+static_assert(kNonJsReceiverMapLimit >
+              StaticReadOnlyRootsPointerTable[static_cast<size_t>(
+                  RootIndex::kLastReadOnlyRoot)]);
+
 // Manually curated list of instance type ranges which are associated with a
 // unique range of map addresses on the read only heap. Both ranges are
 // inclusive.
@@ -136,6 +145,7 @@ inline bool CheckInstanceMapRange(RootIndexRange expected, Map map) {
 #else
 
 inline bool MayHaveMapCheckFastCase(InstanceType type) { return false; }
+constexpr Tagged_t kNonJsReceiverMapLimit = 0x0;
 
 #endif  // V8_STATIC_ROOTS_BOOL
 
