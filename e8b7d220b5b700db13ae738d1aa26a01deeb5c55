@@ -1344,6 +1344,30 @@
       },
       "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f04461c_4c1efa5d",
+        "filename": "test/mjsunit/wasm/wasm-wrapper-inlining.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-02T11:33:54Z",
+      "side": 1,
+      "message": "It\u0027s still there :-)",
+      "parentUuid": "991c130a_f540c5d5",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
