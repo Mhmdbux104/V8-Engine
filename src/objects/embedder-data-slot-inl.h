@@ -57,7 +57,8 @@ void EmbedderDataSlot::store_smi(Smi value) {
 // static
 void EmbedderDataSlot::store_tagged(EmbedderDataArray array, int entry_index,
                                     Object value) {
-#ifdef V8_COMPRESS_POINTERS
+#if defined(V8_COMPRESS_POINTERS) && \
+    defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE)
   CHECK(value.IsSmi() || V8HeapCompressionScheme::GetPtrComprCageBaseAddress(
                              value.ptr()) == V8HeapCompressionScheme::base());
 #endif
@@ -75,7 +76,8 @@ void EmbedderDataSlot::store_tagged(EmbedderDataArray array, int entry_index,
 // static
 void EmbedderDataSlot::store_tagged(JSObject object, int embedder_field_index,
                                     Object value) {
-#ifdef V8_COMPRESS_POINTERS
+#if defined(V8_COMPRESS_POINTERS) && \
+    defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE)
   CHECK(value.IsSmi() || V8HeapCompressionScheme::GetPtrComprCageBaseAddress(
                              value.ptr()) == V8HeapCompressionScheme::base());
 #endif
