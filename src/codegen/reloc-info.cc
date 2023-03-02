@@ -479,6 +479,15 @@ void RelocInfo::Print(Isolate* isolate, std::ostream& os) {
     os << ")  (" << reinterpret_cast<const void*>(target_address()) << ")";
   } else if (IsConstPool(rmode_)) {
     os << " (size " << static_cast<int>(data_) << ")";
+  } else if (IsWasmStubCall(rmode_)) {
+    Address addr = target_address();
+    Builtin builtin = OffHeapInstructionStream::TryLookupCode(isolate, addr);
+    os << "  (";
+    // TODO(mliedtke): Is it gauranteed that every wasm stub call is a built-in?
+    if (Builtins::IsBuiltinId(builtin)) {
+      os << Builtins::name(builtin) << ")  (";
+    }
+    os << reinterpret_cast<const void*>(addr) << ")";
   }
 
   os << "\n";
@@ -522,6 +531,7 @@ void RelocInfo::Verify(Isolate* isolate) {
           OffHeapInstructionStream::TryLookupCode(isolate, addr)));
       break;
     }
+    case WASM_STUB_CALL:
     case NEAR_BUILTIN_ENTRY: {
       Address addr = target_address();
       CHECK_NE(addr, kNullAddress);
@@ -539,7 +549,6 @@ void RelocInfo::Verify(Isolate* isolate) {
     case CONST_POOL:
     case VENEER_POOL:
     case WASM_CALL:
-    case WASM_STUB_CALL:
     case NO_INFO:
       break;
     case NUMBER_OF_MODES:
