@@ -40,6 +40,8 @@
 #include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
 #include "src/date/date.h"
 #include "src/debug/debug-frames.h"
+#include "src/objects/instance-type-inl.h"
+#include "src/objects/instance-type.h"
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/debug/debug-wasm-objects.h"
 #include "src/wasm/stacks.h"
@@ -4110,7 +4112,16 @@ void Isolate::VerifyStaticRoots() {
     INSTANCE_TYPE_CHECKERS_RANGE(INSTANCE_TYPE_CHECKER_RANGE)
 #undef INSTANCE_TYPE_CHECKER_RANGE
 
-    if (InstanceTypeChecker::IsString(map)) {
+    // This limit is used in various places as a fast IsJSReceiver check.
+    CHECK_IMPLIES(
+        InstanceTypeChecker::IsPrimitiveHeapObject(map.instance_type()),
+        V8HeapCompressionScheme::CompressTagged(map.ptr()) <
+            InstanceTypeChecker::kNonJsReceiverMapLimit);
+    CHECK_IMPLIES(InstanceTypeChecker::IsJSReceiver(map.instance_type()),
+                  V8HeapCompressionScheme::CompressTagged(map.ptr()) >
+                      InstanceTypeChecker::kNonJsReceiverMapLimit);
+
+    if (InstanceTypeChecker::IsString(map.instance_type())) {
       CHECK_EQ(InstanceTypeChecker::IsExternalString(map),
                InstanceTypeChecker::IsExternalString(map.instance_type()));
       CHECK_EQ(InstanceTypeChecker::IsInternalizedString(map),
