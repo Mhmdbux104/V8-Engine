@@ -43,7 +43,7 @@ InterpreterAssemblerTest::InterpreterAssemblerForTest::
   if (Bytecodes::ReadsAccumulator(bytecode())) {
     GetAccumulator();
   }
-  if (Bytecodes::WritesAccumulator(bytecode())) {
+  if (Bytecodes::WritesOrKillsAccumulator(bytecode())) {
     SetAccumulator(NullConstant());
   }
   if (Bytecodes::WritesImplicitRegister(bytecode())) {

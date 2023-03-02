@@ -165,6 +165,13 @@ void InterpreterAssembler::SetAccumulator(TNode<Object> value) {
   accumulator_ = value;
 }
 
+void InterpreterAssembler::KillAccumulator(TNode<Object> kill_value) {
+  DCHECK(Bytecodes::KillsAccumulator(bytecode_));
+  implicit_register_use_ =
+      implicit_register_use_ | ImplicitRegisterUse::kKillAccumulator;
+  accumulator_ = kill_value;
+}
+
 TNode<Context> InterpreterAssembler::GetContext() {
   return CAST(LoadRegister(Register::current_context()));
 }

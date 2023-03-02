@@ -74,6 +74,7 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   // Accumulator.
   TNode<Object> GetAccumulator();
   void SetAccumulator(TNode<Object> value);
+  void KillAccumulator(TNode<Object> kill_value);
 
   // Context.
   TNode<Context> GetContext();

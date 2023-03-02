@@ -114,8 +114,10 @@ enum class ImplicitRegisterUse : uint8_t {
   kNone = 0,
   kReadAccumulator = 1 << 0,
   kWriteAccumulator = 1 << 1,
-  kWriteShortStar = 1 << 2,
+  kKillAccumulator = 1 << 2,
+  kWriteShortStar = 1 << 3,
   kReadWriteAccumulator = kReadAccumulator | kWriteAccumulator,
+  kReadAndKillAccumulator = kReadAccumulator | kKillAccumulator,
   kReadAccumulatorWriteShortStar = kReadAccumulator | kWriteShortStar
 };
 
@@ -185,6 +187,23 @@ class BytecodeOperands : public AllStatic {
       ImplicitRegisterUse implicit_register_use) {
     return (implicit_register_use & ImplicitRegisterUse::kWriteAccumulator) ==
            ImplicitRegisterUse::kWriteAccumulator;
+  }
+
+  // Returns true if |implicit_register_use| kills the
+  // accumulator.
+  static constexpr bool KillsAccumulator(
+      ImplicitRegisterUse implicit_register_use) {
+    return (implicit_register_use & ImplicitRegisterUse::kKillAccumulator) ==
+           ImplicitRegisterUse::kKillAccumulator;
+  }
+
+  // Returns true if |implicit_register_use| writes or kills the
+  // accumulator.
+  static constexpr bool WritesOrKillsAccumulator(
+      ImplicitRegisterUse implicit_register_use) {
+    return (implicit_register_use & (ImplicitRegisterUse::kWriteAccumulator |
+                                     ImplicitRegisterUse::kKillAccumulator)) !=
+           ImplicitRegisterUse::kNone;
   }
 
   // Returns true if |implicit_register_use| writes to a

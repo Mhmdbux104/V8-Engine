@@ -105,8 +105,8 @@ namespace interpreter {
     OperandType::kIdx)                                                         \
   V(LdaGlobalInsideTypeof, ImplicitRegisterUse::kWriteAccumulator,             \
     OperandType::kIdx, OperandType::kIdx)                                      \
-  V(StaGlobal, ImplicitRegisterUse::kReadWriteAccumulator, OperandType::kIdx,  \
-    OperandType::kIdx)                                                         \
+  V(StaGlobal, ImplicitRegisterUse::kReadAndKillAccumulator,                   \
+    OperandType::kIdx, OperandType::kIdx)                                      \
                                                                                \
   /* Context operations */                                                     \
   V(StaContextSlot, ImplicitRegisterUse::kReadAccumulator, OperandType::kReg,  \
@@ -144,16 +144,16 @@ namespace interpreter {
     OperandType::kImm, OperandType::kUImm)                                     \
                                                                                \
   /* Propery stores (StoreIC) operations */                                    \
-  V(SetNamedProperty, ImplicitRegisterUse::kReadWriteAccumulator,              \
+  V(SetNamedProperty, ImplicitRegisterUse::kReadAndKillAccumulator,            \
     OperandType::kReg, OperandType::kIdx, OperandType::kIdx)                   \
-  V(DefineNamedOwnProperty, ImplicitRegisterUse::kReadWriteAccumulator,        \
+  V(DefineNamedOwnProperty, ImplicitRegisterUse::kReadAndKillAccumulator,      \
     OperandType::kReg, OperandType::kIdx, OperandType::kIdx)                   \
-  V(SetKeyedProperty, ImplicitRegisterUse::kReadWriteAccumulator,              \
+  V(SetKeyedProperty, ImplicitRegisterUse::kReadAndKillAccumulator,            \
     OperandType::kReg, OperandType::kReg, OperandType::kIdx)                   \
-  V(DefineKeyedOwnProperty, ImplicitRegisterUse::kReadWriteAccumulator,        \
+  V(DefineKeyedOwnProperty, ImplicitRegisterUse::kReadAndKillAccumulator,      \
     OperandType::kReg, OperandType::kReg, OperandType::kFlag8,                 \
     OperandType::kIdx)                                                         \
-  V(StaInArrayLiteral, ImplicitRegisterUse::kReadWriteAccumulator,             \
+  V(StaInArrayLiteral, ImplicitRegisterUse::kReadAndKillAccumulator,           \
     OperandType::kReg, OperandType::kReg, OperandType::kIdx)                   \
   V(DefineKeyedOwnPropertyInLiteral, ImplicitRegisterUse::kReadAccumulator,    \
     OperandType::kReg, OperandType::kReg, OperandType::kFlag8,                 \
@@ -395,7 +395,7 @@ namespace interpreter {
                                                                                \
   /* Complex flow control For..in */                                           \
   V(ForInEnumerate, ImplicitRegisterUse::kWriteAccumulator, OperandType::kReg) \
-  V(ForInPrepare, ImplicitRegisterUse::kReadWriteAccumulator,                  \
+  V(ForInPrepare, ImplicitRegisterUse::kReadAndKillAccumulator,                \
     OperandType::kRegOutTriple, OperandType::kIdx)                             \
   V(ForInContinue, ImplicitRegisterUse::kWriteAccumulator, OperandType::kReg,  \
     OperandType::kReg)                                                         \
@@ -653,6 +653,17 @@ class V8_EXPORT_PRIVATE Bytecodes final : public AllStatic {
   // Returns true if |bytecode| writes the accumulator.
   static bool WritesAccumulator(Bytecode bytecode) {
     return BytecodeOperands::WritesAccumulator(
+        GetImplicitRegisterUse(bytecode));
+  }
+
+  // Returns true if |bytecode| writes the accumulator.
+  static bool KillsAccumulator(Bytecode bytecode) {
+    return BytecodeOperands::KillsAccumulator(GetImplicitRegisterUse(bytecode));
+  }
+
+  // Returns true if |bytecode| writes the accumulator.
+  static bool WritesOrKillsAccumulator(Bytecode bytecode) {
+    return BytecodeOperands::WritesOrKillsAccumulator(
         GetImplicitRegisterUse(bytecode));
   }
 

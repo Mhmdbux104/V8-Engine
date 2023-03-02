@@ -21,8 +21,12 @@ const char* ImplicitRegisterUseToString(
       return "ReadAccumulator";
     case ImplicitRegisterUse::kWriteAccumulator:
       return "WriteAccumulator";
+    case ImplicitRegisterUse::kKillAccumulator:
+      return "KillAccumulator";
     case ImplicitRegisterUse::kWriteShortStar:
       return "WriteShortStar";
+    case ImplicitRegisterUse::kReadAndKillAccumulator:
+      return "ReadAndKillAccumulator";
     case ImplicitRegisterUse::kReadWriteAccumulator:
       return "ReadWriteAccumulator";
     case ImplicitRegisterUse::kReadAccumulatorWriteShortStar:
