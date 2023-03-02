@@ -112,6 +112,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1847f3bd_a17f9b96",
+        "filename": "test/message/wasm-trace-memory64.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-03-02T13:01:49Z",
+      "side": 1,
+      "message": "`wasmSignedLeb` cannot handle numbers which are too long. I may use a const array instead.",
+      "parentUuid": "162e38b6_b94df4e6",
+      "range": {
+        "startLine": 14,
+        "startChar": 52,
+        "endLine": 14,
+        "endChar": 80
+      },
+      "revId": "ca289a6bc47204ec30b27aedadfdfba2a7675619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30091cee_cad7b264",
         "filename": "test/message/wasm-trace-memory64.js",
         "patchSetId": 2
@@ -176,6 +200,24 @@
       "side": 1,
       "message": "Yeah, we should allow OOM here. But if we do so, it may still fails for mismatch between the expected output info and messages of OOM. Is there a routine to handle such cases? Maybe I can follow it.",
       "parentUuid": "c5907d36_dbd4c93c",
+      "revId": "ca289a6bc47204ec30b27aedadfdfba2a7675619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abeafe27_810d45b7",
+        "filename": "test/message/wasm-trace-memory64.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-03-02T13:01:49Z",
+      "side": 1,
+      "message": "It looks like that we may have to skip these test cases on 32-bit machines.",
+      "parentUuid": "b0292fd7_e0c7b92d",
       "revId": "ca289a6bc47204ec30b27aedadfdfba2a7675619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
