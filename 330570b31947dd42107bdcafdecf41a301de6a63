@@ -16,6 +16,23 @@
       "message": "test comment",
       "revId": "330570b31947dd42107bdcafdecf41a301de6a63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c0b692_6a9adf24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-03-02T16:43:12Z",
+      "side": 1,
+      "message": "test comment",
+      "revId": "330570b31947dd42107bdcafdecf41a301de6a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
