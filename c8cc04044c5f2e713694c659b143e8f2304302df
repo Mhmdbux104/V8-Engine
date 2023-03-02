@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5a1fb26_23a663b7",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6436,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-02T09:31:09Z",
+      "side": 1,
+      "message": "they don\u0027t necessarily always need to have them (like the BranchIfRoot that is part of the generator switch), but these ones are called from bytecode generated branches (the JumpIfUndefinedOrNull bytecode)",
+      "parentUuid": "bb945dac_c2328d67",
+      "range": {
+        "startLine": 6436,
+        "startChar": 39,
+        "endLine": 6436,
+        "endChar": 64
+      },
+      "revId": "c8cc04044c5f2e713694c659b143e8f2304302df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "932d5198_c6a54ed8",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 4
