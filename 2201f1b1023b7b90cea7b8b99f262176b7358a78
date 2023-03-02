@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d971900b_0d220c4e",
+        "filename": "gni/v8.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1123071
+      },
+      "writtenOn": "2023-03-02T15:06:30Z",
+      "side": 1,
+      "message": "As described offline. is_ios !\u003d (target_os \u003d\u003d \"ios\")... is_ios \u003d\u003d (host_os \u003d\u003d \"ios\") \n\nAnd this is problematic for mksnapshot. I\u0027ve left a comment to clarify this.",
+      "parentUuid": "8c9725ba_9b5339fd",
+      "revId": "2201f1b1023b7b90cea7b8b99f262176b7358a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17ea8223_bb0cd0ac",
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "17ea8223_bb0cd0ac",
+      "revId": "2201f1b1023b7b90cea7b8b99f262176b7358a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bedd972_59d91f57",
+        "filename": "gni/v8.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1123071
+      },
+      "writtenOn": "2023-03-02T15:06:30Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "16449a9c_012eb569",
       "revId": "2201f1b1023b7b90cea7b8b99f262176b7358a78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
