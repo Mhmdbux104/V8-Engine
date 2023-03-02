@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c6fb9bc_80ee2ad2",
+        "filename": "src/codegen/reloc-info.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T18:04:59Z",
+      "side": 1,
+      "message": "This was wrong. Right now I guess we don\u0027t need to do anything in here for any visitor.",
+      "range": {
+        "startLine": 330,
+        "startChar": 15,
+        "endLine": 330,
+        "endChar": 33
+      },
+      "revId": "edf5b19896683f3c5979b02dd24c39abe53a3711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

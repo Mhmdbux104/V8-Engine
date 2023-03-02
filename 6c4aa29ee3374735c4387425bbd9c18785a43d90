@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "143d93c3_9d737aaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T18:04:59Z",
+      "side": 1,
+      "message": "I updated the codegen for relocation of calls to wasm builtins (traps) from JS.",
+      "revId": "6c4aa29ee3374735c4387425bbd9c18785a43d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ca3c0e5_13085042",
+        "filename": "src/codegen/arm/assembler-arm-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T18:04:59Z",
+      "side": 1,
+      "message": "This is only for the verification. It seems that on arm 32bit we don\u0027t have to update the jump targets.",
+      "revId": "6c4aa29ee3374735c4387425bbd9c18785a43d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f84f6462_d73bae33",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T18:04:59Z",
+      "side": 1,
+      "message": "Any comment appreciated, given the verification I added below it seems that this is guaranteed?",
+      "revId": "6c4aa29ee3374735c4387425bbd9c18785a43d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
