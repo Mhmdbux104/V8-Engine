@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c606e48e_d152a894",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-02T09:39:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36537664_c54496ae",
+      "range": {
+        "startLine": 801,
+        "startChar": 32,
+        "endLine": 801,
+        "endChar": 33
+      },
+      "revId": "42990840b957bd0d894df79f9885a159b5e9db71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b040f797_7940ac5a",
@@ -101,6 +125,30 @@
       "writtenOn": "2023-03-02T09:30:20Z",
       "side": 1,
       "message": "Here and below: With the CL I just landed, I think this can never be 0 here.",
+      "range": {
+        "startLine": 646,
+        "startChar": 6,
+        "endLine": 646,
+        "endChar": 12
+      },
+      "revId": "42990840b957bd0d894df79f9885a159b5e9db71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05c152e7_9bd530da",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-02T09:39:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b040f797_7940ac5a",
       "range": {
         "startLine": 646,
         "startChar": 6,
@@ -171,6 +219,30 @@
       "writtenOn": "2023-03-02T09:30:20Z",
       "side": 1,
       "message": "Are you sure this always holds? For full GCs we do still update everywhere and not just in the intercepted visitors.",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "42990840b957bd0d894df79f9885a159b5e9db71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec770589_92e5093a",
+        "filename": "src/heap/pretenuring-handler-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-02T09:39:37Z",
+      "side": 1,
+      "message": "We only reach this DCHECK if there was a valid memento.\nI believe we should never have a valid memento in any other case (based on what we saw in the code, the bots and running octane locally).",
+      "parentUuid": "5e6c5b6c_f0bfb9d3",
       "range": {
         "startLine": 37,
         "startChar": 13,
