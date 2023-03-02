@@ -1307,6 +1307,8 @@ Node* ScheduleBuilder::ProcessOperation(const BranchOp& op) {
     case BranchHint::kFalse:
       true_block->set_deferred(false);
       break;
+    default:
+      break;
   }
   current_block = nullptr;
   return nullptr;
