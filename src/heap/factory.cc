@@ -2503,7 +2503,8 @@ Handle<Code> Factory::NewOffHeapTrampolineFor(Handle<Code> code,
   CHECK(Builtins::IsIsolateIndependentBuiltin(*code));
 
   const int no_flags = 0;
-  Handle<Code> off_heap_trampoline = NewCode(no_flags, AllocationType::kOld);
+  Handle<Code> off_heap_trampoline =
+      NewCode(no_flags, AllocationType::kReadOnly);
 
   off_heap_trampoline->initialize_flags(code->kind(), code->builtin_id(),
                                         code->is_turbofanned());

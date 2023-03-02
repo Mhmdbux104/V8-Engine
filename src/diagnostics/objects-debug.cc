@@ -1092,7 +1092,7 @@ void PropertyCell::PropertyCellVerify(Isolate* isolate) {
 
 void Code::CodeVerify(Isolate* isolate) {
   CHECK(IsCode());
-  if (raw_instruction_stream() != Smi::zero()) {
+  if (has_instruction_stream()) {
     InstructionStream istream = instruction_stream();
     CHECK_EQ(istream.kind(), kind());
     CHECK_EQ(istream.builtin_id(), builtin_id());
@@ -1100,7 +1100,7 @@ void Code::CodeVerify(Isolate* isolate) {
 
     // Ensure the cached code entry point corresponds to the InstructionStream
     // object associated with this Code.
-#ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+#ifdef V8_COMPRESS_POINTERS
     if (V8_SHORT_BUILTIN_CALLS_BOOL) {
       if (istream.instruction_start() == code_entry_point()) {
         // Most common case, all good.
@@ -1122,7 +1122,7 @@ void Code::CodeVerify(Isolate* isolate) {
     }
 #else
     CHECK_EQ(istream.instruction_start(), code_entry_point());
-#endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+#endif  // V8_COMPRESS_POINTERS
   }
 }
 
