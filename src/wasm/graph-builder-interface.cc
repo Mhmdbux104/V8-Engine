@@ -1148,6 +1148,12 @@ class WasmGraphBuildingInterface {
     builder_->TableFill(imm.index, start.node, value.node, count.node);
   }
 
+  void MemoryDiscard(FullDecoder* decoder, const Value& value, Value* result) {
+    SetAndTypeNode(result, builder_->MemoryDiscard(value.node));
+    // Always reload the instance cache after discarding memory.
+    LoadContextIntoSsa(ssa_env_, decoder);
+  }
+
   void StructNew(FullDecoder* decoder, const StructIndexImmediate& imm,
                  const Value& rtt, const Value args[], Value* result) {
     uint32_t field_count = imm.struct_type->field_count();

@@ -464,6 +464,7 @@ class WasmGraphBuilder {
   Node* TableGrow(uint32_t table_index, Node* value, Node* delta);
   Node* TableSize(uint32_t table_index);
   void TableFill(uint32_t table_index, Node* start, Node* value, Node* count);
+  Node* MemoryDiscard(Node* input);
 
   Node* StructNew(uint32_t struct_index, const wasm::StructType* type,
                   Node* rtt, base::Vector<Node*> fields);

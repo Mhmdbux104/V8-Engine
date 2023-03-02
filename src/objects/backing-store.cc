@@ -597,6 +597,13 @@ void BackingStore::RemoveSharedWasmMemoryObjects(Isolate* isolate) {
 void BackingStore::UpdateSharedWasmMemoryObjects(Isolate* isolate) {
   GlobalBackingStoreRegistry::UpdateSharedWasmMemoryObjects(isolate);
 }
+
+base::Optional<size_t> BackingStore::DiscardWasmMemory(Isolate* isolate,
+                                                       size_t pages,
+                                                       size_t old_pages) {
+  DCHECK(is_wasm_memory_ && !is_shared_);
+  return old_pages;
+}
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 // Commit already reserved memory (for RAB backing stores (not shared)).

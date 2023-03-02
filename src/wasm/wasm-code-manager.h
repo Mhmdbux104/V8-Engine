@@ -68,6 +68,7 @@ struct WasmModule;
   V(WasmGetOwnProperty)                  \
   V(WasmRefFunc)                         \
   V(WasmMemoryGrow)                      \
+  V(WasmMemoryDiscard)                   \
   V(WasmTableInit)                       \
   V(WasmTableCopy)                       \
   V(WasmTableFill)                       \

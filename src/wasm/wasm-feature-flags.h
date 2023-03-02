@@ -59,7 +59,12 @@
   /* Reference-Typed Strings Proposal. */                                      \
   /* https://github.com/WebAssembly/stringref */                               \
   /* V8 side owner: jkummerow */                                               \
-  V(stringref, "reference-typed strings", false)
+  V(stringref, "reference-typed strings", false)                               \
+                                                                               \
+  /* Memory Control Proposal. */                                               \
+  /* https://github.com/WebAssembly/memory-control */                          \
+  /* V8 side owner: gdeepti */                                                 \
+  V(memory_control, "memory control", false)
 
 // #############################################################################
 // Staged features (disabled by default, but enabled via --wasm-staging (also

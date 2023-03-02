@@ -981,6 +981,42 @@ int32_t WasmMemoryObject::Grow(Isolate* isolate,
   return static_cast<int32_t>(old_pages);  // success
 }
 
+int32_t WasmMemoryObject::Discard(Isolate* isolate,
+                                  Handle<WasmMemoryObject> memory_object,
+                                  uint32_t pages) {
+  // TODO(v8:13787): Add interop with 64-bit memories.
+  TRACE_EVENT0("v8.wasm", "wasm.DiscardMemory");
+  Handle<JSArrayBuffer> old_buffer(memory_object->array_buffer(), isolate);
+  // Preemptively disable asm.js buffers, if we decide that we don't change the
+  // length as a final version of this API, we can remove this restriction.
+  if (old_buffer->is_asmjs_memory()) return -1;
+
+  std::shared_ptr<BackingStore> backing_store = old_buffer->GetBackingStore();
+  // Cannot discard memory that hasn't been allocated
+  if (!backing_store) return -1;
+  // TODO(v8:13787): Add interop with shared memories.
+  if (old_buffer->is_shared()) return -1;
+
+  size_t old_size = old_buffer->byte_length();
+  DCHECK_EQ(0, old_size % wasm::kWasmPageSize);
+  size_t old_pages = old_size / wasm::kWasmPageSize;
+  if (pages > old_pages) return -1;
+
+  base::Optional<size_t> result_inplace =
+      backing_store->DiscardWasmMemory(isolate, pages, old_pages);
+
+  if (result_inplace.has_value()) {
+    // TODO(v8:13787): Investigate if we should reflect this in a new
+    // JSARrayBuffer with reduced length.
+    DCHECK_EQ(result_inplace.value(), old_pages);
+    // Returning old_value is irrelevant for now because length doesn't change.
+    // If we decide that the length should change, return new length, if not
+    // only indicate success/failure of operation.
+    return static_cast<int32_t>(result_inplace.value());  // success
+  }
+  return -1;
+}
+
 // static
 MaybeHandle<WasmGlobalObject> WasmGlobalObject::New(
     Isolate* isolate, Handle<WasmInstanceObject> instance,

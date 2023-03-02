@@ -280,6 +280,9 @@ class WasmMemoryObject
   V8_EXPORT_PRIVATE static int32_t Grow(Isolate*, Handle<WasmMemoryObject>,
                                         uint32_t pages);
 
+  V8_EXPORT_PRIVATE static int32_t Discard(Isolate*, Handle<WasmMemoryObject>,
+                                           uint32_t pages);
+
   TQ_OBJECT_CONSTRUCTORS(WasmMemoryObject)
 };
 

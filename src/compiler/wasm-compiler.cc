@@ -5254,6 +5254,13 @@ void WasmGraphBuilder::TableFill(uint32_t table_index, Node* start, Node* value,
       count, value);
 }
 
+Node* WasmGraphBuilder::MemoryDiscard(Node* input) {
+  needs_stack_check_ = true;
+  // TODO(v8: ): This assumes 32-bit memory, handle 64-bit memory.
+  return gasm_->CallRuntimeStub(wasm::WasmCode::kWasmMemoryGrow,
+                                Operator::kNoThrow, input);
+}
+
 Node* WasmGraphBuilder::DefaultValue(wasm::ValueType type) {
   DCHECK(type.is_defaultable());
   switch (type.kind()) {

@@ -3472,6 +3472,12 @@ class LiftoffCompiler {
     }
   }
 
+  void MemoryDiscard(FullDecoder* decoder, const Value& value,
+                     Value* result_val) {
+    // TODO(v8:): Complete liftoff implementation, bailout until then
+    return unsupported(decoder, kMemoryControl, "memory_control");
+  }
+
   base::OwnedVector<DebugSideTable::Entry::Value>
   GetCurrentDebugSideTableEntries(
       FullDecoder* decoder,

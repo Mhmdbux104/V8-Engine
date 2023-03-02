@@ -167,6 +167,23 @@ RUNTIME_FUNCTION(Runtime_WasmMemoryGrow) {
   return Smi::FromInt(ret);
 }
 
+RUNTIME_FUNCTION(Runtime_WasmMemoryDiscard) {
+  ClearThreadInWasmScope flag_scope(isolate);
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  WasmInstanceObject instance = WasmInstanceObject::cast(args[0]);
+  // {delta_pages} is checked to be a positive smi in the WasmMemoryDiscard
+  // builtin which calls this runtime function.
+  uint32_t pages = args.positive_smi_value_at(1);
+
+  int ret = WasmMemoryObject::Discard(
+      isolate, handle(instance.memory_object(), isolate), pages);
+  // The WasmMemoryDiscard builtin which calls this runtime function expects us
+  // to always return a Smi.
+  DCHECK(!isolate->has_pending_exception());
+  return Smi::FromInt(ret);
+}
+
 RUNTIME_FUNCTION(Runtime_ThrowWasmError) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);

@@ -153,6 +153,11 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
 
   // Update all shared memory objects in this isolate (after a grow operation).
   static void UpdateSharedWasmMemoryObjects(Isolate* isolate);
+
+  // Discard committed Wasm memory.
+  base::Optional<size_t> DiscardWasmMemory(Isolate* isolate, size_t pages,
+                                           size_t old_pages);
+
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   // Returns the size of the external memory owned by this backing store.

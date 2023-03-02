@@ -1095,6 +1095,7 @@ struct ControlBase : public PcForErrors<ValidationTag::full_validation> {
     const Value& src, const Value& size)                                       \
   F(MemoryFill, const MemoryIndexImmediate& imm, const Value& dst,             \
     const Value& value, const Value& size)                                     \
+  F(MemoryDiscard, const Value& value, Value* result)                          \
   F(TableInit, const TableInitImmediate& imm, base::Vector<Value> args)        \
   F(ElemDrop, const IndexImmediate& imm)                                       \
   F(TableCopy, const TableCopyImmediate& imm, base::Vector<Value> args)        \
@@ -1491,6 +1492,7 @@ class WasmDecoder : public Decoder {
           break;
         }
         case kExprMemoryGrow:
+        case kExprMemoryDiscard:
         case kExprCallFunction:
         case kExprCallIndirect:
         case kExprCallRef:
@@ -2104,6 +2106,11 @@ class WasmDecoder : public Decoder {
             (ios.TableIndex(imm), ...);
             return length + imm.length;
           }
+          case kExprMemoryDiscard: {
+            MemoryIndexImmediate imm(decoder, pc + length, validate);
+            (ios.MemoryIndex(imm), ...);
+            return length + imm.length;
+          }
           default:
             // This path is only possible if we are validating.
             V8_ASSUME(ValidationTag::validate);
@@ -2477,6 +2484,8 @@ class WasmDecoder : public Decoder {
             return {2, 1};
           case kExprTableFill:
             return {3, 0};
+          case kExprMemoryDiscard:
+            return {1, 1};
           default: {
             sig = WasmOpcodes::Signature(opcode);
             DCHECK_NOT_NULL(sig);
@@ -3871,6 +3880,9 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     if (full_opcode == kExprTableGrow || full_opcode == kExprTableSize ||
         full_opcode == kExprTableFill) {
       this->detected_->Add(kFeature_reftypes);
+    }
+    if (full_opcode == kExprMemoryDiscard) {
+      this->detected_->Add(kFeature_memory_control);
     }
     trace_msg->AppendOpcode(full_opcode);
     return DecodeNumericOpcode(full_opcode, opcode_length);
@@ -6427,6 +6439,19 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
         Value start = Peek(2, 0, kWasmI32);
         CALL_INTERFACE_IF_OK_AND_REACHABLE(TableFill, imm, start, value, count);
         Drop(3);
+        return opcode_length + imm.length;
+      }
+      case kExprMemoryDiscard: {
+        MemoryIndexImmediate imm(this, this->pc_ + opcode_length, validate);
+        if (!this->Validate(this->pc_ + opcode_length, imm)) return 0;
+        // This opcode will not be emitted by the asm translator.
+        DCHECK_EQ(kWasmOrigin, this->module_->origin);
+        ValueType mem_type = this->module_->is_memory64 ? kWasmI64 : kWasmI32;
+        Value value = Peek(0, 0, mem_type);
+        Value result = CreateValue(mem_type);
+        CALL_INTERFACE_IF_OK_AND_REACHABLE(MemoryDiscard, value, &result);
+        Drop(value);
+        Push(result);
         return opcode_length + imm.length;
       }
       default:

@@ -2403,6 +2403,36 @@ void WebAssemblyMemoryGrow(const v8::FunctionCallbackInfo<v8::Value>& args) {
   return_value.Set(ret);
 }
 
+// WebAssembly.Memory.discard(num) -> num
+void WebAssemblyMemoryDiscard(const v8::FunctionCallbackInfo<v8::Value>& args) {
+  v8::Isolate* isolate = args.GetIsolate();
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  HandleScope scope(isolate);
+  ScheduledErrorThrower thrower(i_isolate, "WebAssembly.Memory.discard()");
+  Local<Context> context = isolate->GetCurrentContext();
+  EXTRACT_THIS(receiver, WasmMemoryObject);
+
+  uint32_t pages;
+  if (!EnforceUint32("Argument 0", args[0], context, &thrower, &pages)) {
+    return;
+  }
+
+  i::Handle<i::JSArrayBuffer> old_buffer(receiver->array_buffer(), i_isolate);
+
+  uint64_t old_pages64 = old_buffer->byte_length() / i::wasm::kWasmPageSize;
+  if (static_cast<uint64_t>(pages) > old_pages64) {
+    thrower.RangeError("Discard memory size exceeds current memory size");
+    return;
+  }
+  int32_t ret = i::WasmMemoryObject::Discard(i_isolate, receiver, pages);
+  if (ret == -1) {
+    thrower.RangeError("Unable to discard memory");
+    return;
+  }
+  v8::ReturnValue<v8::Value> return_value = args.GetReturnValue();
+  return_value.Set(ret);
+}
+
 // WebAssembly.Memory.buffer -> ArrayBuffer
 void WebAssemblyMemoryGetBuffer(
     const v8::FunctionCallbackInfo<v8::Value>& args) {
@@ -3032,6 +3062,9 @@ void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
   if (enabled_features.has_type_reflection()) {
     InstallFunc(isolate, memory_proto, "type", WebAssemblyMemoryType, 0, false,
                 NONE, SideEffectType::kHasNoSideEffect);
+  }
+  if (enabled_features.has_memory_control()) {
+    InstallFunc(isolate, memory_proto, "discard", WebAssemblyMemoryDiscard, 1);
   }
 
   // Setup Global

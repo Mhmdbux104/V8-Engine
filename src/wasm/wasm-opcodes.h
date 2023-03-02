@@ -593,7 +593,8 @@ bool V8_EXPORT_PRIVATE IsJSCompatibleSignature(const FunctionSig* sig);
   V(TableInit, 0xfc0c, v_iii, "table.init")                \
   V(ElemDrop, 0xfc0d, v_v, "elem.drop")                    \
   V(TableCopy, 0xfc0e, v_iii, "table.copy")                \
-  V(TableSize, 0xfc10, i_v, "table.size")
+  V(TableSize, 0xfc10, i_v, "table.size")                  \
+  V(MemoryDiscard, 0xfc12, i_i, "memory.discard")
 
 #define FOREACH_NUMERIC_OPCODE_VARIADIC(V)                \
   V(MemoryInit, 0xfc08, _, "memory.init")                 \
