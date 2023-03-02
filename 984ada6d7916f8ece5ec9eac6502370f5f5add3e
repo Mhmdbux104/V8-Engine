@@ -16,6 +16,23 @@
       "message": "Fixed.",
       "revId": "984ada6d7916f8ece5ec9eac6502370f5f5add3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9feff38_ed8e5a75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-03-02T21:44:36Z",
+      "side": 1,
+      "message": "OWNERS stamp for src/compiler",
+      "revId": "984ada6d7916f8ece5ec9eac6502370f5f5add3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
