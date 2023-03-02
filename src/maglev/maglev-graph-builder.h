@@ -277,6 +277,8 @@ class MaglevGraphBuilder {
     return compilation_unit_->graph_labeller();
   }
 
+  DeoptFrame GetLatestCheckpointedFrame();
+
  private:
   class CallSpeculationScope;
   class LazyDeoptContinuationScope;
@@ -850,6 +852,10 @@ class MaglevGraphBuilder {
   }
 
   ValueNode* GetTaggedValue(ValueNode* value) {
+    if (Phi* phi = value->TryCast<Phi>()) {
+      phi->RecordAndPropagateUseRepr(ValueRepresentation::kTagged);
+    }
+
     switch (value->properties().value_representation()) {
       case ValueRepresentation::kWord64:
         UNREACHABLE();
@@ -985,6 +991,10 @@ class MaglevGraphBuilder {
   }
 
   ValueNode* GetInt32(ValueNode* value) {
+    if (Phi* phi = value->TryCast<Phi>()) {
+      phi->RecordAndPropagateUseRepr(ValueRepresentation::kInt32);
+    }
+
     switch (value->properties().value_representation()) {
       case ValueRepresentation::kWord64:
         UNREACHABLE();
@@ -1031,6 +1041,10 @@ class MaglevGraphBuilder {
   }
 
   ValueNode* GetFloat64(ValueNode* value) {
+    if (Phi* phi = value->TryCast<Phi>()) {
+      phi->RecordAndPropagateUseRepr(ValueRepresentation::kFloat64);
+    }
+
     switch (value->properties().value_representation()) {
       case ValueRepresentation::kWord64:
         UNREACHABLE();
@@ -1212,7 +1226,6 @@ class MaglevGraphBuilder {
   }
 
   DeoptFrame* GetParentDeoptFrame();
-  DeoptFrame GetLatestCheckpointedFrame();
   DeoptFrame GetDeoptFrameForLazyDeopt();
   DeoptFrame GetDeoptFrameForLazyDeoptHelper(
       LazyDeoptContinuationScope* continuation_scope,
