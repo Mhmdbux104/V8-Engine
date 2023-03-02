@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50565cef_f270715b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-02T16:55:35Z",
+      "side": 1,
+      "message": "PTAL,\n\n+leszek for baseline/* and maglev/*\n\nPotentially open issues:\n\n1. Should I also add some sort of check to the effect control linearizer (like I did in macro assembler)? If yes, how?\n2. In C++ Object::IsJSReceiver is (thanks to torque) often called on random objects. So I abstained from adding the optimization there. Suggestions for where the optimization could help in C++, so I could use it on an opt-in basis?",
+      "revId": "bae276ce720e05957a4c44db6482756a163a7a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
