@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b0f17c8_ad86e237",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-02T08:38:33Z",
+      "side": 1,
+      "message": "As discussed offline: All alternatives don\u0027t look much better. Keeping it for now.",
+      "parentUuid": "e4f0082a_ef889f94",
+      "range": {
+        "startLine": 593,
+        "startChar": 0,
+        "endLine": 609,
+        "endChar": 22
+      },
+      "revId": "b3b6a512d2476fbd43e67f60a3d0114cc9a33fad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "395e5d34_691a98a3",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-02T07:43:39Z",
       "side": 1,
       "message": "Would it make sense to have a shorter way of writing this? Adding overloads for HeapConstant maybe so that we can write just `factory_-\u003etrue_value()` and let the assembler create the Constant? Or add a `TrueConstant` to the assembler?\n(feel free to do this later or not do it at all ;) )",
+      "range": {
+        "startLine": 614,
+        "startChar": 41,
+        "endLine": 614,
+        "endChar": 78
+      },
+      "revId": "b3b6a512d2476fbd43e67f60a3d0114cc9a33fad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8a59f04_e6dfd1d8",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-02T08:38:33Z",
+      "side": 1,
+      "message": "I have thought about this, too. I think it is not too bad that this is obvious here that this is a `HeapConstant`. I think we have places where `TrueConstant` is `Int32Constant(1)` and such ... so I think the few additional characters are worth the additional clarity. Something like `HeapConstant_True` maybe to keep the clarity. I\u0027ll consider adding this in any following CL.",
+      "parentUuid": "395e5d34_691a98a3",
       "range": {
         "startLine": 614,
         "startChar": 41,
