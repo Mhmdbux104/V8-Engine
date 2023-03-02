@@ -69,15 +69,13 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
     UNREACHABLE();
   }
 
-  V8_INLINE void VisitCodeTarget(InstructionStream host,
-                                 RelocInfo* rinfo) final {
+  V8_INLINE void VisitCodeTarget(Code host, RelocInfo* rinfo) final {
     InstructionStream target =
         InstructionStream::FromTargetAddress(rinfo->target_address());
     HandleSlot(host, FullHeapObjectSlot(&target), target);
   }
-  V8_INLINE void VisitEmbeddedPointer(InstructionStream host,
-                                      RelocInfo* rinfo) final {
-    PtrComprCageBase cage_base = host.main_cage_base();
+  V8_INLINE void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) final {
+    PtrComprCageBase cage_base = GetPtrComprCageBase(host);
     HeapObject heap_object = rinfo->target_object(cage_base);
     HandleSlot(host, FullHeapObjectSlot(&heap_object), heap_object);
   }
@@ -712,18 +710,19 @@ void Scavenger::ScavengePage(MemoryChunk* page) {
   }
 
   RememberedSet<OLD_TO_NEW>::IterateTyped(
-      page, [this, page, record_old_to_shared_slots](SlotType slot_type,
-                                                     Address slot_address) {
+      page,
+      [this, page, record_old_to_shared_slots](
+          SlotType slot_type, Address code_address, Address slot_address) {
         return UpdateTypedSlotHelper::UpdateTypedSlot(
             heap_, slot_type, slot_address,
-            [this, page, slot_type, slot_address,
+            [this, page, slot_type, code_address, slot_address,
              record_old_to_shared_slots](FullMaybeObjectSlot slot) {
               SlotCallbackResult result = CheckAndScavengeObject(heap(), slot);
               // A new space string might have been promoted into the shared
               // heap during GC.
               if (record_old_to_shared_slots) {
-                CheckOldToNewSlotForSharedTyped(page, slot_type, slot_address,
-                                                *slot);
+                CheckOldToNewSlotForSharedTyped(page, slot_type, code_address,
+                                                slot_address, *slot);
               }
               return result;
             });
@@ -870,18 +869,19 @@ void Scavenger::CheckOldToNewSlotForSharedUntyped(MemoryChunk* chunk,
 
 void Scavenger::CheckOldToNewSlotForSharedTyped(MemoryChunk* chunk,
                                                 SlotType slot_type,
+                                                Address code_address,
                                                 Address slot_address,
                                                 MaybeObject new_target) {
   HeapObject heap_object;
 
   if (new_target.GetHeapObject(&heap_object) &&
       heap_object.InSharedWritableHeap()) {
-    const uintptr_t offset = slot_address - chunk->address();
+    const uintptr_t offset = code_address - chunk->address();
     DCHECK_LT(offset, static_cast<uintptr_t>(TypedSlotSet::kMaxOffset));
 
     base::MutexGuard guard(chunk->mutex());
-    RememberedSet<OLD_TO_SHARED>::InsertTyped(chunk, slot_type,
-                                              static_cast<uint32_t>(offset));
+    RememberedSet<OLD_TO_SHARED>::InsertTyped(
+        chunk, slot_type, static_cast<uint32_t>(offset), code_address);
   }
 }
 
