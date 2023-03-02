@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea60b53f_425b6d96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-02T08:28:05Z",
+      "side": 1,
+      "message": "Thanks for the rebase, LGTM from my side (but I am not an owner here).",
+      "revId": "fcfd1a2d8e53f8603b67bf6102d5ce6ad4950180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
