@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e8e59f5_7a8ce4c1",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3108,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-03-02T09:24:51Z",
+      "side": 1,
+      "message": "Oh, the CQ has found some subtle incompatibility on arm. It requires `GpRegPair` in  `I64Binop`, maybe we have to use such a pair to make `emit_i64_add` possible on arm.",
+      "parentUuid": "51120d75_b0a0bce1",
+      "revId": "30c4dccc06b120829909f0d9a8ac3333f3788103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b31c619a_a29cbe03",
         "filename": "test/message/wasm-trace-memory64-liftoff.js",
         "patchSetId": 1
