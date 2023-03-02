@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68dd1f7f_9f4cd65b",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "I think this is all the weird design of the `TVARIABLE` thing (e.g. check `builtins-array-gen.cc` that has 17 of these but not a single phi).\nI think this a helper to not have phis but instead something that looks like a variable which you can just assign to (see line 41 `context_result \u003d context_js`) and it will lower to something like a phi?\nIt seems to be used like this in many examples and `CodeAssemblerLabel` doesn\u0027t support having types / nodes flowing into them.",
+      "parentUuid": "64d2d15c_875946ad",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b04080b_ccecce04",
         "filename": "src/builtins/builtins-wasm-gen.cc",
         "patchSetId": 18
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-01T14:20:23Z",
       "side": 1,
       "message": "just:\n```\n  TNode\u003cNativeContext\u003e context_js \u003d LoadNativeContext(context);\n```\n(`WasmBuiltinsAssembler` inherits from `CodeStubAssembler`, which defines this.)",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 30
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "537c2be1_637c9299",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b04080b_ccecce04",
       "range": {
         "startLine": 38,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acc21f18_2d4dca32",
+        "filename": "src/codegen/ia32/assembler-ia32-inl.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "... If I\u0027m not fully mistaken, this change was a mistake and a leftover from a time when I wasn\u0027t calling the right method on wasm stub calls in `reloc-info.h` (`VisitCodeTarget` instead of the desired `VisitOffHeapTarget`).\n\nA wasm stub call looks like this in the JS code:\n```\n     ... regular function code\n102  jz 0x7f1fb50cedc8  \u003c+0x208\u003e\n     ... regular function code\n     ... deferred code\n208  call 0x7f1f55849400  (ThrowWasmTrapIllegalCast)    ;; wasm stub call\n```\nSo, the jump in 102 doesn\u0027t need to be relocated as it\u0027s relative to the pc and the call in 208 is an absolute address that lives outside of the heap, so it also won\u0027t ever need to be relocated as the target doesn\u0027t get GCed.\n\nI removed all these `codegen` changes now. Not a lot of lines but certainly reducing the amount of touched files. 😊",
+      "parentUuid": "1b3286a0_75926211",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 54
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bc4bebf_3a18636c",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-03-01T14:20:23Z",
       "side": 1,
       "message": "Doesn\u0027t this need `|| IsWasmStubCall(rmode_)`?",
+      "range": {
+        "startLine": 69,
+        "startChar": 33,
+        "endLine": 69,
+        "endChar": 43
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b486cc06_0534c2cd",
+        "filename": "src/codegen/ia32/assembler-ia32-inl.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "See comment above, this is obsolete.",
+      "parentUuid": "0bc4bebf_3a18636c",
       "range": {
         "startLine": 69,
         "startChar": 33,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aceb756_2d80902b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3609,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "We don\u0027t need to stop if there is already a `wasm_module_for_inlining_`.\nRight now we can still continue and inline the wrapper for all modules (as they don\u0027t need any canonicalized types etc.). When we extend wrapper inlining to also support arbitrary types in the signature, we might have to restrict the wrapper inlining as well but for now it is not needed.\n\nGood call regarding the test case, I added a test case now and it behaves as expected (inlining the first call completely and the wrapper for the second call from a different module).",
+      "parentUuid": "c113f2ce_62b58d3d",
+      "range": {
+        "startLine": 3609,
+        "startChar": 2,
+        "endLine": 3609,
+        "endChar": 3
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5885ee37_e9286b46",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-03-01T14:20:23Z",
       "side": 1,
       "message": "Don\u0027t you mean `fct_index !\u003d -1`?",
+      "range": {
+        "startLine": 403,
+        "startChar": 6,
+        "endLine": 403,
+        "endChar": 15
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32cb2e88_7b23f38d",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Yes, I missed this when converting from `base::Optional\u003cint\u003e` to just `int`. :/",
+      "parentUuid": "5885ee37_e9286b46",
       "range": {
         "startLine": 403,
         "startChar": 6,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb75b95d_69b45e01",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8edc043_f522d289",
+      "range": {
+        "startLine": 428,
+        "startChar": 12,
+        "endLine": 428,
+        "endChar": 40
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cf98ce1_d7ddaeda",
@@ -202,6 +370,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "251a6bee_e26730eb",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cf98ce1_d7ddaeda",
+      "range": {
+        "startLine": 438,
+        "startChar": 36,
+        "endLine": 438,
+        "endChar": 64
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6475cdef_82b49fbd",
@@ -215,6 +407,30 @@
       "writtenOn": "2023-03-01T14:20:23Z",
       "side": 1,
       "message": "Isn\u0027t this the wrong node to check? IIUC, the call node created in the (inlined) wrapper is never \"exceptional\"; if that\u0027s right then this DCHECK won\u0027t hurt but also doesn\u0027t check any interesting property (and in particular not the property that we don\u0027t support inlining in try-catch blocks yet).",
+      "range": {
+        "startLine": 555,
+        "startChar": 44,
+        "endLine": 555,
+        "endChar": 48
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38183030_e6285d4e",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "This is the call to the wasm function that is inside the inlined wrapper.\nThis call will be replaced with the inlined wasm code.\nThe wrapper figures out if it has to add these control outputs because there is a surrounding try catch. If that is the case, we can\u0027t inlin the wasm code because we don\u0027t support this yet.\nSo this ensures that the `can_inline_body` is only true if we don\u0027t need to create these additional control outputs for exception handling.",
+      "parentUuid": "6475cdef_82b49fbd",
       "range": {
         "startLine": 555,
         "startChar": 44,
@@ -250,6 +466,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "089c53ae_da538376",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 7027,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Ah, I missed the `emplace` function. (I tried it with move assignment which was a bad idea as the temporary object then still calls the destructor. 😊)",
+      "parentUuid": "df090904_a8592dfa",
+      "range": {
+        "startLine": 7027,
+        "startChar": 6,
+        "endLine": 7027,
+        "endChar": 56
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "85c255d1_b652792f",
         "filename": "src/compiler/wasm-gc-lowering.cc",
         "patchSetId": 18
@@ -261,6 +501,30 @@
       "writtenOn": "2023-03-01T14:20:23Z",
       "side": 1,
       "message": "Funky that this isn\u0027t UB. According to https://en.cppreference.com/w/cpp/language/operator_arithmetic (section \"Bitwise shift operators\", it\u0027s a narrow case of signed overflow that\u0027s legal.",
+      "range": {
+        "startLine": 416,
+        "startChar": 41,
+        "endLine": 416,
+        "endChar": 71
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd749292_cce0eee7",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Yeah, I have to admit that this is copied over from effect-control-linearizer iirc.\nMaybe at some point in time we\u0027d just like to add int64 lowering to the JS pipeline.",
+      "parentUuid": "85c255d1_b652792f",
       "range": {
         "startLine": 416,
         "startChar": 41,
@@ -294,6 +558,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4b3d70_4221a32a",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2f8cb33_ab85c556",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "043da6d1_7132b674",
@@ -307,6 +595,30 @@
       "writtenOn": "2023-03-01T14:20:23Z",
       "side": 1,
       "message": "You already have `graph_` for this.",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 16
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcb2d204_bff4182c",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "043da6d1_7132b674",
       "range": {
         "startLine": 40,
         "startChar": 11,
@@ -340,6 +652,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be07173_59225345",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Done. 2 is needed for `array.get`, so with 4 we have some \"space\" left for slightly more complicated functions. Everything that gets way more complicated probably also has statements that are not inlineable.",
+      "parentUuid": "6954aeba_4c8b7487",
+      "range": {
+        "startLine": 85,
+        "startChar": 23,
+        "endLine": 85,
+        "endChar": 39
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1df7f526_225c3df3",
@@ -353,6 +689,30 @@
       "writtenOn": "2023-03-01T14:20:23Z",
       "side": 1,
       "message": "This and the three checks below can probably be DCHECKs.",
+      "range": {
+        "startLine": 91,
+        "startChar": 10,
+        "endLine": 91,
+        "endChar": 15
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54ef6e47_4946aa81",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1df7f526_225c3df3",
       "range": {
         "startLine": 91,
         "startChar": 10,
@@ -386,6 +746,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee568d41_f307535a",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Done. Requires a slightly awkward static_cast due to narrowing conversions. I just switched to `int` now, as that\u0027s the narrowest type required by the usages but `unsigned` would also be OK (as `unsigned` to `int` is not a compile warning while `size_t` to `unsigned` is on x64.)",
+      "parentUuid": "41467d4b_3763e879",
+      "range": {
+        "startLine": 111,
+        "startChar": 34,
+        "endLine": 111,
+        "endChar": 48
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f19ffaa2_1bc13549",
@@ -399,6 +783,30 @@
       "writtenOn": "2023-03-01T14:20:23Z",
       "side": 1,
       "message": "DCHECK_LT",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 12
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad457c9b_f05ce478",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f19ffaa2_1bc13549",
       "range": {
         "startLine": 148,
         "startChar": 4,
@@ -432,6 +840,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b9b0b80_739c1c28",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "628b2013_c095be65",
+      "range": {
+        "startLine": 176,
+        "startChar": 16,
+        "endLine": 176,
+        "endChar": 33
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec48c26b_2647a6cc",
@@ -445,6 +877,30 @@
       "writtenOn": "2023-03-01T14:20:23Z",
       "side": 1,
       "message": "This is used so rarely, I\u0027d just use `gasm_.temp_zone()` instead.",
+      "range": {
+        "startLine": 196,
+        "startChar": 8,
+        "endLine": 196,
+        "endChar": 13
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65f17d74_9c4b0b20",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Even only used in the constructor, so we don\u0027t even need to do that. Member removed.",
+      "parentUuid": "ec48c26b_2647a6cc",
       "range": {
         "startLine": 196,
         "startChar": 8,
@@ -478,6 +934,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e4ff04_9d12155c",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Hm, I thought it was required to have the `start` and `end` node updated before constructing the `WasmGraphAssembler`. But it looks like this isn\u0027t the case. Moved to plain member.",
+      "parentUuid": "61ea2938_c7e50b9d",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 37
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f4dc3b8_ce592375",
@@ -495,6 +975,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad32907f_36147853",
+        "filename": "src/compiler/wasm-inlining-into-js.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f4dc3b8_ce592375",
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4813186_112631fc",
@@ -508,6 +1006,30 @@
       "writtenOn": "2023-03-01T14:20:23Z",
       "side": 1,
       "message": "unused?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 42
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8733dd8_56186773",
+        "filename": "src/compiler/wasm-inlining-into-js.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Done, replaced with forward declaration now.",
+      "parentUuid": "d4813186_112631fc",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -541,6 +1063,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2381a03c_3fb0c389",
+        "filename": "src/compiler/wasm-inlining-into-js.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "601cb56f_1cbbe040",
+      "range": {
+        "startLine": 28,
+        "startChar": 47,
+        "endLine": 28,
+        "endChar": 55
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bae074f_3fca05df",
@@ -554,6 +1100,30 @@
       "writtenOn": "2023-03-01T14:20:23Z",
       "side": 1,
       "message": "I think all this could be `Builtin builtin \u003d RuntimeStubIdToBuiltinName(stub_call_tag);` (with `#include \".../wasm-code-manager.h\"`, #if wasm).",
+      "range": {
+        "startLine": 240,
+        "startChar": 6,
+        "endLine": 249,
+        "endChar": 54
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58c98924_a2ee6087",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bae074f_3fca05df",
       "range": {
         "startLine": 240,
         "startChar": 6,
@@ -587,6 +1157,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d8e22b_8efdb776",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04e9c683_b155ed6c",
+      "range": {
+        "startLine": 110,
+        "startChar": 13,
+        "endLine": 110,
+        "endChar": 30
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "743757df_67e88ae7",
@@ -600,6 +1194,30 @@
       "writtenOn": "2023-03-01T14:20:23Z",
       "side": 1,
       "message": "For readability:\n```\n  ...wasmI64Const(Number.MAX_SAFE_INTEGER),\n  ...wasmF64Const(1),\n```\nCould even pull out the values as `const kI64Value \u003d ...` etc and use them here and in the `assertEquals()` expectations below.",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 113,
+        "endChar": 75
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db3a64ea_8f19d3b4",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "743757df_67e88ae7",
       "range": {
         "startLine": 111,
         "startChar": 6,
@@ -633,6 +1251,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "678a6a1a_13a6111f",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27bb4e41_728691e1",
+      "range": {
+        "startLine": 192,
+        "startChar": 51,
+        "endLine": 192,
+        "endChar": 58
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61098199_ae991d79",
@@ -646,6 +1288,30 @@
       "writtenOn": "2023-03-01T14:20:23Z",
       "side": 1,
       "message": "Why this loop?",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "e8b7d220b5b700db13ae738d1aa26a01deeb5c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "991c130a_f540c5d5",
+        "filename": "test/mjsunit/wasm/wasm-wrapper-inlining.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-02T10:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61098199_ae991d79",
       "range": {
         "startLine": 15,
         "startChar": 2,
