@@ -50,6 +50,24 @@
       "message": "Suggestion: all these conditions actually ask `!is_ios_device`, wdyt about adding that as a variable above instead of `is_ios_simulator` and using it in the 3 related spots (here and BUILD.gn)? (`!v8_enable_lite_mode \u0026\u0026 !is_ios_device`)\n\nAnd a TODO for myself: we should probably switch the lite/jitless logic around and have v8_enable_webassembly/v8_enable_turbofan\u0027s default value derive from v8_jitless instead.",
       "revId": "2201f1b1023b7b90cea7b8b99f262176b7358a78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16449a9c_012eb569",
+        "filename": "gni/v8.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-03-02T07:15:39Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "17ea8223_bb0cd0ac",
+      "revId": "2201f1b1023b7b90cea7b8b99f262176b7358a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
