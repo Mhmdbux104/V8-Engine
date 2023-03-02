@@ -1361,6 +1361,10 @@ Node* ScheduleBuilder::ProcessOperation(const SwitchOp& op) {
   return nullptr;
 }
 
+Node* ScheduleBuilder::ProcessOperation(const LoadRootRegisterOp& op) {
+  return AddNode(machine.LoadRootRegister(), {});
+}
+
 }  // namespace
 
 RecreateScheduleResult RecreateSchedule(const Graph& graph,
