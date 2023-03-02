@@ -62,20 +62,20 @@ void WriteBarrier::MarkingSlowFromInternalFields(Heap* heap, JSObject host) {
   }
 }
 
-void WriteBarrier::MarkingSlow(InstructionStream host, RelocInfo* reloc_info,
+void WriteBarrier::MarkingSlow(Code host, RelocInfo* reloc_info,
                                HeapObject value) {
   MarkingBarrier* marking_barrier = CurrentMarkingBarrier(host);
   marking_barrier->Write(host, reloc_info, value);
 }
 
-void WriteBarrier::SharedSlow(InstructionStream host, RelocInfo* reloc_info,
+void WriteBarrier::SharedSlow(Code host, RelocInfo* reloc_info,
                               HeapObject value) {
   MarkCompactCollector::RecordRelocSlotInfo info =
       MarkCompactCollector::ProcessRelocInfo(host, reloc_info, value);
 
   base::MutexGuard write_scope(info.memory_chunk->mutex());
   RememberedSet<OLD_TO_SHARED>::InsertTyped(info.memory_chunk, info.slot_type,
-                                            info.offset);
+                                            info.offset, info.address);
 }
 
 void WriteBarrier::MarkingSlow(JSArrayBuffer host,
@@ -172,8 +172,9 @@ bool WriteBarrier::IsImmortalImmovableHeapObject(HeapObject object) {
   if (!chunk->IsFlagSet(MemoryChunk::NEVER_EVACUATE)) return false;
   // Builtins don't have InstructionStream objects (instead, they point
   // directly into off-heap code streams).
-  DCHECK_IMPLIES(object.IsInstructionStream(),
-                 !InstructionStream::cast(object).is_builtin());
+  DCHECK_IMPLIES(
+      object.IsInstructionStream(),
+      !InstructionStream::cast(object).code(kAcquireLoad).is_builtin());
   return false;
 }
 #endif
