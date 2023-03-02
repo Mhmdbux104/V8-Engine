@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "662583b7_914f2a65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-02T09:04:07Z",
+      "side": 1,
+      "message": "just some questions for now",
+      "revId": "491fe49555e847015b111d670c604e7e8613c7a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9bb5d88_b2a206c1",
+        "filename": "include/v8-static-roots.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-02T09:04:07Z",
+      "side": 1,
+      "message": "this used to be in src/common/globals.h, wdyt about putting it here?",
+      "revId": "491fe49555e847015b111d670c604e7e8613c7a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a392fe2_2c1691c3",
+        "filename": "include/v8-static-roots.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-02T09:04:07Z",
+      "side": 1,
+      "message": "Ideally this would be in the `v8::Internal` namespace. But since this is used internally all over the place it would make for very verbose names...",
+      "revId": "491fe49555e847015b111d670c604e7e8613c7a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d7f38ed_4258ec6d",
+        "filename": "src/roots/roots.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-02T09:04:07Z",
+      "side": 1,
+      "message": "I am confused as to how to use these includes. The pre-submit seems to complain about missing path, however all other uses also don\u0027t include the paths...",
+      "revId": "491fe49555e847015b111d670c604e7e8613c7a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
