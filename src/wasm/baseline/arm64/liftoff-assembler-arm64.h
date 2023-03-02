@@ -3351,28 +3351,48 @@ void LiftoffAssembler::emit_f32x4_qfma(LiftoffRegister dst,
                                        LiftoffRegister src1,
                                        LiftoffRegister src2,
                                        LiftoffRegister src3) {
-  bailout(kRelaxedSimd, "emit_f32x4_qfma");
+  if (dst == src3) {
+    Fmla(dst.fp().V4S(), src1.fp().V4S(), src2.fp().V4S());
+  } else {
+    Mov(dst.fp().V4S(), src3.fp().V4S());
+    Fmla(dst.fp().V4S(), src1.fp().V4S(), src2.fp().V4S());
+  }
 }
 
 void LiftoffAssembler::emit_f32x4_qfms(LiftoffRegister dst,
                                        LiftoffRegister src1,
                                        LiftoffRegister src2,
                                        LiftoffRegister src3) {
-  bailout(kRelaxedSimd, "emit_f32x4_qfms");
+  if (dst == src3) {
+    Fmls(dst.fp().V4S(), src1.fp().V4S(), src2.fp().V4S());
+  } else {
+    Mov(dst.fp().V4S(), src3.fp().V4S());
+    Fmls(dst.fp().V4S(), src1.fp().V4S(), src2.fp().V4S());
+  }
 }
 
 void LiftoffAssembler::emit_f64x2_qfma(LiftoffRegister dst,
                                        LiftoffRegister src1,
                                        LiftoffRegister src2,
                                        LiftoffRegister src3) {
-  bailout(kRelaxedSimd, "emit_f64x2_qfma");
+  if (dst == src3) {
+    Fmla(dst.fp().V2D(), src1.fp().V2D(), src2.fp().V2D());
+  } else {
+    Mov(dst.fp().V2D(), src3.fp().V2D());
+    Fmla(dst.fp().V2D(), src1.fp().V2D(), src2.fp().V2D());
+  }
 }
 
 void LiftoffAssembler::emit_f64x2_qfms(LiftoffRegister dst,
                                        LiftoffRegister src1,
                                        LiftoffRegister src2,
                                        LiftoffRegister src3) {
-  bailout(kRelaxedSimd, "emit_f64x2_qfms");
+  if (dst == src3) {
+    Fmls(dst.fp().V2D(), src1.fp().V2D(), src2.fp().V2D());
+  } else {
+    Mov(dst.fp().V2D(), src3.fp().V2D());
+    Fmls(dst.fp().V2D(), src1.fp().V2D(), src2.fp().V2D());
+  }
 }
 
 void LiftoffAssembler::StackCheck(Label* ool_code, Register limit_address) {
