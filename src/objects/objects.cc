@@ -2036,10 +2036,11 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {
       break;
     }
     case INSTRUCTION_STREAM_TYPE: {
-      InstructionStream code = InstructionStream::cast(*this);
-      os << "<InstructionStream " << CodeKindToString(code.kind());
-      if (code.is_builtin()) {
-        os << " " << Builtins::name(code.builtin_id());
+      InstructionStream istream = InstructionStream::cast(*this);
+      os << "<InstructionStream "
+         << CodeKindToString(istream.code(kAcquireLoad).kind());
+      if (istream.code(kAcquireLoad).is_builtin()) {
+        os << " " << Builtins::name(istream.code(kAcquireLoad).builtin_id());
       }
       os << ">";
       break;
@@ -2278,7 +2279,7 @@ int HeapObject::SizeFromMap(Map map) const {
 #undef MAKE_TORQUE_SIZE_FOR
 
   if (instance_type == INSTRUCTION_STREAM_TYPE) {
-    return InstructionStream::unchecked_cast(*this).CodeSize();
+    return InstructionStream::unchecked_cast(*this).allocated_size();
   }
   if (instance_type == COVERAGE_INFO_TYPE) {
     return CoverageInfo::SizeFor(
