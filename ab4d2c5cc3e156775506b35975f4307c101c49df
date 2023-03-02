@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbacccc6_1c44637a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-02T09:45:28Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "ab4d2c5cc3e156775506b35975f4307c101c49df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f8f2a77_8f66dae0",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-02T09:45:28Z",
+      "side": 1,
+      "message": "Clearing the markbits for all pages on the main thread is still costly (according benchmarks) so we still clear concurrently and just skip the actual page iteration (i.e. `RawIteratePromotedPageForRememberedSets`).",
+      "range": {
+        "startLine": 250,
+        "startChar": 30,
+        "endLine": 250,
+        "endChar": 43
+      },
+      "revId": "ab4d2c5cc3e156775506b35975f4307c101c49df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
