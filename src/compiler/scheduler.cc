@@ -485,6 +485,8 @@ class CFGBuilder : public ZoneObject {
           case BranchHint::kFalse:
             successor_blocks[0]->set_deferred(true);
             break;
+          default:
+            break;
         }
         break;
       case BranchHint::kTrue:
@@ -492,6 +494,14 @@ class CFGBuilder : public ZoneObject {
         break;
       case BranchHint::kFalse:
         successor_blocks[0]->set_deferred(true);
+        break;
+      /*case BranchHint::kWeakTrue:
+        //PrintF("swap once!\n");
+        std::swap(successor_blocks[0], successor_blocks[1]);
+        break;
+      case BranchHint::kWeakFalse:
+        break;*/
+      default:
         break;
     }
 
@@ -669,10 +679,10 @@ class SpecialRPONumberer : public ZoneObject {
 
   // Computes the special reverse-post-order for the main control flow graph,
   // that is for the graph spanned between the schedule's start and end blocks.
-  void ComputeSpecialRPO() {
+  void ComputeSpecialRPO(const ProfileDataFromFile* profile = nullptr) {
     DCHECK_EQ(0, schedule_->end()->SuccessorCount());
     DCHECK(!order_);  // Main order does not exist yet.
-    ComputeAndInsertSpecialRPO(schedule_->start(), schedule_->end());
+    ComputeAndInsertSpecialRPO(schedule_->start(), schedule_->end(), profile);
   }
 
   // Computes the special reverse-post-order for a partial control flow graph,
@@ -778,7 +788,9 @@ class SpecialRPONumberer : public ZoneObject {
 
   // Compute special RPO for the control flow graph between {entry} and {end},
   // mutating any existing order so that the result is still valid.
-  void ComputeAndInsertSpecialRPO(BasicBlock* entry, BasicBlock* end) {
+  void ComputeAndInsertSpecialRPO(
+      BasicBlock* entry, BasicBlock* end,
+      const ProfileDataFromFile* profile = nullptr) {
     // RPO should not have been serialized for this schedule yet.
     CHECK_EQ(kBlockUnvisited1, schedule_->start()->loop_number());
     CHECK_EQ(kBlockUnvisited1, schedule_->start()->rpo_number());
@@ -804,6 +816,27 @@ class SpecialRPONumberer : public ZoneObject {
           frame->index < frame->block->SuccessorCount()) {
         // Process the next successor.
         BasicBlock* succ = frame->block->SuccessorAt(frame->index++);
+        if (frame->block->control() == BasicBlock::Control::kBranch) {
+          BranchHint hint_from_profile = BranchHint::kNone;
+          if (profile) {
+            hint_from_profile =
+                profile->GetHint(frame->block->SuccessorAt(0)->id().ToSize(),
+                                 frame->block->SuccessorAt(1)->id().ToSize());
+          }
+          if (hint_from_profile == BranchHint::kWeakTrue) {
+            if (frame->index == 1) {
+              // PrintF("change true to false\n");
+              succ = frame->block->SuccessorAt(1);
+            } else if (frame->index == 2) {
+              // PrintF("change false to true\n");
+              succ = frame->block->SuccessorAt(0);
+            } else {
+              // PrintF("error!\n");
+              // abort();
+            }
+          }
+        }
+
         if (succ->rpo_number() == kBlockVisited1) continue;
         if (succ->rpo_number() == kBlockOnStack) {
           // The successor is on the stack, so this is a backedge (cycle).
@@ -849,6 +882,26 @@ class SpecialRPONumberer : public ZoneObject {
         if (block != end && frame->index < block->SuccessorCount()) {
           // Process the next normal successor.
           succ = block->SuccessorAt(frame->index++);
+          if (frame->block->control() == BasicBlock::Control::kBranch) {
+            BranchHint hint_from_profile = BranchHint::kNone;
+            if (profile) {
+              hint_from_profile =
+                  profile->GetHint(frame->block->SuccessorAt(0)->id().ToSize(),
+                                   frame->block->SuccessorAt(1)->id().ToSize());
+            }
+            if (hint_from_profile == BranchHint::kWeakTrue) {
+              if (frame->index == 1) {
+                // PrintF("change true to false\n");
+                succ = frame->block->SuccessorAt(1);
+              } else if (frame->index == 2) {
+                // PrintF("change false to true\n");
+                succ = frame->block->SuccessorAt(0);
+              } else {
+                // PrintF("error!\n");
+                // abort();
+              }
+            }
+          }
         } else if (HasLoopNumber(block)) {
           // Process additional outgoing edges from the loop header.
           if (block->rpo_number() == kBlockOnStack) {
@@ -1149,7 +1202,7 @@ void Scheduler::ComputeSpecialRPONumbering() {
 
   // Compute the special reverse-post-order for basic blocks.
   special_rpo_ = zone_->New<SpecialRPONumberer>(zone_, schedule_);
-  special_rpo_->ComputeSpecialRPO();
+  special_rpo_->ComputeSpecialRPO(profile_data_);
 }
 
 BasicBlock* Scheduler::GetCommonDominatorIfCached(BasicBlock* b1,
