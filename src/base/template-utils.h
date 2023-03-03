@@ -70,6 +70,10 @@ template <class T, class Tuple>
 using prepend_tuple_type = decltype(std::tuple_cat(
     std::declval<std::tuple<T>>(), std::declval<Tuple>()));
 
+// Get the nth value in a template pack.
+template <int N, typename... Args>
+using nth_element = std::tuple_element<N, std::tuple<Args...>>;
+
 }  // namespace base
 }  // namespace v8
 
