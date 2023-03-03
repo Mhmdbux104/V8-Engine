@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b6c7f6_5dfec341",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 2671,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-03T16:18:01Z",
+      "side": 1,
+      "message": "I think this operation could be merged with `FrameConstantsOp`, as it shares with them producing a raw pointer that is constant for the duration of the function activation. I just can\u0027t think of a good name for them...\nAnyhow, I\u0027m fine with landing it as is.",
+      "range": {
+        "startLine": 2671,
+        "startChar": 7,
+        "endLine": 2671,
+        "endChar": 25
+      },
+      "revId": "486e34f93251aae6ef65fb2c88b9e42d1b495d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "590e6cea_e12443c5",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 2674,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-03T16:18:01Z",
+      "side": 1,
+      "message": "I think the root register should be a raw pointer. After all, it does not point to an object and it cannot move. Does this cause issues?",
+      "range": {
+        "startLine": 2674,
+        "startChar": 21,
+        "endLine": 2674,
+        "endChar": 53
+      },
+      "revId": "486e34f93251aae6ef65fb2c88b9e42d1b495d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
