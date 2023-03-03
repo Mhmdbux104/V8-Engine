@@ -68,6 +68,24 @@
       "parentUuid": "f84f6462_d73bae33",
       "revId": "6c4aa29ee3374735c4387425bbd9c18785a43d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84cfa4e2_71a040ef",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-03T10:13:57Z",
+      "side": 1,
+      "message": "Done.\nBy the way one more thing to look at:\n```\n0x7f83e0012ebc  wasm stub call  (ThrowWasmTrapIllegalCast)  (0x7f83bcc5ba40)\n0x7f83e0012ece  wasm stub call  (ThrowWasmTrapIllegalCast)  (0x7f83bcc5ba40)\n0x7f83e0012ee0  wasm stub call  (ThrowWasmTrapNullDereference)  (0x7f83bcc5ba00)\n0x7f83e0012ef2  wasm stub call  (ThrowWasmTrapIllegalCast)  (0x7f83bcc5ba40)\n```\nWe may create multiple stubs to the same wasm trap. I guess, if it wasn\u0027t a trap, this would make sense but for a trap that never returns, there isn\u0027t really any value in generating multiple instances of it.\n\nThe disassembly of the deferred calls look like this:\n```\nB54,55,56:\n   63b  call 0x7f83bcc5ba40  (ThrowWasmTrapIllegalCast)    ;; wasm stub call\n   640  movl rdx,0x72\n   645  call [r13+0x4f20]\n   64c  int3l\n   64d  call 0x7f83bcc5ba40  (ThrowWasmTrapIllegalCast)    ;; wasm stub call\n   652  movl rdx,0x72\n   657  call [r13+0x4f20]\n   65e  int3l\n   65f  call 0x7f83bcc5ba00  (ThrowWasmTrapNullDereference)    ;; wasm stub call\n   664  movl rdx,0x72\n   669  call [r13+0x4f20]\n   670  int3l\n   671  call 0x7f83bcc5ba40  (ThrowWasmTrapIllegalCast)    ;; wasm stub call\n   676  movl rdx,0x72\n   67b  call [r13+0x4f20]\n   682  int3l\n   // ... js deopt calls\n```",
+      "parentUuid": "81eebc86_b2bcdcbb",
+      "revId": "6c4aa29ee3374735c4387425bbd9c18785a43d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
