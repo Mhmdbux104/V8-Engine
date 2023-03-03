@@ -16,6 +16,23 @@
       "message": "adamk@ PTAL\n\ncc rezvan@ as an example of what a test262 roll looks like. This one is particularly hairy though, usually they don\u0027t involve any harness changes.",
       "revId": "cda2b198d8bbf96e718abafb269c8ce4ec7feca2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2b7568d_47cbd2e2",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-03T00:55:06Z",
+      "side": 1,
+      "message": "A harness test was added upstream to test that `$DONE` is only defined for async tests, so I moved it out to its own file.",
+      "revId": "cda2b198d8bbf96e718abafb269c8ce4ec7feca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
