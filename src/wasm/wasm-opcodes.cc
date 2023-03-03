@@ -20,7 +20,7 @@ std::ostream& operator<<(std::ostream& os, const FunctionSig& sig) {
   for (auto ret : sig.returns()) {
     os << ret.short_name();
   }
-  os << "_";
+  os << "<-";
   if (sig.parameter_count() == 0) os << "v";
   for (auto param : sig.parameters()) {
     os << param.short_name();
