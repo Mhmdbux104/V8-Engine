@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "5d3349e7fdf55afcd44fe400dc2af5efcbdc5e33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf393669_11db3e1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-03-03T09:58:01Z",
+      "side": 1,
+      "message": "lgtm w/ comment",
+      "revId": "5d3349e7fdf55afcd44fe400dc2af5efcbdc5e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bcf24c8_07ffdcc6",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-03-03T09:58:01Z",
+      "side": 1,
+      "message": "Why is one of these returning true in the \"execution terminating\" case and the other is returning false?",
+      "range": {
+        "startLine": 346,
+        "startChar": 2,
+        "endLine": 346,
+        "endChar": 53
+      },
+      "revId": "5d3349e7fdf55afcd44fe400dc2af5efcbdc5e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
