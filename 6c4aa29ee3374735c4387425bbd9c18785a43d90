@@ -50,6 +50,24 @@
       "message": "Any comment appreciated, given the verification I added below it seems that this is guaranteed?",
       "revId": "6c4aa29ee3374735c4387425bbd9c18785a43d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81eebc86_b2bcdcbb",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-03T09:49:09Z",
+      "side": 1,
+      "message": "I think that\u0027s guaranteed currently. That said, I\u0027d probably keep the `if`, just to make the life of a future developer easier who\u0027s trying to find out why their patch (which might be emitting bogus bytes) isn\u0027t working. In that spirit, you _could_ even go as far as adding an `else { os \u003c\u003c \"\u003cUNRECOGNIZED\u003e) (\"; }`, but I\u0027m not sure that\u0027s worth it.",
+      "parentUuid": "f84f6462_d73bae33",
+      "revId": "6c4aa29ee3374735c4387425bbd9c18785a43d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
