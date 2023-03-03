@@ -215,6 +215,9 @@ base::Optional<BailoutReason> GraphBuilder::Run() {
                           dominating_frame_state, &bailout);
       if (V8_UNLIKELY(bailout)) return bailout;
       op_mapping.Set(node, i);
+      if (Asm().current_block() == nullptr) {
+        return {};
+      }
     }
     if (Node* node = block->control_input()) {
       if (V8_UNLIKELY(node->InputCount() >=
@@ -994,12 +997,7 @@ OpIndex GraphBuilder::Process(
       __ Return(Map(pop_count), base::VectorOf(return_values));
       return OpIndex::Invalid();
     }
-
     case IrOpcode::kUnreachable:
-      for (Node* use : node->uses()) {
-        CHECK_EQ(use->opcode(), IrOpcode::kThrow);
-      }
-      return OpIndex::Invalid();
     case IrOpcode::kThrow:
       __ Unreachable();
       return OpIndex::Invalid();
