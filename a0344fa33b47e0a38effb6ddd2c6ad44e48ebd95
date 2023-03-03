@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "973ad1a0_1a1f888e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-03T15:01:43Z",
+      "side": 1,
+      "message": "PTAL; this speeds up validation during streaming compilation significantly, in particular on machines with many cores.",
+      "revId": "a0344fa33b47e0a38effb6ddd2c6ad44e48ebd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3ba1926_fc86a0c1",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2089,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-03T15:01:43Z",
+      "side": 1,
+      "message": "WDYT about `auto` in the next line to avoid this `using` declaration?",
+      "revId": "a0344fa33b47e0a38effb6ddd2c6ad44e48ebd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
