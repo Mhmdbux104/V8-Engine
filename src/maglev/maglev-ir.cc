@@ -94,6 +94,17 @@ void NodeBase::CheckCanOverwriteWith(Opcode new_opcode,
 
 #endif  // DEBUG
 
+bool Phi::is_loop_phi() const { return merge_state()->is_loop(); }
+
+void Phi::PropagateUseRepr(int repr_mask) {
+  for (int i = 0; i < input_count(); i++) {
+    if (is_loop_phi() && is_backedge_offset(i) && !backedge_is_bound_) continue;
+    if (Phi* phi_input = input(i).node()->TryCast<Phi>()) {
+      phi_input->RecordAndPropagateUseRepr(repr_mask);
+    }
+  }
+}
+
 namespace {
 
 // ---
@@ -370,6 +381,9 @@ void CheckValueInputIs(const NodeBase* node, int i,
                        ValueRepresentation expected,
                        MaglevGraphLabeller* graph_labeller) {
   ValueNode* input = node->input(i).node();
+  while (input->Is<Identity>()) {
+    input = input->input(0).node();
+  }
   ValueRepresentation got = input->properties().value_representation();
   if (got != expected) {
     std::ostringstream str;

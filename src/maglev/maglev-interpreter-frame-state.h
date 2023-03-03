@@ -23,6 +23,7 @@ namespace internal {
 namespace maglev {
 
 class BasicBlock;
+class MaglevGraphBuilder;
 class MergePointInterpreterFrameState;
 
 // Destructively intersects the right map into the left map, such that the
@@ -514,6 +515,7 @@ class MergePointInterpreterFrameState {
   // Merges an unmerged framestate with a possibly merged framestate into |this|
   // framestate.
   void MergeLoop(MaglevCompilationUnit& compilation_unit,
+                 MaglevGraphBuilder* graph_builder,
                  ZoneMap<int, SmiConstant*>& smi_constants,
                  InterpreterFrameState& loop_end_state,
                  BasicBlock* loop_end_block);
@@ -590,6 +592,8 @@ class MergePointInterpreterFrameState {
   bool is_resumable_loop() const { return is_resumable_loop_; }
 
   int merge_offset() const { return merge_offset_; }
+
+  DeoptFrame* backedge_deopt_frame() const { return backedge_deopt_frame_; }
 
  private:
   // For each non-Phi value in the frame state, store its alternative
@@ -669,6 +673,8 @@ class MergePointInterpreterFrameState {
   MergePointRegisterState register_state_;
   KnownNodeAspects* known_node_aspects_ = nullptr;
   Alternatives::List* per_predecessor_alternatives_;
+
+  DeoptFrame* backedge_deopt_frame_;
 };
 
 void InterpreterFrameState::CopyFrom(
