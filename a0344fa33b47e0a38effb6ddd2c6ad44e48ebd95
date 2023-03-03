@@ -33,6 +33,24 @@
       "message": "WDYT about `auto` in the next line to avoid this `using` declaration?",
       "revId": "a0344fa33b47e0a38effb6ddd2c6ad44e48ebd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3486801_494a2028",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2089,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-03T16:34:06Z",
+      "side": 1,
+      "message": "I prefer the explicit type :-)\nIn particular, I expect that this helps IDEs/CodeSearch/etc with providing convenient and reliable navigation to the type definition.",
+      "parentUuid": "b3ba1926_fc86a0c1",
+      "revId": "a0344fa33b47e0a38effb6ddd2c6ad44e48ebd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
