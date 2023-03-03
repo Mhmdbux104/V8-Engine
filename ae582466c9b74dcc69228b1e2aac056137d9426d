@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35fc8902_c5687a34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-03-03T17:43:03Z",
+      "side": 1,
+      "message": "Thanks for reviewing. We are aware of the link you have provided, PPC is already ported and s390 will be ported soon.",
+      "parentUuid": "0232cb04_1e9d8cbc",
+      "revId": "ae582466c9b74dcc69228b1e2aac056137d9426d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef2cdcd9_b127e9de",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-03-03T09:59:44Z",
       "side": 1,
       "message": "there is another instance for external code space, probably good to fix that too",
+      "revId": "ae582466c9b74dcc69228b1e2aac056137d9426d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0a9d8eb_e790036e",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-03-03T17:43:03Z",
+      "side": 1,
+      "message": "Added it at line 161.",
+      "parentUuid": "ef2cdcd9_b127e9de",
       "revId": "ae582466c9b74dcc69228b1e2aac056137d9426d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f92747f0_6388a1b3",
+        "filename": "src/objects/embedder-data-slot-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-03-03T17:43:03Z",
+      "side": 1,
+      "message": "Note the extra `.address()` at the end, without it `\u003d\u003d` fails with this error:\n```\n invalid operands to binary expression (\u0027Address\u0027 (aka \u0027unsigned long\u0027) and \u0027PtrComprCageBase\u0027\n```",
+      "parentUuid": "3c9310f2_32d8b20c",
+      "revId": "ae582466c9b74dcc69228b1e2aac056137d9426d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "962c338b_f1da0b9b",
         "filename": "src/objects/embedder-data-slot-inl.h",
         "patchSetId": 2
@@ -82,6 +136,24 @@
       "writtenOn": "2023-03-03T09:59:44Z",
       "side": 1,
       "message": "out of date. dito below",
+      "revId": "ae582466c9b74dcc69228b1e2aac056137d9426d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "813c2679_2218d1af",
+        "filename": "src/objects/embedder-data-slot-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-03-03T17:43:03Z",
+      "side": 1,
+      "message": "Also changed line 80 similar to line 62.",
+      "parentUuid": "962c338b_f1da0b9b",
       "revId": "ae582466c9b74dcc69228b1e2aac056137d9426d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
