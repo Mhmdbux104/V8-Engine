@@ -52,8 +52,7 @@ TaskRunner::TaskRunner(
       ready_semaphore_(ready_semaphore),
       data_(nullptr),
       process_queue_semaphore_(0),
-      nested_loop_count_(0),
-      is_terminated_(0) {
+      nested_loop_count_(0) {
   CHECK(Start());
 }
 
@@ -68,7 +67,8 @@ void TaskRunner::Run() {
 
 void TaskRunner::RunMessageLoop(bool only_protocol) {
   int loop_number = ++nested_loop_count_;
-  while (nested_loop_count_ == loop_number && !is_terminated_) {
+  while (nested_loop_count_ == loop_number &&
+         !isolate()->IsExecutionTerminating()) {
     std::unique_ptr<TaskRunner::Task> task = GetNext(only_protocol);
     if (!task) return;
     v8::Isolate::Scope isolate_scope(isolate());
@@ -88,7 +88,8 @@ void TaskRunner::RunMessageLoop(bool only_protocol) {
     // This can be removed once https://crbug.com/v8/10747 is fixed.
     // TODO(10748): Enable --stress-incremental-marking after the existing
     // tests are fixed.
-    if (!i::v8_flags.stress_incremental_marking) {
+    if (!i::v8_flags.stress_incremental_marking &&
+        !isolate()->IsExecutionTerminating()) {
       while (v8::platform::PumpMessageLoop(
           v8::internal::V8::GetCurrentPlatform(), isolate(),
           isolate()->HasPendingBackgroundTasks()
@@ -119,14 +120,12 @@ void TaskRunner::Append(std::unique_ptr<Task> task) {
 }
 
 void TaskRunner::Terminate() {
-  is_terminated_++;
   isolate()->TerminateExecution();
   process_queue_semaphore_.Signal();
 }
 
 std::unique_ptr<TaskRunner::Task> TaskRunner::GetNext(bool only_protocol) {
   for (;;) {
-    if (is_terminated_) return nullptr;
     if (only_protocol) {
       std::unique_ptr<Task> task;
       if (queue_.Dequeue(&task)) {
