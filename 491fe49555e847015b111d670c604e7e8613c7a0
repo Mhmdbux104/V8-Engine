@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aee80b52_b22e996f",
+        "filename": "include/v8-static-roots.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-03T09:39:14Z",
+      "side": 1,
+      "message": "After some offline discussion with cbruni I decided to try again to only expose the few static roots that we actually want to use in the api.",
+      "parentUuid": "6a392fe2_2c1691c3",
+      "revId": "491fe49555e847015b111d670c604e7e8613c7a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d7f38ed_4258ec6d",
         "filename": "src/roots/roots.cc",
         "patchSetId": 13
