@@ -81,3 +81,39 @@ function TestHelperPrototypeSurface(helper) {
   TestHelperPrototypeSurface(filterIter);
   assertEquals({value: undefined, done: true }, filterIter.next());
 })();
+
+(function TestTake() {
+  const iter = gen();
+  assertEquals('function', typeof iter.take);
+  assertEquals(1, iter.take.length);
+  assertEquals('take', iter.take.name);
+  const takeIter = iter.take(1);
+  TestHelperPrototypeSurface(takeIter);
+  assertEquals({value: 42, done: false }, takeIter.next());
+  assertEquals({value: undefined, done: true }, takeIter.next());
+})();
+
+(function TestTakeAllElements() {
+  const iter = gen();
+  const takeIter = iter.take(2);
+  TestHelperPrototypeSurface(takeIter);
+  assertEquals({value: 42, done: false }, takeIter.next());
+  assertEquals({value: 43, done: false }, takeIter.next());
+  assertEquals({value: undefined, done: true }, takeIter.next());
+})();
+
+(function TestTakeNoElements() {
+  const iter = gen();
+  const takeIter = iter.take(0);
+  TestHelperPrototypeSurface(takeIter);
+  assertEquals({value: undefined, done: true }, takeIter.next());
+})();
+
+(function TestTakeMoreElements() {
+  const iter = gen();
+  const takeIter = iter.take(4);
+  TestHelperPrototypeSurface(takeIter);
+  assertEquals({value: 42, done: false }, takeIter.next());
+  assertEquals({value: 43, done: false }, takeIter.next());
+  assertEquals({value: undefined, done: true }, takeIter.next());
+})();
