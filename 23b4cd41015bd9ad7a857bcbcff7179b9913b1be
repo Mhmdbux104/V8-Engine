@@ -34,6 +34,24 @@
       "parentUuid": "64ab36d8_8da2010f",
       "revId": "23b4cd41015bd9ad7a857bcbcff7179b9913b1be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5fbd122_c7eab8dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-03-03T13:05:34Z",
+      "side": 1,
+      "message": "Sorry, missed the first note. The fix: https://chromium-review.googlesource.com/c/v8/v8/+/4307409",
+      "parentUuid": "49f15de1_eb0d9bb2",
+      "revId": "23b4cd41015bd9ad7a857bcbcff7179b9913b1be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
