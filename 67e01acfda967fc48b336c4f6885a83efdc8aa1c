@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c456e548_c4f084a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-03-03T21:32:20Z",
+      "side": 1,
+      "message": "PTAL. IIUC the register allocator is generally allowed to alias the output with any scratch register [0], and in this case the scratch register is used after assigning the result which clobbers it.\n\n[0] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-regalloc.cc;drc\u003d8a74d6a30e1679482b4cfec0c3c7445ba92af627;l\u003d1667",
+      "revId": "67e01acfda967fc48b336c4f6885a83efdc8aa1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
