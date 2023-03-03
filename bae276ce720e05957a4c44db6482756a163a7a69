@@ -16,6 +16,52 @@
       "message": "PTAL,\n\n+leszek for baseline/* and maglev/*\n\nPotentially open issues:\n\n1. Should I also add some sort of check to the effect control linearizer (like I did in macro assembler)? If yes, how?\n2. In C++ Object::IsJSReceiver is (thanks to torque) often called on random objects. So I abstained from adding the optimization there. Suggestions for where the optimization could help in C++, so I could use it on an opt-in basis?",
       "revId": "bae276ce720e05957a4c44db6482756a163a7a69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fbb42c0_8fc6f414",
+        "filename": "src/baseline/x64/baseline-assembler-x64-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-03T09:59:13Z",
+      "side": 1,
+      "message": "LessThan?",
+      "range": {
+        "startLine": 122,
+        "startChar": 18,
+        "endLine": 122,
+        "endChar": 32
+      },
+      "revId": "bae276ce720e05957a4c44db6482756a163a7a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c449a4a7_62847e26",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-03T09:59:13Z",
+      "side": 1,
+      "message": "maybe make this return the Condition, like CheckSmi does, so that you can do `__ JumpIf(__ IsJsReceiver(receiver), \u0026done);`",
+      "range": {
+        "startLine": 1725,
+        "startChar": 12,
+        "endLine": 1725,
+        "endChar": 37
+      },
+      "revId": "bae276ce720e05957a4c44db6482756a163a7a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
