@@ -50,6 +50,24 @@
       "message": "A harness test was added upstream to test that `$DONE` is only defined for async tests, so I moved it out to its own file.",
       "revId": "cda2b198d8bbf96e718abafb269c8ce4ec7feca2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "706a52f3_01d9e581",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-03-03T17:35:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e2b7568d_47cbd2e2",
+      "revId": "cda2b198d8bbf96e718abafb269c8ce4ec7feca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
