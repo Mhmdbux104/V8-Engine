@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f442ea_a07ddcc7",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-03T14:11:29Z",
+      "side": 1,
+      "message": "`struct.get_s` and `struct.get_u` are already tested above in `TestInliningStructGetElementTypes`.",
+      "range": {
+        "startLine": 283,
+        "startChar": 10,
+        "endLine": 283,
+        "endChar": 39
+      },
+      "revId": "baa4a7fa9b9a2f65cb05554680e8dc9d68b7ca39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
