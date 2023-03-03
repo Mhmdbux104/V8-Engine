@@ -455,6 +455,7 @@ extern enum MessageTemplate {
   kObjectGetterCallable,
   kObjectSetterCallable,
   kPropertyDescObject,
+  kLimitValueOutOfRange,
   ...
 }
 
@@ -1944,6 +1945,23 @@ macro IsIntegerOrSomeInfinity(o: Object): bool {
         return true;
       }
       return IsInteger(hn);
+    }
+    case (Object): {
+      return false;
+    }
+  }
+}
+
+macro IsInfinity(o: Object): bool {
+  typeswitch (o) {
+    case (Smi): {
+      return false;
+    }
+    case (hn: HeapNumber): {
+      if (Float64IsSomeInfinity(Convert<float64>(hn))) {
+        return true;
+      }
+      return false;
     }
     case (Object): {
       return false;

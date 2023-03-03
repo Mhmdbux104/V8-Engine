@@ -16,3 +16,8 @@ extern class JSIteratorFilterHelper extends JSIteratorHelper {
   predicate: Callable;
   counter: Number;
 }
+
+extern class JSIteratorTakeHelper extends JSIteratorHelper {
+  limit: Number;
+  remaining: Number;
+}
