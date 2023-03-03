@@ -2225,19 +2225,20 @@ void GeneratorRestoreRegister::GenerateCode(MaglevAssembler* masm,
                                             const ProcessingState& state) {
   MaglevAssembler::ScratchRegisterScope temps(masm);
   Register temp = temps.Acquire();
+  Register scratch = temps.Acquire();
   Register array = ToRegister(array_input());
   Register result_reg = ToRegister(result());
 
-  // The input and the output can alias, if that happen we use a temporary
-  // register and a move at the end.
-  Register value = (array == result_reg ? temp : result_reg);
+  // The output can alias the input or the scratch register, if that happens we
+  // use another temporary register and a move at the end.
+  Register value =
+      (array == result_reg || scratch == result_reg) ? temp : result_reg;
 
   // Loads the current value in the generator register file.
   __ DecompressTagged(
       value, FieldMemOperand(array, FixedArray::OffsetOfElementAt(index())));
 
   // And trashs it with StaleRegisterConstant.
-  Register scratch = temps.Acquire();
   __ LoadRoot(scratch, RootIndex::kStaleRegister);
   __ StoreTaggedField(
       FieldMemOperand(array, FixedArray::OffsetOfElementAt(index())), scratch);
