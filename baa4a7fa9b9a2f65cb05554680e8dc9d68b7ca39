@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f310e4e5_1a6f7e40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-03T16:40:11Z",
+      "side": 1,
+      "message": "LGTM, nice!",
+      "revId": "baa4a7fa9b9a2f65cb05554680e8dc9d68b7ca39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "21f442ea_a07ddcc7",
         "filename": "test/mjsunit/wasm/wasm-gc-inlining.js",
         "patchSetId": 7
@@ -19,6 +36,29 @@
         "startChar": 10,
         "endLine": 283,
         "endChar": 39
+      },
+      "revId": "baa4a7fa9b9a2f65cb05554680e8dc9d68b7ca39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34f0385b_616bd9b7",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-03T16:40:11Z",
+      "side": 1,
+      "message": "I see what you did there: this is where we\u0027ll eventually be able to see that the externalize-\u003einternalize round trip and the cast are optimized out :-)",
+      "range": {
+        "startLine": 328,
+        "startChar": 41,
+        "endLine": 328,
+        "endChar": 74
       },
       "revId": "baa4a7fa9b9a2f65cb05554680e8dc9d68b7ca39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
