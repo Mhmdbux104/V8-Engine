@@ -86,6 +86,24 @@
       "parentUuid": "81eebc86_b2bcdcbb",
       "revId": "6c4aa29ee3374735c4387425bbd9c18785a43d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98b7d40f_52179307",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-03T10:17:20Z",
+      "side": 1,
+      "message": "I think (but I\u0027m not 100% sure) that we need the distinct call instructions in order to get source position information in the traps\u0027 stack traces right. There could be many casts in a function, and we want to know which one failed.",
+      "parentUuid": "84cfa4e2_71a040ef",
+      "revId": "6c4aa29ee3374735c4387425bbd9c18785a43d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
