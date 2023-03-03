@@ -16,6 +16,74 @@
       "message": "`V8HeapCompressionScheme::base()` and `base_` are not defined on builds without shared cage support.\n\nPlease take a look, thank you.",
       "revId": "ae582466c9b74dcc69228b1e2aac056137d9426d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0232cb04_1e9d8cbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-03T09:59:44Z",
+      "side": 1,
+      "message": "Thanks for the CL. Some suggestions below. Also I would like to point you to the following discussion about removal of that build mode: https://groups.google.com/g/v8-dev/c/nhFgY2hzuZs",
+      "revId": "ae582466c9b74dcc69228b1e2aac056137d9426d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2cdcd9_b127e9de",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-03T09:59:44Z",
+      "side": 1,
+      "message": "there is another instance for external code space, probably good to fix that too",
+      "revId": "ae582466c9b74dcc69228b1e2aac056137d9426d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c9310f2_32d8b20c",
+        "filename": "src/objects/embedder-data-slot-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-03T09:59:44Z",
+      "side": 1,
+      "message": "I think this check is still a good idea in the non shared case. Because object better be in the same cage as the array. Could you try to rewrite it as `GetPtrComprCageBaseFromOnHeapAddress(array.address())` instead of `base()`?",
+      "revId": "ae582466c9b74dcc69228b1e2aac056137d9426d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "962c338b_f1da0b9b",
+        "filename": "src/objects/embedder-data-slot-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-03T09:59:44Z",
+      "side": 1,
+      "message": "out of date. dito below",
+      "revId": "ae582466c9b74dcc69228b1e2aac056137d9426d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
