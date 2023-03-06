@@ -85,6 +85,30 @@
       },
       "revId": "3b54aa6fadfbb4b5ceb826583c84e2a5d048b802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f19de7_63e134cd",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-03-06T18:42:57Z",
+      "side": 1,
+      "message": "\u003e we\u0027ve done set_temporaries_needed(1) here but are using two temporaries. I think this is guaranteed to work on arm64 because we always have a minimum of two temps, but it\u0027s subtle.\n\nIndeed, we could allocate an extra temporary to be on the safe side (on arm64 only)? In case the codegen changes and needs an extra scratch. Although, normally we should get a CHECK() failure if we run out of registers, which can be considered safe I suppose (compared to generating incorrect code).\n\n\u003e We could instead UseAndClobberRegister(code_input()) and get rid of the scratch reg here entirely?\n\nThat\u0027d be nice, but trying it I don\u0027t see how to make it work. The result register can always alias with inputs even when using `UseAndClobberRegister(code_input())` AFAICT, so we\u0027ll still need to allocate a scratch to resolve a potential alias between result and char_code. Plus, if we allocate any temporaries, the result can also alias with them. And the `AllocateTwoByteString()` method will need at least 2 scratches which can also be taken from temporaries and may alias with the result too. So IIUC, we also need to ensure scratches don\u0027t alias with the result.\n\nAll this complexity makes me wonder if it\u0027s not easier to teach the register allocator about use-at-start outputs.",
+      "parentUuid": "fe586086_6dd79bd9",
+      "range": {
+        "startLine": 132,
+        "startChar": 24,
+        "endLine": 132,
+        "endChar": 40
+      },
+      "revId": "3b54aa6fadfbb4b5ceb826583c84e2a5d048b802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
