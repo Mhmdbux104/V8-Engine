@@ -17,6 +17,8 @@ namespace v8 {
 namespace internal {
 
 DEFINE_LAZY_LEAKY_OBJECT_GETTER(BasicBlockProfiler, BasicBlockProfiler::Get)
+DEFINE_LAZY_LEAKY_OBJECT_GETTER(BuiltinsStaticDataProfiler,
+                                BuiltinsStaticDataProfiler::Get)
 
 BasicBlockProfilerData::BasicBlockProfilerData(size_t n_blocks)
     : block_ids_(n_blocks), counts_(n_blocks, 0) {}
@@ -270,6 +272,64 @@ std::ostream& operator<<(std::ostream& os, const BasicBlockProfilerData& d) {
     os << d.code_.c_str() << std::endl;
   }
   return os;
+}
+
+void BuiltinsStaticDataProfiler::AddCallChain(Builtin builtin_a,
+                                              Builtin builtin_b,
+                                              int32_t block_id) {
+  if (call_chain_map_.count(builtin_a) == 0) {
+    call_chain_map_.emplace(builtin_a,
+                            std::unordered_map<int32_t, std::set<Builtin>>());
+  }
+  if (call_chain_map_.at(builtin_a).count(block_id) == 0) {
+    call_chain_map_.at(builtin_a).emplace(block_id, std::set<Builtin>());
+  }
+  if (call_chain_map_.at(builtin_a).at(block_id).count(builtin_b) == 0) {
+    call_chain_map_.at(builtin_a).at(block_id).emplace(builtin_b);
+  }
+}
+
+bool BuiltinsStaticDataProfiler::HasCallChainData() {
+  return call_chain_map_.size() > 0;
+}
+
+void BuiltinsStaticDataProfiler::ResetCallChainMap() {
+  call_chain_map_.clear();
+}
+
+void BuiltinsStaticDataProfiler::LogCallChainMap(std::ostream& os) {
+  constexpr char kBuiltinCallChain[] = "builtin_call_chain";
+  constexpr char kNext[] = "\t";
+  for (auto& func_map : call_chain_map_) {
+    Builtin caller = func_map.first;
+    for (auto& block_map : func_map.second) {
+      int32_t block_id = block_map.first;
+      for (auto& callee_builtin : block_map.second) {
+        os << kBuiltinCallChain << kNext << Builtins::name(caller) << kNext
+           << block_id << kNext << Builtins::name(callee_builtin) << kNext
+           << static_cast<int>(callee_builtin) << std::endl;
+      }
+    }
+  }
+}
+
+void BuiltinsStaticDataProfiler::AddSize(Builtin builtin, uint32_t size) {
+  size_map_.push_back(std::make_pair(builtin, size));
+}
+
+bool BuiltinsStaticDataProfiler::HasSizeData() { return size_map_.size() > 0; }
+
+void BuiltinsStaticDataProfiler::ResetSizeMap() { size_map_.clear(); }
+
+void BuiltinsStaticDataProfiler::LogSizeMap(std::ostream& os) {
+  constexpr char kBuiltinSize[] = "builtin_size";
+  constexpr char kNext[] = "\t";
+  for (auto& func_info : size_map_) {
+    Builtin func = func_info.first;
+    uint32_t func_size = func_info.second;
+    os << kBuiltinSize << kNext << Builtins::name(func) << kNext << func_size
+       << std::endl;
+  }
 }
 
 }  // namespace internal
