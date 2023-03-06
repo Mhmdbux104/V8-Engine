@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "146c8ed9_3655a7be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-06T10:43:42Z",
+      "side": 1,
+      "message": "chromium\n\nHigher-level comment on this: I don\u0027t feel strongly about it, but personally I prefer CamelCase names for functions, for consistency with our C++ code.",
+      "range": {
+        "startLine": 9,
+        "startChar": 50,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "f46503e1f6b55032f06f02ebbe140136bd547d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5633ff96_350af6eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-06T10:43:42Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "f46503e1f6b55032f06f02ebbe140136bd547d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
