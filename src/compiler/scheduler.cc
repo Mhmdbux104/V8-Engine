@@ -1878,6 +1878,19 @@ void Scheduler::SealFinalSchedule() {
       }
     }
   }
+#ifdef LOG_BUILTIN_BLOCK_COUNT
+  if (const ProfileDataFromFile* profile_data = this->profile_data()) {
+    for (BasicBlock* block : *schedule_->all_blocks()) {
+      uint64_t executed_count =
+          profile_data->GetExecutedCount(block->id().ToSize());
+      block->set_count(executed_count);
+    }
+  } else {
+    for (BasicBlock* block : *schedule_->all_blocks()) {
+      block->set_count(0);
+    }
+  }
+#endif
 }
 
 
