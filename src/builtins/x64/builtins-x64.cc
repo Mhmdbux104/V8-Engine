@@ -4579,7 +4579,6 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
   Label leave_exit_frame;
 
   Isolate* isolate = masm->isolate();
-  Factory* factory = isolate->factory();
   ExternalReference next_address =
       ExternalReference::handle_scope_next_address(isolate);
   const int kNextOffset = 0;
@@ -4635,13 +4634,19 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
 
   // Check if the function scheduled an exception.
   __ Move(rdi, scheduled_exception_address);
-  __ Cmp(Operand(rdi, 0), factory->the_hole_value());
+  __ CompareRoot(Operand(rdi, 0), RootIndex::kTheHoleValue);
   __ j(not_equal, &promote_scheduled_exception);
+
+  Register return_value = rax;
+  Label finish_return;
+  __ CompareRoot(return_value, RootIndex::kTheHoleValue);
+  __ j(not_equal, &finish_return, Label::kNear);
+  __ LoadRoot(return_value, RootIndex::kUndefinedValue);
+  __ bind(&finish_return);
 
 #if DEBUG
   // Check if the function returned a valid JavaScript value.
   Label ok;
-  Register return_value = rax;
   Register map = rcx;
 
   __ JumpIfSmi(return_value, &ok, Label::kNear);
@@ -4746,11 +4751,10 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
 
   using FCA = FunctionCallbackArguments;
 
-  static_assert(FCA::kArgsLength == 6);
-  static_assert(FCA::kNewTargetIndex == 5);
-  static_assert(FCA::kDataIndex == 4);
-  static_assert(FCA::kReturnValueOffset == 3);
-  static_assert(FCA::kReturnValueDefaultValueIndex == 2);
+  static_assert(FCA::kArgsLength == 5);
+  static_assert(FCA::kNewTargetIndex == 4);
+  static_assert(FCA::kDataIndex == 3);
+  static_assert(FCA::kReturnValueOffset == 2);
   static_assert(FCA::kIsolateIndex == 1);
   static_assert(FCA::kHolderIndex == 0);
 
@@ -4763,16 +4767,14 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
   //   rsp[0 * kSystemPointerSize]: return address
   //   rsp[1 * kSystemPointerSize]: kHolder
   //   rsp[2 * kSystemPointerSize]: kIsolate
-  //   rsp[3 * kSystemPointerSize]: undefined (kReturnValueDefaultValue)
-  //   rsp[4 * kSystemPointerSize]: undefined (kReturnValue)
-  //   rsp[5 * kSystemPointerSize]: kData
-  //   rsp[6 * kSystemPointerSize]: undefined (kNewTarget)
+  //   rsp[3 * kSystemPointerSize]: undefined (kReturnValue)
+  //   rsp[4 * kSystemPointerSize]: kData
+  //   rsp[5 * kSystemPointerSize]: undefined (kNewTarget)
 
   __ PopReturnAddressTo(rax);
   __ LoadRoot(kScratchRegister, RootIndex::kUndefinedValue);
   __ Push(kScratchRegister);
   __ Push(call_data);
-  __ Push(kScratchRegister);
   __ Push(kScratchRegister);
   __ PushAddress(ExternalReference::isolate_address(masm->isolate()));
   __ Push(holder);
@@ -4857,11 +4859,10 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
   static_assert(PropertyCallbackArguments::kShouldThrowOnErrorIndex == 0);
   static_assert(PropertyCallbackArguments::kHolderIndex == 1);
   static_assert(PropertyCallbackArguments::kIsolateIndex == 2);
-  static_assert(PropertyCallbackArguments::kReturnValueDefaultValueIndex == 3);
-  static_assert(PropertyCallbackArguments::kReturnValueOffset == 4);
-  static_assert(PropertyCallbackArguments::kDataIndex == 5);
-  static_assert(PropertyCallbackArguments::kThisIndex == 6);
-  static_assert(PropertyCallbackArguments::kArgsLength == 7);
+  static_assert(PropertyCallbackArguments::kReturnValueOffset == 3);
+  static_assert(PropertyCallbackArguments::kDataIndex == 4);
+  static_assert(PropertyCallbackArguments::kThisIndex == 5);
+  static_assert(PropertyCallbackArguments::kArgsLength == 6);
 
   // Insert additional parameters into the stack frame above return address.
   __ PopReturnAddressTo(scratch);
@@ -4870,7 +4871,6 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
                      decompr_scratch1);
   __ LoadRoot(kScratchRegister, RootIndex::kUndefinedValue);
   __ Push(kScratchRegister);  // return value
-  __ Push(kScratchRegister);  // return value default
   __ PushAddress(ExternalReference::isolate_address(masm->isolate()));
   __ Push(holder);
   __ Push(Smi::zero());  // should_throw_on_error -> false
