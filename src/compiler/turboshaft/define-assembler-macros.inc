@@ -37,12 +37,15 @@
   Asm().ControlFlowHelper_GotoIfNot(cond, label, {__VA_ARGS__}, \
                                     BranchHint::kTrue)
 
-#define IF_WITH_HINT(cond, hint)                                   \
-  for (bool bound = Asm().ControlFlowHelper_If(cond, hint); bound; \
+#define IF_WITH_HINT(cond, if_not, hint)                           \
+  for (bool bound = Asm().ControlFlowHelper_If(cond, if_not, hint); bound; \
        (bound = false), Asm().ControlFlowHelper_GotoEnd())
-#define IF(cond) IF_WITH_HINT(cond, BranchHint::kNone)
-#define IF_LIKELY(cond) IF_WITH_HINT(cond, BranchHint::kTrue)
-#define IF_UNLIKELY(cond) IF_WITH_HINT(cond, BranchHint::kFalse)
+#define IF(cond) IF_WITH_HINT(cond, false, BranchHint::kNone)
+#define IF_LIKELY(cond) IF_WITH_HINT(cond, false, BranchHint::kTrue)
+#define IF_UNLIKELY(cond) IF_WITH_HINT(cond, false, BranchHint::kFalse)
+#define IF_NOT(cond) IF_WITH_HINT(cond, true, BranchHint::kNone)
+#define IF_NOT_LIKELY(cond) IF_WITH_HINT(cond, true, BranchHint::kFalse)
+#define IF_NOT_UNLIKELY(cond) IF_WITH_HINT(cond, true, BranchHint::kTrue)
 #define ELSE_IF(cond)                                            \
   for (bool bound = Asm().ControlFlowHelper_ElseIf(cond); bound; \
        (bound = false), Asm().ControlFlowHelper_GotoEnd())
