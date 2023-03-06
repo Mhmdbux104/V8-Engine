@@ -364,24 +364,47 @@ void StringBuiltinsAssembler::StringEqual_Loop(
   TVARIABLE(RawPtrT, rhs_ptr, rhs_data);
   VariableList vars({&rhs_ptr}, zone());
 
+  auto compare_chunk = [&](TNode<RawPtrT> lhs, MachineType lhs_type,
+                           TNode<RawPtrT> rhs, MachineType rhs_type) {
+    TNode<Word32T> lhs_value = UncheckedCast<Word32T>(Load(lhs_type, lhs));
+    TNode<Word32T> rhs_value = UncheckedCast<Word32T>(Load(rhs_type, rhs));
+
+    // Check if the characters match.
+    GotoIf(Word32NotEqual(lhs_value, rhs_value), if_not_equal);
+
+    // Advance {rhs_ptr} to next characters. {lhs_ptr} will be
+    // advanced along loop's {var_index}.
+    Increment(&rhs_ptr, ElementSizeInBytes(rhs_type.representation()));
+  };
+
   // Loop over the {lhs} and {rhs} strings to see if they are equal.
-  BuildFastLoop<RawPtrT>(
-      vars, lhs_data, lhs_end,
-      [&](TNode<RawPtrT> lhs_ptr) {
-        TNode<Word32T> lhs_value =
-            UncheckedCast<Word32T>(Load(lhs_type, lhs_ptr));
-        TNode<Word32T> rhs_value =
-            UncheckedCast<Word32T>(Load(rhs_type, rhs_ptr.value()));
-
-        // Check if the characters match.
-        GotoIf(Word32NotEqual(lhs_value, rhs_value), if_not_equal);
-
-        // Advance {rhs_ptr} to next characters. {lhs_ptr} will be
-        // advanced along loop's {var_index}.
-        Increment(&rhs_ptr, ElementSizeInBytes(rhs_type.representation()));
-      },
-      ElementSizeInBytes(lhs_type.representation()), LoopUnrollingMode::kNo,
-      IndexAdvanceMode::kPost);
+  if (ARCH_SUPPORT_UNALIGNED_ACCESS && lhs_type == rhs_type) {
+    MachineType chunk_type;
+    if (lhs_type == MachineType::Uint8()) {
+      chunk_type = MachineType::Uint16();
+    } else {
+      DCHECK_EQ(lhs_type, MachineType::Uint16());
+      chunk_type = MachineType::Uint32();
+    }
+    BuildFastLoop<RawPtrT>(
+        vars, lhs_data, lhs_end,
+        [&](TNode<RawPtrT> lhs_ptr) {
+          compare_chunk(lhs_ptr, chunk_type, rhs_ptr.value(), chunk_type);
+        },
+        [&](TNode<RawPtrT> lhs_ptr) {
+          compare_chunk(lhs_ptr, lhs_type, rhs_ptr.value(), rhs_type);
+        },
+        ElementSizeInBytes(lhs_type.representation()), LoopUnrollingMode::kYes,
+        IndexAdvanceMode::kPost);
+  } else {
+    BuildFastLoop<RawPtrT>(
+        vars, lhs_data, lhs_end,
+        [&](TNode<RawPtrT> lhs_ptr) {
+          compare_chunk(lhs_ptr, lhs_type, rhs_ptr.value(), rhs_type);
+        },
+        ElementSizeInBytes(lhs_type.representation()), LoopUnrollingMode::kYes,
+        IndexAdvanceMode::kPost);
+  }
 
   // All characters are checked and no difference was found, so the strings
   // are equal.
