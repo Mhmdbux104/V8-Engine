@@ -39,6 +39,52 @@
       "message": "Hi Leszek,\n\nAs briefly mentioned last week in person, this is a fix for the issue I stumbled upon recently while doing some fuzzing on Arm64.\n\nI\u0027ve attached a reproducer, however I\u0027m not sure about checking it in as a test-case given the issue is quite far away from JS, and a slight change in the register allocator will make the issue disappear, WDYT? Should I remove it from the CL?\n\nPTAL!\n\nThanks,\nPierre",
       "revId": "3b54aa6fadfbb4b5ceb826583c84e2a5d048b802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64331e8e_30e58b8e",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-06T15:36:36Z",
+      "side": 1,
+      "message": "Can we DCHECK the full set of non-aliasing requirements at the end here?",
+      "range": {
+        "startLine": 478,
+        "startChar": 8,
+        "endLine": 478,
+        "endChar": 9
+      },
+      "revId": "3b54aa6fadfbb4b5ceb826583c84e2a5d048b802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe586086_6dd79bd9",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-06T15:36:36Z",
+      "side": 1,
+      "message": "we\u0027ve done `set_temporaries_needed(1)` here but are using two temporaries. I think this is guaranteed to work on arm64 because we always have a minimum of two temps, but it\u0027s subtle.\n\nWe could instead `UseAndClobberRegister(code_input())` and get rid of the scratch reg here entirely?",
+      "range": {
+        "startLine": 132,
+        "startChar": 24,
+        "endLine": 132,
+        "endChar": 40
+      },
+      "revId": "3b54aa6fadfbb4b5ceb826583c84e2a5d048b802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
