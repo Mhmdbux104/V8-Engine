@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "30995ad6_3077424a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-06T10:26:13Z",
+      "side": 1,
+      "message": "Worth also mentioning the drive-by masm IsJSReceiver change.",
+      "revId": "bae276ce720e05957a4c44db6482756a163a7a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "50565cef_f270715b",
@@ -14,6 +31,40 @@
       "writtenOn": "2023-03-02T16:55:35Z",
       "side": 1,
       "message": "PTAL,\n\n+leszek for baseline/* and maglev/*\n\nPotentially open issues:\n\n1. Should I also add some sort of check to the effect control linearizer (like I did in macro assembler)? If yes, how?\n2. In C++ Object::IsJSReceiver is (thanks to torque) often called on random objects. So I abstained from adding the optimization there. Suggestions for where the optimization could help in C++, so I could use it on an opt-in basis?",
+      "revId": "bae276ce720e05957a4c44db6482756a163a7a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86be1ca8_e26c832a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-06T10:26:13Z",
+      "side": 1,
+      "message": "Are we sure this is safe? I\u0027m concerned by the fact that `\u0027is js receiver map\u0027 implies IsJSReceiver`, but `IsJSReceiver does not imply \u0027is js receiver map\u0027`. Instead it is true whenever the object (which doesn\u0027t even have to be a map) is outside some initial RO space range. Ignoring performance aspects, I don\u0027t like that `IsJSReceiver(o)` implicitly requires `o` to be {primitive|receiver}.",
+      "revId": "bae276ce720e05957a4c44db6482756a163a7a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7bd6568_388c6641",
+        "filename": "src/baseline/baseline-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-06T10:26:13Z",
+      "side": 1,
+      "message": "nit: the usual naming convention is \u0027JumpIfNot\u0027 let\u0027s please stick with that. Also \u0027JSReceiver\u0027 instead of \u0027JsReceiver\u0027.",
       "revId": "bae276ce720e05957a4c44db6482756a163a7a69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -43,6 +94,148 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc5d2a6a_4b96455c",
+        "filename": "src/codegen/bailout-reason.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-06T10:26:13Z",
+      "side": 1,
+      "message": "nit: \u0027receiver\u0027 is V8-internal terminology, these user-visible messages should translate to spec (or API) terms. Not sure what that is though..",
+      "revId": "bae276ce720e05957a4c44db6482756a163a7a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb9ab4e_0f5d6934",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6720,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-06T10:26:13Z",
+      "side": 1,
+      "message": ".. why? It\u0027s unexpected that IsJSReceiver(HeapObject) puts any implicit requirements on the HeapObject. IMO we should add `IsJSReceiverAssumePrimitiveOrReceiver` or something instead.\n\nNote in release mode, with the proposed change, a non-primitive, non-receiver object will act as if IsJSReceiver \u003d\u003d true without any failures.",
+      "revId": "bae276ce720e05957a4c44db6482756a163a7a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59fe8c64_03a7906c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6723,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-06T10:26:13Z",
+      "side": 1,
+      "message": "This map address comparison needs a comment.",
+      "revId": "bae276ce720e05957a4c44db6482756a163a7a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2700bbb_0ac7e2d1",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-06T10:26:13Z",
+      "side": 1,
+      "message": "Move this down to the other includes",
+      "revId": "bae276ce720e05957a4c44db6482756a163a7a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e33a4c8_40a363c2",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2577,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-06T10:26:13Z",
+      "side": 1,
+      "message": "Same comments here as in CSA.",
+      "revId": "bae276ce720e05957a4c44db6482756a163a7a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77aff46d_a2b02231",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-06T10:26:13Z",
+      "side": 1,
+      "message": "It\u0027s awkward for callers to have to know about above_equal. Please make this a JumpIf/JumpIfNot?",
+      "range": {
+        "startLine": 778,
+        "startChar": 53,
+        "endLine": 778,
+        "endChar": 73
+      },
+      "revId": "bae276ce720e05957a4c44db6482756a163a7a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1bb9654_41bde2ec",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-06T10:26:13Z",
+      "side": 1,
+      "message": "Same as in CSA.",
+      "revId": "bae276ce720e05957a4c44db6482756a163a7a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec7efc3c_ac25d67f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-06T10:26:13Z",
+      "side": 1,
+      "message": "alpha-sort",
+      "revId": "bae276ce720e05957a4c44db6482756a163a7a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c449a4a7_62847e26",
         "filename": "src/maglev/maglev-ir.cc",
         "patchSetId": 11
@@ -60,6 +253,23 @@
         "endLine": 1725,
         "endChar": 37
       },
+      "revId": "bae276ce720e05957a4c44db6482756a163a7a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14b57d18_ce6939dd",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-06T10:26:13Z",
+      "side": 1,
+      "message": "Please extend this comment.. the point is that RO space compressed addresses are the initial chunk of compressed addresses, and if we hit this initial chunk we\u0027re guaranteed not to have a JSReceiver map (if we\u0027re only expecting {primitive|receiver} inputs)?",
       "revId": "bae276ce720e05957a4c44db6482756a163a7a69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
