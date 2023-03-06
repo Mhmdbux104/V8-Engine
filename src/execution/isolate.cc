@@ -3675,6 +3675,8 @@ Isolate::~Isolate() {
   load_stub_cache_ = nullptr;
   delete store_stub_cache_;
   store_stub_cache_ = nullptr;
+  delete has_own_property_cache_;
+  has_own_property_cache_ = nullptr;
 
   delete materialized_object_store_;
   materialized_object_store_ = nullptr;
@@ -4187,6 +4189,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   handle_scope_implementer_ = new HandleScopeImplementer(this);
   load_stub_cache_ = new StubCache(this);
   store_stub_cache_ = new StubCache(this);
+  has_own_property_cache_ = new StubCache(this);
   materialized_object_store_ = new MaterializedObjectStore(this);
   regexp_stack_ = new RegExpStack();
   date_cache_ = new DateCache();
@@ -4437,6 +4440,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     if (DEBUG_BOOL) VerifyStaticRoots();
     load_stub_cache_->Initialize();
     store_stub_cache_->Initialize();
+    has_own_property_cache_->Initialize();
     interpreter_->Initialize();
     heap_.NotifyDeserializationComplete();
   }

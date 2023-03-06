@@ -3378,7 +3378,12 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                          Label* if_found_global,
                          TVariable<HeapObject>* var_meta_storage,
                          TVariable<IntPtrT>* var_name_index,
-                         Label* if_not_found, Label* if_bailout);
+                         Label* if_not_found, Label* if_bailout,
+                         bool for_has_own_property = false);
+
+  void TryProbeHasOwnPropertyCache(TNode<Object> object, TNode<Name> name,
+                                   Label* found_yes, Label* found_no,
+                                   Label* miss);
 
   // This is a building block for TryLookupProperty() above. Supports only
   // non-special fast and dictionary objects.
@@ -3390,7 +3395,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                        Label* if_found_dict,
                                        TVariable<HeapObject>* var_meta_storage,
                                        TVariable<IntPtrT>* var_name_index,
-                                       Label* if_not_found, Label* bailout);
+                                       Label* if_not_found, Label* bailout,
+                                       bool for_has_own_property = false);
 
   // This method jumps to if_found if the element is known to exist. To
   // if_absent if it's known to not exist. To if_not_found if the prototype
