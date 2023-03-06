@@ -522,6 +522,7 @@ class ZoneVector {
       *assignable = assignable_slots;
       if constexpr (std::is_trivially_copyable_v<T>) {
         if (to_shift > 0) {
+          CHECK_NOT_NULL(pos);
           memmove(const_cast<T*>(pos + count), pos, to_shift * sizeof(T));
         }
         end_ += count;
