@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7db465e0_cb232e52",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2043,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-06T10:02:43Z",
+      "side": 1,
+      "message": "nit: Could you please add a TODO for the Invoke bottleneck? Also clarify the doc string \"Enable termination exception DCHECKs\".",
+      "revId": "72def039de38f9b9017602211845bcdc719af097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

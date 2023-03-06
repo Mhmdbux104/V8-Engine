@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bd0647a_dfba1973",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-06T10:02:43Z",
+      "side": 1,
+      "message": "Discussed offline: ack, let\u0027s disable DCHECKs for now and try a bottleneck in Invoke that checks for termination exceptions sometime soon.",
+      "parentUuid": "513812ca_73b4ba86",
+      "revId": "d842f27fa38fe4fe594feb2a3f350096bd997fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfb21f60_ab93e312",
