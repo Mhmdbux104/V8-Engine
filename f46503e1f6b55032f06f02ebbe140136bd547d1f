@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "75e0cefd_a9c04e55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-06T13:27:08Z",
+      "side": 1,
+      "message": "DONE.\n\nWhile the snake_case doesn\u0027t matter too much here, it\u0027s actually more of a compatibility issue in the long run since you cannot mix custom objects with the ones from the python api (and python 3 starts to use more inheritance).",
+      "parentUuid": "146c8ed9_3655a7be",
+      "range": {
+        "startLine": 9,
+        "startChar": 50,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "f46503e1f6b55032f06f02ebbe140136bd547d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5633ff96_350af6eb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
