@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa881a93_1048c661",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-03-06T06:05:38Z",
+      "side": 1,
+      "message": "PTAL, I\u0027m not 100% sure whether to fix it here or cancel termination via posting a task to the event loop.\n\nThis feels slightly cleaner as we don\u0027t rely on the \"reached event loop \u003d\u003d\u003d no JS on stack\" assumption. Also we don\u0027t \"lie\" to embedders: The isolate is only marked for termination as long as we are actually bubbling up the termination exception.",
+      "revId": "30df8b039b370d49cfca0d0878c8fd95f5261b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
