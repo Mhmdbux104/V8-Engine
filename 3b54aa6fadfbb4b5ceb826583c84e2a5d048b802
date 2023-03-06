@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d07461c9_56b1e319",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-03-06T15:22:56Z",
+      "side": 1,
+      "message": "Hi Leszek,\n\nAs briefly mentioned last week in person, this is a fix for the issue I stumbled upon recently while doing some fuzzing on Arm64.\n\nI\u0027ve attached a reproducer, however I\u0027m not sure about checking it in as a test-case given the issue is quite far away from JS, and a slight change in the register allocator will make the issue disappear, WDYT? Should I remove it from the CL?\n\nPTAL!\n\nThanks,\nPierre",
+      "revId": "3b54aa6fadfbb4b5ceb826583c84e2a5d048b802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
