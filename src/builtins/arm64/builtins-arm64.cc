@@ -5209,6 +5209,7 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
 
   DCHECK(!AreAliased(api_function_address, argc, call_data, holder, scratch));
 
+  using FCI = FunctionCallbackInfo<v8::Value>;
   using FCA = FunctionCallbackArguments;
 
   static_assert(FCA::kArgsLength == 6);
@@ -5257,6 +5258,7 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
   // Allocate the v8::Arguments structure in the arguments' space, since it's
   // not controlled by GC.
   static constexpr int kApiStackSpace = 4;
+  static_assert(kApiStackSpace == sizeof(FCI) / kSystemPointerSize + 1);
 
   FrameScope frame_scope(masm, StackFrame::MANUAL);
   __ EnterExitFrame(x10, kApiStackSpace + kCallApiFunctionSpillSpace,
@@ -5264,16 +5266,23 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
 
   // FunctionCallbackInfo::implicit_args_ (points at kHolder as set up above).
   // Arguments are after the return address (pushed by EnterExitFrame()).
-  __ Str(scratch, MemOperand(sp, 1 * kSystemPointerSize));
+  constexpr int kImplicitArgsOffset = 1 * kSystemPointerSize;
+  static_assert(kImplicitArgsOffset ==
+                offsetof(FCI, implicit_args_) + kSystemPointerSize);
+  __ Str(scratch, MemOperand(sp, kImplicitArgsOffset));
 
   // FunctionCallbackInfo::values_ (points at the first varargs argument passed
   // on the stack).
+  constexpr int kValuesOffset = 2 * kSystemPointerSize;
+  static_assert(kValuesOffset == offsetof(FCI, values_) + kSystemPointerSize);
   __ Add(scratch, scratch,
          Operand((FCA::kArgsLength + 1) * kSystemPointerSize));
-  __ Str(scratch, MemOperand(sp, 2 * kSystemPointerSize));
+  __ Str(scratch, MemOperand(sp, kValuesOffset));
 
   // FunctionCallbackInfo::length_.
-  __ Str(argc, MemOperand(sp, 3 * kSystemPointerSize));
+  constexpr int kLengthOffset = 3 * kSystemPointerSize;
+  static_assert(kLengthOffset == offsetof(FCI, length_) + kSystemPointerSize);
+  __ Str(argc, MemOperand(sp, kLengthOffset));
 
   // We also store the number of slots to drop from the stack after returning
   // from the API function here.
@@ -5281,12 +5290,14 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
   // drop, not the number of bytes. arm64 must always drop a slot count that is
   // a multiple of two, and related helper functions (DropArguments) expect a
   // register containing the slot count.
+  constexpr int kSlotsToDropOffset = kLengthOffset + kSystemPointerSize;
+  static_assert(kSlotsToDropOffset == kApiStackSpace * kSystemPointerSize);
   __ Add(scratch, argc, Operand(FCA::kArgsLength + 1 /*receiver*/));
-  __ Str(scratch, MemOperand(sp, 4 * kSystemPointerSize));
+  __ Str(scratch, MemOperand(sp, kSlotsToDropOffset));
 
   // v8::InvocationCallback's argument.
   DCHECK(!AreAliased(x0, api_function_address));
-  __ add(x0, sp, Operand(1 * kSystemPointerSize));
+  __ add(x0, sp, Operand(kImplicitArgsOffset));
 
   ExternalReference thunk_ref = ExternalReference::invoke_function_callback();
 
