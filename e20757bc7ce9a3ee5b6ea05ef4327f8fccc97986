@@ -50,6 +50,23 @@
       "message": "Btw, could you also enable the qfma/qfms cctests? They are still disabled explicitly in cctest.status.",
       "revId": "e20757bc7ce9a3ee5b6ea05ef4327f8fccc97986",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "194b97df_605697ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-03-06T17:40:38Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "e20757bc7ce9a3ee5b6ea05ef4327f8fccc97986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
