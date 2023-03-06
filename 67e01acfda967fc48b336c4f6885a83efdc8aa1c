@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3afb520_307df2d8",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2221,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-06T09:58:51Z",
+      "side": 1,
+      "message": "I guess we can remove this already! 😊",
+      "range": {
+        "startLine": 2221,
+        "startChar": 2,
+        "endLine": 2221,
+        "endChar": 70
+      },
+      "revId": "67e01acfda967fc48b336c4f6885a83efdc8aa1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a144c3c_94f5f5d8",
         "filename": "src/maglev/maglev-ir.cc",
         "patchSetId": 1
@@ -31,6 +54,30 @@
       "writtenOn": "2023-03-06T07:21:25Z",
       "side": 1,
       "message": "having both `temp` and `scratch` registers is confusing naming, can we do better here? Maybe by acquiring `temp` in the `Register value \u003d ...` initialiser?",
+      "range": {
+        "startLine": 2227,
+        "startChar": 11,
+        "endLine": 2227,
+        "endChar": 15
+      },
+      "revId": "67e01acfda967fc48b336c4f6885a83efdc8aa1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4252ef2b_54ebce4c",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2227,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-06T09:58:51Z",
+      "side": 1,
+      "message": "I think we can remove one of them. See comment below (line 2242).",
+      "parentUuid": "7a144c3c_94f5f5d8",
       "range": {
         "startLine": 2227,
         "startChar": 11,
@@ -59,6 +106,29 @@
         "startChar": 17,
         "endLine": 2234,
         "endChar": 18
+      },
+      "revId": "67e01acfda967fc48b336c4f6885a83efdc8aa1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "035deebf_65310a27",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2242,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-06T09:58:51Z",
+      "side": 1,
+      "message": "We could pass the stale as a ConstantIR input.\nSince we usually run GeneratorRestoreRegister a few times in a row. That would basically cache this load. We did not have this feature when I implemented that before.",
+      "range": {
+        "startLine": 2242,
+        "startChar": 1,
+        "endLine": 2242,
+        "endChar": 50
       },
       "revId": "67e01acfda967fc48b336c4f6885a83efdc8aa1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
