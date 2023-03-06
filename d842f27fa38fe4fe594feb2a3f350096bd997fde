@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "88136839_9c2dbe82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-03-06T08:20:27Z",
+      "side": 1,
+      "message": "I guess the main change is that they are moved behind a new flag `strict-termination-checks`? Either seems fine though",
+      "revId": "d842f27fa38fe4fe594feb2a3f350096bd997fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42e24fd0_72986a28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-03-06T08:20:27Z",
+      "side": 1,
+      "message": "Maybe instead \"aren\u0027t security relevant but are frequently found by fuzzers, causing a lot of needless bug reports\". Or something along these lines? I mostly find the phrasing of \"aren\u0027t security relevant\" but \"cause a lot of [...] security bugs\" a bit odd.",
+      "revId": "d842f27fa38fe4fe594feb2a3f350096bd997fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "32314c89_050c1edf",
@@ -14,6 +48,29 @@
       "writtenOn": "2023-03-06T07:57:37Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "d842f27fa38fe4fe594feb2a3f350096bd997fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb21f60_ab93e312",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2044,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-03-06T08:20:27Z",
+      "side": 1,
+      "message": "Nit: typo",
+      "range": {
+        "startLine": 2044,
+        "startChar": 35,
+        "endLine": 2044,
+        "endChar": 46
+      },
       "revId": "d842f27fa38fe4fe594feb2a3f350096bd997fde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
