@@ -5916,8 +5916,9 @@ void MaglevGraphBuilder::VisitResumeGenerator() {
   for (int i = 0; i < registers.register_count(); ++i) {
     if (liveness->RegisterIsLive(registers[i].index())) {
       int array_index = parameter_count_without_receiver() + i;
-      StoreRegister(registers[i],
-                    AddNewNode<GeneratorRestoreRegister>({array}, array_index));
+      RootConstant* stale = GetRootConstant(RootIndex::kStaleRegister);
+      StoreRegister(registers[i], AddNewNode<GeneratorRestoreRegister>(
+                                      {array, stale}, array_index));
     }
   }
   SetAccumulator(AddNewNode<LoadTaggedField>(
