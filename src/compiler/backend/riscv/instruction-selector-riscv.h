@@ -1210,50 +1210,58 @@ void InstructionSelector::VisitSignExtendWord16ToInt32(Node* node) {
        g.UseRegister(node->InputAt(0)));
 }
 
-#define VISIT_EXT_MUL(OPCODE1, OPCODE2, TYPE)                            \
-  void InstructionSelector::Visit##OPCODE1##ExtMulLow##OPCODE2##S(       \
-      Node* node) {                                                      \
-    RiscvOperandGenerator g(this);                                       \
-    Emit(kRiscvVwmul, g.DefineAsRegister(node),                          \
-         g.UseUniqueRegister(node->InputAt(0)),                          \
-         g.UseUniqueRegister(node->InputAt(1)), g.UseImmediate(E##TYPE), \
-         g.UseImmediate(mf2));                                           \
-  }                                                                      \
-  void InstructionSelector::Visit##OPCODE1##ExtMulHigh##OPCODE2##S(      \
-      Node* node) {                                                      \
-    RiscvOperandGenerator g(this);                                       \
-    InstructionOperand t1 = g.TempFpRegister(v16);                       \
-    Emit(kRiscvVslidedown, t1, g.UseUniqueRegister(node->InputAt(0)),    \
-         g.UseImmediate(kRvvVLEN / TYPE / 2), g.UseImmediate(E##TYPE),   \
-         g.UseImmediate(m1));                                            \
-    InstructionOperand t2 = g.TempFpRegister(v17);                       \
-    Emit(kRiscvVslidedown, t2, g.UseUniqueRegister(node->InputAt(1)),    \
-         g.UseImmediate(kRvvVLEN / TYPE / 2), g.UseImmediate(E##TYPE),   \
-         g.UseImmediate(m1));                                            \
-    Emit(kRiscvVwmul, g.DefineAsRegister(node), t1, t2,                  \
-         g.UseImmediate(E##TYPE), g.UseImmediate(mf2));                  \
-  }                                                                      \
-  void InstructionSelector::Visit##OPCODE1##ExtMulLow##OPCODE2##U(       \
-      Node* node) {                                                      \
-    RiscvOperandGenerator g(this);                                       \
-    Emit(kRiscvVwmulu, g.DefineAsRegister(node),                         \
-         g.UseUniqueRegister(node->InputAt(0)),                          \
-         g.UseUniqueRegister(node->InputAt(1)), g.UseImmediate(E##TYPE), \
-         g.UseImmediate(mf2));                                           \
-  }                                                                      \
-  void InstructionSelector::Visit##OPCODE1##ExtMulHigh##OPCODE2##U(      \
-      Node* node) {                                                      \
-    RiscvOperandGenerator g(this);                                       \
-    InstructionOperand t1 = g.TempFpRegister(v16);                       \
-    Emit(kRiscvVslidedown, t1, g.UseUniqueRegister(node->InputAt(0)),    \
-         g.UseImmediate(kRvvVLEN / TYPE / 2), g.UseImmediate(E##TYPE),   \
-         g.UseImmediate(m1));                                            \
-    InstructionOperand t2 = g.TempFpRegister(v17);                       \
-    Emit(kRiscvVslidedown, t2, g.UseUniqueRegister(node->InputAt(1)),    \
-         g.UseImmediate(kRvvVLEN / TYPE / 2), g.UseImmediate(E##TYPE),   \
-         g.UseImmediate(m1));                                            \
-    Emit(kRiscvVwmulu, g.DefineAsRegister(node), t1, t2,                 \
-         g.UseImmediate(E##TYPE), g.UseImmediate(mf2));                  \
+int GetRvvVlen() {
+#ifdef CAN_USE_RVV_INSTRUCTION
+  return kRvvVlen;
+#else
+  UNREACHABLE();
+#endif
+}
+
+#define VISIT_EXT_MUL(OPCODE1, OPCODE2, TYPE)                              \
+  void InstructionSelector::Visit##OPCODE1##ExtMulLow##OPCODE2##S(         \
+      Node* node) {                                                        \
+    RiscvOperandGenerator g(this);                                         \
+    Emit(kRiscvVwmul, g.DefineAsRegister(node),                            \
+         g.UseUniqueRegister(node->InputAt(0)),                            \
+         g.UseUniqueRegister(node->InputAt(1)), g.UseImmediate(E##TYPE),   \
+         g.UseImmediate(mf2));                                             \
+  }                                                                        \
+  void InstructionSelector::Visit##OPCODE1##ExtMulHigh##OPCODE2##S(        \
+      Node* node) {                                                        \
+    RiscvOperandGenerator g(this);                                         \
+    InstructionOperand t1 = g.TempFpRegister(v16);                         \
+    Emit(kRiscvVslidedown, t1, g.UseUniqueRegister(node->InputAt(0)),      \
+         g.UseImmediate(GetRvvVlen() / TYPE / 2), g.UseImmediate(E##TYPE), \
+         g.UseImmediate(m1));                                              \
+    InstructionOperand t2 = g.TempFpRegister(v17);                         \
+    Emit(kRiscvVslidedown, t2, g.UseUniqueRegister(node->InputAt(1)),      \
+         g.UseImmediate(GetRvvVlen() / TYPE / 2), g.UseImmediate(E##TYPE), \
+         g.UseImmediate(m1));                                              \
+    Emit(kRiscvVwmul, g.DefineAsRegister(node), t1, t2,                    \
+         g.UseImmediate(E##TYPE), g.UseImmediate(mf2));                    \
+  }                                                                        \
+  void InstructionSelector::Visit##OPCODE1##ExtMulLow##OPCODE2##U(         \
+      Node* node) {                                                        \
+    RiscvOperandGenerator g(this);                                         \
+    Emit(kRiscvVwmulu, g.DefineAsRegister(node),                           \
+         g.UseUniqueRegister(node->InputAt(0)),                            \
+         g.UseUniqueRegister(node->InputAt(1)), g.UseImmediate(E##TYPE),   \
+         g.UseImmediate(mf2));                                             \
+  }                                                                        \
+  void InstructionSelector::Visit##OPCODE1##ExtMulHigh##OPCODE2##U(        \
+      Node* node) {                                                        \
+    RiscvOperandGenerator g(this);                                         \
+    InstructionOperand t1 = g.TempFpRegister(v16);                         \
+    Emit(kRiscvVslidedown, t1, g.UseUniqueRegister(node->InputAt(0)),      \
+         g.UseImmediate(GetRvvVlen() / TYPE / 2), g.UseImmediate(E##TYPE), \
+         g.UseImmediate(m1));                                              \
+    InstructionOperand t2 = g.TempFpRegister(v17);                         \
+    Emit(kRiscvVslidedown, t2, g.UseUniqueRegister(node->InputAt(1)),      \
+         g.UseImmediate(GetRvvVlen() / TYPE / 2), g.UseImmediate(E##TYPE), \
+         g.UseImmediate(m1));                                              \
+    Emit(kRiscvVwmulu, g.DefineAsRegister(node), t1, t2,                   \
+         g.UseImmediate(E##TYPE), g.UseImmediate(mf2));                    \
   }
 
 VISIT_EXT_MUL(I64x2, I32x4, 32)
