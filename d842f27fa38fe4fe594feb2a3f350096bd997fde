@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a43e4d29_5e48ec7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-06T08:58:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88136839_9c2dbe82",
+      "revId": "d842f27fa38fe4fe594feb2a3f350096bd997fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42e24fd0_72986a28",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "513812ca_73b4ba86",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-06T08:58:01Z",
+      "side": 1,
+      "message": "The idea is to slowly fix them over time but it\u0027s an endless project, so I cannot dedicate much time to it. This feature has been subtly \"broken\" since it was introduced and there are many ways to break this invariant... and even more ways to fix it 😞. I will occasionally flip this back and forth when I have time at my hand to incrementally fix it.",
+      "parentUuid": "468866de_d56b9e51",
+      "revId": "d842f27fa38fe4fe594feb2a3f350096bd997fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfb21f60_ab93e312",
@@ -106,6 +142,30 @@
       "side": 1,
       "message": "Also on the line above.",
       "parentUuid": "dfb21f60_ab93e312",
+      "range": {
+        "startLine": 2044,
+        "startChar": 35,
+        "endLine": 2044,
+        "endChar": 46
+      },
+      "revId": "d842f27fa38fe4fe594feb2a3f350096bd997fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58d7b146_855b3359",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2044,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-06T08:58:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b364e50_6186b6fd",
       "range": {
         "startLine": 2044,
         "startChar": 35,
