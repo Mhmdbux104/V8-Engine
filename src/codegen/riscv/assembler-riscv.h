@@ -547,11 +547,15 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
     inline int32_t sew() const { return 2 ^ (sew_ + 3); }
 
     inline int32_t vlmax() const {
+#ifdef CAN_USE_RVV_INSTRUCTIONS
       if ((lmul_ & 0b100) != 0) {
         return (kRvvVLEN / sew()) >> (lmul_ & 0b11);
       } else {
         return ((kRvvVLEN << lmul_) / sew());
       }
+#else
+      UNREACHABLE();
+#endif
     }
 
     explicit VectorUnit(Assembler* assm) : assm_(assm) {}
