@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b878c199_1318ca1e",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2221,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-03-06T12:18:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3afb520_307df2d8",
+      "range": {
+        "startLine": 2221,
+        "startChar": 2,
+        "endLine": 2221,
+        "endChar": 70
+      },
+      "revId": "67e01acfda967fc48b336c4f6885a83efdc8aa1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a144c3c_94f5f5d8",
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "I think we can remove one of them. See comment below (line 2242).",
       "parentUuid": "7a144c3c_94f5f5d8",
+      "range": {
+        "startLine": 2227,
+        "startChar": 11,
+        "endLine": 2227,
+        "endChar": 15
+      },
+      "revId": "67e01acfda967fc48b336c4f6885a83efdc8aa1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c304346c_3f95939c",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2227,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-03-06T12:18:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4252ef2b_54ebce4c",
       "range": {
         "startLine": 2227,
         "startChar": 11,
@@ -148,6 +196,30 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "035deebf_65310a27",
+      "range": {
+        "startLine": 2242,
+        "startChar": 1,
+        "endLine": 2242,
+        "endChar": 50
+      },
+      "revId": "67e01acfda967fc48b336c4f6885a83efdc8aa1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec6912dc_65def3f6",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2242,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-03-06T12:18:48Z",
+      "side": 1,
+      "message": "Ah, much better, thanks for the suggestion! Done.",
+      "parentUuid": "0bccce63_b0706f3c",
       "range": {
         "startLine": 2242,
         "startChar": 1,
