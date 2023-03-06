@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adb492a8_68c70899",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-03-06T14:28:49Z",
+      "side": 1,
+      "message": "PTAL. I just assume that this is still the flag that was originally added to the config at some point.",
+      "revId": "f64357dc0fc294380db66a03db16f49497d7f2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
