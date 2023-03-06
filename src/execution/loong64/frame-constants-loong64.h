@@ -54,7 +54,7 @@ class WasmDebugBreakFrameConstants : public TypedFrameConstants {
   // {a0 ... a7, t0 ... t5, s0, s1, s2, s5, s7, s8}
   static constexpr RegList kPushedGpRegs = {a0, a1, a2, a3, a4, a5, a6,
                                             a7, t0, t1, t2, t3, t4, t5,
-                                            s0, s1, s2, s5, s7, s8};
+                                            s0, s1, s2, s5, s7};
   // {f0, f1, f2, ... f27, f28}
   static constexpr DoubleRegList kPushedFpRegs = {
       f0,  f1,  f2,  f3,  f4,  f5,  f6,  f7,  f8,  f9,  f10, f11, f12, f13, f14,
