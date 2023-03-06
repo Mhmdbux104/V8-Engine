@@ -16,6 +16,23 @@
       "message": "Just realized I didn\u0027t add reviewers to this, PTAL.😐",
       "revId": "e20757bc7ce9a3ee5b6ea05ef4327f8fccc97986",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "606703b9_0853afe8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-03-06T12:55:34Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "e20757bc7ce9a3ee5b6ea05ef4327f8fccc97986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
