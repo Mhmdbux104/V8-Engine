@@ -16,6 +16,52 @@
       "message": "PTAL. IIUC the register allocator is generally allowed to alias the output with any scratch register [0], and in this case the scratch register is used after assigning the result which clobbers it.\n\n[0] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-regalloc.cc;drc\u003d8a74d6a30e1679482b4cfec0c3c7445ba92af627;l\u003d1667",
       "revId": "67e01acfda967fc48b336c4f6885a83efdc8aa1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a144c3c_94f5f5d8",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2227,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-06T07:21:25Z",
+      "side": 1,
+      "message": "having both `temp` and `scratch` registers is confusing naming, can we do better here? Maybe by acquiring `temp` in the `Register value \u003d ...` initialiser?",
+      "range": {
+        "startLine": 2227,
+        "startChar": 11,
+        "endLine": 2227,
+        "endChar": 15
+      },
+      "revId": "67e01acfda967fc48b336c4f6885a83efdc8aa1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f880f0d_642b976f",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2234,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-06T07:21:25Z",
+      "side": 1,
+      "message": "this init logic is complex to reason about, maybe add some DCHECKs that test (+ document) the invariants that this is actually preserving.",
+      "range": {
+        "startLine": 2234,
+        "startChar": 17,
+        "endLine": 2234,
+        "endChar": 18
+      },
+      "revId": "67e01acfda967fc48b336c4f6885a83efdc8aa1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
