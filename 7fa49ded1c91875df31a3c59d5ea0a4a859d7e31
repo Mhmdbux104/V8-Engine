@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50d12856_6df11809",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-03-06T05:36:17Z",
+      "side": 1,
+      "message": "@Nico Sorry, I forget to check the type of the opcode for the base and the displacement node. And the ClusterFuzz reported this bug: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1421591. Please revert this CL and I will reland it after fixing this bug.",
+      "revId": "7fa49ded1c91875df31a3c59d5ea0a4a859d7e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
