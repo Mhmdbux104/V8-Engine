@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e51a0ce9_ba63a811",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2023-03-06T11:14:42Z",
+      "side": 1,
+      "message": "Hi,\nDo you know if there\u0027s been any movement on enabling arm64 linux in CI?",
+      "revId": "384d2d1ec8718e32b304bc064cc28e604bd491c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
