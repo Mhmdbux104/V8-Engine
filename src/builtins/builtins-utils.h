@@ -43,7 +43,7 @@ class BuiltinArguments : public JavaScriptArguments {
   // Note: this should return the address after the receiver,
   // even when length() == 1.
   inline Address* address_of_first_argument() const {
-    return address_of_arg_at(kArgsOffset + 1);  // Skips receiver.
+    return address_of_arg_at(kFirstArgsOffset);
   }
 
   static constexpr int kNewTargetOffset = 0;
@@ -55,6 +55,9 @@ class BuiltinArguments : public JavaScriptArguments {
   static constexpr int kNumExtraArgs = 4;
   static constexpr int kNumExtraArgsWithReceiver = 5;
   static constexpr int kArgsOffset = 4;
+  static_assert(kArgsOffset == kReceiverOffset);
+  static constexpr int kFirstArgsOffset = kArgsOffset + 1;  // Skip receiver.
+  static constexpr int kReceiverArgsOffset = kArgsOffset - kFirstArgsOffset;
 
   inline Handle<Object> atOrUndefined(Isolate* isolate, int index) const;
   inline Handle<Object> receiver() const;
