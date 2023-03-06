@@ -16,6 +16,165 @@
       "message": "Hi Shu. This CL is ready for review. Can you please review it? Thanks!",
       "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eadf070_2f0846fc",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-06T19:50:15Z",
+      "side": 1,
+      "message": "This should take a `Number` and be renamed to `NumberIsSomeInfinity` (because it tests for both positive and negative infinity). Taking an `Object` and returning false for objects may be misleading, because in JavaScript there are often implicit coercions and users might think a macro named `IsInfinity` performs the coercions.",
+      "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fad28bb_c251b4a4",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1964,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-06T19:50:15Z",
+      "side": 1,
+      "message": "This should just return `Float64IsSomeInfinity(Convert\u003cfloat64\u003e(hn))`.",
+      "range": {
+        "startLine": 1961,
+        "startChar": 0,
+        "endLine": 1964,
+        "endChar": 19
+      },
+      "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce869e2_65ac876c",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-06T19:50:15Z",
+      "side": 1,
+      "message": "I think it doesn\u0027t matter in this case because this label is already at the end, but in general I prefer to mark the error labels as `deferred`.",
+      "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aef9fde0_0d611444",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-06T19:50:15Z",
+      "side": 1,
+      "message": "Nit: Put this comment step inside the `if` for the indentation.",
+      "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e8dcada_716bd393",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-06T19:50:15Z",
+      "side": 1,
+      "message": "This isn\u0027t quite right. IteratorClose [1] needs to call the underlying iterator\u0027s `return` method if one exists.\n\nWhat\u0027s implemented in Torque is a special version of IteratorClose called `IteratorCloseOnException`. The full version is only implemented in `BytecodeGenerator`. It probably makes sense to refactor `IteratorCloseOnException` in Torque.\n\nThe completion stuff is a little confusing. We can chat in person about it if you get confused.\n\n[1] https://tc39.es/ecma262/#sec-iteratorclose",
+      "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa2cfa01_86bc9c6d",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-06T19:50:15Z",
+      "side": 1,
+      "message": "Nit: Put this step comment inside the `if`.",
+      "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aad3d84_bc5685bf",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-06T19:50:15Z",
+      "side": 1,
+      "message": "This message isn\u0027t quite accurate, because non-integral values are accepted, just truncated. How about naming it `MustBePositive` with `\"% must be positive\"` and deduplicate `BigIntNegativeExponent` to use this message as well?",
+      "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b3aa154_e27163ad",
+        "filename": "src/objects/js-iterator-helpers.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-06T19:50:15Z",
+      "side": 1,
+      "message": "Is `limit` needed? I didn\u0027t see it being used.",
+      "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53d6f7a7_0dbca2d5",
+        "filename": "test/mjsunit/harmony/iterator-helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-06T19:50:15Z",
+      "side": 1,
+      "message": "Please also add tests for negative values and +infinity.",
+      "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
