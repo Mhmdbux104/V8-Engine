@@ -8,7 +8,9 @@
 #include <iosfwd>
 #include <list>
 #include <memory>
+#include <set>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "src/base/macros.h"
@@ -100,6 +102,37 @@ class BasicBlockProfiler {
 };
 
 std::ostream& operator<<(std::ostream& os, const BasicBlockProfilerData& s);
+
+class BuiltinsStaticDataProfiler {
+ public:
+  using CallChainMap =
+      std::unordered_map<Builtin,
+                         std::unordered_map<int32_t, std::set<Builtin>>>;
+
+  using BuiltinSizeMap = std::vector<std::pair<Builtin, uint32_t>>;
+
+  BuiltinsStaticDataProfiler() = default;
+  ~BuiltinsStaticDataProfiler() = default;
+  BuiltinsStaticDataProfiler(const BuiltinsStaticDataProfiler&) = delete;
+  BuiltinsStaticDataProfiler& operator=(const BuiltinsStaticDataProfiler&) =
+      delete;
+
+  V8_EXPORT_PRIVATE static BuiltinsStaticDataProfiler* Get();
+  V8_EXPORT_PRIVATE void AddCallChain(Builtin builtin_a, Builtin builtin_b,
+                                      int32_t block_id);
+  V8_EXPORT_PRIVATE bool HasCallChainData();
+  V8_EXPORT_PRIVATE void ResetCallChainMap();
+  V8_EXPORT_PRIVATE void LogCallChainMap(std::ostream& os);
+
+  V8_EXPORT_PRIVATE void AddSize(Builtin builtin, uint32_t size);
+  V8_EXPORT_PRIVATE bool HasSizeData();
+  V8_EXPORT_PRIVATE void ResetSizeMap();
+  V8_EXPORT_PRIVATE void LogSizeMap(std::ostream& os);
+
+ private:
+  CallChainMap call_chain_map_;
+  BuiltinSizeMap size_map_;
+};
 
 }  // namespace internal
 }  // namespace v8
