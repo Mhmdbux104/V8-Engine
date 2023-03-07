@@ -16,6 +16,57 @@
       "message": "ping",
       "revId": "0c2b7f7f1bba0d2070c5f04e6a131e6febf584fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aec5c3b_638ec457",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-07T13:11:15Z",
+      "side": 1,
+      "message": "I believe we wouldn\u0027t need this argument here and the reset in the next line with  the field in SweepingJob.",
+      "revId": "0c2b7f7f1bba0d2070c5f04e6a131e6febf584fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bf4fc45_c513815c",
+        "filename": "src/heap/array-buffer-sweeper.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-07T13:11:15Z",
+      "side": 1,
+      "message": "I think here we would need an additional argument, e.g. TreatAllYoungAsPromoted::kYes.",
+      "revId": "0c2b7f7f1bba0d2070c5f04e6a131e6febf584fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feda8f3b_69a78e25",
+        "filename": "src/heap/array-buffer-sweeper.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-07T13:11:15Z",
+      "side": 1,
+      "message": "Can we add this field to SweepingJob instead? It feels this is a property of the sweep, so I think it makes sense to add an additional argument to RequestSweep. Then the SweepingJob can initialize that field on construction. The SweepingJob also goes away after sweeping is finished, so that field would automatically be reset as well.",
+      "revId": "0c2b7f7f1bba0d2070c5f04e6a131e6febf584fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
