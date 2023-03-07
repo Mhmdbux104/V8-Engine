@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b81ac33b_8c03df7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-07T14:08:10Z",
+      "side": 1,
+      "message": "LGTM with a question and two optional nits.",
+      "revId": "6d420075005a67602d2ae6251076df7438c80875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5357b8be_3dd07153",
         "filename": "src/compiler/wasm-inlining-into-js.cc",
         "patchSetId": 5
@@ -19,6 +36,75 @@
         "startChar": 7,
         "endLine": 254,
         "endChar": 28
+      },
+      "revId": "6d420075005a67602d2ae6251076df7438c80875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90db1ded_e0463fb3",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-07T14:08:10Z",
+      "side": 1,
+      "message": "nit: unnecessary line break here?",
+      "range": {
+        "startLine": 337,
+        "startChar": 35,
+        "endLine": 337,
+        "endChar": 36
+      },
+      "revId": "6d420075005a67602d2ae6251076df7438c80875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79928901_19982088",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-07T14:08:10Z",
+      "side": 1,
+      "message": "Does it not?",
+      "range": {
+        "startLine": 350,
+        "startChar": 6,
+        "endLine": 350,
+        "endChar": 80
+      },
+      "revId": "6d420075005a67602d2ae6251076df7438c80875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca6bd4fc_b5358fc9",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-07T14:08:10Z",
+      "side": 1,
+      "message": "nit: 80col",
+      "range": {
+        "startLine": 528,
+        "startChar": 80,
+        "endLine": 528,
+        "endChar": 81
       },
       "revId": "6d420075005a67602d2ae6251076df7438c80875",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
