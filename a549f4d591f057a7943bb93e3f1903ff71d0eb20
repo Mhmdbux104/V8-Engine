@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbd51564_8968b24d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3618,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-07T08:47:24Z",
+      "side": 1,
+      "message": "Nit: Rename to e.g code_chunk. IMHO `source_chunk` might be a bit confusing because we now have code+istream involved.",
+      "revId": "a549f4d591f057a7943bb93e3f1903ff71d0eb20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d800438a_1682c128",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3624,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-07T08:47:24Z",
+      "side": 1,
+      "message": "Why do we compute istream_offset at all? AFAIU we DCHECK this for `offset` because it needs to fit into the struct but we don\u0027t seem to use istream_offset at all.\n\nShouldn\u0027t `offset` be e.g. `addr - istream.address()`? That way we would use `code_object.instruction_stream().address() + offset` to get to the full pointer of that slot?",
+      "revId": "a549f4d591f057a7943bb93e3f1903ff71d0eb20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5372ebb_98084199",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3629,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-07T08:47:24Z",
+      "side": 1,
+      "message": "`address` alone isn\u0027t super descriptive, let\u0027s rename this to e.g. `code_object_address`.",
+      "revId": "a549f4d591f057a7943bb93e3f1903ff71d0eb20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -71,6 +71,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "241d1e78_c3e82ed7",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-07T08:47:24Z",
+      "side": 1,
+      "message": "Nit: CHECK_GE",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c4bfa7d_e8f65927",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-07T08:47:24Z",
+      "side": 1,
+      "message": "Nit: CHECK_LT",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc3f043a_9af29f6a",
         "filename": "src/compiler/heap-refs.cc",
         "patchSetId": 13
@@ -190,6 +224,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7dd4b6c3_a96ef2d4",
+        "filename": "src/heap/heap-write-barrier.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-07T08:47:24Z",
+      "side": 1,
+      "message": "I believe we don\u0027t need most of this method anymore. We can just return `heap_chunk-\u003eInReadOnlySpace()` on line 167. Then this change here shouldn\u0027t be needed anymore.",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "838243d8_54e4a43b",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 13
@@ -201,6 +252,40 @@
       "writtenOn": "2023-03-06T12:39:31Z",
       "side": 1,
       "message": "It might be better to move this outside the branch now, I don\u0027t see a real reason for it to be inside.",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519a2bb6_508b6ac3",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5046,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-07T08:47:24Z",
+      "side": 1,
+      "message": "There is now a third field (two with the same type) that we should probably add a new struct and pass this as single argument instead of the three arguments.\n\nE.g. `struct TypedSlotEntry { SlotType slot_type; Address code_object_addr; Address slot }` in slot-set.h.",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ecdd0bc_23a62186",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5417,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-07T08:47:24Z",
+      "side": 1,
+      "message": "This is strange - especially since we only do this for dead objects. It shouldn\u0027t be necessary. What failure do you see here without that code?",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
