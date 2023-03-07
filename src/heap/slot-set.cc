@@ -5,7 +5,11 @@
 #include "src/heap/slot-set.h"
 
 #include "src/base/logging.h"
+#include "src/execution/isolate-inl.h"
+#include "src/heap/heap.h"
 #include "src/heap/memory-chunk-layout.h"
+#include "src/objects/code.h"
+#include "src/objects/heap-object.h"
 
 namespace v8 {
 namespace internal {
@@ -21,8 +25,9 @@ TypedSlots::~TypedSlots() {
   tail_ = nullptr;
 }
 
-void TypedSlots::Insert(SlotType type, uint32_t offset) {
-  TypedSlot slot = {TypeField::encode(type) | OffsetField::encode(offset)};
+void TypedSlots::Insert(SlotType type, uint32_t offset, Address addr) {
+  TypedSlot slot = {TypeField::encode(type) | OffsetField::encode(offset),
+                    addr};
   Chunk* chunk = EnsureChunk();
   DCHECK_LT(chunk->buffer.size(), chunk->buffer.capacity());
   chunk->buffer.push_back(slot);
@@ -85,7 +90,9 @@ void TypedSlotSet::IterateSlotsInRanges(Callback callback,
       SlotType type = TypeField::decode(slot.type_and_offset);
       if (type == SlotType::kCleared) continue;
       uint32_t offset = OffsetField::decode(slot.type_and_offset);
-      FreeRangesMap::const_iterator upper_bound = ranges.upper_bound(offset);
+      DCHECK(offset <= kMaxOffset);
+      FreeRangesMap::const_iterator upper_bound =
+          ranges.upper_bound(static_cast<uint32_t>(offset));
       if (upper_bound == ranges.begin()) continue;
       // upper_bounds points to the invalid range after the given slot. Hence,
       // we have to go to the previous element.
@@ -96,6 +103,36 @@ void TypedSlotSet::IterateSlotsInRanges(Callback callback,
       }
     }
     chunk = LoadNext(chunk);
+  }
+}
+
+void TypedSlotSet::UpdatePointers(Heap* heap) {
+  for (Chunk* chunk = head_; chunk != nullptr; chunk = chunk->next) {
+    for (TypedSlot& slot : chunk->buffer) {
+      SlotType type = TypeField::decode(slot.type_and_offset);
+      if (type == SlotType::kCleared) continue;
+      uint32_t offset = OffsetField::decode(slot.type_and_offset);
+      Address addr = page_start_ + offset;
+      Code code = Code::cast(HeapObject::FromAddress(addr));
+      InstructionStream raw_istream =
+          InstructionStream::unchecked_cast(code.raw_instruction_stream());
+      CHECK(raw_istream.contains(heap->isolate(), slot.address));
+
+#ifdef V8_EXTERNAL_CODE_SPACE
+      PtrComprCageBase cage_base(heap->isolate()->code_cage_base());
+#else
+      PtrComprCageBase cage_base(heap->isolate());
+#endif
+      MapWord istream_map_word = raw_istream.map_word(cage_base, kRelaxedLoad);
+      if (istream_map_word.IsForwardingAddress()) {
+        HeapObject new_istream =
+            istream_map_word.ToForwardingAddress(raw_istream);
+        // TODO: tmp for debugging
+        CHECK(new_istream.IsInstructionStream());
+        Address offset = slot.address - raw_istream.address();
+        slot.address = new_istream.address() + offset;
+      }
+    }
   }
 }
 
