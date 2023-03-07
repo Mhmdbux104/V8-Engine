@@ -301,6 +301,30 @@
       },
       "revId": "3b54aa6fadfbb4b5ceb826583c84e2a5d048b802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b34040ac_35ccfccd",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-03-07T13:17:10Z",
+      "side": 1,
+      "message": "Oh I see, I\u0027ll drop https://chromium-review.googlesource.com/c/v8/v8/+/4315904 then. I was looking at the x64 implementation and saw that code_input was marked as clobbered and assumed it was because of aliasing, but no, in that case it\u0027s explicitly clobbered in the StringFromCharCode() macro.\n\nThanks for review! Are we good to land?",
+      "parentUuid": "19522cf5_f9f9383a",
+      "range": {
+        "startLine": 132,
+        "startChar": 24,
+        "endLine": 132,
+        "endChar": 40
+      },
+      "revId": "3b54aa6fadfbb4b5ceb826583c84e2a5d048b802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
