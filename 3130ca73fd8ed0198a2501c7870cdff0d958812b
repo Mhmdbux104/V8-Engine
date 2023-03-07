@@ -16,6 +16,24 @@
       "message": "According to riscv spec 13.3 \n```\nExcept when otherwise stated, if the result of a floating-point operation is NaN, it is the\nNaN. The canonical NaN has a positive sign and all significand bits clear except the MSB, a.k.a.\nthe quiet bit. For single-precision floating-point, this corresponds to the pattern 0x7fc00000.\n```\nfmv.d produces a canonical NaN result is correct. \nThe wasm-spec wants to keep the same payload as the input NaN payload. You should modify LiftoffAssembler::Move in riscv/liftoff-assembler-riscv32.h:958.",
       "revId": "3130ca73fd8ed0198a2501c7870cdff0d958812b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4db60baf_2816f3b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2023-03-07T02:20:50Z",
+      "side": 1,
+      "message": "I am sorry. I don\u0027t see \n```\nSign-injection instructions do not set\nfloating-point exception flags, nor do they canonicalize NaNs. Note, FSGNJ.S rx, ry, ry moves ry\nto rx (assembler pseudoinstruction FMV.S rx, ry); FSGNJN.S rx, ry, ry moves the negation of ry\nto rx (assembler pseudoinstruction FNEG.S rx, ry);\n```\nSo you are right.\n\nAlso please ass a fmv.d/fmv.s test case about nan in test-assembler-riscv",
+      "parentUuid": "ae876126_e330d2a7",
+      "revId": "3130ca73fd8ed0198a2501c7870cdff0d958812b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
