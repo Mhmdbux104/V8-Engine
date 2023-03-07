@@ -40,6 +40,7 @@
 #include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
 #include "src/date/date.h"
 #include "src/debug/debug-frames.h"
+#include "src/objects/instance-type-inl.h"
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/debug/debug-wasm-objects.h"
 #include "src/wasm/stacks.h"
@@ -4110,7 +4111,9 @@ void Isolate::VerifyStaticRoots() {
     INSTANCE_TYPE_CHECKERS_RANGE(INSTANCE_TYPE_CHECKER_RANGE)
 #undef INSTANCE_TYPE_CHECKER_RANGE
 
-    if (InstanceTypeChecker::IsString(map)) {
+    if (InstanceTypeChecker::IsString(map.instance_type())) {
+      CHECK_EQ(InstanceTypeChecker::IsString(map),
+               InstanceTypeChecker::IsString(map.instance_type()));
       CHECK_EQ(InstanceTypeChecker::IsExternalString(map),
                InstanceTypeChecker::IsExternalString(map.instance_type()));
       CHECK_EQ(InstanceTypeChecker::IsInternalizedString(map),
@@ -4120,6 +4123,11 @@ void Isolate::VerifyStaticRoots() {
     }
   }
 
+  // Sanity check the API
+  CHECK_EQ(v8::internal::Internals::GetRootAddress(
+               reinterpret_cast<v8::Isolate*>(this),
+               static_cast<int>(i::RootIndex::kNullValue)),
+           i::ReadOnlyRoots(this).null_value().ptr());
 #undef STATIC_ROOTS_FAILED_MSG
 #endif  // V8_STATIC_ROOTS_BOOL
 }
