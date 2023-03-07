@@ -62,6 +62,30 @@
       },
       "revId": "baa4a7fa9b9a2f65cb05554680e8dc9d68b7ca39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3601e30b_13aa2a67",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-07T09:30:06Z",
+      "side": 1,
+      "message": "That is the goal, yes. 😊",
+      "parentUuid": "34f0385b_616bd9b7",
+      "range": {
+        "startLine": 328,
+        "startChar": 41,
+        "endLine": 328,
+        "endChar": 74
+      },
+      "revId": "baa4a7fa9b9a2f65cb05554680e8dc9d68b7ca39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
