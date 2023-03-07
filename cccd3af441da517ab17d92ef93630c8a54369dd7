@@ -22,6 +22,30 @@
       },
       "revId": "cccd3af441da517ab17d92ef93630c8a54369dd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11246773_bc253284",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-07T12:36:18Z",
+      "side": 1,
+      "message": "Unfortunately, the function for general registers is `AssignedGeneralRegister` rather than just `AssignedRegister`, so this doesn\u0027t work. I can rename `AssignedGeneralRegister` to `AssignedRegister` if you prefer (no strong opinion on my side; I like have the explicit \"General\" in the names, but it\u0027s probably more consistent with the rest of the code to not have it, so...)",
+      "parentUuid": "35956e5f_6a573163",
+      "range": {
+        "startLine": 689,
+        "startChar": 32,
+        "endLine": 689,
+        "endChar": 49
+      },
+      "revId": "cccd3af441da517ab17d92ef93630c8a54369dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
