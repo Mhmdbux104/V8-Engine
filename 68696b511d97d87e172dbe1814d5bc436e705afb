@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e00dfb_662f95c1",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-07T12:43:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "929cf06a_ff0a6e1c",
+      "range": {
+        "startLine": 98,
+        "startChar": 10,
+        "endLine": 98,
+        "endChar": 12
+      },
+      "revId": "68696b511d97d87e172dbe1814d5bc436e705afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "694f39c5_3c435320",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-06T15:52:36Z",
       "side": 1,
       "message": "IF_UNLIKELY",
+      "range": {
+        "startLine": 119,
+        "startChar": 10,
+        "endLine": 119,
+        "endChar": 12
+      },
+      "revId": "68696b511d97d87e172dbe1814d5bc436e705afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eccd0b4_ef853e9a",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-07T12:43:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "694f39c5_3c435320",
       "range": {
         "startLine": 119,
         "startChar": 10,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "811cad75_f36821e7",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-07T12:43:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b51b74e5_e6b3078e",
+      "range": {
+        "startLine": 712,
+        "startChar": 10,
+        "endLine": 712,
+        "endChar": 12
+      },
+      "revId": "68696b511d97d87e172dbe1814d5bc436e705afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd46e037_40591a99",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-03-06T15:52:36Z",
       "side": 1,
       "message": "IF_LIKELY",
+      "range": {
+        "startLine": 737,
+        "startChar": 8,
+        "endLine": 737,
+        "endChar": 10
+      },
+      "revId": "68696b511d97d87e172dbe1814d5bc436e705afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9226eb8c_eb37189d",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-07T12:43:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cd46e037_40591a99",
       "range": {
         "startLine": 737,
         "startChar": 8,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9c40827_f11b7700",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-07T12:43:39Z",
+      "side": 1,
+      "message": "Yeah maybe. So far I tried to not have too many additional `ChangeSomethingToSomethingElse` helpers because it introduces additional ways to do the same thing and makes it somewhat opaque of what\u0027s going on.",
+      "parentUuid": "8948932c_91057f1d",
+      "range": {
+        "startLine": 738,
+        "startChar": 21,
+        "endLine": 738,
+        "endChar": 63
+      },
+      "revId": "68696b511d97d87e172dbe1814d5bc436e705afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d1f9ba6_24d848af",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-03-06T15:52:36Z",
       "side": 1,
       "message": "IF_LIKELY",
+      "range": {
+        "startLine": 779,
+        "startChar": 8,
+        "endLine": 779,
+        "endChar": 10
+      },
+      "revId": "68696b511d97d87e172dbe1814d5bc436e705afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81790dd5_27f96d8d",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-07T12:43:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d1f9ba6_24d848af",
       "range": {
         "startLine": 779,
         "startChar": 8,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c2b9f2_5bdbd935",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-07T12:43:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7e8c05e_e8f9d173",
+      "range": {
+        "startLine": 785,
+        "startChar": 10,
+        "endLine": 785,
+        "endChar": 12
+      },
+      "revId": "68696b511d97d87e172dbe1814d5bc436e705afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "232fdfbf_030f3325",
@@ -202,6 +370,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f310fcc0_1b8cfcf7",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-07T12:43:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "232fdfbf_030f3325",
+      "range": {
+        "startLine": 1145,
+        "startChar": 1,
+        "endLine": 1145,
+        "endChar": 2
+      },
+      "revId": "68696b511d97d87e172dbe1814d5bc436e705afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b247801e_5cee7fb4",
@@ -215,6 +407,30 @@
       "writtenOn": "2023-03-06T15:52:36Z",
       "side": 1,
       "message": "It could make sense to add a comment explaining what exactly is an ArrayIndex, as I think that this already isn\u0027t so clear in Turbofan, so it would be nice if it\u0027s clearer in Turboshaft :)",
+      "range": {
+        "startLine": 2589,
+        "startChar": 4,
+        "endLine": 2589,
+        "endChar": 15
+      },
+      "revId": "68696b511d97d87e172dbe1814d5bc436e705afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0278b2b1_e7376232",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2589,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-07T12:43:39Z",
+      "side": 1,
+      "message": "Sure, but who knows what an `ArrayIndex` is and can write such a comment?",
+      "parentUuid": "b247801e_5cee7fb4",
       "range": {
         "startLine": 2589,
         "startChar": 4,
