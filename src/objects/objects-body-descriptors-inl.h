@@ -940,11 +940,8 @@ class CoverageInfo::BodyDescriptor final : public BodyDescriptorBase {
 
 class InstructionStream::BodyDescriptor final : public BodyDescriptorBase {
  public:
-  static_assert(kRelocationInfoOffset + kTaggedSize ==
-                kDeoptimizationDataOrInterpreterDataOffset);
-  static_assert(kDeoptimizationDataOrInterpreterDataOffset + kTaggedSize ==
-                kPositionTableOffset);
-  static_assert(kPositionTableOffset + kTaggedSize == kCodeOffset);
+  static_assert(static_cast<int>(HeapObject::kHeaderSize) ==
+                static_cast<int>(kCodeOffset));
   static_assert(kCodeOffset + kTaggedSize == kDataStart);
 
   static bool IsValidSlot(Map map, HeapObject obj, int offset) {
@@ -952,23 +949,10 @@ class InstructionStream::BodyDescriptor final : public BodyDescriptorBase {
     return true;
   }
 
-  static constexpr int kRelocModeMask =
-      RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
-      RelocInfo::ModeMask(RelocInfo::RELATIVE_CODE_TARGET) |
-      RelocInfo::ModeMask(RelocInfo::FULL_EMBEDDED_OBJECT) |
-      RelocInfo::ModeMask(RelocInfo::COMPRESSED_EMBEDDED_OBJECT) |
-      RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE) |
-      RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE) |
-      RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE_ENCODED) |
-      RelocInfo::ModeMask(RelocInfo::OFF_HEAP_TARGET);
-
   template <typename ObjectVisitor>
   static inline void IterateBody(Map map, HeapObject obj, ObjectVisitor* v) {
     // GC does not visit data/code in the header and in the body directly.
-    IteratePointers(obj, kRelocationInfoOffset, kDataStart, v);
-
-    RelocIterator it(InstructionStream::cast(obj), kRelocModeMask);
-    v->VisitRelocInfo(&it);
+    IteratePointers(obj, kCodeOffset, kDataStart, v);
   }
 
   template <typename ObjectVisitor>
@@ -1056,14 +1040,29 @@ class Code::BodyDescriptor final : public BodyDescriptorBase {
            offset <= Code::kPointerFieldsStrongEndOffset;
   }
 
+  static constexpr int kRelocModeMask =
+      RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
+      RelocInfo::ModeMask(RelocInfo::RELATIVE_CODE_TARGET) |
+      RelocInfo::ModeMask(RelocInfo::FULL_EMBEDDED_OBJECT) |
+      RelocInfo::ModeMask(RelocInfo::COMPRESSED_EMBEDDED_OBJECT) |
+      RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE) |
+      RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE) |
+      RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE_ENCODED) |
+      RelocInfo::ModeMask(RelocInfo::OFF_HEAP_TARGET);
+
   template <typename ObjectVisitor>
   static inline void IterateBody(Map map, HeapObject obj, int object_size,
                                  ObjectVisitor* v) {
-    // No strong pointers to iterate.
-    static_assert(static_cast<int>(HeapObject::kHeaderSize) ==
-                  static_cast<int>(Code::kPointerFieldsStrongEndOffset));
+    IteratePointers(obj, HeapObject::kHeaderSize,
+                    Code::kPointerFieldsStrongEndOffset, v);
 
     v->VisitCodePointer(obj, obj.RawCodeField(kInstructionStreamOffset));
+
+    Code code = Code::cast(obj);
+    if (code.has_instruction_stream()) {
+      RelocIterator it(code, kRelocModeMask);
+      v->VisitRelocInfo(&it);
+    }
   }
 
   static inline int SizeOf(Map map, HeapObject object) { return Code::kSize; }
