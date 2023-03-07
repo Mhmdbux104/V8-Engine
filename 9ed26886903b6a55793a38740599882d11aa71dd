@@ -69,6 +69,24 @@
       "parentUuid": "7b2b5cf7_1445de03",
       "revId": "9ed26886903b6a55793a38740599882d11aa71dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8364865c_12d2bdd2",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-07T14:33:44Z",
+      "side": 1,
+      "message": "Would a `V8_ASSUME(pos !\u003d nullptr);` also do? If so, then also add a little comment please that this is to silence a GCC warning about null parameter to memmove.",
+      "parentUuid": "c56505ca_57ed6950",
+      "revId": "9ed26886903b6a55793a38740599882d11aa71dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
