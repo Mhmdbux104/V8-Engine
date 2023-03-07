@@ -68,9 +68,7 @@ struct SimpleArithmeticGrammar : Grammar {
 
 TEST(EarleyParser, SimpleArithmetic) {
   SimpleArithmeticGrammar grammar;
-  SourceFileMap::Scope source_file_map("");
-  CurrentSourceFile::Scope current_source_file{
-      SourceFileMap::AddSource("dummy_filename")};
+  ContextualScopesForTesting scope;
   std::string result1 =
       grammar.Parse("-5 - 5 + (3 + 5) * 2")->Cast<std::string>();
   ASSERT_EQ("6", result1);

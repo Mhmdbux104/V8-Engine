@@ -62,7 +62,7 @@ TEST(LanguageServerMessage,
 }
 
 TEST(LanguageServerMessage, GotoDefinitionUnkownFile) {
-  SourceFileMap::Scope source_file_map_scope("");
+  ContextualScopesForTesting scope;
 
   GotoDefinitionRequest request;
   request.set_id(42);
@@ -81,11 +81,10 @@ TEST(LanguageServerMessage, GotoDefinitionUnkownFile) {
 }
 
 TEST(LanguageServerMessage, GotoDefinition) {
-  SourceFileMap::Scope source_file_map_scope("");
+  ContextualScopesForTesting scope;
   SourceId test_id = SourceFileMap::AddSource("file://test.tq");
   SourceId definition_id = SourceFileMap::AddSource("file://base.tq");
 
-  LanguageServerData::Scope server_data_scope;
   LanguageServerData::AddDefinition(
       {test_id, LineAndColumn::WithUnknownOffset(1, 0),
        LineAndColumn::WithUnknownOffset(1, 10)},
@@ -137,10 +136,7 @@ TEST(LanguageServerMessage, GotoDefinition) {
 }
 
 TEST(LanguageServerMessage, CompilationErrorSendsDiagnostics) {
-  DiagnosticsFiles::Scope diagnostic_files_scope;
-  LanguageServerData::Scope server_data_scope;
-  TorqueMessages::Scope messages_scope;
-  SourceFileMap::Scope source_file_map_scope("");
+  ContextualScopesForTesting scope;
 
   TorqueCompilerResult result;
   { Error("compilation failed somehow"); }
@@ -166,10 +162,7 @@ TEST(LanguageServerMessage, CompilationErrorSendsDiagnostics) {
 }
 
 TEST(LanguageServerMessage, LintErrorSendsDiagnostics) {
-  DiagnosticsFiles::Scope diagnostic_files_scope;
-  TorqueMessages::Scope messages_scope;
-  LanguageServerData::Scope server_data_scope;
-  SourceFileMap::Scope sourc_file_map_scope("");
+  ContextualScopesForTesting scope;
   SourceId test_id = SourceFileMap::AddSource("file://test.tq");
 
   // No compilation errors but two lint warnings.
@@ -209,9 +202,7 @@ TEST(LanguageServerMessage, LintErrorSendsDiagnostics) {
 }
 
 TEST(LanguageServerMessage, CleanCompileSendsNoDiagnostics) {
-  LanguageServerData::Scope server_data_scope;
-  SourceFileMap::Scope sourc_file_map_scope("");
-
+  ContextualScopesForTesting scope;
   TorqueCompilerResult result;
   result.source_file_map = SourceFileMap::Get();
 
@@ -221,9 +212,7 @@ TEST(LanguageServerMessage, CleanCompileSendsNoDiagnostics) {
 }
 
 TEST(LanguageServerMessage, NoSymbolsSendsEmptyResponse) {
-  LanguageServerData::Scope server_data_scope;
-  SourceFileMap::Scope sourc_file_map_scope("");
-
+  ContextualScopesForTesting scope;
   DocumentSymbolRequest request;
   request.set_id(42);
   request.set_method("textDocument/documentSymbol");

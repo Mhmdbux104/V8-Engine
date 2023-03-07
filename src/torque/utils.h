@@ -12,9 +12,9 @@
 #include <string>
 #include <unordered_set>
 
+#include "src/base/contextual.h"
 #include "src/base/functional.h"
 #include "src/base/optional.h"
-#include "src/torque/contextual.h"
 #include "src/torque/source-positions.h"
 
 namespace v8 {
@@ -534,6 +534,17 @@ template <class T, class U>
 std::vector<T> TransformVector(const std::vector<U>& v) {
   return TransformVector<T>(v, [](const U& x) -> T { return x; });
 }
+
+class V8_EXPORT_PRIVATE ContextualScopesForTesting {
+  struct Impl;
+
+ public:
+  ContextualScopesForTesting();
+  ~ContextualScopesForTesting();
+
+ private:
+  std::unique_ptr<Impl> pimpl_;
+};
 
 }  // namespace torque
 }  // namespace internal

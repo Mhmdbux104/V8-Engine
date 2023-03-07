@@ -13,8 +13,7 @@ namespace torque {
 namespace {
 
 struct TestCompiler {
-  SourceFileMap::Scope file_map_scope{""};
-  LanguageServerData::Scope server_data_scope;
+  ContextualScopesForTesting scope;
 
   void Compile(const std::string& source) {
     TorqueCompilerOptions options;
@@ -80,8 +79,7 @@ TEST(LanguageServer, GotoTypeDefinitionExtends) {
 }
 
 TEST(LanguageServer, GotoTypeDefinitionNoDataForFile) {
-  LanguageServerData::Scope server_data_scope;
-  SourceFileMap::Scope file_scope("");
+  ContextualScopesForTesting scope;
   SourceId test_id = SourceFileMap::AddSource("test.tq");
 
   // Regression test, this step should not crash.

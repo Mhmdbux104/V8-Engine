@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/torque/utils.h"
+
 #include <algorithm>
 #include <fstream>
 #include <iostream>
@@ -12,7 +14,8 @@
 #include "src/torque/ast.h"
 #include "src/torque/constants.h"
 #include "src/torque/declarable.h"
-#include "src/torque/utils.h"
+#include "src/torque/ls/message-handler.h"
+#include "src/torque/server-data.h"
 
 namespace v8 {
 namespace internal {
@@ -389,6 +392,19 @@ std::ostream& operator<<(std::ostream& os, const ResidueClass& a) {
   if (a.SingleValue().has_value()) return os << *a.SingleValue();
   return os << "[" << a.value_ << " mod 2^" << a.modulus_log_2_ << "]";
 }
+
+struct ContextualScopesForTesting::Impl {
+  SourceFileMap::Scope source_file_map{""};
+  CurrentSourceFile::Scope current_source_file{
+      SourceFileMap::AddSource("dummy_filename")};
+  LanguageServerData::Scope server_data_scope;
+  TorqueMessages::Scope messages_scope;
+  DiagnosticsFiles::Scope diagnostic_files_scope;
+};
+
+ContextualScopesForTesting::ContextualScopesForTesting()
+    : pimpl_(new ContextualScopesForTesting::Impl()) {}
+ContextualScopesForTesting::~ContextualScopesForTesting() = default;
 
 }  // namespace torque
 }  // namespace internal
