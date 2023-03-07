@@ -51,6 +51,24 @@
       "parentUuid": "effd6d21_838221e6",
       "revId": "9ed26886903b6a55793a38740599882d11aa71dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c56505ca_57ed6950",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2023-03-07T13:35:57Z",
+      "side": 1,
+      "message": "Hello, gcc give this warning:\n\nIn file included from ../../test/unittests/zone/zone-vector-unittest.cc:7:\nIn member function ‘void v8::internal::ZoneVector\u003cT\u003e::MoveToNewStorage(T*, T*, const T*) [with T \u003d v8::internal::Trivial]’,\n    inlined from ‘T* v8::internal::ZoneVector\u003cT\u003e::PrepareForInsertion(const T*, size_t, size_t*) [with T \u003d v8::internal::Trivial]’ at ../../src/zone/zone-containers.h:493:25,\n    inlined from ‘void v8::internal::ZoneVectorTest::Insert() [with T \u003d v8::internal::Trivial]’ at ../../src/zone/zone-containers.h:353:38:\n../../src/zone/zone-containers.h:428:20: warning: argument 2 null where non-null expected [-Wnonnull]\n  428 |     memcpy_function(dst, src, count * sizeof(T));  \\\n      |                    ^\n../../src/zone/zone-containers.h:440:5: note: in expansion of macro ‘EMIT_TRIVIAL_CASE’\n  440 |     EMIT_TRIVIAL_CASE(memcpy)\n      |     ~~~~~~~~~~~~~~~~\n      \nIn file included from /usr/include/c++/10/cstring:42,\n                 from ../../src/base/functional.h:12,\n                 from ../../src/zone/zone-containers.h:20,\n                 from ../../test/unittests/zone/zone-vector-unittest.cc:7:\n/usr/include/string.h: In member function ‘void v8::internal::ZoneVectorTest::Insert() [with T \u003d v8::internal::Trivial]’:\n/usr/include/string.h:43:14: note: in a call to function ‘void* memcpy(void*, const void*, size_t)’ declared here\n   43 | extern void *memcpy (void *__restrict __dest, const void *__restrict __src,\n      |              ^~~~~~",
+      "parentUuid": "7b2b5cf7_1445de03",
+      "revId": "9ed26886903b6a55793a38740599882d11aa71dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
