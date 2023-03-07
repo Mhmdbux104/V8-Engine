@@ -181,6 +181,30 @@
       },
       "revId": "3b54aa6fadfbb4b5ceb826583c84e2a5d048b802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49aaf10f_7a39e1d1",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-07T11:59:54Z",
+      "side": 1,
+      "message": "Removing subtelties makes a lot of sense, disallowing result registers from overlapping with temporaries sounds like a reasonable initial constraint (and adding an optional constraint that they can\u0027t overlap with inputs would also make sense for cases like this one). Are you interested in looking into this, or would you rather just land this fix and leave register allocator changes to us?",
+      "parentUuid": "36367a55_c9e53601",
+      "range": {
+        "startLine": 132,
+        "startChar": 24,
+        "endLine": 132,
+        "endChar": 40
+      },
+      "revId": "3b54aa6fadfbb4b5ceb826583c84e2a5d048b802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
