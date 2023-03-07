@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae7de76b_0bd4e234",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-07T17:24:37Z",
+      "side": 1,
+      "message": "avoid std::function since this requires an allocation -- instead, template the function parameter",
+      "range": {
+        "startLine": 98,
+        "startChar": 28,
+        "endLine": 98,
+        "endChar": 56
+      },
+      "revId": "42ea1a2f69b8c597f0b78ee26c8bd7ce9d572ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7878bf5_7a72f5f2",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-07T17:24:37Z",
+      "side": 1,
+      "message": "maybe also pass the category into f, so that the regalloc can use it in AllocateInputs",
+      "range": {
+        "startLine": 101,
+        "startChar": 37,
+        "endLine": 101,
+        "endChar": 45
+      },
+      "revId": "42ea1a2f69b8c597f0b78ee26c8bd7ce9d572ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eea9b8f3_14bbab82",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1329,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-07T17:24:37Z",
+      "side": 1,
+      "message": "nice! Small nit, make it clearer that this is specifically for this weird case in the function name, not just the comment, e.g. `ForAllInputsInRegallocAssignmentOrder` or similar",
+      "range": {
+        "startLine": 1329,
+        "startChar": 0,
+        "endLine": 1329,
+        "endChar": 19
+      },
+      "revId": "42ea1a2f69b8c597f0b78ee26c8bd7ce9d572ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
