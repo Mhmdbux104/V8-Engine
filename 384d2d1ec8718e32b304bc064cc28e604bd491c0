@@ -16,6 +16,24 @@
       "message": "Hi,\nDo you know if there\u0027s been any movement on enabling arm64 linux in CI?",
       "revId": "384d2d1ec8718e32b304bc064cc28e604bd491c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50f6ff93_0b2828ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-07T14:46:13Z",
+      "side": 1,
+      "message": "I pinged the issue (https://crbug.com/v8/13631), let\u0027s see if our infra team has capacity to add the respective bot(s). If not, I think we should land the CL without bot coverage. Once we start caring about stability of arm64 on linux, we need a bot anyway. And before that point---well, we don\u0027t care about stability :)",
+      "parentUuid": "e51a0ce9_ba63a811",
+      "revId": "384d2d1ec8718e32b304bc064cc28e604bd491c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
