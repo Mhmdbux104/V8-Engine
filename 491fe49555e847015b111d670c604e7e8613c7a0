@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1b33bd5_9a6f460f",
+        "filename": "include/v8-static-roots.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-07T15:38:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9bb5d88_b2a206c1",
+      "revId": "491fe49555e847015b111d670c604e7e8613c7a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a392fe2_2c1691c3",
@@ -88,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48872cb5_3b3dc964",
+        "filename": "include/v8-static-roots.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-07T15:38:45Z",
+      "side": 1,
+      "message": "After some experiments and reading the clang docs I convinced myself that lto should be perfectly capable of handling this case. So I decided to go down that road.",
+      "parentUuid": "a40a7584_c23dc0ab",
+      "revId": "491fe49555e847015b111d670c604e7e8613c7a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d7f38ed_4258ec6d",
@@ -101,6 +137,24 @@
       "writtenOn": "2023-03-02T09:04:07Z",
       "side": 1,
       "message": "I am confused as to how to use these includes. The pre-submit seems to complain about missing path, however all other uses also don\u0027t include the paths...",
+      "revId": "491fe49555e847015b111d670c604e7e8613c7a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a1ad67_14d372e7",
+        "filename": "src/roots/roots.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-07T15:38:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d7f38ed_4258ec6d",
       "revId": "491fe49555e847015b111d670c604e7e8613c7a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
