@@ -2374,9 +2374,28 @@ TNode<BoolT> CodeStubAssembler::IsWeakReferenceTo(
   }
 }
 
-TNode<MaybeObject> CodeStubAssembler::MakeWeak(TNode<HeapObject> value) {
-  return ReinterpretCast<MaybeObject>(BitcastWordToTagged(
-      WordOr(BitcastTaggedToWord(value), IntPtrConstant(kWeakHeapObjectTag))));
+TNode<BoolT> CodeStubAssembler::IsWeakReferenceTo(
+    TNode<MaybeObject> maybe_object, TNode<WordT> weak_reference) {
+  CSA_DCHECK(this, IsWeakOrCleared(ReinterpretCast<MaybeObject>(
+                       BitcastWordToTagged(weak_reference))));
+  if (COMPRESS_POINTERS_BOOL) {
+    return Word32Equal(
+        TruncateWordToInt32(BitcastMaybeObjectToWord(maybe_object)),
+        TruncateWordToInt32(weak_reference));
+  } else {
+    return WordEqual(BitcastMaybeObjectToWord(maybe_object), weak_reference);
+  }
+}
+
+TNode<WordT> CodeStubAssembler::MakeWeakForComparison(TNode<HeapObject> value) {
+  if (COMPRESS_POINTERS_BOOL) {
+    return ChangeUint32ToWord(
+        Word32Or(TruncateWordToInt32(BitcastTaggedToWord(value)),
+                 Int32Constant(kWeakHeapObjectMask)));
+  } else {
+    return WordOr(BitcastTaggedToWord(value),
+                  IntPtrConstant(kWeakHeapObjectMask));
+  }
 }
 
 TNode<MaybeObject> CodeStubAssembler::ClearedValue() {
@@ -12235,7 +12254,8 @@ TNode<AllocationSite> CodeStubAssembler::CreateAllocationSiteInFeedbackVector(
 TNode<MaybeObject> CodeStubAssembler::StoreWeakReferenceInFeedbackVector(
     TNode<FeedbackVector> feedback_vector, TNode<UintPtrT> slot,
     TNode<HeapObject> value, int additional_offset) {
-  TNode<MaybeObject> weak_value = MakeWeak(value);
+  TNode<MaybeObject> weak_value =
+      BitcastWordToTagged(MakeWeakForComparison(value));
   StoreFeedbackVectorSlot(feedback_vector, slot, weak_value,
                           UPDATE_WRITE_BARRIER, additional_offset);
   return weak_value;
