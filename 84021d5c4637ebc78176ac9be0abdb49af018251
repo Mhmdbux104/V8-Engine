@@ -33,6 +33,24 @@
       "message": "Nit: DCHECK_IMPLIES here and below.",
       "revId": "84021d5c4637ebc78176ac9be0abdb49af018251",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c17115_03b1e2a0",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-07T16:09:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a322bbda_d33a5ead",
+      "revId": "84021d5c4637ebc78176ac9be0abdb49af018251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
