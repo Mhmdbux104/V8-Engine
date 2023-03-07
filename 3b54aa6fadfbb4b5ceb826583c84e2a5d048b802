@@ -157,6 +157,30 @@
       },
       "revId": "3b54aa6fadfbb4b5ceb826583c84e2a5d048b802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36367a55_c9e53601",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-03-07T11:51:18Z",
+      "side": 1,
+      "message": "Thinking about using `UseAndClobberRegister(code_input())` a little more, we have a `DCHECK_NE(char_code, scratch);` in `MaglevAssembler::StringFromCharCode()` (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/arm64/maglev-assembler-arm64.cc;l\u003d458;drc\u003de1edd701a6601674b741b16f71c813757a40aa97).\n\nBut because we use `UseRegister(code_input());`, it\u0027s possible for the registers to alias right? So I believe that DCHECK can be triggered, however that\u0027s a separate bug for which I don\u0027t have a repro yet.",
+      "parentUuid": "c72bab57_519db0c2",
+      "range": {
+        "startLine": 132,
+        "startChar": 24,
+        "endLine": 132,
+        "endChar": 40
+      },
+      "revId": "3b54aa6fadfbb4b5ceb826583c84e2a5d048b802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
