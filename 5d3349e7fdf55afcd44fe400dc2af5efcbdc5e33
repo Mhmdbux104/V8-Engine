@@ -56,6 +56,30 @@
       },
       "revId": "5d3349e7fdf55afcd44fe400dc2af5efcbdc5e33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2498a42a_5f675087",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-07T06:55:23Z",
+      "side": 1,
+      "message": "because I can\u0027t copy-paste 😞",
+      "parentUuid": "0bcf24c8_07ffdcc6",
+      "range": {
+        "startLine": 346,
+        "startChar": 2,
+        "endLine": 346,
+        "endChar": 53
+      },
+      "revId": "5d3349e7fdf55afcd44fe400dc2af5efcbdc5e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
