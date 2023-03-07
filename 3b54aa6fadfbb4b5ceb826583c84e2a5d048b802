@@ -205,6 +205,30 @@
       },
       "revId": "3b54aa6fadfbb4b5ceb826583c84e2a5d048b802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19330856_21c1fdc8",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-03-07T12:15:23Z",
+      "side": 1,
+      "message": "I did take a quick look at how to express the constraint myself in the allocator, however it didn\u0027t look immediately obvious how to do it so I\u0027m not sure I\u0027ll have the bandwidth to implement it in the next 2/3 of weeks I\u0027m afraid. Are you happy taking this over after landing this fix?\n\nRegarding this CL, if we land it, should I keep the regression test? I\u0027m not sure it\u0027s very useful. As you can guess, it comes from the Fuzzilli fuzzer, but I wasn\u0027t able to reduce it further.",
+      "parentUuid": "49aaf10f_7a39e1d1",
+      "range": {
+        "startLine": 132,
+        "startChar": 24,
+        "endLine": 132,
+        "endChar": 40
+      },
+      "revId": "3b54aa6fadfbb4b5ceb826583c84e2a5d048b802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
