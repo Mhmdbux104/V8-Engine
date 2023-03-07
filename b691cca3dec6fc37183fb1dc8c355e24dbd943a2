@@ -34,6 +34,24 @@
       "parentUuid": "d065d089_f646ca46",
       "revId": "b691cca3dec6fc37183fb1dc8c355e24dbd943a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa9a2ad_6ea3d455",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-07T13:05:53Z",
+      "side": 1,
+      "message": "Sorry, I wrote a reply a while ago but forgot to send it. Here it is:\n\nSure, this method could be expanded to further string methods. Most of them seem to rely on `IsRegExp(s)`, which checks for the symbol `@@match`. I\u0027d suggest to expand my protector to also cover `@@match` and then improve the Torque function `regexp::IsRegExp()` in `src/builtins/regexp.tq`. The advantage of using a protector over the method you suggested is that we can also rely on it in optimized code without any runtime checking thanks to code dependencies.",
+      "parentUuid": "d065d089_f646ca46",
+      "revId": "b691cca3dec6fc37183fb1dc8c355e24dbd943a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
