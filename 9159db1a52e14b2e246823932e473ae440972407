@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa899109_a2c4f9f8",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-07T15:34:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4fbd74c_61893172",
+      "revId": "9159db1a52e14b2e246823932e473ae440972407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9f7c43b_792ea84e",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-07T15:18:53Z",
       "side": 1,
       "message": "New space is definitely empty after a full GC.",
+      "revId": "9159db1a52e14b2e246823932e473ae440972407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c67deb06_d474c911",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-07T15:34:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9f7c43b_792ea84e",
       "revId": "9159db1a52e14b2e246823932e473ae440972407",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f70acc86_57cca0db",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6298,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-07T15:34:11Z",
+      "side": 1,
+      "message": "Good point. I forgot about that.\nFor full GC, new_space() is also always empty.",
+      "parentUuid": "0e34ff8f_df4c6766",
+      "revId": "9159db1a52e14b2e246823932e473ae440972407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7af103b_c3e06783",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-03-07T15:18:53Z",
       "side": 1,
       "message": "Can we merge this somehow with the line before?",
+      "revId": "9159db1a52e14b2e246823932e473ae440972407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ce734ff_12232815",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-07T15:34:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7af103b_c3e06783",
       "revId": "9159db1a52e14b2e246823932e473ae440972407",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc91396b_4308cb75",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-07T15:34:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "234619e8_b31fa33e",
+      "revId": "9159db1a52e14b2e246823932e473ae440972407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c64390f4_d88aa263",
@@ -99,6 +189,24 @@
       "writtenOn": "2023-03-07T15:18:53Z",
       "side": 1,
       "message": "Nit: DCHECK_EQ",
+      "revId": "9159db1a52e14b2e246823932e473ae440972407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a3e75fc_ae2d1025",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-07T15:34:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c64390f4_d88aa263",
       "revId": "9159db1a52e14b2e246823932e473ae440972407",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
