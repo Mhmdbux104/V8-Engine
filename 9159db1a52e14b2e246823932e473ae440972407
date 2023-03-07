@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4fbd74c_61893172",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-07T15:18:53Z",
+      "side": 1,
+      "message": "Nit: Wdyt about `DCHECK_IMPLIES(type \u003d\u003d kFull, treat_all_young_as_promoted \u003d\u003d kNo)`?",
+      "revId": "9159db1a52e14b2e246823932e473ae440972407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f7c43b_792ea84e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-07T15:18:53Z",
+      "side": 1,
+      "message": "New space is definitely empty after a full GC.",
+      "revId": "9159db1a52e14b2e246823932e473ae440972407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e34ff8f_df4c6766",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 9
@@ -14,6 +48,57 @@
       "writtenOn": "2023-03-07T14:38:31Z",
       "side": 1,
       "message": "Nit: Isn\u0027t new_lo_space() always empty after a GC? AFAIU we always immediately promote such objects into the old space. Maybe we can simply DCHECK that this space is empty after a minor GC and only keep the first conditional?",
+      "revId": "9159db1a52e14b2e246823932e473ae440972407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7af103b_c3e06783",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-07T15:18:53Z",
+      "side": 1,
+      "message": "Can we merge this somehow with the line before?",
+      "revId": "9159db1a52e14b2e246823932e473ae440972407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "234619e8_b31fa33e",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-07T15:18:53Z",
+      "side": 1,
+      "message": "Do we really need a memory barrier here? It feels like we only use that as a flag and it could be relaxed?",
+      "revId": "9159db1a52e14b2e246823932e473ae440972407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c64390f4_d88aa263",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-07T15:18:53Z",
+      "side": 1,
+      "message": "Nit: DCHECK_EQ",
       "revId": "9159db1a52e14b2e246823932e473ae440972407",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
