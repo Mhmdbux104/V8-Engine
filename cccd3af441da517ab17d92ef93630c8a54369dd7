@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35956e5f_6a573163",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-07T11:52:01Z",
+      "side": 1,
+      "message": "alternative, to avoid the multiple macro args: `Is##RegisterT` and `Assigned##RegisterT`.",
+      "range": {
+        "startLine": 689,
+        "startChar": 32,
+        "endLine": 689,
+        "endChar": 49
+      },
+      "revId": "cccd3af441da517ab17d92ef93630c8a54369dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
