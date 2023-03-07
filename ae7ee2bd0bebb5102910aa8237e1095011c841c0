@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "ae7ee2bd0bebb5102910aa8237e1095011c841c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a36b415f_fb80b5da",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-07T20:50:11Z",
+      "side": 1,
+      "message": "nit (sorry): We need to phrase this in a way without a \"scheduler\" as it\u0027s not mentioned anywhere on the API and not all embedders have a dedicated scheduler.",
+      "range": {
+        "startLine": 958,
+        "startChar": 67,
+        "endLine": 958,
+        "endChar": 76
+      },
+      "revId": "ae7ee2bd0bebb5102910aa8237e1095011c841c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
