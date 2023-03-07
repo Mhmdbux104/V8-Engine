@@ -117,7 +117,7 @@ class FunctionCallbackInfo {
   /** The ReturnValue for the call. */
   V8_INLINE ReturnValue<T> GetReturnValue() const;
   // This shouldn't be public, but the arm compiler needs it.
-  static const int kArgsLength = 6;
+  static const int kArgsLength = 5;
 
  protected:
   friend class internal::FunctionCallbackArguments;
@@ -125,10 +125,9 @@ class FunctionCallbackInfo {
   friend class debug::ConsoleCallArguments;
   static const int kHolderIndex = 0;
   static const int kIsolateIndex = 1;
-  static const int kReturnValueDefaultValueIndex = 2;
-  static const int kReturnValueIndex = 3;
-  static const int kDataIndex = 4;
-  static const int kNewTargetIndex = 5;
+  static const int kReturnValueIndex = 2;
+  static const int kDataIndex = 3;
+  static const int kNewTargetIndex = 4;
 
   V8_INLINE FunctionCallbackInfo(internal::Address* implicit_args,
                                  internal::Address* values, int length);
@@ -230,7 +229,7 @@ class PropertyCallbackInfo {
   V8_INLINE bool ShouldThrowOnError() const;
 
   // This shouldn't be public, but the arm compiler needs it.
-  static const int kArgsLength = 7;
+  static const int kArgsLength = 6;
 
  protected:
   friend class MacroAssembler;
@@ -239,10 +238,9 @@ class PropertyCallbackInfo {
   static const int kShouldThrowOnErrorIndex = 0;
   static const int kHolderIndex = 1;
   static const int kIsolateIndex = 2;
-  static const int kReturnValueDefaultValueIndex = 3;
-  static const int kReturnValueIndex = 4;
-  static const int kDataIndex = 5;
-  static const int kThisIndex = 6;
+  static const int kReturnValueIndex = 3;
+  static const int kDataIndex = 4;
+  static const int kThisIndex = 5;
 
   V8_INLINE PropertyCallbackInfo(internal::Address* args) : args_(args) {}
   internal::Address* args_;
@@ -355,7 +353,7 @@ void ReturnValue<T>::SetEmptyString() {
 template <typename T>
 Isolate* ReturnValue<T>::GetIsolate() const {
   // Isolate is always the pointer below the default value on the stack.
-  return *reinterpret_cast<Isolate**>(&value_[-2]);
+  return *reinterpret_cast<Isolate**>(&value_[-1]);
 }
 
 template <typename T>
@@ -374,8 +372,8 @@ void ReturnValue<T>::Set(S* whatever) {
 
 template <typename T>
 internal::Address ReturnValue<T>::GetDefaultValue() {
-  // Default value is always the pointer below value_ on the stack.
-  return value_[-1];
+  using I = internal::Internals;
+  return *I::GetRoot(GetIsolate(), I::kTheHoleValueRootIndex);
 }
 
 template <typename T>
