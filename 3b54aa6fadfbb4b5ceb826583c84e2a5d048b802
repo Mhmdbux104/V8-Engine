@@ -229,6 +229,30 @@
       },
       "revId": "3b54aa6fadfbb4b5ceb826583c84e2a5d048b802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1271c20_8203f07c",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-07T12:17:45Z",
+      "side": 1,
+      "message": "That\u0027s fine, we can look into it -- the register allocator is hard to get one\u0027s teeth into. No need to keep the regression test tbh, I don\u0027t expect it to actually test much in reality.",
+      "parentUuid": "19330856_21c1fdc8",
+      "range": {
+        "startLine": 132,
+        "startChar": 24,
+        "endLine": 132,
+        "endChar": 40
+      },
+      "revId": "3b54aa6fadfbb4b5ceb826583c84e2a5d048b802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
