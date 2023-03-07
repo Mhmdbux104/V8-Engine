@@ -1502,13 +1502,18 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // Works for both any tagged |maybe_object| values.
   TNode<BoolT> IsWeakReferenceTo(TNode<MaybeObject> maybe_object,
                                  TNode<HeapObject> heap_object);
+  // Checks if |maybe_object| is a weak reference to given |weak_reference|.
+  // Works for both any tagged |maybe_object| values.
+  TNode<BoolT> IsWeakReferenceTo(TNode<MaybeObject> maybe_object,
+                                 TNode<WordT> weak_reference);
   // Returns true if the |object| is a HeapObject and |maybe_object| is a weak
   // reference to |object|.
   // The |maybe_object| must not be a Smi.
   TNode<BoolT> IsWeakReferenceToObject(TNode<MaybeObject> maybe_object,
                                        TNode<Object> object);
 
-  TNode<MaybeObject> MakeWeak(TNode<HeapObject> value);
+  // Convert |value| to weak reference but only keep significant bits.
+  TNode<WordT> MakeWeakForComparison(TNode<HeapObject> value);
   TNode<MaybeObject> ClearedValue();
 
   void FixedArrayBoundsCheck(TNode<FixedArrayBase> array, TNode<Smi> index,
