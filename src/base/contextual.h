@@ -2,20 +2,18 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef V8_TORQUE_CONTEXTUAL_H_
-#define V8_TORQUE_CONTEXTUAL_H_
+#ifndef V8_BASE_CONTEXTUAL_H_
+#define V8_BASE_CONTEXTUAL_H_
 
 #include <type_traits>
 
 #include "src/base/macros.h"
 #include "src/base/platform/platform.h"
 
-namespace v8 {
-namespace internal {
-namespace torque {
+namespace v8::base {
 
-template <class Variable>
-V8_EXPORT_PRIVATE typename Variable::Scope*& ContextualVariableTop();
+// template <class Variable>
+// V8_EXPORT_PRIVATE typename Variable::Scope*& ContextualVariableTop();
 
 // {ContextualVariable} provides a clean alternative to a global variable.
 // The contextual variable is mutable, and supports managing the value of
@@ -28,7 +26,7 @@ V8_EXPORT_PRIVATE typename Variable::Scope*& ContextualVariableTop();
 // Note that contextual variables must only be used from the same thread,
 // i.e. {Scope} and Get() have to be in the same thread.
 template <class Derived, class VarType>
-class ContextualVariable {
+class V8_EXPORT_PRIVATE ContextualVariable {
  public:
   // A {Scope} contains a new object of type {VarType} and gives
   // ContextualVariable::Get() access to it. Upon destruction, the contextual
@@ -70,33 +68,36 @@ class ContextualVariable {
   }
 
  private:
-  template <class T>
-  friend V8_EXPORT_PRIVATE typename T::Scope*& ContextualVariableTop();
-  static Scope*& Top() { return ContextualVariableTop<Derived>(); }
+//  template <class T>
+//  friend V8_EXPORT_PRIVATE typename T::Scope*& v8::base::ContextualVariableTop();
+  inline static Scope*& Top() { /*return v8::internal::ContextualVariableTop<Derived>(); } */
+    static thread_local Scope* top = nullptr;                 
+    return top;                                                        
+  }
 
+public:
   static bool HasScope() { return Top() != nullptr; }
-  friend class MessageBuilder;
 };
 
 // Usage: DECLARE_CONTEXTUAL_VARIABLE(VarName, VarType)
 #define DECLARE_CONTEXTUAL_VARIABLE(VarName, ...) \
   struct VarName                                  \
-      : v8::internal::torque::ContextualVariable<VarName, __VA_ARGS__> {}
+      : v8::base::ContextualVariable<VarName, __VA_ARGS__> {}
 
-#define DEFINE_CONTEXTUAL_VARIABLE(VarName)                             \
-  template <>                                                           \
-  V8_EXPORT_PRIVATE VarName::Scope*& ContextualVariableTop<VarName>() { \
-    static thread_local VarName::Scope* top = nullptr;                  \
-    return top;                                                         \
-  }
+#define DEFINE_CONTEXTUAL_VARIABLE(VarName)
+
+//#define DEFINE_CONTEXTUAL_VARIABLE(VarName)                             \
+//  template <>                                                           \
+//  V8_EXPORT_PRIVATE VarName::Scope*& ContextualVariableTop<VarName>() { \
+//    static thread_local VarName::Scope* top = nullptr;                  \
+//    return top;                                                         \
+//  }
 
 // By inheriting from {ContextualClass} a class can become a contextual variable
 // of itself, which is very similar to a singleton.
 template <class T>
 using ContextualClass = ContextualVariable<T, T>;
 
-}  // namespace torque
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::base
 
-#endif  // V8_TORQUE_CONTEXTUAL_H_
+#endif  // V8_BASE_CONTEXTUAL_H_
