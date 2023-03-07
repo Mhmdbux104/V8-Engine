@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc021c9d_410b8668",
+        "filename": "src/objects/embedder-data-slot-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-03-07T17:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24c1ff90_dd9bf1ae",
+      "range": {
+        "startLine": 63,
+        "startChar": 12,
+        "endLine": 63,
+        "endChar": 75
+      },
+      "revId": "d52e2e54286796fe68e4783b2df365d68c46d511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dcc87d6_4fa0d0db",
@@ -88,6 +112,24 @@
       "writtenOn": "2023-03-07T15:22:58Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "d52e2e54286796fe68e4783b2df365d68c46d511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eedd93c9_2935a9c0",
+        "filename": "src/objects/embedder-data-slot-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-03-07T17:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dcc87d6_4fa0d0db",
       "revId": "d52e2e54286796fe68e4783b2df365d68c46d511",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
