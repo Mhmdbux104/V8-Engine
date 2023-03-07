@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb5f640_c4585599",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-07T10:52:42Z",
+      "side": 1,
+      "message": "This CL is quite large with quite a few comments already. I believe we should split up this CL and land those CLs separately. This may be a bit more work right now but it helps us to land stuff sooner. It should help also help us with reverts or regressions.",
+      "revId": "a0dca687ab42cae12dbf8ce6bd102b57c669812b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e0f301a_4bf92207",
