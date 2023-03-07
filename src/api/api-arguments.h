@@ -6,6 +6,7 @@
 #define V8_API_API_ARGUMENTS_H_
 
 #include "include/v8-template.h"
+#include "src/builtins/builtins-utils.h"
 #include "src/execution/isolate.h"
 #include "src/objects/slots.h"
 #include "src/objects/visitors.h"
@@ -24,7 +25,7 @@ class CustomArgumentsBase : public Relocatable {
 template <typename T>
 class CustomArguments : public CustomArgumentsBase {
  public:
-  static const int kReturnValueOffset = T::kReturnValueIndex;
+  static constexpr int kReturnValueOffset = T::kReturnValueIndex;
 
   ~CustomArguments() override;
 
@@ -69,14 +70,14 @@ class PropertyCallbackArguments final
  public:
   using T = PropertyCallbackInfo<Value>;
   using Super = CustomArguments<T>;
-  static const int kArgsLength = T::kArgsLength;
-  static const int kThisIndex = T::kThisIndex;
-  static const int kHolderIndex = T::kHolderIndex;
-  static const int kDataIndex = T::kDataIndex;
-  static const int kReturnValueDefaultValueIndex =
+  static constexpr int kArgsLength = T::kArgsLength;
+  static constexpr int kThisIndex = T::kThisIndex;
+  static constexpr int kHolderIndex = T::kHolderIndex;
+  static constexpr int kDataIndex = T::kDataIndex;
+  static constexpr int kReturnValueDefaultValueIndex =
       T::kReturnValueDefaultValueIndex;
-  static const int kIsolateIndex = T::kIsolateIndex;
-  static const int kShouldThrowOnErrorIndex = T::kShouldThrowOnErrorIndex;
+  static constexpr int kIsolateIndex = T::kIsolateIndex;
+  static constexpr int kShouldThrowOnErrorIndex = T::kShouldThrowOnErrorIndex;
 
   PropertyCallbackArguments(Isolate* isolate, Object data, Object self,
                             JSObject holder, Maybe<ShouldThrow> should_throw);
@@ -177,13 +178,15 @@ class FunctionCallbackArguments
  public:
   using T = FunctionCallbackInfo<Value>;
   using Super = CustomArguments<T>;
-  static const int kArgsLength = T::kArgsLength;
-  static const int kHolderIndex = T::kHolderIndex;
-  static const int kDataIndex = T::kDataIndex;
-  static const int kReturnValueDefaultValueIndex =
+  static constexpr int kArgsLength = T::kArgsLength;
+  static constexpr int kHolderIndex = T::kHolderIndex;
+  static constexpr int kDataIndex = T::kDataIndex;
+  static constexpr int kReturnValueDefaultValueIndex =
       T::kReturnValueDefaultValueIndex;
-  static const int kIsolateIndex = T::kIsolateIndex;
-  static const int kNewTargetIndex = T::kNewTargetIndex;
+  static constexpr int kIsolateIndex = T::kIsolateIndex;
+  static constexpr int kNewTargetIndex = T::kNewTargetIndex;
+
+  static_assert(T::kThisValuesOffset == BuiltinArguments::kReceiverArgsOffset);
 
   FunctionCallbackArguments(Isolate* isolate, Object data, Object holder,
                             HeapObject new_target, Address* argv, int argc);
