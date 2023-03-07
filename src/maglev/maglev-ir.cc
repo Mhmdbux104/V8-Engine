@@ -95,6 +95,40 @@ void NodeBase::CheckCanOverwriteWith(Opcode new_opcode,
 
 #endif  // DEBUG
 
+void NodeBase::ForAllInputs(std::function<void(Input*)> f) {
+  enum class Category { kFixedRegister, kArbitraryRegister, kAny };
+
+  auto iterate_inputs = [&](Category category) {
+    for (Input& input : *this) {
+      switch (compiler::UnallocatedOperand::cast(input.operand())
+                  .extended_policy()) {
+        case compiler::UnallocatedOperand::MUST_HAVE_REGISTER:
+          if (category == Category::kArbitraryRegister) f(&input);
+          break;
+
+        case compiler::UnallocatedOperand::REGISTER_OR_SLOT_OR_CONSTANT:
+          if (category == Category::kAny) f(&input);
+          break;
+
+        case compiler::UnallocatedOperand::FIXED_REGISTER:
+        case compiler::UnallocatedOperand::FIXED_FP_REGISTER:
+          if (category == Category::kFixedRegister) f(&input);
+          break;
+
+        case compiler::UnallocatedOperand::REGISTER_OR_SLOT:
+        case compiler::UnallocatedOperand::SAME_AS_INPUT:
+        case compiler::UnallocatedOperand::NONE:
+        case compiler::UnallocatedOperand::MUST_HAVE_SLOT:
+          UNREACHABLE();
+      }
+    }
+  };
+
+  iterate_inputs(Category::kFixedRegister);
+  iterate_inputs(Category::kArbitraryRegister);
+  iterate_inputs(Category::kAny);
+}
+
 namespace {
 
 // ---

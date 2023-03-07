@@ -1321,6 +1321,13 @@ class NodeBase : public ZoneObject {
     }
   }
 
+  // Some parts of Maglev require a specific iteration order of the inputs (such
+  // as UseMarkingProcessor::MarkInputUses or
+  // StraightForwardRegisterAllocator::AssignInputs). For such cases,
+  // `ForAllInputs` can be called with a callback `f` that will be called for
+  // each input in the "correct" order.
+  void ForAllInputs(std::function<void(Input*)> f);
+
   void Print(std::ostream& os, MaglevGraphLabeller*,
              bool skip_targets = false) const;
 
