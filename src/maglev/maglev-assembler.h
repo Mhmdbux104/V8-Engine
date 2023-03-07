@@ -259,6 +259,7 @@ class MaglevAssembler : public MacroAssembler {
   inline void SmiToDouble(DoubleRegister result, Register smi);
 
   void StringLength(Register result, Register string);
+  void FunctionLength(Register result, Register function);
 
   // TODO(victorgomes): Import baseline Pop(T...) methods.
   inline void Pop(Register dst);

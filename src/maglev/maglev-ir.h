@@ -224,6 +224,7 @@ class MergePointInterpreterFrameState;
   V(SetPendingMessage)                       \
   V(StringAt)                                \
   V(StringLength)                            \
+  V(FunctionLength)                          \
   V(ToBoolean)                               \
   V(ToBooleanLogicalNot)                     \
   V(TaggedEqual)                             \
@@ -4461,6 +4462,7 @@ class PolymorphicAccessInfo {
     kDataLoad,
     kModuleExport,
     kStringLength,
+    kFunctionLength,
   };
 
   static PolymorphicAccessInfo NotFound(
@@ -4486,6 +4488,10 @@ class PolymorphicAccessInfo {
   static PolymorphicAccessInfo StringLength(
       const ZoneVector<compiler::MapRef>& maps) {
     return PolymorphicAccessInfo(kStringLength, maps, Representation::Smi());
+  }
+  static PolymorphicAccessInfo FunctionLength(
+      const ZoneVector<compiler::MapRef>& maps) {
+    return PolymorphicAccessInfo(kFunctionLength, maps, Representation::Smi());
   }
 
   Kind kind() const { return kind_; }
@@ -5297,6 +5303,25 @@ class StringLength : public FixedInputValueNodeT<1, StringLength> {
   Input& object_input() { return input(kObjectIndex); }
 
   int MaxCallStackArgs() const;
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class FunctionLength : public FixedInputValueNodeT<1, FunctionLength> {
+  using Base = FixedInputValueNodeT<1, FunctionLength>;
+
+ public:
+  explicit FunctionLength(uint64_t bitfield) : Base(bitfield) {}
+
+  static constexpr OpProperties kProperties =
+      OpProperties::Reading() | OpProperties::Int32();
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
+
+  static constexpr int kObjectIndex = 0;
+  Input& object_input() { return input(kObjectIndex); }
+
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
