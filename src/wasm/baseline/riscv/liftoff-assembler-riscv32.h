@@ -955,7 +955,10 @@ void LiftoffAssembler::Move(DoubleRegister dst, DoubleRegister src,
                             ValueKind kind) {
   DCHECK_NE(dst, src);
   if (kind != kS128) {
-    MacroAssembler::Move(dst, src);
+    SubWord(sp, sp, kDoubleSize);
+    StoreDouble(src, MemOperand(sp, 0));
+    LoadDouble(dst, MemOperand(sp, 0));
+    AddWord(sp, sp, kDoubleSize);
   } else {
     MacroAssembler::vmv_vv(dst.toV(), dst.toV());
   }
