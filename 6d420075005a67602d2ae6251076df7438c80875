@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5357b8be_3dd07153",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-07T10:38:19Z",
+      "side": 1,
+      "message": "I guess, for better optimizations (e.g. for eliding redundant bounds checks) it might become beneficial to add its own node for them in the future.",
+      "range": {
+        "startLine": 254,
+        "startChar": 7,
+        "endLine": 254,
+        "endChar": 28
+      },
+      "revId": "6d420075005a67602d2ae6251076df7438c80875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
