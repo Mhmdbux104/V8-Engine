@@ -18,6 +18,7 @@
 #include "include/v8-embedder-state-scope.h"
 #include "include/v8-extension.h"
 #include "include/v8-fast-api-calls.h"
+#include "include/v8-function-callback.h"
 #include "include/v8-function.h"
 #include "include/v8-json.h"
 #include "include/v8-locker.h"
