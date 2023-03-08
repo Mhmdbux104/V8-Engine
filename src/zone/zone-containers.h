@@ -425,6 +425,7 @@ class ZoneVector {
   DCHECK_LE(src, src_end);                         \
   if constexpr (std::is_trivially_copyable_v<T>) { \
     size_t count = src_end - src;                  \
+    V8_ASSUME(src != nullptr);                     \
     memcpy_function(dst, src, count * sizeof(T));  \
     return;                                        \
   }
@@ -522,6 +523,7 @@ class ZoneVector {
       *assignable = assignable_slots;
       if constexpr (std::is_trivially_copyable_v<T>) {
         if (to_shift > 0) {
+          V8_ASSUME(pos != nullptr);
           memmove(const_cast<T*>(pos + count), pos, to_shift * sizeof(T));
         }
         end_ += count;
