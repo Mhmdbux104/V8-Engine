@@ -21653,6 +21653,10 @@ class ApiCallOptimizationChecker {
 
   static void OptimizationCallback(
       const v8::FunctionCallbackInfo<v8::Value>& info) {
+    printf("%p\n", &info);
+    info.Print();
+    printf("data = %p\n", v8::Utils::OpenHandle(*info.Data()).location());
+    printf("this = %p\n", v8::Utils::OpenHandle(*info.This()).location());
     CHECK(data == info.Data());
     CHECK(receiver == info.This());
     if (info.Length() == 1) {
@@ -21662,6 +21666,7 @@ class ApiCallOptimizationChecker {
     }
     CHECK(holder == info.Holder());
     count++;
+    CHECK(info.GetReturnValue().Get()->IsUndefined());
     info.GetReturnValue().Set(v8_str("returned"));
   }
 
