@@ -16,6 +16,46 @@
       "message": "Restructured this to work better, PTAL. For any blocking review comments, please reset auto-submit. Thanks!",
       "revId": "c071cd7b720a0b04501dd5c07392daf696da9807",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d23e9340_d2ba9d2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-03-08T11:35:59Z",
+      "side": 1,
+      "message": "LGTM, feel free to land after the comment is addressed.",
+      "revId": "c071cd7b720a0b04501dd5c07392daf696da9807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2060446_335bad08",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-03-08T11:35:59Z",
+      "side": 1,
+      "message": "For some reason these are duplicated below, so we can just remove them.",
+      "range": {
+        "startLine": 1989,
+        "startChar": 0,
+        "endLine": 1993,
+        "endChar": 0
+      },
+      "revId": "c071cd7b720a0b04501dd5c07392daf696da9807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
