@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16fcf96_6d77648c",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-08T09:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90db1ded_e0463fb3",
+      "range": {
+        "startLine": 337,
+        "startChar": 35,
+        "endLine": 337,
+        "endChar": 36
+      },
+      "revId": "6d420075005a67602d2ae6251076df7438c80875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79928901_19982088",
@@ -87,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b9c5c7e_6b34d1f8",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-08T09:29:31Z",
+      "side": 1,
+      "message": "Removed the `TODO`. It didn\u0027t work at the time I was writing this test.",
+      "parentUuid": "79928901_19982088",
+      "range": {
+        "startLine": 350,
+        "startChar": 6,
+        "endLine": 350,
+        "endChar": 80
+      },
+      "revId": "6d420075005a67602d2ae6251076df7438c80875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca6bd4fc_b5358fc9",
@@ -100,6 +148,30 @@
       "writtenOn": "2023-03-07T14:08:10Z",
       "side": 1,
       "message": "nit: 80col",
+      "range": {
+        "startLine": 528,
+        "startChar": 80,
+        "endLine": 528,
+        "endChar": 81
+      },
+      "revId": "6d420075005a67602d2ae6251076df7438c80875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f37d0291_61dac221",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-08T09:29:31Z",
+      "side": 1,
+      "message": "I was tempted to rename something to get rid of one character somewhere. 😊",
+      "parentUuid": "ca6bd4fc_b5358fc9",
       "range": {
         "startLine": 528,
         "startChar": 80,
