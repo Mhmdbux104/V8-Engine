@@ -36,7 +36,7 @@ using SymbolsMap = std::map<SourceId, Symbols>;
 // This contextual class holds all the necessary data to answer incoming
 // LSP requests. It is reset for each compilation step and all information
 // is calculated eagerly during compilation.
-class LanguageServerData : public ContextualClass<LanguageServerData> {
+class LanguageServerData : public base::ContextualClass<LanguageServerData> {
  public:
   LanguageServerData() = default;
 
@@ -73,5 +73,12 @@ class LanguageServerData : public ContextualClass<LanguageServerData> {
 }  // namespace torque
 }  // namespace internal
 }  // namespace v8
+
+namespace v8 ::base {
+extern template V8_EXPORT_PRIVATE
+    typename ::v8 ::internal ::torque ::LanguageServerData ::Scope*&
+    ContextualVariable< ::v8 ::internal ::torque ::LanguageServerData,
+                        ::v8 ::internal ::torque ::LanguageServerData>::Top();
+}
 
 #endif  // V8_TORQUE_SERVER_DATA_H_

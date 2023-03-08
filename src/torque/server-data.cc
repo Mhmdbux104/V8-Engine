@@ -4,14 +4,20 @@
 
 #include "src/torque/server-data.h"
 
+#include "src/base/macros.h"
 #include "src/torque/declarable.h"
 #include "src/torque/implementation-visitor.h"
+
+namespace v8 ::base {
+template V8_EXPORT
+    typename ::v8 ::internal ::torque ::LanguageServerData ::Scope*&
+    ContextualVariable<::v8 ::internal ::torque ::LanguageServerData,
+                       ::v8 ::internal ::torque ::LanguageServerData>::Top();
+}
 
 namespace v8 {
 namespace internal {
 namespace torque {
-
-DEFINE_CONTEXTUAL_VARIABLE(LanguageServerData)
 
 void LanguageServerData::AddDefinition(SourcePosition token,
                                        SourcePosition definition) {
