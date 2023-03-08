@@ -422,6 +422,12 @@ inline void MaglevAssembler::CompareObjectType(Register heap_object,
   CmpInstanceType(kScratchRegister, type);
 }
 
+inline void MaglevAssembler::JumpIfJSReceiverNotPrimitive(
+    Register heap_object, Label* target, Label::Distance distance) {
+  MacroAssembler::JumpIfJSReceiverNotPrimitive(heap_object, kScratchRegister,
+                                               target, distance);
+}
+
 inline void MaglevAssembler::CompareObjectType(Register heap_object,
                                                InstanceType type,
                                                Register scratch) {
