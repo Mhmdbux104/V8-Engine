@@ -438,7 +438,8 @@ bool IsValidUnwrapObject(v8::Object* object) {
 }
 
 ManualGCScope::ManualGCScope(i::Isolate* isolate)
-    : flag_concurrent_marking_(i::v8_flags.concurrent_marking),
+    : flag_incremental_marking_(i::v8_flags.incremental_marking),
+      flag_concurrent_marking_(i::v8_flags.concurrent_marking),
       flag_concurrent_sweeping_(i::v8_flags.concurrent_sweeping),
       flag_concurrent_minor_mc_marking_(
           i::v8_flags.concurrent_minor_mc_marking),
@@ -455,6 +456,7 @@ ManualGCScope::ManualGCScope(i::Isolate* isolate)
     CcTest::CollectGarbage(i::OLD_SPACE, isolate);
   }
 
+  i::v8_flags.incremental_marking = false;
   i::v8_flags.concurrent_marking = false;
   i::v8_flags.concurrent_sweeping = false;
   i::v8_flags.concurrent_minor_mc_marking = false;
@@ -466,6 +468,7 @@ ManualGCScope::ManualGCScope(i::Isolate* isolate)
 }
 
 ManualGCScope::~ManualGCScope() {
+  i::v8_flags.incremental_marking = flag_incremental_marking_;
   i::v8_flags.concurrent_marking = flag_concurrent_marking_;
   i::v8_flags.concurrent_sweeping = flag_concurrent_sweeping_;
   i::v8_flags.concurrent_minor_mc_marking = flag_concurrent_minor_mc_marking_;

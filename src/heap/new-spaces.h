@@ -573,7 +573,10 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
   }
 
   // Reset the allocation pointer.
-  void GarbageCollectionEpilogue() { allocated_linear_areas_ = 0; }
+  void GarbageCollectionEpilogue() {
+    allocated_linear_areas_ = 0;
+    force_allocation_success_ = false;
+  }
 
   // When inline allocation stepping is active, either because of incremental
   // marking, idle scavenge, or allocation statistics gathering, we 'interrupt'
@@ -612,7 +615,8 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
   void Verify(Isolate* isolate, SpaceVerificationVisitor* visitor) const final {
     PagedSpaceBase::Verify(isolate, visitor);
 
-    DCHECK_LE(UsableCapacity(), TotalCapacity());
+    DCHECK_IMPLIES(!force_allocation_success_,
+                   UsableCapacity() <= TotalCapacity());
     DCHECK_EQ(current_capacity_, Page::kPageSize * CountTotalPages());
   }
 #endif
@@ -624,6 +628,8 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
   void RefillFreeList() final;
 
   bool AddPageBeyondCapacity(int size_in_bytes, AllocationOrigin origin);
+
+  void ForceAllocationSuccessUntilNextGC() { force_allocation_success_ = true; }
 
  private:
   size_t UsableCapacity() const {
@@ -638,6 +644,8 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
   size_t current_capacity_ = 0;
 
   size_t allocated_linear_areas_ = 0;
+
+  bool force_allocation_success_ = false;
 };
 
 // TODO(v8:12612): PagedNewSpace is a bridge between the NewSpace interface and
@@ -796,6 +804,10 @@ class V8_EXPORT_PRIVATE PagedNewSpace final : public NewSpace {
     return paged_space_.ShouldReleaseEmptyPage();
   }
   void ReleasePage(Page* page) { paged_space_.ReleasePage(page); }
+
+  void ForceAllocationSuccessUntilNextGC() {
+    paged_space_.ForceAllocationSuccessUntilNextGC();
+  }
 
  private:
   bool EnsureAllocation(int size_in_bytes, AllocationAlignment alignment,

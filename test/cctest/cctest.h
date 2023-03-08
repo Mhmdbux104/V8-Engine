@@ -703,6 +703,7 @@ class V8_NODISCARD ManualGCScope {
   ~ManualGCScope();
 
  private:
+  const bool flag_incremental_marking_;
   const bool flag_concurrent_marking_;
   const bool flag_concurrent_sweeping_;
   const bool flag_concurrent_minor_mc_marking_;

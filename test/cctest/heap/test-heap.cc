@@ -6525,6 +6525,7 @@ UNINITIALIZED_TEST(OutOfMemory) {
 #ifdef VERIFY_HEAP
   if (v8_flags.verify_heap) return;
 #endif
+  ManualGCScope manual_gc_scope;
   v8_flags.max_old_space_size = kHeapLimit / MB;
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
@@ -6701,6 +6702,7 @@ UNINITIALIZED_TEST(OutOfMemorySmallObjects) {
 #ifdef VERIFY_HEAP
   if (v8_flags.verify_heap) return;
 #endif
+  ManualGCScope manual_gc_scope;
   const size_t kOldGenerationLimit = 50 * MB;
   v8_flags.max_old_space_size = kOldGenerationLimit / MB;
   v8::Isolate::CreateParams create_params;
@@ -6735,6 +6737,7 @@ UNINITIALIZED_TEST(OutOfMemoryLargeObjects) {
 #ifdef VERIFY_HEAP
   if (v8_flags.verify_heap) return;
 #endif
+  ManualGCScope manual_gc_scope;
   const size_t kOldGenerationLimit = 50 * MB;
   v8_flags.max_old_space_size = kOldGenerationLimit / MB;
   v8::Isolate::CreateParams create_params;
