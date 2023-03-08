@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16f99058_387ea419",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-08T07:13:17Z",
+      "side": 1,
+      "message": "A comment here and in the api.cc list pointing at each other would be nice.",
+      "revId": "1dad500053ecba9326cb86e30352068f05c8b69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b02a50c_913156cc",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-08T07:13:17Z",
+      "side": 1,
+      "message": "Why `const Address`? Same below.\nAnd why `internal::`? The functions below just use `Address`.",
+      "revId": "1dad500053ecba9326cb86e30352068f05c8b69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33206787_a86a73d3",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-08T07:13:17Z",
+      "side": 1,
+      "message": "It\u0027s weird how `GetRootAddress(i) \u003d\u003d *GetRoot(i)`, going by the names I would\u0027ve expected the opposite behavior. Can we clarify?",
+      "revId": "1dad500053ecba9326cb86e30352068f05c8b69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04dd3e91_4073a899",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-08T07:13:17Z",
+      "side": 1,
+      "message": "#endif  // V8_STATIC_ROOTS_BOOL",
+      "revId": "1dad500053ecba9326cb86e30352068f05c8b69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e88afa7f_ba0e7c8f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-08T07:13:17Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "1dad500053ecba9326cb86e30352068f05c8b69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad75a9f4_9c114747",
+        "filename": "src/api/api.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-08T07:13:17Z",
+      "side": 1,
+      "message": "nit: Keeping the original name does have some benefits, because the prefix matches target string contents including capitalization.",
+      "revId": "1dad500053ecba9326cb86e30352068f05c8b69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04b2e7d3_6532c4d3",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-08T07:13:17Z",
+      "side": 1,
+      "message": "Alpha-sort :) To avoid this in the future, let\u0027s move the V8_ENABLE_WEBASSEMBLY includes down below the main include block?",
+      "revId": "1dad500053ecba9326cb86e30352068f05c8b69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
