@@ -117,7 +117,8 @@ class FreeListCategory {
   FreeListCategory* next_ = nullptr;
 
   friend class FreeList;
-  friend class FreeListManyCached;
+  template <typename Concrete>
+  friend class FreeListManyCachedBase;
   friend class PagedSpace;
   friend class MapSpace;
 };
@@ -363,18 +364,10 @@ class V8_EXPORT_PRIVATE FreeListMany : public FreeList {
   FRIEND_TEST(SpacesTest, FreeListManyGuaranteedAllocatable);
 };
 
-// Same as FreeListMany but uses a cache to know which categories are empty.
-// The cache (|next_nonempty_category|) is maintained in a way such that for
-// each category c, next_nonempty_category[c] contains the first non-empty
-// category greater or equal to c, that may hold an object of size c.
-// Allocation is done using the same strategy as FreeListMany (ie, best fit).
-class V8_EXPORT_PRIVATE FreeListManyCached : public FreeListMany {
+template <typename Concrete>
+class V8_EXPORT_PRIVATE FreeListManyCachedBase : public FreeListMany {
  public:
-  FreeListManyCached();
-
-  V8_WARN_UNUSED_RESULT FreeSpace Allocate(size_t size_in_bytes,
-                                           size_t* node_size,
-                                           AllocationOrigin origin) override;
+  FreeListManyCachedBase();
 
   size_t Free(Address start, size_t size_in_bytes, FreeMode mode) override;
 
@@ -382,6 +375,19 @@ class V8_EXPORT_PRIVATE FreeListManyCached : public FreeListMany {
 
   bool AddCategory(FreeListCategory* category) override;
   void RemoveCategory(FreeListCategory* category) override;
+};
+
+// Same as FreeListMany but uses a cache to know which categories are empty.
+// The cache (|next_nonempty_category|) is maintained in a way such that for
+// each category c, next_nonempty_category[c] contains the first non-empty
+// category greater or equal to c, that may hold an object of size c.
+// Allocation is done using the same strategy as FreeListMany (ie, best fit).
+class V8_EXPORT_PRIVATE FreeListManyCachedBestFit
+    : public FreeListManyCachedBase<FreeListManyCachedBestFit> {
+ public:
+  V8_WARN_UNUSED_RESULT FreeSpace Allocate(size_t size_in_bytes,
+                                           size_t* node_size,
+                                           AllocationOrigin origin) override;
 
  protected:
   // Updates the cache after adding something in the category |cat|.
@@ -426,9 +432,59 @@ class V8_EXPORT_PRIVATE FreeListManyCached : public FreeListMany {
     // declaration.
     next_nonempty_category[kNumberOfCategories] = kNumberOfCategories;
   }
+
+  friend class FreeListManyCachedBase<FreeListManyCachedBestFit>;
 };
 
-// Same as FreeListManyCached but uses a fast path.
+class FreeListManyReverseCachedWorstFit
+    : public FreeListManyCachedBase<FreeListManyReverseCachedWorstFit> {
+ public:
+  V8_WARN_UNUSED_RESULT FreeSpace Allocate(size_t size_in_bytes,
+                                           size_t* node_size,
+                                           AllocationOrigin origin) final;
+
+ protected:
+  // Updates the cache after adding something in the category |cat|.
+  void UpdateCacheAfterAddition(FreeListCategoryType cat) {
+    for (int i = cat;
+         i < kNumberOfCategories && prev_nonempty_category[i] < cat; i++) {
+      prev_nonempty_category[i] = cat;
+    }
+  }
+
+  // Updates the cache after emptying category |cat|.
+  void UpdateCacheAfterRemoval(FreeListCategoryType cat) {
+    for (int i = cat;
+         i < kNumberOfCategories && prev_nonempty_category[i] == cat; i++) {
+      prev_nonempty_category[i] = prev_nonempty_category[cat - 1];
+    }
+  }
+
+#ifdef DEBUG
+  void CheckCacheIntegrity() {
+    for (int i = 0; i < kNumberOfCategories; i++) {
+      DCHECK(prev_nonempty_category[i] == 0 ||
+             categories_[prev_nonempty_category[i]] != nullptr);
+      for (int j = i; j > prev_nonempty_category[i]; j--) {
+        DCHECK(categories_[j] == nullptr);
+      }
+    }
+  }
+#endif
+
+  int prev_nonempty_category[kNumberOfCategories];
+
+ private:
+  void ResetCache() {
+    for (int i = 0; i < kNumberOfCategories; i++) {
+      prev_nonempty_category[i] = 0;
+    }
+  }
+
+  friend class FreeListManyCachedBase<FreeListManyReverseCachedWorstFit>;
+};
+
+// Same as FreeListManyCachedBestFit but uses a fast path.
 // The fast path overallocates by at least 1.85k bytes. The idea of this 1.85k
 // is: we want the fast path to always overallocate, even for larger
 // categories. Therefore, we have two choices: either overallocate by
@@ -447,18 +503,9 @@ class V8_EXPORT_PRIVATE FreeListManyCached : public FreeListMany {
 // FreeListMany), which makes its fast path less fast in the Scavenger. This is
 // done on purpose, since this class's only purpose is to be used by
 // FreeListManyCachedOrigin, which is precise for the scavenger.
-class V8_EXPORT_PRIVATE FreeListManyCachedFastPathBase
-    : public FreeListManyCached {
+class V8_EXPORT_PRIVATE FreeListManyCachedFastPath
+    : public FreeListManyCachedBestFit {
  public:
-  enum class SmallBlocksMode { kAllow, kProhibit };
-
-  FreeListManyCachedFastPathBase(SmallBlocksMode small_blocks_mode)
-      : small_blocks_mode_(small_blocks_mode) {
-    if (small_blocks_mode_ == SmallBlocksMode::kProhibit) {
-      min_block_size_ = kFastPathStart;
-    }
-  }
-
   V8_WARN_UNUSED_RESULT FreeSpace Allocate(size_t size_in_bytes,
                                            size_t* node_size,
                                            AllocationOrigin origin) override;
@@ -478,7 +525,7 @@ class V8_EXPORT_PRIVATE FreeListManyCachedFastPathBase
 
   FreeListCategoryType SelectFastAllocationFreeListCategoryType(
       size_t size_in_bytes) {
-    DCHECK(size_in_bytes < kMaxBlockSize);
+    DCHECK_LT(size_in_bytes, kMaxBlockSize);
 
     if (size_in_bytes >= categories_min[last_category_]) return last_category_;
 
@@ -492,33 +539,46 @@ class V8_EXPORT_PRIVATE FreeListManyCachedFastPathBase
   }
 
  private:
-  SmallBlocksMode small_blocks_mode_;
-
   FRIEND_TEST(
       SpacesTest,
       FreeListManyCachedFastPathSelectFastAllocationFreeListCategoryType);
 };
 
-class FreeListManyCachedFastPath : public FreeListManyCachedFastPathBase {
+class V8_EXPORT_PRIVATE FreeListManyReverseCachedWorstFitForNewSpace final
+    : public FreeListManyReverseCachedWorstFit {
  public:
-  FreeListManyCachedFastPath()
-      : FreeListManyCachedFastPathBase(SmallBlocksMode::kAllow) {}
+  FreeListManyReverseCachedWorstFitForNewSpace() {
+    min_block_size_ = kMinBlockSize;
+  }
+
+  // Return the smallest category that could hold |size_in_bytes| bytes.
+  FreeListCategoryType SelectFreeListCategoryType(size_t size_in_bytes) final {
+    DCHECK_LT(size_in_bytes, kMaxBlockSize);
+
+    if (size_in_bytes >= categories_min[last_category_]) return last_category_;
+
+    for (int cat = kMinBlockSizeCategory; cat < last_category_; cat++) {
+      if (size_in_bytes < categories_min[cat + 1]) {
+        return cat;
+      }
+    }
+    return last_category_;
+  }
+
+ private:
+  static constexpr size_t kMinBlockSize = 2048;
+  static const FreeListCategoryType kMinBlockSizeCategory = 18;
+
+  static_assert(categories_min[kMinBlockSizeCategory] == kMinBlockSize);
 };
 
-class FreeListManyCachedFastPathForNewSpace
-    : public FreeListManyCachedFastPathBase {
- public:
-  FreeListManyCachedFastPathForNewSpace()
-      : FreeListManyCachedFastPathBase(SmallBlocksMode::kProhibit) {}
-};
-
-// Uses FreeListManyCached if in the GC; FreeListManyCachedFastPath otherwise.
-// The reasoning behind this FreeList is the following: the GC runs in
-// parallel, and therefore, more expensive allocations there are less
+// Uses FreeListManyCachedBestFit if in the GC; FreeListManyCachedFastPath
+// otherwise. The reasoning behind this FreeList is the following: the GC runs
+// in parallel, and therefore, more expensive allocations there are less
 // noticeable. On the other hand, the generated code and runtime need to be very
 // fast. Therefore, the strategy for the former is one that is not very
-// efficient, but reduces fragmentation (FreeListManyCached), while the strategy
-// for the later is one that is very efficient, but introduces some
+// efficient, but reduces fragmentation (FreeListManyCachedBestFit), while the
+// strategy for the later is one that is very efficient, but introduces some
 // fragmentation (FreeListManyCachedFastPath).
 class V8_EXPORT_PRIVATE FreeListManyCachedOrigin
     : public FreeListManyCachedFastPath {
