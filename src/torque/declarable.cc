@@ -12,11 +12,11 @@
 #include "src/torque/type-inference.h"
 #include "src/torque/type-visitor.h"
 
+// EXPORT_CONTEXTUAL_VARIABLE(v8::internal::torque::CurrentScope)
+
 namespace v8 {
 namespace internal {
 namespace torque {
-
-DEFINE_CONTEXTUAL_VARIABLE(CurrentScope)
 
 QualifiedName QualifiedName::Parse(std::string qualified_name) {
   std::vector<std::string> qualifications;
