@@ -51,6 +51,23 @@
       "message": "mlippautz for test/OWNERS",
       "revId": "5de35f9111f547386539066e8a907f313ff0fc2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62e12c94_1aef822a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-08T16:03:26Z",
+      "side": 1,
+      "message": "Omer\u0027s lgtm should be good enough here. I think there\u0027s maybe some issues with gerrit.",
+      "revId": "5de35f9111f547386539066e8a907f313ff0fc2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
