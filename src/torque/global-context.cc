@@ -4,12 +4,12 @@
 
 #include "src/torque/global-context.h"
 
+EXPORT_CONTEXTUAL_VARIABLE(v8::internal::torque::GlobalContext)
+EXPORT_CONTEXTUAL_VARIABLE(v8::internal::torque::TargetArchitecture)
+
 namespace v8 {
 namespace internal {
 namespace torque {
-
-DEFINE_CONTEXTUAL_VARIABLE(GlobalContext)
-DEFINE_CONTEXTUAL_VARIABLE(TargetArchitecture)
 
 GlobalContext::GlobalContext(Ast ast)
     : collect_language_server_data_(false),

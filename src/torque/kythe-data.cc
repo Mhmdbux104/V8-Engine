@@ -4,11 +4,11 @@
 
 #include "src/torque/kythe-data.h"
 
+EXPORT_CONTEXTUAL_VARIABLE(v8::internal::torque::KytheData)
+
 namespace v8 {
 namespace internal {
 namespace torque {
-
-DEFINE_CONTEXTUAL_VARIABLE(KytheData)
 
 namespace {
 

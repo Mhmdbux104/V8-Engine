@@ -7,11 +7,11 @@
 #include "src/torque/type-visitor.h"
 #include "src/torque/types.h"
 
+EXPORT_CONTEXTUAL_VARIABLE(v8::internal::torque::TypeOracle)
+
 namespace v8 {
 namespace internal {
 namespace torque {
-
-DEFINE_CONTEXTUAL_VARIABLE(TypeOracle)
 
 // static
 const std::vector<std::unique_ptr<AggregateType>>&
