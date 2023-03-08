@@ -103,4 +103,7 @@ for arch, gn_args in [(args.v8_target_cpu, GN_ARGS_TEMPLATE)]:
   run(cmd, cwd=benchmark_dir)
   get_hints_path = tools_pgo_dir / "get_hints.py"
   profile_path = tools_pgo_dir / f"{arch}.profile"
-  run([get_hints_path, log_path, profile_path])
+  run([
+      get_hints_path, log_path, profile_path,
+      "--target-cpu={}".format(args.v8_target_cpu)
+  ])
