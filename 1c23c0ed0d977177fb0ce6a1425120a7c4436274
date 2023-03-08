@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30f80f5b_37555563",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-08T18:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eadf070_2f0846fc",
+      "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fad28bb_c251b4a4",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-03-06T19:50:15Z",
       "side": 1,
       "message": "This should just return `Float64IsSomeInfinity(Convert\u003cfloat64\u003e(hn))`.",
+      "range": {
+        "startLine": 1961,
+        "startChar": 0,
+        "endLine": 1964,
+        "endChar": 19
+      },
+      "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a19f0c_86114ddd",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1964,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-08T18:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fad28bb_c251b4a4",
       "range": {
         "startLine": 1961,
         "startChar": 0,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcbb9219_5f69d1c4",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-08T18:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ce869e2_65ac876c",
+      "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aef9fde0_0d611444",
@@ -88,6 +148,24 @@
       "writtenOn": "2023-03-06T19:50:15Z",
       "side": 1,
       "message": "Nit: Put this comment step inside the `if` for the indentation.",
+      "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d5f9fb3_2964dd9e",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-08T18:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aef9fde0_0d611444",
       "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ad7786_8978c7fe",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-08T18:36:51Z",
+      "side": 1,
+      "message": "I have factored out the main steps of iteratorclose out of `IteratorCloseOnException` as `IteratorCloseMainSteps` and call this macro in `IteratorCloseOnException` and in `IteratorClose`. The alternative approach is to have just `IteratorClose` macro and handle on exception situation in that as well. I decided to move forward with the first approach because it seems that `IteratorCloseOnException` is being used for a long time in the code and I thought maybe changing the macro to `IteratorClose` makes confusion for other team members. If you think second approach is better let me know and I will do that.",
+      "parentUuid": "7e8dcada_716bd393",
+      "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa2cfa01_86bc9c6d",
@@ -122,6 +218,24 @@
       "writtenOn": "2023-03-06T19:50:15Z",
       "side": 1,
       "message": "Nit: Put this step comment inside the `if`.",
+      "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8057bf1_f2e2c194",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-08T18:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa2cfa01_86bc9c6d",
       "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +257,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7b07d2_da4bdef4",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-08T18:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aad3d84_bc5685bf",
+      "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b3aa154_e27163ad",
@@ -160,6 +292,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb6c2a1_bbc1359e",
+        "filename": "src/objects/js-iterator-helpers.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-08T18:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b3aa154_e27163ad",
+      "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53d6f7a7_0dbca2d5",
@@ -173,6 +323,24 @@
       "writtenOn": "2023-03-06T19:50:15Z",
       "side": 1,
       "message": "Please also add tests for negative values and +infinity.",
+      "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14d07d56_15caee2a",
+        "filename": "test/mjsunit/harmony/iterator-helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-08T18:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53d6f7a7_0dbca2d5",
       "revId": "1c23c0ed0d977177fb0ce6a1425120a7c4436274",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
