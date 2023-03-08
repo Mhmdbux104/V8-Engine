@@ -105,6 +105,24 @@
       "parentUuid": "8364865c_12d2bdd2",
       "revId": "9ed26886903b6a55793a38740599882d11aa71dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380d62ad_1a13244d",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-08T08:55:51Z",
+      "side": 1,
+      "message": "I wonder what the underlying issue in GCC is. Is there a bug about this?\n\nAlso note that the warning is actually pointing at a totally different location, in line 428 above. Can this line be reached with `src \u003d\u003d nullptr`? If so, that would be a problem, but I don\u0027t see how.\n\nIt does not feel right to add a CHECK here just to silence a false-positive GCC warning. In particular, if the GCC warning is about a totally different location. If this is a known bug in GCC, we should link it here to prevent us from removing the CHECK before the bug is fixed on all GCC versions we care about.",
+      "parentUuid": "ce15dddb_f57a7bd4",
+      "revId": "9ed26886903b6a55793a38740599882d11aa71dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
