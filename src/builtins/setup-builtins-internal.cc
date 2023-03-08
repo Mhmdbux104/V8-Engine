@@ -350,6 +350,13 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   AddBuiltin(builtins, Builtin::k##Name, code);                     \
   index++;
 
+  // code = BuildWithCodeStubAssemblerCS(
+  //     isolate, Builtin::kArrayIncludesSmiOrObject,
+  //     &Builtins::Generate_ArrayIncludesSmiOrObject,
+  //     CallDescriptors::ArrayIncludesSmiOrObject, "ArrayIncludesSmiOrObject");
+
+  // FATAL("for debug");
+
   BUILTIN_LIST(BUILD_CPP, BUILD_TFJ, BUILD_TFC, BUILD_TFS, BUILD_TFH, BUILD_BCH,
                BUILD_ASM);
 
