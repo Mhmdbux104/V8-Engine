@@ -390,10 +390,13 @@ bool is_inbounds(float_t v) {
 // Setup for Windows shared library export.
 #ifdef BUILDING_V8_SHARED
 #define V8_EXPORT_PRIVATE __declspec(dllexport)
+#define V8_EXPORT_PRIVATE_NOINLINE __declspec(dllexport)
 #elif USING_V8_SHARED
 #define V8_EXPORT_PRIVATE __declspec(dllimport)
+#define V8_EXPORT_PRIVATE_NOINLINE __declspec(dllimport) __declspec(noinline)
 #else
 #define V8_EXPORT_PRIVATE
+#define V8_EXPORT_PRIVATE_NOINLINE
 #endif  // BUILDING_V8_SHARED
 
 #else  // V8_OS_WIN
@@ -408,6 +411,8 @@ bool is_inbounds(float_t v) {
 #else
 #define V8_EXPORT_PRIVATE
 #endif
+
+#define V8_EXPORT_PRIVATE_NOINLINE V8_EXPORT_PRIVATE
 
 #endif  // V8_OS_WIN
 
