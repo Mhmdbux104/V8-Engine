@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7726e7f9_980998f3",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-08T16:40:12Z",
+      "side": 1,
+      "message": "Please add missing punctuation (see https://google.github.io/styleguide/cppguide.html#Punctuation,_Spelling_and_Grammar).",
+      "revId": "70180615b9c432a232ad50f3920b613162f27639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7532a281_95f78d01",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-08T16:40:12Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "70180615b9c432a232ad50f3920b613162f27639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
