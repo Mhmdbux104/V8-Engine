@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4a0edf0_65bf9a99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-08T08:25:11Z",
+      "side": 1,
+      "message": "The code looks good but I\u0027m wondering why the blink gc plugin never reported this.\nAfaict the plugin did cover these files. Is it simply because `TestSupportingAllocationOnly` is not GCed?",
+      "revId": "5de35f9111f547386539066e8a907f313ff0fc2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
