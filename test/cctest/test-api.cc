@@ -21653,6 +21653,7 @@ class ApiCallOptimizationChecker {
 
   static void OptimizationCallback(
       const v8::FunctionCallbackInfo<v8::Value>& info) {
+    DCHECK(info.Validate());
     CHECK(data == info.Data());
     CHECK(receiver == info.This());
     if (info.Length() == 1) {
@@ -21662,6 +21663,7 @@ class ApiCallOptimizationChecker {
     }
     CHECK(holder == info.Holder());
     count++;
+    CHECK(info.GetReturnValue().Get()->IsUndefined());
     info.GetReturnValue().Set(v8_str("returned"));
   }
 
@@ -21856,6 +21858,7 @@ TEST(FunctionCallOptimizationMultipleArgs) {
 
 static void ReturnsSymbolCallback(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
+  DCHECK(info.Validate());
   info.GetReturnValue().Set(v8::Symbol::New(info.GetIsolate()));
 }
 
