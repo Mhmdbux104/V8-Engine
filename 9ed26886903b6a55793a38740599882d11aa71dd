@@ -123,6 +123,24 @@
       "parentUuid": "ce15dddb_f57a7bd4",
       "revId": "9ed26886903b6a55793a38740599882d11aa71dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a72122cc_e46b69a7",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2023-03-08T16:14:46Z",
+      "side": 1,
+      "message": "Hello Clemens,\n\nSorry I forgot to paste the whole error msg here. There\u0027s actually 2 parts. I thought they are the same so I only paste the first. Here\u0027s the whole msg.\n\nIn file included from ../../test/unittests/zone/zone-vector-unittest.cc:7:\nIn member function \u0027void v8::internal::ZoneVector\u003cT\u003e::MoveToNewStorage(T*, T*, const T*) [with T \u003d v8::internal::Trivial]\u0027,\n    inlined from \u0027T* v8::internal::ZoneVector\u003cT\u003e::PrepareForInsertion(const T*, size_t, size_t*) [with T \u003d v8::internal::Trivial]\u0027 at ../../src/zone/zone-containers.h:493:25,\n    inlined from \u0027void v8::internal::ZoneVectorTest::Insert() [with T \u003d v8::internal::Trivial]\u0027 at ../../src/zone/zone-containers.h:353:38:\n../../src/zone/zone-containers.h:428:20: warning: argument 2 null where non-null expected [-Wnonnull]\n  428 |     memcpy_function(dst, src, count * sizeof(T));  \\\n      |                    ^\n../../src/zone/zone-containers.h:440:5: note: in expansion of macro \u0027EMIT_TRIVIAL_CASE\u0027\n  440 |     EMIT_TRIVIAL_CASE(memcpy)\n\nIn file included from /usr/include/c++/10/cstring:42,\n                 from ../../src/base/functional.h:12,\n                 from ../../src/zone/zone-containers.h:20,\n                 from ../../test/unittests/zone/zone-vector-unittest.cc:7:\n/usr/include/string.h: In member function \u0027void v8::internal::ZoneVectorTest::Insert() [with T \u003d v8::internal::Trivial]\u0027:\n/usr/include/string.h:43:14: note: in a call to function \u0027void* memcpy(void*, const void*, size_t)\u0027 declared here\n   43 | extern void *memcpy (void *__restrict __dest, const void *__restrict __src,\nIn file included from ../../test/unittests/zone/zone-vector-unittest.cc:7:\nIn member function \u0027T* v8::internal::ZoneVector\u003cT\u003e::PrepareForInsertion(const T*, size_t, size_t*) [with T \u003d v8::internal::Trivial]\u0027,\n    inlined from \u0027void v8::internal::ZoneVectorTest::Insert() [with T \u003d v8::internal::Trivial]\u0027 at ../../src/zone/zone-containers.h:353:38:\n../../src/zone/zone-containers.h:525:18: warning: argument 2 null where non-null expected [-Wnonnull]\n  525 |           memmove(const_cast\u003cT*\u003e(pos + count), pos, to_shift * sizeof(T));\nIn file included from /usr/include/c++/10/cstring:42,\n                 from ../../src/base/functional.h:12,\n                 from ../../src/zone/zone-containers.h:20,\n                 from ../../test/unittests/zone/zone-vector-unittest.cc:7:\n/usr/include/string.h: In member function \u0027void v8::internal::ZoneVectorTest::Insert() [with T \u003d v8::internal::Trivial]\u0027:\n/usr/include/string.h:47:14: note: in a call to function \u0027void* memmove(void*, const void*, size_t)\u0027 declared here\n   47 | extern void *memmove (void *__dest, const void *__src, size_t __n)\n   \n   \n\nTotally agree it\u0027s likely to be a false alarm.\nAfter Adding both V8_ASSUME, no warnings are gone.\nThank you for the tips!",
+      "parentUuid": "380d62ad_1a13244d",
+      "revId": "9ed26886903b6a55793a38740599882d11aa71dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
