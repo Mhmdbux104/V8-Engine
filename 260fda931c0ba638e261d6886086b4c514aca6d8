@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf57e19e_f261913e",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-08T14:47:03Z",
+      "side": 1,
+      "message": "Maybe use base::IsInRange here to only have a single branch?",
+      "range": {
+        "startLine": 671,
+        "startChar": 10,
+        "endLine": 671,
+        "endChar": 46
+      },
+      "revId": "260fda931c0ba638e261d6886086b4c514aca6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb80afc_4a9d601c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-08T14:47:03Z",
+      "side": 1,
+      "message": "nit: maybe define this a anonymous const and use it to make the macro list a bit more readable",
+      "range": {
+        "startLine": 958,
+        "startChar": 16,
+        "endLine": 959,
+        "endChar": 64
+      },
+      "revId": "260fda931c0ba638e261d6886086b4c514aca6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
