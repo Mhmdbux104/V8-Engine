@@ -35,6 +35,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6deeae89_2fefe347",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-08T16:53:22Z",
+      "side": 1,
+      "message": "base LGTM with questions/nits.",
+      "revId": "52948d5639029b922914236b756d5f8af5a8377f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f8eab87_bbb18c6f",
+        "filename": "src/base/contextual.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-08T16:53:22Z",
+      "side": 1,
+      "message": "What about `DCHECK(HasScope())` for a better error message?",
+      "revId": "52948d5639029b922914236b756d5f8af5a8377f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba8af7b9_704dad94",
@@ -54,6 +88,23 @@
         "endLine": 93,
         "endChar": 34
       },
+      "revId": "52948d5639029b922914236b756d5f8af5a8377f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4453df58_801a9396",
+        "filename": "src/base/contextual.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-08T16:53:22Z",
+      "side": 1,
+      "message": "Should this be `namespace ::v8::base` to avoid nesting errors?",
       "revId": "52948d5639029b922914236b756d5f8af5a8377f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
