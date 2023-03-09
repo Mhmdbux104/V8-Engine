@@ -16,6 +16,24 @@
       "message": "wait what, I didn\u0027t realize autosubmit was on, the intention from all sides I think was to wait for tebbi@ to review 😊",
       "revId": "b704b95ac61108c5a31bd3b430ac97ab5bf372e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3650e93f_436ca989",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-09T09:49:08Z",
+      "side": 1,
+      "message": "Ha, I was already happy to see that apparently this CL doesn\u0027t need my review 😄",
+      "parentUuid": "1d4947fc_079ebef6",
+      "revId": "b704b95ac61108c5a31bd3b430ac97ab5bf372e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
