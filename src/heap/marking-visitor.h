@@ -103,10 +103,8 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
   V8_INLINE void VisitCodePointer(HeapObject host, CodeObjectSlot slot) final {
     VisitCodePointerImpl(host, slot);
   }
-  V8_INLINE void VisitEmbeddedPointer(InstructionStream host,
-                                      RelocInfo* rinfo) final;
-  V8_INLINE void VisitCodeTarget(InstructionStream host,
-                                 RelocInfo* rinfo) final;
+  V8_INLINE void VisitEmbeddedPointer(RelocInfo* rinfo) final;
+  V8_INLINE void VisitCodeTarget(RelocInfo* rinfo) final;
   void VisitCustomWeakPointers(HeapObject host, ObjectSlot start,
                                ObjectSlot end) final {
     // Weak list pointers should be ignored during marking. The lists are
@@ -231,15 +229,13 @@ class YoungGenerationMarkingVisitorBase
     VisitPointerImpl(host, slot);
   }
 
-  V8_INLINE void VisitCodeTarget(InstructionStream host,
-                                 RelocInfo* rinfo) final {
-    // InstructionStream objects are not expected in new space.
+  V8_INLINE void VisitCodeTarget(RelocInfo* rinfo) final {
+    // Code objects are not expected in new space.
     UNREACHABLE();
   }
 
-  V8_INLINE void VisitEmbeddedPointer(InstructionStream host,
-                                      RelocInfo* rinfo) final {
-    // InstructionStream objects are not expected in new space.
+  V8_INLINE void VisitEmbeddedPointer(RelocInfo* rinfo) final {
+    // Code objects are not expected in new space.
     UNREACHABLE();
   }
 
