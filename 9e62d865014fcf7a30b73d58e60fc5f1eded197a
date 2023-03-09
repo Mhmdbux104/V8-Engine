@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "14289570_1ee662ce",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-09T16:01:17Z",
+      "side": 1,
+      "message": "No the `DeoptimizeIf` doesn\u0027t return the Smi, the builtin call does to signal an error, so we check here and deoptimize if the result is a Smi.",
+      "parentUuid": "1c2a7b65_6d0c7515",
+      "range": {
+        "startLine": 1114,
+        "startChar": 11,
+        "endLine": 1114,
+        "endChar": 23
+      },
+      "revId": "9e62d865014fcf7a30b73d58e60fc5f1eded197a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f31bee1e_6dab23ae",
         "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
         "patchSetId": 2
@@ -71,6 +95,30 @@
       "writtenOn": "2023-03-09T08:35:30Z",
       "side": 1,
       "message": "Not related to the current CL, but what is a TSCallDescriptor? I see it was introduced with the BranchElimination port, but I don\u0027t find a comment about what it does (I assume it\u0027s the Turboshaft equivalent of a call descriptor).",
+      "range": {
+        "startLine": 1130,
+        "startChar": 14,
+        "endLine": 1130,
+        "endChar": 30
+      },
+      "revId": "9e62d865014fcf7a30b73d58e60fc5f1eded197a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e95975d_e4efe725",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-09T16:01:17Z",
+      "side": 1,
+      "message": "I think it\u0027s just a Turboshaft version of the other CallDescriptor. It holds the `RegisterRepresentations` that are returned by the call.",
+      "parentUuid": "f31bee1e_6dab23ae",
       "range": {
         "startLine": 1130,
         "startChar": 14,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "700af8aa_7c887dcf",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-09T16:01:17Z",
+      "side": 1,
+      "message": "It was a `NumberConstant` in ECL, so I just kept that but I also didn\u0027t like that very much (because I would like to get rid of `NumberConstant` in general). Maybe this can really be anything because it is just ignored if the function doesn\u0027t need a context.",
+      "parentUuid": "09fa39b9_fdab4f3f",
+      "range": {
+        "startLine": 1196,
+        "startChar": 44,
+        "endLine": 1196,
+        "endChar": 58
+      },
+      "revId": "9e62d865014fcf7a30b73d58e60fc5f1eded197a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9e8e70d9_c4659b78",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-03-09T08:35:30Z",
       "side": 1,
       "message": "Just for my understanding: is the current way to see if an operation is deopting to check if it has a `frame_state` input?",
+      "range": {
+        "startLine": 2818,
+        "startChar": 26,
+        "endLine": 2818,
+        "endChar": 31
+      },
+      "revId": "9e62d865014fcf7a30b73d58e60fc5f1eded197a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf5ceec_ac377d86",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2818,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-09T16:01:17Z",
+      "side": 1,
+      "message": "For deopt they do need a `FrameState`, also the `CanAbort` property is used for deoptimizing stuff.",
+      "parentUuid": "9e8e70d9_c4659b78",
       "range": {
         "startLine": 2818,
         "startChar": 26,
