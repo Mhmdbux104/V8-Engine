@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e646c09_07c72d61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-09T11:42:45Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL.",
+      "revId": "7d64fbcca35e1fbf3497675951a6a6df76db135a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a068891_b1f03554",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5668,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-09T11:42:45Z",
+      "side": 1,
+      "message": "Would it be enough to call `SetSourcePosition` here or would we then also have to \"transform\" this source position into the traps that the `WasmTypeCast` node gets replaced with?",
+      "range": {
+        "startLine": 5668,
+        "startChar": 5,
+        "endLine": 5668,
+        "endChar": 19
+      },
+      "revId": "7d64fbcca35e1fbf3497675951a6a6df76db135a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "808f12fe_1d17d1a6",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8754,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-09T11:42:45Z",
+      "side": 1,
+      "message": "Should I add a struct for better naming? I\u0027m not quite sure where I\u0027d put it.",
+      "range": {
+        "startLine": 8754,
+        "startChar": 13,
+        "endLine": 8754,
+        "endChar": 77
+      },
+      "revId": "7d64fbcca35e1fbf3497675951a6a6df76db135a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9660e49a_da94adfe",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-09T11:42:45Z",
+      "side": 1,
+      "message": "This name is shared with JS frames, so unfortunately we can\u0027t rename it.",
+      "range": {
+        "startLine": 434,
+        "startChar": 8,
+        "endLine": 434,
+        "endChar": 19
+      },
+      "revId": "7d64fbcca35e1fbf3497675951a6a6df76db135a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a375d19b_2c28b9c7",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-09T11:42:45Z",
+      "side": 1,
+      "message": "I don\u0027t know if this very manual implementation is needed for performance but certainly adding anything to a `WasmCode` object hurts quite a bit when having to modify all the serialization and deserialization code. :/",
+      "range": {
+        "startLine": 204,
+        "startChar": 35,
+        "endLine": 204,
+        "endChar": 46
+      },
+      "revId": "7d64fbcca35e1fbf3497675951a6a6df76db135a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
