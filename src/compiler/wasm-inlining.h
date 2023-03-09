@@ -15,6 +15,8 @@
 namespace v8 {
 namespace internal {
 
+class SourcePosition;
+
 namespace wasm {
 struct CompilationEnv;
 struct DanglingExceptions;
@@ -40,7 +42,8 @@ class WasmInliner final : public AdvancedReducer {
               uint32_t function_index, SourcePositionTable* source_positions,
               NodeOriginTable* node_origins, MachineGraph* mcgraph,
               const wasm::WireBytesStorage* wire_bytes,
-              std::vector<WasmLoopInfo>* loop_infos, const char* debug_name)
+              std::vector<WasmLoopInfo>* loop_infos, const char* debug_name,
+              ZoneVector<std::pair<int, SourcePosition>>* inliner_positions)
       : AdvancedReducer(editor),
         env_(env),
         function_index_(function_index),
@@ -52,7 +55,8 @@ class WasmInliner final : public AdvancedReducer {
         debug_name_(debug_name),
         initial_graph_size_(mcgraph->graph()->NodeCount()),
         current_graph_size_(initial_graph_size_),
-        inlining_candidates_() {}
+        inlining_candidates_(),
+        inliner_positions_(inliner_positions) {}
 
   const char* reducer_name() const override { return "WasmInliner"; }
 
@@ -118,6 +122,7 @@ class WasmInliner final : public AdvancedReducer {
       inlining_candidates_;
   std::unordered_set<Node*> seen_;
   std::unordered_map<uint32_t, int> function_inlining_count_;
+  ZoneVector<std::pair<int, SourcePosition>>* inliner_positions_;
 };
 
 }  // namespace compiler

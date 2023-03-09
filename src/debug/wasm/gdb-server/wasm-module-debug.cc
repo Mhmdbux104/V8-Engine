@@ -114,6 +114,8 @@ std::vector<wasm_addr_t> WasmModuleDebug::GetCallStack(
             script = Handle<Script>::cast(java_script.script());
           } else if (summary.IsWasm()) {
             FrameSummary::WasmFrameSummary const& wasm = summary.AsWasm();
+            // FIXME(mliedtke): With the current implementation, this could
+            // become `offset = wasm.code_offset();`.
             offset = GetWasmFunctionOffset(wasm.wasm_instance()->module(),
                                            wasm.function_index()) +
                      wasm.byte_offset();

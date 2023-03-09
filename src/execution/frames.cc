@@ -2017,23 +2017,21 @@ FrameSummary::JavaScriptFrameSummary::CreateStackFrameInfo() const {
 #if V8_ENABLE_WEBASSEMBLY
 FrameSummary::WasmFrameSummary::WasmFrameSummary(
     Isolate* isolate, Handle<WasmInstanceObject> instance, wasm::WasmCode* code,
-    int code_offset, bool at_to_number_conversion)
+    int code_offset, int byte_offset, int function_index,
+    bool at_to_number_conversion)
     : FrameSummaryBase(isolate, WASM),
       wasm_instance_(instance),
       at_to_number_conversion_(at_to_number_conversion),
       code_(code),
-      code_offset_(code_offset) {}
+      byte_offset_(byte_offset),
+      function_index_(function_index) {}
 
 Handle<Object> FrameSummary::WasmFrameSummary::receiver() const {
   return wasm_instance_->GetIsolate()->global_proxy();
 }
 
 uint32_t FrameSummary::WasmFrameSummary::function_index() const {
-  return code()->index();
-}
-
-int FrameSummary::WasmFrameSummary::byte_offset() const {
-  return code_->GetSourcePositionBefore(code_offset());
+  return function_index_;
 }
 
 int FrameSummary::WasmFrameSummary::SourcePosition() const {
@@ -2543,7 +2541,7 @@ int WasmFrame::position() const {
 int WasmFrame::byte_offset() const {
   wasm::WasmCode* code = wasm_code();
   int offset = static_cast<int>(pc() - code->instruction_start());
-  return code->GetSourcePositionBefore(offset);
+  return code->GetSourceOffsetBefore(offset);
 }
 
 bool WasmFrame::is_inspectable() const {
@@ -2561,9 +2559,37 @@ void WasmFrame::Summarize(std::vector<FrameSummary>* functions) const {
   wasm::WasmCode* code = wasm_code();
   int offset = static_cast<int>(pc() - code->instruction_start());
   Handle<WasmInstanceObject> instance(wasm_instance(), isolate());
+  // Push regular non-inlined summary.
+  SourcePosition pos = code->GetSourcePositionBefore(offset);
+  bool at_conversion = at_to_number_conversion();
+  // Add summaries for each inlined function at the current location.
+  while (pos.isInlined()) {
+    // Use current pc offset as the code offset for inlined functions.
+    // This is not fully correct but there isn't a real code offset of a stack
+    // frame for an inlined function as the inlined function is not a true
+    // function with a defined start and end in the generated code.
+    //
+    // TODO(mliedtke): Can we get rid of the generated code offset in the wasm
+    // frame summary?
+    const int code_offset = offset;
+    const auto [fct_index, caller_pos] =
+        code->GetInliningPosition(pos.InliningId());
+    FrameSummary::WasmFrameSummary summary(isolate(), instance, code,
+                                           code_offset, pos.ScriptOffset(),
+                                           fct_index, at_conversion);
+    functions->push_back(summary);
+    pos = caller_pos;
+    at_conversion = false;
+  }
+
+  int func_index = code->index();
   FrameSummary::WasmFrameSummary summary(isolate(), instance, code, offset,
-                                         at_to_number_conversion());
+                                         pos.ScriptOffset(), func_index,
+                                         at_conversion);
   functions->push_back(summary);
+
+  // The caller has to be on top.
+  std::reverse(functions->begin(), functions->end());
 }
 
 bool WasmFrame::at_to_number_conversion() const {
@@ -2575,7 +2601,7 @@ bool WasmFrame::at_to_number_conversion() const {
           : nullptr;
   if (!code || code->kind() != wasm::WasmCode::kWasmToJsWrapper) return false;
   int offset = static_cast<int>(callee_pc() - code->instruction_start());
-  int pos = code->GetSourcePositionBefore(offset);
+  int pos = code->GetSourceOffsetBefore(offset);
   // The imported call has position 0, ToNumber has position 1.
   // If there is no source position available, this is also not a ToNumber call.
   DCHECK(pos == wasm::kNoCodePosition || pos == 0 || pos == 1);
