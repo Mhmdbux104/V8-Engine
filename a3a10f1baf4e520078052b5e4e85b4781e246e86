@@ -144,6 +144,30 @@
       },
       "revId": "a3a10f1baf4e520078052b5e4e85b4781e246e86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0fbb869_1b97a1ba",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-09T09:38:25Z",
+      "side": 1,
+      "message": "yeah, but then that should still be traits controlled by the graph builder, not by the node, since it\u0027s the graph builder that ensures that side effect invariants are maintained. Once we start adding more things that don\u0027t mark side effects, we can re-evaluate exactly how to classify them -- maybe we want to specialize MarkPossibleSideEffect for different opcodes...",
+      "parentUuid": "6a10ef36_6aecc35e",
+      "range": {
+        "startLine": 622,
+        "startChar": 40,
+        "endLine": 622,
+        "endChar": 72
+      },
+      "revId": "a3a10f1baf4e520078052b5e4e85b4781e246e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
