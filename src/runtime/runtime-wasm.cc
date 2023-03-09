@@ -235,9 +235,11 @@ RUNTIME_FUNCTION(Runtime_WasmStackGuard) {
 
   // Check if this is a real stack overflow.
   StackLimitCheck check(isolate);
-  if (check.JsHasOverflowed()) return isolate->StackOverflow();
+  if (check.InterruptRequested()) {
+    return isolate->stack_guard()->HandleInterrupts();
+  }
 
-  return isolate->stack_guard()->HandleInterrupts();
+  return isolate->StackOverflow();
 }
 
 RUNTIME_FUNCTION(Runtime_WasmCompileLazy) {
@@ -884,6 +886,14 @@ RUNTIME_FUNCTION(Runtime_WasmAllocateSuspender) {
 RUNTIME_FUNCTION(Runtime_WasmSyncStackLimit) {
   CHECK(v8_flags.experimental_wasm_stack_switching);
   SyncStackLimit(isolate);
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_WasmSetStackLimit) {
+  CHECK(v8_flags.experimental_wasm_stack_switching);
+  DCHECK_EQ(1, args.length());
+  uintptr_t limit = reinterpret_cast<uintptr_t>(*args.address_of_arg_at(0));
+  isolate->stack_guard()->SetStackLimit(limit);
   return ReadOnlyRoots(isolate).undefined_value();
 }
 

@@ -3042,6 +3042,42 @@ void LoadTargetJumpBuffer(MacroAssembler* masm, Register target_continuation) {
   LoadJumpBuffer(masm, target_jmpbuf, false);
 }
 
+void SyncStackLimit(MacroAssembler* masm, int gc_slots_count,
+                    const Register& keep1,
+                    const Register& keep2 = no_reg) {
+  // We have to call Runtime::kWasmSyncStackLimit using
+  // CallCFunction directive, because it couldn't be wrapped in
+  // CEntry built-in. CEntry updates the stack limit and on_centra_stack
+  // flag, so any changes made in WasmSyncStackLimit will be overriden.
+  MemOperand GCScanSlotPlace =
+      MemOperand(rbp, BuiltinWasmWrapperConstants::kGCScanSlotCountOffset);
+  __ Move(GCScanSlotPlace, gc_slots_count);
+  __ Push(keep1);
+  if (keep2 != no_reg) {
+    __ Push(keep2);
+  }
+  auto ctx_addr =
+      ExternalReference::Create(IsolateAddressId::kContextAddress,
+                                masm->isolate());
+  __ Move(__ ExternalReferenceAsOperand(ctx_addr), Smi::zero());
+  ExternalReference sync_stack_limit_fn =
+    ExternalReference::Create(Runtime::kWasmSyncStackLimit);
+  {
+    FrameScope scope(masm, StackFrame::MANUAL);
+    __ Move(arg_reg_1, 0);  // argc.
+    __ Move(arg_reg_2, 0);  // argv.
+    __ Move(arg_reg_3, ExternalReference::isolate_address(masm->isolate()));
+    __ PrepareCallCFunction(3);
+    __ CallCFunction(sync_stack_limit_fn, 3);
+  }
+  // __ CallRuntime(Runtime::kWasmSyncStackLimit);
+  if (keep2 != no_reg) {
+    __ Pop(keep2);
+  }
+  __ Pop(keep1);
+  __ Move(GCScanSlotPlace, 0);
+}
+
 void ReloadParentContinuation(MacroAssembler* masm, Register wasm_instance,
                               Register return_reg, Register tmp1,
                               Register tmp2) {
@@ -3072,15 +3108,7 @@ void ReloadParentContinuation(MacroAssembler* masm, Register wasm_instance,
 
   // Switch stack!
   LoadJumpBuffer(masm, jmpbuf, false);
-  MemOperand GCScanSlotPlace =
-      MemOperand(rbp, BuiltinWasmWrapperConstants::kGCScanSlotCountOffset);
-  __ Move(GCScanSlotPlace, 1);
-  __ Push(return_reg);
-  __ Push(wasm_instance);  // Spill.
-  __ Move(kContextRegister, Smi::zero());
-  __ CallRuntime(Runtime::kWasmSyncStackLimit);
-  __ Pop(wasm_instance);
-  __ Pop(return_reg);
+  SyncStackLimit(masm, 1, wasm_instance, return_reg);
 }
 
 void RestoreParentSuspender(MacroAssembler* masm, Register tmp1,
@@ -4122,22 +4150,13 @@ void Builtins::Generate_WasmSuspend(MacroAssembler* masm) {
   // -------------------------------------------
   // Load jump buffer.
   // -------------------------------------------
-  MemOperand GCScanSlotPlace =
-      MemOperand(rbp, BuiltinWasmWrapperConstants::kGCScanSlotCountOffset);
-  __ Move(GCScanSlotPlace, 2);
-  __ Push(promise);
-  __ Push(caller);
-  __ Move(kContextRegister, Smi::zero());
-  __ CallRuntime(Runtime::kWasmSyncStackLimit);
-  __ Pop(caller);
-  __ Pop(promise);
+  SyncStackLimit(masm, 2, caller, promise);
   jmpbuf = caller;
   __ LoadExternalPointerField(
       jmpbuf, FieldOperand(caller, WasmContinuationObject::kJmpbufOffset),
       kWasmContinuationJmpbufTag, r8);
   caller = no_reg;
   __ movq(kReturnRegister0, promise);
-  __ Move(GCScanSlotPlace, 0);
   LoadJumpBuffer(masm, jmpbuf, true);
   __ Trap();
   __ bind(&resume);
@@ -4253,13 +4272,7 @@ void Generate_WasmResumeHelper(MacroAssembler* masm, wasm::OnResume on_resume) {
   __ movq(masm->RootAsOperand(RootIndex::kActiveContinuation),
           target_continuation);
 
-  MemOperand GCScanSlotPlace =
-      MemOperand(rbp, BuiltinWasmWrapperConstants::kGCScanSlotCountOffset);
-  __ Move(GCScanSlotPlace, 1);
-  __ Push(target_continuation);
-  __ Move(kContextRegister, Smi::zero());
-  __ CallRuntime(Runtime::kWasmSyncStackLimit);
-  __ Pop(target_continuation);
+  SyncStackLimit(masm, 1, target_continuation);
 
   // -------------------------------------------
   // Load state from target jmpbuf (longjmp).
@@ -4271,12 +4284,12 @@ void Generate_WasmResumeHelper(MacroAssembler* masm, wasm::OnResume on_resume) {
       kWasmContinuationJmpbufTag, rax);
   // Move resolved value to return register.
   __ movq(kReturnRegister0, Operand(rbp, 3 * kSystemPointerSize));
-  __ Move(GCScanSlotPlace, 0);
   if (on_resume == wasm::OnResume::kThrow) {
     // Switch to the continuation's stack without restoring the PC.
     LoadJumpBuffer(masm, target_jmpbuf, false);
     // Forward the onRejected value to kThrow.
     __ pushq(kReturnRegister0);
+    __ Move(kContextRegister, Smi::zero());
     __ CallRuntime(Runtime::kThrow);
   } else {
     // Resume the continuation normally.
@@ -4337,7 +4350,7 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   CHECK_LE(result_size, kMaxRegisterResultSize);
 #endif  // V8_TARGET_OS_WIN
 
-  __ EnterExitFrame(kReservedStackSlots, builtin_exit_frame
+  __ EnterExitFrame(kReservedStackSlots + 2, builtin_exit_frame
                                              ? StackFrame::BUILTIN_EXIT
                                              : StackFrame::EXIT);
 
@@ -4357,6 +4370,71 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   // rsp: stack pointer (restored after C call).
   // rax: number of arguments including receiver
   // r15: argv pointer (C callee-saved).
+
+  // Using arg0-2 regs as temporary registers, becuase they will be rewritten
+  // before exiting to native code anyway.
+
+  // Using non-volatile register for storing switch flag and old sp value
+  Register old_sp = r12;
+  // Keep r12 value to restore later
+  __ movq(ExitFrameStackSlotOperand(kReservedStackSlots + 1), old_sp);
+  // old_sp used as a switch flag, if it is zero - no switch performed
+  // if it is not zero, it contains old sp value
+  __ Move(old_sp, 0);
+
+  ExternalReference on_central_stack_flag_address = ExternalReference::Create(
+      IsolateAddressId::kOnCentralStackFlagAddress, masm->isolate());
+  auto on_central_stack_flag_loc =
+      __ ExternalReferenceAsOperand(on_central_stack_flag_address, arg_reg_1);
+
+  Label do_not_need_to_switch;
+  __ cmpb(on_central_stack_flag_loc, Immediate(0));
+  __ j(not_zero, &do_not_need_to_switch);
+
+  // Switch to central stack
+
+  // Update on central stack flag
+  __ Move(on_central_stack_flag_loc, 1);
+
+  // Update stack limit
+  Register old_stack_limit = arg_reg_1;
+  __ Move(old_stack_limit,
+          __ StackLimitAsOperand(StackLimitKind::kRealStackLimit));
+  // store old limit on old stack to restore after switching back
+  __ movq(ExitFrameStackSlotOperand(kReservedStackSlots), old_stack_limit);
+
+  __ movq(old_sp, rsp);
+  ExternalReference central_stack_sp_address = ExternalReference::Create(
+    IsolateAddressId::kCentralStackSpAddress, masm->isolate());
+  __ movq(rsp,
+          __ ExternalReferenceAsOperand(central_stack_sp_address, arg_reg_2));
+  // align rsp by 16 bytes if needed
+  __ subq(rsp, Immediate(8));
+  __ andq(rsp, Immediate(-16));
+
+  ExternalReference set_stack_limit_fn =
+    ExternalReference::Create(Runtime::kWasmSetStackLimit);
+  {
+    FrameScope scope(masm, StackFrame::MANUAL);
+    __ pushq(rax);
+
+    ExternalReference central_stack_limit_address = ExternalReference::Create(
+      IsolateAddressId::kCentralStackLimitAddress, masm->isolate());
+    auto central_stack_limit_loc =
+      __ ExternalReferenceAsOperand(central_stack_limit_address, arg_reg_1);
+    __ pushq(central_stack_limit_loc);
+    __ Move(arg_reg_1, 1);  // argc.
+    __ movq(arg_reg_2, rsp);  // argv.
+    __ Move(arg_reg_3, ExternalReference::isolate_address(masm->isolate()));
+    __ PrepareCallCFunction(3);
+    __ CallCFunction(set_stack_limit_fn, 3);
+    // remove stack limit arg from stack
+    __ popq(arg_reg_1);
+
+    __ popq(rax);
+  }
+
+  __ bind(&do_not_need_to_switch);
 
   // Check stack alignment.
   if (v8_flags.debug_code) {
@@ -4401,6 +4479,36 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   Label exception_returned;
   __ CompareRoot(rax, RootIndex::kException);
   __ j(equal, &exception_returned);
+
+  Label no_stack_change;
+  __ cmpq(old_sp, Immediate(0));
+  __ j(equal, &no_stack_change);
+  __ movq(rsp, old_sp);
+  __ movq(old_stack_limit, ExitFrameStackSlotOperand(kReservedStackSlots));
+
+  {
+    FrameScope scope(masm, StackFrame::MANUAL);
+    __ pushq(rax);
+    __ pushq(rdx);
+
+    __ pushq(old_stack_limit);
+    __ Move(arg_reg_1, 1);  // argc.
+    __ movq(arg_reg_2, rsp);  // argv.
+    __ Move(arg_reg_3, ExternalReference::isolate_address(masm->isolate()));
+    __ PrepareCallCFunction(3);
+    __ CallCFunction(set_stack_limit_fn, 3);
+    __ popq(old_stack_limit);
+
+    __ popq(rdx);
+    __ popq(rax);
+  }
+
+  __ Move(on_central_stack_flag_loc, 0);
+
+  __ bind(&no_stack_change);
+
+  // restore previous value of r12
+  __ movq(old_sp, ExitFrameStackSlotOperand(kReservedStackSlots + 1));
 
   // Check that there is no pending exception, otherwise we
   // should have returned the exception sentinel.

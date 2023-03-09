@@ -640,6 +640,7 @@ namespace internal {
   F(WasmArrayNewSegment, 5, 1)        \
   F(WasmAllocateSuspender, 0, 1)      \
   F(WasmSyncStackLimit, 0, 1)         \
+  F(WasmSetStackLimit, 1, 1)          \
   F(WasmCreateResumePromise, 2, 1)    \
   F(WasmStringNewWtf8, 5, 1)          \
   F(WasmStringNewWtf8Array, 4, 1)     \
