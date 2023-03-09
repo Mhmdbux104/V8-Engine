@@ -16,6 +16,138 @@
       "message": "PTAL, thanks",
       "revId": "9e62d865014fcf7a30b73d58e60fc5f1eded197a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "272565e5_546eb960",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-09T08:35:30Z",
+      "side": 1,
+      "message": "LGTM, thanks!\nA nit and a few questions from my side to help me join the remaining effort.",
+      "revId": "9e62d865014fcf7a30b73d58e60fc5f1eded197a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c2a7b65_6d0c7515",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-09T08:35:30Z",
+      "side": 1,
+      "message": "Again for my understanding - how does DeoptimizeIf lead to returning Smi(0)?",
+      "range": {
+        "startLine": 1114,
+        "startChar": 11,
+        "endLine": 1114,
+        "endChar": 23
+      },
+      "revId": "9e62d865014fcf7a30b73d58e60fc5f1eded197a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f31bee1e_6dab23ae",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-09T08:35:30Z",
+      "side": 1,
+      "message": "Not related to the current CL, but what is a TSCallDescriptor? I see it was introduced with the BranchElimination port, but I don\u0027t find a comment about what it does (I assume it\u0027s the Turboshaft equivalent of a call descriptor).",
+      "range": {
+        "startLine": 1130,
+        "startChar": 14,
+        "endLine": 1130,
+        "endChar": 30
+      },
+      "revId": "9e62d865014fcf7a30b73d58e60fc5f1eded197a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09fa39b9_fdab4f3f",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-09T08:35:30Z",
+      "side": 1,
+      "message": "nit: In other contexts (wasm-compiler and CSA) the NoContextConstant is either a Smi or IntPtr. Could we use of these for consistency, instead of NumberConstant here?",
+      "range": {
+        "startLine": 1196,
+        "startChar": 44,
+        "endLine": 1196,
+        "endChar": 58
+      },
+      "revId": "9e62d865014fcf7a30b73d58e60fc5f1eded197a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e8e70d9_c4659b78",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2818,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-09T08:35:30Z",
+      "side": 1,
+      "message": "Just for my understanding: is the current way to see if an operation is deopting to check if it has a `frame_state` input?",
+      "range": {
+        "startLine": 2818,
+        "startChar": 26,
+        "endLine": 2818,
+        "endChar": 31
+      },
+      "revId": "9e62d865014fcf7a30b73d58e60fc5f1eded197a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2768814b_dbd75386",
+        "filename": "src/compiler/turboshaft/type-inference-analysis.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-09T08:35:30Z",
+      "side": 1,
+      "message": "Nice for naming the bool arguments!",
+      "range": {
+        "startLine": 237,
+        "startChar": 27,
+        "endLine": 237,
+        "endChar": 42
+      },
+      "revId": "9e62d865014fcf7a30b73d58e60fc5f1eded197a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
