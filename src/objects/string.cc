@@ -881,38 +881,27 @@ std::unique_ptr<char[]> String::ToCString(AllowNullsFlag allow_nulls,
   // Negative length means the to the end of the string.
   if (length < 0) length = kMaxInt - offset;
 
-  // Compute the size of the UTF-8 string. Start at the specified offset.
+  char* result = NewArray<char>(this->length() * 4 + 1);
+
   StringCharacterStream stream(*this, offset);
   int character_position = offset;
   int utf8_bytes = 0;
   int last = unibrow::Utf16::kNoPreviousCharacter;
   while (stream.HasMore() && character_position++ < offset + length) {
     uint16_t character = stream.GetNext();
-    utf8_bytes += unibrow::Utf8::Length(character, last);
-    last = character;
-  }
-
-  if (length_return) {
-    *length_return = utf8_bytes;
-  }
-
-  char* result = NewArray<char>(utf8_bytes + 1);
-
-  // Convert the UTF-16 string to a UTF-8 buffer. Start at the specified offset.
-  stream.Reset(*this, offset);
-  character_position = offset;
-  int utf8_byte_position = 0;
-  last = unibrow::Utf16::kNoPreviousCharacter;
-  while (stream.HasMore() && character_position++ < offset + length) {
-    uint16_t character = stream.GetNext();
     if (allow_nulls == DISALLOW_NULLS && character == 0) {
       character = ' ';
     }
-    utf8_byte_position +=
-        unibrow::Utf8::Encode(result + utf8_byte_position, character, last);
+    utf8_bytes += unibrow::Utf8::Encode(result + utf8_bytes, character, last);
     last = character;
   }
-  result[utf8_byte_position] = 0;
+
+  result[utf8_bytes] = 0;
+
+  if (length_return) {
+    *length_return = character_position;
+  }
+
   return std::unique_ptr<char[]>(result);
 }
 

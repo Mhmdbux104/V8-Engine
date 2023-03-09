@@ -42,7 +42,10 @@ T* NewArray(size_t size) {
   if (V8_UNLIKELY(result == nullptr)) {
     OnCriticalMemoryPressure();
     result = new (std::nothrow) T[size];
-    if (result == nullptr) V8::FatalProcessOutOfMemory(nullptr, "NewArray");
+    if (result == nullptr) {
+      std::cout << size << std::endl;
+      V8::FatalProcessOutOfMemory(nullptr, "NewArray");
+    }
   }
   return result;
 }
