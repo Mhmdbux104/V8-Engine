@@ -18,6 +18,57 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12cdfde9_28ccb548",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-09T19:01:45Z",
+      "side": 1,
+      "message": "I like the idea!",
+      "revId": "04a72816cd76ab08400f132fa5bdaad763e79161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a69d958_f97636fe",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2377,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-09T19:01:45Z",
+      "side": 1,
+      "message": "I think this variant is not necessary, see my suggestions below.",
+      "revId": "04a72816cd76ab08400f132fa5bdaad763e79161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0de1dca9_ead1d918",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2390,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-09T19:01:45Z",
+      "side": 1,
+      "message": "Please keep the existing MakeWeak(). It\u0027s generally safer to let CSA know which nodes contain tagged values.",
+      "revId": "04a72816cd76ab08400f132fa5bdaad763e79161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e102b5a_a4217c27",
@@ -31,6 +82,87 @@
       "writtenOn": "2023-03-09T05:08:49Z",
       "side": 1,
       "message": "I\u0027m also curious that whether the length can be unsigned? If so, we can avoid sign extension when loading it.",
+      "revId": "04a72816cd76ab08400f132fa5bdaad763e79161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ac3451b_78028548",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1401,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-09T19:01:45Z",
+      "side": 1,
+      "message": "Good point! Yes, it\u0027s guaranteed that the length is \u003e\u003d 0.",
+      "parentUuid": "6e102b5a_a4217c27",
+      "revId": "04a72816cd76ab08400f132fa5bdaad763e79161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a61ebb2_cd1a305f",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-09T19:01:45Z",
+      "side": 1,
+      "message": "Please add \n```\nCSA_DCHECK(this, IsMap(GetHeapObjectAssumeWeak(weak_lookup_start_object_map)));\n```\n it\u0027ll do both IsWeakOrCleared and IsNotCleared checks.",
+      "revId": "04a72816cd76ab08400f132fa5bdaad763e79161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a56a159_0dcc8d47",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-09T19:01:45Z",
+      "side": 1,
+      "message": "and replace this with TaggedEqual().",
+      "range": {
+        "startLine": 92,
+        "startChar": 12,
+        "endLine": 92,
+        "endChar": 29
+      },
+      "revId": "04a72816cd76ab08400f132fa5bdaad763e79161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61d56763_72d27ab9",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-09T19:01:45Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 127,
+        "startChar": 14,
+        "endLine": 127,
+        "endChar": 31
+      },
       "revId": "04a72816cd76ab08400f132fa5bdaad763e79161",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
