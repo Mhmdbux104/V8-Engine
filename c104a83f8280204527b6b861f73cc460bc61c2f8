@@ -39,6 +39,30 @@
       },
       "revId": "c104a83f8280204527b6b861f73cc460bc61c2f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d46a0f10_926e341e",
+        "filename": "include/cppgc/macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-09T12:12:11Z",
+      "side": 1,
+      "message": "The marker I suppose is useless when not using clang, but deleting operator new may still hold value. \nGenerally speaking, if we assume (rightfully) that whenever we build with gcc/msvc we also build with clang (as is the case on our CQ) then errors should not creep in. However, are you aware of any compiler optimizations that may make use of the deleted operator?",
+      "parentUuid": "694e442b_bf3b62d3",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 29
+      },
+      "revId": "c104a83f8280204527b6b861f73cc460bc61c2f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
