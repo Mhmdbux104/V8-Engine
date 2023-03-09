@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "a3a10f1baf4e520078052b5e4e85b4781e246e86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56b1a634_202e0d3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-09T09:20:30Z",
+      "side": 1,
+      "message": "LGTM % nit!",
+      "revId": "a3a10f1baf4e520078052b5e4e85b4781e246e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba8a18fb_699fa907",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2810,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-09T09:20:30Z",
+      "side": 1,
+      "message": "Always nice to see more trace! :)",
+      "range": {
+        "startLine": 2801,
+        "startChar": 0,
+        "endLine": 2810,
+        "endChar": 3
+      },
+      "revId": "a3a10f1baf4e520078052b5e4e85b4781e246e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a941a8c_231604c2",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-09T09:20:30Z",
+      "side": 1,
+      "message": "Nit: Wouldn\u0027t be easier to add a new property to the IR node: NonSideEffectingWrite?",
+      "range": {
+        "startLine": 622,
+        "startChar": 40,
+        "endLine": 622,
+        "endChar": 72
+      },
+      "revId": "a3a10f1baf4e520078052b5e4e85b4781e246e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
