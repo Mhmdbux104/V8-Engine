@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fdfcd99_fb6a39ee",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-09T09:49:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db8f7f3d_ae9b7456",
+      "range": {
+        "startLine": 618,
+        "startChar": 9,
+        "endLine": 618,
+        "endChar": 15
+      },
+      "revId": "fcea4c8aec6117fca90a31d206b63a986b18c176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28324dc1_82e8eadf",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-09T09:29:01Z",
       "side": 1,
       "message": "why not jump directly to `*done`?",
+      "range": {
+        "startLine": 634,
+        "startChar": 24,
+        "endLine": 634,
+        "endChar": 39
+      },
+      "revId": "fcea4c8aec6117fca90a31d206b63a986b18c176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8dca704_c6f0c2aa",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-09T09:49:49Z",
+      "side": 1,
+      "message": "For no particular reason! You\u0027re right! Done.",
+      "parentUuid": "28324dc1_82e8eadf",
       "range": {
         "startLine": 634,
         "startChar": 24,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0008f6c5_34bd306a",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4546,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-09T09:49:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a4ff9f8_61803540",
+      "range": {
+        "startLine": 4546,
+        "startChar": 7,
+        "endLine": 4546,
+        "endChar": 18
+      },
+      "revId": "fcea4c8aec6117fca90a31d206b63a986b18c176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74abc04d_f6a7ab75",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-03-09T09:29:01Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 282,
+        "startChar": 20,
+        "endLine": 282,
+        "endChar": 35
+      },
+      "revId": "fcea4c8aec6117fca90a31d206b63a986b18c176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65ae329d_c054be29",
+        "filename": "src/maglev/x64/maglev-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-09T09:49:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74abc04d_f6a7ab75",
       "range": {
         "startLine": 282,
         "startChar": 20,
