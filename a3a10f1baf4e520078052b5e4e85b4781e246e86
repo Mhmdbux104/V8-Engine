@@ -79,6 +79,30 @@
       },
       "revId": "a3a10f1baf4e520078052b5e4e85b4781e246e86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1f2942a_13faa699",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-09T09:30:37Z",
+      "side": 1,
+      "message": "I was thinking this, but it is side effecting -- we just carefully adjust the graph builder to track the side effects differently.",
+      "parentUuid": "3a941a8c_231604c2",
+      "range": {
+        "startLine": 622,
+        "startChar": 40,
+        "endLine": 622,
+        "endChar": 72
+      },
+      "revId": "a3a10f1baf4e520078052b5e4e85b4781e246e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
