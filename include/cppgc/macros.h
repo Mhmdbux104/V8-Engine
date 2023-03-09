@@ -25,7 +25,11 @@ namespace cppgc {
 
 // Add this annotation on a case-by-case basis when enforcement of
 // CPPGC_STACK_ALLOCATED should be suppressed.
+#if defined(__clang__)
 #define CPPGC_STACK_ALLOCATED_IGNORE(bug_or_reason) \
   __attribute__((annotate("stack_allocated_ignore")))
+#else  // !defined(__clang__)
+#define CPPGC_STACK_ALLOCATED_IGNORE(bug_or_reason)
+#endif  // !defined(__clang__)
 
 #endif  // INCLUDE_CPPGC_MACROS_H_
