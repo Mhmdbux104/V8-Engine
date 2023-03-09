@@ -16,6 +16,98 @@
       "message": "PTAL!",
       "revId": "fcea4c8aec6117fca90a31d206b63a986b18c176",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db8f7f3d_ae9b7456",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-09T09:29:01Z",
+      "side": 1,
+      "message": "add a comment that this result will be the same regardless whether we load char code or code point, since it can\u0027t be the first half of a surrogate pair",
+      "range": {
+        "startLine": 618,
+        "startChar": 9,
+        "endLine": 618,
+        "endChar": 15
+      },
+      "revId": "fcea4c8aec6117fca90a31d206b63a986b18c176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28324dc1_82e8eadf",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-09T09:29:01Z",
+      "side": 1,
+      "message": "why not jump directly to `*done`?",
+      "range": {
+        "startLine": 634,
+        "startChar": 24,
+        "endLine": 634,
+        "endChar": 39
+      },
+      "revId": "fcea4c8aec6117fca90a31d206b63a986b18c176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a4ff9f8_61803540",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4546,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-09T09:29:01Z",
+      "side": 1,
+      "message": "it\u0027s worth printing the mode in the params.",
+      "range": {
+        "startLine": 4546,
+        "startChar": 7,
+        "endLine": 4546,
+        "endChar": 18
+      },
+      "revId": "fcea4c8aec6117fca90a31d206b63a986b18c176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74abc04d_f6a7ab75",
+        "filename": "src/maglev/x64/maglev-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-09T09:29:01Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 282,
+        "startChar": 20,
+        "endLine": 282,
+        "endChar": 35
+      },
+      "revId": "fcea4c8aec6117fca90a31d206b63a986b18c176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
