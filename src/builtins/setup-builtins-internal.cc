@@ -350,6 +350,15 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   AddBuiltin(builtins, Builtin::k##Name, code);                     \
   index++;
 
+  // // Debug Code
+  // code = BuildWithCodeStubAssemblerCS(
+  //     isolate, Builtin::kArrayIncludesPackedDoubles,
+  //     &Builtins::Generate_ArrayIncludesPackedDoubles,
+  //     CallDescriptors::ArrayIncludesPackedDoubles,
+  //     "kArrayIncludesPackedDoubles");
+
+  // FATAL("for debug");
+
   BUILTIN_LIST(BUILD_CPP, BUILD_TFJ, BUILD_TFC, BUILD_TFS, BUILD_TFH, BUILD_BCH,
                BUILD_ASM);
 
