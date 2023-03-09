@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a133cc35_ea7de0b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-09T08:51:23Z",
+      "side": 1,
+      "message": "ptal.\n\nI manually went over the callers of NewSpace::Capacity and NewSpace::TotalCapacity and I believe most of them should be fine as is. I updated the ones I thought needed updating in this CL.",
+      "revId": "716d8333e80d213ac29a9d8120863c71f19e82c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
