@@ -16,6 +16,57 @@
       "message": "+dinfuehr ptal at heap/",
       "revId": "ee7137c4d087d80e13272effa8634ace266b0bc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2480c4d_429255ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-09T12:05:20Z",
+      "side": 1,
+      "message": "src/heap LGTM",
+      "revId": "ee7137c4d087d80e13272effa8634ace266b0bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9659956b_56731056",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2499,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-09T12:05:20Z",
+      "side": 1,
+      "message": "AFAIU we don\u0027t use a off-heap trampoline anymore. If so, does it make sense to rename this method?",
+      "revId": "ee7137c4d087d80e13272effa8634ace266b0bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "758f2ed2_0453f059",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2506,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-09T12:05:20Z",
+      "side": 1,
+      "message": "Do we also require a shared cage for this? For the reasons you explain in the #else branch.",
+      "revId": "ee7137c4d087d80e13272effa8634ace266b0bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
