@@ -87,6 +87,30 @@
       },
       "revId": "c104a83f8280204527b6b861f73cc460bc61c2f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c04b03c_5f455d9e",
+        "filename": "include/cppgc/macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-09T12:19:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "631a9a39_35f84161",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 29
+      },
+      "revId": "c104a83f8280204527b6b861f73cc460bc61c2f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
