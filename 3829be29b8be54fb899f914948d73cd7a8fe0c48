@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0291acdd_9a5f38c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-09T07:06:28Z",
+      "side": 1,
+      "message": "Thanks, lgtm. The function names still don\u0027t seem optimal to me but at least they clearly distinguish from the more general IsJSReceiver. Perhaps we can still clarify a bit that 1. smis are not expected (smis are primitives) and 2. make the name a bit more readable, right now I find it hard to understand that IsFooNotBar means we assume either Foo or Bar inputs.\n\n HeapObjectIsJSReceiverAndNotPrimitive?\n IsJSReceiverAssumePrimitiveHeapObject?\n\nThe \u0027HeapObject\u0027 part isn\u0027t necessary where we have types, but could help in the untyped macro assembler / TF world. \n\nWdyt?",
+      "revId": "3829be29b8be54fb899f914948d73cd7a8fe0c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
