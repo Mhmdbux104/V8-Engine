@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b84608c_092a4cf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-03-09T05:08:49Z",
+      "side": 1,
+      "message": "PTAL, thanks!",
+      "revId": "04a72816cd76ab08400f132fa5bdaad763e79161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e102b5a_a4217c27",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1401,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-03-09T05:08:49Z",
+      "side": 1,
+      "message": "I\u0027m also curious that whether the length can be unsigned? If so, we can avoid sign extension when loading it.",
+      "revId": "04a72816cd76ab08400f132fa5bdaad763e79161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
