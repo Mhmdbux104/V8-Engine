@@ -86,7 +86,7 @@ std::vector<OS::SharedLibraryAddress> OS::GetSharedLibraryAddresses() {
   for (unsigned int i = 0; i < images_count; ++i) {
     const mach_header* header = _dyld_get_image_header(i);
     if (header == nullptr) continue;
-    unsigned long size;
+    uint32_t size;
 #if V8_HOST_ARCH_I32
     uint8_t* code_ptr = getsectiondata(header, SEG_TEXT, SECT_TEXT, &size);
 #else
@@ -136,8 +136,8 @@ std::vector<OS::MemoryRange> OS::GetFreeMemoryRangesWithin(
 }
 
 // static
-Stack::StackSlot Stack::GetStackStart() {
-  return pthread_get_stackaddr_np(pthread_self());
+void Stack::SetCurrentThreadStackStart() {
+  ThreadStackStart = pthread_get_stackaddr_np(pthread_self());
 }
 
 // static

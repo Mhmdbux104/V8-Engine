@@ -1082,6 +1082,7 @@ Thread::Thread(const Options& options)
 
 
 Thread::~Thread() {
+  // Stack::ThreadStackStart = nullptr;
   delete data_;
 }
 
@@ -1118,6 +1119,7 @@ static void* ThreadEntry(void* arg) {
   // we don't know which thread will run first (the original thread or the new
   // one).
   { MutexGuard lock_guard(&thread->data()->thread_creation_mutex_); }
+  Stack::SetCurrentThreadStackStart();
   SetThreadName(thread->name());
   DCHECK_NE(thread->data()->thread_, kNoThread);
   thread->NotifyStartedAndRun();
@@ -1131,8 +1133,8 @@ void Thread::set_name(const char* name) {
 }
 
 bool Thread::Start() {
-  int result;
   pthread_attr_t attr;
+  int result;
   memset(&attr, 0, sizeof(attr));
   result = pthread_attr_init(&attr);
   if (result != 0) return false;
@@ -1241,16 +1243,19 @@ void Thread::SetThreadLocal(LocalStorageKey key, void* value) {
     !defined(V8_OS_SOLARIS)
 
 // static
-Stack::StackSlot Stack::GetStackStart() {
+void Stack::SetCurrentThreadStackStart() {
   pthread_attr_t attr;
   int error = pthread_getattr_np(pthread_self(), &attr);
   if (!error) {
-    void* base;
-    size_t size;
+    void* base = nullptr;
+    size_t size = 0;
     error = pthread_attr_getstack(&attr, &base, &size);
-    CHECK(!error);
+    if (error) {
+      pthread_attr_destroy(&attr);
+      return;
+    }
     pthread_attr_destroy(&attr);
-    return reinterpret_cast<uint8_t*>(base) + size;
+    ThreadStackStart = reinterpret_cast<uint8_t*>(base) + size;
   }
 
 #if defined(V8_LIBC_GLIBC)
@@ -1258,9 +1263,9 @@ Stack::StackSlot Stack::GetStackStart() {
   // just like NaCl we rely on the __libc_stack_end to give us
   // the start of the stack.
   // See https://code.google.com/p/nativeclient/issues/detail?id=3431.
-  return __libc_stack_end;
+  ThreadStackStart = __libc_stack_end;
 #else
-  return nullptr;
+  ThreadStackStart = nullptr;
 #endif  // !defined(V8_LIBC_GLIBC)
 }
 

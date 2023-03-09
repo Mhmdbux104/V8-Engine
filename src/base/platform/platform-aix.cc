@@ -136,7 +136,7 @@ std::vector<OS::MemoryRange> OS::GetFreeMemoryRangesWithin(
 }
 
 // static
-Stack::StackSlot Stack::GetStackStart() {
+void Stack::SetCurrentThreadStackStart() {
   // pthread_getthrds_np creates 3 values:
   // __pi_stackaddr, __pi_stacksize, __pi_stackend
 
@@ -159,9 +159,9 @@ Stack::StackSlot Stack::GetStackStart() {
                                      sizeof(buf), regbuf, &regbufsize);
   CHECK(!rc);
   if (buf.__pi_stackend == NULL || buf.__pi_stackaddr == NULL) {
-    return nullptr;
+    ThreadStackStart = nullptr;
   }
-  return reinterpret_cast<void*>(buf.__pi_stackend);
+  ThreadStackStart = reinterpret_cast<void*>(buf.__pi_stackend);
 }
 
 // static

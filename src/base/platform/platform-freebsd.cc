@@ -104,7 +104,7 @@ std::vector<OS::MemoryRange> OS::GetFreeMemoryRangesWithin(
 }
 
 // static
-Stack::StackSlot Stack::GetStackStart() {
+void Stack::SetCurrentThreadStackStart() {
   pthread_attr_t attr;
   int error;
   pthread_attr_init(&attr);
@@ -115,10 +115,10 @@ Stack::StackSlot Stack::GetStackStart() {
     error = pthread_attr_getstack(&attr, &base, &size);
     CHECK(!error);
     pthread_attr_destroy(&attr);
-    return reinterpret_cast<uint8_t*>(base) + size;
+    ThreadStackStart = reinterpret_cast<uint8_t*>(base) + size;
   }
   pthread_attr_destroy(&attr);
-  return nullptr;
+  ThreadStackStart = nullptr;
 }
 
 }  // namespace base

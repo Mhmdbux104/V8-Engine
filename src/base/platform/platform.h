@@ -624,7 +624,22 @@ class V8_BASE_EXPORT Stack {
   };
 
   // Gets the start of the stack of the current thread.
-  static StackSlot GetStackStart();
+  static inline StackSlot GetStackStart() {
+    // If the stack start is required before initialisation, that means
+    // it is required for the main thread, for which we don't set the
+    // stack start by default. This makes sure we won't ever have an
+    // unset thread stack start.
+    if (!ThreadStackStart) {
+      SetCurrentThreadStackStart();
+    }
+
+    return ThreadStackStart;
+  }
+
+  // Sets the current thread stack start pointer `ThreadStackStart`.
+  // The implementation varies across platforms. The correct implementation
+  // is chosen for the target OS at compile time.
+  static void SetCurrentThreadStackStart();
 
   // Returns the current stack top. Works correctly with ASAN and SafeStack.
   //
@@ -660,6 +675,9 @@ class V8_BASE_EXPORT Stack {
 #endif  // V8_USE_ADDRESS_SANITIZER
     return slot;
   }
+
+  // A pointer to current thread's stack beginning.
+  inline static thread_local void* ThreadStackStart = nullptr;
 };
 
 #if V8_HAS_PTHREAD_JIT_WRITE_PROTECT

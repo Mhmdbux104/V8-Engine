@@ -1020,7 +1020,7 @@ void OS::SetDataReadOnly(void* address, size_t size) {
   DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % CommitPageSize());
   DCHECK_EQ(0, size % CommitPageSize());
 
-  unsigned long old_protection;
+  uint32_t old_protection;
   CHECK(VirtualProtect(address, size, PAGE_READONLY, &old_protection));
   CHECK(old_protection == PAGE_READWRITE || old_protection == PAGE_WRITECOPY);
 }
@@ -1739,21 +1739,21 @@ std::vector<OS::MemoryRange> OS::GetFreeMemoryRangesWithin(
 }
 
 // static
-Stack::StackSlot Stack::GetStackStart() {
+void Stack::SetCurrentThreadStackStart() {
 #if defined(V8_TARGET_ARCH_X64)
-  return reinterpret_cast<void*>(
+  ThreadStackStart = reinterpret_cast<void*>(
       reinterpret_cast<NT_TIB64*>(NtCurrentTeb())->StackBase);
 #elif defined(V8_TARGET_ARCH_32_BIT)
-  return reinterpret_cast<void*>(
+  ThreadStackStart = reinterpret_cast<void*>(
       reinterpret_cast<NT_TIB*>(NtCurrentTeb())->StackBase);
 #elif defined(V8_TARGET_ARCH_ARM64)
   // Windows 8 and later, see
   // https://docs.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getcurrentthreadstacklimits
   ULONG_PTR lowLimit, highLimit;
   ::GetCurrentThreadStackLimits(&lowLimit, &highLimit);
-  return reinterpret_cast<void*>(highLimit);
+  ThreadStackStart = reinterpret_cast<void*>(highLimit);
 #else
-#error Unsupported GetStackStart.
+#error Unsupported SetCurrentThreadStackStart.
 #endif
 }
 
