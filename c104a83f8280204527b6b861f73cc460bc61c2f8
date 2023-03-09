@@ -63,6 +63,30 @@
       },
       "revId": "c104a83f8280204527b6b861f73cc460bc61c2f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "631a9a39_35f84161",
+        "filename": "include/cppgc/macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-09T12:14:36Z",
+      "side": 1,
+      "message": "Not aware of anything. It just felt weird to have the asymetry there. We can also just get rid of th marker, however you like.",
+      "parentUuid": "d46a0f10_926e341e",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 29
+      },
+      "revId": "c104a83f8280204527b6b861f73cc460bc61c2f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
