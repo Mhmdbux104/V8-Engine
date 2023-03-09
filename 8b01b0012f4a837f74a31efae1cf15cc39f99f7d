@@ -16,6 +16,23 @@
       "message": "Everything should be addressed, PTAL again.",
       "revId": "8b01b0012f4a837f74a31efae1cf15cc39f99f7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f530834_a3897618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-03-09T19:49:03Z",
+      "side": 1,
+      "message": "lgtm but please wait for cbruni\u0027s review before landing",
+      "revId": "8b01b0012f4a837f74a31efae1cf15cc39f99f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
