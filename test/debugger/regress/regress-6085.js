@@ -2,6 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+// TODO(syg): This test fails with TDZ check elision because 'return x;' below,
+// without a ThrowReferenceErrorIfHole bytecode, becomes a return position
+// breakpoint. Return position breakpoints can only inspect the function scope
+// because their source position is always at the end of the function.
+
 function* serialize() {
   debugger;
   switch (0) {

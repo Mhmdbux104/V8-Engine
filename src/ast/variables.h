@@ -13,6 +13,10 @@
 namespace v8 {
 namespace internal {
 
+namespace interpreter {
+class BytecodeGenerator;
+}
+
 // The AST refers to variables via VariableProxies - placeholders for the actual
 // variables. Variables themselves are never directly referred to from the AST,
 // they are maintained by scopes, and referred to from VariableProxies and Slots
@@ -29,6 +33,13 @@ class Variable final : public ZoneObject {
         next_(nullptr),
         index_(-1),
         initializer_position_(kNoSourcePosition),
+        need_hole_check_in_current_block_(
+            // This field is usually set by ForceHoleInitialization(), except in
+            // the case of dynamic variables and 'this' in derived constructors,
+            // which always need hole checks in bytecode.
+            kind == THIS_VARIABLE
+                ? (initialization_flag == kNeedsInitialization)
+                : IsDynamicVariableMode(mode)),
         bit_field_(MaybeAssignedFlagField::encode(maybe_assigned_flag) |
                    InitializationFlagField::encode(initialization_flag) |
                    VariableModeField::encode(mode) |
@@ -170,6 +181,7 @@ class Variable final : public ZoneObject {
     DCHECK(IsLexicalVariableMode(mode()) ||
            IsPrivateMethodOrAccessorVariableMode(mode()));
     bit_field_ = ForceHoleInitializationField::update(bit_field_, true);
+    need_hole_check_in_current_block_ = true;
   }
 
   bool throw_on_const_assignment(LanguageMode language_mode) const {
@@ -236,6 +248,29 @@ class Variable final : public ZoneObject {
         InitializationFlagField::update(bit_field_, kNeedsInitialization);
   }
 
+  bool NeedHoleCheckInCurrentBlock(
+      const interpreter::BytecodeGenerator& gen) const {
+#ifdef DEBUG
+    if (bytecode_generator_ == nullptr) {
+      const_cast<Variable*>(this)->bytecode_generator_ = &gen;
+    }
+    DCHECK_EQ(bytecode_generator_, &gen);
+#endif
+    return need_hole_check_in_current_block_;
+  }
+
+  // Used to track unneeded TDZ checks during bytecode generation.
+  void SetNeedHoleCheckInCurrentBlock(
+      bool value, const interpreter::BytecodeGenerator& gen) {
+#ifdef DEBUG
+    if (bytecode_generator_ == nullptr) {
+      bytecode_generator_ = &gen;
+    }
+    DCHECK_EQ(bytecode_generator_, &gen);
+#endif
+    need_hole_check_in_current_block_ = value;
+  }
+
   static InitializationFlag DefaultInitializationFlag(VariableMode mode) {
     DCHECK(IsDeclaredVariableMode(mode));
     return mode == VariableMode::kVar ? kCreatedInitialized
@@ -259,7 +294,13 @@ class Variable final : public ZoneObject {
   Variable* next_;
   int index_;
   int initializer_position_;
+  // For BytecodeGenerator use.
+  bool need_hole_check_in_current_block_;
   uint16_t bit_field_;
+
+#ifdef DEBUG
+  const interpreter::BytecodeGenerator* bytecode_generator_ = nullptr;
+#endif
 
   void set_maybe_assigned() {
     bit_field_ = MaybeAssignedFlagField::update(bit_field_, kMaybeAssigned);

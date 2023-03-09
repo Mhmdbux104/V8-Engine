@@ -170,9 +170,7 @@ VariableProxy::VariableProxy(Variable* var, int start_position)
       raw_name_(var->raw_name()),
       next_unresolved_(nullptr) {
   DCHECK(!var->is_this());
-  bit_field_ |= IsAssignedField::encode(false) |
-                IsResolvedField::encode(false) |
-                HoleCheckModeField::encode(HoleCheckMode::kElided);
+  bit_field_ |= IsAssignedField::encode(false) | IsResolvedField::encode(false);
   BindTo(var);
 }
 

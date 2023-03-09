@@ -1507,18 +1507,6 @@ class VariableProxy final : public Expression {
     bit_field_ = IsNewTargetField::update(bit_field_, true);
   }
 
-  HoleCheckMode hole_check_mode() const {
-    HoleCheckMode mode = HoleCheckModeField::decode(bit_field_);
-    DCHECK_IMPLIES(mode == HoleCheckMode::kRequired,
-                   var()->binding_needs_init() ||
-                       var()->local_if_not_shadowed()->binding_needs_init());
-    return mode;
-  }
-  void set_needs_hole_check() {
-    bit_field_ =
-        HoleCheckModeField::update(bit_field_, HoleCheckMode::kRequired);
-  }
-
   bool IsPrivateName() const { return raw_name()->IsPrivateName(); }
 
   // Bind this proxy to the variable var.
@@ -1563,8 +1551,7 @@ class VariableProxy final : public Expression {
     DCHECK_NE(THIS_VARIABLE, variable_kind);
     bit_field_ |= IsAssignedField::encode(false) |
                   IsResolvedField::encode(false) |
-                  IsRemovedFromUnresolvedField::encode(false) |
-                  HoleCheckModeField::encode(HoleCheckMode::kElided);
+                  IsRemovedFromUnresolvedField::encode(false);
   }
 
   explicit VariableProxy(const VariableProxy* copy_from);
@@ -1573,7 +1560,6 @@ class VariableProxy final : public Expression {
   using IsResolvedField = IsAssignedField::Next<bool, 1>;
   using IsRemovedFromUnresolvedField = IsResolvedField::Next<bool, 1>;
   using IsNewTargetField = IsRemovedFromUnresolvedField::Next<bool, 1>;
-  using HoleCheckModeField = IsNewTargetField::Next<HoleCheckMode, 1>;
 
   union {
     const AstRawString* raw_name_;  // if !is_resolved_
