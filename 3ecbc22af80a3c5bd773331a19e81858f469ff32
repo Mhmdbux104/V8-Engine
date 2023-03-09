@@ -16,6 +16,23 @@
       "message": "PTAL, thanks",
       "revId": "3ecbc22af80a3c5bd773331a19e81858f469ff32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5099414d_526bec5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-03-09T09:30:39Z",
+      "side": 1,
+      "message": "based on the IRL explanation LGTM but I can\u0027t really reason about TF correctness, leaving that part to tebbi@",
+      "revId": "3ecbc22af80a3c5bd773331a19e81858f469ff32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
