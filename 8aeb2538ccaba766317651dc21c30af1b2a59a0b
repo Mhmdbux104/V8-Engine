@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a125fc_4726aeaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-03-09T18:10:12Z",
+      "side": 1,
+      "message": "Hi Olivier,\n\nIs this going to be applied to Arm32 as well? trying figure out if it needs an immediate port for ppc/s390 or this feature (static roots) can remain disabled for certain platforms until ported.",
+      "revId": "8aeb2538ccaba766317651dc21c30af1b2a59a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
