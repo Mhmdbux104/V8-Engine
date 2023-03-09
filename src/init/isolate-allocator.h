@@ -15,16 +15,13 @@
 namespace v8 {
 namespace internal {
 
+// TODO(v8:13788): the IsolateAllocator is an outdated concept and should be
+// removed.
+//
 // IsolateAllocator object is responsible for allocating memory for one (!)
 // Isolate object. Depending on the whether pointer compression is enabled,
-// the memory can be allocated
-//
-// 1) in the C++ heap (when pointer compression is disabled or when multiple
-// Isolates share a pointer compression cage)
-//
-// 2) in a proper part of a properly aligned region of a reserved address space
-//   (when pointer compression is enabled and each Isolate has its own pointer
-//   compression cage).
+// the memory can be allocated in the C++ heap (when pointer compression is
+// disabled or when multiple Isolates share a pointer compression cage)
 //
 // Isolate::New() first creates IsolateAllocator object which allocates the
 // memory and then it constructs Isolate object in this memory. Once it's done
@@ -54,8 +51,6 @@ class V8_EXPORT_PRIVATE IsolateAllocator final {
   static void InitializeOncePerProcess();
 
  private:
-  void CommitPagesForIsolate();
-
   friend class SequentialUnmapperTest;
   // Only used for testing.
   static void FreeProcessWidePtrComprCageForTesting();
