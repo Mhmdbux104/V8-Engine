@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d67a4fcf_2deb14e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-09T22:09:07Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e906cafcdbc95b791eb6a4db6767dc08b79f7910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "449301fa_6480a612",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-03-08T18:36:51Z",
       "side": 1,
       "message": "@syg@chromium.org I know that based on the spec we should just return to the current control flow but because of having `JSAny` as return type, I had to return something. Based on my understanding returning `Undefined` will be okay and will not impact the behavior of the code. What else do you suggest?",
+      "range": {
+        "startLine": 130,
+        "startChar": 54,
+        "endLine": 130,
+        "endChar": 63
+      },
+      "revId": "e906cafcdbc95b791eb6a4db6767dc08b79f7910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c33970c_87c99708",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-09T22:09:07Z",
+      "side": 1,
+      "message": "Per discussed offline, the `try/catch` is superfluous, and maybe rename to `IteratorCloseCallReturn` or something more descriptive.",
+      "parentUuid": "449301fa_6480a612",
       "range": {
         "startLine": 130,
         "startChar": 54,
