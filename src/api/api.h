@@ -539,6 +539,7 @@ EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
 T ConvertDouble(double d);
 
 }  // namespace internal
+
 }  // namespace v8
 
 #endif  // V8_API_API_H_
