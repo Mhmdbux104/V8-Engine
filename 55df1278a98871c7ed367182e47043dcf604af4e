@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e369697c_38687281",
+        "filename": "src/heap/code-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-09T12:01:27Z",
+      "side": 1,
+      "message": "Actually, this getter expects the main cage base since we use it for loading the map.",
+      "revId": "55df1278a98871c7ed367182e47043dcf604af4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
