@@ -31,6 +31,7 @@
 
 #include "include/v8-function.h"
 #include "src/api/api-inl.h"
+#include "src/base/optional.h"
 #include "src/base/strings.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/compilation-cache.h"
@@ -6520,6 +6521,31 @@ void OOMCallback(const char* location, const OOMDetails&) {
   base::OS::ExitProcess(0);
 }
 
+namespace {
+// ManualGCScope allows for disabling GC heuristics. This is useful for tests
+// that want to check specific corner cases around GC.
+//
+// The scope will finalize any ongoing GC on the provided Isolate. If no Isolate
+// is manually provided, it is assumed that a CcTest setup (e.g.
+// CcTest::InitializeVM()) is used.
+class V8_NODISCARD ManualGCNoIncrementalMarkingScope {
+ public:
+  explicit ManualGCNoIncrementalMarkingScope(
+      i::Isolate* isolate = reinterpret_cast<i::Isolate*>(CcTest::isolate()))
+      : manual_gc_scope(isolate),
+        flag_incremental_marking_(i::v8_flags.incremental_marking) {
+    i::v8_flags.incremental_marking = false;
+  }
+  ~ManualGCNoIncrementalMarkingScope() {
+    i::v8_flags.incremental_marking = flag_incremental_marking_;
+  }
+
+ private:
+  ManualGCScope manual_gc_scope;
+  const bool flag_incremental_marking_;
+};
+}  // namespace
+
 UNINITIALIZED_TEST(OutOfMemory) {
   if (v8_flags.stress_incremental_marking) return;
 #ifdef VERIFY_HEAP
@@ -6530,6 +6556,12 @@ UNINITIALIZED_TEST(OutOfMemory) {
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   v8::Isolate* isolate = v8::Isolate::New(create_params);
   Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+  base::Optional<ManualGCNoIncrementalMarkingScope> manual_gc_scope;
+  if (v8_flags.minor_mc) {
+    // With MinorMC, starting an incremental full GC may allow new space to
+    // temporarily grow beyond expected limits.
+    manual_gc_scope.emplace(i_isolate);
+  }
   oom_isolate = i_isolate;
   isolate->SetOOMErrorHandler(OOMCallback);
   {
@@ -6707,6 +6739,12 @@ UNINITIALIZED_TEST(OutOfMemorySmallObjects) {
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   Isolate* isolate =
       reinterpret_cast<Isolate*>(v8::Isolate::New(create_params));
+  base::Optional<ManualGCNoIncrementalMarkingScope> manual_gc_scope;
+  if (v8_flags.minor_mc) {
+    // With MinorMC, starting an incremental full GC may allow new space to
+    // temporarily grow beyond expected limits.
+    manual_gc_scope.emplace(isolate);
+  }
   Heap* heap = isolate->heap();
   Factory* factory = isolate->factory();
   OutOfMemoryState state;

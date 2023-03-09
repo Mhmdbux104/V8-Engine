@@ -141,6 +141,10 @@ void IncrementalMarking::Start(GarbageCollector garbage_collector,
   schedule_update_time_ms_ = start_time_ms_;
   bytes_marked_concurrently_ = 0;
 
+  if (v8_flags.minor_mc) {
+    heap_->paged_new_space()->ForceAllocationSuccessUntilNextGC();
+  }
+
   if (is_major) {
     current_collector_ = CurrentCollector::kMajorMC;
     StartMarkingMajor();
