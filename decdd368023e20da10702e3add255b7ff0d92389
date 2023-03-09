@@ -22,6 +22,29 @@
       },
       "revId": "decdd368023e20da10702e3add255b7ff0d92389",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8568960_5ee85767",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-09T11:49:32Z",
+      "side": 0,
+      "message": "There is a `byte_offset` in the `WasmFrame` (this is the `WasmFrameSummary`) which actually encodes the \"generated code pc offset\", so the whole naming scheme here is a mess.\nI\u0027ll rename that one to `generated_code_offset` which is somewhat lengthy but at least it carries some meaning...",
+      "range": {
+        "startLine": 433,
+        "startChar": 26,
+        "endLine": 433,
+        "endChar": 37
+      },
+      "revId": "decdd368023e20da10702e3add255b7ff0d92389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
