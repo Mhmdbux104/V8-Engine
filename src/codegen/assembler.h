@@ -37,6 +37,7 @@
 
 #include <forward_list>
 #include <memory>
+#include <ostream>
 #include <unordered_map>
 
 #include "src/base/macros.h"
@@ -44,6 +45,7 @@
 #include "src/codegen/code-comments.h"
 #include "src/codegen/cpu-features.h"
 #include "src/codegen/external-reference.h"
+#include "src/codegen/label.h"
 #include "src/codegen/reglist.h"
 #include "src/codegen/reloc-info.h"
 #include "src/common/globals.h"
@@ -51,6 +53,7 @@
 #include "src/flags/flags.h"
 #include "src/handles/handles.h"
 #include "src/objects/objects.h"
+#include "src/utils/ostreams.h"
 
 namespace v8 {
 
@@ -70,36 +73,86 @@ class Isolate;
 class SCTableReference;
 class SourcePosition;
 class StatsCounter;
+class Label;
 
 // -----------------------------------------------------------------------------
 // Optimization for far-jmp like instructions that can be replaced by shorter.
 
-class JumpOptimizationInfo {
+struct JumpOptimizationInfo {
  public:
-  bool is_collecting() const { return stage_ == kCollection; }
-  bool is_optimizing() const { return stage_ == kOptimization; }
+  struct JumpInfo {
+    int pos;
+    int opcode_size;
+    // target_address-address_after_jmp_instr, 0 when distance not bind.
+    int distance;
+  };
+
+  bool is_collecting() const { return stage == kCollection; }
+  bool is_optimizing() const { return stage == kOptimization; }
   void set_optimizing() {
     DCHECK(is_optimizable());
-    stage_ = kOptimization;
+    stage = kOptimization;
   }
 
-  bool is_optimizable() const { return optimizable_; }
+  bool is_optimizable() const { return optimizable; }
   void set_optimizable() {
     DCHECK(is_collecting());
-    optimizable_ = true;
+    optimizable = true;
+  }
+
+  int MaxAlignInRange(int from, int to) {
+    int max = 0;
+
+    // align_pos_size is naturally sorted.
+    for (auto p : align_pos_size) {
+      if (p.first > from && p.first <= to) {
+        max = std::max(max, p.second);
+      } else if (p.first > to) {
+        break;
+      }
+    }
+    return max;
+  }
+
+  // Debug
+  void Print() {
+    std::cout << "align_pos_size:" << std::endl;
+    for (auto p : align_pos_size) {
+      std::cout << "{" << p.first << "," << p.second << "}"
+                << " ";
+    }
+    std::cout << std::endl;
+
+    std::cout << "may_optimizable_farjmp:" << std::endl;
+
+    for (auto p : may_optimizable_farjmp) {
+      const auto& jmp_info = p.second;
+      printf("{postion:%d, opcode_size:%d, distance:%d, dest:%d}\n",
+             jmp_info.pos, jmp_info.opcode_size, jmp_info.distance,
+             jmp_info.pos + jmp_info.opcode_size + 4 + jmp_info.distance);
+    }
+    std::cout << std::endl;
   }
 
   // Used to verify the instruction sequence is always the same in two stages.
-  size_t hash_code() const { return hash_code_; }
-  void set_hash_code(size_t hash_code) { hash_code_ = hash_code; }
+  enum { kCollection, kOptimization } stage = kCollection;
 
-  std::vector<uint32_t>& farjmp_bitmap() { return farjmp_bitmap_; }
+  size_t hash_code = 0u;
 
- private:
-  enum { kCollection, kOptimization } stage_ = kCollection;
-  bool optimizable_ = false;
-  std::vector<uint32_t> farjmp_bitmap_;
-  size_t hash_code_ = 0u;
+  // {position, align_size}
+  std::deque<std::pair<int, int>> align_pos_size;
+
+  int farjmp_num = 0;
+  // For collecting stage, should contains all far jump informatino after
+  // collecting.
+  std::deque<JumpInfo> farjmps;
+
+  bool optimizable = false;
+  // {index: JumpInfo}
+  std::map<int, JumpInfo> may_optimizable_farjmp;
+
+  // For label binding.
+  std::map<Label*, std::vector<int>> label_farjmp_maps;
 };
 
 class HeapNumberRequest {
