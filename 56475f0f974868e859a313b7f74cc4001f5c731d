@@ -16,6 +16,24 @@
       "message": "WDYT about providing the counts file directly to the turbolizer instead of propagating it via V8 compiler pipeline?",
       "revId": "56475f0f974868e859a313b7f74cc4001f5c731d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21f4456f_0b031bb6",
+        "filename": "tools/turbolizer/src/phases/schedule-phase.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-03-09T06:58:34Z",
+      "side": 1,
+      "message": "We do it in compiler pipeline because it seems to be expensive to parse the whole .pgo file for a single builtin (.json file). Especially when we try to add more profiling data to the .pgo file or change the data format. \n\nIn addition, in compiler pipeline we can use existing check on Builtin\u0027s hash code to make sure that the profiling data matches the compiled Builtin code.",
+      "parentUuid": "91975064_3da77025",
+      "revId": "56475f0f974868e859a313b7f74cc4001f5c731d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
