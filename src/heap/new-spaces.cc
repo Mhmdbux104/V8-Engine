@@ -961,7 +961,8 @@ void PagedSpaceForNewSpace::UpdateInlineAllocationLimit() {
 
 size_t PagedSpaceForNewSpace::AddPage(Page* page) {
   current_capacity_ += Page::kPageSize;
-  DCHECK_LE(UsableCapacity(), TotalCapacity());
+  DCHECK_IMPLIES(!force_allocation_success_,
+                 UsableCapacity() <= TotalCapacity());
   return PagedSpaceBase::AddPage(page);
 }
 
@@ -1027,7 +1028,11 @@ void PagedSpaceForNewSpace::RefillFreeList() {
 
 bool PagedSpaceForNewSpace::AddPageBeyondCapacity(int size_in_bytes,
                                                   AllocationOrigin origin) {
-  if (TotalCapacity() - UsableCapacity() < Page::kPageSize) return false;
+  if (!force_allocation_success_ &&
+      (TotalCapacity() - UsableCapacity() < Page::kPageSize))
+    return false;
+  DCHECK_IMPLIES(heap()->incremental_marking()->IsMarking(),
+                 heap()->incremental_marking()->IsMajorMarking());
   if (!TryExpandImpl()) return false;
   return TryAllocationFromFreeListMain(static_cast<size_t>(size_in_bytes),
                                        origin);
