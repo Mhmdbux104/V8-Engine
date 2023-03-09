@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e965817_1a66ac9d",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-09T13:47:54Z",
+      "side": 1,
+      "message": "This change caused timeouts of some webgl tests on ChromeOS bot. It is still a complete mystery why is it happening but it\u0027s a known issue which I observed on other CodeRange-related CLs. For now, I\u0027ll just keep using the old logic just to move forward with the cleanup.",
+      "range": {
+        "startLine": 134,
+        "startChar": 59,
+        "endLine": 134,
+        "endChar": 77
+      },
+      "revId": "ac292326168d1142b330d9b6b3ed64bb8be54a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
