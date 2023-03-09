@@ -6520,11 +6520,37 @@ void OOMCallback(const char* location, const OOMDetails&) {
   base::OS::ExitProcess(0);
 }
 
+namespace {
+// ManualGCScope allows for disabling GC heuristics. This is useful for tests
+// that want to check specific corner cases around GC.
+//
+// The scope will finalize any ongoing GC on the provided Isolate. If no Isolate
+// is manually provided, it is assumed that a CcTest setup (e.g.
+// CcTest::InitializeVM()) is used.
+class V8_NODISCARD ManualGCNoIncrementalMarkingScope {
+ public:
+  explicit ManualGCNoIncrementalMarkingScope(
+      i::Isolate* isolate = reinterpret_cast<i::Isolate*>(CcTest::isolate()))
+      : manual_gc_scope(isolate),
+        flag_incremental_marking_(i::v8_flags.incremental_marking) {
+    i::v8_flags.incremental_marking = false;
+  }
+  ~ManualGCNoIncrementalMarkingScope() {
+    i::v8_flags.incremental_marking = flag_incremental_marking_;
+  }
+
+ private:
+  ManualGCScope manual_gc_scope;
+  const bool flag_incremental_marking_;
+};
+}  // namespace
+
 UNINITIALIZED_TEST(OutOfMemory) {
   if (v8_flags.stress_incremental_marking) return;
 #ifdef VERIFY_HEAP
   if (v8_flags.verify_heap) return;
 #endif
+  ManualGCNoIncrementalMarkingScope manual_gc_scope;
   v8_flags.max_old_space_size = kHeapLimit / MB;
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
@@ -6701,6 +6727,7 @@ UNINITIALIZED_TEST(OutOfMemorySmallObjects) {
 #ifdef VERIFY_HEAP
   if (v8_flags.verify_heap) return;
 #endif
+  ManualGCNoIncrementalMarkingScope manual_gc_scope;
   const size_t kOldGenerationLimit = 50 * MB;
   v8_flags.max_old_space_size = kOldGenerationLimit / MB;
   v8::Isolate::CreateParams create_params;
