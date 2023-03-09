@@ -1855,8 +1855,9 @@ void InstructionStream::InstructionStreamPrint(std::ostream& os) {
   PrintHeader(os, "InstructionStream");
   Code the_code = code(kAcquireLoad);
   os << "\n - code: " << Brief(the_code);
-  if (is_builtin()) {
-    os << "\n - builtin_id: " << Builtins::name(builtin_id());
+  if (code(kAcquireLoad).is_builtin()) {
+    os << "\n - builtin_id: "
+       << Builtins::name(code(kAcquireLoad).builtin_id());
   }
   os << "\n";
 #ifdef ENABLE_DISASSEMBLER
