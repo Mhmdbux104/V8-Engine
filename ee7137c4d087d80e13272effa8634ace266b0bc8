@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b1cfde_868d835f",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2499,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-09T14:16:04Z",
+      "side": 1,
+      "message": "Yeah now that Code objects have instruction_start as a pointer, I think we can skip the reallocation completely and just patch the entry point. I\u0027ll do that as a followup.",
+      "parentUuid": "9659956b_56731056",
+      "revId": "ee7137c4d087d80e13272effa8634ace266b0bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "758f2ed2_0453f059",
@@ -106,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "851f2a60_bf2a569b",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2506,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-09T14:16:04Z",
+      "side": 1,
+      "message": "I don\u0027t think we require a shared cage. The point of this #ifdef is that non-compressed ptr configurations may remap the builtins instruction streams from .text, and would thus need to update Code objects with the new entry points. \n\nBut the q remains whether V8_COMPRESS_POINTERS sufficiently protects here..",
+      "parentUuid": "6e3ae6b6_780d3df6",
+      "revId": "ee7137c4d087d80e13272effa8634ace266b0bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48dd023e_e3ee3960",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 7
@@ -117,6 +153,30 @@
       "writtenOn": "2023-03-09T13:20:01Z",
       "side": 1,
       "message": "This getter expects the code_cage_base while this one will pass the main cage base value.\nYou can test these issues if you temporarily define `V8_COMPRESS_POINTERS_DONT_USE_GLOBAL_BASE` in `ptr-compr-inl.h` in order to not use global base values but use the `GetPtrComprCageBaseAddress(on_heap_addr)` approach.",
+      "range": {
+        "startLine": 1047,
+        "startChar": 36,
+        "endLine": 1047,
+        "endChar": 75
+      },
+      "revId": "ee7137c4d087d80e13272effa8634ace266b0bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e610797a_e2360582",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-09T14:16:04Z",
+      "side": 1,
+      "message": "Thanks, good catch. The other similar issue you found was a real mistake, this just a typo :/",
+      "parentUuid": "48dd023e_e3ee3960",
       "range": {
         "startLine": 1047,
         "startChar": 36,
@@ -144,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0e359e1_0e292fea",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-09T14:16:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32c80966_0e2fea62",
+      "revId": "ee7137c4d087d80e13272effa8634ace266b0bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "524f30f3_e63dde2b",
@@ -157,6 +235,30 @@
       "writtenOn": "2023-03-09T13:20:01Z",
       "side": 1,
       "message": "Would it be more precise to say `... must not be called ... does not have instruction stream.`",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 85,
+        "endChar": 30
+      },
+      "revId": "ee7137c4d087d80e13272effa8634ace266b0bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d792f815_67fe9337",
+        "filename": "src/objects/code.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-09T14:16:04Z",
+      "side": 1,
+      "message": "I don\u0027t think so, the causality is clearly that we can\u0027t grab the Isolate off a RO space object. Also, all Code objects currently have !has_instruction_stream for a short time during initialization (we\u0027ll fix this). \n\nWhy, do you find the current comment unclear?",
+      "parentUuid": "524f30f3_e63dde2b",
       "range": {
         "startLine": 85,
         "startChar": 12,
