@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5e4337e8_4f9b4a44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-09T09:36:15Z",
+      "side": 1,
+      "message": "Still +1",
+      "revId": "a3a10f1baf4e520078052b5e4e85b4781e246e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ba8a18fb_699fa907",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 1
@@ -95,6 +112,30 @@
       "side": 1,
       "message": "I was thinking this, but it is side effecting -- we just carefully adjust the graph builder to track the side effects differently.",
       "parentUuid": "3a941a8c_231604c2",
+      "range": {
+        "startLine": 622,
+        "startChar": 40,
+        "endLine": 622,
+        "endChar": 72
+      },
+      "revId": "a3a10f1baf4e520078052b5e4e85b4781e246e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a10ef36_6aecc35e",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-09T09:36:15Z",
+      "side": 1,
+      "message": "It is fine for me how it is, but I still think a good name property would be nicer. Will could imagine dividing the properties in the kind of side effects they can trigger, and splitting this if statement with more nodes and different marking of effects in the future... idk!",
+      "parentUuid": "d1f2942a_13faa699",
       "range": {
         "startLine": 622,
         "startChar": 40,
