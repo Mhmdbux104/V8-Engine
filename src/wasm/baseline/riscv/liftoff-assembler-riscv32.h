@@ -1897,10 +1897,12 @@ void LiftoffAssembler::emit_i8x16_shuffle(LiftoffRegister dst,
 
 void LiftoffAssembler::emit_f64x2_splat(LiftoffRegister dst,
                                         LiftoffRegister src) {
-  // VU.set(kScratchReg, E64, m1);
-  // fmv_x_d(kScratchReg, src.fp());
-  // vmv_vx(dst.fp().toV(), kScratchReg);
-  bailout(kSimd, "emit_f64x2_splat");
+  VU.set(kScratchReg, E64, m1);
+  SubWord(sp, sp, kDoubleSize);
+  StoreDouble(src.fp(), MemOperand(sp, 0));
+  // TODO: vl need packaging
+  vl(dst.fp().toV(), sp, 8, E64, NoMask);
+  AddWord(sp, sp, kDoubleSize);
 }
 
 void LiftoffAssembler::emit_f64x2_min(LiftoffRegister dst, LiftoffRegister lhs,
