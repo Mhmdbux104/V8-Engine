@@ -61,6 +61,20 @@ IncrementalMarking::IncrementalMarking(Heap* heap, WeakObjects* weak_objects)
       marking_state_(heap->marking_state()),
       atomic_marking_state_(heap->atomic_marking_state()) {}
 
+void IncrementalMarking::MarkBlackAndVisitObjectDueToLayoutChange(
+    HeapObject obj) {
+  // TODO(v8:13012): Add scope for MinorMC.
+  TRACE_EVENT0("v8", "V8.GCIncrementalMarkingLayoutChange");
+  TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_INCREMENTAL_LAYOUT_CHANGE);
+  marking_state()->WhiteToGrey(obj);
+  if (IsMajorMarking()) {
+    major_collector_->VisitObject(obj);
+  } else {
+    // Not covered by tests.
+    minor_collector_->VisitObject(obj);
+  }
+}
+
 void IncrementalMarking::MarkBlackBackground(HeapObject obj, int object_size) {
   MarkBit mark_bit = atomic_marking_state()->MarkBitFrom(obj);
   Marking::MarkBlack<AccessMode::ATOMIC>(mark_bit);
@@ -141,6 +155,10 @@ void IncrementalMarking::Start(GarbageCollector garbage_collector,
   schedule_update_time_ms_ = start_time_ms_;
   bytes_marked_concurrently_ = 0;
 
+  if (v8_flags.minor_mc) {
+    heap_->paged_new_space()->ForceAllocationSuccessUntilNextGC();
+  }
+
   if (is_major) {
     current_collector_ = CurrentCollector::kMajorMC;
     StartMarkingMajor();
@@ -190,7 +208,7 @@ class IncrementalMarking::IncrementalMarkingRootMarkingVisitor final
     DCHECK(!MapWord::IsPacked(object.ptr()));
     HeapObject heap_object = HeapObject::cast(object);
 
-    if (heap_object.InAnySharedSpace() || heap_object.InReadOnlySpace()) return;
+    if (heap_object.InSharedHeap() || heap_object.InReadOnlySpace()) return;
 
     if (incremental_marking_->IsMajorMarking()) {
       if (incremental_marking_->WhiteToGreyAndPush(heap_object)) {
@@ -453,7 +471,7 @@ void IncrementalMarking::UpdateMarkingWorklistAfterYoungGenGC() {
       HeapObject dest = map_word.ToForwardingAddress(obj);
       USE(this);
       DCHECK_IMPLIES(marking_state->IsWhite(obj), obj.IsFreeSpaceOrFiller());
-      if (dest.InWritableSharedSpace() &&
+      if (dest.InSharedWritableHeap() &&
           !isolate()->is_shared_space_isolate()) {
         // Object got promoted into the shared heap. Drop it from the client
         // heap marking worklist.

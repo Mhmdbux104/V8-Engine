@@ -4442,7 +4442,8 @@ void DescriptorArray::Initialize(EnumCache empty_enum_cache,
   DCHECK_LE(nof_descriptors + slack, kMaxNumberOfDescriptors);
   set_number_of_all_descriptors(nof_descriptors + slack);
   set_number_of_descriptors(nof_descriptors);
-  set_raw_gc_state(DescriptorArrayMarkingState::kInitialGCState, kRelaxedStore);
+  set_raw_number_of_marked_descriptors(0);
+  set_filler16bits(0);
   set_enum_cache(empty_enum_cache, SKIP_WRITE_BARRIER);
   MemsetTagged(GetDescriptorSlot(0), undefined_value,
                number_of_all_descriptors() * kEntrySize);
@@ -4545,6 +4546,28 @@ void DescriptorArray::CheckNameCollisionDuringInsertion(Descriptor* desc,
     if (current_key.hash() != desc_hash) return;
     CHECK(current_key != *desc->GetKey());
   }
+}
+
+int16_t DescriptorArray::UpdateNumberOfMarkedDescriptors(
+    unsigned mark_compact_epoch, int16_t new_marked) {
+  static_assert(kMaxNumberOfDescriptors <=
+                NumberOfMarkedDescriptors::kMaxNumberOfMarkedDescriptors);
+  int16_t old_raw_marked = raw_number_of_marked_descriptors();
+  int16_t old_marked =
+      NumberOfMarkedDescriptors::decode(mark_compact_epoch, old_raw_marked);
+  int16_t new_raw_marked =
+      NumberOfMarkedDescriptors::encode(mark_compact_epoch, new_marked);
+  while (old_marked < new_marked) {
+    int16_t actual_raw_marked = CompareAndSwapRawNumberOfMarkedDescriptors(
+        old_raw_marked, new_raw_marked);
+    if (actual_raw_marked == old_raw_marked) {
+      break;
+    }
+    old_raw_marked = actual_raw_marked;
+    old_marked =
+        NumberOfMarkedDescriptors::decode(mark_compact_epoch, old_raw_marked);
+  }
+  return old_marked;
 }
 
 Handle<AccessorPair> AccessorPair::Copy(Isolate* isolate,
@@ -4740,16 +4763,12 @@ void WriteFixedArrayToFlat(FixedArray fixed_array, int length, String separator,
     if (V8_UNLIKELY(repeat_last > 0)) {
       Object last_element = fixed_array.get(i - 1);
       int string_length = String::cast(last_element).length();
-      // The implemented logic requires that string length is > 0. Empty strings
-      // are handled by repeating the separator (positive smi in the fixed
-      // array) already.
-      DCHECK_GT(string_length, 0);
       int length_with_sep = string_length + separator_length;
       // Only copy separators between elements, not at the start or beginning.
       sinkchar* copy_end =
           sink + (length_with_sep * repeat_last) - separator_length;
       int copy_length = length_with_sep;
-      while (sink < copy_end - copy_length) {
+      while (sink + copy_length < copy_end) {
         DCHECK_LE(sink + copy_length, sink_end);
         memcpy(sink, sink - copy_length, copy_length * sizeof(sinkchar));
         sink += copy_length;

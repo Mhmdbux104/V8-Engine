@@ -168,12 +168,7 @@ class X64OperandGenerator final : public OperandGenerator {
     bool fold_base_into_displacement = false;
     int64_t fold_value = 0;
     if (base != nullptr && (index != nullptr || displacement != nullptr)) {
-      if (index != nullptr && displacement != nullptr &&
-          (base->opcode() == IrOpcode::kInt32Constant ||
-           base->opcode() == IrOpcode::kInt64Constant) &&
-          CanBeImmediate(base) &&
-          (displacement->opcode() == IrOpcode::kInt32Constant ||
-           displacement->opcode() == IrOpcode::kInt64Constant) &&
+      if (index != nullptr && displacement != nullptr && CanBeImmediate(base) &&
           CanBeImmediate(displacement)) {
         fold_value = GetImmediateIntegerValue(base);
         int64_t displacement_val = GetImmediateIntegerValue(displacement);
@@ -689,7 +684,9 @@ void VisitStoreCommon(InstructionSelector* selector, Node* node,
     InstructionCode code = is_seqcst ? kArchAtomicStoreWithWriteBarrier
                                      : kArchStoreWithWriteBarrier;
     code |= AddressingModeField::encode(addressing_mode);
-    code |= RecordWriteModeField::encode(record_write_mode);
+    // TODO(manoskouk): These two overlap. Introduce a more specialized smaller
+    // field for {RecordWriteMode}.
+    code |= MiscField::encode(static_cast<int>(record_write_mode));
     code |= AccessModeField::encode(access_mode);
     selector->Emit(code, 0, nullptr, arraysize(inputs), inputs,
                    arraysize(temps), temps);

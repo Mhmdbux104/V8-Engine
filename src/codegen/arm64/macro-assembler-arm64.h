@@ -1496,10 +1496,6 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
   void LoadTaggedField(const Register& destination,
                        const MemOperand& field_operand);
 
-  // Loads a field containing any tagged value but never decompresses it.
-  void LoadTaggedFieldWithoutDecompressing(const Register& destination,
-                                           const MemOperand& field_operand);
-
   // Loads a field containing a tagged signed value and decompresses it if
   // necessary.
   void LoadTaggedSignedField(const Register& destination,
@@ -2017,19 +2013,6 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
   void JumpIfObjectType(Register object, Register map, Register type_reg,
                         InstanceType type, Label* if_cond_pass,
                         Condition cond = eq);
-
-  // Fast check if the object is a js receiver type. Assumes only primitive
-  // objects or js receivers are passed.
-  void JumpIfJSAnyIsNotPrimitive(Register heap_object, Register scratch,
-                                 Label* target,
-                                 Label::Distance distance = Label::kFar,
-                                 Condition cc = Condition::kGreaterThanEqual);
-  void JumpIfJSAnyIsPrimitive(Register heap_object, Register scratch,
-                              Label* target,
-                              Label::Distance distance = Label::kFar) {
-    JumpIfJSAnyIsNotPrimitive(heap_object, scratch, target, distance,
-                              Condition::kLessThan);
-  }
 
   // Compare instance type in a map.  map contains a valid map object whose
   // object type should be compared with the given type.  This both

@@ -101,8 +101,6 @@ class MaglevAssembler : public MacroAssembler {
 
   inline void LoadTaggedField(Register result, MemOperand operand);
   inline void LoadTaggedField(Register result, Register object, int offset);
-  inline void LoadTaggedFieldWithoutDecompressing(Register result,
-                                                  Register object, int offset);
   inline void LoadTaggedSignedField(Register result, MemOperand operand);
   inline void LoadTaggedSignedField(Register result, Register object,
                                     int offset);
@@ -136,10 +134,9 @@ class MaglevAssembler : public MacroAssembler {
   // Warning: Input registers {string} and {index} will be scratched.
   // {result} is allowed to alias with one the other 3 input registers.
   // {result} is an int32.
-  void StringCharCodeOrCodePointAt(
-      BuiltinStringPrototypeCharCodeOrCodePointAt::Mode mode,
-      RegisterSnapshot& register_snapshot, Register result, Register string,
-      Register index, Register scratch, Label* result_fits_one_byte);
+  void StringCharCodeAt(RegisterSnapshot& register_snapshot, Register result,
+                        Register string, Register index, Register scratch,
+                        Label* result_fits_one_byte);
   // Warning: Input {char_code} will be scratched.
   void StringFromCharCode(RegisterSnapshot register_snapshot,
                           Label* char_code_fits_one_byte, Register result,
@@ -152,9 +149,6 @@ class MaglevAssembler : public MacroAssembler {
                   Label* if_true, Label::Distance true_distance,
                   bool fallthrough_when_true, Label* if_false,
                   Label::Distance false_distance, bool fallthrough_when_false);
-
-  // Smi-tags {obj} in place.
-  inline void SmiTagInt32(Register obj, Label* fail);
 
   inline void DoubleToInt64Repr(Register dst, DoubleRegister src);
   void TruncateDoubleToInt32(Register dst, DoubleRegister src);
@@ -211,8 +205,6 @@ class MaglevAssembler : public MacroAssembler {
 
   inline void IsObjectType(Register heap_object, InstanceType type);
   inline void CompareObjectType(Register heap_object, InstanceType type);
-  inline void JumpIfJSAnyIsNotPrimitive(Register heap_object, Label* target,
-                                        Label::Distance distance = Label::kFar);
   inline void CompareObjectType(Register heap_object, InstanceType type,
                                 Register scratch);
   inline void CompareObjectTypeRange(Register heap_object,
@@ -226,7 +218,6 @@ class MaglevAssembler : public MacroAssembler {
                                        InstanceType higher_limit);
 
   inline void CompareTagged(Register reg, Handle<HeapObject> obj);
-  inline void CompareTagged(Register src1, Register src2);
 
   inline void CompareInt32(Register reg, int32_t imm);
   inline void CompareInt32(Register src1, Register src2);

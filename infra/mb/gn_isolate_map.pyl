@@ -76,7 +76,7 @@
     "type": "script",
   },
   "unittests": {
-    "label": "//test/unittests:v8_unittests",
+    "label": "//test/unittests:unittests",
     "type": "script",
   },
   "fuchsia-unittests": {

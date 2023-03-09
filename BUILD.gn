@@ -376,9 +376,7 @@ declare_args() {
   # when this is set to 'false', one can run V8 in jitless mode at runtime by
   # passing the `--jitless` flag; but then you miss out on compile-time
   # optimizations.
-  # iOS (non-simulator) does not have executable pages for 3rd party
-  # applications yet so disable jit.
-  v8_jitless = v8_enable_lite_mode || target_is_ios_device
+  v8_jitless = v8_enable_lite_mode
 }
 
 # Derived defaults.
@@ -3207,7 +3205,6 @@ v8_header_set("v8_internal_headers") {
     "src/heap/memory-reducer.h",
     "src/heap/new-spaces-inl.h",
     "src/heap/new-spaces.h",
-    "src/heap/object-lock.h",
     "src/heap/object-stats.h",
     "src/heap/objects-visiting-inl.h",
     "src/heap/objects-visiting.h",
@@ -3230,6 +3227,8 @@ v8_header_set("v8_internal_headers") {
     "src/heap/slot-set.h",
     "src/heap/spaces-inl.h",
     "src/heap/spaces.h",
+    "src/heap/stress-marking-observer.h",
+    "src/heap/stress-scavenge-observer.h",
     "src/heap/sweeper.h",
     "src/heap/traced-handles-marking-visitor.h",
     "src/heap/weak-object-worklists.h",
@@ -3712,7 +3711,6 @@ v8_header_set("v8_internal_headers") {
       "src/compiler/wasm-gc-lowering.h",
       "src/compiler/wasm-gc-operator-reducer.h",
       "src/compiler/wasm-graph-assembler.h",
-      "src/compiler/wasm-inlining-into-js.h",
       "src/compiler/wasm-inlining.h",
       "src/compiler/wasm-load-elimination.h",
       "src/compiler/wasm-loop-peeling.h",
@@ -4369,7 +4367,6 @@ if (v8_enable_webassembly) {
     "src/compiler/wasm-gc-lowering.cc",
     "src/compiler/wasm-gc-operator-reducer.cc",
     "src/compiler/wasm-graph-assembler.cc",
-    "src/compiler/wasm-inlining-into-js.cc",
     "src/compiler/wasm-inlining.cc",
     "src/compiler/wasm-load-elimination.cc",
     "src/compiler/wasm-loop-peeling.cc",
@@ -4727,6 +4724,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/heap/scavenger.cc",
     "src/heap/slot-set.cc",
     "src/heap/spaces.cc",
+    "src/heap/stress-marking-observer.cc",
     "src/heap/stress-scavenge-observer.cc",
     "src/heap/sweeper.cc",
     "src/heap/traced-handles-marking-visitor.cc",
@@ -5450,6 +5448,7 @@ v8_source_set("torque_base") {
     "src/torque/cfg.h",
     "src/torque/class-debug-reader-generator.cc",
     "src/torque/constants.h",
+    "src/torque/contextual.h",
     "src/torque/cpp-builder.cc",
     "src/torque/cpp-builder.h",
     "src/torque/csa-generator.cc",
@@ -5579,7 +5578,6 @@ v8_component("v8_libbase") {
     "src/base/build_config.h",
     "src/base/compiler-specific.h",
     "src/base/container-utils.h",
-    "src/base/contextual.h",
     "src/base/cpu.cc",
     "src/base/cpu.h",
     "src/base/debug/stack_trace.cc",
@@ -6268,12 +6266,11 @@ if (v8_check_header_includes) {
 #
 
 if (v8_monolithic) {
-  assert(!is_component_build,
-         "Set `is_component_build = false` for v8_monolithic.")
+  # A component build is not monolithic.
+  assert(!is_component_build)
 
   # Using external startup data would produce separate files.
-  assert(!v8_use_external_startup_data,
-         "Set `v8_use_external_startup_data = false` for v8_monolithic.")
+  assert(!v8_use_external_startup_data)
   v8_static_library("v8_monolith") {
     deps = [
       ":v8",

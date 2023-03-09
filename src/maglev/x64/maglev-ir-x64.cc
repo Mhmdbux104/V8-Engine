@@ -67,19 +67,15 @@ void GeneratorStore::GenerateCode(MaglevAssembler* masm,
     // register since it's a known temporary, and the write barrier slow path
     // generates better code when value == scratch. Can't use kScratchRegister
     // because CheckPageFlag uses it.
-    Input value_input = parameters_and_registers(i);
-    Register value = __ FromAnyToRegister(
-        value_input, WriteBarrierDescriptor::SlotAddressRegister());
+    Register value =
+        __ FromAnyToRegister(parameters_and_registers(i),
+                             WriteBarrierDescriptor::SlotAddressRegister());
 
     ZoneLabelRef done(masm);
     Label* deferred_write_barrier = __ MakeDeferredCode(
-        [](MaglevAssembler* masm, ZoneLabelRef done, ValueNode* value_node,
-           Register value, Register array, GeneratorStore* node,
-           int32_t offset) {
+        [](MaglevAssembler* masm, ZoneLabelRef done, Register value,
+           Register array, GeneratorStore* node, int32_t offset) {
           ASM_CODE_COMMENT_STRING(masm, "Write barrier slow path");
-          if (!value_node->decompresses_tagged_result()) {
-            __ DecompressTagged(value, value);
-          }
           // Use WriteBarrierDescriptor::SlotAddressRegister() as the scratch
           // register, see comment above.
           __ CheckPageFlag(value, WriteBarrierDescriptor::SlotAddressRegister(),
@@ -101,8 +97,7 @@ void GeneratorStore::GenerateCode(MaglevAssembler* masm,
 
           __ jmp(*done);
         },
-        done, value_input.node(), value, array, this,
-        FixedArray::OffsetOfElementAt(i));
+        done, value, array, this, FixedArray::OffsetOfElementAt(i));
 
     __ StoreTaggedField(FieldOperand(array, FixedArray::OffsetOfElementAt(i)),
                         value);
@@ -124,12 +119,9 @@ void GeneratorStore::GenerateCode(MaglevAssembler* masm,
 
   ZoneLabelRef done(masm);
   Label* deferred_context_write_barrier = __ MakeDeferredCode(
-      [](MaglevAssembler* masm, ZoneLabelRef done, ValueNode* context_node,
-         Register context, Register generator, GeneratorStore* node) {
+      [](MaglevAssembler* masm, ZoneLabelRef done, Register context,
+         Register generator, GeneratorStore* node) {
         ASM_CODE_COMMENT_STRING(masm, "Write barrier slow path");
-        if (!context_node->decompresses_tagged_result()) {
-          __ DecompressTagged(context, context);
-        }
         // Use WriteBarrierDescriptor::SlotAddressRegister() as the scratch
         // register, see comment above.
         // TODO(leszeks): The context is almost always going to be in
@@ -157,7 +149,7 @@ void GeneratorStore::GenerateCode(MaglevAssembler* masm,
 
         __ jmp(*done);
       },
-      done, context_input().node(), context, generator, this);
+      done, context, generator, this);
   __ StoreTaggedField(
       FieldOperand(generator, JSGeneratorObject::kContextOffset), context);
   __ AssertNotSmi(context);
@@ -664,19 +656,18 @@ void BuiltinStringFromCharCode::GenerateCode(MaglevAssembler* masm,
   }
 }
 
-int BuiltinStringPrototypeCharCodeOrCodePointAt::MaxCallStackArgs() const {
+int BuiltinStringPrototypeCharCodeAt::MaxCallStackArgs() const {
   DCHECK_EQ(Runtime::FunctionForId(Runtime::kStringCharCodeAt)->nargs, 2);
   return 2;
 }
-void BuiltinStringPrototypeCharCodeOrCodePointAt::
-    SetValueLocationConstraints() {
+void BuiltinStringPrototypeCharCodeAt::SetValueLocationConstraints() {
   UseAndClobberRegister(string_input());
   UseAndClobberRegister(index_input());
   DefineAsRegister(this);
   set_temporaries_needed(1);
 }
 
-void BuiltinStringPrototypeCharCodeOrCodePointAt::GenerateCode(
+void BuiltinStringPrototypeCharCodeAt::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
   MaglevAssembler::ScratchRegisterScope temps(masm);
   Register scratch = temps.Acquire();
@@ -684,8 +675,8 @@ void BuiltinStringPrototypeCharCodeOrCodePointAt::GenerateCode(
   Register index = ToRegister(index_input());
   ZoneLabelRef done(masm);
   RegisterSnapshot save_registers = register_snapshot();
-  __ StringCharCodeOrCodePointAt(mode_, save_registers, ToRegister(result()),
-                                 string, index, scratch, *done);
+  __ StringCharCodeAt(save_registers, ToRegister(result()), string, index,
+                      scratch, *done);
   __ bind(*done);
 }
 
@@ -706,14 +697,9 @@ void LoadFixedArrayElement::GenerateCode(MaglevAssembler* masm,
     __ cmpq(index, Immediate(0));
     __ Assert(above_equal, AbortReason::kUnexpectedNegativeValue);
   }
-  if (this->decompresses_tagged_result()) {
-    __ DecompressTagged(result_reg,
-                        FieldOperand(elements, index, times_tagged_size,
-                                     FixedArray::kHeaderSize));
-  } else {
-    __ mov_tagged(result_reg, FieldOperand(elements, index, times_tagged_size,
-                                           FixedArray::kHeaderSize));
-  }
+  __ DecompressTagged(result_reg,
+                      FieldOperand(elements, index, times_tagged_size,
+                                   FixedArray::kHeaderSize));
 }
 
 void LoadFixedDoubleArrayElement::SetValueLocationConstraints() {
@@ -1154,9 +1140,6 @@ void StoreTaggedFieldWithWriteBarrier::GenerateCode(
       [](MaglevAssembler* masm, ZoneLabelRef done, Register value,
          Register object, StoreTaggedFieldWithWriteBarrier* node) {
         ASM_CODE_COMMENT_STRING(masm, "Write barrier slow path");
-        if (!node->value_input().node()->decompresses_tagged_result()) {
-          __ DecompressTagged(value, value);
-        }
         __ CheckPageFlag(value, kScratchRegister,
                          MemoryChunk::kPointersToHereAreInterestingMask, zero,
                          *done);
@@ -2396,11 +2379,7 @@ void BranchIfFloat64Compare::GenerateCode(MaglevAssembler* masm,
   DoubleRegister left = ToDoubleRegister(left_input());
   DoubleRegister right = ToDoubleRegister(right_input());
   __ Ucomisd(left, right);
-  if (jump_mode_if_nan_ == JumpModeIfNaN::kJumpToTrue) {
-    __ j(parity_even, if_true()->label());
-  } else {
-    __ j(parity_even, if_false()->label());
-  }
+  __ j(parity_even, if_false()->label());
   __ Branch(ConditionForFloat64(operation_), if_true(), if_false(),
             state.next_block());
 }

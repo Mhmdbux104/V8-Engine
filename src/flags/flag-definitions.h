@@ -240,6 +240,7 @@ DEFINE_BOOL(harmony_shipping, true, "enable all shipped harmony features")
   V(harmony_temporal, "Temporal")                                              \
   V(harmony_shadow_realm, "harmony ShadowRealm")                               \
   V(harmony_struct, "harmony structs, shared structs, and shared arrays")      \
+  V(harmony_json_parse_with_source, "harmony json parse with source")          \
   V(harmony_array_from_async, "harmony Array.fromAsync")                       \
   V(harmony_iterator_helpers, "JavaScript iterator helpers")
 
@@ -255,8 +256,7 @@ DEFINE_BOOL(harmony_shipping, true, "enable all shipped harmony features")
 // Features that are complete (but still behind the --harmony flag).
 #define HARMONY_STAGED_BASE(V)                                 \
   V(harmony_rab_gsab_transfer, "harmony ArrayBuffer.transfer") \
-  V(harmony_array_grouping, "harmony array grouping")          \
-  V(harmony_json_parse_with_source, "harmony json parse with source")
+  V(harmony_array_grouping, "harmony array grouping")
 
 DEFINE_IMPLICATION(harmony_rab_gsab_transfer, harmony_rab_gsab)
 
@@ -460,9 +460,8 @@ DEFINE_BOOL(future, FUTURE_BOOL,
             "Implies all staged features that we want to ship in the "
             "not-too-far future")
 
-DEFINE_BOOL(force_emit_interrupt_budget_checks, false,
-            "force emit tier-up logic from all non-turbofan code, even if it "
-            "is the top enabled tier")
+DEFINE_BOOL(lower_tier_as_toptier, false,
+            "remove tier-up logic from the top tier")
 
 #ifdef V8_ENABLE_MAGLEV
 #define V8_ENABLE_MAGLEV_BOOL true
@@ -544,6 +543,13 @@ DEFINE_STRING(
     wasm_trace_native, nullptr,
     "Select which native code sequence to use for wasm trace instruction: "
     "default or cpuid")
+
+// iOS on device does not support executable code pages for 3rd party
+// applications so we need to forcibly disable the JIT.
+// TODO(jgruber): Handle this in BUILD.gn / v8.gni.
+#if defined(V8_TARGET_OS_IOS) && !TARGET_OS_SIMULATOR
+#define V8_JITLESS
+#endif
 
 #ifdef V8_JITLESS
 #define V8_JITLESS_BOOL true
@@ -1025,8 +1031,8 @@ DEFINE_EXPERIMENTAL_FEATURE(turboshaft,
                             "enable TurboFan's Turboshaft phases for JS")
 DEFINE_BOOL(turboshaft_trace_reduction, false,
             "trace individual Turboshaft reduction steps")
-DEFINE_EXPERIMENTAL_FEATURE(turboshaft_wasm,
-                            "enable TurboFan's Turboshaft phases for wasm")
+DEFINE_BOOL(turboshaft_wasm, false,
+            "enable TurboFan's Turboshaft phases for wasm")
 #ifdef DEBUG
 DEFINE_UINT64(turboshaft_opt_bisect_limit, std::numeric_limits<uint64_t>::max(),
               "stop applying optional optimizations after a specified number "
@@ -1739,10 +1745,7 @@ DEFINE_BOOL(always_turbofan, false, "always try to optimize functions")
 DEFINE_IMPLICATION(always_turbofan, turbofan)
 DEFINE_BOOL(always_osr, false, "always try to OSR functions")
 DEFINE_BOOL(prepare_always_turbofan, false, "prepare for turning on always opt")
-// On Arm64, every entry point in a function needs a BTI landing pad
-// instruction. Deopting to baseline means every bytecode is a potential entry
-// point, which increases codesize significantly.
-DEFINE_BOOL(deopt_to_baseline, false,
+DEFINE_BOOL(deopt_to_baseline, ENABLE_SPARKPLUG,
             "deoptimize to baseline code when available")
 
 DEFINE_BOOL(trace_serializer, false, "print code serializer trace")

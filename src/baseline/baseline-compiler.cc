@@ -526,7 +526,7 @@ void BaselineCompiler::VisitSingleBytecode() {
     // though, since the control flow would not match the control flow of this
     // scope.
     if (v8_flags.debug_code &&
-        !interpreter::Bytecodes::WritesOrClobbersAccumulator(bytecode) &&
+        !interpreter::Bytecodes::WritesAccumulator(bytecode) &&
         !interpreter::Bytecodes::IsJump(bytecode) &&
         !interpreter::Bytecodes::IsSwitch(bytecode)) {
       accumulator_preserved_scope.emplace(&basm_);
@@ -2041,15 +2041,13 @@ void BaselineCompiler::VisitJumpIfUndefinedOrNull() {
 }
 
 void BaselineCompiler::VisitJumpIfJSReceiver() {
+  BaselineAssembler::ScratchRegisterScope scratch_scope(&basm_);
+
   Label is_smi, dont_jump;
   __ JumpIfSmi(kInterpreterAccumulatorRegister, &is_smi, Label::kNear);
 
-#if V8_STATIC_ROOTS_BOOL
-  __ JumpIfJSAnyIsPrimitive(kInterpreterAccumulatorRegister, &dont_jump);
-#else
   __ JumpIfObjectTypeFast(kLessThan, kInterpreterAccumulatorRegister,
                           FIRST_JS_RECEIVER_TYPE, &dont_jump);
-#endif
   UpdateInterruptBudgetAndDoInterpreterJump();
 
   __ Bind(&is_smi);

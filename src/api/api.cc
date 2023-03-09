@@ -4893,7 +4893,7 @@ Local<String> v8::Object::GetConstructorName() {
   // TODO(v8:12547): Consider adding GetConstructorName(Local<Context>).
   auto self = Utils::OpenHandle(this);
   i::Isolate* i_isolate;
-  if (self->InWritableSharedSpace()) {
+  if (self->InSharedWritableHeap()) {
     i_isolate = i::Isolate::Current();
   } else {
     i_isolate = self->GetIsolate();
@@ -5272,40 +5272,6 @@ MaybeLocal<v8::Context> v8::Object::GetCreationContext() {
     return Utils::ToLocal(context);
   }
   return MaybeLocal<v8::Context>();
-}
-
-void* v8::Object::GetAlignedPointerFromEmbedderDataInCreationContext(
-    int index) {
-  const char* location =
-      "v8::Object::GetAlignedPointerFromEmbedderDataInCreationContext()";
-  auto self = Utils::OpenHandle(this);
-  auto maybe_context = self->GetCreationContextRaw();
-  if (!maybe_context.has_value()) return nullptr;
-
-  // The code below mostly mimics Context::GetAlignedPointerFromEmbedderData()
-  // but it doesn't try to expand the EmbedderDataArray instance.
-  i::DisallowGarbageCollection no_gc;
-  i::NativeContext native_context =
-      i::NativeContext::cast(maybe_context.value());
-  i::Isolate* i_isolate = native_context.GetIsolate();
-
-  DCHECK_NO_SCRIPT_NO_EXCEPTION(i_isolate);
-  // TODO(ishell): remove cast once embedder_data slot has a proper type.
-  i::EmbedderDataArray data =
-      i::EmbedderDataArray::cast(native_context.embedder_data());
-  if (V8_LIKELY(static_cast<unsigned>(index) <
-                static_cast<unsigned>(data.length()))) {
-    void* result;
-    Utils::ApiCheck(
-        i::EmbedderDataSlot(data, index).ToAlignedPointer(i_isolate, &result),
-        location, "Pointer is not aligned");
-    return result;
-  }
-  // Bad index, report an API error.
-  Utils::ApiCheck(index >= 0, location, "Negative index");
-  Utils::ApiCheck(index < i::EmbedderDataArray::kMaxLength, location,
-                  "Index too large");
-  return nullptr;
 }
 
 Local<v8::Context> v8::Object::GetCreationContextChecked() {
@@ -6773,22 +6739,12 @@ namespace {
 
 bool MayContainObjectsToFreeze(i::InstanceType obj_type) {
   if (i::InstanceTypeChecker::IsString(obj_type)) return false;
-  // SharedFunctionInfo is cross-context so it shouldn't be frozen.
   if (i::InstanceTypeChecker::IsSharedFunctionInfo(obj_type)) return false;
   return true;
 }
 
-bool RequiresEmbedderSupportToFreeze(i::InstanceType obj_type) {
-  DCHECK(i::InstanceTypeChecker::IsJSReceiver(obj_type));
-
-  return (i::InstanceTypeChecker::IsJSApiObject(obj_type) ||
-          i::InstanceTypeChecker::IsJSExternalObject(obj_type) ||
-          i::InstanceTypeChecker::IsJSObjectWithEmbedderSlots(obj_type));
-}
-
 bool IsJSReceiverSafeToFreeze(i::InstanceType obj_type) {
   DCHECK(i::InstanceTypeChecker::IsJSReceiver(obj_type));
-
   switch (obj_type) {
     case i::JS_OBJECT_TYPE:
     case i::JS_GLOBAL_OBJECT_TYPE:
@@ -6851,17 +6807,16 @@ bool IsJSReceiverSafeToFreeze(i::InstanceType obj_type) {
 
 class ObjectVisitorDeepFreezer : i::ObjectVisitor {
  public:
-  explicit ObjectVisitorDeepFreezer(i::Isolate* isolate,
-                                    Context::DeepFreezeDelegate* delegate)
-      : isolate_(isolate), delegate_(delegate) {}
+  explicit ObjectVisitorDeepFreezer(i::Isolate* isolate) : isolate_(isolate) {}
 
   bool DeepFreeze(i::Handle<i::Context> context) {
-    bool success = VisitObject(i::HeapObject::cast(*context));
+    bool success = VisitObject(*i::Handle<i::HeapObject>::cast(context));
     DCHECK_EQ(success, !error_.has_value());
     if (!success) {
       THROW_NEW_ERROR_RETURN_VALUE(
           isolate_, NewTypeError(error_->msg_id, error_->name), false);
     }
+
     for (const auto& obj : objects_to_freeze_) {
       MAYBE_RETURN_ON_EXCEPTION_VALUE(
           isolate_,
@@ -6909,26 +6864,9 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
     }
   }
 
-  bool FreezeEmbedderObjectAndVisitChildren(i::Handle<i::JSObject> obj) {
-    DCHECK(delegate_);
-    std::vector<Local<Object>> children;
-    if (!delegate_->FreezeEmbedderObjectAndGetChildren(Utils::ToLocal(obj),
-                                                       children)) {
-      return false;
-    }
-    for (auto child : children) {
-      if (!VisitObject(*Utils::OpenHandle<Object, i::JSReceiver>(child))) {
-        return false;
-      }
-    }
-    return true;
-  }
-
   bool VisitObject(i::HeapObject obj) {
+    DCHECK(!error_.has_value());
     DCHECK(!obj.is_null());
-    if (error_.has_value()) {
-      return false;
-    }
 
     i::DisallowGarbageCollection no_gc;
     i::InstanceType obj_type = obj.map().instance_type();
@@ -6944,22 +6882,9 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
       return true;
     }
 
-    if (i::InstanceTypeChecker::IsAccessorPair(obj_type)) {
-      // For AccessorPairs we need to ensure that the functions they point to
-      // have been instantiated into actual JavaScript objects that can be
-      // frozen. TODO(behamilton): If they haven't then we need to save them to
-      // instantiate (and recurse) before freezing.
-      i::AccessorPair accessor_pair = i::AccessorPair::cast(obj);
-      if (accessor_pair.getter().IsFunctionTemplateInfo() ||
-          accessor_pair.setter().IsFunctionTemplateInfo()) {
-        // TODO(behamilton): Handle this more gracefully.
-        error_ = ErrorInfo{i::MessageTemplate::kCannotDeepFreezeObject,
-                           isolate_->factory()->empty_string()};
-        return false;
-      }
-    } else if (i::InstanceTypeChecker::IsContext(obj_type)) {
-      // For contexts we need to ensure that all accessible locals are const.
-      // If not they could be replaced to bypass freezing.
+    // For contexts we need to ensure that all accessible locals are const.
+    // If not they could be replaced to bypass freezing.
+    if (i::InstanceTypeChecker::IsContext(obj_type)) {
       i::ScopeInfo scope_info = i::Context::cast(obj).scope_info();
       for (auto it : i::ScopeInfo::IterateLocalNames(&scope_info, no_gc)) {
         if (scope_info.ContextLocalMode(it->index()) !=
@@ -6973,38 +6898,11 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
     } else if (i::InstanceTypeChecker::IsJSReceiver(obj_type)) {
       i::Handle<i::JSReceiver> receiver =
           i::handle(i::JSReceiver::cast(obj), isolate_);
-      if (RequiresEmbedderSupportToFreeze(obj_type)) {
-        auto js_obj = i::Handle<i::JSObject>::cast(receiver);
-
-        // External objects don't have slots but still need to be processed by
-        // the embedder.
-        if (i::InstanceTypeChecker::IsJSExternalObject(obj_type) ||
-            js_obj->GetEmbedderFieldCount() > 0) {
-          if (!delegate_) {
-            DCHECK(!error_.has_value());
-            error_ = ErrorInfo{i::MessageTemplate::kCannotDeepFreezeObject,
-                               i::handle(receiver->class_name(), isolate_)};
-            return false;
-          }
-
-          // Handle embedder specific types and any v8 children it wants to
-          // freeze.
-          if (!FreezeEmbedderObjectAndVisitChildren(js_obj)) {
-            return false;
-          }
-        } else {
-          DCHECK_EQ(js_obj->GetEmbedderFieldCount(), 0);
-        }
-      } else {
-        DCHECK_IMPLIES(
-            i::InstanceTypeChecker::IsJSObject(obj_type),
-            i::JSObject::cast(*receiver).GetEmbedderFieldCount() == 0);
-        if (!IsJSReceiverSafeToFreeze(obj_type)) {
-          DCHECK(!error_.has_value());
-          error_ = ErrorInfo{i::MessageTemplate::kCannotDeepFreezeObject,
-                             i::handle(receiver->class_name(), isolate_)};
-          return false;
-        }
+      if (!IsJSReceiverSafeToFreeze(obj_type)) {
+        DCHECK(!error_.has_value());
+        error_ = ErrorInfo{i::MessageTemplate::kCannotDeepFreezeObject,
+                           i::handle(receiver->class_name(), isolate_)};
+        return false;
       }
 
       // Save this to freeze after we are done. Freezing triggers garbage
@@ -7013,9 +6911,8 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
       objects_to_freeze_.push_back(receiver);
 
     } else {
-      DCHECK(!i::InstanceTypeChecker::IsAccessorPair(obj_type));
-      DCHECK(!i::InstanceTypeChecker::IsContext(obj_type));
-      DCHECK(!i::InstanceTypeChecker::IsJSReceiver(obj_type));
+      DCHECK(!i::InstanceTypeChecker::IsContext(obj_type) &&
+             !i::InstanceTypeChecker::IsJSReceiver(obj_type));
     }
 
     DCHECK(!error_.has_value());
@@ -7025,7 +6922,6 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
   }
 
   i::Isolate* isolate_;
-  Context::DeepFreezeDelegate* delegate_;
   std::unordered_set<i::Object, i::Object::Hasher> done_list_;
   std::vector<i::Handle<i::JSReceiver>> objects_to_freeze_;
   base::Optional<ErrorInfo> error_;
@@ -7033,7 +6929,7 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
 
 }  // namespace
 
-Maybe<void> Context::DeepFreeze(DeepFreezeDelegate* delegate) {
+Maybe<void> Context::DeepFreeze() {
   i::Handle<i::Context> env = Utils::OpenHandle(this);
   i::Isolate* i_isolate = env->GetIsolate();
 
@@ -7044,7 +6940,7 @@ Maybe<void> Context::DeepFreeze(DeepFreezeDelegate* delegate) {
   Local<Context> context = Utils::ToLocal(env);
   ENTER_V8_NO_SCRIPT(i_isolate, context, Context, DeepFreeze, Nothing<void>(),
                      i::HandleScope);
-  ObjectVisitorDeepFreezer vfreezer(i_isolate, delegate);
+  ObjectVisitorDeepFreezer vfreezer(i_isolate);
   has_pending_exception = !vfreezer.DeepFreeze(env);
 
   RETURN_ON_FAILED_EXECUTION_PRIMITIVE(void);
@@ -7566,7 +7462,7 @@ bool v8::String::MakeExternal(v8::String::ExternalStringResource* resource) {
   // TODO(v8:12007): Consider adding
   // MakeExternal(Isolate*, ExternalStringResource*).
   i::Isolate* i_isolate;
-  if (obj.InWritableSharedSpace()) {
+  if (obj.InSharedWritableHeap()) {
     i_isolate = i::Isolate::Current();
   } else {
     // It is safe to call GetIsolateFromWritableHeapObject because
@@ -7599,7 +7495,7 @@ bool v8::String::MakeExternal(
   // TODO(v8:12007): Consider adding
   // MakeExternal(Isolate*, ExternalOneByteStringResource*).
   i::Isolate* i_isolate;
-  if (obj.InWritableSharedSpace()) {
+  if (obj.InSharedWritableHeap()) {
     i_isolate = i::Isolate::Current();
   } else {
     // It is safe to call GetIsolateFromWritableHeapObject because
@@ -7623,21 +7519,6 @@ bool v8::String::CanMakeExternal() const {
   }
 
   if (!obj.SupportsExternalization()) {
-    return false;
-  }
-
-  // Only old space strings should be externalized.
-  return !i::Heap::InYoungGeneration(obj);
-}
-
-bool v8::String::CanMakeExternal(Encoding encoding) const {
-  i::String obj = *Utils::OpenHandle(this);
-
-  if (obj.IsThinString()) {
-    obj = i::ThinString::cast(obj).actual();
-  }
-
-  if (!obj.SupportsExternalization(encoding)) {
     return false;
   }
 
@@ -8444,7 +8325,6 @@ CompiledWasmModule::CompiledWasmModule(
 OwnedBuffer CompiledWasmModule::Serialize() {
 #if V8_ENABLE_WEBASSEMBLY
   TRACE_EVENT0("v8.wasm", "wasm.SerializeModule");
-  base::LockGuard<i::wasm::NativeModule> lock(native_module_.get());
   i::wasm::WasmSerializer wasm_serializer(native_module_.get());
   size_t buffer_size = wasm_serializer.GetSerializedNativeModuleSize();
   std::unique_ptr<uint8_t[]> buffer(new uint8_t[buffer_size]);

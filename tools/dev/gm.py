@@ -29,17 +29,13 @@ import platform
 import re
 import subprocess
 import sys
-import shutil
-from pathlib import Path
 
 USE_PTY = "linux" in sys.platform
 if USE_PTY:
   import pty
 
-BUILD_TARGETS_TEST = [
-    "d8", "bigint_shell", "cctest", "inspector-test", "v8_unittests",
-    "wasm_api_tests"
-]
+BUILD_TARGETS_TEST = ["d8", "bigint_shell", "cctest", "inspector-test",
+                      "unittests", "wasm_api_tests"]
 BUILD_TARGETS_ALL = ["all"]
 
 # All arches that this script understands.
@@ -64,7 +60,7 @@ MODES = {
 DEFAULT_MODES = ["release", "debug"]
 # Build targets that can be manually specified.
 TARGETS = [
-    "d8", "cctest", "v8_unittests", "v8_fuzzers", "wasm_api_tests", "wee8",
+    "d8", "cctest", "unittests", "v8_fuzzers", "wasm_api_tests", "wee8",
     "mkgrokdump", "generate-bytecode-expectations", "inspector-test",
     "bigint_shell", "wami"
 ]
@@ -119,86 +115,86 @@ HELP = """<arch> can be any of: %(arches)s
     "targets": ", ".join(TARGETS)
 }
 
-TESTSUITES_TARGETS = {
-    "benchmarks": "d8",
-    "bigint": "bigint_shell",
-    "cctest": "cctest",
-    "debugger": "d8",
-    "fuzzer": "v8_fuzzers",
-    "inspector": "inspector-test",
-    "intl": "d8",
-    "message": "d8",
-    "mjsunit": "d8",
-    "mozilla": "d8",
-    "test262": "d8",
-    "unittests": "v8_unittests",
-    "wasm-api-tests": "wasm_api_tests",
-    "wasm-js": "d8",
-    "wasm-spec-tests": "d8",
-    "webkit": "d8"
-}
+TESTSUITES_TARGETS = {"benchmarks": "d8",
+              "bigint": "bigint_shell",
+              "cctest": "cctest",
+              "debugger": "d8",
+              "fuzzer": "v8_fuzzers",
+              "inspector": "inspector-test",
+              "intl": "d8",
+              "message": "d8",
+              "mjsunit": "d8",
+              "mozilla": "d8",
+              "test262": "d8",
+              "unittests": "unittests",
+              "wasm-api-tests": "wasm_api_tests",
+              "wasm-js": "d8",
+              "wasm-spec-tests": "d8",
+              "webkit": "d8"}
 
-OUTDIR = Path("out")
+OUTDIR = "out"
 
+def _Which(cmd):
+  for path in os.environ["PATH"].split(os.pathsep):
+    if os.path.exists(os.path.join(path, cmd)):
+      return os.path.join(path, cmd)
+  return None
 
-def detect_goma():
+def DetectGoma():
   if os.environ.get("GOMA_DIR"):
     return os.environ.get("GOMA_DIR")
   if os.environ.get("GOMADIR"):
     return os.environ.get("GOMADIR")
   # There is a copy of goma in depot_tools, but it might not be in use on
   # this machine.
-  goma = shutil.which("goma_ctl")
+  goma = _Which("goma_ctl")
   if goma is None: return None
-  cipd_bin = Path(goma).parent / ".cipd_bin"
-  if not cipd_bin.exists():
-    return None
-  goma_auth = Path("~/.goma_client_oauth2_config").expanduser()
-  if not goma_auth.exists():
-    return None
+  cipd_bin = os.path.join(os.path.dirname(goma), ".cipd_bin")
+  if not os.path.exists(cipd_bin): return None
+  goma_auth = os.path.expanduser("~/.goma_client_oauth2_config")
+  if not os.path.exists(goma_auth): return None
   return cipd_bin
 
-
-GOMADIR = detect_goma()
+GOMADIR = DetectGoma()
 IS_GOMA_MACHINE = GOMADIR is not None
 
 USE_GOMA = "true" if IS_GOMA_MACHINE else "false"
 
-RELEASE_ARGS_TEMPLATE = f"""\
+RELEASE_ARGS_TEMPLATE = """\
 is_component_build = false
 is_debug = false
 %s
-use_goma = {USE_GOMA}
+use_goma = {GOMA}
 v8_enable_backtrace = true
 v8_enable_disassembler = true
 v8_enable_object_print = true
 v8_enable_verify_heap = true
 dcheck_always_on = false
-"""
+""".replace("{GOMA}", USE_GOMA)
 
 DEBUG_ARGS_TEMPLATE = """\
 is_component_build = true
 is_debug = true
 symbol_level = 2
 %s
-use_goma = {USE_GOMA}
+use_goma = {GOMA}
 v8_enable_backtrace = true
 v8_enable_fast_mksnapshot = true
 v8_enable_slow_dchecks = true
 v8_optimized_debug = false
-"""
+""".replace("{GOMA}", USE_GOMA)
 
-OPTDEBUG_ARGS_TEMPLATE = f"""\
+OPTDEBUG_ARGS_TEMPLATE = """\
 is_component_build = true
 is_debug = true
 symbol_level = 1
 %s
-use_goma = {USE_GOMA}
+use_goma = {GOMA}
 v8_enable_backtrace = true
 v8_enable_fast_mksnapshot = true
 v8_enable_verify_heap = true
 v8_optimized_debug = true
-"""
+""".replace("{GOMA}", USE_GOMA)
 
 ARGS_TEMPLATES = {
   "release": RELEASE_ARGS_TEMPLATE,
@@ -206,37 +202,31 @@ ARGS_TEMPLATES = {
   "optdebug": OPTDEBUG_ARGS_TEMPLATE
 }
 
-
-def print_help_and_exit():
+def PrintHelpAndExit():
   print(__doc__)
   print(HELP)
   sys.exit(0)
 
-
-def print_completions_and_exit():
+def PrintCompletionsAndExit():
   for a in ARCHES:
-    print(str(a))
+    print("%s" % a)
     for m in set(MODES.values()):
-      print(str(m))
-      print(f"{a}.{m}")
+      print("%s" % m)
+      print("%s.%s" % (a, m))
       for t in TARGETS:
-        print(str(t))
-        print("{a}.{m}.{t}")
+        print("%s" % t)
+        print("%s.%s.%s" % (a, m, t))
   sys.exit(0)
 
-
-def _call(cmd, silent=False):
-  if not silent:
-    print(f"# {cmd}")
+def _Call(cmd, silent=False):
+  if not silent: print("# %s" % cmd)
   return subprocess.call(cmd, shell=True)
 
-
-def _call_with_output_no_terminal(cmd):
+def _CallWithOutputNoTerminal(cmd):
   return subprocess.check_output(cmd, stderr=subprocess.STDOUT, shell=True)
 
-
-def _call_with_output(cmd):
-  print(f"# {cmd}")
+def _CallWithOutput(cmd):
+  print("# %s" % cmd)
   # The following trickery is required so that the 'cmd' thinks it's running
   # in a real terminal, while this script gets to intercept its output.
   parent, child = pty.openpty()
@@ -261,39 +251,35 @@ def _call_with_output(cmd):
     p.wait()
   return p.returncode, "".join(output)
 
-
-def _write(filename, content):
-  print(f"# echo > {filename} << EOF\n{content}EOF")
-  with filename.open("w") as f:
+def _Write(filename, content):
+  print("# echo > %s << EOF\n%sEOF" % (filename, content))
+  with open(filename, "w") as f:
     f.write(content)
 
-
-def _notify(summary, body):
-  if (shutil.which('notify-send') is not None and
+def _Notify(summary, body):
+  if (_Which('notify-send') is not None and
       os.environ.get("DISPLAY") is not None):
-    _call(f"notify-send '{summary}' '{body}'", silent=True)
+    _Call("notify-send '{}' '{}'".format(summary, body), silent=True)
   else:
-    print(f"{summary} - {body}")
+    print("{} - {}".format(summary, body))
 
-
-def _get_machine():
+def _GetMachine():
   return platform.machine()
 
+def GetPath(arch, mode):
+  subdir = "%s.%s" % (arch, mode)
+  return os.path.join(OUTDIR, subdir)
 
-def get_path(arch, mode):
-  return OUTDIR / f"{arch}.{mode}"
-
-
-def prepare_mksnapshot_cmdline(orig_cmdline, path):
-  mksnapshot_bin = path / "mksnapshot"
-  result = f"gdb --args {mksnapshot_bin}"
+def PrepareMksnapshotCmdline(orig_cmdline, path):
+  result = "gdb --args %s/mksnapshot " % path
   for w in orig_cmdline.split(" "):
     if w.startswith("gen/") or w.startswith("snapshot_blob"):
-      result += str(path / w)
+      result += ("%(path)s%(sep)s%(arg)s " %
+                 {"path": path, "sep": os.sep, "arg": w})
     elif w.startswith("../../"):
-      result += f"{w[6:]} "
+      result += "%s " % w[6:]
     else:
-      result += f"{w} "
+      result += "%s " % w
   return result
 
 class Config(object):
@@ -311,32 +297,32 @@ class Config(object):
     self.testrunner_args = testrunner_args
     self.clean = clean
 
-  def extend(self, targets, tests=[], clean=False):
+  def Extend(self, targets, tests=[], clean=False):
     self.targets.update(targets)
     self.tests.update(tests)
     self.clean |= clean
 
-  def get_target_cpu(self):
+  def GetTargetCpu(self):
     cpu = "x86"
     if self.arch == "android_arm":
       cpu = "arm"
     elif self.arch == "android_arm64" or self.arch == "fuchsia_arm64":
       cpu = "arm64"
-    elif self.arch == "arm64" and _get_machine() in ("aarch64", "arm64"):
+    elif self.arch == "arm64" and _GetMachine() in ("aarch64", "arm64"):
       # arm64 build host:
       cpu = "arm64"
-    elif self.arch == "arm" and _get_machine() in ("aarch64", "arm64"):
+    elif self.arch == "arm" and _GetMachine() in ("aarch64", "arm64"):
       cpu = "arm"
-    elif self.arch == "loong64" and _get_machine() == "loongarch64":
+    elif self.arch == "loong64" and _GetMachine() == "loongarch64":
       cpu = "loong64"
-    elif self.arch == "mips64el" and _get_machine() == "mips64":
+    elif self.arch == "mips64el" and _GetMachine() == "mips64":
       cpu = "mips64el"
     elif "64" in self.arch or self.arch == "s390x":
       # Native x64 or simulator build.
       cpu = "x64"
-    return [f"target_cpu = \"{cpu}\""]
+    return ["target_cpu = \"%s\"" % cpu]
 
-  def get_v8_target_cpu(self):
+  def GetV8TargetCpu(self):
     if self.arch == "android_arm":
       v8_cpu = "arm"
     elif self.arch == "android_arm64" or self.arch == "fuchsia_arm64":
@@ -346,62 +332,62 @@ class Config(object):
       v8_cpu = self.arch
     else:
       return []
-    return [f"v8_target_cpu = \"{v8_cpu}\""]
+    return ["v8_target_cpu = \"%s\"" % v8_cpu]
 
-  def get_target_os(self):
+  def GetTargetOS(self):
     if self.arch in ("android_arm", "android_arm64"):
       return ["target_os = \"android\""]
     elif self.arch in ("fuchsia_x64", "fuchsia_arm64"):
       return ["target_os = \"fuchsia\""]
     return []
 
-  def get_specialized_compiler(self):
-    if _get_machine() in ("aarch64", "mips64", "loongarch64"):
+  def GetSpecialCompiler(self):
+    if _GetMachine() in ("aarch64", "mips64", "loongarch64"):
       # We have no prebuilt Clang for arm64, mips64 or loongarch64 on Linux,
       # so use the system Clang instead.
       return ["clang_base_path = \"/usr\"", "clang_use_chrome_plugins = false"]
     return []
 
-  def get_sandbox_flag(self):
+  def GetSandboxFlag(self):
     if self.arch in SANDBOX_SUPPORTED_ARCHES:
       return ["v8_enable_sandbox = true"]
     return []
 
-  def get_gn_args(self):
+  def GetGnArgs(self):
     # Use only substring before first '-' as the actual mode
     mode = re.match("([^-]+)", self.mode).group(1)
     template = ARGS_TEMPLATES[mode]
     arch_specific = (
-        self.get_target_cpu() + self.get_v8_target_cpu() +
-        self.get_target_os() + self.get_specialized_compiler() +
-        self.get_sandbox_flag())
+        self.GetTargetCpu() + self.GetV8TargetCpu() + self.GetTargetOS() +
+        self.GetSpecialCompiler() + self.GetSandboxFlag())
     return template % "\n".join(arch_specific)
 
-  def build(self):
-    path = get_path(self.arch, self.mode)
-    args_gn = path / "args.gn"
-    build_ninja = path / "build.ninja"
-    if not path.exists():
-      print(f"# mkdir -p {path}")
-      path.mkdir(parents=True)
-    if not args_gn.exists():
-      _write(args_gn, self.get_gn_args())
-    if not build_ninja.exists():
-      code = _call(f"gn gen {path}")
+  def Build(self):
+    path = GetPath(self.arch, self.mode)
+    args_gn = os.path.join(path, "args.gn")
+    build_ninja = os.path.join(path, "build.ninja")
+    if not os.path.exists(path):
+      print("# mkdir -p %s" % path)
+      os.makedirs(path)
+    if not os.path.exists(args_gn):
+      _Write(args_gn, self.GetGnArgs())
+    if not os.path.exists(build_ninja):
+      code = _Call("gn gen %s" % path)
       if code != 0: return code
     elif self.clean:
-      code = _call(f"gn clean {path}")
+      code = _Call("gn clean %s" % path)
       if code != 0: return code
     targets = " ".join(self.targets)
     # The implementation of mksnapshot failure detection relies on
     # the "pty" module and GDB presence, so skip it on non-Linux.
     if not USE_PTY:
-      return _call(f"autoninja -C {path} {targets}")
+      return _Call("autoninja -C %s %s" % (path, targets))
 
-    return_code, output = _call_with_output(f"autoninja -C {path} {targets}")
+    return_code, output = _CallWithOutput("autoninja -C %s %s" %
+                                          (path, targets))
     if return_code != 0 and "FAILED:" in output and "snapshot_blob" in output:
       if "gen-static-roots.py" in output:
-        _notify("V8 build requires your attention",
+        _Notify("V8 build requires your attention",
                 "Please re-generate static roots...")
         return return_code
       csa_trap = re.compile("Specify option( --csa-trap-on-node=[^ ]*)")
@@ -409,32 +395,30 @@ class Config(object):
       extra_opt = match.group(1) if match else ""
       cmdline = re.compile("python3 ../../tools/run.py ./mksnapshot (.*)")
       orig_cmdline = cmdline.search(output).group(1).strip()
-      cmdline = prepare_mksnapshot_cmdline(orig_cmdline, path) + extra_opt
-      _notify("V8 build requires your attention",
+      cmdline = PrepareMksnapshotCmdline(orig_cmdline, path) + extra_opt
+      _Notify("V8 build requires your attention",
               "Detected mksnapshot failure, re-running in GDB...")
-      _call(cmdline)
+      _Call(cmdline)
     return return_code
 
-  def run_tests(self):
+  def RunTests(self):
     # Special handling for "mkgrokdump": if it was built, run it.
-    build_dir = get_path(self.arch, self.mode)
     if (self.arch == "x64" and self.mode == "release" and
         "mkgrokdump" in self.targets):
-      mkgrokdump_bin = build_dir / "mkgrokdump"
-      _call(f"{mkgrokdump_bin} > tools/v8heapconst.py")
+      _Call("%s/mkgrokdump > tools/v8heapconst.py" %
+            GetPath(self.arch, self.mode))
     if not self.tests: return 0
     if "ALL" in self.tests:
       tests = ""
     else:
       tests = " ".join(self.tests)
-    run_tests = Path("tools") / "run-tests.py"
-    test_runner_args = " ".join(self.testrunner_args)
-    return _call(
-        f'"{sys.executable }" {run_tests} --outdir={build_dir} {tests} {test_runner_args}'
-    )
+    return _Call('"%s" ' % sys.executable +
+                 os.path.join("tools", "run-tests.py") +
+                 " --outdir=%s %s %s" % (
+                     GetPath(self.arch, self.mode), tests,
+                     " ".join(self.testrunner_args)))
 
-
-def get_test_binary(argstring):
+def GetTestBinary(argstring):
   for suite in TESTSUITES_TARGETS:
     if argstring.startswith(suite): return TESTSUITES_TARGETS[suite]
   return None
@@ -447,31 +431,31 @@ class ArgumentParser(object):
     self.configs = {}
     self.testrunner_args = []
 
-  def populate_configs(self, arches, modes, targets, tests, clean):
+  def PopulateConfigs(self, arches, modes, targets, tests, clean):
     for a in arches:
       for m in modes:
-        path = get_path(a, m)
+        path = GetPath(a, m)
         if path not in self.configs:
           self.configs[path] = Config(a, m, targets, tests, clean,
                   self.testrunner_args)
         else:
-          self.configs[path].extend(targets, tests)
+          self.configs[path].Extend(targets, tests)
 
-  def process_global_actions(self):
+  def ProcessGlobalActions(self):
     have_configs = len(self.configs) > 0
     for action in self.global_actions:
       impact = ACTIONS[action]
       if (have_configs):
         for c in self.configs:
-          self.configs[c].extend(**impact)
+          self.configs[c].Extend(**impact)
       else:
-        self.populate_configs(DEFAULT_ARCHES, DEFAULT_MODES, **impact)
+        self.PopulateConfigs(DEFAULT_ARCHES, DEFAULT_MODES, **impact)
 
-  def parse_arg(self, argstring):
+  def ParseArg(self, argstring):
     if argstring in ("-h", "--help", "help"):
-      print_help_and_exit()
+      PrintHelpAndExit()
     if argstring == "--print-completions":
-      print_completions_and_exit()
+      PrintCompletionsAndExit()
     arches = []
     modes = []
     targets = []
@@ -480,7 +464,7 @@ class ArgumentParser(object):
     clean = False
     # Special handling for "mkgrokdump": build it for x64.release.
     if argstring == "mkgrokdump":
-      self.populate_configs(["x64"], ["release"], ["mkgrokdump"], [], False)
+      self.PopulateConfigs(["x64"], ["release"], ["mkgrokdump"], [], False)
       return
     # Specifying a single unit test looks like "unittests/Foo.Bar", test262
     # tests have names like "S15.4.4.7_A4_T1", don't split these.
@@ -501,7 +485,7 @@ class ArgumentParser(object):
       if word in TARGETS:
         self.global_targets.add(word)
         return
-      maybe_target = get_test_binary(word)
+      maybe_target = GetTestBinary(word)
       if maybe_target is not None:
         self.global_tests.add(word)
         self.global_targets.add(maybe_target)
@@ -523,7 +507,7 @@ class ArgumentParser(object):
             modes.append(MODES[prefix] + "-" + suffix)
             break
         else:
-          print(f"Didn't understand: {word}")
+          print("Didn't understand: %s" % word)
           sys.exit(1)
     # Process actions.
     for action in actions:
@@ -536,38 +520,36 @@ class ArgumentParser(object):
     modes = modes or DEFAULT_MODES
     targets = targets or DEFAULT_TARGETS
     # Produce configs.
-    self.populate_configs(arches, modes, targets, tests, clean)
+    self.PopulateConfigs(arches, modes, targets, tests, clean)
 
-  def parse_arguments(self, argv):
+  def ParseArguments(self, argv):
     if len(argv) == 0:
-      print_help_and_exit()
+      PrintHelpAndExit()
     for argstring in argv:
-      self.parse_arg(argstring)
-    self.process_global_actions()
+      self.ParseArg(argstring)
+    self.ProcessGlobalActions()
     for c in self.configs:
-      self.configs[c].extend(self.global_targets, self.global_tests)
+      self.configs[c].Extend(self.global_targets, self.global_tests)
     return self.configs
 
-
-def main(argv):
+def Main(argv):
   parser = ArgumentParser()
-  configs = parser.parse_arguments(argv[1:])
+  configs = parser.ParseArguments(argv[1:])
   return_code = 0
   # If we have Goma but it is not running, start it.
   if (IS_GOMA_MACHINE and
-      _call("pgrep -x compiler_proxy > /dev/null", silent=True) != 0):
-    goma_ctl = GOMADIR / "goma_ctl.py"
-    _call(f"{goma_ctl} ensure_start")
+      _Call("pgrep -x compiler_proxy > /dev/null", silent=True) != 0):
+    _Call("%s/goma_ctl.py ensure_start" % GOMADIR)
   for c in configs:
-    return_code += configs[c].build()
+    return_code += configs[c].Build()
   if return_code == 0:
     for c in configs:
-      return_code += configs[c].run_tests()
+      return_code += configs[c].RunTests()
   if return_code == 0:
-    _notify('Done!', 'V8 compilation finished successfully.')
+    _Notify('Done!', 'V8 compilation finished successfully.')
   else:
-    _notify('Error!', 'V8 compilation finished with errors.')
+    _Notify('Error!', 'V8 compilation finished with errors.')
   return return_code
 
 if __name__ == "__main__":
-  sys.exit(main(sys.argv))
+  sys.exit(Main(sys.argv))

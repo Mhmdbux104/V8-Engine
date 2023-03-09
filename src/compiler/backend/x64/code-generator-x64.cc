@@ -1561,7 +1561,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kArchStoreWithWriteBarrier:  // Fall through.
     case kArchAtomicStoreWithWriteBarrier: {
       // {EmitTSANAwareStore} calls EmitOOLTrapIfNeeded. No need to do it here.
-      RecordWriteMode mode = RecordWriteModeField::decode(instr->opcode());
+      RecordWriteMode mode =
+          static_cast<RecordWriteMode>(MiscField::decode(instr->opcode()));
       Register object = i.InputRegister(0);
       size_t index = 0;
       Operand operand = i.MemoryOperand(&index);
@@ -6188,15 +6189,9 @@ void CodeGenerator::AssembleSwap(InstructionOperand* source,
       if (source->IsRegister()) {
         Register src = g.ToRegister(source);
         Register dst = g.ToRegister(destination);
-        if (Use32BitMove(source, destination)) {
-          __ movl(kScratchRegister, src);
-          __ movl(src, dst);
-          __ movl(dst, kScratchRegister);
-        } else {
-          __ movq(kScratchRegister, src);
-          __ movq(src, dst);
-          __ movq(dst, kScratchRegister);
-        }
+        __ movq(kScratchRegister, src);
+        __ movq(src, dst);
+        __ movq(dst, kScratchRegister);
       } else {
         DCHECK(source->IsFPRegister());
         MachineRepresentation rep =

@@ -1233,7 +1233,7 @@ USE_TORQUE_VERIFIER(JSWrappedFunction)
 
 void JSSharedStruct::JSSharedStructVerify(Isolate* isolate) {
   CHECK(IsJSSharedStruct());
-  CHECK(InWritableSharedSpace());
+  CHECK(InSharedWritableHeap());
   JSObjectVerify(isolate);
   CHECK(HasFastProperties());
   // Shared structs can only point to primitives or other shared HeapObjects,
@@ -1253,7 +1253,7 @@ void JSSharedStruct::JSSharedStructVerify(Isolate* isolate) {
 
 void JSAtomicsMutex::JSAtomicsMutexVerify(Isolate* isolate) {
   CHECK(IsJSAtomicsMutex());
-  CHECK(InWritableSharedSpace());
+  CHECK(InSharedWritableHeap());
   JSObjectVerify(isolate);
 }
 
@@ -1285,8 +1285,7 @@ void JSIteratorMapHelper::JSIteratorMapHelperVerify(Isolate* isolate) {
 
 void JSIteratorFilterHelper::JSIteratorFilterHelperVerify(Isolate* isolate) {
   TorqueGeneratedClassVerifiers::JSIteratorFilterHelperVerify(*this, isolate);
-  CHECK(predicate().IsCallable());
-  CHECK_GE(counter().Number(), 0);
+  UNIMPLEMENTED();
 }
 
 void WeakCell::WeakCellVerify(Isolate* isolate) {

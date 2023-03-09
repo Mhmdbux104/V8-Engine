@@ -6,7 +6,6 @@
 
 #include <limits>
 
-#include "src/base/bounds.h"
 #include "src/builtins/builtins-constructor.h"
 #include "src/codegen/interface-descriptors-inl.h"
 #include "src/compiler/heap-refs.h"
@@ -190,9 +189,6 @@ size_t GetInputLocationsArraySize(const DeoptFrame& top_frame) {
         size += frame->as_interpreted().frame_state()->size(
             frame->as_interpreted().unit());
         break;
-      case DeoptFrame::FrameType::kInlinedArgumentsFrame:
-        size += frame->as_inlined_arguments().arguments().size();
-        break;
       case DeoptFrame::FrameType::kBuiltinContinuationFrame:
         size += frame->as_builtin_continuation().parameters().size() + 1;
         break;
@@ -276,7 +272,7 @@ bool FromConstantToBool(MaglevAssembler* masm, ValueNode* node) {
   return FromConstantToBool(masm->isolate()->AsLocalIsolate(), node);
 }
 
-DeoptInfo::DeoptInfo(Zone* zone, const DeoptFrame top_frame,
+DeoptInfo::DeoptInfo(Zone* zone, DeoptFrame top_frame,
                      compiler::FeedbackSource feedback_to_update)
     : top_frame_(top_frame),
       feedback_to_update_(feedback_to_update),
@@ -289,13 +285,10 @@ DeoptInfo::DeoptInfo(Zone* zone, const DeoptFrame top_frame,
 }
 
 bool LazyDeoptInfo::IsResultRegister(interpreter::Register reg) const {
-  if (V8_LIKELY(result_size() == 1)) {
+  if (V8_LIKELY(result_size_ == 1)) {
     return reg == result_location_;
   }
-  if (result_size() == 0) {
-    return false;
-  }
-  DCHECK_EQ(result_size(), 2);
+  DCHECK_EQ(result_size_, 2);
   return reg == result_location_ ||
          reg == interpreter::Register(result_location_.index() + 1);
 }
@@ -318,38 +311,21 @@ void NodeBase::Print() const {
   std::cout << std::endl;
 }
 
-void ValueNode::SetHint(compiler::InstructionOperand hint) {
-  if (!hint_.IsInvalid()) return;
-  hint_ = hint;
-  if (result_.operand().IsUnallocated()) {
-    auto operand = compiler::UnallocatedOperand::cast(result_.operand());
-    if (operand.HasSameAsInputPolicy()) {
-      input(operand.input_index()).node()->SetHint(hint);
-    }
-  }
-  if (this->Is<Phi>()) {
-    for (Input& input : *this) {
-      if (input.node()->has_id() && input.node()->id() < this->id()) {
-        input.node()->SetHint(hint);
-      }
-    }
-  }
-}
-
-void ValueNode::SetNoSpill() {
+void ValueNode::SetNoSpillOrHint() {
+  DCHECK_EQ(state_, kLastUse);
   DCHECK(!IsConstantNode(opcode()));
 #ifdef DEBUG
-  state_ = kSpill;
+  state_ = kSpillOrHint;
 #endif  // DEBUG
-  spill_ = compiler::InstructionOperand();
+  spill_or_hint_ = compiler::InstructionOperand();
 }
 
 void ValueNode::SetConstantLocation() {
   DCHECK(IsConstantNode(opcode()));
 #ifdef DEBUG
-  state_ = kSpill;
+  state_ = kSpillOrHint;
 #endif  // DEBUG
-  spill_ = compiler::ConstantOperand(
+  spill_or_hint_ = compiler::ConstantOperand(
       compiler::UnallocatedOperand::cast(result().operand())
           .virtual_register());
 }
@@ -460,22 +436,10 @@ void Call::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
   }
 }
 
-void Call::MarkTaggedInputsAsDecompressing() {
-  for (int i = 0; i < input_count(); i++) {
-    input(i).node()->SetTaggedResultNeedsDecompress();
-  }
-}
-
 void CallWithArrayLike::VerifyInputs(
     MaglevGraphLabeller* graph_labeller) const {
   for (int i = 0; i < input_count(); i++) {
     CheckValueInputIs(this, i, ValueRepresentation::kTagged, graph_labeller);
-  }
-}
-
-void CallWithArrayLike::MarkTaggedInputsAsDecompressing() {
-  for (int i = 0; i < input_count(); i++) {
-    input(i).node()->SetTaggedResultNeedsDecompress();
   }
 }
 
@@ -485,21 +449,9 @@ void CallWithSpread::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
   }
 }
 
-void CallWithSpread::MarkTaggedInputsAsDecompressing() {
-  for (int i = 0; i < input_count(); i++) {
-    input(i).node()->SetTaggedResultNeedsDecompress();
-  }
-}
-
 void CallSelf::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
   for (int i = 0; i < input_count(); i++) {
     CheckValueInputIs(this, i, ValueRepresentation::kTagged, graph_labeller);
-  }
-}
-
-void CallSelf::MarkTaggedInputsAsDecompressing() {
-  for (int i = 0; i < input_count(); i++) {
-    input(i).node()->SetTaggedResultNeedsDecompress();
   }
 }
 
@@ -510,21 +462,9 @@ void CallKnownJSFunction::VerifyInputs(
   }
 }
 
-void CallKnownJSFunction::MarkTaggedInputsAsDecompressing() {
-  for (int i = 0; i < input_count(); i++) {
-    input(i).node()->SetTaggedResultNeedsDecompress();
-  }
-}
-
 void Construct::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
   for (int i = 0; i < input_count(); i++) {
     CheckValueInputIs(this, i, ValueRepresentation::kTagged, graph_labeller);
-  }
-}
-
-void Construct::MarkTaggedInputsAsDecompressing() {
-  for (int i = 0; i < input_count(); i++) {
-    input(i).node()->SetTaggedResultNeedsDecompress();
   }
 }
 
@@ -532,12 +472,6 @@ void ConstructWithSpread::VerifyInputs(
     MaglevGraphLabeller* graph_labeller) const {
   for (int i = 0; i < input_count(); i++) {
     CheckValueInputIs(this, i, ValueRepresentation::kTagged, graph_labeller);
-  }
-}
-
-void ConstructWithSpread::MarkTaggedInputsAsDecompressing() {
-  for (int i = 0; i < input_count(); i++) {
-    input(i).node()->SetTaggedResultNeedsDecompress();
   }
 }
 
@@ -570,35 +504,9 @@ void CallBuiltin::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
   }
 }
 
-void CallBuiltin::MarkTaggedInputsAsDecompressing() {
-  auto descriptor = Builtins::CallInterfaceDescriptorFor(builtin());
-  int count = input_count();
-  // Set context.
-  if (descriptor.HasContextParameter()) {
-    input(count - 1).node()->SetTaggedResultNeedsDecompress();
-    count--;
-  }
-  int i = 0;
-  // Set the rest of the tagged inputs.
-  for (; i < count; ++i) {
-    MachineType type = i < descriptor.GetParameterCount()
-                           ? descriptor.GetParameterType(i)
-                           : MachineType::AnyTagged();
-    if (type.IsTagged() && !type.IsTaggedSigned()) {
-      input(i).node()->SetTaggedResultNeedsDecompress();
-    }
-  }
-}
-
 void CallRuntime::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
   for (int i = 0; i < input_count(); i++) {
     CheckValueInputIs(this, i, ValueRepresentation::kTagged, graph_labeller);
-  }
-}
-
-void CallRuntime::MarkTaggedInputsAsDecompressing() {
-  for (int i = 0; i < input_count(); i++) {
-    input(i).node()->SetTaggedResultNeedsDecompress();
   }
 }
 
@@ -1175,12 +1083,7 @@ void LoadTaggedField::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
   Register object = ToRegister(object_input());
   __ AssertNotSmi(object);
-  if (this->decompresses_tagged_result()) {
-    __ LoadTaggedField(ToRegister(result()), object, offset());
-  } else {
-    __ LoadTaggedFieldWithoutDecompressing(ToRegister(result()), object,
-                                           offset());
-  }
+  __ DecompressTagged(ToRegister(result()), FieldMemOperand(object, offset()));
 }
 
 void LoadTaggedFieldByFieldIndex::SetValueLocationConstraints() {
@@ -1621,7 +1524,7 @@ void CheckValue::SetValueLocationConstraints() { UseRegister(target_input()); }
 void CheckValue::GenerateCode(MaglevAssembler* masm,
                               const ProcessingState& state) {
   Register target = ToRegister(target_input());
-  __ CompareTagged(target, value().object());
+  __ Cmp(target, value().object());
   __ EmitEagerDeoptIfNotEqual(DeoptimizeReason::kWrongValue, this);
 }
 
@@ -1638,7 +1541,7 @@ void CheckValueEqualsString::GenerateCode(MaglevAssembler* masm,
   DCHECK_EQ(D::GetRegisterParameter(D::kLeft), ToRegister(target_input()));
   Register target = D::GetRegisterParameter(D::kLeft);
   // Maybe the string is internalized already, do a fast reference check first.
-  __ CompareTagged(target, value().object());
+  __ Cmp(target, value().object());
   __ JumpIf(kEqual, *end, Label::kNear);
 
   __ EmitEagerDeoptIf(__ CheckSmi(target), DeoptimizeReason::kWrongValue, this);
@@ -1684,7 +1587,7 @@ void CheckDynamicValue::GenerateCode(MaglevAssembler* masm,
                                      const ProcessingState& state) {
   Register first = ToRegister(first_input());
   Register second = ToRegister(second_input());
-  __ CompareTagged(first, second);
+  __ CompareInt32(first, second);
   __ EmitEagerDeoptIfNotEqual(DeoptimizeReason::kWrongValue, this);
 }
 
@@ -1818,7 +1721,9 @@ void ConvertReceiver::GenerateCode(MaglevAssembler* masm,
   Label convert_to_object, done;
   Register receiver = ToRegister(receiver_input());
   __ JumpIfSmi(receiver, &convert_to_object, Label::Distance::kNear);
-  __ JumpIfJSAnyIsNotPrimitive(receiver, &done);
+  static_assert(LAST_JS_RECEIVER_TYPE == LAST_TYPE);
+  __ CompareObjectType(receiver, FIRST_JS_RECEIVER_TYPE);
+  __ JumpIf(kUnsignedGreaterThanEqual, &done);
 
   compiler::JSHeapBroker* broker = masm->compilation_info()->broker();
   if (mode_ != ConvertReceiverMode::kNotNullOrUndefined) {
@@ -2295,19 +2200,18 @@ void StoreInArrayLiteralGeneric::GenerateCode(MaglevAssembler* masm,
 
 void GeneratorRestoreRegister::SetValueLocationConstraints() {
   UseRegister(array_input());
-  UseRegister(stale_input());
   DefineAsRegister(this);
-  set_temporaries_needed(1);
+  // TODO(victorgomes): Create a arch-agnostic scratch register scope.
+  set_temporaries_needed(2);
 }
 void GeneratorRestoreRegister::GenerateCode(MaglevAssembler* masm,
                                             const ProcessingState& state) {
   MaglevAssembler::ScratchRegisterScope temps(masm);
   Register temp = temps.Acquire();
   Register array = ToRegister(array_input());
-  Register stale = ToRegister(stale_input());
   Register result_reg = ToRegister(result());
 
-  // The input and the output can alias, if that happens we use a temporary
+  // The input and the output can alias, if that happen we use a temporary
   // register and a move at the end.
   Register value = (array == result_reg ? temp : result_reg);
 
@@ -2316,8 +2220,10 @@ void GeneratorRestoreRegister::GenerateCode(MaglevAssembler* masm,
       value, FieldMemOperand(array, FixedArray::OffsetOfElementAt(index())));
 
   // And trashs it with StaleRegisterConstant.
+  Register scratch = temps.Acquire();
+  __ LoadRoot(scratch, RootIndex::kStaleRegister);
   __ StoreTaggedField(
-      FieldMemOperand(array, FixedArray::OffsetOfElementAt(index())), stale);
+      FieldMemOperand(array, FixedArray::OffsetOfElementAt(index())), scratch);
 
   if (value != result_reg) {
     __ Move(result_reg, value);
@@ -2389,20 +2295,6 @@ void HoleyFloat64Box::GenerateCode(MaglevAssembler* masm,
   __ bind(*done);
 }
 
-void CheckedSmiTagFloat64::SetValueLocationConstraints() {
-  UseRegister(input());
-  DefineAsRegister(this);
-}
-void CheckedSmiTagFloat64::GenerateCode(MaglevAssembler* masm,
-                                        const ProcessingState& state) {
-  DoubleRegister value = ToDoubleRegister(input());
-  Register object = ToRegister(result());
-
-  __ TryTruncateDoubleToInt32(
-      object, value, __ GetDeoptLabel(this, DeoptimizeReason::kNotASmi));
-  __ SmiTagInt32(object, __ GetDeoptLabel(this, DeoptimizeReason::kNotASmi));
-}
-
 void StoreFloat64::SetValueLocationConstraints() {
   UseRegister(object_input());
   UseRegister(value_input());
@@ -2414,21 +2306,6 @@ void StoreFloat64::GenerateCode(MaglevAssembler* masm,
 
   __ AssertNotSmi(object);
   __ Move(FieldMemOperand(object, offset()), value);
-}
-
-void CheckedStoreSmiField::SetValueLocationConstraints() {
-  UseRegister(object_input());
-  UseRegister(value_input());
-}
-void CheckedStoreSmiField::GenerateCode(MaglevAssembler* masm,
-                                        const ProcessingState& state) {
-  Register object = ToRegister(object_input());
-  Register value = ToRegister(value_input());
-
-  Condition is_smi = __ CheckSmi(value);
-  __ EmitEagerDeoptIf(NegateCondition(is_smi), DeoptimizeReason::kNotASmi,
-                      this);
-  __ StoreTaggedField(FieldMemOperand(object, offset()), value);
 }
 
 void StoreTaggedFieldNoWriteBarrier::SetValueLocationConstraints() {
@@ -2467,9 +2344,8 @@ void StringAt::GenerateCode(MaglevAssembler* masm,
   Label cached_one_byte_string;
 
   RegisterSnapshot save_registers = register_snapshot();
-  __ StringCharCodeOrCodePointAt(
-      BuiltinStringPrototypeCharCodeOrCodePointAt::kCharCodeAt, save_registers,
-      char_code, string, index, scratch, &cached_one_byte_string);
+  __ StringCharCodeAt(save_registers, char_code, string, index, scratch,
+                      &cached_one_byte_string);
   __ StringFromCharCode(save_registers, &cached_one_byte_string, result_string,
                         char_code, scratch);
 }
@@ -2670,7 +2546,8 @@ void ToObject::GenerateCode(MaglevAssembler* masm,
   Label call_builtin, done;
   // Avoid the builtin call if {value} is a JSReceiver.
   __ JumpIfSmi(value, &call_builtin, Label::Distance::kNear);
-  __ JumpIfJSAnyIsNotPrimitive(value, &done, Label::Distance::kNear);
+  __ CompareObjectType(value, FIRST_JS_RECEIVER_TYPE);
+  __ JumpIf(kUnsignedGreaterThanEqual, &done, Label::Distance::kNear);
   __ bind(&call_builtin);
   __ CallBuiltin(Builtin::kToObject);
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
@@ -3558,8 +3435,9 @@ void BranchIfJSReceiver::GenerateCode(MaglevAssembler* masm,
                                       const ProcessingState& state) {
   Register value = ToRegister(condition_input());
   __ JumpIfSmi(value, if_false()->label());
-  __ JumpIfJSAnyIsNotPrimitive(value, if_true()->label());
-  __ jmp(if_false()->label());
+  __ CompareObjectType(value, FIRST_JS_RECEIVER_TYPE);
+  __ Branch(kUnsignedGreaterThanEqual, if_true(), if_false(),
+            state.next_block());
 }
 
 void Switch::SetValueLocationConstraints() {
@@ -3615,8 +3493,7 @@ void Float64Constant::PrintParams(std::ostream& os,
     if (value().is_hole_nan()) {
       os << ", the hole";
     } else if (value().get_bits() ==
-               base::bit_cast<uint64_t>(
-                   std::numeric_limits<double>::quiet_NaN())) {
+               Float64(std::numeric_limits<double>::quiet_NaN()).get_bits()) {
       os << ", quiet NaN";
     }
     os << ")";
@@ -3702,18 +3579,6 @@ void AssertInt32::PrintParams(std::ostream& os,
   os << "(" << condition_ << ")";
 }
 
-void BuiltinStringPrototypeCharCodeOrCodePointAt::PrintParams(
-    std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
-  switch (mode_) {
-    case BuiltinStringPrototypeCharCodeOrCodePointAt::kCharCodeAt:
-      os << "(CharCodeAt)";
-      break;
-    case BuiltinStringPrototypeCharCodeOrCodePointAt::kCodePointAt:
-      os << "(CodePointAt)";
-      break;
-  }
-}
-
 void CheckMaps::PrintParams(std::ostream& os,
                             MaglevGraphLabeller* graph_labeller) const {
   os << "(";
@@ -3762,17 +3627,7 @@ void CheckInt32Condition::PrintParams(
 
 void LoadTaggedField::PrintParams(std::ostream& os,
                                   MaglevGraphLabeller* graph_labeller) const {
-  os << "(0x" << std::hex << offset() << std::dec;
-  // Print compression status only after the result is allocated, since that's
-  // when we do decompression marking.
-  if (!result().operand().IsUnallocated()) {
-    if (decompresses_tagged_result()) {
-      os << ", decompressed";
-    } else {
-      os << ", compressed";
-    }
-  }
-  os << ")";
+  os << "(0x" << std::hex << offset() << std::dec << ")";
 }
 
 void LoadDoubleField::PrintParams(std::ostream& os,
@@ -3780,37 +3635,19 @@ void LoadDoubleField::PrintParams(std::ostream& os,
   os << "(0x" << std::hex << offset() << std::dec << ")";
 }
 
-void LoadFixedArrayElement::PrintParams(
-    std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
-  // Print compression status only after the result is allocated, since that's
-  // when we do decompression marking.
-  if (!result().operand().IsUnallocated()) {
-    if (decompresses_tagged_result()) {
-      os << "(decompressed)";
-    } else {
-      os << "(compressed)";
-    }
-  }
-}
-
 void StoreDoubleField::PrintParams(std::ostream& os,
                                    MaglevGraphLabeller* graph_labeller) const {
-  os << "(0x" << std::hex << offset() << std::dec << ")";
+  os << "(" << std::hex << offset() << std::dec << ")";
 }
 
 void StoreFloat64::PrintParams(std::ostream& os,
                                MaglevGraphLabeller* graph_labeller) const {
-  os << "(0x" << std::hex << offset() << std::dec << ")";
-}
-
-void CheckedStoreSmiField::PrintParams(
-    std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
   os << "(" << std::hex << offset() << std::dec << ")";
 }
 
 void StoreTaggedFieldNoWriteBarrier::PrintParams(
     std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
-  os << "(0x" << std::hex << offset() << std::dec << ")";
+  os << "(" << std::hex << offset() << std::dec << ")";
 }
 
 void StoreMap::PrintParams(std::ostream& os,
@@ -3820,7 +3657,7 @@ void StoreMap::PrintParams(std::ostream& os,
 
 void StoreTaggedFieldWithWriteBarrier::PrintParams(
     std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
-  os << "(0x" << std::hex << offset() << std::dec << ")";
+  os << "(" << std::hex << offset() << std::dec << ")";
 }
 
 void LoadNamedGeneric::PrintParams(std::ostream& os,

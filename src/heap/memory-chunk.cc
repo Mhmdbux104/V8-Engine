@@ -5,7 +5,6 @@
 #include "src/heap/memory-chunk.h"
 
 #include "src/base/logging.h"
-#include "src/base/platform/mutex.h"
 #include "src/base/platform/platform.h"
 #include "src/common/globals.h"
 #include "src/heap/basic-memory-chunk.h"
@@ -148,7 +147,6 @@ MemoryChunk::MemoryChunk(Heap* heap, BaseSpace* space, size_t chunk_size,
   page_protection_change_mutex_ = new base::Mutex();
   write_unprotect_counter_ = 0;
   mutex_ = new base::Mutex();
-  shared_mutex_ = new base::SharedMutex();
 
   external_backing_store_bytes_[ExternalBackingStoreType::kArrayBuffer] = 0;
   external_backing_store_bytes_[ExternalBackingStoreType::kExternalString] = 0;
@@ -191,7 +189,7 @@ MemoryChunk::MemoryChunk(Heap* heap, BaseSpace* space, size_t chunk_size,
   // All pages of a shared heap need to be marked with this flag.
   if (owner()->identity() == SHARED_SPACE ||
       owner()->identity() == SHARED_LO_SPACE) {
-    SetFlag(MemoryChunk::IN_WRITABLE_SHARED_SPACE);
+    SetFlag(MemoryChunk::IN_SHARED_HEAP);
   }
 
 #ifdef DEBUG
@@ -210,8 +208,7 @@ void MemoryChunk::SetOldGenerationPageFlags(bool is_marking) {
     SetFlag(MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING);
     SetFlag(MemoryChunk::INCREMENTAL_MARKING);
   } else {
-    if (owner_identity() == SHARED_SPACE ||
-        owner_identity() == SHARED_LO_SPACE) {
+    if (owner_identity() == SHARED_SPACE) {
       // We need to track pointers into the SHARED_SPACE for OLD_TO_SHARED.
       SetFlag(MemoryChunk::POINTERS_TO_HERE_ARE_INTERESTING);
       // No need to track OLD_TO_NEW or OLD_TO_SHARED within the shared space.
@@ -242,10 +239,6 @@ void MemoryChunk::ReleaseAllocatedMemoryNeededForWritableChunk() {
   if (mutex_ != nullptr) {
     delete mutex_;
     mutex_ = nullptr;
-  }
-  if (shared_mutex_) {
-    delete shared_mutex_;
-    shared_mutex_ = nullptr;
   }
   if (page_protection_change_mutex_ != nullptr) {
     delete page_protection_change_mutex_;
@@ -389,7 +382,7 @@ void MemoryChunk::RegisterObjectWithInvalidatedSlots(HeapObject object,
                                                      int new_size) {
   // ByteArray and FixedArray are still invalidated in tests.
   DCHECK(object.IsString() || object.IsByteArray() || object.IsFixedArray());
-  DCHECK(!object.InWritableSharedSpace());
+  DCHECK(!object.InSharedWritableHeap());
   bool skip_slot_recording;
 
   switch (type) {
@@ -436,7 +429,7 @@ MemoryChunk::UpdateInvalidatedObjectSize<OLD_TO_SHARED>(HeapObject object,
 
 template <RememberedSetType type>
 void MemoryChunk::UpdateInvalidatedObjectSize(HeapObject object, int new_size) {
-  DCHECK(!object.InWritableSharedSpace());
+  DCHECK(!object.InSharedWritableHeap());
   DCHECK_GT(new_size, 0);
 
   if (invalidated_slots<type>() == nullptr) return;
@@ -499,8 +492,6 @@ void MemoryChunk::ValidateOffsets(MemoryChunk* chunk) {
       MemoryChunkLayout::kInvalidatedSlotsOffset);
   DCHECK_EQ(reinterpret_cast<Address>(&chunk->mutex_) - chunk->address(),
             MemoryChunkLayout::kMutexOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->shared_mutex_) - chunk->address(),
-            MemoryChunkLayout::kSharedMutexOffset);
   DCHECK_EQ(reinterpret_cast<Address>(&chunk->concurrent_sweeping_) -
                 chunk->address(),
             MemoryChunkLayout::kConcurrentSweepingOffset);

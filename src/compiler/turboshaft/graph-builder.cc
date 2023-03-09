@@ -43,7 +43,6 @@ namespace v8::internal::compiler::turboshaft {
 namespace {
 
 struct GraphBuilder {
-  Isolate* isolate;
   JSHeapBroker* broker;
   Zone* graph_zone;
   Zone* phase_zone;
@@ -297,9 +296,6 @@ OpIndex GraphBuilder::Process(
     const base::SmallVector<int, 16>& predecessor_permutation,
     OpIndex& dominating_frame_state, base::Optional<BailoutReason>* bailout,
     bool is_final_control) {
-  if (Asm().current_block() == nullptr) {
-    return OpIndex::Invalid();
-  }
   __ SetCurrentOrigin(OpIndex::EncodeTurbofanNodeId(node->id()));
   const Operator* op = node->op();
   Operator::Opcode opcode = op->opcode();
@@ -707,26 +703,24 @@ OpIndex GraphBuilder::Process(
       return input;
     }
 
-#define CONVERT_TO_OBJECT_CASE(name, kind, input_rep, input_interpretation) \
-  case IrOpcode::k##name:                                                   \
-    return __ ConvertToObject(                                              \
-        Map(node->InputAt(0)), ConvertToObjectOp::Kind::k##kind,            \
-        input_rep::Rep,                                                     \
-        ConvertToObjectOp::InputInterpretation::k##input_interpretation,    \
+#define CHANGE_CASE(name, kind, input_rep, input_interpretation)         \
+  case IrOpcode::k##name:                                                \
+    return __ ConvertToObject(                                           \
+        Map(node->InputAt(0)), ConvertToObjectOp::Kind::k##kind,         \
+        input_rep::Rep,                                                  \
+        ConvertToObjectOp::InputInterpretation::k##input_interpretation, \
         CheckForMinusZeroMode::kDontCheckForMinusZero);
-      CONVERT_TO_OBJECT_CASE(ChangeInt32ToTagged, Number, Word32, Signed)
-      CONVERT_TO_OBJECT_CASE(ChangeUint32ToTagged, Number, Word32, Unsigned)
-      CONVERT_TO_OBJECT_CASE(ChangeInt64ToTagged, Number, Word64, Signed)
-      CONVERT_TO_OBJECT_CASE(ChangeUint64ToTagged, Number, Word64, Unsigned)
-      CONVERT_TO_OBJECT_CASE(ChangeFloat64ToTaggedPointer, HeapNumber, Float64,
-                             Signed)
-      CONVERT_TO_OBJECT_CASE(ChangeInt64ToBigInt, BigInt, Word64, Signed)
-      CONVERT_TO_OBJECT_CASE(ChangeUint64ToBigInt, BigInt, Word64, Unsigned)
-      CONVERT_TO_OBJECT_CASE(ChangeInt31ToTaggedSigned, Smi, Word32, Signed)
-      CONVERT_TO_OBJECT_CASE(ChangeBitToTagged, Boolean, Word32, Signed)
-      CONVERT_TO_OBJECT_CASE(StringFromSingleCharCode, String, Word32, CharCode)
-      CONVERT_TO_OBJECT_CASE(StringFromSingleCodePoint, String, Word32,
-                             CodePoint)
+      CHANGE_CASE(ChangeInt32ToTagged, Number, Word32, Signed)
+      CHANGE_CASE(ChangeUint32ToTagged, Number, Word32, Unsigned)
+      CHANGE_CASE(ChangeInt64ToTagged, Number, Word64, Signed)
+      CHANGE_CASE(ChangeUint64ToTagged, Number, Word64, Unsigned)
+      CHANGE_CASE(ChangeFloat64ToTaggedPointer, HeapNumber, Float64, Signed)
+      CHANGE_CASE(ChangeInt64ToBigInt, BigInt, Word64, Signed)
+      CHANGE_CASE(ChangeUint64ToBigInt, BigInt, Word64, Unsigned)
+      CHANGE_CASE(ChangeInt31ToTaggedSigned, Smi, Word32, Signed)
+      CHANGE_CASE(ChangeBitToTagged, Boolean, Word32, Signed)
+      CHANGE_CASE(StringFromSingleCharCode, String, Word32, CharCode)
+      CHANGE_CASE(StringFromSingleCodePoint, String, Word32, CodePoint)
 
     case IrOpcode::kChangeFloat64ToTagged:
       return __ ConvertToObject(Map(node->InputAt(0)),
@@ -734,119 +728,7 @@ OpIndex GraphBuilder::Process(
                                 RegisterRepresentation::Float64(),
                                 ConvertToObjectOp::InputInterpretation::kSigned,
                                 CheckMinusZeroModeOf(node->op()));
-#undef CONVERT_TO_OBJECT_CASE
-
-#define CONVERT_OBJECT_TO_PRIMITIVE_CASE(name, kind, input_assumptions)   \
-  case IrOpcode::k##name:                                                 \
-    return __ ConvertObjectToPrimitive(                                   \
-        Map(node->InputAt(0)), ConvertObjectToPrimitiveOp::Kind::k##kind, \
-        ConvertObjectToPrimitiveOp::InputAssumptions::k##input_assumptions);
-      CONVERT_OBJECT_TO_PRIMITIVE_CASE(ChangeTaggedSignedToInt32, Int32, Smi)
-      CONVERT_OBJECT_TO_PRIMITIVE_CASE(ChangeTaggedSignedToInt64, Int64, Smi)
-      CONVERT_OBJECT_TO_PRIMITIVE_CASE(ChangeTaggedToBit, Bit, Object)
-      CONVERT_OBJECT_TO_PRIMITIVE_CASE(ChangeTaggedToInt32, Int32,
-                                       NumberOrOddball)
-      CONVERT_OBJECT_TO_PRIMITIVE_CASE(ChangeTaggedToUint32, Uint32,
-                                       NumberOrOddball)
-      CONVERT_OBJECT_TO_PRIMITIVE_CASE(ChangeTaggedToInt64, Int64,
-                                       NumberOrOddball)
-#undef CONVERT_OBJECT_TO_PRIMITIVE_CASE
-
-#define CHANGE_OR_DEOPT_INT_CASE(kind)                                     \
-  case IrOpcode::kChecked##kind: {                                         \
-    DCHECK(dominating_frame_state.valid());                                \
-    const CheckParameters& params = CheckParametersOf(node->op());         \
-    return __ ChangeOrDeopt(Map(node->InputAt(0)), dominating_frame_state, \
-                            ChangeOrDeoptOp::Kind::k##kind,                \
-                            CheckForMinusZeroMode::kDontCheckForMinusZero, \
-                            params.feedback());                            \
-  }
-      CHANGE_OR_DEOPT_INT_CASE(Uint32ToInt32)
-      CHANGE_OR_DEOPT_INT_CASE(Int64ToInt32)
-      CHANGE_OR_DEOPT_INT_CASE(Uint64ToInt32)
-      CHANGE_OR_DEOPT_INT_CASE(Uint64ToInt64)
-#undef CHANGE_OR_DEOPT_INT_CASE
-
-    case IrOpcode::kCheckedFloat64ToInt32: {
-      DCHECK(dominating_frame_state.valid());
-      const CheckMinusZeroParameters& params =
-          CheckMinusZeroParametersOf(node->op());
-      return __ ChangeOrDeopt(Map(node->InputAt(0)), dominating_frame_state,
-                              ChangeOrDeoptOp::Kind::kFloat64ToInt32,
-                              params.mode(), params.feedback());
-    }
-
-    case IrOpcode::kCheckedFloat64ToInt64: {
-      DCHECK(dominating_frame_state.valid());
-      const CheckMinusZeroParameters& params =
-          CheckMinusZeroParametersOf(node->op());
-      return __ ChangeOrDeopt(Map(node->InputAt(0)), dominating_frame_state,
-                              ChangeOrDeoptOp::Kind::kFloat64ToInt64,
-                              params.mode(), params.feedback());
-    }
-
-    case IrOpcode::kCheckedTaggedToInt32: {
-      DCHECK(dominating_frame_state.valid());
-      const CheckMinusZeroParameters& params =
-          CheckMinusZeroParametersOf(node->op());
-      return __ ConvertObjectToPrimitiveOrDeopt(
-          Map(node->InputAt(0)), dominating_frame_state,
-          ConvertObjectToPrimitiveOrDeoptOp::ObjectKind::kNumber,
-          ConvertObjectToPrimitiveOrDeoptOp::PrimitiveKind::kInt32,
-          params.mode(), params.feedback());
-    }
-
-    case IrOpcode::kCheckedTaggedToInt64: {
-      DCHECK(dominating_frame_state.valid());
-      const CheckMinusZeroParameters& params =
-          CheckMinusZeroParametersOf(node->op());
-      return __ ConvertObjectToPrimitiveOrDeopt(
-          Map(node->InputAt(0)), dominating_frame_state,
-          ConvertObjectToPrimitiveOrDeoptOp::ObjectKind::kNumber,
-          ConvertObjectToPrimitiveOrDeoptOp::PrimitiveKind::kInt64,
-          params.mode(), params.feedback());
-    }
-
-    case IrOpcode::kCheckedTaggedToFloat64: {
-      DCHECK(dominating_frame_state.valid());
-      const CheckTaggedInputParameters& params =
-          CheckTaggedInputParametersOf(node->op());
-      ConvertObjectToPrimitiveOrDeoptOp::ObjectKind from_kind;
-      switch (params.mode()) {
-#define CASE(mode)                                                      \
-  case CheckTaggedInputMode::k##mode:                                   \
-    from_kind = ConvertObjectToPrimitiveOrDeoptOp::ObjectKind::k##mode; \
-    break;
-        CASE(Number)
-        CASE(NumberOrBoolean)
-        CASE(NumberOrOddball)
-#undef CASE
-      }
-      return __ ConvertObjectToPrimitiveOrDeopt(
-          Map(node->InputAt(0)), dominating_frame_state, from_kind,
-          ConvertObjectToPrimitiveOrDeoptOp::PrimitiveKind::kFloat64,
-          CheckForMinusZeroMode::kDontCheckForMinusZero, params.feedback());
-    }
-
-    case IrOpcode::kCheckedTaggedToArrayIndex: {
-      DCHECK(dominating_frame_state.valid());
-      const CheckParameters& params = CheckParametersOf(node->op());
-      return __ ConvertObjectToPrimitiveOrDeopt(
-          Map(node->InputAt(0)), dominating_frame_state,
-          ConvertObjectToPrimitiveOrDeoptOp::ObjectKind::kNumberOrString,
-          ConvertObjectToPrimitiveOrDeoptOp::PrimitiveKind::kArrayIndex,
-          CheckForMinusZeroMode::kCheckForMinusZero, params.feedback());
-    }
-
-    case IrOpcode::kCheckedTaggedSignedToInt32: {
-      DCHECK(dominating_frame_state.valid());
-      const CheckParameters& params = CheckParametersOf(node->op());
-      return __ ConvertObjectToPrimitiveOrDeopt(
-          Map(node->InputAt(0)), dominating_frame_state,
-          ConvertObjectToPrimitiveOrDeoptOp::ObjectKind::kSmi,
-          ConvertObjectToPrimitiveOrDeoptOp::PrimitiveKind::kInt32,
-          CheckForMinusZeroMode::kDontCheckForMinusZero, params.feedback());
-    }
+#undef CHANGE_CASE
 
     case IrOpcode::kSelect: {
       OpIndex cond = Map(node->InputAt(0));
@@ -1056,9 +938,11 @@ OpIndex GraphBuilder::Process(
         *bailout = BailoutReason::kTooManyArguments;
         return OpIndex::Invalid();
       }
-      return __ FrameState(builder.Inputs(), builder.inlined(),
-                           builder.AllocateFrameStateData(
-                               frame_state.frame_state_info(), graph_zone));
+      dominating_frame_state =
+          __ FrameState(builder.Inputs(), builder.inlined(),
+                        builder.AllocateFrameStateData(
+                            frame_state.frame_state_info(), graph_zone));
+      return dominating_frame_state;
     }
 
     case IrOpcode::kDeoptimizeIf:
@@ -1092,7 +976,12 @@ OpIndex GraphBuilder::Process(
       __ Return(Map(pop_count), base::VectorOf(return_values));
       return OpIndex::Invalid();
     }
+
     case IrOpcode::kUnreachable:
+      for (Node* use : node->uses()) {
+        CHECK_EQ(use->opcode(), IrOpcode::kThrow);
+      }
+      return OpIndex::Invalid();
     case IrOpcode::kThrow:
       __ Unreachable();
       return OpIndex::Invalid();
@@ -1559,40 +1448,6 @@ OpIndex GraphBuilder::Process(
       return BuildUint32Mod(lhs, rhs);
     }
 
-#define BIGINT_BINOP_CASE(op, kind)                                     \
-  case IrOpcode::kBigInt##op:                                           \
-    DCHECK(dominating_frame_state.valid());                             \
-    return __ BigIntBinop(Map(node->InputAt(0)), Map(node->InputAt(1)), \
-                          dominating_frame_state,                       \
-                          BigIntBinopOp::Kind::k##kind);
-      BIGINT_BINOP_CASE(Add, Add)
-      BIGINT_BINOP_CASE(Subtract, Sub)
-      BIGINT_BINOP_CASE(Multiply, Mul)
-      BIGINT_BINOP_CASE(Divide, Div)
-      BIGINT_BINOP_CASE(Modulus, Mod)
-      BIGINT_BINOP_CASE(BitwiseAnd, BitwiseAnd)
-      BIGINT_BINOP_CASE(BitwiseOr, BitwiseOr)
-      BIGINT_BINOP_CASE(BitwiseXor, BitwiseXor)
-      BIGINT_BINOP_CASE(ShiftLeft, ShiftLeft)
-      BIGINT_BINOP_CASE(ShiftRight, ShiftRightArithmetic)
-#undef BIGINT_BINOP_CASE
-
-    case IrOpcode::kBigIntEqual:
-      return __ BigIntEqual(Map(node->InputAt(0)), Map(node->InputAt(1)));
-
-    case IrOpcode::kBigIntLessThan:
-      return __ BigIntLessThan(Map(node->InputAt(0)), Map(node->InputAt(1)));
-    case IrOpcode::kBigIntLessThanOrEqual:
-      return __ BigIntLessThanOrEqual(Map(node->InputAt(0)),
-                                      Map(node->InputAt(1)));
-
-    case IrOpcode::kBigIntNegate:
-      return __ BigIntNegate(Map(node->InputAt(0)));
-
-    case IrOpcode::kLoadRootRegister:
-      // Inlined usage of wasm root register operation in JS.
-      return assembler.ReduceLoadRootRegister();
-
     case IrOpcode::kBeginRegion:
       return OpIndex::Invalid();
     case IrOpcode::kFinishRegion:
@@ -1613,8 +1468,7 @@ base::Optional<BailoutReason> BuildGraph(JSHeapBroker* broker,
                                          Graph* graph, Linkage* linkage,
                                          SourcePositionTable* source_positions,
                                          NodeOriginTable* origins) {
-  GraphBuilder builder{isolate,
-                       broker,
+  GraphBuilder builder{broker,
                        graph_zone,
                        phase_zone,
                        *schedule,

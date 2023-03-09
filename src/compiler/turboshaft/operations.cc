@@ -21,8 +21,6 @@
 
 namespace v8::internal::compiler::turboshaft {
 
-void Print(const Operation& op) { std::cout << op << "\n"; }
-
 bool AllowImplicitRepresentationChange(RegisterRepresentation actual_rep,
                                        RegisterRepresentation expected_rep) {
   if (actual_rep == expected_rep) {
@@ -81,8 +79,7 @@ bool ValidOpInputRep(
     if (*projection_index < input_reps.size()) {
       input_rep = input_reps[*projection_index];
     } else {
-      std::cerr << "Turboshaft operation has input #" << input
-                << " with wrong arity.\n";
+      std::cerr << "Turboshaft operation has input with wrong arity.\n";
       std::cerr << "Input has results " << PrintCollection(input_reps)
                 << ", but expected at least " << *projection_index
                 << " results.\n";
@@ -91,8 +88,7 @@ bool ValidOpInputRep(
   } else if (input_reps.size() == 1) {
     input_rep = input_reps[0];
   } else {
-    std::cerr << "Turboshaft operation has input #" << input
-              << " with wrong arity.\n";
+    std::cerr << "Turboshaft operation has input with wrong arity.\n";
     std::cerr << "Expected a single output but found " << input_reps.size()
               << ".\n";
     return false;
@@ -102,8 +98,7 @@ bool ValidOpInputRep(
       return true;
     }
   }
-  std::cerr << "Turboshaft operation has input #" << input
-            << " with wrong representation.\n";
+  std::cerr << "Turboshaft operation has input with wrong representation.\n";
   std::cerr << "Expected " << (expected_reps.size() > 1 ? "one of " : "")
             << PrintCollection(expected_reps).WithoutBrackets() << " but found "
             << input_rep << ".\n";
@@ -313,23 +308,6 @@ std::ostream& operator<<(std::ostream& os, ChangeOp::Kind kind) {
       return os << "SignExtend";
     case ChangeOp::Kind::kBitcast:
       return os << "Bitcast";
-  }
-}
-
-std::ostream& operator<<(std::ostream& os, ChangeOrDeoptOp::Kind kind) {
-  switch (kind) {
-    case ChangeOrDeoptOp::Kind::kUint32ToInt32:
-      return os << "Uint32ToInt32";
-    case ChangeOrDeoptOp::Kind::kInt64ToInt32:
-      return os << "Int64ToInt32";
-    case ChangeOrDeoptOp::Kind::kUint64ToInt32:
-      return os << "Uint64ToInt32";
-    case ChangeOrDeoptOp::Kind::kUint64ToInt64:
-      return os << "Uint64ToInt64";
-    case ChangeOrDeoptOp::Kind::kFloat64ToInt32:
-      return os << "Float64ToInt32";
-    case ChangeOrDeoptOp::Kind::kFloat64ToInt64:
-      return os << "Float64ToInt64";
   }
 }
 
@@ -789,63 +767,6 @@ std::ostream& operator<<(
   }
 }
 
-std::ostream& operator<<(std::ostream& os,
-                         ConvertObjectToPrimitiveOp::Kind kind) {
-  switch (kind) {
-    case ConvertObjectToPrimitiveOp::Kind::kInt32:
-      return os << "Int32";
-    case ConvertObjectToPrimitiveOp::Kind::kInt64:
-      return os << "Int64";
-    case ConvertObjectToPrimitiveOp::Kind::kUint32:
-      return os << "Uint32";
-    case ConvertObjectToPrimitiveOp::Kind::kBit:
-      return os << "Bit";
-  }
-}
-
-std::ostream& operator<<(
-    std::ostream& os,
-    ConvertObjectToPrimitiveOp::InputAssumptions input_assumptions) {
-  switch (input_assumptions) {
-    case ConvertObjectToPrimitiveOp::InputAssumptions::kObject:
-      return os << "Object";
-    case ConvertObjectToPrimitiveOp::InputAssumptions::kSmi:
-      return os << "Smi";
-    case ConvertObjectToPrimitiveOp::InputAssumptions::kNumberOrOddball:
-      return os << "NumberOrOddball";
-  }
-}
-
-std::ostream& operator<<(
-    std::ostream& os, ConvertObjectToPrimitiveOrDeoptOp::PrimitiveKind kind) {
-  switch (kind) {
-    case ConvertObjectToPrimitiveOrDeoptOp::PrimitiveKind::kInt32:
-      return os << "Int32";
-    case ConvertObjectToPrimitiveOrDeoptOp::PrimitiveKind::kInt64:
-      return os << "Int64";
-    case ConvertObjectToPrimitiveOrDeoptOp::PrimitiveKind::kFloat64:
-      return os << "Float64";
-    case ConvertObjectToPrimitiveOrDeoptOp::PrimitiveKind::kArrayIndex:
-      return os << "ArrayIndex";
-  }
-}
-
-std::ostream& operator<<(std::ostream& os,
-                         ConvertObjectToPrimitiveOrDeoptOp::ObjectKind kind) {
-  switch (kind) {
-    case ConvertObjectToPrimitiveOrDeoptOp::ObjectKind::kNumber:
-      return os << "Number";
-    case ConvertObjectToPrimitiveOrDeoptOp::ObjectKind::kNumberOrBoolean:
-      return os << "NumberOrBoolean";
-    case ConvertObjectToPrimitiveOrDeoptOp::ObjectKind::kNumberOrOddball:
-      return os << "NumberOrOddball";
-    case ConvertObjectToPrimitiveOrDeoptOp::ObjectKind::kNumberOrString:
-      return os << "NumberOrString";
-    case ConvertObjectToPrimitiveOrDeoptOp::ObjectKind::kSmi:
-      return os << "Smi";
-  }
-}
-
 std::ostream& operator<<(std::ostream& os, NewArrayOp::Kind kind) {
   switch (kind) {
     case NewArrayOp::Kind::kDouble:
@@ -861,47 +782,6 @@ std::ostream& operator<<(std::ostream& os, DoubleArrayMinMaxOp::Kind kind) {
       return os << "Min";
     case DoubleArrayMinMaxOp::Kind::kMax:
       return os << "Max";
-  }
-}
-
-std::ostream& operator<<(std::ostream& os, BigIntBinopOp::Kind kind) {
-  switch (kind) {
-    case BigIntBinopOp::Kind::kAdd:
-      return os << "Add";
-    case BigIntBinopOp::Kind::kSub:
-      return os << "Sub";
-    case BigIntBinopOp::Kind::kMul:
-      return os << "Mul";
-    case BigIntBinopOp::Kind::kDiv:
-      return os << "Div";
-    case BigIntBinopOp::Kind::kMod:
-      return os << "Mod";
-    case BigIntBinopOp::Kind::kBitwiseAnd:
-      return os << "BitwiseAnd";
-    case BigIntBinopOp::Kind::kBitwiseOr:
-      return os << "BitwiseOr";
-    case BigIntBinopOp::Kind::kBitwiseXor:
-      return os << "BitwiseXor";
-    case BigIntBinopOp::Kind::kShiftLeft:
-      return os << "ShiftLeft";
-    case BigIntBinopOp::Kind::kShiftRightArithmetic:
-      return os << "ShiftRightArithmetic";
-  }
-}
-
-std::ostream& operator<<(std::ostream& os, BigIntComparisonOp::Kind kind) {
-  switch (kind) {
-    case BigIntComparisonOp::Kind::kLessThan:
-      return os << "LessThan";
-    case BigIntComparisonOp::Kind::kLessThanOrEqual:
-      return os << "LessThanOrEqual";
-  }
-}
-
-std::ostream& operator<<(std::ostream& os, BigIntUnaryOp::Kind kind) {
-  switch (kind) {
-    case BigIntUnaryOp::Kind::kNegate:
-      return os << "Negate";
   }
 }
 

@@ -46,7 +46,6 @@ namespace v8::internal::compiler::turboshaft {
 class Block;
 struct FrameStateData;
 class Graph;
-struct FrameStateOp;
 
 // DEFINING NEW OPERATIONS
 // =======================
@@ -79,7 +78,6 @@ struct FrameStateOp;
   V(Equal)                           \
   V(Comparison)                      \
   V(Change)                          \
-  V(ChangeOrDeopt)                   \
   V(TryChange)                       \
   V(Float64InsertWord32)             \
   V(TaggedBitcast)                   \
@@ -116,20 +114,12 @@ struct FrameStateOp;
   V(CheckTurboshaftTypeOf)           \
   V(ObjectIs)                        \
   V(ConvertToObject)                 \
-  V(ConvertObjectToPrimitive)        \
-  V(ConvertObjectToPrimitiveOrDeopt) \
   V(Tag)                             \
   V(Untag)                           \
   V(NewConsString)                   \
   V(NewArray)                        \
   V(DoubleArrayMinMax)               \
-  V(LoadFieldByIndex)                \
-  V(DebugBreak)                      \
-  V(BigIntBinop)                     \
-  V(BigIntEqual)                     \
-  V(BigIntComparison)                \
-  V(BigIntUnary)                     \
-  V(LoadRootRegister)
+  V(LoadFieldByIndex)
 
 enum class Opcode : uint8_t {
 #define ENUM_CONSTANT(Name) k##Name,
@@ -299,7 +289,7 @@ std::ostream& operator<<(std::ostream& os, OperationPrintStyle op);
 inline std::ostream& operator<<(std::ostream& os, const Operation& op) {
   return os << OperationPrintStyle{op};
 }
-void Print(const Operation& op);
+inline void Print(const Operation& op) { std::cout << op << "\n"; }
 
 OperationStorageSlot* AllocateOpStorage(Graph* graph, size_t slot_count);
 const Operation& Get(const Graph& graph, OpIndex index);
@@ -1111,73 +1101,9 @@ struct ChangeOp : FixedArityOperationT<1, ChangeOp> {
 std::ostream& operator<<(std::ostream& os, ChangeOp::Kind kind);
 std::ostream& operator<<(std::ostream& os, ChangeOp::Assumption assumption);
 
-struct ChangeOrDeoptOp : FixedArityOperationT<2, ChangeOrDeoptOp> {
-  enum class Kind : uint8_t {
-    kUint32ToInt32,
-    kInt64ToInt32,
-    kUint64ToInt32,
-    kUint64ToInt64,
-    kFloat64ToInt32,
-    kFloat64ToInt64,
-  };
-  Kind kind;
-  CheckForMinusZeroMode minus_zero_mode;
-  FeedbackSource feedback;
-
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
-  base::Vector<const RegisterRepresentation> outputs_rep() const {
-    switch (kind) {
-      case Kind::kUint32ToInt32:
-      case Kind::kInt64ToInt32:
-      case Kind::kUint64ToInt32:
-      case Kind::kFloat64ToInt32:
-        return RepVector<RegisterRepresentation::Word32()>();
-      case Kind::kUint64ToInt64:
-      case Kind::kFloat64ToInt64:
-        return RepVector<RegisterRepresentation::Word64()>();
-    }
-  }
-
-  OpIndex input() const { return Base::input(0); }
-  OpIndex frame_state() const { return Base::input(1); }
-
-  ChangeOrDeoptOp(OpIndex input, OpIndex frame_state, Kind kind,
-                  CheckForMinusZeroMode minus_zero_mode,
-                  const FeedbackSource& feedback)
-      : Base(input, frame_state),
-        kind(kind),
-        minus_zero_mode(minus_zero_mode),
-        feedback(feedback) {}
-
-  void Validate(const Graph& graph) const {
-    switch (kind) {
-      case Kind::kUint32ToInt32:
-        DCHECK(
-            ValidOpInputRep(graph, input(), RegisterRepresentation::Word32()));
-        break;
-      case Kind::kInt64ToInt32:
-      case Kind::kUint64ToInt32:
-      case Kind::kUint64ToInt64:
-        DCHECK(
-            ValidOpInputRep(graph, input(), RegisterRepresentation::Word64()));
-        break;
-      case Kind::kFloat64ToInt32:
-      case Kind::kFloat64ToInt64:
-        DCHECK(
-            ValidOpInputRep(graph, input(), RegisterRepresentation::Float64()));
-        break;
-    }
-    DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
-  }
-  auto options() const { return std::tuple{kind, minus_zero_mode, feedback}; }
-};
-std::ostream& operator<<(std::ostream& os, ChangeOrDeoptOp::Kind kind);
-
 // Perform a conversion and return a pair of the result and a bit if it was
 // successful.
 struct TryChangeOp : FixedArityOperationT<1, TryChangeOp> {
-  static constexpr uint32_t kSuccessValue = 1;
-  static constexpr uint32_t kFailureValue = 0;
   enum class Kind : uint8_t {
     // The result of the truncation is undefined if the result is out of range.
     kSignedFloatTruncateOverflowUndefined,
@@ -1254,9 +1180,10 @@ struct TaggedBitcastOp : FixedArityOperationT<1, TaggedBitcastOp> {
       : Base(input), from(from), to(to) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK((from == WordPtr() && to == Tagged()) ||
-           (from == Tagged() && to == WordPtr()) ||
-           (from == Compressed() && to == Word32()));
+    DCHECK((from == RegisterRepresentation::PointerSized() &&
+            to == RegisterRepresentation::Tagged()) ||
+           (from == RegisterRepresentation::Tagged() &&
+            to == RegisterRepresentation::PointerSized()));
     DCHECK(ValidOpInputRep(graph, input(), from));
   }
   auto options() const { return std::tuple{from, to}; }
@@ -2542,112 +2469,6 @@ struct ConvertToObjectOp : FixedArityOperationT<1, ConvertToObjectOp> {
 };
 std::ostream& operator<<(std::ostream& os, ConvertToObjectOp::Kind kind);
 
-struct ConvertObjectToPrimitiveOp
-    : FixedArityOperationT<1, ConvertObjectToPrimitiveOp> {
-  enum class Kind : uint8_t {
-    kInt32,
-    kInt64,
-    kUint32,
-    kBit,
-  };
-  enum class InputAssumptions : uint8_t {
-    kObject,
-    kSmi,
-    kNumberOrOddball,
-  };
-  Kind kind;
-  InputAssumptions input_assumptions;
-
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
-  base::Vector<const RegisterRepresentation> outputs_rep() const {
-    switch (kind) {
-      case Kind::kInt32:
-      case Kind::kUint32:
-      case Kind::kBit:
-        return RepVector<RegisterRepresentation::Word32()>();
-      case Kind::kInt64:
-        return RepVector<RegisterRepresentation::Word64()>();
-    }
-  }
-
-  OpIndex input() const { return Base::input(0); }
-
-  ConvertObjectToPrimitiveOp(OpIndex input, Kind kind,
-                             InputAssumptions input_assumptions)
-      : Base(input), kind(kind), input_assumptions(input_assumptions) {}
-  void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, input(), RegisterRepresentation::Tagged()));
-  }
-
-  auto options() const { return std::tuple{kind, input_assumptions}; }
-};
-std::ostream& operator<<(std::ostream& os,
-                         ConvertObjectToPrimitiveOp::Kind kind);
-std::ostream& operator<<(
-    std::ostream& os,
-    ConvertObjectToPrimitiveOp::InputAssumptions input_assumptions);
-
-struct ConvertObjectToPrimitiveOrDeoptOp
-    : FixedArityOperationT<2, ConvertObjectToPrimitiveOrDeoptOp> {
-  enum class PrimitiveKind : uint8_t {
-    kInt32,
-    kInt64,
-    kFloat64,
-    kArrayIndex,
-  };
-  enum class ObjectKind : uint8_t {
-    kNumber,
-    kNumberOrBoolean,
-    kNumberOrOddball,
-    kNumberOrString,
-    kSmi,
-  };
-  ObjectKind from_kind;
-  PrimitiveKind to_kind;
-  CheckForMinusZeroMode minus_zero_mode;
-  FeedbackSource feedback;
-
-  static constexpr OpProperties properties = OpProperties::ReadingAndCanAbort();
-  base::Vector<const RegisterRepresentation> outputs_rep() const {
-    switch (to_kind) {
-      case PrimitiveKind::kInt32:
-        return RepVector<RegisterRepresentation::Word32()>();
-      case PrimitiveKind::kInt64:
-        return RepVector<RegisterRepresentation::Word64()>();
-      case PrimitiveKind::kFloat64:
-        return RepVector<RegisterRepresentation::Float64()>();
-      case PrimitiveKind::kArrayIndex:
-        return Is64() ? RepVector<RegisterRepresentation::Word64()>()
-                      : RepVector<RegisterRepresentation::Word32()>();
-    }
-  }
-
-  OpIndex input() const { return Base::input(0); }
-  OpIndex frame_state() const { return Base::input(1); }
-
-  ConvertObjectToPrimitiveOrDeoptOp(OpIndex input, OpIndex frame_state,
-                                    ObjectKind from_kind, PrimitiveKind to_kind,
-                                    CheckForMinusZeroMode minus_zero_mode,
-                                    const FeedbackSource& feedback)
-      : Base(input, frame_state),
-        from_kind(from_kind),
-        to_kind(to_kind),
-        minus_zero_mode(minus_zero_mode),
-        feedback(feedback) {}
-  void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, input(), RegisterRepresentation::Tagged()));
-    DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
-  }
-
-  auto options() const {
-    return std::tuple{from_kind, to_kind, minus_zero_mode, feedback};
-  }
-};
-std::ostream& operator<<(std::ostream& os,
-                         ConvertObjectToPrimitiveOrDeoptOp::ObjectKind kind);
-std::ostream& operator<<(std::ostream& os,
-                         ConvertObjectToPrimitiveOrDeoptOp::PrimitiveKind kind);
-
 enum class TagKind {
   kSmiTag,
 };
@@ -2785,136 +2606,6 @@ struct LoadFieldByIndexOp : FixedArityOperationT<2, LoadFieldByIndexOp> {
   }
 
   auto options() const { return std::tuple{}; }
-};
-
-struct DebugBreakOp : FixedArityOperationT<0, DebugBreakOp> {
-  static constexpr OpProperties properties = OpProperties::AnySideEffects();
-  base::Vector<const RegisterRepresentation> outputs_rep() const {
-    return RepVector<>();
-  }
-
-  DebugBreakOp() : Base() {}
-  void Validate(const Graph& graph) const {}
-
-  auto options() const { return std::tuple{}; }
-};
-
-struct BigIntBinopOp : FixedArityOperationT<3, BigIntBinopOp> {
-  enum class Kind : uint8_t {
-    kAdd,
-    kSub,
-    kMul,
-    kDiv,
-    kMod,
-    kBitwiseAnd,
-    kBitwiseOr,
-    kBitwiseXor,
-    kShiftLeft,
-    kShiftRightArithmetic,
-  };
-  Kind kind;
-
-  // TODO(nicohartmann@): Maybe we can specify more precise properties here.
-  // These operations can deopt (abort), allocate and read immutable data.
-  static constexpr OpProperties properties = OpProperties::AnySideEffects();
-  base::Vector<const RegisterRepresentation> outputs_rep() const {
-    return RepVector<RegisterRepresentation::Tagged()>();
-  }
-
-  OpIndex left() const { return Base::input(0); }
-  OpIndex right() const { return Base::input(1); }
-  OpIndex frame_state() const { return Base::input(2); }
-
-  BigIntBinopOp(OpIndex left, OpIndex right, OpIndex frame_state, Kind kind)
-      : Base(left, right, frame_state), kind(kind) {}
-  void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, left(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, right(), RegisterRepresentation::Tagged()));
-    DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
-  }
-
-  auto options() const { return std::tuple{kind}; }
-};
-std::ostream& operator<<(std::ostream& os, BigIntBinopOp::Kind kind);
-
-struct BigIntEqualOp : FixedArityOperationT<2, BigIntEqualOp> {
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
-  base::Vector<const RegisterRepresentation> outputs_rep() const {
-    return RepVector<RegisterRepresentation::Tagged()>();
-  }
-
-  OpIndex left() const { return Base::input(0); }
-  OpIndex right() const { return Base::input(1); }
-
-  BigIntEqualOp(OpIndex left, OpIndex right) : Base(left, right) {}
-
-  void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, left(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, right(), RegisterRepresentation::Tagged()));
-  }
-
-  auto options() const { return std::tuple{}; }
-};
-
-struct BigIntComparisonOp : FixedArityOperationT<2, BigIntComparisonOp> {
-  enum class Kind : uint8_t {
-    kLessThan,
-    kLessThanOrEqual,
-  };
-  Kind kind;
-
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
-  base::Vector<const RegisterRepresentation> outputs_rep() const {
-    return RepVector<RegisterRepresentation::Tagged()>();
-  }
-
-  OpIndex left() const { return Base::input(0); }
-  OpIndex right() const { return Base::input(1); }
-
-  BigIntComparisonOp(OpIndex left, OpIndex right, Kind kind)
-      : Base(left, right), kind(kind) {}
-
-  void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, left(), RegisterRepresentation::Tagged()));
-    DCHECK(ValidOpInputRep(graph, right(), RegisterRepresentation::Tagged()));
-  }
-
-  auto options() const { return std::tuple{kind}; }
-};
-std::ostream& operator<<(std::ostream& os, BigIntComparisonOp::Kind kind);
-
-struct BigIntUnaryOp : FixedArityOperationT<1, BigIntUnaryOp> {
-  enum class Kind : uint8_t {
-    kNegate,
-  };
-  Kind kind;
-
-  static constexpr OpProperties properties = OpProperties::PureMayAllocate();
-  base::Vector<const RegisterRepresentation> outputs_rep() const {
-    return RepVector<RegisterRepresentation::Tagged()>();
-  }
-
-  OpIndex input() const { return Base::input(0); }
-
-  BigIntUnaryOp(OpIndex input, Kind kind) : Base(input), kind(kind) {}
-
-  void Validate(const Graph& graph) const {
-    DCHECK(ValidOpInputRep(graph, input(), RegisterRepresentation::Tagged()));
-  }
-
-  auto options() const { return std::tuple{kind}; }
-};
-std::ostream& operator<<(std::ostream& os, BigIntUnaryOp::Kind kind);
-
-struct LoadRootRegisterOp : FixedArityOperationT<0, LoadRootRegisterOp> {
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
-  base::Vector<const RegisterRepresentation> outputs_rep() const {
-    return RepVector<RegisterRepresentation::PointerSized()>();
-  }
-
-  LoadRootRegisterOp() : Base() {}
-  void Validate(const Graph& graph) const {}
-  std::tuple<> options() const { return {}; }
 };
 
 #define OPERATION_PROPERTIES_CASE(Name) Name##Op::PropertiesIfStatic(),

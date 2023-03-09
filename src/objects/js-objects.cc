@@ -653,40 +653,29 @@ Handle<String> JSReceiver::GetConstructorName(Isolate* isolate,
   return GetConstructorHelper(isolate, receiver).second;
 }
 
-base::Optional<NativeContext> JSReceiver::GetCreationContextRaw() {
-  DisallowGarbageCollection no_gc;
-  JSFunction function;
-  {
-    JSReceiver receiver = *this;
-    Map receiver_map = receiver.map();
-    InstanceType receiver_instance_type = receiver_map.instance_type();
-    if (V8_LIKELY(InstanceTypeChecker::IsJSFunction(receiver_instance_type))) {
-      function = JSFunction::cast(receiver);
-    } else if (InstanceTypeChecker::IsJSGeneratorObject(
-                   receiver_instance_type)) {
-      function = JSGeneratorObject::cast(receiver).function();
-    } else {
-      // Externals are JSObjects with null as a constructor.
-      DCHECK(!receiver.IsJSExternalObject());
-      Object constructor = receiver_map.GetConstructor();
-      if (constructor.IsJSFunction()) {
-        function = JSFunction::cast(constructor);
-      } else {
-        // constructor might be a FunctionTemplateInfo but remote objects don't
-        // have a creation context, if the object doesn't have a constructor
-        // then we can't compute a creation context.
-        return {};
-      }
-    }
-  }
-  if (function.has_context()) return function.native_context();
-  return {};
-}
-
 MaybeHandle<NativeContext> JSReceiver::GetCreationContext() {
-  base::Optional<NativeContext> maybe_context = GetCreationContextRaw();
-  if (!maybe_context.has_value()) return {};
-  return handle(maybe_context.value(), GetIsolate());
+  JSReceiver receiver = *this;
+  // Externals are JSObjects with null as a constructor.
+  DCHECK(!receiver.IsJSExternalObject());
+  Object constructor = receiver.map().GetConstructor();
+  JSFunction function;
+  if (constructor.IsJSFunction()) {
+    function = JSFunction::cast(constructor);
+  } else if (constructor.IsFunctionTemplateInfo()) {
+    // Remote objects don't have a creation context.
+    return MaybeHandle<NativeContext>();
+  } else if (receiver.IsJSGeneratorObject()) {
+    function = JSGeneratorObject::cast(receiver).function();
+  } else if (receiver.IsJSFunction()) {
+    function = JSFunction::cast(receiver);
+  } else {
+    return MaybeHandle<NativeContext>();
+  }
+
+  return function.has_context()
+             ? Handle<NativeContext>(function.native_context(),
+                                     receiver.GetIsolate())
+             : MaybeHandle<NativeContext>();
 }
 
 // static
@@ -2550,8 +2539,6 @@ int JSObject::GetHeaderSize(InstanceType type,
       return JSStringIterator::kHeaderSize;
     case JS_ITERATOR_MAP_HELPER_TYPE:
       return JSIteratorMapHelper::kHeaderSize;
-    case JS_ITERATOR_FILTER_HELPER_TYPE:
-      return JSIteratorFilterHelper::kHeaderSize;
     case JS_MODULE_NAMESPACE_TYPE:
       return JSModuleNamespace::kHeaderSize;
     case JS_SHARED_ARRAY_TYPE:

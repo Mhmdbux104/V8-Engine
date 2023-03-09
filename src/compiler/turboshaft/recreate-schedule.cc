@@ -181,14 +181,7 @@ void ScheduleBuilder::ProcessOperation(const Operation& op) {
   Node* ScheduleBuilder::ProcessOperation(const op##Op&) { UNREACHABLE(); }
 // These operations should have been lowered in previous reducers already.
 SHOULD_HAVE_BEEN_LOWERED(Allocate)
-SHOULD_HAVE_BEEN_LOWERED(BigIntBinop)
-SHOULD_HAVE_BEEN_LOWERED(BigIntComparison)
-SHOULD_HAVE_BEEN_LOWERED(BigIntEqual)
-SHOULD_HAVE_BEEN_LOWERED(BigIntUnary)
-SHOULD_HAVE_BEEN_LOWERED(ChangeOrDeopt)
 SHOULD_HAVE_BEEN_LOWERED(ConvertToObject)
-SHOULD_HAVE_BEEN_LOWERED(ConvertObjectToPrimitive)
-SHOULD_HAVE_BEEN_LOWERED(ConvertObjectToPrimitiveOrDeopt)
 SHOULD_HAVE_BEEN_LOWERED(DecodeExternalPointer)
 SHOULD_HAVE_BEEN_LOWERED(ObjectIs)
 SHOULD_HAVE_BEEN_LOWERED(Tag)
@@ -860,9 +853,6 @@ Node* ScheduleBuilder::ProcessOperation(const TaggedBitcastOp& op) {
   } else if (op.from == RegisterRepresentation::PointerSized() &&
              op.to == RegisterRepresentation::Tagged()) {
     o = machine.BitcastWordToTagged();
-  } else if (op.from == RegisterRepresentation::Compressed() &&
-             op.to == RegisterRepresentation::Word32()) {
-    o = machine.BitcastTaggedToWord();
   } else {
     UNIMPLEMENTED();
   }
@@ -1368,14 +1358,6 @@ Node* ScheduleBuilder::ProcessOperation(const SwitchOp& op) {
                       successors.size());
   current_block = nullptr;
   return nullptr;
-}
-
-Node* ScheduleBuilder::ProcessOperation(const DebugBreakOp& op) {
-  return AddNode(machine.DebugBreak(), {});
-}
-
-Node* ScheduleBuilder::ProcessOperation(const LoadRootRegisterOp& op) {
-  return AddNode(machine.LoadRootRegister(), {});
 }
 
 }  // namespace

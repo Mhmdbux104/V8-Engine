@@ -115,23 +115,20 @@ class StatusOr {
   explicit StatusOr(const Status& status) : status_(status) {}
 
   bool ok() const { return status_.ok(); }
-  const Status& status() const { return status_; }
-  T& operator*() & { return value(); }
-  const T& operator*() const& { return value(); }
-  T&& operator*() && { return value(); }
-
-  T& value() & {
+  T& operator*() & {
     assert(ok());
     return value_;
   }
+  const T& operator*() const& { return value(); }
+  T&& operator*() && { return value(); }
+  const Status& status() const { return status_; }
+
+  T& value() & { return *this; }
   T&& value() && {
     assert(ok());
     return std::move(value_);
   }
-  const T& value() const& {
-    assert(ok());
-    return value_;
-  }
+  const T& value() const& { return *this; }
 
  private:
   Status status_;

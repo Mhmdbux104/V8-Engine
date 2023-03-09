@@ -14,6 +14,7 @@
 #include "src/base/optional.h"
 #include "src/codegen/source-position-table.h"
 #include "src/common/globals.h"
+#include "src/compiler/backend/code-generator.h"
 #include "src/compiler/bytecode-analysis.h"
 #include "src/compiler/bytecode-liveness-map.h"
 #include "src/compiler/feedback-source.h"
@@ -188,11 +189,10 @@ struct FastLiteralField {
 
 class MaglevGraphBuilder {
  public:
-  explicit MaglevGraphBuilder(
-      LocalIsolate* local_isolate, MaglevCompilationUnit* compilation_unit,
-      Graph* graph, float call_frequency = 1.0f,
-      BytecodeOffset bytecode_offset = BytecodeOffset::None(),
-      MaglevGraphBuilder* parent = nullptr);
+  explicit MaglevGraphBuilder(LocalIsolate* local_isolate,
+                              MaglevCompilationUnit* compilation_unit,
+                              Graph* graph, float call_frequency = 1.0f,
+                              MaglevGraphBuilder* parent = nullptr);
 
   void Build() {
     DCHECK(!is_inline());
@@ -207,16 +207,9 @@ class MaglevGraphBuilder {
       SetArgument(i, v);
     }
     BuildRegisterFrameInitialization();
-
-    // Don't use the AddNewNode helper for the function entry stack check, so
-    // that we can set a custom deopt frame on it.
-    FunctionEntryStackCheck* function_entry_stack_check =
-        FunctionEntryStackCheck::New(zone(), {});
-    new (function_entry_stack_check->lazy_deopt_info()) LazyDeoptInfo(
-        zone(), GetDeoptFrameForEntryStackCheck(),
-        interpreter::Register::invalid_value(), 0, compiler::FeedbackSource());
-    AddInitializedNodeToGraph(function_entry_stack_check);
-
+    AddNode(NodeBase::New<FunctionEntryStackCheck>(
+        zone(), GetDeoptFrameForEntryStackCheck(), compiler::FeedbackSource(),
+        std::initializer_list<ValueNode*>{}));
     BuildMergeStates();
     EndPrologue();
     BuildBody();
@@ -247,7 +240,7 @@ class MaglevGraphBuilder {
     DCHECK(Smi::IsValid(constant));
     auto it = graph_->int32().find(constant);
     if (it == graph_->int32().end()) {
-      Int32Constant* node = CreateNewConstantNode<Int32Constant>(0, constant);
+      Int32Constant* node = CreateNewNode<Int32Constant>(0, constant);
       if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
       graph_->int32().emplace(constant, node);
       return node;
@@ -263,8 +256,7 @@ class MaglevGraphBuilder {
   Float64Constant* GetFloat64Constant(Float64 constant) {
     auto it = graph_->float64().find(constant.get_bits());
     if (it == graph_->float64().end()) {
-      Float64Constant* node =
-          CreateNewConstantNode<Float64Constant>(0, constant);
+      Float64Constant* node = CreateNewNode<Float64Constant>(0, constant);
       if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
       graph_->float64().emplace(constant.get_bits(), node);
       return node;
@@ -289,8 +281,8 @@ class MaglevGraphBuilder {
 
   bool CheckType(ValueNode* node, NodeType type);
   bool EnsureType(ValueNode* node, NodeType type, NodeType* old = nullptr);
-  bool ShouldEmitInterruptBudgetChecks() {
-    return v8_flags.force_emit_interrupt_budget_checks || v8_flags.turbofan;
+  bool is_toptier() {
+    return v8_flags.lower_tier_as_toptier && !v8_flags.turbofan;
   }
   BasicBlock* CreateEdgeSplitBlock(int offset,
                                    int interrupt_budget_correction) {
@@ -302,7 +294,7 @@ class MaglevGraphBuilder {
     // Add an interrupt budget correction if necessary. This makes the edge
     // split block no longer empty, which is unexpected, but we're not changing
     // interpreter frame state, so that's ok.
-    if (ShouldEmitInterruptBudgetChecks() && interrupt_budget_correction != 0) {
+    if (!is_toptier() && interrupt_budget_correction != 0) {
       DCHECK_GT(interrupt_budget_correction, 0);
       AddNewNode<IncreaseInterruptBudget>({}, interrupt_budget_correction);
     }
@@ -570,7 +562,11 @@ class MaglevGraphBuilder {
   INTRINSICS_LIST(DECLARE_VISITOR)
 #undef DECLARE_VISITOR
 
-  void AddInitializedNodeToGraph(Node* node) {
+  template <typename NodeT>
+  NodeT* AddNode(NodeT* node) {
+    if (node->properties().has_any_side_effects()) {
+      MarkPossibleSideEffect();
+    }
     current_block_->nodes().Add(node);
     if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
     if (v8_flags.trace_maglev_graph_building) {
@@ -581,87 +577,32 @@ class MaglevGraphBuilder {
 #ifdef DEBUG
     new_nodes_.insert(node);
 #endif
+    return node;
   }
 
-  // Add a new node with a dynamic set of inputs which are initialized by the
-  // `post_create_input_initializer` function before the node is added to the
-  // graph.
-  template <typename NodeT, typename Function, typename... Args>
-  NodeT* AddNewNode(size_t input_count,
-                    Function&& post_create_input_initializer, Args&&... args) {
-    NodeT* node =
-        NodeBase::New<NodeT>(zone(), input_count, std::forward<Args>(args)...);
-    post_create_input_initializer(node);
-    return AttachExtraInfoAndAddToGraph(node);
-  }
-
-  // Add a new node with a static set of inputs.
   template <typename NodeT, typename... Args>
-  NodeT* AddNewNode(std::initializer_list<ValueNode*> inputs, Args&&... args) {
-    NodeT* node =
-        NodeBase::New<NodeT>(zone(), inputs, std::forward<Args>(args)...);
-    return AttachExtraInfoAndAddToGraph(node);
+  NodeT* AddNewNode(size_t input_count, Args&&... args) {
+    return AddNode(
+        CreateNewNode<NodeT>(input_count, std::forward<Args>(args)...));
   }
 
   template <typename NodeT, typename... Args>
-  NodeT* CreateNewConstantNode(Args&&... args) {
-    static_assert(IsConstantNode(Node::opcode_of<NodeT>));
-    NodeT* node = NodeBase::New<NodeT>(zone(), std::forward<Args>(args)...);
-    static_assert(!NodeT::kProperties.can_eager_deopt());
-    static_assert(!NodeT::kProperties.can_lazy_deopt());
-    static_assert(!NodeT::kProperties.can_throw());
-    static_assert(!NodeT::kProperties.has_any_side_effects());
-    return node;
+  NodeT* AddNewNode(std::initializer_list<ValueNode*> inputs, Args&&... args) {
+    return AddNode(CreateNewNode<NodeT>(inputs, std::forward<Args>(args)...));
   }
 
-  template <typename NodeT>
-  NodeT* AttachExtraInfoAndAddToGraph(NodeT* node) {
-    AttachEagerDeoptInfo(node);
-    AttachLazyDeoptInfo(node);
-    AttachExceptionHandlerInfo(node);
-    if constexpr (std::is_same_v<NodeT, StoreTaggedFieldWithWriteBarrier> ||
-                  std::is_same_v<NodeT, StoreTaggedFieldNoWriteBarrier>) {
-      // Ignore for side effects -- the only relevant side effect is writes to
-      // and object invalidating loaded properties and context slots, and we
-      // invalidate these already as part of emitting the store.
-    } else if constexpr (NodeT::kProperties.has_any_side_effects()) {
-      MarkPossibleSideEffect();
-    }
-    AddInitializedNodeToGraph(node);
-    return node;
-  }
-
-  template <typename NodeT>
-  void AttachEagerDeoptInfo(NodeT* node) {
+  template <typename NodeT, typename... Args>
+  NodeT* CreateNewNodeHelper(Args&&... args) {
     if constexpr (NodeT::kProperties.can_eager_deopt()) {
-      new (node->eager_deopt_info()) EagerDeoptInfo(
-          zone(), GetLatestCheckpointedFrame(), current_speculation_feedback_);
-    }
-  }
-
-  template <typename NodeT>
-  void AttachLazyDeoptInfo(NodeT* node) {
-    if constexpr (NodeT::kProperties.can_lazy_deopt()) {
-      auto [register_result, register_count] = GetResultLocationAndSize();
-      new (node->lazy_deopt_info())
-          LazyDeoptInfo(zone(), GetDeoptFrameForLazyDeopt(), register_result,
-                        register_count, current_speculation_feedback_);
-    }
-  }
-
-  template <typename NodeT>
-  void AttachExceptionHandlerInfo(NodeT* node) {
-    if constexpr (NodeT::kProperties.can_throw()) {
-      BasicBlockRef* catch_block_ref = GetCurrentTryCatchBlockOffset();
-      if (catch_block_ref) {
-        new (node->exception_handler_info())
-            ExceptionHandlerInfo(catch_block_ref);
-      } else {
-        // Patch no exception handler marker.
-        // TODO(victorgomes): Avoid allocating exception handler data in this
-        // case.
-        new (node->exception_handler_info()) ExceptionHandlerInfo();
-      }
+      return NodeBase::New<NodeT>(zone(), GetLatestCheckpointedFrame(),
+                                  current_speculation_feedback_,
+                                  std::forward<Args>(args)...);
+    } else if constexpr (NodeT::kProperties.can_lazy_deopt()) {
+      return NodeBase::New<NodeT>(zone(), GetDeoptFrameForLazyDeopt(),
+                                  current_speculation_feedback_,
+                                  std::forward<Args>(args)...);
+    } else {
+      return NodeBase::New<NodeT>(zone(), std::forward<Args>(args)...);
     }
   }
 
@@ -678,35 +619,48 @@ class MaglevGraphBuilder {
     return nullptr;
   }
 
+  template <typename NodeT, typename... Args>
+  NodeT* CreateNewNode(Args&&... args) {
+    NodeT* node = CreateNewNodeHelper<NodeT>(std::forward<Args>(args)...);
+    if constexpr (NodeT::kProperties.can_throw()) {
+      BasicBlockRef* catch_block_ref = GetCurrentTryCatchBlockOffset();
+      if (catch_block_ref) {
+        new (node->exception_handler_info())
+            ExceptionHandlerInfo(catch_block_ref);
+      } else {
+        // Patch no exception handler marker.
+        // TODO(victorgomes): Avoid allocating exception handler data in this
+        // case.
+        new (node->exception_handler_info()) ExceptionHandlerInfo();
+      }
+    }
+    return node;
+  }
+
   enum ContextSlotMutability { kImmutable, kMutable };
   bool TrySpecializeLoadContextSlotToFunctionContext(
       ValueNode** context, size_t* depth, int slot_index,
       ContextSlotMutability slot_mutability);
   ValueNode* LoadAndCacheContextSlot(ValueNode* context, int offset,
                                      ContextSlotMutability slot_mutability);
-  void StoreAndCacheContextSlot(ValueNode* context, int offset,
-                                ValueNode* value);
   void BuildLoadContextSlot(ValueNode* context, size_t depth, int slot_index,
                             ContextSlotMutability slot_mutability);
-  void BuildStoreContextSlot(ValueNode* context, size_t depth, int slot_index,
-                             ValueNode* value);
 
   template <Builtin kBuiltin>
   CallBuiltin* BuildCallBuiltin(std::initializer_list<ValueNode*> inputs) {
     using Descriptor = typename CallInterfaceDescriptorFor<kBuiltin>::type;
+    CallBuiltin* call_builtin;
     if constexpr (Descriptor::HasContextParameter()) {
-      return AddNewNode<CallBuiltin>(
-          inputs.size() + 1,
-          [&](CallBuiltin* call_builtin) {
-            int arg_index = 0;
-            for (auto* input : inputs) {
-              call_builtin->set_arg(arg_index++, input);
-            }
-          },
-          kBuiltin, GetContext());
+      call_builtin =
+          CreateNewNode<CallBuiltin>(inputs.size() + 1, kBuiltin, GetContext());
     } else {
-      return AddNewNode<CallBuiltin>(inputs, kBuiltin);
+      call_builtin = CreateNewNode<CallBuiltin>(inputs.size(), kBuiltin);
     }
+    int arg_index = 0;
+    for (auto* input : inputs) {
+      call_builtin->set_arg(arg_index++, input);
+    }
+    return AddNode(call_builtin);
   }
 
   template <Builtin kBuiltin>
@@ -735,15 +689,14 @@ class MaglevGraphBuilder {
 
   CallRuntime* BuildCallRuntime(Runtime::FunctionId function_id,
                                 std::initializer_list<ValueNode*> inputs) {
-    return AddNewNode<CallRuntime>(
-        inputs.size() + CallRuntime::kFixedInputCount,
-        [&](CallRuntime* call_runtime) {
-          int arg_index = 0;
-          for (auto* input : inputs) {
-            call_runtime->set_arg(arg_index++, input);
-          }
-        },
-        function_id, GetContext());
+    CallRuntime* call_runtime = CreateNewNode<CallRuntime>(
+        inputs.size() + CallRuntime::kFixedInputCount, function_id,
+        GetContext());
+    int arg_index = 0;
+    for (auto* input : inputs) {
+      call_runtime->set_arg(arg_index++, input);
+    }
+    return AddNode(call_runtime);
   }
 
   void BuildAbort(AbortReason reason) {
@@ -813,8 +766,7 @@ class MaglevGraphBuilder {
     DCHECK(Smi::IsValid(constant));
     auto it = graph_->smi().find(constant);
     if (it == graph_->smi().end()) {
-      SmiConstant* node =
-          CreateNewConstantNode<SmiConstant>(0, Smi::FromInt(constant));
+      SmiConstant* node = CreateNewNode<SmiConstant>(0, Smi::FromInt(constant));
       if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
       graph_->smi().emplace(constant, node);
       return node;
@@ -825,8 +777,7 @@ class MaglevGraphBuilder {
   ExternalConstant* GetExternalConstant(ExternalReference reference) {
     auto it = graph_->external_references().find(reference.address());
     if (it == graph_->external_references().end()) {
-      ExternalConstant* node =
-          CreateNewConstantNode<ExternalConstant>(0, reference);
+      ExternalConstant* node = CreateNewNode<ExternalConstant>(0, reference);
       if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
       graph_->external_references().emplace(reference.address(), node);
       return node;
@@ -837,7 +788,7 @@ class MaglevGraphBuilder {
   RootConstant* GetRootConstant(RootIndex index) {
     auto it = graph_->root().find(index);
     if (it == graph_->root().end()) {
-      RootConstant* node = CreateNewConstantNode<RootConstant>(0, index);
+      RootConstant* node = CreateNewNode<RootConstant>(0, index);
       if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
       graph_->root().emplace(index, node);
       return node;
@@ -861,7 +812,7 @@ class MaglevGraphBuilder {
 
     auto it = graph_->constants().find(constant);
     if (it == graph_->constants().end()) {
-      Constant* node = CreateNewConstantNode<Constant>(0, constant);
+      Constant* node = CreateNewNode<Constant>(0, constant);
       if (has_graph_labeller()) graph_labeller()->RegisterNode(node);
       graph_->constants().emplace(constant, node);
       return node;
@@ -1124,11 +1075,6 @@ class MaglevGraphBuilder {
     return GetFloat64(current_interpreter_frame_.get(reg));
   }
 
-  ValueNode* GetRawAccumulator() {
-    return current_interpreter_frame_.get(
-        interpreter::Register::virtual_accumulator());
-  }
-
   ValueNode* GetAccumulatorTagged() {
     return GetTaggedValue(interpreter::Register::virtual_accumulator());
   }
@@ -1204,16 +1150,44 @@ class MaglevGraphBuilder {
   }
 
   template <typename NodeT>
+  void MarkAsLazyDeoptResult(NodeT* value,
+                             interpreter::Register result_location,
+                             int result_size) {
+    // Make sure this is a statically known Node type.
+    DCHECK_EQ(NodeBase::opcode_of<NodeT>, value->opcode());
+    DCHECK_EQ(NodeT::kProperties.can_lazy_deopt(),
+              value->properties().can_lazy_deopt());
+    if constexpr (!NodeT::kProperties.can_lazy_deopt()) return;
+    // If we know the type of the node, then we have likely just created it, and
+    // therefore can safely assert that it has not set its result location yet
+    // instead of checking it like we do on the ValueNode* overload.
+    // If this DCHECK causes issues it's safe to remove it, but then we have to
+    // instead dynamically check for is_valid.
+    DCHECK(IsNodeCreatedForThisBytecode(value));
+    DCHECK(!value->lazy_deopt_info()->HasResultLocation());
+    value->lazy_deopt_info()->SetResultLocation(result_location, result_size);
+  }
+
+  void MarkAsLazyDeoptResult(ValueNode* value,
+                             interpreter::Register result_location,
+                             int result_size) {
+    if (!value->properties().can_lazy_deopt()) return;
+    if (value->lazy_deopt_info()->HasResultLocation()) {
+      // If the node already has a lazy deopt result location, it must be a node
+      // that existed before processing this bytecode. A lazy deopt will already
+      // force the execution of this node to happen earlier, so we need to avoid
+      // overwriting its result location with a new one.
+      DCHECK(!IsNodeCreatedForThisBytecode(value));
+      return;
+    }
+    value->lazy_deopt_info()->SetResultLocation(result_location, result_size);
+  }
+
+  template <typename NodeT>
   void StoreRegister(interpreter::Register target, NodeT* value) {
     static_assert(std::is_base_of_v<ValueNode, NodeT>);
-    DCHECK(HasOutputRegister(target));
+    MarkAsLazyDeoptResult(value, target, 1);
     current_interpreter_frame_.set(target, value);
-
-    // Make sure the lazy deopt info of this value, if any, is registered as
-    // mutating this register.
-    DCHECK_IMPLIES(value->properties().can_lazy_deopt() &&
-                       IsNodeCreatedForThisBytecode(value),
-                   value->lazy_deopt_info()->IsResultRegister(target));
   }
 
   template <typename NodeT>
@@ -1227,28 +1201,13 @@ class MaglevGraphBuilder {
     DCHECK_EQ(value->ReturnCount(), 2);
 
     DCHECK_NE(0, new_nodes_.count(value));
-    DCHECK(HasOutputRegister(target0));
+    MarkAsLazyDeoptResult(value, target0, value->ReturnCount());
     current_interpreter_frame_.set(target0, value);
 
     ValueNode* second_value = GetSecondValue(value);
     DCHECK_NE(0, new_nodes_.count(second_value));
-    DCHECK(HasOutputRegister(target1));
     current_interpreter_frame_.set(target1, second_value);
-
-    // Make sure the lazy deopt info of this value, if any, is registered as
-    // mutating these registers.
-    DCHECK_IMPLIES(value->properties().can_lazy_deopt() &&
-                       IsNodeCreatedForThisBytecode(value),
-                   value->lazy_deopt_info()->IsResultRegister(target0));
-    DCHECK_IMPLIES(value->properties().can_lazy_deopt() &&
-                       IsNodeCreatedForThisBytecode(value),
-                   value->lazy_deopt_info()->IsResultRegister(target1));
   }
-
-  std::pair<interpreter::Register, int> GetResultLocationAndSize() const;
-#ifdef DEBUG
-  bool HasOutputRegister(interpreter::Register reg) const;
-#endif
 
   DeoptFrame* GetParentDeoptFrame();
   DeoptFrame GetLatestCheckpointedFrame();
@@ -1258,9 +1217,47 @@ class MaglevGraphBuilder {
       bool mark_accumulator_dead);
   InterpretedDeoptFrame GetDeoptFrameForEntryStackCheck();
 
-  void MarkPossibleMapMigration();
-  void MarkParentPossibleSideEffect();
-  void MarkPossibleSideEffect();
+  void MarkPossibleMapMigration() {
+    current_for_in_state.receiver_needs_map_check = true;
+  }
+
+  void MarkParentPossibleSideEffect() {
+    if (parent_) {
+      parent_->MarkParentPossibleSideEffect();
+    }
+
+    // If there was a potential side effect, invalidate the previous checkpoint.
+    latest_checkpointed_frame_.reset();
+
+    // Any side effect could also be a map migration.
+    MarkPossibleMapMigration();
+  }
+
+  void MarkPossibleSideEffect() {
+    // A side effect could change existing objects' maps. For stable maps we
+    // know this hasn't happened (because we added a dependency on the maps
+    // staying stable and therefore not possible to transition away from), but
+    // we can no longer assume that objects with unstable maps still have the
+    // same map. Unstable maps can also transition to stable ones, so the
+    // set of stable maps becomes invalid for a not that had a unstable map.
+    auto it = known_node_aspects().unstable_maps.begin();
+    while (it != known_node_aspects().unstable_maps.end()) {
+      if (it->second.size() == 0) {
+        it++;
+      } else {
+        known_node_aspects().stable_maps.erase(it->first);
+        it = known_node_aspects().unstable_maps.erase(it);
+      }
+    }
+    // Similarly, side-effects can change object contents, so we have to clear
+    // our known loaded properties -- however, constant properties are known
+    // to not change (and we added a dependency on this), so we don't have to
+    // clear those.
+    known_node_aspects().loaded_properties.clear();
+    known_node_aspects().loaded_context_slots.clear();
+
+    MarkParentPossibleSideEffect();
+  }
 
   int next_offset() const {
     return iterator_.current_offset() + iterator_.current_bytecode_size();
@@ -1287,12 +1284,8 @@ class MaglevGraphBuilder {
   template <typename ControlNodeT, typename... Args>
   BasicBlock* FinishBlock(std::initializer_list<ValueNode*> control_inputs,
                           Args&&... args) {
-    ControlNodeT* control_node = NodeBase::New<ControlNodeT>(
-        zone(), control_inputs, std::forward<Args>(args)...);
-    AttachEagerDeoptInfo(control_node);
-    static_assert(!ControlNodeT::kProperties.can_lazy_deopt());
-    static_assert(!ControlNodeT::kProperties.can_throw());
-    static_assert(!ControlNodeT::kProperties.has_any_side_effects());
+    ControlNode* control_node = CreateNewNode<ControlNodeT>(
+        control_inputs, std::forward<Args>(args)...);
     current_block_->set_control_node(control_node);
 
     BasicBlock* block = current_block_;
@@ -1326,7 +1319,7 @@ class MaglevGraphBuilder {
       jump_target_refs_head =
           jump_target_refs_head->SetToBlockAndReturnNext(block);
     }
-    if (ShouldEmitInterruptBudgetChecks() && interrupt_budget_correction != 0) {
+    if (!is_toptier() && interrupt_budget_correction != 0) {
       DCHECK_GT(interrupt_budget_correction, 0);
       AddNewNode<IncreaseInterruptBudget>({}, interrupt_budget_correction);
     }
@@ -1407,7 +1400,6 @@ class MaglevGraphBuilder {
   V(MathRound)                     \
   V(StringFromCharCode)            \
   V(StringPrototypeCharCodeAt)     \
-  V(StringPrototypeCodePointAt)    \
   MATH_UNARY_IEEE_BUILTIN(V)
 
 #define DEFINE_BUILTIN_REDUCER(Name)                                   \
@@ -1480,8 +1472,7 @@ class MaglevGraphBuilder {
                       base::Vector<const compiler::MapRef> maps);
   // Emits an unconditional deopt and returns false if the node is a constant
   // that doesn't match the ref.
-  ReduceResult BuildCheckValue(ValueNode* node,
-                               const compiler::HeapObjectRef& ref);
+  ReduceResult BuildCheckValue(ValueNode* node, const compiler::ObjectRef& ref);
 
   bool CanElideWriteBarrier(ValueNode* object, ValueNode* value);
   void BuildStoreTaggedField(ValueNode* object, ValueNode* value, int offset);
@@ -1770,12 +1761,6 @@ class MaglevGraphBuilder {
 
   InterpreterFrameState current_interpreter_frame_;
   compiler::FeedbackSource current_speculation_feedback_;
-
-  // TODO(victorgomes): Refactor all inlined data to a
-  // base::Optional<InlinedGraphBuilderData>.
-  // base::Vector<ValueNode*>* inlined_arguments_ = nullptr;
-  base::Optional<base::Vector<ValueNode*>> inlined_arguments_;
-  BytecodeOffset caller_bytecode_offset_;
 
   LazyDeoptContinuationScope* current_lazy_deopt_continuation_scope_ = nullptr;
 

@@ -310,11 +310,6 @@ inline void MaglevAssembler::DoubleToInt64Repr(Register dst,
   Mov(dst, src, 0);
 }
 
-inline void MaglevAssembler::SmiTagInt32(Register obj, Label* fail) {
-  Adds(obj, obj, obj);
-  JumpIf(vs, fail);
-}
-
 inline Condition MaglevAssembler::IsInt64Constant(Register reg,
                                                   int64_t constant) {
   ScratchRegisterScope temps(this);
@@ -546,14 +541,6 @@ inline void MaglevAssembler::CompareObjectType(Register heap_object,
   CompareObjectType(heap_object, type, scratch);
 }
 
-inline void MaglevAssembler::JumpIfJSAnyIsNotPrimitive(
-    Register heap_object, Label* target, Label::Distance distance) {
-  ScratchRegisterScope temps(this);
-  Register scratch = temps.Acquire();
-  MacroAssembler::JumpIfJSAnyIsNotPrimitive(heap_object, scratch, target,
-                                            distance);
-}
-
 inline void MaglevAssembler::CompareObjectType(Register heap_object,
                                                InstanceType type,
                                                Register scratch) {
@@ -586,11 +573,10 @@ inline void MaglevAssembler::CompareInstanceTypeRange(
 
 inline void MaglevAssembler::CompareTagged(Register reg,
                                            Handle<HeapObject> obj) {
-  CmpTagged(reg, Operand(obj, RelocInfo::COMPRESSED_EMBEDDED_OBJECT));
-}
-
-inline void MaglevAssembler::CompareTagged(Register src1, Register src2) {
-  CmpTagged(src1, src2);
+  ScratchRegisterScope temps(this);
+  Register scratch = temps.Acquire();
+  Move(scratch, obj);
+  Cmp(reg, scratch);
 }
 
 inline void MaglevAssembler::CompareInt32(Register reg, int32_t imm) {

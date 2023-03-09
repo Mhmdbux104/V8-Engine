@@ -74,7 +74,6 @@
 #include "src/heap/memory-measurement.h"
 #include "src/heap/memory-reducer.h"
 #include "src/heap/new-spaces.h"
-#include "src/heap/object-lock.h"
 #include "src/heap/object-stats.h"
 #include "src/heap/objects-visiting-inl.h"
 #include "src/heap/objects-visiting.h"
@@ -86,6 +85,7 @@
 #include "src/heap/safepoint.h"
 #include "src/heap/scavenge-job.h"
 #include "src/heap/scavenger-inl.h"
+#include "src/heap/stress-marking-observer.h"
 #include "src/heap/stress-scavenge-observer.h"
 #include "src/heap/sweeper.h"
 #include "src/init/bootstrapper.h"
@@ -3844,10 +3844,6 @@ void Heap::InvokeIncrementalMarkingEpilogueCallbacks() {
                           GCTracer::Scope::MC_INCREMENTAL_EXTERNAL_EPILOGUE);
 }
 
-namespace {
-thread_local Address pending_layout_change_object = kNullAddress;
-}  // namespace
-
 void Heap::NotifyObjectLayoutChange(
     HeapObject object, const DisallowGarbageCollection&,
     InvalidateRecordedSlots invalidate_recorded_slots, int new_size) {
@@ -3855,9 +3851,7 @@ void Heap::NotifyObjectLayoutChange(
     const bool may_contain_recorded_slots = MayContainRecordedSlots(object);
 
     if (incremental_marking()->IsMarking()) {
-      ExclusiveObjectLock::Lock(object);
-      DCHECK_EQ(pending_layout_change_object, kNullAddress);
-      pending_layout_change_object = object.address();
+      incremental_marking()->MarkBlackAndVisitObjectDueToLayoutChange(object);
       if (may_contain_recorded_slots && incremental_marking()->IsCompacting()) {
         MemoryChunk::FromHeapObject(object)
             ->RegisterObjectWithInvalidatedSlots<OLD_TO_OLD>(object, new_size);
@@ -3876,15 +3870,6 @@ void Heap::NotifyObjectLayoutChange(
     HeapVerifier::SetPendingLayoutChangeObject(this, object);
   }
 #endif
-}
-
-// static
-void Heap::NotifyObjectLayoutChangeDone(HeapObject object) {
-  if (pending_layout_change_object != kNullAddress) {
-    DCHECK_EQ(pending_layout_change_object, object.address());
-    ExclusiveObjectLock::Unlock(object);
-    pending_layout_change_object = kNullAddress;
-  }
 }
 
 void Heap::NotifyObjectSizeChange(
@@ -4794,10 +4779,10 @@ class ClientRootVisitor : public RootVisitor {
   void VisitRunningCode(FullObjectSlot code_slot,
                         FullObjectSlot maybe_istream_slot) final {
 #if DEBUG
-    DCHECK(!HeapObject::cast(*code_slot).InWritableSharedSpace());
+    DCHECK(!HeapObject::cast(*code_slot).InSharedWritableHeap());
     Object maybe_istream = *maybe_istream_slot;
     DCHECK(maybe_istream == Smi::zero() ||
-           !HeapObject::cast(maybe_istream).InWritableSharedSpace());
+           !HeapObject::cast(maybe_istream).InSharedWritableHeap());
 #endif
   }
 
@@ -4811,7 +4796,7 @@ class ClientRootVisitor : public RootVisitor {
     Object object = *slot;
     if (!object.IsHeapObject()) return;
     HeapObject heap_object = HeapObject::cast(object);
-    if (heap_object.InWritableSharedSpace()) {
+    if (heap_object.InSharedWritableHeap()) {
       actual_visitor_->VisitRootPointer(root, description, slot);
     }
   }
@@ -5650,6 +5635,9 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
 
   if (v8_flags.stress_marking > 0) {
     stress_marking_percentage_ = NextStressMarkingLimit();
+    stress_marking_observer_ = new StressMarkingObserver();
+    AddAllocationObserversToAllSpaces(stress_marking_observer_,
+                                      stress_marking_observer_);
   }
   if (IsStressingScavenge()) {
     stress_scavenge_observer_ = new StressScavengeObserver(this);
@@ -5897,6 +5885,12 @@ void Heap::TearDown() {
   }
   stress_concurrent_allocation_observer_.reset();
 
+  if (v8_flags.stress_marking > 0) {
+    RemoveAllocationObserversFromAllSpaces(stress_marking_observer_,
+                                           stress_marking_observer_);
+    delete stress_marking_observer_;
+    stress_marking_observer_ = nullptr;
+  }
   if (IsStressingScavenge()) {
     new_space()->RemoveAllocationObserver(stress_scavenge_observer_);
     delete stress_scavenge_observer_;
@@ -6057,7 +6051,7 @@ void Heap::CompactWeakArrayLists() {
 }
 
 void Heap::AddRetainedMap(Handle<NativeContext> context, Handle<Map> map) {
-  if (map->is_in_retained_map_list() || map->InWritableSharedSpace()) {
+  if (map->is_in_retained_map_list() || map->InSharedWritableHeap()) {
     return;
   }
 
@@ -6913,8 +6907,8 @@ void Heap::CombinedGenerationalAndSharedBarrierSlow(HeapObject object,
     Heap::GenerationalBarrierSlow(object, slot, value);
 
   } else {
-    DCHECK(value_chunk->InWritableSharedSpace());
-    DCHECK(!object.InWritableSharedSpace());
+    DCHECK(value_chunk->InSharedHeap());
+    DCHECK(!object.InSharedWritableHeap());
     Heap::SharedHeapBarrierSlow(object, slot);
   }
 }
@@ -6928,8 +6922,8 @@ void Heap::CombinedGenerationalAndSharedEphemeronBarrierSlow(
     table_chunk->heap()->RecordEphemeronKeyWrite(table, slot);
 
   } else {
-    DCHECK(value_chunk->InWritableSharedSpace());
-    DCHECK(!table.InWritableSharedSpace());
+    DCHECK(value_chunk->InSharedHeap());
+    DCHECK(!table.InSharedWritableHeap());
     Heap::SharedHeapBarrierSlow(table, slot);
   }
 }
@@ -6942,7 +6936,7 @@ void Heap::GenerationalBarrierSlow(HeapObject object, Address slot,
 
 void Heap::SharedHeapBarrierSlow(HeapObject object, Address slot) {
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
-  DCHECK(!chunk->InWritableSharedSpace());
+  DCHECK(!chunk->InSharedHeap());
   RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(chunk, slot);
 }
 
@@ -7003,7 +6997,7 @@ void Heap::WriteBarrierForRangeImpl(MemoryChunk* source_page, HeapObject object,
       if (Heap::InYoungGeneration(value_heap_object)) {
         RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(
             source_page, slot.address());
-      } else if (value_heap_object.InWritableSharedSpace()) {
+      } else if (value_heap_object.InSharedWritableHeap()) {
         RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(
             source_page, slot.address());
       }

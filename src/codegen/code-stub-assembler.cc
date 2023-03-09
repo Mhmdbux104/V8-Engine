@@ -3242,10 +3242,9 @@ void CodeStubAssembler::StoreSharedObjectField(TNode<HeapObject> object,
                                                TNode<Object> value) {
   CSA_DCHECK(
       this,
-      WordNotEqual(
-          WordAnd(LoadBasicMemoryChunkFlags(object),
-                  IntPtrConstant(BasicMemoryChunk::IN_WRITABLE_SHARED_SPACE)),
-          IntPtrConstant(0)));
+      WordNotEqual(WordAnd(LoadBasicMemoryChunkFlags(object),
+                           IntPtrConstant(BasicMemoryChunk::IN_SHARED_HEAP)),
+                   IntPtrConstant(0)));
   int const_offset;
   if (TryToInt32Constant(offset, &const_offset)) {
     StoreObjectField(object, const_offset, value);
@@ -6337,7 +6336,12 @@ void CodeStubAssembler::ThrowIfNotJSReceiver(TNode<Context> context,
 
   GotoIf(TaggedIsSmi(value), &throw_exception);
 
-  Branch(JSAnyIsNotPrimitive(CAST(value)), &done, &throw_exception);
+  // Load the instance type of the {value}.
+  TNode<Map> value_map = LoadMap(CAST(value));
+  const TNode<Uint16T> value_instance_type = LoadMapInstanceType(value_map);
+
+  Branch(IsJSReceiverInstanceType(value_instance_type), &done,
+         &throw_exception);
 
   // The {value} is not a compatible receiver for this method.
   BIND(&throw_exception);
@@ -6716,31 +6720,8 @@ TNode<BoolT> CodeStubAssembler::IsJSReceiverMap(TNode<Map> map) {
   return IsJSReceiverInstanceType(LoadMapInstanceType(map));
 }
 
-TNode<BoolT> CodeStubAssembler::JSAnyIsNotPrimitiveMap(TNode<Map> map) {
-#if V8_STATIC_ROOTS_BOOL
-  // Assuming this is only called with primitive objects or js receivers.
-  CSA_DCHECK(this, Word32Or(IsPrimitiveInstanceType(LoadMapInstanceType(map)),
-                            IsJSReceiverMap(map)));
-  // All primitive object's maps are allocated at the start of the read only
-  // heap. Thus JS_RECEIVER's must have maps with larger (compressed) addresses.
-  return Int32GreaterThanOrEqual(
-      TruncateIntPtrToInt32(BitcastTaggedToWord(map)),
-      Int32Constant(InstanceTypeChecker::kNonJsReceiverMapLimit));
-#else
-  return IsJSReceiverMap(map);
-#endif
-}
-
 TNode<BoolT> CodeStubAssembler::IsJSReceiver(TNode<HeapObject> object) {
   return IsJSReceiverMap(LoadMap(object));
-}
-
-TNode<BoolT> CodeStubAssembler::JSAnyIsNotPrimitive(TNode<HeapObject> object) {
-#if V8_STATIC_ROOTS_BOOL
-  return JSAnyIsNotPrimitiveMap(LoadMap(object));
-#else
-  return IsJSReceiver(object);
-#endif
 }
 
 TNode<BoolT> CodeStubAssembler::IsNullOrJSReceiver(TNode<HeapObject> object) {
@@ -12971,7 +12952,7 @@ TNode<Oddball> CodeStubAssembler::RelationalComparison(
             default:
               UNREACHABLE();
           }
-          var_result = CAST(CallBuiltin(builtin, TNode<Object>(), left, right));
+          var_result = CAST(CallBuiltin(builtin, context(), left, right));
           Goto(&end);
 
           BIND(&if_right_not_string);
@@ -16926,10 +16907,9 @@ void CodeStubAssembler::SharedValueBarrier(
   BIND(&check_in_shared_heap);
   {
     Branch(
-        WordNotEqual(
-            WordAnd(page_flags,
-                    IntPtrConstant(BasicMemoryChunk::IN_WRITABLE_SHARED_SPACE)),
-            IntPtrConstant(0)),
+        WordNotEqual(WordAnd(page_flags,
+                             IntPtrConstant(BasicMemoryChunk::IN_SHARED_HEAP)),
+                     IntPtrConstant(0)),
         &skip_barrier, &slow);
   }
 
@@ -16949,7 +16929,7 @@ void CodeStubAssembler::SharedValueBarrier(
         WordNotEqual(
             WordAnd(LoadBasicMemoryChunkFlags(CAST(var_shared_value->value())),
                     IntPtrConstant(BasicMemoryChunk::READ_ONLY_HEAP |
-                                   BasicMemoryChunk::IN_WRITABLE_SHARED_SPACE)),
+                                   BasicMemoryChunk::IN_SHARED_HEAP)),
             IntPtrConstant(0)));
     Goto(&done);
   }

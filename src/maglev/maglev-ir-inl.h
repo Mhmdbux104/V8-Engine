@@ -29,12 +29,6 @@ void DeepForEachInputImpl(const DeoptFrame& frame,
             f(node, &input_locations[index++]);
           });
       break;
-    case DeoptFrame::FrameType::kInlinedArgumentsFrame: {
-      for (ValueNode* node : frame.as_inlined_arguments().arguments()) {
-        f(node, &input_locations[index++]);
-      }
-      break;
-    }
     case DeoptFrame::FrameType::kBuiltinContinuationFrame:
       for (ValueNode* node : frame.as_builtin_continuation().parameters()) {
         f(node, &input_locations[index++]);
@@ -72,9 +66,6 @@ void DeepForEachInput(const LazyDeoptInfo* deopt_info, Function&& f) {
             f(node, &input_locations[index++]);
           });
       break;
-    case DeoptFrame::FrameType::kInlinedArgumentsFrame:
-      // The inlined arguments frame can never be the top frame.
-      UNREACHABLE();
     case DeoptFrame::FrameType::kBuiltinContinuationFrame:
       for (ValueNode* node : top_frame.as_builtin_continuation().parameters()) {
         f(node, &input_locations[index++]);
@@ -160,12 +151,10 @@ inline void UseAny(Input& input) {
 inline void UseFixed(Input& input, Register reg) {
   input.SetUnallocated(compiler::UnallocatedOperand::FIXED_REGISTER, reg.code(),
                        kNoVreg);
-  input.node()->SetHint(input.operand());
 }
 inline void UseFixed(Input& input, DoubleRegister reg) {
   input.SetUnallocated(compiler::UnallocatedOperand::FIXED_FP_REGISTER,
                        reg.code(), kNoVreg);
-  input.node()->SetHint(input.operand());
 }
 
 }  // namespace maglev

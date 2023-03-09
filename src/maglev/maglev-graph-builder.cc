@@ -10,7 +10,6 @@
 #include "src/base/vector.h"
 #include "src/builtins/builtins-constructor.h"
 #include "src/builtins/builtins.h"
-#include "src/codegen/cpu-features.h"
 #include "src/codegen/interface-descriptors-inl.h"
 #include "src/common/globals.h"
 #include "src/compiler/access-info.h"
@@ -25,7 +24,6 @@
 #include "src/handles/maybe-handles-inl.h"
 #include "src/ic/handler-configuration-inl.h"
 #include "src/interpreter/bytecode-flags.h"
-#include "src/interpreter/bytecode-register.h"
 #include "src/interpreter/bytecodes.h"
 #include "src/maglev/maglev-compilation-info.h"
 #include "src/maglev/maglev-compilation-unit.h"
@@ -243,7 +241,6 @@ class V8_NODISCARD MaglevGraphBuilder::LazyDeoptContinuationScope {
 MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
                                        MaglevCompilationUnit* compilation_unit,
                                        Graph* graph, float call_frequency,
-                                       BytecodeOffset bytecode_offset,
                                        MaglevGraphBuilder* parent)
     : local_isolate_(local_isolate),
       compilation_unit_(compilation_unit),
@@ -267,7 +264,6 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
           is_inline() ? parent->current_interpreter_frame_.known_node_aspects()
                       : compilation_unit_->zone()->New<KnownNodeAspects>(
                             compilation_unit_->zone())),
-      caller_bytecode_offset_(bytecode_offset),
       catch_block_stack_(zone()) {
   memset(merge_states_, 0,
          (bytecode().length() + 1) * sizeof(InterpreterFrameState*));
@@ -330,17 +326,14 @@ void MaglevGraphBuilder::BuildRegisterFrameInitialization(ValueNode* context,
   if (new_target_or_generator_register.is_valid()) {
     int new_target_index = new_target_or_generator_register.index();
     for (; register_index < new_target_index; register_index++) {
-      current_interpreter_frame_.set(interpreter::Register(register_index),
-                                     undefined_value);
+      StoreRegister(interpreter::Register(register_index), undefined_value);
     }
-    current_interpreter_frame_.set(
-        new_target_or_generator_register,
-        GetRegisterInput(kJavaScriptCallNewTargetRegister));
+    StoreRegister(new_target_or_generator_register,
+                  GetRegisterInput(kJavaScriptCallNewTargetRegister));
     register_index++;
   }
   for (; register_index < register_count(); register_index++) {
-    current_interpreter_frame_.set(interpreter::Register(register_index),
-                                   undefined_value);
+    StoreRegister(interpreter::Register(register_index), undefined_value);
   }
 }
 
@@ -378,189 +371,6 @@ void MaglevGraphBuilder::BuildMergeStates() {
   }
 }
 
-void MaglevGraphBuilder::MarkPossibleMapMigration() {
-  current_for_in_state.receiver_needs_map_check = true;
-}
-
-void MaglevGraphBuilder::MarkParentPossibleSideEffect() {
-  if (parent_) {
-    parent_->MarkParentPossibleSideEffect();
-  }
-
-  // If there was a potential side effect, invalidate the previous checkpoint.
-  latest_checkpointed_frame_.reset();
-
-  // Any side effect could also be a map migration.
-  MarkPossibleMapMigration();
-}
-
-void MaglevGraphBuilder::MarkPossibleSideEffect() {
-  // A side effect could change existing objects' maps. For stable maps we
-  // know this hasn't happened (because we added a dependency on the maps
-  // staying stable and therefore not possible to transition away from), but
-  // we can no longer assume that objects with unstable maps still have the
-  // same map. Unstable maps can also transition to stable ones, so the
-  // set of stable maps becomes invalid for a not that had a unstable map.
-  auto it = known_node_aspects().unstable_maps.begin();
-  while (it != known_node_aspects().unstable_maps.end()) {
-    if (it->second.size() == 0) {
-      it++;
-    } else {
-      known_node_aspects().stable_maps.erase(it->first);
-      it = known_node_aspects().unstable_maps.erase(it);
-    }
-  }
-  // Similarly, side-effects can change object contents, so we have to clear
-  // our known loaded properties -- however, constant properties are known
-  // to not change (and we added a dependency on this), so we don't have to
-  // clear those.
-  known_node_aspects().loaded_properties.clear();
-  known_node_aspects().loaded_context_slots.clear();
-
-  MarkParentPossibleSideEffect();
-}
-
-namespace {
-
-template <int index, interpreter::OperandType... operands>
-struct GetResultLocationAndSizeHelper;
-
-// Terminal cases
-template <int index>
-struct GetResultLocationAndSizeHelper<index> {
-  static std::pair<interpreter::Register, int> GetResultLocationAndSize(
-      const interpreter::BytecodeArrayIterator& iterator) {
-    // TODO(leszeks): This should probably actually be "UNREACHABLE" but we have
-    // lazy deopt info for interrupt budget updates at returns, not for actual
-    // lazy deopts, but just for stack iteration purposes.
-    return {interpreter::Register::invalid_value(), 0};
-  }
-  static bool HasOutputRegisterOperand() { return false; }
-};
-
-template <int index, interpreter::OperandType... operands>
-struct GetResultLocationAndSizeHelper<index, interpreter::OperandType::kRegOut,
-                                      operands...> {
-  static std::pair<interpreter::Register, int> GetResultLocationAndSize(
-      const interpreter::BytecodeArrayIterator& iterator) {
-    // We shouldn't have any other output operands than this one.
-    return {iterator.GetRegisterOperand(index), 1};
-  }
-  static bool HasOutputRegisterOperand() { return true; }
-};
-
-template <int index, interpreter::OperandType... operands>
-struct GetResultLocationAndSizeHelper<
-    index, interpreter::OperandType::kRegOutPair, operands...> {
-  static std::pair<interpreter::Register, int> GetResultLocationAndSize(
-      const interpreter::BytecodeArrayIterator& iterator) {
-    // We shouldn't have any other output operands than this one.
-    return {iterator.GetRegisterOperand(index), 2};
-  }
-  static bool HasOutputRegisterOperand() { return true; }
-};
-
-template <int index, interpreter::OperandType... operands>
-struct GetResultLocationAndSizeHelper<
-    index, interpreter::OperandType::kRegOutTriple, operands...> {
-  static std::pair<interpreter::Register, int> GetResultLocationAndSize(
-      const interpreter::BytecodeArrayIterator& iterator) {
-    // We shouldn't have any other output operands than this one.
-    DCHECK(!(GetResultLocationAndSizeHelper<
-             index + 1, operands...>::HasOutputRegisterOperand()));
-    return {iterator.GetRegisterOperand(index), 3};
-  }
-  static bool HasOutputRegisterOperand() { return true; }
-};
-
-// We don't support RegOutList for lazy deopts.
-template <int index, interpreter::OperandType... operands>
-struct GetResultLocationAndSizeHelper<
-    index, interpreter::OperandType::kRegOutList, operands...> {
-  static std::pair<interpreter::Register, int> GetResultLocationAndSize(
-      const interpreter::BytecodeArrayIterator& iterator) {
-    interpreter::RegisterList list = iterator.GetRegisterListOperand(index);
-    return {list.first_register(), list.register_count()};
-  }
-  static bool HasOutputRegisterOperand() { return true; }
-};
-
-// Induction case.
-template <int index, interpreter::OperandType operand,
-          interpreter::OperandType... operands>
-struct GetResultLocationAndSizeHelper<index, operand, operands...> {
-  static std::pair<interpreter::Register, int> GetResultLocationAndSize(
-      const interpreter::BytecodeArrayIterator& iterator) {
-    return GetResultLocationAndSizeHelper<
-        index + 1, operands...>::GetResultLocationAndSize(iterator);
-  }
-  static bool HasOutputRegisterOperand() {
-    return GetResultLocationAndSizeHelper<
-        index + 1, operands...>::HasOutputRegisterOperand();
-  }
-};
-
-template <interpreter::Bytecode bytecode,
-          interpreter::ImplicitRegisterUse implicit_use,
-          interpreter::OperandType... operands>
-std::pair<interpreter::Register, int> GetResultLocationAndSizeForBytecode(
-    const interpreter::BytecodeArrayIterator& iterator) {
-  // We don't support output registers for implicit registers.
-  DCHECK(!interpreter::BytecodeOperands::WritesImplicitRegister(implicit_use));
-  if (interpreter::BytecodeOperands::WritesAccumulator(implicit_use)) {
-    // If we write the accumulator, we shouldn't also write an output register.
-    DCHECK(!(GetResultLocationAndSizeHelper<
-             0, operands...>::HasOutputRegisterOperand()));
-    return {interpreter::Register::virtual_accumulator(), 1};
-  }
-
-  // Use template magic to output a the appropriate GetRegisterOperand call and
-  // size for this bytecode.
-  return GetResultLocationAndSizeHelper<
-      0, operands...>::GetResultLocationAndSize(iterator);
-}
-
-}  // namespace
-
-std::pair<interpreter::Register, int>
-MaglevGraphBuilder::GetResultLocationAndSize() const {
-  using Bytecode = interpreter::Bytecode;
-  using OperandType = interpreter::OperandType;
-  using ImplicitRegisterUse = interpreter::ImplicitRegisterUse;
-  Bytecode bytecode = iterator_.current_bytecode();
-  // TODO(leszeks): Only emit these cases for bytecodes we know can lazy deopt.
-  switch (bytecode) {
-#define CASE(Name, ...)                                           \
-  case Bytecode::k##Name:                                         \
-    return GetResultLocationAndSizeForBytecode<Bytecode::k##Name, \
-                                               __VA_ARGS__>(iterator_);
-    BYTECODE_LIST(CASE)
-#undef CASE
-  }
-  UNREACHABLE();
-}
-
-#ifdef DEBUG
-bool MaglevGraphBuilder::HasOutputRegister(interpreter::Register reg) const {
-  interpreter::Bytecode bytecode = iterator_.current_bytecode();
-  if (reg == interpreter::Register::virtual_accumulator()) {
-    return interpreter::Bytecodes::WritesAccumulator(bytecode);
-  }
-  for (int i = 0; i < interpreter::Bytecodes::NumberOfOperands(bytecode); ++i) {
-    if (interpreter::Bytecodes::IsRegisterOutputOperandType(
-            interpreter::Bytecodes::GetOperandType(bytecode, i))) {
-      interpreter::Register operand_reg = iterator_.GetRegisterOperand(i);
-      int operand_range = iterator_.GetRegisterOperandRange(i);
-      if (base::IsInRange(reg.index(), operand_reg.index(),
-                          operand_reg.index() + operand_range)) {
-        return true;
-      }
-    }
-  }
-  return false;
-}
-#endif
-
 DeoptFrame* MaglevGraphBuilder::GetParentDeoptFrame() {
   if (parent_ == nullptr) return nullptr;
   if (parent_deopt_frame_ == nullptr) {
@@ -574,15 +384,9 @@ DeoptFrame* MaglevGraphBuilder::GetParentDeoptFrame() {
     // LazyDeoptContinuationScope.
     DCHECK(interpreter::Bytecodes::WritesAccumulator(
         parent_->iterator_.current_bytecode()));
-
     parent_deopt_frame_ =
         zone()->New<DeoptFrame>(parent_->GetDeoptFrameForLazyDeoptHelper(
             parent_->current_lazy_deopt_continuation_scope_, true));
-    if (inlined_arguments_) {
-      parent_deopt_frame_ = zone()->New<InlinedArgumentsDeoptFrame>(
-          *compilation_unit_, caller_bytecode_offset_, *inlined_arguments_,
-          parent_deopt_frame_);
-    }
   }
   return parent_deopt_frame_;
 }
@@ -1092,8 +896,8 @@ bool MaglevGraphBuilder::TryBuildBranchFor(
   if (IsOffsetAMergePoint(next_offset())) return false;
 
   interpreter::Bytecode next_bytecode = iterator_.next_bytecode();
-  int true_offset, false_offset;
-  int true_interrupt_correction, false_interrupt_correction;
+  int true_offset;
+  int false_offset;
   switch (next_bytecode) {
     case interpreter::Bytecode::kJumpIfFalse:
     case interpreter::Bytecode::kJumpIfFalseConstant:
@@ -1106,9 +910,7 @@ bool MaglevGraphBuilder::TryBuildBranchFor(
       // emitting the test.
       iterator_.Advance();
       true_offset = next_offset();
-      true_interrupt_correction = 0;
       false_offset = iterator_.GetJumpTargetOffset();
-      false_interrupt_correction = iterator_.GetRelativeJumpTargetOffset();
       break;
     case interpreter::Bytecode::kJumpIfTrue:
     case interpreter::Bytecode::kJumpIfTrueConstant:
@@ -1121,9 +923,7 @@ bool MaglevGraphBuilder::TryBuildBranchFor(
       // emitting the test.
       iterator_.Advance();
       true_offset = iterator_.GetJumpTargetOffset();
-      true_interrupt_correction = iterator_.GetRelativeJumpTargetOffset();
       false_offset = next_offset();
-      false_interrupt_correction = 0;
       break;
     default:
       return false;
@@ -1131,9 +931,18 @@ bool MaglevGraphBuilder::TryBuildBranchFor(
 
   BasicBlock* block = FinishBlock<BranchControlNodeT>(
       control_inputs, std::forward<Args>(args)..., &jump_targets_[true_offset],
-      true_interrupt_correction, &jump_targets_[false_offset],
-      false_interrupt_correction);
-
+      &jump_targets_[false_offset]);
+  if (true_offset == iterator_.GetJumpTargetOffset()) {
+    block->control_node()
+        ->Cast<BranchControlNode>()
+        ->set_true_interrupt_correction(
+            iterator_.GetRelativeJumpTargetOffset());
+  } else {
+    block->control_node()
+        ->Cast<BranchControlNode>()
+        ->set_false_interrupt_correction(
+            iterator_.GetRelativeJumpTargetOffset());
+  }
   MergeIntoFrameState(block, iterator_.GetJumpTargetOffset());
   StartFallthroughBlock(next_offset(), block);
   return true;
@@ -1305,22 +1114,6 @@ ValueNode* MaglevGraphBuilder::LoadAndCacheContextSlot(
   return cached_value = AddNewNode<LoadTaggedField>({context}, offset);
 }
 
-void MaglevGraphBuilder::StoreAndCacheContextSlot(ValueNode* context,
-                                                  int offset,
-                                                  ValueNode* value) {
-  DCHECK_EQ(
-      known_node_aspects().loaded_context_constants.count({context, offset}),
-      0);
-  BuildStoreTaggedField(context, GetTaggedValue(value), offset);
-
-  if (v8_flags.trace_maglev_graph_building) {
-    std::cout << "  * Recording context slot store "
-              << PrintNodeLabel(graph_labeller(), context) << "[" << offset
-              << "]: " << PrintNode(graph_labeller(), value) << std::endl;
-  }
-  known_node_aspects().loaded_context_slots[{context, offset}] = value;
-}
-
 void MaglevGraphBuilder::BuildLoadContextSlot(
     ValueNode* context, size_t depth, int slot_index,
     ContextSlotMutability slot_mutability) {
@@ -1344,30 +1137,6 @@ void MaglevGraphBuilder::BuildLoadContextSlot(
   // it's a load before initialization (e.g. var a = a + 42).
   current_interpreter_frame_.set_accumulator(LoadAndCacheContextSlot(
       context, Context::OffsetOfElementAt(slot_index), kMutable));
-}
-
-void MaglevGraphBuilder::BuildStoreContextSlot(ValueNode* context, size_t depth,
-                                               int slot_index,
-                                               ValueNode* value) {
-  MinimizeContextChainDepth(&context, &depth);
-
-  if (compilation_unit_->info()->specialize_to_function_context()) {
-    compiler::OptionalContextRef maybe_ref =
-        FunctionContextSpecialization::TryToRef(compilation_unit_, context,
-                                                &depth);
-    if (maybe_ref.has_value()) {
-      context = GetConstant(maybe_ref.value());
-    }
-  }
-
-  for (size_t i = 0; i < depth; ++i) {
-    context = LoadAndCacheContextSlot(
-        context, Context::OffsetOfElementAt(Context::PREVIOUS_INDEX),
-        kImmutable);
-  }
-
-  StoreAndCacheContextSlot(context, Context::OffsetOfElementAt(slot_index),
-                           value);
 }
 
 void MaglevGraphBuilder::VisitLdaContextSlot() {
@@ -1397,12 +1166,33 @@ void MaglevGraphBuilder::VisitStaContextSlot() {
   ValueNode* context = LoadRegisterTagged(0);
   int slot_index = iterator_.GetIndexOperand(1);
   size_t depth = iterator_.GetUnsignedImmediateOperand(2);
-  BuildStoreContextSlot(context, depth, slot_index, GetRawAccumulator());
+
+  MinimizeContextChainDepth(&context, &depth);
+
+  if (compilation_unit_->info()->specialize_to_function_context()) {
+    compiler::OptionalContextRef maybe_ref =
+        FunctionContextSpecialization::TryToRef(compilation_unit_, context,
+                                                &depth);
+    if (maybe_ref.has_value()) {
+      context = GetConstant(maybe_ref.value());
+    }
+  }
+
+  for (size_t i = 0; i < depth; ++i) {
+    context = LoadAndCacheContextSlot(
+        context, Context::OffsetOfElementAt(Context::PREVIOUS_INDEX),
+        kImmutable);
+  }
+
+  BuildStoreTaggedField(context, GetAccumulatorTagged(),
+                        Context::OffsetOfElementAt(slot_index));
 }
 void MaglevGraphBuilder::VisitStaCurrentContextSlot() {
   ValueNode* context = GetContext();
   int slot_index = iterator_.GetIndexOperand(0);
-  BuildStoreContextSlot(context, 0, slot_index, GetRawAccumulator());
+
+  BuildStoreTaggedField(context, GetAccumulatorTagged(),
+                        Context::OffsetOfElementAt(slot_index));
 }
 
 void MaglevGraphBuilder::VisitStar() {
@@ -1599,7 +1389,8 @@ void MaglevGraphBuilder::VisitStaGlobal() {
   // TODO(v8:7700): Add fast path.
 
   ValueNode* context = GetContext();
-  AddNewNode<StoreGlobal>({context, value}, name, feedback_source);
+  SetAccumulator(
+      AddNewNode<StoreGlobal>({context, value}, name, feedback_source));
 }
 
 void MaglevGraphBuilder::VisitLdaLookupSlot() {
@@ -2256,7 +2047,9 @@ ReduceResult MaglevGraphBuilder::TryBuildStoreField(
     }
   } else {
     value = GetAccumulatorTagged();
-    if (field_representation.IsHeapObject()) {
+    if (field_representation.IsSmi()) {
+      BuildCheckSmi(value);
+    } else if (field_representation.IsHeapObject()) {
       // Emit a map check for the field type, if needed, otherwise just a
       // HeapObject check.
       if (access_info.field_map().has_value()) {
@@ -2269,8 +2062,8 @@ ReduceResult MaglevGraphBuilder::TryBuildStoreField(
   }
 
   if (field_representation.IsSmi()) {
-    AddNewNode<CheckedStoreSmiField>({store_target, value},
-                                     field_index.offset());
+    BuildStoreTaggedFieldNoWriteBarrier(store_target, value,
+                                        field_index.offset());
   } else if (value->use_double_register()) {
     DCHECK(field_representation.IsDouble());
     DCHECK(!access_info.HasTransitionMap());
@@ -2798,20 +2591,10 @@ void MaglevGraphBuilder::RecordKnownProperty(
   } else {
     is_const = false;
   }
-
-  if (v8_flags.trace_maglev_graph_building) {
-    std::cout << "  * Recording " << (is_const ? "constant" : "non-constant")
-              << " known property "
-              << PrintNodeLabel(graph_labeller(), lookup_start_object) << ": "
-              << PrintNode(graph_labeller(), lookup_start_object) << " ["
-              << *name.object()
-              << "] = " << PrintNodeLabel(graph_labeller(), value) << ": "
-              << PrintNode(graph_labeller(), value) << std::endl;
-  }
   auto& loaded_properties =
       is_const ? known_node_aspects().loaded_constant_properties
                : known_node_aspects().loaded_properties;
-  loaded_properties[std::make_pair(lookup_start_object, name)] = value;
+  loaded_properties.emplace(std::make_pair(lookup_start_object, name), value);
 }
 
 bool MaglevGraphBuilder::TryReuseKnownPropertyLoad(
@@ -3131,7 +2914,8 @@ void MaglevGraphBuilder::VisitSetNamedProperty() {
   // Create a generic store in the fallthrough.
   ValueNode* context = GetContext();
   ValueNode* value = GetAccumulatorTagged();
-  AddNewNode<SetNamedGeneric>({context, object, value}, name, feedback_source);
+  SetAccumulator(AddNewNode<SetNamedGeneric>({context, object, value}, name,
+                                             feedback_source));
 }
 
 void MaglevGraphBuilder::VisitDefineNamedOwnProperty() {
@@ -3167,8 +2951,8 @@ void MaglevGraphBuilder::VisitDefineNamedOwnProperty() {
   // Create a generic store in the fallthrough.
   ValueNode* context = GetContext();
   ValueNode* value = GetAccumulatorTagged();
-  AddNewNode<DefineNamedOwnGeneric>({context, object, value}, name,
-                                    feedback_source);
+  SetAccumulator(AddNewNode<DefineNamedOwnGeneric>({context, object, value},
+                                                   name, feedback_source));
 }
 
 void MaglevGraphBuilder::VisitSetKeyedProperty() {
@@ -3183,7 +2967,8 @@ void MaglevGraphBuilder::VisitSetKeyedProperty() {
   // Create a generic store in the fallthrough.
   ValueNode* context = GetContext();
   ValueNode* value = GetAccumulatorTagged();
-  AddNewNode<SetKeyedGeneric>({context, object, key, value}, feedback_source);
+  SetAccumulator(AddNewNode<SetKeyedGeneric>({context, object, key, value},
+                                             feedback_source));
 }
 
 void MaglevGraphBuilder::VisitDefineKeyedOwnProperty() {
@@ -3199,8 +2984,8 @@ void MaglevGraphBuilder::VisitDefineKeyedOwnProperty() {
   // Create a generic store in the fallthrough.
   ValueNode* context = GetContext();
   ValueNode* value = GetAccumulatorTagged();
-  AddNewNode<DefineKeyedOwnGeneric>({context, object, key, value, flags},
-                                    feedback_source);
+  SetAccumulator(AddNewNode<DefineKeyedOwnGeneric>(
+      {context, object, key, value, flags}, feedback_source));
 }
 
 void MaglevGraphBuilder::VisitStaInArrayLiteral() {
@@ -3228,8 +3013,8 @@ void MaglevGraphBuilder::VisitStaInArrayLiteral() {
   // Create a generic store in the fallthrough.
   ValueNode* context = GetContext();
   ValueNode* value = GetAccumulatorTagged();
-  AddNewNode<StoreInArrayLiteralGeneric>({context, object, name, value},
-                                         feedback_source);
+  SetAccumulator(AddNewNode<StoreInArrayLiteralGeneric>(
+      {context, object, name, value}, feedback_source));
 }
 
 void MaglevGraphBuilder::VisitDefineKeyedOwnPropertyInLiteral() {
@@ -3239,8 +3024,9 @@ void MaglevGraphBuilder::VisitDefineKeyedOwnPropertyInLiteral() {
   ValueNode* flags = GetSmiConstant(GetFlag8Operand(2));
   ValueNode* slot = GetSmiConstant(GetSlotOperand(3).ToInt());
   ValueNode* feedback_vector = GetConstant(feedback());
-  BuildCallRuntime(Runtime::kDefineKeyedOwnPropertyInLiteral,
-                   {object, name, value, flags, feedback_vector, slot});
+  SetAccumulator(
+      BuildCallRuntime(Runtime::kDefineKeyedOwnPropertyInLiteral,
+                       {object, name, value, flags, feedback_vector, slot}));
 }
 
 void MaglevGraphBuilder::VisitAdd() { VisitBinaryOperation<Operation::kAdd>(); }
@@ -3414,8 +3200,7 @@ ReduceResult MaglevGraphBuilder::BuildInlined(const CallArguments& args,
   StartPrologue();
 
   // Set receiver.
-  ValueNode* receiver = GetConvertReceiver(function(), args);
-  SetArgument(0, receiver);
+  SetArgument(0, GetConvertReceiver(function(), args));
   // Set remaining arguments.
   RootConstant* undefined_constant =
       GetRootConstant(RootIndex::kUndefinedValue);
@@ -3424,19 +3209,6 @@ ReduceResult MaglevGraphBuilder::BuildInlined(const CallArguments& args,
     if (arg_value == nullptr) arg_value = undefined_constant;
     SetArgument(i, arg_value);
   }
-
-  int arg_count = static_cast<int>(args.count());
-  int formal_parameter_count =
-      compilation_unit_->shared_function_info()
-          .internal_formal_parameter_count_without_receiver();
-  if (arg_count != formal_parameter_count) {
-    inlined_arguments_.emplace(zone()->NewVector<ValueNode*>(arg_count + 1));
-    (*inlined_arguments_)[0] = receiver;
-    for (int i = 0; i < arg_count; i++) {
-      (*inlined_arguments_)[i + 1] = args[i];
-    }
-  }
-
   BuildRegisterFrameInitialization(GetConstant(function().context(broker())),
                                    GetConstant(function()));
   BuildMergeStates();
@@ -3523,6 +3295,21 @@ bool MaglevGraphBuilder::ShouldInlineCall(compiler::JSFunctionRef function,
     TRACE_CANNOT_INLINE("use unsupported expection handlers");
     return false;
   }
+  // TODO(victorgomes): Support arguments object.
+  // We currently do not materialize the arguments object correctly, bailout
+  // if we have any bytecode that create the arguments object.
+  interpreter::BytecodeArrayIterator iterator(bytecode.object());
+  for (; !iterator.done(); iterator.Advance()) {
+    switch (iterator.current_bytecode()) {
+      case interpreter::Bytecode::kCreateMappedArguments:
+      case interpreter::Bytecode::kCreateUnmappedArguments:
+      case interpreter::Bytecode::kCreateRestParameter:
+        TRACE_CANNOT_INLINE("use unsupported arguments object");
+        return false;
+      default:
+        break;
+    }
+  }
   if (call_frequency < v8_flags.min_inlining_frequency) {
     TRACE_CANNOT_INLINE("call frequency ("
                         << call_frequency << ") < minimum thredshold ("
@@ -3557,7 +3344,6 @@ bool MaglevGraphBuilder::ShouldInlineCall(compiler::JSFunctionRef function,
 ReduceResult MaglevGraphBuilder::TryBuildInlinedCall(
     compiler::JSFunctionRef function, CallArguments& args,
     const compiler::FeedbackSource& feedback_source) {
-  DCHECK_EQ(args.mode(), CallArguments::kDefault);
   float feedback_frequency = 0.0f;
   if (feedback_source.IsValid()) {
     compiler::ProcessedFeedback const& feedback =
@@ -3581,9 +3367,8 @@ ReduceResult MaglevGraphBuilder::TryBuildInlinedCall(
   // function.
   MaglevCompilationUnit* inner_unit =
       MaglevCompilationUnit::NewInner(zone(), compilation_unit_, function);
-  MaglevGraphBuilder inner_graph_builder(
-      local_isolate_, inner_unit, graph_, call_frequency,
-      BytecodeOffset(iterator_.current_offset()), this);
+  MaglevGraphBuilder inner_graph_builder(local_isolate_, inner_unit, graph_,
+                                         call_frequency, this);
 
   // Propagate catch block.
   inner_graph_builder.parent_catch_block_ = GetCurrentTryCatchBlockOffset();
@@ -3645,32 +3430,7 @@ ReduceResult MaglevGraphBuilder::TryReduceStringPrototypeCharCodeAt(
   AddNewNode<CheckInt32Condition>({index, length},
                                   AssertCondition::kUnsignedLessThan,
                                   DeoptimizeReason::kOutOfBounds);
-  return AddNewNode<BuiltinStringPrototypeCharCodeOrCodePointAt>(
-      {receiver, index},
-      BuiltinStringPrototypeCharCodeOrCodePointAt::kCharCodeAt);
-}
-
-ReduceResult MaglevGraphBuilder::TryReduceStringPrototypeCodePointAt(
-    compiler::JSFunctionRef target, CallArguments& args) {
-  ValueNode* receiver = GetTaggedOrUndefined(args.receiver());
-  ValueNode* index;
-  if (args.count() == 0) {
-    // Index is the undefined object. ToIntegerOrInfinity(undefined) = 0.
-    index = GetInt32Constant(0);
-  } else {
-    index = GetInt32ElementIndex(args[0]);
-  }
-  // Any other argument is ignored.
-  // Ensure that {receiver} is actually a String.
-  BuildCheckString(receiver);
-  // And index is below length.
-  ValueNode* length = AddNewNode<StringLength>({receiver});
-  AddNewNode<CheckInt32Condition>({index, length},
-                                  AssertCondition::kUnsignedLessThan,
-                                  DeoptimizeReason::kOutOfBounds);
-  return AddNewNode<BuiltinStringPrototypeCharCodeOrCodePointAt>(
-      {receiver, index},
-      BuiltinStringPrototypeCharCodeOrCodePointAt::kCodePointAt);
+  return AddNewNode<BuiltinStringPrototypeCharCodeAt>({receiver, index});
 }
 
 template <typename LoadNode>
@@ -3974,16 +3734,14 @@ template <typename CallNode, typename... Args>
 CallNode* MaglevGraphBuilder::AddNewCallNode(const CallArguments& args,
                                              Args&&... extra_args) {
   size_t input_count = args.count_with_receiver() + CallNode::kFixedInputCount;
-  return AddNewNode<CallNode>(
-      input_count,
-      [&](CallNode* call) {
-        int arg_index = 0;
-        call->set_arg(arg_index++, GetTaggedOrUndefined(args.receiver()));
-        for (size_t i = 0; i < args.count(); ++i) {
-          call->set_arg(arg_index++, GetTaggedValue(args[i]));
-        }
-      },
-      std::forward<Args>(extra_args)...);
+  CallNode* call =
+      CreateNewNode<CallNode>(input_count, std::forward<Args>(extra_args)...);
+  int arg_index = 0;
+  call->set_arg(arg_index++, GetTaggedOrUndefined(args.receiver()));
+  for (size_t i = 0; i < args.count(); ++i) {
+    call->set_arg(arg_index++, GetTaggedValue(args[i]));
+  }
+  return AddNode(call);
 }
 
 ValueNode* MaglevGraphBuilder::BuildGenericCall(
@@ -4014,14 +3772,12 @@ ValueNode* MaglevGraphBuilder::BuildCallSelf(compiler::JSFunctionRef function,
   ValueNode* receiver = GetConvertReceiver(function, args);
   size_t input_count = args.count() + CallSelf::kFixedInputCount;
   graph()->set_has_recursive_calls(true);
-  return AddNewNode<CallSelf>(
-      input_count,
-      [&](CallSelf* call) {
-        for (int i = 0; i < static_cast<int>(args.count()); i++) {
-          call->set_arg(i, GetTaggedValue(args[i]));
-        }
-      },
-      broker(), function, receiver);
+  CallSelf* call =
+      CreateNewNode<CallSelf>(input_count, broker(), function, receiver);
+  for (int i = 0; i < static_cast<int>(args.count()); i++) {
+    call->set_arg(i, GetTaggedValue(args[i]));
+  }
+  return AddNode(call);
 }
 
 bool MaglevGraphBuilder::TargetIsCurrentCompilingUnit(
@@ -4053,18 +3809,16 @@ ReduceResult MaglevGraphBuilder::TryBuildCallKnownJSFunction(
   }
   ValueNode* receiver = GetConvertReceiver(function, args);
   size_t input_count = args.count() + CallKnownJSFunction::kFixedInputCount;
-  return AddNewNode<CallKnownJSFunction>(
-      input_count,
-      [&](CallKnownJSFunction* call) {
-        for (int i = 0; i < static_cast<int>(args.count()); i++) {
-          call->set_arg(i, GetTaggedValue(args[i]));
-        }
-      },
-      broker(), function, receiver);
+  CallKnownJSFunction* call = CreateNewNode<CallKnownJSFunction>(
+      input_count, broker(), function, receiver);
+  for (int i = 0; i < static_cast<int>(args.count()); i++) {
+    call->set_arg(i, GetTaggedValue(args[i]));
+  }
+  return AddNode(call);
 }
 
 ReduceResult MaglevGraphBuilder::BuildCheckValue(
-    ValueNode* node, const compiler::HeapObjectRef& ref) {
+    ValueNode* node, const compiler::ObjectRef& ref) {
   if (node->Is<Constant>()) {
     if (node->Cast<Constant>()->object().equals(ref))
       return ReduceResult::Done();
@@ -4122,38 +3876,43 @@ ReduceResult MaglevGraphBuilder::ReduceFunctionPrototypeApplyCallWithReceiver(
     ValueNode* target_node, compiler::JSFunctionRef receiver,
     CallArguments& args, const compiler::FeedbackSource& feedback_source,
     SpeculationMode speculation_mode) {
-  // TODO(victorgomes): This has currently pretty limited usage and does not
-  // work with inlining. We need to implement arguments forwarding like TF
-  // ReduceCallOrConstructWithArrayLikeOrSpreadOfCreateArguments.
-  return ReduceResult::Fail();
-  // compiler::NativeContextRef native_context =
-  // broker()->target_native_context(); RETURN_IF_ABORT(BuildCheckValue(
-  //     target_node, native_context.function_prototype_apply(broker())));
-  // ValueNode* receiver_node = GetTaggedOrUndefined(args.receiver());
-  // RETURN_IF_ABORT(BuildCheckValue(receiver_node, receiver));
-  // if (args.mode() == CallArguments::kDefault) {
-  //   if (args.count() == 0) {
-  //     // No need for spread.
-  //     CallArguments empty_args(ConvertReceiverMode::kNullOrUndefined);
-  //     return ReduceCall(receiver, empty_args, feedback_source,
-  //                       speculation_mode);
-  //   }
-  //   if (args.count() == 1 || IsNullValue(args[1]) ||
-  //       IsUndefinedValue(args[1])) {
-  //     // No need for spread. We have only the new receiver.
-  //     CallArguments new_args(ConvertReceiverMode::kAny,
-  //                            {GetTaggedValue(args[0])});
-  //     return ReduceCall(receiver, new_args, feedback_source,
-  //     speculation_mode);
-  //   }
-  //   if (args.count() > 2) {
-  //     // FunctionPrototypeApply only consider two arguments: the new receiver
-  //     // and an array-like arguments_list. All others shall be ignored.
-  //     args.Truncate(2);
-  //   }
-  // }
-  // return ReduceCall(native_context.function_prototype_apply(broker()), args,
-  //                   feedback_source, speculation_mode);
+  compiler::NativeContextRef native_context = broker()->target_native_context();
+  RETURN_IF_ABORT(BuildCheckValue(
+      target_node, native_context.function_prototype_apply(broker())));
+  ValueNode* receiver_node = GetTaggedOrUndefined(args.receiver());
+  RETURN_IF_ABORT(BuildCheckValue(receiver_node, receiver));
+  ReduceResult call;
+  if (args.count() == 0) {
+    // No need for spread.
+    CallArguments empty_args(ConvertReceiverMode::kNullOrUndefined);
+    call = ReduceCall(receiver, empty_args, feedback_source, speculation_mode);
+  } else if ((args.count() == 1 || IsNullValue(args[1]) ||
+              IsUndefinedValue(args[1])) &&
+             args.mode() == CallArguments::kDefault) {
+    // No need for spread. We have only the new receiver.
+    CallArguments new_args(ConvertReceiverMode::kAny, {GetTaggedValue(args[0])},
+                           args.mode());
+    call = ReduceCall(receiver, new_args, feedback_source, speculation_mode);
+  } else {
+    // FunctionPrototypeApply only consider two arguments: the new receiver and
+    // an array-like arguments_list. All others shall be ignored.
+    if (args.count() > 1 && IsConstantNode(args[1]->opcode())) {
+      DCHECK(!IsNullValue(args[1]) && !IsUndefinedValue(args[1]));
+      // The arguments_list is not null, nor undefined, we can do a call with
+      // array like.
+      // TODO(victorgomes): Consider checking if arguments_list is an array-like
+      // constant and unfold the arguments.
+      CallArguments new_args(ConvertReceiverMode::kAny,
+                             {GetTaggedValue(args[0]), GetTaggedValue(args[1])},
+                             CallArguments::kWithArrayLike);
+      call = ReduceCall(receiver, new_args, feedback_source, speculation_mode);
+    } else {
+      args.Truncate(2);
+      call = ReduceCall(native_context.function_prototype_apply(broker()), args,
+                        feedback_source, speculation_mode);
+    }
+  }
+  return call;
 }
 
 void MaglevGraphBuilder::BuildCall(ValueNode* target_node, CallArguments& args,
@@ -4185,6 +3944,8 @@ void MaglevGraphBuilder::BuildCall(ValueNode* target_node, CallArguments& args,
     }
     PROCESS_AND_RETURN_IF_DONE(
         result, [&](ValueNode* value) { SetAccumulator(value); });
+    // We should always succeed.
+    UNREACHABLE();
   }
 
   // On fallthrough, create a generic call.
@@ -4283,15 +4044,13 @@ void MaglevGraphBuilder::VisitCallRuntime() {
   interpreter::RegisterList args = iterator_.GetRegisterListOperand(1);
   ValueNode* context = GetContext();
   size_t input_count = args.register_count() + CallRuntime::kFixedInputCount;
-  CallRuntime* call_runtime = AddNewNode<CallRuntime>(
-      input_count,
-      [&](CallRuntime* call_runtime) {
-        for (int i = 0; i < args.register_count(); ++i) {
-          call_runtime->set_arg(i, GetTaggedValue(args[i]));
-        }
-      },
-      function_id, context);
-  SetAccumulator(call_runtime);
+  CallRuntime* call_runtime =
+      CreateNewNode<CallRuntime>(input_count, function_id, context);
+  for (int i = 0; i < args.register_count(); ++i) {
+    call_runtime->set_arg(i, GetTaggedValue(args[i]));
+  }
+
+  SetAccumulator(AddNode(call_runtime));
 }
 
 void MaglevGraphBuilder::VisitCallJSRuntime() {
@@ -4315,14 +4074,11 @@ void MaglevGraphBuilder::VisitCallRuntimeForPair() {
   ValueNode* context = GetContext();
 
   size_t input_count = args.register_count() + CallRuntime::kFixedInputCount;
-  CallRuntime* call_runtime = AddNewNode<CallRuntime>(
-      input_count,
-      [&](CallRuntime* call_runtime) {
-        for (int i = 0; i < args.register_count(); ++i) {
-          call_runtime->set_arg(i, GetTaggedValue(args[i]));
-        }
-      },
-      function_id, context);
+  CallRuntime* call_runtime =
+      AddNewNode<CallRuntime>(input_count, function_id, context);
+  for (int i = 0; i < args.register_count(); ++i) {
+    call_runtime->set_arg(i, GetTaggedValue(args[i]));
+  }
   auto result = iterator_.GetRegisterPairOperand(3);
   StoreRegisterPair(result, call_runtime);
 }
@@ -4358,18 +4114,16 @@ void MaglevGraphBuilder::
       GetSmiConstant(args.register_count() - 1);
   int kContext = 1;
   int kExcludedPropertyCount = 1;
-  CallBuiltin* call_builtin = AddNewNode<CallBuiltin>(
+  CallBuiltin* call_builtin = CreateNewNode<CallBuiltin>(
       args.register_count() + kContext + kExcludedPropertyCount,
-      [&](CallBuiltin* call_builtin) {
-        int arg_index = 0;
-        call_builtin->set_arg(arg_index++, GetTaggedValue(args[0]));
-        call_builtin->set_arg(arg_index++, excluded_property_count);
-        for (int i = 1; i < args.register_count(); i++) {
-          call_builtin->set_arg(arg_index++, GetTaggedValue(args[i]));
-        }
-      },
       Builtin::kCopyDataPropertiesWithExcludedProperties, GetContext());
-  SetAccumulator(call_builtin);
+  int arg_index = 0;
+  call_builtin->set_arg(arg_index++, GetTaggedValue(args[0]));
+  call_builtin->set_arg(arg_index++, excluded_property_count);
+  for (int i = 1; i < args.register_count(); i++) {
+    call_builtin->set_arg(arg_index++, GetTaggedValue(args[i]));
+  }
+  SetAccumulator(AddNode(call_builtin));
 }
 
 void MaglevGraphBuilder::VisitIntrinsicCreateIterResultObject(
@@ -4499,19 +4253,15 @@ void MaglevGraphBuilder::VisitConstruct() {
   compiler::FeedbackSource feedback_source{feedback(), slot};
 
   size_t input_count = args.register_count() + 1 + Construct::kFixedInputCount;
-  Construct* construct = AddNewNode<Construct>(
-      input_count,
-      [&](Construct* construct) {
-        int arg_index = 0;
-        // Add undefined receiver.
-        construct->set_arg(arg_index++,
-                           GetRootConstant(RootIndex::kUndefinedValue));
-        for (int i = 0; i < args.register_count(); i++) {
-          construct->set_arg(arg_index++, GetTaggedValue(args[i]));
-        }
-      },
-      feedback_source, constructor, new_target, context);
-  SetAccumulator(construct);
+  Construct* construct = CreateNewNode<Construct>(
+      input_count, feedback_source, constructor, new_target, context);
+  int arg_index = 0;
+  // Add undefined receiver.
+  construct->set_arg(arg_index++, GetRootConstant(RootIndex::kUndefinedValue));
+  for (int i = 0; i < args.register_count(); i++) {
+    construct->set_arg(arg_index++, GetTaggedValue(args[i]));
+  }
+  SetAccumulator(AddNode(construct));
 }
 
 void MaglevGraphBuilder::VisitConstructWithSpread() {
@@ -4525,19 +4275,15 @@ void MaglevGraphBuilder::VisitConstructWithSpread() {
   int kReceiver = 1;
   size_t input_count =
       args.register_count() + kReceiver + ConstructWithSpread::kFixedInputCount;
-  ConstructWithSpread* construct = AddNewNode<ConstructWithSpread>(
-      input_count,
-      [&](ConstructWithSpread* construct) {
-        int arg_index = 0;
-        // Add undefined receiver.
-        construct->set_arg(arg_index++,
-                           GetRootConstant(RootIndex::kUndefinedValue));
-        for (int i = 0; i < args.register_count(); i++) {
-          construct->set_arg(arg_index++, GetTaggedValue(args[i]));
-        }
-      },
-      feedback_source, constructor, new_target, context);
-  SetAccumulator(construct);
+  ConstructWithSpread* construct = CreateNewNode<ConstructWithSpread>(
+      input_count, feedback_source, constructor, new_target, context);
+  int arg_index = 0;
+  // Add undefined receiver.
+  construct->set_arg(arg_index++, GetRootConstant(RootIndex::kUndefinedValue));
+  for (int i = 0; i < args.register_count(); ++i) {
+    construct->set_arg(arg_index++, GetTaggedValue(args[i]));
+  }
+  SetAccumulator(AddNode(construct));
 }
 
 void MaglevGraphBuilder::VisitTestEqual() {
@@ -5481,7 +5227,7 @@ void MaglevGraphBuilder::VisitCreateWithContext() {
 void MaglevGraphBuilder::VisitCreateMappedArguments() {
   compiler::SharedFunctionInfoRef shared =
       compilation_unit_->shared_function_info();
-  if (is_inline() || shared.object()->has_duplicate_parameters()) {
+  if (shared.object()->has_duplicate_parameters()) {
     SetAccumulator(
         BuildCallRuntime(Runtime::kNewSloppyArguments, {GetClosure()}));
   } else {
@@ -5491,23 +5237,13 @@ void MaglevGraphBuilder::VisitCreateMappedArguments() {
 }
 
 void MaglevGraphBuilder::VisitCreateUnmappedArguments() {
-  if (is_inline()) {
-    SetAccumulator(
-        BuildCallRuntime(Runtime::kNewStrictArguments, {GetClosure()}));
-  } else {
-    SetAccumulator(
-        BuildCallBuiltin<Builtin::kFastNewStrictArguments>({GetClosure()}));
-  }
+  SetAccumulator(
+      BuildCallBuiltin<Builtin::kFastNewStrictArguments>({GetClosure()}));
 }
 
 void MaglevGraphBuilder::VisitCreateRestParameter() {
-  if (is_inline()) {
-    SetAccumulator(
-        BuildCallRuntime(Runtime::kNewRestParameter, {GetClosure()}));
-  } else {
-    SetAccumulator(
-        BuildCallBuiltin<Builtin::kFastNewRestArguments>({GetClosure()}));
-  }
+  SetAccumulator(
+      BuildCallBuiltin<Builtin::kFastNewRestArguments>({GetClosure()}));
 }
 
 void MaglevGraphBuilder::VisitJumpLoop() {
@@ -5517,7 +5253,7 @@ void MaglevGraphBuilder::VisitJumpLoop() {
   const FeedbackSlot feedback_slot = iterator_.GetSlotOperand(2);
   int target = iterator_.GetJumpTargetOffset();
 
-  if (ShouldEmitInterruptBudgetChecks()) {
+  if (!is_toptier() && !is_inline()) {
     if (relative_jump_bytecode_offset > 0) {
       AddNewNode<ReduceInterruptBudgetForLoop>({},
                                                relative_jump_bytecode_offset);
@@ -5536,7 +5272,7 @@ void MaglevGraphBuilder::VisitJumpLoop() {
 void MaglevGraphBuilder::VisitJump() {
   const uint32_t relative_jump_bytecode_offset =
       iterator_.GetRelativeJumpTargetOffset();
-  if (ShouldEmitInterruptBudgetChecks() && relative_jump_bytecode_offset > 0) {
+  if (!is_inline() && !is_toptier() && relative_jump_bytecode_offset > 0) {
     AddNewNode<IncreaseInterruptBudget>({}, relative_jump_bytecode_offset);
   }
   BasicBlock* block =
@@ -5653,24 +5389,26 @@ void MaglevGraphBuilder::BuildBranchIfRootConstant(ValueNode* node,
     return;
   }
 
-  BasicBlockRef *true_target, *false_target;
-  int true_interrupt_correction, false_interrupt_correction;
-  if (jump_type == kJumpIfTrue) {
-    true_target = &jump_targets_[jump_offset];
-    true_interrupt_correction = iterator_.GetRelativeJumpTargetOffset();
-    false_target = &jump_targets_[fallthrough_offset];
-    false_interrupt_correction = 0;
-  } else {
-    true_target = &jump_targets_[fallthrough_offset];
-    true_interrupt_correction = 0;
-    false_target = &jump_targets_[jump_offset];
-    false_interrupt_correction = iterator_.GetRelativeJumpTargetOffset();
-  }
+  BasicBlockRef* true_target = jump_type == kJumpIfTrue
+                                   ? &jump_targets_[jump_offset]
+                                   : &jump_targets_[fallthrough_offset];
+  BasicBlockRef* false_target = jump_type == kJumpIfFalse
+                                    ? &jump_targets_[jump_offset]
+                                    : &jump_targets_[fallthrough_offset];
 
   BasicBlock* block = FinishBlock<BranchIfRootConstant>(
-      {node}, true_target, true_interrupt_correction, false_target,
-      false_interrupt_correction, root_index);
-
+      {node}, true_target, false_target, root_index);
+  if (jump_type == kJumpIfTrue) {
+    block->control_node()
+        ->Cast<BranchControlNode>()
+        ->set_true_interrupt_correction(
+            iterator_.GetRelativeJumpTargetOffset());
+  } else {
+    block->control_node()
+        ->Cast<BranchControlNode>()
+        ->set_false_interrupt_correction(
+            iterator_.GetRelativeJumpTargetOffset());
+  }
   MergeIntoFrameState(block, jump_offset);
   StartFallthroughBlock(fallthrough_offset, block);
 }
@@ -5704,81 +5442,34 @@ void MaglevGraphBuilder::BuildBranchIfToBooleanTrue(ValueNode* node,
     return;
   }
 
-  BasicBlockRef *true_target, *false_target;
-  int true_interrupt_correction, false_interrupt_correction;
+  BasicBlockRef* true_target = jump_type == kJumpIfTrue
+                                   ? &jump_targets_[jump_offset]
+                                   : &jump_targets_[fallthrough_offset];
+  BasicBlockRef* false_target = jump_type == kJumpIfFalse
+                                    ? &jump_targets_[jump_offset]
+                                    : &jump_targets_[fallthrough_offset];
+
+  BasicBlock* block =
+      FinishBlock<BranchIfToBooleanTrue>({node}, true_target, false_target);
   if (jump_type == kJumpIfTrue) {
-    true_target = &jump_targets_[jump_offset];
-    true_interrupt_correction = iterator_.GetRelativeJumpTargetOffset();
-    false_target = &jump_targets_[fallthrough_offset];
-    false_interrupt_correction = 0;
+    block->control_node()
+        ->Cast<BranchControlNode>()
+        ->set_true_interrupt_correction(
+            iterator_.GetRelativeJumpTargetOffset());
   } else {
-    true_target = &jump_targets_[fallthrough_offset];
-    true_interrupt_correction = 0;
-    false_target = &jump_targets_[jump_offset];
-    false_interrupt_correction = iterator_.GetRelativeJumpTargetOffset();
+    block->control_node()
+        ->Cast<BranchControlNode>()
+        ->set_false_interrupt_correction(
+            iterator_.GetRelativeJumpTargetOffset());
   }
-
-  auto make_specialized_branch_if_compare = [&](ValueRepresentation repr,
-                                                ValueNode* cond) {
-    // Note that this function (BuildBranchIfToBooleanTrue) generates either a
-    // BranchIfToBooleanTrue, or a BranchIfFloat64Compare/BranchIfInt32Compare
-    // comparing the {node} with 0. In the former case, the jump is taken if
-    // {node} is non-zero, while in the latter cases, the jump is taken if
-    // {node} is zero. The {true_target} and {false_target} are thus swapped
-    // when we generate a BranchIfFloat64Compare or a BranchIfInt32Compare
-    // below.
-    DCHECK_EQ(repr, cond->value_representation());
-    switch (repr) {
-      case ValueRepresentation::kFloat64:
-        return FinishBlock<BranchIfFloat64Compare>(
-            {cond, GetFloat64Constant(0)}, Operation::kEqual, false_target,
-            false_interrupt_correction, true_target, true_interrupt_correction,
-            BranchIfFloat64Compare::JumpModeIfNaN::kJumpToTrue);
-      case ValueRepresentation::kInt32:
-        return FinishBlock<BranchIfInt32Compare>(
-            {cond, GetInt32Constant(0)}, Operation::kEqual, false_target,
-            false_interrupt_correction, true_target, true_interrupt_correction);
-      default:
-        UNREACHABLE();
-    }
-  };
-
-  BasicBlock* block;
-  if (node->value_representation() == ValueRepresentation::kInt32) {
-    block =
-        make_specialized_branch_if_compare(ValueRepresentation::kInt32, node);
-  } else if (node->value_representation() == ValueRepresentation::kFloat64) {
-    block =
-        make_specialized_branch_if_compare(ValueRepresentation::kFloat64, node);
-  } else {
-    NodeInfo* node_info = known_node_aspects().GetOrCreateInfoFor(node);
-    if (ValueNode* as_int32 = node_info->int32_alternative) {
-      block = make_specialized_branch_if_compare(ValueRepresentation::kInt32,
-                                                 as_int32);
-    } else if (ValueNode* as_float64 = node_info->float64_alternative) {
-      block = make_specialized_branch_if_compare(ValueRepresentation::kFloat64,
-                                                 as_float64);
-    } else {
-      DCHECK(node->value_representation() == ValueRepresentation::kTagged ||
-             node->value_representation() == ValueRepresentation::kUint32);
-      // Uint32 should be rare enough that tagging them shouldn't be too
-      // expensive (we don't have a `BranchIfUint32Compare` node, and adding one
-      // doesn't seem worth it at this point).
-      node = GetTaggedValue(node);
-      block = FinishBlock<BranchIfToBooleanTrue>(
-          {node}, true_target, true_interrupt_correction, false_target,
-          false_interrupt_correction);
-    }
-  }
-
   MergeIntoFrameState(block, jump_offset);
   StartFallthroughBlock(fallthrough_offset, block);
 }
 void MaglevGraphBuilder::VisitJumpIfToBooleanTrue() {
-  BuildBranchIfToBooleanTrue(GetRawAccumulator(), kJumpIfTrue);
+  BuildBranchIfToBooleanTrue(GetAccumulatorTagged(), kJumpIfTrue);
 }
 void MaglevGraphBuilder::VisitJumpIfToBooleanFalse() {
-  BuildBranchIfToBooleanTrue(GetRawAccumulator(), kJumpIfFalse);
+  BuildBranchIfToBooleanTrue(GetAccumulatorTagged(), kJumpIfFalse);
 }
 void MaglevGraphBuilder::VisitJumpIfTrue() {
   BuildBranchIfTrue(GetAccumulatorTagged(), kJumpIfTrue);
@@ -5799,22 +5490,16 @@ void MaglevGraphBuilder::VisitJumpIfNotUndefined() {
   BuildBranchIfUndefined(GetAccumulatorTagged(), kJumpIfFalse);
 }
 void MaglevGraphBuilder::VisitJumpIfUndefinedOrNull() {
-  int true_interrupt_correction = iterator_.GetRelativeJumpTargetOffset();
-  int false_interrupt_correction = 0;
   BasicBlock* block = FinishBlock<BranchIfUndefinedOrNull>(
       {GetAccumulatorTagged()}, &jump_targets_[iterator_.GetJumpTargetOffset()],
-      true_interrupt_correction, &jump_targets_[next_offset()],
-      false_interrupt_correction);
+      &jump_targets_[next_offset()]);
   MergeIntoFrameState(block, iterator_.GetJumpTargetOffset());
   StartFallthroughBlock(next_offset(), block);
 }
 void MaglevGraphBuilder::VisitJumpIfJSReceiver() {
-  int true_interrupt_correction = iterator_.GetRelativeJumpTargetOffset();
-  int false_interrupt_correction = 0;
   BasicBlock* block = FinishBlock<BranchIfJSReceiver>(
       {GetAccumulatorTagged()}, &jump_targets_[iterator_.GetJumpTargetOffset()],
-      true_interrupt_correction, &jump_targets_[next_offset()],
-      false_interrupt_correction);
+      &jump_targets_[next_offset()]);
   MergeIntoFrameState(block, iterator_.GetJumpTargetOffset());
   StartFallthroughBlock(next_offset(), block);
 }
@@ -5886,24 +5571,18 @@ void MaglevGraphBuilder::VisitForInPrepare() {
       break;
     }
     case ForInHint::kAny: {
-      // The result of the  bytecode is output in registers |cache_info_triple|
-      // to |cache_info_triple + 2|, with the registers holding cache_type,
-      // cache_array, and cache_length respectively.
-      //
-      // We set the cache type first (to the accumulator value), and write
-      // the other two with a ForInPrepare builtin call. This can lazy deopt,
-      // which will write to cache_array and cache_length, with cache_type
-      // already set on the translation frame.
-
       // This move needs to happen before ForInPrepare to avoid lazy deopt
       // extending the lifetime of the {cache_type} register.
       MoveNodeBetweenRegisters(interpreter::Register::virtual_accumulator(),
                                cache_type_reg);
       ForInPrepare* result =
           AddNewNode<ForInPrepare>({context, enumerator}, feedback_source);
-      // The add will set up a lazy deopt info writing to all three output
-      // registers. Update this to only write to the latter two.
-      result->lazy_deopt_info()->UpdateResultLocation(cache_array_reg, 2);
+      // No need to set the accumulator.
+      DCHECK(!GetOutLiveness()->AccumulatorIsLive());
+      // The result is output in registers |cache_info_triple| to
+      // |cache_info_triple + 2|, with the registers holding cache_type,
+      // cache_array, and cache_length respectively. Cache type is already set
+      // above, so store the remaining two now.
       StoreRegisterPair({cache_array_reg, cache_length_reg}, result);
       // Force a conversion to Int32 for the cache length value.
       GetInt32(cache_length_reg);
@@ -6006,7 +5685,7 @@ void MaglevGraphBuilder::VisitReThrow() {
 void MaglevGraphBuilder::VisitReturn() {
   // See also: InterpreterAssembler::UpdateInterruptBudgetOnReturn.
   const uint32_t relative_jump_bytecode_offset = iterator_.current_offset();
-  if (ShouldEmitInterruptBudgetChecks() && relative_jump_bytecode_offset > 0) {
+  if (!is_inline() && !is_toptier() && relative_jump_bytecode_offset > 0) {
     AddNewNode<ReduceInterruptBudgetForReturn>({},
                                                relative_jump_bytecode_offset);
   }
@@ -6090,13 +5769,10 @@ void MaglevGraphBuilder::VisitSwitchOnGeneratorState() {
 
   // We create an initial block that checks if the generator is undefined.
   ValueNode* maybe_generator = LoadRegisterTagged(0);
-  // Neither the true nor the false path jump over any bytecode
-  int true_interrupt_correction = 0, false_interrupt_correction = 0;
   BasicBlock* block_is_generator_undefined = FinishBlock<BranchIfRootConstant>(
       {maybe_generator}, &jump_targets_[next_offset()],
-      true_interrupt_correction,
       &jump_targets_[generator_prologue_block_offset],
-      false_interrupt_correction, RootIndex::kUndefinedValue);
+      RootIndex::kUndefinedValue);
   MergeIntoFrameState(block_is_generator_undefined, next_offset());
 
   // We create the generator prologue block.
@@ -6144,26 +5820,23 @@ void MaglevGraphBuilder::VisitSuspendGenerator() {
                     GeneratorStore::kFixedInputCount;
   int debug_pos_offset = iterator_.current_offset() +
                          (BytecodeArray::kHeaderSize - kHeapObjectTag);
-  AddNewNode<GeneratorStore>(
-      input_count,
-      [&](GeneratorStore* node) {
-        int arg_index = 0;
-        for (int i = 1 /* skip receiver */; i < parameter_count(); ++i) {
-          node->set_parameters_and_registers(arg_index++, GetTaggedArgument(i));
-        }
-        const compiler::BytecodeLivenessState* liveness = GetOutLiveness();
-        for (int i = 0; i < args.register_count(); ++i) {
-          ValueNode* value = liveness->RegisterIsLive(args[i].index())
-                                 ? GetTaggedValue(args[i])
-                                 : GetRootConstant(RootIndex::kOptimizedOut);
-          node->set_parameters_and_registers(arg_index++, value);
-        }
-      },
-
-      context, generator, suspend_id, debug_pos_offset);
+  GeneratorStore* node = CreateNewNode<GeneratorStore>(
+      input_count, context, generator, suspend_id, debug_pos_offset);
+  int arg_index = 0;
+  for (int i = 1 /* skip receiver */; i < parameter_count(); ++i) {
+    node->set_parameters_and_registers(arg_index++, GetTaggedArgument(i));
+  }
+  const compiler::BytecodeLivenessState* liveness = GetOutLiveness();
+  for (int i = 0; i < args.register_count(); ++i) {
+    ValueNode* value = liveness->RegisterIsLive(args[i].index())
+                           ? GetTaggedValue(args[i])
+                           : GetRootConstant(RootIndex::kOptimizedOut);
+    node->set_parameters_and_registers(arg_index++, value);
+  }
+  AddNode(node);
 
   const uint32_t relative_jump_bytecode_offset = iterator_.current_offset();
-  if (ShouldEmitInterruptBudgetChecks() && relative_jump_bytecode_offset > 0) {
+  if (!is_inline() && !is_toptier() && relative_jump_bytecode_offset > 0) {
     AddNewNode<ReduceInterruptBudgetForReturn>({},
                                                relative_jump_bytecode_offset);
   }
@@ -6192,12 +5865,11 @@ void MaglevGraphBuilder::VisitResumeGenerator() {
 
   const compiler::BytecodeLivenessState* liveness =
       GetOutLivenessFor(next_offset());
-  RootConstant* stale = GetRootConstant(RootIndex::kStaleRegister);
   for (int i = 0; i < registers.register_count(); ++i) {
     if (liveness->RegisterIsLive(registers[i].index())) {
       int array_index = parameter_count_without_receiver() + i;
-      StoreRegister(registers[i], AddNewNode<GeneratorRestoreRegister>(
-                                      {array, stale}, array_index));
+      StoreRegister(registers[i],
+                    AddNewNode<GeneratorRestoreRegister>({array}, array_index));
     }
   }
   SetAccumulator(AddNewNode<LoadTaggedField>(

@@ -359,13 +359,6 @@ void EmitLoad(InstructionSelector* selector, Node* node, InstructionCode opcode,
   Node* base = node->InputAt(0);
   Node* index = node->InputAt(1);
 
-  if (base != nullptr && base->opcode() == IrOpcode::kLoadRootRegister) {
-    selector->Emit(opcode | AddressingModeField::encode(kMode_Root),
-                   g.DefineAsRegister(output == nullptr ? node : output),
-                   g.UseImmediate(index));
-    return;
-  }
-
   if (g.CanBeImmediate(index, opcode)) {
     selector->Emit(opcode | AddressingModeField::encode(kMode_MRI),
                    g.DefineAsRegister(output == nullptr ? node : output),
@@ -590,13 +583,6 @@ void InstructionSelector::VisitStore(Node* node) {
       case MachineRepresentation::kMapWord:            // Fall through.
       case MachineRepresentation::kNone:
         UNREACHABLE();
-    }
-
-    if (base != nullptr && base->opcode() == IrOpcode::kLoadRootRegister) {
-      // This will only work if {index} is a constant.
-      Emit(opcode | AddressingModeField::encode(kMode_Root), g.NoOutput(),
-           g.UseImmediate(index), g.UseRegisterOrImmediateZero(value));
-      return;
     }
 
     if (g.CanBeImmediate(index, opcode)) {
@@ -2313,7 +2299,7 @@ void VisitAtomicStore(InstructionSelector* selector, Node* node,
     InstructionOperand temps[] = {g.TempRegister(), g.TempRegister()};
     size_t const temp_count = arraysize(temps);
     code = kArchAtomicStoreWithWriteBarrier;
-    code |= RecordWriteModeField::encode(record_write_mode);
+    code |= MiscField::encode(static_cast<int>(record_write_mode));
     selector->Emit(code, 0, nullptr, input_count, inputs, temp_count, temps);
   } else {
     switch (rep) {

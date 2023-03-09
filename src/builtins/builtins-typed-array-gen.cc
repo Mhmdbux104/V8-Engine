@@ -510,20 +510,17 @@ template <typename TValue>
 void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromPreparedValue(
     TNode<Context> context, TNode<JSTypedArray> typed_array,
     TNode<UintPtrT> index, TNode<TValue> prepared_value,
-    ElementsKind elements_kind, Label* if_detached_or_out_of_bounds) {
+    ElementsKind elements_kind, Label* if_detached) {
   static_assert(
       std::is_same<TValue, Word32T>::value ||
           std::is_same<TValue, Float32T>::value ||
           std::is_same<TValue, Float64T>::value ||
           std::is_same<TValue, BigInt>::value,
       "Only Word32T, Float32T, Float64T or BigInt values are allowed");
-  // ToNumber/ToBigInt (or other functions called by the upper level) may
-  // execute JavaScript code, which could detach the TypedArray's buffer or make
-  // the TypedArray out of bounds.
-  TNode<UintPtrT> length = LoadJSTypedArrayLengthAndCheckDetached(
-      typed_array, if_detached_or_out_of_bounds);
-  GotoIf(UintPtrGreaterThanOrEqual(index, length),
-         if_detached_or_out_of_bounds);
+  // ToNumber/ToBigInt may execute JavaScript code, which could detach
+  // the array's buffer.
+  TNode<JSArrayBuffer> buffer = LoadJSArrayBufferViewBuffer(typed_array);
+  GotoIf(IsDetachedBuffer(buffer), if_detached);
 
   TNode<RawPtrT> data_ptr = LoadJSTypedArrayDataPtr(typed_array);
   StoreElement(data_ptr, elements_kind, index, prepared_value);
@@ -532,7 +529,7 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromPreparedValue(
 void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromTagged(
     TNode<Context> context, TNode<JSTypedArray> typed_array,
     TNode<UintPtrT> index, TNode<Object> value, ElementsKind elements_kind,
-    Label* if_detached_or_out_of_bounds) {
+    Label* if_detached) {
   switch (elements_kind) {
     case UINT8_ELEMENTS:
     case INT8_ELEMENTS:
@@ -545,7 +542,7 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromTagged(
           value, elements_kind, context);
       StoreJSTypedArrayElementFromPreparedValue(context, typed_array, index,
                                                 prepared_value, elements_kind,
-                                                if_detached_or_out_of_bounds);
+                                                if_detached);
       break;
     }
     case FLOAT32_ELEMENTS: {
@@ -553,7 +550,7 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromTagged(
           value, elements_kind, context);
       StoreJSTypedArrayElementFromPreparedValue(context, typed_array, index,
                                                 prepared_value, elements_kind,
-                                                if_detached_or_out_of_bounds);
+                                                if_detached);
       break;
     }
     case FLOAT64_ELEMENTS: {
@@ -561,7 +558,7 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromTagged(
           value, elements_kind, context);
       StoreJSTypedArrayElementFromPreparedValue(context, typed_array, index,
                                                 prepared_value, elements_kind,
-                                                if_detached_or_out_of_bounds);
+                                                if_detached);
       break;
     }
     case BIGINT64_ELEMENTS:
@@ -570,7 +567,7 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromTagged(
           value, elements_kind, context);
       StoreJSTypedArrayElementFromPreparedValue(context, typed_array, index,
                                                 prepared_value, elements_kind,
-                                                if_detached_or_out_of_bounds);
+                                                if_detached);
       break;
     }
     default:

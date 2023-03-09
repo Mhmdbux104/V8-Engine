@@ -12,7 +12,6 @@
 #include "src/heap/objects-visiting.h"
 #include "src/heap/spaces.h"
 #include "src/heap/weak-object-worklists.h"
-#include "src/objects/string.h"
 
 namespace v8 {
 namespace internal {
@@ -63,10 +62,11 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
   }
 
   V8_INLINE int VisitBytecodeArray(Map map, BytecodeArray object);
-  V8_INLINE int VisitDescriptorArrayStrongly(Map map, DescriptorArray object);
   V8_INLINE int VisitDescriptorArray(Map map, DescriptorArray object);
   V8_INLINE int VisitStrongDescriptorArray(Map map,
                                            StrongDescriptorArray object);
+  V8_INLINE int VisitThinString(Map map, ThinString object);
+  V8_INLINE int VisitExternalString(Map map, ExternalString object);
   V8_INLINE int VisitEphemeronHashTable(Map map, EphemeronHashTable object);
   V8_INLINE int VisitFixedArray(Map map, FixedArray object);
   V8_INLINE int VisitJSApiObject(Map map, JSObject object);
@@ -126,7 +126,7 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
   bool ShouldMarkObject(HeapObject object) const {
     if (object.InReadOnlySpace()) return false;
     if (should_mark_shared_heap_) return true;
-    return !object.InAnySharedSpace();
+    return !object.InSharedHeap();
   }
 
   // Marks the object grey and pushes it on the marking work list.
@@ -153,7 +153,10 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
   // the slot.
   V8_INLINE void VisitCodePointerImpl(HeapObject host, CodeObjectSlot slot);
 
-  V8_INLINE void VisitDescriptorsForMap(Map map);
+  V8_INLINE void VisitDescriptors(DescriptorArray descriptors,
+                                  int number_of_own_descriptors);
+
+  V8_INLINE int VisitDescriptorsForMap(Map map);
 
   template <typename T>
   int VisitEmbedderTracingSubclass(Map map, T object);
@@ -165,6 +168,10 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
   V8_INLINE int VisitFixedArrayWithProgressBar(Map map, FixedArray object,
                                                ProgressBar& progress_bar);
   V8_INLINE int VisitFixedArrayRegularly(Map map, FixedArray object);
+  // Marks the descriptor array black without pushing it on the marking work
+  // list and visits its header. Returns the size of the descriptor array
+  // if it was successully marked as black.
+  V8_INLINE int MarkDescriptorArrayBlack(DescriptorArray descriptors);
 
   V8_INLINE void AddStrongReferenceForReferenceSummarizer(HeapObject host,
                                                           HeapObject obj) {

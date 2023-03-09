@@ -806,7 +806,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
                            i.InputDoubleRegister(0), DetermineStubCallMode());
       break;
     case kArchStoreWithWriteBarrier: {  // Fall through.
-      RecordWriteMode mode = RecordWriteModeField::decode(instr->opcode());
+      RecordWriteMode mode =
+          static_cast<RecordWriteMode>(MiscField::decode(instr->opcode()));
       AddressingMode addressing_mode =
           AddressingModeField::decode(instr->opcode());
       Register object = i.InputRegister(0);
@@ -842,7 +843,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kArchAtomicStoreWithWriteBarrier: {
-      RecordWriteMode mode = RecordWriteModeField::decode(instr->opcode());
+      RecordWriteMode mode =
+          static_cast<RecordWriteMode>(MiscField::decode(instr->opcode()));
       Register object = i.InputRegister(0);
       int64_t offset = i.InputInt64(1);
       Register value = i.InputRegister(2);
@@ -1510,24 +1512,18 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kLoong64Ld_b:
       __ Ld_b(i.OutputRegister(), i.MemoryOperand());
       break;
-    case kLoong64St_b: {
-      size_t index = 0;
-      MemOperand mem = i.MemoryOperand(&index);
-      __ St_b(i.InputOrZeroRegister(index), mem);
+    case kLoong64St_b:
+      __ St_b(i.InputOrZeroRegister(2), i.MemoryOperand());
       break;
-    }
     case kLoong64Ld_hu:
       __ Ld_hu(i.OutputRegister(), i.MemoryOperand());
       break;
     case kLoong64Ld_h:
       __ Ld_h(i.OutputRegister(), i.MemoryOperand());
       break;
-    case kLoong64St_h: {
-      size_t index = 0;
-      MemOperand mem = i.MemoryOperand(&index);
-      __ St_h(i.InputOrZeroRegister(index), mem);
+    case kLoong64St_h:
+      __ St_h(i.InputOrZeroRegister(2), i.MemoryOperand());
       break;
-    }
     case kLoong64Ld_w:
       __ Ld_w(i.OutputRegister(), i.MemoryOperand());
       break;
@@ -1537,18 +1533,12 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kLoong64Ld_d:
       __ Ld_d(i.OutputRegister(), i.MemoryOperand());
       break;
-    case kLoong64St_w: {
-      size_t index = 0;
-      MemOperand mem = i.MemoryOperand(&index);
-      __ St_w(i.InputOrZeroRegister(index), mem);
+    case kLoong64St_w:
+      __ St_w(i.InputOrZeroRegister(2), i.MemoryOperand());
       break;
-    }
-    case kLoong64St_d: {
-      size_t index = 0;
-      MemOperand mem = i.MemoryOperand(&index);
-      __ St_d(i.InputOrZeroRegister(index), mem);
+    case kLoong64St_d:
+      __ St_d(i.InputOrZeroRegister(2), i.MemoryOperand());
       break;
-    }
     case kLoong64LoadDecompressTaggedSigned:
       __ DecompressTaggedSigned(i.OutputRegister(), i.MemoryOperand());
       break;
@@ -1592,14 +1582,12 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ Fld_d(i.OutputDoubleRegister(), i.MemoryOperand());
       break;
     case kLoong64Fst_d: {
-      size_t index = 0;
-      MemOperand operand = i.MemoryOperand(&index);
-      FPURegister ft = i.InputOrZeroDoubleRegister(index);
+      FPURegister ft = i.InputOrZeroDoubleRegister(2);
       if (ft == kDoubleRegZero && !__ IsDoubleZeroRegSet()) {
         __ Move(kDoubleRegZero, 0.0);
       }
 
-      __ Fst_d(ft, operand);
+      __ Fst_d(ft, i.MemoryOperand());
       break;
     }
     case kLoong64Dbar: {

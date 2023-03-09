@@ -561,7 +561,6 @@ V8_INLINE void Sweeper::CleanupRememberedSetEntriesForFreedMemory(
     Address free_start, Address free_end, Page* page, bool record_free_ranges,
     TypedSlotSet::FreeRangesMap* free_ranges_map, SweepingMode sweeping_mode,
     InvalidatedSlotsCleanup* invalidated_old_to_new_cleanup,
-    InvalidatedSlotsCleanup* invalidated_old_to_old_cleanup,
     InvalidatedSlotsCleanup* invalidated_old_to_shared_cleanup) {
   DCHECK_LE(free_start, free_end);
   if (sweeping_mode == SweepingMode::kEagerDuringGC) {
@@ -593,7 +592,6 @@ V8_INLINE void Sweeper::CleanupRememberedSetEntriesForFreedMemory(
   }
 
   invalidated_old_to_new_cleanup->Free(free_start, free_end);
-  invalidated_old_to_old_cleanup->Free(free_start, free_end);
   invalidated_old_to_shared_cleanup->Free(free_start, free_end);
 }
 
@@ -680,13 +678,10 @@ int Sweeper::RawSweep(
   // in free memory.
   InvalidatedSlotsCleanup invalidated_old_to_new_cleanup =
       InvalidatedSlotsCleanup::NoCleanup(p);
-  InvalidatedSlotsCleanup invalidated_old_to_old_cleanup =
-      InvalidatedSlotsCleanup::NoCleanup(p);
   InvalidatedSlotsCleanup invalidated_old_to_shared_cleanup =
       InvalidatedSlotsCleanup::NoCleanup(p);
   if (sweeping_mode == SweepingMode::kEagerDuringGC) {
     invalidated_old_to_new_cleanup = InvalidatedSlotsCleanup::OldToNew(p);
-    invalidated_old_to_old_cleanup = InvalidatedSlotsCleanup::OldToOld(p);
     invalidated_old_to_shared_cleanup = InvalidatedSlotsCleanup::OldToShared(p);
   }
 
@@ -711,7 +706,7 @@ int Sweeper::RawSweep(
       CleanupRememberedSetEntriesForFreedMemory(
           free_start, free_end, p, record_free_ranges, &free_ranges_map,
           sweeping_mode, &invalidated_old_to_new_cleanup,
-          &invalidated_old_to_old_cleanup, &invalidated_old_to_shared_cleanup);
+          &invalidated_old_to_shared_cleanup);
     }
     Map map = object.map(cage_base, kAcquireLoad);
     DCHECK(MarkCompactCollector::IsMapOrForwarded(map));
@@ -741,7 +736,7 @@ int Sweeper::RawSweep(
     CleanupRememberedSetEntriesForFreedMemory(
         free_start, free_end, p, record_free_ranges, &free_ranges_map,
         sweeping_mode, &invalidated_old_to_new_cleanup,
-        &invalidated_old_to_old_cleanup, &invalidated_old_to_shared_cleanup);
+        &invalidated_old_to_shared_cleanup);
   }
 
   // Phase 3: Post process the page.
@@ -854,7 +849,7 @@ class PromotedPageRecordMigratedSlotVisitor
  protected:
   inline void RecordMigratedSlot(HeapObject host, MaybeObject value,
                                  Address slot) {
-    DCHECK(!host.InWritableSharedSpace());
+    DCHECK(!host.InSharedWritableHeap());
     DCHECK(!Heap::InYoungGeneration(host));
     DCHECK(!MemoryChunk::FromHeapObject(host)->SweepingDone());
     if (value->IsStrongOrWeak()) {
@@ -893,7 +888,7 @@ class PromotedPageRecordMigratedSlotVisitor
 #ifdef THREAD_SANITIZER
     value_chunk->SynchronizedHeapLoad();
 #endif  // THREAD_SANITIZER
-    if (!value_chunk->InWritableSharedSpace()) return;
+    if (!value_chunk->InSharedHeap()) return;
     RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(
         MemoryChunk::FromHeapObject(host), slot);
   }

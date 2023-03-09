@@ -329,33 +329,32 @@ class GraphVisitor {
           << "\n";
     }
     Block* new_block = MapToNewGraph(input_block->index());
-    if (assembler().Bind(new_block, input_block)) {
-      for (OpIndex index : input_graph().OperationIndices(*input_block)) {
-        if (!VisitOp<trace_reduction>(index, input_block)) break;
-      }
-      if constexpr (trace_reduction) TraceBlockFinished();
-    } else {
+    if (!assembler().Bind(new_block, input_block)) {
       if constexpr (trace_reduction) TraceBlockUnreachable();
-    }
-
-    // If we eliminate a loop backedge, we need to turn the loop into a
-    // single-predecessor merge block.
-    const Operation& last_op =
-        *base::Reversed(input_graph().operations(*input_block)).begin();
-    if (auto* final_goto = last_op.TryCast<GotoOp>()) {
-      if (final_goto->destination->IsLoop()) {
-        if (input_block->index() > final_goto->destination->index()) {
-          Block* new_loop = MapToNewGraph(final_goto->destination->index());
-          DCHECK(new_loop->IsLoop());
-          if (new_loop->IsLoop() && new_loop->PredecessorCount() == 1) {
-            output_graph_.TurnLoopIntoMerge(new_loop);
+      // If we eliminate a loop backedge, we need to turn the loop into a
+      // single-predecessor merge block.
+      const Operation& last_op =
+          *base::Reversed(input_graph().operations(*input_block)).begin();
+      if (auto* final_goto = last_op.TryCast<GotoOp>()) {
+        if (final_goto->destination->IsLoop()) {
+          if (input_block->index() > final_goto->destination->index()) {
+            Block* new_loop = MapToNewGraph(final_goto->destination->index());
+            DCHECK(new_loop->IsLoop());
+            if (new_loop->IsLoop() && new_loop->PredecessorCount() == 1) {
+              output_graph_.TurnLoopIntoMerge(new_loop);
+            }
+          } else {
+            // We have a forward jump to a loop, rather than a backedge. We
+            // don't need to do anything.
           }
-        } else {
-          // We have a forward jump to a loop, rather than a backedge. We
-          // don't need to do anything.
         }
       }
+      return;
     }
+    for (OpIndex index : input_graph().OperationIndices(*input_block)) {
+      if (!VisitOp<trace_reduction>(index, input_block)) break;
+    }
+    if constexpr (trace_reduction) TraceBlockFinished();
   }
 
   template <bool trace_reduction>
@@ -648,11 +647,6 @@ class GraphVisitor {
     return assembler().ReduceChange(MapToNewGraph(op.input()), op.kind,
                                     op.assumption, op.from, op.to);
   }
-  OpIndex AssembleOutputGraphChangeOrDeopt(const ChangeOrDeoptOp& op) {
-    return assembler().ReduceChangeOrDeopt(
-        MapToNewGraph(op.input()), MapToNewGraph(op.frame_state()), op.kind,
-        op.minus_zero_mode, op.feedback);
-  }
   OpIndex AssembleOutputGraphTryChange(const TryChangeOp& op) {
     return assembler().ReduceTryChange(MapToNewGraph(op.input()), op.kind,
                                        op.from, op.to);
@@ -681,17 +675,6 @@ class GraphVisitor {
     return assembler().ReduceConvertToObject(
         MapToNewGraph(op.input()), op.kind, op.input_rep,
         op.input_interpretation, op.minus_zero_mode);
-  }
-  OpIndex AssembleOutputGraphConvertObjectToPrimitive(
-      const ConvertObjectToPrimitiveOp& op) {
-    return assembler().ReduceConvertObjectToPrimitive(
-        MapToNewGraph(op.input()), op.kind, op.input_assumptions);
-  }
-  OpIndex AssembleOutputGraphConvertObjectToPrimitiveOrDeopt(
-      const ConvertObjectToPrimitiveOrDeoptOp& op) {
-    return assembler().ReduceConvertObjectToPrimitiveOrDeopt(
-        MapToNewGraph(op.input()), MapToNewGraph(op.frame_state()),
-        op.from_kind, op.to_kind, op.minus_zero_mode, op.feedback);
   }
   OpIndex AssembleOutputGraphSelect(const SelectOp& op) {
     return assembler().ReduceSelect(
@@ -798,28 +781,6 @@ class GraphVisitor {
   OpIndex AssembleOutputGraphLoadFieldByIndex(const LoadFieldByIndexOp& op) {
     return assembler().ReduceLoadFieldByIndex(MapToNewGraph(op.object()),
                                               MapToNewGraph(op.index()));
-  }
-  OpIndex AssembleOutputGraphDebugBreak(const DebugBreakOp& op) {
-    return assembler().ReduceDebugBreak();
-  }
-  OpIndex AssembleOutputGraphBigIntBinop(const BigIntBinopOp& op) {
-    return assembler().ReduceBigIntBinop(
-        MapToNewGraph(op.left()), MapToNewGraph(op.right()),
-        MapToNewGraph(op.frame_state()), op.kind);
-  }
-  OpIndex AssembleOutputGraphBigIntEqual(const BigIntEqualOp& op) {
-    return assembler().ReduceBigIntEqual(MapToNewGraph(op.left()),
-                                         MapToNewGraph(op.right()));
-  }
-  OpIndex AssembleOutputGraphBigIntComparison(const BigIntComparisonOp& op) {
-    return assembler().ReduceBigIntComparison(
-        MapToNewGraph(op.left()), MapToNewGraph(op.right()), op.kind);
-  }
-  OpIndex AssembleOutputGraphBigIntUnary(const BigIntUnaryOp& op) {
-    return assembler().ReduceBigIntUnary(MapToNewGraph(op.input()), op.kind);
-  }
-  OpIndex AssembleOutputGraphLoadRootRegister(const LoadRootRegisterOp& op) {
-    return assembler().ReduceLoadRootRegister();
   }
 
   void CreateOldToNewMapping(OpIndex old_index, OpIndex new_index) {

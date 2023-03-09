@@ -53,8 +53,6 @@ struct RegisterTHelper<DoubleRegister> {
       kAllocatableDoubleRegisters;
 };
 
-enum NeedsDecompression { kDoesNotNeedDecompression, kNeedsDecompression };
-
 // The ParallelMoveResolver is used to resolve multiple moves between registers
 // and stack slots that are intended to happen, semantically, in parallel. It
 // finds chains of moves that would clobber each other, and emits them in a non
@@ -87,34 +85,28 @@ enum NeedsDecompression { kDoesNotNeedDecompression, kNeedsDecompression };
 // It additionally keeps track of materialising moves, which don't have a stack
 // slot but rather materialise a value from, e.g., a constant. These can safely
 // be emitted at the end, once all the parallel moves are done.
-template <typename RegisterT, bool DecompressIfNeeded>
+template <typename RegisterT>
 class ParallelMoveResolver {
   static constexpr auto kAllocatableRegistersT =
       RegisterTHelper<RegisterT>::kAllocatableRegisters;
-  static_assert(!DecompressIfNeeded || std::is_same_v<Register, RegisterT>);
 
  public:
   explicit ParallelMoveResolver(MaglevAssembler* masm)
       : masm_(masm), scratch_(RegisterT::no_reg()) {}
 
   void RecordMove(ValueNode* source_node, compiler::InstructionOperand source,
-                  compiler::AllocatedOperand target,
-                  bool target_needs_to_be_decompressed) {
+                  compiler::AllocatedOperand target) {
     if (target.IsAnyRegister()) {
-      RecordMoveToRegister(source_node, source, ToRegisterT<RegisterT>(target),
-                           target_needs_to_be_decompressed);
+      RecordMoveToRegister(source_node, source, ToRegisterT<RegisterT>(target));
     } else {
       RecordMoveToStackSlot(source_node, source,
-                            masm_->GetFramePointerOffsetForStackSlot(target),
-                            target_needs_to_be_decompressed);
+                            masm_->GetFramePointerOffsetForStackSlot(target));
     }
   }
 
   void RecordMove(ValueNode* source_node, compiler::InstructionOperand source,
-                  RegisterT target_reg,
-                  NeedsDecompression target_needs_to_be_decompressed) {
-    RecordMoveToRegister(source_node, source, target_reg,
-                         target_needs_to_be_decompressed);
+                  RegisterT target_reg) {
+    RecordMoveToRegister(source_node, source, target_reg);
   }
 
   void EmitMoves(RegisterT scratch) {
@@ -146,25 +138,11 @@ class ParallelMoveResolver {
   ParallelMoveResolver operator=(const ParallelMoveResolver&) = delete;
 
  private:
-  // For the GapMoveTargets::needs_decompression member when DecompressIfNeeded
-  // is false.
-  struct DummyNeedsDecompression {
-    // NOLINTNEXTLINE
-    DummyNeedsDecompression(NeedsDecompression) {}
-  };
-
-  // The targets of moves from a source, i.e. the set of outgoing edges for
-  // a node in the move graph.
+  // The targets of moves from a source, i.e. the set of outgoing edges for a
+  // node in the move graph.
   struct GapMoveTargets {
-    base::SmallVector<int32_t, 1> stack_slots = base::SmallVector<int32_t, 1>{};
     RegListBase<RegisterT> registers;
-
-    // We only need this field for DecompressIfNeeded, otherwise use an empty
-    // dummy value.
-    V8_NO_UNIQUE_ADDRESS
-    std::conditional_t<DecompressIfNeeded, NeedsDecompression,
-                       DummyNeedsDecompression>
-        needs_decompression = kDoesNotNeedDecompression;
+    base::SmallVector<int32_t, 1> stack_slots = base::SmallVector<int32_t, 1>{};
 
     GapMoveTargets() = default;
     GapMoveTargets(GapMoveTargets&&) V8_NOEXCEPT = default;
@@ -229,75 +207,46 @@ class ParallelMoveResolver {
 
   void RecordMoveToRegister(ValueNode* node,
                             compiler::InstructionOperand source,
-                            RegisterT target_reg,
-                            bool target_needs_to_be_decompressed) {
+                            RegisterT target_reg) {
     // There shouldn't have been another move to this register already.
     CheckNoExistingMoveToRegister(target_reg);
 
-    GapMoveTargets* targets;
     if (source.IsAnyRegister()) {
       RegisterT source_reg = ToRegisterT<RegisterT>(source);
-      if (target_reg == source_reg) return;
-      targets = &moves_from_register_[source_reg.code()];
+      if (target_reg != source_reg) {
+        moves_from_register_[source_reg.code()].registers.set(target_reg);
+      }
     } else if (source.IsAnyStackSlot()) {
       int32_t source_slot = masm_->GetFramePointerOffsetForStackSlot(
           compiler::AllocatedOperand::cast(source));
-      targets = &moves_from_stack_slot_[source_slot];
+      moves_from_stack_slot_[source_slot].registers.set(target_reg);
     } else {
       DCHECK(source.IsConstant());
       DCHECK(IsConstantNode(node->opcode()));
       materializing_register_moves_[target_reg.code()] = node;
-      // No need to update `targets.needs_decompression`, materialization is
-      // always decompressed.
-      return;
-    }
-
-    targets->registers.set(target_reg);
-    if constexpr (DecompressIfNeeded) {
-      if (target_needs_to_be_decompressed &&
-          !node->decompresses_tagged_result()) {
-        targets->needs_decompression = kNeedsDecompression;
-      }
-    } else {
-      DCHECK_IMPLIES(target_needs_to_be_decompressed,
-                     node->decompresses_tagged_result());
     }
   }
 
   void RecordMoveToStackSlot(ValueNode* node,
                              compiler::InstructionOperand source,
-                             int32_t target_slot,
-                             bool target_needs_to_be_decompressed) {
+                             int32_t target_slot) {
     // There shouldn't have been another move to this stack slot already.
     CheckNoExistingMoveToStackSlot(target_slot);
 
-    GapMoveTargets* targets;
     if (source.IsAnyRegister()) {
       RegisterT source_reg = ToRegisterT<RegisterT>(source);
-      targets = &moves_from_register_[source_reg.code()];
+      moves_from_register_[source_reg.code()].stack_slots.push_back(
+          target_slot);
     } else if (source.IsAnyStackSlot()) {
       int32_t source_slot = masm_->GetFramePointerOffsetForStackSlot(
           compiler::AllocatedOperand::cast(source));
-      if (source_slot == target_slot) return;
-      targets = &moves_from_stack_slot_[source_slot];
+      if (source_slot != target_slot) {
+        moves_from_stack_slot_[source_slot].stack_slots.push_back(target_slot);
+      }
     } else {
       DCHECK(source.IsConstant());
       DCHECK(IsConstantNode(node->opcode()));
       materializing_stack_slot_moves_.emplace_back(target_slot, node);
-      // No need to update `targets.needs_decompression`, materialization is
-      // always decompressed.
-      return;
-    }
-
-    targets->stack_slots.push_back(target_slot);
-    if constexpr (DecompressIfNeeded) {
-      if (target_needs_to_be_decompressed &&
-          !node->decompresses_tagged_result()) {
-        targets->needs_decompression = kNeedsDecompression;
-      }
-    } else {
-      DCHECK_IMPLIES(target_needs_to_be_decompressed,
-                     node->decompresses_tagged_result());
     }
   }
 
@@ -395,11 +344,6 @@ class ParallelMoveResolver {
 
   void EmitMovesFromSource(RegisterT source_reg, GapMoveTargets&& targets) {
     DCHECK(moves_from_register_[source_reg.code()].is_empty());
-    if constexpr (DecompressIfNeeded) {
-      if (targets.needs_decompression == kNeedsDecompression) {
-        __ DecompressTagged(source_reg, source_reg);
-      }
-    }
     for (RegisterT target_reg : targets.registers) {
       DCHECK(moves_from_register_[target_reg.code()].is_empty());
       __ Move(target_reg, source_reg);
@@ -430,11 +374,6 @@ class ParallelMoveResolver {
         scratch_has_cycle_start_ = false;
       }
       register_with_slot_value = scratch_;
-    }
-    if constexpr (DecompressIfNeeded) {
-      if (targets.needs_decompression == kNeedsDecompression) {
-        __ DecompressTagged(register_with_slot_value, register_with_slot_value);
-      }
     }
 
     // Now emit moves from that cached register instead of from the stack slot.
@@ -532,7 +471,7 @@ class ExceptionHandlerTrampolineBuilder {
     const InterpretedDeoptFrame& lazy_frame = bottom_frame->as_interpreted();
 
     // TODO(v8:7700): Handle inlining.
-    ParallelMoveResolver<Register, true> direct_moves(masm_);
+    ParallelMoveResolver<Register> direct_moves(masm_);
     MoveVector materialising_moves;
     bool save_accumulator = false;
     RecordMoves(lazy_frame.unit(), catch_block, lazy_frame.frame_state(),
@@ -562,7 +501,7 @@ class ExceptionHandlerTrampolineBuilder {
 
   void RecordMoves(const MaglevCompilationUnit& unit, BasicBlock* catch_block,
                    const CompactInterpreterFrameState* register_frame,
-                   ParallelMoveResolver<Register, true>* direct_moves,
+                   ParallelMoveResolver<Register>* direct_moves,
                    MoveVector* materialising_moves, bool* save_accumulator) {
     for (Phi* phi : *catch_block->phis()) {
       DCHECK(phi->is_exception_phi());
@@ -593,9 +532,7 @@ class ExceptionHandlerTrampolineBuilder {
         case ValueRepresentation::kTagged:
           direct_moves->RecordMove(
               source, source->allocation(),
-              compiler::AllocatedOperand::cast(target.operand()),
-              phi->decompresses_tagged_result() ? kNeedsDecompression
-                                                : kDoesNotNeedDecompression);
+              compiler::AllocatedOperand::cast(target.operand()));
           break;
         case ValueRepresentation::kInt32:
         case ValueRepresentation::kUint32:
@@ -745,7 +682,7 @@ class MaglevCodeGeneratingNodeProcessor {
 
     if (std::is_base_of<ValueNode, NodeT>::value) {
       ValueNode* value_node = node->template Cast<ValueNode>();
-      if (value_node->has_valid_live_range() && value_node->is_spilled()) {
+      if (value_node->is_spilled()) {
         compiler::AllocatedOperand source =
             compiler::AllocatedOperand::cast(value_node->result().operand());
         // We shouldn't spill nodes which already output to the stack.
@@ -792,8 +729,8 @@ class MaglevCodeGeneratingNodeProcessor {
 
     // TODO(leszeks): Move these to fields, to allow their data structure
     // allocations to be reused. Will need some sort of state resetting.
-    ParallelMoveResolver<Register, false> register_moves(masm_);
-    ParallelMoveResolver<DoubleRegister, false> double_register_moves(masm_);
+    ParallelMoveResolver<Register> register_moves(masm_);
+    ParallelMoveResolver<DoubleRegister> double_register_moves(masm_);
 
     // Remember what registers were assigned to by a Phi, to avoid clobbering
     // them with RegisterMoves.
@@ -831,11 +768,9 @@ class MaglevCodeGeneratingNodeProcessor {
           __ RecordComment(ss.str());
         }
         if (phi->value_representation() == ValueRepresentation::kFloat64) {
-          DCHECK(!phi->decompresses_tagged_result());
-          double_register_moves.RecordMove(node, source, target, false);
+          double_register_moves.RecordMove(node, source, target);
         } else {
-          register_moves.RecordMove(node, source, target,
-                                    phi->decompresses_tagged_result());
+          register_moves.RecordMove(node, source, target);
         }
         if (target.IsAnyRegister()) {
           if (phi->value_representation() == ValueRepresentation::kFloat64) {
@@ -862,8 +797,7 @@ class MaglevCodeGeneratingNodeProcessor {
               ss << "--   * " << source << " → " << reg;
               __ RecordComment(ss.str());
             }
-            register_moves.RecordMove(node, source, reg,
-                                      kDoesNotNeedDecompression);
+            register_moves.RecordMove(node, source, reg);
           }
         });
 
@@ -886,8 +820,7 @@ class MaglevCodeGeneratingNodeProcessor {
               ss << "--   * " << source << " → " << reg;
               __ RecordComment(ss.str());
             }
-            double_register_moves.RecordMove(node, source, reg,
-                                             kDoesNotNeedDecompression);
+            double_register_moves.RecordMove(node, source, reg);
           }
         });
 
@@ -924,31 +857,17 @@ class SafepointingNodeProcessor {
 };
 
 namespace {
-struct FrameCount {
-  int total;
-  int js_frame;
-};
-
-FrameCount GetFrameCount(const DeoptFrame* deopt_frame) {
-  int total = 1;
-  int js_frame = 1;
-  while (deopt_frame->parent()) {
-    deopt_frame = deopt_frame->parent();
-    if (deopt_frame->type() != DeoptFrame::FrameType::kInlinedArgumentsFrame) {
-      js_frame++;
-    }
-    total++;
+int GetFrameCount(const DeoptFrame& deopt_frame) {
+  int count = 1;
+  if (deopt_frame.parent()) {
+    count += GetFrameCount(*deopt_frame.parent());
   }
-  return FrameCount{total, js_frame};
+  return count;
 }
-
 BytecodeOffset GetBytecodeOffset(const DeoptFrame& deopt_frame) {
   switch (deopt_frame.type()) {
     case DeoptFrame::FrameType::kInterpretedFrame:
       return deopt_frame.as_interpreted().bytecode_position();
-    case DeoptFrame::FrameType::kInlinedArgumentsFrame:
-      DCHECK_NOT_NULL(deopt_frame.parent());
-      return GetBytecodeOffset(*deopt_frame.parent());
     case DeoptFrame::FrameType::kBuiltinContinuationFrame:
       return Builtins::GetContinuationBytecodeOffset(
           deopt_frame.as_builtin_continuation().builtin_id());
@@ -958,9 +877,6 @@ SourcePosition GetSourcePosition(const DeoptFrame& deopt_frame) {
   switch (deopt_frame.type()) {
     case DeoptFrame::FrameType::kInterpretedFrame:
       return deopt_frame.as_interpreted().source_position();
-    case DeoptFrame::FrameType::kInlinedArgumentsFrame:
-      DCHECK_NOT_NULL(deopt_frame.parent());
-      return GetSourcePosition(*deopt_frame.parent());
     case DeoptFrame::FrameType::kBuiltinContinuationFrame:
       return SourcePosition::Unknown();
   }
@@ -970,8 +886,6 @@ compiler::SharedFunctionInfoRef GetSharedFunctionInfo(
   switch (deopt_frame.type()) {
     case DeoptFrame::FrameType::kInterpretedFrame:
       return deopt_frame.as_interpreted().unit().shared_function_info();
-    case DeoptFrame::FrameType::kInlinedArgumentsFrame:
-      return deopt_frame.as_inlined_arguments().unit().shared_function_info();
     case DeoptFrame::FrameType::kBuiltinContinuationFrame:
       return GetSharedFunctionInfo(*deopt_frame.parent());
   }
@@ -990,7 +904,8 @@ class MaglevTranslationArrayBuilder {
         deopt_literals_(deopt_literals) {}
 
   void BuildEagerDeopt(EagerDeoptInfo* deopt_info) {
-    auto [frame_count, jsframe_count] = GetFrameCount(&deopt_info->top_frame());
+    int frame_count = GetFrameCount(deopt_info->top_frame());
+    int jsframe_count = frame_count;
     deopt_info->set_translation_index(
         translation_array_builder_->BeginTranslation(
             frame_count, jsframe_count,
@@ -1006,7 +921,8 @@ class MaglevTranslationArrayBuilder {
   }
 
   void BuildLazyDeopt(LazyDeoptInfo* deopt_info) {
-    auto [frame_count, jsframe_count] = GetFrameCount(&deopt_info->top_frame());
+    int frame_count = GetFrameCount(deopt_info->top_frame());
+    int jsframe_count = frame_count;
     deopt_info->set_translation_index(
         translation_array_builder_->BeginTranslation(
             frame_count, jsframe_count,
@@ -1057,7 +973,7 @@ class MaglevTranslationArrayBuilder {
         }
         translation_array_builder_->BeginInterpretedFrame(
             interpreted_frame.bytecode_position(),
-            GetDeoptLiteral(GetSharedFunctionInfo(interpreted_frame)),
+            GetDeoptLiteral(*GetSharedFunctionInfo(interpreted_frame).object()),
             interpreted_frame.unit().register_count(), return_offset,
             deopt_info->result_size());
 
@@ -1067,9 +983,6 @@ class MaglevTranslationArrayBuilder {
             deopt_info->result_size());
         break;
       }
-      case DeoptFrame::FrameType::kInlinedArgumentsFrame:
-        // The inlined arguments frame can never be the top frame.
-        UNREACHABLE();
       case DeoptFrame::FrameType::kBuiltinContinuationFrame: {
         const BuiltinContinuationDeoptFrame& builtin_continuation_frame =
             top_frame.as_builtin_continuation();
@@ -1077,7 +990,8 @@ class MaglevTranslationArrayBuilder {
         translation_array_builder_->BeginBuiltinContinuationFrame(
             Builtins::GetContinuationBytecodeOffset(
                 builtin_continuation_frame.builtin_id()),
-            GetDeoptLiteral(GetSharedFunctionInfo(builtin_continuation_frame)),
+            GetDeoptLiteral(
+                *GetSharedFunctionInfo(builtin_continuation_frame).object()),
             builtin_continuation_frame.parameters().length());
 
         // Closure
@@ -1133,7 +1047,7 @@ class MaglevTranslationArrayBuilder {
         const int return_count = 0;
         translation_array_builder_->BeginInterpretedFrame(
             interpreted_frame.bytecode_position(),
-            GetDeoptLiteral(GetSharedFunctionInfo(interpreted_frame)),
+            GetDeoptLiteral(*GetSharedFunctionInfo(interpreted_frame).object()),
             interpreted_frame.unit().register_count(), return_offset,
             return_count);
 
@@ -1143,28 +1057,6 @@ class MaglevTranslationArrayBuilder {
             return_count);
         break;
       }
-      case DeoptFrame::FrameType::kInlinedArgumentsFrame: {
-        const InlinedArgumentsDeoptFrame& inlined_arguments_frame =
-            frame.as_inlined_arguments();
-
-        translation_array_builder_->BeginInlinedExtraArguments(
-            GetDeoptLiteral(GetSharedFunctionInfo(inlined_arguments_frame)),
-            static_cast<uint32_t>(inlined_arguments_frame.arguments().size()));
-
-        // Closure
-        translation_array_builder_->StoreLiteral(
-            GetDeoptLiteral(inlined_arguments_frame.unit().function()));
-
-        // Arguments
-        // TODO(victorgomes): Technically we don't need all arguments, only the
-        // extra ones. But doing this at the moment, since it matches the
-        // TurboFan behaviour.
-        for (ValueNode* value : inlined_arguments_frame.arguments()) {
-          BuildDeoptFrameSingleValue(value, *current_input_location);
-          current_input_location++;
-        }
-        break;
-      }
       case DeoptFrame::FrameType::kBuiltinContinuationFrame: {
         const BuiltinContinuationDeoptFrame& builtin_continuation_frame =
             frame.as_builtin_continuation();
@@ -1172,7 +1064,8 @@ class MaglevTranslationArrayBuilder {
         translation_array_builder_->BeginBuiltinContinuationFrame(
             Builtins::GetContinuationBytecodeOffset(
                 builtin_continuation_frame.builtin_id()),
-            GetDeoptLiteral(GetSharedFunctionInfo(builtin_continuation_frame)),
+            GetDeoptLiteral(
+                *GetSharedFunctionInfo(builtin_continuation_frame).object()),
             builtin_continuation_frame.parameters().length());
 
         // Closure
@@ -1265,7 +1158,7 @@ class MaglevTranslationArrayBuilder {
       translation_array_builder_->StoreStackSlot(closure_index);
     } else {
       translation_array_builder_->StoreLiteral(
-          GetDeoptLiteral(compilation_unit.function()));
+          GetDeoptLiteral(*compilation_unit.function().object()));
     }
 
     // TODO(leszeks): The input locations array happens to be in the same order
@@ -1336,10 +1229,6 @@ class MaglevTranslationArrayBuilder {
       *res.entry = deopt_literals_->size() - 1;
     }
     return *res.entry;
-  }
-
-  int GetDeoptLiteral(compiler::HeapObjectRef ref) {
-    return GetDeoptLiteral(*ref.object());
   }
 
   LocalIsolate* local_isolate_;

@@ -5,7 +5,6 @@
 #include "src/maglev/maglev-regalloc.h"
 
 #include <sstream>
-#include <type_traits>
 
 #include "src/base/bits.h"
 #include "src/base/logging.h"
@@ -429,7 +428,7 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
         // TODO(leszeks): We should remove dead phis entirely and turn this
         // into a DCHECK.
         if (!phi->has_valid_live_range()) continue;
-        phi->SetNoSpill();
+        phi->SetNoSpillOrHint();
         TryAllocateToInput(phi);
       }
       if (block->is_exception_handler_block()) {
@@ -486,9 +485,8 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
           // We'll use a double register.
           if (!double_registers_.UnblockedFreeIsEmpty()) {
             compiler::AllocatedOperand allocation =
-                double_registers_.AllocateRegister(phi, phi->hint());
+                double_registers_.AllocateRegister(phi);
             phi->result().SetAllocated(allocation);
-            SetLoopPhiRegisterHint(phi, allocation.GetDoubleRegister());
             if (v8_flags.trace_maglev_regalloc) {
               printing_visitor_->Process(phi, ProcessingState(block_it_));
               printing_visitor_->os()
@@ -499,9 +497,8 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
           // We'll use a general purpose register for this Phi.
           if (!general_registers_.UnblockedFreeIsEmpty()) {
             compiler::AllocatedOperand allocation =
-                general_registers_.AllocateRegister(phi, phi->hint());
+                general_registers_.AllocateRegister(phi);
             phi->result().SetAllocated(allocation);
-            SetLoopPhiRegisterHint(phi, allocation.GetRegister());
             if (v8_flags.trace_maglev_regalloc) {
               printing_visitor_->Process(phi, ProcessingState(block_it_));
               printing_visitor_->os()
@@ -555,10 +552,7 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
           // skipped during use marking, and their inputs are thus not aware
           // that they were used by this node.
           DCHECK(!node->properties().can_deopt());
-          node->ForAllInputsInRegallocAssignmentOrder(
-              [&](NodeBase::InputAllocationPolicy, Input* input) {
-                UpdateUse(input);
-              });
+          UpdateAllInputUses(node);
         }
 
         node_it_ = block->nodes().RemoveAt(node_it_);
@@ -617,6 +611,44 @@ void StraightForwardRegisterAllocator::UpdateUse(
   }
 }
 
+void StraightForwardRegisterAllocator::UpdateAllInputUses(Node* node) {
+  // Uses need to be iterated in the same order as
+  // UseMarkingProcessor::MarkInputUses iterated them (which is what
+  // AssignInputs does for instance): the ones that go in a fixed fegister, the
+  // ones that go in an arbitrary register, then the ones that go anywhere.
+  enum class Category { kFixedRegister, kArbitraryRegister, kAny };
+
+  auto iterate_inputs = [&](Category category) {
+    for (Input& input : *node) {
+      switch (compiler::UnallocatedOperand::cast(input.operand())
+                  .extended_policy()) {
+        case compiler::UnallocatedOperand::MUST_HAVE_REGISTER:
+          if (category == Category::kArbitraryRegister) UpdateUse(&input);
+          break;
+
+        case compiler::UnallocatedOperand::REGISTER_OR_SLOT_OR_CONSTANT:
+          if (category == Category::kAny) UpdateUse(&input);
+          break;
+
+        case compiler::UnallocatedOperand::FIXED_REGISTER:
+        case compiler::UnallocatedOperand::FIXED_FP_REGISTER:
+          if (category == Category::kFixedRegister) UpdateUse(&input);
+          break;
+
+        case compiler::UnallocatedOperand::REGISTER_OR_SLOT:
+        case compiler::UnallocatedOperand::SAME_AS_INPUT:
+        case compiler::UnallocatedOperand::NONE:
+        case compiler::UnallocatedOperand::MUST_HAVE_SLOT:
+          UNREACHABLE();
+      }
+    }
+  };
+
+  iterate_inputs(Category::kFixedRegister);
+  iterate_inputs(Category::kArbitraryRegister);
+  iterate_inputs(Category::kAny);
+}
+
 void StraightForwardRegisterAllocator::AllocateEagerDeopt(
     const EagerDeoptInfo& deopt_info) {
   detail::DeepForEachInput(
@@ -644,18 +676,12 @@ void StraightForwardRegisterAllocator::AllocateLazyDeopt(
 
 #ifdef DEBUG
 namespace {
-#define GET_NODE_RESULT_REGISTER_T(RegisterT, AssignedRegisterT) \
-  RegisterT GetNodeResult##RegisterT(Node* node) {               \
-    ValueNode* value_node = node->TryCast<ValueNode>();          \
-    if (!value_node) return RegisterT::no_reg();                 \
-    if (!value_node->result().operand().Is##RegisterT()) {       \
-      return RegisterT::no_reg();                                \
-    }                                                            \
-    return value_node->result().AssignedRegisterT();             \
-  }
-GET_NODE_RESULT_REGISTER_T(Register, AssignedGeneralRegister)
-GET_NODE_RESULT_REGISTER_T(DoubleRegister, AssignedDoubleRegister)
-#undef GET_NODE_RESULT_REGISTER_T
+Register GetNodeResultRegister(Node* node) {
+  ValueNode* value_node = node->TryCast<ValueNode>();
+  if (!value_node) return Register::no_reg();
+  if (!value_node->result().operand().IsRegister()) return Register::no_reg();
+  return value_node->result().AssignedGeneralRegister();
+}
 }  // namespace
 #endif  // DEBUG
 
@@ -730,8 +756,7 @@ void StraightForwardRegisterAllocator::AllocateNode(Node* node) {
   DCHECK_EQ(general_registers_.free() |
                 (node->general_temporaries() - GetNodeResultRegister(node)),
             general_registers_.free());
-  DCHECK_EQ(double_registers_.free() | (node->double_temporaries() -
-                                        GetNodeResultDoubleRegister(node)),
+  DCHECK_EQ(double_registers_.free() | node->double_temporaries(),
             double_registers_.free());
   general_registers_.clear_blocked();
   double_registers_.clear_blocked();
@@ -746,7 +771,7 @@ void StraightForwardRegisterAllocator::DropRegisterValueAtEnd(RegisterT reg) {
     ValueNode* node = list.GetValue(reg);
     // If the register is not live after the current node, just remove its
     // value.
-    if (IsCurrentNodeLastUseOf(node)) {
+    if (node->live_range().end == current_node_->id()) {
       node->RemoveRegister(reg);
     } else {
       DropRegisterValue(list, reg);
@@ -758,7 +783,7 @@ void StraightForwardRegisterAllocator::DropRegisterValueAtEnd(RegisterT reg) {
 void StraightForwardRegisterAllocator::AllocateNodeResult(ValueNode* node) {
   DCHECK(!node->Is<Phi>());
 
-  node->SetNoSpill();
+  node->SetNoSpillOrHint();
 
   compiler::UnallocatedOperand operand =
       compiler::UnallocatedOperand::cast(node->result().operand());
@@ -790,8 +815,6 @@ void StraightForwardRegisterAllocator::AllocateNodeResult(ValueNode* node) {
     case compiler::UnallocatedOperand::SAME_AS_INPUT: {
       Input& input = node->input(operand.input_index());
       node->result().SetAllocated(ForceAllocate(input, node));
-      // Clear any hint that (probably) comes from this constraint.
-      if (node->has_hint()) input.node()->ClearHint();
       break;
     }
 
@@ -849,10 +872,6 @@ void StraightForwardRegisterAllocator::DropRegisterValue(
   // register, as we may still want to use it elsewhere.
   if (!registers.UnblockedFreeIsEmpty()) {
     RegisterT target_reg = registers.unblocked_free().first();
-    RegisterT hint_reg = node->GetRegisterHint<RegisterT>();
-    if (hint_reg.is_valid() && registers.unblocked_free().has(hint_reg)) {
-      target_reg = hint_reg;
-    }
     registers.RemoveFromFree(target_reg);
     registers.SetValueWithoutBlocking(target_reg, node);
     // Emit a gapmove.
@@ -1043,21 +1062,6 @@ void StraightForwardRegisterAllocator::AllocateControlNode(ControlNode* node,
   VerifyRegisterState();
 }
 
-template <typename RegisterT>
-void StraightForwardRegisterAllocator::SetLoopPhiRegisterHint(Phi* phi,
-                                                              RegisterT reg) {
-  compiler::UnallocatedOperand hint(
-      std::is_same_v<RegisterT, Register>
-          ? compiler::UnallocatedOperand::FIXED_REGISTER
-          : compiler::UnallocatedOperand::FIXED_FP_REGISTER,
-      reg.code(), kNoVreg);
-  for (Input& input : *phi) {
-    if (input.node()->id() > phi->id()) {
-      input.node()->SetHint(hint);
-    }
-  }
-}
-
 void StraightForwardRegisterAllocator::TryAllocateToInput(Phi* phi) {
   // Try allocate phis to a register used by any of the inputs.
   for (Input& input : *phi) {
@@ -1067,7 +1071,6 @@ void StraightForwardRegisterAllocator::TryAllocateToInput(Phi* phi) {
       Register reg = input.AssignedGeneralRegister();
       if (general_registers_.unblocked_free().has(reg)) {
         phi->result().SetAllocated(ForceAllocate(reg, phi));
-        SetLoopPhiRegisterHint(phi, reg);
         DCHECK_EQ(general_registers_.GetValue(reg), phi);
         if (v8_flags.trace_maglev_regalloc) {
           printing_visitor_->Process(phi, ProcessingState(block_it_));
@@ -1185,8 +1188,6 @@ void StraightForwardRegisterAllocator::AssignFixedInput(Input& input) {
     AddMoveBeforeCurrentNode(node, location, allocated);
   }
   UpdateUse(&input);
-  // Clear any hint that (probably) comes from this fixed use.
-  input.node()->ClearHint();
 }
 
 void StraightForwardRegisterAllocator::MarkAsClobbered(
@@ -1222,27 +1223,10 @@ bool IsInRegisterLocation(ValueNode* node,
 }
 #endif  // DEBUG
 
-bool SameAsInput(ValueNode* node, Input& input) {
-  auto operand = compiler::UnallocatedOperand::cast(node->result().operand());
-  return operand.HasSameAsInputPolicy() &&
-         &input == &node->input(operand.input_index());
-}
-
-compiler::InstructionOperand InputHint(NodeBase* node, Input& input) {
-  ValueNode* value_node = node->TryCast<ValueNode>();
-  if (!value_node) return input.node()->hint();
-  DCHECK(value_node->result().operand().IsUnallocated());
-  if (SameAsInput(value_node, input)) {
-    return value_node->hint();
-  } else {
-    return input.node()->hint();
-  }
-}
-
 }  // namespace
 
 void StraightForwardRegisterAllocator::AssignArbitraryRegisterInput(
-    NodeBase* result_node, Input& input) {
+    Input& input) {
   // Already assigned in AssignFixedInput
   if (!input.operand().IsUnallocated()) return;
 
@@ -1262,7 +1246,6 @@ void StraightForwardRegisterAllocator::AssignArbitraryRegisterInput(
 
   compiler::AllocatedOperand location = ([&] {
     compiler::InstructionOperand existing_register_location;
-    auto hint = InputHint(result_node, input);
     if (is_clobbered) {
       // For clobbered inputs, we want to pick a different register than
       // non-clobbered inputs, so that we don't clobber those.
@@ -1271,16 +1254,10 @@ void StraightForwardRegisterAllocator::AssignArbitraryRegisterInput(
               ? double_registers_.TryChooseUnblockedInputRegister(node)
               : general_registers_.TryChooseUnblockedInputRegister(node);
     } else {
-      ValueNode* value_node = result_node->TryCast<ValueNode>();
-      // Only use the hint if it helps with the result's allocation due to
-      // same-as-input policy. Otherwise this doesn't affect regalloc.
-      auto result_hint = value_node && SameAsInput(value_node, input)
-                             ? value_node->hint()
-                             : compiler::InstructionOperand();
       existing_register_location =
           node->use_double_register()
-              ? double_registers_.TryChooseInputRegister(node, result_hint)
-              : general_registers_.TryChooseInputRegister(node, result_hint);
+              ? double_registers_.TryChooseInputRegister(node)
+              : general_registers_.TryChooseInputRegister(node);
     }
 
     // Reuse an existing register if possible.
@@ -1296,7 +1273,7 @@ void StraightForwardRegisterAllocator::AssignArbitraryRegisterInput(
 
     // Otherwise, allocate a register for the node and load it in from there.
     compiler::InstructionOperand existing_location = node->allocation();
-    compiler::AllocatedOperand allocation = AllocateRegister(node, hint);
+    compiler::AllocatedOperand allocation = AllocateRegister(node);
     DCHECK_NE(existing_location, allocation);
     AddMoveBeforeCurrentNode(node, existing_location, allocation);
 
@@ -1359,13 +1336,9 @@ void StraightForwardRegisterAllocator::AssignInputs(NodeBase* node) {
   // the inputs could be assigned a register in AssignArbitraryRegisterInput
   // (and respectivelly its node location), therefore we wait until all
   // registers are allocated before assigning any location for these inputs.
-  // TODO(dmercadier): consider using `ForAllInputsInRegallocAssignmentOrder` to
-  // iterate the inputs. Since UseMarkingProcessor uses this helper to iterate
-  // inputs, and it has to iterate them in the same order as this function,
-  // using the iteration helper in both places would be better.
   for (Input& input : *node) AssignFixedInput(input);
   AssignFixedTemporaries(node);
-  for (Input& input : *node) AssignArbitraryRegisterInput(node, input);
+  for (Input& input : *node) AssignArbitraryRegisterInput(input);
   AssignArbitraryTemporaries(node);
   for (Input& input : *node) AssignAnyInput(input);
 }
@@ -1604,84 +1577,56 @@ RegisterT StraightForwardRegisterAllocator::FreeUnblockedRegister() {
 }
 
 compiler::AllocatedOperand StraightForwardRegisterAllocator::AllocateRegister(
-    ValueNode* node, const compiler::InstructionOperand& hint) {
+    ValueNode* node) {
   compiler::InstructionOperand allocation;
   if (node->use_double_register()) {
     if (double_registers_.UnblockedFreeIsEmpty()) {
       FreeUnblockedRegister<DoubleRegister>();
     }
-    return double_registers_.AllocateRegister(node, hint);
+    return double_registers_.AllocateRegister(node);
   } else {
     if (general_registers_.UnblockedFreeIsEmpty()) {
       FreeUnblockedRegister<Register>();
     }
-    return general_registers_.AllocateRegister(node, hint);
+    return general_registers_.AllocateRegister(node);
   }
 }
 
-namespace {
 template <typename RegisterT>
-static RegisterT GetRegisterHint(const compiler::InstructionOperand& hint) {
-  if (hint.IsInvalid()) return RegisterT::no_reg();
-  DCHECK(hint.IsUnallocated());
-  return RegisterT::from_code(
-      compiler::UnallocatedOperand::cast(hint).fixed_register_index());
-}
-
-}  // namespace
-
-bool StraightForwardRegisterAllocator::IsCurrentNodeLastUseOf(ValueNode* node) {
-  return node->live_range().end == current_node_->id();
-}
-
-template <typename RegisterT>
-void StraightForwardRegisterAllocator::EnsureFreeRegisterAtEnd(
-    const compiler::InstructionOperand& hint) {
+void StraightForwardRegisterAllocator::EnsureFreeRegisterAtEnd() {
   RegisterFrameState<RegisterT>& registers = GetRegisterFrameState<RegisterT>();
   // If we still have free registers, pick one of those.
   if (!registers.free().is_empty()) {
     // Make sure that at least one of the free registers is not blocked; this
     // effectively means freeing up a temporary.
     if (registers.unblocked_free().is_empty()) {
-      RegisterT reg = GetRegisterHint<RegisterT>(hint);
-      if (!registers.free().has(reg)) {
-        reg = registers.free().first();
-      }
-      registers.unblock(reg);
+      registers.unblock(registers.free().first());
     }
     return;
   }
 
   // If the current node is a last use of an input, pick a register containing
-  // the input. Prefer the hint register if available.
-  RegisterT hint_reg = GetRegisterHint<RegisterT>(hint);
-  if (registers.blocked().has(hint_reg) &&
-      IsCurrentNodeLastUseOf(registers.GetValue(hint_reg))) {
-    DropRegisterValueAtEnd(hint_reg);
-    return;
-  }
+  // the input.
   for (RegisterT reg : registers.blocked()) {
-    if (IsCurrentNodeLastUseOf(registers.GetValue(reg))) {
+    if (registers.GetValue(reg)->live_range().end == current_node_->id()) {
       DropRegisterValueAtEnd(reg);
       return;
     }
   }
 
   // Pick any input-blocked register based on regular heuristics.
-  RegisterT reg = hint.IsInvalid()
-                      ? PickRegisterToFree<RegisterT>(registers.empty())
-                      : GetRegisterHint<RegisterT>(hint);
+  RegisterT reg = PickRegisterToFree<RegisterT>(registers.empty());
   DropRegisterValueAtEnd(reg);
 }
 
 compiler::AllocatedOperand
 StraightForwardRegisterAllocator::AllocateRegisterAtEnd(ValueNode* node) {
   if (node->use_double_register()) {
-    EnsureFreeRegisterAtEnd<DoubleRegister>(node->hint());
-    return double_registers_.AllocateRegister(node, node->hint());
+    EnsureFreeRegisterAtEnd<DoubleRegister>();
+    return double_registers_.AllocateRegister(node);
   } else {
-    EnsureFreeRegisterAtEnd<Register>(node->hint());
-    return general_registers_.AllocateRegister(node, node->hint());
+    EnsureFreeRegisterAtEnd<Register>();
+    return general_registers_.AllocateRegister(node);
   }
 }
 
@@ -1753,19 +1698,14 @@ compiler::AllocatedOperand OperandForNodeRegister(ValueNode* node,
 
 template <typename RegisterT>
 compiler::InstructionOperand
-RegisterFrameState<RegisterT>::TryChooseInputRegister(
-    ValueNode* node, const compiler::InstructionOperand& hint) {
+RegisterFrameState<RegisterT>::TryChooseInputRegister(ValueNode* node) {
   RegTList result_registers = node->result_registers<RegisterT>();
   if (result_registers.is_empty()) return compiler::InstructionOperand();
 
   // Prefer to return an existing blocked register.
   RegTList blocked_result_registers = result_registers & blocked_;
   if (!blocked_result_registers.is_empty()) {
-    RegisterT reg = GetRegisterHint<RegisterT>(hint);
-    if (!blocked_result_registers.has(reg)) {
-      reg = blocked_result_registers.first();
-    }
-    return OperandForNodeRegister(node, reg);
+    return OperandForNodeRegister(node, blocked_result_registers.first());
   }
 
   RegisterT reg = result_registers.first();
@@ -1786,12 +1726,9 @@ RegisterFrameState<RegisterT>::TryChooseUnblockedInputRegister(
 
 template <typename RegisterT>
 compiler::AllocatedOperand RegisterFrameState<RegisterT>::AllocateRegister(
-    ValueNode* node, const compiler::InstructionOperand& hint) {
+    ValueNode* node) {
   DCHECK(!unblocked_free().is_empty());
-  RegisterT reg = GetRegisterHint<RegisterT>(hint);
-  if (!unblocked_free().has(reg)) {
-    reg = unblocked_free().first();
-  }
+  RegisterT reg = unblocked_free().first();
   RemoveFromFree(reg);
 
   // Allocation succeeded. This might have found an existing allocation.

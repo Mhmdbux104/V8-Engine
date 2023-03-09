@@ -25,7 +25,6 @@
 #include "src/compiler/schedule.h"
 #include "src/heap/factory-inl.h"
 #include "src/objects/heap-number.h"
-#include "src/objects/instance-type-inl.h"
 #include "src/objects/js-objects.h"
 #include "src/objects/oddball.h"
 #include "src/objects/ordered-hash-table.h"
@@ -187,7 +186,7 @@ class EffectControlLinearizer {
   Node* LowerBigIntDivide(Node* node, Node* frame_state);
   Node* LowerBigIntModulus(Node* node, Node* frame_state);
   Node* LowerBigIntBitwiseAnd(Node* node, Node* frame_state);
-  Node* LowerBigIntBitwiseOr(Node* node);
+  Node* LowerBigIntBitwiseOr(Node* node, Node* frame_state);
   Node* LowerBigIntBitwiseXor(Node* node, Node* frame_state);
   Node* LowerBigIntShiftLeft(Node* node, Node* frame_state);
   Node* LowerBigIntShiftRight(Node* node, Node* frame_state);
@@ -311,7 +310,6 @@ class EffectControlLinearizer {
   Node* ChangeSmiToInt32(Node* value);
   Node* ChangeSmiToInt64(Node* value);
   Node* ObjectIsSmi(Node* value);
-  Node* JSAnyIsNotPrimitiveHeapObject(Node* value, Node* map = nullptr);
   Node* LoadFromSeqString(Node* receiver, Node* position, Node* is_one_byte);
   Node* TruncateWordToInt32(Node* value);
   Node* MakeWeakForComparison(Node* heap_object);
@@ -339,8 +337,6 @@ class EffectControlLinearizer {
   // Tries to migrate |value| if its map |value_map| is deprecated, but doesn't
   // deopt on failure.
   void TryMigrateInstance(Node* value, Node* value_map);
-
-  Node* CallBuiltinForBigIntBinop(Node* left, Node* right, Builtin builtin);
 
   bool should_maintain_schedule() const {
     return maintain_schedule_ == MaintainSchedule::kMaintain;
@@ -983,27 +979,21 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       result = LowerChangeFloat64ToTaggedPointer(node);
       break;
     case IrOpcode::kChangeTaggedSignedToInt32:
-      if (v8_flags.turboshaft) return false;
       result = LowerChangeTaggedSignedToInt32(node);
       break;
     case IrOpcode::kChangeTaggedSignedToInt64:
-      if (v8_flags.turboshaft) return false;
       result = LowerChangeTaggedSignedToInt64(node);
       break;
     case IrOpcode::kChangeTaggedToBit:
-      if (v8_flags.turboshaft) return false;
       result = LowerChangeTaggedToBit(node);
       break;
     case IrOpcode::kChangeTaggedToInt32:
-      if (v8_flags.turboshaft) return false;
       result = LowerChangeTaggedToInt32(node);
       break;
     case IrOpcode::kChangeTaggedToUint32:
-      if (v8_flags.turboshaft) return false;
       result = LowerChangeTaggedToUint32(node);
       break;
     case IrOpcode::kChangeTaggedToInt64:
-      if (v8_flags.turboshaft) return false;
       result = LowerChangeTaggedToInt64(node);
       break;
     case IrOpcode::kChangeTaggedToFloat64:
@@ -1046,10 +1036,6 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       result = LowerCheckString(node, frame_state);
       break;
     case IrOpcode::kCheckedUint64ToInt64:
-      if (v8_flags.turboshaft) {
-        gasm()->Checkpoint(FrameState{frame_state});
-        return false;
-      }
       result = LowerCheckedUint64ToInt64(node, frame_state);
       break;
     case IrOpcode::kCheckedBigIntToBigInt64:
@@ -1153,10 +1139,6 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       result = LowerCheckedInt32ToTaggedSigned(node, frame_state);
       break;
     case IrOpcode::kCheckedInt64ToInt32:
-      if (v8_flags.turboshaft) {
-        gasm()->Checkpoint(FrameState{frame_state});
-        return false;
-      }
       result = LowerCheckedInt64ToInt32(node, frame_state);
       break;
     case IrOpcode::kCheckedInt64ToTaggedSigned:
@@ -1166,10 +1148,6 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       result = LowerCheckedUint32Bounds(node, frame_state);
       break;
     case IrOpcode::kCheckedUint32ToInt32:
-      if (v8_flags.turboshaft) {
-        gasm()->Checkpoint(FrameState{frame_state});
-        return false;
-      }
       result = LowerCheckedUint32ToInt32(node, frame_state);
       break;
     case IrOpcode::kCheckedUint32ToTaggedSigned:
@@ -1179,27 +1157,15 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       result = LowerCheckedUint64Bounds(node, frame_state);
       break;
     case IrOpcode::kCheckedUint64ToInt32:
-      if (v8_flags.turboshaft) {
-        gasm()->Checkpoint(FrameState{frame_state});
-        return false;
-      }
       result = LowerCheckedUint64ToInt32(node, frame_state);
       break;
     case IrOpcode::kCheckedUint64ToTaggedSigned:
       result = LowerCheckedUint64ToTaggedSigned(node, frame_state);
       break;
     case IrOpcode::kCheckedFloat64ToInt32:
-      if (v8_flags.turboshaft) {
-        gasm()->Checkpoint(FrameState{frame_state});
-        return false;
-      }
       result = LowerCheckedFloat64ToInt32(node, frame_state);
       break;
     case IrOpcode::kCheckedFloat64ToInt64:
-      if (v8_flags.turboshaft) {
-        gasm()->Checkpoint(FrameState{frame_state});
-        return false;
-      }
       result = LowerCheckedFloat64ToInt64(node, frame_state);
       break;
     case IrOpcode::kCheckedTaggedSignedToInt32:
@@ -1207,38 +1173,18 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
         FATAL("No frame state (zapped by #%d: %s)", frame_state_zapper_->id(),
               frame_state_zapper_->op()->mnemonic());
       }
-      if (v8_flags.turboshaft) {
-        gasm()->Checkpoint(FrameState{frame_state});
-        return false;
-      }
       result = LowerCheckedTaggedSignedToInt32(node, frame_state);
       break;
     case IrOpcode::kCheckedTaggedToArrayIndex:
-      if (v8_flags.turboshaft) {
-        gasm()->Checkpoint(FrameState{frame_state});
-        return false;
-      }
       result = LowerCheckedTaggedToArrayIndex(node, frame_state);
       break;
     case IrOpcode::kCheckedTaggedToInt32:
-      if (v8_flags.turboshaft) {
-        gasm()->Checkpoint(FrameState{frame_state});
-        return false;
-      }
       result = LowerCheckedTaggedToInt32(node, frame_state);
       break;
     case IrOpcode::kCheckedTaggedToInt64:
-      if (v8_flags.turboshaft) {
-        gasm()->Checkpoint(FrameState{frame_state});
-        return false;
-      }
       result = LowerCheckedTaggedToInt64(node, frame_state);
       break;
     case IrOpcode::kCheckedTaggedToFloat64:
-      if (v8_flags.turboshaft) {
-        gasm()->Checkpoint(FrameState{frame_state});
-        return false;
-      }
       result = LowerCheckedTaggedToFloat64(node, frame_state);
       break;
     case IrOpcode::kCheckedTaggedToTaggedSigned:
@@ -1437,92 +1383,45 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       result = LowerStringLessThanOrEqual(node);
       break;
     case IrOpcode::kBigIntAdd:
-      if (v8_flags.turboshaft) {
-        gasm()->Checkpoint(FrameState{frame_state});
-        return false;
-      }
       result = LowerBigIntAdd(node, frame_state);
       break;
     case IrOpcode::kBigIntSubtract:
-      if (v8_flags.turboshaft) {
-        gasm()->Checkpoint(FrameState{frame_state});
-        return false;
-      }
       result = LowerBigIntSubtract(node, frame_state);
       break;
     case IrOpcode::kBigIntMultiply:
-      if (v8_flags.turboshaft) {
-        gasm()->Checkpoint(FrameState{frame_state});
-        return false;
-      }
       result = LowerBigIntMultiply(node, frame_state);
       break;
     case IrOpcode::kBigIntDivide:
-      if (v8_flags.turboshaft) {
-        gasm()->Checkpoint(FrameState{frame_state});
-        return false;
-      }
       result = LowerBigIntDivide(node, frame_state);
       break;
     case IrOpcode::kBigIntModulus:
-      if (v8_flags.turboshaft) {
-        gasm()->Checkpoint(FrameState{frame_state});
-        return false;
-      }
       result = LowerBigIntModulus(node, frame_state);
       break;
     case IrOpcode::kBigIntBitwiseAnd:
-      if (v8_flags.turboshaft) {
-        gasm()->Checkpoint(FrameState{frame_state});
-        return false;
-      }
       result = LowerBigIntBitwiseAnd(node, frame_state);
       break;
     case IrOpcode::kBigIntBitwiseOr:
-      if (v8_flags.turboshaft) {
-        // Although bitwise or doesn't need a FrameState (because it cannot
-        // deopt), we keep it here for Turboshaft, because this allows us to
-        // handle `or` uniformly with all other binary operations.
-        gasm()->Checkpoint(FrameState{frame_state});
-        return false;
-      }
-      result = LowerBigIntBitwiseOr(node);
+      result = LowerBigIntBitwiseOr(node, frame_state);
       break;
     case IrOpcode::kBigIntBitwiseXor:
-      if (v8_flags.turboshaft) {
-        gasm()->Checkpoint(FrameState{frame_state});
-        return false;
-      }
       result = LowerBigIntBitwiseXor(node, frame_state);
       break;
     case IrOpcode::kBigIntShiftLeft:
-      if (v8_flags.turboshaft) {
-        gasm()->Checkpoint(FrameState{frame_state});
-        return false;
-      }
       result = LowerBigIntShiftLeft(node, frame_state);
       break;
     case IrOpcode::kBigIntShiftRight:
-      if (v8_flags.turboshaft) {
-        gasm()->Checkpoint(FrameState{frame_state});
-        return false;
-      }
       result = LowerBigIntShiftRight(node, frame_state);
       break;
     case IrOpcode::kBigIntEqual:
-      if (v8_flags.turboshaft) return false;
       result = LowerBigIntEqual(node);
       break;
     case IrOpcode::kBigIntLessThan:
-      if (v8_flags.turboshaft) return false;
       result = LowerBigIntLessThan(node);
       break;
     case IrOpcode::kBigIntLessThanOrEqual:
-      if (v8_flags.turboshaft) return false;
       result = LowerBigIntLessThanOrEqual(node);
       break;
     case IrOpcode::kBigIntNegate:
-      if (v8_flags.turboshaft) return false;
       result = LowerBigIntNegate(node);
       break;
     case IrOpcode::kNumberIsFloat64Hole:
@@ -1875,19 +1774,16 @@ Node* EffectControlLinearizer::LowerChangeUint64ToTagged(Node* node) {
 }
 
 Node* EffectControlLinearizer::LowerChangeTaggedSignedToInt32(Node* node) {
-  DCHECK(!v8_flags.turboshaft);
   Node* value = node->InputAt(0);
   return ChangeSmiToInt32(value);
 }
 
 Node* EffectControlLinearizer::LowerChangeTaggedSignedToInt64(Node* node) {
-  DCHECK(!v8_flags.turboshaft);
   Node* value = node->InputAt(0);
   return ChangeSmiToInt64(value);
 }
 
 Node* EffectControlLinearizer::LowerChangeTaggedToBit(Node* node) {
-  DCHECK(!v8_flags.turboshaft);
   Node* value = node->InputAt(0);
   return __ TaggedEqual(value, __ TrueConstant());
 }
@@ -1981,7 +1877,6 @@ Node* EffectControlLinearizer::LowerTruncateTaggedPointerToBit(Node* node) {
 }
 
 Node* EffectControlLinearizer::LowerChangeTaggedToInt32(Node* node) {
-  DCHECK(!v8_flags.turboshaft);
   Node* value = node->InputAt(0);
 
   auto if_not_smi = __ MakeDeferredLabel();
@@ -2003,7 +1898,6 @@ Node* EffectControlLinearizer::LowerChangeTaggedToInt32(Node* node) {
 }
 
 Node* EffectControlLinearizer::LowerChangeTaggedToUint32(Node* node) {
-  DCHECK(!v8_flags.turboshaft);
   Node* value = node->InputAt(0);
 
   auto if_not_smi = __ MakeDeferredLabel();
@@ -2025,7 +1919,6 @@ Node* EffectControlLinearizer::LowerChangeTaggedToUint32(Node* node) {
 }
 
 Node* EffectControlLinearizer::LowerChangeTaggedToInt64(Node* node) {
-  DCHECK(!v8_flags.turboshaft);
   Node* value = node->InputAt(0);
 
   auto if_not_smi = __ MakeDeferredLabel();
@@ -2237,18 +2130,6 @@ void EffectControlLinearizer::TryMigrateInstance(Node* value, Node* value_map) {
   __ Bind(&done);
 }
 
-Node* EffectControlLinearizer::CallBuiltinForBigIntBinop(Node* left,
-                                                         Node* right,
-                                                         Builtin builtin) {
-  Callable const callable = Builtins::CallableFor(isolate(), builtin);
-  auto call_descriptor = Linkage::GetStubCallDescriptor(
-      graph()->zone(), callable.descriptor(),
-      callable.descriptor().GetStackParameterCount(), CallDescriptor::kNoFlags,
-      Operator::kFoldable | Operator::kNoThrow);
-  return __ Call(call_descriptor, __ HeapConstant(callable.code()), left, right,
-                 __ NoContextConstant());
-}
-
 Node* EffectControlLinearizer::LowerCompareMaps(Node* node) {
   ZoneHandleSet<Map> const& maps = CompareMapsParametersOf(node->op());
   size_t const map_count = maps.size();
@@ -2303,7 +2184,14 @@ Node* EffectControlLinearizer::LowerCheckNumber(Node* node, Node* frame_state) {
 Node* EffectControlLinearizer::LowerCheckReceiver(Node* node,
                                                   Node* frame_state) {
   Node* value = node->InputAt(0);
-  Node* check = JSAnyIsNotPrimitiveHeapObject(value);
+
+  Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
+  Node* value_instance_type =
+      __ LoadField(AccessBuilder::ForMapInstanceType(), value_map);
+
+  static_assert(LAST_TYPE == LAST_JS_RECEIVER_TYPE);
+  Node* check = __ Uint32LessThanOrEqual(
+      __ Uint32Constant(FIRST_JS_RECEIVER_TYPE), value_instance_type);
   __ DeoptimizeIfNot(DeoptimizeReason::kNotAJavaScriptObject, FeedbackSource(),
                      check, frame_state);
   return value;
@@ -2313,17 +2201,6 @@ Node* EffectControlLinearizer::LowerCheckReceiverOrNullOrUndefined(
     Node* node, Node* frame_state) {
   Node* value = node->InputAt(0);
 
-#if V8_STATIC_ROOTS_BOOL
-  Node* check0 = JSAnyIsNotPrimitiveHeapObject(value);
-  Node* check1 = __ TaggedEqual(value, __ UndefinedConstant());
-  Node* check2 = __ TaggedEqual(value, __ NullConstant());
-
-  __ DeoptimizeIfNot(DeoptimizeReason::kNotAJavaScriptObjectOrNullOrUndefined,
-                     FeedbackSource(),
-                     __ Word32Or(check0, __ Word32Or(check1, check2)),
-                     frame_state);
-
-#else
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
   Node* value_instance_type =
       __ LoadField(AccessBuilder::ForMapInstanceType(), value_map);
@@ -2340,7 +2217,6 @@ Node* EffectControlLinearizer::LowerCheckReceiverOrNullOrUndefined(
   Node* check1 = __ TaggedEqual(value_map, __ BooleanMapConstant());
   __ DeoptimizeIf(DeoptimizeReason::kNotAJavaScriptObjectOrNullOrUndefined,
                   FeedbackSource(), check1, frame_state);
-#endif
   return value;
 }
 
@@ -2757,7 +2633,6 @@ Node* EffectControlLinearizer::LowerCheckedInt32ToTaggedSigned(
 
 Node* EffectControlLinearizer::LowerCheckedInt64ToInt32(Node* node,
                                                         Node* frame_state) {
-  DCHECK(!v8_flags.turboshaft);
   Node* value = node->InputAt(0);
   const CheckParameters& params = CheckParametersOf(node->op());
 
@@ -2813,7 +2688,6 @@ Node* EffectControlLinearizer::LowerCheckedUint32Bounds(Node* node,
 
 Node* EffectControlLinearizer::LowerCheckedUint32ToInt32(Node* node,
                                                          Node* frame_state) {
-  DCHECK(!v8_flags.turboshaft);
   Node* value = node->InputAt(0);
   const CheckParameters& params = CheckParametersOf(node->op());
   Node* unsafe = __ Int32LessThan(value, __ Int32Constant(0));
@@ -2859,7 +2733,6 @@ Node* EffectControlLinearizer::LowerCheckedUint64Bounds(Node* node,
 
 Node* EffectControlLinearizer::LowerCheckedUint64ToInt32(Node* node,
                                                          Node* frame_state) {
-  DCHECK(!v8_flags.turboshaft);
   Node* value = node->InputAt(0);
   const CheckParameters& params = CheckParametersOf(node->op());
 
@@ -2871,7 +2744,6 @@ Node* EffectControlLinearizer::LowerCheckedUint64ToInt32(Node* node,
 
 Node* EffectControlLinearizer::LowerCheckedUint64ToInt64(Node* node,
                                                          Node* frame_state) {
-  DCHECK(!v8_flags.turboshaft);
   Node* value = node->InputAt(0);
   const CheckParameters& params = CheckParametersOf(node->op());
 
@@ -2956,7 +2828,6 @@ Node* EffectControlLinearizer::BuildCheckedFloat64ToIndex(
 
 Node* EffectControlLinearizer::LowerCheckedFloat64ToInt32(Node* node,
                                                           Node* frame_state) {
-  DCHECK(!v8_flags.turboshaft);
   const CheckMinusZeroParameters& params =
       CheckMinusZeroParametersOf(node->op());
   Node* value = node->InputAt(0);
@@ -2997,7 +2868,6 @@ Node* EffectControlLinearizer::BuildCheckedFloat64ToInt64(
 
 Node* EffectControlLinearizer::LowerCheckedFloat64ToInt64(Node* node,
                                                           Node* frame_state) {
-  DCHECK(!v8_flags.turboshaft);
   const CheckMinusZeroParameters& params =
       CheckMinusZeroParametersOf(node->op());
   Node* value = node->InputAt(0);
@@ -3007,7 +2877,6 @@ Node* EffectControlLinearizer::LowerCheckedFloat64ToInt64(Node* node,
 
 Node* EffectControlLinearizer::LowerCheckedTaggedSignedToInt32(
     Node* node, Node* frame_state) {
-  DCHECK(!v8_flags.turboshaft);
   Node* value = node->InputAt(0);
   const CheckParameters& params = CheckParametersOf(node->op());
   Node* check = ObjectIsSmi(value);
@@ -3018,7 +2887,6 @@ Node* EffectControlLinearizer::LowerCheckedTaggedSignedToInt32(
 
 Node* EffectControlLinearizer::LowerCheckedTaggedToArrayIndex(
     Node* node, Node* frame_state) {
-  DCHECK(!v8_flags.turboshaft);
   CheckParameters const& params = CheckParametersOf(node->op());
   Node* value = node->InputAt(0);
 
@@ -3071,7 +2939,6 @@ Node* EffectControlLinearizer::LowerCheckedTaggedToArrayIndex(
 
 Node* EffectControlLinearizer::LowerCheckedTaggedToInt32(Node* node,
                                                          Node* frame_state) {
-  DCHECK(!v8_flags.turboshaft);
   const CheckMinusZeroParameters& params =
       CheckMinusZeroParametersOf(node->op());
   Node* value = node->InputAt(0);
@@ -3101,7 +2968,6 @@ Node* EffectControlLinearizer::LowerCheckedTaggedToInt32(Node* node,
 
 Node* EffectControlLinearizer::LowerCheckedTaggedToInt64(Node* node,
                                                          Node* frame_state) {
-  DCHECK(!v8_flags.turboshaft);
   const CheckMinusZeroParameters& params =
       CheckMinusZeroParametersOf(node->op());
   Node* value = node->InputAt(0);
@@ -3180,7 +3046,6 @@ Node* EffectControlLinearizer::BuildCheckedHeapNumberOrOddballToFloat64(
 
 Node* EffectControlLinearizer::LowerCheckedTaggedToFloat64(Node* node,
                                                            Node* frame_state) {
-  DCHECK(!v8_flags.turboshaft);
   CheckTaggedInputParameters const& p =
       CheckTaggedInputParametersOf(node->op());
   Node* value = node->InputAt(0);
@@ -3904,7 +3769,11 @@ Node* EffectControlLinearizer::LowerObjectIsNonCallable(Node* node) {
   __ GotoIf(check0, &if_primitive);
 
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
-  Node* check1 = JSAnyIsNotPrimitiveHeapObject(value, value_map);
+  Node* value_instance_type =
+      __ LoadField(AccessBuilder::ForMapInstanceType(), value_map);
+  static_assert(LAST_TYPE == LAST_JS_RECEIVER_TYPE);
+  Node* check1 = __ Uint32LessThanOrEqual(
+      __ Uint32Constant(FIRST_JS_RECEIVER_TYPE), value_instance_type);
   __ GotoIfNot(check1, &if_primitive);
 
   Node* value_bit_field =
@@ -3949,7 +3818,13 @@ Node* EffectControlLinearizer::LowerObjectIsReceiver(Node* node) {
 
   __ GotoIf(ObjectIsSmi(value), &if_smi);
 
-  __ Goto(&done, JSAnyIsNotPrimitiveHeapObject(value));
+  static_assert(LAST_TYPE == LAST_JS_RECEIVER_TYPE);
+  Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
+  Node* value_instance_type =
+      __ LoadField(AccessBuilder::ForMapInstanceType(), value_map);
+  Node* result = __ Uint32LessThanOrEqual(
+      __ Uint32Constant(FIRST_JS_RECEIVER_TYPE), value_instance_type);
+  __ Goto(&done, result);
 
   __ Bind(&if_smi);
   __ Goto(&done, __ Int32Constant(0));
@@ -4275,7 +4150,8 @@ Node* EffectControlLinearizer::LowerSameValue(Node* node) {
   auto call_descriptor = Linkage::GetStubCallDescriptor(
       graph()->zone(), callable.descriptor(),
       callable.descriptor().GetStackParameterCount(), flags, properties);
-  return __ Call(call_descriptor, __ HeapConstant(callable.code()), lhs, rhs);
+  return __ Call(call_descriptor, __ HeapConstant(callable.code()), lhs, rhs,
+                 __ NoContextConstant());
 }
 
 Node* EffectControlLinearizer::LowerSameValueNumbersOnly(Node* node) {
@@ -4289,7 +4165,8 @@ Node* EffectControlLinearizer::LowerSameValueNumbersOnly(Node* node) {
   auto call_descriptor = Linkage::GetStubCallDescriptor(
       graph()->zone(), callable.descriptor(),
       callable.descriptor().GetStackParameterCount(), flags, properties);
-  return __ Call(call_descriptor, __ HeapConstant(callable.code()), lhs, rhs);
+  return __ Call(call_descriptor, __ HeapConstant(callable.code()), lhs, rhs,
+                 __ NoContextConstant());
 }
 
 Node* EffectControlLinearizer::LowerNumberSameValue(Node* node) {
@@ -4823,7 +4700,8 @@ Node* EffectControlLinearizer::LowerStringComparison(Callable const& callable,
   auto call_descriptor = Linkage::GetStubCallDescriptor(
       graph()->zone(), callable.descriptor(),
       callable.descriptor().GetStackParameterCount(), flags, properties);
-  return __ Call(call_descriptor, __ HeapConstant(callable.code()), lhs, rhs);
+  return __ Call(call_descriptor, __ HeapConstant(callable.code()), lhs, rhs,
+                 __ NoContextConstant());
 }
 
 Node* EffectControlLinearizer::LowerStringSubstring(Node* node) {
@@ -4853,9 +4731,17 @@ Node* EffectControlLinearizer::LowerStringLessThanOrEqual(Node* node) {
 }
 
 Node* EffectControlLinearizer::LowerBigIntAdd(Node* node, Node* frame_state) {
-  DCHECK(!v8_flags.turboshaft);
-  Node* value = CallBuiltinForBigIntBinop(node->InputAt(0), node->InputAt(1),
-                                          Builtin::kBigIntAddNoThrow);
+  Node* lhs = node->InputAt(0);
+  Node* rhs = node->InputAt(1);
+
+  Callable const callable =
+      Builtins::CallableFor(isolate(), Builtin::kBigIntAddNoThrow);
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph()->zone(), callable.descriptor(),
+      callable.descriptor().GetStackParameterCount(), CallDescriptor::kNoFlags,
+      Operator::kFoldable | Operator::kNoThrow);
+  Node* value = __ Call(call_descriptor, __ HeapConstant(callable.code()), lhs,
+                        rhs, __ NoContextConstant());
 
   // Check for exception sentinel: Smi is returned to signal BigIntTooBig.
   __ DeoptimizeIf(DeoptimizeReason::kBigIntTooBig, FeedbackSource{},
@@ -4866,9 +4752,17 @@ Node* EffectControlLinearizer::LowerBigIntAdd(Node* node, Node* frame_state) {
 
 Node* EffectControlLinearizer::LowerBigIntSubtract(Node* node,
                                                    Node* frame_state) {
-  DCHECK(!v8_flags.turboshaft);
-  Node* value = CallBuiltinForBigIntBinop(node->InputAt(0), node->InputAt(1),
-                                          Builtin::kBigIntSubtractNoThrow);
+  Node* lhs = node->InputAt(0);
+  Node* rhs = node->InputAt(1);
+
+  Callable const callable =
+      Builtins::CallableFor(isolate(), Builtin::kBigIntSubtractNoThrow);
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph()->zone(), callable.descriptor(),
+      callable.descriptor().GetStackParameterCount(), CallDescriptor::kNoFlags,
+      Operator::kFoldable | Operator::kNoThrow);
+  Node* value = __ Call(call_descriptor, __ HeapConstant(callable.code()), lhs,
+                        rhs, __ NoContextConstant());
 
   // Check for exception sentinel: Smi is returned to signal BigIntTooBig.
   __ DeoptimizeIf(DeoptimizeReason::kBigIntTooBig, FeedbackSource{},
@@ -4879,9 +4773,17 @@ Node* EffectControlLinearizer::LowerBigIntSubtract(Node* node,
 
 Node* EffectControlLinearizer::LowerBigIntMultiply(Node* node,
                                                    Node* frame_state) {
-  DCHECK(!v8_flags.turboshaft);
-  Node* value = CallBuiltinForBigIntBinop(node->InputAt(0), node->InputAt(1),
-                                          Builtin::kBigIntMultiplyNoThrow);
+  Node* lhs = node->InputAt(0);
+  Node* rhs = node->InputAt(1);
+
+  Callable const callable =
+      Builtins::CallableFor(isolate(), Builtin::kBigIntMultiplyNoThrow);
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph()->zone(), callable.descriptor(),
+      callable.descriptor().GetStackParameterCount(), CallDescriptor::kNoFlags,
+      Operator::kFoldable | Operator::kNoThrow);
+  Node* value = __ Call(call_descriptor, __ HeapConstant(callable.code()), lhs,
+                        rhs, __ NoContextConstant());
 
   auto if_termreq = __ MakeDeferredLabel();
   auto done = __ MakeLabel();
@@ -4915,9 +4817,17 @@ Node* EffectControlLinearizer::LowerBigIntMultiply(Node* node,
 
 Node* EffectControlLinearizer::LowerBigIntDivide(Node* node,
                                                  Node* frame_state) {
-  DCHECK(!v8_flags.turboshaft);
-  Node* value = CallBuiltinForBigIntBinop(node->InputAt(0), node->InputAt(1),
-                                          Builtin::kBigIntDivideNoThrow);
+  Node* lhs = node->InputAt(0);
+  Node* rhs = node->InputAt(1);
+
+  Callable const callable =
+      Builtins::CallableFor(isolate(), Builtin::kBigIntDivideNoThrow);
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph()->zone(), callable.descriptor(),
+      callable.descriptor().GetStackParameterCount(), CallDescriptor::kNoFlags,
+      Operator::kFoldable | Operator::kNoThrow);
+  Node* value = __ Call(call_descriptor, __ HeapConstant(callable.code()), lhs,
+                        rhs, __ NoContextConstant());
 
   auto if_termreq = __ MakeDeferredLabel();
   auto done = __ MakeLabel();
@@ -4951,9 +4861,17 @@ Node* EffectControlLinearizer::LowerBigIntDivide(Node* node,
 
 Node* EffectControlLinearizer::LowerBigIntModulus(Node* node,
                                                   Node* frame_state) {
-  DCHECK(!v8_flags.turboshaft);
-  Node* value = CallBuiltinForBigIntBinop(node->InputAt(0), node->InputAt(1),
-                                          Builtin::kBigIntModulusNoThrow);
+  Node* lhs = node->InputAt(0);
+  Node* rhs = node->InputAt(1);
+
+  Callable const callable =
+      Builtins::CallableFor(isolate(), Builtin::kBigIntModulusNoThrow);
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph()->zone(), callable.descriptor(),
+      callable.descriptor().GetStackParameterCount(), CallDescriptor::kNoFlags,
+      Operator::kFoldable | Operator::kNoThrow);
+  Node* value = __ Call(call_descriptor, __ HeapConstant(callable.code()), lhs,
+                        rhs, __ NoContextConstant());
 
   auto if_termreq = __ MakeDeferredLabel();
   auto done = __ MakeLabel();
@@ -4987,9 +4905,17 @@ Node* EffectControlLinearizer::LowerBigIntModulus(Node* node,
 
 Node* EffectControlLinearizer::LowerBigIntBitwiseAnd(Node* node,
                                                      Node* frame_state) {
-  DCHECK(!v8_flags.turboshaft);
-  Node* value = CallBuiltinForBigIntBinop(node->InputAt(0), node->InputAt(1),
-                                          Builtin::kBigIntBitwiseAndNoThrow);
+  Node* lhs = node->InputAt(0);
+  Node* rhs = node->InputAt(1);
+
+  Callable const callable =
+      Builtins::CallableFor(isolate(), Builtin::kBigIntBitwiseAndNoThrow);
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph()->zone(), callable.descriptor(),
+      callable.descriptor().GetStackParameterCount(), CallDescriptor::kNoFlags,
+      Operator::kFoldable | Operator::kNoThrow);
+  Node* value = __ Call(call_descriptor, __ HeapConstant(callable.code()), lhs,
+                        rhs, __ NoContextConstant());
 
   // Check for exception sentinel: Smi is returned to signal BigIntTooBig.
   __ DeoptimizeIf(DeoptimizeReason::kBigIntTooBig, FeedbackSource{},
@@ -4998,17 +4924,36 @@ Node* EffectControlLinearizer::LowerBigIntBitwiseAnd(Node* node,
   return value;
 }
 
-Node* EffectControlLinearizer::LowerBigIntBitwiseOr(Node* node) {
-  DCHECK(!v8_flags.turboshaft);
-  return CallBuiltinForBigIntBinop(node->InputAt(0), node->InputAt(1),
-                                   Builtin::kBigIntBitwiseOrNoThrow);
+Node* EffectControlLinearizer::LowerBigIntBitwiseOr(Node* node,
+                                                    Node* frame_state) {
+  Node* lhs = node->InputAt(0);
+  Node* rhs = node->InputAt(1);
+
+  Callable const callable =
+      Builtins::CallableFor(isolate(), Builtin::kBigIntBitwiseOrNoThrow);
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph()->zone(), callable.descriptor(),
+      callable.descriptor().GetStackParameterCount(), CallDescriptor::kNoFlags,
+      Operator::kFoldable | Operator::kNoThrow);
+  Node* value = __ Call(call_descriptor, __ HeapConstant(callable.code()), lhs,
+                        rhs, __ NoContextConstant());
+
+  return value;
 }
 
 Node* EffectControlLinearizer::LowerBigIntBitwiseXor(Node* node,
                                                      Node* frame_state) {
-  DCHECK(!v8_flags.turboshaft);
-  Node* value = CallBuiltinForBigIntBinop(node->InputAt(0), node->InputAt(1),
-                                          Builtin::kBigIntBitwiseXorNoThrow);
+  Node* lhs = node->InputAt(0);
+  Node* rhs = node->InputAt(1);
+
+  Callable const callable =
+      Builtins::CallableFor(isolate(), Builtin::kBigIntBitwiseXorNoThrow);
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph()->zone(), callable.descriptor(),
+      callable.descriptor().GetStackParameterCount(), CallDescriptor::kNoFlags,
+      Operator::kFoldable | Operator::kNoThrow);
+  Node* value = __ Call(call_descriptor, __ HeapConstant(callable.code()), lhs,
+                        rhs, __ NoContextConstant());
 
   // Check for exception sentinel: Smi is returned to signal BigIntTooBig.
   __ DeoptimizeIf(DeoptimizeReason::kBigIntTooBig, FeedbackSource{},
@@ -5019,9 +4964,17 @@ Node* EffectControlLinearizer::LowerBigIntBitwiseXor(Node* node,
 
 Node* EffectControlLinearizer::LowerBigIntShiftLeft(Node* node,
                                                     Node* frame_state) {
-  DCHECK(!v8_flags.turboshaft);
-  Node* value = CallBuiltinForBigIntBinop(node->InputAt(0), node->InputAt(1),
-                                          Builtin::kBigIntShiftLeftNoThrow);
+  Node* lhs = node->InputAt(0);
+  Node* rhs = node->InputAt(1);
+
+  Callable const callable =
+      Builtins::CallableFor(isolate(), Builtin::kBigIntShiftLeftNoThrow);
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph()->zone(), callable.descriptor(),
+      callable.descriptor().GetStackParameterCount(), CallDescriptor::kNoFlags,
+      Operator::kFoldable | Operator::kNoThrow);
+  Node* value = __ Call(call_descriptor, __ HeapConstant(callable.code()), lhs,
+                        rhs, __ NoContextConstant());
 
   // Check for exception sentinel: Smi is returned to signal BigIntTooBig.
   __ DeoptimizeIf(DeoptimizeReason::kBigIntTooBig, FeedbackSource{},
@@ -5032,9 +4985,17 @@ Node* EffectControlLinearizer::LowerBigIntShiftLeft(Node* node,
 
 Node* EffectControlLinearizer::LowerBigIntShiftRight(Node* node,
                                                      Node* frame_state) {
-  DCHECK(!v8_flags.turboshaft);
-  Node* value = CallBuiltinForBigIntBinop(node->InputAt(0), node->InputAt(1),
-                                          Builtin::kBigIntShiftRightNoThrow);
+  Node* lhs = node->InputAt(0);
+  Node* rhs = node->InputAt(1);
+
+  Callable const callable =
+      Builtins::CallableFor(isolate(), Builtin::kBigIntShiftRightNoThrow);
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph()->zone(), callable.descriptor(),
+      callable.descriptor().GetStackParameterCount(), CallDescriptor::kNoFlags,
+      Operator::kFoldable | Operator::kNoThrow);
+  Node* value = __ Call(call_descriptor, __ HeapConstant(callable.code()), lhs,
+                        rhs, __ NoContextConstant());
 
   // Check for exception sentinel: Smi is returned to signal BigIntTooBig.
   __ DeoptimizeIf(DeoptimizeReason::kBigIntTooBig, FeedbackSource{},
@@ -5044,25 +5005,54 @@ Node* EffectControlLinearizer::LowerBigIntShiftRight(Node* node,
 }
 
 Node* EffectControlLinearizer::LowerBigIntEqual(Node* node) {
-  DCHECK(!v8_flags.turboshaft);
-  return CallBuiltinForBigIntBinop(node->InputAt(0), node->InputAt(1),
-                                   Builtin::kBigIntEqual);
+  Node* lhs = node->InputAt(0);
+  Node* rhs = node->InputAt(1);
+
+  Callable const callable =
+      Builtins::CallableFor(isolate(), Builtin::kBigIntEqual);
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph()->zone(), callable.descriptor(),
+      callable.descriptor().GetStackParameterCount(), CallDescriptor::kNoFlags,
+      Operator::kFoldable | Operator::kNoThrow);
+  Node* value = __ Call(call_descriptor, __ HeapConstant(callable.code()), lhs,
+                        rhs, __ NoContextConstant());
+
+  return value;
 }
 
 Node* EffectControlLinearizer::LowerBigIntLessThan(Node* node) {
-  DCHECK(!v8_flags.turboshaft);
-  return CallBuiltinForBigIntBinop(node->InputAt(0), node->InputAt(1),
-                                   Builtin::kBigIntLessThan);
+  Node* lhs = node->InputAt(0);
+  Node* rhs = node->InputAt(1);
+
+  Callable const callable =
+      Builtins::CallableFor(isolate(), Builtin::kBigIntLessThan);
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph()->zone(), callable.descriptor(),
+      callable.descriptor().GetStackParameterCount(), CallDescriptor::kNoFlags,
+      Operator::kFoldable | Operator::kNoThrow);
+  Node* value = __ Call(call_descriptor, __ HeapConstant(callable.code()), lhs,
+                        rhs, __ NoContextConstant());
+
+  return value;
 }
 
 Node* EffectControlLinearizer::LowerBigIntLessThanOrEqual(Node* node) {
-  DCHECK(!v8_flags.turboshaft);
-  return CallBuiltinForBigIntBinop(node->InputAt(0), node->InputAt(1),
-                                   Builtin::kBigIntLessThanOrEqual);
+  Node* lhs = node->InputAt(0);
+  Node* rhs = node->InputAt(1);
+
+  Callable const callable =
+      Builtins::CallableFor(isolate(), Builtin::kBigIntLessThanOrEqual);
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph()->zone(), callable.descriptor(),
+      callable.descriptor().GetStackParameterCount(), CallDescriptor::kNoFlags,
+      Operator::kFoldable | Operator::kNoThrow);
+  Node* value = __ Call(call_descriptor, __ HeapConstant(callable.code()), lhs,
+                        rhs, __ NoContextConstant());
+
+  return value;
 }
 
 Node* EffectControlLinearizer::LowerBigIntNegate(Node* node) {
-  DCHECK(!v8_flags.turboshaft);
   Callable const callable =
       Builtins::CallableFor(isolate(), Builtin::kBigIntUnaryMinus);
   auto call_descriptor = Linkage::GetStubCallDescriptor(
@@ -5315,26 +5305,6 @@ Node* EffectControlLinearizer::ChangeSmiToInt64(Node* value) {
 Node* EffectControlLinearizer::ObjectIsSmi(Node* value) {
   return __ Word32Equal(__ Word32And(value, __ Int32Constant(kSmiTagMask)),
                         __ Int32Constant(kSmiTag));
-}
-
-Node* EffectControlLinearizer::JSAnyIsNotPrimitiveHeapObject(Node* value,
-                                                             Node* value_map) {
-  if (value_map == nullptr) {
-    value_map = __ LoadField(AccessBuilder::ForMap(), value);
-  }
-#if V8_STATIC_ROOTS_BOOL
-  // Assumes only primitive objects and JS_RECEIVER's are passed here.
-  // All primitive object's maps are allocated at the start of the read only
-  // heap. Thus JS_RECEIVER's must have maps with larger (compressed) addresses.
-  return __ Uint32LessThan(
-      __ Int32Constant(InstanceTypeChecker::kNonJsReceiverMapLimit), value_map);
-#else
-  static_assert(LAST_TYPE == LAST_JS_RECEIVER_TYPE);
-  Node* value_instance_type =
-      __ LoadField(AccessBuilder::ForMapInstanceType(), value_map);
-  return __ Uint32LessThanOrEqual(__ Uint32Constant(FIRST_JS_RECEIVER_TYPE),
-                                  value_instance_type);
-#endif
 }
 
 Node* EffectControlLinearizer::SmiMaxValueConstant() {
@@ -6862,7 +6832,13 @@ Node* EffectControlLinearizer::LowerConvertReceiver(Node* node) {
 
       // Check if {value} is already a JSReceiver.
       __ GotoIf(ObjectIsSmi(value), &convert_to_object);
-      __ GotoIfNot(JSAnyIsNotPrimitiveHeapObject(value), &convert_to_object);
+      static_assert(LAST_TYPE == LAST_JS_RECEIVER_TYPE);
+      Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
+      Node* value_instance_type =
+          __ LoadField(AccessBuilder::ForMapInstanceType(), value_map);
+      Node* check = __ Uint32LessThan(
+          value_instance_type, __ Uint32Constant(FIRST_JS_RECEIVER_TYPE));
+      __ GotoIf(check, &convert_to_object);
       __ Goto(&done_convert, value);
 
       // Wrap the primitive {value} into a JSPrimitiveWrapper.
@@ -6889,7 +6865,13 @@ Node* EffectControlLinearizer::LowerConvertReceiver(Node* node) {
 
       // Check if {value} is already a JSReceiver, or null/undefined.
       __ GotoIf(ObjectIsSmi(value), &convert_to_object);
-      __ GotoIfNot(JSAnyIsNotPrimitiveHeapObject(value), &convert_to_object);
+      static_assert(LAST_TYPE == LAST_JS_RECEIVER_TYPE);
+      Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
+      Node* value_instance_type =
+          __ LoadField(AccessBuilder::ForMapInstanceType(), value_map);
+      Node* check = __ Uint32LessThan(
+          value_instance_type, __ Uint32Constant(FIRST_JS_RECEIVER_TYPE));
+      __ GotoIf(check, &convert_to_object);
       __ Goto(&done_convert, value);
 
       // Wrap the primitive {value} into a JSPrimitiveWrapper.

@@ -148,7 +148,6 @@ class TypeInferenceAnalysis {
         case Opcode::kSwitch:
         case Opcode::kTuple:
         case Opcode::kStaticAssert:
-        case Opcode::kDebugBreak:
           // These operations do not produce any output that needs to be typed.
           DCHECK_EQ(0, op.outputs_rep().size());
           break;
@@ -200,7 +199,6 @@ class TypeInferenceAnalysis {
         case Opcode::kShift:
         case Opcode::kEqual:
         case Opcode::kChange:
-        case Opcode::kChangeOrDeopt:
         case Opcode::kTryChange:
         case Opcode::kFloat64InsertWord32:
         case Opcode::kTaggedBitcast:
@@ -219,18 +217,12 @@ class TypeInferenceAnalysis {
         case Opcode::kTailCall:
         case Opcode::kObjectIs:
         case Opcode::kConvertToObject:
-        case Opcode::kConvertObjectToPrimitive:
-        case Opcode::kConvertObjectToPrimitiveOrDeopt:
         case Opcode::kTag:
         case Opcode::kUntag:
         case Opcode::kNewConsString:
         case Opcode::kNewArray:
         case Opcode::kDoubleArrayMinMax:
         case Opcode::kLoadFieldByIndex:
-        case Opcode::kBigIntBinop:
-        case Opcode::kBigIntEqual:
-        case Opcode::kBigIntComparison:
-        case Opcode::kBigIntUnary:
           // TODO(nicohartmann@): Support remaining operations. For now we
           // compute fallback types.
           if (op.outputs_rep().size() > 0) {
@@ -240,10 +232,6 @@ class TypeInferenceAnalysis {
                     Typer::TypeForRepresentation(op.outputs_rep(), graph_zone_),
                     allow_narrowing, is_fallback_for_unsupported_operation);
           }
-          break;
-        case Opcode::kLoadRootRegister:
-          SetType(index,
-                  Typer::TypeForRepresentation(op.outputs_rep(), graph_zone_));
           break;
       }
     }

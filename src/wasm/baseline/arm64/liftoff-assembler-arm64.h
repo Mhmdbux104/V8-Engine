@@ -391,19 +391,20 @@ bool LiftoffAssembler::NeedsAlignment(ValueKind kind) {
   return kind == kS128 || is_reference(kind);
 }
 
-void LiftoffAssembler::LoadConstant(LiftoffRegister reg, WasmValue value) {
+void LiftoffAssembler::LoadConstant(LiftoffRegister reg, WasmValue value,
+                                    RelocInfo::Mode rmode) {
   switch (value.type().kind()) {
     case kI32:
-      Mov(reg.gp().W(), value.to_i32());
+      Mov(reg.gp().W(), Immediate(value.to_i32(), rmode));
       break;
     case kI64:
-      Mov(reg.gp().X(), value.to_i64());
+      Mov(reg.gp().X(), Immediate(value.to_i64(), rmode));
       break;
     case kF32:
-      Fmov(reg.fp().S(), value.to_f32());
+      Fmov(reg.fp().S(), value.to_f32_boxed().get_scalar());
       break;
     case kF64:
-      Fmov(reg.fp().D(), value.to_f64());
+      Fmov(reg.fp().D(), value.to_f64_boxed().get_scalar());
       break;
     default:
       UNREACHABLE();
@@ -3347,52 +3348,33 @@ void LiftoffAssembler::emit_i64x2_abs(LiftoffRegister dst,
   Abs(dst.fp().V2D(), src.fp().V2D());
 }
 
-#define EMIT_QFMOP(instr, format)                                              \
-  if (dst == src3) {                                                           \
-    instr(dst.fp().V##format(), src1.fp().V##format(), src2.fp().V##format()); \
-    return;                                                                    \
-  }                                                                            \
-  if (dst != src1 && dst != src2) {                                            \
-    Mov(dst.fp().V##format(), src3.fp().V##format());                          \
-    instr(dst.fp().V##format(), src1.fp().V##format(), src2.fp().V##format()); \
-    return;                                                                    \
-  }                                                                            \
-  DCHECK(dst == src1 || dst == src2);                                          \
-  UseScratchRegisterScope temps(this);                                         \
-  VRegister tmp = temps.AcquireV(kFormat##format);                             \
-  Mov(tmp, src3.fp().V##format());                                             \
-  instr(tmp, src1.fp().V##format(), src2.fp().V##format());                    \
-  Mov(dst.fp().V##format(), tmp);
-
 void LiftoffAssembler::emit_f32x4_qfma(LiftoffRegister dst,
                                        LiftoffRegister src1,
                                        LiftoffRegister src2,
                                        LiftoffRegister src3) {
-  EMIT_QFMOP(Fmla, 4S);
+  bailout(kRelaxedSimd, "emit_f32x4_qfma");
 }
 
 void LiftoffAssembler::emit_f32x4_qfms(LiftoffRegister dst,
                                        LiftoffRegister src1,
                                        LiftoffRegister src2,
                                        LiftoffRegister src3) {
-  EMIT_QFMOP(Fmls, 4S);
+  bailout(kRelaxedSimd, "emit_f32x4_qfms");
 }
 
 void LiftoffAssembler::emit_f64x2_qfma(LiftoffRegister dst,
                                        LiftoffRegister src1,
                                        LiftoffRegister src2,
                                        LiftoffRegister src3) {
-  EMIT_QFMOP(Fmla, 2D);
+  bailout(kRelaxedSimd, "emit_f64x2_qfma");
 }
 
 void LiftoffAssembler::emit_f64x2_qfms(LiftoffRegister dst,
                                        LiftoffRegister src1,
                                        LiftoffRegister src2,
                                        LiftoffRegister src3) {
-  EMIT_QFMOP(Fmls, 2D);
+  bailout(kRelaxedSimd, "emit_f64x2_qfms");
 }
-
-#undef EMIT_QFMOP
 
 void LiftoffAssembler::StackCheck(Label* ool_code, Register limit_address) {
   Ldr(limit_address, MemOperand(limit_address));

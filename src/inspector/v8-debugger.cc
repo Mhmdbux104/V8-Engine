@@ -273,13 +273,6 @@ void V8Debugger::continueProgram(int targetContextGroupId,
       quitMessageLoopIfAgentsFinishedInstrumentation();
     } else if (terminateOnResume) {
       v8::debug::SetTerminateOnResume(m_isolate);
-
-      v8::HandleScope handles(m_isolate);
-      v8::Local<v8::Context> context =
-          m_inspector->client()->ensureDefaultContextInGroup(
-              targetContextGroupId);
-      installTerminateExecutionCallbacks(context);
-
       m_inspector->client()->quitMessageLoopOnPause();
     } else {
       m_inspector->client()->quitMessageLoopOnPause();
@@ -328,38 +321,28 @@ void V8Debugger::stepOutOfFunction(int targetContextGroupId) {
 void V8Debugger::terminateExecution(
     v8::Local<v8::Context> context,
     std::unique_ptr<TerminateExecutionCallback> callback) {
-  if (!m_terminateExecutionReported) {
+  if (m_terminateExecutionCallback) {
     if (callback) {
       callback->sendFailure(Response::ServerError(
           "There is current termination request in progress"));
     }
     return;
   }
+  v8::HandleScope handles(m_isolate);
   m_terminateExecutionCallback = std::move(callback);
-  installTerminateExecutionCallbacks(context);
+  m_terminateExecutionCallbackContext.Reset(m_isolate, context);
+  m_terminateExecutionCallbackContext.SetWeak();
+  m_isolate->AddCallCompletedCallback(
+      &V8Debugger::terminateExecutionCompletedCallback);
+  v8::MicrotaskQueue* microtask_queue = context->GetMicrotaskQueue();
+  microtask_queue->AddMicrotasksCompletedCallback(
+      &V8Debugger::terminateExecutionCompletedCallbackIgnoringData,
+      microtask_queue);
   m_isolate->TerminateExecution();
 }
 
-void V8Debugger::installTerminateExecutionCallbacks(
-    v8::Local<v8::Context> context) {
-  m_isolate->AddCallCompletedCallback(
-      &V8Debugger::terminateExecutionCompletedCallback);
-
-  if (!context.IsEmpty()) {
-    m_terminateExecutionCallbackContext.Reset(m_isolate, context);
-    m_terminateExecutionCallbackContext.SetWeak();
-    v8::MicrotaskQueue* microtask_queue = context->GetMicrotaskQueue();
-    microtask_queue->AddMicrotasksCompletedCallback(
-        &V8Debugger::terminateExecutionCompletedCallbackIgnoringData,
-        microtask_queue);
-  }
-
-  DCHECK(m_terminateExecutionReported);
-  m_terminateExecutionReported = false;
-}
-
 void V8Debugger::reportTermination() {
-  if (m_terminateExecutionReported) {
+  if (!m_terminateExecutionCallback) {
     DCHECK(m_terminateExecutionCallbackContext.IsEmpty());
     return;
   }
@@ -369,19 +352,14 @@ void V8Debugger::reportTermination() {
   if (!m_terminateExecutionCallbackContext.IsEmpty()) {
     v8::MicrotaskQueue* microtask_queue =
         m_terminateExecutionCallbackContext.Get(m_isolate)->GetMicrotaskQueue();
-    if (microtask_queue) {
-      microtask_queue->RemoveMicrotasksCompletedCallback(
-          &V8Debugger::terminateExecutionCompletedCallbackIgnoringData,
-          microtask_queue);
-    }
+    microtask_queue->RemoveMicrotasksCompletedCallback(
+        &V8Debugger::terminateExecutionCompletedCallbackIgnoringData,
+        microtask_queue);
   }
   m_isolate->CancelTerminateExecution();
-  if (m_terminateExecutionCallback) {
-    m_terminateExecutionCallback->sendSuccess();
-    m_terminateExecutionCallback.reset();
-  }
+  m_terminateExecutionCallback->sendSuccess();
+  m_terminateExecutionCallback.reset();
   m_terminateExecutionCallbackContext.Reset();
-  m_terminateExecutionReported = true;
 }
 
 void V8Debugger::terminateExecutionCompletedCallback(v8::Isolate* isolate) {

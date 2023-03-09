@@ -757,11 +757,10 @@ void DescriptorArray::DescriptorArrayPrint(std::ostream& os) {
   }
   os << "\n - nof slack descriptors: " << number_of_slack_descriptors();
   os << "\n - nof descriptors: " << number_of_descriptors();
-  const auto raw = raw_gc_state(kRelaxedLoad);
-  os << "\n - raw gc state: mc epoch "
-     << DescriptorArrayMarkingState::Epoch::decode(raw) << ", marked "
-     << DescriptorArrayMarkingState::Marked::decode(raw) << ", delta "
-     << DescriptorArrayMarkingState::Delta::decode(raw);
+  int16_t raw_marked = raw_number_of_marked_descriptors();
+  os << "\n - raw marked descriptors: mc epoch "
+     << NumberOfMarkedDescriptors::Epoch::decode(raw_marked) << ", marked "
+     << NumberOfMarkedDescriptors::Marked::decode(raw_marked);
   PrintDescriptors(os);
 }
 
@@ -1546,7 +1545,7 @@ void JSSharedArray::JSSharedArrayPrint(std::ostream& os) {
   JSObjectPrintHeader(os, *this, "JSSharedArray");
   Isolate* isolate = GetIsolateFromWritableObject(*this);
   os << "\n - isolate: " << isolate;
-  if (InWritableSharedSpace()) os << " (shared)";
+  if (InSharedWritableHeap()) os << " (shared)";
   JSObjectPrintBody(os, *this);
 }
 
@@ -1554,7 +1553,7 @@ void JSSharedStruct::JSSharedStructPrint(std::ostream& os) {
   JSObjectPrintHeader(os, *this, "JSSharedStruct");
   Isolate* isolate = GetIsolateFromWritableObject(*this);
   os << "\n - isolate: " << isolate;
-  if (InWritableSharedSpace()) os << " (shared)";
+  if (InSharedWritableHeap()) os << " (shared)";
   JSObjectPrintBody(os, *this);
 }
 
@@ -1562,7 +1561,7 @@ void JSAtomicsMutex::JSAtomicsMutexPrint(std::ostream& os) {
   JSObjectPrintHeader(os, *this, "JSAtomicsMutex");
   Isolate* isolate = GetIsolateFromWritableObject(*this);
   os << "\n - isolate: " << isolate;
-  if (InWritableSharedSpace()) os << " (shared)";
+  if (InSharedWritableHeap()) os << " (shared)";
   os << "\n - state: " << this->state();
   os << "\n - owner_thread_id: " << this->owner_thread_id();
   JSObjectPrintBody(os, *this);
@@ -1572,7 +1571,7 @@ void JSAtomicsCondition::JSAtomicsConditionPrint(std::ostream& os) {
   JSObjectPrintHeader(os, *this, "JSAtomicsCondition");
   Isolate* isolate = GetIsolateFromWritableObject(*this);
   os << "\n - isolate: " << isolate;
-  if (InWritableSharedSpace()) os << " (shared)";
+  if (InSharedWritableHeap()) os << " (shared)";
   os << "\n - state: " << this->state();
   JSObjectPrintBody(os, *this);
 }

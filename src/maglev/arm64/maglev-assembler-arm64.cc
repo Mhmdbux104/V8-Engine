@@ -90,7 +90,7 @@ void MaglevAssembler::AllocateHeapNumber(RegisterSnapshot register_snapshot,
   // `Allocate` is done and not before.
   ScratchRegisterScope temps(this);
   Register scratch = temps.Acquire();
-  LoadTaggedRoot(scratch, RootIndex::kHeapNumberMap);
+  LoadRoot(scratch, RootIndex::kHeapNumberMap);
   StoreTaggedField(scratch, FieldMemOperand(result, HeapObject::kMapOffset));
   Str(value, FieldMemOperand(result, HeapNumber::kValueOffset));
 }
@@ -426,8 +426,9 @@ void MaglevAssembler::AllocateTwoByteString(RegisterSnapshot register_snapshot,
   Allocate(register_snapshot, result, size);
   ScratchRegisterScope scope(this);
   Register scratch = scope.Acquire();
-  StoreTaggedField(xzr, FieldMemOperand(result, size - kObjectAlignment));
-  LoadTaggedRoot(scratch, RootIndex::kStringMap);
+  Move(scratch, 0);
+  StoreTaggedField(scratch, FieldMemOperand(result, size - kObjectAlignment));
+  LoadRoot(scratch, RootIndex::kStringMap);
   StoreTaggedField(scratch, FieldMemOperand(result, HeapObject::kMapOffset));
   Move(scratch, Name::kEmptyHashField);
   StoreTaggedField(scratch, FieldMemOperand(result, Name::kRawHashFieldOffset));
@@ -462,30 +463,21 @@ void MaglevAssembler::StringFromCharCode(RegisterSnapshot register_snapshot,
       [](MaglevAssembler* masm, RegisterSnapshot register_snapshot,
          ZoneLabelRef done, Register result, Register char_code,
          Register scratch) {
-        ScratchRegisterScope temps(masm);
-        // Ensure that {result} never aliases {scratch}, otherwise the store
-        // will fail.
-        Register string = result;
-        if (scratch.Aliases(result)) {
-          string = temps.Acquire();
-        }
         // Be sure to save {char_code}. If it aliases with {result}, use
         // the scratch register.
-        if (char_code.Aliases(result)) {
+        if (char_code == result) {
+          // This is guaranteed to be true since we've already checked
+          // char_code != scratch.
+          DCHECK_NE(scratch, result);
           __ Move(scratch, char_code);
           char_code = scratch;
         }
-        DCHECK(!char_code.Aliases(string));
-        DCHECK(!scratch.Aliases(string));
         DCHECK(!register_snapshot.live_tagged_registers.has(char_code));
         register_snapshot.live_registers.set(char_code);
-        __ AllocateTwoByteString(register_snapshot, string, 1);
+        __ AllocateTwoByteString(register_snapshot, result, 1);
         __ And(scratch, char_code, Immediate(0xFFFF));
         __ Strh(scratch.W(),
-                FieldMemOperand(string, SeqTwoByteString::kHeaderSize));
-        if (scratch.Aliases(result)) {
-          __ Move(result, string);
-        }
+                FieldMemOperand(result, SeqTwoByteString::kHeaderSize));
         __ B(*done);
       },
       register_snapshot, done, result, char_code, scratch);
@@ -496,20 +488,18 @@ void MaglevAssembler::StringFromCharCode(RegisterSnapshot register_snapshot,
   bind(*done);
 }
 
-void MaglevAssembler::StringCharCodeOrCodePointAt(
-    BuiltinStringPrototypeCharCodeOrCodePointAt::Mode mode,
-    RegisterSnapshot& register_snapshot, Register result, Register string,
-    Register index, Register instance_type, Label* result_fits_one_byte) {
+void MaglevAssembler::StringCharCodeAt(RegisterSnapshot& register_snapshot,
+                                       Register result, Register string,
+                                       Register index, Register instance_type,
+                                       Label* result_fits_one_byte) {
   ZoneLabelRef done(this);
   Label seq_string;
   Label cons_string;
   Label sliced_string;
 
   Label* deferred_runtime_call = MakeDeferredCode(
-      [](MaglevAssembler* masm,
-         BuiltinStringPrototypeCharCodeOrCodePointAt::Mode mode,
-         RegisterSnapshot register_snapshot, ZoneLabelRef done, Register result,
-         Register string, Register index) {
+      [](MaglevAssembler* masm, RegisterSnapshot register_snapshot,
+         ZoneLabelRef done, Register result, Register string, Register index) {
         DCHECK(!register_snapshot.live_registers.has(result));
         DCHECK(!register_snapshot.live_registers.has(string));
         DCHECK(!register_snapshot.live_registers.has(index));
@@ -519,21 +509,14 @@ void MaglevAssembler::StringCharCodeOrCodePointAt(
           __ Push(string, index);
           __ Move(kContextRegister, masm->native_context().object());
           // This call does not throw nor can deopt.
-          if (mode ==
-              BuiltinStringPrototypeCharCodeOrCodePointAt::kCodePointAt) {
-            __ CallRuntime(Runtime::kStringCodePointAt);
-          } else {
-            DCHECK_EQ(mode,
-                      BuiltinStringPrototypeCharCodeOrCodePointAt::kCharCodeAt);
-            __ CallRuntime(Runtime::kStringCharCodeAt);
-          }
+          __ CallRuntime(Runtime::kStringCharCodeAt);
           save_register_state.DefineSafepoint();
           __ SmiUntag(kReturnRegister0);
           __ Move(result, kReturnRegister0);
         }
         __ jmp(*done);
       },
-      mode, register_snapshot, done, result, string, index);
+      register_snapshot, done, result, string, index);
 
   // We might need to try more than one time for ConsString, SlicedString and
   // ThinString.
@@ -614,46 +597,14 @@ void MaglevAssembler::StringCharCodeOrCodePointAt(
   {
     Label two_byte_string;
     TestAndBranchIfAllClear(instance_type, kOneByteStringTag, &two_byte_string);
-    // The result of one-byte string will be the same for both modes
-    // (CharCodeAt/CodePointAt), since it cannot be the first half of a
-    // surrogate pair.
     Add(index, index, SeqOneByteString::kHeaderSize - kHeapObjectTag);
     Ldrb(result, MemOperand(string, index));
     B(result_fits_one_byte);
 
     bind(&two_byte_string);
-    // {instance_type} is unused from this point, so we can use as scratch.
-    Register scratch = instance_type;
-    Lsl(scratch, index, 1);
-    Add(scratch, scratch, SeqTwoByteString::kHeaderSize - kHeapObjectTag);
-    Ldrh(result, MemOperand(string, scratch));
-
-    if (mode == BuiltinStringPrototypeCharCodeOrCodePointAt::kCodePointAt) {
-      Register first_code_point = scratch;
-      And(first_code_point.W(), result.W(), Immediate(0xfc00));
-      CompareAndBranch(first_code_point, Immediate(0xd800), kNotEqual, *done);
-
-      Register length = scratch;
-      Ldr(length.W(), FieldMemOperand(string, String::kLengthOffset));
-      Add(index.W(), index.W(), Immediate(1));
-      CompareAndBranch(index, length, kGreaterThanEqual, *done);
-
-      Register second_code_point = scratch;
-      Lsl(index, index, 1);
-      Add(index, index, SeqTwoByteString::kHeaderSize - kHeapObjectTag);
-      Ldrh(second_code_point, MemOperand(string, index));
-
-      // {index} is not needed at this point.
-      Register scratch2 = index;
-      And(scratch2.W(), second_code_point.W(), Immediate(0xfc00));
-      CompareAndBranch(scratch2, Immediate(0xdc00), kNotEqual, *done);
-
-      int surrogate_offset = 0x10000 - (0xd800 << 10) - 0xdc00;
-      Add(second_code_point, second_code_point, Immediate(surrogate_offset));
-      Lsl(result, result, 10);
-      Add(result, result, second_code_point);
-    }
-
+    Lsl(index, index, 1);
+    Add(index, index, SeqTwoByteString::kHeaderSize - kHeapObjectTag);
+    Ldrh(result, MemOperand(string, index));
     // Fallthrough.
   }
 

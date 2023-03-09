@@ -132,7 +132,7 @@ class MergePointInterpreterFrameState;
 
 #define INLINE_BUILTIN_NODE_LIST(V) \
   V(BuiltinStringFromCharCode)      \
-  V(BuiltinStringPrototypeCharCodeOrCodePointAt)
+  V(BuiltinStringPrototypeCharCodeAt)
 
 #define VALUE_NODE_LIST(V)                   \
   V(Identity)                                \
@@ -218,7 +218,6 @@ class MergePointInterpreterFrameState;
   V(Uint32ToNumber)                          \
   V(Float64Box)                              \
   V(HoleyFloat64Box)                         \
-  V(CheckedSmiTagFloat64)                    \
   V(CheckedFloat64Unbox)                     \
   V(UnsafeFloat64Unbox)                      \
   V(LogicalNot)                              \
@@ -278,7 +277,6 @@ class MergePointInterpreterFrameState;
   V(StoreDoubleDataViewElement)       \
   V(StoreTaggedFieldNoWriteBarrier)   \
   V(StoreTaggedFieldWithWriteBarrier) \
-  V(CheckedStoreSmiField)             \
   V(IncreaseInterruptBudget)          \
   V(ReduceInterruptBudgetForLoop)     \
   V(ReduceInterruptBudgetForReturn)   \
@@ -861,13 +859,11 @@ class Input : public InputLocation {
 };
 
 class InterpretedDeoptFrame;
-class InlinedArgumentsDeoptFrame;
 class BuiltinContinuationDeoptFrame;
 class DeoptFrame {
  public:
   enum class FrameType {
     kInterpretedFrame,
-    kInlinedArgumentsFrame,
     kBuiltinContinuationFrame,
   };
 
@@ -875,7 +871,6 @@ class DeoptFrame {
   const DeoptFrame* parent() const { return parent_; }
 
   inline const InterpretedDeoptFrame& as_interpreted() const;
-  inline const InlinedArgumentsDeoptFrame& as_inlined_arguments() const;
   inline const BuiltinContinuationDeoptFrame& as_builtin_continuation() const;
 
  protected:
@@ -884,11 +879,6 @@ class DeoptFrame {
     const CompactInterpreterFrameState* frame_state;
     BytecodeOffset bytecode_position;
     SourcePosition source_position;
-  };
-  struct InlinedArgumentsFrameData {
-    const MaglevCompilationUnit& unit;
-    BytecodeOffset bytecode_position;
-    base::Vector<ValueNode*> arguments;
   };
   struct BuiltinContinuationFrameData {
     Builtin builtin_id;
@@ -900,10 +890,6 @@ class DeoptFrame {
       : interpreted_frame_data_(data),
         type_(FrameType::kInterpretedFrame),
         parent_(parent) {}
-  DeoptFrame(InlinedArgumentsFrameData data, const DeoptFrame* parent)
-      : inlined_arguments_frame_data_(data),
-        type_(FrameType::kInlinedArgumentsFrame),
-        parent_(parent) {}
   DeoptFrame(BuiltinContinuationFrameData data, const DeoptFrame* parent)
       : builtin_continuation_frame_data_(data),
         type_(FrameType::kBuiltinContinuationFrame),
@@ -911,7 +897,6 @@ class DeoptFrame {
 
   union {
     const InterpretedFrameData interpreted_frame_data_;
-    const InlinedArgumentsFrameData inlined_arguments_frame_data_;
     const BuiltinContinuationFrameData builtin_continuation_frame_data_;
   };
   FrameType type_;
@@ -951,36 +936,6 @@ inline const InterpretedDeoptFrame& DeoptFrame::as_interpreted() const {
   return static_cast<const InterpretedDeoptFrame&>(*this);
 }
 
-class InlinedArgumentsDeoptFrame : public DeoptFrame {
- public:
-  InlinedArgumentsDeoptFrame(const MaglevCompilationUnit& unit,
-                             BytecodeOffset bytecode_position,
-                             base::Vector<ValueNode*> arguments,
-                             const DeoptFrame* parent)
-      : DeoptFrame(
-            InlinedArgumentsFrameData{unit, bytecode_position, arguments},
-            parent) {}
-
-  const MaglevCompilationUnit& unit() const {
-    return interpreted_frame_data_.unit;
-  }
-  BytecodeOffset bytecode_position() const {
-    return inlined_arguments_frame_data_.bytecode_position;
-  }
-  base::Vector<ValueNode*> arguments() const {
-    return inlined_arguments_frame_data_.arguments;
-  }
-};
-
-// Make sure storing/passing deopt frames by value doesn't truncate them.
-static_assert(sizeof(InlinedArgumentsDeoptFrame) == sizeof(DeoptFrame));
-
-inline const InlinedArgumentsDeoptFrame& DeoptFrame::as_inlined_arguments()
-    const {
-  DCHECK_EQ(type(), FrameType::kInlinedArgumentsFrame);
-  return static_cast<const InlinedArgumentsDeoptFrame&>(*this);
-}
-
 class BuiltinContinuationDeoptFrame : public DeoptFrame {
  public:
   BuiltinContinuationDeoptFrame(Builtin builtin_id,
@@ -1012,7 +967,7 @@ DeoptFrame::as_builtin_continuation() const {
 
 class DeoptInfo {
  protected:
-  DeoptInfo(Zone* zone, const DeoptFrame top_frame,
+  DeoptInfo(Zone* zone, DeoptFrame top_frame,
             compiler::FeedbackSource feedback_to_update);
 
  public:
@@ -1043,9 +998,9 @@ struct RegisterSnapshot {
 
 class EagerDeoptInfo : public DeoptInfo {
  public:
-  EagerDeoptInfo(Zone* zone, const DeoptFrame top_frame,
+  EagerDeoptInfo(Zone* zone, DeoptFrame&& top_frame,
                  compiler::FeedbackSource feedback_to_update)
-      : DeoptInfo(zone, top_frame, feedback_to_update) {}
+      : DeoptInfo(zone, std::move(top_frame), feedback_to_update) {}
 
   DeoptimizeReason reason() const { return reason_; }
   void set_reason(DeoptimizeReason reason) { reason_ = reason; }
@@ -1056,14 +1011,9 @@ class EagerDeoptInfo : public DeoptInfo {
 
 class LazyDeoptInfo : public DeoptInfo {
  public:
-  LazyDeoptInfo(Zone* zone, const DeoptFrame top_frame,
-                interpreter::Register result_location, int result_size,
+  LazyDeoptInfo(Zone* zone, DeoptFrame&& top_frame,
                 compiler::FeedbackSource feedback_to_update)
-      : DeoptInfo(zone, top_frame, feedback_to_update),
-        result_location_(result_location),
-        bitfield_(
-            DeoptingCallReturnPcField::encode(kUninitializedCallReturnPc) |
-            ResultSizeField::encode(result_size)) {}
+      : DeoptInfo(zone, std::move(top_frame), feedback_to_update) {}
 
   interpreter::Register result_location() const {
     // We should only be checking this for interpreted frames, other kinds of
@@ -1075,18 +1025,19 @@ class LazyDeoptInfo : public DeoptInfo {
     // We should only be checking this for interpreted frames, other kinds of
     // frames shouldn't be considered for result locations.
     DCHECK_EQ(top_frame().type(), DeoptFrame::FrameType::kInterpretedFrame);
-    return ResultSizeField::decode(bitfield_);
+    return result_size_;
   }
 
   bool IsResultRegister(interpreter::Register reg) const;
-  void UpdateResultLocation(interpreter::Register result_location,
-                            int result_size) {
-    // We should only update to a subset of the existing result location.
-    DCHECK_GE(result_location.index(), result_location_.index());
-    DCHECK_LE(result_location.index() + result_size,
-              result_location_.index() + this->result_size());
+  void SetResultLocation(interpreter::Register result_location,
+                         int result_size) {
+    // We should only be checking this for interpreted frames, other kinds of
+    // frames shouldn't be considered for result locations.
+    DCHECK_EQ(top_frame().type(), DeoptFrame::FrameType::kInterpretedFrame);
+    DCHECK(result_location.is_valid());
+    DCHECK(!result_location_.is_valid());
     result_location_ = result_location;
-    bitfield_ = ResultSizeField::update(bitfield_, result_size);
+    result_size_ = result_size;
   }
   bool HasResultLocation() const {
     // We should only be checking this for interpreted frames, other kinds of
@@ -1095,36 +1046,14 @@ class LazyDeoptInfo : public DeoptInfo {
     return result_location_.is_valid();
   }
 
-  int deopting_call_return_pc() const {
-    DCHECK_NE(DeoptingCallReturnPcField::decode(bitfield_),
-              kUninitializedCallReturnPc);
-    return DeoptingCallReturnPcField::decode(bitfield_);
-  }
-  void set_deopting_call_return_pc(int pc) {
-    DCHECK_EQ(DeoptingCallReturnPcField::decode(bitfield_),
-              kUninitializedCallReturnPc);
-    bitfield_ = DeoptingCallReturnPcField::update(bitfield_, pc);
-  }
+  int deopting_call_return_pc() const { return deopting_call_return_pc_; }
+  void set_deopting_call_return_pc(int pc) { deopting_call_return_pc_ = pc; }
 
  private:
-  using DeoptingCallReturnPcField = base::BitField<unsigned int, 0, 30>;
-  using ResultSizeField = DeoptingCallReturnPcField::Next<unsigned int, 2>;
-
-  // The max code size is enforced by the various assemblers, but it's not
-  // visible here, so static assert against the magic constant that we happen
-  // to know is correct.
-  static constexpr int kMaxCodeSize = 512 * MB;
-  static constexpr unsigned int kUninitializedCallReturnPc =
-      DeoptingCallReturnPcField::kMax;
-  static_assert(DeoptingCallReturnPcField::is_valid(kMaxCodeSize));
-  static_assert(kMaxCodeSize != kUninitializedCallReturnPc);
-
-  // Lazy deopts can have at most two result registers -- temporarily three for
-  // ForInPrepare.
-  static_assert(ResultSizeField::kMax >= 3);
-
-  interpreter::Register result_location_;
-  uint32_t bitfield_;
+  int deopting_call_return_pc_ = -1;
+  interpreter::Register result_location_ =
+      interpreter::Register::invalid_value();
+  int result_size_ = 1;
 };
 
 class ExceptionHandlerInfo {
@@ -1218,6 +1147,22 @@ class NodeBase : public ZoneObject {
       node->set_input(i++, input);
     }
 
+    return node;
+  }
+
+  template <class Derived, typename... Args>
+  static Derived* New(Zone* zone, DeoptFrame&& deopt_frame,
+                      compiler::FeedbackSource feedback_to_update,
+                      Args&&... args) {
+    Derived* node = New<Derived>(zone, std::forward<Args>(args)...);
+    if constexpr (Derived::kProperties.can_eager_deopt()) {
+      new (node->eager_deopt_info())
+          EagerDeoptInfo(zone, std::move(deopt_frame), feedback_to_update);
+    } else {
+      static_assert(Derived::kProperties.can_lazy_deopt());
+      new (node->lazy_deopt_info())
+          LazyDeoptInfo(zone, std::move(deopt_frame), feedback_to_update);
+    }
     return node;
   }
 
@@ -1323,16 +1268,6 @@ class NodeBase : public ZoneObject {
     }
   }
 
-  enum class InputAllocationPolicy { kFixedRegister, kArbitraryRegister, kAny };
-
-  // Some parts of Maglev require a specific iteration order of the inputs (such
-  // as UseMarkingProcessor::MarkInputUses or
-  // StraightForwardRegisterAllocator::AssignInputs). For such cases,
-  // `ForAllInputsInRegallocAssignmentOrder` can be called with a callback `f`
-  // that will be called for each input in the "correct" order.
-  template <typename Function>
-  void ForAllInputsInRegallocAssignmentOrder(Function&& f);
-
   void Print(std::ostream& os, MaglevGraphLabeller*,
              bool skip_targets = false) const;
 
@@ -1379,17 +1314,6 @@ class NodeBase : public ZoneObject {
     bitfield_ = OpcodeField::update(bitfield_, new_opcode);
   }
 
-  void CopyEagerDeoptInfoOf(NodeBase* other, Zone* zone) {
-    new (eager_deopt_info())
-        EagerDeoptInfo(zone, other->eager_deopt_info()->top_frame(),
-                       other->eager_deopt_info()->feedback_to_update());
-  }
-
-  template <typename NodeT>
-  void OverwriteWith() {
-    OverwriteWith(NodeBase::opcode_of<NodeT>, NodeT::kProperties);
-  }
-
   void OverwriteWith(
       Opcode new_opcode,
       base::Optional<OpProperties> maybe_new_properties = base::nullopt) {
@@ -1405,20 +1329,6 @@ class NodeBase : public ZoneObject {
 
  protected:
   explicit NodeBase(uint64_t bitfield) : bitfield_(bitfield) {}
-
-  // Allow updating bits above NextBitField from subclasses
-  constexpr uint64_t bitfield() const { return bitfield_; }
-  void set_bitfield(uint64_t new_bitfield) {
-#ifdef DEBUG
-    // Make sure that all the base bitfield bits (all bits before the next
-    // bitfield start) are equal in the new value.s
-    const uint64_t base_bitfield_mask =
-        (uint64_t{1} << NextBitField<bool, 1>::kShift) - 1;
-    DCHECK_EQ(bitfield_ & base_bitfield_mask,
-              new_bitfield & base_bitfield_mask);
-#endif
-    bitfield_ = new_bitfield;
-  }
 
   constexpr Input* input_base() {
     return detail::ObjectPtrBeforeAddress<Input>(this);
@@ -1601,47 +1511,24 @@ class Node : public NodeBase {
 
 // All non-control nodes with a result.
 class ValueNode : public Node {
- private:
-  using TaggedResultNeedsDecompressField = NextBitField<bool, 1>;
-
- protected:
-  // Subclasses may use the remaining bitfield bits.
-  template <class T, int size>
-  using NextBitField = TaggedResultNeedsDecompressField::Next<T, size>;
-
  public:
   ValueLocation& result() { return result_; }
   const ValueLocation& result() const { return result_; }
 
-  void SetHint(compiler::InstructionOperand hint);
-
-  void ClearHint() { hint_ = compiler::InstructionOperand(); }
-
-  bool has_hint() { return !hint_.IsInvalid(); }
-
-  template <typename RegisterT>
-  RegisterT GetRegisterHint() {
-    if (hint_.IsInvalid()) return RegisterT::no_reg();
-    return RegisterT::from_code(
-        compiler::UnallocatedOperand::cast(hint_).fixed_register_index());
-  }
-
   const compiler::InstructionOperand& hint() const {
-    DCHECK(hint_.IsInvalid() || hint_.IsUnallocated());
-    return hint_;
+    DCHECK_EQ(state_, kSpillOrHint);
+    DCHECK(spill_or_hint_.IsInvalid() || spill_or_hint_.IsUnallocated());
+    return spill_or_hint_;
   }
 
   bool is_loadable() const {
-    DCHECK_EQ(state_, kSpill);
-    return spill_.IsConstant() || spill_.IsAnyStackSlot();
+    DCHECK_EQ(state_, kSpillOrHint);
+    return spill_or_hint_.IsConstant() || spill_or_hint_.IsAnyStackSlot();
   }
 
-  bool is_spilled() const {
-    DCHECK_EQ(state_, kSpill);
-    return spill_.IsAnyStackSlot();
-  }
+  bool is_spilled() const { return spill_or_hint_.IsAnyStackSlot(); }
 
-  void SetNoSpill();
+  void SetNoSpillOrHint();
   void SetConstantLocation();
 
   /* For constants only. */
@@ -1654,15 +1541,15 @@ class ValueNode : public Node {
   void Spill(compiler::AllocatedOperand operand) {
 #ifdef DEBUG
     if (state_ == kLastUse) {
-      state_ = kSpill;
+      state_ = kSpillOrHint;
     } else {
       DCHECK(!is_loadable());
     }
 #endif  // DEBUG
     DCHECK(!IsConstantNode(opcode()));
     DCHECK(operand.IsAnyStackSlot());
-    spill_ = operand;
-    DCHECK(spill_.IsAnyStackSlot());
+    spill_or_hint_ = operand;
+    DCHECK(spill_or_hint_.IsAnyStackSlot());
   }
 
   compiler::AllocatedOperand spill_slot() const {
@@ -1671,9 +1558,9 @@ class ValueNode : public Node {
   }
 
   compiler::InstructionOperand loadable_slot() const {
-    DCHECK_EQ(state_, kSpill);
+    DCHECK_EQ(state_, kSpillOrHint);
     DCHECK(is_loadable());
-    return spill_;
+    return spill_or_hint_;
   }
 
   void mark_use(NodeIdT id, InputLocation* input_location) {
@@ -1711,25 +1598,6 @@ class ValueNode : public Node {
   constexpr bool is_tagged() const {
     return (properties().value_representation() ==
             ValueRepresentation::kTagged);
-  }
-
-  constexpr bool decompresses_tagged_result() const {
-    return TaggedResultNeedsDecompressField::decode(bitfield());
-  }
-  void SetTaggedResultNeedsDecompress() {
-    DCHECK_IMPLIES(!Is<Identity>(), is_tagged());
-    DCHECK_IMPLIES(Is<Identity>(), input(0).node()->is_tagged());
-    set_bitfield(TaggedResultNeedsDecompressField::update(bitfield(), true));
-    if (Is<Phi>()) {
-      for (Input& input : *this) {
-        // Avoid endless recursion by terminating on values already marked.
-        if (input.node()->decompresses_tagged_result()) continue;
-        input.node()->SetTaggedResultNeedsDecompress();
-      }
-    } else if (Is<Identity>()) {
-      DCHECK_EQ(input_count(), 0);
-      input(0).node()->SetTaggedResultNeedsDecompress();
-    }
   }
 
   constexpr ValueRepresentation value_representation() const {
@@ -1810,14 +1678,13 @@ class ValueNode : public Node {
                                         FirstRegisterCode());
     }
     DCHECK(is_loadable());
-    return spill_;
+    return spill_or_hint_;
   }
 
  protected:
   explicit ValueNode(uint64_t bitfield)
       : Node(bitfield),
-        last_uses_next_use_id_(&next_use_),
-        hint_(compiler::InstructionOperand())
+        last_uses_next_use_id_(&next_use_)
 #ifdef DEBUG
         ,
         state_(kLastUse)
@@ -1852,11 +1719,11 @@ class ValueNode : public Node {
     // this will be a pointer to an Input's next_use_id_ field, but it's
     // initialized to this node's next_use_ to track the first use.
     NodeIdT* last_uses_next_use_id_;
-    compiler::InstructionOperand spill_;
+    compiler::InstructionOperand spill_or_hint_;
   };
-  compiler::InstructionOperand hint_;
 #ifdef DEBUG
-  enum {kLastUse, kSpill} state_;
+  // TODO(leszeks): Consider spilling into kSpill and kHint.
+  enum { kLastUse, kSpillOrHint } state_;
 #endif  // DEBUG
 };
 
@@ -1886,16 +1753,6 @@ class NodeTMixin : public Base {
   constexpr Opcode opcode() const { return NodeBase::opcode_of<Derived>; }
   constexpr const OpProperties& properties() const {
     return Derived::kProperties;
-  }
-
-  template <typename... Args>
-  static Derived* New(Zone* zone, std::initializer_list<ValueNode*> inputs,
-                      Args&&... args) {
-    return NodeBase::New<Derived>(zone, inputs, std::forward<Args>...);
-  }
-  template <typename... Args>
-  static Derived* New(Zone* zone, size_t input_count, Args&&... args) {
-    return NodeBase::New<Derived>(zone, input_count, std::forward<Args>...);
   }
 
  protected:
@@ -1947,20 +1804,6 @@ class FixedInputNodeTMixin : public NodeTMixin<Base, Derived> {
     }
   }
 
-  void MarkTaggedInputsAsDecompressing() const {
-    if constexpr (kInputCount != 0) {
-      static_assert(
-          std::is_same_v<const InputTypes, decltype(Derived::kInputTypes)>);
-      static_assert(kInputCount == Derived::kInputTypes.size());
-      for (int i = 0; i < static_cast<int>(kInputCount); ++i) {
-        if (Derived::kInputTypes[i] == ValueRepresentation::kTagged) {
-          ValueNode* input_node = this->input(i).node();
-          input_node->SetTaggedResultNeedsDecompress();
-        }
-      }
-    }
-  }
-
  protected:
   using InputTypes = detail::ArrayWrapper<kInputCount>;
   detail::YouNeedToDefineAnInputTypesArrayInYourDerivedClass kInputTypes;
@@ -1996,11 +1839,6 @@ class Identity : public FixedInputValueNodeT<1, Identity> {
 
   void VerifyInputs(MaglevGraphLabeller*) const {
     // Identity is valid for all input types.
-  }
-  void MarkTaggedInputsAsDecompressing() {
-    // Do not mark inputs as decompressing here, since we don't yet know whether
-    // this Phi needs decompression. Instead, let
-    // Node::SetTaggedResultNeedsDecompress pass through phis.
   }
   void SetValueLocationConstraints() {}
   void GenerateCode(MaglevAssembler*, const ProcessingState&) {}
@@ -2481,9 +2319,6 @@ class UnsafeSmiTag : public FixedInputValueNodeT<1, UnsafeSmiTag> {
   Input& input() { return Node::input(0); }
 
   void VerifyInputs(MaglevGraphLabeller*) const;
-  void MarkTaggedInputsAsDecompressing() {
-    // No tagged inputs.
-  }
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
@@ -2503,9 +2338,6 @@ class CheckedSmiUntag : public FixedInputValueNodeT<1, CheckedSmiUntag> {
 
   Input& input() { return Node::input(0); }
 
-  void MarkTaggedInputsAsDecompressing() {
-    // Don't need to decompress to untag.
-  }
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
@@ -2524,9 +2356,6 @@ class UnsafeSmiUntag : public FixedInputValueNodeT<1, UnsafeSmiUntag> {
 
   Input& input() { return Node::input(0); }
 
-  void MarkTaggedInputsAsDecompressing() {
-    // Don't need to decompress to untag.
-  }
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
@@ -2652,26 +2481,6 @@ class HoleyFloat64Box : public FixedInputValueNodeT<1, HoleyFloat64Box> {
   static constexpr OpProperties kProperties = OpProperties::DeferredCall();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kFloat64};
-
-  Input& input() { return Node::input(0); }
-
-  int MaxCallStackArgs() const { return 0; }
-  void SetValueLocationConstraints();
-  void GenerateCode(MaglevAssembler*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
-};
-
-class CheckedSmiTagFloat64
-    : public FixedInputValueNodeT<1, CheckedSmiTagFloat64> {
-  using Base = FixedInputValueNodeT<1, CheckedSmiTagFloat64>;
-
- public:
-  explicit CheckedSmiTagFloat64(uint64_t bitfield) : Base(bitfield) {}
-  static constexpr
-      typename Base::InputTypes kInputTypes{ValueRepresentation::kFloat64};
-
-  static constexpr OpProperties kProperties =
-      OpProperties::EagerDeopt() | OpProperties::ConversionNode();
 
   Input& input() { return Node::input(0); }
 
@@ -2996,9 +2805,6 @@ class TaggedEqual : public FixedInputValueNodeT<2, TaggedEqual> {
   Input& lhs() { return Node::input(0); }
   Input& rhs() { return Node::input(1); }
 
-  void MarkTaggedInputsAsDecompressing() {
-    // Don't need to decompress to compare reference equality.
-  }
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
@@ -3016,9 +2822,6 @@ class TaggedNotEqual : public FixedInputValueNodeT<2, TaggedNotEqual> {
   Input& lhs() { return Node::input(0); }
   Input& rhs() { return Node::input(1); }
 
-  void MarkTaggedInputsAsDecompressing() {
-    // Don't need to decompress to compare reference equality.
-  }
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
@@ -3199,9 +3002,6 @@ class GeneratorStore : public NodeT<GeneratorStore> {
 
   int MaxCallStackArgs() const;
   void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
-  void MarkTaggedInputsAsDecompressing() {
-    // Don't need to decompress to store.
-  }
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
@@ -3385,18 +3185,17 @@ class ToString : public FixedInputValueNodeT<2, ToString> {
 };
 
 class GeneratorRestoreRegister
-    : public FixedInputValueNodeT<2, GeneratorRestoreRegister> {
-  using Base = FixedInputValueNodeT<2, GeneratorRestoreRegister>;
+    : public FixedInputValueNodeT<1, GeneratorRestoreRegister> {
+  using Base = FixedInputValueNodeT<1, GeneratorRestoreRegister>;
 
  public:
   explicit GeneratorRestoreRegister(uint64_t bitfield, int index)
       : Base(bitfield), index_(index) {}
 
-  static constexpr typename Base::InputTypes kInputTypes{
-      ValueRepresentation::kTagged, ValueRepresentation::kTagged};
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
   Input& array_input() { return input(0); }
-  Input& stale_input() { return input(1); }
   int index() const { return index_; }
 
   void SetValueLocationConstraints();
@@ -4006,27 +3805,24 @@ class CheckValue : public FixedInputNodeT<1, CheckValue> {
   using Base = FixedInputNodeT<1, CheckValue>;
 
  public:
-  explicit CheckValue(uint64_t bitfield, const compiler::HeapObjectRef& value)
+  explicit CheckValue(uint64_t bitfield, const compiler::ObjectRef& value)
       : Base(bitfield), value_(value) {}
 
   static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  compiler::HeapObjectRef value() const { return value_; }
+  compiler::ObjectRef value() const { return value_; }
 
   static constexpr int kTargetIndex = 0;
   Input& target_input() { return input(kTargetIndex); }
 
-  void MarkTaggedInputsAsDecompressing() {
-    // Don't need to decompress to compare reference equality.
-  }
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
  private:
-  const compiler::HeapObjectRef value_;
+  const compiler::ObjectRef value_;
 };
 
 class CheckValueEqualsString
@@ -4072,9 +3868,6 @@ class CheckDynamicValue : public FixedInputNodeT<2, CheckDynamicValue> {
   Input& first_input() { return input(kFirstIndex); }
   Input& second_input() { return input(kSecondIndex); }
 
-  void MarkTaggedInputsAsDecompressing() {
-    // Don't need to decompress to compare reference equality.
-  }
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
@@ -4093,9 +3886,6 @@ class CheckSmi : public FixedInputNodeT<1, CheckSmi> {
   static constexpr int kReceiverIndex = 0;
   Input& receiver_input() { return input(kReceiverIndex); }
 
-  void MarkTaggedInputsAsDecompressing() {
-    // Don't need to decompress to check Smi bits.
-  }
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
@@ -4137,9 +3927,6 @@ class CheckHeapObject : public FixedInputNodeT<1, CheckHeapObject> {
   static constexpr int kReceiverIndex = 0;
   Input& receiver_input() { return input(kReceiverIndex); }
 
-  void MarkTaggedInputsAsDecompressing() {
-    // Don't need to decompress to check Smi bits.
-  }
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
@@ -4513,21 +4300,13 @@ class BuiltinStringFromCharCode
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
-class BuiltinStringPrototypeCharCodeOrCodePointAt
-    : public FixedInputValueNodeT<2,
-                                  BuiltinStringPrototypeCharCodeOrCodePointAt> {
-  using Base =
-      FixedInputValueNodeT<2, BuiltinStringPrototypeCharCodeOrCodePointAt>;
+class BuiltinStringPrototypeCharCodeAt
+    : public FixedInputValueNodeT<2, BuiltinStringPrototypeCharCodeAt> {
+  using Base = FixedInputValueNodeT<2, BuiltinStringPrototypeCharCodeAt>;
 
  public:
-  enum Mode {
-    kCharCodeAt,
-    kCodePointAt,
-  };
-
-  explicit BuiltinStringPrototypeCharCodeOrCodePointAt(uint64_t bitfield,
-                                                       Mode mode)
-      : Base(bitfield), mode_(mode) {}
+  explicit BuiltinStringPrototypeCharCodeAt(uint64_t bitfield)
+      : Base(bitfield) {}
 
   static constexpr OpProperties kProperties = OpProperties::Reading() |
                                               OpProperties::DeferredCall() |
@@ -4543,10 +4322,7 @@ class BuiltinStringPrototypeCharCodeOrCodePointAt
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
-
- private:
-  Mode mode_;
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
 class PolymorphicAccessInfo {
@@ -4807,7 +4583,7 @@ class LoadFixedArrayElement
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
 class LoadFixedDoubleArrayElement
@@ -5084,33 +4860,6 @@ class StoreFloat64 : public FixedInputNodeT<2, StoreFloat64> {
   const int offset_;
 };
 
-class CheckedStoreSmiField : public FixedInputNodeT<2, CheckedStoreSmiField> {
-  using Base = FixedInputNodeT<2, CheckedStoreSmiField>;
-
- public:
-  explicit CheckedStoreSmiField(uint64_t bitfield, int offset)
-      : Base(bitfield), offset_(offset) {}
-
-  static constexpr OpProperties kProperties =
-      OpProperties::Writing() | OpProperties::EagerDeopt();
-  static constexpr typename Base::InputTypes kInputTypes{
-      ValueRepresentation::kTagged, ValueRepresentation::kTagged};
-
-  int offset() const { return offset_; }
-
-  static constexpr int kObjectIndex = 0;
-  static constexpr int kValueIndex = 1;
-  Input& object_input() { return input(kObjectIndex); }
-  Input& value_input() { return input(kValueIndex); }
-
-  void SetValueLocationConstraints();
-  void GenerateCode(MaglevAssembler*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
-
- private:
-  const int offset_;
-};
-
 class StoreTaggedFieldNoWriteBarrier
     : public FixedInputNodeT<2, StoreTaggedFieldNoWriteBarrier> {
   using Base = FixedInputNodeT<2, StoreTaggedFieldNoWriteBarrier>;
@@ -5130,10 +4879,6 @@ class StoreTaggedFieldNoWriteBarrier
   Input& object_input() { return input(kObjectIndex); }
   Input& value_input() { return input(kValueIndex); }
 
-  void MarkTaggedInputsAsDecompressing() {
-    object_input().node()->SetTaggedResultNeedsDecompress();
-    // Don't need to decompress value to store it.
-  }
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
@@ -5186,10 +4931,6 @@ class StoreTaggedFieldWithWriteBarrier
   Input& object_input() { return input(kObjectIndex); }
   Input& value_input() { return input(kValueIndex); }
 
-  void MarkTaggedInputsAsDecompressing() {
-    object_input().node()->SetTaggedResultNeedsDecompress();
-    // Don't need to decompress value to store it.
-  }
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -5670,11 +5411,6 @@ class Phi : public ValueNodeT<Phi> {
   bool is_exception_phi() const { return input_count() == 0; }
 
   void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
-  void MarkTaggedInputsAsDecompressing() {
-    // Do not mark inputs as decompressing here, since we don't yet know whether
-    // this Phi needs decompression. Instead, let
-    // Node::SetTaggedResultNeedsDecompress pass through phis.
-  }
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
@@ -5735,7 +5471,6 @@ class Call : public ValueNodeT<Call> {
   compiler::FeedbackSource feedback() const { return feedback_; }
 
   void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
-  void MarkTaggedInputsAsDecompressing();
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -5791,7 +5526,6 @@ class Construct : public ValueNodeT<Construct> {
   compiler::FeedbackSource feedback() const { return feedback_; }
 
   void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
-  void MarkTaggedInputsAsDecompressing();
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -5886,7 +5620,6 @@ class CallBuiltin : public ValueNodeT<CallBuiltin> {
   }
 
   void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
-  void MarkTaggedInputsAsDecompressing();
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -5938,7 +5671,6 @@ class CallRuntime : public ValueNodeT<CallRuntime> {
   }
 
   void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
-  void MarkTaggedInputsAsDecompressing();
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -5993,7 +5725,6 @@ class CallWithSpread : public ValueNodeT<CallWithSpread> {
   compiler::FeedbackSource feedback() const { return feedback_; }
 
   void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
-  void MarkTaggedInputsAsDecompressing();
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -6025,7 +5756,6 @@ class CallWithArrayLike : public FixedInputValueNodeT<4, CallWithArrayLike> {
   Input& context() { return input(kContextIndex); }
 
   void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
-  void MarkTaggedInputsAsDecompressing();
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -6075,7 +5805,6 @@ class CallSelf : public ValueNodeT<CallSelf> {
   }
 
   void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
-  void MarkTaggedInputsAsDecompressing();
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -6132,7 +5861,6 @@ class CallKnownJSFunction : public ValueNodeT<CallKnownJSFunction> {
   }
 
   void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
-  void MarkTaggedInputsAsDecompressing();
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -6194,7 +5922,6 @@ class ConstructWithSpread : public ValueNodeT<ConstructWithSpread> {
   compiler::FeedbackSource feedback() const { return feedback_; }
 
   void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
-  void MarkTaggedInputsAsDecompressing();
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -6469,17 +6196,19 @@ class ConditionalControlNode : public ControlNode {
 class BranchControlNode : public ConditionalControlNode {
  public:
   BranchControlNode(uint64_t bitfield, BasicBlockRef* if_true_refs,
-                    int true_correction, BasicBlockRef* if_false_refs,
-                    int false_correction)
+                    BasicBlockRef* if_false_refs)
       : ConditionalControlNode(bitfield),
         if_true_(if_true_refs),
-        if_false_(if_false_refs) {
-    if_true_.set_interrupt_budget_correction(true_correction);
-    if_false_.set_interrupt_budget_correction(false_correction);
-  }
+        if_false_(if_false_refs) {}
 
   BasicBlock* if_true() const { return if_true_.block_ptr(); }
   BasicBlock* if_false() const { return if_false_.block_ptr(); }
+  void set_true_interrupt_correction(int interrupt_budget_correction) {
+    if_true_.set_interrupt_budget_correction(interrupt_budget_correction);
+  }
+  void set_false_interrupt_correction(int interrupt_budget_correction) {
+    if_false_.set_interrupt_budget_correction(interrupt_budget_correction);
+  }
 
  private:
   BasicBlockRef if_true_;
@@ -6509,12 +6238,9 @@ class BranchControlNodeT
 
  protected:
   explicit BranchControlNodeT(uint64_t bitfield, BasicBlockRef* if_true_refs,
-                              int true_interrupt_correction,
-                              BasicBlockRef* if_false_refs,
-                              int false_interrupt_correction)
+                              BasicBlockRef* if_false_refs)
       : FixedInputNodeTMixin<InputCount, BranchControlNode, Derived>(
-            bitfield, if_true_refs, true_interrupt_correction, if_false_refs,
-            false_interrupt_correction) {}
+            bitfield, if_true_refs, if_false_refs) {}
 };
 
 class Jump : public UnconditionalControlNodeT<Jump> {
@@ -6695,13 +6421,9 @@ class BranchIfRootConstant
 
  public:
   explicit BranchIfRootConstant(uint64_t bitfield, BasicBlockRef* if_true_refs,
-                                int true_interrupt_correction,
                                 BasicBlockRef* if_false_refs,
-                                int false_interrupt_correction,
                                 RootIndex root_index)
-      : Base(bitfield, if_true_refs, true_interrupt_correction, if_false_refs,
-             false_interrupt_correction),
-        root_index_(root_index) {}
+      : Base(bitfield, if_true_refs, if_false_refs), root_index_(root_index) {}
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
@@ -6709,9 +6431,6 @@ class BranchIfRootConstant
   RootIndex root_index() { return root_index_; }
   Input& condition_input() { return input(0); }
 
-  void MarkTaggedInputsAsDecompressing() {
-    // Don't need to decompress values to reference compare.
-  }
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
@@ -6727,20 +6446,14 @@ class BranchIfUndefinedOrNull
  public:
   explicit BranchIfUndefinedOrNull(uint64_t bitfield,
                                    BasicBlockRef* if_true_refs,
-                                   int true_interrupt_correction,
-                                   BasicBlockRef* if_false_refs,
-                                   int false_interrupt_correction)
-      : Base(bitfield, if_true_refs, true_interrupt_correction, if_false_refs,
-             false_interrupt_correction) {}
+                                   BasicBlockRef* if_false_refs)
+      : Base(bitfield, if_true_refs, if_false_refs) {}
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
   Input& condition_input() { return input(0); }
 
-  void MarkTaggedInputsAsDecompressing() {
-    // Don't need to decompress values to reference compare.
-  }
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
@@ -6751,11 +6464,8 @@ class BranchIfJSReceiver : public BranchControlNodeT<1, BranchIfJSReceiver> {
 
  public:
   explicit BranchIfJSReceiver(uint64_t bitfield, BasicBlockRef* if_true_refs,
-                              int true_interrupt_correction,
-                              BasicBlockRef* if_false_refs,
-                              int false_interrupt_correction)
-      : Base(bitfield, if_true_refs, true_interrupt_correction, if_false_refs,
-             false_interrupt_correction) {}
+                              BasicBlockRef* if_false_refs)
+      : Base(bitfield, if_true_refs, if_false_refs) {}
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
@@ -6773,11 +6483,8 @@ class BranchIfToBooleanTrue
 
  public:
   explicit BranchIfToBooleanTrue(uint64_t bitfield, BasicBlockRef* if_true_refs,
-                                 int true_interrupt_correction,
-                                 BasicBlockRef* if_false_refs,
-                                 int false_interrupt_correction)
-      : Base(bitfield, if_true_refs, true_interrupt_correction, if_false_refs,
-             false_interrupt_correction) {}
+                                 BasicBlockRef* if_false_refs)
+      : Base(bitfield, if_true_refs, if_false_refs) {}
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
@@ -6801,12 +6508,8 @@ class BranchIfInt32Compare
 
   explicit BranchIfInt32Compare(uint64_t bitfield, Operation operation,
                                 BasicBlockRef* if_true_refs,
-                                int true_interrupt_correction,
-                                BasicBlockRef* if_false_refs,
-                                int false_interrupt_correction)
-      : Base(bitfield, if_true_refs, true_interrupt_correction, if_false_refs,
-             false_interrupt_correction),
-        operation_(operation) {}
+                                BasicBlockRef* if_false_refs)
+      : Base(bitfield, if_true_refs, if_false_refs), operation_(operation) {}
 
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kInt32, ValueRepresentation::kInt32};
@@ -6829,17 +6532,10 @@ class BranchIfFloat64Compare
   Input& left_input() { return NodeBase::input(kLeftIndex); }
   Input& right_input() { return NodeBase::input(kRightIndex); }
 
-  enum class JumpModeIfNaN { kJumpToFalse, kJumpToTrue };
-
-  explicit BranchIfFloat64Compare(
-      uint64_t bitfield, Operation operation, BasicBlockRef* if_true_refs,
-      int true_interrupt_correction, BasicBlockRef* if_false_refs,
-      int false_interrupt_correction,
-      JumpModeIfNaN jump_mode_if_nan = JumpModeIfNaN::kJumpToFalse)
-      : Base(bitfield, if_true_refs, true_interrupt_correction, if_false_refs,
-             false_interrupt_correction),
-        operation_(operation),
-        jump_mode_if_nan_(jump_mode_if_nan) {}
+  explicit BranchIfFloat64Compare(uint64_t bitfield, Operation operation,
+                                  BasicBlockRef* if_true_refs,
+                                  BasicBlockRef* if_false_refs)
+      : Base(bitfield, if_true_refs, if_false_refs), operation_(operation) {}
 
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kFloat64, ValueRepresentation::kFloat64};
@@ -6850,7 +6546,6 @@ class BranchIfFloat64Compare
 
  private:
   Operation operation_;
-  JumpModeIfNaN jump_mode_if_nan_;
 };
 
 class BranchIfReferenceCompare
@@ -6865,19 +6560,12 @@ class BranchIfReferenceCompare
 
   explicit BranchIfReferenceCompare(uint64_t bitfield, Operation operation,
                                     BasicBlockRef* if_true_refs,
-                                    int true_interrupt_correction,
-                                    BasicBlockRef* if_false_refs,
-                                    int false_interrupt_correction)
-      : Base(bitfield, if_true_refs, true_interrupt_correction, if_false_refs,
-             false_interrupt_correction),
-        operation_(operation) {}
+                                    BasicBlockRef* if_false_refs)
+      : Base(bitfield, if_true_refs, if_false_refs), operation_(operation) {}
 
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
-  void MarkTaggedInputsAsDecompressing() {
-    // Don't need to decompress values to reference compare.
-  }
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
@@ -6896,12 +6584,8 @@ class BranchIfTypeOf : public BranchControlNodeT<1, BranchIfTypeOf> {
   explicit BranchIfTypeOf(uint64_t bitfield,
                           interpreter::TestTypeOfFlags::LiteralFlag literal,
                           BasicBlockRef* if_true_refs,
-                          int true_interrupt_correction,
-                          BasicBlockRef* if_false_refs,
-                          int false_interrupt_correction)
-      : Base(bitfield, if_true_refs, true_interrupt_correction, if_false_refs,
-             false_interrupt_correction),
-        literal_(literal) {}
+                          BasicBlockRef* if_false_refs)
+      : Base(bitfield, if_true_refs, if_false_refs), literal_(literal) {}
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
@@ -6922,41 +6606,6 @@ constexpr inline OpProperties StaticPropertiesForOpcode(Opcode opcode) {
     NODE_BASE_LIST(CASE)
 #undef CASE
   }
-}
-
-template <typename Function>
-inline void NodeBase::ForAllInputsInRegallocAssignmentOrder(Function&& f) {
-  auto iterate_inputs = [&](InputAllocationPolicy category) {
-    for (Input& input : *this) {
-      switch (compiler::UnallocatedOperand::cast(input.operand())
-                  .extended_policy()) {
-        case compiler::UnallocatedOperand::MUST_HAVE_REGISTER:
-          if (category == InputAllocationPolicy::kArbitraryRegister)
-            f(category, &input);
-          break;
-
-        case compiler::UnallocatedOperand::REGISTER_OR_SLOT_OR_CONSTANT:
-          if (category == InputAllocationPolicy::kAny) f(category, &input);
-          break;
-
-        case compiler::UnallocatedOperand::FIXED_REGISTER:
-        case compiler::UnallocatedOperand::FIXED_FP_REGISTER:
-          if (category == InputAllocationPolicy::kFixedRegister)
-            f(category, &input);
-          break;
-
-        case compiler::UnallocatedOperand::REGISTER_OR_SLOT:
-        case compiler::UnallocatedOperand::SAME_AS_INPUT:
-        case compiler::UnallocatedOperand::NONE:
-        case compiler::UnallocatedOperand::MUST_HAVE_SLOT:
-          UNREACHABLE();
-      }
-    }
-  };
-
-  iterate_inputs(InputAllocationPolicy::kFixedRegister);
-  iterate_inputs(InputAllocationPolicy::kArbitraryRegister);
-  iterate_inputs(InputAllocationPolicy::kAny);
 }
 
 }  // namespace maglev

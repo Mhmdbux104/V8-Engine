@@ -58,7 +58,6 @@ FEATURE_FLAGS = {
     'symbols-as-weakmap-keys': '--harmony-symbol-as-weakmap-key',
     'String.prototype.isWellFormed': '--harmony-string-is-well-formed',
     'String.prototype.toWellFormed': '--harmony-string-is-well-formed',
-    'arraybuffer-transfer': '--harmony-rab-gsab-transfer',
 }
 
 SKIPPED_FEATURES = set([])
@@ -208,8 +207,6 @@ class TestCase(testcase.D8TestCase):
              if "IsHTMLDDA" in self.test_record.get("features", []) else []) +
             ([os.path.join(self.suite.root, "harness-adapt-donotevaluate.js")]
              if self.fail_phase_only and not self._fail_phase_reverse else []) +
-            ([os.path.join(self.suite.root, "harness-done.js")]
-             if "async" in self.test_record.get("flags", []) else []) +
             self._get_includes() +
             (["--module"] if "module" in self.test_record else []) +
             [self._get_source_path()])

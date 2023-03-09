@@ -805,8 +805,12 @@ void StringBuiltinsAssembler::GenerateStringRelationalComparison(
                         lhs, rhs);
         break;
       case StringComparison::kCompare:
-        TailCallRuntime(Runtime::kStringCompare, NoContextConstant(), lhs, rhs);
-        break;
+#if V8_ENABLE_WEBASSEMBLY
+        TailCallRuntime(Runtime::kWasmStringCompare, NoContextConstant(), lhs,
+                        rhs);
+#else
+        UNREACHABLE();
+#endif
     }
   }
 
@@ -841,7 +845,6 @@ void StringBuiltinsAssembler::GenerateStringRelationalComparison(
 
     case StringComparison::kCompare:
       Return(SmiConstant(0));
-      break;
   }
 
   BIND(&if_greater);
@@ -858,7 +861,6 @@ void StringBuiltinsAssembler::GenerateStringRelationalComparison(
 
     case StringComparison::kCompare:
       Return(SmiConstant(1));
-      break;
   }
 }
 
@@ -889,11 +891,13 @@ TF_BUILTIN(StringGreaterThan, StringBuiltinsAssembler) {
                                      StringComparison::kGreaterThan);
 }
 
-TF_BUILTIN(StringCompare, StringBuiltinsAssembler) {
+#if V8_ENABLE_WEBASSEMBLY
+TF_BUILTIN(WasmStringCompare, StringBuiltinsAssembler) {
   auto left = Parameter<String>(Descriptor::kLeft);
   auto right = Parameter<String>(Descriptor::kRight);
   GenerateStringRelationalComparison(left, right, StringComparison::kCompare);
 }
+#endif
 
 TF_BUILTIN(StringGreaterThanOrEqual, StringBuiltinsAssembler) {
   auto left = Parameter<String>(Descriptor::kLeft);
@@ -930,7 +934,7 @@ TF_BUILTIN(StringFromCharCode, StringBuiltinsAssembler) {
   TNode<Uint32T> unsigned_argc =
       Unsigned(TruncateIntPtrToInt32(arguments.GetLengthWithoutReceiver()));
   // Check if we have exactly one argument (plus the implicit receiver), i.e.
-  // if the parent frame is not an inlined arguments frame.
+  // if the parent frame is not an arguments adaptor frame.
   Label if_oneargument(this), if_notoneargument(this);
   Branch(IntPtrEqual(arguments.GetLengthWithoutReceiver(), IntPtrConstant(1)),
          &if_oneargument, &if_notoneargument);
