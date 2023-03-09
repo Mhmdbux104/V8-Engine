@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "663d1906_08cef1e8",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3363,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-09T09:23:14Z",
+      "side": 1,
+      "message": "Unfortunately, we need the !\u003d. Some runtime functions assume this at the moment.\nI think this is something we can change. But it needs more work, because we need to change TF and the runtime functions that assume that.",
+      "parentUuid": "bb7b3f97_0be691e4",
+      "range": {
+        "startLine": 3363,
+        "startChar": 15,
+        "endLine": 3363,
+        "endChar": 19
+      },
+      "revId": "8a058e084fcf2b19cd438c3de73a632184079f4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed8017ac_b9df769e",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-08T16:17:04Z",
       "side": 1,
       "message": "don\u0027t we need to comment this out too, and return a reduction failure?",
+      "range": {
+        "startLine": 4060,
+        "startChar": 0,
+        "endLine": 4061,
+        "endChar": 55
+      },
+      "revId": "8a058e084fcf2b19cd438c3de73a632184079f4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df936f6_623d685e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4061,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-09T09:23:14Z",
+      "side": 1,
+      "message": "This is already a fallback, but I see what you mean... it is maybe better to follow the same pattern everywhere. Done.",
+      "parentUuid": "ed8017ac_b9df769e",
       "range": {
         "startLine": 4060,
         "startChar": 0,
