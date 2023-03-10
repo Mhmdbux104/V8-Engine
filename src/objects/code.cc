@@ -172,7 +172,7 @@ int Code::OffHeapStackSlots() const {
   return d.StackSlotsOf(builtin);
 }
 
-void InstructionStream::ClearEmbeddedObjects(Heap* heap) {
+void Code::ClearEmbeddedObjects(Heap* heap) {
   HeapObject undefined = ReadOnlyRoots(heap).undefined_value();
   int mode_mask = RelocInfo::EmbeddedObjectModeMask();
   for (RelocIterator it(*this, mode_mask); !it.done(); it.next()) {
@@ -183,24 +183,31 @@ void InstructionStream::ClearEmbeddedObjects(Heap* heap) {
 }
 
 void InstructionStream::Relocate(intptr_t delta) {
-  for (RelocIterator it(*this, RelocInfo::kApplyMask); !it.done(); it.next()) {
+  Code code = unchecked_code();
+  // This is called during evacuation and code.instruction_stream() will point
+  // to the old object. So pass *this directly to the RelocIterator and use a
+  // dummy Code() since it's not needed.
+  for (RelocIterator it(Code(), *this, code.unchecked_relocation_info(),
+                        code.constant_pool(), RelocInfo::kApplyMask);
+       !it.done(); it.next()) {
     it.rinfo()->apply(delta);
   }
   FlushICache();
 }
 
 void InstructionStream::FlushICache() const {
-  FlushInstructionCache(instruction_start(), instruction_size());
+  FlushInstructionCache(instruction_start(),
+                        unchecked_code().instruction_size());
 }
 
-void InstructionStream::CopyFromNoFlush(ByteArray reloc_info, Heap* heap,
-                                        const CodeDesc& desc) {
+void Code::CopyFromNoFlush(ByteArray reloc_info, Heap* heap,
+                           const CodeDesc& desc) {
   // Copy code.
-  static_assert(kOnHeapBodyIsContiguous);
-  CopyBytes(reinterpret_cast<byte*>(instruction_start()), desc.buffer,
+  static_assert(InstructionStream::kOnHeapBodyIsContiguous);
+  CopyBytes(reinterpret_cast<byte*>(InstructionStart()), desc.buffer,
             static_cast<size_t>(desc.instr_size));
   // TODO(jgruber,v8:11036): Merge with the above.
-  CopyBytes(reinterpret_cast<byte*>(instruction_start() + desc.instr_size),
+  CopyBytes(reinterpret_cast<byte*>(InstructionStart() + desc.instr_size),
             desc.unwinding_info, static_cast<size_t>(desc.unwinding_info_size));
 
   // Copy reloc info.
@@ -210,8 +217,8 @@ void InstructionStream::CopyFromNoFlush(ByteArray reloc_info, Heap* heap,
   RelocateFromDesc(reloc_info, heap, desc);
 }
 
-void InstructionStream::RelocateFromDesc(ByteArray reloc_info, Heap* heap,
-                                         const CodeDesc& desc) {
+void Code::RelocateFromDesc(ByteArray reloc_info, Heap* heap,
+                            const CodeDesc& desc) {
   // Unbox handles and relocate.
   Assembler* origin = desc.origin;
   const int mode_mask = RelocInfo::PostCodegenRelocationMask();
@@ -253,7 +260,7 @@ void InstructionStream::RelocateFromDesc(ByteArray reloc_info, Heap* heap,
 #endif
     } else {
       intptr_t delta =
-          instruction_start() - reinterpret_cast<Address>(desc.buffer);
+          InstructionStart() - reinterpret_cast<Address>(desc.buffer);
       it.rinfo()->apply(delta);
     }
   }
@@ -330,22 +337,7 @@ int AbstractCode::SourceStatementPosition(PtrComprCageBase cage_base,
   return statement_position;
 }
 
-bool InstructionStream::CanDeoptAt(Isolate* isolate, Address pc) {
-  DeoptimizationData deopt_data =
-      DeoptimizationData::cast(deoptimization_data());
-  Address code_start_address = instruction_start();
-  for (int i = 0; i < deopt_data.DeoptCount(); i++) {
-    if (deopt_data.Pc(i).value() == -1) continue;
-    Address address = code_start_address + deopt_data.Pc(i).value();
-    if (address == pc &&
-        deopt_data.GetBytecodeOffset(i) != BytecodeOffset::None()) {
-      return true;
-    }
-  }
-  return false;
-}
-
-bool InstructionStream::IsIsolateIndependent(Isolate* isolate) {
+bool Code::IsIsolateIndependent(Isolate* isolate) {
   static constexpr int kModeMask =
       RelocInfo::AllRealModesMask() &
       ~RelocInfo::ModeMask(RelocInfo::CONST_POOL) &
@@ -395,7 +387,7 @@ bool InstructionStream::IsIsolateIndependent(Isolate* isolate) {
 #endif
 }
 
-bool InstructionStream::Inlines(SharedFunctionInfo sfi) {
+bool Code::Inlines(SharedFunctionInfo sfi) {
   // We can only check for inlining for optimized code.
   DCHECK(is_optimized_code());
   DisallowGarbageCollection no_gc;
@@ -411,8 +403,7 @@ bool InstructionStream::Inlines(SharedFunctionInfo sfi) {
   return false;
 }
 
-InstructionStream::OptimizedCodeIterator::OptimizedCodeIterator(
-    Isolate* isolate)
+Code::OptimizedCodeIterator::OptimizedCodeIterator(Isolate* isolate)
     : isolate_(isolate),
       safepoint_scope_(std::make_unique<SafepointScope>(
           isolate, isolate->is_shared_space_isolate()
@@ -422,7 +413,7 @@ InstructionStream::OptimizedCodeIterator::OptimizedCodeIterator(
           isolate->heap()->code_space()->GetObjectIterator(isolate->heap())),
       state_(kIteratingCodeSpace) {}
 
-InstructionStream InstructionStream::OptimizedCodeIterator::Next() {
+Code Code::OptimizedCodeIterator::Next() {
   while (true) {
     HeapObject object = object_iterator_->Next();
     if (object.is_null()) {
@@ -446,10 +437,11 @@ InstructionStream InstructionStream::OptimizedCodeIterator::Next() {
           state_ = kDone;
           V8_FALLTHROUGH;
         case kDone:
-          return InstructionStream();
+          return Code();
       }
     }
-    InstructionStream code = InstructionStream::cast(object);
+    InstructionStream istream = InstructionStream::cast(object);
+    Code code = istream.code(kAcquireLoad);
     if (!CodeKindCanDeoptimize(code.kind())) continue;
     return code;
   }
@@ -648,12 +640,8 @@ void Disassemble(const char* name, std::ostream& os, Isolate* isolate,
   }
 
   os << "RelocInfo (size = " << code.relocation_size() << ")\n";
-  // TODO(jgruber): Update this once relocations are based on Code, not
-  // InstructionStream objects.
-  if (code.has_instruction_stream()) {
-    for (RelocIterator it(code.instruction_stream()); !it.done(); it.next()) {
-      it.rinfo()->Print(isolate, os);
-    }
+  for (RelocIterator it(code); !it.done(); it.next()) {
+    it.rinfo()->Print(isolate, os);
   }
   os << "\n";
 
@@ -999,14 +987,9 @@ DependentCode DependentCode::empty_dependent_code(const ReadOnlyRoots& roots) {
   return DependentCode::cast(roots.empty_weak_array_list());
 }
 
-void InstructionStream::SetMarkedForDeoptimization(const char* reason) {
-  set_marked_for_deoptimization(true);
-  Deoptimizer::TraceMarkForDeoptimization(*this, reason);
-}
-
 void Code::SetMarkedForDeoptimization(const char* reason) {
   set_marked_for_deoptimization(true);
-  Deoptimizer::TraceMarkForDeoptimization(FromCode(*this), reason);
+  Deoptimizer::TraceMarkForDeoptimization(*this, reason);
 }
 
 const char* DependentCode::DependencyGroupName(DependencyGroup group) {
