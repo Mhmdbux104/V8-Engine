@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7dc20c3_88b571e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-10T00:28:51Z",
+      "side": 1,
+      "message": "Shu, thanks for the clarification. I have changed the code based on our discussion. \nAdam, can you please stamp the CL for OWNER? Thank you!",
+      "revId": "c11c525709c4ae3108d0a9e02dc54546c0ecfb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

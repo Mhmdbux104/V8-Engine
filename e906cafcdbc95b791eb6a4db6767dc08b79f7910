@@ -104,6 +104,30 @@
       },
       "revId": "e906cafcdbc95b791eb6a4db6767dc08b79f7910",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33371b3d_02814be5",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-10T00:28:51Z",
+      "side": 1,
+      "message": "That makes sense. Thanks for the clarification Shu.",
+      "parentUuid": "1d00e462_ebfa84e3",
+      "range": {
+        "startLine": 130,
+        "startChar": 54,
+        "endLine": 130,
+        "endChar": 63
+      },
+      "revId": "e906cafcdbc95b791eb6a4db6767dc08b79f7910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
