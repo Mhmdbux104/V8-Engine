@@ -279,7 +279,6 @@ class MergePointInterpreterFrameState;
   V(StoreTaggedFieldNoWriteBarrier)   \
   V(StoreTaggedFieldWithWriteBarrier) \
   V(CheckedStoreSmiField)             \
-  V(IncreaseInterruptBudget)          \
   V(ReduceInterruptBudgetForLoop)     \
   V(ReduceInterruptBudgetForReturn)   \
   V(ThrowReferenceErrorIfHole)        \
@@ -6247,48 +6246,20 @@ class ConvertHoleToUndefined
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
-class IncreaseInterruptBudget
-    : public FixedInputNodeT<0, IncreaseInterruptBudget> {
-  using Base = FixedInputNodeT<0, IncreaseInterruptBudget>;
-
- public:
-  explicit IncreaseInterruptBudget(uint64_t bitfield, int amount)
-      : Base(bitfield), amount_(amount) {
-    DCHECK_GT(amount, 0);
-  }
-
-  int amount() const { return amount_; }
-
-  void SetValueLocationConstraints();
-  void GenerateCode(MaglevAssembler*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
-
- private:
-  const int amount_;
-};
-
 class ReduceInterruptBudgetForLoop
     : public FixedInputNodeT<0, ReduceInterruptBudgetForLoop> {
   using Base = FixedInputNodeT<0, ReduceInterruptBudgetForLoop>;
 
  public:
-  explicit ReduceInterruptBudgetForLoop(uint64_t bitfield, int amount)
-      : Base(bitfield), amount_(amount) {
-    DCHECK_GT(amount, 0);
-  }
+  explicit ReduceInterruptBudgetForLoop(uint64_t bitfield) : Base(bitfield) {}
 
   static constexpr OpProperties kProperties =
       OpProperties::DeferredCall() | OpProperties::LazyDeopt();
 
-  int amount() const { return amount_; }
-
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
-
- private:
-  const int amount_;
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
 class ReduceInterruptBudgetForReturn
@@ -6296,22 +6267,14 @@ class ReduceInterruptBudgetForReturn
   using Base = FixedInputNodeT<0, ReduceInterruptBudgetForReturn>;
 
  public:
-  explicit ReduceInterruptBudgetForReturn(uint64_t bitfield, int amount)
-      : Base(bitfield), amount_(amount) {
-    DCHECK_GT(amount, 0);
-  }
+  explicit ReduceInterruptBudgetForReturn(uint64_t bitfield) : Base(bitfield) {}
 
   static constexpr OpProperties kProperties = OpProperties::DeferredCall();
-
-  int amount() const { return amount_; }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
-
- private:
-  const int amount_;
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
 class ThrowReferenceErrorIfHole

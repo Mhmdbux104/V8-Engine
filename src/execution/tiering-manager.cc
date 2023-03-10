@@ -359,12 +359,16 @@ OptimizationDecision TieringManager::ShouldOptimize(
     return OptimizationDecision::DoNotOptimize();
   }
   const int ticks = function.feedback_vector().profiler_ticks();
-  const int ticks_for_optimization =
-      v8_flags.ticks_before_optimization +
-      (bytecode.length() / v8_flags.bytecode_size_allowance_per_tick);
+  int ticks_for_optimization = v8_flags.ticks_before_optimization;
+  if (calling_code_kind != CodeKind::MAGLEV) {
+    // Tier-up from Maglev is independent of bytecode size.
+    ticks_for_optimization +=
+        (bytecode.length() / v8_flags.bytecode_size_allowance_per_tick);
+  }
   if (ticks >= ticks_for_optimization) {
     return OptimizationDecision::TurbofanHotAndStable();
-  } else if (ShouldOptimizeAsSmallFunction(bytecode.length(),
+  } else if (calling_code_kind != CodeKind::MAGLEV &&
+             ShouldOptimizeAsSmallFunction(bytecode.length(),
                                            any_ic_changed_)) {
     // If no IC was patched since the last tick and this function is very
     // small, optimistically optimize it now.

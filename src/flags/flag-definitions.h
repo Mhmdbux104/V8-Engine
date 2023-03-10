@@ -642,6 +642,11 @@ DEFINE_INT(interrupt_budget_factor_for_feedback_allocation, 8,
 // overall budget (including the multiple required ticks).
 DEFINE_INT(interrupt_budget_for_maglev, 30 * KB,
            "interrupt budget which should be used for the profiler counter")
+DEFINE_INT(maglev_return_tierup_weight, 80,
+           "interrupt budget reduction for return when tiering up from Maglev")
+DEFINE_INT(
+    maglev_loop_tierup_weight, 20,
+    "interrupt budget reduction per loop iteration when tiering up from Maglev")
 
 // Tiering: Turbofan.
 DEFINE_INT(interrupt_budget, 66 * KB,

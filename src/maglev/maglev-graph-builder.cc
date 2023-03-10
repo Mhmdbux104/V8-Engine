@@ -5511,17 +5511,12 @@ void MaglevGraphBuilder::VisitCreateRestParameter() {
 }
 
 void MaglevGraphBuilder::VisitJumpLoop() {
-  const uint32_t relative_jump_bytecode_offset =
-      iterator_.GetUnsignedImmediateOperand(0);
   const int32_t loop_offset = iterator_.GetImmediateOperand(1);
   const FeedbackSlot feedback_slot = iterator_.GetSlotOperand(2);
   int target = iterator_.GetJumpTargetOffset();
 
   if (ShouldEmitInterruptBudgetChecks()) {
-    if (relative_jump_bytecode_offset > 0) {
-      AddNewNode<ReduceInterruptBudgetForLoop>({},
-                                               relative_jump_bytecode_offset);
-    }
+    AddNewNode<ReduceInterruptBudgetForLoop>({});
     AddNewNode<JumpLoopPrologue>({}, loop_offset, feedback_slot,
                                  BytecodeOffset(iterator_.current_offset()),
                                  compilation_unit_);
@@ -5534,11 +5529,6 @@ void MaglevGraphBuilder::VisitJumpLoop() {
   block->set_predecessor_id(merge_states_[target]->predecessor_count() - 1);
 }
 void MaglevGraphBuilder::VisitJump() {
-  const uint32_t relative_jump_bytecode_offset =
-      iterator_.GetRelativeJumpTargetOffset();
-  if (ShouldEmitInterruptBudgetChecks() && relative_jump_bytecode_offset > 0) {
-    AddNewNode<IncreaseInterruptBudget>({}, relative_jump_bytecode_offset);
-  }
   BasicBlock* block =
       FinishBlock<Jump>({}, &jump_targets_[iterator_.GetJumpTargetOffset()]);
   MergeIntoFrameState(block, iterator_.GetJumpTargetOffset());
@@ -6004,11 +5994,8 @@ void MaglevGraphBuilder::VisitReThrow() {
 }
 
 void MaglevGraphBuilder::VisitReturn() {
-  // See also: InterpreterAssembler::UpdateInterruptBudgetOnReturn.
-  const uint32_t relative_jump_bytecode_offset = iterator_.current_offset();
-  if (ShouldEmitInterruptBudgetChecks() && relative_jump_bytecode_offset > 0) {
-    AddNewNode<ReduceInterruptBudgetForReturn>({},
-                                               relative_jump_bytecode_offset);
+  if (ShouldEmitInterruptBudgetChecks() && !is_inline()) {
+    AddNewNode<ReduceInterruptBudgetForReturn>({});
   }
 
   if (!is_inline()) {
@@ -6162,10 +6149,8 @@ void MaglevGraphBuilder::VisitSuspendGenerator() {
 
       context, generator, suspend_id, debug_pos_offset);
 
-  const uint32_t relative_jump_bytecode_offset = iterator_.current_offset();
-  if (ShouldEmitInterruptBudgetChecks() && relative_jump_bytecode_offset > 0) {
-    AddNewNode<ReduceInterruptBudgetForReturn>({},
-                                               relative_jump_bytecode_offset);
+  if (ShouldEmitInterruptBudgetChecks() && !is_inline()) {
+    AddNewNode<ReduceInterruptBudgetForReturn>({});
   }
   FinishBlock<Return>({GetAccumulatorTagged()});
 }
