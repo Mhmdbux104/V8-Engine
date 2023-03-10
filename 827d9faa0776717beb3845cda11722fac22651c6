@@ -22,6 +22,30 @@
       },
       "revId": "827d9faa0776717beb3845cda11722fac22651c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db80ba1f_0db78775",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-10T18:02:42Z",
+      "side": 1,
+      "message": "The allocation observer behavior is already tested in test-spaces/AllocationObserver. It adds/removes allocation observers and tests whether the PauseAllocationObserversScope for new space/old space/lo space stops invocation of the allocation observer (btw except for that particular test we don\u0027t ever use the PauseXXXScope with large object spaces - we could even DCHECK that it isn\u0027t paused).\n\nExcept for one location we were already checking whether the allocation observer was active (we only invoke a different method there now). It\u0027s not clear to me how this CL would make testing in isolation harder.",
+      "parentUuid": "cb6289a4_e3d11dd8",
+      "range": {
+        "startLine": 129,
+        "startChar": 11,
+        "endLine": 129,
+        "endChar": 12
+      },
+      "revId": "827d9faa0776717beb3845cda11722fac22651c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
