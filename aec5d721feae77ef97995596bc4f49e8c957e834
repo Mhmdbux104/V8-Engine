@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "aec5d721feae77ef97995596bc4f49e8c957e834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33b70580_fb327c9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-10T09:56:23Z",
+      "side": 1,
+      "message": "Darius is actually OOO. Can you have a look Igor?\nBtw, this is a partial revert of https://chromium-review.googlesource.com/c/v8/v8/+/4315772",
+      "revId": "aec5d721feae77ef97995596bc4f49e8c957e834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
