@@ -16,6 +16,143 @@
       "message": "Shu, thanks for the clarification. I have changed the code based on our discussion. \nAdam, can you please stamp the CL for OWNER? Thank you!",
       "revId": "c11c525709c4ae3108d0a9e02dc54546c0ecfb6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c286d5e4_c0153e27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-10T00:35:41Z",
+      "side": 1,
+      "message": "Thanks for updating, still lgtm % mechanical changes below.\n\nIt would also be good to add a test to `take` with an underlying iterator that has a `return()` method, to test that that it gets called, that it throws if `return()` returns a non-Object value, etc.",
+      "revId": "c11c525709c4ae3108d0a9e02dc54546c0ecfb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16606c9a_d6f48114",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-10T00:35:41Z",
+      "side": 1,
+      "message": "Please add a comment that `IteratorCloseOnException` should be used to close iterators due to exceptions being thrown.",
+      "revId": "c11c525709c4ae3108d0a9e02dc54546c0ecfb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3662b4b4_d3b1acaa",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-10T00:35:41Z",
+      "side": 1,
+      "message": "This should just check `Undefined`, not `Null`.",
+      "range": {
+        "startLine": 152,
+        "startChar": 27,
+        "endLine": 152,
+        "endChar": 45
+      },
+      "revId": "c11c525709c4ae3108d0a9e02dc54546c0ecfb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "861830f6_a4b6cceb",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-10T00:35:41Z",
+      "side": 1,
+      "message": "Not sure what this comment means, is it leftover from the previous refactored state?",
+      "revId": "c11c525709c4ae3108d0a9e02dc54546c0ecfb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015733fc_e3e3adfd",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-10T00:35:41Z",
+      "side": 1,
+      "message": "Typo: handled",
+      "revId": "c11c525709c4ae3108d0a9e02dc54546c0ecfb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84829d8d_80f14cfe",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-10T00:35:41Z",
+      "side": 1,
+      "message": "Nit: Does Torque complain if you don\u0027t assign this to anything?",
+      "range": {
+        "startLine": 163,
+        "startChar": 4,
+        "endLine": 163,
+        "endChar": 23
+      },
+      "revId": "c11c525709c4ae3108d0a9e02dc54546c0ecfb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76662b96_8623c610",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-10T00:35:41Z",
+      "side": 1,
+      "message": "Since this try/catch only rethrows, it\u0027s unnecessary.",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 3
+      },
+      "revId": "c11c525709c4ae3108d0a9e02dc54546c0ecfb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
