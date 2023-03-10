@@ -65,19 +65,6 @@ inline constexpr base::Optional<RootIndex> UniqueMapOfInstanceType(
   return Map::TryGetMapRootIdxFor(type);
 }
 
-#if V8_STATIC_ROOTS_BOOL
-
-// Maps for primitive objects are allocated in r/o space. JS_RECEIVER maps are
-// all allocated later, i.e. they have a compressed address above the last read
-// only root. Thus, if we have a receiver and need to distinguish whether it is
-// either a primitive object or a JS receiver, it suffices to check if its map
-// is allocated above the following limit address.
-// The actual value is chosen such that it can be encoded as arm64 immediate.
-constexpr Tagged_t kNonJsReceiverMapLimit = 0x10000;
-static_assert(kNonJsReceiverMapLimit >
-              StaticReadOnlyRootsPointerTable[static_cast<size_t>(
-                  RootIndex::kLastReadOnlyRoot)]);
-
 // Manually curated list of instance type ranges which are associated with a
 // unique range of map addresses on the read only heap. Both ranges are
 // inclusive.
@@ -104,6 +91,17 @@ constexpr std::initializer_list<std::pair<InstanceTypeRange, RootIndexRange>>
         {{FIRST_TURBOFAN_TYPE_TYPE, LAST_TURBOFAN_TYPE_TYPE},
          {RootIndex::kTurbofanBitsetTypeMap,
           RootIndex::kTurbofanOtherNumberConstantTypeMap}}};
+
+struct kUniqueMapRangeOfStringType {
+  static constexpr RootIndexRange kInternalizedString = {
+      RootIndex::kExternalInternalizedStringMap,
+      RootIndex::kOneByteInternalizedStringMap};
+  static constexpr RootIndexRange kExternalString = {
+      RootIndex::kExternalStringMap,
+      RootIndex::kUncachedExternalOneByteInternalizedStringMap};
+};
+
+#if V8_STATIC_ROOTS_BOOL
 
 inline constexpr base::Optional<RootIndexRange>
 UniqueMapRangeOfInstanceTypeRange(InstanceType first, InstanceType last) {
@@ -143,6 +141,17 @@ inline bool CheckInstanceMapRange(RootIndexRange expected, Map map) {
       StaticReadOnlyRootsPointerTable[static_cast<size_t>(expected.second)];
   return ptr >= first && ptr <= last;
 }
+
+// Maps for primitive objects are allocated in r/o space. JS_RECEIVER maps are
+// all allocated later, i.e. they have a compressed address above the last read
+// only root. Thus, if we have a receiver and need to distinguish whether it is
+// either a primitive object or a JS receiver, it suffices to check if its map
+// is allocated above the following limit address.
+// The actual value is chosen such that it can be encoded as arm64 immediate.
+constexpr Tagged_t kNonJsReceiverMapLimit = 0x10000;
+static_assert(kNonJsReceiverMapLimit >
+              StaticReadOnlyRootsPointerTable[static_cast<size_t>(
+                  RootIndex::kLastReadOnlyRoot)]);
 
 #else
 
@@ -270,8 +279,7 @@ V8_INLINE constexpr bool IsInternalizedString(InstanceType instance_type) {
 
 V8_INLINE bool IsInternalizedString(Map map_object) {
 #if V8_STATIC_ROOTS_BOOL
-  return CheckInstanceMapRange({RootIndex::kExternalInternalizedStringMap,
-                                RootIndex::kOneByteInternalizedStringMap},
+  return CheckInstanceMapRange(kUniqueMapRangeOfStringType::kInternalizedString,
                                map_object);
 #else
   return IsInternalizedString(map_object.instance_type());
@@ -285,10 +293,8 @@ V8_INLINE constexpr bool IsExternalString(InstanceType instance_type) {
 
 V8_INLINE bool IsExternalString(Map map_object) {
 #if V8_STATIC_ROOTS_BOOL
-  return CheckInstanceMapRange(
-      {RootIndex::kExternalStringMap,
-       RootIndex::kUncachedExternalOneByteInternalizedStringMap},
-      map_object);
+  return CheckInstanceMapRange(kUniqueMapRangeOfStringType::kExternalString,
+                               map_object);
 #else
   return IsExternalString(map_object.instance_type());
 #endif
