@@ -80,6 +80,30 @@
       },
       "revId": "e906cafcdbc95b791eb6a4db6767dc08b79f7910",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d00e462_ebfa84e3",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-10T00:09:45Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t look closely enough and missed your actual question. Returning `Undefined` is actually not right here because in `IteratorClose`, you\u0027re doing `Cast\u003cObject\u003e` or throwing. But that error should only apply to the return value of `return()`, if `return()` exists and was called. This branch is for if `return()` isn\u0027t defined, and it would be incorrect for this case to throw the \"called on non-Object\" error below.\n\nI think this convinces me back to the other side: it would be clearer to just have a separate `IteratorClose` and `IteratorCloseOnException`, so that `IteratorCloseOnException` can omit some error checks.",
+      "parentUuid": "3c33970c_87c99708",
+      "range": {
+        "startLine": 130,
+        "startChar": 54,
+        "endLine": 130,
+        "endChar": 63
+      },
+      "revId": "e906cafcdbc95b791eb6a4db6767dc08b79f7910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
