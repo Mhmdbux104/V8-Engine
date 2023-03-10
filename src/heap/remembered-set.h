@@ -253,9 +253,9 @@ class RememberedSet : public AllStatic {
     TypedSlotSet* slot_set = page->typed_slot_set<type>();
     if (slot_set != nullptr) {
       slot_set->Iterate(
-          [=](SlotType slot_type, Address slot_addr) {
-            return start <= slot_addr && slot_addr < end ? REMOVE_SLOT
-                                                         : KEEP_SLOT;
+          [=](SlotType slot_type, Address addr) {
+            if (start <= addr && addr < end) return REMOVE_SLOT;
+            return KEEP_SLOT;
           },
           TypedSlotSet::FREE_EMPTY_CHUNKS);
     }

@@ -253,56 +253,64 @@ void RelocIterator::next() {
   done_ = true;
 }
 
-RelocIterator::RelocIterator(InstructionStream code, int mode_mask)
+RelocIterator::RelocIterator(Code code, int mode_mask)
     : RelocIterator(code, code.unchecked_relocation_info(), mode_mask) {}
 
-RelocIterator::RelocIterator(Code code, int mode_mask)
-    : RelocIterator(code.instruction_stream(),
-                    code.instruction_stream().unchecked_relocation_info(),
-                    mode_mask) {}
-
-RelocIterator::RelocIterator(InstructionStream code, ByteArray relocation_info,
+RelocIterator::RelocIterator(Code code, ByteArray relocation_info,
                              int mode_mask)
-    : RelocIterator(code, code.instruction_start(), code.constant_pool(),
+    : RelocIterator(
+          code,
+          InstructionStream::unchecked_cast(code.raw_instruction_stream()),
+          InstructionStream::unchecked_cast(code.raw_instruction_stream())
+              .instruction_start(),
+          code.constant_pool(), relocation_info.GetDataEndAddress(),
+          relocation_info.GetDataStartAddress(), mode_mask) {}
+
+RelocIterator::RelocIterator(Code code, InstructionStream instruction_stream,
+                             ByteArray relocation_info, Address constant_pool,
+                             int mode_mask)
+    : RelocIterator(code, instruction_stream,
+                    instruction_stream.instruction_start(), constant_pool,
                     relocation_info.GetDataEndAddress(),
                     relocation_info.GetDataStartAddress(), mode_mask) {}
 
 RelocIterator::RelocIterator(const CodeReference code_reference, int mode_mask)
-    : RelocIterator(InstructionStream(), code_reference.instruction_start(),
-                    code_reference.constant_pool(),
-                    code_reference.relocation_end(),
-                    code_reference.relocation_start(), mode_mask) {}
+    : RelocIterator(
+          Code(), InstructionStream(), code_reference.instruction_start(),
+          code_reference.constant_pool(), code_reference.relocation_end(),
+          code_reference.relocation_start(), mode_mask) {}
 
-RelocIterator::RelocIterator(EmbeddedData* embedded_data,
-                             InstructionStream code, int mode_mask)
-    : RelocIterator(code,
+RelocIterator::RelocIterator(EmbeddedData* embedded_data, Code code,
+                             int mode_mask)
+    : RelocIterator(code, code.instruction_stream(),
                     embedded_data->InstructionStartOfBuiltin(code.builtin_id()),
                     code.constant_pool(),
                     code.relocation_start() + code.relocation_size(),
                     code.relocation_start(), mode_mask) {}
 
 RelocIterator::RelocIterator(const CodeDesc& desc, int mode_mask)
-    : RelocIterator(InstructionStream(), reinterpret_cast<Address>(desc.buffer),
-                    0, desc.buffer + desc.buffer_size,
-                    desc.buffer + desc.buffer_size - desc.reloc_size,
-                    mode_mask) {}
+    : RelocIterator(
+          Code(), InstructionStream(), reinterpret_cast<Address>(desc.buffer),
+          0, desc.buffer + desc.buffer_size,
+          desc.buffer + desc.buffer_size - desc.reloc_size, mode_mask) {}
 
 RelocIterator::RelocIterator(base::Vector<byte> instructions,
                              base::Vector<const byte> reloc_info,
                              Address const_pool, int mode_mask)
-    : RelocIterator(InstructionStream(),
+    : RelocIterator(Code(), InstructionStream(),
                     reinterpret_cast<Address>(instructions.begin()), const_pool,
                     reloc_info.begin() + reloc_info.size(), reloc_info.begin(),
                     mode_mask) {}
 
-RelocIterator::RelocIterator(InstructionStream host, Address pc,
-                             Address constant_pool, const byte* pos,
+RelocIterator::RelocIterator(Code code, InstructionStream instruction_stream,
+                             Address pc, Address constant_pool, const byte* pos,
                              const byte* end, int mode_mask)
     : pos_(pos), end_(end), mode_mask_(mode_mask) {
   // Relocation info is read backwards.
   DCHECK_GE(pos_, end_);
-  rinfo_.host_ = host;
+  rinfo_.code_ = code;
   rinfo_.pc_ = pc;
+  rinfo_.instruction_stream_ = instruction_stream;
   rinfo_.constant_pool_ = constant_pool;
   if (mode_mask_ == 0) pos_ = end_;
   next();
@@ -393,7 +401,7 @@ bool RelocInfo::RequiresRelocationAfterCodegen(const CodeDesc& desc) {
   return !it.done();
 }
 
-bool RelocInfo::RequiresRelocation(InstructionStream code) {
+bool RelocInfo::RequiresRelocation(Code code) {
   RelocIterator it(code, RelocInfo::kApplyMask);
   return !it.done();
 }
@@ -470,8 +478,10 @@ void RelocInfo::Print(Isolate* isolate, std::ostream& os) {
        << ")";
   } else if (IsCodeTargetMode(rmode_)) {
     const Address code_target = target_address();
-    InstructionStream code = InstructionStream::FromTargetAddress(code_target);
-    DCHECK(code.IsInstructionStream());
+    InstructionStream istream =
+        InstructionStream::FromTargetAddress(code_target);
+    DCHECK(istream.IsInstructionStream());
+    Code code = istream.code(kAcquireLoad);
     os << " (" << CodeKindToString(code.kind());
     if (Builtins::IsBuiltin(code)) {
       os << " " << Builtins::name(code.builtin_id());
@@ -520,9 +530,8 @@ void RelocInfo::Verify(Isolate* isolate) {
       Address target = target_internal_reference();
       Address pc = target_internal_reference_address();
       Code lookup_result = isolate->heap()->FindCodeForInnerPointer(pc);
-      InstructionStream code = lookup_result.instruction_stream();
-      CHECK(target >= code.instruction_start());
-      CHECK(target < code.instruction_end());
+      CHECK_GE(target, lookup_result.InstructionStart());
+      CHECK_LT(target, lookup_result.InstructionEnd());
       break;
     }
     case OFF_HEAP_TARGET: {

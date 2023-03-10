@@ -940,17 +940,9 @@ class CoverageInfo::BodyDescriptor final : public BodyDescriptorBase {
 
 class InstructionStream::BodyDescriptor final : public BodyDescriptorBase {
  public:
-  static_assert(kRelocationInfoOffset + kTaggedSize ==
-                kDeoptimizationDataOrInterpreterDataOffset);
-  static_assert(kDeoptimizationDataOrInterpreterDataOffset + kTaggedSize ==
-                kPositionTableOffset);
-  static_assert(kPositionTableOffset + kTaggedSize == kCodeOffset);
+  static_assert(static_cast<int>(HeapObject::kHeaderSize) ==
+                static_cast<int>(kCodeOffset));
   static_assert(kCodeOffset + kTaggedSize == kDataStart);
-
-  static bool IsValidSlot(Map map, HeapObject obj, int offset) {
-    // Slots in code can't be invalid because we never trim code objects.
-    return true;
-  }
 
   static constexpr int kRelocModeMask =
       RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
@@ -963,12 +955,20 @@ class InstructionStream::BodyDescriptor final : public BodyDescriptorBase {
       RelocInfo::ModeMask(RelocInfo::OFF_HEAP_TARGET) |
       RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL);
 
+  static bool IsValidSlot(Map map, HeapObject obj, int offset) {
+    // Slots in code can't be invalid because we never trim code objects.
+    return true;
+  }
+
   template <typename ObjectVisitor>
   static inline void IterateBody(Map map, HeapObject obj, ObjectVisitor* v) {
     // GC does not visit data/code in the header and in the body directly.
-    IteratePointers(obj, kRelocationInfoOffset, kDataStart, v);
+    IteratePointers(obj, kCodeOffset, kDataStart, v);
 
-    RelocIterator it(InstructionStream::cast(obj), kRelocModeMask);
+    InstructionStream istream = InstructionStream::cast(obj);
+    Code code = Code::unchecked_cast(istream.raw_code(kAcquireLoad));
+    RelocIterator it(code, istream, code.unchecked_relocation_info(),
+                     code.constant_pool(), kRelocModeMask);
     v->VisitRelocInfo(&it);
   }
 
@@ -1060,9 +1060,8 @@ class Code::BodyDescriptor final : public BodyDescriptorBase {
   template <typename ObjectVisitor>
   static inline void IterateBody(Map map, HeapObject obj, int object_size,
                                  ObjectVisitor* v) {
-    // No strong pointers to iterate.
-    static_assert(static_cast<int>(HeapObject::kHeaderSize) ==
-                  static_cast<int>(Code::kPointerFieldsStrongEndOffset));
+    IteratePointers(obj, HeapObject::kHeaderSize,
+                    Code::kPointerFieldsStrongEndOffset, v);
 
     v->VisitCodePointer(obj, obj.RawCodeField(kInstructionStreamOffset));
   }
