@@ -34,6 +34,24 @@
       "parentUuid": "65a125fc_4726aeaf",
       "revId": "8aeb2538ccaba766317651dc21c30af1b2a59a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aba0572_3dd25d94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-03-10T14:15:34Z",
+      "side": 1,
+      "message": "Thank you for the information.\n\nIn terms of feature dependencies, we are in process of enabling `shared-cage` on our platforms ppc/s390, however `extern code space` still needs to be ported. I just wanted to make sure `static roots` will not be enabled globally on all 64 bit platforms anytime soon?",
+      "parentUuid": "d988db1e_400a5602",
+      "revId": "8aeb2538ccaba766317651dc21c30af1b2a59a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
