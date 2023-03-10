@@ -125,6 +125,12 @@ class BasicBlock {
     return has_state() && state_->is_exception_handler();
   }
 
+  void add_reload_hints(std::vector<ValueNode*>&& nodes) {
+    reload_hints_ = nodes;
+  }
+
+  std::vector<ValueNode*> reload_hints() { return reload_hints_; }
+
  private:
   bool is_edge_split_block_ = false;
   bool is_start_block_of_switch_case_ = false;
@@ -135,6 +141,7 @@ class BasicBlock {
     MergePointRegisterState* edge_split_block_register_state_;
   };
   Label label_;
+  std::vector<ValueNode*> reload_hints_;
 };
 
 inline base::SmallVector<BasicBlock*, 2> BasicBlock::successors() const {
