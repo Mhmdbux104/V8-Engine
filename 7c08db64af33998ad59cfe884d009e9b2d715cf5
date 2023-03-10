@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f48049b_1271ce41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-10T11:30:11Z",
+      "side": 1,
+      "message": "looks good, added some suggestions",
+      "revId": "7c08db64af33998ad59cfe884d009e9b2d715cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a253541e_8ec56729",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5271,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-10T11:30:11Z",
+      "side": 1,
+      "message": "I think it would be nicer to specify all these object-layout related constants in FCA class instead of defining them in each `builtins-XXX.cc`. Here we are mostly interested in the order of field initialization from lower addresses to higher addresses.",
+      "revId": "7c08db64af33998ad59cfe884d009e9b2d715cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b118373_861e60b5",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5279,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-10T11:30:11Z",
+      "side": 1,
+      "message": "This constant might require its own name too.",
+      "range": {
+        "startLine": 5279,
+        "startChar": 17,
+        "endLine": 5279,
+        "endChar": 61
+      },
+      "revId": "7c08db64af33998ad59cfe884d009e9b2d715cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
