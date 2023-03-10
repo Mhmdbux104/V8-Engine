@@ -121,10 +121,10 @@ transitioning builtin CallIteratorWithFeedback(
 transitioning macro IteratorCloseOnException(implicit context: Context)(
     iterator: IteratorRecord): void {
   try {
-    // 4. Let innerResult be GetMethod(iterator, "return").
+    // 3. Let innerResult be GetMethod(iterator, "return").
     const method = GetProperty(iterator.object, kReturnString);
 
-    // 5. If innerResult.[[Type]] is normal, then
+    // 4. If innerResult.[[Type]] is normal, then
     //   a. Let return be innerResult.[[Value]].
     //   b. If return is undefined, return Completion(completion).
     if (method == Undefined || method == Null) return;
@@ -136,6 +136,36 @@ transitioning macro IteratorCloseOnException(implicit context: Context)(
     // Swallow the exception.
   }
 
-  // (If completion.[[Type]] is throw) return Completion(completion).
+  // (5. If completion.[[Type]] is throw) return Completion(completion).
+}
+
+@export
+transitioning macro IteratorClose(implicit context: Context)(
+    iterator: IteratorRecord): void {
+  try {
+    // 3. Let innerResult be GetMethod(iterator, "return").
+    const method = GetProperty(iterator.object, kReturnString);
+
+    // 4. If innerResult.[[Type]] is normal, then
+    //   a. Let return be innerResult.[[Value]].
+    //   b. If return is undefined, return Completion(completion).
+    if (method == Undefined || method == Null) return;
+
+    //   c. Set innerResult to Call(return, iterator).
+    // If an exception occurs, the original exception remains bound
+    const result = Call(context, method, iterator.object);
+
+    // 5. If completion.[[Type]] is throw, return Completion(completion).
+    // It is handeled in IteratorCloseOnException
+
+    // 7. If innerResult.[[Value]] is not an Object, throw a TypeError
+    // exception.
+    const _resultObject = Cast<Object>(result)
+        otherwise ThrowTypeError(MessageTemplate::kCalledOnNonObject, 'return');
+
+  } catch (e, message) {
+    // 6. If innerResult.[[Type]] is throw, return ? innerResult.
+    ReThrowWithMessage(context, e, message);
+  }
 }
 }
