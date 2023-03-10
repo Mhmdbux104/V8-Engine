@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb6289a4_e3d11dd8",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-10T16:15:48Z",
+      "side": 1,
+      "message": "I think this is going the wrong direction? The pause flag is duplicated for each counter but at least the counters are self-contained.\n\nWe are far away from testing this in isolation but this would move us away even further I think.\n\nAn alternative would be moving all of this to something like ObservableSpace as C++ mixin.",
+      "range": {
+        "startLine": 129,
+        "startChar": 11,
+        "endLine": 129,
+        "endChar": 12
+      },
+      "revId": "827d9faa0776717beb3845cda11722fac22651c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
