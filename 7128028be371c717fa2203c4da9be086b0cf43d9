@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3fd5601_1cb05874",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-03-10T23:08:16Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "7128028be371c717fa2203c4da9be086b0cf43d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77e80600_50c549a2",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "Because `is_one_byte` means 3 things currently:\n\n1. For direct strings, whether the character buffer is 1-byte or 2-byte.\n2. For thin strings, it\u0027s always unset\n3. For non-thin indirect strings, it\u0027s \"is one byte representable\" but the underlying character buffer might not be 1-byte even if it is true.\n\n(3) is the case because a 1-byte string is allowed to be externalized to be a 2-byte string (with the same contents, but the character buffer can become inflated). This API flexibility is pretty annoying and pthier@ is working on removing it. Once this flexibility is removed, and we can get a much simpler meaning for `is_one_byte` \n\nUntil then it\u0027s important to check `IsOneByteRepresentationUnderneath` instead of `IsOneByteRepresentation` before determining whether you can extract a uint8 buffer or a uint16 buffer.\n\nI think maybe that API usage is wrong but current embedder uses haven\u0027t hit any issues because it\u0027s a corner case.",
       "parentUuid": "77e80600_50c549a2",
+      "revId": "7128028be371c717fa2203c4da9be086b0cf43d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba41c8d_e70e27ae",
+        "filename": "src/objects/js-raw-json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-03-10T23:08:16Z",
+      "side": 1,
+      "message": "Got it. Agree that the API just looks wrong, should be easy to generate a test case for which it\u0027ll fail. Hopefully not in an insecure way?",
+      "parentUuid": "06c0e338_2305d8ed",
       "revId": "7128028be371c717fa2203c4da9be086b0cf43d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
