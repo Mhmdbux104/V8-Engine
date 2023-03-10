@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8991bba_3fe4bc5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-03-10T09:56:42Z",
+      "side": 1,
+      "message": "Hi,\n\nThis is a bug-fix for my previous bug fix, sorry about that! I accidentally got the fast path wrong, leading to forgetting to move the result in the correct register. This was also found by doing fuzzing with Fuzzilli on an arm64 server.\n\nThanks,\nPierre",
+      "revId": "260ad404aa3fddefb43ca4f9c6fdd8b611ccbc1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
