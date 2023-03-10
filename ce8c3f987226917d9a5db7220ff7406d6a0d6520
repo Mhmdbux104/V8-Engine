@@ -33,6 +33,24 @@
       "message": "This is only relevant for loads",
       "revId": "ce8c3f987226917d9a5db7220ff7406d6a0d6520",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0f1b49f_123522bb",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2728,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-10T16:24:58Z",
+      "side": 1,
+      "message": "Right! I moved the check to the load part in the switch.",
+      "parentUuid": "6802e4ae_0b0b1098",
+      "revId": "ce8c3f987226917d9a5db7220ff7406d6a0d6520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
