@@ -681,6 +681,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "614617f6_a1e04514",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "568c9024_dc7887a1",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad3f67d5_3b884e0d",
@@ -694,6 +712,24 @@
       "writtenOn": "2023-03-06T12:39:31Z",
       "side": 1,
       "message": "TODO(jgruber): Remove this method once main_cage_base is gone.",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "022ac361_2e4b4934",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad3f67d5_3b884e0d",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -732,6 +768,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6490dcb_f282febe",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb315b99_e23fee90",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c46c9044_6e15d793",
@@ -745,6 +799,24 @@
       "writtenOn": "2023-03-06T12:39:31Z",
       "side": 1,
       "message": "Leftover",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb54d87d_a0b016a8",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c46c9044_6e15d793",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -766,6 +838,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d53aaa8_cd467b63",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b96319a_c3f74a6b",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "061fc8cc_d7f11699",
@@ -779,6 +869,24 @@
       "writtenOn": "2023-03-06T12:39:31Z",
       "side": 1,
       "message": "The unchecked_ part was not needed? Same below.",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd6b9289_1b6c97ca",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:34:41Z",
+      "side": 1,
+      "message": "I don\u0027t see any place where the unchecked_ would be needed and no tests fail.",
+      "parentUuid": "061fc8cc_d7f11699",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1336,6 +1444,24 @@
       "writtenOn": "2023-03-06T12:39:31Z",
       "side": 1,
       "message": "Same here, `IsCode`",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e78788_cc3a101b",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9423fa1d_7d173818",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
