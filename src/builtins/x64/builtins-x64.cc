@@ -4895,6 +4895,9 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
   __ leaq(name_arg, Operand(scratch, -kSystemPointerSize));
   // The context register (rsi) has been saved in EnterApiExitFrame and
   // could be used to pass arguments.
+#ifndef V8_TARGET_OS_WIN
+  DCHECK_EQ(accessor_info_arg, kContextRegister);
+#endif
   __ leaq(accessor_info_arg, info_object);
 
   ExternalReference thunk_ref =
