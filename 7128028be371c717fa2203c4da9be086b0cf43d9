@@ -69,6 +69,24 @@
       "parentUuid": "06c0e338_2305d8ed",
       "revId": "7128028be371c717fa2203c4da9be086b0cf43d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc7012fd_dbb05494",
+        "filename": "src/objects/js-raw-json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-10T23:25:53Z",
+      "side": 1,
+      "message": "I think so, but I\u0027d rather just wait for pthier@ to remove the API flexibility than to add tests for this use case.",
+      "parentUuid": "bba41c8d_e70e27ae",
+      "revId": "7128028be371c717fa2203c4da9be086b0cf43d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
