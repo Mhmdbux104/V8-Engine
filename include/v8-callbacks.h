@@ -7,6 +7,7 @@
 
 #include <stddef.h>
 
+#include <functional>
 #include <string>
 
 #include "cppgc/common.h"
@@ -371,6 +372,12 @@ using HostImportModuleDynamicallyCallback = MaybeLocal<Promise> (*)(
     Local<Context> context, Local<Data> host_defined_options,
     Local<Value> resource_name, Local<String> specifier,
     Local<FixedArray> import_assertions);
+
+/**
+ * Callback for requesting a compile hint for a function from the embedder. The
+ * parameter is the position of the funciton in source code.
+ */
+using CompileHintCallback = std::function<bool(int)>;
 
 /**
  * HostInitializeImportMetaObjectCallback is called the first time import.meta
