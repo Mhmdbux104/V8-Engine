@@ -68,10 +68,9 @@ void WriteBarrier::MarkingSlow(InstructionStream host, RelocInfo* reloc_info,
   marking_barrier->Write(host, reloc_info, value);
 }
 
-void WriteBarrier::SharedSlow(InstructionStream host, RelocInfo* reloc_info,
-                              HeapObject value) {
+void WriteBarrier::SharedSlow(RelocInfo* reloc_info, HeapObject value) {
   MarkCompactCollector::RecordRelocSlotInfo info =
-      MarkCompactCollector::ProcessRelocInfo(host, reloc_info, value);
+      MarkCompactCollector::ProcessRelocInfo(reloc_info, value);
 
   base::MutexGuard write_scope(info.memory_chunk->mutex());
   RememberedSet<OLD_TO_SHARED>::InsertTyped(info.memory_chunk, info.slot_type,
@@ -172,8 +171,9 @@ bool WriteBarrier::IsImmortalImmovableHeapObject(HeapObject object) {
   if (!chunk->IsFlagSet(MemoryChunk::NEVER_EVACUATE)) return false;
   // Builtins don't have InstructionStream objects (instead, they point
   // directly into off-heap code streams).
-  DCHECK_IMPLIES(object.IsInstructionStream(),
-                 !InstructionStream::cast(object).is_builtin());
+  DCHECK_IMPLIES(
+      object.IsInstructionStream(),
+      !InstructionStream::cast(object).code(kAcquireLoad).is_builtin());
   return false;
 }
 #endif

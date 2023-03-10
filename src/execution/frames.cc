@@ -610,7 +610,7 @@ void StackFrame::IteratePc(RootVisitor* v, Address* pc_address,
   // TODO(v8:10026): avoid replacing a signed pointer.
   PointerAuthentication::ReplacePC(pc_address, new_pc, kSystemPointerSize);
   if (V8_EMBEDDED_CONSTANT_POOL_BOOL && constant_pool_address != nullptr) {
-    *constant_pool_address = istream.constant_pool();
+    *constant_pool_address = istream.code(kAcquireLoad).constant_pool();
   }
 }
 
@@ -2451,12 +2451,12 @@ void InterpretedFrame::PatchBytecodeArray(BytecodeArray bytecode_array) {
 }
 
 int BaselineFrame::GetBytecodeOffset() const {
-  InstructionStream code = LookupCode().instruction_stream();
+  Code code = LookupCode();
   return code.GetBytecodeOffsetForBaselinePC(this->pc(), GetBytecodeArray());
 }
 
 intptr_t BaselineFrame::GetPCForBytecodeOffset(int bytecode_offset) const {
-  InstructionStream code = LookupCode().instruction_stream();
+  Code code = LookupCode();
   return code.GetBaselineStartPCForBytecodeOffset(bytecode_offset,
                                                   GetBytecodeArray());
 }
@@ -2976,8 +2976,10 @@ InnerPointerToCodeCache::GetCacheEntry(Address inner_pointer) {
     // - .. because GcSafeFindCodeForInnerPointer does not follow forwarding
     //   pointers and always returns the old object (which is still valid,
     //   *except* for the map_word).
-    DCHECK_EQ(entry->code,
-              isolate_->heap()->GcSafeFindCodeForInnerPointer(inner_pointer));
+    // TODO: this doesn't hold anymore if we update the IStream::code field
+    // during GC right away. Just remove?
+    // DCHECK_EQ(entry->code,
+    //           isolate_->heap()->GcSafeFindCodeForInnerPointer(inner_pointer));
   } else {
     // Because this code may be interrupted by a profiling signal that
     // also queries the cache, we cannot update inner_pointer before the code
