@@ -164,16 +164,30 @@ class UseMarkingProcessor {
   void PreProcessBasicBlock(BasicBlock* block) {
     if (!block->has_state()) return;
     if (block->state()->is_loop()) {
-      loop_used_nodes_.push_back(LoopUsedNodes{next_node_id_, {}});
-#ifdef DEBUG
+      loop_used_nodes_.push_back(LoopUsedNodes{next_node_id_, {}, false});
       loop_used_nodes_.back().header = block;
-#endif
     }
   }
 
   template <typename NodeT>
   void Process(NodeT* node, const ProcessingState& state) {
     node->set_id(next_node_id_++);
+    LoopUsedNodes* loop_used_nodes = GetCurrentLoopUsedNodes();
+    // If the node is used before the first call in the loop, hoist the reload
+    // outside of the loop.
+    if (loop_used_nodes && !loop_used_nodes->seen_call &&
+        loop_used_nodes->header->has_state() && node->properties().is_call()) {
+      loop_used_nodes->seen_call = true;
+      std::vector<ValueNode*> defined_outside_loop;
+      auto& used_nodes = loop_used_nodes->used_nodes;
+      std::copy_if(used_nodes.begin(), used_nodes.end(),
+                   std::back_inserter(defined_outside_loop),
+                   [&](ValueNode* node) {
+                     return node->id() < loop_used_nodes->loop_header_id;
+                   });
+      loop_used_nodes->header->add_reload_hints(
+          std::move(defined_outside_loop));
+    }
     MarkInputUses(node, state);
   }
 
@@ -255,9 +269,8 @@ class UseMarkingProcessor {
   struct LoopUsedNodes {
     uint32_t loop_header_id;
     std::unordered_set<ValueNode*> used_nodes;
-#ifdef DEBUG
+    bool seen_call;
     BasicBlock* header = nullptr;
-#endif
   };
 
   LoopUsedNodes* GetCurrentLoopUsedNodes() {
