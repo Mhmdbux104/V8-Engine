@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "551778a7_77c32e2c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3618,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbd51564_8968b24d",
+      "revId": "a549f4d591f057a7943bb93e3f1903ff71d0eb20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d800438a_1682c128",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cce84bf_9ac710fd",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3624,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d800438a_1682c128",
+      "revId": "a549f4d591f057a7943bb93e3f1903ff71d0eb20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5372ebb_98084199",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-03-07T08:47:24Z",
       "side": 1,
       "message": "`address` alone isn\u0027t super descriptive, let\u0027s rename this to e.g. `code_object_address`.",
+      "revId": "a549f4d591f057a7943bb93e3f1903ff71d0eb20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4076f9db_7ee1b5f3",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3629,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5372ebb_98084199",
       "revId": "a549f4d591f057a7943bb93e3f1903ff71d0eb20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

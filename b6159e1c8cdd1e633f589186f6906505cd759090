@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28821023_33eb2314",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5415d205_f4c02886",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "241d1e78_c3e82ed7",
@@ -82,6 +100,24 @@
       "writtenOn": "2023-03-07T08:47:24Z",
       "side": 1,
       "message": "Nit: CHECK_GE",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98757d72_023f398f",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "241d1e78_c3e82ed7",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "162f0fcd_615d6b8a",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c4bfa7d_e8f65927",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc3f043a_9af29f6a",
@@ -116,6 +170,24 @@
       "writtenOn": "2023-03-06T12:39:31Z",
       "side": 1,
       "message": "Now this can be changed to `code.has_instruction_stream`",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "856d7897_ebd73e79",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2289,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc3f043a_9af29f6a",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +209,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc0cc9d_0db3d38f",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2292,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8aa941a4_7a796a81",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8adafad_249cac69",
@@ -150,6 +240,24 @@
       "writtenOn": "2023-03-06T12:39:31Z",
       "side": 1,
       "message": "Is this still needed?",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b162db8c_858fb630",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8adafad_249cac69",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -171,6 +279,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d0382c0_d7505a47",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e08a734a_39295daa",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47e53e2a_e2c659ff",
@@ -184,6 +310,24 @@
       "writtenOn": "2023-03-06T12:39:31Z",
       "side": 1,
       "message": "Same here, we don\u0027t need to print derived things from the Code object, let\u0027s just print all IStream fields (and the Disasssemble call below)",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22b06915_2b499eff",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1857,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47e53e2a_e2c659ff",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -205,6 +349,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7acea14_44735d92",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bfe5bf8_e63dda69",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "714657b2_e6d71d6a",
@@ -218,6 +380,24 @@
       "writtenOn": "2023-03-06T12:39:31Z",
       "side": 1,
       "message": "Why change GC to update right away? Ideally the cache would remain valid due to the logic explained in the comment just above.",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9532cff1_d80737c5",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2969,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "714657b2_e6d71d6a",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -241,6 +421,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b0cfa66_828904c2",
+        "filename": "src/heap/heap-write-barrier.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "updated, PTAL",
+      "parentUuid": "7dd4b6c3_a96ef2d4",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "838243d8_54e4a43b",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 13
@@ -252,6 +450,24 @@
       "writtenOn": "2023-03-06T12:39:31Z",
       "side": 1,
       "message": "It might be better to move this outside the branch now, I don\u0027t see a real reason for it to be inside.",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d080fb_3efc0648",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "838243d8_54e4a43b",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -273,6 +489,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c29de7cf_745db557",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5046,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "519a2bb6_508b6ac3",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ecdd0bc_23a62186",
@@ -286,6 +520,24 @@
       "writtenOn": "2023-03-07T08:47:24Z",
       "side": 1,
       "message": "This is strange - especially since we only do this for dead objects. It shouldn\u0027t be necessary. What failure do you see here without that code?",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ab305a_0651070b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5417,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ecdd0bc_23a62186",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -324,6 +576,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92fa28a9_31e00e75",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feec2e09_ce37805a",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "223b83bb_b9fe6603",
@@ -341,6 +611,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ccf993c_ac20b4d4",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "223b83bb_b9fe6603",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4bd87fe_9258e8cc",
@@ -354,6 +642,24 @@
       "writtenOn": "2023-03-06T12:39:31Z",
       "side": 1,
       "message": "Still needed?",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7627ff4_21f19e98",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4bd87fe_9258e8cc",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -494,6 +800,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e76dd52e_0a7b3391",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e315e2a_86ed88ba",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4403f9c_64eb0bec",
@@ -507,6 +831,24 @@
       "writtenOn": "2023-03-06T12:39:31Z",
       "side": 1,
       "message": "I assume we don\u0027t pass in `code` to avoid things that\u0027d trigger map checks, while `code` may be a forwarding ptr? This needs a comment.",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32600c53_258561f9",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4403f9c_64eb0bec",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -579,6 +921,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2af47de9_77fa8a4a",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adcb7866_f5b876f7",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62f2c0fa_a1d8a35d",
@@ -596,6 +956,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "160f8293_40fb5cb3",
+        "filename": "src/objects/code.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62f2c0fa_a1d8a35d",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e707d0f6_88c6b194",
@@ -609,6 +987,24 @@
       "writtenOn": "2023-03-06T12:39:31Z",
       "side": 1,
       "message": "Please clarify the diff between unchecked_code/raw_code.",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36d27b1e_2b00a197",
+        "filename": "src/objects/code.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e707d0f6_88c6b194",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -647,6 +1043,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e582beb6_9efd8327",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b8e658f_f6e17da4",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a18bd6a8_69a3cb81",
@@ -666,6 +1080,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d952aee_addf88fe",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2041,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "the CODE_TYPE above already prints the same fields. Is that what you mean or did you mean adding a nested print of the code obj?",
+      "parentUuid": "a18bd6a8_69a3cb81",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6bb8b710_274e9d83",
         "filename": "src/objects/visitors.h",
         "patchSetId": 13
@@ -677,6 +1109,24 @@
       "writtenOn": "2023-03-06T12:39:31Z",
       "side": 1,
       "message": "I\u0027d suggest to just remove all these useless comments.",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a19926f_c1c3fa60",
+        "filename": "src/objects/visitors.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bb8b710_274e9d83",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -715,6 +1165,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7243635a_14d9a0b5",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "reverted this part",
+      "parentUuid": "c07cf1e5_70799edd",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56365381_9112f774",
@@ -728,6 +1196,24 @@
       "writtenOn": "2023-03-06T12:39:31Z",
       "side": 1,
       "message": "TODO(jgruber): Remove this and kOffHeapTrampolineRegister.",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb27d1b2_e3581469",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56365381_9112f774",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -749,6 +1235,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a30bdda2_f95d0030",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "212ce609_fc816a8a",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ce5634a_b7713190",
@@ -766,6 +1270,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab1d6af2_96e52708",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ce5634a_b7713190",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30d41cd4_986febb7",
@@ -779,6 +1301,24 @@
       "writtenOn": "2023-03-06T12:39:31Z",
       "side": 1,
       "message": "Should this be `Code host`?",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "560660df_cfdd4757",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "yeah, I think that makes sense. updated",
+      "parentUuid": "30d41cd4_986febb7",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

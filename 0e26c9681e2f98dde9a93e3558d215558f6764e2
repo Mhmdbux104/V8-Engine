@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47221427_1e65dca2",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4968,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3468711a_fab80238",
+      "revId": "0e26c9681e2f98dde9a93e3558d215558f6764e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e478ad40_52fd7a93",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a2323d_b705fde1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5018,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e478ad40_52fd7a93",
+      "revId": "0e26c9681e2f98dde9a93e3558d215558f6764e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6717d01b_566b9333",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-03-07T09:56:19Z",
       "side": 1,
       "message": "If we are not interested in InstructionStreams, we may solve this by not iterating over the code space. I am not sure our heap object iterator already supports this though.\n\nI am not sure it\u0027s great to add InstructionStream size to the Code object size. As it\u0027s memory in different spaces. Maybe we should just track them separately?",
+      "revId": "0e26c9681e2f98dde9a93e3558d215558f6764e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fadbd02_7cca9e7b",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-10T17:01:52Z",
+      "side": 1,
+      "message": "removed again now that I went back to iterating reloc_info as part of IStream",
+      "parentUuid": "6717d01b_566b9333",
       "revId": "0e26c9681e2f98dde9a93e3558d215558f6764e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
