@@ -65,8 +65,6 @@ inline constexpr base::Optional<RootIndex> UniqueMapOfInstanceType(
   return Map::TryGetMapRootIdxFor(type);
 }
 
-#if V8_STATIC_ROOTS_BOOL
-
 // Manually curated list of instance type ranges which are associated with a
 // unique range of map addresses on the read only heap. Both ranges are
 // inclusive.
@@ -94,14 +92,33 @@ constexpr std::initializer_list<std::pair<InstanceTypeRange, RootIndexRange>>
          {RootIndex::kTurbofanBitsetTypeMap,
           RootIndex::kTurbofanOtherNumberConstantTypeMap}}};
 
+struct kUniqueMapRangeOfStringType {
+  static constexpr RootIndexRange kInternalizedString = {
+      RootIndex::kExternalInternalizedStringMap,
+      RootIndex::kOneByteInternalizedStringMap};
+  static constexpr RootIndexRange kExternalString = {
+      RootIndex::kExternalStringMap,
+      RootIndex::kUncachedExternalOneByteInternalizedStringMap};
+};
+
+#if V8_STATIC_ROOTS_BOOL
+
+template <typename It>
+inline constexpr base::Optional<RootIndexRange>
+UniqueMapRangeOfInstanceTypeRange(InstanceType first, InstanceType last, It pos,
+                                  It end) {
+  if (pos == end) return {};
+  if (pos->first.first == first && pos->first.second == last) {
+    return {pos->second};
+  }
+  return UniqueMapRangeOfInstanceTypeRange(first, last, pos + 1, end);
+}
+
 inline constexpr base::Optional<RootIndexRange>
 UniqueMapRangeOfInstanceTypeRange(InstanceType first, InstanceType last) {
-  for (auto& el : kUniqueMapRangeOfInstanceTypeRangeList) {
-    if (el.first.first == first && el.first.second == last) {
-      return {el.second};
-    }
-  }
-  return {};
+  return UniqueMapRangeOfInstanceTypeRange(
+      first, last, kUniqueMapRangeOfInstanceTypeRangeList.begin(),
+      kUniqueMapRangeOfInstanceTypeRangeList.end());
 }
 
 inline constexpr base::Optional<RootIndexRange> UniqueMapRangeOfInstanceType(
@@ -258,8 +275,7 @@ V8_INLINE constexpr bool IsInternalizedString(InstanceType instance_type) {
 
 V8_INLINE bool IsInternalizedString(Map map_object) {
 #if V8_STATIC_ROOTS_BOOL
-  return CheckInstanceMapRange({RootIndex::kExternalInternalizedStringMap,
-                                RootIndex::kOneByteInternalizedStringMap},
+  return CheckInstanceMapRange(kUniqueMapRangeOfStringType::kInternalizedString,
                                map_object);
 #else
   return IsInternalizedString(map_object.instance_type());
@@ -273,10 +289,8 @@ V8_INLINE constexpr bool IsExternalString(InstanceType instance_type) {
 
 V8_INLINE bool IsExternalString(Map map_object) {
 #if V8_STATIC_ROOTS_BOOL
-  return CheckInstanceMapRange(
-      {RootIndex::kExternalStringMap,
-       RootIndex::kUncachedExternalOneByteInternalizedStringMap},
-      map_object);
+  return CheckInstanceMapRange(kUniqueMapRangeOfStringType::kExternalString,
+                               map_object);
 #else
   return IsExternalString(map_object.instance_type());
 #endif
