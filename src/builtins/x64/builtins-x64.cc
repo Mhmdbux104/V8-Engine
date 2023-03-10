@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/codegen/x64/register-x64.h"
 #if V8_TARGET_ARCH_X64
 
 #include "src/api/api-arguments.h"
@@ -4572,11 +4573,11 @@ int Offset(ExternalReference ref0, ExternalReference ref1) {
 void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
                               ExternalReference thunk_ref,
                               Register thunk_last_arg, int stack_space,
-                              Operand* stack_space_operand,
+                              Operand* argc_operand,
                               Operand return_value_operand) {
   Label promote_scheduled_exception;
   Label delete_allocated_handles;
-  Label leave_exit_frame;
+  Label check_scheduled_exception;
 
   Isolate* isolate = masm->isolate();
   Factory* factory = isolate->factory();
@@ -4625,15 +4626,8 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
   __ cmpq(prev_limit_reg, Operand(base_reg, kLimitOffset));
   __ j(not_equal, &delete_allocated_handles);
 
-  // Leave the API exit frame.
-  __ bind(&leave_exit_frame);
-  if (stack_space_operand != nullptr) {
-    DCHECK_EQ(stack_space, 0);
-    __ movq(rbx, *stack_space_operand);
-  }
-  __ LeaveExitFrame();
-
   // Check if the function scheduled an exception.
+  __ bind(&check_scheduled_exception);
   __ Move(rdi, scheduled_exception_address);
   __ Cmp(Operand(rdi, 0), factory->the_hole_value());
   __ j(not_equal, &promote_scheduled_exception);
@@ -4675,14 +4669,15 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
   __ bind(&ok);
 #endif
 
-  if (stack_space_operand == nullptr) {
+  if (argc_operand == nullptr) {
     DCHECK_NE(stack_space, 0);
     __ ret(stack_space * kSystemPointerSize);
   } else {
-    DCHECK_EQ(stack_space, 0);
+    DCHECK_NE(stack_space, 0);
     __ PopReturnAddressTo(rcx);
-    // {stack_space_operand} was loaded into {rbx} above.
-    __ addq(rsp, rbx);
+    __ SmiUntag(kScratchRegister, *argc_operand);
+    __ leaq(rsp, Operand(rsp, kScratchRegister, times_8,
+                         stack_space * kSystemPointerSize));
     // Push and ret (instead of jmp) to keep the RSB and the CET shadow stack
     // balanced.
     __ PushReturnAddressFrom(rcx);
@@ -4709,7 +4704,7 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
   __ LoadAddress(rax, ExternalReference::delete_handle_scope_extensions());
   __ call(rax);
   __ movq(rax, prev_limit_reg);
-  __ jmp(&leave_exit_frame);
+  __ jmp(&check_scheduled_exception);
 }
 
 }  // namespace
@@ -4776,43 +4771,9 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
   __ Push(kScratchRegister);
   __ PushAddress(ExternalReference::isolate_address(masm->isolate()));
   __ Push(holder);
+  __ SmiTag(kScratchRegister, argc);
+  __ Push(argc);
   __ PushReturnAddressFrom(rax);
-
-  // Keep a pointer to kHolder (= implicit_args) in a scratch register.
-  // We use it below to set up the FunctionCallbackInfo object.
-  Register scratch = rbx;
-  __ leaq(scratch, Operand(rsp, 1 * kSystemPointerSize));
-
-  // Allocate the v8::Arguments structure in the arguments' space since it's
-  // not controlled by GC.
-  static constexpr int kApiStackSpace = 4;
-
-  // We reserve stack space for the FunctionCallbackInfo, and an extra slot (see
-  // below).
-  static_assert(kApiStackSpace ==
-                sizeof(FunctionCallbackInfo<v8::Value>) / kSystemPointerSize +
-                    1);
-
-  __ EnterExitFrame(kApiStackSpace, StackFrame::EXIT);
-
-  // FunctionCallbackInfo::implicit_args_ (points at kHolder as set up above).
-  __ movq(ExitFrameStackSlotOperand(0), scratch);
-
-  // FunctionCallbackInfo::values_ (points at the first varargs argument passed
-  // on the stack).
-  __ leaq(scratch,
-          Operand(scratch, (FCA::kArgsLength + 1) * kSystemPointerSize));
-  __ movq(ExitFrameStackSlotOperand(1), scratch);
-
-  // FunctionCallbackInfo::length_.
-  __ movq(ExitFrameStackSlotOperand(2), argc);
-
-  // We also store the number of bytes to drop from the stack after returning
-  // from the API function here.
-  __ leaq(kScratchRegister, Operand(argc, times_system_pointer_size,
-                                    FCA::kArgsLength * kSystemPointerSize +
-                                        kReceiverOnStackSize));
-  __ movq(ExitFrameStackSlotOperand(3), kScratchRegister);
 
   Register arguments_arg = arg_reg_1;
   Register callback_arg = arg_reg_2;
@@ -4821,7 +4782,8 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
   DCHECK(api_function_address != arguments_arg);
 
   // v8::InvocationCallback's argument.
-  __ leaq(arguments_arg, ExitFrameStackSlotOperand(0));
+  Operand arguments = Operand(rsp, 1 * kSystemPointerSize);
+  __ leaq(arguments_arg, arguments);
 
   ExternalReference thunk_ref = ExternalReference::invoke_function_callback();
 
@@ -4832,11 +4794,9 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
       rbp,
       (kStackSlotsAboveFCA + FCA::kReturnValueOffset) * kSystemPointerSize);
 
-  static constexpr int kUseExitFrameStackSlotOperand = 0;
-  Operand stack_space_operand = ExitFrameStackSlotOperand(3);
+  const int kStackUnwindSpace = FCA::kArgsLength + 1 /* receiver */;
   CallApiFunctionAndReturn(masm, api_function_address, thunk_ref, callback_arg,
-                           kUseExitFrameStackSlotOperand, &stack_space_operand,
-                           return_value_operand);
+                           kStackUnwindSpace, &arguments, return_value_operand);
 }
 
 void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
@@ -4918,9 +4878,9 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
   Operand return_value_operand(
       rbp,
       (PropertyCallbackArguments::kReturnValueOffset + 3) * kSystemPointerSize);
-  Operand* const kUseStackSpaceConstant = nullptr;
+  Operand* const kArgcOperand = nullptr;
   CallApiFunctionAndReturn(masm, api_function_address, thunk_ref, getter_arg,
-                           kStackUnwindSpace, kUseStackSpaceConstant,
+                           kStackUnwindSpace, kArgcOperand,
                            return_value_operand);
 }
 
