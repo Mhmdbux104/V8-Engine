@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f396a591_a1332bc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-03-10T11:58:54Z",
+      "side": 1,
+      "message": "lgtm \u0026 thanks",
+      "revId": "d1a21d903252a69a141082db2cf7c237b23ec213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1de5054a_39ec4d9d",
@@ -14,6 +31,30 @@
       "writtenOn": "2023-03-10T09:52:16Z",
       "side": 1,
       "message": "This is the main change and I had to move this whole block down in order to be able to use `v8_enable_sandbox` value.",
+      "range": {
+        "startLine": 568,
+        "startChar": 71,
+        "endLine": 569,
+        "endChar": 25
+      },
+      "revId": "d1a21d903252a69a141082db2cf7c237b23ec213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f41adc_9519f772",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-03-10T11:58:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1de5054a_39ec4d9d",
       "range": {
         "startLine": 568,
         "startChar": 71,
