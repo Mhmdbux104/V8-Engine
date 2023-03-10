@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8d59027_c8fadea4",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-10T14:31:03Z",
+      "side": 1,
+      "message": "At least for wasm GC this is only semi-useful, e.g. here an excerpt:\n```\n74 functions use the signature n_ri\n74 functions use the signature n_rn\n74 functions use the signature n_rn\n74 functions use the signature n_r\n74 functions use the signature n_r\n74 functions use the signature n_r\n74 functions use the signature n_r\n74 functions use the signature n_ri\n74 functions use the signature n_r\n74 functions use the signature n_r\n74 functions use the signature n_r\n74 functions use the signature n_r\n74 functions use the signature n_r\n74 functions use the signature n_r\n74 functions use the signature n_r\n74 functions use the signature n_r\n74 functions use the signature n_ri\n```\nNot sure what would be a solution? Print the signature index as well?",
+      "range": {
+        "startLine": 785,
+        "startChar": 59,
+        "endLine": 785,
+        "endChar": 66
+      },
+      "revId": "d8519599eefde4e13de1dc1befbd04f608b9171b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
