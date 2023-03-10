@@ -412,7 +412,8 @@ builtin WasmArrayCopyWithChecks(
   const srcArray = UnsafeCast<WasmArray>(srcObject);
   // Check that the end of the copying range is in-bounds and that the range
   // does not overflow.
-  if (dstIndex + length > dstArray.length || dstIndex + length < dstIndex ||
+  if (dstIndex >= dstArray.length || dstIndex + length > dstArray.length ||
+      dstIndex + length < dstIndex || srcIndex >= srcArray.length ||
       srcIndex + length > srcArray.length || srcIndex + length < srcIndex) {
     tail ThrowWasmTrapArrayOutOfBounds();
   }
