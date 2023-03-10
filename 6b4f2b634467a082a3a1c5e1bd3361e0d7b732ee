@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12dabcc0_b0c6c1d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-10T23:40:09Z",
+      "side": 1,
+      "message": "Igor, PTAL.\n\nI also considered fixing this by adding a `raw_json` field to the Torque definition of `JSRawJson`, but that requires writing accessors for the `\"rawJSON\"` property on the object, which ends up being more complexity.",
+      "revId": "6b4f2b634467a082a3a1c5e1bd3361e0d7b732ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
