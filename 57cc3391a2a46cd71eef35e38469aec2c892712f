@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a8a69cd_51eff17a",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-03-10T15:01:13Z",
+      "side": 1,
+      "message": "Since it\u0027s d8-only, maybe include that restriction  into the builder name. E.g. v8_android_arm64_d8_compile_rel",
+      "range": {
+        "startLine": 223,
+        "startChar": 7,
+        "endLine": 223,
+        "endChar": 35
+      },
+      "revId": "57cc3391a2a46cd71eef35e38469aec2c892712f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26e8a61f_392de552",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-03-10T15:01:13Z",
+      "side": 1,
+      "message": "There was no ask for testing.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 4
+      },
+      "revId": "57cc3391a2a46cd71eef35e38469aec2c892712f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
