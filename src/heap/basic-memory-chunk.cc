@@ -18,7 +18,7 @@ namespace internal {
 static_assert(BasicMemoryChunk::Flag::IS_EXECUTABLE ==
               heap_internals::MemoryChunk::kIsExecutableBit);
 static_assert(BasicMemoryChunk::Flag::IN_WRITABLE_SHARED_SPACE ==
-              heap_internals::MemoryChunk::kInWritableSharedSpaceBit);
+              heap_internals::MemoryChunk::kInWritableSharedSpaceXBit);
 static_assert(BasicMemoryChunk::Flag::INCREMENTAL_MARKING ==
               heap_internals::MemoryChunk::kMarkingBit);
 static_assert(BasicMemoryChunk::Flag::FROM_PAGE ==
