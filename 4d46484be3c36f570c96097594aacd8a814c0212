@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd5b8620_a526d2d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565972
+      },
+      "writtenOn": "2023-03-11T05:15:12Z",
+      "side": 1,
+      "message": "Thank you all for solving this issue.... I\u0027ll close my CL as this already did the same and went beyond, Thank you again for your time, I really appreciate it.",
+      "revId": "4d46484be3c36f570c96097594aacd8a814c0212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
