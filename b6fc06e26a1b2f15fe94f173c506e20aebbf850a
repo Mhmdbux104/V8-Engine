@@ -16,6 +16,24 @@
       "message": "I\u0027ve only quickly scrolled over the CL so far. Wdyt of adding another kind of DescriptorArray map: StrongDescriptorArrayThatCanBeWeakenedDuringGC.\n\nWeakenDescriptorArrays would transition descriptor arrays from StrongDescriptorArray --\u003e StrongDescriptorArrayThatCanBeWeakenedDuringGC (instead of DescriptorArray) during marking. (We could still directly transition to DescriptorArray when marking is off). The marker would visit StrongDescriptorArrayThatCanBeWeakenedDuringGC just like StrongDescriptorArray but would then also transition it to DescriptorArray (and set up gc_state properly).\n\nI think with this we wouldn\u0027t need to track descriptor arrays in the GC at all. The map would be the signal that the transition to DescriptorArray is now safe.\n\nWe should also need no write barrier for the descriptor array in WeakenDescriptorArray.",
       "revId": "b6fc06e26a1b2f15fe94f173c506e20aebbf850a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc814326_0a0ee6a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-12T19:51:22Z",
+      "side": 1,
+      "message": "With that approach we wouldn\u0027t need a mutex or handle tracking. Since the marker performs the transition, we would transition in parallel and outside the pause (with concurrent marking) by default.",
+      "parentUuid": "3337e47e_71792da7",
+      "revId": "b6fc06e26a1b2f15fe94f173c506e20aebbf850a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
