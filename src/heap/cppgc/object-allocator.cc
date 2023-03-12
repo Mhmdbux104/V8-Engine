@@ -132,6 +132,25 @@ void ObjectAllocator::OutOfLineAllocateGCSafePoint(NormalPageSpace& space,
   }
 }
 
+void ObjectAllocator::OutOfLineAllocateManyGCSafePoint(
+    NormalPageSpace& space, std::initializer_list<GCInfoIndex> gcinfos,
+    size_t total_size, const size_t* sizes, void** results) {
+  OutOfLineAllocateManyImpl(space, gcinfos, total_size, sizes, results);
+  stats_collector_.NotifySafePointForConservativeCollection();
+  if (prefinalizer_handler_.IsInvokingPreFinalizers()) {
+    // Objects allocated during pre finalizers should be allocated as black
+    // since marking is already done. Atomics are not needed because there is
+    // no concurrent marking in the background.
+    for (size_t i = 0; i < gcinfos.size(); ++i) {
+      HeapObjectHeader::FromObject(results[i]).MarkNonAtomic();
+    }
+    // Resetting the allocation buffer forces all further allocations in pre
+    // finalizers to go through this slow path.
+    ReplaceLinearAllocationBuffer(space, stats_collector_, nullptr, 0);
+    prefinalizer_handler_.NotifyAllocationInPrefinalizer(total_size);
+  }
+}
+
 void* ObjectAllocator::OutOfLineAllocateImpl(NormalPageSpace& space,
                                              size_t size, AlignVal alignment,
                                              GCInfoIndex gcinfo) {
@@ -186,6 +205,42 @@ void* ObjectAllocator::OutOfLineAllocateImpl(NormalPageSpace& space,
                      : AllocateObjectOnSpace(space, size, alignment, gcinfo);
   CHECK(result);
   return result;
+}
+
+void ObjectAllocator::OutOfLineAllocateManyImpl(
+    NormalPageSpace& space, std::initializer_list<GCInfoIndex> gcinfos,
+    size_t total_size, const size_t* sizes, void** results) {
+#if DEBUG
+  DCHECK_EQ(0u, total_size & kAllocationMask);
+  DCHECK(std::all_of(sizes, sizes + gcinfos.size(),
+                     [](size_t size) { return kFreeListEntrySize <= size; }));
+#endif  // DEBUG
+  // Out-of-line allocation allows for checking this is all situations.
+  CHECK(!in_disallow_gc_scope());
+
+  // If the total size of allocation is big enough, forward all the allocations
+  // to the regular, non-folded allocation function, since we can't have
+  // multiple heap objects on large pages.
+  if (total_size >= kLargeObjectSizeThreshold) {
+    for (size_t i = 0; i < gcinfos.size(); ++i) {
+      results[i] =
+          AllocateObjectOnSpace(space, sizes[i], *(gcinfos.begin() + i));
+    }
+    return;
+  }
+
+  if (!TryRefillLinearAllocationBuffer(space, total_size)) {
+    auto config = GCConfig::ConservativeAtomicConfig();
+    config.free_memory_handling =
+        GCConfig::FreeMemoryHandling::kDiscardWherePossible;
+    garbage_collector_.CollectGarbage(config);
+    if (!TryRefillLinearAllocationBuffer(space, total_size)) {
+      oom_handler_("Oilpan: Normal allocation.");
+    }
+  }
+
+  // The allocation must succeed, as we just refilled the LAB.
+  AllocateObjectsOnSpace(space, gcinfos, total_size, sizes, results);
 }
 
 bool ObjectAllocator::TryExpandAndRefillLinearAllocationBuffer(

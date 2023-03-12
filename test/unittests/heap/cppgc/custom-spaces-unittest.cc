@@ -55,8 +55,10 @@ class RegularGCed final : public GarbageCollected<RegularGCed> {
 
 class CustomGCed1 final : public GarbageCollected<CustomGCed1> {
  public:
+  explicit CustomGCed1(int i = 0) : i(i) {}
   ~CustomGCed1() { g_destructor_callcount++; }
   void Trace(Visitor*) const {}
+  int i;
 };
 class CustomGCed2 final : public GarbageCollected<CustomGCed2> {
  public:
@@ -171,6 +173,28 @@ TEST_F(TestWithHeapWithCustomSpaces, SweepCustomSpace) {
   EXPECT_EQ(0u, g_destructor_callcount);
   PreciseGC();
   EXPECT_EQ(4u, g_destructor_callcount);
+}
+
+namespace {
+template <typename T>
+ConstAddress GetNextObjectAddress(const void* address) {
+  const auto* unaligned = reinterpret_cast<ConstAddress>(address) + sizeof(T) +
+                          sizeof(HeapObjectHeader);
+  return reinterpret_cast<ConstAddress>(
+      RoundUp(reinterpret_cast<uintptr_t>(unaligned), kAllocationGranularity));
+}
+}  // namespace
+
+TEST_F(TestWithHeapWithCustomSpaces, FoldedAllocations) {
+  auto [gced1, gced2] = MakeGarbageCollectedFolded<CustomGCed1, CustomGCed1>(
+      GetHeap()->GetAllocationHandle(), std::forward_as_tuple(42),
+      std::forward_as_tuple(-42));
+  // The allocated objects must be allocated on the fresh page.
+  EXPECT_EQ(reinterpret_cast<Address>(gced2),
+            GetNextObjectAddress<CustomGCed1>(gced1));
+  // Sanity check of the contents in the heap.
+  EXPECT_EQ(42, gced1->i);
+  EXPECT_EQ(-42, gced2->i);
 }
 
 }  // namespace internal
