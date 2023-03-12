@@ -239,5 +239,15 @@ TEST_F(CppgcAllocationTest, AlignToDoubleWordFromAligned) {
   }
 }
 
+TEST_F(CppgcAllocationTest, FoldedAllocations) {
+  auto [gced, array] = MakeGarbageCollectedFolded<GCed, HeapAllocatedArray>(
+      GetAllocationHandle(), std::forward_as_tuple(), std::forward_as_tuple());
+  // The allocated objects must be allocated on the fresh page.
+  auto* address_first = reinterpret_cast<Address>(gced);
+  auto* address_second = reinterpret_cast<Address>(array);
+  EXPECT_EQ(address_second,
+            address_first + sizeof(GCed) + sizeof(HeapObjectHeader));
+}
+
 }  // namespace internal
 }  // namespace cppgc
