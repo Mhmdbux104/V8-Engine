@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659d3d3c_7a354c0f",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-13T11:21:54Z",
+      "side": 1,
+      "message": "multi-line `if`s need braces, and let\u0027s not do the `AsArrayIndex` conversion when it isn\u0027t necessary, so this should be:\n```\n    if (key-\u003eFilterKey(filter)) continue;  // Skip this key.\n    if (skip_indices) {\n      uint32_t index;\n      if (key-\u003eAsArrayIndex(\u0026index)) continue;  // Skip this key.\n    }\n```",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 34
+      },
+      "revId": "81f20def9b0998b385ad43e42e00be7212208d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
