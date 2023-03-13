@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d4663e_d0e2183c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-03-13T13:55:37Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "9f3520d85faadef07380da18cc684ec573221f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2174064_5afe5705",
@@ -24,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8233c8aa_4800930d",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-03-13T13:55:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2174064_5afe5705",
+      "range": {
+        "startLine": 77,
+        "startChar": 12,
+        "endLine": 77,
+        "endChar": 32
+      },
+      "revId": "9f3520d85faadef07380da18cc684ec573221f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e973b99_e136dbfa",
@@ -37,6 +78,24 @@
       "writtenOn": "2023-03-10T14:59:17Z",
       "side": 1,
       "message": "This should set the default_targets to d8, since we only want to build d8 here.",
+      "revId": "9f3520d85faadef07380da18cc684ec573221f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fafe0b5_94e7dd1c",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-03-13T13:55:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e973b99_e136dbfa",
       "revId": "9f3520d85faadef07380da18cc684ec573221f04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
