@@ -176,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8445cde3_cc245d91",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-13T21:50:16Z",
+      "side": 1,
+      "message": "Err, you had updated, I meant it was correct with `if (method \u003d\u003d Undefined || method \u003d\u003d Null)`.",
+      "parentUuid": "7b90b379_e8dd276f",
+      "range": {
+        "startLine": 152,
+        "startChar": 27,
+        "endLine": 152,
+        "endChar": 45
+      },
+      "revId": "c11c525709c4ae3108d0a9e02dc54546c0ecfb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "861830f6_a4b6cceb",
