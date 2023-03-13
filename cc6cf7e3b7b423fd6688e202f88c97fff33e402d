@@ -16,6 +16,75 @@
       "message": "PTAL.\n\nThe builtin code itself (`IntToDecimalString`) went through quite some evolution before reaching its current state. All the infrastructure helpers the CL is adding were needed at some point; I think the final version doesn\u0027t need them all, but I didn\u0027t see a reason to go back and trim them down to the minimal required set -- might as well have that infrastructure for future use.",
       "revId": "cc6cf7e3b7b423fd6688e202f88c97fff33e402d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f734b6bb_3ef4c67d",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-13T14:37:34Z",
+      "side": 1,
+      "message": "I think `Unsigned(-x)` is fine, no undefined behavior risk in Torque :).",
+      "range": {
+        "startLine": 73,
+        "startChar": 45,
+        "endLine": 73,
+        "endChar": 61
+      },
+      "revId": "cc6cf7e3b7b423fd6688e202f88c97fff33e402d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a44c4388_575760e5",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-13T14:37:34Z",
+      "side": 1,
+      "message": "Why not just `\u0026string.chars`?",
+      "range": {
+        "startLine": 85,
+        "startChar": 19,
+        "endLine": 86,
+        "endChar": 28
+      },
+      "revId": "cc6cf7e3b7b423fd6688e202f88c97fff33e402d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de43d288_fe16fdd6",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-13T14:37:34Z",
+      "side": 1,
+      "message": "I guess we should re-consider this default ... or at least make it less ugly/painfull to disable.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 76
+      },
+      "revId": "cc6cf7e3b7b423fd6688e202f88c97fff33e402d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
