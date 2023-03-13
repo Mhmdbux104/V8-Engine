@@ -3623,7 +3623,7 @@ Local<String> Shell::WasmLoadSourceMapCallback(Isolate* isolate,
   return Shell::ReadFile(isolate, path, false).ToLocalChecked();
 }
 
-Local<Context> Shell::CreateEvaluationContext(Isolate* isolate) {
+MaybeLocal<Context> Shell::CreateEvaluationContext(Isolate* isolate) {
   // This needs to be a critical section since this is not thread-safe
   i::ParkedMutexGuard lock_guard(
       reinterpret_cast<i::Isolate*>(isolate)->main_thread_local_isolate(),
@@ -4343,13 +4343,17 @@ void SourceGroup::ExecuteInThread() {
           reinterpret_cast<i::Isolate*>(isolate)->main_thread_local_isolate());
     }
     {
-      Isolate::Scope iscope(isolate);
+      Isolate::Scope isolate_scope(isolate);
       PerIsolateData data(isolate);
       {
         HandleScope scope(isolate);
-        Local<Context> context = Shell::CreateEvaluationContext(isolate);
+        Local<Context> context;
+        if (!Shell::CreateEvaluationContext(isolate).ToLocal(&context)) {
+          DCHECK(isolate->IsExecutionTerminating());
+          return;
+        }
         {
-          Context::Scope cscope(context);
+          Context::Scope context_scope(context);
           InspectorClient inspector_client(context,
                                            Shell::options.enable_inspector);
           PerIsolateData::RealmScope realm_scope(PerIsolateData::Get(isolate));
@@ -4534,7 +4538,7 @@ void Worker::ProcessMessage(std::unique_ptr<SerializationData> data) {
   DCHECK_NOT_NULL(isolate_);
   HandleScope scope(isolate_);
   Local<Context> context = context_.Get(isolate_);
-  Context::Scope cscope(context);
+  Context::Scope context_scope(context);
   Local<Object> global = context->Global();
 
   // Get the message handler.
@@ -4589,15 +4593,18 @@ void Worker::ExecuteInThread() {
   // This is not really a loop, but the loop allows us to break out of this
   // block easily.
   for (bool execute = true; execute; execute = false) {
-    Isolate::Scope iscope(isolate_);
+    Isolate::Scope isolate_scope(isolate_);
     {
       HandleScope scope(isolate_);
       PerIsolateData data(isolate_);
-      Local<Context> context = Shell::CreateEvaluationContext(isolate_);
-      if (context.IsEmpty()) break;
+      Local<Context> context;
+      if (!Shell::CreateEvaluationContext(isolate_).ToLocal(&context)) {
+        DCHECK(isolate_->IsExecutionTerminating());
+        break;
+      }
       context_.Reset(isolate_, context);
       {
-        Context::Scope cscope(context);
+        Context::Scope context_scope(context);
         PerIsolateData::RealmScope realm_scope(PerIsolateData::Get(isolate_));
 
         Local<Object> global = context->Global();
@@ -5021,14 +5028,14 @@ int Shell::RunMain(Isolate* isolate, bool last_run) {
       debug::Coverage::SelectMode(isolate, debug::CoverageMode::kBlockCount);
     }
     HandleScope scope(isolate);
-    Local<Context> context = CreateEvaluationContext(isolate);
+    Local<Context> context = CreateEvaluationContext(isolate).ToLocalChecked();
     bool use_existing_context = last_run && use_interactive_shell();
     if (use_existing_context) {
       // Keep using the same context in the interactive shell.
       evaluation_context_.Reset(isolate, context);
     }
     {
-      Context::Scope cscope(context);
+      Context::Scope context_scope(context);
       InspectorClient inspector_client(context, options.enable_inspector);
       PerIsolateData::RealmScope realm_scope(PerIsolateData::Get(isolate));
       if (!options.isolate_sources[0].Execute(isolate)) success = false;
