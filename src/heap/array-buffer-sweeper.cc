@@ -170,7 +170,8 @@ void ArrayBufferSweeper::RequestSweep(SweepingType type) {
       job_finished_.NotifyAll();
     });
     job_->id_ = task->id();
-    V8::GetCurrentPlatform()->CallOnWorkerThread(std::move(task));
+    V8::GetCurrentPlatform()->PostTaskOnWorkerThread(TaskPriority::kUserVisible,
+                                                     std::move(task));
   } else {
     GCTracer::Scope::ScopeId scope_id =
         type == SweepingType::kYoung ? GCTracer::Scope::YOUNG_ARRAY_BUFFER_SWEEP

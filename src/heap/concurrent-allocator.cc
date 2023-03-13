@@ -75,8 +75,8 @@ void StressConcurrentAllocatorTask::RunInternal() {
 void StressConcurrentAllocatorTask::Schedule(Isolate* isolate) {
   auto task = std::make_unique<StressConcurrentAllocatorTask>(isolate);
   const double kDelayInSeconds = 0.1;
-  V8::GetCurrentPlatform()->CallDelayedOnWorkerThread(std::move(task),
-                                                      kDelayInSeconds);
+  V8::GetCurrentPlatform()->PostDelayedTaskOnWorkerThread(
+      TaskPriority::kUserVisible, std::move(task), kDelayInSeconds);
 }
 
 ConcurrentAllocator::ConcurrentAllocator(LocalHeap* local_heap,

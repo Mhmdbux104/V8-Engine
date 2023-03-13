@@ -216,11 +216,14 @@ void DefaultJobState::CallOnWorkerThread(TaskPriority priority,
                                          std::unique_ptr<Task> task) {
   switch (priority) {
     case TaskPriority::kBestEffort:
-      return platform_->CallLowPriorityTaskOnWorkerThread(std::move(task));
+      return platform_->PostTaskOnWorkerThread(TaskPriority::kBestEffort,
+                                               std::move(task));
     case TaskPriority::kUserVisible:
-      return platform_->CallOnWorkerThread(std::move(task));
+      return platform_->PostTaskOnWorkerThread(TaskPriority::kUserVisible,
+                                               std::move(task));
     case TaskPriority::kUserBlocking:
-      return platform_->CallBlockingTaskOnWorkerThread(std::move(task));
+      return platform_->PostTaskOnWorkerThread(TaskPriority::kUserBlocking,
+                                               std::move(task));
   }
 }
 

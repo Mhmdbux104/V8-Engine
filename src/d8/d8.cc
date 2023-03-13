@@ -5201,7 +5201,8 @@ void Shell::PostForegroundTask(Isolate* isolate, std::unique_ptr<Task> task) {
 }
 
 void Shell::PostBlockingBackgroundTask(std::unique_ptr<Task> task) {
-  g_default_platform->CallBlockingTaskOnWorkerThread(std::move(task));
+  g_default_platform->PostTaskOnWorkerThread(TaskPriority::kUserBlocking,
+                                             std::move(task));
 }
 
 bool Shell::HandleUnhandledPromiseRejections(Isolate* isolate) {

@@ -458,22 +458,26 @@ MaybeHandle<WasmInstanceObject> InstantiateToInstanceObject(
     if (v8_flags.wasm_lazy_compilation &&
         module_object->native_module()
             ->ShouldLazyCompilationMetricsBeReported()) {
-      V8::GetCurrentPlatform()->CallDelayedOnWorkerThread(
+      V8::GetCurrentPlatform()->PostDelayedTaskOnWorkerThread(
+          TaskPriority::kUserVisible,
           std::make_unique<ReportLazyCompilationTimesTask>(
               isolate->async_counters(), module_object->shared_native_module(),
               5),
           5.0);
-      V8::GetCurrentPlatform()->CallDelayedOnWorkerThread(
+      V8::GetCurrentPlatform()->PostDelayedTaskOnWorkerThread(
+          TaskPriority::kUserVisible,
           std::make_unique<ReportLazyCompilationTimesTask>(
               isolate->async_counters(), module_object->shared_native_module(),
               20),
           20.0);
-      V8::GetCurrentPlatform()->CallDelayedOnWorkerThread(
+      V8::GetCurrentPlatform()->PostDelayedTaskOnWorkerThread(
+          TaskPriority::kUserVisible,
           std::make_unique<ReportLazyCompilationTimesTask>(
               isolate->async_counters(), module_object->shared_native_module(),
               60),
           60.0);
-      V8::GetCurrentPlatform()->CallDelayedOnWorkerThread(
+      V8::GetCurrentPlatform()->PostDelayedTaskOnWorkerThread(
+          TaskPriority::kUserVisible,
           std::make_unique<ReportLazyCompilationTimesTask>(
               isolate->async_counters(), module_object->shared_native_module(),
               120),
