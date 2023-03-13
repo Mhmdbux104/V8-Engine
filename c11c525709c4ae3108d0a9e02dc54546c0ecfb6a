@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a012d24c_95560cc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-13T21:30:17Z",
+      "side": 1,
+      "message": "I have added three tests to cover different scenarios with return().",
+      "parentUuid": "c286d5e4_c0153e27",
+      "revId": "c11c525709c4ae3108d0a9e02dc54546c0ecfb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16606c9a_d6f48114",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-03-10T00:35:41Z",
       "side": 1,
       "message": "Please add a comment that `IteratorCloseOnException` should be used to close iterators due to exceptions being thrown.",
+      "revId": "c11c525709c4ae3108d0a9e02dc54546c0ecfb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32579862_496e9f31",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-13T21:30:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16606c9a_d6f48114",
       "revId": "c11c525709c4ae3108d0a9e02dc54546c0ecfb6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +130,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25c48a7a_8fbe1a84",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-13T21:30:17Z",
+      "side": 1,
+      "message": "Done. Does it apply to `IteratorCloseOnException` as well (line 132)?",
+      "parentUuid": "3662b4b4_d3b1acaa",
+      "range": {
+        "startLine": 152,
+        "startChar": 27,
+        "endLine": 152,
+        "endChar": 45
+      },
+      "revId": "c11c525709c4ae3108d0a9e02dc54546c0ecfb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "861830f6_a4b6cceb",
         "filename": "src/builtins/iterator.tq",
         "patchSetId": 5
@@ -105,6 +165,24 @@
       "writtenOn": "2023-03-10T00:35:41Z",
       "side": 1,
       "message": "Not sure what this comment means, is it leftover from the previous refactored state?",
+      "revId": "c11c525709c4ae3108d0a9e02dc54546c0ecfb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae6a4191_aca45046",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-13T21:30:17Z",
+      "side": 1,
+      "message": "Good catch. It came from copying steps of `IteratorCloseOnException` and should be removed here.",
+      "parentUuid": "861830f6_a4b6cceb",
       "revId": "c11c525709c4ae3108d0a9e02dc54546c0ecfb6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +200,24 @@
       "writtenOn": "2023-03-10T00:35:41Z",
       "side": 1,
       "message": "Typo: handled",
+      "revId": "c11c525709c4ae3108d0a9e02dc54546c0ecfb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8f5a2e6_4e0651fc",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-13T21:30:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "015733fc_e3e3adfd",
       "revId": "c11c525709c4ae3108d0a9e02dc54546c0ecfb6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -149,6 +245,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a3cadf7_fe2479dc",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-13T21:30:17Z",
+      "side": 1,
+      "message": "Good point. It is not complaining.",
+      "parentUuid": "84829d8d_80f14cfe",
+      "range": {
+        "startLine": 163,
+        "startChar": 4,
+        "endLine": 163,
+        "endChar": 23
+      },
+      "revId": "c11c525709c4ae3108d0a9e02dc54546c0ecfb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76662b96_8623c610",
@@ -162,6 +282,30 @@
       "writtenOn": "2023-03-10T00:35:41Z",
       "side": 1,
       "message": "Since this try/catch only rethrows, it\u0027s unnecessary.",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 3
+      },
+      "revId": "c11c525709c4ae3108d0a9e02dc54546c0ecfb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dff3f68_68c1fb0a",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-13T21:30:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76662b96_8623c610",
       "range": {
         "startLine": 166,
         "startChar": 0,
