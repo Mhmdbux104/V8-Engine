@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3abf3ac2_0d1761a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-03-13T09:40:33Z",
+      "side": 1,
+      "message": "PTAL.\n\n@olivf mentioned that enabling code alignment for builtin can bring +0.2% gain to the overall score of jetstream2 without near jump optimization.\n\nWe tried to keep both near jump opt and code alignment on builtin in this CL, and pinpoint data shows both improvement and regression on some subcases, but only some variance to overall score:\nhttps://pinpoint-dot-chromeperf.appspot.com/job/12cf6e14060000\nhttps://pinpoint-dot-chromeperf.appspot.com/job/1200536c060000\n\nHowever, this CL also brings +70kb code size by code alignment, but we might be able to reduce this cost by introducing builtin PGO (code alignment only to hot blocks). Considering the perf and code size, do you think we should enable code alignment without PGO at first or try to add PGO in this CL?",
+      "revId": "77a09b767161c0e2887114ddd3ca76a0c729d8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
