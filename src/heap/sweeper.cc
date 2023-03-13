@@ -854,7 +854,7 @@ class PromotedPageRecordMigratedSlotVisitor
  protected:
   inline void RecordMigratedSlot(HeapObject host, MaybeObject value,
                                  Address slot) {
-    DCHECK(!host.InWritableSharedSpace());
+    DCHECK(!host.InWritableSharedSpaceX());
     DCHECK(!Heap::InYoungGeneration(host));
     DCHECK(!MemoryChunk::FromHeapObject(host)->SweepingDone());
     if (value->IsStrongOrWeak()) {
@@ -893,7 +893,7 @@ class PromotedPageRecordMigratedSlotVisitor
 #ifdef THREAD_SANITIZER
     value_chunk->SynchronizedHeapLoad();
 #endif  // THREAD_SANITIZER
-    if (!value_chunk->InWritableSharedSpace()) return;
+    if (!value_chunk->InWritableSharedSpaceX()) return;
     RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(
         MemoryChunk::FromHeapObject(host), slot);
   }
