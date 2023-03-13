@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "763e7483_d79e19a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-03-13T12:02:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b256134_d14ca3e0",
+      "range": {
+        "startLine": 9,
+        "startChar": 29,
+        "endLine": 9,
+        "endChar": 35
+      },
+      "revId": "8367bc247bdef534a7918e83d7e1c3343a3d753d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7ea724d3_ac7533d0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -71,6 +95,30 @@
       "writtenOn": "2023-03-13T11:50:20Z",
       "side": 1,
       "message": "nit: please move this comment to the caller where `kSkipWriteBarrier` is passed.",
+      "range": {
+        "startLine": 8036,
+        "startChar": 4,
+        "endLine": 8038,
+        "endChar": 50
+      },
+      "revId": "8367bc247bdef534a7918e83d7e1c3343a3d753d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "220a67e2_5730266e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8038,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-03-13T12:02:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0d6caae_130cf0bd",
       "range": {
         "startLine": 8036,
         "startChar": 4,
