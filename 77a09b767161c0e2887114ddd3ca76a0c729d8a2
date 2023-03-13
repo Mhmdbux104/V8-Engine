@@ -16,6 +16,93 @@
       "message": "PTAL.\n\n@olivf mentioned that enabling code alignment for builtin can bring +0.2% gain to the overall score of jetstream2 without near jump optimization.\n\nWe tried to keep both near jump opt and code alignment on builtin in this CL, and pinpoint data shows both improvement and regression on some subcases, but only some variance to overall score:\nhttps://pinpoint-dot-chromeperf.appspot.com/job/12cf6e14060000\nhttps://pinpoint-dot-chromeperf.appspot.com/job/1200536c060000\n\nHowever, this CL also brings +70kb code size by code alignment, but we might be able to reduce this cost by introducing builtin PGO (code alignment only to hot blocks). Considering the perf and code size, do you think we should enable code alignment without PGO at first or try to add PGO in this CL?",
       "revId": "77a09b767161c0e2887114ddd3ca76a0c729d8a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccea309b_1900440a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-13T16:19:18Z",
+      "side": 1,
+      "message": "The pinpoint results don\u0027t look like an improvement, but I think we can try it out to land the change and see what happens. Did you check if the jump targets are actually aligned at runtime?",
+      "parentUuid": "3abf3ac2_0d1761a9",
+      "revId": "77a09b767161c0e2887114ddd3ca76a0c729d8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3def19d6_2b98c175",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-13T16:19:18Z",
+      "side": 1,
+      "message": "This is fairly inefficient, how about `std::map::upper_bound`?",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 35
+      },
+      "revId": "77a09b767161c0e2887114ddd3ca76a0c729d8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f8b6d6d_00326d85",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-13T16:19:18Z",
+      "side": 1,
+      "message": "`operand`? Also in the variable names below.",
+      "range": {
+        "startLine": 563,
+        "startChar": 29,
+        "endLine": 563,
+        "endChar": 35
+      },
+      "revId": "77a09b767161c0e2887114ddd3ca76a0c729d8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cd16803_3dfca741",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-13T16:19:18Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the actual upper bound for the increase. For example, let\u0027s say we have this situation:\n```\n  pos%64\u003d\u003d32     pos%64\u003d\u003d0\n  |              |\n  jmp \u003csome code\u003e \u003cloop_header\u003e \u003csome code\u003e \u003ctarget\u003e\n  |-------32-----|\n  |--------------------64------------------|\n```\nIf I read the code correctly, then the jump distance could increase to `96` if we start from a more aligned address:\n```\n  pos%64\u003d\u003d0                        pos%64\u003d\u003d0\n  |                                |\n  jmp \u003csome code\u003e \u003c32 byte padding\u003e \u003cloop_header\u003e \u003csome code\u003e \u003ctarget\u003e\n  |-------32-----|\n  |---------------64---------------|\n  |-----------------------------96---------------------------|\n```\nIt doesn\u0027t matter really in the end because the near jump limit is a power of 2 again, so the cases where the computation is off, we would not have exceeded the limit either way. Given that, I think we can just write\n```\nint cur_jmp_length_max_increase \u003d max_align_in_jmp_range;\n```\nand we would not really lose anything, but make the code easier to understand.",
+      "range": {
+        "startLine": 581,
+        "startChar": 8,
+        "endLine": 581,
+        "endChar": 80
+      },
+      "revId": "77a09b767161c0e2887114ddd3ca76a0c729d8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
