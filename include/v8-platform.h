@@ -13,6 +13,7 @@
 #include <memory>
 #include <string>
 
+#include "v8-source-location.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
 
 namespace v8 {
@@ -972,9 +973,28 @@ class Platform {
       Isolate* isolate) = 0;
 
   /**
+   * Schedules a task with |priority| to be invoked on a worker thread.
+   */
+  virtual void PostTaskOnWorkerThread(
+      TaskPriority priority, std::unique_ptr<Task> task,
+      const SourceLocation& location = SourceLocation::Current()) {}
+
+  /**
+   * Schedules a task with |priority| to be invoked on a worker thread after
+   * |delay_in_seconds| expires.
+   */
+  virtual void PostDelayedTaskOnWorkerThread(
+      TaskPriority priority, std::unique_ptr<Task> task,
+      double delay_in_seconds,
+      const SourceLocation& location = SourceLocation::Current()) {}
+
+  /**
    * Schedules a task to be invoked on a worker thread.
    */
-  virtual void CallOnWorkerThread(std::unique_ptr<Task> task) = 0;
+  virtual void CallOnWorkerThread(std::unique_ptr<Task> task) {
+    PostTaskOnWorkerThread(TaskPriority::kUserVisible, std::move(task),
+                           SourceLocation::Current());
+  }
 
   /**
    * Schedules a task that blocks the main thread to be invoked with
@@ -1000,7 +1020,10 @@ class Platform {
    * expires.
    */
   virtual void CallDelayedOnWorkerThread(std::unique_ptr<Task> task,
-                                         double delay_in_seconds) = 0;
+                                         double delay_in_seconds) {
+    PostDelayedTaskOnWorkerThread(TaskPriority::kUserVisible, std::move(task),
+                                  delay_in_seconds, SourceLocation::Current());
+  }
 
   /**
    * Returns true if idle tasks are enabled for the given |isolate|.
@@ -1053,7 +1076,8 @@ class Platform {
    */
   virtual std::unique_ptr<JobHandle> PostJob(
       TaskPriority priority, std::unique_ptr<JobTask> job_task) {
-    auto handle = CreateJob(priority, std::move(job_task));
+    auto handle =
+        CreateJobImpl(priority, std::move(job_task), SourceLocation::Current());
     handle->NotifyConcurrencyIncrease();
     return handle;
   }
@@ -1072,7 +1096,10 @@ class Platform {
    * }
    */
   virtual std::unique_ptr<JobHandle> CreateJob(
-      TaskPriority priority, std::unique_ptr<JobTask> job_task) = 0;
+      TaskPriority priority, std::unique_ptr<JobTask> job_task) {
+    return CreateJobImpl(priority, std::move(job_task),
+                         SourceLocation::Current());
+  }
 
   /**
    * Monotonically increasing time in seconds from an arbitrary fixed point in
@@ -1142,6 +1169,12 @@ class Platform {
    * nothing special needed.
    */
   V8_EXPORT static double SystemClockTimeMillis();
+
+  virtual std::unique_ptr<JobHandle> CreateJobImpl(
+      TaskPriority priority, std::unique_ptr<JobTask> job_task,
+      const SourceLocation& location) {
+    return nullptr;
+  }
 };
 
 }  // namespace v8
