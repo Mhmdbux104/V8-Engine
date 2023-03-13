@@ -712,6 +712,7 @@ class DebugWrapper {
         debugEvent = this.DebugEvent.OOM;
         break;
       case "other":
+      case "step":
         debugEvent = this.DebugEvent.Break;
         break;
       case "ambiguous":
