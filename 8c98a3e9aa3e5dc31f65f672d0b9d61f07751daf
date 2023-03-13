@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d6e1776_2a90e106",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-03-13T23:28:34Z",
+      "side": 1,
+      "message": "mlippautz@ can you take a look? This solution passes the tests, but I have just a little background in shared strings, so I don\u0027t know if the correct return value is `kString`, `kOtherInternal`, or something else.",
+      "revId": "8c98a3e9aa3e5dc31f65f672d0b9d61f07751daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
