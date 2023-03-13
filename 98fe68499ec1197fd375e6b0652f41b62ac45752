@@ -100,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88172361_f903b9c8",
+        "filename": "src/builtins/iterator-from.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-13T14:39:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9fba6e59_2452d6e7",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "98fe68499ec1197fd375e6b0652f41b62ac45752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c381c164_d006abf8",
@@ -237,6 +261,30 @@
       "side": 1,
       "message": "Yeah \"valid\" is not a great name. `JSIteratorFromWrapper` is worse because of the position of \"From\". Open to other suggestions... `JSWrappedValidIterator`?",
       "parentUuid": "930d0d9c_5cd2d562",
+      "range": {
+        "startLine": 1291,
+        "startChar": 6,
+        "endLine": 1291,
+        "endChar": 28
+      },
+      "revId": "98fe68499ec1197fd375e6b0652f41b62ac45752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efbc8a63_ffe338b2",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-13T14:39:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95958e34_ee64c99c",
       "range": {
         "startLine": 1291,
         "startChar": 6,
