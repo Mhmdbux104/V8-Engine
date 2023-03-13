@@ -50,6 +50,121 @@
       "message": "Handing over to Tobias, I\u0027m generally handing out my current work as I\u0027m in the process of leaving the team. Thank you for your contributions!",
       "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35343727_1066514f",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-13T15:41:23Z",
+      "side": 1,
+      "message": "`will`?",
+      "range": {
+        "startLine": 516,
+        "startChar": 25,
+        "endLine": 516,
+        "endChar": 29
+      },
+      "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09993c45_6ab7bc94",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-13T15:41:23Z",
+      "side": 1,
+      "message": "Such conversions are actually semantically relevant, since the corresponding 64-to-32 bit conversion is implicit. Therefore, the input could have data in the upper bits, which are wrongly ignored here. Therefore, we could end up merging operations that are not the same. For example, given a signed 64bit integer `x`, we could fold together `mem[a + static_cast\u003cuint32_t\u003e(x)]` and `mem[a + x + 16]`. Such a pattern is admittedly not likely, but I think we should be rather careful here.",
+      "range": {
+        "startLine": 1043,
+        "startChar": 34,
+        "endLine": 1043,
+        "endChar": 55
+      },
+      "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015cbcac_31599ccc",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-13T15:41:23Z",
+      "side": 1,
+      "message": "This can add the right-hand side of a subtraction to possible bases even though it is negated. Doesn\u0027t this mean we lose the information which elements of `bases` are negated and which ones are not? For example, we might wrongly optimize `mem[a + x]` and `mem[a + 16 - x]`.\nIn general, I think it would be better if we only match simple patterns here and do everything else using reductions in `MachineOperatorReducer` or similar to get the graph into an easy to match shape.",
+      "range": {
+        "startLine": 1087,
+        "startChar": 4,
+        "endLine": 1087,
+        "endChar": 60
+      },
+      "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a05aa96d_e221d6b0",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-13T15:41:23Z",
+      "side": 1,
+      "message": "This name is hard to understand. Maybe merge this function with `StoreLoadOffset0`, since they don\u0027t make sense in isolation anyway?",
+      "range": {
+        "startLine": 1099,
+        "startChar": 19,
+        "endLine": 1099,
+        "endChar": 35
+      },
+      "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0369dc0_84d7970f",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-13T15:41:23Z",
+      "side": 1,
+      "message": "I think this could just be:\n```\nreturn right_bases.size() \u003d\u003d other.right_bases.size() \n            \u0026\u0026 left_bases \u003d\u003d other.left_bases \n           \u0026\u0026 right_bases \u003d\u003d other.right_bases;\n```\nThe size check in the beginning is to make sure that we first compare both sizes, as in your code.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 16
+      },
+      "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
