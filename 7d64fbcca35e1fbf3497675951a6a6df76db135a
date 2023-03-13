@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff781a6c_778f00e7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5668,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-13T10:46:05Z",
+      "side": 1,
+      "message": "OK, I\u0027ll keep the `TODO` for now then and figure it out in some follow-up CL.",
+      "parentUuid": "03f0b9d2_b5b74f50",
+      "range": {
+        "startLine": 5668,
+        "startChar": 5,
+        "endLine": 5668,
+        "endChar": 19
+      },
+      "revId": "7d64fbcca35e1fbf3497675951a6a6df76db135a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "808f12fe_1d17d1a6",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "There is a file called `wasm-compiler-definitions.h`.",
       "parentUuid": "808f12fe_1d17d1a6",
+      "range": {
+        "startLine": 8754,
+        "startChar": 13,
+        "endLine": 8754,
+        "endChar": 77
+      },
+      "revId": "7d64fbcca35e1fbf3497675951a6a6df76db135a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42219b2e_b2ca42d3",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8754,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-13T10:46:05Z",
+      "side": 1,
+      "message": "Hm, I decided to now just merge it into `source-position.h` as otherwise I\u0027d add more header dependencies for `wasm-compiler-definitions.h`.\nIn the end, we should be fine adding simple things for wasm to some non-wasm headers if we want to treat wasm as a first class citizen of turbofan and V8 anyways. 😊",
+      "parentUuid": "36e303e0_60aa5c5b",
       "range": {
         "startLine": 8754,
         "startChar": 13,

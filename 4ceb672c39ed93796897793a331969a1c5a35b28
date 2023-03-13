@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39206fc6_52cc3ae7",
+        "filename": "src/codegen/source-position.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-13T10:46:05Z",
+      "side": 1,
+      "message": "This looks very much like `InliningPosition` and the types are the same. However, their meaning is still different in what the members encode, so I feel a bit reluctant of sharing the same struct for it.",
+      "revId": "4ceb672c39ed93796897793a331969a1c5a35b28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
