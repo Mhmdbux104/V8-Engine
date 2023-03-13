@@ -34,6 +34,24 @@
       "parentUuid": "3337e47e_71792da7",
       "revId": "b6fc06e26a1b2f15fe94f173c506e20aebbf850a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75cf3a30_c8dec4b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-13T08:06:20Z",
+      "side": 1,
+      "message": "There\u0027s downsides though as well:\n1. Possibly delay another GC cycle as we may miss the DA in the same cycle this way.\n2. Yet another case where the marker is not read-only. We already have that with DA, but now we also need to write the map and transition properly (publish state via map write). There\u0027s precendent with this array type but I am very reluctant to add more code like that to the marker. \n\n(I don\u0027t think the mutex is a problem as it\u0027s merely used to move a whole vector backing.)\n\nI like that the weakening-handle doesn\u0027t require keeping state around though.",
+      "parentUuid": "dc814326_0a0ee6a8",
+      "revId": "b6fc06e26a1b2f15fe94f173c506e20aebbf850a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
