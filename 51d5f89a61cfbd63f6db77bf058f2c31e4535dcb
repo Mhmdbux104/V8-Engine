@@ -46,6 +46,30 @@
       },
       "revId": "51d5f89a61cfbd63f6db77bf058f2c31e4535dcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b4826c4_4d00c474",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 14488,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-03-13T20:18:50Z",
+      "side": 1,
+      "message": "Just marking as resolved (hadn\u0027t checked the resolved checkmark in the previous reply)",
+      "parentUuid": "37a25afb_749f4085",
+      "range": {
+        "startLine": 14479,
+        "startChar": 0,
+        "endLine": 14488,
+        "endChar": 17
+      },
+      "revId": "51d5f89a61cfbd63f6db77bf058f2c31e4535dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
