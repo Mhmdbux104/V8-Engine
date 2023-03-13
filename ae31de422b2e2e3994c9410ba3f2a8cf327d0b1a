@@ -33,6 +33,23 @@
       "message": "Hi Tobias, Maya,\n\nCould you please take a look?\n\nThanks!",
       "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "940e9b10_04603ceb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-13T14:11:08Z",
+      "side": 1,
+      "message": "Handing over to Tobias, I\u0027m generally handing out my current work as I\u0027m in the process of leaving the team. Thank you for your contributions!",
+      "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
