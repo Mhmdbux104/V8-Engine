@@ -63,6 +63,30 @@
       },
       "revId": "544115da543731043ded78b2d6ebaa7f4d714365",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8985ba21_eb59cce2",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2023-03-13T08:22:06Z",
+      "side": 1,
+      "message": "I see. That makes sense. Thanks.",
+      "parentUuid": "ac7ea298_f1d09ac7",
+      "range": {
+        "startLine": 638,
+        "startChar": 11,
+        "endLine": 638,
+        "endChar": 52
+      },
+      "revId": "544115da543731043ded78b2d6ebaa7f4d714365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
