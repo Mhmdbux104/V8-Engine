@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc47063_2b7b6e5c",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-03-13T14:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4325800e_11bc64aa",
+      "revId": "4b043a8c810d4e7a39de0ce14e837aa371ec9b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4ab9419_22f00c17",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-03-13T13:26:20Z",
       "side": 1,
       "message": "... and `MakeWeak()` is actually supposed to return `TNode\u003cHeapObjectReference\u003e` as the results can\u0027t be a Smi. Please update it too.",
+      "revId": "4b043a8c810d4e7a39de0ce14e837aa371ec9b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a35472e1_5e617650",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3061,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-03-13T14:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4ab9419_22f00c17",
       "revId": "4b043a8c810d4e7a39de0ce14e837aa371ec9b03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be797b7_734084a7",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3128,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-03-13T14:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "707dde0f_e4bb076f",
+      "range": {
+        "startLine": 3128,
+        "startChar": 8,
+        "endLine": 3128,
+        "endChar": 19
+      },
+      "revId": "4b043a8c810d4e7a39de0ce14e837aa371ec9b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a459b29_18f9ef08",
@@ -88,6 +148,30 @@
       "writtenOn": "2023-03-13T13:26:20Z",
       "side": 1,
       "message": "Here and below: I\u0027ve just noticed that this could even be made `HeapObjectReference`.",
+      "range": {
+        "startLine": 363,
+        "startChar": 12,
+        "endLine": 363,
+        "endChar": 23
+      },
+      "revId": "4b043a8c810d4e7a39de0ce14e837aa371ec9b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f393f5_3b89469a",
+        "filename": "src/ic/accessor-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-03-13T14:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a459b29_18f9ef08",
       "range": {
         "startLine": 363,
         "startChar": 12,
