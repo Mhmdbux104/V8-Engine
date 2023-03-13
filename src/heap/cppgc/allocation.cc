@@ -68,5 +68,21 @@ CPPGC_FORCE_ALWAYS_INLINE void* MakeGarbageCollectedTraitInternal::Allocate(
       size, alignment, index, space_index);
 }
 
+CPPGC_FORCE_ALWAYS_INLINE
+void MakeGarbageCollectedTraitInternal::AllocateMany(
+    cppgc::AllocationHandle& handle, std::initializer_list<GCInfoIndex> gcinfos,
+    size_t* sizes, void** results) {
+  static_cast<ObjectAllocator&>(handle).AllocateObjects(gcinfos, sizes,
+                                                        results);
+}
+
+CPPGC_FORCE_ALWAYS_INLINE
+void MakeGarbageCollectedTraitInternal::AllocateMany(
+    cppgc::AllocationHandle& handle, CustomSpaceIndex space,
+    std::initializer_list<GCInfoIndex> gcinfos, size_t* sizes, void** results) {
+  static_cast<ObjectAllocator&>(handle).AllocateObjects(gcinfos, space, sizes,
+                                                        results);
+}
+
 }  // namespace internal
 }  // namespace cppgc
