@@ -46,6 +46,30 @@
       },
       "revId": "827d9faa0776717beb3845cda11722fac22651c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c024719b_5fecc41b",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-13T08:09:54Z",
+      "side": 1,
+      "message": "It\u0027s about moving into a direction where we can test things in isolation. The existing tests setup a whole Isolate for testing observers. This is not the preferred setup.\n\nAdding another dependency on Heap from Space doesn\u0027t make this better.",
+      "parentUuid": "db80ba1f_0db78775",
+      "range": {
+        "startLine": 129,
+        "startChar": 11,
+        "endLine": 129,
+        "endChar": 12
+      },
+      "revId": "827d9faa0776717beb3845cda11722fac22651c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
