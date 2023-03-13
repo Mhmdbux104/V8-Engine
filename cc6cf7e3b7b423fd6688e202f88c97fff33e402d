@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dabfa195_1e4b2090",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-13T15:38:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f734b6bb_3ef4c67d",
+      "range": {
+        "startLine": 73,
+        "startChar": 45,
+        "endLine": 73,
+        "endChar": 61
+      },
+      "revId": "cc6cf7e3b7b423fd6688e202f88c97fff33e402d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a44c4388_575760e5",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "544d132a_2e8669bd",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-13T15:38:15Z",
+      "side": 1,
+      "message": "Done. (Because I didn\u0027t know getting a slice was that easy.)",
+      "parentUuid": "a44c4388_575760e5",
+      "range": {
+        "startLine": 85,
+        "startChar": 19,
+        "endLine": 86,
+        "endChar": 28
+      },
+      "revId": "cc6cf7e3b7b423fd6688e202f88c97fff33e402d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de43d288_fe16fdd6",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-03-13T14:37:34Z",
       "side": 1,
       "message": "I guess we should re-consider this default ... or at least make it less ugly/painfull to disable.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 76
+      },
+      "revId": "cc6cf7e3b7b423fd6688e202f88c97fff33e402d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2def8ea9_7e6cc6d7",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-13T15:38:15Z",
+      "side": 1,
+      "message": "No disagreement here; that said I\u0027m OK with the current state of things.",
+      "parentUuid": "de43d288_fe16fdd6",
       "range": {
         "startLine": 92,
         "startChar": 0,
