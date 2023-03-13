@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f43060_821844d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-03-13T13:10:35Z",
+      "side": 1,
+      "message": "Thank you for your comments!",
+      "parentUuid": "12cdfde9_28ccb548",
+      "revId": "04a72816cd76ab08400f132fa5bdaad763e79161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a69d958_f97636fe",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63175554_2cd81335",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2377,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-03-13T13:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a69d958_f97636fe",
+      "revId": "04a72816cd76ab08400f132fa5bdaad763e79161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0de1dca9_ead1d918",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-03-09T19:01:45Z",
       "side": 1,
       "message": "Please keep the existing MakeWeak(). It\u0027s generally safer to let CSA know which nodes contain tagged values.",
+      "revId": "04a72816cd76ab08400f132fa5bdaad763e79161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ceb479c_0e49a444",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2390,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-03-13T13:10:35Z",
+      "side": 1,
+      "message": "The purpose here is to change Word64Or to Word32Or. I will add this kind of reduction to Turbofan instead.",
+      "parentUuid": "0de1dca9_ead1d918",
       "revId": "04a72816cd76ab08400f132fa5bdaad763e79161",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3086f2a0_d3781d91",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1401,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-03-13T13:10:35Z",
+      "side": 1,
+      "message": "Thanks! I will try this in a separate CL.",
+      "parentUuid": "4ac3451b_78028548",
+      "revId": "04a72816cd76ab08400f132fa5bdaad763e79161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a61ebb2_cd1a305f",
@@ -117,6 +189,24 @@
       "writtenOn": "2023-03-09T19:01:45Z",
       "side": 1,
       "message": "Please add \n```\nCSA_DCHECK(this, IsMap(GetHeapObjectAssumeWeak(weak_lookup_start_object_map)));\n```\n it\u0027ll do both IsWeakOrCleared and IsNotCleared checks.",
+      "revId": "04a72816cd76ab08400f132fa5bdaad763e79161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad0d8dfd_4feb76fc",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-03-13T13:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a61ebb2_cd1a305f",
       "revId": "04a72816cd76ab08400f132fa5bdaad763e79161",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -144,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94b0cd80_3e5f72ed",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-03-13T13:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a56a159_0dcc8d47",
+      "range": {
+        "startLine": 92,
+        "startChar": 12,
+        "endLine": 92,
+        "endChar": 29
+      },
+      "revId": "04a72816cd76ab08400f132fa5bdaad763e79161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61d56763_72d27ab9",
@@ -157,6 +271,30 @@
       "writtenOn": "2023-03-09T19:01:45Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 127,
+        "startChar": 14,
+        "endLine": 127,
+        "endChar": 31
+      },
+      "revId": "04a72816cd76ab08400f132fa5bdaad763e79161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7171a85_546007f4",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-03-13T13:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61d56763_72d27ab9",
       "range": {
         "startLine": 127,
         "startChar": 14,
