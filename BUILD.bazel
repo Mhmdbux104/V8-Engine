@@ -448,6 +448,7 @@ filegroup(
     name = "v8_config_headers_files",
     srcs = [
         "include/v8-platform.h",
+        "include/v8-source-location.h",
         "include/v8config.h",
     ],
 )
