@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a9c6b00_d6c478c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-13T09:42:55Z",
+      "side": 1,
+      "message": "Did an initial pass. All looks good. I guess the plan is to only land it in combination with the other construct mentioned in the design doc?",
+      "revId": "6c9426e71e7c907075c21af73ff110ed3c9d9464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07fd1295_5e8d5754",
+        "filename": "include/cppgc/allocation.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-13T09:42:55Z",
+      "side": 1,
+      "message": "See `MakeGarabgeCollected()` with `AdditionalBytes` above for details.\n\n(I think it\u0027s nice that you preserved the same semantics.)",
+      "range": {
+        "startLine": 452,
+        "startChar": 21,
+        "endLine": 452,
+        "endChar": 22
+      },
+      "revId": "6c9426e71e7c907075c21af73ff110ed3c9d9464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
