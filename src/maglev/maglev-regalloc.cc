@@ -724,14 +724,17 @@ void StraightForwardRegisterAllocator::AllocateNode(Node* node) {
     printing_visitor_->os() << "\n";
   }
 
-  // All the temporaries should be free by the end. The exception is the node
-  // result, which could be written into a register that was previously
-  // considered a temporary.
-  DCHECK_EQ(general_registers_.free() |
-                (node->general_temporaries() - GetNodeResultRegister(node)),
+  // Result register should not be in temporaries.
+  DCHECK_IMPLIES(GetNodeResultRegister(node) != Register::no_reg(),
+                 !node->general_temporaries().has(GetNodeResultRegister(node)));
+  DCHECK_IMPLIES(
+      GetNodeResultDoubleRegister(node) != DoubleRegister::no_reg(),
+      !node->double_temporaries().has(GetNodeResultDoubleRegister(node)));
+
+  // All the temporaries should be free by the end.
+  DCHECK_EQ(general_registers_.free() | node->general_temporaries(),
             general_registers_.free());
-  DCHECK_EQ(double_registers_.free() | (node->double_temporaries() -
-                                        GetNodeResultDoubleRegister(node)),
+  DCHECK_EQ(double_registers_.free() | node->double_temporaries(),
             double_registers_.free());
   general_registers_.clear_blocked();
   double_registers_.clear_blocked();
@@ -1593,9 +1596,11 @@ RegisterT StraightForwardRegisterAllocator::PickRegisterToFree(
 }
 
 template <typename RegisterT>
-RegisterT StraightForwardRegisterAllocator::FreeUnblockedRegister() {
+RegisterT StraightForwardRegisterAllocator::FreeUnblockedRegister(
+    RegListBase<RegisterT> reserved) {
   RegisterFrameState<RegisterT>& registers = GetRegisterFrameState<RegisterT>();
-  RegisterT best = PickRegisterToFree<RegisterT>(registers.blocked());
+  RegisterT best =
+      PickRegisterToFree<RegisterT>(registers.blocked() | reserved);
   DCHECK(best.is_valid());
   DCHECK(!registers.is_blocked(best));
   DropRegisterValue(registers, best);
@@ -1639,18 +1644,7 @@ void StraightForwardRegisterAllocator::EnsureFreeRegisterAtEnd(
     const compiler::InstructionOperand& hint) {
   RegisterFrameState<RegisterT>& registers = GetRegisterFrameState<RegisterT>();
   // If we still have free registers, pick one of those.
-  if (!registers.free().is_empty()) {
-    // Make sure that at least one of the free registers is not blocked; this
-    // effectively means freeing up a temporary.
-    if (registers.unblocked_free().is_empty()) {
-      RegisterT reg = GetRegisterHint<RegisterT>(hint);
-      if (!registers.free().has(reg)) {
-        reg = registers.free().first();
-      }
-      registers.unblock(reg);
-    }
-    return;
-  }
+  if (!registers.unblocked_free().is_empty()) return;
 
   // If the current node is a last use of an input, pick a register containing
   // the input. Prefer the hint register if available.
@@ -1661,7 +1655,8 @@ void StraightForwardRegisterAllocator::EnsureFreeRegisterAtEnd(
     return;
   }
   for (RegisterT reg : registers.blocked()) {
-    if (IsCurrentNodeLastUseOf(registers.GetValue(reg))) {
+    if (!registers.free().has(reg) &&
+        IsCurrentNodeLastUseOf(registers.GetValue(reg))) {
       DropRegisterValueAtEnd(reg);
       return;
     }
@@ -1836,6 +1831,31 @@ void StraightForwardRegisterAllocator::AssignFixedTemporaries(NodeBase* node) {
   AssignFixedTemporaries(double_registers_, node);
 }
 
+namespace {
+template <typename RegisterT>
+RegisterT MaybeGetFixedResultRegister(NodeBase* node) {
+  if (!node->Is<ValueNode>()) return RegisterT::no_reg();
+  compiler::UnallocatedOperand operand = compiler::UnallocatedOperand::cast(
+      node->Cast<ValueNode>()->result().operand());
+  if constexpr (std::is_same_v<RegisterT, Register>) {
+    if (operand.extended_policy() ==
+        compiler::UnallocatedOperand::FIXED_REGISTER) {
+      return Register::from_code(operand.fixed_register_index());
+    }
+  } else {
+#ifdef DEBUG
+    bool result_is_double = std::is_same_v<RegisterT, DoubleRegister>;
+    DCHECK(result_is_double);
+#endif
+    if (operand.extended_policy() ==
+        compiler::UnallocatedOperand::FIXED_FP_REGISTER) {
+      return DoubleRegister::from_code(operand.fixed_register_index());
+    }
+  }
+  return RegisterT::no_reg();
+}
+}  // namespace
+
 template <typename RegisterT>
 void StraightForwardRegisterAllocator::AssignArbitraryTemporaries(
     RegisterFrameState<RegisterT>& registers, NodeBase* node) {
@@ -1847,7 +1867,10 @@ void StraightForwardRegisterAllocator::AssignArbitraryTemporaries(
   DCHECK(temporaries.is_empty());
   int remaining_temporaries_needed = num_temporaries_needed;
 
+  RegisterT fixed_result_register =
+      MaybeGetFixedResultRegister<RegisterT>(node);
   for (RegisterT reg : registers.unblocked_free()) {
+    if (reg == fixed_result_register) continue;
     registers.block(reg);
     DCHECK(!temporaries.has(reg));
     temporaries.set(reg);
@@ -1857,7 +1880,7 @@ void StraightForwardRegisterAllocator::AssignArbitraryTemporaries(
   // Free extra registers if necessary.
   for (int i = 0; i < remaining_temporaries_needed; ++i) {
     DCHECK(registers.UnblockedFreeIsEmpty());
-    RegisterT reg = FreeUnblockedRegister<RegisterT>();
+    RegisterT reg = FreeUnblockedRegister<RegisterT>({fixed_result_register});
     registers.block(reg);
     DCHECK(!temporaries.has(reg));
     temporaries.set(reg);
