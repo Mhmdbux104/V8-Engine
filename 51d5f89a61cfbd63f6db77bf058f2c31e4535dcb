@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a0cf663_70156eaf",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 14488,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-13T13:33:29Z",
+      "side": 1,
+      "message": "- Let\u0027s use the same tests as in `ProxyGetPropertyNames` but just the proxy trap added\n- Most importantly let\u0027s use the values at the limit of array index (2**32-1)",
+      "range": {
+        "startLine": 14479,
+        "startChar": 0,
+        "endLine": 14488,
+        "endChar": 17
+      },
+      "revId": "51d5f89a61cfbd63f6db77bf058f2c31e4535dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
