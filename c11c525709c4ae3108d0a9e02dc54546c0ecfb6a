@@ -152,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b90b379_e8dd276f",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-13T21:49:48Z",
+      "side": 1,
+      "message": "Actually I was wrong, what you wrote is correct. I had misread the `GetMethod` abstract operation. So this CL is correct as written.",
+      "parentUuid": "25c48a7a_8fbe1a84",
+      "range": {
+        "startLine": 152,
+        "startChar": 27,
+        "endLine": 152,
+        "endChar": 45
+      },
+      "revId": "c11c525709c4ae3108d0a9e02dc54546c0ecfb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "861830f6_a4b6cceb",
