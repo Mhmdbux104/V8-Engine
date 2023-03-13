@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9002f7b4_9daa36ef",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-13T10:40:39Z",
+      "side": 0,
+      "message": "self-review: must restore this section for `!Is64()`!",
+      "range": {
+        "startLine": 115,
+        "startChar": 8,
+        "endLine": 115,
+        "endChar": 19
+      },
+      "revId": "808520719dfa2b9ea2bf909cc20bb5158c72ba26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
