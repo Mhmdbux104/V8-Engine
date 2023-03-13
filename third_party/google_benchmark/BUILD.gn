@@ -38,7 +38,6 @@ if (v8_enable_google_benchmark) {
       "src/src/benchmark_register.h",
       "src/src/benchmark_runner.cc",
       "src/src/benchmark_runner.h",
-      "src/src/check.cc",
       "src/src/check.h",
       "src/src/colorprint.cc",
       "src/src/colorprint.h",
