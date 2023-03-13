@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "aa405b62bab4bd84949334fb7808e4a4e98a62c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88dc6135_7d87ef4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-13T11:53:13Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "aa405b62bab4bd84949334fb7808e4a4e98a62c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86aa0948_a8301768",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-13T11:53:13Z",
+      "side": 1,
+      "message": "optional nit: could replace this with `return IsOutOfBounds();`",
+      "range": {
+        "startLine": 250,
+        "startChar": 2,
+        "endLine": 252,
+        "endChar": 23
+      },
+      "revId": "aa405b62bab4bd84949334fb7808e4a4e98a62c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
