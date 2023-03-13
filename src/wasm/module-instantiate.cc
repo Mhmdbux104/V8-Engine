@@ -27,6 +27,7 @@
 #include "src/wasm/wasm-opcodes-inl.h"
 #include "src/wasm/wasm-subtyping.h"
 #include "src/wasm/wasm-value.h"
+#include "src/wasm/well-known-imports.h"
 
 #define TRACE(...)                                          \
   do {                                                      \
@@ -265,6 +266,7 @@ class InstanceBuilder {
   std::vector<Handle<WasmTagObject>> tags_wrappers_;
   Handle<WasmExportedFunction> start_function_;
   std::vector<SanitizedImport> sanitized_imports_;
+  std::vector<compiler::WellKnownImport> well_known_imports_;
   // We pass this {Zone} to the temporary {WasmFullDecoder} we allocate during
   // each call to {EvaluateConstantExpression}. This has been found to improve
   // performance a bit over allocating a new {Zone} each time.
@@ -503,6 +505,7 @@ InstanceBuilder::InstanceBuilder(Isolate* isolate,
       memory_buffer_(memory_buffer),
       init_expr_zone_(isolate_->allocator(), "constant expression zone") {
   sanitized_imports_.reserve(module_->import_table.size());
+  well_known_imports_.reserve(module_->num_imported_functions);
 }
 
 // Build an instance, in all of its glory.
@@ -1152,6 +1155,7 @@ bool InstanceBuilder::ProcessImportedFunction(
       module_->isorecursive_canonical_type_ids[sig_index];
   auto resolved = compiler::ResolveWasmImportCall(js_receiver, expected_sig,
                                                   canonical_type_index);
+  well_known_imports_.push_back(resolved.well_known_status);
   compiler::WasmImportCallKind kind = resolved.kind;
   js_receiver = resolved.callable;
   switch (kind) {
@@ -1732,6 +1736,10 @@ int InstanceBuilder::ProcessImports(Handle<WasmInstanceObject> instance) {
       default:
         UNREACHABLE();
     }
+  }
+  if (num_imported_functions > 0) {
+    module_->type_feedback.well_known_imports->Update(
+        well_known_imports_, module_object_->native_module());
   }
   return num_imported_functions;
 }

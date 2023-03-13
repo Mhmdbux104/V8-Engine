@@ -42,6 +42,7 @@
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
 #include "src/wasm/wasm-objects.h"
+#include "src/wasm/well-known-imports.h"
 
 #if defined(V8_OS_WIN64)
 #include "src/diagnostics/unwinding-info-win64.h"
@@ -1113,10 +1114,23 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
   return code;
 }
 
-WasmCode* NativeModule::PublishCode(std::unique_ptr<WasmCode> code) {
+WasmCode* NativeModule::PublishCode(std::unique_ptr<WasmCode> code,
+                                    AssumptionsJournal* assumptions) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.wasm.detailed"),
                "wasm.PublishCode");
   base::RecursiveMutexGuard lock(&allocation_mutex_);
+  WellKnownImportsList* current = module_->type_feedback.well_known_imports;
+  // Modules without imports section don't populate {well_known_imports}; this
+  // happens a lot in our tests.
+  if (assumptions != nullptr && current != nullptr) {
+    base::MutexGuard wki_lock(current->mutex());
+    for (auto& assumption : assumptions->import_statuses()) {
+      if (current->get(assumption.first) != assumption.second) {
+        compilation_state_->AllowAnotherTopTierJob(code->index());
+        return nullptr;
+      }
+    }
+  }
   CodeSpaceWriteScope code_space_write_scope(this);
   return PublishCodeLocked(std::move(code));
 }

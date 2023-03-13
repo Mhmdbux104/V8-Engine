@@ -35,6 +35,7 @@ using WasmName = base::Vector<const char>;
 
 struct AsmJsOffsets;
 class ErrorThrower;
+class WellKnownImportsList;
 
 // Reference to a string in the wire bytes.
 class WireBytesRef {
@@ -501,6 +502,8 @@ struct TypeFeedbackStorage {
   std::unordered_map<uint32_t, FunctionTypeFeedback> feedback_for_function;
   // Accesses to {feedback_for_function} are guarded by this mutex.
   mutable base::Mutex mutex;
+
+  WellKnownImportsList* well_known_imports{nullptr};
 };
 
 struct WasmTable;
@@ -557,6 +560,10 @@ struct V8_EXPORT_PRIVATE WasmModule {
   BranchHintInfo branch_hints;
   // Pairs of module offsets and mark id.
   std::vector<std::pair<uint32_t, uint32_t>> inst_traces;
+
+  // This is the only member of {WasmModule} where we store dynamic information
+  // that's not a decoded representation of the wire bytes.
+  // TODO(jkummerow): Rename.
   mutable TypeFeedbackStorage type_feedback;
 
   const ModuleOrigin origin;

@@ -21,6 +21,7 @@
 #include "src/wasm/wasm-objects-inl.h"
 #include "src/wasm/wasm-objects.h"
 #include "src/wasm/wasm-result.h"
+#include "src/wasm/well-known-imports.h"
 
 namespace v8 {
 namespace internal {
@@ -320,6 +321,9 @@ size_t NativeModuleSerializer::Measure() const {
   for (WasmCode* code : code_table_) {
     size += MeasureCode(code);
   }
+  // Add the size of the well-known imports status.
+  size += native_module_->module()->num_imported_functions *
+          sizeof(compiler::well_known_import_t);
   // Add the size of the tiering budget.
   size += native_module_->module()->num_declared_functions * sizeof(uint32_t);
 
@@ -338,14 +342,24 @@ void NativeModuleSerializer::WriteHeader(Writer* writer,
   // information per function.
   const bool fully_validated = !v8_flags.wasm_lazy_validation;
   writer->Write(fully_validated);
+
+  const WasmModule* module = native_module_->module();
+
 #ifdef DEBUG
   if (fully_validated) {
-    const WasmModule* module = native_module_->module();
     for (auto& function : module->declared_functions()) {
       DCHECK(module->function_was_validated(function.func_index));
     }
   }
 #endif
+
+  {
+    WellKnownImportsList* well_known = module->type_feedback.well_known_imports;
+    uint32_t imported = module->num_imported_functions;
+    for (uint32_t i = 0; i < imported; i++) {
+      writer->Write(well_known->get(i));
+    }
+  }
 }
 
 void NativeModuleSerializer::WriteCode(const WasmCode* code, Writer* writer) {
@@ -739,6 +753,17 @@ bool NativeModuleDeserializer::Read(Reader* reader) {
 void NativeModuleDeserializer::ReadHeader(Reader* reader) {
   remaining_code_size_ = reader->Read<size_t>();
   all_functions_validated_ = reader->Read<bool>();
+
+  std::vector<WellKnownImport> well_known_imports;
+  uint32_t imported = native_module_->module()->num_imported_functions;
+  well_known_imports.reserve(imported);
+  for (uint32_t i = 0; i < imported; i++) {
+    well_known_imports.push_back(reader->Read<compiler::WellKnownImport>());
+  }
+  if (imported > 0) {
+    native_module_->module()->type_feedback.well_known_imports->Initialize(
+        well_known_imports);
+  }
 }
 
 DeserializationUnit NativeModuleDeserializer::ReadCode(int fn_index,
