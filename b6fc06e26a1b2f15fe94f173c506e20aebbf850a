@@ -52,6 +52,92 @@
       "parentUuid": "dc814326_0a0ee6a8",
       "revId": "b6fc06e26a1b2f15fe94f173c506e20aebbf850a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d75e7a60_1d3e90c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-13T10:33:04Z",
+      "side": 1,
+      "message": "no strong opinion about the weaken call vs. a third state PendingWeaken map, just some code nits from my side.",
+      "revId": "b6fc06e26a1b2f15fe94f173c506e20aebbf850a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bdb2562_83eaa9de",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-13T10:33:04Z",
+      "side": 1,
+      "message": "should we add a LocalHeap constructor to make it clear that this is thread safe?",
+      "range": {
+        "startLine": 198,
+        "startChar": 46,
+        "endLine": 198,
+        "endChar": 52
+      },
+      "revId": "b6fc06e26a1b2f15fe94f173c506e20aebbf850a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcdc0956_1eacb74b",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-13T10:33:04Z",
+      "side": 1,
+      "message": "also here, how about adding a LocalHeap method which calls the Heap one?",
+      "range": {
+        "startLine": 276,
+        "startChar": 21,
+        "endLine": 276,
+        "endChar": 27
+      },
+      "revId": "b6fc06e26a1b2f15fe94f173c506e20aebbf850a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48e65228_d1cc3ceb",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-13T10:33:04Z",
+      "side": 1,
+      "message": "this is relying on the size of the type of the constant matching the size of the field, I\u0027m not sure it\u0027s a completely safe assumption. I\u0027d prefer to keep `kSizeOfRawGcState` and static_assert that `sizeof(field_value) \u003d\u003d kSizeOfRawGcState`",
+      "range": {
+        "startLine": 1242,
+        "startChar": 31,
+        "endLine": 1242,
+        "endChar": 37
+      },
+      "revId": "b6fc06e26a1b2f15fe94f173c506e20aebbf850a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
