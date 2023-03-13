@@ -39,6 +39,30 @@
       },
       "revId": "544115da543731043ded78b2d6ebaa7f4d714365",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac7ea298_f1d09ac7",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2023-03-13T08:04:15Z",
+      "side": 1,
+      "message": "It should not be necessary - if the debugger is disabled, then m_scripts is empty and no breakpoint location is set.\n\nWhat scenario are you concerned about?",
+      "parentUuid": "a7bf4b3a_2bdbb7b2",
+      "range": {
+        "startLine": 638,
+        "startChar": 11,
+        "endLine": 638,
+        "endChar": 52
+      },
+      "revId": "544115da543731043ded78b2d6ebaa7f4d714365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
