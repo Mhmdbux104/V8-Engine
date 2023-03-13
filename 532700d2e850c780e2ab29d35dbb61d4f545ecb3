@@ -56,6 +56,30 @@
       },
       "revId": "532700d2e850c780e2ab29d35dbb61d4f545ecb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69b543c6_6edb0a65",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-13T14:22:50Z",
+      "side": 1,
+      "message": "Yeah, thought about that, but the thing is we need the negation of the check. I\u0027ll just do `check \u003d __ Word32Equal(__ TaggedEqual(map, ...), 0);` that should do the trick, avoid the branch and work for any non-0 true value.",
+      "parentUuid": "604be9b6_a0ab2503",
+      "range": {
+        "startLine": 273,
+        "startChar": 12,
+        "endLine": 273,
+        "endChar": 17
+      },
+      "revId": "532700d2e850c780e2ab29d35dbb61d4f545ecb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
