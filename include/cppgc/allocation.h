@@ -5,10 +5,13 @@
 #ifndef INCLUDE_CPPGC_ALLOCATION_H_
 #define INCLUDE_CPPGC_ALLOCATION_H_
 
+#include <array>
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
+#include <initializer_list>
 #include <new>
+#include <tuple>
 #include <type_traits>
 #include <utility>
 
@@ -120,6 +123,27 @@ class V8_EXPORT MakeGarbageCollectedTraitInternal {
     }
   };
 
+  template <typename CustomSpace, typename... Ts>
+  V8_INLINE static std::tuple<Ts*...> AllocateMany(
+      AllocationHandle& handle, std::array<size_t, sizeof...(Ts)>& sizes) {
+    std::initializer_list<GCInfoIndex> indices{
+        internal::GCInfoTrait<typename internal::GCInfoFolding<
+            Ts, typename Ts::ParentMostGarbageCollectedType>::ResultType>::
+            Index()...};
+    std::array<void*, sizeof...(Ts)> results;
+
+    if constexpr (std::is_same_v<CustomSpace, void>) {
+      AllocateMany(handle, indices, sizes.data(), results.data());
+    } else {
+      AllocateMany(handle, CustomSpace::kSpaceIndex, indices, sizes.data(),
+                   results.data());
+    }
+
+    return [&results]<size_t... I>(std::index_sequence<I...>) {
+      return std::tuple<Ts*...>{static_cast<Ts*>(results[I])...};
+    }(std::make_index_sequence<sizeof...(Ts)>{});
+  }
+
  private:
   static void* CPPGC_DEFAULT_ALIGNED Allocate(cppgc::AllocationHandle&, size_t,
                                               GCInfoIndex);
@@ -131,6 +155,11 @@ class V8_EXPORT MakeGarbageCollectedTraitInternal {
   static void* CPPGC_DOUBLE_WORD_ALIGNED Allocate(cppgc::AllocationHandle&,
                                                   size_t, AlignVal, GCInfoIndex,
                                                   CustomSpaceIndex);
+  // TODO(v8:13811): Switch to std::span<> for sizes.
+  static void AllocateMany(cppgc::AllocationHandle&,
+                           std::initializer_list<GCInfoIndex>, size_t*, void**);
+  static void AllocateMany(cppgc::AllocationHandle&, CustomSpaceIndex,
+                           std::initializer_list<GCInfoIndex>, size_t*, void**);
 
   friend class HeapObjectHeader;
 };
@@ -255,6 +284,108 @@ class MakeGarbageCollectedTrait : public MakeGarbageCollectedTraitBase<T> {
   }
 };
 
+namespace internal {
+template <typename... Ts>
+class MakeGarbageCollectedTraitForMany final
+    : MakeGarbageCollectedTraitInternal {
+  template <typename Tuple>
+  using FirstTupleElement = decltype(std::get<0>(std::declval<Tuple>()));
+
+  // Use C++98-style metafunctions with std::conjunction to get short circuiting
+  // semantics.
+  template <typename T>
+  struct IsAdditionalBytes
+      : std::is_same<std::remove_cvref_t<T>, AdditionalBytes> {};
+
+  template <typename Tuple>
+  struct IsFirstTupleElementAdditionalBytes
+      : IsAdditionalBytes<FirstTupleElement<Tuple>> {};
+
+  template <typename Tuple>
+  static constexpr bool IsFirstTupleElementAdditionalBytesV =
+      std::conjunction_v<std::bool_constant<(std::tuple_size_v<Tuple> > 0)>,
+                         IsFirstTupleElementAdditionalBytes<Tuple>>;
+
+  template <typename T, typename... ArgTuples>
+  V8_INLINE static constexpr size_t GetSizeForType(
+      const std::tuple<ArgTuples...>& args) {
+    using Tuple = std::tuple<ArgTuples...>;
+    if constexpr (IsFirstTupleElementAdditionalBytesV<Tuple>) {
+      return sizeof(T) + std::get<0>(args).value;
+    } else {
+      return sizeof(T);
+    }
+  }
+
+  template <typename T, typename... ArgTuples, size_t... I>
+  V8_INLINE static T* InitializeInPlace(T* address,
+                                        std::tuple<ArgTuples...>&& args,
+                                        std::index_sequence<I...>) {
+    T* result = ::new (address) T(std::get<I>(std::move(args))...);
+    MarkObjectAsFullyConstructed(result);
+    return result;
+  }
+
+  template <typename T, typename AdditionalBytesT, typename... ArgTuples,
+            size_t I0, size_t... I,
+            std::enable_if_t<IsAdditionalBytes<AdditionalBytesT>::value,
+                             void*> = nullptr>
+  V8_INLINE static T* InitializeInPlace(
+      T* address, std::tuple<AdditionalBytesT, ArgTuples...>&& args,
+      std::index_sequence<I0, I...>) {
+    T* result = ::new (address) T(std::get<I>(std::move(args))...);
+    MarkObjectAsFullyConstructed(result);
+    return result;
+  }
+
+  template <typename T, typename... ArgTuples, size_t... I>
+  V8_INLINE static T* InitializeInPlace(T* address,
+                                        const std::tuple<ArgTuples...>& args,
+                                        std::index_sequence<I...>) {
+    T* result = ::new (address) T(std::get<I>(args)...);
+    MarkObjectAsFullyConstructed(result);
+    return result;
+  }
+
+  template <typename T, typename AdditionalBytesT, typename... ArgTuples,
+            size_t I0, size_t... I,
+            std::enable_if_t<IsAdditionalBytes<AdditionalBytesT>::value,
+                             void*> = nullptr>
+  V8_INLINE static T* InitializeInPlace(
+      T* address, const std::tuple<AdditionalBytesT, ArgTuples...>& args,
+      std::index_sequence<I0, I...>) {
+    T* result = ::new (address) T(std::get<I>(args)...);
+    MarkObjectAsFullyConstructed(result);
+    return result;
+  }
+
+ public:
+  template <typename... ArgTuples>
+  V8_INLINE static std::tuple<Ts*...> Call(AllocationHandle& handle,
+                                           ArgTuples&&... arg_tuples) {
+    // Use common_type_t to make sure space is the same for all types. This is
+    // based on the requirement that the CustomSpace hierarchy depth is 1 (i.e.,
+    // each CustomSpace inherits only from CustomSpace<>).
+    using Space = std::common_type_t<typename SpaceTrait<Ts>::Space...>;
+    // First, allocate the underlying storage for all the objects. This involves
+    // object header creation.
+    // Use std::array<> instead of std::initializer_list<> to enable inplace
+    // modification for size computation.
+    std::array<size_t, sizeof...(Ts)> sizes{GetSizeForType<Ts>(arg_tuples)...};
+    auto results = AllocateMany<Space, Ts...>(handle, sizes);
+    // Then, call the constructors for each of the objects and mark objects as
+    // constructed.
+    [&results, &arg_tuples...]<size_t... I>(std::index_sequence<I...>) {
+      (InitializeInPlace<Ts>(
+           std::get<I>(results), std::forward<ArgTuples>(arg_tuples),
+           std::make_index_sequence<std::tuple_size_v<ArgTuples>>{}),
+       ...);
+    }(std::make_index_sequence<sizeof...(Ts)>{});
+    return results;
+  }
+};
+}  // namespace internal
+
 /**
  * Allows users to specify a post-construction callback for specific types. The
  * callback is invoked on the instance of type T right after it has been
@@ -300,6 +431,39 @@ V8_INLINE T* MakeGarbageCollected(AllocationHandle& handle,
                                                  std::forward<Args>(args)...);
   PostConstructionCallbackTrait<T>::Call(object);
   return object;
+}
+
+/**
+ * Constructs a series of managed objects transitively inherited from
+ * GarbageCollected. Arguments `arg_tuples` are tuples containing parameters
+ * that are in-place passed to constructors of corresponding objects. Please
+ * note that the resulting objects are not guaranteed to be located one after
+ * another.
+ *
+ * Example usage:
+ *   auto [gced1, gced2] =
+ *     MakeGarbageCollectedFolded<GCed1, GCed2>(handle,
+ *       std::forward_as_tuple(param1, param2),
+ *       std::forward_as_tuple(param3, param4));
+ *
+ * \param arg_tuples std::tuple<...> of parameters be passed to the
+ *   corresponding object constructor. If the first tuple element is of type
+ *   AdditionalBytes, additional bytes will be appended to the coressponding
+ *   allocated object.
+ * \returns an instance of type T.
+ */
+template <typename... Ts, typename... ArgTuples>
+V8_INLINE std::tuple<Ts*...> MakeGarbageCollectedFolded(
+    AllocationHandle& handle, ArgTuples&&... arg_tuples) {
+  static_assert(
+      sizeof...(Ts) == sizeof...(ArgTuples),
+      "The number of constructed types and argument tuples must match");
+  static_assert(((alignof(ArgTuples) <=
+                  internal::api_constants::kAllocationGranularity) &&
+                 ...),
+                "Folded allocations with overaligned types are not supported");
+  return internal::MakeGarbageCollectedTraitForMany<Ts...>::Call(
+      handle, std::forward<ArgTuples>(arg_tuples)...);
 }
 
 }  // namespace cppgc
