@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ec46f84_34e9964e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-13T12:17:02Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "134bc000c95b10900db01de2e7bcec815b0c2c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84764634_bade1837",
@@ -65,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e222878e_c7584048",
+        "filename": "src/maglev/maglev-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-13T12:17:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f262fda0_9f09e989",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 69
+      },
+      "revId": "134bc000c95b10900db01de2e7bcec815b0c2c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68e294d5_aa5f8c20",
@@ -102,6 +143,30 @@
       "side": 1,
       "message": "We do actually clobber it, when fetching the value page\u0027s bits.",
       "parentUuid": "68e294d5_aa5f8c20",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 19
+      },
+      "revId": "134bc000c95b10900db01de2e7bcec815b0c2c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b023d973_610686c8",
+        "filename": "src/maglev/maglev-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-13T12:17:02Z",
+      "side": 1,
+      "message": "I see, that\u0027s in MacroAssembler::CheckPages for x64. Ack.",
+      "parentUuid": "878f4677_ff187e3c",
       "range": {
         "startLine": 140,
         "startChar": 2,
