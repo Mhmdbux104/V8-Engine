@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a82cfd7_ca138fcf",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1658,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-13T13:03:15Z",
+      "side": 1,
+      "message": "subtract free from blocked?",
+      "range": {
+        "startLine": 1658,
+        "startChar": 9,
+        "endLine": 1658,
+        "endChar": 18
+      },
+      "revId": "da6d6afa8e002738aa77e4f0d58ba1aa869879c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed66491_e4da22a6",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-13T13:03:15Z",
+      "side": 1,
+      "message": "can you `static_assert` this since it\u0027s inside `if constexpr`?",
+      "range": {
+        "startLine": 1848,
+        "startChar": 4,
+        "endLine": 1848,
+        "endChar": 10
+      },
+      "revId": "da6d6afa8e002738aa77e4f0d58ba1aa869879c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44551cb9_5cd5a5a8",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-13T13:03:15Z",
+      "side": 1,
+      "message": "document what this is for",
+      "range": {
+        "startLine": 1870,
+        "startChar": 12,
+        "endLine": 1870,
+        "endChar": 33
+      },
+      "revId": "da6d6afa8e002738aa77e4f0d58ba1aa869879c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aab9a84_efe23f95",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1873,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-13T13:03:15Z",
+      "side": 1,
+      "message": "you can subtract a register from a reglist, i.e. do `for (RegisterT reg : (registers.unblocked_free() - fixed_result_register))`",
+      "range": {
+        "startLine": 1873,
+        "startChar": 4,
+        "endLine": 1873,
+        "endChar": 47
+      },
+      "revId": "da6d6afa8e002738aa77e4f0d58ba1aa869879c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
