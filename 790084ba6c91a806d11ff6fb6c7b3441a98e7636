@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "371b2931_501b24be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-03-13T11:08:02Z",
+      "side": 1,
+      "message": "Hi Igor, considering the comments about combining profile from different benchmarks, it will be a little tricky for builtin\u0027s order. Currently we use C3 algorithm, it will place related builtins into different groups (which we call \"clusters\"). \nSo for Builtin A~H, the structure might look like: \n`| B C | A D G | F E H |`\n\nAnd the order withing a cluster is meaningful. For example if B tail call C, it will be placed before C rather than behind it. The cluster size also has an upper bound to simulate the TLB page size. \n\nSo I think there are two ways to combine the hints:\n1) Ignore the C3\u0027s semantic. Just computing the weighted average order of each builtin.\n2) Run combine_hints.py directly on the raw profling files. In this way we can normalize these raw profiling files from different benchmarks first, and then add them together with the weight of each benchmark. \n\nHow do you think of this problem? Any insights would be very appreciated!",
+      "parentUuid": "20c94d9b_3d3ae4c3",
+      "revId": "790084ba6c91a806d11ff6fb6c7b3441a98e7636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e580e050_13b1b00c",
