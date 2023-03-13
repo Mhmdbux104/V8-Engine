@@ -23,10 +23,7 @@ if (v8_enable_google_benchmark) {
   source_set("google_benchmark") {
     testonly = true
 
-    public = [
-      "src/include/benchmark/benchmark.h",
-      "src/include/benchmark/export.h",
-    ]
+    public = [ "src/include/benchmark/benchmark.h" ]
 
     sources = [
       "src/src/arraysize.h",
@@ -38,7 +35,6 @@ if (v8_enable_google_benchmark) {
       "src/src/benchmark_register.h",
       "src/src/benchmark_runner.cc",
       "src/src/benchmark_runner.h",
-      "src/src/check.cc",
       "src/src/check.h",
       "src/src/colorprint.cc",
       "src/src/colorprint.h",
