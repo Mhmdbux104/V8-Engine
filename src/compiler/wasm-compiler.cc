@@ -6397,6 +6397,66 @@ Node* WasmGraphBuilder::StringHash(Node* string, CheckForNull null_check,
   return end_label.PhiAt(0);
 }
 
+void WasmGraphBuilder::BuildModifyThreadInWasmFlagHelper(
+    Node* thread_in_wasm_flag_address, bool new_value) {
+  if (v8_flags.debug_code) {
+    Node* flag_value =
+        gasm_->Load(MachineType::Int32(), thread_in_wasm_flag_address, 0);
+    Node* check =
+        gasm_->Word32Equal(flag_value, Int32Constant(new_value ? 0 : 1));
+
+    Diamond flag_check(graph(), mcgraph()->common(), check, BranchHint::kTrue);
+    flag_check.Chain(control());
+    SetControl(flag_check.if_false);
+    Node* message_id = gasm_->NumberConstant(static_cast<int32_t>(
+        new_value ? AbortReason::kUnexpectedThreadInWasmSet
+                  : AbortReason::kUnexpectedThreadInWasmUnset));
+
+    Node* old_effect = effect();
+    Node* call = BuildCallToRuntimeWithContext(
+        Runtime::kAbort, NoContextConstant(), &message_id, 1);
+    flag_check.merge->ReplaceInput(1, call);
+    SetEffectControl(flag_check.EffectPhi(old_effect, effect()),
+                     flag_check.merge);
+  }
+
+  gasm_->Store({MachineRepresentation::kWord32, kNoWriteBarrier},
+               thread_in_wasm_flag_address, 0,
+               Int32Constant(new_value ? 1 : 0));
+}
+
+void WasmGraphBuilder::BuildModifyThreadInWasmFlag(bool new_value) {
+  if (!trap_handler::IsTrapHandlerEnabled()) return;
+  Node* isolate_root = BuildLoadIsolateRoot();
+
+  Node* thread_in_wasm_flag_address =
+      gasm_->Load(MachineType::Pointer(), isolate_root,
+                  Isolate::thread_in_wasm_flag_address_offset());
+
+  BuildModifyThreadInWasmFlagHelper(thread_in_wasm_flag_address, new_value);
+}
+
+Node* WasmGraphBuilder::WellKnown_StringToLowerCaseStringref(
+    Node* string, CheckForNull null_check) {
+  BuildModifyThreadInWasmFlag(false);
+  if (null_check == kWithNullCheck) {
+    auto if_not_null = gasm_->MakeLabel();
+    auto if_null = gasm_->MakeDeferredLabel();
+    gasm_->GotoIf(IsNull(string, wasm::kWasmStringRef), &if_null);
+    gasm_->Goto(&if_not_null);
+    gasm_->Bind(&if_null);
+    gasm_->CallBuiltin(Builtin::kThrowToLowerCaseCalledOnNull,
+                       Operator::kNoWrite);
+    gasm_->Unreachable();
+    gasm_->Bind(&if_not_null);
+  }
+  Node* result =
+      gasm_->CallBuiltin(Builtin::kStringToLowerCaseIntl,
+                         Operator::kEliminatable, string, NoContextConstant());
+  BuildModifyThreadInWasmFlag(true);
+  return result;
+}
+
 Node* WasmGraphBuilder::I31New(Node* input) {
   if constexpr (SmiValuesAre31Bits()) {
     return gasm_->Word32Shl(input, gasm_->BuildSmiShiftBitsConstant32());
@@ -6921,46 +6981,6 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
       case wasm::kVoid:
         UNREACHABLE();
     }
-  }
-
-  void BuildModifyThreadInWasmFlagHelper(Node* thread_in_wasm_flag_address,
-                                         bool new_value) {
-    if (v8_flags.debug_code) {
-      Node* flag_value =
-          gasm_->Load(MachineType::Int32(), thread_in_wasm_flag_address, 0);
-      Node* check =
-          gasm_->Word32Equal(flag_value, Int32Constant(new_value ? 0 : 1));
-
-      Diamond flag_check(graph(), mcgraph()->common(), check,
-                         BranchHint::kTrue);
-      flag_check.Chain(control());
-      SetControl(flag_check.if_false);
-      Node* message_id = gasm_->NumberConstant(static_cast<int32_t>(
-          new_value ? AbortReason::kUnexpectedThreadInWasmSet
-                    : AbortReason::kUnexpectedThreadInWasmUnset));
-
-      Node* old_effect = effect();
-      Node* call = BuildCallToRuntimeWithContext(
-          Runtime::kAbort, NoContextConstant(), &message_id, 1);
-      flag_check.merge->ReplaceInput(1, call);
-      SetEffectControl(flag_check.EffectPhi(old_effect, effect()),
-                       flag_check.merge);
-    }
-
-    gasm_->Store({MachineRepresentation::kWord32, kNoWriteBarrier},
-                 thread_in_wasm_flag_address, 0,
-                 Int32Constant(new_value ? 1 : 0));
-  }
-
-  void BuildModifyThreadInWasmFlag(bool new_value) {
-    if (!trap_handler::IsTrapHandlerEnabled()) return;
-    Node* isolate_root = BuildLoadIsolateRoot();
-
-    Node* thread_in_wasm_flag_address =
-        gasm_->Load(MachineType::Pointer(), isolate_root,
-                    Isolate::thread_in_wasm_flag_address_offset());
-
-    BuildModifyThreadInWasmFlagHelper(thread_in_wasm_flag_address, new_value);
   }
 
   class ModifyThreadInWasmFlagScope {
@@ -8103,6 +8123,40 @@ bool ResolveBoundJSFastApiFunction(const wasm::FunctionSig* expected_sig,
   return IsSupportedWasmFastApiFunction(expected_sig, shared);
 }
 
+bool IsStringRef(wasm::ValueType type) {
+  return type.is_reference_to(wasm::HeapType::kString);
+}
+
+void CheckWellKnownImport(Handle<JSReceiver> callable,
+                          const wasm::FunctionSig* sig,
+                          WellKnownImport* wellknown) {
+  if (!callable->IsJSBoundFunction()) return;
+  Handle<JSBoundFunction> bound = Handle<JSBoundFunction>::cast(callable);
+  if (bound->bound_arguments().length() != 0) return;
+  if (!bound->bound_target_function().IsJSFunction()) return;
+  SharedFunctionInfo sfi =
+      JSFunction::cast(bound->bound_target_function()).shared();
+  if (!sfi.HasBuiltinId()) return;
+  if (sfi.builtin_id() != Builtin::kFunctionPrototypeCall) return;
+  Object bound_this = bound->bound_this();
+  if (!bound_this.IsJSFunction()) return;
+  sfi = JSFunction::cast(bound_this).shared();
+  if (!sfi.HasBuiltinId()) return;
+  switch (sfi.builtin_id()) {
+    case Builtin::kStringPrototypeToLowerCaseIntl:
+      // TODO(jkummerow): Consider caching signatures to compare with, similar
+      // to {wasm::WasmOpcodes::Signature(...)}.
+      if (sig->parameter_count() != 1 || sig->return_count() != 1) return;
+      if (IsStringRef(sig->GetParam(0)) && IsStringRef(sig->GetReturn(0))) {
+        *wellknown = WellKnownImport::kStringToLowerCaseStringref;
+        break;
+      }
+      return;
+    default:
+      break;
+  }
+}
+
 WasmImportData ResolveWasmImportCall(Handle<JSReceiver> callable,
                                      const wasm::FunctionSig* expected_sig,
                                      uint32_t expected_canonical_type_index) {
@@ -8110,25 +8164,26 @@ WasmImportData ResolveWasmImportCall(Handle<JSReceiver> callable,
   if (WasmExportedFunction::IsWasmExportedFunction(*callable)) {
     auto imported_function = Handle<WasmExportedFunction>::cast(callable);
     if (!imported_function->MatchesSignature(expected_canonical_type_index)) {
-      return {WasmImportCallKind::kLinkError, callable, wasm::kNoSuspend};
+      return {WasmImportCallKind::kLinkError, callable};
     }
     uint32_t func_index =
         static_cast<uint32_t>(imported_function->function_index());
     if (func_index >=
         imported_function->instance().module()->num_imported_functions) {
-      return {WasmImportCallKind::kWasmToWasm, callable, wasm::kNoSuspend};
+      return {WasmImportCallKind::kWasmToWasm, callable};
     }
     // Resolve the shortcut to the underlying callable and continue.
     Handle<WasmInstanceObject> instance(imported_function->instance(), isolate);
     ImportedFunctionEntry entry(instance, func_index);
     callable = handle(entry.callable(), isolate);
   }
+  WellKnownImport wellknown = WellKnownImport::kGeneric;
   wasm::Suspend suspend = wasm::kNoSuspend;
   if (WasmJSFunction::IsWasmJSFunction(*callable)) {
     auto js_function = Handle<WasmJSFunction>::cast(callable);
     suspend = js_function->GetSuspend();
     if (!js_function->MatchesSignature(expected_canonical_type_index)) {
-      return {WasmImportCallKind::kLinkError, callable, wasm::kNoSuspend};
+      return {WasmImportCallKind::kLinkError, callable};
     }
     // Resolve the short-cut to the underlying callable and continue.
     callable = handle(js_function->GetCallable(), isolate);
@@ -8136,19 +8191,20 @@ WasmImportData ResolveWasmImportCall(Handle<JSReceiver> callable,
   if (WasmCapiFunction::IsWasmCapiFunction(*callable)) {
     auto capi_function = Handle<WasmCapiFunction>::cast(callable);
     if (!capi_function->MatchesSignature(expected_canonical_type_index)) {
-      return {WasmImportCallKind::kLinkError, callable, wasm::kNoSuspend};
+      return {WasmImportCallKind::kLinkError, callable};
     }
-    return {WasmImportCallKind::kWasmToCapi, callable, wasm::kNoSuspend};
+    return {WasmImportCallKind::kWasmToCapi, callable};
   }
   // Assuming we are calling to JS, check whether this would be a runtime error.
   if (!wasm::IsJSCompatibleSignature(expected_sig)) {
-    return {WasmImportCallKind::kRuntimeTypeError, callable, wasm::kNoSuspend};
+    return {WasmImportCallKind::kRuntimeTypeError, callable};
   }
   // Check if this can be a JS fast API call.
   if (v8_flags.turbo_fast_api_calls &&
       ResolveBoundJSFastApiFunction(expected_sig, callable)) {
-    return {WasmImportCallKind::kWasmToJSFastApi, callable, wasm::kNoSuspend};
+    return {WasmImportCallKind::kWasmToJSFastApi, callable};
   }
+  CheckWellKnownImport(callable, expected_sig, &wellknown);
   // For JavaScript calls, determine whether the target has an arity match.
   if (callable->IsJSFunction()) {
     Handle<JSFunction> function = Handle<JSFunction>::cast(callable);
@@ -8163,7 +8219,7 @@ WasmImportData ResolveWasmImportCall(Handle<JSReceiver> callable,
     if (!sig) sig = wasm::WasmOpcodes::AsmjsSignature(wasm::kExpr##name); \
     DCHECK_NOT_NULL(sig);                                                 \
     if (*expected_sig == *sig) {                                          \
-      return {WasmImportCallKind::k##name, callable, wasm::kNoSuspend};   \
+      return {WasmImportCallKind::k##name, callable};                     \
     }                                                                     \
   }
 #define COMPARE_SIG_FOR_BUILTIN_F64(name) \
@@ -8208,12 +8264,14 @@ WasmImportData ResolveWasmImportCall(Handle<JSReceiver> callable,
 
     if (IsClassConstructor(shared->kind())) {
       // Class constructor will throw anyway.
-      return {WasmImportCallKind::kUseCallBuiltin, callable, suspend};
+      return {WasmImportCallKind::kUseCallBuiltin, wellknown, callable,
+              suspend};
     }
 
     if (shared->internal_formal_parameter_count_without_receiver() ==
         expected_sig->parameter_count() - suspend) {
-      return {WasmImportCallKind::kJSFunctionArityMatch, callable, suspend};
+      return {WasmImportCallKind::kJSFunctionArityMatch, wellknown, callable,
+              suspend};
     }
 
     // If function isn't compiled, compile it now.
@@ -8224,10 +8282,11 @@ WasmImportData ResolveWasmImportCall(Handle<JSReceiver> callable,
                         &is_compiled_scope);
     }
 
-    return {WasmImportCallKind::kJSFunctionArityMismatch, callable, suspend};
+    return {WasmImportCallKind::kJSFunctionArityMismatch, wellknown, callable,
+            suspend};
   }
   // Unknown case. Use the call builtin.
-  return {WasmImportCallKind::kUseCallBuiltin, callable, suspend};
+  return {WasmImportCallKind::kUseCallBuiltin, wellknown, callable, suspend};
 }
 
 namespace {
@@ -8667,7 +8726,7 @@ void BuildGraphForWasmFunction(wasm::CompilationEnv* env,
   auto* allocator = wasm::GetWasmEngine()->allocator();
   wasm::BuildTFGraph(allocator, env->enabled_features, env->module, &builder,
                      detected, data.func_body, data.loop_infos, nullptr,
-                     data.node_origins, data.func_index,
+                     data.node_origins, data.func_index, data.assumptions,
                      wasm::kRegularFunction);
 
 #ifdef V8_ENABLE_WASM_SIMD256_REVEC
@@ -8751,6 +8810,7 @@ wasm::WasmCompilationResult ExecuteTurbofanWasmCompilation(
 
   std::vector<WasmLoopInfo> loop_infos;
   data.loop_infos = &loop_infos;
+  data.assumptions = new wasm::AssumptionsJournal();
 
   wasm::WasmFeatures unused_detected_features;
   if (!detected) detected = &unused_detected_features;
@@ -8792,6 +8852,7 @@ wasm::WasmCompilationResult ExecuteTurbofanWasmCompilation(
   auto result = info.ReleaseWasmCompilationResult();
   CHECK_NOT_NULL(result);  // Compilation expected to succeed.
   DCHECK_EQ(wasm::ExecutionTier::kTurbofan, result->result_tier);
+  result->assumptions.reset(data.assumptions);
   return std::move(*result);
 }
 

@@ -109,10 +109,28 @@ enum class WasmImportCallKind : uint8_t {
 constexpr WasmImportCallKind kDefaultImportCallKind =
     WasmImportCallKind::kJSFunctionArityMatch;
 
+using well_known_import_t = uint8_t;
+
+enum class WellKnownImport : well_known_import_t {
+  kUninstantiated,
+  kGeneric,
+  kStringToLowerCaseStringref,
+};
+
 struct WasmImportData {
+  WasmImportData(WasmImportCallKind kind, Handle<JSReceiver> callable)
+      : kind(kind), callable(callable) {}
+  WasmImportData(WasmImportCallKind kind, WellKnownImport wellknown,
+                 Handle<JSReceiver> callable, wasm::Suspend suspend)
+      : kind(kind),
+        well_known_status(wellknown),
+        callable(callable),
+        suspend(suspend) {}
+
   WasmImportCallKind kind;
+  WellKnownImport well_known_status{WellKnownImport::kGeneric};
   Handle<JSReceiver> callable;
-  wasm::Suspend suspend;
+  wasm::Suspend suspend{false};
 };
 // Resolves which import call wrapper is required for the given JS callable.
 // Returns the kind of wrapper needed, the ultimate target callable, and the
@@ -202,6 +220,7 @@ struct WasmCompilationData {
   wasm::AssemblerBufferCache* buffer_cache;
   NodeOriginTable* node_origins{nullptr};
   std::vector<WasmLoopInfo>* loop_infos{nullptr};
+  wasm::AssumptionsJournal* assumptions{nullptr};
   SourcePositionTable* source_positions{nullptr};
   int func_index;
 };
@@ -627,6 +646,10 @@ class WasmGraphBuilder {
   Node* IsNull(Node* object, wasm::ValueType type);
   Node* TypeGuard(Node* value, wasm::ValueType type);
 
+  // Support for well-known imports.
+  // See {CheckWellKnownImport} for signature and builtin ID definitions.
+  Node* WellKnown_StringToLowerCaseStringref(Node* string,
+                                             CheckForNull null_check);
   bool has_simd() const { return has_simd_; }
 
   wasm::BoundsCheckStrategy bounds_checks() const {
@@ -855,6 +878,10 @@ class WasmGraphBuilder {
   Node* BuildCallToRuntimeWithContext(Runtime::FunctionId f, Node* js_context,
                                       Node** parameters, int parameter_count);
   TrapId GetTrapIdForTrap(wasm::TrapReason reason);
+
+  void BuildModifyThreadInWasmFlag(bool new_value);
+  void BuildModifyThreadInWasmFlagHelper(Node* thread_in_wasm_flag_address,
+                                         bool new_value);
 
   Node* BuildChangeInt64ToBigInt(Node* input, StubCallMode stub_mode);
 
