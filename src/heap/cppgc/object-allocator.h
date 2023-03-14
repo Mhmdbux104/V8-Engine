@@ -5,6 +5,9 @@
 #ifndef V8_HEAP_CPPGC_OBJECT_ALLOCATOR_H_
 #define V8_HEAP_CPPGC_OBJECT_ALLOCATOR_H_
 
+#include <algorithm>
+#include <numeric>
+
 #include "include/cppgc/allocation.h"
 #include "include/cppgc/internal/gc-info.h"
 #include "include/cppgc/macros.h"
@@ -51,6 +54,12 @@ class V8_EXPORT_PRIVATE ObjectAllocator final : public cppgc::AllocationHandle {
   inline void* AllocateObject(size_t size, AlignVal alignment,
                               GCInfoIndex gcinfo, CustomSpaceIndex space_index);
 
+  inline void AllocateObjects(const GCInfoIndex* gcinfos, const size_t* sizes,
+                              size_t total_size, size_t length, void** results);
+  inline void AllocateObjects(CustomSpaceIndex space_index,
+                              const GCInfoIndex* gcinfos, const size_t* sizes,
+                              size_t length, size_t total_size, void** results);
+
   void ResetLinearAllocationBuffers();
   void MarkAllPagesAsYoung();
 
@@ -68,6 +77,15 @@ class V8_EXPORT_PRIVATE ObjectAllocator final : public cppgc::AllocationHandle {
   inline void* OutOfLineAllocate(NormalPageSpace&, size_t, AlignVal,
                                  GCInfoIndex);
 
+  // Allocation API for multiple objects.
+  inline void AllocateObjectsOnSpace(NormalPageSpace&, const GCInfoIndex*,
+                                     const size_t*, size_t length, size_t,
+                                     void** results);
+  void V8_PRESERVE_MOST OutOfLineAllocateManyGCSafePoint(NormalPageSpace&,
+                                                         const GCInfoIndex*,
+                                                         const size_t*, size_t,
+                                                         size_t, void**);
+
   // Called from the fast path LAB allocation when the LAB capacity cannot fit
   // the allocation or a large object is requested. Use out parameter as
   // `V8_PRESERVE_MOST` cannot handle non-void return values.
@@ -78,6 +96,8 @@ class V8_EXPORT_PRIVATE ObjectAllocator final : public cppgc::AllocationHandle {
                                                      void**);
   // Raw allocation, does not emit safepoint for conservative GC.
   void* OutOfLineAllocateImpl(NormalPageSpace&, size_t, AlignVal, GCInfoIndex);
+  void OutOfLineAllocateManyImpl(NormalPageSpace&, const GCInfoIndex*,
+                                 const size_t*, size_t, size_t, void** results);
 
   bool TryRefillLinearAllocationBuffer(NormalPageSpace&, size_t);
   bool TryRefillLinearAllocationBufferFromFreeList(NormalPageSpace&, size_t);
@@ -131,6 +151,28 @@ void* ObjectAllocator::AllocateObject(size_t size, AlignVal alignment,
   return AllocateObjectOnSpace(
       NormalPageSpace::From(*raw_heap_.CustomSpace(space_index)),
       allocation_size, alignment, gcinfo);
+}
+
+void ObjectAllocator::AllocateObjects(const GCInfoIndex* gcinfos,
+                                      const size_t* sizes, size_t length,
+                                      size_t total_size, void** results) {
+  DCHECK(!in_disallow_gc_scope());
+
+  const RawHeap::RegularSpaceType type =
+      GetInitialSpaceIndexForSize(total_size);
+  AllocateObjectsOnSpace(NormalPageSpace::From(*raw_heap_.Space(type)), gcinfos,
+                         sizes, length, total_size, results);
+}
+
+void ObjectAllocator::AllocateObjects(CustomSpaceIndex space_index,
+                                      const GCInfoIndex* gcinfos,
+                                      const size_t* sizes, size_t length,
+                                      size_t total_size, void** results) {
+  DCHECK(!in_disallow_gc_scope());
+
+  AllocateObjectsOnSpace(
+      NormalPageSpace::From(*raw_heap_.CustomSpace(space_index)), gcinfos,
+      sizes, length, total_size, results);
 }
 
 // static
@@ -230,6 +272,49 @@ void* ObjectAllocator::AllocateObjectOnSpace(NormalPageSpace& space,
       .SetBit<AccessMode::kAtomic>(reinterpret_cast<ConstAddress>(header));
 
   return header->ObjectStart();
+}
+
+void ObjectAllocator::AllocateObjectsOnSpace(NormalPageSpace& space,
+                                             const GCInfoIndex* gcinfos,
+                                             const size_t* sizes, size_t length,
+                                             size_t total_size,
+                                             void** results) {
+#if DEBUG
+  DCHECK(std::all_of(gcinfos, gcinfos + length,
+                     [](GCInfoIndex index) { return 0u < index; }));
+  DCHECK_EQ(total_size, std::accumulate(sizes, sizes + length, 0u));
+#endif  // DEBUG
+
+  NormalPageSpace::LinearAllocationBuffer& current_lab =
+      space.linear_allocation_buffer();
+  if (V8_UNLIKELY(current_lab.size() < total_size)) {
+    return OutOfLineAllocateManyGCSafePoint(space, gcinfos, sizes, length,
+                                            total_size, results);
+  }
+
+  auto* current = static_cast<Address>(current_lab.Allocate(total_size));
+
+  for (size_t i = 0; i < length; ++i) {
+    const size_t size = sizes[i];
+    const size_t gcinfo = gcinfos[i];
+#if !defined(V8_USE_MEMORY_SANITIZER) && !defined(V8_USE_ADDRESS_SANITIZER) && \
+    DEBUG
+    // For debug builds, unzap only the payload.
+    SetMemoryAccessible(current + sizeof(HeapObjectHeader),
+                        size - sizeof(HeapObjectHeader));
+#else
+    SetMemoryAccessible(current, size);
+#endif
+    auto* header = new (current) HeapObjectHeader(size, gcinfo);
+
+    // The marker needs to find the object start concurrently.
+    NormalPage::From(BasePage::FromPayload(header))
+        ->object_start_bitmap()
+        .SetBit<AccessMode::kAtomic>(reinterpret_cast<ConstAddress>(header));
+
+    results[i] = header->ObjectStart();
+    current += size;
+  }
 }
 
 }  // namespace internal
