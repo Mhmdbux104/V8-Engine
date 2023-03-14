@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee65227a_ec2d7f7a",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-14T08:27:47Z",
+      "side": 1,
+      "message": "I don\u0027t see any usage of this method in code search anymore. Could you try to remove it?",
+      "revId": "c1ea28bc321f6d429b12cbbd4e422f8d62b230ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd51e9ac_70ba85d6",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-14T08:27:47Z",
+      "side": 1,
+      "message": "I don\u0027t see any usage of this method in code search anymore. Could you try to remove it?",
+      "revId": "c1ea28bc321f6d429b12cbbd4e422f8d62b230ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8dc73e6_8ca1c63c",
+        "filename": "src/codegen/reloc-info.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-14T08:27:47Z",
+      "side": 1,
+      "message": "Nit: IMHO `host()` isn\u0027t super clear anymore. Wdyt about renaming this to `instruction_stream()`?",
+      "revId": "c1ea28bc321f6d429b12cbbd4e422f8d62b230ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22419277_950a7f2d",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-14T08:27:47Z",
+      "side": 1,
+      "message": "Leftover?",
+      "revId": "c1ea28bc321f6d429b12cbbd4e422f8d62b230ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
