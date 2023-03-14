@@ -22,6 +22,30 @@
       },
       "revId": "030a38cafabfe5cd99a895beeab436d07779723d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "216956e6_3624d531",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-14T20:35:24Z",
+      "side": 1,
+      "message": "No reason. I considered both and this way just seemed like a clean way to do it without needing to touch incremental marking. I don\u0027t feel strongly about it and could go either way. I updated the CL to drop the prologue callback and just enable explicitly from `IncrementalMarking::StartMarkingMajor`.",
+      "parentUuid": "86ef7831_499c33ba",
+      "range": {
+        "startLine": 918,
+        "startChar": 8,
+        "endLine": 918,
+        "endChar": 29
+      },
+      "revId": "030a38cafabfe5cd99a895beeab436d07779723d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
