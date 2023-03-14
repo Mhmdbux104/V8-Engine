@@ -1224,6 +1224,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d4fde75_121516fc",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2041,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T10:33:06Z",
+      "side": 1,
+      "message": "I meant to remove the prints for things that are now on Code (\u003d kind and builtin_id). I guess I\u0027m also fine with this approach, but let\u0027s extract the `code` load instead of repeating it 3x.",
+      "parentUuid": "6d952aee_addf88fe",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6bb8b710_274e9d83",
         "filename": "src/objects/visitors.h",
         "patchSetId": 13

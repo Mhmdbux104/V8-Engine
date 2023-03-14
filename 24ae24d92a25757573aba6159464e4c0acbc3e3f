@@ -39,6 +39,30 @@
       },
       "revId": "24ae24d92a25757573aba6159464e4c0acbc3e3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a36175ae_bf2a8280",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T10:33:06Z",
+      "side": 1,
+      "message": "I think we should stick with the old impl, more or less. \n\nAll Code objects are valid in the snapshot, it\u0027s InstructionStream objs that require special handling. I\u0027m not sure if the REGEXP special case still holds / is used anywhere. \n\nTo be safe, we could change the impl to \n\n```\nbool IsUnexpectedInstructionStreamObject(Isolate* isolate, HeapObject obj) {\n  if (!obj.IsInstructionStream()) return false;\n  // TODO(jgruber): Is REGEXP code still fully supported?\n  return InstructionStream::cast(obj).code(kAcquireLoad).kind() !\u003d \n      CodeKind::REGEXP;\n```",
+      "parentUuid": "36773c6f_d7bb99db",
+      "range": {
+        "startLine": 96,
+        "startChar": 9,
+        "endLine": 96,
+        "endChar": 13
+      },
+      "revId": "24ae24d92a25757573aba6159464e4c0acbc3e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
