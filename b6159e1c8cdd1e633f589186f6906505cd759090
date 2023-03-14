@@ -577,6 +577,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "873bce76_31c16b22",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T13:15:55Z",
+      "side": 1,
+      "message": "👍 From a software engineering perspective it\u0027s awkward to have IStream functions/fields on Code but if a Instructions-only IStream object is where we\u0027re heading, it can\u0027t be avoided..",
+      "parentUuid": "826ed15f_f4c637a7",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "feec2e09_ce37805a",
@@ -1046,6 +1064,24 @@
       "side": 1,
       "message": "similar to the other comment, are you ok to keep these on Code?",
       "parentUuid": "8185d725_66ad0505",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce5bc5d7_d2475f97",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T13:15:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4588587b_1074f75d",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
