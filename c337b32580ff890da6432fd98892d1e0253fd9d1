@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ccf83f8_ca54e026",
+        "filename": "include/cppgc/source-location.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-14T07:08:35Z",
+      "side": 1,
+      "message": "General comment: cppgc must not depend on v8, only the other way round. So you\u0027d need to duplicate, or include cppgc from v8.",
+      "range": {
+        "startLine": 8,
+        "startChar": 12,
+        "endLine": 8,
+        "endChar": 13
+      },
+      "revId": "c337b32580ff890da6432fd98892d1e0253fd9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
