@@ -1066,7 +1066,16 @@ void StringBuiltinsAssembler::MaybeCallFunctionAtSymbol(
 
     BIND(&slow_lookup);
     // Special case null and undefined to skip the property lookup.
-    Branch(IsNullOrUndefined(heap_object), &out, &get_property_lookup);
+    GotoIf(IsNullOrUndefined(heap_object), &out);
+    // The protector guarantees that that the Number and String wrapper
+    // prototypes do not contain Symbol.{matchAll|replace|split} (aka.
+    // @@matchAll, @@replace @@split).
+    GotoIf(IsNumberStringPrototypeNoSymbolProtectorCellInvalid(),
+           &get_property_lookup);
+    // String is safe thanks to the protector.
+    GotoIf(IsString(CAST(object)), &out);
+    // HeapNumber is safe thanks to the protector.
+    Branch(IsHeapNumber(CAST(object)), &out, &get_property_lookup);
   }
 
   // Fall back to a slow lookup of {heap_object[symbol]}.
@@ -1153,20 +1162,7 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
   // Redirect to replacer method if {search[@@replace]} is not undefined.
   {
     Label next(this);
-    Label check_for_replace(this);
 
-    // The protector guarantees that that the Number and String wrapper
-    // prototypes do not contain Symbol.replace (aka. @@replace).
-    GotoIf(IsNumberStringPrototypeNoReplaceProtectorCellInvalid(),
-           &check_for_replace);
-    // Smi is safe thanks to the protector.
-    GotoIf(TaggedIsSmi(search), &next);
-    // String is safe thanks to the protector.
-    GotoIf(IsString(CAST(search)), &next);
-    // HeapNumber is safe thanks to the protector.
-    Branch(IsHeapNumber(CAST(search)), &next, &check_for_replace);
-
-    BIND(&check_for_replace);
     MaybeCallFunctionAtSymbol(
         context, search, receiver, isolate()->factory()->replace_symbol(),
         DescriptorIndexNameValue{
