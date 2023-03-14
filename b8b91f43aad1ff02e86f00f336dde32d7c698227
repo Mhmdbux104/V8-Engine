@@ -16,6 +16,75 @@
       "message": "PTAL!",
       "revId": "b8b91f43aad1ff02e86f00f336dde32d7c698227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f02d7136_40f5a826",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-14T17:17:36Z",
+      "side": 1,
+      "message": "isn\u0027t this ToUint8Clamped?",
+      "range": {
+        "startLine": 278,
+        "startChar": 29,
+        "endLine": 278,
+        "endChar": 44
+      },
+      "revId": "b8b91f43aad1ff02e86f00f336dde32d7c698227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6e89a74_db2c3642",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-14T17:17:36Z",
+      "side": 1,
+      "message": "max?",
+      "range": {
+        "startLine": 284,
+        "startChar": 7,
+        "endLine": 284,
+        "endChar": 11
+      },
+      "revId": "b8b91f43aad1ff02e86f00f336dde32d7c698227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e956584_9011e947",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2999,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-14T17:17:36Z",
+      "side": 1,
+      "message": "should these moves be part of ToUint8Clamped?",
+      "range": {
+        "startLine": 2999,
+        "startChar": 5,
+        "endLine": 2999,
+        "endChar": 9
+      },
+      "revId": "b8b91f43aad1ff02e86f00f336dde32d7c698227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
