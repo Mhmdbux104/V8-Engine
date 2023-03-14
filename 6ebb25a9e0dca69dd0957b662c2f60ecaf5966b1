@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e44dbdb_ef6ff3d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574713
+      },
+      "writtenOn": "2023-03-14T16:27:43Z",
+      "side": 1,
+      "message": "This is to address the performance regression mentioned here: https://bugs.chromium.org/p/v8/issues/detail?id\u003d13772",
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
