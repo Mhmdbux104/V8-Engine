@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9392b34_b2515b67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T11:29:04Z",
+      "side": 1,
+      "message": "Final comments from this pass, from now on I\u0027ll look only at patch deltas. LG overall. I mostly skipped over heap/.",
+      "revId": "ce0d281de56a25677030eb0063884cec6fb0b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abdf6a53_5e764117",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 5249,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T11:29:04Z",
+      "side": 1,
+      "message": "Let\u0027s also use LoadCodeEntry here and remove the kHeaderSize offset from leaq below (it doesn\u0027t make sense to first subtract kHeaderSize only to immediately add it again).\n\nWe can then remove masm::LoadCodeInstructionStreamNonBuiltin. Same on other platforms.",
+      "revId": "ce0d281de56a25677030eb0063884cec6fb0b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbaa7ae0_359534b3",
