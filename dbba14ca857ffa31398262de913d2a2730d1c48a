@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48af1a8c_487c8b62",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T08:28:59Z",
+      "side": 1,
+      "message": "Drive-by: this assert just repeats the last line? Also, why remove `static`?",
+      "revId": "dbba14ca857ffa31398262de913d2a2730d1c48a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
