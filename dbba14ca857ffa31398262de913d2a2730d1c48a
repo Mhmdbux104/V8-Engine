@@ -16,6 +16,24 @@
       "message": "Drive-by: this assert just repeats the last line? Also, why remove `static`?",
       "revId": "dbba14ca857ffa31398262de913d2a2730d1c48a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a69a36_f20f70df",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-14T08:31:14Z",
+      "side": 1,
+      "message": "The assert was requested by Leszek (although I don\u0027t think it\u0027s strictly needed).\n\nWhy would we want this to be static and use .bss space?",
+      "parentUuid": "48af1a8c_487c8b62",
+      "revId": "dbba14ca857ffa31398262de913d2a2730d1c48a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
