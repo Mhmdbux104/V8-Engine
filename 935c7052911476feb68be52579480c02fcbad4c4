@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67e059b4_a95c048d",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-14T11:18:00Z",
+      "side": 0,
+      "message": "I feel, it\u0027s enough to have one compiler error, so moving this to the cc if nobody objects.",
+      "range": {
+        "startLine": 529,
+        "startChar": 0,
+        "endLine": 529,
+        "endChar": 38
+      },
+      "revId": "935c7052911476feb68be52579480c02fcbad4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
