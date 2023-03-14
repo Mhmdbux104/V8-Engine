@@ -1042,8 +1042,11 @@ bool PagedSpaceForNewSpace::AddPageBeyondCapacity(int size_in_bytes,
   DCHECK_IMPLIES(heap()->incremental_marking()->IsMarking(),
                  heap()->incremental_marking()->IsMajorMarking());
   if (!TryExpandImpl()) return false;
-  return TryAllocationFromFreeListMain(static_cast<size_t>(size_in_bytes),
-                                       origin);
+  if (!TryAllocationFromFreeListMain(static_cast<size_t>(size_in_bytes),
+                                     origin))
+    return false;
+  heap()->ScheduleMinorGCTask();
+  return true;
 }
 
 // -----------------------------------------------------------------------------
