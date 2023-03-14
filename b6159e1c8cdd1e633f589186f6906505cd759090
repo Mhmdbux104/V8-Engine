@@ -1121,6 +1121,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6feca4b4_e5a2a0f1",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-14T13:23:51Z",
+      "side": 1,
+      "message": "resolving these remaining comments",
+      "parentUuid": "4f3077cb_ed8dbf8f",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b7030ca_92b827ef",
@@ -1134,6 +1152,24 @@
       "writtenOn": "2023-03-06T12:39:31Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaa4957a_e3f072eb",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-14T13:23:51Z",
+      "side": 1,
+      "message": "resolving these remaining comments",
+      "parentUuid": "4b7030ca_92b827ef",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1414,6 +1450,24 @@
       "writtenOn": "2023-03-06T12:39:31Z",
       "side": 1,
       "message": "And here (instruction_end on IStream)",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91c7ca8d_ffffe4c7",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-14T13:23:51Z",
+      "side": 1,
+      "message": "resolving these remaining comments",
+      "parentUuid": "f21a3e1a_44012ba6",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
