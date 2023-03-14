@@ -126,7 +126,11 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(StringIteratorProtector, string_iterator_protector,                        \
     StringIteratorProtector)                                                   \
   V(TypedArraySpeciesProtector, typed_array_species_protector,                 \
-    TypedArraySpeciesProtector)
+    TypedArraySpeciesProtector)                                                \
+  V(ArrayFromAsyncResolveSharedFun, array_from_async_resolve_shared_fun,       \
+    ArrayFromAsyncResolveSharedFun)                                            \
+  V(ArrayFromAsyncRejectSharedFun, array_from_async_reject_shared_fun,         \
+    ArrayFromAsyncRejectSharedFun)
 
 #define UNIQUE_INSTANCE_TYPE_IMMUTABLE_IMMOVABLE_MAP_ADAPTER( \
     V, rootIndexName, rootAccessorName, class_name)           \

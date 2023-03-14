@@ -1,0 +1,212 @@
+// Copyright 2023 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace array {
+
+type ArrayFromAsyncResolveContext extends FunctionContext;
+extern enum ArrayFromAsyncResolveContextSlots extends intptr
+constexpr 'ArrayBuiltins::ArrayFromAsyncResolveContextSlots' {
+  kArrayFromAsyncResolveCapabilitySlot:
+      Slot<ArrayFromAsyncResolveContext, PromiseCapability>,
+  kArrayFromAsyncResolveValuesSlot:
+      Slot<ArrayFromAsyncResolveContext, FixedArray>,
+  kArrayFromAsyncResolveCounterSlot: Slot<ArrayFromAsyncResolveContext, Smi>,
+  kArrayFromAsyncResolveIteratorSlot:
+      Slot<ArrayFromAsyncResolveContext, iterator::IteratorRecord>,
+  kArrayFromAsyncResolveLength
+}
+
+macro CreateArrayFromAsyncResolveContext(implicit context: Context)(
+    capability: PromiseCapability, iterator: IteratorRecord,
+    nativeContext: NativeContext): ArrayFromAsyncResolveContext {
+  const resolveContext = %RawDownCast<ArrayFromAsyncResolveContext>(
+      AllocateSyntheticFunctionContext(
+          nativeContext,
+          ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveLength));
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveCapabilitySlot,
+      capability);
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveValuesSlot,
+      kEmptyFixedArray);
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveCounterSlot, 0);
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveIteratorSlot, 0);
+  return resolveContext;
+}
+
+transitioning macro FromAsyncClosure(implicit context: NativeContext)(
+    resolveContext: ArrayFromAsyncResolveContext, receiver: JSAny, items: JSAny,
+    message: constexpr string,
+    hasResolveAndRejectClosures: constexpr bool): JSAny {
+  // 2. Let promiseCapability be ? NewPromiseCapability(C).
+  const capability = promise::NewPromiseCapability(receiver, False);
+  let usingAsyncIterator: JSAny;
+  let usingSyncIterator: JSAny;
+
+  try {
+    // c. Let usingAsyncIterator be ? GetMethod(asyncItems, @@asyncIterator).
+    usingAsyncIterator = GetMethod(items, AsyncIteratorSymbolConstant())
+        otherwise IteratorIsUndefined, IteratorNotCallable;
+  } label IteratorIsUndefined {
+    // d. If usingAsyncIterator is undefined, then
+    // i. Let usingSyncIterator be ? GetMethod(asyncItems, @@iterator).
+    usingSyncIterator =
+        GetMethod(items, IteratorSymbolConstant());  // add labels
+  } label IteratorNotCallable(_value: JSAny) {
+    notreachable();
+  }
+
+  // e. If IsConstructor(C) is true, then
+  // i. Let A be ? Construct(C).
+  // f. Else,
+  // i. Let A be ! ArrayCreate(0).
+  let arr: JSReceiver;
+  typeswitch (receiver) {
+    case (receiver: Construct): {
+      a = Construct(c);
+    }
+    case (receiver: JSAny): {
+      a = ArrayCreate(0);
+    }
+  }
+
+  // g. Let iteratorRecord be undefined.
+  let iteratorRecord: JSAny;
+  // h. If usingAsyncIterator is not undefined, then
+  // i. Set iteratorRecord to ? GetIterator(asyncItems, async,
+  // usingAsyncIterator).
+  // i. Else if usingSyncIterator is not undefined, then
+  // i. Set iteratorRecord to ?
+  // CreateAsyncFromSyncIterator(GetIterator(asyncItems, sync,
+  // usingSyncIterator)).
+  if (usingAsyncIterator != Undefined) {
+    iteratorRecord = iterator::GetIterator(items, usingAsyncIterator);
+  } else if (usingSyncIterator != Undefined) {
+    iteratorRecord = iterator::GetIterator(items, usingSyncIterator);
+  }
+
+  const resolveContext = CreateArrayFromAsyncResolveContext(
+      capability, iteratorRecord, nativeContext);
+
+  *ContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveValuesSlot) =
+      arr;
+
+  // j. If iteratorRecord is not undefined, then
+  if (iteratorRecord != Undefined) {
+    //// Instead of Functors
+    // dcheck(index > 0);
+    // dcheck(index < promise::kPropertyArrayHashFieldMax);
+
+    const map = *ContextSlot(
+        context, ContextSlot::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX);
+    const resolve = promise::AllocateFunctionWithMapAndContext(
+        map, ArrayFromAsyncResolveSharedFunConstant(), resolveContext);
+    const reject = promise::AllocateFunctionWithMapAndContext(
+        map, ArrayFromAsyncRejectSharedFunConstant(), resolveContext);
+
+    // dcheck(promise::kPropertyArrayNoHashSentinel == 0);
+    // resolve.properties_or_hash = index;
+
+    PerformPromiseThenImpl(
+        UnsafeCast<JSPromise>(iteratorRecord), resolve, reject, capability);
+    // capability = PerformArrayFromAsyncResolve(iteratorRecord, arr, 0,
+    // receiver); capability = resolve.Call(iteratorRecord, arr, 0, receiver);
+  }
+
+  return capability.promise;
+}
+
+transitioning javascript builtin
+ArrayFromAsyncFulfilled(implicit context: ArrayFromAsyncResolveContext|
+                        NativeContext)(): JSAny {
+  try {
+    // Create new promise everytime.
+    const capability = promise::NewPromiseCapability(receiver, False);
+
+    // Create onFulfilled and onRejected again
+    const map = *ContextSlot(
+        context, ContextSlot::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX);
+    const resolve = promise::AllocateFunctionWithMapAndContext(
+        map, ArrayFromAsyncResolveSharedFunConstant(), context);
+    const reject = promise::AllocateFunctionWithMapAndContext(
+        map, ArrayFromAsyncRejectSharedFunConstant(), context);
+
+    let k = *ContextSlot(
+        resolveContext,
+        ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveCounterSlot);
+
+    let arr = *ContextSlot(
+        resolveContext,
+        ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveValuesSlot);
+
+    let iteratorRecord = *ContextSlot(
+        resolveContext,
+        ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveIteratorSlot);
+
+    const next = iterator::IteratorStep(iteratorRecord)
+        otherwise Done;
+
+    // 5. Let nextValue be ? IteratorValue(next).
+    const nextValue = iterator::IteratorValue(next);
+    FastCreateDataProperty(
+        arr, k, nextValue);  ////////////////////// need to update here? depends
+                             /// on how it works. Check it.
+    k += 1;                  // store it back
+    // return ArrayFromAsyncFulfilled(iteratorRecord, arr, k, receiver);
+    PerformPromiseThenImpl(
+        UnsafeCast<JSPromise>(iteratorRecord), resolve, reject, capability);
+  } label Done {
+    return arr;
+  }
+}
+
+transitioning javascript builtin
+ArrayFromAsyncRejected(
+    js-implicit context: Context, receiver: JSAny,
+    target: JSFunction)(value: JSAny): JSAny {
+  ///// This should be reject function.
+}
+
+// transitioning macro PerformArrayFromAsyncResolve(implicit context: Context)(
+//        iteratorRecord: iterator::IteratorRecord, arr: JSArray, counter: Smi,
+//        receiver: JSReceiver): JSAny { try {
+//            let k: Smi = counter;
+//            const next = iterator::IteratorStep(iteratorRecord)
+//            otherwise Done;
+
+//            // 5. Let nextValue be ? IteratorValue(next).
+//            const nextValue = iterator::IteratorValue(next);
+//            FastCreateDataProperty(arr, k, nextValue);
+//            k += 1;
+//            return PerformArrayFromAsyncResolve(iteratorRecord, arr, k,
+//            receiver);
+//        } label Done {
+//            return arr;
+//        }
+//    }
+
+// Array.fromAsync ( asyncItems [ , mapfn [ , thisArg ] ] )
+transitioning javascript builtin
+ArrayFromAsync(
+    js-implicit context: NativeContext, receiver: JSAny)(...arguments): JSAny {
+  // Let C be the this value.
+  const c = HasBuiltinSubclassingFlag() ? receiver : GetArrayFunction();
+  const items = arguments[0];
+  // const mapfn = arguments[1];
+  // const thisArg = arguments[2];
+
+  return FromAsyncClosure(c, items, 'Array.fromAsync', true);
+}
+
+extern macro ArrayFromAsyncResolveSharedFunConstant(): SharedFunctionInfo;
+extern macro ArrayFromAsyncRejectSharedFunConstant(): SharedFunctionInfo;
+}
