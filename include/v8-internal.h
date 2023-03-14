@@ -846,15 +846,33 @@ class BackingStoreBase {};
 constexpr int kGarbageCollectionReasonMaxValue = 27;
 
 // Helper functions about values contained in handles.
+// A value is either an indirect pointer or a direct pointer, depending on
+// whether conservative stack scanning is enabled.
 class ValueHelper final {
  public:
 #ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
-  static constexpr Address kLocalTaggedNullAddress = 1;
+  static constexpr Address kTaggedNullAddress = 1;
+  static constexpr Address kEmpty = kTaggedNullAddress;
+#else
+  static constexpr Address kEmpty = kNullAddress;
+#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
 
   template <typename T>
-  static constexpr T* EmptyValue() {
-    return reinterpret_cast<T*>(kLocalTaggedNullAddress);
+  V8_INLINE static bool IsEmpty(T* value) {
+    return reinterpret_cast<Address>(value) == kEmpty;
   }
+
+  // Returns a handle's "value" for handles supporting `operator*`. It is
+  // equivalent to `*handle` and useful if `operator*` is not public.
+  // The variadic parameters support handle types with extra type parameters,
+  // like `Persistent<T, M>`.
+  template <template <typename T, typename... Ms> typename H, typename T,
+            typename... Ms>
+  V8_INLINE static T* HandleAsValue(const H<T, Ms...>& handle) {
+    return *handle;
+  }
+
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
 
   template <typename T>
   V8_INLINE static Address ValueAsAddress(const T* value) {
@@ -872,11 +890,6 @@ class ValueHelper final {
   }
 
 #else  // !V8_ENABLE_CONSERVATIVE_STACK_SCANNING
-
-  template <typename T>
-  static constexpr T* EmptyValue() {
-    return nullptr;
-  }
 
   template <typename T>
   V8_INLINE static Address ValueAsAddress(const T* value) {
