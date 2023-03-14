@@ -4253,28 +4253,9 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     heap_.SetIsMarkingFlag(true);
   }
 
-  // SetUp the object heap.
+  // Set up the object heap.
   DCHECK(!heap_.HasBeenSetUp());
   heap_.SetUp(main_thread_local_heap());
-  ReadOnlyHeap::SetUp(this, read_only_snapshot_data, can_rehash);
-  heap_.SetUpSpaces(isolate_data_.new_allocation_info_,
-                    isolate_data_.old_allocation_info_);
-
-  DCHECK_EQ(this, Isolate::Current());
-  PerIsolateThreadData* const current_data = CurrentPerIsolateThreadData();
-  DCHECK_EQ(current_data->isolate(), this);
-  SetIsolateThreadLocals(this, current_data);
-
-  if (OwnsStringTables()) {
-    string_table_ = std::make_shared<StringTable>(this);
-    string_forwarding_table_ = std::make_shared<StringForwardingTable>(this);
-  } else {
-    // Only refer to shared string table after attaching to the shared isolate.
-    DCHECK(has_shared_space());
-    DCHECK(!is_shared_space_isolate());
-    string_table_ = shared_space_isolate()->string_table_;
-    string_forwarding_table_ = shared_space_isolate()->string_forwarding_table_;
-  }
 
   if (V8_SHORT_BUILTIN_CALLS_BOOL && v8_flags.short_builtin_calls) {
 #if defined(V8_OS_ANDROID)
@@ -4302,6 +4283,32 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
       is_short_builtin_calls_enabled_ |=
           GetShortBuiltinsCallRegion().contains(heap_.code_region());
     }
+  }
+  if (!create_heap_objects) {
+    // Must be done before deserializing RO space, since RO space may contain
+    // builtin Code objects which point into the (potentially remapped)
+    // embedded blob.
+    MaybeRemapEmbeddedBuiltinsIntoCodeRange();
+  }
+
+  ReadOnlyHeap::SetUp(this, read_only_snapshot_data, can_rehash);
+  heap_.SetUpSpaces(isolate_data_.new_allocation_info_,
+                    isolate_data_.old_allocation_info_);
+
+  DCHECK_EQ(this, Isolate::Current());
+  PerIsolateThreadData* const current_data = CurrentPerIsolateThreadData();
+  DCHECK_EQ(current_data->isolate(), this);
+  SetIsolateThreadLocals(this, current_data);
+
+  if (OwnsStringTables()) {
+    string_table_ = std::make_shared<StringTable>(this);
+    string_forwarding_table_ = std::make_shared<StringForwardingTable>(this);
+  } else {
+    // Only refer to shared string table after attaching to the shared isolate.
+    DCHECK(has_shared_space());
+    DCHECK(!is_shared_space_isolate());
+    string_table_ = shared_space_isolate()->string_table_;
+    string_forwarding_table_ = shared_space_isolate()->string_forwarding_table_;
   }
 #ifdef V8_EXTERNAL_CODE_SPACE
   {
@@ -4393,7 +4400,6 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     CreateAndSetEmbeddedBlob();
   } else {
     setup_delegate_->SetupBuiltins(this, false);
-    MaybeRemapEmbeddedBuiltinsIntoCodeRange();
   }
 
   // Initialize custom memcopy and memmove functions (must happen after
