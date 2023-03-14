@@ -60,6 +60,8 @@ constexpr size_t kAllocationGranularity = sizeof(void*);
 // Default cacheline size.
 constexpr size_t kCachelineSize = 64;
 
+constexpr size_t kHeapObjectHeaderSize = sizeof(void*);
+
 }  // namespace api_constants
 
 }  // namespace internal

@@ -15,6 +15,7 @@ namespace cppgc {
 namespace internal {
 
 static_assert((kAllocationGranularity % sizeof(HeapObjectHeader)) == 0);
+static_assert(api_constants::kHeapObjectHeaderSize == sizeof(HeapObjectHeader));
 
 void HeapObjectHeader::CheckApiConstants() {
   static_assert(api_constants::kFullyConstructedBitMask ==
