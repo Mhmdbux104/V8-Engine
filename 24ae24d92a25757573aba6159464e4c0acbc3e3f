@@ -63,6 +63,30 @@
       },
       "revId": "24ae24d92a25757573aba6159464e4c0acbc3e3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e7850a_81207053",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-14T12:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a36175ae_bf2a8280",
+      "range": {
+        "startLine": 96,
+        "startChar": 9,
+        "endLine": 96,
+        "endChar": 13
+      },
+      "revId": "24ae24d92a25757573aba6159464e4c0acbc3e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
