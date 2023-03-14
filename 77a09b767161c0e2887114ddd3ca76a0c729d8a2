@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b344ccf6_f472587f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-03-14T06:42:36Z",
+      "side": 1,
+      "message": "Yes, they are aligned, and the code size increment is mainly contributed by those alignment.\n\n```\nbuilt-in size sum increment:\n70084 bytes\n\nsuccessful jump opt: \n34131 times\n\nfailed jump opt because of code alignment: \n264 times\n\nfailed rate because of code alignment:\n0.77%\n```",
+      "parentUuid": "ccea309b_1900440a",
+      "revId": "77a09b767161c0e2887114ddd3ca76a0c729d8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3def19d6_2b98c175",
         "filename": "src/codegen/assembler.h",
         "patchSetId": 4
@@ -49,6 +67,30 @@
       "writtenOn": "2023-03-13T16:19:18Z",
       "side": 1,
       "message": "This is fairly inefficient, how about `std::map::upper_bound`?",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 35
+      },
+      "revId": "77a09b767161c0e2887114ddd3ca76a0c729d8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edfe48ea_833fb4ef",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-03-14T06:42:36Z",
+      "side": 1,
+      "message": "Now `align_pos_size` is `std::deque\u003cstd::pair\u003cint, int\u003e\u003e`.\nShould we use `std::map` instead?",
+      "parentUuid": "3def19d6_2b98c175",
       "range": {
         "startLine": 107,
         "startChar": 4,
@@ -82,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbbfcbc3_6d84006e",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-03-14T06:42:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f8b6d6d_00326d85",
+      "range": {
+        "startLine": 563,
+        "startChar": 29,
+        "endLine": 563,
+        "endChar": 35
+      },
+      "revId": "77a09b767161c0e2887114ddd3ca76a0c729d8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cd16803_3dfca741",
@@ -95,6 +161,30 @@
       "writtenOn": "2023-03-13T16:19:18Z",
       "side": 1,
       "message": "I don\u0027t think this is the actual upper bound for the increase. For example, let\u0027s say we have this situation:\n```\n  pos%64\u003d\u003d32     pos%64\u003d\u003d0\n  |              |\n  jmp \u003csome code\u003e \u003cloop_header\u003e \u003csome code\u003e \u003ctarget\u003e\n  |-------32-----|\n  |--------------------64------------------|\n```\nIf I read the code correctly, then the jump distance could increase to `96` if we start from a more aligned address:\n```\n  pos%64\u003d\u003d0                        pos%64\u003d\u003d0\n  |                                |\n  jmp \u003csome code\u003e \u003c32 byte padding\u003e \u003cloop_header\u003e \u003csome code\u003e \u003ctarget\u003e\n  |-------32-----|\n  |---------------64---------------|\n  |-----------------------------96---------------------------|\n```\nIt doesn\u0027t matter really in the end because the near jump limit is a power of 2 again, so the cases where the computation is off, we would not have exceeded the limit either way. Given that, I think we can just write\n```\nint cur_jmp_length_max_increase \u003d max_align_in_jmp_range;\n```\nand we would not really lose anything, but make the code easier to understand.",
+      "range": {
+        "startLine": 581,
+        "startChar": 8,
+        "endLine": 581,
+        "endChar": 80
+      },
+      "revId": "77a09b767161c0e2887114ddd3ca76a0c729d8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2d351f9_f9010374",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-03-14T06:42:36Z",
+      "side": 1,
+      "message": "We have considered `int cur_jmp_length_max_increase \u003d max_align_in_jmp_range` at first. However, it\u0027s too conservative that we may miss too many potential optimizable far jumps. \n\nFor example, assuming that we have a jump whose distance is 70 and it position is same as the recorded one (we know it can be optimized to a near jump), and there is an alignment（64 bytes in this range. If we use `int cur_jmp_length_max_increase \u003d max_align_in_jmp_range`\nWe will get 70+64\u003d134\u003e127, and we will miss this near jump optimization.\n\n\n\n\nAs for the example you mentioned, let\u0027s assume:\n```\n  32             64                       128\n  |              |\n  jmp \u003csome code\u003e \u003cloop_header\u003e \u003csome code\u003e \u003ctarget\u003e\n  |-------32-----|\n  |--------------------64------------------|\n```\n  \n  If the jmp position decrease to 0.\n```\n  0                               64                        128\n  |                                |\n  jmp \u003csome code\u003e \u003c32 byte padding\u003e \u003cloop_header\u003e \u003csome code\u003e \u003ctarget\u003e\n  |-------32-----|\n  |---------------64---------------|\n  |-----------------------------96---------------------------|\n```\n  \n ```\n  int cur_jmp_length_max_increase \u003d\n        (record_pos - pc_offset() + saved_oprand_size) % max_align_in_jmp_range;\n        \n  // (32-0+3)%64\u003d35\n ```\n \n Then\n ```\n if (is_int8(record_jmp_info.distance + cur_jmp_length_max_increase)) {\n      return true;\n }\n \n // record_distance \u003d 128-(32+5) \u003d 91  ; \n // The rel32 value is the offset relative to end of \u0027jmp xxx\u0027 instruction\n // 91+35\u003d126 is int8, will return true here.\n ```",
+      "parentUuid": "3cd16803_3dfca741",
       "range": {
         "startLine": 581,
         "startChar": 8,
