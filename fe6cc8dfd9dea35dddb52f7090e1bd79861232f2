@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "707e3b31_d507d779",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-14T10:41:49Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "fe6cc8dfd9dea35dddb52f7090e1bd79861232f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "580c644d_89069c34",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-14T10:41:49Z",
+      "side": 1,
+      "message": "Here and elsewhere: It\u0027s unclear whether we actually need to differentiate the various JSObject types at this point. I think we could (as a follow up) merge visitor ids for some of them which could also speed up marking.",
+      "range": {
+        "startLine": 255,
+        "startChar": 11,
+        "endLine": 255,
+        "endChar": 32
+      },
+      "revId": "fe6cc8dfd9dea35dddb52f7090e1bd79861232f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4addf8d6_af409d72",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-14T10:41:49Z",
+      "side": 1,
+      "message": "Meta comment: It\u0027s fine to cross-ref between visitors and utilities in marking (although not ideal) but I think we should aim for keeping this top-level interface clean. (E.g., no publicly exposed methods that don\u0027t make sense.)",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 17
+      },
+      "revId": "fe6cc8dfd9dea35dddb52f7090e1bd79861232f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

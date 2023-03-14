@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78502f06_1a924393",
+        "filename": "src/heap/objects-visiting-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-14T10:41:49Z",
+      "side": 0,
+      "message": "I don\u0027t think this was doing anything.",
+      "range": {
+        "startLine": 209,
+        "startChar": 38,
+        "endLine": 209,
+        "endChar": 54
+      },
+      "revId": "9609f97a363e074e5063915e32f75cc9cbddcf4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
