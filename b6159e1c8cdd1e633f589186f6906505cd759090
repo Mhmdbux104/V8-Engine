@@ -561,6 +561,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "826ed15f_f4c637a7",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-14T13:09:25Z",
+      "side": 1,
+      "message": "given the plans to work on the code allocator, is it ok to leave this and the other places as is for now?",
+      "parentUuid": "de82173d_8427a190",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "feec2e09_ce37805a",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 13
@@ -1010,6 +1028,24 @@
       "writtenOn": "2023-03-06T12:39:31Z",
       "side": 1,
       "message": "I think this should stay on IStream since the Code object is unaffected.",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4588587b_1074f75d",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-14T13:09:25Z",
+      "side": 1,
+      "message": "similar to the other comment, are you ok to keep these on Code?",
+      "parentUuid": "8185d725_66ad0505",
       "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
