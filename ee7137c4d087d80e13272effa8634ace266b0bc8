@@ -158,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ea0fee0_b85b86c3",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2506,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T14:15:14Z",
+      "side": 1,
+      "message": "Summarizing: we have to ensure that builtins are remapped at most once per process. This happens 0 times when short builtins calls is disabled, and at most once when the ptr compr cage is shared. The new condition should accurately reflect that, ptal.",
+      "parentUuid": "633ec41c_fb27e637",
+      "revId": "ee7137c4d087d80e13272effa8634ace266b0bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48dd023e_e3ee3960",
@@ -301,6 +319,30 @@
       "side": 1,
       "message": "Nitpicking...\n\nMy mental model is that \"InstructionStream-less\" property dominates \"InReadOnlySpace\" property of a Code object. It\u0027s mainly the former which actually allowed us to put these Code objects into the RO space.\n\nAlso calling the getter on InstructionStream-less object will fail inside InstructionStream::cast anyway.",
       "parentUuid": "d792f815_67fe9337",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 85,
+        "endChar": 30
+      },
+      "revId": "ee7137c4d087d80e13272effa8634ace266b0bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb5c8c74_8e931bee",
+        "filename": "src/objects/code.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T14:15:14Z",
+      "side": 1,
+      "message": "Well, yes, but the underlying reason is still that Code objects are/are not in RO space. Anyways, I\u0027ve extended the comment a bit to also mention the has_instruction_stream property.",
+      "parentUuid": "9a1d0577_545191ae",
       "range": {
         "startLine": 85,
         "startChar": 12,
