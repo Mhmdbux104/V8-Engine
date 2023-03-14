@@ -16,6 +16,23 @@
       "message": "As discussed, I added another condition to notify after receiving the last unit. Feel free to take another look. Planning to land tomorrow then.",
       "revId": "283d76ca40ec1bfbb838f2b658827732a732eb7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b6b9c9_4d41a9e7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2073,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-03-14T18:46:55Z",
+      "side": 1,
+      "message": "If you take the current length of the task queue, this may lead to the oscillating behavior and a higher number of calls to `NotifyConcurrencyIncrease`. Imagine the main thread and the worker thread alternate between adding a new unit and validating one function when the length of the work queue is 16. It will call `NotifyConcurrencyIncrease` with each newly added unit. Maybe it\u0027s better to have the counter for the number of added units...",
+      "revId": "283d76ca40ec1bfbb838f2b658827732a732eb7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
