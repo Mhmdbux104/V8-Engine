@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca070b62_b7aeddf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-14T14:28:46Z",
+      "side": 1,
+      "message": "As discussed offline: I think it should work. This approach here avoids the map transition in the marker.",
+      "parentUuid": "75cf3a30_c8dec4b4",
+      "revId": "b6fc06e26a1b2f15fe94f173c506e20aebbf850a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bdb2562_83eaa9de",
@@ -94,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3267a269_ecb5b934",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-14T14:28:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bdb2562_83eaa9de",
+      "range": {
+        "startLine": 198,
+        "startChar": 46,
+        "endLine": 198,
+        "endChar": 52
+      },
+      "revId": "b6fc06e26a1b2f15fe94f173c506e20aebbf850a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcdc0956_1eacb74b",
@@ -107,6 +149,30 @@
       "writtenOn": "2023-03-13T10:33:04Z",
       "side": 1,
       "message": "also here, how about adding a LocalHeap method which calls the Heap one?",
+      "range": {
+        "startLine": 276,
+        "startChar": 21,
+        "endLine": 276,
+        "endChar": 27
+      },
+      "revId": "b6fc06e26a1b2f15fe94f173c506e20aebbf850a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df80e402_22a157a5",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-14T14:28:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcdc0956_1eacb74b",
       "range": {
         "startLine": 276,
         "startChar": 21,

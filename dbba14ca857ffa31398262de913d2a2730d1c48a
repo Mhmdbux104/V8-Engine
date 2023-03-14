@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "805bdbd1_92f7e03e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5719,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-14T14:28:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90778e77_4ec3cfca",
+      "revId": "dbba14ca857ffa31398262de913d2a2730d1c48a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48af1a8c_487c8b62",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "I was ok with the field_value staying an `auto`, I just wanted to make sure that the read from field_value doesn\u0027t OOB read the stack local + the write to GcStateOffset doesn\u0027t OOB write that field.",
       "parentUuid": "09115d8b_9e8704dd",
+      "revId": "dbba14ca857ffa31398262de913d2a2730d1c48a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6a8d895_85370986",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-14T14:28:46Z",
+      "side": 1,
+      "message": "Reintroduced `auto`, left the `static_assert`, and left it as local.",
+      "parentUuid": "fc938ad3_652ff4f2",
       "revId": "dbba14ca857ffa31398262de913d2a2730d1c48a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
