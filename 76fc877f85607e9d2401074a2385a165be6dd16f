@@ -16,6 +16,74 @@
       "message": "I have gone through all the reported bugs and fixed two additionnai issues.\nThanks for your time!",
       "revId": "76fc877f85607e9d2401074a2385a165be6dd16f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee0c115b_e3af53d4",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T09:04:14Z",
+      "side": 1,
+      "message": "{}",
+      "revId": "76fc877f85607e9d2401074a2385a165be6dd16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a4bd9d3_14b83a9e",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T09:04:14Z",
+      "side": 1,
+      "message": "{}",
+      "revId": "76fc877f85607e9d2401074a2385a165be6dd16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b29e569e_1bb713cc",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2801,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T09:04:14Z",
+      "side": 1,
+      "message": "Perhaps add a comment why `receiver \u003d\u003d LSO` doesn\u0027t necessarily hold.",
+      "revId": "76fc877f85607e9d2401074a2385a165be6dd16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9c00094_b357afdb",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T09:04:14Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "76fc877f85607e9d2401074a2385a165be6dd16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

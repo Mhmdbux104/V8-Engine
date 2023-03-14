@@ -68,6 +68,24 @@
       "parentUuid": "c4a53d6b_646b3a5a",
       "revId": "f768a2609fc6c6bda7a1764a53bf4a21db9192cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab7afe6a_ebfe3ddf",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T09:04:14Z",
+      "side": 1,
+      "message": "Hmm.. it sounds like we should change to uint16 in shared-function-info.tq then. Could you please add a TODO?",
+      "parentUuid": "712cbc5d_c97592c2",
+      "revId": "f768a2609fc6c6bda7a1764a53bf4a21db9192cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

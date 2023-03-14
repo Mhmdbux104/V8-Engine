@@ -16,6 +16,125 @@
       "message": "Hey Jerome, sorry I completely lost track of this CL. I assume you\u0027re still waiting for reviews? Looking now.",
       "revId": "bb78e8a06a9fedd7ea628805387e44ce22e71a0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb8ee16_ac72e8aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T09:04:14Z",
+      "side": 1,
+      "message": "Sorry for the very long wait, next time please feel free to ping us earlier (you can normally expect a response within a week at the latest).",
+      "revId": "bb78e8a06a9fedd7ea628805387e44ce22e71a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "707df966_845398d1",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T09:04:14Z",
+      "side": 1,
+      "message": "Now that I think about it, I don\u0027t think Name::Equals is thread-safe (yet this runs on a background thread). I wonder why TSAN hasn\u0027t yet complained about line 1042 above..\n\nSee also https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/heap-refs.h;l\u003d1025;drc\u003d8a80ccad202b44cf3542984eadfceb55f020f84c, we only support reading into specific string shape contents.\n\nCould we change the Name::Equals calls to reference equality and still benefit from the optimization in the common case?",
+      "revId": "bb78e8a06a9fedd7ea628805387e44ce22e71a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d8cfe8_141d61bf",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T09:04:14Z",
+      "side": 1,
+      "message": "static constexpr",
+      "revId": "bb78e8a06a9fedd7ea628805387e44ce22e71a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a01b3fa_fc00ff94",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T09:04:14Z",
+      "side": 1,
+      "message": "What happens if `length_value` changes after the current TF (or ML) function has been compiled and installed?",
+      "revId": "bb78e8a06a9fedd7ea628805387e44ce22e71a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb9407ee_cb718c8f",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4752,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T09:04:14Z",
+      "side": 1,
+      "message": "Node*",
+      "revId": "bb78e8a06a9fedd7ea628805387e44ce22e71a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9365522b_ef3255bc",
+        "filename": "test/mjsunit/compiler/function-length.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T09:04:14Z",
+      "side": 1,
+      "message": "If not needed, delete this line.",
+      "revId": "bb78e8a06a9fedd7ea628805387e44ce22e71a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d306232d_b200c961",
+        "filename": "test/mjsunit/maglev/function-length.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T09:04:14Z",
+      "side": 1,
+      "message": "This is missing the `length` getter that the similar TF test has, why? Same q for the other minor differences to the TF test.",
+      "revId": "bb78e8a06a9fedd7ea628805387e44ce22e71a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
