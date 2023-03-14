@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "041aec33_2e313295",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-14T14:45:09Z",
+      "side": 1,
+      "message": "I moved the new base classes to a new header file, as we discussed with Michael offline.",
+      "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
