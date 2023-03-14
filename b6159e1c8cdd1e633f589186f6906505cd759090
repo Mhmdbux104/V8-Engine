@@ -597,6 +597,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81814156_e8f82342",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-14T13:22:59Z",
+      "side": 1,
+      "message": "I believe knowing the size of an InstructionStream locally would also be good/useful for the GC (so without going through the Code object). How would the allocator know the size of that object?",
+      "parentUuid": "826ed15f_f4c637a7",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "feec2e09_ce37805a",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 13
