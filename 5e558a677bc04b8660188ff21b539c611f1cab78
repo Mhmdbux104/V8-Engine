@@ -16,6 +16,24 @@
       "message": "Having variables for third party paths sounds reasonable to me. Michael, could anyone from infra PTAL?",
       "revId": "5e558a677bc04b8660188ff21b539c611f1cab78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d6a2fe5_6284b810",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-03-14T10:52:23Z",
+      "side": 1,
+      "message": "Makes sense, yes.",
+      "parentUuid": "3fe1ca2e_72136d51",
+      "revId": "5e558a677bc04b8660188ff21b539c611f1cab78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
