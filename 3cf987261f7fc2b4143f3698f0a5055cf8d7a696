@@ -68,6 +68,41 @@
       "message": "Blocking this until we know some more.",
       "revId": "3cf987261f7fc2b4143f3698f0a5055cf8d7a696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc7add9_361a85b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-03-14T12:25:21Z",
+      "side": 1,
+      "message": "Yes, I\u0027d say WAI, but we can keep rolling to ToT if needed?",
+      "revId": "3cf987261f7fc2b4143f3698f0a5055cf8d7a696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "221932b6_b318b3f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-03-14T12:25:21Z",
+      "side": 1,
+      "message": "It looks like the Google benchmark is now always checked out (CL [4322306](https://crrev.com/c/4322306)). As a result, our auto-roller finds a version within Chromium and tries to update to this one instead of ToT.\n\nWe can change the roller config to keep rolling to ToT, or we land this CL to start following Chromium from now on.",
+      "parentUuid": "2e0193c3_2f272068",
+      "revId": "3cf987261f7fc2b4143f3698f0a5055cf8d7a696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
