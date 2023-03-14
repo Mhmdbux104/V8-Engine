@@ -16,6 +16,69 @@
       "message": "I moved the new base classes to a new header file, as we discussed with Michael offline.",
       "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "631d515d_051766f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-14T20:12:32Z",
+      "side": 1,
+      "message": "To make sure I didn\u0027t miss anything while going over the CL, this is mostly a technical rewriting (Other than the implementation of Local and its base classes), right?",
+      "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "724efdb3_63eb07a4",
+        "filename": "include/v8-local-handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-14T20:12:32Z",
+      "side": 1,
+      "message": "Stale change? Or needed for the checks in Cast? If needed for checks, please add a comment to specify it (assuming these are really important checks and we actually need to keep them).",
+      "range": {
+        "startLine": 298,
+        "startChar": 4,
+        "endLine": 298,
+        "endChar": 19
+      },
+      "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0d33f63_a9b2ca3f",
+        "filename": "include/v8-local-handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-14T20:12:32Z",
+      "side": 1,
+      "message": "This pattern of creating a LocalBase and then creating a Local from it seems inefficient. Can we skip the \"indirection\" of creating a temporary LocalBase?",
+      "range": {
+        "startLine": 300,
+        "startChar": 11,
+        "endLine": 300,
+        "endChar": 40
+      },
+      "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
