@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d1518d6_8df4230d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-14T15:54:41Z",
+      "side": 1,
+      "message": "Just shuffling code around. PTAL.",
+      "revId": "e29e8142e4da0a2dbf432c81d5651c00d4e2f626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc6b2d09_b357540d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8238,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-14T15:54:41Z",
+      "side": 1,
+      "message": "This is the only bit of new code in the patch. It exists to comply with #include rules (src/compiler/fast-api-calls.h is disallowed outside src/compiler/*).",
+      "range": {
+        "startLine": 8238,
+        "startChar": 5,
+        "endLine": 8238,
+        "endChar": 33
+      },
+      "revId": "e29e8142e4da0a2dbf432c81d5651c00d4e2f626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b7e87bc_a044d531",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-14T15:54:41Z",
+      "side": 1,
+      "message": "The fact that we need this now shows that this refactoring reduces the weight of transitive includes 😊",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 20
+      },
+      "revId": "e29e8142e4da0a2dbf432c81d5651c00d4e2f626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
