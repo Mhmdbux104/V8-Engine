@@ -16,6 +16,227 @@
       "message": "Note that the failing linux-rel tests seem to be unrelated to this cl.\nIf I add the cl in a v8 dep update, the tests pass:\nhttps://chromium-review.googlesource.com/c/chromium/src/+/4334285",
       "revId": "ce0d281de56a25677030eb0063884cec6fb0b89f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbaa7ae0_359534b3",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1734,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T11:12:22Z",
+      "side": 1,
+      "message": "Can now be changed back to `contain any Code`",
+      "revId": "ce0d281de56a25677030eb0063884cec6fb0b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51320b7b_7018c7de",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T11:12:22Z",
+      "side": 1,
+      "message": "nit: please ClearInstructionStreamPadding",
+      "revId": "ce0d281de56a25677030eb0063884cec6fb0b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e37de35b_85487e79",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T11:12:22Z",
+      "side": 1,
+      "message": "Was WASM_STUB_CALL missing before?",
+      "revId": "ce0d281de56a25677030eb0063884cec6fb0b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f59f793e_fc2e4f72",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T11:12:22Z",
+      "side": 1,
+      "message": "nit: Update the comment to explain the combined IStream/Code deserialization.",
+      "revId": "ce0d281de56a25677030eb0063884cec6fb0b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10e84a56_6e824b5e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T11:12:22Z",
+      "side": 1,
+      "message": "nit: \"First deserialize the untagged region of the InstructionStream object.\"",
+      "revId": "ce0d281de56a25677030eb0063884cec6fb0b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b08050c_31652c79",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T11:12:22Z",
+      "side": 1,
+      "message": "\"InstructionStream header.\"",
+      "revId": "ce0d281de56a25677030eb0063884cec6fb0b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c6c622_9619aefb",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T11:12:22Z",
+      "side": 1,
+      "message": "InstructionStream. The calc below seems worth an explanation as well, \"#tagged slots + untagged_region_size/kTaggedSize\".. So essentially just the entire IStream size minus kHeaderSize?",
+      "revId": "ce0d281de56a25677030eb0063884cec6fb0b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97844938_a294fb43",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T11:12:22Z",
+      "side": 1,
+      "message": "Update the comment and method name to \u0027InstructionStream\u0027?",
+      "revId": "ce0d281de56a25677030eb0063884cec6fb0b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f9915cc_ac3fb8e9",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T11:12:22Z",
+      "side": 1,
+      "message": "\"on-heap InstructionStream\"",
+      "revId": "ce0d281de56a25677030eb0063884cec6fb0b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62c16bbe_ec38e450",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T11:12:22Z",
+      "side": 1,
+      "message": "Please extract all the `code` loads in this function.",
+      "revId": "ce0d281de56a25677030eb0063884cec6fb0b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c7f7ae4_b08f188e",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T11:12:22Z",
+      "side": 1,
+      "message": "InstructionStream",
+      "revId": "ce0d281de56a25677030eb0063884cec6fb0b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdbf24fa_5c5d1e15",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T11:12:22Z",
+      "side": 1,
+      "message": "Please add a TODO to rename this to kInstructionStreamBody.",
+      "revId": "ce0d281de56a25677030eb0063884cec6fb0b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b535f2f9_96cb253b",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1329,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T11:12:22Z",
+      "side": 1,
+      "message": "Since you\u0027re here, could you please fix: deserialization",
+      "revId": "ce0d281de56a25677030eb0063884cec6fb0b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
