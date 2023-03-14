@@ -16,6 +16,24 @@
       "message": "As usual, this could be no-try...",
       "revId": "2cf2b4fd928e82f0cd8f0920a59b31e060835048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64d08267_f4eed6ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-03-14T13:14:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d182444a_95487830",
+      "revId": "2cf2b4fd928e82f0cd8f0920a59b31e060835048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
