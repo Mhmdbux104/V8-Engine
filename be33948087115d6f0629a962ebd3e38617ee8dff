@@ -16,6 +16,23 @@
       "message": "@clemensb@chromium.org: PTAL.",
       "revId": "be33948087115d6f0629a962ebd3e38617ee8dff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e22a94_b1e5ea4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-14T11:19:22Z",
+      "side": 1,
+      "message": "Nice, LGTM.",
+      "revId": "be33948087115d6f0629a962ebd3e38617ee8dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
