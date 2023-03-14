@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f2a198_791a1c09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2023-03-14T16:11:38Z",
+      "side": 1,
+      "message": "Hello Jakob and Igor, could you please help review the external-reference.[h,cc]?",
+      "revId": "c9c15bcebbd71280b3a1b92b15666d8a04a30ef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
