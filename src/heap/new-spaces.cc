@@ -882,6 +882,19 @@ void SemiSpaceNewSpace::MakeLinearAllocationAreaIterable() {
 // -----------------------------------------------------------------------------
 // PagedSpaceForNewSpace implementation
 
+// static
+void PagedSpaceForNewSpace::ForceAllocationSuccessDuringIncrementalMarking(
+    v8::Isolate* isolate, GCType type, GCCallbackFlags flags, void* space) {
+  DCHECK_EQ(GCType::kGCTypeIncrementalMarking, type);
+  DCHECK_EQ(space, reinterpret_cast<Isolate*>(isolate)
+                       ->heap()
+                       ->paged_new_space()
+                       ->paged_space());
+  static_cast<PagedSpaceForNewSpace*>(space)->force_allocation_success_ = true;
+  // The `force_allocation_success_` flag is reset at the end of the GC in
+  // PagedSpaceForNewSpace::GarbageCollectionEpilogue.
+}
+
 PagedSpaceForNewSpace::PagedSpaceForNewSpace(
     Heap* heap, size_t initial_capacity, size_t max_capacity,
     AllocationCounter& allocation_counter,
@@ -899,6 +912,11 @@ PagedSpaceForNewSpace::PagedSpaceForNewSpace(
   if (!PreallocatePages()) {
     V8::FatalProcessOutOfMemory(heap->isolate(), "New space setup");
   }
+
+  // Add a prologue call to incremental marking to force the space to add pages
+  // when allocations fail until the incremental GC is done.
+  heap->AddGCPrologueCallback(&ForceAllocationSuccessDuringIncrementalMarking,
+                              GCType::kGCTypeIncrementalMarking, this);
 }
 
 Page* PagedSpaceForNewSpace::InitializePage(MemoryChunk* chunk) {
@@ -961,7 +979,8 @@ void PagedSpaceForNewSpace::UpdateInlineAllocationLimit() {
 
 size_t PagedSpaceForNewSpace::AddPage(Page* page) {
   current_capacity_ += Page::kPageSize;
-  DCHECK_LE(UsableCapacity(), TotalCapacity());
+  DCHECK_IMPLIES(!force_allocation_success_,
+                 UsableCapacity() <= TotalCapacity());
   return PagedSpaceBase::AddPage(page);
 }
 
@@ -1028,8 +1047,12 @@ void PagedSpaceForNewSpace::RefillFreeList() {
 bool PagedSpaceForNewSpace::AddPageBeyondCapacity(int size_in_bytes,
                                                   AllocationOrigin origin) {
   DCHECK(heap()->sweeper()->IsSweepingDoneForSpace(NEW_SPACE));
-  if (UsableCapacity() >= TotalCapacity()) return false;
-  if (TotalCapacity() - UsableCapacity() < Page::kPageSize) return false;
+  if (!force_allocation_success_ &&
+      ((UsableCapacity() >= TotalCapacity()) ||
+       (TotalCapacity() - UsableCapacity() < Page::kPageSize)))
+    return false;
+  DCHECK_IMPLIES(heap()->incremental_marking()->IsMarking(),
+                 heap()->incremental_marking()->IsMajorMarking());
   if (!TryExpandImpl()) return false;
   return TryAllocationFromFreeListMain(static_cast<size_t>(size_in_bytes),
                                        origin);
