@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86ef7831_499c33ba",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-14T18:17:47Z",
+      "side": 1,
+      "message": "Why go through a prologue here? I think we can integrate this directly in IM::Start somewhere.",
+      "range": {
+        "startLine": 918,
+        "startChar": 8,
+        "endLine": 918,
+        "endChar": 29
+      },
+      "revId": "030a38cafabfe5cd99a895beeab436d07779723d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
