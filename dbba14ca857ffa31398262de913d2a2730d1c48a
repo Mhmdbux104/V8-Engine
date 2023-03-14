@@ -52,6 +52,24 @@
       "parentUuid": "02a69a36_f20f70df",
       "revId": "dbba14ca857ffa31398262de913d2a2730d1c48a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09115d8b_9e8704dd",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T09:15:17Z",
+      "side": 1,
+      "message": ".bss: well, my thought was that you only need to initialize it once per thread there instead of once per function activation. But thinking about this again, given that this is only relevant for mksnapshot, I agree having this as a local is actually better.",
+      "parentUuid": "d3a1b104_911e5a65",
+      "revId": "dbba14ca857ffa31398262de913d2a2730d1c48a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
