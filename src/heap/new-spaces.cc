@@ -1028,6 +1028,7 @@ void PagedSpaceForNewSpace::RefillFreeList() {
 bool PagedSpaceForNewSpace::AddPageBeyondCapacity(int size_in_bytes,
                                                   AllocationOrigin origin) {
   DCHECK(heap()->sweeper()->IsSweepingDoneForSpace(NEW_SPACE));
+  if (UsableCapacity() >= TotalCapacity()) return false;
   if (TotalCapacity() - UsableCapacity() < Page::kPageSize) return false;
   if (!TryExpandImpl()) return false;
   return TryAllocationFromFreeListMain(static_cast<size_t>(size_in_bytes),
