@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7c57c5_d8e262d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-03-14T21:41:57Z",
+      "side": 1,
+      "message": "lgtm with a couple of minor things to handle in a followup. Landing so this has a chance to get Canary coverage ASAP.",
+      "revId": "e0c3d1d4c2f30111a94aeddfeddb4cf91b130ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31802a2d_dbc57a06",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2200,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-03-14T21:41:57Z",
+      "side": 1,
+      "message": "Elsewhere I see this passed by const ref. Not worth fixing in this CL if we\u0027re landing today, and seems fine either way since it\u0027s just a bitfield, but maybe worth taking a pass when the dust settles to be consistent.",
+      "revId": "e0c3d1d4c2f30111a94aeddfeddb4cf91b130ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde3954e_8fd6f75f",
+        "filename": "src/wasm/wasm-features.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-03-14T21:41:57Z",
+      "side": 1,
+      "message": "Would be good to add this to the unittest I added (followup is fine).",
+      "revId": "e0c3d1d4c2f30111a94aeddfeddb4cf91b130ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
