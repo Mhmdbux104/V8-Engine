@@ -16,6 +16,24 @@
       "message": "I\u0027m sending this as a point of reference. It still needs a few things, especially the unused Local\u003cT\u003e warning that now showed up in chromium and node.\nThere\u0027s still a lot of tests failing with CSS.",
       "revId": "25d7339f3ba822cdd7f8374251168e8b0fdd467d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15babee9_bef9cbcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-14T11:26:42Z",
+      "side": 1,
+      "message": "I added `[[maybe_unused]]` in patchset 2, as a quick workaround for the unused variable warnings in chromium. This will not land, unless we want to keep compatibility with the existing API. I\u0027m sending [a CL](https://crrev.com/c/4334344) to remove the unused variables anyway.\n\nThe other fix in patchset 2 is for node and it should land, as it fixes an ambiguity that I introduced.",
+      "parentUuid": "56a44672_b84b8767",
+      "revId": "25d7339f3ba822cdd7f8374251168e8b0fdd467d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
