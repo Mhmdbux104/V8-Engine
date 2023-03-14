@@ -2072,12 +2072,17 @@ struct ValidateFunctionsStreamingJobData {
     // Use release semantics, so whoever loads this pointer (using acquire
     // semantics) sees all our previous stores.
     end_of_units.store(ptr + 1, std::memory_order_release);
-    ++num_added_units_in_chunk;
-    // Chunks can be big, and only notifying concurrency increase after each
-    // chunk causes significant regressions. Hence we also notify from time to
-    // time within a chunk (on each power of two >= 16).
-    if (num_added_units_in_chunk >= 16 &&
-        base::bits::IsPowerOfTwo(num_added_units_in_chunk)) {
+    size_t num_units_available = ptr - units.get();
+    // Periodically notify concurrency increase. This has overhead, so avoid
+    // calling it too often. As long as threads are still running they will
+    // continue processing new units anyway, and if background threads validate
+    // faster than we can add units, then only notifying after increasingly long
+    // delays is the right thing to do to avoid too many small validation tasks.
+    // We notify on each power of two after 16 units, and every 16k units (just
+    // to have *some* upper limit and avoiding to pile up too many units).
+    if ((num_units_available >= 16 &&
+         base::bits::IsPowerOfTwo(num_units_available)) ||
+        (num_units_available % (16 * 1024)) == 0) {
       job_handle->NotifyConcurrencyIncrease();
     }
   }
@@ -2106,22 +2111,10 @@ struct ValidateFunctionsStreamingJobData {
     return {};
   }
 
-  void MaybeNotifyConcurrencyIncrease(JobHandle* job_handle) {
-    if (num_added_units_in_chunk == 0) return;
-    num_added_units_in_chunk = 0;
-    job_handle->NotifyConcurrencyIncrease();
-  }
-
   std::unique_ptr<Unit[]> units;
   std::atomic<Unit*> next_unit;
   std::atomic<Unit*> end_of_units;
   std::atomic<bool> found_error{false};
-
-  // Remember how many units we added in the current chunk. From time to time,
-  // and after finishing one chunk, we call {NotifyConcurrencyIncrease}.
-  // This field is only accessed by the main thread, so does not need
-  // atomic access.
-  size_t num_added_units_in_chunk = 0;
 };
 
 class ValidateFunctionsStreamingJob final : public JobTask {
@@ -2886,9 +2879,6 @@ void AsyncStreamingProcessor::CommitCompilationUnits() {
 void AsyncStreamingProcessor::OnFinishedChunk() {
   TRACE_STREAMING("FinishChunk...\n");
   if (compilation_unit_builder_) CommitCompilationUnits();
-  if (auto* job_handle = validate_functions_job_handle_.get()) {
-    validate_functions_job_data_.MaybeNotifyConcurrencyIncrease(job_handle);
-  }
 }
 
 // Finish the processing of the stream.
