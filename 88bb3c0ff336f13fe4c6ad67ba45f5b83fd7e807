@@ -16,6 +16,57 @@
       "message": "PTAL!",
       "revId": "88bb3c0ff336f13fe4c6ad67ba45f5b83fd7e807",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81260047_7668a676",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-03-14T10:03:17Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "88bb3c0ff336f13fe4c6ad67ba45f5b83fd7e807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "171a9851_dc1ab3ef",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2277,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-03-14T10:03:17Z",
+      "side": 1,
+      "message": "What about adding `CompareMapWithRoot` and using a `cmpl(FieldOperand(elements, kMapOffset), RootIndex::kFixedArrayMap)` or whatever the exact syntax is x64?",
+      "revId": "88bb3c0ff336f13fe4c6ad67ba45f5b83fd7e807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e30a40_3442ad88",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4890,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-03-14T10:03:17Z",
+      "side": 1,
+      "message": "If you make this StoreFixedArrayElementNoWriteBarrier or similar we can use that if `CanElideWriteBarrier`.",
+      "revId": "88bb3c0ff336f13fe4c6ad67ba45f5b83fd7e807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
