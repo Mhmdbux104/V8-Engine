@@ -109,8 +109,7 @@ class BuildConfig(object):
     if self.arch == 'mips64el':
       no_simd_hardware = not self.simd_mips
 
-    if self.arch == 'loong64'  or \
-       self.arch == 'riscv32':
+    if self.arch == 'loong64':
       no_simd_hardware = True
 
     # S390 hosts without VEF1 do not support Simd.
