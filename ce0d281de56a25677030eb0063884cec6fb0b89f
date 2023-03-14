@@ -212,6 +212,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de07ce3b_3ecf7ed6",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T13:01:28Z",
+      "side": 1,
+      "message": "Ack, it doesn\u0027t have to go into detail - just basically update it s.t. it\u0027s no longer misleading, e.g.: \"Custom deserialization for a Code object and its associated InstructionStream object.\"",
+      "parentUuid": "3e2f95fe_2e7e971c",
+      "revId": "ce0d281de56a25677030eb0063884cec6fb0b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10e84a56_6e824b5e",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 31
@@ -311,6 +329,24 @@
       "side": 1,
       "message": "I don\u0027t really understand what the calculation is doing, this is from before my change.",
       "parentUuid": "c8c6c622_9619aefb",
+      "revId": "ce0d281de56a25677030eb0063884cec6fb0b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51c86918_836dd461",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T13:01:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "27ef3522_4fcbc052",
       "revId": "ce0d281de56a25677030eb0063884cec6fb0b89f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
