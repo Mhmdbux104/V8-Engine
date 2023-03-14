@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96868b74_a3865d76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T10:01:54Z",
+      "side": 1,
+      "message": "Thanks! Addressing suggestions in followups is fine.",
+      "revId": "aada13da4cddb02336856d8300a19a008b9247ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ab8263_d5fb18b7",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T10:01:54Z",
+      "side": 1,
+      "message": "nit: perhaps kPtrComprCageBaseRegister is clearer here?",
+      "revId": "aada13da4cddb02336856d8300a19a008b9247ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea47be20_8f3da334",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T10:01:54Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "aada13da4cddb02336856d8300a19a008b9247ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07a27f9f_24846c91",
+        "filename": "src/codegen/arm64/constants-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T10:01:54Z",
+      "side": 1,
+      "message": "Do we still need this ifdef at all? In non-ptr-compressed builds there is no kPtrComprCageBaseRegister to alias the kRootRegister.",
+      "revId": "aada13da4cddb02336856d8300a19a008b9247ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1e80cb2_15e800b4",
+        "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T10:01:54Z",
+      "side": 1,
+      "message": "nit: let\u0027s please rename the function InitializeRootAndCageBaseRegisters or split out the cage base part. Same on other platforms.",
+      "revId": "aada13da4cddb02336856d8300a19a008b9247ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f915c9_ed44d061",
+        "filename": "src/codegen/arm64/register-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T10:01:54Z",
+      "side": 1,
+      "message": "For clarity, could we make it equal no_reg or something here?",
+      "revId": "aada13da4cddb02336856d8300a19a008b9247ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8117d095_03f622cd",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T10:01:54Z",
+      "side": 1,
+      "message": "nit: This ifdef/if nesting is super weird, wdyt about\n\n```\n#if defined(V8_COMPRESS_POINTERS) \u0026\u0026 defined(V8_SHORT_BUILTIN_CALLS)\n  if {} else{}\n#else\n  CHECK_EQ(istream.instruction_start(), code_entry_point());\n#endif\n```",
+      "revId": "aada13da4cddb02336856d8300a19a008b9247ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "196333bd_658ed526",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T10:01:54Z",
+      "side": 1,
+      "message": "TODO: Remove this cage-ful accessor?",
+      "revId": "aada13da4cddb02336856d8300a19a008b9247ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fdcc4d2_91012215",
+        "filename": "src/wasm/baseline/liftoff-assembler-defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T10:01:54Z",
+      "side": 1,
+      "message": "If we set `kPtrComprCageBaseRegister \u003d no_reg` (suggestion in another file), ifdefs like this aren\u0027t needed.",
+      "revId": "aada13da4cddb02336856d8300a19a008b9247ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
