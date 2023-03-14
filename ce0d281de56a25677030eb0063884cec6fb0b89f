@@ -228,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d512f18_f0ef793e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-14T13:07:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de07ce3b_3ecf7ed6",
+      "revId": "ce0d281de56a25677030eb0063884cec6fb0b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10e84a56_6e824b5e",
