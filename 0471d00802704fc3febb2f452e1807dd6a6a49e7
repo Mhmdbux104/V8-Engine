@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c50daf_a0a52dab",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-14T13:47:12Z",
+      "side": 1,
+      "message": "How is that preventing GC or adding pages? This is not clear from the code and CL description.",
+      "range": {
+        "startLine": 916,
+        "startChar": 8,
+        "endLine": 916,
+        "endChar": 29
+      },
+      "revId": "0471d00802704fc3febb2f452e1807dd6a6a49e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
