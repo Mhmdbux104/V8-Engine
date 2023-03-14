@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbc0be39_4cf97a94",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-14T10:32:15Z",
+      "side": 1,
+      "message": "I\u0027d keep it this way because when PC is disabled it\u0027s just a register and it\u0027s more clear which one we are initializing here.",
+      "parentUuid": "09ab8263_d5fb18b7",
+      "revId": "aada13da4cddb02336856d8300a19a008b9247ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea47be20_8f3da334",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-03-14T10:01:54Z",
       "side": 1,
       "message": "Same here",
+      "revId": "aada13da4cddb02336856d8300a19a008b9247ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c97b70_7bcac1f5",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-14T10:32:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ea47be20_8f3da334",
       "revId": "aada13da4cddb02336856d8300a19a008b9247ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7a2e762_108322db",
+        "filename": "src/codegen/arm64/constants-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-14T10:32:15Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "07a27f9f_24846c91",
+      "revId": "aada13da4cddb02336856d8300a19a008b9247ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1e80cb2_15e800b4",
@@ -99,6 +153,24 @@
       "writtenOn": "2023-03-14T10:01:54Z",
       "side": 1,
       "message": "nit: let\u0027s please rename the function InitializeRootAndCageBaseRegisters or split out the cage base part. Same on other platforms.",
+      "revId": "aada13da4cddb02336856d8300a19a008b9247ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "163a1bf2_185c573f",
+        "filename": "src/codegen/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-14T10:32:15Z",
+      "side": 1,
+      "message": "Will do in a follow-up CL.",
+      "parentUuid": "f1e80cb2_15e800b4",
       "revId": "aada13da4cddb02336856d8300a19a008b9247ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92041683_640474ab",
+        "filename": "src/codegen/arm64/register-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-14T10:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39f915c9_ed44d061",
+      "revId": "aada13da4cddb02336856d8300a19a008b9247ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8117d095_03f622cd",
@@ -133,6 +223,24 @@
       "writtenOn": "2023-03-14T10:01:54Z",
       "side": 1,
       "message": "nit: This ifdef/if nesting is super weird, wdyt about\n\n```\n#if defined(V8_COMPRESS_POINTERS) \u0026\u0026 defined(V8_SHORT_BUILTIN_CALLS)\n  if {} else{}\n#else\n  CHECK_EQ(istream.instruction_start(), code_entry_point());\n#endif\n```",
+      "revId": "aada13da4cddb02336856d8300a19a008b9247ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d639c0df_bedd6637",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-14T10:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8117d095_03f622cd",
       "revId": "aada13da4cddb02336856d8300a19a008b9247ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +262,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "818d6c45_d8610910",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-14T10:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "196333bd_658ed526",
+      "revId": "aada13da4cddb02336856d8300a19a008b9247ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fdcc4d2_91012215",
@@ -167,6 +293,24 @@
       "writtenOn": "2023-03-14T10:01:54Z",
       "side": 1,
       "message": "If we set `kPtrComprCageBaseRegister \u003d no_reg` (suggestion in another file), ifdefs like this aren\u0027t needed.",
+      "revId": "aada13da4cddb02336856d8300a19a008b9247ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4eba2c3_22290868",
+        "filename": "src/wasm/baseline/liftoff-assembler-defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-14T10:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fdcc4d2_91012215",
       "revId": "aada13da4cddb02336856d8300a19a008b9247ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
