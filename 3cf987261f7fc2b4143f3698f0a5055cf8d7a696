@@ -33,6 +33,24 @@
       "message": "This looks odd. This is a rollback from August 2022:\nhttps://chromium.googlesource.com/external/github.com/google/benchmark/+/e8baf2622591569a27615b31372d1e9cc046af10\nTo October 2021:\nhttps://chromium.googlesource.com/external/github.com/google/benchmark/+/f730846\n\nDid Chromium do that same rollback - or is our auto-roller off here?\n\nSince this is going backwards, the log link in the commit message is not very helpful, but WAI I guess. If the auto-roller knew the direction it could just not show this as a range or indicate a revert. But maybe it can\u0027t know easily.",
       "revId": "3cf987261f7fc2b4143f3698f0a5055cf8d7a696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e0193c3_2f272068",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-03-14T11:37:18Z",
+      "side": 1,
+      "message": "So, Chromium rolled google_benchmark last in 2021:\nhttps://chromium.googlesource.com/chromium/src/+/455e71009ba5e4ba382647a3ad5c4adc4311de5d (please someone double check)\n\nOur auto-roller rolled to this new version in August 2022:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/3849647\n\nIs the roller configured to roll this to ToT? If yes, it somehow changed its mind now and started rolling to what\u0027s in Chromium.\n\n@mlippautz, I assume you sort-of owned this. Do we need to align the google_benchmark version with the one in Chromium here?",
+      "parentUuid": "add9eeb8_ff22491d",
+      "revId": "3cf987261f7fc2b4143f3698f0a5055cf8d7a696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
