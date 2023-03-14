@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa71880_c1d26d4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-14T17:19:17Z",
+      "side": 1,
+      "message": "As discussed, I added another condition to notify after receiving the last unit. Feel free to take another look. Planning to land tomorrow then.",
+      "revId": "283d76ca40ec1bfbb838f2b658827732a732eb7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
