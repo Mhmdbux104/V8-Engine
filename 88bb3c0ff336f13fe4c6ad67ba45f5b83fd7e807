@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "160dccdc_cceb8fd7",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2277,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-14T10:30:32Z",
+      "side": 1,
+      "message": "Good idea! Done.",
+      "parentUuid": "171a9851_dc1ab3ef",
+      "revId": "88bb3c0ff336f13fe4c6ad67ba45f5b83fd7e807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37e30a40_3442ad88",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-03-14T10:03:17Z",
       "side": 1,
       "message": "If you make this StoreFixedArrayElementNoWriteBarrier or similar we can use that if `CanElideWriteBarrier`.",
+      "revId": "88bb3c0ff336f13fe4c6ad67ba45f5b83fd7e807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feeefeef_fb7432fe",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4890,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-14T10:30:32Z",
+      "side": 1,
+      "message": "Nice idea! Done.",
+      "parentUuid": "37e30a40_3442ad88",
       "revId": "88bb3c0ff336f13fe4c6ad67ba45f5b83fd7e807",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
