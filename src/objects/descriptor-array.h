@@ -164,8 +164,6 @@ class DescriptorArray
 
   // Garbage collection support.
   DECL_RELAXED_UINT32_ACCESSORS(raw_gc_state)
-  static constexpr size_t kSizeOfRawGcState =
-      kRawGcStateOffsetEnd - kRawGcStateOffset + 1;
 
   static constexpr int SizeFor(int number_of_all_descriptors) {
     return OffsetOfDescriptorAt(number_of_all_descriptors);
