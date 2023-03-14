@@ -253,7 +253,7 @@ class BasicMemoryChunk {
   bool InOldSpace() const;
   V8_EXPORT_PRIVATE bool InLargeObjectSpace() const;
 
-  bool InWritableSharedSpace() const {
+  bool InWritableSharedSpaceX() const {
     return IsFlagSet(IN_WRITABLE_SHARED_SPACE);
   }
 
