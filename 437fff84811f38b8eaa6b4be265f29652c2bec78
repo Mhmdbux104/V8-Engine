@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f27d489_c74b2da7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T08:25:55Z",
+      "side": 1,
+      "message": "LGTM with minor comments, thanks!",
+      "revId": "437fff84811f38b8eaa6b4be265f29652c2bec78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47da54ee_71c80517",
+        "filename": "src/codegen/source-position.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T08:25:55Z",
+      "side": 1,
+      "message": "nit: Please explain what \"non-canonicalized\" implies.",
+      "revId": "437fff84811f38b8eaa6b4be265f29652c2bec78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17e7b625_de9bf988",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2571,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T08:25:55Z",
+      "side": 1,
+      "message": "nit: `func_index` to match the name below",
+      "revId": "437fff84811f38b8eaa6b4be265f29652c2bec78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee52a207_10567e8f",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T08:25:55Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this also be renamed `byte_offset()`?",
+      "revId": "437fff84811f38b8eaa6b4be265f29652c2bec78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73839a7a_e853d638",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-14T08:25:55Z",
+      "side": 1,
+      "message": "Also here, is there a reason to diverge from `byte_offset` naming?",
+      "revId": "437fff84811f38b8eaa6b4be265f29652c2bec78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
