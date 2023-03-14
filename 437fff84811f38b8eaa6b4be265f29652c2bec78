@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2dbf33c_03bc0459",
+        "filename": "src/codegen/source-position.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-14T11:07:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47da54ee_71c80517",
+      "revId": "437fff84811f38b8eaa6b4be265f29652c2bec78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17e7b625_de9bf988",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-03-14T08:25:55Z",
       "side": 1,
       "message": "nit: `func_index` to match the name below",
+      "revId": "437fff84811f38b8eaa6b4be265f29652c2bec78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a8c657d_cf3d3325",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2571,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-14T11:07:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17e7b625_de9bf988",
       "revId": "437fff84811f38b8eaa6b4be265f29652c2bec78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe97b30_ab359b38",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-14T11:07:06Z",
+      "side": 1,
+      "message": "I\u0027d love to rename it but then this would also rename it for `OptimizedFrameSummary`, `JavaScriptFrameSummary` etc. because we have some dispatch macros above that rely on these functions having the same name on all summaries...",
+      "parentUuid": "ee52a207_10567e8f",
+      "revId": "437fff84811f38b8eaa6b4be265f29652c2bec78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73839a7a_e853d638",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-03-14T08:25:55Z",
       "side": 1,
       "message": "Also here, is there a reason to diverge from `byte_offset` naming?",
+      "revId": "437fff84811f38b8eaa6b4be265f29652c2bec78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a90035_8ea60501",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-14T11:07:06Z",
+      "side": 1,
+      "message": "Yes, because the `byte_offset_` in `WasmFrameSummary` is the offset in the wire bytes of the wasm module (source code offset).\nthis is the offset in bytes in the generated (executable) code.\nSo these are very different and I\u0027d prefer not using the same name for things with different semantics but the same type as this just calls confusions.",
+      "parentUuid": "73839a7a_e853d638",
       "revId": "437fff84811f38b8eaa6b4be265f29652c2bec78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
