@@ -55,7 +55,7 @@ inline Local<To> Utils::Convert(v8::internal::Handle<From> obj) {
 #ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
   if (obj.is_null()) return Local<To>();
 #endif
-  return Local<To>(internal::ValueHelper::SlotAsValue<To>(obj.location()));
+  return Local<To>::FromSlot(obj.location());
 }
 
 // Implementations of ToLocal
@@ -124,18 +124,17 @@ MAKE_TO_LOCAL(ToLocal, ScriptOrModule, ScriptOrModule)
 #define MAKE_OPEN_HANDLE(From, To)                                            \
   v8::internal::Handle<v8::internal::To> Utils::OpenHandle(                   \
       const v8::From* that, bool allow_empty_handle) {                        \
-    DCHECK(allow_empty_handle ||                                              \
-           that != v8::internal::ValueHelper::EmptyValue<v8::From>());        \
+    DCHECK(allow_empty_handle || !v8::internal::ValueHelper::IsEmpty(that));  \
     DCHECK(                                                                   \
-        that == v8::internal::ValueHelper::EmptyValue<v8::From>() ||          \
+        v8::internal::ValueHelper::IsEmpty(that) ||                           \
         v8::internal::Object(v8::internal::ValueHelper::ValueAsAddress(that)) \
             .Is##To());                                                       \
-    if (that == v8::internal::ValueHelper::EmptyValue<v8::From>()) {          \
+    if (v8::internal::ValueHelper::IsEmpty(that)) {                           \
       return v8::internal::Handle<v8::internal::To>::null();                  \
     }                                                                         \
     return v8::internal::Handle<v8::internal::To>(                            \
         v8::HandleScope::CreateHandleForCurrentIsolate(                       \
-            reinterpret_cast<v8::internal::Address>(that)));                  \
+            v8::internal::ValueHelper::ValueAsAddress(that)));                \
   }
 
 #else
@@ -143,10 +142,9 @@ MAKE_TO_LOCAL(ToLocal, ScriptOrModule, ScriptOrModule)
 #define MAKE_OPEN_HANDLE(From, To)                                            \
   v8::internal::Handle<v8::internal::To> Utils::OpenHandle(                   \
       const v8::From* that, bool allow_empty_handle) {                        \
-    DCHECK(allow_empty_handle ||                                              \
-           that != v8::internal::ValueHelper::EmptyValue<v8::From>());        \
+    DCHECK(allow_empty_handle || !v8::internal::ValueHelper::IsEmpty(that));  \
     DCHECK(                                                                   \
-        that == v8::internal::ValueHelper::EmptyValue<v8::From>() ||          \
+        v8::internal::ValueHelper::IsEmpty(that) ||                           \
         v8::internal::Object(v8::internal::ValueHelper::ValueAsAddress(that)) \
             .Is##To());                                                       \
     return v8::internal::Handle<v8::internal::To>(                            \
