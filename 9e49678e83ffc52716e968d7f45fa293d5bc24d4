@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d70f25f0_7ddcc23b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-14T12:59:17Z",
+      "side": 1,
+      "message": "PTAL - this makes the code even simpler (IMO) without loosing performance. WDYT?",
+      "revId": "9e49678e83ffc52716e968d7f45fa293d5bc24d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
