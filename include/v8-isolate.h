@@ -534,7 +534,7 @@ class V8_EXPORT Isolate {
     kTurboFanOsrCompileStarted = 115,
     kAsyncStackTaggingCreateTaskCall = 116,
     kDurationFormat = 117,
-    kInvalidatedNumberStringPrototypeNoReplaceProtector = 118,
+    kInvalidatedNumberStringPrototypeNoSymbolProtector = 118,
     kRegExpUnicodeSetIncompatibilitiesWithUnicodeMode = 119,
 
     // If you add new values here, you'll also need to update Chromium's:
