@@ -121,6 +121,24 @@
       "message": "Do we still need the #else branch for V8_EXTERNAL_CODE_SPACE? It eesm",
       "revId": "0e26c9681e2f98dde9a93e3558d215558f6764e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b4d7ed6_affa7a1a",
+        "filename": "src/heap/slot-set.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-14T08:12:15Z",
+      "side": 1,
+      "message": "reverted these changes",
+      "parentUuid": "c357013f_a29cd3dd",
+      "revId": "0e26c9681e2f98dde9a93e3558d215558f6764e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

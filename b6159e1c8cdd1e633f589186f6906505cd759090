@@ -753,6 +753,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b76da2b1_c5d91e63",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-14T08:12:15Z",
+      "side": 1,
+      "message": "As mentioned over chat, I went the other way for now and moved this function to Code too, so that we don\u0027t need the code() accesses.\nOverall, I\u0027d like to get to a state where we can handle IStreams as an opaque blob of machine code since this should make it easier to write a new allocator for it.",
+      "parentUuid": "ac8aa91d_123a688f",
+      "revId": "b6159e1c8cdd1e633f589186f6906505cd759090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb315b99_e23fee90",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 13

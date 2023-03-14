@@ -68,6 +68,24 @@
       "message": "This code here seems wrong now. We probably want to look at the code object address here only? And invoke the callback for any slot with a code object address which is in one of the recorded ranges.",
       "revId": "a0dca687ab42cae12dbf8ce6bd102b57c669812b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9deb00_8cd20ce2",
+        "filename": "src/heap/slot-set.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-14T08:12:15Z",
+      "side": 1,
+      "message": "reverted these changes.",
+      "parentUuid": "1e0f301a_4bf92207",
+      "revId": "a0dca687ab42cae12dbf8ce6bd102b57c669812b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
