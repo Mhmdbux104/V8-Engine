@@ -34,6 +34,24 @@
       "parentUuid": "48af1a8c_487c8b62",
       "revId": "dbba14ca857ffa31398262de913d2a2730d1c48a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3a1b104_911e5a65",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-14T08:58:01Z",
+      "side": 1,
+      "message": "nvm the assert, I misunderstood how to rewrite.\n\n.bss vs local: still interested: )",
+      "parentUuid": "02a69a36_f20f70df",
+      "revId": "dbba14ca857ffa31398262de913d2a2730d1c48a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
