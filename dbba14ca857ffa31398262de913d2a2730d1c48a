@@ -70,6 +70,24 @@
       "parentUuid": "d3a1b104_911e5a65",
       "revId": "dbba14ca857ffa31398262de913d2a2730d1c48a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc938ad3_652ff4f2",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-14T09:17:43Z",
+      "side": 1,
+      "message": "I was ok with the field_value staying an `auto`, I just wanted to make sure that the read from field_value doesn\u0027t OOB read the stack local + the write to GcStateOffset doesn\u0027t OOB write that field.",
+      "parentUuid": "09115d8b_9e8704dd",
+      "revId": "dbba14ca857ffa31398262de913d2a2730d1c48a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
