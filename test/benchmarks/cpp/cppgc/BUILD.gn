@@ -48,6 +48,7 @@ if (v8_enable_google_benchmark) {
     ]
     sources = [
       "allocation_perf.cc",
+      "folded_allocation_perf.cc",
       "trace_perf.cc",
     ]
     deps = [ ":cppgc_benchmark_support" ]

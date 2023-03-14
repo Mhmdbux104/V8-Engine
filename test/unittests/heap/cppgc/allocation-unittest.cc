@@ -21,6 +21,21 @@ struct GCed final : GarbageCollected<GCed> {
   void Trace(cppgc::Visitor*) const {}
 };
 
+struct GCedWithInt final : GarbageCollected<GCedWithInt> {
+  explicit GCedWithInt(int i) : i(i) {}
+
+  void Trace(cppgc::Visitor*) const {}
+  int i;
+};
+
+struct GCedWith2Ints final : GarbageCollected<GCedWithInt> {
+  explicit GCedWith2Ints(int a, int b) : a(a), b(b) {}
+
+  void Trace(cppgc::Visitor*) const {}
+  int a;
+  int b;
+};
+
 class HeapAllocatedArray final : public GarbageCollected<HeapAllocatedArray> {
  public:
   HeapAllocatedArray() {
@@ -237,6 +252,105 @@ TEST_F(CppgcAllocationTest, AlignToDoubleWordFromAligned) {
                   sizeof(PaddingObject) + 2 * sizeof(HeapObjectHeader),
               reinterpret_cast<uintptr_t>(aligned_object));
   }
+}
+
+namespace {
+template <typename T>
+ConstAddress GetNextObjectAddress(const void* address) {
+  const auto* unaligned = reinterpret_cast<ConstAddress>(address) + sizeof(T) +
+                          sizeof(HeapObjectHeader);
+  return reinterpret_cast<ConstAddress>(
+      RoundUp(reinterpret_cast<uintptr_t>(unaligned), kAllocationGranularity));
+}
+}  // namespace
+
+TEST_F(CppgcAllocationTest, FoldedAllocationsSingle) {
+  auto [gced] = MakeGarbageCollectedFolded<GCedWithInt>(
+      GetAllocationHandle(), std::forward_as_tuple(4242));
+  EXPECT_EQ(4242, gced->i);
+
+  auto [large_gced] = MakeGarbageCollectedFolded<LargeObject>(
+      GetAllocationHandle(), std::forward_as_tuple(true));
+  EXPECT_NE(nullptr, large_gced);
+  PreciseGC();
+  EXPECT_EQ(1u, LargeObject::destructor_calls);
+}
+
+TEST_F(CppgcAllocationTest, FoldedAllocationsBasic) {
+  auto [gced, array] =
+      MakeGarbageCollectedFolded<GCedWithInt, HeapAllocatedArray>(
+          GetAllocationHandle(), std::forward_as_tuple(4242),
+          std::forward_as_tuple());
+  // The allocated objects must be allocated on the fresh page.
+  EXPECT_EQ(reinterpret_cast<Address>(array),
+            GetNextObjectAddress<GCedWithInt>(gced));
+  // Sanity check of the contents in the heap.
+  EXPECT_EQ(4242, gced->i);
+  EXPECT_EQ(0, array->at(0));
+  EXPECT_EQ(42, array->at(42));
+  EXPECT_EQ(0, array->at(128));
+  EXPECT_EQ(999 % 128, array->at(999));
+}
+
+namespace {
+class AlmostLargeObject : public GarbageCollected<AlmostLargeObject> {
+ public:
+  explicit AlmostLargeObject(int i) : i_(i) {}
+
+  int get() const { return i_; }
+
+  void Trace(Visitor*) const {}
+
+ private:
+  static constexpr size_t kArraySize = kLargeObjectSizeThreshold / 3;
+
+  int i_;
+  [[maybe_unused]] char array_[kArraySize];
+};
+}  // namespace
+
+TEST_F(CppgcAllocationTest, FoldedAllocationsLargeObject) {
+  auto [gced1, gced2, gced3] =
+      MakeGarbageCollectedFolded<AlmostLargeObject, AlmostLargeObject,
+                                 AlmostLargeObject>(
+          GetAllocationHandle(), std::forward_as_tuple(1),
+          std::forward_as_tuple(2), std::forward_as_tuple(3));
+
+  // The allocated objects must not be allocated on a large page.
+  auto* page1 = BasePage::FromInnerAddress(Heap::From(GetHeap()), gced1);
+  EXPECT_FALSE(page1->is_large());
+  auto* page2 = BasePage::FromInnerAddress(Heap::From(GetHeap()), gced2);
+  EXPECT_FALSE(page2->is_large());
+  auto* page3 = BasePage::FromInnerAddress(Heap::From(GetHeap()), gced3);
+  EXPECT_FALSE(page3->is_large());
+
+  // Sanity check of the contents in the heap.
+  EXPECT_EQ(1, gced1->get());
+  EXPECT_EQ(2, gced2->get());
+  EXPECT_EQ(3, gced3->get());
+}
+
+TEST_F(CppgcAllocationTest, FoldedAllocationsAdditionalBytes) {
+  static constexpr size_t kAdditionalBytes = 119;
+
+  auto [gced1, gced2] = MakeGarbageCollectedFolded<GCedWith2Ints, GCedWithInt>(
+      GetAllocationHandle(),
+      std::forward_as_tuple(cppgc::AdditionalBytes(kAdditionalBytes), 42, 4242),
+      std::forward_as_tuple(-42));
+
+  // The allocated objects must be allocated on the fresh page.
+  const auto* end_of_gced1 = reinterpret_cast<ConstAddress>(gced1) +
+                             sizeof(GCedWith2Ints) + kAdditionalBytes;
+  const auto* expected_gced2_address = reinterpret_cast<ConstAddress>(
+      RoundUp(reinterpret_cast<uintptr_t>(end_of_gced1),
+              kAllocationGranularity) +
+      sizeof(HeapObjectHeader));
+  EXPECT_EQ(reinterpret_cast<Address>(gced2), expected_gced2_address);
+
+  // Sanity check of the contents in the heap.
+  EXPECT_EQ(42, gced1->a);
+  EXPECT_EQ(4242, gced1->b);
+  EXPECT_EQ(-42, gced2->i);
 }
 
 }  // namespace internal
