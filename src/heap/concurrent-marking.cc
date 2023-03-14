@@ -149,64 +149,12 @@ class YoungGenerationConcurrentMarkingVisitor final
       YoungGenerationConcurrentMarkingVisitor,
       ConcurrentMarkingState>::VisitMapPointerIfNeeded;
 
-  int VisitJSObject(Map map, JSObject object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-
-  int VisitJSObjectFast(Map map, JSObject object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-
-  int VisitJSExternalObject(Map map, JSExternalObject object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-
-#if V8_ENABLE_WEBASSEMBLY
-  int VisitWasmInstanceObject(Map map, WasmInstanceObject object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-  int VisitWasmSuspenderObject(Map map, WasmSuspenderObject object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-#endif  // V8_ENABLE_WEBASSEMBLY
-
-  int VisitJSWeakCollection(Map map, JSWeakCollection object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-
-  int VisitJSFinalizationRegistry(Map map, JSFinalizationRegistry object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-
-  int VisitJSDataViewOrRabGsabDataView(Map map,
-                                       JSDataViewOrRabGsabDataView object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-
-  int VisitJSFunction(Map map, JSFunction object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-
-  int VisitJSTypedArray(Map map, JSTypedArray object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-
 #define VISIT_AS_LOCKED_STRING(VisitorId, TypeName)                          \
   int Visit##TypeName(Map map, TypeName object) {                            \
     return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, object); \
   }
   UNSAFE_STRING_TRANSITION_SOURCES(VISIT_AS_LOCKED_STRING)
 #undef VISIT_AS_LOCKED_STRING
-
-  int VisitSeqOneByteString(Map map, SeqOneByteString object) {
-    if (!ShouldVisit(object)) return 0;
-    return SeqOneByteString::SizeFor(object.length(kAcquireLoad));
-  }
-
-  int VisitSeqTwoByteString(Map map, SeqTwoByteString object) {
-    if (!ShouldVisit(object)) return 0;
-    return SeqTwoByteString::SizeFor(object.length(kAcquireLoad));
-  }
 
   void VisitMapPointer(HeapObject host) final { UNREACHABLE(); }
 
@@ -251,58 +199,12 @@ class ConcurrentMarkingVisitor final
   using MarkingVisitorBase<ConcurrentMarkingVisitor,
                            ConcurrentMarkingState>::VisitMapPointerIfNeeded;
 
-  int VisitJSObject(Map map, JSObject object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-
-  int VisitJSObjectFast(Map map, JSObject object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-
-  int VisitJSExternalObject(Map map, JSExternalObject object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-
-#if V8_ENABLE_WEBASSEMBLY
-  int VisitWasmInstanceObject(Map map, WasmInstanceObject object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-  int VisitWasmSuspenderObject(Map map, WasmSuspenderObject object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-#endif  // V8_ENABLE_WEBASSEMBLY
-
-  int VisitJSWeakCollection(Map map, JSWeakCollection object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-
-  int VisitJSFinalizationRegistry(Map map, JSFinalizationRegistry object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-
-  int VisitJSSynchronizationPrimitive(Map map,
-                                      JSSynchronizationPrimitive object) {
-    return VisitJSObjectSubclass(map, object);
-  }
-
 #define VISIT_AS_LOCKED_STRING(VisitorId, TypeName)                          \
   int Visit##TypeName(Map map, TypeName object) {                            \
     return ConcurrentMarkingVisitorUtility::VisitStringLocked(this, object); \
   }
   UNSAFE_STRING_TRANSITION_SOURCES(VISIT_AS_LOCKED_STRING)
 #undef VISIT_AS_LOCKED_STRING
-
-  int VisitSeqOneByteString(Map map, SeqOneByteString object) {
-    if (!ShouldVisit(object)) return 0;
-    VisitMapPointer(object);
-    return SeqOneByteString::SizeFor(object.length(kAcquireLoad));
-  }
-
-  int VisitSeqTwoByteString(Map map, SeqTwoByteString object) {
-    if (!ShouldVisit(object)) return 0;
-    VisitMapPointer(object);
-    return SeqTwoByteString::SizeFor(object.length(kAcquireLoad));
-  }
 
   // Implements ephemeron semantics: Marks value if key is already reachable.
   // Returns true if value was actually marked.
