@@ -275,6 +275,15 @@ inline void MaglevAssembler::LoadTaggedSignedField(Register result,
   MacroAssembler::LoadTaggedField(result, FieldMemOperand(object, offset));
 }
 
+inline void MaglevAssembler::ToUint32Clamped(Register value, Label* min,
+                                             Label* max, Label* done) {
+  CompareInt32(value, 0);
+  JumpIf(kLessThanEqual, min);
+  CompareInt32(value, 255);
+  JumpIf(kLessThanEqual, done);
+  Jump(done);
+}
+
 }  // namespace maglev
 }  // namespace internal
 }  // namespace v8
