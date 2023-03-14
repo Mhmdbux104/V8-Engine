@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "9346821141c1c53db789af9a6c0ee6c1d6603a35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a83f685_0b4f6e13",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2632,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-14T12:13:28Z",
+      "side": 1,
+      "message": "what happens if you try to store `typed_array[1.5] \u003d 6`?",
+      "range": {
+        "startLine": 2632,
+        "startChar": 31,
+        "endLine": 2632,
+        "endChar": 69
+      },
+      "revId": "9346821141c1c53db789af9a6c0ee6c1d6603a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
