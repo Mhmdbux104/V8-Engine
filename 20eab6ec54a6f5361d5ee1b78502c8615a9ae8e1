@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f729ae4_9d227e9d",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-14T21:17:19Z",
+      "side": 0,
+      "message": "Since you didn\u0027t change anything else for this platform, this CHECK should still hold and we will never enter the branch below, no?",
+      "range": {
+        "startLine": 1251,
+        "startChar": 4,
+        "endLine": 1251,
+        "endChar": 18
+      },
+      "revId": "20eab6ec54a6f5361d5ee1b78502c8615a9ae8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

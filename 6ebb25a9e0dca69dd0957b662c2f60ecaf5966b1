@@ -16,6 +16,207 @@
       "message": "This is to address the performance regression mentioned here: https://bugs.chromium.org/p/v8/issues/detail?id\u003d13772",
       "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86681370_da7a1afe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-14T21:17:19Z",
+      "side": 1,
+      "message": "Thanks for working on this!\n\nI had a few comments on the code and there are some failures on some of our bots.\nPlease take a look.\n\nMy main feedback is whether we could cache the stack start in a local variable rather than a class field. Please see my comment about in `platform.h`.\n\nPlease let me know if you have any questions.",
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a33a082c_3bce7994",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-14T21:17:19Z",
+      "side": 1,
+      "message": "This entry and the CLA needs to match the owner of the CL (see failure of the v8_presubmit bot)",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 28
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c7d1da_25a3c6b3",
+        "filename": "src/base/platform/platform-darwin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-14T21:17:19Z",
+      "side": 1,
+      "message": "Why is this change needed?",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 12
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeb7215c_c5b2b3eb",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-14T21:17:19Z",
+      "side": 1,
+      "message": "Stale change?",
+      "range": {
+        "startLine": 1085,
+        "startChar": 0,
+        "endLine": 1085,
+        "endChar": 39
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c68514d_66f6b60c",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-14T21:17:19Z",
+      "side": 1,
+      "message": "Could we set the stack start when we first enter an isolate instead of caching it in advance?",
+      "range": {
+        "startLine": 1122,
+        "startChar": 0,
+        "endLine": 1122,
+        "endChar": 38
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2a1a23c_d8a53d5c",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-14T21:17:19Z",
+      "side": 1,
+      "message": "nit: We usually try to avoid redundant changes since it just adds noise to the review process.",
+      "range": {
+        "startLine": 1137,
+        "startChar": 6,
+        "endLine": 1137,
+        "endChar": 12
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ad4634_a0d32969",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-14T21:17:19Z",
+      "side": 1,
+      "message": "Why is this change needed?",
+      "range": {
+        "startLine": 1023,
+        "startChar": 2,
+        "endLine": 1023,
+        "endChar": 10
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ebf048a_aa8d04bf",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-14T21:17:19Z",
+      "side": 1,
+      "message": "An alternative to introducing `SetCurrentThreadStackStart` and caching the result in a field of the class could be:\n1) Rename the existing `GetStackStart` methods to `GetStackStartImpl`.\n2) Introduce a new `GetStackStart` method that has a static thread_local variable for the cache and calls `GetStackStartImpl` to populate it if needed.\n\nWould that work? I think it might be simpler and require less changes.",
+      "range": {
+        "startLine": 642,
+        "startChar": 14,
+        "endLine": 642,
+        "endChar": 40
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d76e05d7_00f4afac",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-14T21:17:19Z",
+      "side": 1,
+      "message": "V8 uses snake case for field names followed by an underscore. Please rename this one to `thread_stack_start_`.",
+      "range": {
+        "startLine": 680,
+        "startChar": 35,
+        "endLine": 680,
+        "endChar": 51
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
