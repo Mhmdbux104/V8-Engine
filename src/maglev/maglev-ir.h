@@ -1641,6 +1641,11 @@ class ValueNode : public Node {
     return spill_.IsAnyStackSlot();
   }
 
+  bool is_const() const {
+    DCHECK_EQ(state_, kSpill);
+    return spill_.IsConstant();
+  }
+
   void SetNoSpill();
   void SetConstantLocation();
 
