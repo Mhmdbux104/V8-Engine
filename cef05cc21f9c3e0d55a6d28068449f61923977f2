@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4387c062_5f0027df",
+        "filename": "src/maglev/maglev-concurrent-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-15T16:36:02Z",
+      "side": 1,
+      "message": "do we need one for synchronous compile too?",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 168,
+        "endChar": 15
+      },
+      "revId": "cef05cc21f9c3e0d55a6d28068449f61923977f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
