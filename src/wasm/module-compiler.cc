@@ -97,9 +97,10 @@ class V8_NODISCARD BackgroundCompileScope {
   std::shared_ptr<NativeModule> native_module_;
 };
 
-enum CompileBaselineOnly : bool {
-  kBaselineOnly = true,
-  kBaselineOrTopTier = false
+enum class CompilationTier {
+  kBaseline = 0,
+  kTopTier = 1,
+  kNumTiers = kTopTier + 1
 };
 
 // A set of work-stealing queues (vectors of units). Each background compile
@@ -174,19 +175,14 @@ class CompilationUnitQueues {
     return queues_[task_id].get();
   }
 
-  base::Optional<WasmCompilationUnit> GetNextUnit(
-      Queue* queue, CompileBaselineOnly baseline_only) {
-    // As long as any lower-tier units are outstanding we need to steal them
-    // before executing own higher-tier units.
-    int max_tier = baseline_only ? kBaseline : kTopTier;
-    for (int tier = GetLowestTierWithUnits(); tier <= max_tier; ++tier) {
-      if (auto unit = GetNextUnitOfTier(queue, tier)) {
-        size_t old_units_count =
-            num_units_[tier].fetch_sub(1, std::memory_order_relaxed);
-        DCHECK_LE(1, old_units_count);
-        USE(old_units_count);
-        return unit;
-      }
+  base::Optional<WasmCompilationUnit> GetNextUnit(Queue* queue,
+                                                  CompilationTier tier) {
+    if (auto unit = GetNextUnitOfTier(queue, tier)) {
+      size_t old_units_count = num_units_[static_cast<int>(tier)].fetch_sub(
+          1, std::memory_order_relaxed);
+      DCHECK_LE(1, old_units_count);
+      USE(old_units_count);
+      return unit;
     }
     return {};
   }
@@ -211,9 +207,10 @@ class CompilationUnitQueues {
 
     base::MutexGuard guard(&queue->mutex);
     base::Optional<base::MutexGuard> big_units_guard;
-    for (auto pair : {std::make_pair(int{kBaseline}, baseline_units),
-                      std::make_pair(int{kTopTier}, top_tier_units)}) {
-      int tier = pair.first;
+    for (auto pair :
+         {std::make_pair(CompilationTier::kBaseline, baseline_units),
+          std::make_pair(CompilationTier::kTopTier, top_tier_units)}) {
+      int tier = static_cast<int>(pair.first);
       base::Vector<WasmCompilationUnit> units = pair.second;
       if (units.empty()) continue;
       num_units_[tier].fetch_add(units.size(), std::memory_order_relaxed);
@@ -257,7 +254,8 @@ class CompilationUnitQueues {
       queue->top_tier_priority_units.emplace(priority, unit);
     }
     num_priority_units_.fetch_add(1, std::memory_order_relaxed);
-    num_units_[kTopTier].fetch_add(1, std::memory_order_relaxed);
+    num_units_[static_cast<int>(CompilationTier::kTopTier)].fetch_add(
+        1, std::memory_order_relaxed);
   }
 
   // Get the current total number of units in all queues. This is only a
@@ -271,12 +269,12 @@ class CompilationUnitQueues {
     return total;
   }
 
- private:
-  // Store tier in int so we can easily loop over it:
-  static constexpr int kBaseline = 0;
-  static constexpr int kTopTier = 1;
-  static constexpr int kNumTiers = kTopTier + 1;
+  size_t GetSizeForTier(CompilationTier tier) const {
+    DCHECK_NE(tier, CompilationTier::kNumTiers);
+    return num_units_[static_cast<int>(tier)].load(std::memory_order_relaxed);
+  }
 
+ private:
   // Functions bigger than {kBigUnitsLimit} will be compiled first, in ascending
   // order of their function body size.
   static constexpr size_t kBigUnitsLimit = 4096;
@@ -316,10 +314,11 @@ class CompilationUnitQueues {
     base::Mutex mutex;
 
     // Can be read concurrently to check whether any elements are in the queue.
-    std::atomic<bool> has_units[kNumTiers];
+    std::atomic<bool> has_units[static_cast<int>(CompilationTier::kNumTiers)];
 
     // Protected by {mutex}:
-    std::priority_queue<BigUnit> units[kNumTiers];
+    std::priority_queue<BigUnit>
+        units[static_cast<int>(CompilationTier::kNumTiers)];
   };
 
   struct QueueImpl : public Queue {
@@ -335,7 +334,8 @@ class CompilationUnitQueues {
     base::Mutex mutex;
 
     // All fields below are protected by {mutex}.
-    std::vector<WasmCompilationUnit> units[kNumTiers];
+    std::vector<WasmCompilationUnit>
+        units[static_cast<int>(CompilationTier::kNumTiers)];
     std::priority_queue<TopTierPriorityUnit> top_tier_priority_units;
     int next_steal_task_id;
   };
@@ -345,19 +345,13 @@ class CompilationUnitQueues {
     return next == static_cast<int>(num_queues) ? 0 : next;
   }
 
-  int GetLowestTierWithUnits() const {
-    for (int tier = 0; tier < kNumTiers; ++tier) {
-      if (num_units_[tier].load(std::memory_order_relaxed) > 0) return tier;
-    }
-    return kNumTiers;
-  }
-
   base::Optional<WasmCompilationUnit> GetNextUnitOfTier(Queue* public_queue,
-                                                        int tier) {
+                                                        CompilationTier tier) {
+    DCHECK_NE(tier, CompilationTier::kNumTiers);
     QueueImpl* queue = static_cast<QueueImpl*>(public_queue);
 
     // First check whether there is a priority unit. Execute that first.
-    if (tier == kTopTier) {
+    if (tier == CompilationTier::kTopTier) {
       if (auto unit = GetTopTierPriorityUnit(queue)) {
         return unit;
       }
@@ -371,9 +365,9 @@ class CompilationUnitQueues {
     int steal_task_id;
     {
       base::MutexGuard mutex_guard(&queue->mutex);
-      if (!queue->units[tier].empty()) {
-        auto unit = queue->units[tier].back();
-        queue->units[tier].pop_back();
+      if (!queue->units[static_cast<int>(tier)].empty()) {
+        auto unit = queue->units[static_cast<int>(tier)].back();
+        queue->units[static_cast<int>(tier)].pop_back();
         return unit;
       }
       steal_task_id = queue->next_steal_task_id;
@@ -398,17 +392,21 @@ class CompilationUnitQueues {
     return {};
   }
 
-  base::Optional<WasmCompilationUnit> GetBigUnitOfTier(int tier) {
+  base::Optional<WasmCompilationUnit> GetBigUnitOfTier(CompilationTier tier) {
+    DCHECK_NE(tier, CompilationTier::kNumTiers);
     // Fast path without locking.
-    if (!big_units_queue_.has_units[tier].load(std::memory_order_relaxed)) {
+    if (!big_units_queue_.has_units[static_cast<int>(tier)].load(
+            std::memory_order_relaxed)) {
       return {};
     }
     base::MutexGuard guard(&big_units_queue_.mutex);
-    if (big_units_queue_.units[tier].empty()) return {};
-    WasmCompilationUnit unit = big_units_queue_.units[tier].top().unit;
-    big_units_queue_.units[tier].pop();
-    if (big_units_queue_.units[tier].empty()) {
-      big_units_queue_.has_units[tier].store(false, std::memory_order_relaxed);
+    if (big_units_queue_.units[static_cast<int>(tier)].empty()) return {};
+    WasmCompilationUnit unit =
+        big_units_queue_.units[static_cast<int>(tier)].top().unit;
+    big_units_queue_.units[static_cast<int>(tier)].pop();
+    if (big_units_queue_.units[static_cast<int>(tier)].empty()) {
+      big_units_queue_.has_units[static_cast<int>(tier)].store(
+          false, std::memory_order_relaxed);
     }
     return unit;
   }
@@ -431,7 +429,8 @@ class CompilationUnitQueues {
                 true, std::memory_order_relaxed)) {
           return unit;
         }
-        num_units_[kTopTier].fetch_sub(1, std::memory_order_relaxed);
+        num_units_[static_cast<int>(CompilationTier::kTopTier)].fetch_sub(
+            1, std::memory_order_relaxed);
       }
       steal_task_id = queue->next_steal_task_id;
     }
@@ -459,7 +458,8 @@ class CompilationUnitQueues {
   // {steal_from_task_id} had no units of {wanted_tier}.
   // Hold a shared lock on {queues_mutex_} when calling this method.
   base::Optional<WasmCompilationUnit> StealUnitsAndGetFirst(
-      QueueImpl* queue, int steal_from_task_id, int wanted_tier) {
+      QueueImpl* queue, int steal_from_task_id, CompilationTier wanted_tier) {
+    DCHECK_NE(tier, CompilationTier::kNumTiers);
     auto* steal_queue = queues_[steal_from_task_id].get();
     // Cannot steal from own queue.
     if (steal_queue == queue) return {};
@@ -467,7 +467,8 @@ class CompilationUnitQueues {
     base::Optional<WasmCompilationUnit> returned_unit;
     {
       base::MutexGuard guard(&steal_queue->mutex);
-      auto* steal_from_vector = &steal_queue->units[wanted_tier];
+      auto* steal_from_vector =
+          &steal_queue->units[static_cast<int>(wanted_tier)];
       if (steal_from_vector->empty()) return {};
       size_t remaining = steal_from_vector->size() / 2;
       auto steal_begin = steal_from_vector->begin() + remaining;
@@ -476,7 +477,7 @@ class CompilationUnitQueues {
       steal_from_vector->erase(steal_begin, steal_from_vector->end());
     }
     base::MutexGuard guard(&queue->mutex);
-    auto* target_queue = &queue->units[wanted_tier];
+    auto* target_queue = &queue->units[static_cast<int>(wanted_tier)];
     target_queue->insert(target_queue->end(), stolen.begin(), stolen.end());
     queue->next_steal_task_id = steal_from_task_id + 1;
     return returned_unit;
@@ -505,7 +506,8 @@ class CompilationUnitQueues {
           returned_unit = unit;
           break;
         }
-        num_units_[kTopTier].fetch_sub(1, std::memory_order_relaxed);
+        num_units_[static_cast<int>(CompilationTier::kTopTier)].fetch_sub(
+            1, std::memory_order_relaxed);
       }
     }
     base::MutexGuard guard(&queue->mutex);
@@ -521,7 +523,7 @@ class CompilationUnitQueues {
 
   BigUnitsQueue big_units_queue_;
 
-  std::atomic<size_t> num_units_[kNumTiers];
+  std::atomic<size_t> num_units_[static_cast<int>(CompilationTier::kNumTiers)];
   std::atomic<size_t> num_priority_units_{0};
   std::unique_ptr<std::atomic<bool>[]> top_tier_compiled_;
   std::atomic<int> next_queue_to_add{0};
@@ -545,7 +547,12 @@ class CompilationStateImpl {
                        std::shared_ptr<Counters> async_counters,
                        DynamicTiering dynamic_tiering);
   ~CompilationStateImpl() {
-    if (compile_job_->IsValid()) compile_job_->CancelAndDetach();
+    if (export_wrappers_job_->IsValid())
+      export_wrappers_job_->CancelAndDetach();
+    if (baseline_compile_job_->IsValid())
+      baseline_compile_job_->CancelAndDetach();
+    if (top_tier_compile_job_->IsValid())
+      top_tier_compile_job_->CancelAndDetach();
   }
 
   // Call right after the constructor, after the {compilation_state_} field in
@@ -607,7 +614,7 @@ class CompilationStateImpl {
   CompilationUnitQueues::Queue* GetQueueForCompileTask(int task_id);
 
   base::Optional<WasmCompilationUnit> GetNextCompilationUnit(
-      CompilationUnitQueues::Queue*, CompileBaselineOnly);
+      CompilationUnitQueues::Queue*, CompilationTier tier);
 
   std::shared_ptr<JSToWasmWrapperCompilationUnit>
   GetNextJSToWasmWrapperCompilationUnit();
@@ -621,16 +628,12 @@ class CompilationStateImpl {
   void SchedulePublishCompilationResults(
       std::vector<std::unique_ptr<WasmCode>> unpublished_code);
 
-  size_t NumOutstandingCompilations() const;
+  size_t NumOutstandingExportWrappers() const;
+  size_t NumOutstandingCompilations(CompilationTier tier) const;
 
   void SetError();
 
   void WaitForCompilationEvent(CompilationEvent event);
-
-  void SetHighPriority() {
-    // TODO(wasm): Keep a lower priority for TurboFan-only jobs.
-    compile_job_->UpdatePriority(TaskPriority::kUserBlocking);
-  }
 
   void TierUpAllFunctions();
 
@@ -677,7 +680,7 @@ class CompilationStateImpl {
   // Trigger callbacks according to the internal counters below
   // (outstanding_...), plus the given events.
   // Hold the {callbacks_mutex_} when calling this method.
-  void TriggerCallbacks(base::EnumSet<CompilationEvent> additional_events = {});
+  void TriggerCallbacks();
 
   void PublishCompilationResults(
       std::vector<std::unique_ptr<WasmCode>> unpublished_code);
@@ -715,7 +718,9 @@ class CompilationStateImpl {
 
   // The compile job handle, initialized right after construction of
   // {CompilationStateImpl}.
-  std::unique_ptr<JobHandle> compile_job_;
+  std::unique_ptr<JobHandle> export_wrappers_job_;
+  std::unique_ptr<JobHandle> baseline_compile_job_;
+  std::unique_ptr<JobHandle> top_tier_compile_job_;
 
   // The compilation id to identify trace events linked to this compilation.
   static constexpr int kInvalidCompilationID = -1;
@@ -835,8 +840,6 @@ void CompilationState::AddCallback(
     std::unique_ptr<CompilationEventCallback> callback) {
   return Impl(this)->AddCallback(std::move(callback));
 }
-
-void CompilationState::SetHighPriority() { Impl(this)->SetHighPriority(); }
 
 void CompilationState::TierUpAllFunctions() {
   Impl(this)->TierUpAllFunctions();
@@ -1497,17 +1500,8 @@ constexpr uint8_t kMainTaskId = 0;
 // Run by the {BackgroundCompileJob} (on any thread).
 CompilationExecutionResult ExecuteCompilationUnits(
     std::weak_ptr<NativeModule> native_module, Counters* counters,
-    JobDelegate* delegate, CompileBaselineOnly baseline_only) {
+    JobDelegate* delegate, CompilationTier tier) {
   TRACE_EVENT0("v8.wasm", "wasm.ExecuteCompilationUnits");
-
-  // Execute JS to Wasm wrapper units first, so that they are ready to be
-  // finalized by the main thread when the kFinishedBaselineCompilation event is
-  // triggered.
-  if (ExecuteJSToWasmWrapperCompilationUnits(native_module, delegate) ==
-      kYield) {
-    return kYield;
-  }
-
   // These fields are initialized in a {BackgroundCompileScope} before
   // starting compilation.
   base::Optional<CompilationEnv> env;
@@ -1532,8 +1526,8 @@ CompilationExecutionResult ExecuteCompilationUnits(
     wire_bytes = compile_scope.compilation_state()->GetWireBytesStorage();
     module = compile_scope.native_module()->shared_module();
     queue = compile_scope.compilation_state()->GetQueueForCompileTask(task_id);
-    unit = compile_scope.compilation_state()->GetNextCompilationUnit(
-        queue, baseline_only);
+    unit =
+        compile_scope.compilation_state()->GetNextCompilationUnit(queue, tier);
     if (!unit) return kNoMoreUnits;
   }
   TRACE_COMPILE("ExecuteCompilationUnits (task id %d)\n", task_id);
@@ -1582,7 +1576,7 @@ CompilationExecutionResult ExecuteCompilationUnits(
       // Yield or get next unit.
       if (yield ||
           !(unit = compile_scope.compilation_state()->GetNextCompilationUnit(
-                queue, baseline_only))) {
+                queue, tier))) {
         std::vector<std::unique_ptr<WasmCode>> unpublished_code =
             compile_scope.native_module()->AddCompiledCode(
                 base::VectorOf(std::move(results_to_publish)));
@@ -1866,19 +1860,49 @@ void CompileNativeModule(Isolate* isolate,
   }
 }
 
+class ExportWrappersJob final : public JobTask {
+ public:
+  explicit ExportWrappersJob(std::weak_ptr<NativeModule> native_module)
+      : native_module_(std::move(native_module)),
+        engine_barrier_(GetWasmEngine()->GetBarrierForBackgroundCompile()) {}
+
+  void Run(JobDelegate* delegate) override {
+    auto engine_scope = engine_barrier_->TryLock();
+    if (!engine_scope) return;
+    ExecuteJSToWasmWrapperCompilationUnits(native_module_, delegate);
+  }
+
+  size_t GetMaxConcurrency(size_t worker_count) const override {
+    BackgroundCompileScope compile_scope(native_module_);
+    if (compile_scope.cancelled()) return 0;
+    // NumOutstandingExportWrappers() does not reflect the units that running
+    // workers are processing, thus add the current worker count to that number.
+    return std::min(
+        static_cast<size_t>(v8_flags.wasm_num_compilation_tasks),
+        worker_count +
+            compile_scope.compilation_state()->NumOutstandingExportWrappers());
+  }
+
+ private:
+  std::weak_ptr<NativeModule> native_module_;
+  std::shared_ptr<OperationsBarrier> engine_barrier_;
+};
+
 class BackgroundCompileJob final : public JobTask {
  public:
   explicit BackgroundCompileJob(std::weak_ptr<NativeModule> native_module,
-                                std::shared_ptr<Counters> async_counters)
+                                std::shared_ptr<Counters> async_counters,
+                                CompilationTier tier)
       : native_module_(std::move(native_module)),
         engine_barrier_(GetWasmEngine()->GetBarrierForBackgroundCompile()),
-        async_counters_(std::move(async_counters)) {}
+        async_counters_(std::move(async_counters)),
+        tier_(tier) {}
 
   void Run(JobDelegate* delegate) override {
     auto engine_scope = engine_barrier_->TryLock();
     if (!engine_scope) return;
     ExecuteCompilationUnits(native_module_, async_counters_.get(), delegate,
-                            kBaselineOrTopTier);
+                            tier_);
   }
 
   size_t GetMaxConcurrency(size_t worker_count) const override {
@@ -1886,16 +1910,16 @@ class BackgroundCompileJob final : public JobTask {
     if (compile_scope.cancelled()) return 0;
     // NumOutstandingCompilations() does not reflect the units that running
     // workers are processing, thus add the current worker count to that number.
-    return std::min(
-        static_cast<size_t>(v8_flags.wasm_num_compilation_tasks),
-        worker_count +
-            compile_scope.compilation_state()->NumOutstandingCompilations());
+    return std::min(static_cast<size_t>(v8_flags.wasm_num_compilation_tasks),
+                    worker_count + compile_scope.compilation_state()
+                                       ->NumOutstandingCompilations(tier_));
   }
 
  private:
   std::weak_ptr<NativeModule> native_module_;
   std::shared_ptr<OperationsBarrier> engine_barrier_;
   const std::shared_ptr<Counters> async_counters_;
+  const CompilationTier tier_;
 };
 
 }  // namespace
@@ -1941,8 +1965,6 @@ std::shared_ptr<NativeModule> CompileToNativeModule(
                                           code_size_estimate);
   native_module->SetWireBytes(std::move(wire_bytes_copy));
   native_module->compilation_state()->set_compilation_id(compilation_id);
-  // Sync compilation is user blocking, so we increase the priority.
-  native_module->compilation_state()->SetHighPriority();
 
   CompileNativeModule(isolate, context_id, thrower, native_module, pgo_info);
 
@@ -2045,6 +2067,8 @@ struct ValidateFunctionsStreamingJobData {
     // Use release semantics, so whoever loads this pointer (using acquire
     // semantics) sees all our previous stores.
     end_of_units.store(ptr + 1, std::memory_order_release);
+    // Remember to increase concurrency after finishing the current chunk.
+    has_increased_concurrency = true;
   }
 
   size_t NumOutstandingUnits() const {
@@ -2071,10 +2095,22 @@ struct ValidateFunctionsStreamingJobData {
     return {};
   }
 
+  void MaybeNotifyConcurrencyIncrease(JobHandle* job_handle) {
+    if (!has_increased_concurrency) return;
+    job_handle->NotifyConcurrencyIncrease();
+    has_increased_concurrency = false;
+  }
+
   std::unique_ptr<Unit[]> units;
   std::atomic<Unit*> next_unit;
   std::atomic<Unit*> end_of_units;
   std::atomic<bool> found_error{false};
+
+  // Remember whether we added new units in the current chunk. If so, we need to
+  // call {NotifyConcurrencyIncrease} later.
+  // This field is only accessed by the main thread, so does not need
+  // atomic access.
+  bool has_increased_concurrency = false;
 };
 
 class ValidateFunctionsStreamingJob final : public JobTask {
@@ -2822,7 +2858,7 @@ bool AsyncStreamingProcessor::ProcessFunctionBody(
               module, enabled_features, &validate_functions_job_data_));
     }
     validate_functions_job_data_.AddUnit(func_index, bytes);
-    validate_functions_job_handle_->NotifyConcurrencyIncrease();
+    // Note: {NotifyConcurrencyIncrease} will be called in {OnFinishedChunk}.
   }
 
   auto* compilation_state = Impl(job_->native_module_->compilation_state());
@@ -2839,6 +2875,9 @@ void AsyncStreamingProcessor::CommitCompilationUnits() {
 void AsyncStreamingProcessor::OnFinishedChunk() {
   TRACE_STREAMING("FinishChunk...\n");
   if (compilation_unit_builder_) CommitCompilationUnits();
+  if (auto* job_handle = validate_functions_job_handle_.get()) {
+    validate_functions_job_data_.MaybeNotifyConcurrencyIncrease(job_handle);
+  }
 }
 
 // Finish the processing of the stream.
@@ -3009,12 +3048,22 @@ CompilationStateImpl::CompilationStateImpl(
       dynamic_tiering_(dynamic_tiering) {}
 
 void CompilationStateImpl::InitCompileJob() {
-  DCHECK_NULL(compile_job_);
+  DCHECK_NULL(export_wrappers_job_);
+  DCHECK_NULL(baseline_compile_job_);
+  DCHECK_NULL(top_tier_compile_job_);
   // Create the job, but don't spawn workers yet. This will happen on
   // {NotifyConcurrencyIncrease}.
-  compile_job_ = V8::GetCurrentPlatform()->CreateJob(
-      TaskPriority::kUserVisible, std::make_unique<BackgroundCompileJob>(
-                                      native_module_weak_, async_counters_));
+  export_wrappers_job_ = V8::GetCurrentPlatform()->CreateJob(
+      TaskPriority::kUserBlocking,
+      std::make_unique<ExportWrappersJob>(native_module_weak_));
+  baseline_compile_job_ = V8::GetCurrentPlatform()->CreateJob(
+      TaskPriority::kUserBlocking,
+      std::make_unique<BackgroundCompileJob>(
+          native_module_weak_, async_counters_, CompilationTier::kBaseline));
+  top_tier_compile_job_ = V8::GetCurrentPlatform()->CreateJob(
+      TaskPriority::kUserVisible,
+      std::make_unique<BackgroundCompileJob>(
+          native_module_weak_, async_counters_, CompilationTier::kTopTier));
 }
 
 void CompilationStateImpl::CancelCompilation(
@@ -3327,13 +3376,17 @@ void CompilationStateImpl::CommitCompilationUnits(
     // are available to other threads doing an acquire load.
     outstanding_js_to_wasm_wrappers_.store(js_to_wasm_wrapper_units.size(),
                                            std::memory_order_release);
+    export_wrappers_job_->NotifyConcurrencyIncrease();
   }
   if (!baseline_units.empty() || !top_tier_units.empty()) {
     compilation_unit_queues_.AddUnits(baseline_units, top_tier_units,
                                       native_module_->module());
   }
   ResetPKUPermissionsForThreadSpawning pku_reset_scope;
-  compile_job_->NotifyConcurrencyIncrease();
+  if (!baseline_units.empty())
+    baseline_compile_job_->NotifyConcurrencyIncrease();
+  if (!top_tier_units.empty())
+    top_tier_compile_job_->NotifyConcurrencyIncrease();
 }
 
 void CompilationStateImpl::CommitTopTierCompilationUnit(
@@ -3348,7 +3401,7 @@ void CompilationStateImpl::AddTopTierPriorityCompilationUnit(
   // {NotifyConcurrencyIncrease} can spawn new threads which could inherit PKU
   // permissions (which would be a security issue).
   DCHECK(!CodeSpaceWriteScope::IsInScope());
-  compile_job_->NotifyConcurrencyIncrease();
+  top_tier_compile_job_->NotifyConcurrencyIncrease();
 }
 
 std::shared_ptr<JSToWasmWrapperCompilationUnit>
@@ -3404,8 +3457,8 @@ CompilationUnitQueues::Queue* CompilationStateImpl::GetQueueForCompileTask(
 
 base::Optional<WasmCompilationUnit>
 CompilationStateImpl::GetNextCompilationUnit(
-    CompilationUnitQueues::Queue* queue, CompileBaselineOnly baseline_only) {
-  return compilation_unit_queues_.GetNextUnit(queue, baseline_only);
+    CompilationUnitQueues::Queue* queue, CompilationTier tier) {
+  return compilation_unit_queues_.GetNextUnit(queue, tier);
 }
 
 void CompilationStateImpl::OnFinishedUnits(
@@ -3423,8 +3476,6 @@ void CompilationStateImpl::OnFinishedUnits(
 
   DCHECK_EQ(compilation_progress_.size(),
             native_module_->module()->num_declared_functions);
-
-  base::EnumSet<CompilationEvent> triggered_events;
 
   for (size_t i = 0; i < code_vector.size(); i++) {
     WasmCode* code = code_vector[i];
@@ -3470,7 +3521,7 @@ void CompilationStateImpl::OnFinishedUnits(
     }
   }
 
-  TriggerCallbacks(triggered_events);
+  TriggerCallbacks();
 }
 
 void CompilationStateImpl::OnFinishedJSToWasmWrapperUnits(int num) {
@@ -3481,10 +3532,10 @@ void CompilationStateImpl::OnFinishedJSToWasmWrapperUnits(int num) {
   TriggerCallbacks();
 }
 
-void CompilationStateImpl::TriggerCallbacks(
-    base::EnumSet<CompilationEvent> triggered_events) {
+void CompilationStateImpl::TriggerCallbacks() {
   DCHECK(!callbacks_mutex_.TryLock());
 
+  base::EnumSet<CompilationEvent> triggered_events;
   if (outstanding_export_wrappers_ == 0) {
     triggered_events.Add(CompilationEvent::kFinishedExportWrappers);
     if (outstanding_baseline_units_ == 0) {
@@ -3627,11 +3678,13 @@ void CompilationStateImpl::SchedulePublishCompilationResults(
   }
 }
 
-size_t CompilationStateImpl::NumOutstandingCompilations() const {
-  size_t outstanding_wrappers =
-      outstanding_js_to_wasm_wrappers_.load(std::memory_order_relaxed);
-  size_t outstanding_functions = compilation_unit_queues_.GetTotalSize();
-  return outstanding_wrappers + outstanding_functions;
+size_t CompilationStateImpl::NumOutstandingExportWrappers() const {
+  return outstanding_js_to_wasm_wrappers_.load(std::memory_order_relaxed);
+}
+
+size_t CompilationStateImpl::NumOutstandingCompilations(
+    CompilationTier tier) const {
+  return compilation_unit_queues_.GetSizeForTier(tier);
 }
 
 void CompilationStateImpl::SetError() {
@@ -3647,61 +3700,11 @@ void CompilationStateImpl::SetError() {
 
 void CompilationStateImpl::WaitForCompilationEvent(
     CompilationEvent expect_event) {
-  class WaitForCompilationEventCallback : public CompilationEventCallback {
-   public:
-    WaitForCompilationEventCallback(std::shared_ptr<base::Semaphore> semaphore,
-                                    std::shared_ptr<std::atomic<bool>> done,
-                                    base::EnumSet<CompilationEvent> events)
-        : semaphore_(std::move(semaphore)),
-          done_(std::move(done)),
-          events_(events) {}
-
-    void call(CompilationEvent event) override {
-      if (!events_.contains(event)) return;
-      done_->store(true, std::memory_order_relaxed);
-      semaphore_->Signal();
-    }
-
-   private:
-    std::shared_ptr<base::Semaphore> semaphore_;
-    std::shared_ptr<std::atomic<bool>> done_;
-    base::EnumSet<CompilationEvent> events_;
-  };
-
-  auto semaphore = std::make_shared<base::Semaphore>(0);
-  auto done = std::make_shared<std::atomic<bool>>(false);
-  base::EnumSet<CompilationEvent> events{expect_event,
-                                         CompilationEvent::kFailedCompilation};
-  {
-    base::MutexGuard callbacks_guard(&callbacks_mutex_);
-    if (finished_events_.contains_any(events)) return;
-    callbacks_.emplace_back(std::make_unique<WaitForCompilationEventCallback>(
-        semaphore, done, events));
+  if (expect_event == CompilationEvent::kFinishedExportWrappers) {
+    export_wrappers_job_->Join();
+  } else if (expect_event == CompilationEvent::kFinishedBaselineCompilation) {
+    baseline_compile_job_->Join();
   }
-
-  class WaitForEventDelegate final : public JobDelegate {
-   public:
-    explicit WaitForEventDelegate(std::shared_ptr<std::atomic<bool>> done)
-        : done_(std::move(done)) {}
-
-    bool ShouldYield() override {
-      return done_->load(std::memory_order_relaxed);
-    }
-
-    bool IsJoiningThread() const override { return true; }
-
-    void NotifyConcurrencyIncrease() override { UNIMPLEMENTED(); }
-
-    uint8_t GetTaskId() override { return kMainTaskId; }
-
-   private:
-    std::shared_ptr<std::atomic<bool>> done_;
-  };
-
-  WaitForEventDelegate delegate{done};
-  ExecuteCompilationUnits(native_module_weak_, async_counters_.get(), &delegate,
-                          kBaselineOnly);
-  semaphore->Wait();
 }
 
 void CompilationStateImpl::TierUpAllFunctions() {
@@ -3728,7 +3731,9 @@ void CompilationStateImpl::TierUpAllFunctions() {
 
   DummyDelegate delegate;
   ExecuteCompilationUnits(native_module_weak_, async_counters_.get(), &delegate,
-                          kBaselineOrTopTier);
+                          CompilationTier::kBaseline);
+  ExecuteCompilationUnits(native_module_weak_, async_counters_.get(), &delegate,
+                          CompilationTier::kTopTier);
 
   // We cannot wait for other compilation threads to finish, so we explicitly
   // compile all functions which are not yet available as TurboFan code.
