@@ -121,21 +121,17 @@ MAKE_TO_LOCAL(ToLocal, ScriptOrModule, ScriptOrModule)
 
 #ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
 
-#define MAKE_OPEN_HANDLE(From, To)                                            \
-  v8::internal::Handle<v8::internal::To> Utils::OpenHandle(                   \
-      const v8::From* that, bool allow_empty_handle) {                        \
-    DCHECK(allow_empty_handle ||                                              \
-           that != v8::internal::ValueHelper::EmptyValue<v8::From>());        \
-    DCHECK(                                                                   \
-        that == v8::internal::ValueHelper::EmptyValue<v8::From>() ||          \
-        v8::internal::Object(v8::internal::ValueHelper::ValueAsAddress(that)) \
-            .Is##To());                                                       \
-    if (that == v8::internal::ValueHelper::EmptyValue<v8::From>()) {          \
-      return v8::internal::Handle<v8::internal::To>::null();                  \
-    }                                                                         \
-    return v8::internal::Handle<v8::internal::To>(                            \
-        v8::HandleScope::CreateHandleForCurrentIsolate(                       \
-            reinterpret_cast<v8::internal::Address>(that)));                  \
+#define MAKE_OPEN_HANDLE(From, To)                                             \
+  v8::internal::DirectHandle<v8::internal::To> Utils::OpenHandle(              \
+      const v8::From* that, bool allow_empty_handle) {                         \
+    DCHECK(allow_empty_handle ||                                               \
+           that != v8::internal::ValueHelper::EmptyValue<v8::From>());         \
+    DCHECK(                                                                    \
+        that == v8::internal::ValueHelper::EmptyValue<v8::From>() ||           \
+        v8::internal::Object(v8::internal::ValueHelper::ValueAsAddress(that))  \
+            .Is##To());                                                        \
+    return v8::internal::DirectHandle<v8::internal::To>(                       \
+        reinterpret_cast<v8::internal::Address>(const_cast<v8::From*>(that))); \
   }
 
 #else

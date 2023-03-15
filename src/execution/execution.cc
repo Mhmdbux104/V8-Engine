@@ -497,7 +497,8 @@ MaybeHandle<Object> InvokeWithTryCatch(Isolate* isolate,
         if (params.exception_out != nullptr) {
           DCHECK(catcher.HasCaught());
           DCHECK(isolate->external_caught_exception());
-          *params.exception_out = v8::Utils::OpenHandle(*catcher.Exception());
+          *params.exception_out =
+              Handle<Object>::New(v8::Utils::OpenHandle(*catcher.Exception()));
         }
         if (params.message_handling == Execution::MessageHandling::kReport) {
           isolate->OptionalRescheduleException(true);
