@@ -51,6 +51,24 @@
       "parentUuid": "39b6b9c9_4d41a9e7",
       "revId": "283d76ca40ec1bfbb838f2b658827732a732eb7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e384eb3_f0a2ab28",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2073,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-03-15T10:50:43Z",
+      "side": 1,
+      "message": "Ah, okay, I misunderstood the code. Thanks, LGTM",
+      "parentUuid": "46e68cb2_f476933f",
+      "revId": "283d76ca40ec1bfbb838f2b658827732a732eb7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
