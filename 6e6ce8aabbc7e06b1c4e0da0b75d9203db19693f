@@ -16,6 +16,86 @@
       "message": "Hi, This CL is ready to review. Thanks for your time!",
       "revId": "6e6ce8aabbc7e06b1c4e0da0b75d9203db19693f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "905f0b81_fcb991bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-15T21:16:05Z",
+      "side": 1,
+      "message": "Nice work! lgtm % comments",
+      "revId": "6e6ce8aabbc7e06b1c4e0da0b75d9203db19693f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854c84ef_989a23a2",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-15T21:16:05Z",
+      "side": 1,
+      "message": "You can omit this assignment to next (if Torque doesn\u0027t complain) because we\u0027re explicitly dropping the results.",
+      "range": {
+        "startLine": 435,
+        "startChar": 6,
+        "endLine": 435,
+        "endChar": 10
+      },
+      "revId": "6e6ce8aabbc7e06b1c4e0da0b75d9203db19693f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e219e3b3_fbc9fbd2",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-15T21:16:05Z",
+      "side": 1,
+      "message": "I wonder if we should combine the `Done` label like so:\n\n```\ntry {\n  while (remaining \u003e 0) {\n    ...\n    IteratorStep otherwise Done;\n  }\n  \n  next \u003d IteratorStep otherwise Done;\n} label Done {\n   ...\n}\n```",
+      "revId": "6e6ce8aabbc7e06b1c4e0da0b75d9203db19693f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa94f7c_e9163328",
+        "filename": "test/mjsunit/harmony/iterator-helpers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-15T21:16:05Z",
+      "side": 1,
+      "message": "Nit: Strange indentation.\n\nBTW if you don\u0027t have strong feelings on how the JS file should be formatted, you can run `git cl format --js`. `git cl format` doesn\u0027t touch JS files by default.",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 15
+      },
+      "revId": "6e6ce8aabbc7e06b1c4e0da0b75d9203db19693f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
