@@ -148,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26cf64b7_e1cc5ba5",
+        "filename": "src/base/platform/platform-darwin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1574713
+      },
+      "writtenOn": "2023-03-15T13:54:06Z",
+      "side": 1,
+      "message": "Hm, this code doesn\u0027t appear to be new, then I don\u0027t know why my \"git cl presubmit\" was complaining about this.",
+      "parentUuid": "cd962454_7b3e7f09",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 12
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aeb7215c_c5b2b3eb",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 1
@@ -306,6 +330,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "974209b5_846da731",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1574713
+      },
+      "writtenOn": "2023-03-15T13:54:06Z",
+      "side": 1,
+      "message": "Oh, sorry, in this particular case, I reorganised the lines for some reason, can\u0027t recall why already :-) Will revert back.",
+      "parentUuid": "5de94fb6_809c21b4",
+      "range": {
+        "startLine": 1137,
+        "startChar": 6,
+        "endLine": 1137,
+        "endChar": 12
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66ad4634_a0d32969",
         "filename": "src/base/platform/platform-win32.cc",
         "patchSetId": 1
@@ -341,6 +389,30 @@
       "side": 1,
       "message": "Due to the checks in, probably, \"presubmit\", which checks the new code for having only fixed-width integer types used.",
       "parentUuid": "66ad4634_a0d32969",
+      "range": {
+        "startLine": 1023,
+        "startChar": 2,
+        "endLine": 1023,
+        "endChar": 10
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2939752a_774cfede",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1574713
+      },
+      "writtenOn": "2023-03-15T13:54:06Z",
+      "side": 1,
+      "message": "v8 on  introduce-thread-local-stack-start [?] via 🐍 v3.10.10 took 2s\n❯ git cl presubmit\nRunning Python 3 presubmit commit checks ...\n/home/fx/workspace/v8/fetched-fx/v8/src/base/platform/platform-darwin.cc:89:  (cpplint) Use int16/int64/etc, rather than the C type short  [runtime/int] [4]\nDone processing /home/fx/workspace/v8/fetched-fx/v8/src/base/platform/platform-posix.cc\n/home/fx/workspace/v8/fetched-fx/v8/src/base/platform/platform-win32.cc:1023:  (cpplint) Use int16/int64/etc, rather than the C type long  [runtime/int] [4]",
+      "parentUuid": "2f1c5e45_e4354435",
       "range": {
         "startLine": 1023,
         "startChar": 2,
