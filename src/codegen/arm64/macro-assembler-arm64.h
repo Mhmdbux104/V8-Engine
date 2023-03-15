@@ -2018,6 +2018,13 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
                         InstanceType type, Label* if_cond_pass,
                         Condition cond = eq);
 
+  // Fast check if the object is a js receiver type. Assumes only primitive
+  // objects or js receivers are passed.
+  Condition JSAnyIsPrimitive(Register heap_object, Register scratch);
+  Condition JSAnyIsNotPrimitive(Register heap_object, Register scratch) {
+    return NegateCondition(JSAnyIsPrimitive(heap_object, scratch));
+  }
+
   // Compare instance type in a map.  map contains a valid map object whose
   // object type should be compared with the given type.  This both
   // sets the flags and leaves the object type in the type_reg register.
