@@ -1165,9 +1165,9 @@ void CheckJSTypedArrayBounds::GenerateCode(MaglevAssembler* masm,
   } else {
     __ Cmp(byte_length, index);
   }
-  // We use {lo} which does an unsigned comparison to handle negative
+  // We use {ls} which does an unsigned comparison to handle negative
   // indices as well.
-  __ EmitEagerDeoptIf(lo, DeoptimizeReason::kOutOfBounds, this);
+  __ EmitEagerDeoptIf(ls, DeoptimizeReason::kOutOfBounds, this);
 }
 
 int CheckJSDataViewBounds::MaxCallStackArgs() const { return 1; }
