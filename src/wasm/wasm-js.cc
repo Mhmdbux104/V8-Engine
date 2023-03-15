@@ -1568,8 +1568,9 @@ void WebAssemblyGlobal(const v8::FunctionCallbackInfo<v8::Value>& args) {
     case i::wasm::kRefNull: {
       // We need the wasm default value {null} over {undefined}.
       i::Handle<i::Object> value_handle =
-          (args.Length() < 2) ? i_isolate->factory()->null_value()
-                              : Utils::OpenHandle(*value);
+          (args.Length() < 2)
+              ? i_isolate->factory()->null_value()
+              : i::Handle<i::Object>::New(Utils::OpenHandle(*value));
       const char* error_message;
       // The JS API does not allow for indexed types.
       // TODO(7748): Fix this if that changes.

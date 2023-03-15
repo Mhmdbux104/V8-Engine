@@ -1343,8 +1343,8 @@ void Template::Set(v8::Local<Name> name, v8::Local<Data> value,
 
 void Template::SetPrivate(v8::Local<Private> name, v8::Local<Data> value,
                           v8::PropertyAttribute attribute) {
-  Set(Utils::ToLocal(Utils::OpenHandle(reinterpret_cast<Name*>(*name))), value,
-      attribute);
+  i::Handle<i::Name> i_name = Utils::OpenHandle(reinterpret_cast<Name*>(*name));
+  Set(Utils::ToLocal(i_name), value, attribute);
 }
 
 void Template::SetAccessorProperty(v8::Local<v8::Name> name,
@@ -2673,9 +2673,11 @@ i::ScriptDetails GetScriptDetails(
   script_details.host_defined_options =
       host_defined_options.IsEmpty()
           ? i_isolate->factory()->empty_fixed_array()
-          : Utils::OpenHandle(*(host_defined_options));
+          : i::Handle<i::Object>::New(
+                Utils::OpenHandle(*(host_defined_options)));
   if (!source_map_url.IsEmpty()) {
-    script_details.source_map_url = Utils::OpenHandle(*(source_map_url));
+    script_details.source_map_url =
+        i::Handle<i::Object>::New(Utils::OpenHandle(*(source_map_url)));
   }
   return script_details;
 }
@@ -3528,9 +3530,9 @@ MaybeLocal<String> JSON::Stringify(Local<Context> context,
   PREPARE_FOR_EXECUTION(context, JSON, Stringify, String);
   i::Handle<i::Object> object = Utils::OpenHandle(*json_object);
   i::Handle<i::Object> replacer = i_isolate->factory()->undefined_value();
-  i::Handle<i::String> gap_string = gap.IsEmpty()
-                                        ? i_isolate->factory()->empty_string()
-                                        : Utils::OpenHandle(*gap);
+  i::Handle<i::String> gap_string =
+      gap.IsEmpty() ? i_isolate->factory()->empty_string()
+                    : i::Handle<i::String>::New(Utils::OpenHandle(*gap));
   i::Handle<i::Object> maybe;
   has_pending_exception =
       !i::JsonStringify(i_isolate, object, replacer, gap_string)
@@ -4814,7 +4816,7 @@ Maybe<PropertyAttribute> v8::Object::GetPropertyAttributes(
   ENTER_V8(i_isolate, context, Object, GetPropertyAttributes,
            Nothing<PropertyAttribute>(), i::HandleScope);
   auto self = Utils::OpenHandle(this);
-  auto key_obj = Utils::OpenHandle(*key);
+  auto key_obj = i::Handle<i::Object>::New(Utils::OpenHandle(*key));
   if (!key_obj->IsName()) {
     has_pending_exception =
         !i::Object::ToString(i_isolate, key_obj).ToHandle(&key_obj);
@@ -4848,7 +4850,7 @@ MaybeLocal<Value> v8::Object::GetOwnPropertyDescriptor(Local<Context> context,
 }
 
 Local<Value> v8::Object::GetPrototype() {
-  auto self = Utils::OpenHandle(this);
+  i::Handle<i::JSReceiver> self = Utils::OpenHandle(this);
   auto i_isolate = self->GetIsolate();
   i::PrototypeIterator iter(i_isolate, self);
   return Utils::ToLocal(i::PrototypeIterator::GetCurrent(iter));

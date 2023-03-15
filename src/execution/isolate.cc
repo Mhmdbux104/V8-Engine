@@ -5038,7 +5038,7 @@ MaybeHandle<JSPromise> NewRejectedPromise(Isolate* isolate,
       MaybeHandle<JSPromise>());
 
   v8::Local<v8::Promise> promise = resolver->GetPromise();
-  return v8::Utils::OpenHandle(*promise);
+  return Handle<JSPromise>::New(v8::Utils::OpenHandle(*promise));
 }
 
 }  // namespace
@@ -5107,7 +5107,7 @@ MaybeHandle<JSPromise> Isolate::RunHostImportModuleDynamicallyCallback(
             ToApiHandle<v8::FixedArray>(import_assertions_array)),
         MaybeHandle<JSPromise>());
   }
-  return v8::Utils::OpenHandle(*promise);
+  return Handle<JSPromise>::New(v8::Utils::OpenHandle(*promise));
 }
 
 MaybeHandle<FixedArray> Isolate::GetImportAssertionsFromArgument(
@@ -5270,7 +5270,7 @@ MaybeHandle<Object> Isolate::RunPrepareStackTraceCallback(
       prepare_stack_trace_callback_(api_context, Utils::ToLocal(error),
                                     Utils::ToLocal(sites)),
       MaybeHandle<Object>());
-  return Utils::OpenHandle(*stack);
+  return Handle<Object>::New(Utils::OpenHandle(*stack));
 }
 
 int Isolate::LookupOrAddExternallyCompiledFilename(const char* filename) {

@@ -154,6 +154,12 @@ void FullHeapObjectSlot::StoreHeapObject(HeapObject value) const {
   *location() = value.ptr();
 }
 
+//
+// DirectObjectSlot implementation.
+//
+
+Object DirectObjectSlot::operator*() const { return Object(address()); }
+
 void ExternalPointerSlot::init(Isolate* isolate, Address value,
                                ExternalPointerTag tag) {
 #ifdef V8_ENABLE_SANDBOX
