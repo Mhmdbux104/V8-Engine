@@ -33,6 +33,40 @@
       "message": "@Camillo could you take a look at the src/profiler changes? Thanks!",
       "revId": "85147c224bab7bec8cab640ba4b2a10ec7a7e0a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e7bf815_a77ef889",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-15T09:44:28Z",
+      "side": 1,
+      "message": "src/heap LGTM with one nit",
+      "revId": "85147c224bab7bec8cab640ba4b2a10ec7a7e0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63bbb436_a14c34ca",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-15T09:44:28Z",
+      "side": 1,
+      "message": "Can we avoid going through the Code object here and compute it from the InstructionStream alone?",
+      "revId": "85147c224bab7bec8cab640ba4b2a10ec7a7e0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
