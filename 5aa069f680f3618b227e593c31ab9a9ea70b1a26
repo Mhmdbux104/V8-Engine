@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "902c5278_c7e5999f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-15T10:58:58Z",
+      "side": 1,
+      "message": "I applied the fix to CheckedStoreSmiField as well (and added a unit test for this case as well), PTAL",
+      "revId": "5aa069f680f3618b227e593c31ab9a9ea70b1a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
