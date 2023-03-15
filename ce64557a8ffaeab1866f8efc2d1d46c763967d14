@@ -63,6 +63,30 @@
       },
       "revId": "ce64557a8ffaeab1866f8efc2d1d46c763967d14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91828877_61f3b412",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2568,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-15T16:54:54Z",
+      "side": 1,
+      "message": "I was under the impression that this single compare subtraction trick worked precisely _because_ it uses an unsigned compare + wraparound of negative values -- `value - lower` becomes large when negative and therefore larger than `upper - lower`",
+      "parentUuid": "fc26dcff_cd9d80fe",
+      "range": {
+        "startLine": 2568,
+        "startChar": 17,
+        "endLine": 2568,
+        "endChar": 31
+      },
+      "revId": "ce64557a8ffaeab1866f8efc2d1d46c763967d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
