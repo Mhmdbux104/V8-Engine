@@ -472,6 +472,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4994aaf_0ee2215b",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1574713
+      },
+      "writtenOn": "2023-03-15T14:02:28Z",
+      "side": 1,
+      "message": "This sounds like a good idea to keep the compatibility and have fewer changes, indeed. But the `Impl` is the part I don\u0027t like as there is no PIMPL used and no semantic implementation for this method. It will be used just to calculate/obtain and return/set the data rather than provide some implementation, at least in the way you suggested.\n\nAnother thing here is that I think the number of changes will eventually be the same. The `GetStackStart()` function will still live like that here, as well as the `SetCurrentThreadStackStart()` just with a different name (yet, still different). Does it give us anything else? Or did I miss anything?\n\nI can only see the difference in declaring the static thread_stack_start variable inside the method rather than being a class member.",
+      "parentUuid": "4ebf048a_aa8d04bf",
+      "range": {
+        "startLine": 642,
+        "startChar": 14,
+        "endLine": 642,
+        "endChar": 40
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d76e05d7_00f4afac",
         "filename": "src/base/platform/platform.h",
         "patchSetId": 1
