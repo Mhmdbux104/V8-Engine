@@ -2932,6 +2932,7 @@ filegroup(
         "src/compiler/turboshaft/simplify-tf-loops.cc",
         "src/compiler/turboshaft/simplify-tf-loops.h",
         "src/compiler/turboshaft/snapshot-table.h",
+        "src/compiler/turboshaft/structural-optimization-reducer.h",
         "src/compiler/turboshaft/tag-untag-lowering-phase.cc",
         "src/compiler/turboshaft/tag-untag-lowering-phase.h",
         "src/compiler/turboshaft/tag-untag-lowering-reducer.h",
