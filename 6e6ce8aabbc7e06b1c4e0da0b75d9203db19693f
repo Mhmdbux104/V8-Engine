@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "495c0d67_9c266a52",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-15T22:32:29Z",
+      "side": 1,
+      "message": "Good point!",
+      "parentUuid": "854c84ef_989a23a2",
+      "range": {
+        "startLine": 435,
+        "startChar": 6,
+        "endLine": 435,
+        "endChar": 10
+      },
+      "revId": "6e6ce8aabbc7e06b1c4e0da0b75d9203db19693f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e219e3b3_fbc9fbd2",
@@ -92,6 +116,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f46e7051_5f822bda",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-15T22:32:29Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "e219e3b3_fbc9fbd2",
+      "revId": "6e6ce8aabbc7e06b1c4e0da0b75d9203db19693f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efa94f7c_e9163328",
@@ -105,6 +147,30 @@
       "writtenOn": "2023-03-15T21:16:05Z",
       "side": 1,
       "message": "Nit: Strange indentation.\n\nBTW if you don\u0027t have strong feelings on how the JS file should be formatted, you can run `git cl format --js`. `git cl format` doesn\u0027t touch JS files by default.",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 15
+      },
+      "revId": "6e6ce8aabbc7e06b1c4e0da0b75d9203db19693f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5822eb13_27f44796",
+        "filename": "test/mjsunit/harmony/iterator-helpers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-03-15T22:32:29Z",
+      "side": 1,
+      "message": "I have always used `git cl format` assuming it will check all the files. Thanks for the tip!",
+      "parentUuid": "efa94f7c_e9163328",
       "range": {
         "startLine": 174,
         "startChar": 0,
