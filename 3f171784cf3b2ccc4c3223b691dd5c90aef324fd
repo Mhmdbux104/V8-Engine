@@ -16,6 +16,46 @@
       "message": "PTAL.",
       "revId": "3f171784cf3b2ccc4c3223b691dd5c90aef324fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c07cea_5678cc3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-15T13:25:32Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "3f171784cf3b2ccc4c3223b691dd5c90aef324fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5794a4e3_0b079be5",
+        "filename": "test/mjsunit/wasm/array-bulk-operations.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-15T13:25:32Z",
+      "side": 1,
+      "message": "nit: `through`",
+      "range": {
+        "startLine": 124,
+        "startChar": 36,
+        "endLine": 124,
+        "endChar": 42
+      },
+      "revId": "3f171784cf3b2ccc4c3223b691dd5c90aef324fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
