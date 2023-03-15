@@ -164,16 +164,29 @@ class UseMarkingProcessor {
   void PreProcessBasicBlock(BasicBlock* block) {
     if (!block->has_state()) return;
     if (block->state()->is_loop()) {
-      loop_used_nodes_.push_back(LoopUsedNodes{next_node_id_, {}});
-#ifdef DEBUG
-      loop_used_nodes_.back().header = block;
-#endif
+      loop_used_nodes_.push_back(LoopUsedNodes{{}, kInvalidNodeId, block});
     }
   }
 
   template <typename NodeT>
   void Process(NodeT* node, const ProcessingState& state) {
     node->set_id(next_node_id_++);
+    LoopUsedNodes* loop_used_nodes = GetCurrentLoopUsedNodes();
+    // If the node is used before the first call in the loop, try to hoist the
+    // reload outside of the loop.
+    if (loop_used_nodes && node->properties().is_call() &&
+        loop_used_nodes->header->has_state()) {
+      if (loop_used_nodes->last_call == kInvalidNodeId) {
+        std::vector<ValueNode*> reload_hints;
+        auto& used_nodes = loop_used_nodes->used_nodes;
+        std::transform(
+            used_nodes.begin(), used_nodes.end(),
+            std::back_inserter(reload_hints),
+            [&](const std::pair<ValueNode*, NodeIdT>& p) { return p.first; });
+        loop_used_nodes->header->add_reload_hints(std::move(reload_hints));
+      }
+      loop_used_nodes->last_call = node->id();
+    }
     MarkInputUses(node, state);
   }
 
@@ -224,6 +237,19 @@ class UseMarkingProcessor {
 
     DCHECK_EQ(loop_used_nodes.header, target);
     if (!loop_used_nodes.used_nodes.empty()) {
+      // Only hoist reloads out of the loop if this doesn't cause a reload on
+      // the back-edge. If the node's last use is before the last call in the
+      // loop, it would be spilled at the loop end and would have to be
+      // reloaded.
+      auto& reload_hints = loop_used_nodes.header->reload_hints();
+      reload_hints.erase(
+          std::remove_if(reload_hints.begin(), reload_hints.end(),
+                         [&](ValueNode* node) {
+                           return loop_used_nodes.used_nodes[node] <=
+                                  loop_used_nodes.last_call;
+                         }),
+          reload_hints.end());
+
       // Uses of nodes in this loop may need to propagate to an outer loop, so
       // that they're lifetime is extended there too.
       // TODO(leszeks): We only need to extend the lifetime in one outermost
@@ -232,7 +258,7 @@ class UseMarkingProcessor {
           compilation_info_->zone()->NewVector<Input>(
               loop_used_nodes.used_nodes.size());
       int i = 0;
-      for (ValueNode* used_node : loop_used_nodes.used_nodes) {
+      for (auto& [used_node, last_use] : loop_used_nodes.used_nodes) {
         Input* input = new (&used_node_inputs[i++]) Input(used_node);
         MarkUse(used_node, use, input, outer_loop_used_nodes);
       }
@@ -253,11 +279,10 @@ class UseMarkingProcessor {
 
  private:
   struct LoopUsedNodes {
-    uint32_t loop_header_id;
-    std::unordered_set<ValueNode*> used_nodes;
-#ifdef DEBUG
-    BasicBlock* header = nullptr;
-#endif
+    // Map the loop used nodes to their last register use seen so far.
+    std::unordered_map<ValueNode*, NodeIdT> used_nodes;
+    NodeIdT last_call;
+    BasicBlock* header;
   };
 
   LoopUsedNodes* GetCurrentLoopUsedNodes() {
@@ -277,8 +302,15 @@ class UseMarkingProcessor {
       // it must have been created before the loop. This means that it's alive
       // on loop entry, and therefore has to be alive across the loop back edge
       // too.
-      if (node->id() < loop_used_nodes->loop_header_id) {
-        loop_used_nodes->used_nodes.insert(node);
+      if (node->id() < loop_used_nodes->header->first_id()) {
+        auto it =
+            loop_used_nodes->used_nodes.emplace(node, kInvalidNodeId).first;
+        const auto& operand =
+            compiler::UnallocatedOperand::cast(input->operand());
+        if (operand.HasRegisterPolicy() || operand.HasFixedRegisterPolicy() ||
+            operand.HasFixedFPRegisterPolicy()) {
+          it->second = use_id;
+        }
       }
     }
   }
