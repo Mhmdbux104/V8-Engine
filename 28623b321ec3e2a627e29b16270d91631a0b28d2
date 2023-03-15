@@ -16,6 +16,29 @@
       "message": "Cool! LGTM",
       "revId": "28623b321ec3e2a627e29b16270d91631a0b28d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbe17eec_4743e00b",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-15T10:00:41Z",
+      "side": 1,
+      "message": "nit: use LocalHeap version now that you have it.",
+      "range": {
+        "startLine": 277,
+        "startChar": 21,
+        "endLine": 277,
+        "endChar": 27
+      },
+      "revId": "28623b321ec3e2a627e29b16270d91631a0b28d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
