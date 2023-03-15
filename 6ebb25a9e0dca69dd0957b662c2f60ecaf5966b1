@@ -123,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73430ab6_c57cc70c",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1574713
+      },
+      "writtenOn": "2023-03-15T15:20:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c731789_7af47ae7",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 28
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49c7d1da_25a3c6b3",
@@ -184,6 +208,30 @@
       "side": 1,
       "message": "Hm, this code doesn\u0027t appear to be new, then I don\u0027t know why my \"git cl presubmit\" was complaining about this.",
       "parentUuid": "cd962454_7b3e7f09",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 12
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "416e7637_c64df8ad",
+        "filename": "src/base/platform/platform-darwin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1574713
+      },
+      "writtenOn": "2023-03-15T15:20:28Z",
+      "side": 1,
+      "message": "I reverted it back ignoring the complaints by \"git cl presubmit\".",
+      "parentUuid": "26cf64b7_e1cc5ba5",
       "range": {
         "startLine": 89,
         "startChar": 4,
@@ -376,6 +424,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d4a4e2_428c6a9a",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1574713
+      },
+      "writtenOn": "2023-03-15T15:20:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "974209b5_846da731",
+      "range": {
+        "startLine": 1137,
+        "startChar": 6,
+        "endLine": 1137,
+        "endChar": 12
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66ad4634_a0d32969",
@@ -437,6 +509,30 @@
       "side": 1,
       "message": "v8 on  introduce-thread-local-stack-start [?] via 🐍 v3.10.10 took 2s\n❯ git cl presubmit\nRunning Python 3 presubmit commit checks ...\n/home/fx/workspace/v8/fetched-fx/v8/src/base/platform/platform-darwin.cc:89:  (cpplint) Use int16/int64/etc, rather than the C type short  [runtime/int] [4]\nDone processing /home/fx/workspace/v8/fetched-fx/v8/src/base/platform/platform-posix.cc\n/home/fx/workspace/v8/fetched-fx/v8/src/base/platform/platform-win32.cc:1023:  (cpplint) Use int16/int64/etc, rather than the C type long  [runtime/int] [4]",
       "parentUuid": "2f1c5e45_e4354435",
+      "range": {
+        "startLine": 1023,
+        "startChar": 2,
+        "endLine": 1023,
+        "endChar": 10
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6edb5f63_84ea7a5d",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1574713
+      },
+      "writtenOn": "2023-03-15T15:20:28Z",
+      "side": 1,
+      "message": "Reverted back ignoring the \"git cl presubmit\" output.",
+      "parentUuid": "2939752a_774cfede",
       "range": {
         "startLine": 1023,
         "startChar": 2,
