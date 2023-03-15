@@ -16,6 +16,46 @@
       "message": "This is ready for review.\nPatch set 1 is the original patch.\nPatch set 2 addresses review comments, fixes the failing Blink tests, and fixes a loong64 typo.\n\nAdam: overall (only the diff since PS1)\nClemens: overall (only the diff since PS1)\nTobias: src/compiler",
       "revId": "64a145406df33301bfe652e9fd22e39e0386cea8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c86b0db5_f92a5dbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-15T16:53:19Z",
+      "side": 1,
+      "message": "Thanks for addressing the comments, LGTM.",
+      "revId": "64a145406df33301bfe652e9fd22e39e0386cea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfac8a81_22ab7098",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2937,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-15T16:53:19Z",
+      "side": 1,
+      "message": "Just in case you were not aware: The style guide explicitly recommends declaring such variables in the `if` itself, for more narrow scoping: https://google.github.io/styleguide/cppguide.html#Local_Variables\n\nI assume you were aware of this and decided against this, which is fine.",
+      "range": {
+        "startLine": 2936,
+        "startChar": 0,
+        "endLine": 2937,
+        "endChar": 17
+      },
+      "revId": "64a145406df33301bfe652e9fd22e39e0386cea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
