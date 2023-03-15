@@ -41,6 +41,11 @@ V8_INLINE bool GetIsolateFromHeapObject(HeapObject object, Isolate** isolate) {
 #else
   heap_internals::MemoryChunk* chunk =
       heap_internals::MemoryChunk::FromHeapObject(object);
+#ifdef THREAD_SANITIZER
+  // This is needed because TSAN does not process the memory fence
+  // emitted after page initialization.
+  chunk->SynchronizedHeapLoad();
+#endif  // THREAD_SANITIZER
   if (chunk->InReadOnlySpace()) {
     *isolate = nullptr;
     return false;

@@ -94,6 +94,14 @@ struct MemoryChunk {
     return GetFlags() & kReadOnlySpaceBit;
   }
 
+#ifdef THREAD_SANITIZER
+  void SynchronizedHeapLoad() const {
+    base::Acquire_Load(
+        reinterpret_cast<base::AtomicWord*>(reinterpret_cast<Heap**>(
+            reinterpret_cast<Address>(this) + kHeapOffset)));
+  }
+#endif
+
   V8_INLINE bool InCodeSpace() const { return GetFlags() & kIsExecutableBit; }
 };
 
