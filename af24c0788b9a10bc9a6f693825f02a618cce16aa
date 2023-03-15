@@ -22,6 +22,30 @@
       },
       "revId": "af24c0788b9a10bc9a6f693825f02a618cce16aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5959f31a_aced9750",
+        "filename": "builders/multibranch/memory.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2023-03-15T14:19:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba406922_be125ddb",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 33
+      },
+      "revId": "af24c0788b9a10bc9a6f693825f02a618cce16aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
