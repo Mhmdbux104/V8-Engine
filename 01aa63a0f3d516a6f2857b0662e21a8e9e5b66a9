@@ -33,6 +33,40 @@
       "message": "still lgtm",
       "revId": "01aa63a0f3d516a6f2857b0662e21a8e9e5b66a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2caac877_74e574f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-15T23:41:34Z",
+      "side": 1,
+      "message": "Still lgtm",
+      "revId": "01aa63a0f3d516a6f2857b0662e21a8e9e5b66a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b52d980_6a5d2a02",
+        "filename": "test/mjsunit/harmony/iterator-helpers.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-15T23:41:34Z",
+      "side": 1,
+      "message": "Haha this autoformatting for `return` is so cursed.",
+      "revId": "01aa63a0f3d516a6f2857b0662e21a8e9e5b66a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
