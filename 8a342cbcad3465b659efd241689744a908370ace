@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af190c8f_7a21e3e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-15T13:44:03Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "8a342cbcad3465b659efd241689744a908370ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2979b7cd_738ec22f",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-15T13:44:03Z",
+      "side": 1,
+      "message": "is",
+      "range": {
+        "startLine": 1037,
+        "startChar": 33,
+        "endLine": 1037,
+        "endChar": 35
+      },
+      "revId": "8a342cbcad3465b659efd241689744a908370ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
