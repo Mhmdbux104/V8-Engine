@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b2d69b_d1c61aef",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2200,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-15T16:55:00Z",
+      "side": 1,
+      "message": "+1, by value is preferable for small and trivially copyable objects.",
+      "parentUuid": "2438952e_cdc65924",
+      "revId": "e0c3d1d4c2f30111a94aeddfeddb4cf91b130ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dde3954e_8fd6f75f",

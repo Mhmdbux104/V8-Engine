@@ -267,6 +267,30 @@
       },
       "revId": "692d8a972e1d58212f89de55df1d530aecdaeef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d21f82e9_d63a08b6",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-15T16:55:00Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "71c314ea_02985bea",
+      "range": {
+        "startLine": 669,
+        "startChar": 0,
+        "endLine": 670,
+        "endChar": 18
+      },
+      "revId": "692d8a972e1d58212f89de55df1d530aecdaeef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
