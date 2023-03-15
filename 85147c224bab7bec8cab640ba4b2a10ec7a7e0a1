@@ -84,6 +84,24 @@
       "message": "Can we avoid going through the Code object here and compute it from the InstructionStream alone?",
       "revId": "85147c224bab7bec8cab640ba4b2a10ec7a7e0a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bf03d80_fe605b18",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-15T10:33:23Z",
+      "side": 1,
+      "message": "only if we add a size field to the IStream or do you mean some other way?",
+      "parentUuid": "63bbb436_a14c34ca",
+      "revId": "85147c224bab7bec8cab640ba4b2a10ec7a7e0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
