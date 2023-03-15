@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c38c2f63_e0fbb126",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-15T12:08:48Z",
+      "side": 1,
+      "message": "Is this what you had in mind? I\u0027m going directly to V8_DEPRECATED here (not V8_DEPRECATE_SOON) because the function is unused in Node/Chromium.",
+      "revId": "d6fec3194ab136593e2cf4322894656ad3a98233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
