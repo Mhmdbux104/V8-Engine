@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2d37045_65f4cfbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-15T14:46:40Z",
+      "side": 1,
+      "message": "This CL is just a restructuring of the code (I suppose this is what you mean by \"technical rewriting\"), when CSS is not enabled. The public part of the API should not have changed. The contents of indirect handles have changed (they are now `Address*` instead of `T*`), but this should not make a difference, neither in functionality nor in performance.\n\nFor the case when CSS is enabled, there are some few fixes in this CL, e.g., line 398 of `include/v8-context.h`. I tried to keep these fixes as few as possible in this CL. But there had to be some, otherwise `mksnapshot` in the CSS builder bot would fail.",
+      "parentUuid": "631d515d_051766f1",
+      "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "724efdb3_63eb07a4",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46cd406c_eeed83d0",
+        "filename": "include/v8-local-handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-15T14:46:40Z",
+      "side": 1,
+      "message": "It is needed for checks. In the original, it was done in the `return` statement. Now, the `return` is unchecked, and we\u0027re doing it explicitly here. I\u0027m adding the comment.",
+      "parentUuid": "724efdb3_63eb07a4",
+      "range": {
+        "startLine": 298,
+        "startChar": 4,
+        "endLine": 298,
+        "endChar": 19
+      },
+      "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0d33f63_a9b2ca3f",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-03-14T20:12:32Z",
       "side": 1,
       "message": "This pattern of creating a LocalBase and then creating a Local from it seems inefficient. Can we skip the \"indirection\" of creating a temporary LocalBase?",
+      "range": {
+        "startLine": 300,
+        "startChar": 11,
+        "endLine": 300,
+        "endChar": 40
+      },
+      "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "386d8fa6_f6364e16",
+        "filename": "include/v8-local-handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-15T14:46:40Z",
+      "side": 1,
+      "message": "These are all inlined constructors and there\u0027s just one word being copied, so the compiler will optimize all this away. Going through the `LocalBase` is useful because that\u0027s the one that knows whether we have an indirect pointer or a direct pointer. There used to be a private `Local(T*)` constructor, which I removed in the spirit of not going through a handler\u0027s \"value\" whenever we can.\n\nIn release builds (no `DEBUG` and no `V8_ENABLE_CHECKS`), the compiler produces the following code for `Promise::Resolver::GetPromise` [1] which uses this method, both at the current ToT and with my patch:\n```\n0000000000000000 \u003cv8::Promise::Resolver::GetPromise()\u003e:\n   0:   55                      push   %rbp\n   1:   48 89 e5                mov    %rsp,%rbp\n   4:   48 89 f8                mov    %rdi,%rax\n   7:   5d                      pop    %rbp\n   8:   c3                      ret\n```\nThis is practically equivalent to `return that;`.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/api/api.cc;drc\u003dc42bf33ee52e26401b372e8bbdf8b09a94c57fa1;l\u003d8311",
+      "parentUuid": "d0d33f63_a9b2ca3f",
       "range": {
         "startLine": 300,
         "startChar": 11,
