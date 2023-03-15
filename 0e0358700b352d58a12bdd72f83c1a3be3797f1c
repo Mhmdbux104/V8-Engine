@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ea04c7_b8fd9678",
+        "filename": "include/v8-function-callback.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-15T08:44:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef7ce4a7_c4650e6f",
+      "range": {
+        "startLine": 427,
+        "startChar": 54,
+        "endLine": 427,
+        "endChar": 60
+      },
+      "revId": "0e0358700b352d58a12bdd72f83c1a3be3797f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9aca9ce_429060f6",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-03-14T17:17:01Z",
       "side": 1,
       "message": "Spurious change?",
+      "revId": "0e0358700b352d58a12bdd72f83c1a3be3797f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09904655_e5a2fcb7",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-15T08:44:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9aca9ce_429060f6",
       "revId": "0e0358700b352d58a12bdd72f83c1a3be3797f1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
