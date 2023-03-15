@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "97bec2c1a13cf4cc2b17fee3dcf4c2e40d5d6719",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e795549b_bef32f88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-15T14:16:25Z",
+      "side": 1,
+      "message": "LGTM! Thanks! Maybe we should try to cache the map check in EnsureWriteableFastElements and emit that instead. Follow up...",
+      "revId": "97bec2c1a13cf4cc2b17fee3dcf4c2e40d5d6719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
