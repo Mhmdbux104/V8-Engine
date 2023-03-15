@@ -560,6 +560,13 @@ inline void MaglevAssembler::CompareObjectType(Register heap_object,
   CompareObjectType(heap_object, type, scratch);
 }
 
+inline void MaglevAssembler::JumpIfJSAnyIsNotPrimitive(
+    Register heap_object, Label* target, Label::Distance distance) {
+  ScratchRegisterScope temps(this);
+  Register scratch = temps.Acquire();
+  B(target, MacroAssembler::JSAnyIsNotPrimitive(heap_object, scratch));
+}
+
 inline void MaglevAssembler::CompareObjectType(Register heap_object,
                                                InstanceType type,
                                                Register scratch) {
