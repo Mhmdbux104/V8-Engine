@@ -39,6 +39,30 @@
       },
       "revId": "fbce5a3211ae89607c135f5169c0d8c194f7ce05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64fb0fce_a008ecb3",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3096,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-15T14:19:30Z",
+      "side": 1,
+      "message": "I thought this, but then I wanted to be able to easily elide it for known non-NaNs. It could alternatively be a bit on StoreFixedDoubleArrayElement though, WDYT?",
+      "parentUuid": "605a5ebc_5c185fab",
+      "range": {
+        "startLine": 3096,
+        "startChar": 19,
+        "endLine": 3096,
+        "endChar": 47
+      },
+      "revId": "fbce5a3211ae89607c135f5169c0d8c194f7ce05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
