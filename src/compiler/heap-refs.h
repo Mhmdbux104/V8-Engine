@@ -113,7 +113,6 @@ enum class RefSerializationKind {
   BACKGROUND_SERIALIZED(BigInt)                                               \
   NEVER_SERIALIZED(CallHandlerInfo)                                           \
   NEVER_SERIALIZED(Cell)                                                      \
-  NEVER_SERIALIZED(InstructionStream)                                         \
   NEVER_SERIALIZED(Code)                                                      \
   NEVER_SERIALIZED(Context)                                                   \
   NEVER_SERIALIZED(DescriptorArray)                                           \
@@ -1105,22 +1104,13 @@ class JSGlobalProxyRef : public JSObjectRef {
   Handle<JSGlobalProxy> object() const;
 };
 
-class InstructionStreamRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR(InstructionStream, HeapObjectRef)
-
-  Handle<InstructionStream> object() const;
-
-  unsigned GetInlinedBytecodeSize() const;
-};
-
 class CodeRef : public HeapObjectRef {
  public:
   DEFINE_REF_CONSTRUCTOR(Code, HeapObjectRef)
 
   Handle<Code> object() const;
 
-  unsigned GetInlinedBytecodeSize(JSHeapBroker* broker) const;
+  unsigned GetInlinedBytecodeSize() const;
 };
 
 class InternalizedStringRef : public StringRef {
