@@ -14,10 +14,13 @@
 #endif
 
 #ifdef ENABLE_SLOW_DCHECKS
+#define SLOW_DCHECK_CONST(condition) \
+  CHECK(!v8::internal::v8_flags.enable_slow_asserts.value() || (condition))
 #define SLOW_DCHECK(condition) \
   CHECK(!v8::internal::v8_flags.enable_slow_asserts || (condition))
 #define SLOW_DCHECK_IMPLIES(lhs, rhs) SLOW_DCHECK(!(lhs) || (rhs))
 #else
+#define SLOW_DCHECK_CONST(condition) ((void)0)
 #define SLOW_DCHECK(condition) ((void)0)
 #define SLOW_DCHECK_IMPLIES(v1, v2) ((void)0)
 #endif
