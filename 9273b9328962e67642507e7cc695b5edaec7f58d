@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c65dafe7_f73072f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-03-15T19:38:29Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "9273b9328962e67642507e7cc695b5edaec7f58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "093f52be_db9d6933",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-03-15T19:38:29Z",
+      "side": 1,
+      "message": "This has some overlap with CompileJSToWasmWrapperJob, but merging them seems like a significant refactor.",
+      "range": {
+        "startLine": 1875,
+        "startChar": 6,
+        "endLine": 1875,
+        "endChar": 36
+      },
+      "revId": "9273b9328962e67642507e7cc695b5edaec7f58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d6d475_59715cb9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1927,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-03-15T19:38:29Z",
+      "side": 1,
+      "message": "This is necessary to let the main thread contribute when doing Join(), but isn\u0027t exactly correct because it allows a worker to run.\nI haven\u0027t figured out how to only allow the main thread to run.",
+      "range": {
+        "startLine": 1927,
+        "startChar": 8,
+        "endLine": 1927,
+        "endChar": 66
+      },
+      "revId": "9273b9328962e67642507e7cc695b5edaec7f58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
