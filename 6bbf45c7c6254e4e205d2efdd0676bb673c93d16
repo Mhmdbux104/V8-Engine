@@ -50,6 +50,75 @@
       "message": "I\u0027m adding Jake to the cc: list.",
       "revId": "6bbf45c7c6254e4e205d2efdd0676bb673c93d16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff1c91eb_47c5e10a",
+        "filename": "include/v8-context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-15T20:54:04Z",
+      "side": 1,
+      "message": "Is `isolate` properly optimized away in CSS builds? We should be reading that value here as `::New()` ignores it for CSS.",
+      "range": {
+        "startLine": 410,
+        "startChar": 7,
+        "endLine": 410,
+        "endChar": 14
+      },
+      "revId": "6bbf45c7c6254e4e205d2efdd0676bb673c93d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e55229_5126c2e8",
+        "filename": "include/v8-handle-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-15T20:54:04Z",
+      "side": 1,
+      "message": "Should we rename this `IndirectSlotAsValue()`? Does this make sense? \n\nShould this be something on `IndirectHandle` as it can only make sense there?",
+      "range": {
+        "startLine": 49,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 33
+      },
+      "revId": "6bbf45c7c6254e4e205d2efdd0676bb673c93d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecf816b6_1396e77d",
+        "filename": "include/v8-local-handle.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-15T20:54:04Z",
+      "side": 1,
+      "message": "This is always an Indirect slot, right?",
+      "range": {
+        "startLine": 169,
+        "startChar": 32,
+        "endLine": 169,
+        "endChar": 40
+      },
+      "revId": "6bbf45c7c6254e4e205d2efdd0676bb673c93d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

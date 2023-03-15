@@ -145,6 +145,30 @@
       },
       "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91887294_f2802291",
+        "filename": "include/v8-local-handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-15T20:54:04Z",
+      "side": 1,
+      "message": "Why doesn\u0027t the regular ctor work? Is it because `T!\u003dS`? I think we should add a heterogenous ctor in that case.",
+      "parentUuid": "386d8fa6_f6364e16",
+      "range": {
+        "startLine": 300,
+        "startChar": 11,
+        "endLine": 300,
+        "endChar": 40
+      },
+      "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
