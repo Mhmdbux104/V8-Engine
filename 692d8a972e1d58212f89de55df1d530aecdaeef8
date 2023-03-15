@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1a04b73_d9f9a9df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-15T15:57:02Z",
+      "side": 1,
+      "message": "Thanks for the reviews! Reland with fixes coming up.",
+      "revId": "692d8a972e1d58212f89de55df1d530aecdaeef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d16ae5e7_613dc2f4",
@@ -31,6 +48,24 @@
       "writtenOn": "2023-03-15T09:44:45Z",
       "side": 1,
       "message": "nit: maybe `if (auto* callback \u003d ...) {` to avoid the clumsy syntax at function call two lines below.",
+      "revId": "692d8a972e1d58212f89de55df1d530aecdaeef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dacd10b_1698fc2f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2962,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-15T15:57:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d16ae5e7_613dc2f4",
       "revId": "692d8a972e1d58212f89de55df1d530aecdaeef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95597f67_495a2abb",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2964,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-15T15:57:02Z",
+      "side": 1,
+      "message": "Done.\nI\u0027ve applied both comments to `IsWasmGCEnabled` and `IsWasmStringRefEnabled` above as well (which is where this implementation was originally copied from).",
+      "parentUuid": "fcb68090_d0c0ac95",
+      "revId": "692d8a972e1d58212f89de55df1d530aecdaeef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b23fb6fa_17e36d5c",
@@ -69,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e685aca_918cc768",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-15T15:57:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b23fb6fa_17e36d5c",
+      "revId": "692d8a972e1d58212f89de55df1d530aecdaeef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d90370dc_32d46bb9",
@@ -82,6 +153,24 @@
       "writtenOn": "2023-03-15T09:40:59Z",
       "side": 1,
       "message": "I find the name `for_inlining` totally non-obvious. Can we make this more specific, maybe `has_feedback_slot` or `frame_has_feedback_slot`? There seems to be only a single call in `frames.cc` anyway, for this very specific information.",
+      "revId": "692d8a972e1d58212f89de55df1d530aecdaeef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48fd36a6_1c64665a",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-15T15:57:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d90370dc_32d46bb9",
       "revId": "692d8a972e1d58212f89de55df1d530aecdaeef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +198,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c2b455_48df34b9",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-15T15:57:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c9be32a_c4efebb1",
+      "range": {
+        "startLine": 48,
+        "startChar": 42,
+        "endLine": 48,
+        "endChar": 44
+      },
+      "revId": "692d8a972e1d58212f89de55df1d530aecdaeef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78bde5de_dbadb532",
@@ -122,6 +235,30 @@
       "writtenOn": "2023-03-15T09:40:59Z",
       "side": 1,
       "message": "Please either address this, remove it, or move it to the `TransitiveTypeFeedbackProcessor`.",
+      "range": {
+        "startLine": 669,
+        "startChar": 0,
+        "endLine": 670,
+        "endChar": 18
+      },
+      "revId": "692d8a972e1d58212f89de55df1d530aecdaeef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c314ea_02985bea",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-15T15:57:02Z",
+      "side": 1,
+      "message": "I\u0027ll do that in a follow-up, if you don\u0027t mind. Surprising as it may seem, I\u0027m trying to keep this CL minimal, because we\u0027d like to backmerge it to M112.",
+      "parentUuid": "78bde5de_dbadb532",
       "range": {
         "startLine": 669,
         "startChar": 0,

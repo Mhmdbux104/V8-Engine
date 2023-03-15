@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2438952e_cdc65924",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2200,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-15T15:57:02Z",
+      "side": 1,
+      "message": "I see a wild mix of both styles in existing code. Since it\u0027s a bitfield, I think passing it by value is cheaper and hence makes more sense than passing it by reference. Leaving as is for now; I agree that we could/should take a general look at that and clean it up everywhere consistently.",
+      "parentUuid": "31802a2d_dbc57a06",
+      "revId": "e0c3d1d4c2f30111a94aeddfeddb4cf91b130ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dde3954e_8fd6f75f",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-03-14T21:41:57Z",
       "side": 1,
       "message": "Would be good to add this to the unittest I added (followup is fine).",
+      "revId": "e0c3d1d4c2f30111a94aeddfeddb4cf91b130ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44771c08_a9dbf5a2",
+        "filename": "src/wasm/wasm-features.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-15T15:57:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dde3954e_8fd6f75f",
       "revId": "e0c3d1d4c2f30111a94aeddfeddb4cf91b130ca9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
