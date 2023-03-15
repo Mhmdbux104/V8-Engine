@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21eaa0a2_6918824f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-15T14:18:16Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "fbce5a3211ae89607c135f5169c0d8c194f7ce05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "605a5ebc_5c185fab",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3096,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-15T14:18:16Z",
+      "side": 1,
+      "message": "Nit: we could silence them directly in StoreFixedDoubleArrayElement and avoid emitting an extra node.",
+      "range": {
+        "startLine": 3096,
+        "startChar": 19,
+        "endLine": 3096,
+        "endChar": 47
+      },
+      "revId": "fbce5a3211ae89607c135f5169c0d8c194f7ce05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
