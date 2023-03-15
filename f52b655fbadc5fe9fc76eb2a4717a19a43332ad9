@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37b8a806_0df6a1e0",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-15T09:25:02Z",
+      "side": 1,
+      "message": "Done. Good catch.",
+      "parentUuid": "8d210832_a7eaf6f2",
+      "range": {
+        "startLine": 340,
+        "startChar": 6,
+        "endLine": 340,
+        "endChar": 14
+      },
+      "revId": "f52b655fbadc5fe9fc76eb2a4717a19a43332ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45770287_3786aadb",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-15T08:54:01Z",
       "side": 1,
       "message": "Why can\u0027t we use our ManualGCScope?",
+      "range": {
+        "startLine": 6531,
+        "startChar": 19,
+        "endLine": 6531,
+        "endChar": 52
+      },
+      "revId": "f52b655fbadc5fe9fc76eb2a4717a19a43332ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3d2588e_9097c36c",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 6531,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-15T09:25:02Z",
+      "side": 1,
+      "message": "ManualGCScope doesn\u0027t disable incremental marking.\nThe patched tests here happen to start incremental marking due to heap limits, which let\u0027s new space grow freely, and thus is doesn\u0027t OOM as expected.\nTherefore, I need to disable incremental marking.\nI\u0027m also applying the standard ManualGCScope, but that\u0027s mostly a precaution.",
+      "parentUuid": "45770287_3786aadb",
       "range": {
         "startLine": 6531,
         "startChar": 19,
