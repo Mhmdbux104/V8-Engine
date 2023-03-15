@@ -1180,11 +1180,10 @@ MaybeLocal<v8::Value> EvaluateGlobal(v8::Isolate* isolate,
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   PREPARE_FOR_DEBUG_INTERFACE_EXECUTION_WITH_ISOLATE(i_isolate, Value);
   i::REPLMode repl_mode = repl ? i::REPLMode::kYes : i::REPLMode::kNo;
+  i::Handle<i::String> i_source = Utils::OpenHandle(*source);
   Local<Value> result;
   has_pending_exception = !ToLocal<Value>(
-      i::DebugEvaluate::Global(i_isolate, Utils::OpenHandle(*source), mode,
-                               repl_mode),
-      &result);
+      i::DebugEvaluate::Global(i_isolate, i_source, mode, repl_mode), &result);
   RETURN_ON_FAILED_EXECUTION(Value);
   RETURN_ESCAPED(result);
 }
@@ -1195,10 +1194,10 @@ v8::MaybeLocal<v8::Value> EvaluateGlobalForTesting(
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   PREPARE_FOR_DEBUG_INTERFACE_EXECUTION_WITH_ISOLATE(i_isolate, Value);
   i::REPLMode repl_mode = repl ? i::REPLMode::kYes : i::REPLMode::kNo;
+  i::Handle<i::JSFunction> i_function = Utils::OpenHandle(*function);
   Local<Value> result;
   has_pending_exception = !ToLocal<Value>(
-      i::DebugEvaluate::Global(i_isolate, Utils::OpenHandle(*function), mode,
-                               repl_mode),
+      i::DebugEvaluate::Global(i_isolate, i_function, mode, repl_mode),
       &result);
   RETURN_ON_FAILED_EXECUTION(Value);
   RETURN_ESCAPED(result);
@@ -1261,8 +1260,9 @@ bool SetFunctionBreakpoint(v8::Local<v8::Function> function,
       i::Handle<i::JSFunction>::cast(callable);
   i::Isolate* isolate = jsfunction->GetIsolate();
   i::Handle<i::String> condition_string =
-      condition.IsEmpty() ? isolate->factory()->empty_string()
-                          : Utils::OpenHandle(*condition);
+      condition.IsEmpty()
+          ? isolate->factory()->empty_string()
+          : i::Handle<i::String>::New(Utils::OpenHandle(*condition));
   return isolate->debug()->SetBreakpointForFunction(
       handle(jsfunction->shared(), isolate), condition_string, id);
 }

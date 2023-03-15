@@ -75,9 +75,7 @@ class SlotBase {
   TData* location() const { return reinterpret_cast<TData*>(ptr_); }
 
  protected:
-  explicit SlotBase(Address ptr) : ptr_(ptr) {
-    DCHECK(IsAligned(ptr, kSlotDataAlignment));
-  }
+  explicit SlotBase(Address ptr) : ptr_(ptr) {}
 
  private:
   // This field usually describes an on-heap address (a slot within an object),
@@ -127,6 +125,14 @@ class FullObjectSlot : public SlotBase<FullObjectSlot, Address> {
   inline void Release_Store(Object value) const;
   inline Object Relaxed_CompareAndSwap(Object old, Object target) const;
   inline Object Release_CompareAndSwap(Object old, Object target) const;
+};
+
+class DirectObjectSlot : public FullObjectSlot {
+ public:
+  DirectObjectSlot() : FullObjectSlot(kNullAddress) {}
+  explicit DirectObjectSlot(Address ptr) : FullObjectSlot(ptr) {}
+
+  inline Object operator*() const;
 };
 
 // A FullMaybeObjectSlot instance describes a kSystemPointerSize-sized field

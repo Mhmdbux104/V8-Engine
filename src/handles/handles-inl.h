@@ -60,6 +60,10 @@ Handle<T>::Handle(T object, LocalHeap* local_heap)
     : HandleBase(object.ptr(), local_heap) {}
 
 template <typename T>
+Handle<T>::Handle(Address object, Isolate* isolate)
+    : HandleBase(object, isolate) {}
+
+template <typename T>
 V8_INLINE Handle<T> handle(T object, Isolate* isolate) {
   return Handle<T>(object, isolate);
 }
@@ -78,6 +82,65 @@ template <typename T>
 inline std::ostream& operator<<(std::ostream& os, Handle<T> handle) {
   return os << Brief(*handle);
 }
+
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+
+template <typename T>
+Handle<T> Handle<T>::New(DirectHandle<T> direct_handle) {
+  if (direct_handle.is_null()) {
+    return Handle<T>();
+  } else {
+    return Handle(direct_handle.address(), Isolate::Current());
+  }
+}
+
+template <typename T>
+Handle<T>::Handle(DirectHandle<T> handle)
+    : HandleBase(Handle<T>::New(handle)) {}
+
+// Constructor for handling automatic up casting.
+// Ex. Handle<JSFunction> can be passed when Handle<Object> is expected.
+template <typename T>
+template <typename S>
+Handle<T>::Handle(DirectHandle<S> handle) : Handle(Handle<S>::New(handle)) {}
+
+template <typename T>
+template <typename S>
+const Handle<T> Handle<T>::cast(DirectHandle<S> that) {
+  DCHECK(that.address() != kTaggedNullAddress);
+  T::cast(*DirectObjectSlot(that.address()));
+  return Handle<T>(that.address(), Isolate::Current());
+}
+
+template <typename T>
+DirectHandle<T>::DirectHandle(T object, Isolate* isolate)
+    : obj_(object.ptr()) {}
+
+template <typename T>
+DirectHandle<T>::DirectHandle(T object) : obj_(object.ptr()) {}
+
+template <typename T>
+DirectHandle<T> DirectHandle<T>::New(Handle<T> handle) {
+  if (handle.location() == nullptr) return DirectHandle();
+  return DirectHandle<T>(*handle.location());
+}
+
+template <typename T>
+template <typename S>
+const DirectHandle<T> DirectHandle<T>::cast(DirectHandle<S> that) {
+  T::cast(*DirectObjectSlot(that.address()));
+  return DirectHandle<T>(that.address());
+}
+
+template <typename T>
+template <typename S>
+const DirectHandle<T> DirectHandle<T>::cast(Handle<S> that) {
+  DCHECK(that.location() != nullptr);
+  T::cast(*FullObjectSlot(that.address()));
+  return DirectHandle<T>(*that.location());
+}
+
+#endif
 
 HandleScope::HandleScope(Isolate* isolate) {
   HandleScopeData* data = isolate->handle_scope_data();
