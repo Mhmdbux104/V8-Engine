@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d16ae5e7_613dc2f4",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2962,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-15T09:44:45Z",
+      "side": 1,
+      "message": "nit: maybe `if (auto* callback \u003d ...) {` to avoid the clumsy syntax at function call two lines below.",
+      "revId": "692d8a972e1d58212f89de55df1d530aecdaeef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcb68090_d0c0ac95",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2964,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-15T09:44:45Z",
+      "side": 1,
+      "message": "Sorry, missed this. This should be `if (wasm_gc_enabled_callback()(api_context)) return true;`, so we still look at the `--experimental-wasm-inlining` flag afterwards.",
+      "revId": "692d8a972e1d58212f89de55df1d530aecdaeef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b23fb6fa_17e36d5c",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 2
