@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f794bbd7_df31b4c2",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-15T08:13:14Z",
+      "side": 1,
+      "message": "Ooops... that\u0027s what I meant! 😊",
+      "parentUuid": "f02d7136_40f5a826",
+      "range": {
+        "startLine": 278,
+        "startChar": 29,
+        "endLine": 278,
+        "endChar": 44
+      },
+      "revId": "b8b91f43aad1ff02e86f00f336dde32d7c698227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6e89a74_db2c3642",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a868d66_38d6aa29",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-15T08:13:14Z",
+      "side": 1,
+      "message": "Oopss... I\u0027ve added this jump later in a refactoring! I should have tested.",
+      "parentUuid": "f6e89a74_db2c3642",
+      "range": {
+        "startLine": 284,
+        "startChar": 7,
+        "endLine": 284,
+        "endChar": 11
+      },
+      "revId": "b8b91f43aad1ff02e86f00f336dde32d7c698227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e956584_9011e947",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-03-14T17:17:36Z",
       "side": 1,
       "message": "should these moves be part of ToUint8Clamped?",
+      "range": {
+        "startLine": 2999,
+        "startChar": 5,
+        "endLine": 2999,
+        "endChar": 9
+      },
+      "revId": "b8b91f43aad1ff02e86f00f336dde32d7c698227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b544dfc_a915bff4",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2999,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-15T08:13:14Z",
+      "side": 1,
+      "message": "Yeah... naively I would say so. But I wanted to share the min/max moves when we call ToUint8Clamped twice (for floats and ints). See CheckedNumberToUint8Clamped.",
+      "parentUuid": "7e956584_9011e947",
       "range": {
         "startLine": 2999,
         "startChar": 5,
