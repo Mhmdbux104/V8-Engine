@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef97355c_baa7f608",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574713
+      },
+      "writtenOn": "2023-03-15T12:58:24Z",
+      "side": 1,
+      "message": "Thank you for the review! I have a few question though.",
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a33a082c_3bce7994",
@@ -48,6 +65,30 @@
       "writtenOn": "2023-03-14T21:17:19Z",
       "side": 1,
       "message": "This entry and the CLA needs to match the owner of the CL (see failure of the v8_presubmit bot)",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 28
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a6f7758_00531bb5",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1574713
+      },
+      "writtenOn": "2023-03-15T12:58:24Z",
+      "side": 1,
+      "message": "I am not sure why this happens. My commit is made with this author string. Why does this website\u0027s email is checked for instead?\n\n```\ncommit ddecf0af2c1df4d1e2ad3955e7e938406700212a (HEAD -\u003e introduce-thread-local-stack-start)\nAuthor: Victor Polevoy \u003cfx@thefx.co\u003e\nDate:   Thu Mar 9 12:06:55 2023 +0100\n\n    Store the thread stack start in TLS.\n\n    Stores the thread\u0027s stack start address in the Thread Local Storage.\n    This should allow for faster enter of isolates. Previously it was\n    obtained each time whenever an isolate is entered what was costly\n    in terms of performance and unnecessary in general. This change\n    reverts the high performance back.\n```\n\nMy guess the one from the commit should be checked for. Anyway, how can I change the address here on this website? I tried adding this one but it says it is already added.\n\nAnother unrelated question is how do I push changes to this PR?",
+      "parentUuid": "a33a082c_3bce7994",
       "range": {
         "startLine": 261,
         "startChar": 0,
@@ -83,6 +124,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd962454_7b3e7f09",
+        "filename": "src/base/platform/platform-darwin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1574713
+      },
+      "writtenOn": "2023-03-15T12:58:24Z",
+      "side": 1,
+      "message": "In the \"new\" code, the checks fail if we leave \"unsigned short\". At some point in time, the project seems to have introduced the checks to only allow fixed-width integer types.",
+      "parentUuid": "49c7d1da_25a3c6b3",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 12
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aeb7215c_c5b2b3eb",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 1
@@ -106,6 +171,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "808a4c97_aa074ded",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1574713
+      },
+      "writtenOn": "2023-03-15T12:58:24Z",
+      "side": 1,
+      "message": "I asked you about this line as you might know better whether we need to reset the pointer here or not or in another place. Can you see my comment about it or should I repeat it here?\n\nP.S. I have just found it below:\n\nI don\u0027t know if we even need this. Looks like a wasted CPU cycle to me. If you want me to remove this or uncomment, how would I push such changes? git push doesn\u0027t work...",
+      "parentUuid": "aeb7215c_c5b2b3eb",
+      "range": {
+        "startLine": 1085,
+        "startChar": 0,
+        "endLine": 1085,
+        "endChar": 39
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a7fe123_47668b5d",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1574713
+      },
+      "writtenOn": "2023-03-15T12:58:24Z",
+      "side": 1,
+      "message": "I don\u0027t know if we even need this. Looks like a wasted CPU cycle to me, and an opcode. If you want me to remove this or uncomment, how would I push such changes? git push doesn\u0027t work...",
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c68514d_66f6b60c",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 1
@@ -117,6 +223,30 @@
       "writtenOn": "2023-03-14T21:17:19Z",
       "side": 1,
       "message": "Could we set the stack start when we first enter an isolate instead of caching it in advance?",
+      "range": {
+        "startLine": 1122,
+        "startChar": 0,
+        "endLine": 1122,
+        "endChar": 38
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78869a4d_bb44974f",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1574713
+      },
+      "writtenOn": "2023-03-15T12:58:24Z",
+      "side": 1,
+      "message": "I am not sure this is right. See, the \"stack\" logically belongs to a thread rather than an isolate. So, in my opinion, whenever a thread starts, it should have the stack address well-defined, rather than at any other time by any other entity. Do you disagree with that?",
+      "parentUuid": "5c68514d_66f6b60c",
       "range": {
         "startLine": 1122,
         "startChar": 0,
@@ -152,6 +282,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5de94fb6_809c21b4",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1574713
+      },
+      "writtenOn": "2023-03-15T12:58:24Z",
+      "side": 1,
+      "message": "Pardon me please for that. I always have the setting to remove the trailing spaces automatically. Will revert it there.",
+      "parentUuid": "d2a1a23c_d8a53d5c",
+      "range": {
+        "startLine": 1137,
+        "startChar": 6,
+        "endLine": 1137,
+        "endChar": 12
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66ad4634_a0d32969",
         "filename": "src/base/platform/platform-win32.cc",
         "patchSetId": 1
@@ -163,6 +317,30 @@
       "writtenOn": "2023-03-14T21:17:19Z",
       "side": 1,
       "message": "Why is this change needed?",
+      "range": {
+        "startLine": 1023,
+        "startChar": 2,
+        "endLine": 1023,
+        "endChar": 10
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f1c5e45_e4354435",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1574713
+      },
+      "writtenOn": "2023-03-15T12:58:24Z",
+      "side": 1,
+      "message": "Due to the checks in, probably, \"presubmit\", which checks the new code for having only fixed-width integer types used.",
+      "parentUuid": "66ad4634_a0d32969",
       "range": {
         "startLine": 1023,
         "startChar": 2,
