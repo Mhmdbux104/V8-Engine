@@ -93,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c775520_9199b59a",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-03-15T03:22:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35343727_1066514f",
+      "range": {
+        "startLine": 516,
+        "startChar": 25,
+        "endLine": 516,
+        "endChar": 29
+      },
+      "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09993c45_6ab7bc94",
@@ -106,6 +130,30 @@
       "writtenOn": "2023-03-13T15:41:23Z",
       "side": 1,
       "message": "Such conversions are actually semantically relevant, since the corresponding 64-to-32 bit conversion is implicit. Therefore, the input could have data in the upper bits, which are wrongly ignored here. Therefore, we could end up merging operations that are not the same. For example, given a signed 64bit integer `x`, we could fold together `mem[a + static_cast\u003cuint32_t\u003e(x)]` and `mem[a + x + 16]`. Such a pattern is admittedly not likely, but I think we should be rather careful here.",
+      "range": {
+        "startLine": 1043,
+        "startChar": 34,
+        "endLine": 1043,
+        "endChar": 55
+      },
+      "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b818164_6316d7fd",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-03-15T03:22:50Z",
+      "side": 1,
+      "message": "This is a 32-to-64 cast here. The origin of the `ChangeUint32ToUint64` is from `BoundCheckMem`[1]. \n\nThe node `index` should be converted to \u0027uintptr\u0027. [2]\n\n\n[1]. https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/wasm-compiler.cc;l\u003d3800;drc\u003d0e9a0b6e9bb6ec59521977eec805f5d0bca833e0;bpv\u003d1;bpt\u003d1\n\n[2]. https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/wasm-compiler.cc;l\u003d3507;drc\u003d0e9a0b6e9bb6ec59521977eec805f5d0bca833e0;bpv\u003d1;bpt\u003d1",
+      "parentUuid": "09993c45_6ab7bc94",
       "range": {
         "startLine": 1043,
         "startChar": 34,
@@ -141,6 +189,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38ccdac2_bacb486b",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-03-15T03:22:50Z",
+      "side": 1,
+      "message": "Yes you are right, this could be wrongly optimize if the constant if on the left. \nHowever, this pattern is not common in practice, because the constant is usually on the right. \n\nWe can simply add a checking like this to avoid a negated base node. What do you think?\n```\nelse if (IsSub(node) \u0026\u0026 IsIntConstant(node-\u003eInputAt(1))) {\n ...\n}\n```",
+      "parentUuid": "015cbcac_31599ccc",
+      "range": {
+        "startLine": 1087,
+        "startChar": 4,
+        "endLine": 1087,
+        "endChar": 60
+      },
+      "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a05aa96d_e221d6b0",
         "filename": "src/compiler/revectorizer.cc",
         "patchSetId": 6
@@ -164,6 +236,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94bbe42a_4f0804a0",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-03-15T03:22:50Z",
+      "side": 1,
+      "message": "We don\u0027t merge them because the implementation of `StoreLoadOffset1` are far more complicated than \u0027StoreLoadOffset0\u0027.\n\nThe offset(address) of load/store is determined by InputAt(0) and InputAt(1) [1].\n\nAs for InputAt(0), it\u0027s always Membuffer(capped_offset), and it\u0027s patterns can only be `mem_start` or `IntAdd(mem_start, gasm_-\u003eUintPtrConstant(offset))` [2]. So it\u0027s enough to match the 2 patterns, that is the duty of `StoreLoadOffset0`.\n\nAs for InputAt(1), it\u0027s pattern is not predictable, so we need to find if 2 stores/loads have common \"bases\" and calculate the relative offsets base on them.\n\n[1]. https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/wasm-compiler.cc;l\u003d3771;drc\u003d392417f3b4b58802415ed93368d4ec034e637067?q\u003dwasm-compiler\u0026ss\u003dchromium%2Fchromium%2Fsrc\n\n[2]. https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/wasm-compiler.cc;l\u003d3295;drc\u003d8a80ccad202b44cf3542984eadfceb55f020f84c?q\u003dwasm-compiler\u0026ss\u003dchromium%2Fchromium%2Fsrc",
+      "parentUuid": "a05aa96d_e221d6b0",
+      "range": {
+        "startLine": 1099,
+        "startChar": 19,
+        "endLine": 1099,
+        "endChar": 35
+      },
+      "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0369dc0_84d7970f",
         "filename": "src/compiler/revectorizer.h",
         "patchSetId": 6
@@ -175,6 +271,30 @@
       "writtenOn": "2023-03-13T15:41:23Z",
       "side": 1,
       "message": "I think this could just be:\n```\nreturn right_bases.size() \u003d\u003d other.right_bases.size() \n            \u0026\u0026 left_bases \u003d\u003d other.left_bases \n           \u0026\u0026 right_bases \u003d\u003d other.right_bases;\n```\nThe size check in the beginning is to make sure that we first compare both sizes, as in your code.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 16
+      },
+      "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c64b1fe3_926975d3",
+        "filename": "src/compiler/revectorizer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-03-15T03:22:50Z",
+      "side": 1,
+      "message": "Thanks, I forgot that the STL already implement the `operator\u003d\u003d` for std::set.",
+      "parentUuid": "c0369dc0_84d7970f",
       "range": {
         "startLine": 52,
         "startChar": 0,
