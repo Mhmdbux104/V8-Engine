@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbf716ca_f8636daf",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-15T11:01:05Z",
+      "side": 1,
+      "message": "nit: RoSpace",
+      "range": {
+        "startLine": 143,
+        "startChar": 59,
+        "endLine": 143,
+        "endChar": 60
+      },
+      "revId": "6a57cbc17d0d2367b2e581a60b7d9728d43f3b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
