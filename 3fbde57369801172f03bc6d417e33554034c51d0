@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04d22a50_69c8a7fd",
+        "filename": "include/v8-callbacks.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-03-15T09:11:27Z",
+      "side": 1,
+      "message": "Went full oldschool here. The awkwardness of keeping the objects alive will be on the Blink side.",
+      "parentUuid": "23363634_339316f9",
+      "range": {
+        "startLine": 380,
+        "startChar": 33,
+        "endLine": 380,
+        "endChar": 41
+      },
+      "revId": "3fbde57369801172f03bc6d417e33554034c51d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "964cf567_9a01527f",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae33583_4e44556d",
+        "filename": "include/v8-script.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-03-15T09:11:27Z",
+      "side": 1,
+      "message": "Offline discussion -\u003e for now we won\u0027t consume code cache \u0026 consume / produce compile hints -\u003e keeping this as is",
+      "parentUuid": "964cf567_9a01527f",
+      "range": {
+        "startLine": 579,
+        "startChar": 4,
+        "endLine": 579,
+        "endChar": 24
+      },
+      "revId": "3fbde57369801172f03bc6d417e33554034c51d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfec89d1_050732c0",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-03-14T11:41:53Z",
       "side": 1,
       "message": "same question as above, maybe this should become part of `GetSharedFunctionInfoForScript[WithDeserializeTask]`?",
+      "range": {
+        "startLine": 2676,
+        "startChar": 21,
+        "endLine": 2676,
+        "endChar": 67
+      },
+      "revId": "3fbde57369801172f03bc6d417e33554034c51d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ab881e_aaae11ad",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2676,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-03-15T09:11:27Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "dfec89d1_050732c0",
       "range": {
         "startLine": 2676,
         "startChar": 21,
