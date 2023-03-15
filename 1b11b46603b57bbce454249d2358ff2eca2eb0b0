@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3601eeea_31a52ef3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-03-15T17:40:53Z",
+      "side": 1,
+      "message": "It seems with the clang version used by V8 this somehow compiles alright but in Node.js using the non-constexpr FlagValue::bool() in constexpr results in a compilation error when slow dcheck is enabled. But I think this still makes sense in the upstream nonetheless. PTAL, thanks.",
+      "revId": "1b11b46603b57bbce454249d2358ff2eca2eb0b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
