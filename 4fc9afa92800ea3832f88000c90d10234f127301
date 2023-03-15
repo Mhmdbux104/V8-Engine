@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d6333d0_91b2adba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-15T17:14:05Z",
+      "side": 1,
+      "message": "PTAL! If you think that I dropped too many `const`, I could duplicate some functions to have const and non-const variants. Otherwise, I\u0027m happy to leave things like that :D",
+      "revId": "4fc9afa92800ea3832f88000c90d10234f127301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
