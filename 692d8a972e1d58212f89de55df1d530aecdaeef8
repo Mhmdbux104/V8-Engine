@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd88901_b876f0cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-15T09:40:59Z",
+      "side": 1,
+      "message": "Leaving some comments for the reland.",
+      "revId": "692d8a972e1d58212f89de55df1d530aecdaeef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23fb6fa_17e36d5c",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-15T09:40:59Z",
+      "side": 1,
+      "message": "Please add a DCHECK for the `tier` then.",
+      "revId": "692d8a972e1d58212f89de55df1d530aecdaeef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d90370dc_32d46bb9",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-15T09:40:59Z",
+      "side": 1,
+      "message": "I find the name `for_inlining` totally non-obvious. Can we make this more specific, maybe `has_feedback_slot` or `frame_has_feedback_slot`? There seems to be only a single call in `frames.cc` anyway, for this very specific information.",
+      "revId": "692d8a972e1d58212f89de55df1d530aecdaeef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c9be32a_c4efebb1",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-15T09:40:59Z",
+      "side": 1,
+      "message": "nit: better write it out, I guess not everyone knows that OT means in this context.",
+      "range": {
+        "startLine": 48,
+        "startChar": 42,
+        "endLine": 48,
+        "endChar": 44
+      },
+      "revId": "692d8a972e1d58212f89de55df1d530aecdaeef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78bde5de_dbadb532",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-15T09:40:59Z",
+      "side": 1,
+      "message": "Please either address this, remove it, or move it to the `TransitiveTypeFeedbackProcessor`.",
+      "range": {
+        "startLine": 669,
+        "startChar": 0,
+        "endLine": 670,
+        "endChar": 18
+      },
+      "revId": "692d8a972e1d58212f89de55df1d530aecdaeef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
