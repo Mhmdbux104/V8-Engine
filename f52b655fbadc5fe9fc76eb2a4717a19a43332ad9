@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d210832_a7eaf6f2",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-15T08:54:01Z",
+      "side": 1,
+      "message": "Do we need a check for new space (rel: --single-generation)",
+      "range": {
+        "startLine": 340,
+        "startChar": 6,
+        "endLine": 340,
+        "endChar": 14
+      },
+      "revId": "f52b655fbadc5fe9fc76eb2a4717a19a43332ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45770287_3786aadb",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 6531,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-15T08:54:01Z",
+      "side": 1,
+      "message": "Why can\u0027t we use our ManualGCScope?",
+      "range": {
+        "startLine": 6531,
+        "startChar": 19,
+        "endLine": 6531,
+        "endChar": 52
+      },
+      "revId": "f52b655fbadc5fe9fc76eb2a4717a19a43332ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
