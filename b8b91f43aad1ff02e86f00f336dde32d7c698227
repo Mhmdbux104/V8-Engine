@@ -157,6 +157,30 @@
       },
       "revId": "b8b91f43aad1ff02e86f00f336dde32d7c698227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b307b342_64bb3377",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2999,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-15T08:17:05Z",
+      "side": 1,
+      "message": "I\u0027m not sure that the jump is better than an immediate move tbh, especially for `0` since that becomes an `xorl` -- and you lose the opportunity to have a fallthrough for `max` like this.",
+      "parentUuid": "3b544dfc_a915bff4",
+      "range": {
+        "startLine": 2999,
+        "startChar": 5,
+        "endLine": 2999,
+        "endChar": 9
+      },
+      "revId": "b8b91f43aad1ff02e86f00f336dde32d7c698227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
