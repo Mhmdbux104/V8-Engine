@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c1dc146_9d3dd0de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2023-03-15T20:06:20Z",
+      "side": 1,
+      "message": "This is the first chunk of work in converting Handles to DirectHandles. It focuses on going from Local -\u003e DirectHandle when entering the C++ runtime from the bindings. It adds the necessary constructors and helper methods for conversion.",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
