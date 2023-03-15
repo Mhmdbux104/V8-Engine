@@ -87,6 +87,24 @@
       "parentUuid": "38da6635_239ccdbb",
       "revId": "8aeb2538ccaba766317651dc21c30af1b2a59a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5552eb9_30c01c75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-15T16:10:52Z",
+      "side": 1,
+      "message": "I don\u0027t have such plans at the moment. That said, it has enabled us to implement some other features (e.g. wasm null), so we might rely more on static roots in the future. Btw. it should not be difficult to support static roots without external code space. There isn\u0027t really a hard dependency, except that it generates a slightly different r/o heap layout, that we didn\u0027t bother to resolve. If this is something that you are interested in I could look into it at some point.",
+      "parentUuid": "4aba0572_3dd25d94",
+      "revId": "8aeb2538ccaba766317651dc21c30af1b2a59a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
