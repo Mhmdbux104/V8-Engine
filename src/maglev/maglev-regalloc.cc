@@ -618,7 +618,7 @@ void StraightForwardRegisterAllocator::UpdateUse(
 }
 
 void StraightForwardRegisterAllocator::AllocateEagerDeopt(
-    const EagerDeoptInfo& deopt_info) {
+    EagerDeoptInfo& deopt_info) {
   detail::DeepForEachInput(
       &deopt_info, [&](ValueNode* node, InputLocation* input) {
         // We might have dropped this node without spilling it. Spill it now.
@@ -631,7 +631,7 @@ void StraightForwardRegisterAllocator::AllocateEagerDeopt(
 }
 
 void StraightForwardRegisterAllocator::AllocateLazyDeopt(
-    const LazyDeoptInfo& deopt_info) {
+    LazyDeoptInfo& deopt_info) {
   detail::DeepForEachInput(&deopt_info,
                            [&](ValueNode* node, InputLocation* input) {
                              // Lazy deopts always need spilling, and should

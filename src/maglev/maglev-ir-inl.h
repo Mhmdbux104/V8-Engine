@@ -15,9 +15,8 @@ namespace maglev {
 namespace detail {
 
 template <typename Function>
-void DeepForEachInputImpl(const DeoptFrame& frame,
-                          InputLocation* input_locations, int& index,
-                          Function&& f) {
+void DeepForEachInputImpl(DeoptFrame& frame, InputLocation* input_locations,
+                          int& index, Function&& f) {
   if (frame.parent()) {
     DeepForEachInputImpl(*frame.parent(), input_locations, index, f);
   }
@@ -25,18 +24,18 @@ void DeepForEachInputImpl(const DeoptFrame& frame,
     case DeoptFrame::FrameType::kInterpretedFrame:
       frame.as_interpreted().frame_state()->ForEachValue(
           frame.as_interpreted().unit(),
-          [&](ValueNode* node, interpreter::Register reg) {
+          [&](ValueNode*& node, interpreter::Register reg) {
             f(node, &input_locations[index++]);
           });
       break;
     case DeoptFrame::FrameType::kInlinedArgumentsFrame: {
-      for (ValueNode* node : frame.as_inlined_arguments().arguments()) {
+      for (ValueNode*& node : frame.as_inlined_arguments().arguments()) {
         f(node, &input_locations[index++]);
       }
       break;
     }
     case DeoptFrame::FrameType::kBuiltinContinuationFrame:
-      for (ValueNode* node : frame.as_builtin_continuation().parameters()) {
+      for (ValueNode*& node : frame.as_builtin_continuation().parameters()) {
         f(node, &input_locations[index++]);
       }
       f(frame.as_builtin_continuation().context(), &input_locations[index++]);
@@ -45,17 +44,17 @@ void DeepForEachInputImpl(const DeoptFrame& frame,
 }
 
 template <typename Function>
-void DeepForEachInput(const EagerDeoptInfo* deopt_info, Function&& f) {
+void DeepForEachInput(EagerDeoptInfo* deopt_info, Function&& f) {
   int index = 0;
   DeepForEachInputImpl(deopt_info->top_frame(), deopt_info->input_locations(),
                        index, f);
 }
 
 template <typename Function>
-void DeepForEachInput(const LazyDeoptInfo* deopt_info, Function&& f) {
+void DeepForEachInput(LazyDeoptInfo* deopt_info, Function&& f) {
   int index = 0;
   InputLocation* input_locations = deopt_info->input_locations();
-  const DeoptFrame& top_frame = deopt_info->top_frame();
+  DeoptFrame& top_frame = deopt_info->top_frame();
   if (top_frame.parent()) {
     DeepForEachInputImpl(*top_frame.parent(), input_locations, index, f);
   }
@@ -65,7 +64,7 @@ void DeepForEachInput(const LazyDeoptInfo* deopt_info, Function&& f) {
     case DeoptFrame::FrameType::kInterpretedFrame:
       top_frame.as_interpreted().frame_state()->ForEachValue(
           top_frame.as_interpreted().unit(),
-          [&](ValueNode* node, interpreter::Register reg) {
+          [&](ValueNode*& node, interpreter::Register reg) {
             // Skip over the result location since it is irrelevant for lazy
             // deopts (unoptimized code will recreate the result).
             if (deopt_info->IsResultRegister(reg)) return;
@@ -76,9 +75,10 @@ void DeepForEachInput(const LazyDeoptInfo* deopt_info, Function&& f) {
       // The inlined arguments frame can never be the top frame.
       UNREACHABLE();
     case DeoptFrame::FrameType::kBuiltinContinuationFrame:
-      for (ValueNode* node : top_frame.as_builtin_continuation().parameters()) {
+      for (ValueNode*& node :
+           top_frame.as_builtin_continuation().parameters()) {
         f(node, &input_locations[index++]);
-      };
+      }
       f(top_frame.as_builtin_continuation().context(),
         &input_locations[index++]);
       break;
@@ -88,7 +88,7 @@ void DeepForEachInput(const LazyDeoptInfo* deopt_info, Function&& f) {
 }  // namespace detail
 
 inline void AddDeoptRegistersToSnapshot(RegisterSnapshot* snapshot,
-                                        const EagerDeoptInfo* deopt_info) {
+                                        EagerDeoptInfo* deopt_info) {
   detail::DeepForEachInput(deopt_info, [&](ValueNode* node,
                                            InputLocation* input) {
     if (!input->IsAnyRegister()) return;
@@ -104,8 +104,7 @@ inline void AddDeoptRegistersToSnapshot(RegisterSnapshot* snapshot,
 }
 
 #ifdef DEBUG
-inline RegList GetGeneralRegistersUsedAsInputs(
-    const EagerDeoptInfo* deopt_info) {
+inline RegList GetGeneralRegistersUsedAsInputs(EagerDeoptInfo* deopt_info) {
   RegList regs;
   detail::DeepForEachInput(deopt_info,
                            [&regs](ValueNode* value, InputLocation* input) {

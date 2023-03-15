@@ -289,7 +289,7 @@ DeoptInfo::DeoptInfo(Zone* zone, const DeoptFrame top_frame,
   }
 }
 
-bool LazyDeoptInfo::IsResultRegister(interpreter::Register reg) const {
+bool LazyDeoptInfo::IsResultRegister(interpreter::Register reg) {
   if (V8_LIKELY(result_size() == 1)) {
     return reg == result_location_;
   }

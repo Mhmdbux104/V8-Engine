@@ -283,7 +283,7 @@ class UseMarkingProcessor {
     }
   }
 
-  void MarkCheckpointNodes(NodeBase* node, const EagerDeoptInfo* deopt_info,
+  void MarkCheckpointNodes(NodeBase* node, EagerDeoptInfo* deopt_info,
                            LoopUsedNodes* loop_used_nodes,
                            const ProcessingState& state) {
     int use_id = node->id();
@@ -292,7 +292,7 @@ class UseMarkingProcessor {
                                MarkUse(node, use_id, input, loop_used_nodes);
                              });
   }
-  void MarkCheckpointNodes(NodeBase* node, const LazyDeoptInfo* deopt_info,
+  void MarkCheckpointNodes(NodeBase* node, LazyDeoptInfo* deopt_info,
                            LoopUsedNodes* loop_used_nodes,
                            const ProcessingState& state) {
     int use_id = node->id();

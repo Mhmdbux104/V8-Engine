@@ -902,15 +902,18 @@ class DeoptFrame {
 
   FrameType type() const { return type_; }
   const DeoptFrame* parent() const { return parent_; }
+  DeoptFrame* parent() { return parent_; }
 
   inline const InterpretedDeoptFrame& as_interpreted() const;
+  inline InterpretedDeoptFrame& as_interpreted();
   inline const InlinedArgumentsDeoptFrame& as_inlined_arguments() const;
   inline const BuiltinContinuationDeoptFrame& as_builtin_continuation() const;
+  inline BuiltinContinuationDeoptFrame& as_builtin_continuation();
 
  protected:
   struct InterpretedFrameData {
     const MaglevCompilationUnit& unit;
-    const CompactInterpreterFrameState* frame_state;
+    CompactInterpreterFrameState* frame_state;
     BytecodeOffset bytecode_position;
     SourcePosition source_position;
   };
@@ -925,35 +928,34 @@ class DeoptFrame {
     ValueNode* context;
   };
 
-  DeoptFrame(InterpretedFrameData data, const DeoptFrame* parent)
+  DeoptFrame(InterpretedFrameData data, DeoptFrame* parent)
       : interpreted_frame_data_(data),
         type_(FrameType::kInterpretedFrame),
         parent_(parent) {}
-  DeoptFrame(InlinedArgumentsFrameData data, const DeoptFrame* parent)
+  DeoptFrame(InlinedArgumentsFrameData data, DeoptFrame* parent)
       : inlined_arguments_frame_data_(data),
         type_(FrameType::kInlinedArgumentsFrame),
         parent_(parent) {}
-  DeoptFrame(BuiltinContinuationFrameData data, const DeoptFrame* parent)
+  DeoptFrame(BuiltinContinuationFrameData data, DeoptFrame* parent)
       : builtin_continuation_frame_data_(data),
         type_(FrameType::kBuiltinContinuationFrame),
         parent_(parent) {}
 
   union {
-    const InterpretedFrameData interpreted_frame_data_;
-    const InlinedArgumentsFrameData inlined_arguments_frame_data_;
-    const BuiltinContinuationFrameData builtin_continuation_frame_data_;
+    InterpretedFrameData interpreted_frame_data_;
+    InlinedArgumentsFrameData inlined_arguments_frame_data_;
+    BuiltinContinuationFrameData builtin_continuation_frame_data_;
   };
   FrameType type_;
-  const DeoptFrame* parent_;
+  DeoptFrame* parent_;
 };
 
 class InterpretedDeoptFrame : public DeoptFrame {
  public:
   InterpretedDeoptFrame(const MaglevCompilationUnit& unit,
-                        const CompactInterpreterFrameState* frame_state,
+                        CompactInterpreterFrameState* frame_state,
                         BytecodeOffset bytecode_position,
-                        SourcePosition source_position,
-                        const DeoptFrame* parent)
+                        SourcePosition source_position, DeoptFrame* parent)
       : DeoptFrame(InterpretedFrameData{unit, frame_state, bytecode_position,
                                         source_position},
                    parent) {}
@@ -962,6 +964,9 @@ class InterpretedDeoptFrame : public DeoptFrame {
     return interpreted_frame_data_.unit;
   }
   const CompactInterpreterFrameState* frame_state() const {
+    return interpreted_frame_data_.frame_state;
+  }
+  CompactInterpreterFrameState* frame_state() {
     return interpreted_frame_data_.frame_state;
   }
   BytecodeOffset bytecode_position() const {
@@ -980,12 +985,17 @@ inline const InterpretedDeoptFrame& DeoptFrame::as_interpreted() const {
   return static_cast<const InterpretedDeoptFrame&>(*this);
 }
 
+inline InterpretedDeoptFrame& DeoptFrame::as_interpreted() {
+  DCHECK_EQ(type(), FrameType::kInterpretedFrame);
+  return static_cast<InterpretedDeoptFrame&>(*this);
+}
+
 class InlinedArgumentsDeoptFrame : public DeoptFrame {
  public:
   InlinedArgumentsDeoptFrame(const MaglevCompilationUnit& unit,
                              BytecodeOffset bytecode_position,
                              base::Vector<ValueNode*> arguments,
-                             const DeoptFrame* parent)
+                             DeoptFrame* parent)
       : DeoptFrame(
             InlinedArgumentsFrameData{unit, bytecode_position, arguments},
             parent) {}
@@ -1014,7 +1024,7 @@ class BuiltinContinuationDeoptFrame : public DeoptFrame {
  public:
   BuiltinContinuationDeoptFrame(Builtin builtin_id,
                                 base::Vector<ValueNode*> parameters,
-                                ValueNode* context, const DeoptFrame* parent)
+                                ValueNode* context, DeoptFrame* parent)
       : DeoptFrame(
             BuiltinContinuationFrameData{builtin_id, parameters, context},
             parent) {}
@@ -1028,6 +1038,7 @@ class BuiltinContinuationDeoptFrame : public DeoptFrame {
   ValueNode* context() const {
     return builtin_continuation_frame_data_.context;
   }
+  ValueNode*& context() { return builtin_continuation_frame_data_.context; }
 };
 
 // Make sure storing/passing deopt frames by value doesn't truncate them.
@@ -1038,6 +1049,10 @@ DeoptFrame::as_builtin_continuation() const {
   DCHECK_EQ(type(), FrameType::kBuiltinContinuationFrame);
   return static_cast<const BuiltinContinuationDeoptFrame&>(*this);
 }
+inline BuiltinContinuationDeoptFrame& DeoptFrame::as_builtin_continuation() {
+  DCHECK_EQ(type(), FrameType::kBuiltinContinuationFrame);
+  return static_cast<BuiltinContinuationDeoptFrame&>(*this);
+}
 
 class DeoptInfo {
  protected:
@@ -1045,7 +1060,7 @@ class DeoptInfo {
             compiler::FeedbackSource feedback_to_update);
 
  public:
-  const DeoptFrame& top_frame() const { return top_frame_; }
+  DeoptFrame& top_frame() { return top_frame_; }
   const compiler::FeedbackSource& feedback_to_update() {
     return feedback_to_update_;
   }
@@ -1057,7 +1072,7 @@ class DeoptInfo {
   void set_translation_index(int index) { translation_index_ = index; }
 
  private:
-  const DeoptFrame top_frame_;
+  DeoptFrame top_frame_;
   const compiler::FeedbackSource feedback_to_update_;
   InputLocation* const input_locations_;
   Label deopt_entry_label_;
@@ -1094,20 +1109,20 @@ class LazyDeoptInfo : public DeoptInfo {
             DeoptingCallReturnPcField::encode(kUninitializedCallReturnPc) |
             ResultSizeField::encode(result_size)) {}
 
-  interpreter::Register result_location() const {
+  interpreter::Register result_location() {
     // We should only be checking this for interpreted frames, other kinds of
     // frames shouldn't be considered for result locations.
     DCHECK_EQ(top_frame().type(), DeoptFrame::FrameType::kInterpretedFrame);
     return result_location_;
   }
-  int result_size() const {
+  int result_size() {
     // We should only be checking this for interpreted frames, other kinds of
     // frames shouldn't be considered for result locations.
     DCHECK_EQ(top_frame().type(), DeoptFrame::FrameType::kInterpretedFrame);
     return ResultSizeField::decode(bitfield_);
   }
 
-  bool IsResultRegister(interpreter::Register reg) const;
+  bool IsResultRegister(interpreter::Register reg);
   void UpdateResultLocation(interpreter::Register result_location,
                             int result_size) {
     // We should only update to a subset of the existing result location.
@@ -1117,7 +1132,7 @@ class LazyDeoptInfo : public DeoptInfo {
     result_location_ = result_location;
     bitfield_ = ResultSizeField::update(bitfield_, result_size);
   }
-  bool HasResultLocation() const {
+  bool HasResultLocation() {
     // We should only be checking this for interpreted frames, other kinds of
     // frames shouldn't be considered for result locations.
     DCHECK_EQ(top_frame().type(), DeoptFrame::FrameType::kInterpretedFrame);
