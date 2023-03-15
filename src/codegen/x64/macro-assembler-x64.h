@@ -777,6 +777,12 @@ class V8_EXPORT_PRIVATE MacroAssembler
   // Variant of the above, which only guarantees to set the correct
   // equal/not_equal flag. Map might not be loaded.
   void IsObjectType(Register heap_object, InstanceType type, Register scratch);
+  // Fast check if the object is a js receiver type. Assumes only primitive
+  // objects or js receivers are passed.
+  Condition JSAnyIsPrimitive(Register heap_object, Register scratch);
+  Condition JSAnyIsNotPrimitive(Register heap_object, Register scratch) {
+    return NegateCondition(JSAnyIsPrimitive(heap_object, scratch));
+  }
 
   // Compare instance type ranges for a map (low and high inclusive)
   // Always use unsigned comparisons: below_equal for a positive result.
