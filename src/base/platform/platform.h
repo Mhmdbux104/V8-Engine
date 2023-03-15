@@ -624,7 +624,21 @@ class V8_BASE_EXPORT Stack {
   };
 
   // Gets the start of the stack of the current thread.
-  static StackSlot GetStackStart();
+  static inline StackSlot GetStackStart() {
+    // A pointer to current thread's stack beginning.
+    static thread_local void* thread_stack_start_ = nullptr;
+
+    if (!thread_stack_start_) {
+      thread_stack_start_ = ObtainCurrentThreadStackStart();
+    }
+
+    return thread_stack_start_;
+  }
+
+  // Returns the current thread stack start pointer.
+  // The implementation varies across platforms. The correct implementation
+  // is chosen for the target OS at compile time.
+  static Stack::StackSlot ObtainCurrentThreadStackStart();
 
   // Returns the current stack top. Works correctly with ASAN and SafeStack.
   //
