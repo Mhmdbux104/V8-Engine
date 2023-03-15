@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7267a3ca_939ffc02",
+        "filename": "AUTHORS",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-15T15:21:35Z",
+      "side": 1,
+      "message": "Did you sign the license agreement?\n\nhttps://cla.developers.google.com/about/google-individual\n\nas listed on https://v8.dev/docs/contribute",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 43
+      },
+      "revId": "88dc80426398c1e212229306050edd72815a73dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
