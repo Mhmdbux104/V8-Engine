@@ -22,6 +22,30 @@
       },
       "revId": "612a9b4e8c3d58f245df24d796a93a88d6adb7d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43d57694_d9e195c8",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8135,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-15T12:06:03Z",
+      "side": 0,
+      "message": "Interesting, it\u0027s the opposite for me. Every return contains all the information that is returned on this path, whereas the new constructor writes fields multiple times, which makes it less obvious in which state which field is left in the end.",
+      "parentUuid": "86bea3b8_f7e05167",
+      "range": {
+        "startLine": 8135,
+        "startChar": 15,
+        "endLine": 8135,
+        "endChar": 36
+      },
+      "revId": "612a9b4e8c3d58f245df24d796a93a88d6adb7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

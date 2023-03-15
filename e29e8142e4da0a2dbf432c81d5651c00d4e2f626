@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ed9dcc5d_871570c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-15T12:06:03Z",
+      "side": 1,
+      "message": "Looks like the new constructor needs to be exported (if you decide to keep it). Left a few comments, mostly about style, so if you disagree strongly feel free to ignore it.",
+      "revId": "e29e8142e4da0a2dbf432c81d5651c00d4e2f626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cc6b2d09_b357540d",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
@@ -37,6 +54,23 @@
         "endLine": 8238,
         "endChar": 33
       },
+      "revId": "e29e8142e4da0a2dbf432c81d5651c00d4e2f626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e19f86_b0484533",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-15T12:06:03Z",
+      "side": 1,
+      "message": "This splits the comment above from the declaration that the comment belongs to.",
       "revId": "e29e8142e4da0a2dbf432c81d5651c00d4e2f626",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -60,6 +94,23 @@
         "endLine": 5,
         "endChar": 20
       },
+      "revId": "e29e8142e4da0a2dbf432c81d5651c00d4e2f626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87578380_02a83ae2",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-15T12:06:03Z",
+      "side": 1,
+      "message": "Hm, I am not a big fan of such macros. They make control flow more cryptic. I\u0027d prefer a few additional lines instead.",
       "revId": "e29e8142e4da0a2dbf432c81d5651c00d4e2f626",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
