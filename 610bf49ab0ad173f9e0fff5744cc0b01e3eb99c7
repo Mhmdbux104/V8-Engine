@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a5da49c_1d69ae95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-15T14:03:10Z",
+      "side": 1,
+      "message": "PTAL again, no changes to the original CL, only rebased.",
+      "revId": "610bf49ab0ad173f9e0fff5744cc0b01e3eb99c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
