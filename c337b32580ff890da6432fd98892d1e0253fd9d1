@@ -22,6 +22,30 @@
       },
       "revId": "c337b32580ff890da6432fd98892d1e0253fd9d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e461a6bb_e0cccd63",
+        "filename": "include/cppgc/source-location.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-03-15T19:16:45Z",
+      "side": 1,
+      "message": "Because SourceLocation is needed in v8-platform, the only target that could work is v8_config_headers.\nCould we make an exception for v8-source-location.h the same way v8-platform.h is allowed to be included in cppgc?\nOr maybe we could declare SourceLocation directly in v8-platform.h",
+      "parentUuid": "1ccf83f8_ca54e026",
+      "range": {
+        "startLine": 8,
+        "startChar": 12,
+        "endLine": 8,
+        "endChar": 13
+      },
+      "revId": "c337b32580ff890da6432fd98892d1e0253fd9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
