@@ -147,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c8e4dee_4494fde6",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-16T12:22:11Z",
+      "side": 1,
+      "message": "Sorry for the delayed reply, I was not available yesterday.\nI\u0027m glad to see you figured it out and it all worked out.",
+      "parentUuid": "73430ab6_c57cc70c",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 28
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49c7d1da_25a3c6b3",
@@ -242,6 +266,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1995f84e_ae7b6d29",
+        "filename": "src/base/platform/platform-darwin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-16T12:22:11Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "416e7637_c64df8ad",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 12
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aeb7215c_c5b2b3eb",
@@ -306,6 +354,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa35aa26_47e87ba4",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-16T12:22:11Z",
+      "side": 1,
+      "message": "Thanks for removing it.",
+      "parentUuid": "4a7fe123_47668b5d",
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d241f2_22852c50",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-16T12:22:11Z",
+      "side": 1,
+      "message": "Thanks for removing it.",
+      "parentUuid": "808a4c97_aa074ded",
+      "range": {
+        "startLine": 1085,
+        "startChar": 0,
+        "endLine": 1085,
+        "endChar": 39
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c68514d_66f6b60c",
@@ -343,6 +433,30 @@
       "side": 1,
       "message": "I am not sure this is right. See, the \"stack\" logically belongs to a thread rather than an isolate. So, in my opinion, whenever a thread starts, it should have the stack address well-defined, rather than at any other time by any other entity. Do you disagree with that?",
       "parentUuid": "5c68514d_66f6b60c",
+      "range": {
+        "startLine": 1122,
+        "startChar": 0,
+        "endLine": 1122,
+        "endChar": 38
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5401feac_9709c69a",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-16T12:22:11Z",
+      "side": 1,
+      "message": "I agree that the stack start generally belongs to the stack. However, since it\u0027s kept in a thread_local, I think the owner still remains the same. My comment was mostly about getting it when we actually need it rather than beforehand.\nThanks for fixing!",
+      "parentUuid": "78869a4d_bb44974f",
       "range": {
         "startLine": 1122,
         "startChar": 0,
@@ -448,6 +562,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "725c2176_554d8eb1",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-16T12:22:11Z",
+      "side": 1,
+      "message": "No worries, thanks!",
+      "parentUuid": "68d4a4e2_428c6a9a",
+      "range": {
+        "startLine": 1137,
+        "startChar": 6,
+        "endLine": 1137,
+        "endChar": 12
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66ad4634_a0d32969",
@@ -543,6 +681,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f434ebd4_5603384f",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-16T12:22:11Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "6edb5f63_84ea7a5d",
+      "range": {
+        "startLine": 1023,
+        "startChar": 2,
+        "endLine": 1023,
+        "endChar": 10
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ebf048a_aa8d04bf",
@@ -580,6 +742,30 @@
       "side": 1,
       "message": "This sounds like a good idea to keep the compatibility and have fewer changes, indeed. But the `Impl` is the part I don\u0027t like as there is no PIMPL used and no semantic implementation for this method. It will be used just to calculate/obtain and return/set the data rather than provide some implementation, at least in the way you suggested.\n\nAnother thing here is that I think the number of changes will eventually be the same. The `GetStackStart()` function will still live like that here, as well as the `SetCurrentThreadStackStart()` just with a different name (yet, still different). Does it give us anything else? Or did I miss anything?\n\nI can only see the difference in declaring the static thread_stack_start variable inside the method rather than being a class member.",
       "parentUuid": "4ebf048a_aa8d04bf",
+      "range": {
+        "startLine": 642,
+        "startChar": 14,
+        "endLine": 642,
+        "endChar": 40
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c664964_7415bb47",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-16T12:22:11Z",
+      "side": 1,
+      "message": "The differences in my view are 1) keeping the thread_local in the method instead of the class, and more importantly 2) not needing to change the platform specific implementation at all.\nThank you for adjusting.\n\nV8 uses a private *Impl method in several cases already regardless of PIMPL (for example https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/paged-spaces.h;drc\u003d1d83a16e2a935a108b02b0657659c2a9e94e4fdf;l\u003d329) so I\u0027m not worried about the naming, but we can go with a different name as well.",
+      "parentUuid": "d4994aaf_0ee2215b",
       "range": {
         "startLine": 642,
         "startChar": 14,
