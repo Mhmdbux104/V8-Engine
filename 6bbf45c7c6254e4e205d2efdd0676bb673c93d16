@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4d01a4_eb9a8dfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-16T09:39:09Z",
+      "side": 1,
+      "message": "I\u0027ll answer the other comments later today. Thanks!",
+      "revId": "6bbf45c7c6254e4e205d2efdd0676bb673c93d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff1c91eb_47c5e10a",
@@ -65,6 +82,30 @@
       "writtenOn": "2023-03-15T20:54:04Z",
       "side": 1,
       "message": "Is `isolate` properly optimized away in CSS builds? We should be reading that value here as `::New()` ignores it for CSS.",
+      "range": {
+        "startLine": 410,
+        "startChar": 7,
+        "endLine": 410,
+        "endChar": 14
+      },
+      "revId": "6bbf45c7c6254e4e205d2efdd0676bb673c93d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f296489d_e78ff812",
+        "filename": "include/v8-context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-16T09:39:09Z",
+      "side": 1,
+      "message": "I believe it does, but please check.\nThis function:\n```\nLocal\u003cValue\u003e test_optimization(Address addr, Address value) {\n  auto isolate \u003d reinterpret_cast\u003cv8::Isolate*\u003e(\n      internal::IsolateFromNeverReadOnlySpaceObject(addr));\n  return Local\u003cValue\u003e::New(isolate, value);\n}\n```\nproduces:\n```\n0000000000000000 \u003cv8::internal::test_optimization(unsigned long, unsigned long)\u003e:\n   0:   55                      push   %rbp\n   1:   48 89 e5                mov    %rsp,%rbp\n   4:   48 89 f0                mov    %rsi,%rax\n   7:   5d                      pop    %rbp\n   8:   c3                      ret\n```\nwhich is practically a `return value;` IIUC.\n\nAlso, this function:\n```\nbool test_get_embedder_data(Context*c) {\n  Local\u003cValue\u003e v \u003d c-\u003eGetEmbedderData(0);\n  return v.IsEmpty();\n}\n```\nproduces:\n```\n0000000000000000 \u003cv8::internal::test_get_embedder_data(v8::Context*)\u003e:\n   0:   55                      push   %rbp\n   1:   48 89 e5                mov    %rsp,%rbp\n   4:   8b 47 17                mov    0x17(%rdi),%eax\n   7:   48 b9 00 00 00 00 ff    movabs $0xffffffff00000000,%rcx\n   e:   ff ff ff\n  11:   48 21 f9                and    %rdi,%rcx\n  14:   8b 44 08 07             mov    0x7(%rax,%rcx,1),%eax                                                                                                     \n  18:   48 09 c8                or     %rcx,%rax\n  1b:   48 83 f8 01             cmp    $0x1,%rax\n  1f:   0f 94 c0                sete   %al                                                                                                                       \n  22:   5d                      pop    %rbp\n  23:   c3                      ret\n```",
+      "parentUuid": "ff1c91eb_47c5e10a",
       "range": {
         "startLine": 410,
         "startChar": 7,
