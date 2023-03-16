@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac5f5e5f_ecdb7b3b",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-16T08:55:58Z",
+      "side": 0,
+      "message": "BuiltinContinuationFrameData is a bit annoying, because of its `context` field (which kinda has to be mutable, which prevents builtin_continuation_frame_data_ from being `const`, which prevents a bunch of other things from being `const`). \nI\u0027ve re-added pretty much all of the `const` that I had removed, and instead made the `context` field of BuiltinContinuationFrameData `mutable`. Let me know what you think.",
+      "parentUuid": "563f9a1b_226b397e",
+      "range": {
+        "startLine": 942,
+        "startChar": 4,
+        "endLine": 942,
+        "endChar": 9
+      },
+      "revId": "cb7660d2c8ae5f5a324fd5c2ab729f6ee51ecaa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d9017b7_7bf3d6fa",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-16T07:49:09Z",
       "side": 0,
       "message": "all of these can stay const",
+      "range": {
+        "startLine": 1097,
+        "startChar": 42,
+        "endLine": 1097,
+        "endChar": 47
+      },
+      "revId": "cb7660d2c8ae5f5a324fd5c2ab729f6ee51ecaa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e5e30a0_4a97ca92",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-16T08:55:58Z",
+      "side": 0,
+      "message": "They can now that I\u0027ve re-added the other `const` (I initially had to remove the `const` because `top_frame()` wasn\u0027t `const` anymore, once again because of the `context` in BuiltinContinuationFrameData).",
+      "parentUuid": "7d9017b7_7bf3d6fa",
       "range": {
         "startLine": 1097,
         "startChar": 42,
