@@ -16,6 +16,24 @@
       "message": "Hi Stephen,\n\nPlease correct me if I\u0027m wrong but `constant_pool()` is now calling itself? it\u0027s causing a segfault on PPC (stack overflowing), not sure how arm is passing.",
       "revId": "ca9faf8024ec138abb9c7c1c7d6bb8dd1af1de28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d7ea4e1_069f4134",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-16T16:35:30Z",
+      "side": 1,
+      "message": "You\u0027re right, thanks! I think on arm, the constant pool size is 0.\nI created a fix in https://chromium-review.googlesource.com/c/v8/v8/+/4345556",
+      "parentUuid": "20659ceb_75aa7305",
+      "revId": "ca9faf8024ec138abb9c7c1c7d6bb8dd1af1de28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
