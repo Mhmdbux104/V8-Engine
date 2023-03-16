@@ -46,6 +46,30 @@
       },
       "revId": "4ac4879f36ab18e71d0f7287056fdd3b3bc65378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ee85c1_e3eb93b6",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-16T07:53:36Z",
+      "side": 1,
+      "message": "in something like\n\n```\n__ j(__ JSAnyIsPrimitive(...), __ SomeFunctionGeneratingCodeAndReturningALabel())\n```\nthen `__ SomeFunctionGeneratingCodeAndReturningALabel()` will be executed second (on non-windows) and could generate code that clobbers the condition created by `__ JSAnyIsPrimitive`.",
+      "parentUuid": "d638908c_7cd5f8ff",
+      "range": {
+        "startLine": 782,
+        "startChar": 12,
+        "endLine": 782,
+        "endChar": 28
+      },
+      "revId": "4ac4879f36ab18e71d0f7287056fdd3b3bc65378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
