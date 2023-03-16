@@ -87,6 +87,30 @@
       },
       "revId": "7fe9c29eb355c434ab7c66eb31fc02e5d25fb3ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0572a79_bb4f93a4",
+        "filename": "test/unittests/heap/global-handles-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-16T10:50:18Z",
+      "side": 1,
+      "message": "`fp-\u003ehandle` is the global. We resolved this offline.",
+      "parentUuid": "23a46077_6fb49c40",
+      "range": {
+        "startLine": 325,
+        "startChar": 5,
+        "endLine": 325,
+        "endChar": 7
+      },
+      "revId": "7fe9c29eb355c434ab7c66eb31fc02e5d25fb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
