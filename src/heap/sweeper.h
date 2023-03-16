@@ -116,6 +116,7 @@ class Sweeper {
 
     void ParallelIteratePromotedPagesForRememberedSets();
     void ParallelIteratePromotedPageForRememberedSets(MemoryChunk* chunk);
+    void CleanPromotedPages();
 
     Sweeper* const sweeper_;
     CachedOldToNewRememberedSets old_to_new_remembered_sets_;
@@ -241,6 +242,7 @@ class Sweeper {
 
   Page* GetSweepingPageSafe(AllocationSpace space);
   MemoryChunk* GetPromotedPageForIterationSafe();
+  std::vector<MemoryChunk*> GetAllPromotedPagesForIterationSafe();
   bool TryRemoveSweepingPageSafe(AllocationSpace space, Page* page);
 
   void PrepareToBeSweptPage(AllocationSpace space, Page* page);
@@ -257,6 +259,7 @@ class Sweeper {
   int NumberOfConcurrentSweepers() const;
 
   void IncrementAndNotifyPromotedPagesIterationFinishedIfNeeded();
+  void NotifyPromotedPagesIterationFinished();
 
   void SnapshotPageSets();
 
@@ -293,7 +296,7 @@ class Sweeper {
   MemoryAllocator::NormalPagesSet snapshot_shared_normal_pages_set_;
   MemoryAllocator::LargePagesSet snapshot_shared_large_pages_set_;
   std::atomic<bool> promoted_page_iteration_in_progress_{false};
-  bool should_iterate_promoted_pages_;
+  bool should_iterate_promoted_pages_ = false;
 };
 
 }  // namespace internal
