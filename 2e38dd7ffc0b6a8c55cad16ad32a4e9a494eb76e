@@ -16,6 +16,74 @@
       "message": "ptal.\n\nSpeedometer on M1 (on pinpoint) claims 0.2% improvement (100 attempts).",
       "revId": "2e38dd7ffc0b6a8c55cad16ad32a4e9a494eb76e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00a2248c_9d7291b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-16T09:33:34Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "2e38dd7ffc0b6a8c55cad16ad32a4e9a494eb76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "317faa1d_b18a37dd",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-16T09:33:34Z",
+      "side": 1,
+      "message": "Nit: Should we call it `CleanPromotedPages` instead of `CleanPromotedPagesForRememberedSets` because we don\u0027t actually care about the remembered set in this case?",
+      "revId": "2e38dd7ffc0b6a8c55cad16ad32a4e9a494eb76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "726bafa4_8798bd84",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-16T09:33:34Z",
+      "side": 1,
+      "message": "Maybe reset `should_iterate_promoted_pages_` here?",
+      "revId": "2e38dd7ffc0b6a8c55cad16ad32a4e9a494eb76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1082ae9d_1ee53453",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-16T09:33:34Z",
+      "side": 1,
+      "message": "Do we need to reset `promoted_pages_for_iteration_count_` here? It looks like `should_iterate_promoted_pages_` already determines which code path to take?",
+      "revId": "2e38dd7ffc0b6a8c55cad16ad32a4e9a494eb76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
