@@ -964,9 +964,8 @@ constexpr Tagged_t kLastStringMapPtr =
   V(LastStringMap, kLastStringMapPtr)
 
 static_assert(std::is_same<Internals::Tagged_t, Tagged_t>::value);
-#define DEF_STATIC_ROOT(name, internal_value)                        \
-  const Internals::Tagged_t Internals::StaticReadOnlyRoot::k##name = \
-      internal_value;
+#define DEF_STATIC_ROOT(name, internal_value) \
+  static_assert(Internals::StaticReadOnlyRoot::k##name == internal_value);
 EXPORTED_STATIC_ROOTS_MAPPING(DEF_STATIC_ROOT)
 #undef DEF_STATIC_ROOT
 #undef EXPORTED_STATIC_ROOTS_MAPPING
