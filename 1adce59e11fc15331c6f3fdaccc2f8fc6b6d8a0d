@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f524a96_f62c7b33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-16T13:14:08Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "1adce59e11fc15331c6f3fdaccc2f8fc6b6d8a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fc52790_b34ee2f9",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-16T13:14:08Z",
+      "side": 1,
+      "message": "The rest of this class is all old code, just moved around.",
+      "range": {
+        "startLine": 319,
+        "startChar": 6,
+        "endLine": 319,
+        "endChar": 11
+      },
+      "revId": "1adce59e11fc15331c6f3fdaccc2f8fc6b6d8a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c31b38_8ad9dc22",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-16T13:14:08Z",
+      "side": 1,
+      "message": "This chunk is the only part of the CL that\u0027s actually new.",
+      "range": {
+        "startLine": 496,
+        "startChar": 6,
+        "endLine": 496,
+        "endChar": 26
+      },
+      "revId": "1adce59e11fc15331c6f3fdaccc2f8fc6b6d8a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
