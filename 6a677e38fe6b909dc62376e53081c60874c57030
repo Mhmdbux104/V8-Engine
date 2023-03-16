@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfcde75c_47ca3ed4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-16T10:40:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "359661fb_0bd3a006",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "6a677e38fe6b909dc62376e53081c60874c57030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b91e35d_3b67e448",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-16T09:41:22Z",
       "side": 1,
       "message": "Does this fix something?",
+      "range": {
+        "startLine": 10,
+        "startChar": 18,
+        "endLine": 10,
+        "endChar": 60
+      },
+      "revId": "6a677e38fe6b909dc62376e53081c60874c57030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ca74139_215be854",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-16T10:40:49Z",
+      "side": 1,
+      "message": "It doesn\u0027t fix a bug, it\u0027s an optimization. MinorMC often exceeds capacity long before it reaches the threshold for the allocation observer to schedule the task (e.g. exceeds when size is 20% capacity while the threshold is 80%). This will schedule a task earlier so that we can avoid growing to much.\n\n(This CL is still running on pinpoint)",
+      "parentUuid": "2b91e35d_3b67e448",
       "range": {
         "startLine": 10,
         "startChar": 18,
@@ -77,6 +125,30 @@
       "writtenOn": "2023-03-16T09:41:22Z",
       "side": 1,
       "message": "Why duplicate the flags? I think we can just rename them to `minor_gc*`",
+      "range": {
+        "startLine": 1397,
+        "startChar": 12,
+        "endLine": 1397,
+        "endChar": 25
+      },
+      "revId": "6a677e38fe6b909dc62376e53081c60874c57030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8604815c_7181abc8",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-16T10:40:49Z",
+      "side": 1,
+      "message": "I wanted to give us separate controls in case for example we don\u0027t want both to have the same threshold, but I\u0027m happy to drop that.",
+      "parentUuid": "06b41fa1_b21d719f",
       "range": {
         "startLine": 1397,
         "startChar": 12,
