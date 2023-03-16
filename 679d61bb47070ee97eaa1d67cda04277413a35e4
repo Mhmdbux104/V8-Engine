@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8024793_d69752be",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-16T12:24:16Z",
+      "side": 1,
+      "message": "nit: Sorry about the styling confusion. We use the _ at the end just for fields. For variables we don\u0027t have it, so this variable would become `thread_stack_start`.",
+      "range": {
+        "startLine": 629,
+        "startChar": 30,
+        "endLine": 629,
+        "endChar": 49
+      },
+      "revId": "679d61bb47070ee97eaa1d67cda04277413a35e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac42836a_eb46708c",
         "filename": "src/base/platform/platform.h",
         "patchSetId": 4
