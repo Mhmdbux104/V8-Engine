@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffbb7015_bac160ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-16T09:38:17Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "7fe9c29eb355c434ab7c66eb31fc02e5d25fb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b3bef3f_d071796b",
+        "filename": "test/unittests/heap/global-handles-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-16T09:38:17Z",
+      "side": 1,
+      "message": "Alternatively: Does clearing the handle work? (I am aware that in theory that compiler can do lots of things but generally this doesn\u0027t happen here.)",
+      "range": {
+        "startLine": 325,
+        "startChar": 5,
+        "endLine": 325,
+        "endChar": 7
+      },
+      "revId": "7fe9c29eb355c434ab7c66eb31fc02e5d25fb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
