@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "563ac2c7_5fe92420",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-16T10:53:02Z",
+      "side": 1,
+      "message": "The observer was never triggered because it never reached the next step. This is partially a side effect of me optimizing the step sizes 😞 but I still think optimizing it made sense (was noticeable on Octane).\nWithout the optimization, we would need the observer to also compare current capacity against target capacity. Right now it compares size against target capacity which is generally what we want.",
+      "parentUuid": "a9ff811c_29b019be",
+      "range": {
+        "startLine": 10,
+        "startChar": 18,
+        "endLine": 10,
+        "endChar": 60
+      },
+      "revId": "6a677e38fe6b909dc62376e53081c60874c57030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "658154ad_077e1482",
@@ -197,6 +221,30 @@
       "side": 1,
       "message": "Would we use that?",
       "parentUuid": "8604815c_7181abc8",
+      "range": {
+        "startLine": 1397,
+        "startChar": 12,
+        "endLine": 1397,
+        "endChar": 25
+      },
+      "revId": "6a677e38fe6b909dc62376e53081c60874c57030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5db7343_ce89622a",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-16T10:53:02Z",
+      "side": 1,
+      "message": "Not sure. I drop the separate flags. We can always reintroduce if we want it later.",
+      "parentUuid": "cfd1a65b_13720eee",
       "range": {
         "startLine": 1397,
         "startChar": 12,
