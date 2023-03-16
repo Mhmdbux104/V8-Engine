@@ -181,6 +181,30 @@
       },
       "revId": "679d61bb47070ee97eaa1d67cda04277413a35e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2bce0ac_bfa4e731",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1574713
+      },
+      "writtenOn": "2023-03-16T12:43:46Z",
+      "side": 1,
+      "message": "Moved there, however, I may need to check the coding conventions to figure out whether this is the preferred way.\nUPD: Checked, guess, this is the rule:\n\"A class definition should usually start with a public: section, followed by protected:, then private:. Omit sections that would be empty.\"",
+      "parentUuid": "ec1ad630_5e2bea62",
+      "range": {
+        "startLine": 641,
+        "startChar": 26,
+        "endLine": 641,
+        "endChar": 55
+      },
+      "revId": "679d61bb47070ee97eaa1d67cda04277413a35e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
