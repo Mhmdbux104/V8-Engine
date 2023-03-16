@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed2118b9_9e73f6dd",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-16T10:36:06Z",
+      "side": 0,
+      "message": "ah, annoying...\n\nProbably this is the easiest way though, since it makes that context field behave the same as the other fields. Add a comment to the mutable which justifies it and I guess we can close our eyes and move on from there.\n\nI guess the truly cleanest way would be to add const and non-const overloads of ForEachInput but either the code duplication there would be madness, or you\u0027d have to do templating tricks like https://godbolt.org/z/E5GPhx791",
+      "parentUuid": "ac5f5e5f_ecdb7b3b",
+      "range": {
+        "startLine": 942,
+        "startChar": 4,
+        "endLine": 942,
+        "endChar": 9
+      },
+      "revId": "cb7660d2c8ae5f5a324fd5c2ab729f6ee51ecaa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d9017b7_7bf3d6fa",
