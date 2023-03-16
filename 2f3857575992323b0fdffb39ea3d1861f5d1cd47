@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28651bcf_9ccde2b5",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5449,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-16T16:10:04Z",
+      "side": 1,
+      "message": "This StoreTaggedFieldNoWriteBarrier can, however, never transition to StoreTaggedFieldWithWriteBarrier, right? Maybe add a TODO to add an intermediate StoreTaggedField without the register snapshot to avoid this deferred call property.",
+      "range": {
+        "startLine": 5449,
+        "startChar": 35,
+        "endLine": 5449,
+        "endChar": 37
+      },
+      "revId": "2f3857575992323b0fdffb39ea3d1861f5d1cd47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
