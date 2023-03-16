@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "1e62c8efbc1231ee177811892ce7126a7b5d10e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89ba2679_071040ed",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-16T13:44:25Z",
+      "side": 1,
+      "message": "maybe extract this to shared code with ShouldOptimize, so that we can include the small function optimization too. Something like \"RemainingTicksNeededForOptimize\", where we check `\u003c\u003d1` here and `\u003c\u003d0` in ShouldOptimize?",
+      "range": {
+        "startLine": 394,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 70
+      },
+      "revId": "1e62c8efbc1231ee177811892ce7126a7b5d10e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
