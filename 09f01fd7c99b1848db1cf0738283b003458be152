@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3233a4c_8a957803",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1969,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-16T15:57:13Z",
+      "side": 0,
+      "message": "Shouldn\u0027t we still do this? We still wait for baseline compilation to finish in `CompileNativeModule` (called below), but we spawn the baseline compile job as user visible only.",
+      "range": {
+        "startLine": 1968,
+        "startChar": 0,
+        "endLine": 1969,
+        "endChar": 56
+      },
+      "revId": "09f01fd7c99b1848db1cf0738283b003458be152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bd13c12_3999f572",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3468,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-16T15:57:13Z",
+      "side": 0,
+      "message": "Oh, good catch, thanks for cleaning this up!",
+      "revId": "09f01fd7c99b1848db1cf0738283b003458be152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -18,6 +18,63 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67d035ce_31e93199",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-16T15:57:13Z",
+      "side": 1,
+      "message": "Thanks, this indeed seems to make things easier. Andreas, can you also take a look please? Such changes tend to introduce subtle bugs, so one more pair of eyes does not hurt.",
+      "revId": "9273b9328962e67642507e7cc695b5edaec7f58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0e6ccf9_ad946e26",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-16T15:57:13Z",
+      "side": 1,
+      "message": "Can\u0027t we save a few `static_cast`s by making this an old-style enum?",
+      "revId": "9273b9328962e67642507e7cc695b5edaec7f58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19aec245_0ee8dd82",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-16T15:57:13Z",
+      "side": 1,
+      "message": "nit: Does not apply any more.",
+      "range": {
+        "startLine": 687,
+        "startChar": 24,
+        "endLine": 687,
+        "endChar": 45
+      },
+      "revId": "9273b9328962e67642507e7cc695b5edaec7f58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "093f52be_db9d6933",
@@ -59,6 +116,110 @@
         "startChar": 8,
         "endLine": 1927,
         "endChar": 66
+      },
+      "revId": "9273b9328962e67642507e7cc695b5edaec7f58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee92c54a_f4d41ae0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1927,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-16T15:57:13Z",
+      "side": 1,
+      "message": "I am not sure if `--wasm-num-compilation-tasks\u003d0` was ever supposed to be a supported way to disable background compilation. We have `--no-wasm-async-compilation` for that. Andreas, WDYT?",
+      "parentUuid": "e0d6d475_59715cb9",
+      "range": {
+        "startLine": 1927,
+        "startChar": 8,
+        "endLine": 1927,
+        "endChar": 66
+      },
+      "revId": "9273b9328962e67642507e7cc695b5edaec7f58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "526be3fa_23cb90fc",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3073,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-16T15:57:13Z",
+      "side": 1,
+      "message": "Should this be `kUserBlocking`, at least in the synchronous case? Or is that raised automatically when we `Join()` the job?",
+      "revId": "9273b9328962e67642507e7cc695b5edaec7f58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e2b18e0_2d2bc493",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3385,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-16T15:57:13Z",
+      "side": 1,
+      "message": "This can be removed now, as we call `NotifyConcurrencyIncrease` conditionally now.",
+      "range": {
+        "startLine": 3382,
+        "startChar": 0,
+        "endLine": 3385,
+        "endChar": 44
+      },
+      "revId": "9273b9328962e67642507e7cc695b5edaec7f58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62c85a20_ecb661c2",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3724,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-16T15:57:13Z",
+      "side": 1,
+      "message": "Should we add an ` else { UNREACHABLE(); }`, because the other two events do not make sense in this context?",
+      "revId": "9273b9328962e67642507e7cc695b5edaec7f58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18929741_b5acd680",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3752,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-16T15:57:13Z",
+      "side": 1,
+      "message": "Can\u0027t we drop those two, since we only added top tier units?",
+      "range": {
+        "startLine": 3750,
+        "startChar": 0,
+        "endLine": 3752,
+        "endChar": 54
       },
       "revId": "9273b9328962e67642507e7cc695b5edaec7f58d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
