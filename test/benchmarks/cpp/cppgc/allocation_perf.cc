@@ -26,8 +26,9 @@ BENCHMARK_F(Allocate, Tiny)(benchmark::State& st) {
   subtle::NoGarbageCollectionScope no_gc(*Heap::From(&heap()));
   for (auto _ : st) {
     USE(_);
-    benchmark::DoNotOptimize(
-        cppgc::MakeGarbageCollected<TinyObject>(heap().GetAllocationHandle()));
+    auto obj =
+        cppgc::MakeGarbageCollected<TinyObject>(heap().GetAllocationHandle());
+    benchmark::DoNotOptimize(obj);
   }
   st.SetBytesProcessed(st.iterations() * sizeof(TinyObject));
 }
@@ -42,8 +43,9 @@ BENCHMARK_F(Allocate, Large)(benchmark::State& st) {
   subtle::NoGarbageCollectionScope no_gc(*Heap::From(&heap()));
   for (auto _ : st) {
     USE(_);
-    benchmark::DoNotOptimize(
-        cppgc::MakeGarbageCollected<LargeObject>(heap().GetAllocationHandle()));
+    auto obj =
+        cppgc::MakeGarbageCollected<LargeObject>(heap().GetAllocationHandle());
+    benchmark::DoNotOptimize(obj);
   }
   st.SetBytesProcessed(st.iterations() * sizeof(LargeObject));
 }
