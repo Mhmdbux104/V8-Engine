@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "eaff22e612d73fd487c0702c32aab67770c47a6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84689218_91fe66d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-03-16T13:57:37Z",
+      "side": 1,
+      "message": "Just a quick suggestion as I was passing by, otherwise the CL LGTM!",
+      "revId": "eaff22e612d73fd487c0702c32aab67770c47a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a82db7_7b36a76f",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3163,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-03-16T13:57:37Z",
+      "side": 1,
+      "message": "Are there any reasons not to also use `stp` here in the full-pointer case? AFAICT it should work too, as long as we make sure `value` and `object` are full 64-bit x registers.",
+      "revId": "eaff22e612d73fd487c0702c32aab67770c47a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
