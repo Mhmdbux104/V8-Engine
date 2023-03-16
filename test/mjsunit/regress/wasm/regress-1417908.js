@@ -11,9 +11,9 @@ builder.addFunction("testFailNull", makeSig([], [kWasmAnyRef]))
 .exportFunc()
 .addBody([
   kExprRefNull, kAnyRefCode,
-  kGCPrefix, kExprBrOnStruct, 0,
+  kGCPrefix, kExprBrOnCast, 0, kStructRefCode,
   kGCPrefix, kExprBrOnCastFailNull, 0, kNullRefCode,
-  kGCPrefix, kExprBrOnStruct, 0,
+  kGCPrefix, kExprBrOnCast, 0, kStructRefCode,
   kExprUnreachable,
 ]);
 
@@ -21,9 +21,9 @@ builder.addFunction("testNull", makeSig([], [kWasmAnyRef]))
 .exportFunc()
 .addBody([
   kExprRefNull, kAnyRefCode,
-  kGCPrefix, kExprBrOnStruct, 0,
+  kGCPrefix, kExprBrOnCast, 0, kStructRefCode,
   kGCPrefix, kExprBrOnCastNull, 0, kNullRefCode,
-  kGCPrefix, kExprBrOnStruct, 0,
+  kGCPrefix, kExprBrOnCast, 0, kStructRefCode,
   kExprUnreachable,
 ]);
 
