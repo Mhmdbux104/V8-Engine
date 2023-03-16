@@ -46,6 +46,30 @@
       },
       "revId": "612a9b4e8c3d58f245df24d796a93a88d6adb7d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f02d81_c8787710",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8135,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-16T15:19:07Z",
+      "side": 0,
+      "message": "The old version effectively also writes values multiple times, just into local variables (e.g. line 8155 `wasm::Suspend suspend \u003d kNoSuspend`, and also `callable` gets overwritten multiple times), and then eventually copies that locally-accumulated state to the implicit default ctor call. The refactoring de-duplicates these local variables against the fields on the instance that\u0027s being constructed. That\u0027s less boilerplate, and the logic doesn\u0027t get more confusing IMO.\n\nTL;DR: I\u0027ll keep this aspect, but address your other style nits.",
+      "parentUuid": "43d57694_d9e195c8",
+      "range": {
+        "startLine": 8135,
+        "startChar": 15,
+        "endLine": 8135,
+        "endChar": 36
+      },
+      "revId": "612a9b4e8c3d58f245df24d796a93a88d6adb7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

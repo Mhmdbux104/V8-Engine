@@ -77,6 +77,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5b806d38_e56f862f",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-16T15:19:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83e19f86_b0484533",
+      "revId": "e29e8142e4da0a2dbf432c81d5651c00d4e2f626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0b7e87bc_a044d531",
         "filename": "src/runtime/runtime-test-wasm.cc",
         "patchSetId": 1
@@ -111,6 +129,24 @@
       "writtenOn": "2023-03-15T12:06:03Z",
       "side": 1,
       "message": "Hm, I am not a big fan of such macros. They make control flow more cryptic. I\u0027d prefer a few additional lines instead.",
+      "revId": "e29e8142e4da0a2dbf432c81d5651c00d4e2f626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddf83c56_2a904140",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-16T15:19:07Z",
+      "side": 1,
+      "message": "Done. \n\nThe reason I introduced the macro wasn\u0027t so much to save a few lines, but to make it impossible to forget the `return;` after deciding for a `kind_ \u003d ...` assignment. But I\u0027ve found another solution for ensuring that now.",
+      "parentUuid": "87578380_02a83ae2",
       "revId": "e29e8142e4da0a2dbf432c81d5651c00d4e2f626",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
