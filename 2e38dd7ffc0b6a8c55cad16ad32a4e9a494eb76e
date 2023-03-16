@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9472af16_ad55c3ef",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-16T09:42:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "317faa1d_b18a37dd",
+      "revId": "2e38dd7ffc0b6a8c55cad16ad32a4e9a494eb76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "726bafa4_8798bd84",
@@ -100,6 +118,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "726bafa4_8798bd84",
+      "revId": "2e38dd7ffc0b6a8c55cad16ad32a4e9a494eb76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9cd8bab_af90b8a0",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-16T09:42:53Z",
+      "side": 1,
+      "message": "It\u0027s not strictly necessary but makes keeping the invariant of `NotifyPromotedPagesIterationFinished` is only called when `iterated_promoted_pages_count_` equals `promoted_pages_for_iteration_count_` easier.\nThe alternative would be for `CleanPromotedPagesForRememberedSets` to update `iterated_promoted_pages_count_`.\n`promoted_pages_for_iteration_count_` resetting seems simpler to me but I\u0027ll take another look at the alternative.",
+      "parentUuid": "1082ae9d_1ee53453",
       "revId": "2e38dd7ffc0b6a8c55cad16ad32a4e9a494eb76e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
