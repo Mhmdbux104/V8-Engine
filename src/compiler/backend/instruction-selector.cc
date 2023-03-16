@@ -1216,13 +1216,22 @@ void InstructionSelector::VisitBlock(BasicBlock* block) {
 
   // Visit code in reverse control flow order, because architecture-specific
   // matching may cover more than one node at a time.
-  for (auto node : base::Reversed(*block)) {
+  auto nodes = base::Reversed(*block);
+  for (auto pos = nodes.begin(); pos != nodes.end(); ++pos) {
+    auto node = *pos;
     int current_node_end = current_num_instructions();
     // Skip nodes that are unused or already defined.
     if (IsUsed(node) && !IsDefined(node)) {
       // Generate code for this node "top down", but schedule the code "bottom
       // up".
-      VisitNode(node);
+      if (pos + 1 != nodes.end() && node->opcode() == IrOpcode::kStore &&
+          (*(pos + 1))->opcode() == IrOpcode::kStore) {
+        if (TryVisitStorePair(node, *(pos + 1))) {
+          ++pos;
+        }
+      } else {
+        VisitNode(node);
+      }
       if (!FinishEmittedInstructions(node, current_node_end)) return;
     }
     if (trace_turbo_ == kEnableTraceTurboJson) {
