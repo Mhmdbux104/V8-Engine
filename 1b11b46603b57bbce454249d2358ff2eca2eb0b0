@@ -16,6 +16,23 @@
       "message": "It seems with the clang version used by V8 this somehow compiles alright but in Node.js using the non-constexpr FlagValue::bool() in constexpr results in a compilation error when slow dcheck is enabled. But I think this still makes sense in the upstream nonetheless. PTAL, thanks.",
       "revId": "1b11b46603b57bbce454249d2358ff2eca2eb0b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02b65114_9262afb1",
+        "filename": "src/common/checks.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-16T08:10:49Z",
+      "side": 1,
+      "message": "Instead of the new _CONST variant, could we use `.value()` here in SLOW_DCHECK?",
+      "revId": "1b11b46603b57bbce454249d2358ff2eca2eb0b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
