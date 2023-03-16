@@ -125,6 +125,9 @@ class BasicBlock {
     return has_state() && state_->is_exception_handler();
   }
 
+  std::vector<ValueNode*>& reload_hints() { return reload_hints_; }
+  std::vector<ValueNode*>& spill_hints() { return spill_hints_; }
+
  private:
   bool is_edge_split_block_ = false;
   bool is_start_block_of_switch_case_ = false;
@@ -135,6 +138,10 @@ class BasicBlock {
     MergePointRegisterState* edge_split_block_register_state_;
   };
   Label label_;
+  // Hints about which nodes should be in registers or spilled when entering
+  // this block. Only relevant for loop headers.
+  std::vector<ValueNode*> reload_hints_;
+  std::vector<ValueNode*> spill_hints_;
 };
 
 inline base::SmallVector<BasicBlock*, 2> BasicBlock::successors() const {
