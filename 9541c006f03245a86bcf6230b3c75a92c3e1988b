@@ -16,6 +16,24 @@
       "message": "PTAL! Split out of the dependent CL. Wondering if this needs a test, or if testing in devtools will be sufficient?",
       "revId": "9541c006f03245a86bcf6230b3c75a92c3e1988b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec0c81b_8185bb03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2023-03-16T10:43:24Z",
+      "side": 1,
+      "message": "Thanks for that! Yes, please add a test for wasm too!",
+      "parentUuid": "1e3597ab_62ba55e7",
+      "revId": "9541c006f03245a86bcf6230b3c75a92c3e1988b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
