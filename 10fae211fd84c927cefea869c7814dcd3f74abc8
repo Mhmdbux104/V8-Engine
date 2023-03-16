@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edb2f98c_cb339287",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-16T08:18:02Z",
+      "side": 1,
+      "message": "FYI the snapshot_blob.bin indeterminism must be that Code::code_entry_point isn\u0027t wiped prior to RO serialization. Unfortunately we don\u0027t seem for deterministic snapshots at all on V8 infra(?) I\u0027ll add it in the reland.",
+      "revId": "10fae211fd84c927cefea869c7814dcd3f74abc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
