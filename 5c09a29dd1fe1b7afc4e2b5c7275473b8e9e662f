@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f7d7339_a66d270d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-16T19:18:17Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "5c09a29dd1fe1b7afc4e2b5c7275473b8e9e662f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48867780_662bb151",
+        "filename": "src/heap/sweeper.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-16T19:18:17Z",
+      "side": 1,
+      "message": "I debated between setting this as `2 * kNumberOfSweepingSpaces` or hardcode max of 8. I chose to hardcode the max to be more explicit.\nFor marking we also use 8 threads (7 concurrent + main thread, but sweeping doesn\u0027t usually use the main thread), so this nicely aligns the phases of the GC.",
+      "range": {
+        "startLine": 190,
+        "startChar": 51,
+        "endLine": 190,
+        "endChar": 52
+      },
+      "revId": "5c09a29dd1fe1b7afc4e2b5c7275473b8e9e662f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
