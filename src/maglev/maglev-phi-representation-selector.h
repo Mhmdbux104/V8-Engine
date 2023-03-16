@@ -63,9 +63,17 @@ class MaglevPhiRepresentationSelector {
         // by another untagged->untagged conversion, or it might need to be
         // removed alltogether (or rather, replaced by an identity node).
         UpdateUntaggingOfPhi(n->template Cast<ValueNode>());
+        return;
       }
     } else {
       UpdateNonUntaggingNodeInputs(n, state);
+    }
+
+    if (NodeT::kProperties.can_eager_deopt()) {
+      BypassIdentities(node->eager_deopt_info());
+    }
+    if (NodeT::kProperties.can_lazy_deopt()) {
+      BypassIdentities(node->lazy_deopt_info());
     }
   }
 
@@ -128,6 +136,10 @@ class MaglevPhiRepresentationSelector {
   // inserts the necessary tagging on the backedge of the loop Phis of the loop
   // header.
   void FixLoopPhisBackedge(BasicBlock* block);
+
+  // Replaces Identity nodes by their inputs in {deopt_info}
+  template <typename DeoptInfoT>
+  void BypassIdentities(const DeoptInfoT* deopt_info);
 
   MaglevGraphBuilder* builder_ = nullptr;
   BasicBlock* current_block_ = nullptr;

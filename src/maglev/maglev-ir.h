@@ -922,7 +922,7 @@ class DeoptFrame {
   struct BuiltinContinuationFrameData {
     Builtin builtin_id;
     base::Vector<ValueNode*> parameters;
-    ValueNode* context;
+    mutable ValueNode* context;
   };
 
   DeoptFrame(InterpretedFrameData data, const DeoptFrame* parent)
@@ -1025,7 +1025,7 @@ class BuiltinContinuationDeoptFrame : public DeoptFrame {
   base::Vector<ValueNode*> parameters() const {
     return builtin_continuation_frame_data_.parameters;
   }
-  ValueNode* context() const {
+  ValueNode*& context() const {
     return builtin_continuation_frame_data_.context;
   }
 };
