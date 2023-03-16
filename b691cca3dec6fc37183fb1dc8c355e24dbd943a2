@@ -52,6 +52,24 @@
       "parentUuid": "d065d089_f646ca46",
       "revId": "b691cca3dec6fc37183fb1dc8c355e24dbd943a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be2543f3_f697937d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-03-16T05:31:10Z",
+      "side": 1,
+      "message": "Thanks for your reply and sorry for late response!\nOK. First at all, we submitted a CL (https://chromium-review.googlesource.com/c/v8/v8/+/4336160) for expand to @@matchAll and @@split which are also caller of MaybeCallFunctionAtSymbol. We\u0027ll try to expand to other string methods later.\nBTW, I don\u0027t understand why our suggested method doesn\u0027t work in optimized code, it\u0027s not a matter, the important thing is avoiding lookup symbol in prototype chain, I think both works.",
+      "parentUuid": "6fa9a2ad_6ea3d455",
+      "revId": "b691cca3dec6fc37183fb1dc8c355e24dbd943a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
