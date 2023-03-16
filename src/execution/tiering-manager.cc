@@ -389,14 +389,31 @@ void TieringManager::NotifyICChanged(FeedbackVector vector) {
     any_ic_changed_ = true;
   }
   if (v8_flags.reset_interrupt_on_ic_update) {
-    CodeKind code_kind = vector.has_optimized_code()
-                             ? vector.optimized_code().kind()
-                         : vector.shared_function_info().HasBaselineCode()
-                             ? CodeKind::BASELINE
-                             : CodeKind::INTERPRETED_FUNCTION;
-    int interrupt_budget =
-        ::i::InterruptBudgetFor(code_kind, vector.tiering_state());
-    vector.parent_feedback_cell().set_interrupt_budget(interrupt_budget);
+    SharedFunctionInfo shared = vector.shared_function_info();
+    int bytecode_length = shared.GetBytecodeArray(isolate_).length();
+    const int ticks = vector.profiler_ticks();
+    const int ticks_for_optimization =
+        v8_flags.ticks_before_optimization +
+        (bytecode_length / v8_flags.bytecode_size_allowance_per_tick);
+    if (ticks >= ticks_for_optimization) {
+      CodeKind code_kind =
+          vector.has_optimized_code() ? vector.optimized_code().kind()
+          : shared.HasBaselineCode()  ? CodeKind::BASELINE
+                                      : CodeKind::INTERPRETED_FUNCTION;
+      FeedbackCell cell = vector.parent_feedback_cell();
+      int minimum =
+          TiersUpToMaglev(code_kind) &&
+                  vector.tiering_state() == TieringState::kNone
+              ? v8_flags.minimum_invocations_after_ic_update_for_maglev
+              : v8_flags.minimum_invocations_after_ic_update;
+      int minimum_budget = minimum * bytecode_length;
+      int current_budget = cell.interrupt_budget();
+      if (minimum_budget > current_budget) {
+        int maximum_budget =
+            ::i::InterruptBudgetFor(code_kind, vector.tiering_state());
+        cell.set_interrupt_budget(Min(minimum_budget, maximum_budget));
+      }
+    }
   }
 }
 
