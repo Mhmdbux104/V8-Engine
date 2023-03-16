@@ -16,6 +16,24 @@
       "message": "About the failure on windows, RedisGears doesn\u0027t really care about windows, so we could use something like:\n\n  // Gets the start of the stack of the current thread.\n  static inline StackSlot GetStackStart() {\n    #ifdef WIN\n        return ObtainCurrentThreadStackStart();\n    #else\n    // A pointer to current thread\u0027s stack beginning.\n    static thread_local void* thread_stack_start \u003d nullptr;\n\n    if (!thread_stack_start) {\n      thread_stack_start \u003d ObtainCurrentThreadStackStart();\n    }\n\n    return thread_stack_start;\n    #endif\n  }",
       "revId": "1756e60cb884f55df7ec1106a6a2f37708ebb1ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf2c8e12_719f2bcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-16T13:58:25Z",
+      "side": 1,
+      "message": "I\u0027d rather avoid that option",
+      "parentUuid": "49d9e790_eec6aad3",
+      "revId": "1756e60cb884f55df7ec1106a6a2f37708ebb1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
