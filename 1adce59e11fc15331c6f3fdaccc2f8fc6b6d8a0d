@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7d4792a5_b348a849",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-16T13:23:15Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "1adce59e11fc15331c6f3fdaccc2f8fc6b6d8a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8fc52790_b34ee2f9",
         "filename": "tools/dev/gm.py",
         "patchSetId": 1
@@ -59,6 +76,29 @@
         "startChar": 6,
         "endLine": 496,
         "endChar": 26
+      },
+      "revId": "1adce59e11fc15331c6f3fdaccc2f8fc6b6d8a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e61efa8_e1f20819",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-16T13:23:15Z",
+      "side": 1,
+      "message": "nit: `.is_file()` might be more precise",
+      "range": {
+        "startLine": 529,
+        "startChar": 19,
+        "endLine": 529,
+        "endChar": 25
       },
       "revId": "1adce59e11fc15331c6f3fdaccc2f8fc6b6d8a0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
