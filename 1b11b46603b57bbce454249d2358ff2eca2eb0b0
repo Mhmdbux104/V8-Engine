@@ -33,6 +33,24 @@
       "message": "Instead of the new _CONST variant, could we use `.value()` here in SLOW_DCHECK?",
       "revId": "1b11b46603b57bbce454249d2358ff2eca2eb0b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc4a369f_43da46ca",
+        "filename": "src/common/checks.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-03-16T15:38:28Z",
+      "side": 1,
+      "message": "I was thinking maybe that would disable the run-time evaluation of the flag but it seems that should be fine as long as the expression is not actually evaluated at compile time (which doesn\u0027t happen for SLOW_DCHECK). Switched to just using `.value()` in SLOW_DCHECK instead, thanks.",
+      "parentUuid": "02b65114_9262afb1",
+      "revId": "1b11b46603b57bbce454249d2358ff2eca2eb0b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
