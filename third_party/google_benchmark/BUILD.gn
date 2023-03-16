@@ -8,10 +8,10 @@ import("../../gni/v8.gni")
 if (v8_enable_google_benchmark) {
   config("benchmark_config") {
     include_dirs = [ "src/include" ]
-    defines = [
-      # We always build google_benchmark statically.
-      "BENCHMARK_STATIC_DEFINE=1",
-    ]
+
+    if (!is_component_build) {
+      defines = [ "BENCHMARK_STATIC_DEFINE" ]
+    }
   }
 
   # TODO(crbug.com/1344570): Remove once third_party/google_benchmark no longer
@@ -20,7 +20,7 @@ if (v8_enable_google_benchmark) {
     cflags = [ "-Wno-deprecated-declarations" ]
   }
 
-  source_set("google_benchmark") {
+  component("google_benchmark") {
     testonly = true
 
     public = [
@@ -59,8 +59,6 @@ if (v8_enable_google_benchmark) {
       "src/src/perf_counters.h",
       "src/src/re.h",
       "src/src/reporter.cc",
-      "src/src/sleep.cc",
-      "src/src/sleep.h",
       "src/src/statistics.cc",
       "src/src/statistics.h",
       "src/src/string_util.cc",
@@ -77,6 +75,7 @@ if (v8_enable_google_benchmark) {
     configs += [ ":benchmark_suppress_warnings" ]
 
     defines = [
+      "benchmark_EXPORTS=1",
       # Tell google_benchmark to always use standard regular expressions.
       "HAVE_GNU_POSIX_REGEX=0",
       "HAVE_POSIX_REGEX=0",
@@ -84,9 +83,10 @@ if (v8_enable_google_benchmark) {
     ]
   }
 
-  source_set("benchmark_main") {
+  component("benchmark_main") {
     testonly = true
     sources = [ "src/src/benchmark_main.cc" ]
+    defines = [ "benchmark_EXPORTS=1" ]
     public_deps = [ ":google_benchmark" ]
   }
 }
