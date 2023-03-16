@@ -39,6 +39,30 @@
       },
       "revId": "7fe9c29eb355c434ab7c66eb31fc02e5d25fb3ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c920ca5_654d479f",
+        "filename": "test/unittests/heap/global-handles-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-16T09:50:12Z",
+      "side": 1,
+      "message": "I don\u0027t understand which handle you mean. If we clear `fp-\u003ehandle` before GC, then we won\u0027t be able to check whether the object died. `fp-\u003elocal` is not set in the `*Dies*` tests.",
+      "parentUuid": "1b3bef3f_d071796b",
+      "range": {
+        "startLine": 325,
+        "startChar": 5,
+        "endLine": 325,
+        "endChar": 7
+      },
+      "revId": "7fe9c29eb355c434ab7c66eb31fc02e5d25fb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
