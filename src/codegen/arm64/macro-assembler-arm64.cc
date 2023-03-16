@@ -3153,6 +3153,17 @@ void MacroAssembler::SmiUntagField(Register dst, const MemOperand& src) {
   SmiUntag(dst, src);
 }
 
+void MacroAssembler::Store2TaggedFields(const Register& value,
+                                        const Register& object, int offset) {
+  if (COMPRESS_POINTERS_BOOL) {
+    Stp(value.W(), value.W(), FieldMemOperand(object, offset));
+    return;
+  }
+
+  StoreTaggedField(value, FieldMemOperand(object, offset));
+  StoreTaggedField(value, FieldMemOperand(object, offset + sizeof(Tagged_t)));
+}
+
 void MacroAssembler::StoreTaggedField(const Register& value,
                                       const MemOperand& dst_field_operand) {
   if (COMPRESS_POINTERS_BOOL) {

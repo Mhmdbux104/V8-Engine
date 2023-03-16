@@ -2396,7 +2396,7 @@ void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
     Register undefined_value = x12;
     Register scratch = x13;
     __ Add(src, arguments_list, FixedArray::kHeaderSize - kHeapObjectTag);
-    __ LoadRoot(the_hole_value, RootIndex::kTheHoleValue);
+    __ LoadTaggedRoot(the_hole_value, RootIndex::kTheHoleValue);
     __ LoadRoot(undefined_value, RootIndex::kUndefinedValue);
     // We do not use the CompareRoot macro as it would do a LoadRoot behind the
     // scenes and we want to avoid that in a loop.
