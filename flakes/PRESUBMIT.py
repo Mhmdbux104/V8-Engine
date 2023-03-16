@@ -12,6 +12,7 @@ import ast
 import re
 import sys
 
+USE_PYTHON3 = True
 
 REQUIRED_FLAKO_PROPS = [
     'bisect_buildername',
