@@ -908,6 +908,84 @@ void InstructionSelector::VisitLoad(Node* node) {
 void InstructionSelector::VisitProtectedLoad(Node* node) { VisitLoad(node); }
 
 void InstructionSelector::VisitStore(Node* node) {
+  TryVisitStorePair(node, nullptr);
+}
+
+enum class Mergable : uint8_t { kNo, kPair, kIdentical };
+
+Mergable CanBeMerged(Node* node1, Node* node2, Isolate* isolate) {
+  if (node1->opcode() != IrOpcode::kStore ||
+      node2->opcode() != IrOpcode::kStore) {
+    return Mergable::kNo;
+  }
+
+  Node* base1 = node1->InputAt(0);
+  Node* base2 = node2->InputAt(0);
+  if (base1 != base2) return Mergable::kNo;
+
+  Node* value1 = node1->InputAt(2);
+  Node* value2 = node2->InputAt(2);
+
+  auto rep1 = StoreRepresentationOf(node1->op());
+  auto rep2 = StoreRepresentationOf(node2->op());
+  int sz = ElementSizeLog2Of(rep1.representation());
+  if (rep1.write_barrier_kind() != WriteBarrierKind::kNoWriteBarrier ||
+      rep2.write_barrier_kind() != WriteBarrierKind::kNoWriteBarrier ||
+      sz != ElementSizeLog2Of(rep2.representation())) {
+    return Mergable::kNo;
+  }
+  if (rep1.representation() == MachineRepresentation::kFloat32 ||
+      rep1.representation() == MachineRepresentation::kFloat64 ||
+      rep1.representation() == MachineRepresentation::kSimd128) {
+    return Mergable::kNo;
+  }
+  sz = 1 << sz;
+  if (sz != 4 && sz != 8 && sz != 16) return Mergable::kNo;
+
+  if (sz == 4 && (value1->opcode() == IrOpcode::kTruncateInt64ToInt32 ||
+                  value1->opcode() == IrOpcode::kChangeUint32ToUint64)) {
+    value1 = value1->InputAt(0);
+  }
+  if (sz == 4 && (value2->opcode() == IrOpcode::kTruncateInt64ToInt32 ||
+                  value2->opcode() == IrOpcode::kChangeUint32ToUint64)) {
+    value2 = value2->InputAt(0);
+  }
+
+  if (value1 != value2) {
+    return Mergable::kNo;
+  }
+
+  Node* index1 = node1->InputAt(1);
+  Node* index2 = node2->InputAt(1);
+
+  int idx1, idx2;
+  if (index1->opcode() == IrOpcode::kInt64Constant) {
+    idx1 = static_cast<int>(OpParameter<int64_t>(index1->op()));
+  } else if (index1->opcode() == IrOpcode::kInt64Constant) {
+    idx1 = static_cast<int>(OpParameter<int32_t>(index1->op()));
+  } else {
+    return Mergable::kNo;
+  }
+  if (index2->opcode() == IrOpcode::kInt64Constant) {
+    idx2 = static_cast<int>(OpParameter<int64_t>(index2->op()));
+  } else if (index2->opcode() == IrOpcode::kInt64Constant) {
+    idx2 = static_cast<int>(OpParameter<int32_t>(index2->op()));
+  } else {
+    return Mergable::kNo;
+  }
+
+  if (idx1 == idx2) {
+    return Mergable::kIdentical;
+  }
+  if (idx1 - sz == idx2) {
+    return Mergable::kPair;
+  }
+  return Mergable::kNo;
+}
+
+bool InstructionSelector::TryVisitStorePair(Node* node, Node* next) {
+  bool visitedPair = false;
+
   Arm64OperandGenerator g(this);
   Node* base = node->InputAt(0);
   Node* index = node->InputAt(1);
@@ -1026,34 +1104,59 @@ void InstructionSelector::VisitStore(Node* node) {
         inputs[1] = g.UseImmediate(static_cast<int32_t>(delta));
         opcode |= AddressingModeField::encode(kMode_Root);
         Emit(opcode, 0, nullptr, input_count, inputs);
-        return;
+        return visitedPair;
       }
     }
 
-    inputs[0] = g.UseRegisterOrImmediateZero(value);
-
-    if (base != nullptr && base->opcode() == IrOpcode::kLoadRootRegister) {
-      input_count = 2;
-      // This will only work if {index} is a constant.
-      inputs[1] = g.UseImmediate(index);
-      opcode |= AddressingModeField::encode(kMode_Root);
-      Emit(opcode, 0, nullptr, input_count, inputs);
-      return;
+    inputs[input_count++] = g.UseRegisterOrImmediateZero(value);
+    if (next) {
+      Mergable mergable = CanBeMerged(node, next, isolate());
+      if (mergable == Mergable::kPair) {
+        index = next->InputAt(1);
+        inputs[input_count++] = g.UseRegisterOrImmediateZero(value);
+        switch (opcode) {
+          case kArm64Str:
+            opcode = kArm64StrPair;
+            break;
+          case kArm64StrQ:
+            opcode = kArm64StrQPair;
+            break;
+          case kArm64StrW:
+            opcode = kArm64StrWPair;
+            break;
+          case kArm64StrCompressTagged:
+            opcode = kArm64StrCompressTaggedPair;
+            break;
+          default:
+            std::cout << opcode << "\n";
+            UNREACHABLE();
+        }
+      }
+      if (mergable != Mergable::kNo) {
+        visitedPair = true;
+      }
     }
 
-    inputs[1] = g.UseRegister(base);
+    if (base != nullptr && base->opcode() == IrOpcode::kLoadRootRegister) {
+      // This will only work if {index} is a constant.
+      inputs[input_count++] = g.UseImmediate(index);
+      opcode |= AddressingModeField::encode(kMode_Root);
+      Emit(opcode, 0, nullptr, input_count, inputs);
+      return visitedPair;
+    }
+
+    inputs[input_count++] = g.UseRegister(base);
 
     if (g.CanBeImmediate(index, immediate_mode)) {
-      input_count = 3;
-      inputs[2] = g.UseImmediate(index);
+      inputs[input_count++] = g.UseImmediate(index);
       opcode |= AddressingModeField::encode(kMode_MRI);
-    } else if (TryMatchLoadStoreShift(&g, this, rep, node, index, &inputs[2],
-                                      &inputs[3])) {
-      input_count = 4;
+    } else if (TryMatchLoadStoreShift(&g, this, rep, node, index,
+                                      &inputs[input_count],
+                                      &inputs[input_count + 1])) {
+      input_count += 2;
       opcode |= AddressingModeField::encode(kMode_Operand2_R_LSL_I);
     } else {
-      input_count = 3;
-      inputs[2] = g.UseRegister(index);
+      inputs[input_count++] = g.UseRegister(index);
       opcode |= AddressingModeField::encode(kMode_MRR);
     }
 
@@ -1065,6 +1168,8 @@ void InstructionSelector::VisitStore(Node* node) {
 
     Emit(opcode, 0, nullptr, input_count, inputs);
   }
+
+  return visitedPair;
 }
 
 void InstructionSelector::VisitProtectedStore(Node* node) { VisitStore(node); }
