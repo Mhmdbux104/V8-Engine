@@ -29,6 +29,7 @@
 #include "src/wasm/wasm-opcodes-inl.h"
 #include "src/wasm/wasm-subtyping.h"
 #include "src/wasm/wasm-value.h"
+#include "src/wasm/well-known-imports.h"
 
 #define TRACE(...)                                          \
   do {                                                      \
@@ -349,12 +350,56 @@ bool ResolveBoundJSFastApiFunction(const wasm::FunctionSig* expected_sig,
   return IsSupportedWasmFastApiFunction(isolate, expected_sig, shared);
 }
 
+#if V8_INTL_SUPPORT
+namespace {
+
+bool IsStringRef(wasm::ValueType type) {
+  return type.is_reference_to(wasm::HeapType::kString);
+}
+
+}  // namespace
+#endif
+
+void CheckWellKnownImport(Handle<JSReceiver> callable,
+                          const wasm::FunctionSig* sig,
+                          WellKnownImport* wellknown) {
+  if (!callable->IsJSBoundFunction()) return;
+  Handle<JSBoundFunction> bound = Handle<JSBoundFunction>::cast(callable);
+  if (bound->bound_arguments().length() != 0) return;
+  if (!bound->bound_target_function().IsJSFunction()) return;
+  SharedFunctionInfo sfi =
+      JSFunction::cast(bound->bound_target_function()).shared();
+  if (!sfi.HasBuiltinId()) return;
+  if (sfi.builtin_id() != Builtin::kFunctionPrototypeCall) return;
+  Object bound_this = bound->bound_this();
+  if (!bound_this.IsJSFunction()) return;
+  sfi = JSFunction::cast(bound_this).shared();
+  if (!sfi.HasBuiltinId()) return;
+  switch (sfi.builtin_id()) {
+#if V8_INTL_SUPPORT
+    case Builtin::kStringPrototypeToLowerCaseIntl:
+      // TODO(jkummerow): Consider caching signatures to compare with, similar
+      // to {wasm::WasmOpcodes::Signature(...)}.
+      if (sig->parameter_count() != 1 || sig->return_count() != 1) return;
+      if (IsStringRef(sig->GetParam(0)) && IsStringRef(sig->GetReturn(0))) {
+        *wellknown = WellKnownImport::kStringToLowerCaseStringref;
+        break;
+      }
+      return;
+#endif
+    default:
+      break;
+  }
+}
+
 }  // namespace
 
 WasmImportData::WasmImportData(Handle<JSReceiver> callable,
                                const wasm::FunctionSig* expected_sig,
                                uint32_t expected_canonical_type_index)
-    : suspend_(kNoSuspend), callable_(callable) {
+    : well_known_status_(WellKnownImport::kGeneric),
+      suspend_(kNoSuspend),
+      callable_(callable) {
   kind_ = ComputeKind(expected_sig, expected_canonical_type_index);
 }
 
@@ -403,6 +448,7 @@ ImportCallKind WasmImportData::ComputeKind(
       ResolveBoundJSFastApiFunction(expected_sig, callable_)) {
     return ImportCallKind::kWasmToJSFastApi;
   }
+  CheckWellKnownImport(callable_, expected_sig, &well_known_status_);
   // For JavaScript calls, determine whether the target has an arity match.
   if (callable_->IsJSFunction()) {
     Handle<JSFunction> function = Handle<JSFunction>::cast(callable_);
@@ -520,6 +566,7 @@ class InstanceBuilder {
   std::vector<Handle<WasmTagObject>> tags_wrappers_;
   Handle<WasmExportedFunction> start_function_;
   std::vector<SanitizedImport> sanitized_imports_;
+  std::vector<WellKnownImport> well_known_imports_;
   // We pass this {Zone} to the temporary {WasmFullDecoder} we allocate during
   // each call to {EvaluateConstantExpression}. This has been found to improve
   // performance a bit over allocating a new {Zone} each time.
@@ -758,6 +805,7 @@ InstanceBuilder::InstanceBuilder(Isolate* isolate,
       memory_buffer_(memory_buffer),
       init_expr_zone_(isolate_->allocator(), "constant expression zone") {
   sanitized_imports_.reserve(module_->import_table.size());
+  well_known_imports_.reserve(module_->num_imported_functions);
 }
 
 // Build an instance, in all of its glory.
@@ -1406,6 +1454,7 @@ bool InstanceBuilder::ProcessImportedFunction(
   uint32_t canonical_type_index =
       module_->isorecursive_canonical_type_ids[sig_index];
   WasmImportData resolved(js_receiver, expected_sig, canonical_type_index);
+  well_known_imports_.push_back(resolved.well_known_status());
   ImportCallKind kind = resolved.kind();
   js_receiver = resolved.callable();
   switch (kind) {
@@ -1985,6 +2034,10 @@ int InstanceBuilder::ProcessImports(Handle<WasmInstanceObject> instance) {
       default:
         UNREACHABLE();
     }
+  }
+  if (num_imported_functions > 0) {
+    module_->type_feedback.well_known_imports.Update(
+        well_known_imports_, module_object_->native_module());
   }
   return num_imported_functions;
 }
