@@ -102,6 +102,24 @@
       "parentUuid": "63bbb436_a14c34ca",
       "revId": "85147c224bab7bec8cab640ba4b2a10ec7a7e0a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ba28af_0c277fab",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-16T08:58:14Z",
+      "side": 1,
+      "message": "as discussed on chat, the required fields are on code. Looking into it afterwards if we can add a size field to istream.",
+      "parentUuid": "1bf03d80_fe605b18",
+      "revId": "85147c224bab7bec8cab640ba4b2a10ec7a7e0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
