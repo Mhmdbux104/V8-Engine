@@ -22,6 +22,30 @@
       },
       "revId": "4ac4879f36ab18e71d0f7287056fdd3b3bc65378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d638908c_7cd5f8ff",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-16T07:50:18Z",
+      "side": 1,
+      "message": "Like we discussed on the previous CL, I do have a slight pref for the JumpIfFoo style (because callers then don\u0027t need to know how to interpret the returned condition). So +1 to that q.\n\nLeszek, evaluation order? Where?",
+      "parentUuid": "1c7875df_8df5f1f0",
+      "range": {
+        "startLine": 782,
+        "startChar": 12,
+        "endLine": 782,
+        "endChar": 28
+      },
+      "revId": "4ac4879f36ab18e71d0f7287056fdd3b3bc65378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
