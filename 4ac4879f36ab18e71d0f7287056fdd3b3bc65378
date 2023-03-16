@@ -94,6 +94,30 @@
       },
       "revId": "4ac4879f36ab18e71d0f7287056fdd3b3bc65378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b52dcf2a_121b6d7d",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-16T12:00:49Z",
+      "side": 1,
+      "message": "Ack. Yes I think I still prefer the JumpIfFoo style, primarily because that clearly maps C++ function calls to emitted code order (whereas in `j(JSAnyIsPrimitive(...), ...)` one has to understand that `JSAnyIsPrimitive` itself emits code, prior to `j`. Leszek, more opinions?",
+      "parentUuid": "9c39d1a7_6cd947f2",
+      "range": {
+        "startLine": 782,
+        "startChar": 12,
+        "endLine": 782,
+        "endChar": 28
+      },
+      "revId": "4ac4879f36ab18e71d0f7287056fdd3b3bc65378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
