@@ -63,6 +63,30 @@
       },
       "revId": "7fe9c29eb355c434ab7c66eb31fc02e5d25fb3ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23a46077_6fb49c40",
+        "filename": "test/unittests/heap/global-handles-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-16T10:20:17Z",
+      "side": 1,
+      "message": "All these tests are checking whether `Global\u003c\u003e` is retaining an object as it should. There\u0027s various semantics around Scavenge/full GC there. The final result is always checked on the `Global\u003c\u003e`. \n\nThe `Handle` is merely used to introduce other live references. In that sense, if we can actually clear fp-\u003ehandle before the GC so that the GC doesn\u0027t find it during CSS, then we should be good.",
+      "parentUuid": "3c920ca5_654d479f",
+      "range": {
+        "startLine": 325,
+        "startChar": 5,
+        "endLine": 325,
+        "endChar": 7
+      },
+      "revId": "7fe9c29eb355c434ab7c66eb31fc02e5d25fb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
