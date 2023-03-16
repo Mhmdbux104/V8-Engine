@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "563f9a1b_226b397e",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-16T07:49:09Z",
+      "side": 0,
+      "message": "I think these can stay const",
+      "range": {
+        "startLine": 942,
+        "startChar": 4,
+        "endLine": 942,
+        "endChar": 9
+      },
+      "revId": "cb7660d2c8ae5f5a324fd5c2ab729f6ee51ecaa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d9017b7_7bf3d6fa",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-16T07:49:09Z",
+      "side": 0,
+      "message": "all of these can stay const",
+      "range": {
+        "startLine": 1097,
+        "startChar": 42,
+        "endLine": 1097,
+        "endChar": 47
+      },
+      "revId": "cb7660d2c8ae5f5a324fd5c2ab729f6ee51ecaa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

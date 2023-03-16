@@ -16,6 +16,29 @@
       "message": "PTAL! If you think that I dropped too many `const`, I could duplicate some functions to have const and non-const variants. Otherwise, I\u0027m happy to leave things like that :D",
       "revId": "4fc9afa92800ea3832f88000c90d10234f127301",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bde15ae_ffbd7a40",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-16T07:49:09Z",
+      "side": 1,
+      "message": "I have a feeling that if you were to make this method const, you could still return a non-const `CompactInterpreterFrameState*`, and still pass around `const DeoptFrame*` everywhere (eliminating most const removal in this CL)",
+      "range": {
+        "startLine": 969,
+        "startChar": 32,
+        "endLine": 969,
+        "endChar": 43
+      },
+      "revId": "4fc9afa92800ea3832f88000c90d10234f127301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
