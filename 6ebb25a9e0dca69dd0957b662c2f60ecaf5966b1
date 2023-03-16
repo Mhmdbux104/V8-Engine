@@ -776,6 +776,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d28aca8f_b29f7971",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1574713
+      },
+      "writtenOn": "2023-03-16T12:36:09Z",
+      "side": 1,
+      "message": "Thank you for your review and sharing your point of view, and explaining what you meant :-) I have already adjusted the name a little, if you still prefer to have it named `GetStackStartImpl`, I can do that.",
+      "parentUuid": "3c664964_7415bb47",
+      "range": {
+        "startLine": 642,
+        "startChar": 14,
+        "endLine": 642,
+        "endChar": 40
+      },
+      "revId": "6ebb25a9e0dca69dd0957b662c2f60ecaf5966b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d76e05d7_00f4afac",
