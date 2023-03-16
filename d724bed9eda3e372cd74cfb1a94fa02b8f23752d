@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebb7bf71_6f2cdef0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-03-16T08:59:59Z",
+      "side": 1,
+      "message": "and I have a typo and my \"type\"/o",
+      "parentUuid": "deb70f76_4966f4f4",
+      "range": {
+        "startLine": 10,
+        "startChar": 11,
+        "endLine": 10,
+        "endChar": 17
+      },
+      "revId": "d724bed9eda3e372cd74cfb1a94fa02b8f23752d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4f1b9480_9ba43840",
