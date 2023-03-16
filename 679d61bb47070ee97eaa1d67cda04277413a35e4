@@ -157,6 +157,30 @@
       },
       "revId": "679d61bb47070ee97eaa1d67cda04277413a35e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec1ad630_5e2bea62",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-16T12:36:12Z",
+      "side": 1,
+      "message": "Can you move it to a private section at the end of the class? Thanks",
+      "parentUuid": "f1df62cc_f16fad85",
+      "range": {
+        "startLine": 641,
+        "startChar": 26,
+        "endLine": 641,
+        "endChar": 55
+      },
+      "revId": "679d61bb47070ee97eaa1d67cda04277413a35e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
