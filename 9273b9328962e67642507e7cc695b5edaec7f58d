@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c80ff369_64e3c126",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-03-16T17:10:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0e6ccf9_ad946e26",
+      "revId": "9273b9328962e67642507e7cc695b5edaec7f58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19aec245_0ee8dd82",
@@ -65,6 +83,30 @@
       "writtenOn": "2023-03-16T15:57:13Z",
       "side": 1,
       "message": "nit: Does not apply any more.",
+      "range": {
+        "startLine": 687,
+        "startChar": 24,
+        "endLine": 687,
+        "endChar": 45
+      },
+      "revId": "9273b9328962e67642507e7cc695b5edaec7f58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f8a2df7_e6728947",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-03-16T17:10:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19aec245_0ee8dd82",
       "range": {
         "startLine": 687,
         "startChar": 24,
@@ -162,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7075b734_60ee9971",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3073,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-03-16T17:10:40Z",
+      "side": 1,
+      "message": "Ditto; baseline_compile_job_-\u003eJoin() increases priority, I added a comment.",
+      "parentUuid": "526be3fa_23cb90fc",
+      "revId": "9273b9328962e67642507e7cc695b5edaec7f58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e2b18e0_2d2bc493",
@@ -175,6 +235,30 @@
       "writtenOn": "2023-03-16T15:57:13Z",
       "side": 1,
       "message": "This can be removed now, as we call `NotifyConcurrencyIncrease` conditionally now.",
+      "range": {
+        "startLine": 3382,
+        "startChar": 0,
+        "endLine": 3385,
+        "endChar": 44
+      },
+      "revId": "9273b9328962e67642507e7cc695b5edaec7f58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "958fa42e_77ce701f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3385,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-03-16T17:10:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e2b18e0_2d2bc493",
       "range": {
         "startLine": 3382,
         "startChar": 0,
@@ -202,6 +286,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9bf9fea_6a29912f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3724,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-03-16T17:10:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62c85a20_ecb661c2",
+      "revId": "9273b9328962e67642507e7cc695b5edaec7f58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18929741_b5acd680",
@@ -215,6 +317,30 @@
       "writtenOn": "2023-03-16T15:57:13Z",
       "side": 1,
       "message": "Can\u0027t we drop those two, since we only added top tier units?",
+      "range": {
+        "startLine": 3750,
+        "startChar": 0,
+        "endLine": 3752,
+        "endChar": 54
+      },
+      "revId": "9273b9328962e67642507e7cc695b5edaec7f58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62fce29_81618c1e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3752,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-03-16T17:10:40Z",
+      "side": 1,
+      "message": "Ah probably?\nThis implies that we don\u0027t need to make progress on previously queued baseline compilation?",
+      "parentUuid": "18929741_b5acd680",
       "range": {
         "startLine": 3750,
         "startChar": 0,

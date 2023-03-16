@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "981f17aa_f00eb69d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1969,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-03-16T17:10:40Z",
+      "side": 0,
+      "message": "baseline_compile_job_-\u003eJoin() does update priority automatically to UserBlocking (added a comment).\nI think this was to finish baseline asap (so we don\u0027t need to increase priority of top_tier_compile_job_)?",
+      "parentUuid": "c3233a4c_8a957803",
+      "range": {
+        "startLine": 1968,
+        "startChar": 0,
+        "endLine": 1969,
+        "endChar": 56
+      },
+      "revId": "09f01fd7c99b1848db1cf0738283b003458be152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0bd13c12_3999f572",
