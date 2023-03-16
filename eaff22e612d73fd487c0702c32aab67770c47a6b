@@ -143,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c47741a6_3a975747",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-16T16:37:58Z",
+      "side": 1,
+      "message": "we are!\n\nsorry, was looking at the other possible pairing, because I kinda worked on that before. I was trying to merge stores by statically combining their 32bit values into one 64bit value. However due to the arm immediate encoding this turns out to be actually worse.",
+      "parentUuid": "10e4b8ed_b03e7efe",
+      "range": {
+        "startLine": 197,
+        "startChar": 5,
+        "endLine": 197,
+        "endChar": 21
+      },
+      "revId": "eaff22e612d73fd487c0702c32aab67770c47a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "545596cd_b02b744f",
         "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
         "patchSetId": 4
