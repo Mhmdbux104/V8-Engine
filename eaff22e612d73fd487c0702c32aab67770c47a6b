@@ -95,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bde40151_3943e9b8",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-16T16:27:53Z",
+      "side": 1,
+      "message": "right, why not, at the expense of another scratch...",
+      "parentUuid": "58958c99_83a507ee",
+      "range": {
+        "startLine": 197,
+        "startChar": 5,
+        "endLine": 197,
+        "endChar": 21
+      },
+      "revId": "eaff22e612d73fd487c0702c32aab67770c47a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "545596cd_b02b744f",
         "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
         "patchSetId": 4
@@ -106,6 +130,30 @@
       "writtenOn": "2023-03-16T15:20:12Z",
       "side": 1,
       "message": "should we check alignment? is alignment even important here?",
+      "range": {
+        "startLine": 204,
+        "startChar": 8,
+        "endLine": 204,
+        "endChar": 15
+      },
+      "revId": "eaff22e612d73fd487c0702c32aab67770c47a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "606863a1_28568213",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-16T16:27:53Z",
+      "side": 1,
+      "message": "I don\u0027t think so, but am not 100% sure (esp. not if it might be slow on some chips...). pierre, do you know?",
+      "parentUuid": "545596cd_b02b744f",
       "range": {
         "startLine": 204,
         "startChar": 8,
