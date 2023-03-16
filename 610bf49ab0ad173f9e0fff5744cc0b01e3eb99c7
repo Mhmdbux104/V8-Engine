@@ -16,6 +16,23 @@
       "message": "PTAL again, no changes to the original CL, only rebased.",
       "revId": "610bf49ab0ad173f9e0fff5744cc0b01e3eb99c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc906f2d_0dff7a02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-16T13:24:28Z",
+      "side": 1,
+      "message": "I couldn\u0027t find out which CL in between fixed the JetStream2 issue, it was before this fix: https://chromium-review.googlesource.com/c/v8/v8/+/4334384.\n\nPerformance comparison can be found here: https://pinpoint-dot-chromeperf.appspot.com/job/17283175fa0000. The changes to uglify-js-wtb are insignificant, but I\u0027m not sure how representative the overall results are.",
+      "revId": "610bf49ab0ad173f9e0fff5744cc0b01e3eb99c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
