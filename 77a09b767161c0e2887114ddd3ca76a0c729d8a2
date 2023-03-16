@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74f8274c_6f099cfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-16T09:59:54Z",
+      "side": 1,
+      "message": "Interesting. I measured no-nearjump+no-alignment vs. no-nearjump+alignment. There it looked more promising.\n\nI am a bit surprised to not see more effects. Do you have data on how many near jumps are blocked because of this?\n\nRegardless of overall score, an additional benefit might be reduced noise on microbenchmark results.",
+      "parentUuid": "b344ccf6_f472587f",
+      "revId": "77a09b767161c0e2887114ddd3ca76a0c729d8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3def19d6_2b98c175",
         "filename": "src/codegen/assembler.h",
         "patchSetId": 4
