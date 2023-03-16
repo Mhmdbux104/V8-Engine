@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feba8ab5_7aa8cba6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-03-16T14:24:35Z",
+      "side": 1,
+      "message": "PTAL\npinpoint results (JS2 w/o TF): https://pinpoint-dot-chromeperf.appspot.com/job/174c3c2d060000\nI took a look at some of the regressions, but the generated code looks strictly better to me and does exactly what the change is supposed to do, so I don\u0027t think they are actionable.",
+      "revId": "ba6390f088fca3fb3f27850625dfde8e3f1ee854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
