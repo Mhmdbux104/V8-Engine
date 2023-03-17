@@ -16,6 +16,24 @@
       "message": "Toon, PTAL\n\nPierre, does fmov vs umov make a difference here? My assumption is that doing the \"obvious thing\" is better for microcode but maybe umov from top 32 bits is some sort of specially recognised case.",
       "revId": "23b0b5434f0fccdc0918be12cba072128c92761a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ceaa670_42dca83c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-03-17T15:31:18Z",
+      "side": 1,
+      "message": "I think that it\u0027s better to do the obvious thing indeed. I don\u0027t know if umov is a recognized case, and if it is in some CPUs, it\u0027s better not to rely on it. \n\nGoing further, I think the most obvious thing would be to use `fcmp d0, #0.0` to directly compare with zero (`#0.0` being the only allowed immediate value the instruction accepts). Avoiding moving values from Vector and integer registers is a good idea in general too. \n\nAll that being said, you can also take a look at optimisation guides for specific CPUs to get an idea about instruction latencies and throughput, however they are generally very light on details. For example, the Cortex-A55 guide (https://developer.arm.com/documentation/EPM128372/0300/?lang\u003den) lists fmov as having a lower latency than umov.",
+      "parentUuid": "6200706a_4c487443",
+      "revId": "23b0b5434f0fccdc0918be12cba072128c92761a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
