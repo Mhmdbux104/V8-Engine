@@ -289,6 +289,30 @@
       },
       "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b5a1925_6b51c9a6",
+        "filename": "include/v8-local-handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-17T13:58:53Z",
+      "side": 1,
+      "message": "If the standard constructor is used here, there are 63 `static_assert` violations in V8 (unique w.r.t. file/line, I may have missed some because \"too many errors\"). \n\nIn the two private `Local\u003cT\u003e::New`, there is a similar pattern:\n```\nreturn Local\u003cT\u003e(LocalBase\u003cT\u003e::New(isolate, value));\n```\nThere, `LocalBase\u003cT\u003e::New` is used because that\u0027s the class that knows whether a direct or indirect pointer should be constructed.\n\nIn principle, `LocalBase\u003cT\u003e` contains just one word and stands for \"a direct or indirect pointer, as appropriate\". I don\u0027t see anything wrong with passing it to the `Local\u003cT\u003e` constructor.\n\nI\u0027m leaving this unresolved, as I see there are still objections here. I think it\u0027s OK and there\u0027s nothing inefficient here, but I don\u0027t mind changing it, if you prefer.",
+      "parentUuid": "1ce67d25_c85f9c6d",
+      "range": {
+        "startLine": 300,
+        "startChar": 11,
+        "endLine": 300,
+        "endChar": 40
+      },
+      "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
