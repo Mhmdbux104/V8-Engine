@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03c50bc8_ef62c282",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-03-17T10:14:53Z",
+      "side": 1,
+      "message": "Ha, I looked at it 5 times, and it still made my head sping ;P",
+      "parentUuid": "dc2377ae_5a707960",
+      "range": {
+        "startLine": 1887,
+        "startChar": 11,
+        "endLine": 1887,
+        "endChar": 19
+      },
+      "revId": "7620c8e006577864892c6b67ca3abbec58a05a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dc20b30_0140e59a",
@@ -177,6 +201,24 @@
       "side": 1,
       "message": "I think this is implicitly handled because the compilation jobs will return immediately after failed compilation was flagged. Also, calling `Join` after the job finished regularly will just return immediately.",
       "parentUuid": "2e9ab50e_030b8820",
+      "revId": "7620c8e006577864892c6b67ca3abbec58a05a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61bb89cb_57fb7bf8",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3708,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-03-17T10:14:53Z",
+      "side": 1,
+      "message": "With lazy compilation, `finished_events_` is not completely connected to the existence of compilation jobs. E.g. the `kFinishedBaselineCompilation` event is used to signal that compilation is finished, but with lazy compilation baseline compilation can still happen afterwards. Especially if we plan to use compilation hints to compile e.g. some functions with Liftoff in the background.",
+      "parentUuid": "28378f90_fb6bcab4",
       "revId": "7620c8e006577864892c6b67ca3abbec58a05a22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
