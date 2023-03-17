@@ -293,6 +293,12 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
           kDisableRootsRelativeAddressing,
       EnableTraceTurboJson trace_turbo = kDisableTraceTurboJson);
 
+  ~InstructionSelector() {
+#if V8_TARGET_ARCH_ARM64
+    CHECK(store_pairs.empty());
+#endif
+  }
+
   // Visit code for the entire graph with the included schedule.
   base::Optional<BailoutReason> SelectInstructions();
 
@@ -776,6 +782,9 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
   // 32 bits to be zero. Indexed by node ID; nobody reads or writes the values
   // for non-phi nodes.
   ZoneVector<Upper32BitsState> phi_states_;
+#endif
+#if V8_TARGET_ARCH_ARM64
+  std::unordered_map<Node*, Node*> store_pairs;
 #endif
 };
 
