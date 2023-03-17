@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6fe2dff5_a099da5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-17T10:03:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c72e58f5_47d2aebb",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "901954d8dfd8db025d313c2eca195c79406d938b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a738acc3_2634f9a4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-17T09:39:46Z",
       "side": 1,
       "message": "Is there a task scheduled before already that bailed out?\n\nIf we already scheduled a task, why is that not enough?",
+      "range": {
+        "startLine": 1049,
+        "startChar": 10,
+        "endLine": 1049,
+        "endChar": 29
+      },
+      "revId": "901954d8dfd8db025d313c2eca195c79406d938b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa47928_efa4c9fa",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-17T10:03:40Z",
+      "side": 1,
+      "message": "`ScheduleMinorGCTask` delegates to `MinorGCJob` who would check if there\u0027s already a task scheduled and bail out in that case. We won\u0027t schedule a task twice (assuming I understood your question correctly).",
+      "parentUuid": "fe24a14b_8e2bf746",
       "range": {
         "startLine": 1049,
         "startChar": 10,
