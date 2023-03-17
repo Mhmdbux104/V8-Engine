@@ -241,6 +241,30 @@
       },
       "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5a1e0f0_ef534c83",
+        "filename": "include/v8-local-handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-17T13:11:46Z",
+      "side": 1,
+      "message": "Because of the `static_assert` in line 249, which fails whenever `S` is not a subclass of `T`. We often use `Local\u003cT\u003e::Cast` for downcasts, e.g. here [1], where we cast a `Local\u003cValue\u003e` to a `Local\u003cObject\u003e`. There\u0027s a few hundred such cases in V8 alone.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/extensions/gc-extension.cc;drc\u003d65774ca923edb419f99c523e40392c855412b1da;l\u003d54",
+      "parentUuid": "ace5bf58_609c540f",
+      "range": {
+        "startLine": 300,
+        "startChar": 11,
+        "endLine": 300,
+        "endChar": 40
+      },
+      "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
