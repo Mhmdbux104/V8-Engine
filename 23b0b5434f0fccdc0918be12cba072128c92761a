@@ -70,6 +70,24 @@
       "parentUuid": "d6d04bdd_4474c6b7",
       "revId": "23b0b5434f0fccdc0918be12cba072128c92761a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fa85c68_63da7476",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-17T16:13:50Z",
+      "side": 1,
+      "message": "We do use `fjcvtzs` for intentional truncation (where we want the value mod 2*32) -- this one is for a lossless truncation which needs to fail if we\u0027re outside of int32 value range.\n\nTurbofan uses the old approach (`Umov(..., src.VS1(), 1)`), I assume for consistency with Intel since Float64 converstion to Int32 is lowered operations around an arch-independent \"fetch high 32 bits\" instruction, but likely we should make this sort of checked truncation higher level on the TF machine graph and emit specialised code per arch.",
+      "parentUuid": "d9c156ef_210a343a",
+      "revId": "23b0b5434f0fccdc0918be12cba072128c92761a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
