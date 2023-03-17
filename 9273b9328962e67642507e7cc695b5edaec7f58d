@@ -140,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b6d96cb_465a3b0c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-17T09:56:45Z",
+      "side": 1,
+      "message": "Ack, this looks fine in the current form.",
+      "parentUuid": "093f52be_db9d6933",
+      "range": {
+        "startLine": 1875,
+        "startChar": 6,
+        "endLine": 1875,
+        "endChar": 36
+      },
+      "revId": "9273b9328962e67642507e7cc695b5edaec7f58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0d6d475_59715cb9",
@@ -365,6 +389,30 @@
       "side": 1,
       "message": "Ah probably?\nThis implies that we don\u0027t need to make progress on previously queued baseline compilation?",
       "parentUuid": "18929741_b5acd680",
+      "range": {
+        "startLine": 3750,
+        "startChar": 0,
+        "endLine": 3752,
+        "endChar": 54
+      },
+      "revId": "9273b9328962e67642507e7cc695b5edaec7f58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f8b3117_95f2ff18",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3752,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-17T09:56:45Z",
+      "side": 1,
+      "message": "Top tier code always has precedence, so any running or schedule baseline compilation can be cancelled (as a performance improvement). New baseline code will never overwrite existing top-tier code anyway.\n\nOverall, I think we can just ignore potentially scheduled baseline units here, as done in the latest patch set. In particular, since the only caller of this method is the C-API, which is not a priority currently.",
+      "parentUuid": "e62fce29_81618c1e",
       "range": {
         "startLine": 3750,
         "startChar": 0,

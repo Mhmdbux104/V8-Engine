@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4469bb83_4f90f661",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-17T09:56:45Z",
+      "side": 1,
+      "message": "Thanks, looking good from my side. The more I think about this the more I like this refactoring :)",
+      "revId": "7620c8e006577864892c6b67ca3abbec58a05a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c2e640b_18758e39",
@@ -48,6 +65,30 @@
       "writtenOn": "2023-03-17T09:40:13Z",
       "side": 1,
       "message": "Shouldn\u0027t this be `std::max`?",
+      "range": {
+        "startLine": 1887,
+        "startChar": 11,
+        "endLine": 1887,
+        "endChar": 19
+      },
+      "revId": "7620c8e006577864892c6b67ca3abbec58a05a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc2377ae_5a707960",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-17T09:56:45Z",
+      "side": 1,
+      "message": "This is a common pitfall: even though `flag_limit` is the maximum we want to return, `std::min` is correct to achieve this.",
+      "parentUuid": "7c2e640b_18758e39",
       "range": {
         "startLine": 1887,
         "startChar": 11,
@@ -81,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5082c16c_3868600b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-17T09:56:45Z",
+      "side": 1,
+      "message": "Same.",
+      "parentUuid": "1dc20b30_0140e59a",
+      "range": {
+        "startLine": 1922,
+        "startChar": 11,
+        "endLine": 1922,
+        "endChar": 19
+      },
+      "revId": "7620c8e006577864892c6b67ca3abbec58a05a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e9ab50e_030b8820",
@@ -94,6 +159,24 @@
       "writtenOn": "2023-03-17T09:40:13Z",
       "side": 1,
       "message": "```\n  base::EnumSet\u003cCompilationEvent\u003e events{expect_event,\n                                         CompilationEvent::kFailedCompilation};\nif (finished_events_.contains_any(events)) return;\n```\nis missing here.",
+      "revId": "7620c8e006577864892c6b67ca3abbec58a05a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28378f90_fb6bcab4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3708,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-17T09:56:45Z",
+      "side": 1,
+      "message": "I think this is implicitly handled because the compilation jobs will return immediately after failed compilation was flagged. Also, calling `Join` after the job finished regularly will just return immediately.",
+      "parentUuid": "2e9ab50e_030b8820",
       "revId": "7620c8e006577864892c6b67ca3abbec58a05a22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
