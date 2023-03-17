@@ -239,6 +239,24 @@
       "parentUuid": "61bb89cb_57fb7bf8",
       "revId": "7620c8e006577864892c6b67ca3abbec58a05a22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d60b80e_72105152",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3708,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-03-17T14:33:49Z",
+      "side": 1,
+      "message": "I think it\u0027s a good idea to exit early.\n\nI\u0027m not sure if this can happen twice, but calling Join() twice isn\u0027t supported (and we should otherwise check job-\u003eIsValid()). This also means CommitCompilationUnits() isn\u0027t supported after this (as we\u0027d be calling NotifyConcurrencyIncrease on an invalid job).\n\nWe should also DCHECK(finished_events_.contains_any(events)) after Join(), to ensure a similar behavior is kept. I think for kFinishedBaselineCompilation to happen, we\u0027d need to join both js_to_wasm_wrapper_job_ and baseline_compile_job_, because of this condition: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/module-compiler.cc;l\u003d3529?q\u003dkFinishedBaselineCompilation\u0026ss\u003dchromium",
+      "parentUuid": "c26d048f_0a25fcd1",
+      "revId": "7620c8e006577864892c6b67ca3abbec58a05a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
