@@ -193,6 +193,30 @@
       },
       "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "965cbbbd_7e1c7021",
+        "filename": "include/v8-local-handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-17T11:56:23Z",
+      "side": 1,
+      "message": "There is a heterogeneous general constructor `Local\u003cT\u003e(Local\u003cS\u003e that)`.\nHowever, it statically checks that `S` is a subclass of `T`.\nThis cast is used in places where this is not true (hence the dynamic check), and this is why I couldn\u0027t use it.",
+      "parentUuid": "91887294_f2802291",
+      "range": {
+        "startLine": 300,
+        "startChar": 11,
+        "endLine": 300,
+        "endChar": 40
+      },
+      "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

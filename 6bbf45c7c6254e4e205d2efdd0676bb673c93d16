@@ -165,6 +165,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25fa2387_be9b6cab",
+        "filename": "include/v8-handle-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-17T11:56:23Z",
+      "side": 1,
+      "message": "Note: Except for the two calls in `v8-util.h` (which are probably wrong at this point), in all other calls of this method it\u0027s `S\u003dAddress`. Maybe we should drop the template to make this simpler.\n\nThis takes the address of a slot (a pointer to a tagged `Address`) and converts it to a \"value\". The conversion is either identity, if values are indirect pointers, or dereference (no CSS), if values are direct pointers (CSS).\n\nA slot is always an indirect thing, so I think the name is fine, but I\u0027m happy to change it if you prefer.\n\nI don\u0027t see how it can go to `IndirectHandleBase`, this is a helper method",
+      "parentUuid": "52e55229_5126c2e8",
+      "range": {
+        "startLine": 49,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 33
+      },
+      "revId": "6bbf45c7c6254e4e205d2efdd0676bb673c93d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ecf816b6_1396e77d",
         "filename": "include/v8-local-handle.h",
         "patchSetId": 5
@@ -176,6 +200,30 @@
       "writtenOn": "2023-03-15T20:54:04Z",
       "side": 1,
       "message": "This is always an Indirect slot, right?",
+      "range": {
+        "startLine": 169,
+        "startChar": 32,
+        "endLine": 169,
+        "endChar": 40
+      },
+      "revId": "6bbf45c7c6254e4e205d2efdd0676bb673c93d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54326102_55ff44c2",
+        "filename": "include/v8-local-handle.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-17T11:56:23Z",
+      "side": 1,
+      "message": "Yes (see also my reply to the previous comment).\n\nThe `slot` is a pointer to a tagged `Address`, that may contain a direct pointer to a heap object. (That\u0027s what I understand with the term \"slot\"; let\u0027s change it if the established terminology here is different.)",
+      "parentUuid": "ecf816b6_1396e77d",
       "range": {
         "startLine": 169,
         "startChar": 32,
