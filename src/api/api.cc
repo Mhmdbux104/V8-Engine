@@ -11424,6 +11424,42 @@ bool ConvertDouble(double d) {
 
 }  // namespace internal
 
+#ifdef DEBUG
+bool ValidateFunctionCallbackInfo(internal::Address* implicit_args,
+                                  internal::Address* values, int length,
+                                  v8::Isolate* isolate,
+                                  Local<Object> this_object,
+                                  Local<Object> holder,
+                                  ReturnValue<Data> return_value) {
+  DCHECK_NOT_NULL(implicit_args);
+  DCHECK_NOT_NULL(values);
+  DCHECK_GE(length, 0);
+  DCHECK(!this_object.IsEmpty());
+  DCHECK(!holder.IsEmpty());
+  DCHECK_NOT_NULL(isolate);
+  DCHECK(!return_value.Get().IsEmpty());
+  return true;
+}
+
+bool ValidatePropertyCallbackInfo(internal::Address* args, v8::Isolate* isolate,
+                                  Local<Object> this_object,
+                                  Local<Object> holder,
+                                  internal::Address should_throw_on_error,
+                                  bool has_return_value,
+                                  Local<Data> return_value) {
+  DCHECK_NOT_NULL(args);
+  using I = internal::Internals;
+  DCHECK(!this_object.IsEmpty());
+  DCHECK(!holder.IsEmpty());
+  DCHECK_NOT_NULL(isolate);
+  if (has_return_value) {
+    DCHECK(!return_value.IsEmpty());
+  }
+  DCHECK(I::HasSmiTag(should_throw_on_error));
+  return true;
+}
+#endif  // DEBUG
+
 template <>
 bool V8_EXPORT V8_WARN_UNUSED_RESULT
 TryToCopyAndConvertArrayToCppBuffer<CTypeInfoBuilder<int32_t>::Build().GetId(),
