@@ -52,6 +52,24 @@
       "parentUuid": "cdfd52ff_296bc58a",
       "revId": "fd401abec48b9bf877f29897e28d1e5fefbfd081",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "287bf35b_4d813ed3",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-17T11:45:35Z",
+      "side": 1,
+      "message": "We in practice have 4 sweepable spaces at index 1,2,3,4, where 1 is currently NEW_SPACE and needs to be treated separately (mostly for accounting reasons). Each sweeper gets a start index goes over the space in order (i.e. if you start at 3, your order will be 3-\u003e4-\u003e1-\u003e2). The intention here is to spread the load nicely across sweepers/spaces.\n\nThe following block from you suggestion won\u0027t work:\n```\n  // Sweep the space with the given index first.\n  SweepNonNewSpaces(first_space_to_sweep, first_space_to_sweep+1);\n\n  // Now help with sweeping other spaces.\n  SweepNonNewSpaces(0, kNumberOfSweepingSpaces);\n```\nIt violates the separate handling of NEW_SPACE.\n\nTo fix that you will again need to have 3 blocks: one for the first space if it\u0027s not NEW_SPACE, one for NEW_SPACE, one for all other spaces.\nI think the bottom line is that the resulting code would not actually be much simpler than the current code, and in practice would be (perhaps negligibly) less efficient (e.g. by trying to sweep spaces that we already know are empty, which requires possibly-contended locks).\n\nIn my opinion, it is not worth the refactoring.",
+      "parentUuid": "1c0c81db_a5ef9a55",
+      "revId": "fd401abec48b9bf877f29897e28d1e5fefbfd081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
