@@ -16,6 +16,24 @@
       "message": "Hi Olivier,\nIf you\u0027re looking at pairing stores, you might want to take a look at my previous pairing WIP patch for ideas. It became a bit too complex without enough pattern matches, so the plan was to try and implement such a thing piggybacked onto the existing store and load elimination phases but I haven\u0027t had a chance to do that. Is there a specific workload that you know would benefit well from this patch?\nhttps://chromium-review.googlesource.com/c/v8/v8/+/3789514",
       "revId": "6ec0f7cd8364a43955f977ba099ebf72cc7ed6a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46ca64f2_32c16cfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-17T15:07:17Z",
+      "side": 1,
+      "message": "Oh, interesting. Thanks for the ping, I was not aware.\n\nSo the back-story is this. Since I recently introduced static roots we now have many 32 bit stores with constants. And thus I was looking into merging two 32 bit constant stores into one 64 bit one. E.g. sth. like `x[3] \u003d kUndefined; x[7] \u003d kUndefined \u003d\u003e *(uint64*)x \u003d (kUndefined \u003c\u003c 32) | kUndefined`. Turns out this is not beneficial at all on x64 and arm64 for different reasons.\n\nOn x64 `ReadOnlyStaticRoot::kUndefinedValue` is an immediate to `mov`, so we effectively turn `movl mem1 #i32; movl mem2 #i32` into `mov reg #i64; movq mem1 reg` which is a longer sequence.\n\nOn arm64 we always have to load the immediate into a reg. But it\u0027s even worse since kUndefined is a 12bit add immediate and can be moved into a register with one instruction. however `kUndefined \u003c\u003c 32 | kUndefined` is more expensive to encode and move into a register.\n\nThen I realized that on arm we could actually use paired stores to achieve the same. And then I realized that it even works in general, the values don\u0027t even need to be constants... So that\u0027s why I wrote this prototype to gauge the impact. As you can see I added it very late in the instruction selection, which is very suboptimal as I have no control over the schedule. On the upside I don\u0027t need a new node type and deal with the graph at all. I was not targeting a particular workload, but as you can see from the pinpoint it seems to have a bit of an impact on speedometer... I am surprised you didn\u0027t see more impact with your approach. Maybe with static roots the optimization becomes more profitable? you could try and rebase your CL to see if the numbers look better now...",
+      "parentUuid": "8f19e3b6_70430ba8",
+      "revId": "6ec0f7cd8364a43955f977ba099ebf72cc7ed6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
