@@ -111,6 +111,7 @@ Reduction WasmGCOperatorReducer::ReduceStart(Node* node) {
 
 wasm::TypeInModule WasmGCOperatorReducer::ObjectTypeFromContext(Node* object,
                                                                 Node* control) {
+  if (!NodeProperties::IsTyped(object)) return {};
   if (InDeadBranch(object)) return {};
   if (!IsReduced(control)) return {};
   wasm::TypeInModule type_from_node = NodeProperties::GetType(object).AsWasm();
@@ -345,7 +346,7 @@ Reduction WasmGCOperatorReducer::ReduceWasmExternInternalize(Node* node) {
     node->Kill();
     return Replace(input);
   }
-  return NoChange();
+  return TakeStatesFromFirstControl(node);
 }
 
 Reduction WasmGCOperatorReducer::ReduceWasmTypeCast(Node* node) {
