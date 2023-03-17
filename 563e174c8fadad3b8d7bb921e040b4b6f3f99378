@@ -385,6 +385,30 @@
       },
       "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4379c654_159c5fe1",
+        "filename": "include/v8-local-handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-17T16:38:01Z",
+      "side": 1,
+      "message": "I was referring to 2.\nI suggested the cast because I thought it will be equivalent to what you have now but without creating a new temp object.\nTo not block you in the meantime, we can take this discussion offline and fix in a followup if we decide to.",
+      "parentUuid": "903c5fd6_74cb83d9",
+      "range": {
+        "startLine": 300,
+        "startChar": 11,
+        "endLine": 300,
+        "endChar": 40
+      },
+      "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
