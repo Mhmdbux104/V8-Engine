@@ -367,7 +367,7 @@ void MacroAssembler::TestCodeIsMarkedForDeoptimization(Register code,
                                                        Register scratch2) {
   LoadS32(scratch1, FieldMemOperand(code, Code::kKindSpecificFlagsOffset),
           scratch2);
-  TestBit(scratch1, InstructionStream::kMarkedForDeoptimizationBit, scratch2);
+  TestBit(scratch1, Code::kMarkedForDeoptimizationBit, scratch2);
 }
 
 Operand MacroAssembler::ClearedValue() const {
@@ -1178,11 +1178,11 @@ void MacroAssembler::LoadConstantPoolPointerRegisterFromCodeTargetAddress(
   static_assert(InstructionStream::kOnHeapBodyIsContiguous);
 
   lwz(r0, MemOperand(code_target_address,
-                     InstructionStream::kInstructionSizeOffset -
+                     static_cast<int>(Code::kInstructionSizeOffset) -
                          InstructionStream::kHeaderSize));
   lwz(kConstantPoolRegister,
       MemOperand(code_target_address,
-                 InstructionStream::kConstantPoolOffsetOffset -
+                 static_cast<int>(Code::kConstantPoolOffsetOffset) -
                      InstructionStream::kHeaderSize));
   add(kConstantPoolRegister, kConstantPoolRegister, code_target_address);
   add(kConstantPoolRegister, kConstantPoolRegister, r0);
@@ -5087,16 +5087,6 @@ void MacroAssembler::LoadCodeEntry(Register destination, Register code_object) {
   ASM_CODE_COMMENT(this);
   LoadU64(destination,
           FieldMemOperand(code_object, Code::kCodeEntryPointOffset), r0);
-}
-
-void MacroAssembler::LoadCodeInstructionStreamNonBuiltin(Register destination,
-                                                         Register code_object) {
-  ASM_CODE_COMMENT(this);
-  // Compute the InstructionStream object pointer from the code entry point.
-  LoadU64(destination,
-          FieldMemOperand(code_object, Code::kCodeEntryPointOffset), r0);
-  SubS64(destination, destination,
-         Operand(InstructionStream::kHeaderSize - kHeapObjectTag));
 }
 
 void MacroAssembler::CallCodeObject(Register code_object) {
