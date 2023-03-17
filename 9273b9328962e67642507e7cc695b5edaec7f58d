@@ -187,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "343aa49b_81ecaa18",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1927,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-03-17T09:40:13Z",
+      "side": 1,
+      "message": "I think it should be fine. The important thing is that --single-threaded works correctly, and that one has an implication for --no-wasm-async-compilation, as Clemens wrote.",
+      "parentUuid": "ee92c54a_f4d41ae0",
+      "range": {
+        "startLine": 1927,
+        "startChar": 8,
+        "endLine": 1927,
+        "endChar": 66
+      },
+      "revId": "9273b9328962e67642507e7cc695b5edaec7f58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "526be3fa_23cb90fc",
