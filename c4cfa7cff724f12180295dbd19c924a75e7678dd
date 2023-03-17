@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0075103_126c465c",
+        "filename": "gni/v8.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-03-17T14:00:41Z",
+      "side": 0,
+      "message": "The sanitizer coverage builder was removed some time ago.",
+      "range": {
+        "startLine": 304,
+        "startChar": 6,
+        "endLine": 308,
+        "endChar": 8
+      },
+      "revId": "c4cfa7cff724f12180295dbd19c924a75e7678dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
