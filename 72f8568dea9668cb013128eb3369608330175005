@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03f2d23e_aaf67644",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-03-17T17:36:19Z",
+      "side": 1,
+      "message": "Hi Stephen,\n\nWith kConstantPoolOffsetOffset and kInstructionSizeOffset now relocated, would you have a suggestion on how this function now needs to be changed? More precisely, how do we now reach kConstantPoolOffsetOffset and kInstructionSizeOffset?",
+      "revId": "72f8568dea9668cb013128eb3369608330175005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
