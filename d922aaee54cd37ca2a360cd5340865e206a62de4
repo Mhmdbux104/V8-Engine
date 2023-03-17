@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "292d9a71_faa95438",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-17T10:01:51Z",
+      "side": 1,
+      "message": "Argh, I hate that non-null attribute on `memcpy`. Thanks for reverting, the fix will be trivial...",
+      "revId": "d922aaee54cd37ca2a360cd5340865e206a62de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
