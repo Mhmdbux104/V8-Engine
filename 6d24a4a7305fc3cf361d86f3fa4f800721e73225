@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "492f012c_fcc58b20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-17T16:40:14Z",
+      "side": 1,
+      "message": "The code looks good.\nThere\u0027s the formatting issue in the new platform.cc file and potentially a DCHECK and we\u0027re done.\nThanks Victor.",
+      "revId": "6d24a4a7305fc3cf361d86f3fa4f800721e73225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebfcbfcd_0fc6fec5",
@@ -102,6 +119,24 @@
       "side": 1,
       "message": "Yes, that should only be relevant to stack switching, since we are guaranteed to be on the same thread.",
       "parentUuid": "77cade23_f729089a",
+      "revId": "6d24a4a7305fc3cf361d86f3fa4f800721e73225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df4b9e2d_1ed81e9f",
+        "filename": "src/base/platform/platform.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-17T16:40:14Z",
+      "side": 1,
+      "message": "In that case I don\u0027t have a preference here. We can add the DCHECK. Victor, I leave that up to you.",
+      "parentUuid": "7909795a_0c731ae4",
       "revId": "6d24a4a7305fc3cf361d86f3fa4f800721e73225",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
