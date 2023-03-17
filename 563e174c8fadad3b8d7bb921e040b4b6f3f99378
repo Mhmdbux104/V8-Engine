@@ -265,6 +265,30 @@
       },
       "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ce67d25_c85f9c6d",
+        "filename": "include/v8-local-handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-17T13:41:21Z",
+      "side": 1,
+      "message": "That static_assert only applies to `Cast`, but we use the same pattern also in  e.g.`New` above where afaict S\u003d\u003dT.\nFurthermore, how many users of Cast actually violate that static_assert? Maybe we need a CastUnsafe method specifically for these kind of casts.",
+      "parentUuid": "f5a1e0f0_ef534c83",
+      "range": {
+        "startLine": 300,
+        "startChar": 11,
+        "endLine": 300,
+        "endChar": 40
+      },
+      "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
