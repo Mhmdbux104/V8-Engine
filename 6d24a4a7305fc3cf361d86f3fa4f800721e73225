@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7909795a_0c731ae4",
+        "filename": "src/base/platform/platform.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-17T15:32:07Z",
+      "side": 1,
+      "message": "Yes, that should only be relevant to stack switching, since we are guaranteed to be on the same thread.",
+      "parentUuid": "77cade23_f729089a",
+      "revId": "6d24a4a7305fc3cf361d86f3fa4f800721e73225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "001eebc6_5f5100b1",
         "filename": "src/base/platform/platform.h",
         "patchSetId": 10
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "What\u0027s the benefit of getting the stack start from scratch when you already have it cached?\nI assume there\u0027s no benefit so I would prefer to keep the callers the same and just rename the private method. That limits the change to just base/platform instead of spreading it across multiple directories.",
       "parentUuid": "001eebc6_5f5100b1",
+      "revId": "6d24a4a7305fc3cf361d86f3fa4f800721e73225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dbe7000_3299d5d8",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-17T15:32:07Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "d9e7a897_270daa5c",
       "revId": "6d24a4a7305fc3cf361d86f3fa4f800721e73225",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
