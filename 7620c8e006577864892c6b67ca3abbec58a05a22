@@ -221,6 +221,24 @@
       "parentUuid": "28378f90_fb6bcab4",
       "revId": "7620c8e006577864892c6b67ca3abbec58a05a22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c26d048f_0a25fcd1",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3708,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-17T10:19:58Z",
+      "side": 1,
+      "message": "One point is definitely that the names are misleading here - by \"baseline compilation finished\" we mean that the *initial* compilation is done, but more baseline compilation can still run later via lazy compilation.\n\nI am still not sure if that\u0027s a problem here, as we won\u0027t schedule baseline units in the background job via lazy compilation. We just execute the jobs right away in the main thread.\n\nCompilation hints can make some TurboFan units show up in the baseline queue, which is fine. I don\u0027t see a problem with that here.",
+      "parentUuid": "61bb89cb_57fb7bf8",
+      "revId": "7620c8e006577864892c6b67ca3abbec58a05a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
