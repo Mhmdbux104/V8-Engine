@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a4f3291_df78083c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-03-17T12:51:09Z",
+      "side": 1,
+      "message": "PTAL. The bot is very fast, so that it should be no problem to add it to CQ soon.",
+      "revId": "57ef055c60be8d39029efa8fde16d72829827fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
