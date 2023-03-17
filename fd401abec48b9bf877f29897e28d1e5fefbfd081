@@ -34,6 +34,24 @@
       "parentUuid": "52c4599d_90586c7a",
       "revId": "fd401abec48b9bf877f29897e28d1e5fefbfd081",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c0c81db_a5ef9a55",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-17T10:04:23Z",
+      "side": 1,
+      "message": "I believe it\u0027s the same logic we have right now, `first_space_to_sweep` would still be the space you set in line 108:\n\n```\nint first_space_to_sweep \u003d offset % kNumberOfSweepingSpaces;\n```\n\nSo each job would still sweep its \"own\" space first.\n\nI think the logic from above is a little bit different in that we currently first sweep spaces `(first_space_to_sweep..MAX)` and then `(0..first_space_to_sweep)`. But pretty sure that order isn\u0027t required. The general idea seems to be that we sweep the job\u0027s \"own\" space first and then help with the other spaces.",
+      "parentUuid": "cdfd52ff_296bc58a",
+      "revId": "fd401abec48b9bf877f29897e28d1e5fefbfd081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
