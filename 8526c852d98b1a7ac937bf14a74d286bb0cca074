@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dda5122_2bf41e8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-17T21:12:37Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "8526c852d98b1a7ac937bf14a74d286bb0cca074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d515c7_04112bb8",
+        "filename": "src/compiler/backend/instruction.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-17T21:12:37Z",
+      "side": 1,
+      "message": "With these DCHECKs and without the fix, we don\u0027t even make it through `mksnapshot`.",
+      "range": {
+        "startLine": 775,
+        "startChar": 6,
+        "endLine": 776,
+        "endChar": 42
+      },
+      "revId": "8526c852d98b1a7ac937bf14a74d286bb0cca074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
