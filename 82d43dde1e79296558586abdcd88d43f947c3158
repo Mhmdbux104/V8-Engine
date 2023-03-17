@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deb0d2f0_bf5eed41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-17T12:36:10Z",
+      "side": 1,
+      "message": "Clemens: PTAL.\n\nMatthias: FYI. It\u0027s the inverse of what you\u0027ve been working on, but touches almost entirely different code paths :-)\n\nReviewer\u0027s guidance:\n• Start with function-compiler.h and well-known-imports.* to see the newly added classes.\n• Look at module-instantiate.cc before graph-builder-interface.cc before wasm.compiler.cc to follow the flow of things.\n• Picking \"toLowerCase\" as a first supported case was meant to be a simple example for blazing the trail. It turned out that making it throw the right error and work in non-i18n builds made it a little less simple than initially thought. Anyway, more interesting (and more impactful) additional cases will follow!",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de32386_1bc8b866",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6433,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-17T12:36:10Z",
+      "side": 1,
+      "message": "This and the next function were only moved around (pulled up from the subclass).\n(`WellKnown_StringToLowerCaseStringref` in 6472 is new.)",
+      "range": {
+        "startLine": 6433,
+        "startChar": 23,
+        "endLine": 6433,
+        "endChar": 56
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff51290_c1f16b27",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-17T12:36:10Z",
+      "side": 1,
+      "message": "If you have a better idea where to put this, I\u0027m all ears. This here (after decoding the imports section) is the earliest possible time when we can do it. The latest possible time is right before the first instantiation, but then we\u0027d have to worry about threading/locking. A possible bottleneck in between these two points would be NativeModule instantiation time, which seems somewhat arbitrary mostly because there\u0027s no precedent.",
+      "range": {
+        "startLine": 827,
+        "startChar": 46,
+        "endLine": 827,
+        "endChar": 56
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
