@@ -70,6 +70,30 @@
       },
       "revId": "88dc80426398c1e212229306050edd72815a73dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75559884_69d60cbf",
+        "filename": "AUTHORS",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-03-17T12:23:22Z",
+      "side": 1,
+      "message": "Hey! just pinging to know if there are any more pending requirements to be met?",
+      "parentUuid": "b560a52a_d17a6888",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 43
+      },
+      "revId": "88dc80426398c1e212229306050edd72815a73dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
