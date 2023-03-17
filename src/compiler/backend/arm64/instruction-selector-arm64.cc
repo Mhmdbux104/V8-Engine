@@ -907,9 +907,97 @@ void InstructionSelector::VisitLoad(Node* node) {
 
 void InstructionSelector::VisitProtectedLoad(Node* node) { VisitLoad(node); }
 
+int CanBePaired(Node* node1, Node* node2, Schedule* schedule,
+                Isolate* isolate) {
+  if (node1->opcode() != IrOpcode::kStore &&
+      node1->opcode() != IrOpcode::kStore) {
+    return false;
+  }
+
+  if (!schedule->SameBasicBlock(node1, node2)) {
+    return false;
+  }
+
+  Node* base1 = node1->InputAt(0);
+  Node* base2 = node2->InputAt(0);
+  if (base1 != base2) return false;
+
+  Node* value1 = node1->InputAt(2);
+  Node* value2 = node2->InputAt(2);
+
+  auto rep1 = StoreRepresentationOf(node1->op());
+  auto rep2 = StoreRepresentationOf(node2->op());
+  int sz = ElementSizeLog2Of(rep1.representation());
+  if (rep1.write_barrier_kind() != WriteBarrierKind::kNoWriteBarrier ||
+      rep2.write_barrier_kind() != WriteBarrierKind::kNoWriteBarrier ||
+      sz != ElementSizeLog2Of(rep2.representation())) {
+    return false;
+  }
+  if (rep1.representation() == MachineRepresentation::kFloat32 ||
+      rep1.representation() == MachineRepresentation::kFloat64 ||
+      rep1.representation() == MachineRepresentation::kSimd128) {
+    return false;
+  }
+  sz = 1 << sz;
+  if (sz != 4 && sz != 8 && sz != 16) return false;
+
+  if (sz == 4 && (value1->opcode() == IrOpcode::kTruncateInt64ToInt32 ||
+                  value1->opcode() == IrOpcode::kChangeUint32ToUint64)) {
+    value1 = value1->InputAt(0);
+  }
+  if (sz == 4 && (value2->opcode() == IrOpcode::kTruncateInt64ToInt32 ||
+                  value2->opcode() == IrOpcode::kChangeUint32ToUint64)) {
+    value2 = value2->InputAt(0);
+  }
+
+  Node* index1 = node1->InputAt(1);
+  Node* index2 = node2->InputAt(1);
+
+  int idx1, idx2;
+  if (index1->opcode() == IrOpcode::kInt64Constant) {
+    idx1 = static_cast<int>(OpParameter<int64_t>(index1->op()));
+  } else if (index1->opcode() == IrOpcode::kInt64Constant) {
+    idx1 = static_cast<int>(OpParameter<int32_t>(index1->op()));
+  } else {
+    return false;
+  }
+  if (index2->opcode() == IrOpcode::kInt64Constant) {
+    idx2 = static_cast<int>(OpParameter<int64_t>(index2->op()));
+  } else if (index2->opcode() == IrOpcode::kInt64Constant) {
+    idx2 = static_cast<int>(OpParameter<int32_t>(index2->op()));
+  } else {
+    return false;
+  }
+
+  int diff = idx2 - idx1;
+  if (diff != sz && diff != -sz) {
+    return false;
+  }
+
+  BasicBlock* block = schedule->block(node1);
+  // Check if value2 is scheduled after the store node1.
+  if (schedule->block(value2) == block || diff < 0) {
+    bool in_scope = false;
+    for (auto pos = block->begin(); pos != block->end(); ++pos) {
+      if (*pos == node1) {
+        if (!in_scope) return false;
+        if (diff < 0 && *(pos + 1) != node2) return false;
+        break;
+      }
+      if (*pos == value2) {
+        in_scope = true;
+        if (diff > 0) break;
+      }
+    }
+  }
+
+  return diff;
+}
+
 void InstructionSelector::VisitStore(Node* node) {
   Arm64OperandGenerator g(this);
   Node* base = node->InputAt(0);
+  if (!base) return;
   Node* index = node->InputAt(1);
   Node* value = node->InputAt(2);
 
@@ -1030,30 +1118,61 @@ void InstructionSelector::VisitStore(Node* node) {
       }
     }
 
-    inputs[0] = g.UseRegisterOrImmediateZero(value);
+    if (node->InputCount() == 5) {
+      Node* prev = node->InputAt(3);
+      int diff = CanBePaired(prev, node, schedule_, isolate());
+      if (diff > 0) {
+        prev->AppendInput(zone(), value);
+        return;
+      } else if (diff < 0) {
+        node->AppendInput(zone(), prev->InputAt(2));
+        prev->NullAllInputs();
+      }
+    }
+
+    inputs[input_count++] = g.UseRegisterOrImmediateZero(value);
+
+    if (node->InputCount() == 6) {
+      inputs[input_count++] = g.UseRegisterOrImmediateZero(node->InputAt(5));
+      switch (opcode) {
+        case kArm64Str:
+          opcode = kArm64StrPair;
+          break;
+        case kArm64StrQ:
+          opcode = kArm64StrQPair;
+          break;
+        case kArm64StrW:
+          opcode = kArm64StrWPair;
+          break;
+        case kArm64StrCompressTagged:
+          opcode = kArm64StrCompressTaggedPair;
+          break;
+        default:
+          std::cout << opcode << "\n";
+          UNREACHABLE();
+      }
+    }
 
     if (base != nullptr && base->opcode() == IrOpcode::kLoadRootRegister) {
-      input_count = 2;
       // This will only work if {index} is a constant.
-      inputs[1] = g.UseImmediate(index);
+      inputs[input_count++] = g.UseImmediate(index);
       opcode |= AddressingModeField::encode(kMode_Root);
       Emit(opcode, 0, nullptr, input_count, inputs);
       return;
     }
 
-    inputs[1] = g.UseRegister(base);
+    inputs[input_count++] = g.UseRegister(base);
 
     if (g.CanBeImmediate(index, immediate_mode)) {
-      input_count = 3;
-      inputs[2] = g.UseImmediate(index);
+      inputs[input_count++] = g.UseImmediate(index);
       opcode |= AddressingModeField::encode(kMode_MRI);
-    } else if (TryMatchLoadStoreShift(&g, this, rep, node, index, &inputs[2],
-                                      &inputs[3])) {
-      input_count = 4;
+    } else if (TryMatchLoadStoreShift(&g, this, rep, node, index,
+                                      &inputs[input_count],
+                                      &inputs[input_count + 1])) {
+      input_count += 2;
       opcode |= AddressingModeField::encode(kMode_Operand2_R_LSL_I);
     } else {
-      input_count = 3;
-      inputs[2] = g.UseRegister(index);
+      inputs[input_count++] = g.UseRegister(index);
       opcode |= AddressingModeField::encode(kMode_MRR);
     }
 
@@ -1065,6 +1184,8 @@ void InstructionSelector::VisitStore(Node* node) {
 
     Emit(opcode, 0, nullptr, input_count, inputs);
   }
+
+  return;
 }
 
 void InstructionSelector::VisitProtectedStore(Node* node) { VisitStore(node); }
