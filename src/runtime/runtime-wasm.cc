@@ -10,6 +10,7 @@
 #include "src/execution/frames.h"
 #include "src/heap/factory.h"
 #include "src/numbers/conversions.h"
+#include "src/objects/js-promise-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/strings/unicode-inl.h"
 #include "src/trap-handler/trap-handler.h"
@@ -904,6 +905,8 @@ RUNTIME_FUNCTION(Runtime_WasmCreateResumePromise) {
            .ToHandle(&result);
   // TODO(thibaudm): Propagate exception.
   CHECK(!has_pending_exception);
+  auto result_promise = Handle<JSPromise>::cast(result);
+  isolate->OnAsyncFunctionSuspended(result_promise, result_promise);
   return *result;
 }
 
