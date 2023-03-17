@@ -16,6 +16,40 @@
       "message": "This would be the follow-up to fully fill vectors before allocating new ones. PTAL.",
       "revId": "4ae22ff20725bc7c2420b40615674fd791a7571f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52cf7d37_b99a84eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-03-17T10:42:35Z",
+      "side": 1,
+      "message": "LGTM, but I don\u0027t understand why you want to put multiple chunks into the same vector.",
+      "revId": "4ae22ff20725bc7c2420b40615674fd791a7571f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98dcb098_315a1a11",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-03-17T10:42:35Z",
+      "side": 1,
+      "message": "Why don\u0027t we just push a copy of `bytes` at the end of the vector? I don\u0027t think we receive 16000 chunks, so the vector of `bytes would not grow more than what you would like the vector below to grow. Or do you think the lower number of memcpy\u0027s when creating the final wire_bytes is worth it?",
+      "revId": "4ae22ff20725bc7c2420b40615674fd791a7571f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
