@@ -52,6 +52,24 @@
       "parentUuid": "2d7ea4e1_069f4134",
       "revId": "ca9faf8024ec138abb9c7c1c7d6bb8dd1af1de28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb1b676_52391715",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-03-17T19:58:34Z",
+      "side": 1,
+      "message": "Hello again;\n\nPPC constant pool builds seem to be broken even after a port of this CL.\n\nPPC emits a constant pool once at the end of its instructions. We then access it as such:\n- Find the instruction start\n- Add instruction size to it\n- Add constant pool offset to it (which is the offset from instruction end to CP start)\n\nHere it is in code:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/ppc/macro-assembler-ppc.cc;l\u003d1180 \n\nWould you have any suggestions on how this needs to be changed? Is our constant pool and its related pointers in two different places now?",
+      "parentUuid": "3ca4c5ec_1b678cd2",
+      "revId": "ca9faf8024ec138abb9c7c1c7d6bb8dd1af1de28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
