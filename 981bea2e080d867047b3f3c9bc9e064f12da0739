@@ -39,6 +39,30 @@
       },
       "revId": "981bea2e080d867047b3f3c9bc9e064f12da0739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e73fd06_dbe1433f",
+        "filename": "src/codegen/loong64/macro-assembler-loong64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1571527
+      },
+      "writtenOn": "2023-03-17T01:46:22Z",
+      "side": 1,
+      "message": "Resolved, thanks",
+      "parentUuid": "94b72f77_ff18762f",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "981bea2e080d867047b3f3c9bc9e064f12da0739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
