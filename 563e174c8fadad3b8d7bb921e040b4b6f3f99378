@@ -361,6 +361,30 @@
       },
       "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "903c5fd6_74cb83d9",
+        "filename": "include/v8-local-handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-17T15:22:41Z",
+      "side": 1,
+      "message": "(fwiw, I personally think we can proceed with this one here. there\u0027s good reasons to have it this way)",
+      "parentUuid": "3ed50812_3dc60cd2",
+      "range": {
+        "startLine": 300,
+        "startChar": 11,
+        "endLine": 300,
+        "endChar": 40
+      },
+      "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
