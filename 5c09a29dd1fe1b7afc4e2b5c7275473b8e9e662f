@@ -39,6 +39,30 @@
       },
       "revId": "5c09a29dd1fe1b7afc4e2b5c7275473b8e9e662f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b44028_f515b23a",
+        "filename": "src/heap/sweeper.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-17T08:51:19Z",
+      "side": 1,
+      "message": "Sgtm.\n\nNit: Does it make sense to have an explicit const for 8 as well (+comment)?",
+      "parentUuid": "48867780_662bb151",
+      "range": {
+        "startLine": 190,
+        "startChar": 51,
+        "endLine": 190,
+        "endChar": 52
+      },
+      "revId": "5c09a29dd1fe1b7afc4e2b5c7275473b8e9e662f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
