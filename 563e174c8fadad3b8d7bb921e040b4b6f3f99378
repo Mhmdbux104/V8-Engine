@@ -313,6 +313,30 @@
       },
       "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "683e6c4f_f49f4d31",
+        "filename": "include/v8-local-handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-17T14:28:11Z",
+      "side": 1,
+      "message": "How about using the regular ctor in the other cases, and here doing something like `Local\u003cT\u003e(*static_cast\u003cLocalBase\u003cT\u003e*\u003e(\u0026that))`?",
+      "parentUuid": "9b5a1925_6b51c9a6",
+      "range": {
+        "startLine": 300,
+        "startChar": 11,
+        "endLine": 300,
+        "endChar": 40
+      },
+      "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
