@@ -257,6 +257,24 @@
       "parentUuid": "c26d048f_0a25fcd1",
       "revId": "7620c8e006577864892c6b67ca3abbec58a05a22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "237919dd_6fc4326f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3708,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-03-17T14:55:16Z",
+      "side": 1,
+      "message": "Actually finished_events_ requires |callbacks_mutex_|. I think we can only keep the DCHECK for debug build, then release doesn\u0027t need to acquire |callbacks_mutex_|.",
+      "parentUuid": "8d60b80e_72105152",
+      "revId": "7620c8e006577864892c6b67ca3abbec58a05a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
