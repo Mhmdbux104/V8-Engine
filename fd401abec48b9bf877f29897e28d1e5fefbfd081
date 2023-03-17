@@ -16,6 +16,24 @@
       "message": "In general the CL LGTM but it took me quite a while to understand which job sweeps which spaces. I understand the code was like this already but since we are already here can we re-arrange that code to make it more obvious? E.g. something like:\n\n```\nif (!sweeper_-\u003eshould_sweep_non_new_spaces) {\n  // code for minor sweeping here\n} else {\n  // Sweep the space with the given index first.\n  SweepNonNewSpaces(first_space_to_sweep, first_space_to_sweep+1);\n\n  // Now help with sweeping other spaces.\n  SweepNonNewSpaces(0, kNumberOfSweepingSpaces);\n}\n```\n\nI believe this code should have the same behavior as currently but at least for me it would be much simpler to understand.",
       "revId": "fd401abec48b9bf877f29897e28d1e5fefbfd081",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdfd52ff_296bc58a",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-17T09:52:57Z",
+      "side": 1,
+      "message": "The way the loop is implemented right now is intentional to force each thread to start sweeping from a different space, then move on to the next space once the current space is done, and so on until all spaces are done. This reduces contention on the locks and helps reducing the risk that a spaces OOMs because all pages are held by sweeper tasks.\nYour proposal would break that, which I think is inadvisable.\nIn the general case it would also mean that new space is always swept last which I\u0027m pretty sure will result in OOMs.",
+      "parentUuid": "52c4599d_90586c7a",
+      "revId": "fd401abec48b9bf877f29897e28d1e5fefbfd081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
