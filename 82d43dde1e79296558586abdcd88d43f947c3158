@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8653b656_1c3f44d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-17T13:00:10Z",
+      "side": 1,
+      "message": "Cool to see this. 😊\nI haven\u0027t looked into all the details but it seems very promising.",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6de32386_1bc8b866",
@@ -43,6 +60,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5be2a489_5f0a5b30",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-17T13:00:10Z",
+      "side": 1,
+      "message": "Why do we release it to then manually delete it in line 192?\nCan\u0027t we just use `result.assumptions.get()` and let the delete be handled by `WasmCompilationResult` going out of scope?",
+      "range": {
+        "startLine": 189,
+        "startChar": 38,
+        "endLine": 189,
+        "endChar": 67
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ff51290_c1f16b27",
         "filename": "src/wasm/module-decoder-impl.h",
         "patchSetId": 5
@@ -59,6 +99,29 @@
         "startChar": 46,
         "endLine": 827,
         "endChar": 56
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89964ef5_6de1ef50",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-17T13:00:10Z",
+      "side": 1,
+      "message": "Should we document the *exact* JavaScript pattern that is detected by this function in a comment?\nI guess, the idea is to only add new `case`s in line 380 for now but as soon as we have a second pattern that is not exactly the same, it might get very difficult to maintain.",
+      "range": {
+        "startLine": 363,
+        "startChar": 1,
+        "endLine": 365,
+        "endChar": 55
       },
       "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
