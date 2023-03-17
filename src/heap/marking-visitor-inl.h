@@ -17,6 +17,7 @@
 #include "src/objects/descriptor-array.h"
 #include "src/objects/objects.h"
 #include "src/objects/property-details.h"
+#include "src/objects/shared-function-info.h"
 #include "src/objects/smi.h"
 #include "src/objects/string.h"
 #include "src/sandbox/external-pointer-inl.h"
@@ -203,7 +204,8 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitSharedFunctionInfo(
     Map map, SharedFunctionInfo shared_info) {
   if (!concrete_visitor()->ShouldVisit(shared_info)) return 0;
 
-  int size = SharedFunctionInfo::BodyDescriptor::SizeOf(map, shared_info);
+  int size =
+      BodyDescriptorOverride<SharedFunctionInfo>::SizeOf(map, shared_info);
   this->VisitMapPointer(shared_info);
   SharedFunctionInfo::BodyDescriptor::IterateBody(map, shared_info, size, this);
 

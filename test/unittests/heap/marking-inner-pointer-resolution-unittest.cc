@@ -220,7 +220,7 @@ class InnerPointerResolutionTest
         break;
       case ObjectRequest::BLACK:
         DCHECK_LE(2 * Tagged, object.size);
-        heap()->marking_state()->WhiteToBlack(
+        heap()->marking_state()->FullyMarkObjectAndAccountLiveBytes(
             HeapObject::FromAddress(object.address));
         break;
       case ObjectRequest::BLACK_AREA: {
@@ -700,8 +700,7 @@ TEST_F(InnerPointerResolutionHeapTest, UnusedRegularYoungPages) {
                      i::GarbageCollectionReason::kTesting);
     }
     MarkingState* marking_state = heap()->marking_state();
-    marking_state->WhiteToGrey(obj3);
-    marking_state->GreyToBlack(obj3);
+    marking_state->FullyMarkObjectAndAccountLiveBytes(obj3);
   }
 
   // Garbage collection should reclaim the two large objects with the weak

@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_OBJECTS_VISITING_H_
 #define V8_HEAP_OBJECTS_VISITING_H_
 
+#include "src/common/globals.h"
 #include "src/objects/fixed-array.h"
 #include "src/objects/map.h"
 #include "src/objects/objects.h"
@@ -78,6 +79,13 @@ namespace internal {
 TYPED_VISITOR_ID_LIST(FORWARD_DECLARE)
 TORQUE_VISITOR_ID_LIST(FORWARD_DECLARE)
 #undef FORWARD_DECLARE
+
+template <typename T>
+struct BodyDescriptorOverride {
+  static V8_INLINE int SizeOf(Map map, T object) {
+    return T::BodyDescriptor::SizeOf(map, object);
+  }
+};
 
 // The base class for visitors that need to dispatch on object type. The default
 // behavior of all visit functions is to iterate body of the given object using
