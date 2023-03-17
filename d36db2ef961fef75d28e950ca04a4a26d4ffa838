@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa48b384_240d1310",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-17T15:48:56Z",
+      "side": 1,
+      "message": "The diff is hard to read but basically I moved the `WasmGCLowering` to its own phase.",
+      "range": {
+        "startLine": 1532,
+        "startChar": 4,
+        "endLine": 1534,
+        "endChar": 76
+      },
+      "revId": "d36db2ef961fef75d28e950ca04a4a26d4ffa838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d7c6263_85378cf1",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2973,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-17T15:48:56Z",
+      "side": 1,
+      "message": "One step at a time. 😊",
+      "range": {
+        "startLine": 2971,
+        "startChar": 7,
+        "endLine": 2973,
+        "endChar": 58
+      },
+      "revId": "d36db2ef961fef75d28e950ca04a4a26d4ffa838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
