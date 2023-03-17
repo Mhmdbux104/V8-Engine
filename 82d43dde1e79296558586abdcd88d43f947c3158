@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "698ef235_5f22ef1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-17T19:00:16Z",
+      "side": 1,
+      "message": "Sorry, didn\u0027t come to this today. I will be OOO on Monday and potentially on Tuesday (Kita strike...), so maybe assign to someone else to review if you do not want to wait that long.",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6de32386_1bc8b866",
