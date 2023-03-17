@@ -20,6 +20,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3ac28dc7_ea423841",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-17T15:58:58Z",
+      "side": 1,
+      "message": "I cannot say much about the optimizations in the Wasm pipeline and whether they work together like that, but on a high level review, the `src/compiler/pipeline.cc` changes LGTM % nit.",
+      "revId": "d36db2ef961fef75d28e950ca04a4a26d4ffa838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd257d45_65a48762",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-17T15:58:58Z",
+      "side": 1,
+      "message": "nit: `DCHECK_NE(a, b);`",
+      "range": {
+        "startLine": 1524,
+        "startChar": 44,
+        "endLine": 1524,
+        "endChar": 46
+      },
+      "revId": "d36db2ef961fef75d28e950ca04a4a26d4ffa838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fa48b384_240d1310",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 3
