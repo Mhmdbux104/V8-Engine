@@ -578,12 +578,14 @@ class Internals {
 
   using Tagged_t = uint32_t;
   struct StaticReadOnlyRoot {
-#define DEF_ROOT(name) V8_EXPORT static const Tagged_t k##name;
-    EXPORTED_STATIC_ROOTS_PTR_LIST(DEF_ROOT)
-#undef DEF_ROOT
-
-    V8_EXPORT static const Tagged_t kFirstStringMap;
-    V8_EXPORT static const Tagged_t kLastStringMap;
+    constexpr static Tagged_t kUndefinedValue = 0x251;
+    constexpr static Tagged_t kNullValue = 0x235;
+    constexpr static Tagged_t kTrueValue = 0xdc5;
+    constexpr static Tagged_t kFalseValue = 0xde1;
+    constexpr static Tagged_t kEmptyString = 0xe0d;
+    constexpr static Tagged_t kTheHoleValue = 0x26d;
+    constexpr static Tagged_t kFirstStringMap = 0x575;
+    constexpr static Tagged_t kLastStringMap = 0x8e5;
   };
 
 #endif  // V8_STATIC_ROOTS_BOOL
