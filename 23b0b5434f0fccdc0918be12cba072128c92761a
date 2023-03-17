@@ -34,6 +34,24 @@
       "parentUuid": "6200706a_4c487443",
       "revId": "23b0b5434f0fccdc0918be12cba072128c92761a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6d04bdd_4474c6b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-17T15:32:42Z",
+      "side": 1,
+      "message": "If I compare against zero with fcmp, I don\u0027t think I can distinguish -0 from 0 -- I believe fcmp does IEE754 comparison which considers those equal?",
+      "parentUuid": "4ceaa670_42dca83c",
+      "revId": "23b0b5434f0fccdc0918be12cba072128c92761a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
