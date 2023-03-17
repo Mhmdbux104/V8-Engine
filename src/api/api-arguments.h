@@ -25,7 +25,7 @@ class CustomArgumentsBase : public Relocatable {
 template <typename T>
 class CustomArguments : public CustomArgumentsBase {
  public:
-  static constexpr int kReturnValueIndex = T::kReturnValueIndex;
+  static const int kReturnValueIndex = T::kReturnValueIndex;
   static_assert(T::kSize == sizeof(T));
 
   ~CustomArguments() override;
@@ -72,14 +72,12 @@ class PropertyCallbackArguments final
  public:
   using T = PropertyCallbackInfo<Value>;
   using Super = CustomArguments<T>;
-  static constexpr int kArgsLength = T::kArgsLength;
-  static constexpr int kThisIndex = T::kThisIndex;
-  static constexpr int kHolderIndex = T::kHolderIndex;
-  static constexpr int kDataIndex = T::kDataIndex;
-  static constexpr int kReturnValueDefaultValueIndex =
-      T::kReturnValueDefaultValueIndex;
-  static constexpr int kIsolateIndex = T::kIsolateIndex;
-  static constexpr int kShouldThrowOnErrorIndex = T::kShouldThrowOnErrorIndex;
+  static const int kArgsLength = T::kArgsLength;
+  static const int kThisIndex = T::kThisIndex;
+  static const int kHolderIndex = T::kHolderIndex;
+  static const int kDataIndex = T::kDataIndex;
+  static const int kIsolateIndex = T::kIsolateIndex;
+  static const int kShouldThrowOnErrorIndex = T::kShouldThrowOnErrorIndex;
 
   PropertyCallbackArguments(Isolate* isolate, Object data, Object self,
                             JSObject holder, Maybe<ShouldThrow> should_throw);
@@ -185,8 +183,6 @@ class FunctionCallbackArguments
 
   static constexpr int kHolderIndex = T::kHolderIndex;
   static constexpr int kDataIndex = T::kDataIndex;
-  static constexpr int kReturnValueDefaultValueIndex =
-      T::kReturnValueDefaultValueIndex;
   static constexpr int kIsolateIndex = T::kIsolateIndex;
   static constexpr int kNewTargetIndex = T::kNewTargetIndex;
 
@@ -195,6 +191,11 @@ class FunctionCallbackArguments
   static_assert(T::kImplicitArgsOffset == offsetof(T, implicit_args_));
   static_assert(T::kValuesOffset == offsetof(T, values_));
   static_assert(T::kLengthOffset == offsetof(T, length_));
+
+#ifdef V8_TARGET_ARCH_ARM64
+  static constexpr int kPaddingSlots = 1;
+  static_assert((kArgsLength + kPaddingSlots) % 2 == 0);
+#endif
 
   FunctionCallbackArguments(Isolate* isolate, Object data, Object holder,
                             HeapObject new_target, Address* argv, int argc);
