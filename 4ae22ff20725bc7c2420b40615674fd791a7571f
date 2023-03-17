@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a38c417_050b8827",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-17T12:18:12Z",
+      "side": 1,
+      "message": "As commented below, this is to keep the total number of allocated vectors small. Since we grow exponentially, it\u0027s always very small number.\nThe size and number of incoming chunks is unknown (probably also depends on the platform). We have definitely observed large 3-digit numbers of chunks.",
+      "parentUuid": "52cf7d37_b99a84eb",
+      "revId": "4ae22ff20725bc7c2420b40615674fd791a7571f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98dcb098_315a1a11",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-03-17T10:42:35Z",
       "side": 1,
       "message": "Why don\u0027t we just push a copy of `bytes` at the end of the vector? I don\u0027t think we receive 16000 chunks, so the vector of `bytes would not grow more than what you would like the vector below to grow. Or do you think the lower number of memcpy\u0027s when creating the final wire_bytes is worth it?",
+      "revId": "4ae22ff20725bc7c2420b40615674fd791a7571f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38843d0_dbb89cff",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-17T12:18:12Z",
+      "side": 1,
+      "message": "The main motivation is not creating hundreds or thousands of small vectors. Each comes with some memory overhead, and allocating and (later) deallocating them is also not for free. Additionally, as you mention, the final memcpys would become slightly more expensive.\nSince we need to copy the incoming bytes anyway, copying them into an existing vector is cheaper than allocating a new vector for each chunk.",
+      "parentUuid": "98dcb098_315a1a11",
       "revId": "4ae22ff20725bc7c2420b40615674fd791a7571f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
