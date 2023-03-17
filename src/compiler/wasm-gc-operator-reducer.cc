@@ -345,7 +345,7 @@ Reduction WasmGCOperatorReducer::ReduceWasmExternInternalize(Node* node) {
     node->Kill();
     return Replace(input);
   }
-  return NoChange();
+  return TakeStatesFromFirstControl(node);
 }
 
 Reduction WasmGCOperatorReducer::ReduceWasmTypeCast(Node* node) {
