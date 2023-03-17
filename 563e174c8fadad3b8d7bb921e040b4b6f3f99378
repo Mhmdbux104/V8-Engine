@@ -337,6 +337,30 @@
       },
       "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ed50812_3dc60cd2",
+        "filename": "include/v8-local-handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-17T15:09:05Z",
+      "side": 1,
+      "message": "There are now the following constructors:\n\n1. `Local\u003cT\u003e()`, line 240 --- public default constructor.\n2. `Local\u003cT\u003e(Local\u003cS\u003e that)`, line 243 --- public heterogeneous copy constructor, requiring `S \u003c: T`.\n3. `Local\u003cT\u003e(const LocalBase\u003cT\u003e\u0026 other)`, line 369 --- private, from appropriate handle contents (direct or indirect).\n\nIn all cases we\u0027re discussing, I\u0027m using #3. I\u0027m not sure I understand what you mean by \"using the regular ctor in the other cases\", please explain which one.\n\nI don\u0027t understand why `*static_cast\u003cLocalBase\u003cT\u003e*\u003e(\u0026that)` is better than we have here. I think it is equivalent to the heterogeneous copy constructor of `LocalBase\u003cT\u003e`.",
+      "parentUuid": "683e6c4f_f49f4d31",
+      "range": {
+        "startLine": 300,
+        "startChar": 11,
+        "endLine": 300,
+        "endChar": 40
+      },
+      "revId": "563e174c8fadad3b8d7bb921e040b4b6f3f99378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
