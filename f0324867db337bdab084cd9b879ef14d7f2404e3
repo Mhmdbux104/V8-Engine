@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b82541_ce51107b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1575192
+      },
+      "writtenOn": "2023-03-18T12:49:00Z",
+      "side": 1,
+      "message": "Please move to main Chromiumos branch. #Monorail Devs and Dan/Keith. Please remove me immediately from this branch. Including my name in this will cause you significant issues. Threaten like social engineering will not help. Remove me immediately and do not associate with me or add me or friends/colleagues to any other trials\n Dev trials are for Devs only. Monorail is a folk of an AOSP build and not legitimate as Android. It is for testing only.",
+      "revId": "f0324867db337bdab084cd9b879ef14d7f2404e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
