@@ -73,6 +73,23 @@
       },
       "revId": "21a6d3ca5664f7555c2d61bf0f4c4b09ed5e88f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2615de5e_872e6287",
+        "filename": "src/wasm/well-known-imports.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T17:09:33Z",
+      "side": 1,
+      "message": "Maybe really store this in `std::atomic`s right away and use relaxed stores under the mutex. That would avoid the `reinterpret_cast`ing above, and should make TSan happy.",
+      "revId": "21a6d3ca5664f7555c2d61bf0f4c4b09ed5e88f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
