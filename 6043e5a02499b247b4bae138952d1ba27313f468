@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55f90d2b_35153bf5",
+        "filename": "src/compiler/wasm-gc-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-20T09:54:00Z",
+      "side": 1,
+      "message": "This change causes issues with source locations (as previously it skipped some optimizations that don\u0027t preserve source locations correctly on transformations).\nI\u0027ll try to fix and depending on complexity move it to another CL to not merge unrelated things too much.",
+      "revId": "6043e5a02499b247b4bae138952d1ba27313f468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
