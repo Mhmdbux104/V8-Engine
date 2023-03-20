@@ -16,6 +16,23 @@
       "message": "Please sloooow doooown 😭",
       "revId": "00cdeffde24473267de98643b7503ad9d2c7441c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e142c0_2bc42915",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-20T13:13:31Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "00cdeffde24473267de98643b7503ad9d2c7441c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
