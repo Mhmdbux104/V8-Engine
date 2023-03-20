@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2a098a5_2ea70e2a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3616,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-03-20T04:25:47Z",
+      "side": 1,
+      "message": "I have implemented the said approach to access our CP in this CL under `macro-assembler-ppc.cc`:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/4350160\nIt is passing most of the tests, however 5 to 7 tests fail related to GC and rinfo. Essentially the `constant_pool_` value used within this function seems unchanged between different calls as it keeps the value of the previous heap object\u0027s CP even though the `pc_` value is changed correctly. The value is originally set by `void IterateBody()` under `objects-body-descriptors-inl.h`. This causes a negative offset being calculated which crashes the tests. Would you have any suggestions on what could cause it to remain unchanged?",
+      "revId": "ca9faf8024ec138abb9c7c1c7d6bb8dd1af1de28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20659ceb_75aa7305",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 5
