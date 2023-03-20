@@ -2,6 +2,7 @@
 // this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "torque-generated/class-forward-declarations.h"
 #if !V8_ENABLE_WEBASSEMBLY
 #error This header should only be included if WebAssembly is enabled.
 #endif  // !V8_ENABLE_WEBASSEMBLY
@@ -1018,6 +1019,21 @@ class WasmArray : public TorqueGeneratedWasmArray<WasmArray, WasmObject> {
   class BodyDescriptor;
 
   TQ_OBJECT_CONSTRUCTORS(WasmArray)
+};
+
+class WasmStringViewIter
+    : public TorqueGeneratedWasmStringViewIter<WasmStringViewIter, HeapObject> {
+ public:
+  static Handle<WasmStringViewIter> New(
+      Isolate* isolate, Handle<String> string,
+      AllocationType allocation_type = AllocationType::kYoung);
+
+  DECL_PRINTER(WasmStringViewIter)
+
+  class BodyDescriptor;
+
+ private:
+  TQ_OBJECT_CONSTRUCTORS(WasmStringViewIter)
 };
 
 // A wasm delimited continuation.

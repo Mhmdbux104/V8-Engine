@@ -1890,6 +1890,16 @@ Handle<WasmStruct> Factory::NewWasmStruct(const wasm::StructType* type,
   return handle(result, isolate());
 }
 
+Handle<WasmStringViewIter> Factory::NewWasmStringViewIter(
+    Handle<String> string, AllocationType allocation) {
+  Map map = *wasm_string_view_iter_map();
+  auto result = WasmStringViewIter::cast(
+      AllocateRawWithImmortalMap(map.instance_size(), allocation, map));
+  result.set_string(*string);
+  result.set_offset(0);
+  return handle(result, isolate());
+}
+
 Handle<WasmContinuationObject> Factory::NewWasmContinuationObject(
     Address jmpbuf, Handle<Foreign> managed_stack, Handle<HeapObject> parent,
     AllocationType allocation) {
