@@ -399,6 +399,8 @@ VisitorId Map::GetVisitorId(Map map) {
       return kVisitWasmSuspenderObject;
     case WASM_NULL_TYPE:
       return kVisitWasmNull;
+    case WASM_STRING_VIEW_ITER_TYPE:
+      return kVisitWasmStringViewIter;
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 #define MAKE_TQ_CASE(TYPE, Name) \

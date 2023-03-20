@@ -92,6 +92,7 @@ enum InstanceType : uint16_t;
   IF_WASM(V, WasmSuspenderObject)       \
   IF_WASM(V, WasmTypeInfo)              \
   IF_WASM(V, WasmContinuationObject)    \
+  IF_WASM(V, WasmStringViewIter)        \
   V(WeakCell)
 
 #define TORQUE_VISITOR_ID_LIST(V)     \

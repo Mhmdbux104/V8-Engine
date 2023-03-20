@@ -220,37 +220,37 @@ struct StaticReadOnlyRoot {
   static constexpr Tagged_t kAbstractInternalClassSubclass2Map = 0x1a99;
   static constexpr Tagged_t kExportedSubClass2Map = 0x1ac1;
   static constexpr Tagged_t kSortStateMap = 0x1ae9;
-  static constexpr Tagged_t kWasmStringViewIterMap = 0x1b11;
-  static constexpr Tagged_t kSloppyArgumentsElementsMap = 0x1b39;
-  static constexpr Tagged_t kStrongDescriptorArrayMap = 0x1b61;
-  static constexpr Tagged_t kTurboshaftWord32SetTypeMap = 0x1b89;
-  static constexpr Tagged_t kTurboshaftWord64SetTypeMap = 0x1bb1;
-  static constexpr Tagged_t kTurboshaftFloat64SetTypeMap = 0x1bd9;
-  static constexpr Tagged_t kInternalClassWithSmiElementsMap = 0x1c01;
-  static constexpr Tagged_t kInternalClassWithStructElementsMap = 0x1c29;
-  static constexpr Tagged_t kOrderedHashMapMap = 0x1c51;
-  static constexpr Tagged_t kOrderedHashSetMap = 0x1c79;
-  static constexpr Tagged_t kSimpleNumberDictionaryMap = 0x1ca1;
-  static constexpr Tagged_t kNameToIndexHashTableMap = 0x1cc9;
-  static constexpr Tagged_t kEmbedderDataArrayMap = 0x1cf1;
-  static constexpr Tagged_t kEphemeronHashTableMap = 0x1d19;
-  static constexpr Tagged_t kScriptContextTableMap = 0x1d41;
-  static constexpr Tagged_t kObjectBoilerplateDescriptionMap = 0x1d69;
-  static constexpr Tagged_t kCoverageInfoMap = 0x1d91;
-  static constexpr Tagged_t kSideEffectCallHandlerInfoMap = 0x1db9;
-  static constexpr Tagged_t kSideEffectFreeCallHandlerInfoMap = 0x1de1;
-  static constexpr Tagged_t kNextCallSideEffectFreeCallHandlerInfoMap = 0x1e09;
-  static constexpr Tagged_t kSourceTextModuleMap = 0x1e31;
-  static constexpr Tagged_t kSyntheticModuleMap = 0x1e59;
-  static constexpr Tagged_t kWasmApiFunctionRefMap = 0x1e81;
-  static constexpr Tagged_t kWasmCapiFunctionDataMap = 0x1ea9;
-  static constexpr Tagged_t kWasmExportedFunctionDataMap = 0x1ed1;
-  static constexpr Tagged_t kWasmInternalFunctionMap = 0x1ef9;
-  static constexpr Tagged_t kWasmJSFunctionDataMap = 0x1f21;
-  static constexpr Tagged_t kWasmResumeDataMap = 0x1f49;
-  static constexpr Tagged_t kWasmTypeInfoMap = 0x1f71;
-  static constexpr Tagged_t kWasmContinuationObjectMap = 0x1f99;
-  static constexpr Tagged_t kWasmNullMap = 0x1fc1;
+  static constexpr Tagged_t kSloppyArgumentsElementsMap = 0x1b11;
+  static constexpr Tagged_t kStrongDescriptorArrayMap = 0x1b39;
+  static constexpr Tagged_t kTurboshaftWord32SetTypeMap = 0x1b61;
+  static constexpr Tagged_t kTurboshaftWord64SetTypeMap = 0x1b89;
+  static constexpr Tagged_t kTurboshaftFloat64SetTypeMap = 0x1bb1;
+  static constexpr Tagged_t kInternalClassWithSmiElementsMap = 0x1bd9;
+  static constexpr Tagged_t kInternalClassWithStructElementsMap = 0x1c01;
+  static constexpr Tagged_t kOrderedHashMapMap = 0x1c29;
+  static constexpr Tagged_t kOrderedHashSetMap = 0x1c51;
+  static constexpr Tagged_t kSimpleNumberDictionaryMap = 0x1c79;
+  static constexpr Tagged_t kNameToIndexHashTableMap = 0x1ca1;
+  static constexpr Tagged_t kEmbedderDataArrayMap = 0x1cc9;
+  static constexpr Tagged_t kEphemeronHashTableMap = 0x1cf1;
+  static constexpr Tagged_t kScriptContextTableMap = 0x1d19;
+  static constexpr Tagged_t kObjectBoilerplateDescriptionMap = 0x1d41;
+  static constexpr Tagged_t kCoverageInfoMap = 0x1d69;
+  static constexpr Tagged_t kSideEffectCallHandlerInfoMap = 0x1d91;
+  static constexpr Tagged_t kSideEffectFreeCallHandlerInfoMap = 0x1db9;
+  static constexpr Tagged_t kNextCallSideEffectFreeCallHandlerInfoMap = 0x1de1;
+  static constexpr Tagged_t kSourceTextModuleMap = 0x1e09;
+  static constexpr Tagged_t kSyntheticModuleMap = 0x1e31;
+  static constexpr Tagged_t kWasmApiFunctionRefMap = 0x1e59;
+  static constexpr Tagged_t kWasmCapiFunctionDataMap = 0x1e81;
+  static constexpr Tagged_t kWasmExportedFunctionDataMap = 0x1ea9;
+  static constexpr Tagged_t kWasmInternalFunctionMap = 0x1ed1;
+  static constexpr Tagged_t kWasmJSFunctionDataMap = 0x1ef9;
+  static constexpr Tagged_t kWasmResumeDataMap = 0x1f21;
+  static constexpr Tagged_t kWasmTypeInfoMap = 0x1f49;
+  static constexpr Tagged_t kWasmContinuationObjectMap = 0x1f71;
+  static constexpr Tagged_t kWasmNullMap = 0x1f99;
+  static constexpr Tagged_t kWasmStringViewIterMap = 0x1fc1;
   static constexpr Tagged_t kWeakCellMap = 0x1fe9;
   static constexpr Tagged_t kNoOpInterceptorInfo = 0x2011;
   static constexpr Tagged_t kEmptyArrayList = 0x2039;
@@ -765,7 +765,7 @@ struct StaticReadOnlyRoot {
   static constexpr Tagged_t kEmptyFunctionScopeInfo = 0x61cd;
   static constexpr Tagged_t kNativeScopeInfo = 0x61f1;
   static constexpr Tagged_t kShadowRealmScopeInfo = 0x6209;
-  static constexpr Tagged_t kWasmNull = 0xfffd;
+  static constexpr Tagged_t kWasmNull = 0x6221;
 };
 
 static constexpr std::array<Tagged_t, 738> StaticReadOnlyRootsPointerTable = {
@@ -849,6 +849,7 @@ static constexpr std::array<Tagged_t, 738> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kWasmTypeInfoMap,
     StaticReadOnlyRoot::kWasmContinuationObjectMap,
     StaticReadOnlyRoot::kWasmNullMap,
+    StaticReadOnlyRoot::kWasmStringViewIterMap,
     StaticReadOnlyRoot::kWeakFixedArrayMap,
     StaticReadOnlyRoot::kWeakArrayListMap,
     StaticReadOnlyRoot::kEphemeronHashTableMap,
@@ -1489,7 +1490,6 @@ static constexpr std::array<Tagged_t, 738> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kInternalClassWithStructElementsMap,
     StaticReadOnlyRoot::kExportedSubClass2Map,
     StaticReadOnlyRoot::kSortStateMap,
-    StaticReadOnlyRoot::kWasmStringViewIterMap,
     StaticReadOnlyRoot::kAllocationSiteWithWeakNextMap,
     StaticReadOnlyRoot::kAllocationSiteWithoutWeakNextMap,
     StaticReadOnlyRoot::kconstructor_string,
