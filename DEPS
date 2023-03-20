@@ -56,7 +56,7 @@ vars = {
   'reclient_version': 're_client_version:0.96.2.d36a87c-gomaip',
 
   # GN CIPD package version.
-  'gn_version': 'git_revision:41fef642de70ecdcaaa26be96d56a0398f95abd4',
+  'gn_version': 'git_revision:77014c1590164715fff8f3f3d3c77e9ff01b4d70',
 
   # ninja CIPD package version
   # https://chrome-infra-packages.appspot.com/p/infra/3pp/tools/ninja
@@ -68,7 +68,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling Fuchsia sdk
   # and whatever else without interference from each other.
-  'fuchsia_version': 'version:12.20230319.2.1',
+  'fuchsia_version': 'version:12.20230316.3.1',
 
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling android_sdk_build-tools_version
@@ -108,9 +108,9 @@ deps = {
   'base/trace_event/common':
     Var('chromium_url') + '/chromium/src/base/trace_event/common.git' + '@' + '147f65333c38ddd1ebf554e89965c243c8ce50b3',
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'ed5a0fcb868c817a19986d127b601508e3741c71',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '38c0f80f0679af484d297d831a38050cff602483',
   'buildtools':
-    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '075950bcd521bb2b6ce4176f48c3f9bedfabe31d',
+    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + 'ac6f095ab3b7aba37198c736f7d7c929f9acdab0',
   'buildtools/clang_format/script':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/clang/tools/clang-format.git' + '@' + 'f97059df7f8b205064625cdb5f97b56668a125ef',
   'buildtools/linux64': {
@@ -134,11 +134,11 @@ deps = {
     'condition': 'host_os == "mac"',
   },
   'buildtools/third_party/libc++/trunk':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + '9b076b80036741c3a3c29ab32fb992efb30223c5',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + 'afb9e77fdffa8378151879469d7fa778c3dcac7d',
   'buildtools/third_party/libc++abi/trunk':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxxabi.git' + '@' + 'ba9dcfef05ad6e15b4b41957be9d5a424400ff52',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxxabi.git' + '@' + 'de45956e5c401cf66b5b5c6e372e1eab7e757ee2',
   'buildtools/third_party/libunwind/trunk':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libunwind.git' + '@' + 'f1f84847ad268e254597df540a0a0a5a99179299',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libunwind.git' + '@' + '2b438f460b547d91578b78714b68476e0b7778eb',
   'buildtools/win': {
     'packages': [
       {
@@ -212,7 +212,7 @@ deps = {
       'dep_type': 'cipd',
   },
   'third_party/catapult': {
-    'url': Var('chromium_url') + '/catapult.git' + '@' + 'c9f4f650cdee1690e7eec58698d27888ca67434a',
+    'url': Var('chromium_url') + '/catapult.git' + '@' + '4ca6b4649b46902814bf6cebc5c56912a63ea301',
     'condition': 'checkout_android',
   },
   'third_party/colorama/src': {
@@ -220,7 +220,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '249e9a26c13596183c16784d1e2bcae475caa380',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '3f3e2f789e27d41d3c20a555fd60a39ebd631e15',
   'third_party/fuchsia-sdk/sdk': {
     'packages': [
         {
