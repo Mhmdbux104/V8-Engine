@@ -179,6 +179,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40417456_27f078c5",
+        "filename": "src/base/platform/platform.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-20T12:35:15Z",
+      "side": 1,
+      "message": "This is the implementation Nikolaos suggested.\n\nIt will not replace `thread_stack_start`. What it will do it that on **debug builds only** (so no performance cost in production) it will verify that the value of `thread_stack_start` is still correct and crash otherwise. We can think of it as a sanity check.\nWe could also rewrite it as `DCHECK_IMPLIES(thread_stack_start, thread_stack_start \u003d\u003d ObtainCurrentThreadStackStart());` at the top of the method (before the if branch) rather than as an else branch.",
+      "parentUuid": "0d64d36d_9c4f3032",
+      "revId": "6d24a4a7305fc3cf361d86f3fa4f800721e73225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "001eebc6_5f5100b1",
         "filename": "src/base/platform/platform.h",
         "patchSetId": 10
