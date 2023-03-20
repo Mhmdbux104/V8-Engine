@@ -1762,9 +1762,6 @@ void Heap::CollectGarbage(AllocationSpace space,
     embedder_stack_state_ = StackState::kNoHeapPointers;
   }
 
-  size_t committed_memory_before = collector == GarbageCollector::MARK_COMPACTOR
-                                       ? CommittedOldGenerationMemory()
-                                       : 0;
   {
     tracer()->StartObservablePause();
     VMState<GC> state(isolate());
@@ -1825,7 +1822,7 @@ void Heap::CollectGarbage(AllocationSpace space,
 
     if (collector == GarbageCollector::MARK_COMPACTOR) {
       if (memory_reducer_ != nullptr) {
-        memory_reducer_->NotifyMarkCompact(committed_memory_before);
+        memory_reducer_->NotifyMarkCompact();
       }
       if (initial_max_old_generation_size_ < max_old_generation_size() &&
           OldGenerationSizeOfObjects() <

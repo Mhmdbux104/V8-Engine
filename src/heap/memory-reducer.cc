@@ -55,7 +55,6 @@ void MemoryReducer::TimerTask::RunInternal() {
       kTimer,
       time_ms,
       heap->CommittedOldGenerationMemory(),
-      false,
       low_allocation_rate || optimize_for_memory,
       heap->incremental_marking()->IsStopped() &&
           (heap->incremental_marking()->CanBeStarted() || optimize_for_memory),
@@ -72,8 +71,7 @@ void MemoryReducer::NotifyTimer(const Event& event) {
     DCHECK(heap()->incremental_marking()->IsStopped());
     DCHECK(v8_flags.incremental_marking);
     if (v8_flags.trace_gc_verbose) {
-      heap()->isolate()->PrintWithTimestamp("Memory reducer: started GC #%d\n",
-                                            state_.started_gcs());
+      heap()->isolate()->PrintWithTimestamp("Memory reducer: started GC\n");
     }
     heap()->StartIdleIncrementalMarking(
         GarbageCollectionReason::kMemoryReducer,
@@ -96,20 +94,12 @@ void MemoryReducer::NotifyTimer(const Event& event) {
   }
 }
 
-void MemoryReducer::NotifyMarkCompact(size_t committed_memory_before) {
+void MemoryReducer::NotifyMarkCompact() {
   const size_t committed_memory = heap()->CommittedOldGenerationMemory();
 
-  // Trigger one more GC if
-  // - this GC decreased committed memory,
-  // - there is high fragmentation,
-  const MemoryReducer::Event event{
-      MemoryReducer::kMarkCompact,
-      heap()->MonotonicallyIncreasingTimeInMs(),
-      committed_memory,
-      (committed_memory_before > committed_memory + MB) ||
-          heap()->HasHighFragmentation(),
-      false,
-      false};
+  const MemoryReducer::Event event{MemoryReducer::kMarkCompact,
+                                   heap()->MonotonicallyIncreasingTimeInMs(),
+                                   committed_memory, false, false};
   const Id old_action = state_.id();
   state_ = Step(state_, event);
   if (old_action != kWait && state_.id() == kWait) {
@@ -117,21 +107,17 @@ void MemoryReducer::NotifyMarkCompact(size_t committed_memory_before) {
     ScheduleTimer(state_.next_gc_start_ms() - event.time_ms);
   }
   if (old_action == kRun) {
+    DCHECK_EQ(state_.id(), kDone);
     if (v8_flags.trace_gc_verbose) {
-      heap()->isolate()->PrintWithTimestamp(
-          "Memory reducer: finished GC #%d (%s)\n", state_.started_gcs(),
-          state_.id() == kWait ? "will do more" : "done");
+      heap()->isolate()->PrintWithTimestamp("Memory reducer: finished GC\n");
     }
   }
 }
 
 void MemoryReducer::NotifyPossibleGarbage() {
   const MemoryReducer::Event event{MemoryReducer::kPossibleGarbage,
-                                   heap()->MonotonicallyIncreasingTimeInMs(),
-                                   0,
-                                   0,
-                                   false,
-                                   false};
+                                   heap()->MonotonicallyIncreasingTimeInMs(), 0,
+                                   false, false};
   const Id old_action = state_.id();
   state_ = Step(state_, event);
   if (old_action != kWait && state_.id() == kWait) {
@@ -164,13 +150,12 @@ MemoryReducer::State MemoryReducer::Step(const State& state,
                 state.committed_memory_at_last_run() + kCommittedMemoryDelta)) {
           return state;
         } else {
-          return State::CreateWait(0, event.time_ms + kLongDelayMs,
-                                   event.time_ms);
+          return State::CreateWait(event.time_ms + kLongDelayMs, event.time_ms);
         }
       } else {
         DCHECK_EQ(kPossibleGarbage, event.type);
         return State::CreateWait(
-            0, event.time_ms + v8_flags.gc_memory_reducer_start_delay_ms,
+            event.time_ms + v8_flags.gc_memory_reducer_start_delay_ms,
             state.last_gc_time_ms());
       }
     case kWait:
@@ -178,37 +163,23 @@ MemoryReducer::State MemoryReducer::Step(const State& state,
         case kPossibleGarbage:
           return state;
         case kTimer:
-          if (state.started_gcs() >= kMaxNumberOfGCs) {
-            return State::CreateDone(state.last_gc_time_ms(),
-                                     event.committed_memory);
-          } else if (event.can_start_incremental_gc &&
-                     (event.should_start_incremental_gc ||
-                      WatchdogGC(state, event))) {
+          if (event.can_start_incremental_gc &&
+              (event.should_start_incremental_gc || WatchdogGC(state, event))) {
             if (state.next_gc_start_ms() <= event.time_ms) {
-              return State::CreateRun(state.started_gcs() + 1);
+              return State::CreateRun();
             } else {
               return state;
             }
           } else {
-            return State::CreateWait(state.started_gcs(),
-                                     event.time_ms + kLongDelayMs,
+            return State::CreateWait(event.time_ms + kLongDelayMs,
                                      state.last_gc_time_ms());
           }
         case kMarkCompact:
-          return State::CreateWait(state.started_gcs(),
-                                   event.time_ms + kLongDelayMs, event.time_ms);
+          return State::CreateWait(event.time_ms + kLongDelayMs, event.time_ms);
       }
     case kRun:
       if (event.type == kMarkCompact) {
-        if (state.started_gcs() < kMaxNumberOfGCs &&
-            (event.next_gc_likely_to_collect_more ||
-             state.started_gcs() == 1)) {
-          return State::CreateWait(state.started_gcs(),
-                                   event.time_ms + kShortDelayMs,
-                                   event.time_ms);
-        } else {
-          return State::CreateDone(event.time_ms, event.committed_memory);
-        }
+        return State::CreateDone(event.time_ms, event.committed_memory);
       } else {
         return state;
       }
