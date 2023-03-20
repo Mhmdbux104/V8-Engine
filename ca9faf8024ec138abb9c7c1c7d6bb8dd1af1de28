@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a410cb5_132fbbf7",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3616,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-20T09:42:16Z",
+      "side": 1,
+      "message": "It looks like that might be because we pass the code.constant_pool() address into the reloc iterator which can use the outdated instruction_stream.\nFor example here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/code.cc;l\u003d190;drc\u003d23498a3ccf8d769b0cdf968da812ff0283ce3581\nCan you try to change that to pass in the constant pool offset instead of the address? I don\u0027t have a device for testing unfortunately.",
+      "parentUuid": "e2a098a5_2ea70e2a",
+      "revId": "ca9faf8024ec138abb9c7c1c7d6bb8dd1af1de28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20659ceb_75aa7305",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 5
