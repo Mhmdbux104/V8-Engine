@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab03c59f_df16f79f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-03-20T13:15:19Z",
+      "side": 1,
+      "message": "lgtm from the infra side.\n\nThis causes a change in v8-perf as well: https://chrome-internal.googlesource.com/v8/v8-perf/+/refs/heads/main/benchmarks/JetStream2/JetStream2.json#40\n\nThe flags change should be landed right before this CL to avoid any benchmark build failure.",
+      "revId": "74e07e3d7c581d75b3461e7c111153d6c55b2113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
