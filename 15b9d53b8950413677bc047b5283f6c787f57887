@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1db01ddb_bf65a5bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-20T14:06:22Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "15b9d53b8950413677bc047b5283f6c787f57887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e509781_c4a47943",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-20T14:06:22Z",
+      "side": 1,
+      "message": "For new space only sweeping, we will iterate promoted pages here and bail out on the rest.\nWhen sweeping all spaces, I want to keep a balance between iterating promoted pages and sweeping old space (i.e. a tradeoff between old space allocation and needing to finish promoted page iteration for the next minor GC). I\u0027ve seen in the past that the iteration can be relatively costly. The rest of this method cycles over spaces like before, with each thread starting at a different space, but skip new space sweeping (i.e. only iterating promoted pages when reaching new space).",
+      "range": {
+        "startLine": 113,
+        "startChar": 21,
+        "endLine": 113,
+        "endChar": 49
+      },
+      "revId": "15b9d53b8950413677bc047b5283f6c787f57887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
