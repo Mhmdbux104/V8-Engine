@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c51110ec_d8e9afae",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3616,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-03-20T14:50:24Z",
+      "side": 1,
+      "message": "It improved the result but now about 3 mjsunit tests are intermittently failing as CP register points to 0x0 (becomes a null pntr) at runtime.",
+      "parentUuid": "7deb1c15_17d196a4",
+      "revId": "ca9faf8024ec138abb9c7c1c7d6bb8dd1af1de28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20659ceb_75aa7305",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 5
