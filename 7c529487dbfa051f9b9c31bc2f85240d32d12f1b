@@ -33,6 +33,24 @@
       "message": "I\u0027m OK with this workaround, but the red bots indicate that you\u0027ll need some additional changes, which could make this approach rather cumbersome.",
       "revId": "7c529487dbfa051f9b9c31bc2f85240d32d12f1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74af17eb_5aee0b3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-20T13:05:02Z",
+      "side": 1,
+      "message": "Thanks. Yeah, the types don\u0027t match up and conversions likely require also some hackery as we need to branch on the type.\n\nI think I need to move this to `extern class` for now.\n\nWill ping when this is ready.",
+      "parentUuid": "537fb955_2ab59d7d",
+      "revId": "7c529487dbfa051f9b9c31bc2f85240d32d12f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
