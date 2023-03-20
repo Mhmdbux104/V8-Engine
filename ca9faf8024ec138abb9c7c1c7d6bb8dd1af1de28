@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "787ce0c8_c0ce0a26",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3616,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-03-20T15:49:01Z",
+      "side": 1,
+      "message": "Sorry to elaborate, CP itself is not a nullptr, the address it points to has 0x0 content which seems to be inaccessible at the time of execution and causes a segfault, but with gdb it\u0027s accessible and shows 0x0 as its content.",
+      "parentUuid": "668b9c77_89ea25fb",
+      "revId": "ca9faf8024ec138abb9c7c1c7d6bb8dd1af1de28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20659ceb_75aa7305",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 5
