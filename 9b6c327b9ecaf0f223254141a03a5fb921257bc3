@@ -16,6 +16,29 @@
       "message": "lgtm\n\nmlippautz@ ptal for src/base/platform owner",
       "revId": "9b6c327b9ecaf0f223254141a03a5fb921257bc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7863c8aa_73020f98",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-20T12:42:29Z",
+      "side": 1,
+      "message": "This is true for all the platform methods. I don\u0027t think we need this comment.",
+      "range": {
+        "startLine": 665,
+        "startChar": 2,
+        "endLine": 667,
+        "endChar": 49
+      },
+      "revId": "9b6c327b9ecaf0f223254141a03a5fb921257bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
