@@ -189,6 +189,8 @@ class GlobalSafepoint final {
 
   void AssertActive() { clients_mutex_.AssertHeld(); }
 
+  bool IsRequestedForTesting();
+
  private:
   void EnterGlobalSafepointScope(Isolate* initiator);
   void LeaveGlobalSafepointScope(Isolate* initiator);
