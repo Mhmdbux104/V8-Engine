@@ -538,6 +538,7 @@ namespace internal {
     "Unexpected token '%', ...\"%\" is not valid JSON")                        \
   T(JsonParseUnexpectedTokenStartStringWithContext,                            \
     "Unexpected token '%', \"%\"... is not valid JSON")                        \
+  T(JsonStringifyInvalidRetainer, "Retainer object too large")                 \
   T(LabelRedeclaration, "Label '%' has already been declared")                 \
   T(LabelledFunctionDeclaration,                                               \
     "Labelled function declaration not allowed as the body of a control flow " \
