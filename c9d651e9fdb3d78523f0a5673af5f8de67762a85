@@ -16,6 +16,46 @@
       "message": "PTAL.\n\nVictor for stamp on the defs.bzl file.",
       "revId": "c9d651e9fdb3d78523f0a5673af5f8de67762a85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12cd5d47_a21447f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-03-20T09:31:41Z",
+      "side": 1,
+      "message": "lgtm \u0026 thanks",
+      "revId": "c9d651e9fdb3d78523f0a5673af5f8de67762a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f2fcf2_86b1e95b",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 1982,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-03-20T09:31:41Z",
+      "side": 1,
+      "message": "nit: no sentence",
+      "range": {
+        "startLine": 1982,
+        "startChar": 18,
+        "endLine": 1982,
+        "endChar": 19
+      },
+      "revId": "c9d651e9fdb3d78523f0a5673af5f8de67762a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
