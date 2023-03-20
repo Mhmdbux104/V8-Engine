@@ -62,6 +62,7 @@ extern runtime WasmStringViewWtf8Slice(
 extern runtime WasmStringFromCodePoint(Context, Number): String;
 extern runtime WasmStringHash(NoContext, String): Smi;
 extern runtime WasmJSToWasmObject(Context, JSAny, Smi): JSAny;
+extern runtime WasmStringViewIterNew(Context, String): WasmStringViewIter;
 }
 
 namespace unsafe {
@@ -1163,7 +1164,8 @@ transitioning builtin WasmStringViewWtf16Slice(
   return string::SubString(string, Convert<uintptr>(start), clampedEnd);
 }
 builtin WasmStringAsIter(string: String): WasmStringViewIter {
-  return new WasmStringViewIter{string: string, offset: 0};
+  const context = LoadContextFromFrame();
+  return runtime::WasmStringViewIterNew(context, string);
 }
 macro IsLeadSurrogate(code: char16): bool {
   return (code & 0xfc00) == 0xd800;

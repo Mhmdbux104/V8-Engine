@@ -24,6 +24,7 @@
 #include "src/objects/foreign.h"
 #include "src/objects/heap-number.h"
 #include "src/objects/instance-type-inl.h"
+#include "src/objects/instance-type.h"
 #include "src/objects/js-generator.h"
 #include "src/objects/js-weak-refs.h"
 #include "src/objects/literal-objects-inl.h"
@@ -47,6 +48,7 @@
 #include "src/objects/turboshaft-types.h"
 #include "src/regexp/regexp.h"
 #include "src/utils/allocation.h"
+#include "torque-generated/class-forward-declarations.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/wasm-objects.h"
@@ -653,6 +655,8 @@ bool Heap::CreateLateReadOnlyMaps() {
     IF_WASM(ALLOCATE_MAP, WASM_CONTINUATION_OBJECT_TYPE,
             WasmContinuationObject::kSize, wasm_continuation_object)
     IF_WASM(ALLOCATE_MAP, WASM_NULL_TYPE, kVariableSizeSentinel, wasm_null);
+    IF_WASM(ALLOCATE_MAP, WASM_STRING_VIEW_ITER_TYPE, WasmStringViewIter::kSize,
+            wasm_string_view_iter);
 
     ALLOCATE_MAP(WEAK_CELL_TYPE, WeakCell::kSize, weak_cell)
   }
