@@ -632,6 +632,11 @@ InterpretedDeoptFrame MaglevGraphBuilder::GetDeoptFrameForEntryStackCheck() {
 }
 
 ValueNode* MaglevGraphBuilder::GetTaggedValue(ValueNode* value) {
+  if (Phi* phi = value->TryCast<Phi>()) {
+    phi->RecordUseRepr(ValueRepresentation::kTagged,
+                       iterator_.current_offset());
+  }
+
   switch (value->properties().value_representation()) {
     case ValueRepresentation::kWord64:
       UNREACHABLE();
@@ -768,6 +773,10 @@ ValueNode* MaglevGraphBuilder::GetTruncatedInt32(ValueNode* value) {
 }
 
 ValueNode* MaglevGraphBuilder::GetInt32(ValueNode* value) {
+  if (Phi* phi = value->TryCast<Phi>()) {
+    phi->RecordUseRepr(ValueRepresentation::kInt32, iterator_.current_offset());
+  }
+
   switch (value->properties().value_representation()) {
     case ValueRepresentation::kWord64:
       UNREACHABLE();
@@ -810,6 +819,11 @@ ValueNode* MaglevGraphBuilder::GetInt32(ValueNode* value) {
 
 ValueNode* MaglevGraphBuilder::GetFloat64(
     ValueNode* value, TaggedToFloat64ConversionType conversion_type) {
+  if (Phi* phi = value->TryCast<Phi>()) {
+    phi->RecordUseRepr(ValueRepresentation::kFloat64,
+                       iterator_.current_offset());
+  }
+
   switch (value->properties().value_representation()) {
     case ValueRepresentation::kWord64:
       UNREACHABLE();
@@ -2928,6 +2942,11 @@ ValueNode* MaglevGraphBuilder::GetInt32ElementIndex(ValueNode* object) {
 // TODO(victorgomes): Consider caching the values and adding an
 // uint32_alternative in node_info.
 ValueNode* MaglevGraphBuilder::GetUint32ElementIndex(ValueNode* object) {
+  if (Phi* phi = object->TryCast<Phi>()) {
+    phi->RecordUseRepr(ValueRepresentation::kUint32,
+                       iterator_.current_offset());
+  }
+
   switch (object->properties().value_representation()) {
     case ValueRepresentation::kWord64:
       UNREACHABLE();
@@ -6057,7 +6076,7 @@ void MaglevGraphBuilder::VisitJumpLoop() {
   BasicBlock* block =
       FinishBlock<JumpLoop>({}, jump_targets_[target].block_ptr());
 
-  merge_states_[target]->MergeLoop(*compilation_unit_, graph_->smi(),
+  merge_states_[target]->MergeLoop(*compilation_unit_, this, graph_->smi(),
                                    current_interpreter_frame_, block);
   block->set_predecessor_id(merge_states_[target]->predecessor_count() - 1);
 }

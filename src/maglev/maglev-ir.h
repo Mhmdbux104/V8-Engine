@@ -448,6 +448,14 @@ enum class TaggedToFloat64ConversionType : uint8_t {
   kNumberOrOddball,
 };
 
+constexpr int representation_mask_for(ValueRepresentation repr) {
+  static_assert(static_cast<int>(ValueRepresentation::kTagged) == 0);
+  static_assert(static_cast<int>(ValueRepresentation::kInt32) == 1);
+  static_assert(static_cast<int>(ValueRepresentation::kUint32) == 2);
+  static_assert(static_cast<int>(ValueRepresentation::kFloat64) == 3);
+  return 1 << static_cast<int>(repr);
+}
+
 constexpr Condition ConditionFor(Operation cond);
 
 bool FromConstantToBool(LocalIsolate* local_isolate, ValueNode* node);
@@ -923,6 +931,29 @@ class DeoptFrame {
   inline const InterpretedDeoptFrame& as_interpreted() const;
   inline const InlinedArgumentsDeoptFrame& as_inlined_arguments() const;
   inline const BuiltinContinuationDeoptFrame& as_builtin_continuation() const;
+
+  // DeoptFrame clone(Zone* zone) const {
+  //   if (type() == FrameType::kInterpretedFrame) {
+  //     return DeoptFrame(
+  //         InterpretedFrameData{interpreted_frame_data_.unit,
+  //                              interpreted_frame_data_.frame_state,
+  //                              interpreted_frame_data_.bytecode_position,
+  //                              interpreted_frame_data_.source_position},
+  //         parent_);
+  //   } else {
+  //     DCHECK_EQ(type(), FrameType::kBuiltinContinuationFrame);
+  //     base::Vector<ValueNode*> new_parameters = zone->NewVector<ValueNode*>(
+  //         builtin_continuation_frame_data_.parameters.length());
+  //     std::copy(builtin_continuation_frame_data_.parameters.begin(),
+  //               builtin_continuation_frame_data_.parameters.end(),
+  //               new_parameters.begin());
+  //     return DeoptFrame(
+  //         BuiltinContinuationFrameData{
+  //             builtin_continuation_frame_data_.builtin_id, new_parameters,
+  //             builtin_continuation_frame_data_.context},
+  //         parent_);
+  //   }
+  // }
 
  protected:
   struct InterpretedFrameData {
@@ -6124,6 +6155,11 @@ class Phi : public ValueNodeT<Phi> {
   using Node::set_input;
 
   bool is_exception_phi() const { return input_count() == 0; }
+  bool is_loop_phi() const;
+
+  bool is_backedge_offset(int i) const {
+    return is_loop_phi() && i == input_count() - 1;
+  }
 
   void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
   void MarkTaggedInputsAsDecompressing() {
@@ -6137,12 +6173,36 @@ class Phi : public ValueNodeT<Phi> {
 
   BasicBlock* predecessor_at(int i);
 
+  void RecordUseRepr(ValueRepresentation repr, int current_offset) {
+    RecordUseRepr(representation_mask_for(repr), current_offset);
+  }
+
+  void RecordUseRepr(int repr_mask, int current_offset);
+
+  bool has_use_repr(ValueRepresentation repr) {
+    return uses_repr_mask_ & representation_mask_for(repr);
+  }
+  bool has_in_loop_use_repr(ValueRepresentation repr) {
+    return in_loop_uses_repr_mask_ & representation_mask_for(repr);
+  }
+
+  int get_uses_repr_mask() { return uses_repr_mask_; }
+  int get_in_loop_uses_repr_mask() { return in_loop_uses_repr_mask_; }
+
+  void set_backedge_bound() { backedge_is_bound_ = true; }
+
  private:
   Phi** next() { return &next_; }
 
   const interpreter::Register owner_;
   Phi* next_ = nullptr;
   MergePointInterpreterFrameState* const merge_state_;
+
+  // TODO: use a smaller field for {uses_repr_mask_}.
+  int uses_repr_mask_ = 0;
+  int in_loop_uses_repr_mask_ = 0;
+  bool backedge_is_bound_ = false;
+
   friend base::ThreadedListTraits<Phi>;
 };
 
