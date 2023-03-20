@@ -584,6 +584,7 @@ void Shell::MakeDirectory(const v8::FunctionCallbackInfo<v8::Value>& args) {
 }
 
 void Shell::RemoveDirectory(const v8::FunctionCallbackInfo<v8::Value>& args) {
+  DCHECK(args.Validate());
   if (args.Length() != 1) {
     args.GetIsolate()->ThrowError("rmdir() takes one or two arguments");
     return;
@@ -598,6 +599,7 @@ void Shell::RemoveDirectory(const v8::FunctionCallbackInfo<v8::Value>& args) {
 }
 
 void Shell::SetEnvironment(const v8::FunctionCallbackInfo<v8::Value>& args) {
+  DCHECK(args.Validate());
   if (args.Length() != 2) {
     args.GetIsolate()->ThrowError("setenv() takes two arguments");
     return;
@@ -618,6 +620,7 @@ void Shell::SetEnvironment(const v8::FunctionCallbackInfo<v8::Value>& args) {
 }
 
 void Shell::UnsetEnvironment(const v8::FunctionCallbackInfo<v8::Value>& args) {
+  DCHECK(args.Validate());
   if (args.Length() != 1) {
     args.GetIsolate()->ThrowError("unsetenv() takes one argument");
     return;

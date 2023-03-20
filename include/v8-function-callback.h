@@ -123,6 +123,10 @@ class FunctionCallbackInfo {
   /** The ReturnValue for the call. */
   V8_INLINE ReturnValue<T> GetReturnValue() const;
 
+#ifdef DEBUG
+  bool Validate() const;
+#endif
+
  private:
   friend class internal::FunctionCallbackArguments;
   friend class internal::CustomArguments<FunctionCallbackInfo>;
@@ -250,6 +254,10 @@ class PropertyCallbackInfo {
    * independent of the language mode.
    */
   V8_INLINE bool ShouldThrowOnError() const;
+
+#ifdef DEBUG
+  bool Validate() const;
+#endif
 
  private:
   friend class MacroAssembler;
