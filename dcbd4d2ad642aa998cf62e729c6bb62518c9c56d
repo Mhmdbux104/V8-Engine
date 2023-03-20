@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1bef080_806b6202",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T12:11:09Z",
+      "side": 1,
+      "message": "After the previous two CLs, we can stage inlining in --future. PTAL.",
+      "revId": "dcbd4d2ad642aa998cf62e729c6bb62518c9c56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
