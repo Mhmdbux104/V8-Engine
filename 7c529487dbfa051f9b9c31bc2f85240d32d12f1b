@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9189bf5_4189297a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-20T12:27:49Z",
+      "side": 1,
+      "message": "ptal\n\nJakob, would you agree with the workaround? (Alternative is to make the class fully external, or have another branch somewhere in the generated ctor.)",
+      "revId": "7c529487dbfa051f9b9c31bc2f85240d32d12f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
