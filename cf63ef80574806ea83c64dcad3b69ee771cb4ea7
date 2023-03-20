@@ -16,6 +16,24 @@
       "message": "Nico: PTAL.\n\nMichael: FYI. I\u0027ve patched in the `BodyDescriptor::SizeOf` DCHECK from your CL locally and run the mjsunit test suite on a non-ptrcompr debug build with it, and it passed.",
       "revId": "cf63ef80574806ea83c64dcad3b69ee771cb4ea7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a7cb5cf_e534c69f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-20T19:53:35Z",
+      "side": 1,
+      "message": "It should have also crashed for SFI but I can check that separately, thanks.",
+      "parentUuid": "2ddefd0f_96a9e524",
+      "revId": "cf63ef80574806ea83c64dcad3b69ee771cb4ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
