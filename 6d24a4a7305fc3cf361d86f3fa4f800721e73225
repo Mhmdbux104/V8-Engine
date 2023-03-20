@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c1b7cf4_51a751e7",
+        "filename": "src/base/platform/platform.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1574713
+      },
+      "writtenOn": "2023-03-20T12:25:40Z",
+      "side": 1,
+      "message": "Indeed it passes for me:\n```\n❯ git cl presubmit\nRunning Python 3 presubmit commit checks ...\nNo changes in C/C++ files detected. Skipping check\nNo changes in Torque files detected. Skipping check\nNo changes in JavaScript files detected. Skipping check\nTotal violating files: 0\nPresubmit checks took 5.3s to calculate.\nPython 3 presubmit checks passed.\n```\nI\u0027ll add the newlines.",
+      "parentUuid": "c3132a0b_118fa7bf",
+      "revId": "6d24a4a7305fc3cf361d86f3fa4f800721e73225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d71d10d_c09d2d10",
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "In that case I don\u0027t have a preference here. We can add the DCHECK. Victor, I leave that up to you.",
       "parentUuid": "7909795a_0c731ae4",
+      "revId": "6d24a4a7305fc3cf361d86f3fa4f800721e73225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d64d36d_9c4f3032",
+        "filename": "src/base/platform/platform.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1574713
+      },
+      "writtenOn": "2023-03-20T12:25:40Z",
+      "side": 1,
+      "message": "Hey guys! I am sorry, but I don\u0027t follow what you suggest. Do you suggest this?\n```\nStack::StackSlot Stack::GetStackStart() {\n  if (!thread_stack_start) {\n    thread_stack_start \u003d ObtainCurrentThreadStackStart();\n  } else {\n    DCHECK_EQ(thread_stack_start, ObtainCurrentThreadStackStart());\n  }\n  return thread_stack_start;\n}\n```\nSo that if the `thread_stack_start` differs from the one returned from the `ObtainCurrentThreadStackStart()` then it should be replaced with it?",
+      "parentUuid": "df4b9e2d_1ed81e9f",
       "revId": "6d24a4a7305fc3cf361d86f3fa4f800721e73225",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
