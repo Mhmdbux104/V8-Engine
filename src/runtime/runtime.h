@@ -652,6 +652,7 @@ namespace internal {
   F(WasmStringEncodeWtf16, 6, 1)      \
   F(WasmStringEncodeWtf8Array, 4, 1)  \
   F(WasmStringAsWtf8, 1, 1)           \
+  F(WasmStringViewIterNew, 2, 1)      \
   F(WasmStringViewWtf8Encode, 6, 1)   \
   F(WasmStringViewWtf8Slice, 3, 1)    \
   F(WasmStringFromCodePoint, 1, 1)    \
