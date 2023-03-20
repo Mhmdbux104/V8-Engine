@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "177f6cd4_df2b69b8",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-20T15:50:16Z",
+      "side": 1,
+      "message": "I guess this is okay for now? If not, please let me know!",
+      "range": {
+        "startLine": 1168,
+        "startChar": 18,
+        "endLine": 1168,
+        "endChar": 38
+      },
+      "revId": "a44ed03d52ba607a4ac89d854363a1e396ef6756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
