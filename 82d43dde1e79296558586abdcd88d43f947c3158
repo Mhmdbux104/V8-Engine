@@ -187,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1640f5f0_5e666c87",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T16:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42187dcb_559d81c0",
+      "range": {
+        "startLine": 189,
+        "startChar": 38,
+        "endLine": 189,
+        "endChar": 67
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad64c88f_f1e7863c",
@@ -204,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbded777_2c44b8eb",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T16:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad64c88f_f1e7863c",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2831b174_0dc4daf2",
@@ -217,6 +259,24 @@
       "writtenOn": "2023-03-20T14:24:25Z",
       "side": 1,
       "message": "How about a tracing flag, so we can observe which imports are handled here?\nMaybe we should even add a message test then to verify that the right things happen. That could just be a copy of the mjsunit tests, or we move the mjsunit test over.",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea695b0_8f15bca9",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T16:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2831b174_0dc4daf2",
       "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -285,6 +345,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5f8638a_5229f48f",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T16:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27e41b09_ce72b97b",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89964ef5_6de1ef50",
@@ -349,6 +427,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9f9452e_61e56fe3",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T16:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cbb1213_3259a343",
+      "range": {
+        "startLine": 363,
+        "startChar": 1,
+        "endLine": 365,
+        "endChar": 55
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b5e5e8_353abc55",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T16:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b87b3290_963aed9d",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9816b48_cd9801c8",
@@ -362,6 +482,30 @@
       "writtenOn": "2023-03-20T14:24:25Z",
       "side": 1,
       "message": "We should be consistent: Either use early returns everywhere (also for the `IsStringRef` checks), or use a single condition for this final check, checking parameter count, return count, and whether they are stringrefs.",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 76
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af115ba_d9d81715",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T16:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9816b48_cd9801c8",
       "range": {
         "startLine": 383,
         "startChar": 0,
@@ -395,6 +539,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db11680_0bbadd69",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T16:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "877d0baa_f9ce9477",
+      "range": {
+        "startLine": 400,
+        "startChar": 6,
+        "endLine": 401,
+        "endChar": 27
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "819d6623_1c8f4d77",
@@ -408,6 +576,24 @@
       "writtenOn": "2023-03-20T14:24:25Z",
       "side": 1,
       "message": "As checking assumptions is an expensive operation (especially the mutex), we should only pass a non-nullptr if there were any assumptions. We should thus `DCHECK(!assumptions-\u003eempty());` here (and potentially fix callers that currently violate this).\n\nAlso, we assume that assumptions are only used for TurboFan code (see mention of \"TopTier\" below), so we should also `DCHECK` the `code-\u003etier()`.",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07afe6e7_fb4639ab",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T16:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "819d6623_1c8f4d77",
       "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -429,6 +615,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47dc171_ffbe93eb",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T16:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27a7aec7_ef429b4b",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6910afa_4721dedf",
@@ -442,6 +646,24 @@
       "writtenOn": "2023-03-20T14:24:25Z",
       "side": 1,
       "message": "`writer-\u003eWriteVector(import_statuses_)`?",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f2d5bb_7b9edc86",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T16:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6910afa_4721dedf",
       "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -469,6 +691,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e56c7894_fb863c02",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T16:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1ea28d5_a627e403",
+      "range": {
+        "startLine": 759,
+        "startChar": 0,
+        "endLine": 764,
+        "endChar": 3
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "addc7e3f_25fe4dae",
@@ -486,6 +732,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0114d83_fa149f8b",
+        "filename": "src/wasm/well-known-imports.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T16:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "addc7e3f_25fe4dae",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa2b0e32_648ae36a",
@@ -499,6 +763,30 @@
       "writtenOn": "2023-03-20T14:24:25Z",
       "side": 1,
       "message": "I thought we have the convention to *not* have such type aliases as they don\u0027t prevent type confusion. I see two alternatives:\n1) Use a standard array of atomics (`std::unique_ptr\u003cstd::atomic\u003cuint8_t\u003e[]\u003e`), or\n2) Have a custom `WellKnownImport` class that wraps a `std::atomic\u003cuint8_t\u003e`.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 49
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7254433_2d26dbaa",
+        "filename": "src/wasm/well-known-imports.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T16:18:14Z",
+      "side": 1,
+      "message": "Done.\n(These definitions were just meant as a way to write the `static_assert`, but I can solve that differently.)",
+      "parentUuid": "fa2b0e32_648ae36a",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -532,6 +820,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d619c3ae_b9752bfa",
+        "filename": "src/wasm/well-known-imports.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T16:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16a41d76_a3c99171",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 73
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1759093_2ed1d50c",
@@ -545,6 +857,24 @@
       "writtenOn": "2023-03-20T14:24:25Z",
       "side": 1,
       "message": "In an API, prefer to pass a container-agnostic view, in this case `base::Vector\u003cWellKnownImport\u003e`. That can be cheaper, allows for different data structures at the call site(s) and avoids aliasing / escaping problems.",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6671dc41_915c71dd",
+        "filename": "src/wasm/well-known-imports.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T16:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1759093_2ed1d50c",
       "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -566,6 +896,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "376b0220_ab977770",
+        "filename": "src/wasm/well-known-imports.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T16:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c54ba14a_5582dbe6",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c75dbf9_3a1a2054",
@@ -579,6 +927,24 @@
       "writtenOn": "2023-03-20T14:24:25Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa3bd52_461583b4",
+        "filename": "src/wasm/well-known-imports.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T16:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c75dbf9_3a1a2054",
       "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -600,6 +966,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e882d1e4_c8c80b76",
+        "filename": "src/wasm/well-known-imports.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T16:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45bf60f5_333de75f",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c129b1d_80913d61",
@@ -617,6 +1001,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "685f9c1d_e0e2d8d5",
+        "filename": "src/wasm/well-known-imports.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T16:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c129b1d_80913d61",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "397d513a_8c564785",
@@ -630,6 +1032,30 @@
       "writtenOn": "2023-03-20T14:24:25Z",
       "side": 1,
       "message": "Just wondering: `w_w`? Not `s_s`?",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "019fe11c_14e0c644",
+        "filename": "test/mjsunit/wasm/recognize-imports.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T16:18:14Z",
+      "side": 1,
+      "message": "value-type.h defines that `s` is `kSimd128` and `w` is `kString`. (The shorthand conventions are a bit of a mess since we left the days of i/l/f/d being all there was, but this one kind of fits when you think of \"word(s)\".)",
+      "parentUuid": "397d513a_8c564785",
       "range": {
         "startLine": 10,
         "startChar": 4,
