@@ -287,14 +287,12 @@ int main(int argc, char** argv) {
 
       blob = CreateSnapshotDataBlob(isolate, embed_script.get());
 
-      // At this point, the Isolate has been torn down but the embedded blob
-      // is still alive (we called DisableEmbeddedBlobRefcounting above).
-      // That's fine as far as the embedded file writer is concerned.
       WriteEmbeddedFile(&embedded_writer);
 
       if (i::v8_flags.static_roots_src) {
         i::StaticRootsTableGen::write(i_isolate, i::v8_flags.static_roots_src);
       }
+      isolate->Dispose();
     }
 
     if (warmup_script) {
@@ -309,7 +307,6 @@ int main(int argc, char** argv) {
     snapshot_writer.WriteSnapshot(blob);
     delete[] blob.data;
   }
-  i::FreeCurrentEmbeddedBlob();
 
   v8::V8::Dispose();
   v8::V8::DisposePlatform();
