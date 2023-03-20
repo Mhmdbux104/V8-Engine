@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ddefd0f_96a9e524",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T19:40:05Z",
+      "side": 1,
+      "message": "Nico: PTAL.\n\nMichael: FYI. I\u0027ve patched in the `BodyDescriptor::SizeOf` DCHECK from your CL locally and run the mjsunit test suite on a non-ptrcompr debug build with it, and it passed.",
+      "revId": "cf63ef80574806ea83c64dcad3b69ee771cb4ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
