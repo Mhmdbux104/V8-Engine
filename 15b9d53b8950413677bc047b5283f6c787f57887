@@ -39,6 +39,30 @@
       },
       "revId": "15b9d53b8950413677bc047b5283f6c787f57887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ecce825_896f53cb",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-20T14:19:32Z",
+      "side": 1,
+      "message": "I see. Can we add comments in this function that explain the motivation for the ordering as well? Otherwise it\u0027s hard to figure this out in the future.\n\nMaybe also mention that minor/major sweeping is interleaved at the top as well.",
+      "parentUuid": "6e509781_c4a47943",
+      "range": {
+        "startLine": 113,
+        "startChar": 21,
+        "endLine": 113,
+        "endChar": 49
+      },
+      "revId": "15b9d53b8950413677bc047b5283f6c787f57887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
