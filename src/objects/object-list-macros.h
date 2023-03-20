@@ -290,6 +290,7 @@ class ZoneForwardList;
   IF_WASM(V, WasmSuspenderObject)               \
   IF_WASM(V, WasmContinuationObject)            \
   IF_WASM(V, WasmNull)                          \
+  IF_WASM(V, WasmStringViewIter)                \
   V(WeakFixedArray)                             \
   V(WeakArrayList)                              \
   V(WeakCell)                                   \

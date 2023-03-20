@@ -1020,6 +1020,21 @@ class WasmArray : public TorqueGeneratedWasmArray<WasmArray, WasmObject> {
   TQ_OBJECT_CONSTRUCTORS(WasmArray)
 };
 
+class WasmStringViewIter
+    : public TorqueGeneratedWasmStringViewIter<WasmStringViewIter, HeapObject> {
+ public:
+  static Handle<WasmStringViewIter> New(
+      Isolate* isolate, Handle<String> string,
+      AllocationType allocation_type = AllocationType::kYoung);
+
+  DECL_PRINTER(WasmStringViewIter)
+
+  class BodyDescriptor;
+
+ private:
+  TQ_OBJECT_CONSTRUCTORS(WasmStringViewIter)
+};
+
 // A wasm delimited continuation.
 class WasmContinuationObject
     : public TorqueGeneratedWasmContinuationObject<WasmContinuationObject,

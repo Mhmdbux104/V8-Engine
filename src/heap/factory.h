@@ -674,7 +674,9 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   Handle<WasmContinuationObject> NewWasmContinuationObject(
       Address jmpbuf, Handle<Foreign> managed_stack, Handle<HeapObject> parent,
       AllocationType allocation = AllocationType::kYoung);
-
+  Handle<WasmStringViewIter> NewWasmStringViewIter(
+      Handle<String> string,
+      AllocationType allocation = AllocationType::kYoung);
   Handle<SharedFunctionInfo> NewSharedFunctionInfoForWasmExportedFunction(
       Handle<String> name, Handle<WasmExportedFunctionData> data);
   Handle<SharedFunctionInfo> NewSharedFunctionInfoForWasmJSFunction(

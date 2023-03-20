@@ -1747,6 +1747,14 @@ void DecodeI64ExceptionValue(Handle<FixedArray> encoded_values,
 }
 
 // static
+Handle<WasmStringViewIter> WasmStringViewIter::New(
+    Isolate* isolate, Handle<String> string, AllocationType allocation_type) {
+  Handle<WasmStringViewIter> result =
+      isolate->factory()->NewWasmStringViewIter(string, allocation_type);
+  return result;
+}
+
+// static
 Handle<WasmContinuationObject> WasmContinuationObject::New(
     Isolate* isolate, std::unique_ptr<wasm::StackMemory> stack,
     wasm::JumpBuffer::StackState state, Handle<HeapObject> parent,

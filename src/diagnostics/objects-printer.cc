@@ -2122,6 +2122,11 @@ void WasmArray::WasmArrayPrint(std::ostream& os) {
   os << "\n";
 }
 
+void WasmStringViewIter::WasmStringViewIterPrint(std::ostream& os) {
+  PrintHeader(os, "WasmStringViewIter");
+  os << "\n";
+}
+
 void WasmContinuationObject::WasmContinuationObjectPrint(std::ostream& os) {
   PrintHeader(os, "WasmContinuationObject");
   os << "\n - parent: " << parent();
