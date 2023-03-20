@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6114c1b_7f1f0339",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T13:53:18Z",
+      "side": 1,
+      "message": "Thanks, LGTM with a nit.",
+      "revId": "de6c9e156b0e7951976ff4771e491ac8c6e393f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "690173ca_22906b4a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5942,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T13:53:18Z",
+      "side": 1,
+      "message": "nit: this pattern causes an unnecessary addition in the last iteration (when the `GotoIf` isn\u0027t taken). Luckily it\u0027s just as easy to write:\n```\n  Node* end_condition \u003d \n      gasm_-\u003eUint32LessThanOrEqual(src_end_index, loop.PhiAt(0);\n  gasm_-\u003eGotoIf(end_condition, \u0026end);\n  gasm_-\u003eGoto(\u0026loop,\n              gasm_-\u003eInt32Add(loop.PhiAt(0), Int32Constant(1)),\n              gasm_-\u003eInt32Add(loop.PhiAt(0), Int32Constant(1)));\n```\nSame below (around 5957).",
+      "range": {
+        "startLine": 5939,
+        "startChar": 4,
+        "endLine": 5942,
+        "endChar": 22
+      },
+      "revId": "de6c9e156b0e7951976ff4771e491ac8c6e393f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
