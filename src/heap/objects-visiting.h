@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_OBJECTS_VISITING_H_
 #define V8_HEAP_OBJECTS_VISITING_H_
 
+#include "src/common/globals.h"
 #include "src/objects/fixed-array.h"
 #include "src/objects/map.h"
 #include "src/objects/objects.h"
