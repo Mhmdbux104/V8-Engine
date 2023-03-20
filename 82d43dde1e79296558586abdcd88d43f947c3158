@@ -98,6 +98,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f9393e_a917ef36",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T12:09:20Z",
+      "side": 1,
+      "message": "See the sequence in lines 190/191:\n(1) AddCompiledCode(std::move(result))\n(2) PublishCode(..., assumptions)\nSo we need `assumptions` to survive `result`.\n(I have a plan to refactor this to make it nicer, but haven\u0027t done that before this CL.)",
+      "parentUuid": "5be2a489_5f0a5b30",
+      "range": {
+        "startLine": 189,
+        "startChar": 38,
+        "endLine": 189,
+        "endChar": 67
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ff51290_c1f16b27",
@@ -134,6 +158,30 @@
       "writtenOn": "2023-03-17T13:00:10Z",
       "side": 1,
       "message": "Should we document the *exact* JavaScript pattern that is detected by this function in a comment?\nI guess, the idea is to only add new `case`s in line 380 for now but as soon as we have a second pattern that is not exactly the same, it might get very difficult to maintain.",
+      "range": {
+        "startLine": 363,
+        "startChar": 1,
+        "endLine": 365,
+        "endChar": 55
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cbb1213_3259a343",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-20T12:09:20Z",
+      "side": 1,
+      "message": "Correct, only the `switch` will need extensions, but adding some comments here is a good suggestion. Will do.",
+      "parentUuid": "89964ef5_6de1ef50",
       "range": {
         "startLine": 363,
         "startChar": 1,
