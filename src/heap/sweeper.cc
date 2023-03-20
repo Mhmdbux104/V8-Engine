@@ -105,16 +105,25 @@ class Sweeper::SweeperJob final : public JobTask {
     const int offset = delegate->GetTaskId();
     DCHECK_LT(offset, concurrent_sweepers_.size());
     ConcurrentSweeper& concurrent_sweeper = concurrent_sweepers_[offset];
+    if (sweeper_->IsSweepingDoneForSpace(NEW_SPACE)) {
+      TRACE_GC_EPOCH(
+          tracer_, sweeper_->GetTracingScope(NEW_SPACE, is_joining_thread),
+          is_joining_thread ? ThreadKind::kMain : ThreadKind::kBackground);
+      if (!concurrent_sweeper.ConcurrentSweepSpace(NEW_SPACE, delegate)) return;
+      if (!sweeper_->should_sweep_non_new_spaces_) {
+        concurrent_sweeper.ConcurrentSweepForRememberedSet(delegate);
+        return;
+      }
+    }
     if (offset > 0) {
       if (!SweepNonNewSpaces(concurrent_sweeper, delegate, is_joining_thread,
                              offset, kNumberOfSweepingSpaces))
         return;
     }
-    {
+    if (sweeper_->IsIteratingPromotedPages()) {
       TRACE_GC_EPOCH(
           tracer_, sweeper_->GetTracingScope(NEW_SPACE, is_joining_thread),
           is_joining_thread ? ThreadKind::kMain : ThreadKind::kBackground);
-      if (!concurrent_sweeper.ConcurrentSweepSpace(NEW_SPACE, delegate)) return;
       if (!concurrent_sweeper.ConcurrentSweepForRememberedSet(delegate)) return;
     }
     if (!SweepNonNewSpaces(concurrent_sweeper, delegate, is_joining_thread, 1,
@@ -125,7 +134,7 @@ class Sweeper::SweeperJob final : public JobTask {
   bool SweepNonNewSpaces(ConcurrentSweeper& concurrent_sweeper,
                          JobDelegate* delegate, bool is_joining_thread,
                          int first_space_index, int last_space_index) {
-    if (!sweeper_->should_sweep_non_new_spaces_) return true;
+    DCHECK(sweeper_->should_sweep_non_new_spaces_);
     TRACE_GC_EPOCH(
         tracer_, sweeper_->GetTracingScope(OLD_SPACE, is_joining_thread),
         is_joining_thread ? ThreadKind::kMain : ThreadKind::kBackground);
