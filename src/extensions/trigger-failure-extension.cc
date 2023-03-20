@@ -41,19 +41,19 @@ TriggerFailureExtension::GetNativeFunctionTemplate(v8::Isolate* isolate,
 
 
 void TriggerFailureExtension::TriggerCheckFalse(
-    const v8::FunctionCallbackInfo<v8::Value>& args) {
+    const v8::FunctionCallbackInfo<v8::Value>& info) {
   CHECK(false);
 }
 
 
 void TriggerFailureExtension::TriggerAssertFalse(
-    const v8::FunctionCallbackInfo<v8::Value>& args) {
+    const v8::FunctionCallbackInfo<v8::Value>& info) {
   DCHECK(false);
 }
 
 
 void TriggerFailureExtension::TriggerSlowAssertFalse(
-    const v8::FunctionCallbackInfo<v8::Value>& args) {
+    const v8::FunctionCallbackInfo<v8::Value>& info) {
   SLOW_DCHECK(false);
 }
 

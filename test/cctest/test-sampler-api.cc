@@ -74,7 +74,8 @@ class SamplingTestHelper {
   }
 
  private:
-  static void CollectSample(const v8::FunctionCallbackInfo<v8::Value>& args) {
+  static void CollectSample(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  DCHECK(info.Validate());
     instance_->DoCollectSample();
   }
 
