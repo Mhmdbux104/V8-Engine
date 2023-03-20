@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e1ad8b_77dc4fa5",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-03-20T12:45:00Z",
+      "side": 1,
+      "message": "As discussed in the meeting, I think we could fairly easily more accurately collect this information by keeping track of exact information across blocks (jumps and merges). That could help if there\u0027s only a call on an infrequently used branch.\n\nIt\u0027s fine to do this as a follow-up though.",
+      "revId": "fb05638c454db2879849867cf2fbd7495a87743e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
