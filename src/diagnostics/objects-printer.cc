@@ -20,6 +20,7 @@
 #include "src/regexp/regexp.h"
 #include "src/snapshot/embedded/embedded-data.h"
 #include "src/utils/ostreams.h"
+#include "torque-generated/class-forward-declarations.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/debug/debug-wasm-objects-inl.h"
@@ -2119,6 +2120,11 @@ void WasmArray::WasmArrayPrint(std::ostream& os) {
     case wasm::kVoid:
       UNREACHABLE();
   }
+  os << "\n";
+}
+
+void WasmStringViewIter::WasmStringViewIterPrint(std::ostream& os) {
+  PrintHeader(os, "WasmStringViewIter");
   os << "\n";
 }
 

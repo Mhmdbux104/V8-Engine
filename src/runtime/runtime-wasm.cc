@@ -826,6 +826,14 @@ RUNTIME_FUNCTION(Runtime_WasmArrayNewSegment) {
   }
 }
 
+RUNTIME_FUNCTION(Runtime_WasmStringViewIterNew) {
+  HandleScope scope(isolate);
+  DCHECK(args[0].IsContext());
+  Handle<String> string(String::cast(args[1]), isolate);
+  Handle<WasmStringViewIter> iter = WasmStringViewIter::New(isolate, string);
+  return *iter;
+}
+
 namespace {
 // Synchronize the stack limit with the active continuation for stack-switching.
 // This can be done before or after changing the stack pointer itself, as long
