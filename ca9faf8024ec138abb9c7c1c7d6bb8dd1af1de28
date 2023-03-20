@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "668b9c77_89ea25fb",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3616,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-03-20T12:58:00Z",
+      "side": 1,
+      "message": "So use `code.constant_pool_offset()` instead? unfortunately issue remains. This is is also reproducible on the simulator, you will just need to checkout this CL and cherry pick my patch above. Would you have any other suggestions for me to try?",
+      "parentUuid": "7a410cb5_132fbbf7",
+      "revId": "ca9faf8024ec138abb9c7c1c7d6bb8dd1af1de28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20659ceb_75aa7305",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 5
