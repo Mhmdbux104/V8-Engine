@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20d387f4_5b50f24a",
+        "filename": "src/profiler/heap-snapshot-generator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-20T18:46:09Z",
+      "side": 1,
+      "message": "Can we write this without c-style case?",
+      "range": {
+        "startLine": 132,
+        "startChar": 38,
+        "endLine": 132,
+        "endChar": 46
+      },
+      "revId": "abc9ea457d88fa9d3c26c22abe2832d9975cad2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
