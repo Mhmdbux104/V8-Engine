@@ -16,6 +16,46 @@
       "message": "Thanks for the reviews! Comments addressed, PTAL.",
       "revId": "21a6d3ca5664f7555c2d61bf0f4c4b09ed5e88f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ed0c4e_6a030764",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T16:35:57Z",
+      "side": 1,
+      "message": "Thanks, looking good now! One comment about the TODO, but that\u0027s for future work. Feel free to slightly rewrite the TODO, but that\u0027s up to you.",
+      "revId": "21a6d3ca5664f7555c2d61bf0f4c4b09ed5e88f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af0f3aa_ef25c62e",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T16:35:57Z",
+      "side": 1,
+      "message": "Stack-allocating sounds good, and is what\u0027s already happening here. Returning by value from `ExecuteCompilation` looks right, hopefully you don\u0027t plan to change that.\nWhat we could change is not passing it by value to `AddCompiledCode`, but by const reference. AFAICT we copy out all required bytes anyway, so no reason to pass ownership.",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 76
+      },
+      "revId": "21a6d3ca5664f7555c2d61bf0f4c4b09ed5e88f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
