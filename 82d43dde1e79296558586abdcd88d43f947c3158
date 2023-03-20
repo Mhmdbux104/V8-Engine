@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6363212f_6d67a1cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "Thanks, the general design makes sense. I left a number of comments and will take another look once you addressed / answered them.",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6de32386_1bc8b866",
@@ -65,6 +82,30 @@
       "writtenOn": "2023-03-17T12:36:10Z",
       "side": 1,
       "message": "This and the next function were only moved around (pulled up from the subclass).\n(`WellKnown_StringToLowerCaseStringref` in 6472 is new.)",
+      "range": {
+        "startLine": 6433,
+        "startChar": 23,
+        "endLine": 6433,
+        "endChar": 56
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42318e0d_f62e0e70",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6433,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6de32386_1bc8b866",
       "range": {
         "startLine": 6433,
         "startChar": 23,
@@ -124,6 +165,64 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42187dcb_559d81c0",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "Ack, this looks a bit error-prone. Can we add a little comment for now, and maybe a TODO?",
+      "parentUuid": "26f9393e_a917ef36",
+      "range": {
+        "startLine": 189,
+        "startChar": 38,
+        "endLine": 189,
+        "endChar": 67
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad64c88f_f1e7863c",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "Is this for tests only? If so, please add a little comment.",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2831b174_0dc4daf2",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "How about a tracing flag, so we can observe which imports are handled here?\nMaybe we should even add a message test then to verify that the right things happen. That could just be a copy of the mjsunit tests, or we move the mjsunit test over.",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ff51290_c1f16b27",
         "filename": "src/wasm/module-decoder-impl.h",
         "patchSetId": 5
@@ -141,6 +240,47 @@
         "endLine": 827,
         "endChar": 56
       },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae0ce5e_a19a8b92",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "This location looks fine. Just when we know the number of imported functions.",
+      "parentUuid": "5ff51290_c1f16b27",
+      "range": {
+        "startLine": 827,
+        "startChar": 46,
+        "endLine": 827,
+        "endChar": 56
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e41b09_ce72b97b",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "I thought we typically skip imports that are included in the header file already? But not important, and not applied consistently anyway (see `wasm-value.h`)...",
       "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -187,6 +327,314 @@
         "startChar": 1,
         "endLine": 365,
         "endChar": 55
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b87b3290_963aed9d",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "Why don\u0027t we return the `WellKnownImport` instead of using an out-parameter? Again, this would avoid aliasing and escaping problems (if this method is not inlined), and makes it easier to know the value of the field after invoking this method.\n\nWe would need to return `WellKnownImport::kGeneric` in a lot of places, so if this repetition was the reason for the out-parameter, you could either define another constant in the method for that, or return a `base::Optional\u003cWellKnownImport::kGeneric\u003e`, have `return {}` for the early returns, and use `.valueOr(WellKnownImport::kGeneric)` at the call site.",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9816b48_cd9801c8",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "We should be consistent: Either use early returns everywhere (also for the `IsStringRef` checks), or use a single condition for this final check, checking parameter count, return count, and whether they are stringrefs.",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 76
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "877d0baa_f9ce9477",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "nit: These two are the default values, so can be skipped.",
+      "range": {
+        "startLine": 400,
+        "startChar": 6,
+        "endLine": 401,
+        "endChar": 27
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "819d6623_1c8f4d77",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "As checking assumptions is an expensive operation (especially the mutex), we should only pass a non-nullptr if there were any assumptions. We should thus `DCHECK(!assumptions-\u003eempty());` here (and potentially fix callers that currently violate this).\n\nAlso, we assume that assumptions are only used for TurboFan code (see mention of \"TopTier\" below), so we should also `DCHECK` the `code-\u003etier()`.",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a7aec7_ef429b4b",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "Proposal: `for (auto [index, wki] \u003d ...)` (isn\u0027t that beautiful?)",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6910afa_4721dedf",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "`writer-\u003eWriteVector(import_statuses_)`?",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1ea28d5_a627e403",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "This could be `reader-\u003eReadVector\u003cWellKnownImport\u003e(imported)`, and then passed to `Initialize` as a `base::Vector` (non-owning).",
+      "range": {
+        "startLine": 759,
+        "startChar": 0,
+        "endLine": 764,
+        "endChar": 3
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "addc7e3f_25fe4dae",
+        "filename": "src/wasm/well-known-imports.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "We discussed that it would be better to switch all statuses to generic at this point, to avoid repeatedly removing (and potentially re-creating) all TurboFan code. As that\u0027s easy to do, can we do it right away?",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa2b0e32_648ae36a",
+        "filename": "src/wasm/well-known-imports.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "I thought we have the convention to *not* have such type aliases as they don\u0027t prevent type confusion. I see two alternatives:\n1) Use a standard array of atomics (`std::unique_ptr\u003cstd::atomic\u003cuint8_t\u003e[]\u003e`), or\n2) Have a custom `WellKnownImport` class that wraps a `std::atomic\u003cuint8_t\u003e`.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 49
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16a41d76_a3c99171",
+        "filename": "src/wasm/well-known-imports.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "This should be `statuses_ \u003d std::make_unique\u003cWellKnownImport[]\u003e(size)`, which default-initializes the elements (in this case to `0`), so the second line is not needed (maybe add a `static_assert` that `kUninstantiated` is the 0-value).",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 73
+      },
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1759093_2ed1d50c",
+        "filename": "src/wasm/well-known-imports.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "In an API, prefer to pass a container-agnostic view, in this case `base::Vector\u003cWellKnownImport\u003e`. That can be cheaper, allows for different data structures at the call site(s) and avoids aliasing / escaping problems.",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c54ba14a_5582dbe6",
+        "filename": "src/wasm/well-known-imports.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "nit: `const`?",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c75dbf9_3a1a2054",
+        "filename": "src/wasm/well-known-imports.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45bf60f5_333de75f",
+        "filename": "src/wasm/well-known-imports.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "Passing the native module here feels unnatural. We need at least a comment to say what happens to this module, or we return whether this update is inconsistent, and the caller needs to remove TF code then.",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c129b1d_80913d61",
+        "filename": "src/wasm/well-known-imports.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "Please add a comment which says what this mutex protects.",
+      "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "397d513a_8c564785",
+        "filename": "test/mjsunit/wasm/recognize-imports.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-20T14:24:25Z",
+      "side": 1,
+      "message": "Just wondering: `w_w`? Not `s_s`?",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 11
       },
       "revId": "82d43dde1e79296558586abdcd88d43f947c3158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
