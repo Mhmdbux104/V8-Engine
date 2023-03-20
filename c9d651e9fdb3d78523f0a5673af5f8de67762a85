@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce78850b_1a7a8ffd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-03-20T09:15:27Z",
+      "side": 1,
+      "message": "PTAL.\n\nVictor for stamp on the defs.bzl file.",
+      "revId": "c9d651e9fdb3d78523f0a5673af5f8de67762a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
