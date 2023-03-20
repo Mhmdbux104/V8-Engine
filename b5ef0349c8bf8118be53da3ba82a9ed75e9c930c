@@ -16,6 +16,23 @@
       "message": "lgtm, thanks",
       "revId": "b5ef0349c8bf8118be53da3ba82a9ed75e9c930c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07f5b223_8a5e7127",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-20T16:29:39Z",
+      "side": 1,
+      "message": "Thanks for working on this Victor.\nI\u0027ll go ahead and submit it for you now :)",
+      "revId": "b5ef0349c8bf8118be53da3ba82a9ed75e9c930c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
