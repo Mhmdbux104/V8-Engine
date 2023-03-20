@@ -50,6 +50,24 @@
       "message": "I guess it\u0027s these assertions that are failing? Wouldn\u0027t it make more sense then to actually test the shipping configuration (i.e. lazy compilation) and busy wait here for `f2` to be TurboFan-compiled and `f1` to be Liftoff-compiled?",
       "revId": "9e9bd708439020da9a745027dae789e3b666bff6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d57473a_dda93a28",
+        "filename": "test/mjsunit/wasm/serialization-with-compilation-hints.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-03-20T08:31:22Z",
+      "side": 1,
+      "message": "The problem is the check for `IsLIftoffFunction`: if Liftoff compilation is too slow, the Liftoff function is not yet available when the test checks for it.\n\nI changed the test to a busy wait loop now.",
+      "parentUuid": "2538f3ab_e2f5752c",
+      "revId": "9e9bd708439020da9a745027dae789e3b666bff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
