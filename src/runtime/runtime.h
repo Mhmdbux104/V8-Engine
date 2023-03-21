@@ -640,6 +640,7 @@ namespace internal {
   F(WasmArrayNewSegment, 5, 1)        \
   F(WasmAllocateSuspender, 0, 1)      \
   F(WasmSyncStackLimit, 0, 1)         \
+  F(WasmSetStackLimit, 1, 1)          \
   F(WasmCreateResumePromise, 2, 1)    \
   F(WasmStringNewWtf8, 5, 1)          \
   F(WasmStringNewWtf8Array, 4, 1)     \
@@ -846,6 +847,10 @@ class Runtime : public AllStatic {
   // Check if a runtime function with the given {id} is allowlisted for
   // using it with fuzzers.
   static bool IsAllowListedForFuzzing(FunctionId id);
+
+  // Check if a runtime function with the given {id} should be executed
+  // without switching to the central stack.
+  static bool IsStackLocal(FunctionId id);
 
   // Get the intrinsic function with the given name.
   static const Function* FunctionForName(const unsigned char* name, int length);

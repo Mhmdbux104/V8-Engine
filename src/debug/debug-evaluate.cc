@@ -1119,12 +1119,10 @@ static bool TransitivelyCalledBuiltinHasNoSideEffect(Builtin caller,
     case Builtin::kCall_ReceiverIsNotNullOrUndefined:
     case Builtin::kCall_ReceiverIsNullOrUndefined:
     case Builtin::kCallWithArrayLike:
-    case Builtin::kCEntry_Return1_ArgvOnStack_NoBuiltinExit:
-    case Builtin::kCEntry_Return1_ArgvOnStack_BuiltinExit:
-    case Builtin::kCEntry_Return1_ArgvInRegister_NoBuiltinExit:
-    case Builtin::kCEntry_Return2_ArgvOnStack_NoBuiltinExit:
-    case Builtin::kCEntry_Return2_ArgvOnStack_BuiltinExit:
-    case Builtin::kCEntry_Return2_ArgvInRegister_NoBuiltinExit:
+#define F(RS, _r, AM, _a, BE, _b, SS, _ss) \
+    case Builtin::kCEntry_##RS##_##AM##_##BE##_##SS:
+    BUILTIN_CENTRY(F)
+#undef F
     case Builtin::kCloneFastJSArray:
     case Builtin::kConstruct:
     case Builtin::kConvertToLocaleString:
