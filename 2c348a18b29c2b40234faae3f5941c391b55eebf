@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d13270e6_3c582dc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-21T17:08:07Z",
+      "side": 1,
+      "message": "PTAL at the repr selection part, I think it clashes with your work (and might be wrong)",
+      "revId": "2c348a18b29c2b40234faae3f5941c391b55eebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
