@@ -4785,10 +4785,10 @@ class ClientRootVisitor : public RootVisitor {
   void VisitRunningCode(FullObjectSlot code_slot,
                         FullObjectSlot maybe_istream_slot) final {
 #if DEBUG
-    DCHECK(!HeapObject::cast(*code_slot).InWritableSharedSpace());
+    DCHECK(!HeapObject::cast(*code_slot).InWritableSharedSpaceX());
     Object maybe_istream = *maybe_istream_slot;
     DCHECK(maybe_istream == Smi::zero() ||
-           !HeapObject::cast(maybe_istream).InWritableSharedSpace());
+           !HeapObject::cast(maybe_istream).InWritableSharedSpaceX());
 #endif
   }
 
@@ -4802,7 +4802,7 @@ class ClientRootVisitor : public RootVisitor {
     Object object = *slot;
     if (!object.IsHeapObject()) return;
     HeapObject heap_object = HeapObject::cast(object);
-    if (heap_object.InWritableSharedSpace()) {
+    if (heap_object.InWritableSharedSpaceX()) {
       actual_visitor_->VisitRootPointer(root, description, slot);
     }
   }
@@ -6051,7 +6051,7 @@ void Heap::CompactWeakArrayLists() {
 }
 
 void Heap::AddRetainedMap(Handle<NativeContext> context, Handle<Map> map) {
-  if (map->is_in_retained_map_list() || map->InWritableSharedSpace()) {
+  if (map->is_in_retained_map_list() || map->InWritableSharedSpaceX()) {
     return;
   }
 
@@ -6913,8 +6913,8 @@ void Heap::CombinedGenerationalAndSharedBarrierSlow(HeapObject object,
     Heap::GenerationalBarrierSlow(object, slot, value);
 
   } else {
-    DCHECK(value_chunk->InWritableSharedSpace());
-    DCHECK(!object.InWritableSharedSpace());
+    DCHECK(value_chunk->InWritableSharedSpaceX());
+    DCHECK(!object.InWritableSharedSpaceX());
     Heap::SharedHeapBarrierSlow(object, slot);
   }
 }
@@ -6928,8 +6928,8 @@ void Heap::CombinedGenerationalAndSharedEphemeronBarrierSlow(
     table_chunk->heap()->RecordEphemeronKeyWrite(table, slot);
 
   } else {
-    DCHECK(value_chunk->InWritableSharedSpace());
-    DCHECK(!table.InWritableSharedSpace());
+    DCHECK(value_chunk->InWritableSharedSpaceX());
+    DCHECK(!table.InWritableSharedSpaceX());
     Heap::SharedHeapBarrierSlow(table, slot);
   }
 }
@@ -6942,7 +6942,7 @@ void Heap::GenerationalBarrierSlow(HeapObject object, Address slot,
 
 void Heap::SharedHeapBarrierSlow(HeapObject object, Address slot) {
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
-  DCHECK(!chunk->InWritableSharedSpace());
+  DCHECK(!chunk->InWritableSharedSpaceX());
   RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(chunk, slot);
 }
 
@@ -7004,7 +7004,7 @@ void Heap::WriteBarrierForRangeImpl(MemoryChunk* source_page, HeapObject object,
       if (Heap::InYoungGeneration(value_heap_object)) {
         RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(
             source_page, slot.address());
-      } else if (value_heap_object.InWritableSharedSpace()) {
+      } else if (value_heap_object.InWritableSharedSpaceX()) {
         RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(
             source_page, slot.address());
       }

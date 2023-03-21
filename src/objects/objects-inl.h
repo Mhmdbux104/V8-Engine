@@ -77,11 +77,11 @@ bool Object::IsTaggedIndex() const {
 }
 
 bool Object::InSharedHeap() const {
-  return IsHeapObject() && HeapObject::cast(*this).InAnySharedSpace();
+  return IsHeapObject() && HeapObject::cast(*this).InAnySharedSpaceX();
 }
 
-bool Object::InWritableSharedSpace() const {
-  return IsHeapObject() && HeapObject::cast(*this).InWritableSharedSpace();
+bool Object::InWritableSharedSpaceX() const {
+  return IsHeapObject() && HeapObject::cast(*this).InWritableSharedSpaceX();
 }
 
 bool Object::IsJSObjectThatCanBeTrackedAsPrototype() const {
@@ -198,13 +198,13 @@ void Object::Relaxed_WriteField(size_t offset, T value) {
       static_cast<AtomicT>(value));
 }
 
-bool HeapObject::InAnySharedSpace() const {
+bool HeapObject::InAnySharedSpaceX() const {
   if (IsReadOnlyHeapObject(*this)) return V8_SHARED_RO_HEAP_BOOL;
-  return InWritableSharedSpace();
+  return InWritableSharedSpaceX();
 }
 
-bool HeapObject::InWritableSharedSpace() const {
-  return BasicMemoryChunk::FromHeapObject(*this)->InWritableSharedSpace();
+bool HeapObject::InWritableSharedSpaceX() const {
+  return BasicMemoryChunk::FromHeapObject(*this)->InWritableSharedSpaceX();
 }
 
 bool HeapObject::InReadOnlySpace() const { return IsReadOnlyHeapObject(*this); }
@@ -213,7 +213,7 @@ bool HeapObject::IsJSObjectThatCanBeTrackedAsPrototype() const {
   // Do not optimize objects in the shared heap because it is not
   // threadsafe. Objects in the shared heap have fixed layouts and their maps
   // never change.
-  return IsJSObject() && !InWritableSharedSpace();
+  return IsJSObject() && !InWritableSharedSpaceX();
 }
 
 bool HeapObject::IsNullOrUndefined(Isolate* isolate) const {
@@ -1245,23 +1245,23 @@ bool Object::IsShared() const {
   // Check if this object is already shared.
   InstanceType instance_type = object.map().instance_type();
   if (InstanceTypeChecker::IsAlwaysSharedSpaceJSObject(instance_type)) {
-    DCHECK(object.InAnySharedSpace());
+    DCHECK(object.InAnySharedSpaceX());
     return true;
   }
   switch (instance_type) {
     case SHARED_STRING_TYPE:
     case SHARED_ONE_BYTE_STRING_TYPE:
-      DCHECK(object.InAnySharedSpace());
+      DCHECK(object.InAnySharedSpaceX());
       return true;
     case INTERNALIZED_STRING_TYPE:
     case ONE_BYTE_INTERNALIZED_STRING_TYPE:
       if (v8_flags.shared_string_table) {
-        DCHECK(object.InAnySharedSpace());
+        DCHECK(object.InAnySharedSpaceX());
         return true;
       }
       return false;
     case HEAP_NUMBER_TYPE:
-      return object.InWritableSharedSpace();
+      return object.InWritableSharedSpaceX();
     default:
       return false;
   }
