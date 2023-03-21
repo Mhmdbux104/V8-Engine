@@ -33,6 +33,24 @@
       "message": "nit: const",
       "revId": "ddcfb8fea8daba7381eac41f923c478ae4c655e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e1cac02_0fae09bf",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-03-21T13:04:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a4178d7_b3b67264",
+      "revId": "ddcfb8fea8daba7381eac41f923c478ae4c655e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
