@@ -16,6 +16,46 @@
       "message": "Hi folks, ptal. This ports the remaining NumberIs(a special value) operations. The next small step in a separate CL would be to use those for ObjectIs(a special numeric value) implementations, I\u0027ll do them after we\u0027ve agreed on this one.",
       "revId": "9f1e07984f850645f5234acfe831fa2c7d87d569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "961ccc10_75ffa76d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-21T15:05:42Z",
+      "side": 1,
+      "message": "CL looks good overall. Two comments:\n- Maybe consider using more `V\u003ctype\u003e` instead of plain `OpIndex` as this usually makes code a bit more readable and can provide a few additional compile time checks in some places. Although I am not sure how strict we wanna be with this \"rule\".\n- Can you take a look if you can improve `BuildFloat64RoundTruncate` by using the `IF` style?",
+      "revId": "9f1e07984f850645f5234acfe831fa2c7d87d569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22bfce55_66a5c444",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1588,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-21T15:05:42Z",
+      "side": 1,
+      "message": "Did you consider using `IF` style here instead? This typically results in much more readable code than the unstructured control flow that is used in ECL.",
+      "range": {
+        "startLine": 1536,
+        "startChar": 3,
+        "endLine": 1588,
+        "endChar": 3
+      },
+      "revId": "9f1e07984f850645f5234acfe831fa2c7d87d569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
