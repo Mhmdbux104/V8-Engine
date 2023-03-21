@@ -94,6 +94,30 @@
       },
       "revId": "6c50f01646a55537ff49325ccc702694a6cc8c77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84241d8a_5a4cca97",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-03-21T15:27:11Z",
+      "side": 1,
+      "message": "Right. They will be shortcutted at the next GC.",
+      "parentUuid": "8d0d8ca0_9d9d14b4",
+      "range": {
+        "startLine": 1240,
+        "startChar": 5,
+        "endLine": 1240,
+        "endChar": 31
+      },
+      "revId": "6c50f01646a55537ff49325ccc702694a6cc8c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
