@@ -17,6 +17,7 @@
 #include "src/objects/descriptor-array.h"
 #include "src/objects/objects.h"
 #include "src/objects/property-details.h"
+#include "src/objects/shared-function-info.h"
 #include "src/objects/smi.h"
 #include "src/objects/string.h"
 #include "src/sandbox/external-pointer-inl.h"

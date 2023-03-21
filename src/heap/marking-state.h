@@ -53,12 +53,13 @@ class MarkingStateBase {
 
   V8_INLINE bool WhiteToGrey(HeapObject obj);
 
-  V8_INLINE bool WhiteToBlack(HeapObject obj);
-
   V8_INLINE bool GreyToBlack(HeapObject obj);
 
   V8_INLINE bool IsMarked(const HeapObject obj) const;
   V8_INLINE bool IsUnmarked(const HeapObject obj) const;
+  // Helper method for fully marking an object and accounting its live bytes.
+  // Should be used to mark individual objects in one-off cases.
+  V8_INLINE bool FullyMarkObjectAndAccountLiveBytes(HeapObject obj);
 
   V8_INLINE void ClearLiveness(MemoryChunk* chunk);
 
