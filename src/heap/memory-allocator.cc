@@ -111,7 +111,7 @@ void MemoryAllocator::Unmapper::FreeQueuedChunks() {
       job_handle_->NotifyConcurrencyIncrease();
     } else {
       job_handle_ = V8::GetCurrentPlatform()->PostJob(
-          TaskPriority::kUserVisible,
+          TaskPriority::kUserBlocking,
           std::make_unique<UnmapFreeMemoryJob>(heap_->isolate(), this));
       if (v8_flags.trace_unmapper) {
         PrintIsolate(heap_->isolate(), "Unmapper::FreeQueuedChunks: new Job\n");
