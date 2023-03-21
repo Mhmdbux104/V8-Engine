@@ -46,6 +46,30 @@
       },
       "revId": "6c50f01646a55537ff49325ccc702694a6cc8c77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e711c31b_59652265",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-03-21T11:12:51Z",
+      "side": 1,
+      "message": "All `IsShared()` strings get a forwarding index instead of being made into a `ThinString` until the next (full) GC (without a stack), where they will be transitioned to normal `ThinString`s. So having a `ThinString` in a shared struct is possible, but they are guaranteed to be in shared space (as they were in-place transitioned from a string that was in shared space).",
+      "parentUuid": "bd200645_6bc2a50c",
+      "range": {
+        "startLine": 1240,
+        "startChar": 5,
+        "endLine": 1240,
+        "endChar": 31
+      },
+      "revId": "6c50f01646a55537ff49325ccc702694a6cc8c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
