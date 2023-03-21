@@ -32,12 +32,17 @@
 #include "src/compiler/turboshaft/snapshot-table.h"
 #include "src/logging/runtime-call-stats.h"
 #include "src/objects/heap-number.h"
+#include "src/objects/oddball.h"
 
 namespace v8::internal {
 enum class Builtin : int32_t;
 }
 
 namespace v8::internal::compiler::turboshaft {
+
+// Currently we don't have an actual Boolean type. We define an alias to allow
+// `V<Boolean>` to be used.
+using Boolean = Oddball;
 
 namespace detail {
 template <typename T, typename = void>
@@ -112,7 +117,6 @@ class LabelBase {
 
   template <typename A>
   base::prepend_tuple_type<bool, values_t> Bind(A& assembler) {
-    DCHECK(!data_.block->IsBound());
     if (!assembler.Bind(data_.block)) {
       return std::tuple_cat(std::tuple{false}, values_t{});
     }
@@ -270,8 +274,7 @@ class LoopLabel : public LabelBase<true, Ts...> {
   }
 
   template <typename A>
-  base::prepend_tuple_type<bool, values_t> BindLoop(A& assembler) {
-    DCHECK(!loop_header_data_.block->IsBound());
+  base::prepend_tuple_type<bool, values_t> Loop(A& assembler) {
     if (!assembler.Bind(loop_header_data_.block)) {
       return std::tuple_cat(std::tuple{false}, values_t{});
     }
@@ -284,14 +287,10 @@ class LoopLabel : public LabelBase<true, Ts...> {
   void EndLoop(A& assembler) {
     // First, we need to bind the backedge block.
     auto bind_result = this->super::Bind(assembler);
-    // `Bind` returns a tuple with a `bool` as first entry that indicates
-    // whether the block was bound. The rest of the tuple contains the phi
-    // values. Check if this block was bound (aka is reachable).
     if (std::get<0>(bind_result)) {
       // The block is bound.
       DCHECK_EQ(assembler.current_block(), this->super::block());
       // Now we build a jump from this block to the loop header.
-      // Remove the "bound"-flag from the beginning of the tuple.
       auto values = base::tuple_drop<1>(bind_result);
       assembler.Goto(loop_header_data_.block);
       // Finalize Phis in the loop header.
@@ -329,6 +328,7 @@ class LoopLabel : public LabelBase<true, Ts...> {
     DCHECK(data.block->IsLoop());
     DCHECK_LE(1, data.predecessors.size());
     DCHECK_LE(data.predecessors.size(), 2);
+
     auto op_range = assembler.output_graph().operations(*data.block);
     FixLoopPhi<0>(assembler, data, values, op_range.begin(), op_range.end());
   }
@@ -339,11 +339,9 @@ class LoopLabel : public LabelBase<true, Ts...> {
                          Graph::MutableOperationIterator next,
                          Graph::MutableOperationIterator end) {
     if constexpr (I == std::tuple_size_v<typename super::values_t>) {
-#ifdef DEBUG
       for (; next != end; ++next) {
         DCHECK(!(*next).Is<PendingLoopPhiOp>());
       }
-#endif  // DEBUG
     } else {
       // Find the next PendingLoopPhi.
       for (; next != end; ++next) {
@@ -1164,7 +1162,7 @@ class AssemblerOpInterface {
   V<Tagged> CEntryStubConstant(Isolate* isolate, int result_size,
                                ArgvMode argv_mode = ArgvMode::kStack,
                                bool builtin_exit_frame = false) {
-    if (argv_mode != ArgvMode::kStack) {
+    if (argv_mode == ArgvMode::kStack) {
       return HeapConstant(CodeFactory::CEntry(isolate, result_size, argv_mode,
                                               builtin_exit_frame));
     }
@@ -1681,7 +1679,6 @@ class AssemblerOpInterface {
                       const TSCallDescriptor* desc, OpIndex frame_state,
                       OpIndex context, const Args& args) {
     Callable callable = Builtins::CallableFor(isolate, function);
-    // Convert arguments from `args` tuple into a `SmallVector<OpIndex>`.
     auto inputs = std::apply(
         [](auto&&... as) {
           return base::SmallVector<OpIndex, std::tuple_size_v<Args> + 1>{
@@ -1691,14 +1688,28 @@ class AssemblerOpInterface {
     inputs.push_back(context);
 
     if constexpr (std::is_same_v<Ret, void>) {
-      Call(HeapConstant(callable.code()), frame_state, base::VectorOf(inputs),
-           desc);
+      Call(HeapConstant(callable.code()), {}, base::VectorOf(inputs), desc);
     } else {
-      return Call(HeapConstant(callable.code()), frame_state,
-                  base::VectorOf(inputs), desc);
+      return Call(HeapConstant(callable.code()), {}, base::VectorOf(inputs),
+                  desc);
     }
   }
 
+  V<Boolean> CallBuiltin_StringEqual(Isolate* isolate, V<String> left,
+                                     V<String> right, V<WordPtr> length) {
+    return CallBuiltin<typename BuiltinCallDescriptor::StringEqual>(
+        isolate, {left, right, length});
+  }
+  V<Boolean> CallBuiltin_StringLessThan(Isolate* isolate, V<String> left,
+                                        V<String> right) {
+    return CallBuiltin<typename BuiltinCallDescriptor::StringLessThan>(
+        isolate, {left, right});
+  }
+  V<Boolean> CallBuiltin_StringLessThanOrEqual(Isolate* isolate, V<String> left,
+                                               V<String> right) {
+    return CallBuiltin<typename BuiltinCallDescriptor::StringLessThanOrEqual>(
+        isolate, {left, right});
+  }
   V<Smi> CallBuiltin_StringIndexOf(Isolate* isolate, V<String> string,
                                    V<String> search, V<Smi> position) {
     return CallBuiltin<typename BuiltinCallDescriptor::StringIndexOf>(
@@ -1773,13 +1784,13 @@ class AssemblerOpInterface {
                       OpIndex context, const Args& args) {
     const int result_size = Runtime::FunctionForId(function)->result_size;
     constexpr size_t kMaxNumArgs = 6;
-    const size_t argc = std::tuple_size_v<Args>;
-    static_assert(kMaxNumArgs >= argc);
-    // Convert arguments from `args` tuple into a `SmallVector<OpIndex>`.
-    using vector_t = base::SmallVector<OpIndex, argc + 4>;
+    constexpr size_t argc = std::tuple_size_v<Args>;
+    USE(kMaxNumArgs);
+    DCHECK_GE(kMaxNumArgs, argc);
     auto inputs = std::apply(
-        [](auto&&... as) {
-          return vector_t{std::forward<decltype(as)>(as)...};
+        [&](auto&&... as) {
+          return base::SmallVector<OpIndex, argc + 4>{
+              std::forward<decltype(as)>(as)...};
         },
         args);
     inputs.push_back(ExternalConstant(ExternalReference::Create(function)));
@@ -2154,13 +2165,6 @@ class AssemblerOpInterface {
   }
 #endif  // V8_INTL_SUPPORT
 
-  V<Word32> StringLength(V<Tagged> string) {
-    if (V8_UNLIKELY(stack().generating_unreachable_operations())) {
-      return OpIndex::Invalid();
-    }
-    return stack().ReduceStringLength(string);
-  }
-
   V<Tagged> StringIndexOf(V<Tagged> string, V<Tagged> search,
                           V<Tagged> position) {
     if (V8_UNLIKELY(stack().generating_unreachable_operations())) {
@@ -2181,6 +2185,28 @@ class AssemblerOpInterface {
       return OpIndex::Invalid();
     }
     return stack().ReduceStringSubstring(string, start, end);
+  }
+
+  V<Boolean> StringEqual(V<String> left, V<String> right) {
+    if (V8_UNLIKELY(stack().generating_unreachable_operations())) {
+      return OpIndex::Invalid();
+    }
+    return stack().ReduceStringEqual(left, right);
+  }
+
+  V<Boolean> StringComparison(V<String> left, V<String> right,
+                              StringComparisonOp::Kind kind) {
+    if (V8_UNLIKELY(stack().generating_unreachable_operations())) {
+      return OpIndex::Invalid();
+    }
+    return stack().ReduceStringComparison(left, right, kind);
+  }
+  V<Boolean> StringLessThan(V<String> left, V<String> right) {
+    return StringComparison(left, right, StringComparisonOp::Kind::kLessThan);
+  }
+  V<Boolean> StringLessThanOrEqual(V<String> left, V<String> right) {
+    return StringComparison(left, right,
+                            StringComparisonOp::Kind::kLessThanOrEqual);
   }
 
   template <typename Rep>
@@ -2210,11 +2236,11 @@ class AssemblerOpInterface {
   }
 
   template <typename L>
-  auto ControlFlowHelper_BindLoop(L& label)
+  auto ControlFlowHelper_Loop(L& label)
       -> base::prepend_tuple_type<bool, typename L::values_t> {
     // Only LoopLabels can be bound with `LOOP`. Otherwise use `BIND`.
     static_assert(L::is_loop);
-    return label.BindLoop(stack());
+    return label.Loop(stack());
   }
 
   template <typename L>
@@ -2259,8 +2285,7 @@ class AssemblerOpInterface {
     return stack().Bind(then_block);
   }
 
-  template <typename F>
-  bool ControlFlowHelper_ElseIf(F condition_builder) {
+  bool ControlFlowHelper_ElseIf(std::function<V<Word32>()> condition_builder) {
     DCHECK_LT(0, if_scope_stack_.size());
     auto& info = if_scope_stack_.back();
     Block* else_block = info.else_block;

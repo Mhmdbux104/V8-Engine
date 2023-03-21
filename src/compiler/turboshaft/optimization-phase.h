@@ -757,9 +757,6 @@ class GraphVisitor {
                                               op.kind);
   }
 #endif  // V8_INTL_SUPPORT
-  OpIndex AssembleOutputGraphStringLength(const StringLengthOp& op) {
-    return assembler().ReduceStringLength(MapToNewGraph(op.string()));
-  }
   OpIndex AssembleOutputGraphStringIndexOf(const StringIndexOfOp& op) {
     return assembler().ReduceStringIndexOf(MapToNewGraph(op.string()),
                                            MapToNewGraph(op.search()),
@@ -774,6 +771,14 @@ class GraphVisitor {
     return assembler().ReduceStringSubstring(MapToNewGraph(op.string()),
                                              MapToNewGraph(op.start()),
                                              MapToNewGraph(op.end()));
+  }
+  OpIndex AssembleOutputGraphStringEqual(const StringEqualOp& op) {
+    return assembler().ReduceStringEqual(MapToNewGraph(op.left()),
+                                         MapToNewGraph(op.right()));
+  }
+  OpIndex AssembleOutputGraphStringComparison(const StringComparisonOp& op) {
+    return assembler().ReduceStringComparison(
+        MapToNewGraph(op.left()), MapToNewGraph(op.right()), op.kind);
   }
 
   void CreateOldToNewMapping(OpIndex old_index, OpIndex new_index) {
