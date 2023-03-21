@@ -454,6 +454,7 @@ namespace {
 static RuntimeCallStatsTest* current_test;
 static const int kCustomCallbackTime = 1234;
 static void CustomCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  CHECK(info.Validate());
   RCS_SCOPE(current_test->stats(), current_test->counter_id2());
   current_test->Sleep(kCustomCallbackTime);
 }
