@@ -13,66 +13,143 @@ namespace v8 {
 namespace internal {
 namespace maglev {
 
-namespace {
-
-constexpr int representation_mask_for(ValueRepresentation r) {
-  if (r == ValueRepresentation::kTagged) return 0;
-  return 1 << static_cast<int>(r);
-}
-
-}  // namespace
-
 void MaglevPhiRepresentationSelector::Process(Phi* node,
                                               const ProcessingState&) {
   DCHECK_EQ(node->value_representation(), ValueRepresentation::kTagged);
 
-  // We negate the Uint32 from {representation_mask} from the start in order to
-  // disable Uint32 untagged Phis for now, because they don't seem very useful,
-  // and this simplifies things a little bit.
+  if (node->is_exception_phi()) {
+    // Exception phis have no inputs (or, at least, none accessible through
+    // `node->input(...)`), so we don't know if the inputs could be untagged or
+    // not, so we just keep those Phis tagged.
+    return;
+  }
+
+  // {input_mask} represents the ValueRepresentation that {node} could have,
+  // based on the ValueRepresentation of its inputs.
+  unsigned int input_mask = 0;
+
+  // We negate the Uint32 from {input_mask} from the start in order to disable
+  // Uint32 untagged Phis for now, because they don't seem very useful, and this
+  // simplifies things a little bit.
   // TODO(dmercadier): evaluate what benefits untagged Uint32 Phis would bring,
   // and consider allowing them.
-  unsigned int representation_mask =
-      ~representation_mask_for(ValueRepresentation::kUint32);
+  input_mask &= ~representation_mask_for(ValueRepresentation::kUint32);
 
   for (int i = 0; i < node->input_count(); i++) {
-    Node* input = node->input(i).node();
+    ValueNode* input = node->input(i).node();
     if (input->Is<SmiConstant>()) {
-      // Could be any representation
+      // Could be any representation. We treat such inputs as Int32, since we
+      // later allow ourselves to promote Int32 to Float64 if needed (but we
+      // never downgrade Float64 to Int32, as it could cause deopt loops).
+      input_mask |= representation_mask_for(ValueRepresentation::kInt32);
     } else if (Constant* constant = input->TryCast<Constant>()) {
       if (constant->object().IsHeapNumber()) {
-        representation_mask &=
-            representation_mask_for(ValueRepresentation::kFloat64);
+        input_mask |= representation_mask_for(ValueRepresentation::kFloat64);
       } else {
         // Not a Constant that we can untag.
-        representation_mask = 0;
+        input_mask = 0;
         break;
       }
     } else if (input->properties().is_conversion()) {
       DCHECK_EQ(input->input_count(), 1);
-      representation_mask &= representation_mask_for(
+      // The graph builder tags all Phi inputs, so this conversion should
+      // produce a tagged value.
+      DCHECK_EQ(input->value_representation(), ValueRepresentation::kTagged);
+      // If we want to untag {node}, then we'll drop the conversion and use its
+      // input instead.
+      input_mask |= representation_mask_for(
           input->input(0).node()->properties().value_representation());
+    } else if (Phi* input_phi = input->TryCast<Phi>()) {
+      if (input_phi->value_representation() != ValueRepresentation::kTagged) {
+        input_mask |=
+            representation_mask_for(input_phi->value_representation());
+      } else {
+        // An untagged phi is an input of the current phi.
+        // TODO(dmercadier): for the backedge, consider not setting {input_mask}
+        // to zero, in order to allow speculatively untagging it.
+        input_mask = 0;
+        break;
+      }
     } else {
-      representation_mask = 0;
+      // This input is tagged (and didn't require a tagging operation to be
+      // tagged); we won't untag {node}.
+      // TODO(dmercadier): this is a bit suboptimal, because some nodes start
+      // tagged, and later become untagged (parameters for instance). Such nodes
+      // will have their untagged alternative passed to {node} without any
+      // explicit conversion, and we thus won't untag {node} even though we
+      // could have.
+      input_mask = 0;
       break;
     }
   }
 
-  if (base::bits::CountPopulation(representation_mask) == 1) {
-    ConvertTaggedPhiTo(
-        node, static_cast<ValueRepresentation>(
-                  base::bits::CountTrailingZeros(representation_mask)));
-  } else {
-    // No possible representations, or more than 1 possible representation.
-    // We'll typically end up in this case if:
-    //   - All of the inputs of the Phi are SmiConstant (which can have any
-    //     representation)
-    //   - Some inputs are Int32 tagging and other inputs are Float64 tagging.
-    // If we had information about uses of the node, then we could chose a
-    // representation over the other (eg, Float64 rather than Int32), but
-    // since we don't, we just bail out to avoid choosing the wrong
-    // representation.
-    EnsurePhiInputsTagged(node);
+  int use_mask = node->get_uses_repr_mask();
+
+  if (use_mask & representation_mask_for(ValueRepresentation::kTagged) ||
+      use_mask & representation_mask_for(ValueRepresentation::kUint32) ||
+      use_mask == 0) {
+    // We don't untag phis that are used as tagged (because we'd have to retag
+    // them later). We also ignore phis that are used as Uint32, because this is
+    // a fairly rare case and supporting it doesn't improve performance all that
+    // much but will increase code complexity.
+    // TODO(dmercadier): consider taking into account where those Tagged uses
+    // are: Tagged uses outside of a loop or for a Return could probably be
+    // ignored.
+    return EnsurePhiInputsTagged(node);
   }
+
+  if (input_mask != 0) {
+    DCHECK(
+        !(input_mask & representation_mask_for(ValueRepresentation::kTagged)));
+    DCHECK(!(use_mask & representation_mask_for(ValueRepresentation::kTagged)));
+
+    // The rules are the following (where "(+xxx)" means "with optionaly xxx"):
+    //
+    //        Inputs repr      |     Use repr          |   phi repr
+    //  -----------------------+-----------------------+------------------
+    //          Int32          |         Int32         |     Int32
+    //     Float64 (+Int32)    |        Float64        |    Float64
+    //          Int32          |    Float64 (+Int32)   |    Float64
+    //  -----------------------+-----------------------+------------------
+    //     Float64 (+Int32)    |    Int32 (+Float64)   |     Tagged
+    //
+    // Of interest is the fact that we don't want to insert Float64->Int32
+    // conversions, since they could deopt and lead to deopt loops. As a result,
+    // if a Phi has Float64 inputs and Int32 uses, we simply don't untag it.
+
+    if (input_mask == representation_mask_for(ValueRepresentation::kInt32) &&
+        use_mask == representation_mask_for(ValueRepresentation::kInt32)) {
+      //  Int32 inputs, Int32 uses ==> Int32 phi
+      return ConvertTaggedPhiTo(node, ValueRepresentation::kInt32);
+    }
+    if ((input_mask & representation_mask_for(ValueRepresentation::kFloat64)) &&
+        use_mask == representation_mask_for(ValueRepresentation::kFloat64)) {
+      //  Float64 (+ maybe Int32) inputs, Float64 uses ==> Float64 phi
+      return ConvertTaggedPhiTo(node, ValueRepresentation::kFloat64);
+    }
+    if (input_mask == representation_mask_for(ValueRepresentation::kInt32) &&
+        (use_mask & representation_mask_for(ValueRepresentation::kFloat64))) {
+      //  Int32 inputs, Float64 (+ maybe Int32) uses ==> Float64 phi
+      return ConvertTaggedPhiTo(node, ValueRepresentation::kFloat64);
+    }
+  }
+
+  // We don't untag the Phi. This could be because:
+  //  - We don't have a simple way to untag inputs (ie, inputs aren't simply
+  //    Tagging nodes).
+  //  - We could untag the Phi (based on its inputs), but uses don't justify
+  //    that:
+  //    * We could untag as Int32, but the Phi has no Int32 uses.
+  //    * We could untag as Float64, but the Phi has a Tagged use (which will
+  //      require an additional (expensive) Float64Box).
+  //    * We could untag as Float64, but the Phi has both Tagged and Int32 uses.
+  //      Note that this case is a little bit borderline: untagging could make
+  //      sense in that case, if the Float64 inputs have no Tagged alternatives
+  //      available (except the one created for the Phi input). However, if the
+  //      Float64 inputs had other Tagged alternative, then we're going to untag
+  //      them and retag the Phi later.
+
+  EnsurePhiInputsTagged(node);
 }
 
 void MaglevPhiRepresentationSelector::EnsurePhiInputsTagged(Phi* phi) {
@@ -95,8 +172,77 @@ void MaglevPhiRepresentationSelector::EnsurePhiInputsTagged(Phi* phi) {
   }
 }
 
+namespace {
+
+base::Optional<Opcode> GetOpcodeForConversion(ValueRepresentation from,
+                                              ValueRepresentation to,
+                                              bool truncating) {
+  DCHECK_NE(to, ValueRepresentation::kTagged);
+
+  static_assert(static_cast<int>(ValueRepresentation::kTagged) == 0);
+  static_assert(static_cast<int>(ValueRepresentation::kInt32) == 1);
+  static_assert(static_cast<int>(ValueRepresentation::kUint32) == 2);
+  static_assert(static_cast<int>(ValueRepresentation::kFloat64) == 3);
+
+  constexpr int kNumberOfValueRepresentation = 4;
+
+  int truncate_offset = 0;
+  if (from == ValueRepresentation::kFloat64 && truncating) {
+    truncate_offset = kNumberOfValueRepresentation;
+  }
+
+  static base::Optional<Opcode> conversion_table[] = {
+      // Tagged ->
+      base::nullopt,             // -> Tagged
+      Opcode::kCheckedSmiUntag,  // -> Int32
+      base::nullopt,             // -> Uint32
+      // ^ we don't have Untagged Uint32 Phis, so we don't need this conversion
+      Opcode::kCheckedNumberOrOddballToFloat64,  // -> Float64
+
+      // Int32 ->
+      Opcode::kInt32ToNumber,         // -> Tagged
+      base::nullopt,                  // -> Int32
+      Opcode::kCheckedInt32ToUint32,  // -> Uint32
+      Opcode::kChangeInt32ToFloat64,  // -> Float64
+
+      // Uint32 ->
+      Opcode::kUint32ToNumber,         // -> Tagged
+      Opcode::kCheckedUint32ToInt32,   // -> Int32
+      base::nullopt,                   // -> Uint32
+      Opcode::kChangeUint32ToFloat64,  // -> Float64
+
+      // Float64 ->
+      Opcode::kFloat64ToTagged,                // -> Tagged
+      Opcode::kCheckedTruncateFloat64ToInt32,  // -> Int32
+      base::nullopt,                           // -> Uint32
+      // ^ The graph builder never inserts Tagged->Uint32 conversions, so we
+      // don't have to handle this case.
+      base::nullopt,  // -> Float64
+
+      // Truncating Float64 ->
+      base::nullopt,  // -> Tagged
+      // ^ Malgev doesn't have a truncating float64 tagging node (and this
+      // function should never be called with `truncating = true` and `from/to =
+      // Float64/Tagged`).
+      Opcode::kTruncateFloat64ToInt32,  // -> Int32
+      base::nullopt,                    // -> Uint32
+      // ^ The graph builder never inserts Tagged->Uint32 conversions, so we
+      // don't have to handle this case.
+      base::nullopt  // -> Float64
+  };
+
+  return conversion_table[(static_cast<int>(from)) *
+                              kNumberOfValueRepresentation +
+                          static_cast<int>(to) + truncate_offset];
+}
+
+}  // namespace
+
 void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
     Phi* phi, ValueRepresentation repr) {
+  // We currently only support Int32 and Float64 untagged phis.
+  DCHECK(repr == ValueRepresentation::kInt32 ||
+         repr == ValueRepresentation::kFloat64);
   phi->change_representation(repr);
 
   for (int i = 0; i < phi->input_count(); i++) {
@@ -126,10 +272,29 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
     } else if (input->properties().is_conversion()) {
       // Unwrapping the conversion.
       DCHECK_EQ(input->value_representation(), ValueRepresentation::kTagged);
-      DCHECK_EQ(input->input(0).node()->value_representation(), repr);
-      phi->set_input(i, input->input(0).node());
-    } else {
-      DCHECK_EQ(input->value_representation(), repr);
+      if (input->input(0).node()->value_representation() == repr) {
+        phi->set_input(i, input->input(0).node());
+      } else {
+        // Needs to insert a new conversion.
+        ValueRepresentation from_repr =
+            input->input(0).node()->value_representation();
+        base::Optional<Opcode> conv_opcode =
+            GetOpcodeForConversion(from_repr, repr, /*truncating*/ false);
+        DCHECK(conv_opcode.has_value());
+        ValueNode* new_node;
+        switch (conv_opcode.value()) {
+          case Opcode::kChangeInt32ToFloat64:
+            new_node = NodeBase::New<ChangeInt32ToFloat64>(
+                builder_->zone(), {input->input(0).node()});
+            break;
+          default:
+            UNREACHABLE();
+        }
+        phi->set_input(i, AddNode(new_node, phi->predecessor_at(i),
+                                  NewNodePosition::kEnd));
+      }
+    } else if (Phi* input_phi = input->TryCast<Phi>()) {
+      DCHECK_EQ(input_phi->value_representation(), repr);
     }
   }
 }
@@ -148,61 +313,6 @@ bool MaglevPhiRepresentationSelector::IsUntagging(Opcode op) {
       return false;
   }
 }
-
-namespace {
-
-base::Optional<Opcode> GetOpcodeForCheckedConversion(ValueRepresentation from,
-                                                     ValueRepresentation to,
-                                                     bool truncating) {
-  DCHECK_NE(from, ValueRepresentation::kTagged);
-  DCHECK_NE(to, ValueRepresentation::kTagged);
-
-  static_assert(static_cast<int>(ValueRepresentation::kInt32) == 1);
-  static_assert(static_cast<int>(ValueRepresentation::kUint32) == 2);
-  static_assert(static_cast<int>(ValueRepresentation::kFloat64) == 3);
-
-  constexpr int kNumberOfValueRepresentation = 3;
-
-  int truncate_offset = 0;
-  if (from == ValueRepresentation::kFloat64 && truncating) {
-    truncate_offset = kNumberOfValueRepresentation;
-  }
-
-  static base::Optional<Opcode> conversion_table[] = {
-      // Int32 ->
-      base::nullopt,                  // -> Int32
-      Opcode::kCheckedInt32ToUint32,  // -> Uint32
-      Opcode::kChangeInt32ToFloat64,  // -> Float64
-
-      // Uint32 ->
-      Opcode::kCheckedUint32ToInt32,   // -> Int32
-      base::nullopt,                   // -> Uint32
-      Opcode::kChangeUint32ToFloat64,  // -> Float64
-
-      // Float64 ->
-      Opcode::kCheckedTruncateFloat64ToInt32,  // -> Int32
-      base::nullopt,                           // -> Uint32
-      // ^ The graph builder never inserts Tagged->Uint32 conversions, so we
-      // don't have to handle this case.
-      base::nullopt,  // -> Float64
-
-      // Truncating Float64 ->
-      Opcode::kTruncateFloat64ToInt32,  // -> Int32
-      base::nullopt,                    // -> Uint32
-      // ^ The graph builder never inserts Tagged->Uint32 conversions, so we
-      // don't have to handle this case.
-      base::nullopt  // -> Float64
-  };
-
-  // The `-1` are because we don't have ->Tagged and Tagged-> conversions, so
-  // since kInt32 is 1, kUint32 is 2 and kFloat64 is 3, we subtract 1 so that
-  // they start at 0.
-  return conversion_table[(static_cast<int>(from) - 1) *
-                              kNumberOfValueRepresentation +
-                          static_cast<int>(to) - 1 + truncate_offset];
-}
-
-}  // namespace
 
 void MaglevPhiRepresentationSelector::UpdateUntaggingOfPhi(
     ValueNode* old_untagging) {
@@ -257,7 +367,7 @@ void MaglevPhiRepresentationSelector::UpdateUntaggingOfPhi(
       old_untagging->Is<CheckedTruncateNumberOrOddballToInt32>() ||
       old_untagging->Is<TruncateNumberOrOddballToInt32>();
 
-  base::Optional<Opcode> needed_conversion = GetOpcodeForCheckedConversion(
+  base::Optional<Opcode> needed_conversion = GetOpcodeForConversion(
       from_repr, to_repr, conversion_is_truncating_float64);
 
   DCHECK(needed_conversion.has_value());

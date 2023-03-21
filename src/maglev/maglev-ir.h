@@ -448,6 +448,14 @@ enum class TaggedToFloat64ConversionType : uint8_t {
   kNumberOrOddball,
 };
 
+constexpr int representation_mask_for(ValueRepresentation repr) {
+  static_assert(static_cast<int>(ValueRepresentation::kTagged) == 0);
+  static_assert(static_cast<int>(ValueRepresentation::kInt32) == 1);
+  static_assert(static_cast<int>(ValueRepresentation::kUint32) == 2);
+  static_assert(static_cast<int>(ValueRepresentation::kFloat64) == 3);
+  return 1 << static_cast<int>(repr);
+}
+
 constexpr Condition ConditionFor(Operation cond);
 
 bool FromConstantToBool(LocalIsolate* local_isolate, ValueNode* node);
@@ -6124,6 +6132,11 @@ class Phi : public ValueNodeT<Phi> {
   using Node::set_input;
 
   bool is_exception_phi() const { return input_count() == 0; }
+  bool is_loop_phi() const;
+
+  bool is_backedge_offset(int i) const {
+    return is_loop_phi() && i == input_count() - 1;
+  }
 
   void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
   void MarkTaggedInputsAsDecompressing() {
@@ -6137,12 +6150,27 @@ class Phi : public ValueNodeT<Phi> {
 
   BasicBlock* predecessor_at(int i);
 
+  void RecordUseRepr(ValueRepresentation repr) {
+    RecordUseRepr(representation_mask_for(repr));
+  }
+
+  void RecordUseRepr(int repr_mask);
+
+  bool has_use_repr(ValueRepresentation repr) {
+    return uses_repr_mask_ & representation_mask_for(repr);
+  }
+
+  int get_uses_repr_mask() { return uses_repr_mask_; }
+
  private:
   Phi** next() { return &next_; }
 
   const interpreter::Register owner_;
   Phi* next_ = nullptr;
   MergePointInterpreterFrameState* const merge_state_;
+
+  uint8_t uses_repr_mask_ = 0;
+
   friend base::ThreadedListTraits<Phi>;
 };
 
