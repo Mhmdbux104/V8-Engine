@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "18f3d1f274c7a203cf8e9c02322fb8f8fc928a46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94df2e1c_7768016b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-21T10:24:42Z",
+      "side": 1,
+      "message": "not an OWNER here, lgtm as it is a trivial fix\n\n+cbruni",
+      "revId": "18f3d1f274c7a203cf8e9c02322fb8f8fc928a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
