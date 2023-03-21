@@ -123,6 +123,10 @@ class FunctionCallbackInfo {
   /** The ReturnValue for the call. */
   V8_INLINE ReturnValue<T> GetReturnValue() const;
 
+#ifdef DEBUG
+  bool Validate() const;
+#endif
+
  private:
   friend class internal::FunctionCallbackArguments;
   friend class internal::CustomArguments<FunctionCallbackInfo>;
@@ -251,6 +255,10 @@ class PropertyCallbackInfo {
    */
   V8_INLINE bool ShouldThrowOnError() const;
 
+#ifdef DEBUG
+  bool Validate() const;
+#endif
+
  private:
   friend class MacroAssembler;
   friend class internal::PropertyCallbackArguments;
@@ -268,7 +276,11 @@ class PropertyCallbackInfo {
   static constexpr int kSize = 1 * internal::kApiSystemPointerSize;
 
   V8_INLINE explicit PropertyCallbackInfo(internal::Address* args)
-      : args_(args) {}
+      : args_(args) {
+#ifdef DEBUG
+    Validate();
+#endif
+  }
   internal::Address* args_;
 };
 
@@ -411,7 +423,43 @@ template <typename T>
 FunctionCallbackInfo<T>::FunctionCallbackInfo(internal::Address* implicit_args,
                                               internal::Address* values,
                                               int length)
-    : implicit_args_(implicit_args), values_(values), length_(length) {}
+    : implicit_args_(implicit_args), values_(values), length_(length) {
+#ifdef DEBUG
+  Validate();
+#endif
+}
+
+#ifdef DEBUG
+V8_EXPORT bool ValidateFunctionCallbackInfo(internal::Address* implicit_args,
+                                            internal::Address* values,
+                                            int length, v8::Isolate* isolate,
+                                            Local<Object> this_object,
+                                            Local<Object> holder,
+                                            ReturnValue<Data> return_value);
+template <typename T>
+bool FunctionCallbackInfo<T>::Validate() const {
+  return v8::ValidateFunctionCallbackInfo(implicit_args_, values_, length_,
+                                          GetIsolate(), This(), Holder(),
+                                          GetReturnValue());
+}
+
+V8_EXPORT bool ValidatePropertyCallbackInfo(
+    internal::Address* args, v8::Isolate* isolate, Local<Object> this_object,
+    Local<Object> holder, internal::Address should_throw_on_error,
+    bool has_return_value, Local<Data> return_value);
+
+template <typename T>
+bool PropertyCallbackInfo<T>::Validate() const {
+  v8::Local<v8::Data> return_value = {};
+  bool has_return_value = std::is_same<T, void>::value;
+  if (has_return_value) {
+    return_value = GetReturnValue().Get();
+  }
+  return ValidatePropertyCallbackInfo(args_, GetIsolate(), This(), Holder(),
+                                      args_[kShouldThrowOnErrorIndex],
+                                      has_return_value, return_value);
+}
+#endif  // DEBUG
 
 template <typename T>
 Local<Value> FunctionCallbackInfo<T>::operator[](int i) const {

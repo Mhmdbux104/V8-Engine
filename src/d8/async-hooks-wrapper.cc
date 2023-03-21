@@ -18,10 +18,11 @@ namespace v8 {
 
 namespace {
 std::shared_ptr<AsyncHooksWrap> UnwrapHook(
-    const v8::FunctionCallbackInfo<v8::Value>& args) {
-  Isolate* isolate = args.GetIsolate();
+    const v8::FunctionCallbackInfo<v8::Value>& info) {
+  DCHECK(info.Validate());
+  Isolate* isolate = info.GetIsolate();
   HandleScope scope(isolate);
-  Local<Object> hook = args.This();
+  Local<Object> hook = info.This();
 
   AsyncHooks* hooks = PerIsolateData::Get(isolate)->GetAsyncHooks();
 
@@ -34,13 +35,15 @@ std::shared_ptr<AsyncHooksWrap> UnwrapHook(
   return i::Handle<i::Managed<AsyncHooksWrap>>::cast(handle)->get();
 }
 
-void EnableHook(const v8::FunctionCallbackInfo<v8::Value>& args) {
-  auto wrap = UnwrapHook(args);
+void EnableHook(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  DCHECK(info.Validate());
+  auto wrap = UnwrapHook(info);
   if (wrap) wrap->Enable();
 }
 
-void DisableHook(const v8::FunctionCallbackInfo<v8::Value>& args) {
-  auto wrap = UnwrapHook(args);
+void DisableHook(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  DCHECK(info.Validate());
+  auto wrap = UnwrapHook(info);
   if (wrap) wrap->Disable();
 }
 
@@ -118,13 +121,14 @@ async_id_t AsyncHooks::GetTriggerAsyncId() const {
 }
 
 Local<Object> AsyncHooks::CreateHook(
-    const v8::FunctionCallbackInfo<v8::Value>& args) {
-  Isolate* isolate = args.GetIsolate();
+    const v8::FunctionCallbackInfo<v8::Value>& info) {
+  DCHECK(info.Validate());
+  Isolate* isolate = info.GetIsolate();
   EscapableHandleScope handle_scope(isolate);
 
   Local<Context> currentContext = isolate->GetCurrentContext();
 
-  if (args.Length() != 1 || !args[0]->IsObject()) {
+  if (info.Length() != 1 || !info[0]->IsObject()) {
     isolate->ThrowError("Invalid arguments passed to createHook");
     return Local<Object>();
   }
@@ -132,7 +136,7 @@ Local<Object> AsyncHooks::CreateHook(
   std::shared_ptr<AsyncHooksWrap> wrap =
       std::make_shared<AsyncHooksWrap>(isolate);
 
-  Local<Object> fn_obj = args[0].As<Object>();
+  Local<Object> fn_obj = info[0].As<Object>();
 
 #define SET_HOOK_FN(name)                                                      \
   MaybeLocal<Value> name##_maybe_func =                                        \
@@ -259,7 +263,7 @@ void AsyncHooks::PromiseHookDispatch(PromiseHookType type,
   Local<Value> async_id =
       promise->GetPrivate(context, hooks->async_id_symbol.Get(v8_isolate))
           .ToLocalChecked();
-  Local<Value> args[1] = {async_id};
+  Local<Value> info[1] = {async_id};
 
   switch (type) {
     case PromiseHookType::kInit:
@@ -275,17 +279,17 @@ void AsyncHooks::PromiseHookDispatch(PromiseHookType type,
       break;
     case PromiseHookType::kBefore:
       if (!wrap.before_function().IsEmpty()) {
-        USE(wrap.before_function()->Call(context, rcv, 1, args));
+        USE(wrap.before_function()->Call(context, rcv, 1, info));
       }
       break;
     case PromiseHookType::kAfter:
       if (!wrap.after_function().IsEmpty()) {
-        USE(wrap.after_function()->Call(context, rcv, 1, args));
+        USE(wrap.after_function()->Call(context, rcv, 1, info));
       }
       break;
     case PromiseHookType::kResolve:
       if (!wrap.promiseResolve_function().IsEmpty()) {
-        USE(wrap.promiseResolve_function()->Call(context, rcv, 1, args));
+        USE(wrap.promiseResolve_function()->Call(context, rcv, 1, info));
       }
   }
 }
