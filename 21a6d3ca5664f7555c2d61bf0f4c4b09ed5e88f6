@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97358081_7ba3e513",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-21T17:12:06Z",
+      "side": 1,
+      "message": "I was, in fact, planning to change that, based on a to-be-verified assumption that the compiler currently emits multiple physical moves of the object. I\u0027ll send you the CL when I have it, so if necessary we can have any discussions then 😊",
+      "parentUuid": "4af0f3aa_ef25c62e",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 76
+      },
+      "revId": "21a6d3ca5664f7555c2d61bf0f4c4b09ed5e88f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2615de5e_872e6287",
@@ -88,6 +112,24 @@
       "writtenOn": "2023-03-20T17:09:33Z",
       "side": 1,
       "message": "Maybe really store this in `std::atomic`s right away and use relaxed stores under the mutex. That would avoid the `reinterpret_cast`ing above, and should make TSan happy.",
+      "revId": "21a6d3ca5664f7555c2d61bf0f4c4b09ed5e88f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbbddfde_2f40118d",
+        "filename": "src/wasm/well-known-imports.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-21T17:12:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2615de5e_872e6287",
       "revId": "21a6d3ca5664f7555c2d61bf0f4c4b09ed5e88f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
