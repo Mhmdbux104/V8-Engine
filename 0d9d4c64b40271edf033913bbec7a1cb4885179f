@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "798a025f_5d9cb0d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-21T21:19:31Z",
+      "side": 1,
+      "message": "ptal :)",
+      "revId": "0d9d4c64b40271edf033913bbec7a1cb4885179f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3fc764e_3386c069",
+        "filename": "src/heap/incremental-marking-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-21T21:19:31Z",
+      "side": 1,
+      "message": "(1) This is tricky now: We don\u0027t know when transferring the markbit whether we already processed the object or not. Our only choice here is to increment the counter. (Other ideas?)",
+      "range": {
+        "startLine": 31,
+        "startChar": 30,
+        "endLine": 31,
+        "endChar": 48
+      },
+      "revId": "0d9d4c64b40271edf033913bbec7a1cb4885179f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484a8a3d_4104d01d",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-21T21:19:31Z",
+      "side": 1,
+      "message": "This pairs with (1) and decrements the counter for all objects on the worklist that have been moved (\u003d\u003d grey).",
+      "range": {
+        "startLine": 482,
+        "startChar": 8,
+        "endLine": 482,
+        "endChar": 28
+      },
+      "revId": "0d9d4c64b40271edf033913bbec7a1cb4885179f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
