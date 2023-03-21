@@ -70,6 +70,30 @@
       },
       "revId": "6c50f01646a55537ff49325ccc702694a6cc8c77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d0d8ca0_9d9d14b4",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-21T15:22:52Z",
+      "side": 1,
+      "message": "Ah of course. I think I got myself confused thinking we would shortcut them directly during GC. But we can\u0027t do that still because we don\u0027t have all the references, since that\u0027s not how the string forwarding stuff is handled, right?",
+      "parentUuid": "e711c31b_59652265",
+      "range": {
+        "startLine": 1240,
+        "startChar": 5,
+        "endLine": 1240,
+        "endChar": 31
+      },
+      "revId": "6c50f01646a55537ff49325ccc702694a6cc8c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
