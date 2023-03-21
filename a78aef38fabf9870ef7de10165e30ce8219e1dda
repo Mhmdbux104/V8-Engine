@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6669da8e_1b1af151",
+        "filename": "src/heap/memory-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-21T20:06:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "984f96dc_8cd61525",
+      "revId": "a78aef38fabf9870ef7de10165e30ce8219e1dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aefe0f16_5410b172",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-21T20:04:34Z",
       "side": 1,
       "message": "Here it wasn\u0027t necessary so far.",
+      "revId": "a78aef38fabf9870ef7de10165e30ce8219e1dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc95c8b_336c999c",
+        "filename": "src/heap/memory-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-21T20:06:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "aefe0f16_5410b172",
       "revId": "a78aef38fabf9870ef7de10165e30ce8219e1dda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
