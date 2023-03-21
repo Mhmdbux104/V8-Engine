@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34f93d2c_5773e19e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-21T10:15:36Z",
+      "side": 1,
+      "message": "Nit: Please describe your changes here and mention that we save 52B per code object.",
+      "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c968ea8c_7e100558",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-21T10:15:36Z",
+      "side": 1,
+      "message": "src/heap LGTM",
+      "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2712d222_9650fab4",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-21T10:15:36Z",
+      "side": 1,
+      "message": "Nit: Please add a comment here that this is for code object alignment.",
+      "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2852f1f9_74277a2a",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-21T10:15:36Z",
+      "side": 1,
+      "message": "Nit: Please mention here why we are rounding down.",
+      "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8028c3f_1b2e8af7",
+        "filename": "src/heap/memory-chunk-layout.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-21T10:15:36Z",
+      "side": 1,
+      "message": "Nit: Please add a comment here that this is for code object alignment.",
+      "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bba964de_cf36fde2",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-21T10:15:36Z",
+      "side": 1,
+      "message": "Nit: Please add a comment here as well.",
+      "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
