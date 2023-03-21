@@ -51,12 +51,11 @@ class MarkingStateBase {
 
   V8_INLINE bool IsBlackOrGrey(const HeapObject obj) const;
 
-  V8_INLINE bool WhiteToGrey(HeapObject obj);
-
   V8_INLINE bool WhiteToBlack(HeapObject obj);
 
   V8_INLINE bool GreyToBlack(HeapObject obj);
 
+  V8_INLINE bool TryMark(HeapObject obj);
   V8_INLINE bool IsMarked(const HeapObject obj) const;
   V8_INLINE bool IsUnmarked(const HeapObject obj) const;
 

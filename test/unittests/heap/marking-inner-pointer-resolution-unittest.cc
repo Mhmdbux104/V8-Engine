@@ -215,7 +215,7 @@ class InnerPointerResolutionTest
       case ObjectRequest::WHITE:
         break;
       case ObjectRequest::GREY:
-        heap()->marking_state()->WhiteToGrey(
+        heap()->marking_state()->TryMark(
             HeapObject::FromAddress(object.address));
         break;
       case ObjectRequest::BLACK:
@@ -700,7 +700,7 @@ TEST_F(InnerPointerResolutionHeapTest, UnusedRegularYoungPages) {
                      i::GarbageCollectionReason::kTesting);
     }
     MarkingState* marking_state = heap()->marking_state();
-    marking_state->WhiteToGrey(obj3);
+    marking_state->TryMark(obj3);
     marking_state->GreyToBlack(obj3);
   }
 

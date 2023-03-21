@@ -2287,7 +2287,7 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
       local_weak_objects()->next_ephemerons_local.Publish();
       weak_objects_.next_ephemerons.Iterate([&](Ephemeron ephemeron) {
         if (non_atomic_marking_state()->IsBlackOrGrey(ephemeron.key) &&
-            non_atomic_marking_state()->WhiteToGrey(ephemeron.value)) {
+            non_atomic_marking_state()->TryMark(ephemeron.value)) {
           local_marking_worklists()->Push(ephemeron.value);
         }
       });
@@ -2413,7 +2413,7 @@ bool MarkCompactCollector::ProcessEphemeron(HeapObject key, HeapObject value) {
   // ShouldMarkObject call catches those cases.
   if (!ShouldMarkObject(value)) return false;
   if (marking_state()->IsBlackOrGrey(key)) {
-    if (marking_state()->WhiteToGrey(value)) {
+    if (marking_state()->TryMark(value)) {
       local_marking_worklists()->Push(value);
       return true;
     }
@@ -2539,7 +2539,7 @@ void MarkCompactCollector::RetainMaps() {
       Map map = Map::cast(map_heap_object);
       if (should_retain_maps && marking_state()->IsUnmarked(map)) {
         if (ShouldRetainMap(marking_state(), map, age)) {
-          if (marking_state()->WhiteToGrey(map)) {
+          if (marking_state()->TryMark(map)) {
             local_marking_worklists()->Push(map);
           }
           if (V8_UNLIKELY(v8_flags.track_retaining_path)) {
@@ -5810,7 +5810,7 @@ YoungGenerationMarkingTask::YoungGenerationMarkingTask(
       visitor_(isolate, marking_state_, marking_worklists_local()) {}
 
 void YoungGenerationMarkingTask::MarkYoungObject(HeapObject heap_object) {
-  if (marking_state_->WhiteToGrey(heap_object)) {
+  if (marking_state_->TryMark(heap_object)) {
     visitor_.Visit(heap_object);
     // Objects transition to black when visited.
     DCHECK(marking_state_->IsMarked(heap_object));
