@@ -161,6 +161,7 @@
   'simd*': [SKIP],
   'proposals/tail-call/simd_lane': [SKIP],
   'proposals/js-types/linking': [SKIP],
+  'proposals/relaxed-simd/*': [SKIP],
 }],  # no_simd_hardware == True
 
 ##############################################################################
