@@ -16,6 +16,24 @@
       "message": "With this removed, how do we free the embedded blob?",
       "revId": "25cc1de0d548108507f0b69324b1c694175a0483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaaff9bd_62d5a385",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-03-21T12:47:26Z",
+      "side": 0,
+      "message": "Great catch, thanks! In an earlier version of this change, I also removed the call to DisableEmbeddedBlobRefcounting, so that the isolate-\u003eDispose() call would free the embedded blob. Somehow I missed that part when preparing this CL.",
+      "parentUuid": "80392c5e_3b816902",
+      "revId": "25cc1de0d548108507f0b69324b1c694175a0483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
