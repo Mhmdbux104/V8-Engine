@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c22fd035_082497fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-21T10:16:55Z",
+      "side": 1,
+      "message": "ping Dominik. Let\u0027s resolve this one to close the related bug.",
+      "revId": "c8dc47c06a0def51f48d0f1f1e2826ae8ebada51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
