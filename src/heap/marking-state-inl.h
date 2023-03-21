@@ -66,17 +66,6 @@ bool MarkingStateBase<ConcreteState, access_mode>::TryMarkAndAccountLiveBytes(
 }
 
 template <typename ConcreteState, AccessMode access_mode>
-bool MarkingStateBase<ConcreteState, access_mode>::GreyToBlack(HeapObject obj) {
-  BasicMemoryChunk* chunk = BasicMemoryChunk::FromHeapObject(obj);
-  MarkBit markbit = MarkBitFrom(chunk, obj.address());
-  if (!Marking::GreyToBlack<access_mode>(markbit)) return false;
-  static_cast<ConcreteState*>(this)->IncrementLiveBytes(
-      MemoryChunk::cast(chunk),
-      ALIGN_TO_ALLOCATION_ALIGNMENT(obj.Size(cage_base())));
-  return true;
-}
-
-template <typename ConcreteState, AccessMode access_mode>
 void MarkingStateBase<ConcreteState, access_mode>::ClearLiveness(
     MemoryChunk* chunk) {
   static_cast<ConcreteState*>(this)->bitmap(chunk)->Clear();
