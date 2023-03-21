@@ -202,10 +202,7 @@ class MainMarkingVisitor final
             should_keep_ages_unchanged),
         marking_state_(marking_state) {}
 
-  bool ShouldVisit(HeapObject object) {
-    CHECK(marking_state_->GreyToBlack(object));
-    return true;
-  }
+  bool ShouldVisit(HeapObject object) { return true; }
 
  private:
   // Functions required by MarkingVisitorBase.

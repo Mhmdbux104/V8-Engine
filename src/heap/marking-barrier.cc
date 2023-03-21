@@ -135,7 +135,6 @@ void MarkingBarrier::Write(DescriptorArray descriptor_array,
   // any already marked descriptors will not have any slots recorded.
   if (!marking_state_.IsMarked(descriptor_array)) {
     marking_state_.TryMark(descriptor_array);
-    marking_state_.GreyToBlack(descriptor_array);
   }
 
   // `TryUpdateIndicesToMark()` acts as a barrier that publishes the slots'

@@ -139,10 +139,7 @@ class YoungGenerationConcurrentMarkingVisitor final
     return T::cast(object);
   }
 
-  bool ShouldVisit(HeapObject object) {
-    CHECK(marking_state_.GreyToBlack(object));
-    return true;
-  }
+  bool ShouldVisit(HeapObject object) { return true; }
 
 #define VISIT_AS_LOCKED_STRING(VisitorId, TypeName)                          \
   int Visit##TypeName(Map map, TypeName object) {                            \
@@ -200,10 +197,7 @@ class ConcurrentMarkingVisitor final
     return T::cast(object);
   }
 
-  bool ShouldVisit(HeapObject object) {
-    CHECK(marking_state_.GreyToBlack(object));
-    return true;
-  }
+  bool ShouldVisit(HeapObject object) { return true; }
 
 #define VISIT_AS_LOCKED_STRING(VisitorId, TypeName)                          \
   int Visit##TypeName(Map map, TypeName object) {                            \
