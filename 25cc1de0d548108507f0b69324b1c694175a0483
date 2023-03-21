@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80392c5e_3b816902",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-21T11:50:11Z",
+      "side": 0,
+      "message": "With this removed, how do we free the embedded blob?",
+      "revId": "25cc1de0d548108507f0b69324b1c694175a0483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
