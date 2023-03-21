@@ -242,10 +242,11 @@ class TypeInferenceAnalysis {
 #ifdef V8_INTL_SUPPORT
         case Opcode::kStringToCaseIntl:
 #endif  // V8_INTL_SUPPORT
-        case Opcode::kStringLength:
         case Opcode::kStringIndexOf:
         case Opcode::kStringFromCodePointAt:
         case Opcode::kStringSubstring:
+        case Opcode::kStringEqual:
+        case Opcode::kStringComparison:
           // TODO(nicohartmann@): Support remaining operations. For now we
           // compute fallback types.
           if (op.outputs_rep().size() > 0) {

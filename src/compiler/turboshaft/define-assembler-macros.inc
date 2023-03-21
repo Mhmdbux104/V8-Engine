@@ -20,9 +20,9 @@
     Asm().ControlFlowHelper_Bind(label);                         \
     (detail::SuppressUnusedWarning(CONCAT(is_bound_, __LINE__)))
 #define LOOP(loop_label, ...) \
-  for(auto [CONCAT(run_loop_, __LINE__), ##__VA_ARGS__] =                      \
-    Asm().ControlFlowHelper_BindLoop(loop_label); CONCAT(run_loop_, __LINE__); \
-        Asm().ControlFlowHelper_EndLoop(loop_label),                           \
+  for(auto [CONCAT(run_loop_, __LINE__), ##__VA_ARGS__] =                  \
+    Asm().ControlFlowHelper_Loop(loop_label); CONCAT(run_loop_, __LINE__); \
+        Asm().ControlFlowHelper_EndLoop(loop_label),                       \
         CONCAT(run_loop_, __LINE__) = false)
 #define GOTO(label, ...)                             \
   Asm().ControlFlowHelper_Goto(label, {__VA_ARGS__})
