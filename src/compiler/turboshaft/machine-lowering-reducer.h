@@ -361,12 +361,53 @@ class MachineLoweringReducer : public Next {
     UNREACHABLE();
   }
 
-  V<Word32> ReduceFloatIs(OpIndex input, FloatIsOp::Kind kind,
+  V<Word32> ReduceFloatIs(OpIndex value, FloatIsOp::Kind kind,
                           FloatRepresentation input_rep) {
     DCHECK_EQ(input_rep, FloatRepresentation::Float64());
     switch (kind) {
+      case FloatIsOp::Kind::kFloat64Hole: {
+        OpIndex check =
+            __ Word32Equal(__ Float64ExtractHighWord32(value), kHoleNanUpper32);
+        return check;
+      }
+      case FloatIsOp::Kind::kFinite: {
+        OpIndex diff = __ Float64Sub(value, value);
+        return __ Float64Equal(diff, diff);
+      }
+      case FloatIsOp::Kind::kInteger: {
+        OpIndex trunc = BuildFloat64RoundTruncate(value);
+        OpIndex diff = __ Float64Sub(value, trunc);
+        return __ Float64Equal(diff, 0);
+      }
+      case FloatIsOp::Kind::kSafeInteger: {
+        Label<Word32> done(this);
+        OpIndex trunc = BuildFloat64RoundTruncate(value);
+        OpIndex diff = __ Float64Sub(value, trunc);
+        GOTO_IF_NOT(__ Float64Equal(diff, 0), done, 0);
+        OpIndex in_range =
+            __ Float64LessThanOrEqual(__ Float64Abs(trunc), kMaxSafeInteger);
+        GOTO(done, in_range);
+
+        BIND(done, result);
+        return result;
+      }
+      case FloatIsOp::Kind::kMinusZero: {
+        if (Is64()) {
+          OpIndex value64 = __ BitcastFloat64ToWord64(value);
+          return __ Word64Equal(value64, kMinusZeroBits);
+        } else {
+          Label<Word32> done(this);
+          OpIndex value_lo = __ Float64ExtractLowWord32(value);
+          GOTO_IF_NOT(__ Word32Equal(value_lo, kMinusZeroLoBits), done, 0);
+          OpIndex value_hi = __ Float64ExtractHighWord32(value);
+          GOTO(done, __ Word32Equal(value_hi, kMinusZeroHiBits));
+
+          BIND(done, result);
+          return result;
+        }
+      }
       case FloatIsOp::Kind::kNaN: {
-        OpIndex diff = __ Float64Equal(input, input);
+        OpIndex diff = __ Float64Equal(value, value);
         return __ Word32Equal(diff, 0);
       }
     }
@@ -1460,6 +1501,16 @@ class MachineLoweringReducer : public Next {
         return Builtin::kBigIntShiftLeftNoThrow;
       case BigIntBinopOp::Kind::kShiftRightArithmetic:
         return Builtin::kBigIntShiftRightNoThrow;
+    }
+  }
+
+  OpIndex BuildFloat64RoundTruncate(OpIndex input) {
+    if (FloatUnaryOp::IsSupported(FloatUnaryOp::Kind::kRoundToZero,
+                                  FloatRepresentation::Float64())) {
+      return __ FloatRoundToZero(input, FloatRepresentation::Float64());
+    } else {
+      printf("Not supported, TODO\n");
+      return OpIndex::Invalid();
     }
   }
 
