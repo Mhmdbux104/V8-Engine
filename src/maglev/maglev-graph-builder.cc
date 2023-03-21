@@ -666,6 +666,14 @@ ValueNode* MaglevGraphBuilder::GetTaggedValue(ValueNode* value) {
       }
       return node_info->tagged_alternative;
     }
+    case ValueRepresentation::kHoleyFloat64: {
+      NodeInfo* node_info = known_node_aspects().GetOrCreateInfoFor(value);
+      if (node_info->tagged_alternative == nullptr) {
+        node_info->tagged_alternative =
+            AddNewNode<HoleyFloat64ToTagged>({value});
+      }
+      return node_info->tagged_alternative;
+    }
   }
   UNREACHABLE();
 }
@@ -742,6 +750,10 @@ ValueNode* MaglevGraphBuilder::GetTruncatedInt32FromNumber(
       }
       return node_info->truncated_int32_alternative;
     }
+    case ValueRepresentation::kHoleyFloat64:
+      // Truncate via Float64.
+      return GetTruncatedInt32FromNumber(GetFloat64(value, conversion_type),
+                                         conversion_type);
     case ValueRepresentation::kInt32:
       // Already good.
       return value;
@@ -757,6 +769,7 @@ ValueNode* MaglevGraphBuilder::GetTruncatedInt32(ValueNode* value) {
       UNREACHABLE();
     case ValueRepresentation::kTagged:
     case ValueRepresentation::kFloat64:
+    case ValueRepresentation::kHoleyFloat64:
       return GetInt32(value);
     case ValueRepresentation::kInt32:
       // Already good.
@@ -801,6 +814,16 @@ ValueNode* MaglevGraphBuilder::GetInt32(ValueNode* value) {
       if (node_info->int32_alternative == nullptr) {
         node_info->int32_alternative =
             AddNewNode<CheckedTruncateFloat64ToInt32>({value});
+      }
+      return node_info->int32_alternative;
+    }
+    case ValueRepresentation::kHoleyFloat64: {
+      NodeInfo* node_info = known_node_aspects().GetOrCreateInfoFor(value);
+      if (node_info->int32_alternative == nullptr) {
+        ValueNode* float64_node =
+            AddNewNode<CheckedHoleyFloat64ToFloat64>({value});
+        node_info->int32_alternative =
+            AddNewNode<CheckedTruncateFloat64ToInt32>({float64_node});
       }
       return node_info->int32_alternative;
     }
@@ -874,6 +897,24 @@ ValueNode* MaglevGraphBuilder::GetFloat64(
     }
     case ValueRepresentation::kFloat64:
       return value;
+    case ValueRepresentation::kHoleyFloat64:
+      NodeInfo* node_info = known_node_aspects().GetOrCreateInfoFor(value);
+      if (node_info->float64_alternative != nullptr) {
+        return node_info->float64_alternative;
+      }
+      switch (conversion_type) {
+        case TaggedToFloat64ConversionType::kNumber:
+          // Number->Float64 conversions are lossless, so they can become the
+          // canonical float64_alternative.
+          return node_info->float64_alternative =
+                     AddNewNode<CheckedHoleyFloat64ToFloat64>({value});
+        case TaggedToFloat64ConversionType::kNumberOrOddball: {
+          // NumberOrOddball->Float64 conversions are lossy, since they lose the
+          // oddball information, so they cannot become the canonical
+          // float64_alternative.
+          return AddNewNode<HoleyFloat64ToMaybeNanFloat64>({value});
+        }
+      }
   }
   UNREACHABLE();
 }
@@ -897,6 +938,11 @@ ValueNode* MaglevGraphBuilder::GetUint32ClampedFromNumber(ValueNode* value) {
     }
     case ValueRepresentation::kFloat64: {
       return AddNewNode<Float64ToUint8Clamped>({value});
+    }
+    case ValueRepresentation::kHoleyFloat64: {
+      ValueNode* float64_node =
+          AddNewNode<CheckedHoleyFloat64ToFloat64>({value});
+      return AddNewNode<Float64ToUint8Clamped>({float64_node});
     }
     case ValueRepresentation::kInt32:
       return AddNewNode<Int32ToUint8Clamped>({value});
@@ -2938,6 +2984,7 @@ ValueNode* MaglevGraphBuilder::GetInt32ElementIndex(ValueNode* object) {
       return object;
     case ValueRepresentation::kUint32:
     case ValueRepresentation::kFloat64:
+    case ValueRepresentation::kHoleyFloat64:
       return GetInt32(object);
   }
 }
@@ -2958,6 +3005,11 @@ ValueNode* MaglevGraphBuilder::GetUint32ElementIndex(ValueNode* object) {
       return object;
     case ValueRepresentation::kFloat64:
       return AddNewNode<CheckedTruncateFloat64ToUint32>({object});
+    case ValueRepresentation::kHoleyFloat64: {
+      ValueNode* float64_node =
+          AddNewNode<CheckedHoleyFloat64ToFloat64>({object});
+      return AddNewNode<Float64ToUint8Clamped>({float64_node});
+    }
   }
 }
 
@@ -3134,15 +3186,14 @@ ReduceResult MaglevGraphBuilder::TryBuildElementAccessOnJSArrayOrJSObject(
       ValueNode* elements_array =
           AddNewNode<LoadTaggedField>({object}, JSObject::kElementsOffset);
       ValueNode* result;
-      if (IsDoubleElementsKind(elements_kind)) {
+      if (elements_kind == HOLEY_DOUBLE_ELEMENTS) {
+        result = AddNewNode<LoadHoleyFixedDoubleArrayElement>(
+            {elements_array, index});
+      } else if (elements_kind == PACKED_DOUBLE_ELEMENTS) {
         result =
             AddNewNode<LoadFixedDoubleArrayElement>({elements_array, index});
-        if (IsHoleyElementsKind(elements_kind)) {
-          // TODO(v8:7700): Add a representation for "Float64OrHole" and emit
-          // this boxing lazily.
-          result = AddNewNode<HoleyFloat64Box>({result});
-        }
       } else {
+        DCHECK(!IsDoubleElementsKind(elements_kind));
         result = AddNewNode<LoadFixedArrayElement>({elements_array, index});
         if (IsHoleyElementsKind(elements_kind)) {
           result = AddNewNode<ConvertHoleToUndefined>({result});
@@ -4170,7 +4221,7 @@ ReduceResult MaglevGraphBuilder::TryReduceStringFromCharCode(
     compiler::JSFunctionRef target, CallArguments& args) {
   if (args.count() != 1) return ReduceResult::Fail();
   return AddNewNode<BuiltinStringFromCharCode>({GetTruncatedInt32FromNumber(
-      args[0], TaggedToFloat64ConversionType::kNumber)});
+      args[0], TaggedToFloat64ConversionType::kNumberOrOddball)});
 }
 
 ReduceResult MaglevGraphBuilder::TryReduceStringPrototypeCharCodeAt(
@@ -4370,8 +4421,8 @@ ReduceResult MaglevGraphBuilder::DoTryReduceMathRound(
       return arg;
     case ValueRepresentation::kTagged:
       if (CheckType(arg, NodeType::kSmi)) return arg;
-      if (CheckType(arg, NodeType::kNumber)) {
-        arg = GetFloat64(arg, TaggedToFloat64ConversionType::kNumber);
+      if (CheckType(arg, NodeType::kNumberOrOddball)) {
+        arg = GetFloat64(arg, TaggedToFloat64ConversionType::kNumberOrOddball);
       } else {
         LazyDeoptContinuationScope continuation_scope(
             this, Float64Round::continuation(kind));
@@ -4385,6 +4436,9 @@ ReduceResult MaglevGraphBuilder::DoTryReduceMathRound(
       UNREACHABLE();
     case ValueRepresentation::kFloat64:
       break;
+    case ValueRepresentation::kHoleyFloat64: {
+      arg = AddNewNode<HoleyFloat64ToMaybeNanFloat64>({arg});
+    }
   }
   if (IsSupported(CpuOperation::kFloat64Round)) {
     return AddNewNode<Float64Round>({arg}, kind);
@@ -4408,9 +4462,10 @@ ReduceResult MaglevGraphBuilder::TryReduceMathPow(
     // The Math.pow call will be created in CallKnownJSFunction reduction.
     return ReduceResult::Fail();
   }
-  ValueNode* left = GetFloat64(args[0], TaggedToFloat64ConversionType::kNumber);
+  ValueNode* left =
+      GetFloat64(args[0], TaggedToFloat64ConversionType::kNumberOrOddball);
   ValueNode* right =
-      GetFloat64(args[1], TaggedToFloat64ConversionType::kNumber);
+      GetFloat64(args[1], TaggedToFloat64ConversionType::kNumberOrOddball);
   return AddNewNode<Float64Exponentiate>({left, right});
 }
 
@@ -4435,16 +4490,16 @@ ReduceResult MaglevGraphBuilder::TryReduceMathPow(
   V(MathTan, tan)                     \
   V(MathTanh, tanh)
 
-#define MATH_UNARY_IEEE_BUILTIN_REDUCER(Name, IeeeOp)                \
-  ReduceResult MaglevGraphBuilder::TryReduce##Name(                  \
-      compiler::JSFunctionRef target, CallArguments& args) {         \
-    if (args.count() < 1) {                                          \
-      return GetRootConstant(RootIndex::kNanValue);                  \
-    }                                                                \
-    ValueNode* value =                                               \
-        GetFloat64(args[0], TaggedToFloat64ConversionType::kNumber); \
-    return AddNewNode<Float64Ieee754Unary>(                          \
-        {value}, ExternalReference::ieee754_##IeeeOp##_function());  \
+#define MATH_UNARY_IEEE_BUILTIN_REDUCER(Name, IeeeOp)                         \
+  ReduceResult MaglevGraphBuilder::TryReduce##Name(                           \
+      compiler::JSFunctionRef target, CallArguments& args) {                  \
+    if (args.count() < 1) {                                                   \
+      return GetRootConstant(RootIndex::kNanValue);                           \
+    }                                                                         \
+    ValueNode* value =                                                        \
+        GetFloat64(args[0], TaggedToFloat64ConversionType::kNumberOrOddball); \
+    return AddNewNode<Float64Ieee754Unary>(                                   \
+        {value}, ExternalReference::ieee754_##IeeeOp##_function());           \
   }
 
 MAP_MATH_UNARY_TO_IEEE_754(MATH_UNARY_IEEE_BUILTIN_REDUCER)

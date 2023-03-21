@@ -160,8 +160,9 @@ base::Optional<Opcode> GetOpcodeForCheckedConversion(ValueRepresentation from,
   static_assert(static_cast<int>(ValueRepresentation::kInt32) == 1);
   static_assert(static_cast<int>(ValueRepresentation::kUint32) == 2);
   static_assert(static_cast<int>(ValueRepresentation::kFloat64) == 3);
+  static_assert(static_cast<int>(ValueRepresentation::kHoleyFloat64) == 4);
 
-  constexpr int kNumberOfValueRepresentation = 3;
+  constexpr int kNumberOfValueRepresentation = 4;
 
   int truncate_offset = 0;
   if (from == ValueRepresentation::kFloat64 && truncating) {
@@ -185,6 +186,15 @@ base::Optional<Opcode> GetOpcodeForCheckedConversion(ValueRepresentation from,
       // ^ The graph builder never inserts Tagged->Uint32 conversions, so we
       // don't have to handle this case.
       base::nullopt,  // -> Float64
+
+      // HoleyFloat64 ->
+      Opcode::kCheckedTruncateFloat64ToInt32,  // -> Int32
+      // ^ Holes are NaNs, so an attempt to truncate them to int32 will fail.
+      // TODO(leszeks): They're signalling NaNs though, does that cause issues?
+      base::nullopt,  // -> Uint32
+      // ^ The graph builder never inserts Tagged->Uint32 conversions, so we
+      // don't have to handle this case.
+      Opcode::kCheckedHoleyFloat64ToFloat64,  // -> Float64
 
       // Truncating Float64 ->
       Opcode::kTruncateFloat64ToInt32,  // -> Int32
@@ -417,6 +427,13 @@ ValueNode* MaglevPhiRepresentationSelector::SmiTagPhi(
       TAG_INPUT(CheckedSmiTagUint32)
     case ValueRepresentation::kTagged:
       return phi;
+    case ValueRepresentation::kHoleyFloat64: {
+      ValueNode* float64_value =
+          NodeBase::New<CheckedHoleyFloat64ToFloat64>(builder_->zone(), {phi});
+      tagged = NodeBase::New<CheckedSmiTagFloat64>(builder_->zone(),
+                                                   {float64_value});
+      break;
+    }
     case ValueRepresentation::kWord64:
       UNREACHABLE();
 #undef TAG_INPUT
@@ -472,6 +489,10 @@ ValueNode* MaglevPhiRepresentationSelector::EnsurePhiTagged(
     case ValueRepresentation::kFloat64:
       return AddNode(NodeBase::New<Float64ToTagged>(builder_->zone(), {phi}),
                      block, pos);
+    case ValueRepresentation::kHoleyFloat64:
+      return AddNode(
+          NodeBase::New<HoleyFloat64ToTagged>(builder_->zone(), {phi}), block,
+          pos);
     case ValueRepresentation::kInt32:
       return AddNode(NodeBase::New<Int32ToNumber>(builder_->zone(), {phi}),
                      block, pos);
