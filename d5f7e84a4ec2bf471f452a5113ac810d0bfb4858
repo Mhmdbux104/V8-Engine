@@ -16,6 +16,23 @@
       "message": "Jakob, PTAL overall.\nCamillo, PTAL at include/\nMathis, FYI",
       "revId": "d5f7e84a4ec2bf471f452a5113ac810d0bfb4858",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2289247e_8bbc3d96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2023-03-21T11:48:47Z",
+      "side": 1,
+      "message": "non-reviewer LGTM :) Thanks!",
+      "revId": "d5f7e84a4ec2bf471f452a5113ac810d0bfb4858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
