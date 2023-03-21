@@ -4,8 +4,10 @@
 
 #include "src/maglev/maglev-interpreter-frame-state.h"
 
+#include "src/handles/handles-inl.h"
 #include "src/maglev/maglev-basic-block.h"
 #include "src/maglev/maglev-compilation-info.h"
+#include "src/maglev/maglev-graph-builder.h"
 #include "src/maglev/maglev-graph.h"
 
 namespace v8 {
@@ -483,6 +485,12 @@ ValueNode* MergePointInterpreterFrameState::NewLoopPhi(
   DCHECK_EQ(predecessors_so_far_, 0);
   // Create a new loop phi, which for now is empty.
   Phi* result = Node::New<Phi>(zone, predecessor_count_, this, reg);
+  // Setting the backedge to 0 so that we can reliably know that the backedge
+  // hasn't been set yet by checking if the last input is nullptr (only after
+  // the Phi has been merged though: before, any nullptr input could just mean
+  // that the corresponding predecessor hasn't been visited yet, even if it's
+  // not a backedge).
+  result->set_input(predecessor_count_ - 1, nullptr);
   if (v8_flags.trace_maglev_graph_building) {
     for (int i = 0; i < predecessor_count_; i++) {
       result->set_input(i, nullptr);

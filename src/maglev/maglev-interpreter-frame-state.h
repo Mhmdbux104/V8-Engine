@@ -23,6 +23,7 @@ namespace internal {
 namespace maglev {
 
 class BasicBlock;
+class MaglevGraphBuilder;
 class MergePointInterpreterFrameState;
 
 // Destructively intersects the right map into the left map, such that the
