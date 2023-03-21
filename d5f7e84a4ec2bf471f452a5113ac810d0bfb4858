@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4208cd9c_cf95c3b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-03-21T11:46:39Z",
+      "side": 1,
+      "message": "Jakob, PTAL overall.\nCamillo, PTAL at include/\nMathis, FYI",
+      "revId": "d5f7e84a4ec2bf471f452a5113ac810d0bfb4858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
