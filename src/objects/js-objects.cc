@@ -196,6 +196,19 @@ Maybe<bool> JSReceiver::HasInPrototypeChain(Isolate* isolate,
 }
 
 // static
+Maybe<bool> JSReceiver::HasJSSharedTypeInPrototypeChain(
+    Isolate* isolate, Handle<JSReceiver> object, InstanceType type) {
+  PrototypeIterator iter(isolate, object, kStartAtReceiver);
+  while (true) {
+    if (PrototypeIterator::GetCurrent(iter)->map().instance_type() == type) {
+      return Just(true);
+    }
+    if (!iter.AdvanceFollowingProxies()) return Nothing<bool>();
+    if (iter.IsAtEnd()) return Just(false);
+  }
+}
+
+// static
 Maybe<bool> JSReceiver::CheckPrivateNameStore(LookupIterator* it,
                                               bool is_define) {
   DCHECK(it->GetName()->IsPrivateName());

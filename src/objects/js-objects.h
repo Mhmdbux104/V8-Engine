@@ -107,6 +107,9 @@ class JSReceiver : public TorqueGeneratedJSReceiver<JSReceiver, HeapObject> {
   V8_WARN_UNUSED_RESULT static Maybe<bool> HasInPrototypeChain(
       Isolate* isolate, Handle<JSReceiver> object, Handle<Object> proto);
 
+  V8_WARN_UNUSED_RESULT static Maybe<bool> HasJSSharedTypeInPrototypeChain(
+      Isolate* isolate, Handle<JSReceiver> object, InstanceType type);
+
   // Reads all enumerable own properties of source and adds them to
   // target, using either Set or CreateDataProperty depending on the
   // use_set argument. This only copies values not present in the

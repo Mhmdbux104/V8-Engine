@@ -948,6 +948,14 @@ MaybeHandle<Object> Object::OrdinaryHasInstance(Isolate* isolate,
                           isolate->factory()->prototype_string()),
       Object);
   if (!prototype->IsJSReceiver()) {
+    Map initial_map = Handle<JSFunction>::cast(callable)->initial_map();
+    if (V8_UNLIKELY(initial_map.IsAlwaysSharedSpaceJSObjectMap())) {
+      Maybe<bool> result = JSReceiver::HasJSSharedTypeInPrototypeChain(
+          isolate, Handle<JSReceiver>::cast(object),
+          initial_map.instance_type());
+      if (result.IsNothing()) return MaybeHandle<Object>();
+      return isolate->factory()->ToBoolean(result.FromJust());
+    }
     THROW_NEW_ERROR(
         isolate,
         NewTypeError(MessageTemplate::kInstanceofNonobjectProto, prototype),
