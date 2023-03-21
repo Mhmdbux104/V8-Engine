@@ -110,6 +110,30 @@
       },
       "revId": "901954d8dfd8db025d313c2eca195c79406d938b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "308490df_44fbee2b",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-21T11:38:39Z",
+      "side": 1,
+      "message": "Does my previous comment resolve your concern?",
+      "parentUuid": "6aa47928_efa4c9fa",
+      "range": {
+        "startLine": 1049,
+        "startChar": 10,
+        "endLine": 1049,
+        "endChar": 29
+      },
+      "revId": "901954d8dfd8db025d313c2eca195c79406d938b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
