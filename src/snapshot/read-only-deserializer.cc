@@ -12,6 +12,7 @@
 #include "src/logging/counters-scopes.h"
 #include "src/objects/slots.h"
 #include "src/roots/static-roots.h"
+#include "src/snapshot/memory-serializer-deserializer.h"
 #include "src/snapshot/snapshot-data.h"
 
 namespace v8 {
@@ -44,9 +45,7 @@ void ReadOnlyDeserializer::DeserializeIntoIsolate() {
   {
     ReadOnlyRoots roots(isolate());
     if (V8_STATIC_ROOTS_BOOL) {
-      // When static roots are enabled, RO space is deserialized as a verbatim
-      // byte copy without going through any normal deserializer logic.
-      ro_heap->read_only_space()->InitFromMemoryDump(isolate(), source());
+      MemoryDeserializer::Deserialize(*source(), isolate());
       roots.InitFromStaticRootsTable(isolate()->cage_base());
       ro_heap->read_only_space()->RepairFreeSpacesAfterDeserialization();
     } else {
@@ -85,8 +84,8 @@ void ReadOnlyDeserializer::PostProcessNewObjectsIfStaticRootsEnabled() {
   //
   // See also Deserializer<IsolateT>::PostProcessNewObject.
   //
-  // TODO(olivf): Make the V8_STATIC_ROOTS configuration use normal
-  // deserializer paths.
+  // TODO(v8:13840, olivf): Unify this with non V8_STATIC_ROOTS configuration
+  // builds.
   ReadOnlyHeapObjectIterator iterator(isolate()->read_only_heap());
   PtrComprCageBase cage_base(isolate());
   for (HeapObject object = iterator.Next(); !object.is_null();
