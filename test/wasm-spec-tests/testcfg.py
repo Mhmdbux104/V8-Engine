@@ -24,6 +24,10 @@ proposal_flags = [
         'name': 'extended-const',
         'flags': ['--experimental-wasm-extended-const', '--wasm-staging']
     },
+    {
+        'name': 'relaxed-simd',
+        'flags': ['--experimental-wasm-relaxed-simd', '--wasm-staging']
+    },
 ]
 
 
