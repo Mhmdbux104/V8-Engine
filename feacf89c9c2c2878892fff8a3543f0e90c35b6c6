@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "429894f4_76b2aed5",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-21T12:16:17Z",
+      "side": 0,
+      "message": "This is technically not needed anymore after https://chromium-review.googlesource.com/c/v8/v8/+/4355374",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 23
+      },
+      "revId": "feacf89c9c2c2878892fff8a3543f0e90c35b6c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

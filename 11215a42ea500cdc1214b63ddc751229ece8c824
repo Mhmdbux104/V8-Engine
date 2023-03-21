@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47fda60_9304b635",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-21T12:16:17Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "11215a42ea500cdc1214b63ddc751229ece8c824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c97e6896_b9eb1016",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-21T12:16:17Z",
+      "side": 1,
+      "message": "This is the actually required change",
+      "range": {
+        "startLine": 83,
+        "startChar": 28,
+        "endLine": 83,
+        "endChar": 44
+      },
+      "revId": "11215a42ea500cdc1214b63ddc751229ece8c824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
