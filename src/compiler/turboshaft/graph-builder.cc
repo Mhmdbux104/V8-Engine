@@ -665,6 +665,9 @@ OpIndex GraphBuilder::Process(
       return __ TaggedBitcast(Map(node->InputAt(0)),
                               RegisterRepresentation::PointerSized(),
                               RegisterRepresentation::Tagged());
+    case IrOpcode::kNumberIsMinusZero:
+      return __ FloatIs(Map(node->InputAt(0)), FloatIsOp::Kind::kMinusZero,
+                        FloatRepresentation::Float64());
     case IrOpcode::kNumberIsNaN:
       return __ FloatIs(Map(node->InputAt(0)), FloatIsOp::Kind::kNaN,
                         FloatRepresentation::Float64());

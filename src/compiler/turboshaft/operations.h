@@ -2469,6 +2469,7 @@ std::ostream& operator<<(std::ostream& os,
 
 struct FloatIsOp : FixedArityOperationT<1, FloatIsOp> {
   enum class Kind : uint8_t {
+    kMinusZero,
     kNaN,
   };
   Kind kind;

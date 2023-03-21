@@ -361,12 +361,27 @@ class MachineLoweringReducer : public Next {
     UNREACHABLE();
   }
 
-  V<Word32> ReduceFloatIs(OpIndex input, FloatIsOp::Kind kind,
+  V<Word32> ReduceFloatIs(OpIndex value, FloatIsOp::Kind kind,
                           FloatRepresentation input_rep) {
     DCHECK_EQ(input_rep, FloatRepresentation::Float64());
     switch (kind) {
+      case FloatIsOp::Kind::kMinusZero: {
+        if (Is64()) {
+          OpIndex value64 = __ BitcastFloat64ToWord64(value);
+          return __ Word64Equal(value64, kMinusZeroBits);
+        } else {
+          Label<Word32> done(this);
+          OpIndex value_lo = __ Float64ExtractLowWord32(value);
+          GOTO_IF_NOT(__ Word32Equal(value_lo, kMinusZeroLoBits), done, 0);
+          OpIndex value_hi = __ Float64ExtractHighWord32(value);
+          GOTO(done, __ Word32Equal(value_hi, kMinusZeroHiBits));
+
+          BIND(done, result);
+          return result;
+        }
+      }
       case FloatIsOp::Kind::kNaN: {
-        OpIndex diff = __ Float64Equal(input, input);
+        OpIndex diff = __ Float64Equal(value, value);
         return __ Word32Equal(diff, 0);
       }
     }
