@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "95fd8900_4f41209b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-21T10:32:53Z",
+      "side": 1,
+      "message": "Nit: Double space here?",
+      "revId": "52d8194e8136ffd4aa5ff83eb730a7a6847cb52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "23965517_305eeb4f",
