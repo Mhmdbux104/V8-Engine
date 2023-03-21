@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2afe1de1_f6760e29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-21T19:37:43Z",
+      "side": 1,
+      "message": "Francis: Please take a look. Patch set 1 is the original patch, patch set 3 is the fix: just skipping the test. (Ignore patch set 2, it was missing a git-rebase.)",
+      "revId": "971c71bfbcdb37ad08e55e6c0629ccb572de1b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
