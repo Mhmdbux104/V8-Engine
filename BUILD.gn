@@ -120,6 +120,10 @@ declare_args() {
   # Use pre-generated static root pointer values from static-roots.h.
   v8_enable_static_roots = ""
 
+  # Mode used by gen-static-roots.py to have a heap layout which is identical
+  # to when v8_enable_static_roots is enabled.
+  v8_enable_static_root_generation = false
+
   # Enable code-generation-time checking of types in the CodeStubAssembler.
   v8_enable_verify_csa = false
 
@@ -551,6 +555,10 @@ assert(!v8_enable_static_roots ||
                 v8_enable_external_code_space && v8_enable_webassembly &&
                 v8_enable_i18n_support),
        "Trying to enable static roots in a configuration that is not supported")
+
+assert(
+    !(v8_enable_static_roots && v8_enable_static_root_generation),
+    "Static roots must be generated in a build that does not use static roots")
 
 if (v8_builtins_profiling_log_file == "default") {
   v8_builtins_profiling_log_file = ""
@@ -1112,6 +1120,9 @@ config("features") {
   }
   if (v8_enable_static_roots) {
     defines += [ "V8_STATIC_ROOTS" ]
+  }
+  if (v8_enable_static_root_generation) {
+    defines += [ "V8_STATIC_ROOT_GENERATION" ]
   }
   if (v8_use_zlib) {
     defines += [ "V8_USE_ZLIB" ]
@@ -3624,6 +3635,7 @@ v8_header_set("v8_internal_headers") {
     "src/snapshot/embedded/embedded-data-inl.h",
     "src/snapshot/embedded/embedded-data.h",
     "src/snapshot/embedded/embedded-file-writer-interface.h",
+    "src/snapshot/memory-serializer-deserializer.h",
     "src/snapshot/object-deserializer.h",
     "src/snapshot/read-only-deserializer.h",
     "src/snapshot/read-only-serializer.h",
@@ -4973,6 +4985,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/snapshot/context-serializer.cc",
     "src/snapshot/deserializer.cc",
     "src/snapshot/embedded/embedded-data.cc",
+    "src/snapshot/memory-serializer-deserializer.cc",
     "src/snapshot/object-deserializer.cc",
     "src/snapshot/read-only-deserializer.cc",
     "src/snapshot/read-only-serializer.cc",

@@ -12,6 +12,7 @@
 #include "src/logging/counters-scopes.h"
 #include "src/objects/slots.h"
 #include "src/roots/static-roots.h"
+#include "src/snapshot/memory-serializer-deserializer.h"
 
 namespace v8 {
 namespace internal {
@@ -37,7 +38,7 @@ void ReadOnlyDeserializer::DeserializeIntoIsolate() {
   {
     ReadOnlyRoots roots(isolate());
     if (V8_STATIC_ROOTS_BOOL) {
-      ro_heap->read_only_space()->InitFromMemoryDump(isolate(), source());
+      MemoryDeserializer::Deserialize(*source(), isolate());
       roots.InitFromStaticRootsTable(isolate()->cage_base());
       ro_heap->read_only_space()->RepairFreeSpacesAfterDeserialization();
     } else {
