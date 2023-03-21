@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5019e350_ee3eeca1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-03-21T14:13:14Z",
+      "side": 1,
+      "message": "Hi Clemens, would please help review code.h and globals.h changes. Embedded constant pool on PPC needs to be disabled for now as it\u0027s still broken.",
+      "revId": "98fcd2e4dbccff6f6536e68e8eeb33e43e5bda00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
