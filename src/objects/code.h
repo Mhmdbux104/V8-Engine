@@ -675,11 +675,9 @@ class InstructionStream : public HeapObject {
 #elif V8_TARGET_ARCH_MIPS
   static constexpr int kHeaderPaddingSize = 24;
 #elif V8_TARGET_ARCH_PPC64
-  static constexpr int kHeaderPaddingSize =
-      V8_EMBEDDED_CONSTANT_POOL_BOOL ? (COMPRESS_POINTERS_BOOL ? 4 : 48)
-                                     : (COMPRESS_POINTERS_BOOL ? 8 : 52);
+  static constexpr int kHeaderPaddingSize = (COMPRESS_POINTERS_BOOL ? 56 : 48);
 #elif V8_TARGET_ARCH_S390X
-  static constexpr int kHeaderPaddingSize = COMPRESS_POINTERS_BOOL ? 24 : 20;
+  static constexpr int kHeaderPaddingSize = COMPRESS_POINTERS_BOOL ? 24 : 16;
 #elif V8_TARGET_ARCH_RISCV64
   static constexpr int kHeaderPaddingSize = (COMPRESS_POINTERS_BOOL ? 24 : 20);
 #elif V8_TARGET_ARCH_RISCV32
