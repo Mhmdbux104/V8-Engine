@@ -407,7 +407,18 @@ Reduction JSInliner::ReduceJSWasmCall(Node* node) {
     WasmGraphBuilder builder(nullptr, zone(), jsgraph(), sig, source_positions_,
                              WasmGraphBuilder::kNoSpecialParameterMode,
                              isolate(), native_module->enabled_features());
-    can_inline_body = builder.TryWasmInlining(fct_index, native_module);
+    Handle<SharedFunctionInfo> shared_fct_info =
+        wasm_call_params.shared_fct_info().object();
+    // FIXME(mliedtke): this doesn't work!!!
+    auto index = shared_fct_info->wasm_function_index();
+    (void)index;
+    //
+    SourcePosition call_pos = source_positions_->GetSourcePosition(node);
+    // FIXME(mliedtke): Only add inlined function if inlining successful!
+    int inlining_id = info_->AddInlinedFunction(
+        shared_fct_info, Handle<BytecodeArray>(), call_pos);
+    can_inline_body =
+        builder.TryWasmInlining(fct_index, native_module, inlining_id);
     inlinee_body_start = graph()->start();
     inlinee_body_end = graph()->end();
   }

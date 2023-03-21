@@ -1546,6 +1546,7 @@ bool CommonFrame::HasTaggedOutgoingParams(GcSafeCode code_lookup) const {
   // With inlined JS-to-Wasm calls, we can be in an OptimizedFrame and
   // directly call a Wasm function from JavaScript. In this case the
   // parameters we pass to the callee are not tagged.
+  // FIXME(mliedtke): Does this still hold true with WasmGC?
   wasm::WasmCode* wasm_callee =
       wasm::GetWasmCodeManager()->LookupCode(callee_pc());
   return (wasm_callee == nullptr) && code_lookup.has_tagged_outgoing_params();
