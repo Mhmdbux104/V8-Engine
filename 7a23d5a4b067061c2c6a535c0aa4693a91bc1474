@@ -33,6 +33,41 @@
       "message": "LGTM.\n\nI question the utility of the CHECKs (as opposed to DCHECKs) but this CL isn\u0027t the right venue to argue about that.",
       "revId": "7a23d5a4b067061c2c6a535c0aa4693a91bc1474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "582eb34f_b61fa99d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-03-21T09:57:04Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "7a23d5a4b067061c2c6a535c0aa4693a91bc1474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "879d09b1_fafbb661",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-03-21T09:57:04Z",
+      "side": 1,
+      "message": "The rational for CHECKs was:\n- They are in places where we are already in the error path -\u003e no need to make this path particularly fast\n- This bug was occurring in the wild so we\u0027re clearly bad at getting this right\n- If this bug keeps occurring (I missed another case where the existence of the exception \u0026 the error state of the operation are out of sync), I\u0027d like the more targeted CHECK to fire instead of the top-level one.",
+      "parentUuid": "e6057e22_8b4b91ad",
+      "revId": "7a23d5a4b067061c2c6a535c0aa4693a91bc1474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
