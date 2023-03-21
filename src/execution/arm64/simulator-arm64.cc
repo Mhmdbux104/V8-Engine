@@ -5,6 +5,7 @@
 #include "src/execution/arm64/simulator-arm64.h"
 
 #include "src/execution/isolate.h"
+#include "src/snapshot/embedded/embedded-data.h"
 
 #if defined(USE_SIMULATOR)
 
@@ -4174,6 +4175,7 @@ void Simulator::VisitException(Instruction* instr) {
                sizeof(parameters));
         char const* message = reinterpret_cast<char const*>(
             pc_->InstructionAtOffset(kDebugMessageOffset));
+        auto* isolate = i::Isolate::Current();
 
         // Always print something when we hit a debug point that breaks.
         // We are going to break, so printing something is not an issue in
@@ -4186,6 +4188,13 @@ void Simulator::VisitException(Instruction* instr) {
           } else {
             PrintF(stream_, "# %sDebugger hit %d.%s\n", clr_debug_number, code,
                    clr_normal);
+          }
+          Builtin maybe_builtin = OffHeapInstructionStream::TryLookupCode(
+              isolate, reinterpret_cast<Address>(pc_));
+          if (Builtins::IsBuiltinId(maybe_builtin)) {
+            char const* name = Builtins::name(maybe_builtin);
+            PrintF(stream_, "# %s                %sLOCATION: %s%s\n",
+                   clr_debug_number, clr_debug_message, name, clr_normal);
           }
         }
 

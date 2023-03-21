@@ -198,6 +198,7 @@ inline int CommonFrameWithJSLinkage::GetActualArgumentCount() const {
 }
 
 inline void JavaScriptFrame::set_receiver(Object value) {
+  printf("############ se_receiver\n");
   base::Memory<Address>(GetParameterSlot(-1)) = value.ptr();
 }
 
