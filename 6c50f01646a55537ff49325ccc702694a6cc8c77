@@ -22,6 +22,30 @@
       },
       "revId": "6c50f01646a55537ff49325ccc702694a6cc8c77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd200645_6bc2a50c",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-21T01:43:10Z",
+      "side": 1,
+      "message": "I don\u0027t think I understand why this exception is needed. With the forwarding table, don\u0027t all `IsShared()` strings get a forwarding index instead of being made into a `ThinString`?\n\nIt is possible that a non-`IsShared()` string that is in the shared space become a `ThinString`, but those strings shouldn\u0027t be in the properties of shared structs and is guarded by the shared value barrier.",
+      "parentUuid": "e6fb8d85_e51de913",
+      "range": {
+        "startLine": 1240,
+        "startChar": 5,
+        "endLine": 1240,
+        "endChar": 31
+      },
+      "revId": "6c50f01646a55537ff49325ccc702694a6cc8c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
