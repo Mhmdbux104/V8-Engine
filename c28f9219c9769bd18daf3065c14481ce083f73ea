@@ -16,6 +16,24 @@
       "message": "Hi Deepti and Thibaud,\n\nCan you help to review this patch?\n\nV8-11.2 deleted the definitions function of Qfma/Qfms in instruction-selector, which caused the build failure of loongarch64 and mips64 platforms. But I added the definitions of Qfma/Qfms and dot/dot_add in the same patch, so if this patch is cherry picked to v8-11.2, I can cherry pick my patch to fix the compilation problem.\n\nThanks!",
       "revId": "c28f9219c9769bd18daf3065c14481ce083f73ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "923f42ad_0986edf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-03-21T14:52:18Z",
+      "side": 1,
+      "message": "Hi,\nCan you confirm if this is the other patch that you will be merging?\nhttps://chromium-review.googlesource.com/c/v8/v8/+/4286025",
+      "parentUuid": "0031dc21_0a14bf54",
+      "revId": "c28f9219c9769bd18daf3065c14481ce083f73ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
