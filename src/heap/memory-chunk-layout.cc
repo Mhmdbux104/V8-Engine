@@ -26,7 +26,9 @@ size_t MemoryChunkLayout::CodePageGuardSize() {
 intptr_t MemoryChunkLayout::ObjectStartOffsetInCodePage() {
   // We are guarding code pages: the first OS page after the header
   // will be protected as non-writable.
-  return CodePageGuardStartOffset() + CodePageGuardSize();
+  // The first page also includes padding for code alignment.
+  return CodePageGuardStartOffset() + CodePageGuardSize() +
+         InstructionStream::kPaddingSize;
 }
 
 intptr_t MemoryChunkLayout::ObjectEndOffsetInCodePage() {
@@ -86,7 +88,8 @@ size_t MemoryChunkLayout::AllocatableMemoryInMemoryChunk(
 }
 
 int MemoryChunkLayout::MaxRegularCodeObjectSize() {
-  int size = static_cast<int>(AllocatableMemoryInCodePage() / 2);
+  int size = static_cast<int>(
+      RoundDown(AllocatableMemoryInCodePage() / 2, kTaggedSize));
   DCHECK_LE(size, kMaxRegularHeapObjectSize);
   return size;
 }

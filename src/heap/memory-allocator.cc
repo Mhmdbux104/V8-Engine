@@ -271,7 +271,9 @@ Address MemoryAllocator::AllocateAlignedMemory(
   Address base = reservation.address();
 
   if (executable == EXECUTABLE) {
-    const size_t aligned_area_size = ::RoundUp(area_size, GetCommitPageSize());
+    // The InstructionStream padding is added for code alignment.
+    const size_t aligned_area_size = ::RoundUp(
+        area_size + InstructionStream::kPaddingSize, GetCommitPageSize());
     if (!SetPermissionsOnExecutableMemoryChunk(&reservation, base,
                                                aligned_area_size, chunk_size)) {
       return HandleAllocationFailure(executable);
@@ -701,8 +703,10 @@ bool MemoryAllocator::SetPermissionsOnExecutableMemoryChunk(VirtualMemory* vm,
 
   const size_t guard_size = MemoryChunkLayout::CodePageGuardSize();
   const size_t pre_guard_offset = MemoryChunkLayout::CodePageGuardStartOffset();
+  // Round down to skip the code padding at the start of the page as we need a
+  // page aligned offset below.
   const size_t code_area_offset =
-      MemoryChunkLayout::ObjectStartOffsetInCodePage();
+      RoundDown(MemoryChunkLayout::ObjectStartOffsetInCodePage(), page_size);
 
   DCHECK_EQ(pre_guard_offset + guard_size + area_size + guard_size, chunk_size);
 
