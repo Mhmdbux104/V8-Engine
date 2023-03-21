@@ -4,6 +4,7 @@
 
 import("//build/config/android/config.gni")
 import("//build/config/arm.gni")
+import("//build/config/coverage/coverage.gni")
 import("//build/config/dcheck_always_on.gni")
 import("//build/config/host_byteorder.gni")
 import("//build/config/mips.gni")
@@ -2344,6 +2345,7 @@ action("v8_dump_build_config") {
     "is_asan=$is_asan",
     "is_cfi=$is_cfi",
     "is_clang=$is_clang",
+    "is_clang_coverage=$use_clang_coverage",
     "is_component_build=$is_component_build",
     "is_debug=$v8_enable_debugging_features",
     "is_DEBUG_defined=$is_DEBUG_defined",
@@ -3025,6 +3027,7 @@ v8_header_set("v8_internal_headers") {
     "src/compiler/turboshaft/assert-types-reducer.h",
     "src/compiler/turboshaft/branch-elimination-reducer.h",
     "src/compiler/turboshaft/build-graph-phase.h",
+    "src/compiler/turboshaft/builtin-call-descriptors.h",
     "src/compiler/turboshaft/dead-code-elimination-phase.h",
     "src/compiler/turboshaft/dead-code-elimination-reducer.h",
     "src/compiler/turboshaft/decompression-optimization-phase.h",
@@ -3052,6 +3055,7 @@ v8_header_set("v8_internal_headers") {
     "src/compiler/turboshaft/recreate-schedule.h",
     "src/compiler/turboshaft/reducer-traits.h",
     "src/compiler/turboshaft/representations.h",
+    "src/compiler/turboshaft/runtime-call-descriptors.h",
     "src/compiler/turboshaft/select-lowering-reducer.h",
     "src/compiler/turboshaft/sidetable.h",
     "src/compiler/turboshaft/simplify-tf-loops.h",
@@ -3861,8 +3865,6 @@ v8_header_set("v8_internal_headers") {
       "src/objects/js-segment-iterator.h",
       "src/objects/js-segmenter-inl.h",
       "src/objects/js-segmenter.h",
-      "src/objects/js-segments-inl.h",
-      "src/objects/js-segments.h",
     ]
   }
 
@@ -5685,6 +5687,7 @@ v8_component("v8_libbase") {
     "src/base/platform/memory.h",
     "src/base/platform/mutex.cc",
     "src/base/platform/mutex.h",
+    "src/base/platform/platform.cc",
     "src/base/platform/platform.h",
     "src/base/platform/semaphore.cc",
     "src/base/platform/semaphore.h",

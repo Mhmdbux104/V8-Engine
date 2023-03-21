@@ -381,6 +381,7 @@ void CheckValueInputIs(const NodeBase* node, int i,
                        ValueRepresentation expected,
                        MaglevGraphLabeller* graph_labeller) {
   ValueNode* input = node->input(i).node();
+  DCHECK(!input->Is<Identity>());
   ValueRepresentation got = input->properties().value_representation();
   if (got != expected) {
     std::ostringstream str;
@@ -413,6 +414,7 @@ void CheckValueInputIs(const NodeBase* node, int i, Opcode expected,
 void CheckValueInputIsWord32(const NodeBase* node, int i,
                              MaglevGraphLabeller* graph_labeller) {
   ValueNode* input = node->input(i).node();
+  DCHECK(!input->Is<Identity>());
   ValueRepresentation got = input->properties().value_representation();
   if (got != ValueRepresentation::kInt32 &&
       got != ValueRepresentation::kUint32) {
@@ -1868,9 +1870,7 @@ void ConvertReceiver::GenerateCode(MaglevAssembler* masm,
   Label convert_to_object, done;
   Register receiver = ToRegister(receiver_input());
   __ JumpIfSmi(receiver, &convert_to_object, Label::Distance::kNear);
-  static_assert(LAST_JS_RECEIVER_TYPE == LAST_TYPE);
-  __ CompareObjectType(receiver, FIRST_JS_RECEIVER_TYPE);
-  __ JumpIf(kUnsignedGreaterThanEqual, &done);
+  __ JumpIfJSAnyIsNotPrimitive(receiver, &done);
 
   compiler::JSHeapBroker* broker = masm->compilation_info()->broker();
   if (mode_ != ConvertReceiverMode::kNotNullOrUndefined) {
@@ -2837,8 +2837,7 @@ void ToObject::GenerateCode(MaglevAssembler* masm,
   Label call_builtin, done;
   // Avoid the builtin call if {value} is a JSReceiver.
   __ JumpIfSmi(value, &call_builtin, Label::Distance::kNear);
-  __ CompareObjectType(value, FIRST_JS_RECEIVER_TYPE);
-  __ JumpIf(kUnsignedGreaterThanEqual, &done, Label::Distance::kNear);
+  __ JumpIfJSAnyIsNotPrimitive(value, &done, Label::Distance::kNear);
   __ bind(&call_builtin);
   __ CallBuiltin(Builtin::kToObject);
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
@@ -3645,6 +3644,13 @@ void TransitionElementsKind::GenerateCode(MaglevAssembler* masm,
 
   ZoneLabelRef done(masm);
 
+  // TODO(leszeks): We could consider just deopting straight away if the object
+  // is a Smi, but it's also fine to not deopt since there will be another Smi
+  // check in the map check after this transition. This second Smi check could
+  // be elided if we deopted here, but OTOH then we'd need extra deopt info for
+  // this node.
+  __ JumpIfSmi(object, *done, Label::kNear);
+
   Register map = temps.Acquire();
   __ LoadMap(map, object);
 
@@ -3672,6 +3678,7 @@ void TransitionElementsKind::GenerateCode(MaglevAssembler* masm,
             __ Push(object, transition_target.object());
             __ Move(kContextRegister, masm->native_context().object());
             __ CallRuntime(Runtime::kTransitionElementsKind);
+            save_state.DefineSafepoint();
           }
           __ Jump(*done);
         },
@@ -3914,9 +3921,8 @@ void BranchIfJSReceiver::GenerateCode(MaglevAssembler* masm,
                                       const ProcessingState& state) {
   Register value = ToRegister(condition_input());
   __ JumpIfSmi(value, if_false()->label());
-  __ CompareObjectType(value, FIRST_JS_RECEIVER_TYPE);
-  __ Branch(kUnsignedGreaterThanEqual, if_true(), if_false(),
-            state.next_block());
+  __ JumpIfJSAnyIsNotPrimitive(value, if_true()->label());
+  __ jmp(if_false()->label());
 }
 
 void Switch::SetValueLocationConstraints() {

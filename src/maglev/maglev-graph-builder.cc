@@ -833,11 +833,28 @@ ValueNode* MaglevGraphBuilder::GetFloat64(
       }
 
       NodeInfo* node_info = known_node_aspects().GetOrCreateInfoFor(value);
-      if (node_info->float64_alternative == nullptr) {
-        node_info->float64_alternative =
-            BuildNumberOrOddballToFloat64(value, conversion_type);
+      if (node_info->float64_alternative != nullptr) {
+        return node_info->float64_alternative;
       }
-      return node_info->float64_alternative;
+      switch (conversion_type) {
+        case TaggedToFloat64ConversionType::kNumber:
+          // Number->Float64 conversions are lossless, so they can become the
+          // canonical float64_alternative.
+          return node_info->float64_alternative = BuildNumberOrOddballToFloat64(
+                     value, TaggedToFloat64ConversionType::kNumber);
+        case TaggedToFloat64ConversionType::kNumberOrOddball: {
+          // NumberOrOddball->Float64 conversions are lossy, since they lose the
+          // oddball information, so they can only become the canonical
+          // float64_alternative if they are known number (and therefore not
+          // oddball).
+          ValueNode* float64_node = BuildNumberOrOddballToFloat64(
+              value, TaggedToFloat64ConversionType::kNumberOrOddball);
+          if (NodeTypeIsNumber(node_info->type)) {
+            node_info->float64_alternative = float64_node;
+          }
+          return float64_node;
+        }
+      }
     }
     case ValueRepresentation::kInt32: {
       NodeInfo* node_info = known_node_aspects().GetOrCreateInfoFor(value);
@@ -6064,7 +6081,8 @@ void MaglevGraphBuilder::VisitJumpLoop() {
 void MaglevGraphBuilder::VisitJump() {
   const uint32_t relative_jump_bytecode_offset =
       iterator_.GetRelativeJumpTargetOffset();
-  if (ShouldEmitInterruptBudgetChecks() && relative_jump_bytecode_offset > 0) {
+  if (v8_flags.maglev_increase_budget_forward_jump &&
+      ShouldEmitInterruptBudgetChecks() && relative_jump_bytecode_offset > 0) {
     AddNewNode<IncreaseInterruptBudget>({}, relative_jump_bytecode_offset);
   }
   BasicBlock* block =
