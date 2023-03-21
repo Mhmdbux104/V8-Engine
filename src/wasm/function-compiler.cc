@@ -200,7 +200,6 @@ bool UseGenericWrapper(const FunctionSig* sig) {
     return false;
   }
 #endif
-#if (V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64)
   if (sig->returns().size() > 1) {
     return false;
   }
@@ -208,24 +207,23 @@ bool UseGenericWrapper(const FunctionSig* sig) {
     ValueType ret = sig->GetReturn(0);
     if (ret.kind() == kS128) return false;
     if (ret.is_reference()) {
-      if (ret.heap_representation() != wasm::HeapType::kExtern &&
-          ret.heap_representation() != wasm::HeapType::kFunc) {
-        return false;
-      }
+      //  if (ret.heap_representation() != wasm::HeapType::kExtern &&
+      //      ret.heap_representation() != wasm::HeapType::kFunc) {
+      return false;
+      //  }
     }
   }
   for (ValueType type : sig->parameters()) {
     if (type.kind() != kI32 && type.kind() != kI64 && type.kind() != kF32 &&
-        type.kind() != kF64 &&
-        !(type.is_reference() &&
-          type.heap_representation() == wasm::HeapType::kExtern)) {
+        type.kind() != kF64
+        // &&
+        // !(type.is_reference() &&
+        //   type.heap_representation() == wasm::HeapType::kExtern)
+    ) {
       return false;
     }
   }
   return v8_flags.wasm_generic_wrapper;
-#else
-  return false;
-#endif
 }
 }  // namespace
 
@@ -257,6 +255,9 @@ void JSToWasmWrapperCompilationUnit::Execute() {
 
 Handle<Code> JSToWasmWrapperCompilationUnit::Finalize() {
   if (use_generic_wrapper_) {
+    if (v8_flags.wasm_new_wrapper) {
+      return isolate_->builtins()->code_handle(Builtin::kAHJSToWasmWrapper);
+    }
     return isolate_->builtins()->code_handle(Builtin::kGenericJSToWasmWrapper);
   }
 

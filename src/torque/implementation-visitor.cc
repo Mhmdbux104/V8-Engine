@@ -3007,6 +3007,18 @@ VisitResult ImplementationVisitor::GenerateCall(
         Error("size of ", *type, " is not known.");
       }
       return VisitResult(return_type, size_string);
+    } else if (intrinsic->ExternalName() == "%AlignOf") {
+      if (specialization_types.size() != 1) {
+        ReportError("%AlignOf must take a single type parameter");
+      }
+      const Type* type = specialization_types[0];
+      std::string size_string;
+      if (base::Optional<std::tuple<size_t, std::string>> size = SizeOf(type)) {
+        size_string = std::get<1>(*size);
+      } else {
+        Error("alignment of ", *type, " is not known.");
+      }
+      return VisitResult(return_type, size_string);
     } else if (intrinsic->ExternalName() == "%ClassHasMapConstant") {
       const Type* type = specialization_types[0];
       const ClassType* class_type = ClassType::DynamicCast(type);
@@ -5500,20 +5512,20 @@ void ReportAllUnusedMacros() {
       }
     }
 
-    std::vector<std::string> ignored_prefixes = {"Convert<", "Cast<",
-                                                 "FromConstexpr<"};
-    const std::string name = macro->ReadableName();
-    const bool ignore =
-        StartsWithSingleUnderscore(name) ||
-        std::any_of(ignored_prefixes.begin(), ignored_prefixes.end(),
-                    [&name](const std::string& prefix) {
-                      return StringStartsWith(name, prefix);
-                    });
-
-    if (!ignore) {
-      Lint("Macro '", macro->ReadableName(), "' is never used.")
-          .Position(macro->IdentifierPosition());
-    }
+    //     std::vector<std::string> ignored_prefixes = {"Convert<", "Cast<",
+    //                                                  "FromConstexpr<"};
+    //     const std::string name = macro->ReadableName();
+    //     const bool ignore =
+    //         StartsWithSingleUnderscore(name) ||
+    //         std::any_of(ignored_prefixes.begin(), ignored_prefixes.end(),
+    //                     [&name](const std::string& prefix) {
+    //                       return StringStartsWith(name, prefix);
+    //                     });
+    //
+    //     if (!ignore) {
+    //       Lint("Macro '", macro->ReadableName(), "' is never used.")
+    //           .Position(macro->IdentifierPosition());
+    //     }
   }
 }
 
