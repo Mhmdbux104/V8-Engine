@@ -50,6 +50,23 @@
       "message": "Significant changes from the 100 runs Pinpoint job:\n\n3d-raytrace-SP.Worst    464.478 -1.7%\ngaussian-blur.Worst     284.045 -1.1%\ncrypto-sha1-SP.Worst    341.749 +1.6%\ncrypto-sha1-SP.Average  358.952 +1.8%\ncrypto-sha1-SP          258.877 +1.8%\nbase64-SP.Average       541.672 +2.3%",
       "revId": "610bf49ab0ad173f9e0fff5744cc0b01e3eb99c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d06c02eb_6797a901",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-21T09:57:38Z",
+      "side": 1,
+      "message": "As far as I can see, the CL doesn\u0027t actually run the new code after the rebase, because the addition of the reducer was not moved from `pipeline.cc` to the new phase-specific file.",
+      "revId": "610bf49ab0ad173f9e0fff5744cc0b01e3eb99c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
