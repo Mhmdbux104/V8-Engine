@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e31cb36_a9cfe677",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-22T14:44:41Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL.",
+      "revId": "07a972afd587de907d964bcd78cc854bea82d85d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad9bec23_0ff65460",
+        "filename": "test/mjsunit/wasm/wasm-gc-source-location.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-22T14:44:41Z",
+      "side": 1,
+      "message": "This is unrelated. This test case was built to fix the location issue, so I will reuse this test case for that in a follow-up CL.",
+      "range": {
+        "startLine": 128,
+        "startChar": 5,
+        "endLine": 128,
+        "endChar": 19
+      },
+      "revId": "07a972afd587de907d964bcd78cc854bea82d85d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

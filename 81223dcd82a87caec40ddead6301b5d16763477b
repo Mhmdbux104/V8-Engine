@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71b068cd_51aa45e4",
+        "filename": "src/compiler/wasm-load-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-22T14:44:41Z",
+      "side": 1,
+      "message": "Option 1: Check this, so that for unreachable code we do the replacement below.\nOption 2: Simplify this, only check `is_bottom` here.\n\nI don\u0027t know if we have any assumptions how much the replacement below is really helpful for us?\nI\u0027m tempted to go for (2) as these multi-conditional checks are somewhat risky in that they might be too specific or they might become too specific e.g. when changing or extending our type hierarchies.",
+      "range": {
+        "startLine": 159,
+        "startChar": 6,
+        "endLine": 161,
+        "endChar": 41
+      },
+      "revId": "81223dcd82a87caec40ddead6301b5d16763477b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
