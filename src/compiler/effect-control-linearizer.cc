@@ -192,6 +192,7 @@ class EffectControlLinearizer {
   Node* LowerStringEqual(Node* node);
   Node* LowerStringLessThan(Node* node);
   Node* LowerStringLessThanOrEqual(Node* node);
+  Node* LowerFunctionLength(Node* node);
   Node* LowerBigIntAdd(Node* node, Node* frame_state);
   Node* LowerBigIntSubtract(Node* node, Node* frame_state);
   Node* LowerBigIntMultiply(Node* node, Node* frame_state);
@@ -1564,6 +1565,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
     case IrOpcode::kStringLessThanOrEqual:
       if (v8_flags.turboshaft) return false;
       result = LowerStringLessThanOrEqual(node);
+      break;
+    case IrOpcode::kFunctionLength:
+      result = LowerFunctionLength(node);
       break;
     case IrOpcode::kBigIntAdd:
       if (v8_flags.turboshaft) {
@@ -5719,6 +5723,14 @@ Node* EffectControlLinearizer::LowerStringLessThanOrEqual(Node* node) {
   DCHECK(!v8_flags.turboshaft);
   return LowerStringComparison(
       Builtins::CallableFor(isolate(), Builtin::kStringLessThanOrEqual), node);
+}
+
+Node* EffectControlLinearizer::LowerFunctionLength(Node* node) {
+  Node* subject = node->InputAt(0);
+
+  Node* shared =
+      __ LoadField(AccessBuilder::ForJSFunctionSharedFunctionInfo(), subject);
+  return __ LoadField(AccessBuilder::ForSharedFunctionInfoLength(), shared);
 }
 
 Node* EffectControlLinearizer::LowerBigIntAdd(Node* node, Node* frame_state) {

@@ -827,6 +827,7 @@ bool operator==(AssertNotNullParameters const& lhs,
   V(StringLength, Operator::kNoProperties, 1, 0)                  \
   V(StringToLowerCaseIntl, Operator::kNoProperties, 1, 0)         \
   V(StringToUpperCaseIntl, Operator::kNoProperties, 1, 0)         \
+  V(FunctionLength, Operator::kNoProperties, 1, 1)                \
   V(TypeOf, Operator::kNoProperties, 1, 1)                        \
   V(PlainPrimitiveToNumber, Operator::kNoProperties, 1, 0)        \
   V(PlainPrimitiveToWord32, Operator::kNoProperties, 1, 0)        \
