@@ -2128,6 +2128,8 @@ filegroup(
         "src/snapshot/embedded/embedded-data-inl.h",
         "src/snapshot/embedded/embedded-data.h",
         "src/snapshot/embedded/embedded-file-writer-interface.h",
+        "src/snapshot/memory-serializer-deserializer.cc",
+        "src/snapshot/memory-serializer-deserializer.h",
         "src/snapshot/object-deserializer.cc",
         "src/snapshot/object-deserializer.h",
         "src/snapshot/read-only-deserializer.cc",
