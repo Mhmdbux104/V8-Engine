@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e016df59_7d7e5157",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3616,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-03-22T16:41:48Z",
+      "side": 1,
+      "message": "Thanks Stephen, fyi we have disabled CP on PPC for now in this CL crrev.com/c/4350160",
+      "parentUuid": "7d8e8ca4_a6466cea",
+      "revId": "ca9faf8024ec138abb9c7c1c7d6bb8dd1af1de28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20659ceb_75aa7305",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 5
