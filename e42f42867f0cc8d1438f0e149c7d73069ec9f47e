@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d3ef7db_14c5e961",
+        "filename": "src/objects/descriptor-array-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-22T11:36:47Z",
+      "side": 1,
+      "message": "Nit: Add DCHECK_GT(number_of_descriptors, 0) here?",
+      "revId": "e42f42867f0cc8d1438f0e149c7d73069ec9f47e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
