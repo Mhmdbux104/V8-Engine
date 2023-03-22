@@ -161,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95a50a52_b658d45c",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-22T09:11:35Z",
+      "side": 1,
+      "message": "\u003e And final q, is EXECUTABLE only ever the case for code space\nI searched for all the usages of EXECUTABLE and only see it set for code and code_lo spaces.",
+      "parentUuid": "685fc843_12f944cd",
+      "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2852f1f9_74277a2a",
         "filename": "src/heap/memory-allocator.cc",
         "patchSetId": 7
@@ -295,6 +313,24 @@
       "writtenOn": "2023-03-22T07:38:59Z",
       "side": 1,
       "message": "Please add a comment here that explains how we ensure kCodeAlignment for `entry` (\u003d the initial alignment for the page, and a trailing padding after the instructions in each IStream obj).",
+      "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "988aade3_83b4eaa4",
+        "filename": "src/objects/code.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-22T09:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae12a384_90cd216d",
       "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
