@@ -2368,6 +2368,7 @@ action("v8_dump_build_config") {
     "is_tsan=$is_tsan",
     "is_ubsan_vptr=$is_ubsan_vptr",
     "target_cpu=\"$target_cpu\"",
+    "v8_builtins_profiling_log_file=\"$v8_builtins_profiling_log_file\"",
     "v8_code_comments=$v8_code_comments",
     "v8_control_flow_integrity=$v8_control_flow_integrity",
     "v8_current_cpu=\"$v8_current_cpu\"",
