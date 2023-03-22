@@ -53,6 +53,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebabd2b2_de36f2df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-22T07:38:59Z",
+      "side": 1,
+      "message": "Thanks! This was next on my todo list, great to get rid of this padding section.",
+      "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2712d222_9650fab4",
@@ -83,6 +100,24 @@
       "writtenOn": "2023-03-21T16:24:43Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "2712d222_9650fab4",
+      "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48ad4ade_3bf4faf1",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-22T07:38:59Z",
+      "side": 1,
+      "message": "And please also (or instead) add a named constant on IStream that clearly says what it\u0027s for, \u0027kPaddingSize\u0027 is too generic here (also, we no longer pad). Perhaps `kCodeAlignmentMinusCodeHeader`?\n\nI also don\u0027t really understand why aligned_area_size is changing at all - don\u0027t we only need to apply an initial offset?\n\nAnd final q, is EXECUTABLE only ever the case for code space, or can it be used for other things (where IStream alignment won\u0027t hurt, but also wouldn\u0027t be necessary)?",
       "parentUuid": "2712d222_9650fab4",
       "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -189,6 +224,58 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "bba964de_cf36fde2",
+      "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a5e414_58f6dca9",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-22T07:38:59Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "bba964de_cf36fde2",
+      "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae12a384_90cd216d",
+        "filename": "src/objects/code.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-22T07:38:59Z",
+      "side": 1,
+      "message": "Please add a comment here that explains how we ensure kCodeAlignment for `entry` (\u003d the initial alignment for the page, and a trailing padding after the instructions in each IStream obj).",
+      "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bf488a7_b3bb07a5",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-22T07:38:59Z",
+      "side": 1,
+      "message": "Did something fail without this? We never execute the copied IStream so strictly this isn\u0027t necessary.",
       "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
