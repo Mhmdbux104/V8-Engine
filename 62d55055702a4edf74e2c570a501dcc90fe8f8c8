@@ -195,6 +195,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "798527a8_59ce9254",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-22T12:34:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "95a50a52_b658d45c",
+      "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2852f1f9_74277a2a",
@@ -331,6 +349,24 @@
       "writtenOn": "2023-03-22T12:34:09Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "e4a5e414_58f6dca9",
+      "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afdae357_44b15260",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-22T12:34:19Z",
+      "side": 1,
+      "message": "Acknowledged",
       "parentUuid": "e4a5e414_58f6dca9",
       "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
