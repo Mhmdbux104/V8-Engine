@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a8cf30_f6d37b86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-03-22T19:32:26Z",
+      "side": 1,
+      "message": "Please remove these; the commit message in this field will be the commit message when this CL is landed (as one commit). The commit messages of your local commits are not relevant to add here.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "b42d987d896b864937d1eb3500f8abf515da93a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "08576606_53c43c0b",
@@ -14,6 +37,69 @@
       "writtenOn": "2023-03-22T18:10:55Z",
       "side": 1,
       "message": "New CL, has the changes",
+      "revId": "b42d987d896b864937d1eb3500f8abf515da93a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29494077_e221a635",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-03-22T19:32:26Z",
+      "side": 1,
+      "message": "Thanks for sending this in! I\u0027ll have a more detailed look tomorrow; kicking of test runs now.",
+      "revId": "b42d987d896b864937d1eb3500f8abf515da93a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e28e3c94_1d7b4963",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-03-22T19:32:26Z",
+      "side": 1,
+      "message": "Please remove all spurious changes like this (here and elsewhere)",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "b42d987d896b864937d1eb3500f8abf515da93a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33a00841_1d904243",
+        "filename": "src/parsing/keywords-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-03-22T19:32:26Z",
+      "side": 1,
+      "message": "Spurious change most probably?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 45
+      },
       "revId": "b42d987d896b864937d1eb3500f8abf515da93a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
