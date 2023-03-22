@@ -368,6 +368,24 @@
       "parentUuid": "2bf488a7_b3bb07a5",
       "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60bf46ea_c74d8391",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-22T09:12:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "45e5c2ee_e202b5c1",
+      "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
