@@ -3,3 +3,4 @@
 BasedOnStyle: Google
 DerivePointerAlignment: false
 MaxEmptyLinesToKeep: 1
+IfMacros: ['IF', 'IF_LIKELY', 'IF_UNLIKELY', 'IF_NOT', 'IF_NOT_LIKELY', 'IF_NOT_UNLIKELY', 'ELSE_IF', 'ELSE']
