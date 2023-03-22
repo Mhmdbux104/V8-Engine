@@ -564,13 +564,44 @@ base::Optional<GcSafeCode> GetContainingCode(Isolate* isolate, Address pc) {
   return isolate->inner_pointer_to_code_cache()->GetCacheEntry(pc)->code;
 }
 
+// Usually the Code object points at the instructions it's executing through
+// Code::code_entry_point. There is however one exception, namely when builtin
+// remapping is involved. In that case, associated code may exist more than
+// once (e.g. in .text and a second time closer to CODE_SPACE), and all those
+// instructions may actually be executed. The Code object, meanwhile, of course
+// only points at a single instruction stream. For determining the pc offset in
+// this case, we need the logic below.
+Address GetPhysicalInstructionStart(Isolate* isolate, Code code, Address pc) {
+  if (code.contains(pc)) return code.InstructionStart();
+  DCHECK(!code.has_instruction_stream());
+  Address instruction_start = EmbeddedData::FromBlobForPc(isolate, pc)
+                                  .InstructionStartOf(code.builtin_id());
+  DCHECK_LE(instruction_start, pc);
+  DCHECK_LT(pc, instruction_start + code.InstructionSize());
+  return instruction_start;
+}
+
+#ifdef DEBUG
+bool PhysicalInstructionStreamOfContains(Isolate* isolate, Code code,
+                                         Address pc) {
+  Address instruction_start = GetPhysicalInstructionStart(isolate, code, pc);
+  return instruction_start <= pc &&
+         pc < instruction_start + code.InstructionSize();
+}
+#endif  // DEBUG
+
+int GetOffsetFromInstructionStart(Isolate* isolate, Code code, Address pc) {
+  DCHECK(PhysicalInstructionStreamOfContains(isolate, code, pc));
+  return static_cast<int>(pc - GetPhysicalInstructionStart(isolate, code, pc));
+}
+
 }  // namespace
 
 GcSafeCode StackFrame::GcSafeLookupCode() const {
-  base::Optional<GcSafeCode> result = GetContainingCode(isolate(), pc());
-  DCHECK_GE(pc(), result->InstructionStart(isolate(), pc()));
-  DCHECK_LT(pc(), result->InstructionEnd(isolate(), pc()));
-  return result.value();
+  GcSafeCode result = GetContainingCode(isolate(), pc()).value();
+  DCHECK(PhysicalInstructionStreamOfContains(isolate(),
+                                             result.UnsafeCastToCode(), pc()));
+  return result;
 }
 
 Code StackFrame::LookupCode() const {
@@ -582,8 +613,8 @@ void StackFrame::IteratePc(RootVisitor* v, Address* pc_address,
                            Address* constant_pool_address,
                            GcSafeCode holder) const {
   const Address old_pc = ReadPC(pc_address);
-  DCHECK_GE(old_pc, holder.InstructionStart(isolate(), old_pc));
-  DCHECK_LT(old_pc, holder.InstructionEnd(isolate(), old_pc));
+  DCHECK(PhysicalInstructionStreamOfContains(
+      isolate(), holder.UnsafeCastToCode(), old_pc));
 
   // Keep the old pc offset before visiting the code since we need it to
   // calculate the new pc after a potential InstructionStream move.
@@ -962,7 +993,7 @@ void BuiltinExitFrame::Summarize(std::vector<FrameSummary>* frames) const {
   Handle<FixedArray> parameters = GetParameters();
   DisallowGarbageCollection no_gc;
   Code code = LookupCode();
-  int code_offset = code.GetOffsetFromInstructionStart(isolate(), pc());
+  int code_offset = GetOffsetFromInstructionStart(isolate(), code, pc());
   FrameSummary::JavaScriptFrameSummary summary(
       isolate(), receiver(), function(), AbstractCode::cast(code), code_offset,
       IsConstructor(), *parameters);
@@ -1074,7 +1105,7 @@ Object CommonFrame::context() const {
 
 int CommonFrame::position() const {
   Code code = LookupCode();
-  int code_offset = code.GetOffsetFromInstructionStart(isolate(), pc());
+  int code_offset = GetOffsetFromInstructionStart(isolate(), code, pc());
   return AbstractCode::cast(code).SourcePosition(isolate(), code_offset);
 }
 
@@ -1660,7 +1691,7 @@ int StubFrame::LookupExceptionHandlerInTable() {
   DCHECK(code.is_turbofanned());
   DCHECK_EQ(code.kind(), CodeKind::BUILTIN);
   HandlerTable table(code);
-  int pc_offset = code.GetOffsetFromInstructionStart(isolate(), pc());
+  int pc_offset = GetOffsetFromInstructionStart(isolate(), code, pc());
   return table.LookupReturn(pc_offset);
 }
 
@@ -1714,10 +1745,9 @@ bool CommonFrameWithJSLinkage::IsConstructor() const {
 void CommonFrameWithJSLinkage::Summarize(
     std::vector<FrameSummary>* functions) const {
   DCHECK(functions->empty());
-  GcSafeCode code = GcSafeLookupCode();
-  int offset = code.GetOffsetFromInstructionStart(isolate(), pc());
-  Handle<AbstractCode> abstract_code(
-      AbstractCode::cast(code.UnsafeCastToCode()), isolate());
+  Code code = GcSafeLookupCode().UnsafeCastToCode();
+  int offset = GetOffsetFromInstructionStart(isolate(), code, pc());
+  Handle<AbstractCode> abstract_code(AbstractCode::cast(code), isolate());
   Handle<FixedArray> params = GetParameters();
   FrameSummary::JavaScriptFrameSummary summary(
       isolate(), receiver(), function(), *abstract_code, offset,
@@ -1813,8 +1843,8 @@ void JavaScriptFrame::PrintTop(Isolate* isolate, FILE* file, bool print_args,
         code_offset = baseline_frame->GetBytecodeOffset();
         abstract_code = AbstractCode::cast(baseline_frame->GetBytecodeArray());
       } else {
-        code_offset = frame->LookupCode().GetOffsetFromInstructionStart(
-            isolate, frame->pc());
+        code_offset = GetOffsetFromInstructionStart(
+            isolate, frame->LookupCode(), frame->pc());
       }
       PrintFunctionAndOffset(function, abstract_code, code_offset, file,
                              print_line_number);
@@ -2251,7 +2281,7 @@ int OptimizedFrame::LookupExceptionHandlerInTable(
   HandlerTable table(code);
   if (table.NumberOfReturnEntries() == 0) return -1;
 
-  int pc_offset = code.GetOffsetFromInstructionStart(isolate(), pc());
+  int pc_offset = GetOffsetFromInstructionStart(isolate(), code, pc());
   DCHECK_NULL(data);  // Data is not used and will not return a value.
 
   // When the return pc has been replaced by a trampoline there won't be
@@ -2287,7 +2317,7 @@ DeoptimizationData OptimizedFrame::GetDeoptimizationData(
 
   // The code object may have been replaced by lazy deoptimization. Fall back
   // to a slow search in this case to find the original optimized code object.
-  if (!code.contains(isolate(), pc())) {
+  if (!code.contains(pc())) {
     code = isolate()
                ->heap()
                ->GcSafeFindCodeForInnerPointer(pc())
