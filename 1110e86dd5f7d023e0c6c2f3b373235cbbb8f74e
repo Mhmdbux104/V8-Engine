@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47fb3e4_e530990e",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-22T17:59:34Z",
+      "side": 1,
+      "message": "Good catch, I got confused while refactoring this.",
+      "parentUuid": "6a5aa023_3557a905",
+      "range": {
+        "startLine": 1542,
+        "startChar": 14,
+        "endLine": 1542,
+        "endChar": 20
+      },
+      "revId": "1110e86dd5f7d023e0c6c2f3b373235cbbb8f74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e17906cb_14573f98",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-22T14:38:29Z",
       "side": 1,
       "message": "What about something like\n```\nIF(__ Float64LessThan(temp1, temp2)) {\n  GOTO(done, __ Float64Sub(minus_zero, __ Float64Sub(temp2, 1.0)));\n} ELSE {\n  GOTO(done, __ Float64Sub(minus_zero, temp2));\n}\nEND_IF\n```\nI find this additional label somewhat confusing and we can avoid another `tempN` variable which also doesn\u0027t help reading the code.",
+      "range": {
+        "startLine": 1560,
+        "startChar": 6,
+        "endLine": 1566,
+        "endChar": 51
+      },
+      "revId": "1110e86dd5f7d023e0c6c2f3b373235cbbb8f74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "095f1de8_fb34d3c3",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1566,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-22T17:59:34Z",
+      "side": 1,
+      "message": "Very nice, I tried 2 ways of rewriting this and your suggestion is the cleanest, thanks!",
+      "parentUuid": "e17906cb_14573f98",
       "range": {
         "startLine": 1560,
         "startChar": 6,
