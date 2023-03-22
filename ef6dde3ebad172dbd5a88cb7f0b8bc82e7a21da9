@@ -16,6 +16,341 @@
       "message": "This is the first chunk of work in converting Handles to DirectHandles. It focuses on going from Local -\u003e DirectHandle when entering the C++ runtime from the bindings. It adds the necessary constructors and helper methods for conversion.",
       "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05af13d1_84861fab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-22T17:41:20Z",
+      "side": 1,
+      "message": "I am a bit skeptical about the implicit conversion from `DirectHandle` to `Handle`, which invisibly creates a new handle in the current handle scope. I think we would like to know when this happens, as it\u0027s bound to be a source of issues (both for correctness and for performance). But in general this CL is in the right direction, so I think we should proceed with it.\n\nI added a long list of comments but there\u0027s nothing major.",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015ebdbe_737722e1",
+        "filename": "src/api/api-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-22T17:41:20Z",
+      "side": 1,
+      "message": "This should be a `DirectHandle`, if we want to be consistent with its declaration. It works like this because they are aliases, `#ifndef CSS`.",
+      "range": {
+        "startLine": 141,
+        "startChar": 16,
+        "endLine": 141,
+        "endChar": 22
+      },
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc5db3bd_a71b0bfc",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2677,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-22T17:41:20Z",
+      "side": 1,
+      "message": "`Handle::New` suggests that a new handle will be constructed, which is not the case `#ifndef CSS`. Here we only want to guide C++\u0027s type system (as you did above). Let\u0027s use:\n```\ni::Handle\u003ci::Object\u003e{Utils::OpenHandle(*(host_defined_options))}\n```\nThe same below and in all places where this variant of `Handle::New` is used.",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d14614_463a9a87",
+        "filename": "src/api/api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-22T17:41:20Z",
+      "side": 1,
+      "message": "Note for a subsequent CL: This now converts from a `DirectHandle` to a `Handle` (indirect, constructing a new handle `#ifdef CSS`) and then back to a `Local` (which is a direct handle).",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c48c7ef3_9b5e5514",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-22T17:41:20Z",
+      "side": 1,
+      "message": "`DirectHandle`?",
+      "range": {
+        "startLine": 102,
+        "startChar": 7,
+        "endLine": 102,
+        "endChar": 13
+      },
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8db9d82_8d6669a5",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-22T17:41:20Z",
+      "side": 1,
+      "message": "If we don\u0027t need to introduce `DirectObjectSlot` for other reasons, this could simply be:\n```\n  T::cast(Object(that.address()));\n```",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83044ab6_4ce54705",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-22T17:41:20Z",
+      "side": 1,
+      "message": "This is only needed `#ifdef CSS` and could be made private.",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86a612d7_402c83d7",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-22T17:41:20Z",
+      "side": 1,
+      "message": "This could also be made private, publicly replaced by the constructor (above) that invokes it.",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02168824_74e408e8",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-22T17:41:20Z",
+      "side": 1,
+      "message": "This is not needed at all, `#ifndef CSS`, after the calls to `New` are replaced by the constructor.",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6f0a30e_c02c5dce",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-22T17:41:20Z",
+      "side": 1,
+      "message": "Why is this necessary?",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e074cb_7ad6cb7e",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-22T17:41:20Z",
+      "side": 1,
+      "message": "Nit: add a newline here.",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e35eab05_c2963068",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-22T17:41:20Z",
+      "side": 1,
+      "message": "Add `explicit`.",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "887c1504_75ddfbb6",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-22T17:41:20Z",
+      "side": 1,
+      "message": "Why does this one have a different implementation from the others?\nI expected that these would be:\n```\nV8_INLINE DirectHandle(T object, Isolate* isolate) : DirectHandle(object) {};\n```\nand so on. The first one could either have the `base::bit_cast`, or be implemented in `handles-inl.h` as it is now.",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6581195d_27b6fd05",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-22T17:41:20Z",
+      "side": 1,
+      "message": "Except for the first method in this group, the other four are not needed and are not used. I suppose we want them so that `DirectHandle` provides the same public API as `Handle`?",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d090762b_c07a01bc",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-22T17:41:20Z",
+      "side": 1,
+      "message": "Add `explicit`.",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "958b6883_bf9db06b",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-22T17:41:20Z",
+      "side": 1,
+      "message": "I understand we want the first one to provide again the same public API as in `Handle`. It could be inlined here:\n```\nV8_INLINE static DirectHandle\u003cT\u003e New(T object, Isolate* isolate) {\n   return DirectHandle\u003cT\u003e(object);\n}\n```\nThe other two are not necessary, I think we should drop them.\nAlso, the comment is misleading, I suggest we drop it.",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da414d55_007376f7",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-22T17:41:20Z",
+      "side": 1,
+      "message": "There used to be a `SLOW_DCHECK(IsDereferenceAllowed())` that has been deleted.\nI am not sure if we want it for direct handles.\n\nAlso, there\u0027s a comment in `Handle\u003cT\u003e::operator*` about the unchecked cast, we should probably repeat it here.",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82bd4acc_274a8d1f",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-22T17:41:20Z",
+      "side": 1,
+      "message": "As a note for a subsequent CL. If the goal here is to provide he same public API for `Handle` and `DirectHandle` the following public members of the former are missing from the latter:\n- `location`, inherited from `HandleBase`\n- `is_identical_to`, inherited from `HandleBase`\n- `equals`\n- `PatchValue`\n- `equal_to`\n- `hash`",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c488db65_156c5e78",
+        "filename": "src/objects/slots.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-22T17:41:20Z",
+      "side": 1,
+      "message": "Is this class expected to be useful in general?\nATM, it\u0027s only used in the implementation of `Handle::cast` and `DirectHandle::cast`.\nIf yes, it should probably be `#ifdef CSS`.",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
