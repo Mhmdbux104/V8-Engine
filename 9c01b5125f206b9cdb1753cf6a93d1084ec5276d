@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c65808e_daf0dad6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-22T16:45:57Z",
+      "side": 1,
+      "message": "I wonder would it be less churn to rename info to args?",
+      "revId": "9c01b5125f206b9cdb1753cf6a93d1084ec5276d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caa37792_10ec39d0",
+        "filename": "include/v8-function-callback.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-22T16:45:57Z",
+      "side": 1,
+      "message": "Here and below: WDYT about not exposing this method and calling a respective static function FCI/PCIValidate function directly?\n\nPros:\n - no API pollution,\n - calling Validate() from C++ constructor doesn\u0027t bring us much because we also call the callbacks through assembly API, so we have to put these checks into some C++ callback bodies anyway.",
+      "revId": "9c01b5125f206b9cdb1753cf6a93d1084ec5276d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d5b7405_c1e35e98",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 11428,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-22T16:45:57Z",
+      "side": 1,
+      "message": "I think it would be nicer to just pass the info object here and load all the fields inside this method.",
+      "revId": "9c01b5125f206b9cdb1753cf6a93d1084ec5276d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869813a0_701d1ccb",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 11436,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-22T16:45:57Z",
+      "side": 1,
+      "message": "I think reasonable `Length()` values are less than say 1000? Such a check might help us to catch treating pointer value as length.",
+      "revId": "9c01b5125f206b9cdb1753cf6a93d1084ec5276d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9012caa7_474f1e51",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 11437,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-22T16:45:57Z",
+      "side": 1,
+      "message": "IIUC `This()` must be a JSReceiver.",
+      "revId": "9c01b5125f206b9cdb1753cf6a93d1084ec5276d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11d5607a_3ab666f4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 11439,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-22T16:45:57Z",
+      "side": 1,
+      "message": "DCHECK_EQ(v8_isolate, Isolate::Current());",
+      "revId": "9c01b5125f206b9cdb1753cf6a93d1084ec5276d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "442cce68_5ce69d11",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 11440,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-22T16:45:57Z",
+      "side": 1,
+      "message": "An alternative: `DCHECK_EQ(v8_isolate, Isolate::Current());`",
+      "revId": "9c01b5125f206b9cdb1753cf6a93d1084ec5276d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a04bec0_b71f1b73",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 11460,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-22T16:45:57Z",
+      "side": 1,
+      "message": "There\u0027s only three valid values that are expected here:\n```\n  static const int kThrowOnError \u003d 0;\n  static const int kDontThrow \u003d 1;\n  static const int kInferShouldThrowMode \u003d 2;\n```.",
+      "revId": "9c01b5125f206b9cdb1753cf6a93d1084ec5276d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
