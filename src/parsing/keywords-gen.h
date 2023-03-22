@@ -14,7 +14,7 @@ namespace v8 {
 namespace internal {
 
 /* C++ code produced by gperf version 3.1 */
-/* Command-line: gperf -m100 src/parsing/keywords.txt  */
+/* Command-line: gperf -m100 keywords.txt  */
 /* Computed positions: -k'1-2' */
 
 #if !(                                                                         \
@@ -78,7 +78,9 @@ inline unsigned int PerfectKeywordHash::Hash(const char* str, int len) {
       56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56,
       56, 8,  0,  6,  0,  0,  9,  9,  9,  0,  56, 56, 34, 41, 0,  3,
       6,  56, 19, 10, 13, 16, 39, 26, 37, 36, 56, 56, 56, 56, 56, 56};
-  return len + asso_values[static_cast<unsigned char>(str[1])] +
+  return len +
+         asso_values[static_cast<unsigned char>(
+             str[(((len - 2) >> 31) - 1) & 1])] +
          asso_values[static_cast<unsigned char>(str[0])];
 }
 
@@ -87,9 +89,13 @@ static const unsigned char kPerfectKeywordLengthTable[64] = {
     5, 5, 5, 6, 4, 5, 6, 6,  4, 5, 7,  8, 9, 3, 4, 3, 4, 5, 5, 5, 6, 6,
     7, 5, 4, 6, 0, 0, 3, 10, 0, 0, 0,  6, 0, 0, 0, 0, 0, 0, 0, 0};
 
+// Since GetToken is only used on the fast path of all-ascii chars, any
+// non-ascii char can be used
+const char* NON_ASCII_CHAR = "©";
+
 static const struct PerfectKeywordHashTableEntry kPerfectKeywordHashTable[64] =
-    {{"", Token::IDENTIFIER},
-     {"", Token::IDENTIFIER},
+    {{NON_ASCII_CHAR, Token::IDENTIFIER},
+     {NON_ASCII_CHAR, Token::IDENTIFIER},
      {"in", Token::IN},
      {"new", Token::NEW},
      {"enum", Token::ENUM},
@@ -136,37 +142,36 @@ static const struct PerfectKeywordHashTableEntry kPerfectKeywordHashTable[64] =
      {"class", Token::CLASS},
      {"void", Token::VOID},
      {"import", Token::IMPORT},
-     {"", Token::IDENTIFIER},
-     {"", Token::IDENTIFIER},
+     {NON_ASCII_CHAR, Token::IDENTIFIER},
+     {NON_ASCII_CHAR, Token::IDENTIFIER},
      {"var", Token::VAR},
      {"implements", Token::FUTURE_STRICT_RESERVED_WORD},
-     {"", Token::IDENTIFIER},
-     {"", Token::IDENTIFIER},
-     {"", Token::IDENTIFIER},
+     {NON_ASCII_CHAR, Token::IDENTIFIER},
+     {NON_ASCII_CHAR, Token::IDENTIFIER},
+     {NON_ASCII_CHAR, Token::IDENTIFIER},
      {"typeof", Token::TYPEOF},
-     {"", Token::IDENTIFIER},
-     {"", Token::IDENTIFIER},
-     {"", Token::IDENTIFIER},
-     {"", Token::IDENTIFIER},
-     {"", Token::IDENTIFIER},
-     {"", Token::IDENTIFIER},
-     {"", Token::IDENTIFIER},
-     {"", Token::IDENTIFIER}};
+     {NON_ASCII_CHAR, Token::IDENTIFIER},
+     {NON_ASCII_CHAR, Token::IDENTIFIER},
+     {NON_ASCII_CHAR, Token::IDENTIFIER},
+     {NON_ASCII_CHAR, Token::IDENTIFIER},
+     {NON_ASCII_CHAR, Token::IDENTIFIER},
+     {NON_ASCII_CHAR, Token::IDENTIFIER},
+     {NON_ASCII_CHAR, Token::IDENTIFIER},
+     {NON_ASCII_CHAR, Token::IDENTIFIER}};
 
 inline Token::Value PerfectKeywordHash::GetToken(const char* str, int len) {
-  if (base::IsInRange(len, MIN_WORD_LENGTH, MAX_WORD_LENGTH)) {
-    unsigned int key = Hash(str, len) & 0x3f;
+  unsigned int key = Hash(str, len) & 0x3f;
 
-    DCHECK_LT(key, arraysize(kPerfectKeywordLengthTable));
-    DCHECK_LT(key, arraysize(kPerfectKeywordHashTable));
-    if (len == kPerfectKeywordLengthTable[key]) {
-      const char* s = kPerfectKeywordHashTable[key].name;
+  DCHECK_LT(key, arraysize(kPerfectKeywordLengthTable));
+  DCHECK_LT(key, arraysize(kPerfectKeywordHashTable));
 
-      while (*s != 0) {
-        if (*s++ != *str++) return Token::IDENTIFIER;
-      }
-      return kPerfectKeywordHashTable[key].value;
+  const char* s = kPerfectKeywordHashTable[key].name;
+  if (*s++ != *str++) return Token::IDENTIFIER;
+  if (len == kPerfectKeywordLengthTable[key]) {
+    while (*s != 0) {
+      if (*s++ != *str++) return Token::IDENTIFIER;
     }
+    return kPerfectKeywordHashTable[key].value;
   }
   return Token::IDENTIFIER;
 }

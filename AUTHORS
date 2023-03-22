@@ -1,7 +1,10 @@
 # Below is a list of people and organizations that have contributed
-# to the V8 project.  Names should be added to the list like so:
+
+# to the V8 project. Names should be added to the list like so:
+
 #
-#   Name/Organization <email address>
+
+# Name/Organization <email address>
 
 Google Inc. <*@google.com>
 The Chromium Authors <*@chromium.org>
@@ -278,6 +281,7 @@ Yanbo Li <lybvinci@gmail.com>
 Yannic Bonenberger <contact@yannic-bonenberger.com>
 Yi Wang <wangyi8848@gmail.com>
 Yong Wang <ccyongwang@tencent.com>
+Yoni Feigelson <yfeigelson@gmail.com>
 Youfeng Hao <ajihyf@gmail.com>
 Yu Yin <xwafish@gmail.com>
 Yujie Wang <hex6770@gmail.com>
