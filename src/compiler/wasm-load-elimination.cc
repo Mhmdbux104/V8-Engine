@@ -151,9 +151,19 @@ Reduction WasmLoadElimination::ReduceWasmStructGet(Node* node) {
   const WasmFieldInfo& field_info = OpParameter<WasmFieldInfo>(node->op());
   bool is_mutable = field_info.type->mutability(field_info.field_index);
 
+  // The struct.get can be typed as bottom if the input is refined to nullref.
+  // In this case, it may still be reachable (but will always trap).
+  const bool is_bottom =
+      NodeProperties::GetType(node).AsWasm().type.is_bottom();
+  if (is_bottom &&
+      NodeProperties::GetType(NodeProperties::GetValueInput(node, 0))
+              .AsWasm()
+              .type == wasm::kWasmNullRef) {
+    return NoChange();
+  }
   // - The node can only be typed as bottom in unreachable code.
   // - We can only find the field in the wrong half-state in unreachable code.
-  if (NodeProperties::GetType(node).AsWasm().type.is_bottom() ||
+  if (is_bottom ||
       !(is_mutable ? &state->immutable_state : &state->mutable_state)
            ->LookupField(field_info.field_index, object)
            .IsEmpty()) {
