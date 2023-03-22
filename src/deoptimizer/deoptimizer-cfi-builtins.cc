@@ -42,8 +42,48 @@ constexpr function_ptr builtins[] = {
     &Builtins_RestartFrameTrampoline,
 };
 
+namespace {
+
+// When short builtin calls optimization is enabled for the Isolate, there
+// will be two builtins instruction streams executed: the embedded one and
+// the one un-embedded into the per-Isolate code range. In most of the cases,
+// the per-Isolate instructions will be used but in some cases (like builtin
+// calls from Wasm) the embedded instruction stream could be used.
+// If the requested PC belongs to the embedded code blob - it'll be returned,
+// and the per-Isolate blob otherwise.
+// See http://crbug.com/v8/11527 for details.
+EmbeddedData GetEmbeddedDataForPC(Isolate* isolate, Address maybe_builtin_pc) {
+  EmbeddedData d = EmbeddedData::FromBlob(isolate);
+  if (isolate->is_short_builtin_calls_enabled() &&
+      !d.IsInCodeRange(maybe_builtin_pc)) {
+    EmbeddedData global_d = EmbeddedData::FromBlob();
+    // If the pc does not belong to the embedded code blob we should be using
+    // the un-embedded one.
+    if (global_d.IsInCodeRange(maybe_builtin_pc)) return global_d;
+  }
+#ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+  if (V8_SHORT_BUILTIN_CALLS_BOOL && !d.IsInCodeRange(maybe_builtin_pc)) {
+    // When shared pointer compression cage is enabled and it has the embedded
+    // code blob copy then it could have been used regardless of whether the
+    // isolate uses it or knows about it or not (see
+    // InstructionStream::OffHeapInstructionStart()).
+    // So, this blob has to be checked too.
+    CodeRange* code_range = CodeRange::GetProcessWideCodeRange();
+    if (code_range && code_range->embedded_blob_code_copy() != nullptr) {
+      EmbeddedData remapped_d = EmbeddedData::FromBlob(code_range);
+      // If the pc does not belong to the embedded code blob we should be
+      // using the un-embedded one.
+      if (remapped_d.IsInCodeRange(maybe_builtin_pc)) return remapped_d;
+    }
+  }
+#endif
+  return d;
+}
+
+}  // namespace
+
 bool Deoptimizer::IsValidReturnAddress(Address address, Isolate* isolate) {
-  EmbeddedData d = EmbeddedData::GetEmbeddedDataForPC(isolate, address);
+  EmbeddedData d = GetEmbeddedDataForPC(isolate, address);
   Address code_start = reinterpret_cast<Address>(d.code());
   Address offset = address - code_start;
   if (offset >= v8_Default_embedded_blob_code_size_) return false;
