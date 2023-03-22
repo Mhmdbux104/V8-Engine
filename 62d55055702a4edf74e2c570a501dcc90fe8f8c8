@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "685fc843_12f944cd",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-22T09:00:08Z",
+      "side": 1,
+      "message": "area_size doesn\u0027t change though. As I understand the code, area_size is used as the size available for allocations. E.g. it comes directly from the object size in case of large page allocations.\nThe aligned_area_size then changes as the area size + padding can cross a page boundary.\nI moved this into SetPermissionsOnExecutableMemoryChunk which I think makes it clearer. I.e. I think it\u0027s a bit confusing that SetPermissionsOnExecutableMemoryChunk expects a page aligned area size, while everywhere else area_size is not page aligned.\nPTAL\n\n(I also changed the kCodeAlignmentMinusCodeHeader)",
+      "parentUuid": "eea4d7fd_fb32cebc",
+      "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2852f1f9_74277a2a",
         "filename": "src/heap/memory-allocator.cc",
         "patchSetId": 7
@@ -294,6 +312,24 @@
       "writtenOn": "2023-03-22T07:38:59Z",
       "side": 1,
       "message": "Did something fail without this? We never execute the copied IStream so strictly this isn\u0027t necessary.",
+      "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e5c2ee_e202b5c1",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-22T09:00:08Z",
+      "side": 1,
+      "message": "yeah, this failed on some ARM when it tries to write the relocations since the write didn\u0027t have the expected alignment. A smaller (4b?) padding would probably have fixed it but I figured it\u0027s easier to just use the same padding in both cases.\nI updated the comment to explain this better.",
+      "parentUuid": "2bf488a7_b3bb07a5",
       "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
