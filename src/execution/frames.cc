@@ -568,8 +568,8 @@ base::Optional<GcSafeCode> GetContainingCode(Isolate* isolate, Address pc) {
 
 GcSafeCode StackFrame::GcSafeLookupCode() const {
   base::Optional<GcSafeCode> result = GetContainingCode(isolate(), pc());
-  DCHECK_GE(pc(), result->InstructionStart(isolate(), pc()));
-  DCHECK_LT(pc(), result->InstructionEnd(isolate(), pc()));
+  DCHECK_GE(pc(), result->InstructionStart());
+  DCHECK_LT(pc(), result->InstructionEnd());
   return result.value();
 }
 
@@ -582,8 +582,8 @@ void StackFrame::IteratePc(RootVisitor* v, Address* pc_address,
                            Address* constant_pool_address,
                            GcSafeCode holder) const {
   const Address old_pc = ReadPC(pc_address);
-  DCHECK_GE(old_pc, holder.InstructionStart(isolate(), old_pc));
-  DCHECK_LT(old_pc, holder.InstructionEnd(isolate(), old_pc));
+  DCHECK_GE(old_pc, holder.InstructionStart());
+  DCHECK_LT(old_pc, holder.InstructionEnd());
 
   // Keep the old pc offset before visiting the code since we need it to
   // calculate the new pc after a potential InstructionStream move.
@@ -962,7 +962,7 @@ void BuiltinExitFrame::Summarize(std::vector<FrameSummary>* frames) const {
   Handle<FixedArray> parameters = GetParameters();
   DisallowGarbageCollection no_gc;
   Code code = LookupCode();
-  int code_offset = code.GetOffsetFromInstructionStart(isolate(), pc());
+  int code_offset = code.GetOffsetFromInstructionStart(pc());
   FrameSummary::JavaScriptFrameSummary summary(
       isolate(), receiver(), function(), AbstractCode::cast(code), code_offset,
       IsConstructor(), *parameters);
@@ -1074,7 +1074,7 @@ Object CommonFrame::context() const {
 
 int CommonFrame::position() const {
   Code code = LookupCode();
-  int code_offset = code.GetOffsetFromInstructionStart(isolate(), pc());
+  int code_offset = code.GetOffsetFromInstructionStart(pc());
   return AbstractCode::cast(code).SourcePosition(isolate(), code_offset);
 }
 
@@ -1660,7 +1660,7 @@ int StubFrame::LookupExceptionHandlerInTable() {
   DCHECK(code.is_turbofanned());
   DCHECK_EQ(code.kind(), CodeKind::BUILTIN);
   HandlerTable table(code);
-  int pc_offset = code.GetOffsetFromInstructionStart(isolate(), pc());
+  int pc_offset = code.GetOffsetFromInstructionStart(pc());
   return table.LookupReturn(pc_offset);
 }
 
@@ -1715,7 +1715,7 @@ void CommonFrameWithJSLinkage::Summarize(
     std::vector<FrameSummary>* functions) const {
   DCHECK(functions->empty());
   GcSafeCode code = GcSafeLookupCode();
-  int offset = code.GetOffsetFromInstructionStart(isolate(), pc());
+  int offset = code.GetOffsetFromInstructionStart(pc());
   Handle<AbstractCode> abstract_code(
       AbstractCode::cast(code.UnsafeCastToCode()), isolate());
   Handle<FixedArray> params = GetParameters();
@@ -1813,8 +1813,8 @@ void JavaScriptFrame::PrintTop(Isolate* isolate, FILE* file, bool print_args,
         code_offset = baseline_frame->GetBytecodeOffset();
         abstract_code = AbstractCode::cast(baseline_frame->GetBytecodeArray());
       } else {
-        code_offset = frame->LookupCode().GetOffsetFromInstructionStart(
-            isolate, frame->pc());
+        code_offset =
+            frame->LookupCode().GetOffsetFromInstructionStart(frame->pc());
       }
       PrintFunctionAndOffset(function, abstract_code, code_offset, file,
                              print_line_number);
@@ -2251,7 +2251,7 @@ int OptimizedFrame::LookupExceptionHandlerInTable(
   HandlerTable table(code);
   if (table.NumberOfReturnEntries() == 0) return -1;
 
-  int pc_offset = code.GetOffsetFromInstructionStart(isolate(), pc());
+  int pc_offset = code.GetOffsetFromInstructionStart(pc());
   DCHECK_NULL(data);  // Data is not used and will not return a value.
 
   // When the return pc has been replaced by a trampoline there won't be
