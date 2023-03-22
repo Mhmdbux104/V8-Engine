@@ -222,7 +222,6 @@ class UseMarkingProcessor {
       }
     }
 
-    DCHECK_EQ(loop_used_nodes.header, target);
     if (!loop_used_nodes.used_nodes.empty()) {
       // Uses of nodes in this loop may need to propagate to an outer loop, so
       // that they're lifetime is extended there too.

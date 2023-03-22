@@ -1057,8 +1057,6 @@ void Int32AddWithOverflow::GenerateCode(MaglevAssembler* masm,
   __ addl(left, right);
   // None of the mutated input registers should be a register input into the
   // eager deopt info.
-  DCHECK_REGLIST_EMPTY(RegList{left} &
-                       GetGeneralRegistersUsedAsInputs(eager_deopt_info()));
   __ EmitEagerDeoptIf(overflow, DeoptimizeReason::kOverflow, this);
 }
 
@@ -1075,8 +1073,6 @@ void Int32SubtractWithOverflow::GenerateCode(MaglevAssembler* masm,
   __ subl(left, right);
   // None of the mutated input registers should be a register input into the
   // eager deopt info.
-  DCHECK_REGLIST_EMPTY(RegList{left} &
-                       GetGeneralRegistersUsedAsInputs(eager_deopt_info()));
   __ EmitEagerDeoptIf(overflow, DeoptimizeReason::kOverflow, this);
 }
 
@@ -1100,8 +1096,6 @@ void Int32MultiplyWithOverflow::GenerateCode(MaglevAssembler* masm,
   __ imull(result, right);
   // None of the mutated input registers should be a register input into the
   // eager deopt info.
-  DCHECK_REGLIST_EMPTY(RegList{saved_left, result} &
-                       GetGeneralRegistersUsedAsInputs(eager_deopt_info()));
   __ EmitEagerDeoptIf(overflow, DeoptimizeReason::kOverflow, this);
 
   // If the result is zero, check if either lhs or rhs is negative.
@@ -1295,8 +1289,6 @@ void Int32DivideWithOverflow::GenerateCode(MaglevAssembler* masm,
   __ cmpl(rdx, Immediate(0));
   // None of the mutated input registers should be a register input into the
   // eager deopt info.
-  DCHECK_REGLIST_EMPTY(RegList{rax, rdx} &
-                       GetGeneralRegistersUsedAsInputs(eager_deopt_info()));
   __ EmitEagerDeoptIf(not_equal, DeoptimizeReason::kNotInt32, this);
   DCHECK_EQ(ToRegister(result()), rax);
 }
@@ -1669,8 +1661,6 @@ void CheckInt32IsSmi::GenerateCode(MaglevAssembler* masm,
   Register reg = ToRegister(input());
   __ movl(kScratchRegister, reg);
   __ addl(kScratchRegister, kScratchRegister);
-  DCHECK_REGLIST_EMPTY(RegList{reg} &
-                       GetGeneralRegistersUsedAsInputs(eager_deopt_info()));
   __ EmitEagerDeoptIf(overflow, DeoptimizeReason::kNotASmi, this);
 }
 
@@ -1684,8 +1674,6 @@ void CheckedSmiTagInt32::GenerateCode(MaglevAssembler* masm,
   __ addl(reg, reg);
   // None of the mutated input registers should be a register input into the
   // eager deopt info.
-  DCHECK_REGLIST_EMPTY(RegList{reg} &
-                       GetGeneralRegistersUsedAsInputs(eager_deopt_info()));
   __ EmitEagerDeoptIf(overflow, DeoptimizeReason::kOverflow, this);
 }
 

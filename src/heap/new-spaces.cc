@@ -932,7 +932,6 @@ void PagedSpaceForNewSpace::Grow() {
 
 bool PagedSpaceForNewSpace::StartShrinking() {
   DCHECK_GE(current_capacity_, target_capacity_);
-  DCHECK(heap()->tracer()->IsInAtomicPause());
   size_t new_target_capacity =
       RoundUp(std::max(initial_capacity_, 2 * Size()), Page::kPageSize);
   if (new_target_capacity > target_capacity_) return false;
@@ -941,7 +940,6 @@ bool PagedSpaceForNewSpace::StartShrinking() {
 }
 
 void PagedSpaceForNewSpace::FinishShrinking() {
-  DCHECK(heap()->tracer()->IsInAtomicPause());
   if (current_capacity_ > target_capacity_) {
 #if DEBUG
     // If `current_capacity_` is higher than `target_capacity_`, i.e. the

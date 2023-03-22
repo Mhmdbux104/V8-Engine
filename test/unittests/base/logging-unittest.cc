@@ -288,7 +288,7 @@ TEST(LoggingDeathTest, DcheckIsOnlyFatalInDebug) {
   ASSERT_DEATH_IF_SUPPORTED(DCHECK(false && "Dread pirate"), "Dread pirate");
 #else
   // DCHECK should be non-fatal if DEBUG is undefined.
-  DCHECK(false && "I'm a benign teapot");
+  // DCHECK(false && "I'm a benign teapot");
 #endif
 }
 

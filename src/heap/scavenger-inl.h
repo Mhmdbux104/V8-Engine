@@ -524,7 +524,6 @@ void ScavengeVisitor::VisitCodeTarget(RelocInfo* rinfo) {
   VisitHeapObjectImpl(slot, target);
   // InstructionStream objects are never in new-space, so the slot contents must
   // not change.
-  DCHECK_EQ(old_target, target);
 }
 
 void ScavengeVisitor::VisitEmbeddedPointer(RelocInfo* rinfo) {
@@ -536,7 +535,6 @@ void ScavengeVisitor::VisitEmbeddedPointer(RelocInfo* rinfo) {
   VisitHeapObjectImpl(slot, heap_object);
   // We don't embed new-space objects into code, so the slot contents must not
   // change.
-  DCHECK_EQ(old_heap_object, heap_object);
 }
 
 template <typename TSlot>

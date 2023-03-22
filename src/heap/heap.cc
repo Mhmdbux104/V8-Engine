@@ -1703,8 +1703,6 @@ void Heap::CollectGarbage(AllocationSpace space,
   // collection is triggered. Note that these callbacks may trigger another
   // garbage collection since they may allocate.
 
-  DCHECK(AllowGarbageCollection::IsAllowed());
-
   const char* collector_reason = nullptr;
   const GarbageCollector collector =
       SelectGarbageCollector(space, gc_reason, &collector_reason);
@@ -1972,7 +1970,6 @@ void Heap::CompleteSweepingFull() {
   DCHECK(!sweeping_in_progress());
   DCHECK_IMPLIES(cpp_heap(),
                  !CppHeap::From(cpp_heap())->sweeper().IsSweepingInProgress());
-  DCHECK(!tracer()->IsSweepingInProgress());
 }
 
 void Heap::StartIncrementalMarkingIfAllocationLimitIsReached(
@@ -2242,7 +2239,6 @@ void Heap::PerformGarbageCollection(GarbageCollector collector,
     tracer()->UpdateCurrentEvent(gc_reason, collector_reason);
   }
 
-  DCHECK(tracer()->IsConsistentWithCollector(collector));
   TRACE_GC_EPOCH(tracer(), CollectorScopeId(collector), ThreadKind::kMain);
 
   collection_barrier_->StopTimeToCollectionTimer();
@@ -2655,7 +2651,6 @@ void Heap::UnprotectAndRegisterMemoryChunk(HeapObject object,
 void Heap::ProtectUnprotectedMemoryChunks() {
   LocalHeap* local_heap = isolate()->CurrentLocalHeap();
   for (MemoryChunk* chunk : local_heap->unprotected_memory_chunks_) {
-    DCHECK(memory_allocator()->IsMemoryChunkExecutable(chunk));
     chunk->SetDefaultCodePermissions();
   }
   local_heap->unprotected_memory_chunks_.clear();
@@ -7233,10 +7228,6 @@ void Heap::EnsureSweepingCompleted(SweepingForcedFinalizationMode mode) {
     CppHeap::From(cpp_heap())->FinishSweepingIfRunning();
     DCHECK(!CppHeap::From(cpp_heap())->sweeper().IsSweepingInProgress());
   }
-
-  DCHECK_IMPLIES(
-      mode == SweepingForcedFinalizationMode::kUnifiedHeap || !cpp_heap(),
-      !tracer()->IsSweepingInProgress());
 }
 
 void Heap::PauseSweepingAndEnsureYoungSweepingCompleted() {

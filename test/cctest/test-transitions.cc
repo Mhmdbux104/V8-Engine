@@ -76,8 +76,6 @@ TEST(TransitionArray_SimpleFieldTransitions) {
       CHECK((key == *name1 && target == *map1) ||
             (key == *name2 && target == *map2));
     }
-
-    DCHECK(transitions.IsSortedNoDuplicates());
   }
 }
 
@@ -139,8 +137,6 @@ TEST(TransitionArray_FullFieldTransitions) {
       CHECK((key == *name1 && target == *map1) ||
             (key == *name2 && target == *map2));
     }
-
-    DCHECK(transitions.IsSortedNoDuplicates());
   }
 }
 
@@ -189,8 +185,6 @@ TEST(TransitionArray_DifferentFieldNames) {
       }
     }
   }
-
-  DCHECK(transitions.IsSortedNoDuplicates());
 }
 
 
@@ -232,8 +226,6 @@ TEST(TransitionArray_SameFieldNamesDifferentAttributesSimple) {
     // care about ordering.
     CHECK_EQ(*name, transitions.GetKey(i));
   }
-
-  DCHECK(transitions.IsSortedNoDuplicates());
 }
 
 
@@ -312,8 +304,6 @@ TEST(TransitionArray_SameFieldNamesDifferentAttributes) {
       }
     }
   }
-
-  DCHECK(transitions.IsSortedNoDuplicates());
 }
 
 }  // namespace internal

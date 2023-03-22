@@ -1841,16 +1841,13 @@ uint32_t WasmExceptionPackage::GetEncodedSize(const wasm::WasmTagSig* sig) {
     switch (sig->GetParam(i).kind()) {
       case wasm::kI32:
       case wasm::kF32:
-        DCHECK_EQ(2, ComputeEncodedElementSize(sig->GetParam(i)));
         encoded_size += 2;
         break;
       case wasm::kI64:
       case wasm::kF64:
-        DCHECK_EQ(4, ComputeEncodedElementSize(sig->GetParam(i)));
         encoded_size += 4;
         break;
       case wasm::kS128:
-        DCHECK_EQ(8, ComputeEncodedElementSize(sig->GetParam(i)));
         encoded_size += 8;
         break;
       case wasm::kRef:

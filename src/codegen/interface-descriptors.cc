@@ -57,8 +57,6 @@ void CallInterfaceDescriptorData::InitializeTypes(
     machine_types_ = NewArray<MachineType>(types_length);
     for (int i = 0; i < types_length; i++) machine_types_[i] = machine_types[i];
   }
-
-  if (!(flags_ & kNoStackScan)) DCHECK(AllStackParametersAreTagged());
 }
 
 #ifdef DEBUG

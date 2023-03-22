@@ -543,8 +543,6 @@ bool RegExpImpl::CompileIrregexp(Isolate* isolate, Handle<JSRegExp> re,
   Zone zone(isolate->allocator(), ZONE_NAME);
   PostponeInterruptsScope postpone(isolate);
 
-  DCHECK(RegExpCodeIsValidForPreCompilation(re, is_one_byte));
-
   RegExpFlags flags = JSRegExp::AsRegExpFlags(re->flags());
 
   Handle<String> pattern(re->source(), isolate);

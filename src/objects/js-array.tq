@@ -273,8 +273,8 @@ struct FastJSArrayWitness {
   }
 
   macro Push(value: JSAny): void labels Failed {
-    dcheck(this.arrayIsPushable);
     if (this.hasDoubles) {
+    dcheck(this.arrayIsPushable);
       BuildAppendJSArray(
           ElementsKind::HOLEY_DOUBLE_ELEMENTS, this.unstable, value)
           otherwise Failed;

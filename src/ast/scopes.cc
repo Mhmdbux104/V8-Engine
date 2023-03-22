@@ -591,8 +591,6 @@ void DeclarationScope::HoistSloppyBlockFunctions(AstNodeFactory* factory) {
   DCHECK(is_sloppy(language_mode()));
   DCHECK(is_function_scope() || is_eval_scope() || is_script_scope() ||
          (is_block_scope() && outer_scope()->is_function_scope()));
-  DCHECK(HasSimpleParameters() || is_block_scope() || is_being_lazily_parsed_);
-  DCHECK_EQ(factory == nullptr, is_being_lazily_parsed_);
 
   if (sloppy_block_functions_.is_empty()) return;
 
@@ -643,7 +641,6 @@ void DeclarationScope::HoistSloppyBlockFunctions(AstNodeFactory* factory) {
     if (!should_hoist) continue;
 
     if (factory) {
-      DCHECK(!is_being_lazily_parsed_);
       int pos = sloppy_block_function->position();
       bool ok = true;
       bool was_added;
@@ -677,7 +674,6 @@ void DeclarationScope::HoistSloppyBlockFunctions(AstNodeFactory* factory) {
       Statement* statement = factory->NewExpressionStatement(assignment, pos);
       sloppy_block_function->set_statement(statement);
     } else {
-      DCHECK(is_being_lazily_parsed_);
       bool was_added;
       Variable* var = DeclareVariableName(name, VariableMode::kVar, &was_added);
       if (sloppy_block_function->init() == Token::ASSIGN) {
@@ -711,9 +707,6 @@ bool DeclarationScope::Analyze(ParseInfo* info) {
   // 2) a function/eval/module on the top-level
   // 4) a class member initializer function scope
   // 3) 4 function/eval in a scope that was already resolved.
-  DCHECK(scope->is_script_scope() || scope->outer_scope()->is_script_scope() ||
-         scope->IsReparsedMemberInitializerScope() ||
-         scope->outer_scope()->already_resolved_);
 
   // The outer scope is never lazy.
   scope->set_should_eager_compile();
@@ -892,7 +885,6 @@ Scope* Scope::FinalizeBlockScope() {
 }
 
 void DeclarationScope::AddLocal(Variable* var) {
-  DCHECK(!already_resolved_);
   // Temporaries are only placed in ClosureScopes.
   DCHECK_EQ(GetClosureScope(), this);
   locals_.Add(var);
@@ -951,7 +943,6 @@ void Scope::Snapshot::Reparent(DeclarationScope* new_parent) {
 void Scope::ReplaceOuterScope(Scope* outer) {
   DCHECK_NOT_NULL(outer);
   DCHECK_NOT_NULL(outer_scope_);
-  DCHECK(!already_resolved_);
   outer_scope_->RemoveInnerScope(this);
   outer->AddInnerScope(this);
   outer_scope_ = outer;
@@ -1022,11 +1013,9 @@ Variable* DeclarationScope::DeclareParameter(const AstRawString* name,
                                              bool is_optional, bool is_rest,
                                              AstValueFactory* ast_value_factory,
                                              int position) {
-  DCHECK(!already_resolved_);
   DCHECK(is_function_scope() || is_module_scope());
   DCHECK(!has_rest_);
   DCHECK(!is_optional || !is_rest);
-  DCHECK(!is_being_lazily_parsed_);
   DCHECK(!was_lazily_parsed_);
   Variable* var;
   if (mode == VariableMode::kTemporary) {
@@ -1052,9 +1041,7 @@ Variable* DeclarationScope::DeclareParameter(const AstRawString* name,
 }
 
 void DeclarationScope::RecordParameter(bool is_rest) {
-  DCHECK(!already_resolved_);
   DCHECK(is_function_scope() || is_module_scope());
-  DCHECK(is_being_lazily_parsed_);
   DCHECK(!has_rest_);
   has_rest_ = is_rest;
   if (!is_rest) ++num_parameters_;
@@ -1063,7 +1050,6 @@ void DeclarationScope::RecordParameter(bool is_rest) {
 Variable* Scope::DeclareLocal(const AstRawString* name, VariableMode mode,
                               VariableKind kind, bool* was_added,
                               InitializationFlag init_flag) {
-  DCHECK(!already_resolved_);
   // Private methods should be declared with ClassScope::DeclarePrivateName()
   DCHECK(!IsPrivateMethodOrAccessorVariableMode(mode));
   // This function handles VariableMode::kVar, VariableMode::kLet, and
@@ -1071,9 +1057,6 @@ Variable* Scope::DeclareLocal(const AstRawString* name, VariableMode mode,
   // introduced during variable allocation, and VariableMode::kTemporary
   // variables are allocated via NewTemporary().
   DCHECK(IsDeclaredVariableMode(mode));
-  DCHECK_IMPLIES(GetDeclarationScope()->is_being_lazily_parsed(),
-                 mode == VariableMode::kVar || mode == VariableMode::kLet ||
-                     mode == VariableMode::kConst);
   DCHECK(!GetDeclarationScope()->was_lazily_parsed());
   Variable* var =
       Declare(zone(), name, mode, kind, init_flag, kNotAssigned, was_added);
@@ -1101,8 +1084,6 @@ Variable* Scope::DeclareVariable(
   // Private methods should be declared with ClassScope::DeclarePrivateName()
   DCHECK(!IsPrivateMethodOrAccessorVariableMode(mode));
   DCHECK(IsDeclaredVariableMode(mode));
-  DCHECK(!already_resolved_);
-  DCHECK(!GetDeclarationScope()->is_being_lazily_parsed());
   DCHECK(!GetDeclarationScope()->was_lazily_parsed());
 
   if (mode == VariableMode::kVar && !is_declaration_scope()) {
@@ -1183,8 +1164,6 @@ Variable* Scope::DeclareVariableName(const AstRawString* name,
                                      VariableMode mode, bool* was_added,
                                      VariableKind kind) {
   DCHECK(IsDeclaredVariableMode(mode));
-  DCHECK(!already_resolved_);
-  DCHECK(GetDeclarationScope()->is_being_lazily_parsed());
   // Private methods should be declared with ClassScope::DeclarePrivateName()
   DCHECK(!IsPrivateMethodOrAccessorVariableMode(mode));
   if (mode == VariableMode::kVar && !is_declaration_scope()) {
@@ -1216,7 +1195,6 @@ Variable* Scope::DeclareVariableName(const AstRawString* name,
 }
 
 Variable* Scope::DeclareCatchVariableName(const AstRawString* name) {
-  DCHECK(!already_resolved_);
   DCHECK(is_catch_scope());
   DCHECK(scope_info_.is_null());
 
@@ -1228,7 +1206,6 @@ Variable* Scope::DeclareCatchVariableName(const AstRawString* name) {
 }
 
 void Scope::AddUnresolved(VariableProxy* proxy) {
-  DCHECK(!already_resolved_);
   DCHECK(!proxy->is_resolved());
   unresolved_list_.Add(proxy);
 }
@@ -1486,7 +1463,6 @@ DeclarationScope* Scope::GetClosureScope() {
 }
 
 bool Scope::NeedsScopeInfo() const {
-  DCHECK(!already_resolved_);
   DCHECK(GetClosureScope()->ShouldEagerCompile());
   // The debugger expects all functions to have scope infos.
   // TODO(yangguo): Remove this requirement.
@@ -2222,7 +2198,6 @@ Variable* Scope::LookupWith(VariableProxy* proxy, Scope* scope,
   // accessed from inside of an inner with scope (the property may not be in
   // the 'with' object).
   if (!var->is_dynamic() && var->IsUnallocated()) {
-    DCHECK(!scope->already_resolved_);
     var->set_is_used();
     var->ForceContextAllocation();
     if (proxy->is_assigned()) var->SetMaybeAssigned();
@@ -2593,7 +2568,6 @@ void ModuleScope::AllocateModuleVariables() {
 
 void Scope::AllocateVariablesRecursively() {
   this->ForEach([](Scope* scope) -> Iteration {
-    DCHECK(!scope->already_resolved_);
     if (WasLazilyParsed(scope)) return Iteration::kContinue;
     if (scope->sloppy_eval_can_extend_vars_) {
       scope->num_heap_slots_ = Context::MIN_CONTEXT_EXTENDED_SLOTS;

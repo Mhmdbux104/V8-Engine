@@ -407,41 +407,18 @@ class JSFunctionData : public JSObjectData {
 
   bool IsConsistentWithHeapState(JSHeapBroker* broker) const;
 
-  bool has_initial_map() const {
-    DCHECK(serialized_);
-    return has_initial_map_;
-  }
-  bool has_instance_prototype() const {
-    DCHECK(serialized_);
-    return has_instance_prototype_;
-  }
+  bool has_initial_map() const { return has_initial_map_; }
+  bool has_instance_prototype() const { return has_instance_prototype_; }
   bool PrototypeRequiresRuntimeLookup() const {
-    DCHECK(serialized_);
     return PrototypeRequiresRuntimeLookup_;
   }
 
-  ObjectData* context() const {
-    DCHECK(serialized_);
-    return context_;
-  }
-  MapData* initial_map() const {
-    DCHECK(serialized_);
-    return initial_map_;
-  }
-  ObjectData* instance_prototype() const {
-    DCHECK(serialized_);
-    return instance_prototype_;
-  }
-  ObjectData* shared() const {
-    DCHECK(serialized_);
-    return shared_;
-  }
-  ObjectData* raw_feedback_cell() const {
-    DCHECK(serialized_);
-    return feedback_cell_;
-  }
+  ObjectData* context() const { return context_; }
+  MapData* initial_map() const { return initial_map_; }
+  ObjectData* instance_prototype() const { return instance_prototype_; }
+  ObjectData* shared() const { return shared_; }
+  ObjectData* raw_feedback_cell() const { return feedback_cell_; }
   int initial_map_instance_size_with_min_slack() const {
-    DCHECK(serialized_);
     return initial_map_instance_size_with_min_slack_;
   }
 
@@ -560,7 +537,6 @@ int InstanceSizeWithMinSlack(JSHeapBroker* broker, MapRef map) {
     DisallowGarbageCollection no_gc;
 
     // Has to be an initial map.
-    DCHECK(map.object()->GetBackPointer().IsUndefined(broker->isolate()));
 
     static constexpr bool kConcurrentAccess = true;
     TransitionsAccessor(broker->isolate(), *map.object(), kConcurrentAccess)
@@ -584,8 +560,6 @@ int InstanceSizeWithMinSlack(JSHeapBroker* broker, MapRef map) {
 
 // IMPORTANT: Keep this sync'd with JSFunctionData::IsConsistentWithHeapState.
 void JSFunctionData::Cache(JSHeapBroker* broker) {
-  DCHECK(!serialized_);
-
   TraceScope tracer(broker, this, "JSFunctionData::Cache");
   Handle<JSFunction> function = Handle<JSFunction>::cast(object());
 
@@ -650,8 +624,6 @@ void JSFunctionData::Cache(JSHeapBroker* broker) {
 
 // IMPORTANT: Keep this sync'd with JSFunctionData::Cache.
 bool JSFunctionData::IsConsistentWithHeapState(JSHeapBroker* broker) const {
-  DCHECK(serialized_);
-
   Handle<JSFunction> f = Handle<JSFunction>::cast(object());
 
   CHECK_EQ(*context_->object(), f->context());

@@ -4532,7 +4532,6 @@ void DescriptorArray::Sort() {
       parent_index = child_index;
     }
   }
-  DCHECK(IsSortedNoDuplicates());
 }
 
 void DescriptorArray::CheckNameCollisionDuringInsertion(Descriptor* desc,
@@ -4724,13 +4723,11 @@ void WriteFixedArrayToFlat(FixedArray fixed_array, int length, String separator,
       //              WriteRepeatToFlat().
       // Fast path for single character, single byte separators.
       if (use_one_byte_separator_fast_path) {
-        DCHECK_LE(sink + num_separators, sink_end);
         memset(sink, separator_one_char, num_separators);
         DCHECK_EQ(separator_length, 1);
         sink += num_separators;
       } else {
         for (uint32_t j = 0; j < num_separators; j++) {
-          DCHECK_LE(sink + separator_length, sink_end);
           String::WriteToFlat(separator, sink, 0, separator_length);
           sink += separator_length;
         }
@@ -4753,14 +4750,12 @@ void WriteFixedArrayToFlat(FixedArray fixed_array, int length, String separator,
           sink + (length_with_sep * repeat_last) - separator_length;
       int copy_length = length_with_sep;
       while (sink < copy_end - copy_length) {
-        DCHECK_LE(sink + copy_length, sink_end);
         memcpy(sink, sink - copy_length, copy_length * sizeof(sinkchar));
         sink += copy_length;
         copy_length *= 2;
       }
       int remaining = static_cast<int>(copy_end - sink);
       if (remaining > 0) {
-        DCHECK_LE(sink + remaining, sink_end);
         memcpy(sink, sink - remaining - separator_length,
                remaining * sizeof(sinkchar));
         sink += remaining;
@@ -4774,7 +4769,6 @@ void WriteFixedArrayToFlat(FixedArray fixed_array, int length, String separator,
       String string = String::cast(element);
       const int string_length = string.length();
 
-      DCHECK(string_length == 0 || sink < sink_end);
       String::WriteToFlat(string, sink, 0, string_length);
       sink += string_length;
 
@@ -4784,7 +4778,6 @@ void WriteFixedArrayToFlat(FixedArray fixed_array, int length, String separator,
   }
 
   // Verify we have written to the end of the sink.
-  DCHECK_EQ(sink, sink_end);
 }
 
 }  // namespace

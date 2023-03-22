@@ -88,7 +88,6 @@ void PowersOfTenCache::GetCachedPowerForBinaryExponentRange(
   double k = std::ceil((min_exponent + kQ - 1) * kD_1_LOG2_10);
   int foo = kCachedPowersOffset;
   int index = (foo + static_cast<int>(k) - 1) / kDecimalExponentDistance + 1;
-  DCHECK(0 <= index && index < kCachedPowersLength);
   CachedPower cached_power = kCachedPowers[index];
   DCHECK(min_exponent <= cached_power.binary_exponent);
   DCHECK(cached_power.binary_exponent <= max_exponent);

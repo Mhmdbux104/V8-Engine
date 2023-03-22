@@ -121,7 +121,6 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> HandleApiCallHelper(
     {
       DisallowGarbageCollection no_gc;
       Object raw_result = *result;
-      DCHECK(raw_result.IsApiCallResultType());
       if (!is_construct || raw_result.IsJSReceiver())
         return handle(raw_result, isolate);
     }

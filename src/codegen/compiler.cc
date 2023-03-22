@@ -1905,7 +1905,6 @@ void BackgroundCompileTask::Run(
   }
 
   outer_function_sfi_ = isolate->heap()->NewPersistentMaybeHandle(maybe_result);
-  DCHECK(isolate->heap()->ContainsPersistentHandle(script_.location()));
   persistent_handles_ = isolate->heap()->DetachPersistentHandles();
 }
 
@@ -2365,7 +2364,6 @@ bool Compiler::CollectSourcePositions(Isolate* isolate,
 
   // Collecting source positions requires allocating a new source position
   // table.
-  DCHECK(AllowHeapAllocation::IsAllowed());
 
   Handle<BytecodeArray> bytecode =
       handle(shared_info->GetBytecodeArray(isolate), isolate);

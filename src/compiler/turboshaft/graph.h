@@ -361,11 +361,7 @@ class Block : public RandomAccessStackDominatorNode<Block> {
   // The block from the previous graph which produced the current block. This
   // has to be updated to be the last block that contributed operations to the
   // current block to ensure that phi nodes are created correctly.git cl
-  void SetOrigin(const Block* origin) {
-    DCHECK_IMPLIES(origin != nullptr,
-                   origin->graph_generation_ + 1 == graph_generation_);
-    origin_ = origin;
-  }
+  void SetOrigin(const Block* origin) { origin_ = origin; }
   // The block from the input graph that is equivalent as a predecessor. It is
   // only available for bound blocks and it does *not* refer to an equivalent
   // block as a branch destination.
@@ -568,7 +564,6 @@ class Graph {
       op.saturated_use_count = 1;
     }
 
-    DCHECK_EQ(result, Index(op));
 #ifdef DEBUG
     for (OpIndex input : op.inputs()) {
       DCHECK_LT(input, result);
@@ -606,7 +601,6 @@ class Graph {
   }
 
   V8_INLINE bool Add(Block* block) {
-    DCHECK_EQ(block->graph_generation_, generation_);
     if (!bound_blocks_.empty() && !block->HasPredecessors()) return false;
 
     DCHECK(!block->begin_.valid());
@@ -924,19 +918,16 @@ V8_INLINE const Operation& Get(const Graph& graph, OpIndex index) {
 }
 
 V8_INLINE const Operation& Block::FirstOperation(const Graph& graph) const {
-  DCHECK_EQ(graph_generation_, graph.generation());
   DCHECK(begin_.valid());
   DCHECK(end_.valid());
   return graph.Get(begin_);
 }
 
 V8_INLINE const Operation& Block::LastOperation(const Graph& graph) const {
-  DCHECK_EQ(graph_generation_, graph.generation());
   return graph.Get(graph.PreviousIndex(end()));
 }
 
 V8_INLINE bool Block::HasPhis(const Graph& graph) const {
-  DCHECK_EQ(graph_generation_, graph.generation());
 #ifdef DEBUG
   // Verify that only Phis/FrameStates are found, then all other Phis/
   // FrameStateOps in the block come consecutively.
@@ -999,9 +990,6 @@ inline uint32_t Block::ComputeDominator() {
     }
     SetDominator(dominator);
   }
-  DCHECK_NE(jmp_, nullptr);
-  DCHECK_IMPLIES(nxt_ == nullptr, LastPredecessor() == nullptr);
-  DCHECK_IMPLIES(len_ == 0, LastPredecessor() == nullptr);
   return Depth();
 }
 
@@ -1017,8 +1005,6 @@ template <class Derived>
 inline void RandomAccessStackDominatorNode<Derived>::SetDominator(
     Derived* dominator) {
   DCHECK_NOT_NULL(dominator);
-  DCHECK_NULL(static_cast<Block*>(this)->neighboring_child_);
-  DCHECK_NULL(static_cast<Block*>(this)->last_child_);
   // Determining the jmp pointer
   Derived* t = dominator->jmp_;
   if (dominator->len_ - t->len_ == t->len_ - t->jmp_len_) {

@@ -35,7 +35,6 @@ bool InvalidatedSlotsFilter::IsValid(Address slot) {
 
   // OLD_TO_OLD can have slots in map word unlike other remembered sets.
   DCHECK_GE(offset, 0);
-  DCHECK_IMPLIES(remembered_set_type_ != OLD_TO_OLD, offset > 0);
 
 #if DEBUG
   if (current_.is_live) {

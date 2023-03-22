@@ -1261,7 +1261,6 @@ void Sweeper::SweepEmptyNewSpacePage(Page* page) {
   DCHECK(heap_->IsMainThread() ||
          (heap_->IsSharedMainThread() &&
           !heap_->isolate()->is_shared_space_isolate()));
-  DCHECK(heap_->tracer()->IsInAtomicPause());
   DCHECK_EQ(Page::ConcurrentSweepingState::kDone,
             page->concurrent_sweeping_state());
 

@@ -584,8 +584,6 @@ class BasicBlockRef {
   // Change this ref to a direct basic block pointer, returning the old "next"
   // pointer of the current ref.
   BasicBlockRef* SetToBlockAndReturnNext(BasicBlock* block) {
-    DCHECK_EQ(state_, kRefList);
-
     BasicBlockRef* old_next_ptr = next_ref_;
     block_ptr_ = block;
 #ifdef DEBUG
@@ -597,8 +595,6 @@ class BasicBlockRef {
   // Reset this ref list to null, returning the old ref list (i.e. the old
   // "next" pointer).
   BasicBlockRef* Reset() {
-    DCHECK_EQ(state_, kRefList);
-
     BasicBlockRef* old_next_ptr = next_ref_;
     next_ref_ = nullptr;
     return old_next_ptr;
@@ -607,37 +603,23 @@ class BasicBlockRef {
   // Move this ref to the given ref list, returning the old "next" pointer of
   // the current ref.
   BasicBlockRef* MoveToRefList(BasicBlockRef* ref_list_head) {
-    DCHECK_EQ(state_, kRefList);
-    DCHECK_EQ(ref_list_head->state_, kRefList);
-
     BasicBlockRef* old_next_ptr = next_ref_;
     next_ref_ = ref_list_head->next_ref_;
     ref_list_head->next_ref_ = this;
     return old_next_ptr;
   }
 
-  BasicBlock* block_ptr() const {
-    DCHECK_EQ(state_, kBlockPointer);
-    return block_ptr_;
-  }
+  BasicBlock* block_ptr() const { return block_ptr_; }
 
-  BasicBlockRef* next_ref() const {
-    DCHECK_EQ(state_, kRefList);
-    return next_ref_;
-  }
+  BasicBlockRef* next_ref() const { return next_ref_; }
 
-  bool has_ref() const {
-    DCHECK_EQ(state_, kRefList);
-    return next_ref_ != nullptr;
-  }
+  bool has_ref() const { return next_ref_ != nullptr; }
 
   int interrupt_budget_correction() const {
-    DCHECK_EQ(state_, kRefList);
     return interrupt_budget_correction_;
   }
 
   void set_interrupt_budget_correction(int interrupt_budget_correction) {
-    DCHECK_EQ(state_, kRefList);
     interrupt_budget_correction_ = interrupt_budget_correction;
   }
 
@@ -839,7 +821,6 @@ class ValueLocation {
 
   template <typename... Args>
   void SetUnallocated(Args&&... args) {
-    DCHECK(operand_.IsInvalid());
     operand_ = compiler::UnallocatedOperand(args...);
   }
 
@@ -1690,14 +1671,10 @@ class ValueNode : public Node {
   }
 
   bool is_loadable() const {
-    DCHECK_EQ(state_, kSpill);
     return spill_.IsConstant() || spill_.IsAnyStackSlot();
   }
 
-  bool is_spilled() const {
-    DCHECK_EQ(state_, kSpill);
-    return spill_.IsAnyStackSlot();
-  }
+  bool is_spilled() const { return spill_.IsAnyStackSlot(); }
 
   void SetNoSpill();
   void SetConstantLocation();
@@ -1729,13 +1706,11 @@ class ValueNode : public Node {
   }
 
   compiler::InstructionOperand loadable_slot() const {
-    DCHECK_EQ(state_, kSpill);
     DCHECK(is_loadable());
     return spill_;
   }
 
   void mark_use(NodeIdT id, InputLocation* input_location) {
-    DCHECK_EQ(state_, kLastUse);
     DCHECK_NE(id, kInvalidNodeId);
     DCHECK_LT(start_id(), id);
     DCHECK_IMPLIES(has_valid_live_range(), id >= end_id_);

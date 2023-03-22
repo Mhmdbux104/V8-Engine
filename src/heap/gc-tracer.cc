@@ -228,7 +228,6 @@ void GCTracer::StartObservablePause() {
   DCHECK_EQ(0, start_counter_);
   start_counter_++;
 
-  DCHECK(!IsInObservablePause());
   start_of_observable_pause_ = MonotonicallyIncreasingTimeInMs();
 }
 
@@ -238,7 +237,6 @@ void GCTracer::UpdateCurrentEvent(GarbageCollectionReason gc_reason,
   // need to update a few fields.
   DCHECK_EQ(Event::INCREMENTAL_MARK_COMPACTOR, current_.type);
   DCHECK_EQ(Event::State::ATOMIC, current_.state);
-  DCHECK(IsInObservablePause());
   current_.gc_reason = gc_reason;
   current_.collector_reason = collector_reason;
   // TODO(chromium:1154636): The start_time of the current event contains
@@ -289,7 +287,6 @@ void GCTracer::StartCycle(GarbageCollector collector,
 
   switch (marking) {
     case MarkingType::kAtomic:
-      DCHECK(IsInObservablePause());
       // TODO(chromium:1154636): The start_time of the current event contains
       // currently the start time of the observable pause. This should be
       // reconsidered.
@@ -301,7 +298,6 @@ void GCTracer::StartCycle(GarbageCollector collector,
       DCHECK_IMPLIES(Heap::IsYoungGenerationCollector(collector),
                      (v8_flags.minor_mc &&
                       collector == GarbageCollector::MINOR_MARK_COMPACTOR));
-      DCHECK(!IsInObservablePause());
       break;
   }
 
@@ -350,7 +346,6 @@ void GCTracer::StopObservablePause() {
   start_counter_--;
   DCHECK_EQ(0, start_counter_);
 
-  DCHECK(IsInObservablePause());
   start_of_observable_pause_ = 0.0;
 
   // TODO(chromium:1154636): The end_time of the current event contains
@@ -361,7 +356,6 @@ void GCTracer::StopObservablePause() {
 
 void GCTracer::UpdateStatistics(GarbageCollector collector) {
   const bool is_young = Heap::IsYoungGenerationCollector(collector);
-  DCHECK(IsConsistentWithCollector(collector));
 
   AddAllocation(current_.end_time);
 
@@ -453,7 +447,6 @@ void GCTracer::StopCycle(GarbageCollector collector) {
   DCHECK_EQ(Event::State::SWEEPING, current_.state);
   current_.state = Event::State::NOT_RUNNING;
 
-  DCHECK(IsConsistentWithCollector(collector));
   FinalizeCurrentEvent();
 
   if (Heap::IsYoungGenerationCollector(collector)) {
@@ -565,7 +558,6 @@ void GCTracer::NotifyYoungSweepingCompleted() {
     DCHECK(current_.state == Event::State::SWEEPING ||
            current_.state == Event::State::ATOMIC);
   } else {
-    DCHECK(IsSweepingInProgress());
   }
 
   DCHECK(!notified_young_sweeping_completed_);

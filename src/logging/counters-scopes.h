@@ -17,13 +17,9 @@ class BaseTimedHistogramScope {
   explicit BaseTimedHistogramScope(TimedHistogram* histogram)
       : histogram_(histogram) {}
 
-  void StartInternal() {
-    DCHECK(histogram_->ToggleRunningState(true));
-    timer_.Start();
-  }
+  void StartInternal() { timer_.Start(); }
 
   void StopInternal() {
-    DCHECK(histogram_->ToggleRunningState(false));
     histogram_->AddTimedSample(timer_.Elapsed());
     timer_.Stop();
   }
@@ -110,10 +106,7 @@ class V8_NODISCARD LazyTimedHistogramScope : public BaseTimedHistogramScope {
     Stop();
   }
 
-  void set_histogram(TimedHistogram* histogram) {
-    DCHECK_IMPLIES(histogram->Enabled(), histogram->ToggleRunningState(true));
-    histogram_ = histogram;
-  }
+  void set_histogram(TimedHistogram* histogram) { histogram_ = histogram; }
 };
 
 // Helper class for scoping a NestedHistogramTimer.

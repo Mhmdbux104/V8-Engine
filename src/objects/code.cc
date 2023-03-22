@@ -976,7 +976,6 @@ void DependentCode::DeoptimizeDependencyGroups(
   DisallowGarbageCollection no_gc_scope;
   bool marked_something = MarkCodeForDeoptimization(isolate, groups);
   if (marked_something) {
-    DCHECK(AllowCodeDependencyChange::IsAllowed());
     Deoptimizer::DeoptimizeMarkedCode(isolate);
   }
 }

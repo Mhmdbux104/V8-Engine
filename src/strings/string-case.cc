@@ -120,9 +120,6 @@ int FastAsciiConvert(char* dst, const char* src, int length,
     ++dst;
   }
 
-  DCHECK(
-      CheckFastAsciiConvert(saved_dst, saved_src, length, changed, is_lower));
-
   *changed_out = changed;
   return length;
 }

@@ -69,6 +69,15 @@ void Block::SetInputTypes(const Stack<const Type*>& input_types) {
   ReportError(error.str());
 }
 
+void CfgAssembler::BindAndAbandonCurrent(Block* block) {
+  DCHECK(block->instructions().empty());
+  DCHECK(block->HasInputTypes());
+  cfg_.UnplaceBlockIf([this](Block* b) { return b == current_block_; });
+  current_block_ = block;
+  current_stack_ = block->InputTypes();
+  cfg_.PlaceBlock(block);
+}
+
 void CfgAssembler::Bind(Block* block) {
   DCHECK(current_block_->IsComplete());
   DCHECK(block->instructions().empty());

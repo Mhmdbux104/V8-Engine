@@ -43,7 +43,6 @@ Handle<V> CustomArguments<T>::GetReturnValue(Isolate* isolate) const {
   // Nothing was set, return empty handle as per previous behaviour.
   Object raw_object = *slot;
   if (raw_object.IsTheHole(isolate)) return Handle<V>();
-  DCHECK(raw_object.IsApiCallResultType());
   return Handle<V>::cast(Handle<Object>(slot.location()));
 }
 

@@ -307,7 +307,6 @@ void Serializer::PutSmiRoot(FullObjectSlot slot) {
 
 void Serializer::PutBackReference(HeapObject object,
                                   SerializerReference reference) {
-  DCHECK_EQ(object, *back_refs_[reference.back_ref_index()]);
   sink_.PutInt(reference.back_ref_index(), "BackRefIndex");
   hot_objects_.Add(object);
 }
@@ -492,8 +491,6 @@ void Serializer::ObjectSerializer::SerializePrologue(SnapshotSpace space,
     SerializerReference back_reference =
         SerializerReference::BackReference(serializer_->num_back_refs_ - 1);
     serializer_->reference_map()->Add(*object_, back_reference);
-    DCHECK_EQ(*object_,
-              *serializer_->back_refs_[back_reference.back_ref_index()]);
     DCHECK_EQ(back_reference.back_ref_index(), serializer_->reference_map()
                                                    ->LookupReference(object_)
                                                    ->back_ref_index());

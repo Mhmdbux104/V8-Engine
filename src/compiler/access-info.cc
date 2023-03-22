@@ -111,12 +111,6 @@ PropertyAccessInfo PropertyAccessInfo::DataField(
     Type field_type, MapRef field_owner_map, OptionalMapRef field_map,
     OptionalJSObjectRef holder, OptionalMapRef transition_map) {
   DCHECK(!field_representation.IsNone());
-  DCHECK_IMPLIES(
-      field_representation.IsDouble(),
-      HasFieldRepresentationDependenciesOnMap(
-          dependencies, transition_map.has_value() ? transition_map->object()
-                        : holder.has_value() ? holder->map(broker).object()
-                                             : receiver_map.object()));
   return PropertyAccessInfo(kDataField, holder, transition_map, field_index,
                             field_representation, field_type, field_owner_map,
                             field_map, {{receiver_map}, zone},

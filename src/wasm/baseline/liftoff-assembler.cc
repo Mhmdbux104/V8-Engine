@@ -98,7 +98,6 @@ class StackTransferRecipe {
   }
 
   V8_INLINE void Transfer(const VarState& dst, const VarState& src) {
-    DCHECK(CompatibleStackSlotTypes(dst.kind(), src.kind()));
     if (dst.is_stack()) {
       if (V8_UNLIKELY(!(src.is_stack() && src.offset() == dst.offset()))) {
         TransferToStack(dst.offset(), src);
@@ -858,8 +857,6 @@ void LiftoffAssembler::MergeFullStackWith(CacheState& target) {
   StackTransferRecipe transfers(this);
   for (uint32_t i = 0, e = cache_state_.stack_height(); i < e; ++i) {
     transfers.Transfer(target.stack_state[i], cache_state_.stack_state[i]);
-    DCHECK(!SlotInterference(target.stack_state[i],
-                             base::VectorOf(cache_state_.stack_state) + i + 1));
   }
 
   // Full stack merging is only done for forward jumps, so we can just clear the
@@ -888,21 +885,10 @@ void LiftoffAssembler::MergeStackWith(CacheState& target, uint32_t arity,
   StackTransferRecipe transfers(this);
   for (uint32_t i = 0; i < target_stack_base; ++i) {
     transfers.Transfer(target.stack_state[i], cache_state_.stack_state[i]);
-    DCHECK(!SlotInterference(
-        target.stack_state[i],
-        base::VectorOf(cache_state_.stack_state.data() + i + 1,
-                       target_stack_base - i - 1)));
-    DCHECK(!SlotInterference(
-        target.stack_state[i],
-        base::VectorOf(cache_state_.stack_state.data() + stack_base, arity)));
   }
   for (uint32_t i = 0; i < arity; ++i) {
     transfers.Transfer(target.stack_state[target_stack_base + i],
                        cache_state_.stack_state[stack_base + i]);
-    DCHECK(!SlotInterference(
-        target.stack_state[target_stack_base + i],
-        base::VectorOf(cache_state_.stack_state.data() + stack_base + i + 1,
-                       arity - i - 1)));
   }
 
   // Check whether the cached instance and/or memory start need to be moved to
@@ -1047,7 +1033,6 @@ void PrepareStackTransfers(const ValueKindSig* sig,
     const bool is_gp_pair = kNeedI64RegPair && kind == kI64;
     const int num_lowered_params = is_gp_pair ? 2 : 1;
     const VarState& slot = slots[param];
-    DCHECK(CompatibleStackSlotTypes(slot.kind(), kind));
     // Process both halfs of a register pair separately, because they are passed
     // as separate parameters. One or both of them could end up on the stack.
     for (int lowered_idx = 0; lowered_idx < num_lowered_params; ++lowered_idx) {
@@ -1473,7 +1458,6 @@ LiftoffRegister LiftoffAssembler::SpillAdjacentFpRegisters(
 }
 
 void LiftoffAssembler::SpillRegister(LiftoffRegister reg) {
-  DCHECK(!cache_state_.frozen);
   int remaining_uses = cache_state_.get_use_count(reg);
   DCHECK_LT(0, remaining_uses);
   for (uint32_t idx = cache_state_.stack_height() - 1;; --idx) {

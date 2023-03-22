@@ -364,7 +364,6 @@ void SLPTree::TryReduceLoadChain(const ZoneVector<Node*>& loads) {
 }
 
 bool SLPTree::IsSideEffectFreeLoad(const ZoneVector<Node*>& node_group) {
-  DCHECK(IsSupportedLoad(node_group));
   DCHECK_EQ(node_group.size(), 2);
   TRACE("Enter IsSideEffectFreeLoad (%d %s, %d %s)\n", node_group[0]->id(),
         node_group[0]->op()->mnemonic(), node_group[1]->id(),

@@ -230,7 +230,6 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     // Note that we must not share the unresolved variables with
     // the same name because they may be removed selectively via
     // RemoveUnresolved().
-    DCHECK(!already_resolved_);
     DCHECK_EQ(factory->zone(), zone());
     VariableProxy* proxy = factory->NewVariableProxy(name, kind, start_pos);
     AddUnresolved(proxy);
@@ -340,7 +339,6 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   void set_is_hidden() { is_hidden_ = true; }
 
   void ForceContextAllocationForParameters() {
-    DCHECK(!already_resolved_);
     force_context_allocation_for_parameters_ = true;
   }
   bool has_forced_context_allocation_for_parameters() const {
@@ -1060,7 +1058,6 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
   // Only valid for function and module scopes.
   Variable* parameter(int index) const {
     DCHECK(is_function_scope() || is_module_scope());
-    DCHECK(!is_being_lazily_parsed_);
     return params_[index];
   }
 

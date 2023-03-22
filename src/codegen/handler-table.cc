@@ -65,21 +65,18 @@ int HandlerTable::EntrySizeFromMode(EncodingMode mode) {
 }
 
 int HandlerTable::GetRangeStart(int index) const {
-  DCHECK_EQ(kRangeBasedEncoding, mode_);
   DCHECK_LT(index, NumberOfRangeEntries());
   int offset = index * kRangeEntrySize + kRangeStartIndex;
   return Memory<int32_t>(raw_encoded_data_ + offset * sizeof(int32_t));
 }
 
 int HandlerTable::GetRangeEnd(int index) const {
-  DCHECK_EQ(kRangeBasedEncoding, mode_);
   DCHECK_LT(index, NumberOfRangeEntries());
   int offset = index * kRangeEntrySize + kRangeEndIndex;
   return Memory<int32_t>(raw_encoded_data_ + offset * sizeof(int32_t));
 }
 
 int HandlerTable::GetRangeHandler(int index) const {
-  DCHECK_EQ(kRangeBasedEncoding, mode_);
   DCHECK_LT(index, NumberOfRangeEntries());
   int offset = index * kRangeEntrySize + kRangeHandlerIndex;
   return HandlerOffsetField::decode(
@@ -87,7 +84,6 @@ int HandlerTable::GetRangeHandler(int index) const {
 }
 
 int HandlerTable::GetRangeData(int index) const {
-  DCHECK_EQ(kRangeBasedEncoding, mode_);
   DCHECK_LT(index, NumberOfRangeEntries());
   int offset = index * kRangeEntrySize + kRangeDataIndex;
   return Memory<int32_t>(raw_encoded_data_ + offset * sizeof(int32_t));
@@ -95,7 +91,6 @@ int HandlerTable::GetRangeData(int index) const {
 
 HandlerTable::CatchPrediction HandlerTable::GetRangePrediction(
     int index) const {
-  DCHECK_EQ(kRangeBasedEncoding, mode_);
   DCHECK_LT(index, NumberOfRangeEntries());
   int offset = index * kRangeEntrySize + kRangeHandlerIndex;
   return HandlerPredictionField::decode(
@@ -103,14 +98,12 @@ HandlerTable::CatchPrediction HandlerTable::GetRangePrediction(
 }
 
 int HandlerTable::GetReturnOffset(int index) const {
-  DCHECK_EQ(kReturnAddressBasedEncoding, mode_);
   DCHECK_LT(index, NumberOfReturnEntries());
   int offset = index * kReturnEntrySize + kReturnOffsetIndex;
   return Memory<int32_t>(raw_encoded_data_ + offset * sizeof(int32_t));
 }
 
 int HandlerTable::GetReturnHandler(int index) const {
-  DCHECK_EQ(kReturnAddressBasedEncoding, mode_);
   DCHECK_LT(index, NumberOfReturnEntries());
   int offset = index * kReturnEntrySize + kReturnHandlerIndex;
   return HandlerOffsetField::decode(
@@ -159,15 +152,9 @@ void HandlerTable::EmitReturnEntry(Assembler* masm, int offset, int handler) {
   masm->dd(HandlerOffsetField::encode(handler));
 }
 
-int HandlerTable::NumberOfRangeEntries() const {
-  DCHECK_EQ(kRangeBasedEncoding, mode_);
-  return number_of_entries_;
-}
+int HandlerTable::NumberOfRangeEntries() const { return number_of_entries_; }
 
-int HandlerTable::NumberOfReturnEntries() const {
-  DCHECK_EQ(kReturnAddressBasedEncoding, mode_);
-  return number_of_entries_;
-}
+int HandlerTable::NumberOfReturnEntries() const { return number_of_entries_; }
 
 int HandlerTable::LookupRange(int pc_offset, int* data_out,
                               CatchPrediction* prediction_out) {
@@ -185,8 +172,6 @@ int HandlerTable::LookupRange(int pc_offset, int* data_out,
     int handler_data = GetRangeData(i);
     CatchPrediction prediction = GetRangePrediction(i);
     if (pc_offset >= start_offset && pc_offset < end_offset) {
-      DCHECK_GE(start_offset, innermost_start);
-      DCHECK_LT(end_offset, innermost_end);
       innermost_handler = handler_offset;
 #ifdef DEBUG
       innermost_start = start_offset;

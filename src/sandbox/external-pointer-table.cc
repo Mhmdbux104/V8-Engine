@@ -160,7 +160,6 @@ uint32_t ExternalPointerTable::SweepAndCompact(Isolate* isolate) {
       // that the old_handle was visited during marking.
       // There's no need to clear the marking bit from the handle as the handle
       // will be replaced by a new, unmarked handle.
-      DCHECK(HandleWasVisitedDuringMarking(old_handle));
 
       // The following DCHECKs assert that the compaction algorithm works
       // correctly: it always moves an entry from the evacuation area to the

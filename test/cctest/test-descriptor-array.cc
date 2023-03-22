@@ -52,7 +52,6 @@ void CheckDescriptorArrayLookups(Isolate* isolate, Handle<Map> map,
   {
     DisallowGarbageCollection no_gc;
     DescriptorArray descriptors = map->instance_descriptors(isolate);
-    DCHECK(descriptors.IsSortedNoDuplicates());
     int nof_descriptors = descriptors.number_of_descriptors();
 
     for (size_t i = 0; i < names.size(); ++i) {
@@ -82,7 +81,6 @@ void CheckTransitionArrayLookups(Isolate* isolate,
   // Test C++ implementation.
   {
     DisallowGarbageCollection no_gc;
-    DCHECK(transitions->IsSortedNoDuplicates());
 
     for (size_t i = 0; i < maps.size(); ++i) {
       Map expected_map = *maps[i];

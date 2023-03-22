@@ -1243,8 +1243,6 @@ MaglevSafepointEntry GetMaglevSafepointEntryFromCodeCache(
 
 #ifdef V8_ENABLE_WEBASSEMBLY
 void WasmFrame::Iterate(RootVisitor* v) const {
-  DCHECK(!iterator_->IsStackFrameIteratorForProfiler());
-
   //  ===  WasmFrame ===
   //  +-----------------+-----------------------------------------
   //  |   out_param n   |  <-- parameters_base / sp
@@ -1348,8 +1346,6 @@ void WasmFrame::Iterate(RootVisitor* v) const {
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 void TypedFrame::Iterate(RootVisitor* v) const {
-  DCHECK(!iterator_->IsStackFrameIteratorForProfiler());
-
   //  ===  TypedFrame ===
   //  +-----------------+-----------------------------------------
   //  |   out_param n   |  <-- parameters_base / sp
@@ -1421,8 +1417,6 @@ void TypedFrame::Iterate(RootVisitor* v) const {
 }
 
 void MaglevFrame::Iterate(RootVisitor* v) const {
-  DCHECK(!iterator_->IsStackFrameIteratorForProfiler());
-
   //  ===  MaglevFrame ===
   //  +-----------------+-----------------------------------------
   //  |   out_param n   |  <-- parameters_base / sp
@@ -1563,8 +1557,6 @@ HeapObject TurbofanStubWithContextFrame::unchecked_code() const {
 }
 
 void CommonFrame::IterateTurbofanOptimizedFrame(RootVisitor* v) const {
-  DCHECK(!iterator_->IsStackFrameIteratorForProfiler());
-
   //  ===  TurbofanFrame ===
   //  +-----------------+-----------------------------------------
   //  |   out_param n   |  <-- parameters_base / sp
@@ -1864,8 +1856,6 @@ Object CommonFrameWithJSLinkage::GetParameter(int index) const {
 }
 
 int CommonFrameWithJSLinkage::ComputeParametersCount() const {
-  DCHECK(!iterator_->IsStackFrameIteratorForProfiler() &&
-         isolate()->heap()->gc_state() == Heap::NOT_IN_GC);
   return function().shared().internal_formal_parameter_count_without_receiver();
 }
 

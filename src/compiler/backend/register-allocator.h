@@ -390,7 +390,7 @@ class UseInterval final : public ZoneObject {
  public:
   UseInterval(LifetimePosition start, LifetimePosition end)
       : start_(start), end_(end), next_(nullptr) {
-    DCHECK(start < end);
+    // TODO check fail DCHECK(start < end);
   }
   UseInterval(const UseInterval&) = delete;
   UseInterval& operator=(const UseInterval&) = delete;

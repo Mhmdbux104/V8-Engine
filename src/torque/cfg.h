@@ -186,6 +186,7 @@ class CfgAssembler {
   }
 
   void Bind(Block* block);
+  void BindAndAbandonCurrent(Block* block);
   void Goto(Block* block);
   // Goto block while keeping {preserved_slots} many slots on the top and
   // deleting additional the slots below these to match the input type of the

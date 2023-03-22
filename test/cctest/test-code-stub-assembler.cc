@@ -1115,7 +1115,6 @@ TEST(TransitionLookup) {
       TransitionArray::cast(
           root_map->raw_transitions()->GetHeapObjectAssumeStrong()),
       isolate);
-  DCHECK(transitions->IsSortedNoDuplicates());
 
   // Ensure we didn't overflow transition array and therefore all the
   // combinations of cases are covered.

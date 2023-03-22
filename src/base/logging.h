@@ -404,28 +404,16 @@ DEFINE_CHECK_OP_IMPL(GT, > )
 
 // The DCHECK macro is equivalent to CHECK except that it only
 // generates code in debug builds.
-#ifdef DEBUG
-#define DCHECK_EQ(lhs, rhs) DCHECK_OP(EQ, ==, lhs, rhs)
-#define DCHECK_NE(lhs, rhs) DCHECK_OP(NE, !=, lhs, rhs)
-#define DCHECK_GT(lhs, rhs) DCHECK_OP(GT, >, lhs, rhs)
-#define DCHECK_GE(lhs, rhs) DCHECK_OP(GE, >=, lhs, rhs)
-#define DCHECK_LT(lhs, rhs) DCHECK_OP(LT, <, lhs, rhs)
-#define DCHECK_LE(lhs, rhs) DCHECK_OP(LE, <=, lhs, rhs)
-#define DCHECK_NULL(val) DCHECK((val) == nullptr)
-#define DCHECK_NOT_NULL(val) DCHECK((val) != nullptr)
+#define DCHECK_EQ(lhs, rhs) CHECK_OP(EQ, ==, lhs, rhs)
+#define DCHECK_NE(lhs, rhs) CHECK_OP(NE, !=, lhs, rhs)
+#define DCHECK_GT(lhs, rhs) CHECK_OP(GT, >, lhs, rhs)
+#define DCHECK_GE(lhs, rhs) CHECK_OP(GE, >=, lhs, rhs)
+#define DCHECK_LT(lhs, rhs) CHECK_OP(LT, <, lhs, rhs)
+#define DCHECK_LE(lhs, rhs) CHECK_OP(LE, <=, lhs, rhs)
+#define DCHECK_NULL(val) CHECK((val) == nullptr)
+#define DCHECK_NOT_NULL(val) CHECK((val) != nullptr)
 #define DCHECK_IMPLIES(lhs, rhs) \
-  DCHECK_WITH_MSG(!(lhs) || (rhs), #lhs " implies " #rhs)
-#else
-#define DCHECK(condition)      ((void) 0)
-#define DCHECK_EQ(v1, v2)      ((void) 0)
-#define DCHECK_NE(v1, v2)      ((void) 0)
-#define DCHECK_GT(v1, v2)      ((void) 0)
-#define DCHECK_GE(v1, v2)      ((void) 0)
-#define DCHECK_LT(v1, v2)      ((void) 0)
-#define DCHECK_LE(v1, v2)      ((void) 0)
-#define DCHECK_NULL(val)       ((void) 0)
-#define DCHECK_NOT_NULL(val)   ((void) 0)
-#define DCHECK_IMPLIES(v1, v2) ((void) 0)
-#endif
+  CHECK_WITH_MSG(!(lhs) || (rhs), #lhs " implies " #rhs)
+#define DCHECK(x) CHECK(x)
 
 #endif  // V8_BASE_LOGGING_H_

@@ -46,9 +46,7 @@ void WeakObjects::Clear() {
 
 // static
 void WeakObjects::UpdateTransitionArrays(
-    WeakObjectWorklist<TransitionArray>& transition_arrays) {
-  DCHECK(!ContainsYoungObjects(transition_arrays));
-}
+    WeakObjectWorklist<TransitionArray>& transition_arrays) {}
 
 // static
 void WeakObjects::UpdateEphemeronHashTables(
@@ -158,14 +156,11 @@ void WeakObjects::UpdateJSWeakRefs(
 // static
 void WeakObjects::UpdateWeakCells(WeakObjectWorklist<WeakCell>& weak_cells) {
   // TODO(syg, marja): Support WeakCells in the young generation.
-  DCHECK(!ContainsYoungObjects(weak_cells));
 }
 
 // static
 void WeakObjects::UpdateCodeFlushingCandidates(
-    WeakObjectWorklist<SharedFunctionInfo>& code_flushing_candidates) {
-  DCHECK(!ContainsYoungObjects(code_flushing_candidates));
-}
+    WeakObjectWorklist<SharedFunctionInfo>& code_flushing_candidates) {}
 
 // static
 void WeakObjects::UpdateFlushedJSFunctions(

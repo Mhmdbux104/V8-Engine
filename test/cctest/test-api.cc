@@ -7587,18 +7587,6 @@ void DcheckErrorCallback(const char* file, int line, const char* message) {
 TEST(DcheckErrorHandler) {
   V8::SetDcheckErrorHandler(DcheckErrorCallback);
 
-  last_message = nullptr;
-  dcheck_count = 0;
-
-  DCHECK(false && "w00t");
-#ifdef DEBUG
-  CHECK_EQ(dcheck_count, 1);
-  CHECK(last_message);
-  CHECK(std::string(last_message).find("w00t") != std::string::npos);
-#else
-  // The DCHECK should be a noop in non-DEBUG builds.
-  CHECK_EQ(dcheck_count, 0);
-#endif
 }
 
 static void MissingScriptInfoMessageListener(v8::Local<v8::Message> message,

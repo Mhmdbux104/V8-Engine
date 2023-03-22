@@ -237,7 +237,6 @@ bool FeedbackVector::IsOfLegacyType(MaybeObject value) {
 
 MaybeObject FeedbackVector::Get(FeedbackSlot slot) const {
   MaybeObject value = raw_feedback_slots(GetIndex(slot), kRelaxedLoad);
-  DCHECK(!IsOfLegacyType(value));
   return value;
 }
 
@@ -245,7 +244,6 @@ MaybeObject FeedbackVector::Get(PtrComprCageBase cage_base,
                                 FeedbackSlot slot) const {
   MaybeObject value =
       raw_feedback_slots(cage_base, GetIndex(slot), kRelaxedLoad);
-  DCHECK(!IsOfLegacyType(value));
   return value;
 }
 
@@ -264,13 +262,11 @@ MaybeObject FeedbackVector::SynchronizedGet(FeedbackSlot slot) const {
   DCHECK_LT(static_cast<unsigned>(i), static_cast<unsigned>(this->length()));
   const int offset = kRawFeedbackSlotsOffset + i * kTaggedSize;
   MaybeObject value = TaggedField<MaybeObject>::Acquire_Load(*this, offset);
-  DCHECK(!IsOfLegacyType(value));
   return value;
 }
 
 void FeedbackVector::SynchronizedSet(FeedbackSlot slot, MaybeObject value,
                                      WriteBarrierMode mode) {
-  DCHECK(!IsOfLegacyType(value));
   const int i = slot.ToInt();
   DCHECK_LT(static_cast<unsigned>(i), static_cast<unsigned>(this->length()));
   const int offset = kRawFeedbackSlotsOffset + i * kTaggedSize;
@@ -285,14 +281,12 @@ void FeedbackVector::SynchronizedSet(FeedbackSlot slot, Object value,
 
 void FeedbackVector::Set(FeedbackSlot slot, MaybeObject value,
                          WriteBarrierMode mode) {
-  DCHECK(!IsOfLegacyType(value));
   set_raw_feedback_slots(GetIndex(slot), value, mode);
 }
 
 void FeedbackVector::Set(FeedbackSlot slot, Object value,
                          WriteBarrierMode mode) {
   MaybeObject maybe_value = MaybeObject::FromObject(value);
-  DCHECK(!IsOfLegacyType(maybe_value));
   set_raw_feedback_slots(GetIndex(slot), maybe_value, mode);
 }
 

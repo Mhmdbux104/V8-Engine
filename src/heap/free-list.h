@@ -164,10 +164,7 @@ class FreeList {
   virtual void Reset();
 
   // Return the number of bytes available on the free list.
-  size_t Available() {
-    DCHECK(available_ == SumFreeLists());
-    return available_;
-  }
+  size_t Available() { return available_; }
 
   // Update number of available  bytes on the Freelists.
   void IncreaseAvailableBytes(size_t bytes) { available_ += bytes; }

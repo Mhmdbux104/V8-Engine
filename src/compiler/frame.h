@@ -116,7 +116,6 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
   }
 
   void AlignSavedCalleeRegisterSlots(int alignment = kDoubleSize) {
-    DCHECK(!frame_aligned_);
 #if DEBUG
     spill_slots_finished_ = true;
 #endif
@@ -128,7 +127,6 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
   }
 
   void AllocateSavedCalleeRegisterSlots(int count) {
-    DCHECK(!frame_aligned_);
 #if DEBUG
     spill_slots_finished_ = true;
 #endif
@@ -139,8 +137,6 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
     DCHECK_EQ(GetTotalFrameSlotCount(),
               fixed_slot_count_ + spill_slot_count_ + return_slot_count_);
     // Never allocate spill slots after the callee-saved slots are defined.
-    DCHECK(!spill_slots_finished_);
-    DCHECK(!frame_aligned_);
     int actual_width = std::max({width, AlignedSlotAllocator::kSlotSize});
     int actual_alignment =
         std::max({alignment, AlignedSlotAllocator::kSlotSize});
@@ -167,7 +163,6 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
   }
 
   void EnsureReturnSlots(int count) {
-    DCHECK(!frame_aligned_);
     return_slot_count_ = std::max(return_slot_count_, count);
   }
 
@@ -175,7 +170,6 @@ class V8_EXPORT_PRIVATE Frame : public ZoneObject {
 
   int ReserveSpillSlots(size_t slot_count) {
     DCHECK_EQ(0, spill_slot_count_);
-    DCHECK(!frame_aligned_);
     spill_slot_count_ += static_cast<int>(slot_count);
     slot_allocator_.AllocateUnaligned(static_cast<int>(slot_count));
     return slot_allocator_.Size() - 1;

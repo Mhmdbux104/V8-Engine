@@ -80,15 +80,11 @@ ReadOnlyRoots::ReadOnlyRoots(LocalIsolate* isolate)
 // required for checked casts.
 
 #define ROOT_ACCESSOR(Type, name, CamelName)                         \
-  Type ReadOnlyRoots::name() const {                                 \
-    DCHECK(CheckType_##name());                                      \
-    return unchecked_##name();                                       \
-  }                                                                  \
+  Type ReadOnlyRoots::name() const { return unchecked_##name(); }    \
   Type ReadOnlyRoots::unchecked_##name() const {                     \
     return Type::unchecked_cast(object_at(RootIndex::k##CamelName)); \
   }                                                                  \
   Handle<Type> ReadOnlyRoots::name##_handle() const {                \
-    DCHECK(CheckType_##name());                                      \
     Address* location = GetLocation(RootIndex::k##CamelName);        \
     return Handle<Type>(location);                                   \
   }

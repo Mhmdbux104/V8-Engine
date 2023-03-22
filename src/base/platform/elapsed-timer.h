@@ -42,11 +42,7 @@ class ElapsedTimer final {
   }
 
   // Returns |true| if this timer was started previously.
-  bool IsStarted() const {
-    DCHECK(!paused_);
-    DCHECK_NE(started_, start_ticks_.IsNull());
-    return !start_ticks_.IsNull();
-  }
+  bool IsStarted() const { return !start_ticks_.IsNull(); }
 
 #if DEBUG
   bool IsPaused() const { return paused_; }
@@ -84,8 +80,6 @@ class ElapsedTimer final {
 
   void Resume(TimeTicks now) {
     DCHECK(!now.IsNull());
-    DCHECK(started_);
-    DCHECK(paused_);
     TimeDelta elapsed = paused_elapsed();
 #ifdef DEBUG
     paused_ = false;
@@ -123,25 +117,13 @@ class ElapsedTimer final {
 
   TimeDelta paused_elapsed() {
     // Only used started_ since paused_elapsed_ can be 0.
-    DCHECK(paused_);
-    DCHECK(started_);
     return paused_elapsed_;
   }
 
-  void set_paused_elapsed(TimeDelta delta) {
-    DCHECK(paused_);
-    DCHECK(started_);
-    paused_elapsed_ = delta;
-  }
+  void set_paused_elapsed(TimeDelta delta) { paused_elapsed_ = delta; }
 
-  TimeTicks start_ticks() const {
-    DCHECK(!paused_);
-    return start_ticks_;
-  }
-  void set_start_ticks(TimeTicks start_ticks) {
-    DCHECK(!paused_);
-    start_ticks_ = start_ticks;
-  }
+  TimeTicks start_ticks() const { return start_ticks_; }
+  void set_start_ticks(TimeTicks start_ticks) { start_ticks_ = start_ticks; }
 
   union {
     TimeTicks start_ticks_;

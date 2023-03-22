@@ -560,7 +560,6 @@ void PagedSpaceBase::ReleasePage(Page* page) {
 void PagedSpaceBase::SetReadable() {
   DCHECK(identity() == CODE_SPACE);
   for (Page* page : *this) {
-    DCHECK(heap()->memory_allocator()->IsMemoryChunkExecutable(page));
     page->SetReadable();
   }
 }
@@ -568,7 +567,6 @@ void PagedSpaceBase::SetReadable() {
 void PagedSpaceBase::SetReadAndExecutable() {
   DCHECK(identity() == CODE_SPACE);
   for (Page* page : *this) {
-    DCHECK(heap()->memory_allocator()->IsMemoryChunkExecutable(page));
     page->SetReadAndExecutable();
   }
 }
@@ -576,7 +574,6 @@ void PagedSpaceBase::SetReadAndExecutable() {
 void PagedSpaceBase::SetCodeModificationPermissions() {
   DCHECK(identity() == CODE_SPACE);
   for (Page* page : *this) {
-    DCHECK(heap()->memory_allocator()->IsMemoryChunkExecutable(page));
     page->SetCodeModificationPermissions();
   }
 }

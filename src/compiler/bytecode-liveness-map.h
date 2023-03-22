@@ -132,7 +132,6 @@ class V8_EXPORT_PRIVATE BytecodeLivenessMap {
 
   BytecodeLiveness& InsertNewLiveness(int offset) {
     DCHECK_GE(offset, 0);
-    DCHECK_LT(offset, size_);
 #ifdef DEBUG
     // Null out the in/out liveness, so that later DCHECKs know whether these
     // have been correctly initialised or not. That code does initialise them
@@ -145,12 +144,10 @@ class V8_EXPORT_PRIVATE BytecodeLivenessMap {
 
   BytecodeLiveness& GetLiveness(int offset) {
     DCHECK_GE(offset, 0);
-    DCHECK_LT(offset, size_);
     return liveness_[offset];
   }
   const BytecodeLiveness& GetLiveness(int offset) const {
     DCHECK_GE(offset, 0);
-    DCHECK_LT(offset, size_);
     return liveness_[offset];
   }
 

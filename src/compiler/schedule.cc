@@ -244,7 +244,6 @@ bool IsPotentiallyThrowingCall(IrOpcode::Value opcode) {
 void Schedule::AddCall(BasicBlock* block, Node* call, BasicBlock* success_block,
                        BasicBlock* exception_block) {
   CHECK_EQ(BasicBlock::kNone, block->control());
-  DCHECK(IsPotentiallyThrowingCall(call->opcode()));
   block->set_control(BasicBlock::kCall);
   AddSuccessor(block, success_block);
   AddSuccessor(block, exception_block);

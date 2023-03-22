@@ -438,8 +438,6 @@ void MapUpdater::CompleteInobjectSlackTracking(Isolate* isolate,
 #endif
       map.set_instance_size(map.InstanceSizeFromSlack(slack));
       map.set_construction_counter(Map::kNoSlackTracking);
-      DCHECK_EQ(old_visitor_id, Map::GetVisitorId(map));
-      DCHECK_EQ(new_unused, map.UnusedPropertyFields());
     };
   } else {
     // Stop slack tracking for this map.

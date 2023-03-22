@@ -4231,8 +4231,6 @@ Reduction JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpread(
     CallFrequency const& frequency, FeedbackSource const& feedback_source,
     SpeculationMode speculation_mode, CallFeedbackRelation feedback_relation,
     Node* target, Effect effect, Control control) {
-  DCHECK(IsCallOrConstructWithArrayLike(node) ||
-         IsCallOrConstructWithSpread(node));
   DCHECK_IMPLIES(speculation_mode == SpeculationMode::kAllowSpeculation,
                  feedback_source.IsValid());
 

@@ -659,8 +659,6 @@ base::Vector<const byte> ExtractData(const v8::StartupData* snapshot,
 
 base::Vector<const byte> SnapshotImpl::ExtractStartupData(
     const v8::StartupData* data) {
-  DCHECK(Snapshot::SnapshotIsValid(data));
-
   uint32_t num_contexts = ExtractNumContexts(data);
   return ExtractData(data, StartupSnapshotOffset(num_contexts),
                      GetHeaderValue(data, kReadOnlyOffsetOffset));
@@ -668,16 +666,12 @@ base::Vector<const byte> SnapshotImpl::ExtractStartupData(
 
 base::Vector<const byte> SnapshotImpl::ExtractReadOnlyData(
     const v8::StartupData* data) {
-  DCHECK(Snapshot::SnapshotIsValid(data));
-
   return ExtractData(data, GetHeaderValue(data, kReadOnlyOffsetOffset),
                      GetHeaderValue(data, kSharedHeapOffsetOffset));
 }
 
 base::Vector<const byte> SnapshotImpl::ExtractSharedHeapData(
     const v8::StartupData* data) {
-  DCHECK(Snapshot::SnapshotIsValid(data));
-
   return ExtractData(data, GetHeaderValue(data, kSharedHeapOffsetOffset),
                      GetHeaderValue(data, ContextSnapshotOffsetOffset(0)));
 }

@@ -372,7 +372,6 @@ void MaglevPhiRepresentationSelector::UpdateNodePhiInput(
     // {phi} isn't tagged. This means that {node} was inserted during the
     // current phase. In this case, we don't do anything.
     DCHECK_NE(phi->value_representation(), ValueRepresentation::kTagged);
-    DCHECK_NE(new_nodes_.find(node), new_nodes_.end());
   } else {
     node->change_input(input_index, EnsurePhiTagged(phi, current_block_,
                                                     NewNodePosition::kStart));

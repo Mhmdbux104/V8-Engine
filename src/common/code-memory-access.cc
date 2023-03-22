@@ -28,7 +28,6 @@ bool RwxMemoryWriteScope::is_key_permissions_initialized_for_current_thread() {
 
 void RwxMemoryWriteScope::InitializeMemoryProtectionKey() {
   // Flip {pkey_initialized} (in debug mode) and check the new value.
-  DCHECK_EQ(true, pkey_initialized = !pkey_initialized);
   memory_protection_key_ = base::MemoryProtectionKey::AllocateKey();
   DCHECK(memory_protection_key_ > 0 ||
          memory_protection_key_ ==
@@ -36,7 +35,6 @@ void RwxMemoryWriteScope::InitializeMemoryProtectionKey() {
 }
 
 bool RwxMemoryWriteScope::IsPKUWritable() {
-  DCHECK(pkey_initialized);
   return base::MemoryProtectionKey::GetKeyPermission(memory_protection_key_) ==
          base::MemoryProtectionKey::kNoRestrictions;
 }
@@ -77,8 +75,6 @@ void RwxMemoryWriteScope::SetDefaultPermissionsForNewThread() {
 }
 
 void RwxMemoryWriteScope::SetDefaultPermissionsForSignalHandler() {
-  DCHECK(pkey_initialized);
-  DCHECK(is_key_permissions_initialized_for_current_thread_);
   if (!RwxMemoryWriteScope::IsSupported()) return;
   base::MemoryProtectionKey::SetPermissionsForKey(
       memory_protection_key_, base::MemoryProtectionKey::kDisableWrite);

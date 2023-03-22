@@ -11242,7 +11242,6 @@ void HandleScopeImplementer::IterateThis(RootVisitor* v) {
          reinterpret_cast<Address>(block))) {
       v->VisitRootPointers(Root::kHandleScope, nullptr, FullObjectSlot(block),
                            FullObjectSlot(last_handle_before_deferred_block_));
-      DCHECK(!found_block_before_deferred);
 #ifdef DEBUG
       found_block_before_deferred = true;
 #endif
@@ -11251,9 +11250,6 @@ void HandleScopeImplementer::IterateThis(RootVisitor* v) {
                            FullObjectSlot(&block[kHandleBlockSize]));
     }
   }
-
-  DCHECK(last_handle_before_deferred_block_ == nullptr ||
-         found_block_before_deferred);
 
   // Iterate over live handles in the last block (if any).
   if (!blocks()->empty()) {

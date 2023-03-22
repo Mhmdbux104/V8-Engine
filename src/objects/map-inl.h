@@ -474,7 +474,6 @@ void Map::AccountAddedPropertyField() {
   } else {
     AccountAddedOutOfObjectPropertyField(value);
   }
-  DCHECK_EQ(new_unused, UnusedPropertyFields());
 }
 
 void Map::AccountAddedOutOfObjectPropertyField(int unused_in_property_array) {

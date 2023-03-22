@@ -778,10 +778,8 @@ class BytecodeGenerator::TopLevelDeclarationsBuilder final : public ZoneObject {
           data->set(array_index++, Smi::FromInt(literal_index));
           DCHECK(var->IsExport());
           data->set(array_index++, Smi::FromInt(var->index()));
-          DCHECK_EQ(start + kModuleFunctionDeclarationSize, array_index);
         } else if (var->IsExport() && var->binding_needs_init()) {
           data->set(array_index++, Smi::FromInt(var->index()));
-          DCHECK_EQ(start + kModuleVariableDeclarationSize, array_index);
         }
       }
     } else {
@@ -794,7 +792,6 @@ class BytecodeGenerator::TopLevelDeclarationsBuilder final : public ZoneObject {
 #endif
         if (decl->IsVariableDeclaration()) {
           data->set(array_index++, *var->raw_name()->string());
-          DCHECK_EQ(start + kGlobalVariableDeclarationSize, array_index);
         } else {
           FunctionLiteral* f = static_cast<FunctionDeclaration*>(decl)->fun();
           Handle<SharedFunctionInfo> sfi(
@@ -805,7 +802,6 @@ class BytecodeGenerator::TopLevelDeclarationsBuilder final : public ZoneObject {
           data->set(array_index++, *sfi);
           int literal_index = generator->GetCachedCreateClosureSlot(f);
           data->set(array_index++, Smi::FromInt(literal_index));
-          DCHECK_EQ(start + kGlobalFunctionDeclarationSize, array_index);
         }
       }
     }
@@ -1602,9 +1598,6 @@ void BytecodeGenerator::VisitFunctionDeclaration(FunctionDeclaration* decl) {
       break;
     }
   }
-  DCHECK_IMPLIES(
-      eager_inner_literals_ != nullptr && decl->fun()->ShouldEagerCompile(),
-      IsInEagerLiterals(decl->fun(), *eager_inner_literals_));
 }
 
 void BytecodeGenerator::VisitModuleNamespaceImports() {
@@ -2545,7 +2538,6 @@ void BytecodeGenerator::AddToEagerLiteralsIfEager(FunctionLiteral* literal) {
                                     info()->character_stream()->Clone());
     }
   } else if (eager_inner_literals_ && literal->ShouldEagerCompile()) {
-    DCHECK(!IsInEagerLiterals(literal, *eager_inner_literals_));
     DCHECK(!literal->should_parallel_compile());
     eager_inner_literals_->push_back(literal);
   }

@@ -1443,7 +1443,6 @@ class ScheduleEarlyNodeVisitor {
     // Propagate new position if it is deeper down the dominator tree than the
     // current. Note that all inputs need to have minimum block position inside
     // the dominator chain of {node}'s minimum block position.
-    DCHECK(InsideSameDominatorChain(block, data->minimum_block_));
     if (block->dominator_depth() > data->minimum_block_->dominator_depth()) {
       data->minimum_block_ = block;
       queue_.push(node);

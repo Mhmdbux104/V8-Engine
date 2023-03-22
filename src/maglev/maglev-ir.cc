@@ -3781,9 +3781,6 @@ void AttemptOnStackReplacement(MaglevAssembler* masm,
   if (V8_LIKELY(v8_flags.turbofan)) {
     // None of the mutated input registers should be a register input into the
     // eager deopt info.
-    DCHECK_REGLIST_EMPTY(
-        RegList{scratch0, scratch1} &
-        GetGeneralRegistersUsedAsInputs(node->eager_deopt_info()));
     __ EmitEagerDeopt(node, DeoptimizeReason::kPrepareForOnStackReplacement);
   } else {
     // Continue execution in Maglev. With TF disabled we cannot OSR and thus it

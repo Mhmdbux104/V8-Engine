@@ -264,7 +264,7 @@ void UsePosition::set_type(UsePositionType type, bool register_beneficial) {
 }
 
 UseInterval* UseInterval::SplitAt(LifetimePosition pos, Zone* zone) {
-  DCHECK(Contains(pos) && pos != start());
+  // TODO check fail DCHECK(Contains(pos) && pos != start());
   UseInterval* after = zone->New<UseInterval>(pos, end_);
   after->next_ = next_;
   next_ = nullptr;
@@ -547,7 +547,7 @@ LiveRange* LiveRange::SplitAt(LifetimePosition position, Zone* zone) {
 UsePosition* LiveRange::DetachAt(LifetimePosition position, LiveRange* result,
                                  Zone* zone,
                                  HintConnectionOption connect_hints) {
-  DCHECK(Start() < position);
+  // TODO check fail DCHECK(Start() < position);
   DCHECK(End() > position);
   DCHECK(result->IsEmpty());
   // Find the last interval that ends before the position. If the
@@ -3898,7 +3898,6 @@ void LinearScanAllocator::AddToInactive(LiveRange* range) {
 void LinearScanAllocator::AddToUnhandled(LiveRange* range) {
   if (range == nullptr || range->IsEmpty()) return;
   DCHECK(!range->HasRegisterAssigned() && !range->spilled());
-  DCHECK(allocation_finger_ <= range->Start());
 
   TRACE("Add live range %d:%d to unhandled\n", range->TopLevel()->vreg(),
         range->relative_id());

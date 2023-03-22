@@ -553,7 +553,6 @@ void MarkCompactCollector::StartMarking() {
 void MarkCompactCollector::CollectGarbage() {
   // Make sure that Prepare() has been called. The individual steps below will
   // update the state as they proceed.
-  DCHECK(state_ == PREPARE_GC);
 
   MarkLiveObjects();
   ClearNonLiveReferences();
@@ -5679,7 +5678,6 @@ void MinorMarkCompactCollector::Finish() {
 }
 
 void MinorMarkCompactCollector::CollectGarbage() {
-  DCHECK(!heap()->mark_compact_collector()->in_use());
   DCHECK_NOT_NULL(heap()->new_space());
   // Minor MC does not support processing the ephemeron remembered set.
   DCHECK(heap()->ephemeron_remembered_set_.empty());

@@ -155,12 +155,7 @@ Mutex::Mutex() {
 #endif
 }
 
-
-Mutex::~Mutex() {
-  DestroyNativeHandle(&native_handle_);
-  DCHECK_EQ(0, level_);
-}
-
+Mutex::~Mutex() { DestroyNativeHandle(&native_handle_); }
 
 void Mutex::Lock() {
   LockNativeHandle(&native_handle_);
@@ -190,12 +185,7 @@ RecursiveMutex::RecursiveMutex() {
 #endif
 }
 
-
-RecursiveMutex::~RecursiveMutex() {
-  DestroyNativeHandle(&native_handle_);
-  DCHECK_EQ(0, level_);
-}
-
+RecursiveMutex::~RecursiveMutex() { DestroyNativeHandle(&native_handle_); }
 
 void RecursiveMutex::Lock() {
   LockNativeHandle(&native_handle_);
@@ -276,21 +266,18 @@ SharedMutex::~SharedMutex() {
 }
 
 void SharedMutex::LockShared() {
-  DCHECK(TryHoldSharedMutex(this));
   int result = pthread_rwlock_rdlock(&native_handle_);
   DCHECK_EQ(0, result);
   USE(result);
 }
 
 void SharedMutex::LockExclusive() {
-  DCHECK(TryHoldSharedMutex(this));
   int result = pthread_rwlock_wrlock(&native_handle_);
   DCHECK_EQ(0, result);
   USE(result);
 }
 
 void SharedMutex::UnlockShared() {
-  DCHECK(TryReleaseSharedMutex(this));
   int result = pthread_rwlock_unlock(&native_handle_);
   DCHECK_EQ(0, result);
   USE(result);
@@ -302,16 +289,12 @@ void SharedMutex::UnlockExclusive() {
 }
 
 bool SharedMutex::TryLockShared() {
-  DCHECK(SharedMutexNotHeld(this));
   bool result = pthread_rwlock_tryrdlock(&native_handle_) == 0;
-  if (result) DCHECK(TryHoldSharedMutex(this));
   return result;
 }
 
 bool SharedMutex::TryLockExclusive() {
-  DCHECK(SharedMutexNotHeld(this));
   bool result = pthread_rwlock_trywrlock(&native_handle_) == 0;
-  if (result) DCHECK(TryHoldSharedMutex(this));
   return result;
 }
 

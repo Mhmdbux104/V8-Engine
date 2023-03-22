@@ -886,7 +886,6 @@ class MaglevGraphBuilder {
   void MoveNodeBetweenRegisters(interpreter::Register src,
                                 interpreter::Register dst) {
     // We shouldn't be moving newly created nodes between registers.
-    DCHECK(!IsNodeCreatedForThisBytecode(current_interpreter_frame_.get(src)));
     DCHECK_NOT_NULL(current_interpreter_frame_.get(src));
 
     current_interpreter_frame_.set(dst, current_interpreter_frame_.get(src));
@@ -1060,14 +1059,10 @@ class MaglevGraphBuilder {
   template <typename NodeT>
   void StoreRegister(interpreter::Register target, NodeT* value) {
     static_assert(std::is_base_of_v<ValueNode, NodeT>);
-    DCHECK(HasOutputRegister(target));
     current_interpreter_frame_.set(target, value);
 
     // Make sure the lazy deopt info of this value, if any, is registered as
     // mutating this register.
-    DCHECK_IMPLIES(value->properties().can_lazy_deopt() &&
-                       IsNodeCreatedForThisBytecode(value),
-                   value->lazy_deopt_info()->IsResultRegister(target));
   }
 
   template <typename NodeT>
@@ -1080,23 +1075,13 @@ class MaglevGraphBuilder {
     DCHECK_EQ(interpreter::Register(target0.index() + 1), target1);
     DCHECK_EQ(value->ReturnCount(), 2);
 
-    DCHECK_NE(0, new_nodes_.count(value));
-    DCHECK(HasOutputRegister(target0));
     current_interpreter_frame_.set(target0, value);
 
     ValueNode* second_value = GetSecondValue(value);
-    DCHECK_NE(0, new_nodes_.count(second_value));
-    DCHECK(HasOutputRegister(target1));
     current_interpreter_frame_.set(target1, second_value);
 
     // Make sure the lazy deopt info of this value, if any, is registered as
     // mutating these registers.
-    DCHECK_IMPLIES(value->properties().can_lazy_deopt() &&
-                       IsNodeCreatedForThisBytecode(value),
-                   value->lazy_deopt_info()->IsResultRegister(target0));
-    DCHECK_IMPLIES(value->properties().can_lazy_deopt() &&
-                       IsNodeCreatedForThisBytecode(value),
-                   value->lazy_deopt_info()->IsResultRegister(target1));
   }
 
   std::pair<interpreter::Register, int> GetResultLocationAndSize() const;

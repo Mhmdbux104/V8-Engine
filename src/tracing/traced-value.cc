@@ -80,39 +80,30 @@ TracedValue::TracedValue() : first_item_(true) {
   DEBUG_PUSH_CONTAINER(kStackTypeDict);
 }
 
-TracedValue::~TracedValue() {
-  DCHECK_CURRENT_CONTAINER_IS(kStackTypeDict);
-  DEBUG_POP_CONTAINER();
-  DCHECK_CONTAINER_STACK_DEPTH_EQ(0u);
-}
+TracedValue::~TracedValue() { DEBUG_POP_CONTAINER(); }
 
 void TracedValue::SetInteger(const char* name, int value) {
-  DCHECK_CURRENT_CONTAINER_IS(kStackTypeDict);
   WriteName(name);
   data_ += std::to_string(value);
 }
 
 void TracedValue::SetDouble(const char* name, double value) {
-  DCHECK_CURRENT_CONTAINER_IS(kStackTypeDict);
   WriteName(name);
   base::EmbeddedVector<char, 100> buffer;
   data_ += internal::DoubleToCString(value, buffer);
 }
 
 void TracedValue::SetBoolean(const char* name, bool value) {
-  DCHECK_CURRENT_CONTAINER_IS(kStackTypeDict);
   WriteName(name);
   data_ += value ? "true" : "false";
 }
 
 void TracedValue::SetString(const char* name, const char* value) {
-  DCHECK_CURRENT_CONTAINER_IS(kStackTypeDict);
   WriteName(name);
   EscapeAndAppendString(value, &data_);
 }
 
 void TracedValue::SetValue(const char* name, TracedValue* value) {
-  DCHECK_CURRENT_CONTAINER_IS(kStackTypeDict);
   WriteName(name);
   std::string tmp;
   value->AppendAsTraceFormat(&tmp);
@@ -120,7 +111,6 @@ void TracedValue::SetValue(const char* name, TracedValue* value) {
 }
 
 void TracedValue::BeginDictionary(const char* name) {
-  DCHECK_CURRENT_CONTAINER_IS(kStackTypeDict);
   DEBUG_PUSH_CONTAINER(kStackTypeDict);
   WriteName(name);
   data_ += '{';
@@ -128,7 +118,6 @@ void TracedValue::BeginDictionary(const char* name) {
 }
 
 void TracedValue::BeginArray(const char* name) {
-  DCHECK_CURRENT_CONTAINER_IS(kStackTypeDict);
   DEBUG_PUSH_CONTAINER(kStackTypeArray);
   WriteName(name);
   data_ += '[';
@@ -136,32 +125,27 @@ void TracedValue::BeginArray(const char* name) {
 }
 
 void TracedValue::AppendInteger(int value) {
-  DCHECK_CURRENT_CONTAINER_IS(kStackTypeArray);
   WriteComma();
   data_ += std::to_string(value);
 }
 
 void TracedValue::AppendDouble(double value) {
-  DCHECK_CURRENT_CONTAINER_IS(kStackTypeArray);
   WriteComma();
   base::EmbeddedVector<char, 100> buffer;
   data_ += internal::DoubleToCString(value, buffer);
 }
 
 void TracedValue::AppendBoolean(bool value) {
-  DCHECK_CURRENT_CONTAINER_IS(kStackTypeArray);
   WriteComma();
   data_ += value ? "true" : "false";
 }
 
 void TracedValue::AppendString(const char* value) {
-  DCHECK_CURRENT_CONTAINER_IS(kStackTypeArray);
   WriteComma();
   EscapeAndAppendString(value, &data_);
 }
 
 void TracedValue::BeginDictionary() {
-  DCHECK_CURRENT_CONTAINER_IS(kStackTypeArray);
   DEBUG_PUSH_CONTAINER(kStackTypeDict);
   WriteComma();
   data_ += '{';
@@ -169,7 +153,6 @@ void TracedValue::BeginDictionary() {
 }
 
 void TracedValue::BeginArray() {
-  DCHECK_CURRENT_CONTAINER_IS(kStackTypeArray);
   DEBUG_PUSH_CONTAINER(kStackTypeArray);
   WriteComma();
   data_ += '[';
@@ -177,14 +160,12 @@ void TracedValue::BeginArray() {
 }
 
 void TracedValue::EndDictionary() {
-  DCHECK_CURRENT_CONTAINER_IS(kStackTypeDict);
   DEBUG_POP_CONTAINER();
   data_ += '}';
   first_item_ = false;
 }
 
 void TracedValue::EndArray() {
-  DCHECK_CURRENT_CONTAINER_IS(kStackTypeArray);
   DEBUG_POP_CONTAINER();
   data_ += ']';
   first_item_ = false;

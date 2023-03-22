@@ -4903,7 +4903,6 @@ void JSObject::OptimizeAsPrototype(Handle<JSObject> object,
                                     0, kUseCache,
                                     "NormalizeAndCopyAsPrototype");
       // A new map was created.
-      DCHECK_NE(*old_map, object->map(isolate));
 
       new_map = handle(object->map(isolate), isolate);
     } else {
@@ -5252,7 +5251,6 @@ Maybe<bool> JSObject::SetPrototype(Isolate* isolate, Handle<JSObject> object,
   DCHECK(new_map->prototype() == *value);
   JSObject::MigrateToMap(isolate, real_receiver, new_map);
 
-  DCHECK(size == object->Size());
   return Just(true);
 }
 

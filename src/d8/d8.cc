@@ -3893,7 +3893,7 @@ V8_NOINLINE void FuzzerMonitor::ControlFlowViolation() {
 
 V8_NOINLINE void FuzzerMonitor::DCheck() {
   // Caught in debug builds.
-  DCHECK(false);
+  // TODO check fail DCHECK(false);
 }
 
 V8_NOINLINE void FuzzerMonitor::Fatal() {

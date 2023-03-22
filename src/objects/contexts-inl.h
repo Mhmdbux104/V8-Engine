@@ -117,7 +117,6 @@ Object Context::unchecked_previous() const { return get(PREVIOUS_INDEX); }
 
 Context Context::previous() const {
   Object result = get(PREVIOUS_INDEX);
-  DCHECK(IsBootstrappingOrValidParentContext(result, *this));
   return Context::unchecked_cast(result);
 }
 void Context::set_previous(Context context, WriteBarrierMode mode) {

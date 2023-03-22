@@ -1262,7 +1262,7 @@ const Type* ImplementationVisitor::Visit(AssertStatement* stmt) {
   assembler().Bind(true_block);
 
   if (!do_check) {
-    assembler().Bind(resume_block);
+    assembler().BindAndAbandonCurrent(resume_block);
   }
 
   return TypeOracle::GetVoidType();
