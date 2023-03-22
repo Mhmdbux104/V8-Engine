@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c412622_2beb5c77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-03-22T15:53:53Z",
+      "side": 1,
+      "message": "Thanks a lot for your review! I have updated the CL accordingly.",
+      "revId": "9f23e1eb9bb8d69ef83f1315dfe1dd7938b9a788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

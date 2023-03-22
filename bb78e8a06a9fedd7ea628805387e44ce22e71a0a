@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "119a3784_9738d25f",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-03-22T15:53:53Z",
+      "side": 1,
+      "message": "The name in the `name` parameter comes from the map (there is a descriptor search in function `AccessInfoFactory::TryLoadPropertyDetails`, and then the descriptor\u0027s name is used), so maybe there is no thread-safety issue in this case?\nBut this also means that using reference equality works just as well.",
+      "parentUuid": "707df966_845398d1",
+      "revId": "bb78e8a06a9fedd7ea628805387e44ce22e71a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98d8cfe8_141d61bf",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-03-14T09:04:14Z",
       "side": 1,
       "message": "static constexpr",
+      "revId": "bb78e8a06a9fedd7ea628805387e44ce22e71a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62fede45_f67aa4fd",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-03-22T15:53:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98d8cfe8_141d61bf",
       "revId": "bb78e8a06a9fedd7ea628805387e44ce22e71a0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4cf34a6_cfbca891",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-03-22T15:53:53Z",
+      "side": 1,
+      "message": "From what I understand of maps, this is what is going to happen. Does this look correct to you?\n\nThe generated code is guarded by a test that the object\u0027s map is one of the expected maps. An object which does not have this length accessor will have a different map. So, it will either be handled by another piece of generated code or trigger a deoptimization.",
+      "parentUuid": "0a01b3fa_fc00ff94",
+      "revId": "bb78e8a06a9fedd7ea628805387e44ce22e71a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb9407ee_cb718c8f",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 10
@@ -99,6 +153,24 @@
       "writtenOn": "2023-03-14T09:04:14Z",
       "side": 1,
       "message": "Node*",
+      "revId": "bb78e8a06a9fedd7ea628805387e44ce22e71a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bbe0052_3ebc1e20",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4752,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-03-22T15:53:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb9407ee_cb718c8f",
       "revId": "bb78e8a06a9fedd7ea628805387e44ce22e71a0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae0aa1b1_3d2efea7",
+        "filename": "test/mjsunit/compiler/function-length.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-03-22T15:53:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9365522b_ef3255bc",
+      "revId": "bb78e8a06a9fedd7ea628805387e44ce22e71a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d306232d_b200c961",
@@ -133,6 +223,24 @@
       "writtenOn": "2023-03-14T09:04:14Z",
       "side": 1,
       "message": "This is missing the `length` getter that the similar TF test has, why? Same q for the other minor differences to the TF test.",
+      "revId": "bb78e8a06a9fedd7ea628805387e44ce22e71a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a3eb980_c4ca9416",
+        "filename": "test/mjsunit/maglev/function-length.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-03-22T15:53:53Z",
+      "side": 1,
+      "message": "The getter is not actually used. The point here is to check that `super.length` is handled appropriately.\n\nThe next test is to check that removing the length property from `Function.prototype` is not misoptimized. So we don\u0027t actually need the `assertEquals(0, fun(Function.prototype));` in `compiler/function-length.js`.\n\nI think I tried different things and forgot to harmonize the two files in the end. Thanks for pointing it out!",
+      "parentUuid": "d306232d_b200c961",
       "revId": "bb78e8a06a9fedd7ea628805387e44ce22e71a0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
