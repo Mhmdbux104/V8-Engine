@@ -16,6 +16,63 @@
       "message": "PTAL at the repr selection part, I think it clashes with your work (and might be wrong)",
       "revId": "2c348a18b29c2b40234faae3f5941c391b55eebf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c8db2a_80ec5356",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-22T07:30:01Z",
+      "side": 1,
+      "message": "I\u0027m surprised, but I don\u0027t think much that would break with Phi untagging... If you have specific failing tests there, feel free to let me know if you want me to have a look, I\u0027ll be happy to help ;)",
+      "revId": "2c348a18b29c2b40234faae3f5941c391b55eebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "888fa244_e2e6a135",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-22T07:30:01Z",
+      "side": 1,
+      "message": "The formula is probably wrong because you didn\u0027t add the `-\u003e HoleyFloat64` conversions in the table. I have to go catch the U-bahn; I\u0027ll suggest a correct formula when I get to the office :p",
+      "range": {
+        "startLine": 210,
+        "startChar": 26,
+        "endLine": 212,
+        "endChar": 68
+      },
+      "revId": "2c348a18b29c2b40234faae3f5941c391b55eebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5582c332_00951709",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-22T07:30:01Z",
+      "side": 1,
+      "message": "You probably need a `float64_value-\u003eCopyEagerDeoptInfoOf(user_node, builder_-\u003ezone())` here.",
+      "revId": "2c348a18b29c2b40234faae3f5941c391b55eebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
