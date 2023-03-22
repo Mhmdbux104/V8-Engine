@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eea4d7fd_fb32cebc",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-22T07:41:14Z",
+      "side": 1,
+      "message": "The comment still doesn\u0027t explain why the area size changes, maybe I\u0027m misunderstanding what `area_size` is? I\u0027d have expected only the allocated region start to change, not the allocated region size.",
+      "parentUuid": "48ad4ade_3bf4faf1",
+      "revId": "62d55055702a4edf74e2c570a501dcc90fe8f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2852f1f9_74277a2a",
         "filename": "src/heap/memory-allocator.cc",
         "patchSetId": 7
