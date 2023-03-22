@@ -78,7 +78,6 @@ class ReturnValue {
 
   // See FunctionCallbackInfo.
   static constexpr int kIsolateValueIndex = -2;
-  static constexpr int kDefaultValueValueIndex = -1;
 
   internal::Address* value_;
 };
@@ -132,15 +131,16 @@ class FunctionCallbackInfo {
   friend class internal::CustomArguments<FunctionCallbackInfo>;
   friend class debug::ConsoleCallArguments;
   friend class internal::Builtins;
-  static constexpr int kHolderIndex = 0;
-  static constexpr int kIsolateIndex = 1;
-  static constexpr int kReturnValueDefaultValueIndex = 2;
-  static constexpr int kReturnValueIndex = 3;
-  static constexpr int kDataIndex = 4;
-  static constexpr int kNewTargetIndex = 5;
 
-  static constexpr int kArgsLength = 6;
-  static constexpr int kArgsLengthWithReceiver = 7;
+  static const int kHolderIndex = 0;
+  static const int kIsolateIndex = 1;
+  static const int kUnusedIndex = 2;
+  static const int kReturnValueIndex = 3;
+  static const int kDataIndex = 4;
+  static const int kNewTargetIndex = 5;
+  static const int kArgsLength = 6;
+
+  static constexpr int kArgsLengthWithReceiver = kArgsLength + 1;
 
   // Codegen constants:
   static constexpr int kSize = 3 * internal::kApiSystemPointerSize;
@@ -151,8 +151,6 @@ class FunctionCallbackInfo {
       kValuesOffset + internal::kApiSystemPointerSize;
 
   static constexpr int kThisValuesIndex = -1;
-  static_assert(ReturnValue<Value>::kDefaultValueValueIndex ==
-                kReturnValueDefaultValueIndex - kReturnValueIndex);
   static_assert(ReturnValue<Value>::kIsolateValueIndex ==
                 kIsolateIndex - kReturnValueIndex);
 
@@ -263,15 +261,18 @@ class PropertyCallbackInfo {
   friend class MacroAssembler;
   friend class internal::PropertyCallbackArguments;
   friend class internal::CustomArguments<PropertyCallbackInfo>;
-  static constexpr int kShouldThrowOnErrorIndex = 0;
-  static constexpr int kHolderIndex = 1;
-  static constexpr int kIsolateIndex = 2;
-  static constexpr int kReturnValueDefaultValueIndex = 3;
-  static constexpr int kReturnValueIndex = 4;
-  static constexpr int kDataIndex = 5;
-  static constexpr int kThisIndex = 6;
-
-  static constexpr int kArgsLength = 7;
+  static const int kShouldThrowOnErrorIndex = 0;
+  static const int kHolderIndex = 1;
+  static const int kIsolateIndex = 2;
+  static const int kUnusedIndex = 3;
+  static const int kReturnValueIndex = 4;
+  static const int kDataIndex = 5;
+  static const int kThisIndex = 6;
+  static const int kArgsLength = 7;
+#ifndef V8_TARGET_ARCH_ARM64
+  // Assert aligned stack with an additional name value on the stack.
+  static_assert((kArgsLength + 1) % 2 == 0);
+#endif  // V8_TARGET_ARCH_ARM64
 
   static constexpr int kSize = 1 * internal::kApiSystemPointerSize;
 
@@ -281,6 +282,7 @@ class PropertyCallbackInfo {
     Validate();
 #endif
   }
+
   internal::Address* args_;
 };
 
@@ -390,7 +392,6 @@ void ReturnValue<T>::SetEmptyString() {
 
 template <typename T>
 Isolate* ReturnValue<T>::GetIsolate() const {
-  // Isolate is always the pointer below the default value on the stack.
   return *reinterpret_cast<Isolate**>(&value_[kIsolateValueIndex]);
 }
 
@@ -415,8 +416,8 @@ void ReturnValue<T>::Set(S* whatever) {
 
 template <typename T>
 internal::Address ReturnValue<T>::GetDefaultValue() {
-  // Default value is always the pointer below value_ on the stack.
-  return value_[kDefaultValueValueIndex];
+  using I = internal::Internals;
+  return I::GetRoot(GetIsolate(), I::kTheHoleValueRootIndex);
 }
 
 template <typename T>
