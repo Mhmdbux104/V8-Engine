@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b0f217_26c55859",
+        "filename": "src/compiler/wasm-load-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-03-22T15:03:59Z",
+      "side": 1,
+      "message": "Can it be this also results in missing null traps? (Same with the struct.set case below)",
+      "range": {
+        "startLine": 167,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 21
+      },
+      "revId": "07a972afd587de907d964bcd78cc854bea82d85d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ad9bec23_0ff65460",

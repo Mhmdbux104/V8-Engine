@@ -22,6 +22,30 @@
       },
       "revId": "81223dcd82a87caec40ddead6301b5d16763477b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e629a4e9_840e17d2",
+        "filename": "src/compiler/wasm-load-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-03-22T15:03:59Z",
+      "side": 1,
+      "message": "How about we return to the previous implementation but check the object\u0027s type against bottom instead?",
+      "parentUuid": "71b068cd_51aa45e4",
+      "range": {
+        "startLine": 159,
+        "startChar": 6,
+        "endLine": 161,
+        "endChar": 41
+      },
+      "revId": "81223dcd82a87caec40ddead6301b5d16763477b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
