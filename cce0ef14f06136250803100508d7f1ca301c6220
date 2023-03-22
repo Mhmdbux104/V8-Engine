@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e413d8_627cab4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-22T17:47:03Z",
+      "side": 1,
+      "message": "LGTM % minor suggestions.",
+      "revId": "cce0ef14f06136250803100508d7f1ca301c6220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5711669_f270167c",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2250,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-22T17:47:03Z",
+      "side": 1,
+      "message": "Could we use an unsigned type instead of checking that `formal_parameter_count \u003e\u003d 0`?",
+      "range": {
+        "startLine": 2250,
+        "startChar": 20,
+        "endLine": 2250,
+        "endChar": 23
+      },
+      "revId": "cce0ef14f06136250803100508d7f1ca301c6220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef54a4bf_c2dc7a48",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-22T17:47:03Z",
+      "side": 1,
+      "message": "Thanks for improving this!",
+      "range": {
+        "startLine": 49,
+        "startChar": 66,
+        "endLine": 49,
+        "endChar": 74
+      },
+      "revId": "cce0ef14f06136250803100508d7f1ca301c6220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bee1d8d_4c7350e7",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1696,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-22T17:47:03Z",
+      "side": 1,
+      "message": "Good for checking and great for the comment!",
+      "range": {
+        "startLine": 1696,
+        "startChar": 6,
+        "endLine": 1696,
+        "endChar": 15
+      },
+      "revId": "cce0ef14f06136250803100508d7f1ca301c6220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f27b73ad_c6be674f",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1614,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-22T17:47:03Z",
+      "side": 1,
+      "message": "An idea for the future - if we could introduce nodes in debug only mode, here we could check that count \u003e\u003d kJSArgcReceiverSlots.",
+      "range": {
+        "startLine": 1614,
+        "startChar": 48,
+        "endLine": 1614,
+        "endChar": 53
+      },
+      "revId": "cce0ef14f06136250803100508d7f1ca301c6220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3166d439_e3b2b04f",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3253,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-22T17:47:03Z",
+      "side": 1,
+      "message": "It\u0027s not ideal to group it with kRest, but I don\u0027t have a much better idea. A slight improvement might be to use different named constructors/factory functions for the two kinds, but I\u0027m not sure if this works well with the TS framework. E.g. something like\n\n```\n  static ArgumentsLengthOp RestLength(int formal_parameter_count);\n  static ArgumentsLengthOp ArgumentsLength();\n```",
+      "range": {
+        "startLine": 3253,
+        "startChar": 13,
+        "endLine": 3253,
+        "endChar": 57
+      },
+      "revId": "cce0ef14f06136250803100508d7f1ca301c6220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
