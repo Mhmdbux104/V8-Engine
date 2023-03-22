@@ -16,6 +16,24 @@
       "message": "PTAL at the last patchset. The BasicBlock destructors are not called so the std::vectors were leaking, I replaced them with ZoneVectors.",
       "revId": "e5f676c190216ee20db1e022bcc6901c52e2760e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff72b9b3_864f4d08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-03-22T14:56:02Z",
+      "side": 1,
+      "message": "ZoneList is likely more efficient, so that\u0027s probably the better choice. ZonePtrList for pointers.",
+      "parentUuid": "24f7cca7_6b662d84",
+      "revId": "e5f676c190216ee20db1e022bcc6901c52e2760e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
