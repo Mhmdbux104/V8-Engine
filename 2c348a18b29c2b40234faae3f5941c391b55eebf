@@ -73,6 +73,24 @@
       "message": "You probably need a `float64_value-\u003eCopyEagerDeoptInfoOf(user_node, builder_-\u003ezone())` here.",
       "revId": "2c348a18b29c2b40234faae3f5941c391b55eebf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cc70a4b_0b937516",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-22T07:31:13Z",
+      "side": 1,
+      "message": "Do we have a check in DEBUG mode, that all deopting nodes have had their deopt infos set up? If not, I think it would make sense to add such DHECK.",
+      "parentUuid": "5582c332_00951709",
+      "revId": "2c348a18b29c2b40234faae3f5941c391b55eebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
