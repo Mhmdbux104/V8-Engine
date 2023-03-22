@@ -1078,12 +1078,18 @@ namespace internal {
   TFJ(AsyncIteratorValueUnwrap, kJSArgcReceiverSlots + 1, kReceiver, kValue)   \
                                                                                \
   /* CEntry */                                                                 \
-  ASM(CEntry_Return1_ArgvInRegister_NoBuiltinExit, CEntryDummy)                \
-  ASM(CEntry_Return1_ArgvOnStack_BuiltinExit, CEntry1ArgvOnStack)              \
-  ASM(CEntry_Return1_ArgvOnStack_NoBuiltinExit, CEntryDummy)                   \
-  ASM(CEntry_Return2_ArgvInRegister_NoBuiltinExit, CEntryDummy)                \
-  ASM(CEntry_Return2_ArgvOnStack_BuiltinExit, CEntryDummy)                     \
-  ASM(CEntry_Return2_ArgvOnStack_NoBuiltinExit, CEntryDummy)                   \
+  ASM(CEntry_Return1_ArgvInRegister_NoBuiltinExit_StackSwitch, CEntryDummy)    \
+  ASM(CEntry_Return1_ArgvOnStack_BuiltinExit_StackSwitch, CEntry1ArgvOnStack)  \
+  ASM(CEntry_Return1_ArgvOnStack_NoBuiltinExit_StackSwitch, CEntryDummy)       \
+  ASM(CEntry_Return2_ArgvInRegister_NoBuiltinExit_StackSwitch, CEntryDummy)    \
+  ASM(CEntry_Return2_ArgvOnStack_BuiltinExit_StackSwitch, CEntryDummy)         \
+  ASM(CEntry_Return2_ArgvOnStack_NoBuiltinExit_StackSwitch, CEntryDummy)       \
+  ASM(CEntry_Return1_ArgvInRegister_NoBuiltinExit_NoStackSwitch, CEntryDummy)  \
+  ASM(CEntry_Return1_ArgvOnStack_BuiltinExit_NoStackSwitch, CEntry1ArgvOnStack)\
+  ASM(CEntry_Return1_ArgvOnStack_NoBuiltinExit_NoStackSwitch, CEntryDummy)     \
+  ASM(CEntry_Return2_ArgvInRegister_NoBuiltinExit_NoStackSwitch, CEntryDummy)  \
+  ASM(CEntry_Return2_ArgvOnStack_BuiltinExit_NoStackSwitch, CEntryDummy)       \
+  ASM(CEntry_Return2_ArgvOnStack_NoBuiltinExit_NoStackSwitch, CEntryDummy)     \
   ASM(DirectCEntry, CEntryDummy)                                               \
                                                                                \
   /* String helpers */                                                         \
@@ -1992,6 +1998,33 @@ namespace internal {
 #define BUILTIN_LIST_TFC(V)                                       \
   BUILTIN_LIST(IGNORE_BUILTIN, IGNORE_BUILTIN, V, IGNORE_BUILTIN, \
                IGNORE_BUILTIN, IGNORE_BUILTIN, IGNORE_BUILTIN)
+
+#define BUILTIN_CENTRY_SS(F, SEP, ...) \
+  F(__VA_ARGS__, NoStackSwitch, false)  \
+  SEP                                  \
+  F(__VA_ARGS__, StackSwitch, true)
+
+#define BUILTIN_CENTRY_BE(F, SEP, ...)                         \
+  BUILTIN_CENTRY_SS(F, SEP, __VA_ARGS__, NoBuiltinExit, false) \
+  SEP                                                          \
+  BUILTIN_CENTRY_SS(F, SEP, __VA_ARGS__, BuiltinExit, true)
+
+#define BUILTIN_CENTRY_MULTIPLY(F, SEP, ...)                                \
+  BUILTIN_CENTRY_SS(F, SEP, __VA_ARGS__,                                    \
+                    ArgvInRegister, ArgvMode::kRegister,                    \
+                    NoBuiltinExit, false)                                   \
+  SEP                                                                       \
+  BUILTIN_CENTRY_BE(F, SEP, __VA_ARGS__, ArgvOnStack, ArgvMode::kStack)
+
+#define BUILTIN_CENTRY_WITH_SEP(F, SEP)       \
+  BUILTIN_CENTRY_MULTIPLY(F, SEP, Return1, 1) \
+  SEP                                         \
+  BUILTIN_CENTRY_MULTIPLY(F, SEP, Return2, 2)
+
+#define BUILTIN_CENTRY_EMPTY_SEP
+
+#define BUILTIN_CENTRY(F) \
+  BUILTIN_CENTRY_WITH_SEP(F, BUILTIN_CENTRY_EMPTY_SEP)
 
 }  // namespace internal
 }  // namespace v8
