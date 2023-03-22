@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4f95ccd_6b4265fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-22T08:28:43Z",
+      "side": 1,
+      "message": "Awesome! LGTM",
+      "revId": "0d9d4c64b40271edf033913bbec7a1cb4885179f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3fc764e_3386c069",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-03-21T21:19:31Z",
       "side": 1,
       "message": "(1) This is tricky now: We don\u0027t know when transferring the markbit whether we already processed the object or not. Our only choice here is to increment the counter. (Other ideas?)",
+      "range": {
+        "startLine": 31,
+        "startChar": 30,
+        "endLine": 31,
+        "endChar": 48
+      },
+      "revId": "0d9d4c64b40271edf033913bbec7a1cb4885179f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39274fff_730c1757",
+        "filename": "src/heap/incremental-marking-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-22T08:28:43Z",
+      "side": 1,
+      "message": "The only solution I can come up right now is a second markbit :D",
+      "parentUuid": "c3fc764e_3386c069",
       "range": {
         "startLine": 31,
         "startChar": 30,
