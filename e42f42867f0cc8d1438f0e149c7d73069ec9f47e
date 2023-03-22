@@ -16,6 +16,24 @@
       "message": "Nit: Add DCHECK_GT(number_of_descriptors, 0) here?",
       "revId": "e42f42867f0cc8d1438f0e149c7d73069ec9f47e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a9154fe_0220cabc",
+        "filename": "src/objects/descriptor-array-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-22T11:40:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d3ef7db_14c5e961",
+      "revId": "e42f42867f0cc8d1438f0e149c7d73069ec9f47e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
