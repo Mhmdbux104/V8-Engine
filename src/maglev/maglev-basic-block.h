@@ -22,8 +22,11 @@ using NodeConstIterator = Node::List::Iterator;
 
 class BasicBlock {
  public:
-  explicit BasicBlock(MergePointInterpreterFrameState* state)
-      : control_node_(nullptr), state_(state) {}
+  explicit BasicBlock(MergePointInterpreterFrameState* state, Zone* zone)
+      : control_node_(nullptr),
+        state_(state),
+        reload_hints_(zone),
+        spill_hints_(zone) {}
 
   uint32_t first_id() const {
     if (has_phi()) return phis()->first()->id();
@@ -125,6 +128,9 @@ class BasicBlock {
     return has_state() && state_->is_exception_handler();
   }
 
+  ZoneVector<ValueNode*>& reload_hints() { return reload_hints_; }
+  ZoneVector<ValueNode*>& spill_hints() { return spill_hints_; }
+
  private:
   bool is_edge_split_block_ = false;
   bool is_start_block_of_switch_case_ = false;
@@ -135,6 +141,10 @@ class BasicBlock {
     MergePointRegisterState* edge_split_block_register_state_;
   };
   Label label_;
+  // Hints about which nodes should be in registers or spilled when entering
+  // this block. Only relevant for loop headers.
+  ZoneVector<ValueNode*> reload_hints_;
+  ZoneVector<ValueNode*> spill_hints_;
 };
 
 inline base::SmallVector<BasicBlock*, 2> BasicBlock::successors() const {
