@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03dd797e_40ae2941",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-22T09:32:15Z",
+      "side": 1,
+      "message": "The builtins should return only Boolean values, but we don\u0027t have a Type to express it as we don\u0027t have a distinct Boolean type.",
+      "parentUuid": "564b38df_49e53a1e",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 23
+      },
+      "revId": "00cdeffde24473267de98643b7503ad9d2c7441c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b070678_58b202b3",
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d434e992_773ac8ee",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-22T09:32:15Z",
+      "side": 1,
+      "message": "Good catch! Fixed the typo. Solution to provide a compile time error for this in a following CL.",
+      "parentUuid": "4b070678_58b202b3",
+      "range": {
+        "startLine": 1455,
+        "startChar": 28,
+        "endLine": 1455,
+        "endChar": 29
+      },
+      "revId": "00cdeffde24473267de98643b7503ad9d2c7441c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0b70909_d2ec487f",
@@ -111,6 +159,30 @@
       "writtenOn": "2023-03-20T14:27:50Z",
       "side": 1,
       "message": "nit: You could add a comment to `ComparisonOp` that it\u0027s about comparing numbers only (unless you want to go as far as renaming it in a separate CL) and that it differs from this one in the output representation.",
+      "range": {
+        "startLine": 3151,
+        "startChar": 7,
+        "endLine": 3151,
+        "endChar": 25
+      },
+      "revId": "00cdeffde24473267de98643b7503ad9d2c7441c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "697efdf9_7abc9aa0",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3151,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-22T09:32:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b0b70909_d2ec487f",
       "range": {
         "startLine": 3151,
         "startChar": 7,
