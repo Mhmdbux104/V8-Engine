@@ -74,6 +74,13 @@ Reduction WasmInliner::ReduceCall(Node* call) {
     return NoChange();
   }
 
+  if (call->opcode() == IrOpcode::kTailCall &&
+      NodeProperties::IsExceptionalCall(call)) {
+    // TODO(12166): Handle exceptional tail calls correctly.
+    Trace(call, inlinee_index, "exceptional tail call (TODO)");
+    return NoChange();
+  }
+
   // We limit the times a function can be inlined to avoid repeatedly inlining
   // recursive calls. Since we only check here (and not in {Finalize}), it is
   // possible to exceed this limit if we find a large number of calls in a
@@ -104,7 +111,7 @@ Reduction WasmInliner::ReduceCall(Node* call) {
     return NoChange();
   }
 
-  Trace(call, inlinee_index, "adding to inlining candidates!");
+  Trace(call, inlinee_index, "adding to inlining candidates");
 
   CandidateInfo candidate{call, inlinee_index, call_count,
                           function_bytes.length()};
@@ -135,7 +142,7 @@ void WasmInliner::Trace(const CandidateInfo& candidate, const char* decision) {
 }
 
 void WasmInliner::Finalize() {
-  TRACE("function %d %s: going though inlining candidates...\n",
+  TRACE("function %d %s: going through inlining candidates...\n",
         data_.func_index, debug_name_);
   if (inlining_candidates_.empty()) return;
   while (!inlining_candidates_.empty()) {
@@ -224,7 +231,7 @@ void WasmInliner::Finalize() {
     }
 
     size_t additional_nodes = graph()->NodeCount() - subgraph_min_node_id;
-    Trace(candidate, "inlining!");
+    Trace(candidate, "inlining");
     current_graph_size_ += additional_nodes;
     DCHECK_GE(function_inlining_count_[candidate.inlinee_index], 0);
     function_inlining_count_[candidate.inlinee_index]++;
@@ -233,6 +240,7 @@ void WasmInliner::Finalize() {
       InlineCall(call, inlinee_start, inlinee_end, inlinee->sig,
                  &dangling_exceptions);
     } else {
+      DCHECK_EQ(IrOpcode::kTailCall, call->opcode());
       InlineTailCall(call, inlinee_start, inlinee_end);
     }
     call->Kill();
