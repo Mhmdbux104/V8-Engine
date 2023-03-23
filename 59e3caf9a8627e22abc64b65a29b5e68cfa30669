@@ -86,6 +86,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b521c75_53f35056",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-23T11:42:07Z",
+      "side": 1,
+      "message": "Good point - I\u0027ll leave this unimplemented for now since code comments are irrelevant IETForProfiling copies and I don\u0027t want to break things. Updating the comment though.",
+      "parentUuid": "456f4582_fee3f40a",
+      "revId": "59e3caf9a8627e22abc64b65a29b5e68cfa30669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fa31de8_708f6a7b",
@@ -99,6 +117,24 @@
       "writtenOn": "2023-03-23T10:34:52Z",
       "side": 1,
       "message": "BTW, do we still need to maintain this compatibility?",
+      "revId": "59e3caf9a8627e22abc64b65a29b5e68cfa30669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a43c3ab6_9c89ad8a",
+        "filename": "src/objects/code.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-23T11:42:07Z",
+      "side": 1,
+      "message": "No we don\u0027t, but refactoring these names should be done in a followup. These specifically should all be lower_case, and the `code_entry_point` field could be renamed to `instruction_start`.",
+      "parentUuid": "4fa31de8_708f6a7b",
       "revId": "59e3caf9a8627e22abc64b65a29b5e68cfa30669",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
