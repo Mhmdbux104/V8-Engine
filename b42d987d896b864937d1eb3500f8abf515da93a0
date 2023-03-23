@@ -142,6 +142,29 @@
       },
       "revId": "b42d987d896b864937d1eb3500f8abf515da93a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "915424f8_56ffd2df",
+        "filename": "tools/gen-keywords-gen-h.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-03-23T08:05:10Z",
+      "side": 1,
+      "message": "I am wondering though, whether at this point it would be easier to replace the whole GetToken function at once, instead of doing all these individual replacements. There\u0027s basically 1 line of the original function left, right?",
+      "range": {
+        "startLine": 301,
+        "startChar": 19,
+        "endLine": 301,
+        "endChar": 26
+      },
+      "revId": "b42d987d896b864937d1eb3500f8abf515da93a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
