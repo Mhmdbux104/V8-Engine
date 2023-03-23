@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5cc542a1_51c8ef1d",
+        "filename": "tools/gen-keywords-gen-h.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-03-23T08:27:12Z",
+      "side": 1,
+      "message": "Ah, reading that web page on, it actually covers exactly this case:\n\nIf instead you want to know if something is non-negative, resulting in +1 or else 0, then use:\nsign \u003d 1 ^ ((unsigned int)v \u003e\u003e (sizeof(int) * CHAR_BIT - 1)); // if v \u003c 0 then 0, else 1\n\nAlso it has this caveat: \"the 1989 ANSI C specification leaves the result of signed right-shift implementation-defined\"\n\n-\u003e If you end up using a version which right-shifts sign bits, can you make it generate a static_assert that right-shifting the sign bit works as expected? Then we\u0027d catch the problems already at compile time. (Potentially. Assuming at least that in those systems, right-shifting the sign bit consistently doesn\u0027t work.)",
+      "parentUuid": "3eb37f5a_638ce675",
+      "range": {
+        "startLine": 89,
+        "startChar": 50,
+        "endLine": 89,
+        "endChar": 80
+      },
+      "revId": "b42d987d896b864937d1eb3500f8abf515da93a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "915424f8_56ffd2df",
         "filename": "tools/gen-keywords-gen-h.py",
         "patchSetId": 1
