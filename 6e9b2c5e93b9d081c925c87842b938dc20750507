@@ -16,6 +16,125 @@
       "message": "PTAL, thanks~",
       "revId": "6e9b2c5e93b9d081c925c87842b938dc20750507",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6340d9a9_a5f030ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-23T18:20:41Z",
+      "side": 1,
+      "message": "Thanks, looks like the actual changes in the code are not that big. That\u0027s great!\n\nI left some comments and triggered a dry run.",
+      "revId": "6e9b2c5e93b9d081c925c87842b938dc20750507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a45c6e5_edbefc08",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-23T18:20:41Z",
+      "side": 1,
+      "message": "This check does not look right. The `ptrsize` in the name is referring to the system\u0027s pointer size, not Wasm\u0027s. And the direction is: convert an i32 to ptrsize. After this change, the i32 input will be interpreted as i64 on a 64-bit machine when memory64 is enabled. That does not match the intended semantics.\n\nI guess that the caller will have to either call this method or not, depending on whether memory64 is enabled.\nIf this is needed in a lot of places, you could introduce a new `emit_ptrsize_zeroextend_memindex` method for that.",
+      "revId": "6e9b2c5e93b9d081c925c87842b938dc20750507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9240fba_b33ae5e9",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5004,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-23T18:20:41Z",
+      "side": 1,
+      "message": "Why is this change needed?",
+      "revId": "6e9b2c5e93b9d081c925c87842b938dc20750507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d68d24e2_9f4b5640",
+        "filename": "test/mjsunit/wasm/atomics-memory64-arch64.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-23T18:20:41Z",
+      "side": 1,
+      "message": "I am not sure if splitting this in two tests is actually needed (or helpful). Even on 64-bit architectures, a 5GB reservation can fail. We should instead make the test robust against this (allow for OOM exceptions) and execute the same test everywhere. We would also not need the three files then, but only one single new test file.",
+      "revId": "6e9b2c5e93b9d081c925c87842b938dc20750507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47d2d281_eb92748a",
+        "filename": "test/mjsunit/wasm/atomics-memory64.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-23T18:20:41Z",
+      "side": 1,
+      "message": "This file does not execute any tests, so it does not need flags. Please add a comment instead that this file provides functionality used by the other two tests.",
+      "revId": "6e9b2c5e93b9d081c925c87842b938dc20750507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f3e2e8e_6f0e1861",
+        "filename": "test/mjsunit/wasm/atomics-memory64.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-23T18:20:41Z",
+      "side": 1,
+      "message": "This comment is missing punctuation, but I think it\u0027s really not needed anyway, so I would suggest dropping it. Same for all other identical comments below.",
+      "revId": "6e9b2c5e93b9d081c925c87842b938dc20750507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cedcd852_6e2b9e6d",
+        "filename": "test/mjsunit/wasm/atomics-memory64.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-23T18:20:41Z",
+      "side": 1,
+      "message": "What is \"right divided\"?\nAlso, please use proper capitalization and punctuation for comments, as per the style guide.",
+      "revId": "6e9b2c5e93b9d081c925c87842b938dc20750507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
