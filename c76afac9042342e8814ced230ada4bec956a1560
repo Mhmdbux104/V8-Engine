@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d690a1b_90602f9b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-03-23T19:54:23Z",
+      "side": 1,
+      "message": "Owning the vector is tricky, because CompilationStateImpl::FinalizeJSToWasmWrappers() needs it, and there\u0027s no way to get it back from the job. Alternatively we could have a pointer to the vector but there\u0027s a few challenges:\n- CompileJSToWasmWrapperJob has unique_ptr units while AsyncCompileJSToWasmWrapperJob has shared_ptr; we could either make BaseCompileJSToWasmWrapperJob templated, or use shared_ptr everywhere.\n- AsyncCompileJSToWasmWrapperJob can outlive CompilationStateImpl, thus we can have a dangling reference and BackgroundCompileScope is used to ensure safe access; it\u0027s less error prone to keep the vector hidden in CompilationStateImpl to prevent UAF.",
+      "parentUuid": "61c8b231_2d173dcf",
+      "range": {
+        "startLine": 1863,
+        "startChar": 0,
+        "endLine": 1864,
+        "endChar": 41
+      },
+      "revId": "c76afac9042342e8814ced230ada4bec956a1560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5aff0f7a_ea4f2702",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 9
@@ -54,6 +78,24 @@
       "writtenOn": "2023-03-23T17:44:47Z",
       "side": 1,
       "message": "nit: `DCHECK_NULL`",
+      "revId": "c76afac9042342e8814ced230ada4bec956a1560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f998884_bc00cad9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3401,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-03-23T19:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aff0f7a_ea4f2702",
       "revId": "c76afac9042342e8814ced230ada4bec956a1560",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
