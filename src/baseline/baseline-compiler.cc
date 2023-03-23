@@ -1946,6 +1946,10 @@ void BaselineCompiler::VisitJumpLoop() {
                   Label::kNear);
 
     __ Bind(&osr);
+    Label do_osr;
+    UpdateInterruptBudgetAndJumpToLabel(-TieringManager::OsrTierupWeight(),
+                                        nullptr, &do_osr);
+    __ Bind(&do_osr);
     CallBuiltin<Builtin::kBaselineOnStackReplacement>(maybe_target_code);
     __ Jump(&osr_not_armed, Label::kNear);
   }
