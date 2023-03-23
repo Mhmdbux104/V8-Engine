@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0dedb3b_fbf4cb95",
+        "filename": "src/snapshot/memory-serializer-deserializer.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-23T12:03:21Z",
+      "side": 1,
+      "message": "Well, we could also skip the padding of wasm null. But I didn\u0027t add this yet, since it requires some more communication between the heap setup and the serializer.",
+      "parentUuid": "6d229439_09275ff7",
+      "revId": "bc42c8c5f393ddf5594145736f2c88e79c93c3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4527f76_a178ec4a",
         "filename": "src/snapshot/memory-serializer-deserializer.h",
         "patchSetId": 19
