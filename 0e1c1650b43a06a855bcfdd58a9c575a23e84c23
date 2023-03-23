@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4321ef85_96ef962d",
+        "filename": "src/api/api-arguments-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-23T18:39:51Z",
+      "side": 1,
+      "message": "I\u0027d suggest to land just this part and add the other DCHECKs + `args` renaming in a follow-up CL. Just in case there will be build failures on weird configurations.",
+      "revId": "0e1c1650b43a06a855bcfdd58a9c575a23e84c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b56a7dca_9180bb3d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 11414,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-23T18:39:51Z",
+      "side": 1,
+      "message": "Why? It might not compile on Windows.",
+      "revId": "0e1c1650b43a06a855bcfdd58a9c575a23e84c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c81e4a29_e162b986",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 11435,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-23T18:39:51Z",
+      "side": 1,
+      "message": "`CHECK(info.Holder()-\u003eIsObject());` - it\u0027s either This() or one of the hidden prototypes.",
+      "revId": "0e1c1650b43a06a855bcfdd58a9c575a23e84c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "028e419a_2ce2cf9b",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 11436,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-23T18:39:51Z",
+      "side": 1,
+      "message": "It\u0027s either hole (if we called validate at the beginning of the callback) or IsValue().",
+      "revId": "0e1c1650b43a06a855bcfdd58a9c575a23e84c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "957cddbb_77e2ffc5",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 11448,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-23T18:39:51Z",
+      "side": 1,
+      "message": "`IsValue()` might work here. According to the comment, it\u0027s thisArg passed to `Reflect.get`, `Function.prototype.call` and similar functions.",
+      "revId": "0e1c1650b43a06a855bcfdd58a9c575a23e84c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8556cffa_358442f3",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 11450,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-23T18:39:51Z",
+      "side": 1,
+      "message": "Ditto, as in FCI.",
+      "revId": "0e1c1650b43a06a855bcfdd58a9c575a23e84c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea9c7d65_038562fa",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-23T18:39:51Z",
+      "side": 1,
+      "message": "It\u0027s semi-ok to have them as CHECKs in tests and d8-only stuff but Wasm is a production code, so it should at least be a DCHECK.",
+      "range": {
+        "startLine": 176,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 9
+      },
+      "revId": "0e1c1650b43a06a855bcfdd58a9c575a23e84c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
