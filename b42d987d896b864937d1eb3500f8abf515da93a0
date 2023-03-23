@@ -58,6 +58,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb1609d_3e6f2d14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-03-23T07:57:23Z",
+      "side": 1,
+      "message": "Generally looks good!\n\nHmm, a problem w/ Octane might be that the eval()ed string is not ascii (it contains a non-ascii underscore character). Will it still go into this fast path for keywords? (I don\u0027t remember the scanning pipeline well enough to remember that upfront..)",
+      "revId": "b42d987d896b864937d1eb3500f8abf515da93a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e28e3c94_1d7b4963",
@@ -99,6 +116,29 @@
         "startChar": 0,
         "endLine": 17,
         "endChar": 45
+      },
+      "revId": "b42d987d896b864937d1eb3500f8abf515da93a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eb37f5a_638ce675",
+        "filename": "tools/gen-keywords-gen-h.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-03-23T07:57:23Z",
+      "side": 1,
+      "message": "Out of curiosity, where\u0027s this from?\n\nI would\u0027ve done\n\n(((len - 2) \u003e\u003e 31) \u0026 1) ^ 1\n\n, would that also work or is it slower?\n\n(I\u0027m also looking at https://graphics.stanford.edu/~seander/bithacks.html#CopyIntegerSign ; my version uses ^ to invert the sign bit, and you\u0027re doing that with the \" - 1\".)",
+      "range": {
+        "startLine": 89,
+        "startChar": 50,
+        "endLine": 89,
+        "endChar": 80
       },
       "revId": "b42d987d896b864937d1eb3500f8abf515da93a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
