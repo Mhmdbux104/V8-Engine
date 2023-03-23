@@ -16,6 +16,69 @@
       "message": "PTAL, thanks",
       "revId": "591ee72efc9e544ac5ff003d99a17661084d7600",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcc592a4_90f7c775",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-23T10:38:09Z",
+      "side": 1,
+      "message": "LGTM, nice refactoring for CheckMaps :)",
+      "revId": "591ee72efc9e544ac5ff003d99a17661084d7600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41ed27b6_faa48cef",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-23T10:38:09Z",
+      "side": 1,
+      "message": "nit: what about renaming `Run` to `OnFailure` or `IfNotFound`?",
+      "range": {
+        "startLine": 1715,
+        "startChar": 4,
+        "endLine": 1715,
+        "endChar": 43
+      },
+      "revId": "591ee72efc9e544ac5ff003d99a17661084d7600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d61ea248_5dc5a8c0",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3324,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-23T10:38:09Z",
+      "side": 1,
+      "message": "I\u0027m wondering if the fast_hash for ZoneHandleSet is what we expect or not: is it based on the address of the set, or on its content? It currently doesn\u0027t matter since we probably don\u0027t want to GVN such Operations, but we should keep that in mind and maybe add a comment.",
+      "range": {
+        "startLine": 3324,
+        "startChar": 43,
+        "endLine": 3324,
+        "endChar": 47
+      },
+      "revId": "591ee72efc9e544ac5ff003d99a17661084d7600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
