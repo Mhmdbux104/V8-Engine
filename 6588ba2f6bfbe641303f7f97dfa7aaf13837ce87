@@ -52,6 +52,24 @@
       "parentUuid": "9dfd1ca9_c8b5def1",
       "revId": "6588ba2f6bfbe641303f7f97dfa7aaf13837ce87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51568b89_bd2f0de8",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-03-23T09:11:17Z",
+      "side": 1,
+      "message": "Same for Fuzzilli, which also relies on the --interrupt-budget-for-maglev flag and which probably doesn\u0027t get any Maglev coverage now after this change: https://team.git.corp.google.com/v8-team/fuzzilli/+/refs/heads/main/Sources/FuzzilliCli/Profiles/V8Profile.swift#289 \n\nBased on what --stress-maglev now does, I assume a reasonable replacement would now be --invocation-count-for-maglev\u003d4, does that seem reasonable? We will _always_ enable this flag, so we need it to cause Maglev to kick in before Turbofan does so that we can execute the generated code of both compilers.",
+      "parentUuid": "96a7c7db_655ce2db",
+      "revId": "6588ba2f6bfbe641303f7f97dfa7aaf13837ce87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
