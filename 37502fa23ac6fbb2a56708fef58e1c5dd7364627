@@ -50,6 +50,24 @@
       "message": "Please add a little comment mentioning that we thought about possible overflows and concluded that they cannot happen ;)",
       "revId": "37502fa23ac6fbb2a56708fef58e1c5dd7364627",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcf76b46_eb0e0033",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-03-23T15:57:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e4b91a8_34ec202e",
+      "revId": "37502fa23ac6fbb2a56708fef58e1c5dd7364627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
