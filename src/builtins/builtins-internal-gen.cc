@@ -11,6 +11,7 @@
 #include "src/codegen/macro-assembler.h"
 #include "src/common/globals.h"
 #include "src/execution/frame-constants.h"
+#include "src/heap/factory-inl.h"
 #include "src/heap/memory-chunk.h"
 #include "src/ic/accessor-assembler.h"
 #include "src/ic/keyed-store-generic.h"
@@ -1380,7 +1381,7 @@ TF_BUILTIN(GetProperty, CodeStubAssembler) {
   auto context = Parameter<Context>(Descriptor::kContext);
   // TODO(duongn): consider tailcalling to GetPropertyWithReceiver(object,
   // object, key, OnNonExistent::kReturnUndefined).
-  Label if_notfound(this), if_proxy(this, Label::kDeferred),
+  Label lookup(this), if_notfound(this), if_proxy(this, Label::kDeferred),
       if_slow(this, Label::kDeferred);
 
   CodeStubAssembler::LookupPropertyInHolder lookup_property_in_holder =
@@ -1405,6 +1406,15 @@ TF_BUILTIN(GetProperty, CodeStubAssembler) {
         Goto(if_bailout);
       };
 
+  GotoIf(TaggedIsSmi(key), &lookup);
+  GotoIf(TaggedEqual(
+             key, HeapConstant(isolate()->factory()->to_string_tag_symbol())),
+         &if_notfound);
+  Branch(TaggedEqual(key,
+                     HeapConstant(isolate()->factory()->to_primitive_symbol())),
+         &if_notfound, &lookup);
+
+  BIND(&lookup);
   TryPrototypeChainLookup(object, object, key, lookup_property_in_holder,
                           lookup_element_in_holder, &if_notfound, &if_slow,
                           &if_proxy);
