@@ -1643,9 +1643,6 @@ void Scope::AnalyzePartially(DeclarationScope* max_outer_scope,
                              bool maybe_in_arrowhead) {
   this->ForEach([max_outer_scope, ast_node_factory, new_unresolved_list,
                  maybe_in_arrowhead](Scope* scope) {
-    DCHECK_IMPLIES(scope->is_declaration_scope(),
-                   !scope->AsDeclarationScope()->was_lazily_parsed());
-
     for (VariableProxy* proxy = scope->unresolved_list_.first();
          proxy != nullptr; proxy = proxy->next_unresolved()) {
       if (proxy->is_removed_from_unresolved()) continue;
@@ -1751,23 +1748,19 @@ void DeclarationScope::AnalyzePartially(Parser* parser,
                                         bool maybe_in_arrowhead) {
   DCHECK(!force_eager_compilation_);
   UnresolvedList new_unresolved_list;
-  if (!IsArrowFunction(function_kind_) &&
-      (!outer_scope_->is_script_scope() || maybe_in_arrowhead ||
-       (preparse_data_builder_ != nullptr &&
-        preparse_data_builder_->HasInnerFunctions()))) {
-    // Try to resolve unresolved variables for this Scope and migrate those
-    // which cannot be resolved inside. It doesn't make sense to try to resolve
-    // them in the outer Scopes here, because they are incomplete.
-    Scope::AnalyzePartially(this, ast_node_factory, &new_unresolved_list,
-                            maybe_in_arrowhead);
 
-    // Migrate function_ to the right Zone.
-    if (function_ != nullptr) {
-      function_ = ast_node_factory->CopyVariable(function_);
-    }
+  // Try to resolve unresolved variables for this Scope and migrate those which
+  // cannot be resolved inside. It doesn't make sense to try to resolve them in
+  // the outer Scopes here, because they are incomplete.
+  Scope::AnalyzePartially(this, ast_node_factory, &new_unresolved_list,
+                          maybe_in_arrowhead);
 
-    SavePreparseData(parser);
+  // Migrate function_ to the right Zone.
+  if (function_ != nullptr) {
+    function_ = ast_node_factory->CopyVariable(function_);
   }
+
+  SavePreparseData(parser);
 
 #ifdef DEBUG
   if (v8_flags.print_scopes) {
