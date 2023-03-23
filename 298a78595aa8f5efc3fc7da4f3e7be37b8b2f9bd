@@ -33,6 +33,46 @@
       "message": "src/compiler/pipeline.cc LGTM",
       "revId": "298a78595aa8f5efc3fc7da4f3e7be37b8b2f9bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "111f0761_3f9da8ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-23T11:50:29Z",
+      "side": 1,
+      "message": "LGTM with an optional nit.",
+      "revId": "298a78595aa8f5efc3fc7da4f3e7be37b8b2f9bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015941ad_a05afabc",
+        "filename": "src/compiler/wasm-gc-operator-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-23T11:50:29Z",
+      "side": 1,
+      "message": "`WasmGraphBuilder::TrapIfFalse` uses `control()` to attach source positions to traps. I suppose it doesn\u0027t make a difference in practice, because traps are inserted into both the effect and the control chain, but maybe use the same for consistency (so as not to confuse the next person who tries to understand why it\u0027s different here)?",
+      "range": {
+        "startLine": 377,
+        "startChar": 31,
+        "endLine": 377,
+        "endChar": 39
+      },
+      "revId": "298a78595aa8f5efc3fc7da4f3e7be37b8b2f9bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
