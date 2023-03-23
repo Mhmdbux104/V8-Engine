@@ -182,6 +182,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20d2b373_f1a5cd60",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3616,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-23T13:49:30Z",
+      "side": 1,
+      "message": "I found it here:\nhttps://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/execution/frames.cc;l\u003d614;drc\u003d2450f2f5d0ce0da9b8cf493c533f9528ff17bab6\n\nOne sec, I\u0027ll try to prepare a fix for you to try out",
+      "parentUuid": "38320c6b_df135284",
+      "revId": "ca9faf8024ec138abb9c7c1c7d6bb8dd1af1de28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20659ceb_75aa7305",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 5
