@@ -13,7 +13,6 @@
 #include "src/objects/api-callbacks.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/slots-inl.h"
-#include "v8-isolate.h"
 
 namespace v8 {
 namespace internal {
@@ -72,7 +71,8 @@ inline JSReceiver FunctionCallbackArguments::holder() const {
     return {};                                                                 \
   }                                                                            \
   ExternalCallbackScope call_scope(ISOLATE, FUNCTION_ADDR(F));                 \
-  PropertyCallbackInfo<API_RETURN_TYPE> callback_info(values_);
+  PropertyCallbackInfo<API_RETURN_TYPE> callback_info(values_);                \
+  DCHECK(ValidateCallbackInfo(callback_info));
 
 #define PREPARE_CALLBACK_INFO_INTERCEPTOR(ISOLATE, F, API_RETURN_TYPE, \
                                           INTERCEPTOR_INFO)            \
@@ -82,7 +82,8 @@ inline JSReceiver FunctionCallbackArguments::holder() const {
     return {};                                                         \
   }                                                                    \
   ExternalCallbackScope call_scope(ISOLATE, FUNCTION_ADDR(F));         \
-  PropertyCallbackInfo<API_RETURN_TYPE> callback_info(values_);
+  PropertyCallbackInfo<API_RETURN_TYPE> callback_info(values_);        \
+  DCHECK(ValidateCallbackInfo(callback_info));
 
 Handle<Object> FunctionCallbackArguments::Call(CallHandlerInfo handler) {
   Isolate* isolate = this->isolate();
@@ -97,6 +98,7 @@ Handle<Object> FunctionCallbackArguments::Call(CallHandlerInfo handler) {
   }
   ExternalCallbackScope call_scope(isolate, FUNCTION_ADDR(f));
   FunctionCallbackInfo<v8::Value> info(values_, argv_, argc_);
+  DCHECK(ValidateCallbackInfo(info));
   f(info);
   return GetReturnValue<Object>(isolate);
 }
