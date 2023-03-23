@@ -4377,7 +4377,9 @@ bool ShouldMovePage(Page* p, intptr_t live_bytes, intptr_t wasted_bytes,
   return v8_flags.page_promotion &&
          (memory_reduction_mode == MemoryReductionMode::kNone) &&
          !p->NeverEvacuate() &&
-         (live_bytes + wasted_bytes > NewSpacePageEvacuationThreshold()) &&
+         ((live_bytes > NewSpacePageEvacuationThreshold()) ||
+          ((live_bytes + wasted_bytes > NewSpacePageEvacuationThreshold()) &&
+           (live_bytes == static_cast<intptr_t>(p->allocated_bytes())))) &&
          (always_promote_young == AlwaysPromoteYoung::kYes ||
           heap->new_space()->IsPromotionCandidate(p)) &&
          heap->CanExpandOldGeneration(live_bytes);
