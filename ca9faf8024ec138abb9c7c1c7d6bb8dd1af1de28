@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb66e79e_afbc9681",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3616,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-23T13:17:01Z",
+      "side": 1,
+      "message": "What I see when I try my patch on top of yours and re-enabling the embedded constant pool is this:\n* an InstructionStream gets moved\n* it crashes afterwards trying to use an outdated constant_pool pointer.\nDo you know where in the code the constant pool pointers are updated? I assume that should happen when scanning the stack after evacuation?",
+      "parentUuid": "e016df59_7d7e5157",
+      "revId": "ca9faf8024ec138abb9c7c1c7d6bb8dd1af1de28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20659ceb_75aa7305",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 5
