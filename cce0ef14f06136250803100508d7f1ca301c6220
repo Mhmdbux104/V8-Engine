@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee18df0_3527d58e",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2250,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-23T08:27:27Z",
+      "side": 1,
+      "message": "Probably. I thought about that but decided to stick with int, because that\u0027s somewhat the default and requires less casting around because in many places where it is used we require the int. And an additional thought: In some places we use `-1` as indicator for variable number of arguments. Not sure this can happen here, though. Wdyth?",
+      "parentUuid": "b5711669_f270167c",
+      "range": {
+        "startLine": 2250,
+        "startChar": 20,
+        "endLine": 2250,
+        "endChar": 23
+      },
+      "revId": "cce0ef14f06136250803100508d7f1ca301c6220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ef54a4bf_c2dc7a48",
@@ -123,6 +147,30 @@
       "writtenOn": "2023-03-22T17:47:03Z",
       "side": 1,
       "message": "It\u0027s not ideal to group it with kRest, but I don\u0027t have a much better idea. A slight improvement might be to use different named constructors/factory functions for the two kinds, but I\u0027m not sure if this works well with the TS framework. E.g. something like\n\n```\n  static ArgumentsLengthOp RestLength(int formal_parameter_count);\n  static ArgumentsLengthOp ArgumentsLength();\n```",
+      "range": {
+        "startLine": 3253,
+        "startChar": 13,
+        "endLine": 3253,
+        "endChar": 57
+      },
+      "revId": "cce0ef14f06136250803100508d7f1ca301c6220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "929be7b5_b2a6502a",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3253,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-23T08:27:27Z",
+      "side": 1,
+      "message": "Yeah I think that this is not possible because the graph uses the constructor to generate those. Keep in mind that we do have named factory methods for those, they are just on the assembler: `__ ArgumentsLength()`.",
+      "parentUuid": "3166d439_e3b2b04f",
       "range": {
         "startLine": 3253,
         "startChar": 13,
