@@ -4989,8 +4989,8 @@ class LiftoffCompiler {
           __ cache_state()->is_used(LiftoffRegister(index_reg))
               ? pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp()
               : index_reg;
-      // TODO(clemensb): Skip this if memory is 64 bit.
-      __ emit_ptrsize_zeroextend_i32(index_plus_offset, index_reg);
+      __ emit_ptrsize_zeroextend_i32(index_plus_offset, index_reg,
+                                     env_->module->is_memory64);
       if (offset) {
         __ emit_ptrsize_addi(index_plus_offset, index_plus_offset, offset);
       }
@@ -5001,7 +5001,8 @@ class LiftoffCompiler {
       // We replace the index on the value stack with the `index_plus_offset`
       // calculated above. Thereby the BigInt allocation below does not
       // overwrite the calculated value by accident.
-      if (full_index != LiftoffRegister(index_plus_offset)) {
+      if (!full_index.is_gp_pair() &&
+          full_index != LiftoffRegister(index_plus_offset)) {
         __ cache_state()->dec_used(full_index);
         __ cache_state()->inc_used(LiftoffRegister(index_plus_offset));
       }
@@ -5068,8 +5069,8 @@ class LiftoffCompiler {
         __ cache_state()->is_used(LiftoffRegister(index_reg))
             ? pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp()
             : index_reg;
-    // TODO(clemensb): Skip this if memory is 64 bit.
-    __ emit_ptrsize_zeroextend_i32(index_plus_offset, index_reg);
+    __ emit_ptrsize_zeroextend_i32(index_plus_offset, index_reg,
+                                   env_->module->is_memory64);
     if (offset) {
       __ emit_ptrsize_addi(index_plus_offset, index_plus_offset, offset);
     }

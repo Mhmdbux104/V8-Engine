@@ -1029,10 +1029,16 @@ class LiftoffAssembler : public MacroAssembler {
     }
   }
 
-  void emit_ptrsize_zeroextend_i32(Register dst, Register src) {
+  void emit_ptrsize_zeroextend_i32(Register dst, Register src, bool memory64) {
     if (kSystemPointerSize == 8) {
-      emit_type_conversion(kExprI64UConvertI32, LiftoffRegister(dst),
-                           LiftoffRegister(src));
+      if (memory64) {
+        if (dst != src) {
+          Move(dst, src, kI64);
+        }
+      } else {
+        emit_type_conversion(kExprI64UConvertI32, LiftoffRegister(dst),
+                             LiftoffRegister(src));
+      }
     } else if (dst != src) {
       Move(dst, src, kI32);
     }
