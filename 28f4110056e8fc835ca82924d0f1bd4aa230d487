@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa8a53b5_11b2a7c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-23T18:10:13Z",
+      "side": 1,
+      "message": "PTAL, I\u0027m particularly interested in your thoughts whether the predicate is indeed ok to remove (from a performance perspective) -- AnalyzePartially is reasonably hot, but OTOH the predicate probably succeeds a lot of the time anyway.",
+      "revId": "28f4110056e8fc835ca82924d0f1bd4aa230d487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
