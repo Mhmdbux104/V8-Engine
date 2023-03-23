@@ -1,5 +1,7 @@
-[function 1: import 0 is well-known built-in String.toLowerCase]
+[import 0 is well-known built-in String.toLowerCase]
 Second instance.
+[import 0 is well-known built-in String.toLowerCase]
 Still optimized: true
 Third instance.
 Still optimized: false
+[import 0 is well-known built-in IntToString]
