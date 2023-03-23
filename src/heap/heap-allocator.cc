@@ -87,6 +87,11 @@ AllocationResult HeapAllocator::AllocateRawWithLightRetrySlowPath(
                                   GarbageCollectionReason::kAllocationFailure);
     } else {
       AllocationSpace space_to_gc = AllocationTypeToGCSpace(allocation);
+      if (v8_flags.minor_mc && i > 0 && space_to_gc == NEW_SPACE) {
+        // With MinorMC, consecutive minor gc will have no additional impact.
+        // fallback to a full gc instead.
+        space_to_gc = OLD_SPACE;
+      }
       heap_->CollectGarbage(space_to_gc,
                             GarbageCollectionReason::kAllocationFailure);
     }
