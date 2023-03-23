@@ -197,6 +197,9 @@ int TieringManager::InitialInterruptBudget() {
              : v8_flags.interrupt_budget;
 }
 
+// static
+int TieringManager::OsrTierupWeight() { return v8_flags.interrupt_budget; }
+
 namespace {
 
 void TrySetOsrUrgency(Isolate* isolate, JSFunction function, int osr_urgency) {
