@@ -73,6 +73,30 @@
       },
       "revId": "298a78595aa8f5efc3fc7da4f3e7be37b8b2f9bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "660133e5_b315fe63",
+        "filename": "src/compiler/wasm-gc-operator-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-23T16:00:56Z",
+      "side": 1,
+      "message": "Sure, however I\u0027m changing the 2 cases in the `WasmGraphBuilder` to `effect()` then. That\u0027s what Manos advised to use in the gc-lowering for these, so most use `effect()`, including e.g. `StructSet` in the graph builder.",
+      "parentUuid": "015941ad_a05afabc",
+      "range": {
+        "startLine": 377,
+        "startChar": 31,
+        "endLine": 377,
+        "endChar": 39
+      },
+      "revId": "298a78595aa8f5efc3fc7da4f3e7be37b8b2f9bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
