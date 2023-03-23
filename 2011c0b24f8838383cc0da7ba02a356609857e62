@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "220f8d99_b7aa1f12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-23T18:33:12Z",
+      "side": 1,
+      "message": "PTAL.\n\nI should probably add a test case in the meantime...",
+      "revId": "2011c0b24f8838383cc0da7ba02a356609857e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
