@@ -51,6 +51,24 @@
       "message": "\u0027Memory\u0027 seems a bit generic. Overall I wonder if we\u0027re generalizing too early, the impl is closely tied to RO space. Wdyt of moving the class to read-only-(de)serializer.cc and renaming it to ForwardReadOnlyDeserializer or something?",
       "revId": "bc42c8c5f393ddf5594145736f2c88e79c93c3a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b103b984_4d1ba6aa",
+        "filename": "src/snapshot/memory-serializer-deserializer.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-23T12:43:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4527f76_a178ec4a",
+      "revId": "bc42c8c5f393ddf5594145736f2c88e79c93c3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
