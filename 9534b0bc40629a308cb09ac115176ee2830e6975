@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40150832_36fd7472",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-23T19:17:14Z",
+      "side": 1,
+      "message": "Test added. I\u0027ll need to rebase the output expectation file after your CL lands.",
+      "revId": "9534b0bc40629a308cb09ac115176ee2830e6975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "272f8fe6_ccb85431",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-23T19:17:14Z",
+      "side": 1,
+      "message": "By moving the tracing here, tests that only check whether we recognized a given import can be leaner, because they don\u0027t need to trigger compilation of a function that calls this import.",
+      "range": {
+        "startLine": 1467,
+        "startChar": 4,
+        "endLine": 1467,
+        "endChar": 10
+      },
+      "revId": "9534b0bc40629a308cb09ac115176ee2830e6975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
