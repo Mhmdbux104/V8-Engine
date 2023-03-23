@@ -216,10 +216,6 @@ class MemoryChunk : public BasicMemoryChunk {
   // read-only space chunks.
   void ReleaseAllocatedMemoryNeededForWritableChunk();
 
-  void MarkWasUsedForAllocation() { was_used_for_allocation_ = true; }
-  void ClearWasUsedForAllocation() { was_used_for_allocation_ = false; }
-  bool WasUsedForAllocation() const { return was_used_for_allocation_; }
-
  protected:
   // Release all memory allocated by the chunk. Should be called when memory
   // chunk is about to be freed.
@@ -292,10 +288,6 @@ class MemoryChunk : public BasicMemoryChunk {
   PossiblyEmptyBuckets possibly_empty_buckets_;
 
   ActiveSystemPages* active_system_pages_;
-
-  // Marks a chunk that was used for allocation since it was last swept. Used
-  // only for new space pages.
-  size_t was_used_for_allocation_ = false;
 
  private:
   friend class ConcurrentMarkingState;
