@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "766b9143_bf581384",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-03-23T18:58:37Z",
+      "side": 1,
+      "message": "Hi Patrick,\nNewly added test is failing on PPC with the error: \"string does not support externalization.\"\n\nWe do have pntr cage enabled now but sandbox is not ported yet, I\u0027m assuming a similar fix as https://crrev.com/c/4127228 is needed?",
+      "revId": "2849691802ee4c09885a09ddedf7a29cb74d7c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
