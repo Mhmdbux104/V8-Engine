@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ef5201f_10cc939e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-23T13:07:31Z",
+      "side": 1,
+      "message": "Thanks, lgtm",
+      "revId": "9715bd74708a5dce86682c94871ef5d3a55b667e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05e9c24d_6d8ffe5a",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-23T13:07:31Z",
+      "side": 1,
+      "message": "nit: static constexpr kPayloadSize \u003d",
+      "revId": "9715bd74708a5dce86682c94871ef5d3a55b667e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
