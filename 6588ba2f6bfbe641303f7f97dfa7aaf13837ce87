@@ -88,6 +88,24 @@
       "parentUuid": "51568b89_bd2f0de8",
       "revId": "6588ba2f6bfbe641303f7f97dfa7aaf13837ce87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ff490f_1bea61c4",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-03-23T15:50:13Z",
+      "side": 1,
+      "message": "And submitted that CL now :)",
+      "parentUuid": "458f9443_0868be36",
+      "revId": "6588ba2f6bfbe641303f7f97dfa7aaf13837ce87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
