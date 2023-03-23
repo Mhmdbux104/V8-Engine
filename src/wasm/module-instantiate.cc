@@ -390,6 +390,14 @@ WellKnownImport CheckForWellKnownImport(Handle<JSReceiver> callable,
       }
       return kGeneric;
 #endif
+    case Builtin::kNumberPrototypeToString:
+      if (sig->parameter_count() == 2 && sig->return_count() == 1 &&
+          sig->GetParam(0) == wasm::kWasmI32 &&
+          sig->GetParam(1) == wasm::kWasmI32 &&
+          IsStringRef(sig->GetReturn(0))) {
+        return WellKnownImport::kIntToString;
+      }
+      break;
     default:
       break;
   }
