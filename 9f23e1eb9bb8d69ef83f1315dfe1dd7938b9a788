@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4548d3f_3aa26946",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-23T08:51:15Z",
+      "side": 1,
+      "message": "We should instead have `FunctionLength` be a proper effect chain operator with effect input and output. Othwerwise, there is still no guarantee that we are scheduled after the `CheckMaps` that ensures it is really a function.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 148
+      },
+      "revId": "9f23e1eb9bb8d69ef83f1315dfe1dd7938b9a788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6c412622_2beb5c77",
