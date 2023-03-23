@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "897ee17c_10901c6d",
+        "filename": "src/parsing/keywords-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-23T09:29:32Z",
+      "side": 0,
+      "message": "might be the case here too, if we can guaranntee that len \u003e 0 (with a DCHECK), and we only need len \u003e\u003d 2, we might be able to get away with reading the first character + the zero terminator.",
+      "range": {
+        "startLine": 157,
+        "startChar": 44,
+        "endLine": 157,
+        "endChar": 59
+      },
+      "revId": "05715898e78ef812c3e6e9c774fbf41fdda35ded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
