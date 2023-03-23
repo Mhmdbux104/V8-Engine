@@ -67,6 +67,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8bc9c68f_74b00e25",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2250,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-23T08:33:45Z",
+      "side": 1,
+      "message": "I\u0027m not sure either in which cases we indicate varargs with -1 and casting around doesn\u0027t seem nice indeed. Sticking to int sgtm in this case, thanks for checking!",
+      "parentUuid": "2ee18df0_3527d58e",
+      "range": {
+        "startLine": 2250,
+        "startChar": 20,
+        "endLine": 2250,
+        "endChar": 23
+      },
+      "revId": "cce0ef14f06136250803100508d7f1ca301c6220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ef54a4bf_c2dc7a48",
         "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
         "patchSetId": 4
@@ -171,6 +195,30 @@
       "side": 1,
       "message": "Yeah I think that this is not possible because the graph uses the constructor to generate those. Keep in mind that we do have named factory methods for those, they are just on the assembler: `__ ArgumentsLength()`.",
       "parentUuid": "3166d439_e3b2b04f",
+      "range": {
+        "startLine": 3253,
+        "startChar": 13,
+        "endLine": 3253,
+        "endChar": 57
+      },
+      "revId": "cce0ef14f06136250803100508d7f1ca301c6220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc8c990e_691a07b7",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3253,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-23T08:33:45Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "929be7b5_b2a6502a",
       "range": {
         "startLine": 3253,
         "startChar": 13,
