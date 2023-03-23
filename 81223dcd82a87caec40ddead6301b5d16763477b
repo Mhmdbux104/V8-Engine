@@ -46,6 +46,30 @@
       },
       "revId": "81223dcd82a87caec40ddead6301b5d16763477b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "566e5bac_065a3806",
+        "filename": "src/compiler/wasm-load-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-23T09:40:52Z",
+      "side": 1,
+      "message": "I have reworked this now to check the input type, however not the `object` node but the \"unresolved\" input (i.e. we want to have the result type of potential `ref.cast`s which are ignored by `ResolveAliases`.",
+      "parentUuid": "e629a4e9_840e17d2",
+      "range": {
+        "startLine": 159,
+        "startChar": 6,
+        "endLine": 161,
+        "endChar": 41
+      },
+      "revId": "81223dcd82a87caec40ddead6301b5d16763477b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

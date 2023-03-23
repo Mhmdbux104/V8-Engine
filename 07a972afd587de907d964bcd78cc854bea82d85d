@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "118dcadb_f46a4d1d",
+        "filename": "src/compiler/wasm-load-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-23T09:40:52Z",
+      "side": 1,
+      "message": "Moved to a DCHECK. As this should be impossible to end up in this outside of unreachable code, I converted it into a DCHECK (checked after this block for unreachable code). It doesn\u0027t trigger on sheets.\n\nI applied the same changes to `struct.set` now.",
+      "parentUuid": "75b0f217_26c55859",
+      "range": {
+        "startLine": 167,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 21
+      },
+      "revId": "07a972afd587de907d964bcd78cc854bea82d85d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ad9bec23_0ff65460",
         "filename": "test/mjsunit/wasm/wasm-gc-source-location.js",
         "patchSetId": 3
