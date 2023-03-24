@@ -16,6 +16,69 @@
       "message": "Hi Tobias,\n\nCould you please review this patch?",
       "revId": "b73dc441d8ee8767ab2fa41b583e00c43675450f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa1e659_86569ac0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-24T08:26:41Z",
+      "side": 1,
+      "message": "Thanks for the patch!",
+      "revId": "b73dc441d8ee8767ab2fa41b583e00c43675450f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b8c71e8_b42509ed",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-24T08:26:41Z",
+      "side": 1,
+      "message": "This could also be improved by the protector. Also, we probably want to put the check for the number/string fast-path before checking for regexp?",
+      "range": {
+        "startLine": 1035,
+        "startChar": 0,
+        "endLine": 1037,
+        "endChar": 52
+      },
+      "revId": "b73dc441d8ee8767ab2fa41b583e00c43675450f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d61532c_f5f5f526",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-24T08:26:41Z",
+      "side": 1,
+      "message": "`NoSymbol` is not quite accurate, as we only forbid the symbols that would make a number/string regexp-like. So how about `NumberStringNotRegexpLikeProtector`?",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 42
+      },
+      "revId": "b73dc441d8ee8767ab2fa41b583e00c43675450f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
