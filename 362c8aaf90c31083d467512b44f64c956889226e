@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8567f24_513cb338",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-24T14:32:35Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "362c8aaf90c31083d467512b44f64c956889226e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e460d9a6_6416ec4b",
+        "filename": "include/v8-local-handle.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-24T14:32:35Z",
+      "side": 1,
+      "message": "For posterity: We should evaluate (again) whether we should return something like an `ObjectRef` here in future.",
+      "range": {
+        "startLine": 258,
+        "startChar": 15,
+        "endLine": 258,
+        "endChar": 23
+      },
+      "revId": "362c8aaf90c31083d467512b44f64c956889226e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
