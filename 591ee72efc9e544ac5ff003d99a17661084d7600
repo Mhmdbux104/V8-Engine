@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d051111b_46e9e56a",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-24T10:08:59Z",
+      "side": 1,
+      "message": "Yeah that could make sense here, but the below loop would be somewhat weird than. How would I name things?\n`for(IfNotFound not_found_mode : not_found_modes) {` or something? I find the `Run`/`run[s]` pretty descriptive their. What would you rename those?",
+      "parentUuid": "41ed27b6_faa48cef",
+      "range": {
+        "startLine": 1715,
+        "startChar": 4,
+        "endLine": 1715,
+        "endChar": 43
+      },
+      "revId": "591ee72efc9e544ac5ff003d99a17661084d7600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d61ea248_5dc5a8c0",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 2
@@ -71,6 +95,30 @@
       "writtenOn": "2023-03-23T10:38:09Z",
       "side": 1,
       "message": "I\u0027m wondering if the fast_hash for ZoneHandleSet is what we expect or not: is it based on the address of the set, or on its content? It currently doesn\u0027t matter since we probably don\u0027t want to GVN such Operations, but we should keep that in mind and maybe add a comment.",
+      "range": {
+        "startLine": 3324,
+        "startChar": 43,
+        "endLine": 3324,
+        "endChar": 47
+      },
+      "revId": "591ee72efc9e544ac5ff003d99a17661084d7600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c778a133_3b2a5a6f",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3324,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-24T10:08:59Z",
+      "side": 1,
+      "message": "I don\u0027t think we `fast_hash` this at all right now. Do you think I need to add this now? We should notice when we need one because we will get a compile error.",
+      "parentUuid": "d61ea248_5dc5a8c0",
       "range": {
         "startLine": 3324,
         "startChar": 43,
