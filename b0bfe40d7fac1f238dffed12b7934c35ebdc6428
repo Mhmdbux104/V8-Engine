@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2435df3a_bc224417",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-03-24T09:34:29Z",
+      "side": 1,
+      "message": "Note, we are auto-rolling google_benchmark in V8 to the version in Chromium. See https://crbug.com/v8/13819 - If you want to push the version, please push in chrome side.\n\nThe last roll is however still stuck, feel free to help unblock it:\nhttps://crbug.com/1425054\nhttps://crrev.com/c/4341961",
+      "revId": "b0bfe40d7fac1f238dffed12b7934c35ebdc6428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
