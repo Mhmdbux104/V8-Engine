@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1bd26244_f7e39602",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-24T14:37:34Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure this one is really needed (e.g. the comment \"Casts are also needed for unsafe ones for the initial dispatch in HeapVisitor\" in sweeper.cc).",
+      "range": {
+        "startLine": 92,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 38
+      },
+      "revId": "51d8202417bbad51a55602dff8ea64c7750dde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbdb5c92_3b520a6c",
         "filename": "src/heap/sweeper.cc",
         "patchSetId": 2
@@ -59,6 +82,76 @@
         "startChar": 8,
         "endLine": 793,
         "endChar": 30
+      },
+      "revId": "51d8202417bbad51a55602dff8ea64c7750dde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4509d633_d884f914",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-24T14:37:34Z",
+      "side": 1,
+      "message": "+1.\nThat would seem to be less error prone for the future, and I\u0027m always in favor of reducing code duplication.\n\nPerhaps we could also DCHECK that the lock is omitted only on main thread.",
+      "parentUuid": "bbdb5c92_3b520a6c",
+      "range": {
+        "startLine": 793,
+        "startChar": 8,
+        "endLine": 793,
+        "endChar": 30
+      },
+      "revId": "51d8202417bbad51a55602dff8ea64c7750dde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "040ad1df_77836624",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-24T14:37:34Z",
+      "side": 1,
+      "message": "This is never overridden from the default implementation in HeapVisitor that always returns true. I think you can skip this CHECK.",
+      "range": {
+        "startLine": 871,
+        "startChar": 19,
+        "endLine": 871,
+        "endChar": 30
+      },
+      "revId": "51d8202417bbad51a55602dff8ea64c7750dde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ded90e1_ad6eb09f",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-24T14:37:34Z",
+      "side": 1,
+      "message": "nit: This one would atomically (relaxed) read the map and then we will read it again in line 876 (again atomically). Can we:\n1) read the map only once?\n2) read the map non-atomically since the object is locked?",
+      "range": {
+        "startLine": 872,
+        "startChar": 13,
+        "endLine": 872,
+        "endChar": 36
       },
       "revId": "51d8202417bbad51a55602dff8ea64c7750dde13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
