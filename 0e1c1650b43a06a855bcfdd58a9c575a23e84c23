@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0edd26ff_060f1ce0",
+        "filename": "src/api/api-arguments-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-24T10:41:30Z",
+      "side": 1,
+      "message": "ak, moved to follow-up CL",
+      "parentUuid": "4321ef85_96ef962d",
+      "revId": "0e1c1650b43a06a855bcfdd58a9c575a23e84c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b56a7dca_9180bb3d",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-23T18:39:51Z",
       "side": 1,
       "message": "Why? It might not compile on Windows.",
+      "revId": "0e1c1650b43a06a855bcfdd58a9c575a23e84c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffbfcb42_12ee9121",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 11414,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-24T10:41:30Z",
+      "side": 1,
+      "message": "reverted.",
+      "parentUuid": "b56a7dca_9180bb3d",
       "revId": "0e1c1650b43a06a855bcfdd58a9c575a23e84c23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a6d499b_e1d63c49",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 11435,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-24T10:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c81e4a29_e162b986",
+      "revId": "0e1c1650b43a06a855bcfdd58a9c575a23e84c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "028e419a_2ce2cf9b",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-03-23T18:39:51Z",
       "side": 1,
       "message": "It\u0027s either hole (if we called validate at the beginning of the callback) or IsValue().",
+      "revId": "0e1c1650b43a06a855bcfdd58a9c575a23e84c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79a5087_f1671fce",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 11436,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-24T10:41:30Z",
+      "side": 1,
+      "message": "the_hole is converted to Undefined (I guess we should replace this at some point with undefined directly)",
+      "parentUuid": "028e419a_2ce2cf9b",
       "revId": "0e1c1650b43a06a855bcfdd58a9c575a23e84c23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f00708_e7a70350",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 11448,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-24T10:41:30Z",
+      "side": 1,
+      "message": "Right... this is just plain wrong in the API then :/.",
+      "parentUuid": "957cddbb_77e2ffc5",
+      "revId": "0e1c1650b43a06a855bcfdd58a9c575a23e84c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8556cffa_358442f3",
@@ -103,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aeb08b1_8e567867",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 11450,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-24T10:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8556cffa_358442f3",
+      "revId": "0e1c1650b43a06a855bcfdd58a9c575a23e84c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea9c7d65_038562fa",
@@ -116,6 +224,30 @@
       "writtenOn": "2023-03-23T18:39:51Z",
       "side": 1,
       "message": "It\u0027s semi-ok to have them as CHECKs in tests and d8-only stuff but Wasm is a production code, so it should at least be a DCHECK.",
+      "range": {
+        "startLine": 176,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 9
+      },
+      "revId": "0e1c1650b43a06a855bcfdd58a9c575a23e84c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cc7acd4_afa88084",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-24T10:41:30Z",
+      "side": 1,
+      "message": "Ups... too much auto-conversion.\nThese should all be DCHECKs, agreed 😊",
+      "parentUuid": "ea9c7d65_038562fa",
       "range": {
         "startLine": 176,
         "startChar": 4,
