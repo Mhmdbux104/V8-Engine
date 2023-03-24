@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bddfabb_32ce4f47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-24T15:27:22Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we do the same for the full GC as well?",
+      "revId": "c9a5853b5947a8cbfaf74f903d2fb56226b75f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94022394_9a910e87",
