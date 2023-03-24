@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e84cc018_fa630025",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-03-24T12:53:53Z",
+      "side": 0,
+      "message": "I think we\u0027d want to keep this to avoid analyzing functions unnecessarily. Let\u0027s just drop the `IsArrowFunction` bit.",
+      "revId": "228589a8869b131c2af794bd1129681949f58d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
