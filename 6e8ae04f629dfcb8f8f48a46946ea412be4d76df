@@ -56,6 +56,30 @@
       },
       "revId": "6e8ae04f629dfcb8f8f48a46946ea412be4d76df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18047461_718a9beb",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-24T16:37:57Z",
+      "side": 1,
+      "message": "This is the entry in the `INCOMPATIBLE_FLAGS_PER_VARIANT` map. The actual definitions of the variants is above, in the `ALL_VARIANT_FLAGS` map.\nAnd as `stress` contains `--no-liftoff`, it conflicts with `--liftoff-only` and `--wasm-dynamic-tiering`.",
+      "parentUuid": "ef4a4fe9_b564a102",
+      "range": {
+        "startLine": 101,
+        "startChar": 10,
+        "endLine": 101,
+        "endChar": 35
+      },
+      "revId": "6e8ae04f629dfcb8f8f48a46946ea412be4d76df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
