@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b4a19d8_fab95242",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-24T14:28:52Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "889f36d49244223b4b05c6ba5afa1a37de333ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb0028b_2a3fbe17",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2316,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-24T14:28:52Z",
+      "side": 1,
+      "message": "... recursive garbage collections.",
+      "range": {
+        "startLine": 2316,
+        "startChar": 53,
+        "endLine": 2316,
+        "endChar": 54
+      },
+      "revId": "889f36d49244223b4b05c6ba5afa1a37de333ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
