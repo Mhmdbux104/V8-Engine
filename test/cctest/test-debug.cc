@@ -1068,6 +1068,7 @@ TEST(BreakPointBuiltinNewContext) {
 }
 
 void NoOpFunctionCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  CHECK(i::ValidateCallbackInfo(info));
   info.GetReturnValue().Set(v8_num(2));
 }
 
@@ -1154,6 +1155,7 @@ TEST(BreakPointApiConstructor) {
 }
 
 void GetWrapperCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  CHECK(i::ValidateCallbackInfo(info));
   info.GetReturnValue().Set(
       info[0]
           .As<v8::Object>()
@@ -1208,6 +1210,7 @@ TEST(BreakPointApiGetter) {
 }
 
 void SetWrapperCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  CHECK(i::ValidateCallbackInfo(info));
   CHECK(info[0]
             .As<v8::Object>()
             ->Set(info.GetIsolate()->GetCurrentContext(), info[1], info[2])
@@ -1605,7 +1608,7 @@ TEST(BreakPointConditionBuiltin) {
   // === Test rest arguments ===
   break_point_hit_count = 0;
   builtin = CompileRun("String.fromCharCode").As<v8::Function>();
-  CompileRun("function f(...args) { return String.fromCharCode(...args); }");
+  CompileRun("function f(...info) { return String.fromCharCode(...info); }");
   CHECK_EQ(0, break_point_hit_count);
 
   // Run with breakpoint.
@@ -2006,14 +2009,14 @@ TEST(DebugStepKeyedLoadLoop) {
 
   // Call function without any break points to ensure inlining is in place.
   const int kArgc = 1;
-  v8::Local<v8::Value> args[kArgc] = {a};
-  foo->Call(context, env->Global(), kArgc, args).ToLocalChecked();
+  v8::Local<v8::Value> info[kArgc] = {a};
+  foo->Call(context, env->Global(), kArgc, info).ToLocalChecked();
 
   // Set up break point and step through the function.
   SetBreakPoint(foo, 3);
   run_step.set_step_action(StepOver);
   break_point_hit_count = 0;
-  foo->Call(context, env->Global(), kArgc, args).ToLocalChecked();
+  foo->Call(context, env->Global(), kArgc, info).ToLocalChecked();
 
   // With stepping all break locations are hit.
   CHECK_EQ(44, break_point_hit_count);
@@ -2057,14 +2060,14 @@ TEST(DebugStepKeyedStoreLoop) {
 
   // Call function without any break points to ensure inlining is in place.
   const int kArgc = 1;
-  v8::Local<v8::Value> args[kArgc] = {a};
-  foo->Call(context, env->Global(), kArgc, args).ToLocalChecked();
+  v8::Local<v8::Value> info[kArgc] = {a};
+  foo->Call(context, env->Global(), kArgc, info).ToLocalChecked();
 
   // Set up break point and step through the function.
   SetBreakPoint(foo, 3);
   run_step.set_step_action(StepOver);
   break_point_hit_count = 0;
-  foo->Call(context, env->Global(), kArgc, args).ToLocalChecked();
+  foo->Call(context, env->Global(), kArgc, info).ToLocalChecked();
 
   // With stepping all break locations are hit.
   CHECK_EQ(44, break_point_hit_count);
@@ -3120,7 +3123,9 @@ TEST(DebugBreakInWrappedScript) {
   CheckDebuggerUnloaded();
 }
 
-static void EmptyHandler(const v8::FunctionCallbackInfo<v8::Value>& info) {}
+static void EmptyHandler(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  CHECK(i::ValidateCallbackInfo(info));
+}
 
 TEST(DebugScopeIteratorWithFunctionTemplate) {
   LocalContext env;
@@ -3989,6 +3994,7 @@ class DebugBreakStackTraceListener : public v8::debug::DebugDelegate {
 };
 
 static void AddDebugBreak(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  CHECK(i::ValidateCallbackInfo(info));
   v8::debug::SetBreakOnNextFunctionCall(info.GetIsolate());
 }
 
@@ -4120,9 +4126,9 @@ class ArchiveRestoreThread : public v8::base::Thread,
       debug_->SetDebugDelegate(this);
       v8::internal::DisableBreak enable_break(debug_, false);
 
-      v8::Local<v8::Value> args[1] = {v8::Integer::New(isolate_, spawn_count_)};
+      v8::Local<v8::Value> info[1] = {v8::Integer::New(isolate_, spawn_count_)};
 
-      int result = test->Call(context, context->Global(), 1, args)
+      int result = test->Call(context, context->Global(), 1, info)
                        .ToLocalChecked()
                        ->Int32Value(context)
                        .FromJust();
@@ -4249,6 +4255,7 @@ class DebugEventExpectNoException : public v8::debug::DebugDelegate {
 
 static void TryCatchWrappedThrowCallback(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
+  CHECK(i::ValidateCallbackInfo(info));
   v8::TryCatch try_catch(info.GetIsolate());
   CompileRun("throw 'rejection';");
   CHECK(try_catch.HasCaught());
@@ -5494,6 +5501,7 @@ TEST(TerminateOnResumeAtBreakpoint) {
 namespace {
 bool microtask_one_ran = false;
 static void MicrotaskOne(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  CHECK(i::ValidateCallbackInfo(info));
   CHECK(v8::MicrotasksScope::IsRunningMicrotasks(info.GetIsolate()));
   v8::HandleScope scope(info.GetIsolate());
   v8::MicrotasksScope microtasks(info.GetIsolate()->GetCurrentContext(),
@@ -5690,6 +5698,7 @@ TEST(TerminateOnResumeAtUnhandledRejection) {
 
 namespace {
 void RejectPromiseThroughCpp(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  CHECK(i::ValidateCallbackInfo(info));
   auto data = reinterpret_cast<std::pair<v8::Isolate*, LocalContext*>*>(
       info.Data().As<v8::External>()->Value());
 
