@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be558a53_a25e8156",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-24T14:39:25Z",
+      "side": 1,
+      "message": "nit: You could DCHECK in `~EmbedderStackStateScope` that it\u0027s set to no pointers on stack if you really want to ensure it.",
+      "range": {
+        "startLine": 10,
+        "startChar": 62,
+        "endLine": 10,
+        "endChar": 69
+      },
+      "revId": "50529c262d7de00ec4348e9782a9930f2334d731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54dc3468_12f72951",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-24T14:39:25Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "50529c262d7de00ec4348e9782a9930f2334d731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
