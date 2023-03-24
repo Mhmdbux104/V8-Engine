@@ -194,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b40e061_73dbaec8",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 11448,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-24T12:02:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f88684cb_cd6fdef1",
+      "revId": "0e1c1650b43a06a855bcfdd58a9c575a23e84c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8556cffa_358442f3",
@@ -290,6 +308,30 @@
       "side": 1,
       "message": "Ditto.",
       "parentUuid": "1cc7acd4_afa88084",
+      "range": {
+        "startLine": 176,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 9
+      },
+      "revId": "0e1c1650b43a06a855bcfdd58a9c575a23e84c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c629c4d_6c395fb8",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-24T12:02:28Z",
+      "side": 1,
+      "message": "converted to SLOW_DCHECK",
+      "parentUuid": "09ec9751_d962d1ca",
       "range": {
         "startLine": 176,
         "startChar": 4,
