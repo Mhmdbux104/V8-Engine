@@ -36,8 +36,49 @@ struct MemoryChunkData {
   std::unique_ptr<TypedSlots> typed_slots;
 };
 
-using MemoryChunkDataMap =
+using MemoryChunkDataMapT =
     std::unordered_map<MemoryChunk*, MemoryChunkData, MemoryChunk::Hasher>;
+class MemoryChunkDataMap {
+ public:
+  MemoryChunkDataMapT::mapped_type& operator[](
+      const MemoryChunkDataMapT::key_type& key) {
+    CHECK(key);
+
+    if (key == last_key) {
+      return *last_item;
+    }
+
+    auto it = map_.find(key);
+    if (it == map_.end()) {
+      auto result = map_.emplace(key, MemoryChunkData());
+      CHECK(result.second);
+      it = result.first;
+    }
+
+    last_key = key;
+    last_item = &it->second;
+
+    return it->second;
+  }
+
+  MemoryChunkDataMapT::iterator find(const MemoryChunkDataMapT::key_type& key) {
+    return map_.find(key);
+  }
+
+  MemoryChunkDataMapT::iterator begin() { return map_.begin(); }
+
+  MemoryChunkDataMapT::const_iterator end() { return map_.end(); }
+
+  void clear() {
+    last_key = nullptr;
+    map_.clear();
+  }
+
+ private:
+  MemoryChunkDataMapT::key_type last_key = nullptr;
+  MemoryChunkDataMapT::mapped_type* last_item;
+  MemoryChunkDataMapT map_;
+};
 
 class V8_EXPORT_PRIVATE ConcurrentMarking {
  public:
