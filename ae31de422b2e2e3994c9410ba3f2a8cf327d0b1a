@@ -166,6 +166,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6fd7fc7_afbbaf4d",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-24T08:36:17Z",
+      "side": 1,
+      "message": "Hmm, I don\u0027t know how to fix it, but the current versions is not sound.",
+      "parentUuid": "5b818164_6316d7fd",
+      "range": {
+        "startLine": 1043,
+        "startChar": 34,
+        "endLine": 1043,
+        "endChar": 55
+      },
+      "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "015cbcac_31599ccc",
         "filename": "src/compiler/revectorizer.cc",
         "patchSetId": 6
@@ -201,6 +225,30 @@
       "side": 1,
       "message": "Yes you are right, this could be wrongly optimize if the constant if on the left. \nHowever, this pattern is not common in practice, because the constant is usually on the right. \n\nWe can simply add a checking like this to avoid a negated base node. What do you think?\n```\nelse if (IsSub(node) \u0026\u0026 IsIntConstant(node-\u003eInputAt(1))) {\n ...\n}\n```",
       "parentUuid": "015cbcac_31599ccc",
+      "range": {
+        "startLine": 1087,
+        "startChar": 4,
+        "endLine": 1087,
+        "endChar": 60
+      },
+      "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dcab781_9223ee88",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-24T08:36:17Z",
+      "side": 1,
+      "message": "Sure, that sounds reasonable.",
+      "parentUuid": "38ccdac2_bacb486b",
       "range": {
         "startLine": 1087,
         "startChar": 4,
