@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "397a28e8_98e82f17",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-24T14:54:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "68eaad1d_67fc8a7d",
+      "range": {
+        "startLine": 92,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 38
+      },
+      "revId": "51d8202417bbad51a55602dff8ea64c7750dde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbdb5c92_3b520a6c",
@@ -182,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d09c7726_bda069ca",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-24T14:54:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c7b01253_9705dccc",
+      "range": {
+        "startLine": 871,
+        "startChar": 19,
+        "endLine": 871,
+        "endChar": 30
+      },
+      "revId": "51d8202417bbad51a55602dff8ea64c7750dde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ded90e1_ad6eb09f",
@@ -219,6 +267,30 @@
       "side": 1,
       "message": "We can DCHECK that the Map is in read-only space and safe ourselves the call.\n\nAgain: If it\u0027s shared, it stays generic.\n\n(I am not sure this one really matters.)",
       "parentUuid": "3ded90e1_ad6eb09f",
+      "range": {
+        "startLine": 872,
+        "startChar": 13,
+        "endLine": 872,
+        "endChar": 36
+      },
+      "revId": "51d8202417bbad51a55602dff8ea64c7750dde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea810ac_965a3fa4",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-24T14:54:58Z",
+      "side": 1,
+      "message": "+1 to DCHECK read only since that should hold for these types afaict.",
+      "parentUuid": "7675e69d_7fb42869",
       "range": {
         "startLine": 872,
         "startChar": 13,
