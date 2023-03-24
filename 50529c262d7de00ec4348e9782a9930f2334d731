@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8b275e5f_00c8e7b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-24T15:35:44Z",
+      "side": 1,
+      "message": "`EmbedderStackStateScope` takes the new value to set as a parameter. IUIC, it\u0027s not only used to disable CSS, but also to enable it, and then the `DCHECK` would fail.",
+      "parentUuid": "0a2a6e06_b80946bf",
+      "range": {
+        "startLine": 10,
+        "startChar": 62,
+        "endLine": 10,
+        "endChar": 69
+      },
+      "revId": "50529c262d7de00ec4348e9782a9930f2334d731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "54dc3468_12f72951",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
