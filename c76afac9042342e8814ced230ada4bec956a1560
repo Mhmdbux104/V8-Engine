@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74279bc4_a7dfa5b3",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-24T11:06:35Z",
+      "side": 1,
+      "message": "I see, thanks for the explanation!",
+      "parentUuid": "3d690a1b_90602f9b",
+      "range": {
+        "startLine": 1863,
+        "startChar": 0,
+        "endLine": 1864,
+        "endChar": 41
+      },
+      "revId": "c76afac9042342e8814ced230ada4bec956a1560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5aff0f7a_ea4f2702",
