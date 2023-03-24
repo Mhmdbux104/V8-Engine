@@ -4,6 +4,7 @@
 
 #include "src/objects/lookup.h"
 
+#include "src/common/assert-scope.h"
 #include "src/common/globals.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/isolate-inl.h"
@@ -872,10 +873,19 @@ bool LookupIterator::HolderIsReceiverOrHiddenPrototype() const {
   DCHECK(has_property_ || state_ == INTERCEPTOR || state_ == JSPROXY);
   // Optimization that only works if configuration_ is not mutable.
   if (!check_prototype_chain()) return true;
-  if (*receiver_ == *holder_) return true;
-  if (!receiver_->IsJSGlobalProxy(isolate_)) return false;
-  return Handle<JSGlobalProxy>::cast(receiver_)->map(isolate_).prototype(
-             isolate_) == *holder_;
+  return LookupIterator::HolderIsReceiverOrHiddenPrototype(isolate_, *holder_,
+                                                           *receiver_);
+}
+
+// static
+bool LookupIterator::HolderIsReceiverOrHiddenPrototype(Isolate* isolate,
+                                                       JSReceiver holder,
+                                                       Object receiver) {
+  DisallowGarbageCollection no_gc;
+  if (receiver == holder) return true;
+  if (!receiver.IsJSGlobalProxy(isolate)) return false;
+  return JSGlobalProxy::cast(receiver).map(isolate).prototype(isolate) ==
+         holder;
 }
 
 Handle<Object> LookupIterator::FetchValue(
