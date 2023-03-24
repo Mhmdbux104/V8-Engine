@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9fac43d_e0e2edff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-24T21:21:59Z",
+      "side": 1,
+      "message": "One-line change, plus comments.\n\nTobias: Please review (as OWNER).\n\nMatthias: I\u0027d appreciate if you could give this a spin on your workstation to see if it addresses the regression you saw earlier.",
+      "revId": "c3dcf7ef1ed8bbb7525166470ae215d0d4a3bfc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
