@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5115055c_00ebecf2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-24T14:02:19Z",
+      "side": 1,
+      "message": "Patrik: Is there a chance this is doable? It\u0027s only used in tests?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "51d8202417bbad51a55602dff8ea64c7750dde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d91f1991_40567477",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-24T14:02:19Z",
+      "side": 1,
+      "message": "Omer, Dominik: ptal\nPatrick: ptal at the comment :)",
+      "revId": "51d8202417bbad51a55602dff8ea64c7750dde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbdb5c92_3b520a6c",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-24T14:02:19Z",
+      "side": 1,
+      "message": "Omer, Dominik: We could actually implement this in HeapVisitor directly and allow switchting with something like `ShouldVisitStringsLocked()`. (We have now 3 copies of this code.) Wdyt?",
+      "range": {
+        "startLine": 793,
+        "startChar": 8,
+        "endLine": 793,
+        "endChar": 30
+      },
+      "revId": "51d8202417bbad51a55602dff8ea64c7750dde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
