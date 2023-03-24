@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b33383_691a71df",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1276,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-24T21:18:51Z",
+      "side": 1,
+      "message": "Ah, `maybeSmi` is a misleading name; changed.\nIt always returns a Smi, and it always creates that by shifting. So for out-of-range input, the Smi won\u0027t have the correct value, which is what the next line below checks for. This is a customary (because fast) way to express \"tag as Smi if possible\".",
+      "parentUuid": "97c2fee2_b26de323",
+      "revId": "9534b0bc40629a308cb09ac115176ee2830e6975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd2b20cf_867fe5b9",
@@ -83,6 +101,24 @@
       "writtenOn": "2023-03-24T12:37:24Z",
       "side": 1,
       "message": "Just wondering: Whouldn\u0027t it also be OK to use any supertype of `stringref` (i.e. `any`)?",
+      "revId": "9534b0bc40629a308cb09ac115176ee2830e6975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9a3877_49008949",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-24T21:18:51Z",
+      "side": 1,
+      "message": "Yes, we could support that. Added a comment to document that.\n\nThere\u0027s probably no reason to be more permissive, because module producers need to intentionally target this optimization by providing a specifically crafted import, and they have no reason to use looser types than necessary when doing that.",
+      "parentUuid": "fd2b20cf_867fe5b9",
       "revId": "9534b0bc40629a308cb09ac115176ee2830e6975",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
