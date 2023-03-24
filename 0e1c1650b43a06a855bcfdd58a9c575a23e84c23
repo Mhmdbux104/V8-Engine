@@ -178,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f88684cb_cd6fdef1",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 11448,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-24T11:20:13Z",
+      "side": 1,
+      "message": "I guess here we are mostly interested in ensuring somehow that we didn\u0027t mess up with the PCI object layout. So, IsValue() check might be good enough for this.",
+      "parentUuid": "71f00708_e7a70350",
+      "revId": "0e1c1650b43a06a855bcfdd58a9c575a23e84c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8556cffa_358442f3",
         "filename": "src/api/api.cc",
         "patchSetId": 8
@@ -248,6 +266,30 @@
       "side": 1,
       "message": "Ups... too much auto-conversion.\nThese should all be DCHECKs, agreed 😊",
       "parentUuid": "ea9c7d65_038562fa",
+      "range": {
+        "startLine": 176,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 9
+      },
+      "revId": "0e1c1650b43a06a855bcfdd58a9c575a23e84c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ec9751_d962d1ca",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-24T11:20:13Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "1cc7acd4_afa88084",
       "range": {
         "startLine": 176,
         "startChar": 4,
