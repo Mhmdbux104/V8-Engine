@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "6e8ae04f629dfcb8f8f48a46946ea412be4d76df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84a50ea0_0b993863",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-24T16:31:33Z",
+      "side": 1,
+      "message": "LGTM with a comment/question.",
+      "revId": "6e8ae04f629dfcb8f8f48a46946ea412be4d76df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef4a4fe9_b564a102",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-24T16:31:33Z",
+      "side": 1,
+      "message": "I\u0027m confused. `--liftoff-only` doesn\u0027t disable Liftoff, on the contrary. Also, neither `--liftoff-only` nor `--no-liftoff` make sense together with `--wasm-dynamic-tiering`. What is this stress variant trying to achieve?",
+      "range": {
+        "startLine": 101,
+        "startChar": 10,
+        "endLine": 101,
+        "endChar": 35
+      },
+      "revId": "6e8ae04f629dfcb8f8f48a46946ea412be4d76df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
