@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ca6f316_3dc5b3d7",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-24T16:08:29Z",
+      "side": 1,
+      "message": "Yes, I also think we should unify a few paths to avoid the copies.",
+      "parentUuid": "94022394_9a910e87",
+      "range": {
+        "startLine": 56,
+        "startChar": 23,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "c9a5853b5947a8cbfaf74f903d2fb56226b75f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66d09905_ddfb91b1",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c65d621f_5dbc1fc6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5819,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-24T16:08:29Z",
+      "side": 1,
+      "message": "Unfortunately, yes. Examples are DescriptorArray and large FixedArray with progress bar (if we ever implemented the chunked-processing for minor mc).",
+      "parentUuid": "66d09905_ddfb91b1",
+      "range": {
+        "startLine": 5819,
+        "startChar": 8,
+        "endLine": 5819,
+        "endChar": 20
+      },
+      "revId": "c9a5853b5947a8cbfaf74f903d2fb56226b75f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b531049_4eb9708a",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-03-24T15:26:48Z",
       "side": 1,
       "message": "Shouldn\u0027t we branch here as well?",
+      "range": {
+        "startLine": 5835,
+        "startChar": 39,
+        "endLine": 5835,
+        "endChar": 44
+      },
+      "revId": "c9a5853b5947a8cbfaf74f903d2fb56226b75f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "036f699b_7daab1c8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5835,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-24T16:08:29Z",
+      "side": 1,
+      "message": "Here it\u0027s too late and wouldn\u0027t help much. The point of the optimization is to avoid adding objects to the worklist that have emtpy body descriptors. We already decided when processing an edge whether we want the object or not.",
+      "parentUuid": "2b531049_4eb9708a",
       "range": {
         "startLine": 5835,
         "startChar": 39,
