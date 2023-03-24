@@ -5809,7 +5809,13 @@ void YoungGenerationMarkingTask::MarkYoungObject(HeapObject heap_object) {
     // Maps won't change in the atomic pause, so the map can be read without
     // atomics.
     Map map = Map::cast(*heap_object.map_slot());
-    const auto visited_size = visitor_.Visit(map, heap_object);
+    int visited_size;
+    if (Map::ObjectFieldsFrom(map.visitor_id()) == ObjectFields::kDataOnly) {
+      marking_state_->GreyToBlack(heap_object);
+      visited_size = heap_object.SizeFromMap(map);
+    } else {
+      visited_size = visitor_.Visit(map, heap_object);
+    }
     if (visited_size) {
       live_bytes_[MemoryChunk::cast(BasicMemoryChunk::FromHeapObject(
           heap_object))] += ALIGN_TO_ALLOCATION_ALIGNMENT(visited_size);
