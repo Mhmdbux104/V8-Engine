@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9bc1506_83d2abf2",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-24T13:25:17Z",
+      "side": 1,
+      "message": "`For (IfNotFound not_found_action : not_found_actions)`? It\u0027s not super important though; we can rename later if we want.",
+      "parentUuid": "d051111b_46e9e56a",
+      "range": {
+        "startLine": 1715,
+        "startChar": 4,
+        "endLine": 1715,
+        "endChar": 43
+      },
+      "revId": "591ee72efc9e544ac5ff003d99a17661084d7600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d61ea248_5dc5a8c0",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 2
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "I don\u0027t think we `fast_hash` this at all right now. Do you think I need to add this now? We should notice when we need one because we will get a compile error.",
       "parentUuid": "d61ea248_5dc5a8c0",
+      "range": {
+        "startLine": 3324,
+        "startChar": 43,
+        "endLine": 3324,
+        "endChar": 47
+      },
+      "revId": "591ee72efc9e544ac5ff003d99a17661084d7600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e9613b1_b6413fea",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3324,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-24T13:25:17Z",
+      "side": 1,
+      "message": "Don\u0027t we fast hash everything for GVN? (in practice, we\u0027ll never \"call\" fast_hash on this ZoneHandleSet, because we\u0027ll bail out before, but the bailout isn\u0027t behind a constexpr, so there is somewhere a fast_hash call generated for this ZoneHandleSet I think)",
+      "parentUuid": "c778a133_3b2a5a6f",
       "range": {
         "startLine": 3324,
         "startChar": 43,
