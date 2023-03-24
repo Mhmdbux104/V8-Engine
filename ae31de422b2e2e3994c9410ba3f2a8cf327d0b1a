@@ -214,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6aba7b6_f4d52f1e",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-24T09:49:42Z",
+      "side": 1,
+      "message": "Casts from 64 to 32 bit are optional in Turbofan and can always be removed, in Turboshaft (to which we migrate soon) they don\u0027t even exist. The only thing that remains is the cast from 32 to 64 bit, which is never optional. So we cannot rely on there not being such a cast, it could have been removed before.",
+      "parentUuid": "404a8228_e16175c2",
+      "range": {
+        "startLine": 1043,
+        "startChar": 34,
+        "endLine": 1043,
+        "endChar": 55
+      },
+      "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "015cbcac_31599ccc",
         "filename": "src/compiler/revectorizer.cc",
         "patchSetId": 6
