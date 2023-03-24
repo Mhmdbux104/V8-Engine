@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1be11e45_b3a48df9",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-24T14:53:20Z",
+      "side": 1,
+      "message": "This introduces another map load (we could branch between the visitors to keep it non-concurrent) which in some cases is not necessary. \n\nI don\u0027t see another way if we want to save ourselves the Push() below.",
+      "range": {
+        "startLine": 693,
+        "startChar": 28,
+        "endLine": 693,
+        "endChar": 31
+      },
+      "revId": "c9a5853b5947a8cbfaf74f903d2fb56226b75f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
