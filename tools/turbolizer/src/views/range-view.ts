@@ -12,13 +12,140 @@ import { ChildRange, Range, RangeToolTip, SequenceBlock } from "../phases/sequen
 // This class holds references to the HTMLElements that represent each cell.
 class Grid {
   elements: Array<Array<HTMLElement>>;
+  background: HTMLCanvasElement;
+  bg_ctx: CanvasRenderingContext2D;
+  rows: number;
+  columns: number;
 
-  constructor() {
+  constructor(canvas: HTMLCanvasElement) {
     this.elements = new Array<Array<HTMLElement>>();
+    this.background = canvas;
+    this.bg_ctx = this.background.getContext("2d");
+    this.background.style.setProperty("margin-left", "0px");
+    this.rows = 0;
+    this.columns = 0;
   }
 
   public setRow(row: number, elementsRow: Array<HTMLElement>): void {
     this.elements[row] = elementsRow;
+    if (this.rows < row + 1) {
+          this.rows = row + 1;
+    }
+    if (this.columns < elementsRow.length) {
+      this.columns = elementsRow.length;
+    }
+  }
+
+  public updateBackground(view: RangeView, scrollTop: number, scrollLeft: number): void {
+    // Update canvas size.
+    this.background.style.setProperty("margin-left", view.divs.yAxis.scrollWidth.toString() + "px");
+    if (view.divs.grid === undefined) return;
+    const yaxis_firstChild = view.divs.getRangeRegInYAxis(0);
+    if (yaxis_firstChild === undefined) return;
+    const header_firstChild = view.divs.getPositionInHeader(0);
+    if (header_firstChild === undefined) return;
+    const flipped = view.userSettings.get("flipped");
+    const yaxis_lastChild = view.divs.getRangeRegInYAxis(this.rows - 1);
+    const header_lastChild = view.divs.getPositionInHeader(this.columns - 1);
+    const yaxis_border = yaxis_lastChild === undefined ? Number.MAX_VALUE :
+      flipped ? header_lastChild.offsetTop + header_lastChild.offsetHeight - header_firstChild.offsetTop :
+                yaxis_lastChild.offsetTop + yaxis_lastChild.offsetHeight - yaxis_firstChild.offsetTop;
+    const header_lastChild_border = header_lastChild === undefined ? Number.MAX_VALUE :
+      flipped ? yaxis_lastChild.offsetLeft + yaxis_lastChild.offsetWidth - yaxis_firstChild.offsetLeft :
+                header_lastChild.offsetLeft + header_lastChild.offsetWidth - header_firstChild.offsetLeft;
+    const canvas_width = Math.min(view.divs.grid.offsetWidth, header_lastChild_border);
+    const canvas_height = Math.min(view.divs.grid.offsetHeight, yaxis_border);
+    this.background.setAttribute("width", canvas_width.toString());
+    this.background.setAttribute("height", canvas_height.toString());
+    const canvas_top = scrollTop;
+    const canvas_left = scrollLeft;
+    const canvas_bottom = canvas_top + canvas_height;
+    const canvas_right = canvas_left + canvas_width;
+    const firstPosition = view.instructionRangeHandler.getFirstPosition();
+    const positionsNum = view.instructionRangeHandler.numPositions;
+    // Draw background lines and highlight select sections.
+    this.bg_ctx.fillStyle = C.RANGE_BACKGROUND_BORDER_COLOR;
+    if (!flipped) {
+      const offsetTop = yaxis_firstChild.offsetTop;
+      const offsetLeft = header_firstChild.offsetLeft;
+      const startColumn = this.bitSelectLeft(positionsNum, (index: number) => {
+        const header_pos_el = view.divs.getPositionInHeader(index);
+        return header_pos_el !== undefined && header_pos_el.offsetLeft + header_pos_el.offsetWidth - offsetLeft >= canvas_left;
+      });
+      for (let column = startColumn; column < positionsNum; column++) {
+        const header_pos_el = view.divs.getPositionInHeader(column);
+        if (header_pos_el === undefined) continue;
+        const xaxis_pos = header_pos_el.offsetLeft + header_pos_el.offsetWidth - offsetLeft;
+        if (xaxis_pos <= canvas_right) {
+          const borderWidth = view.blocksData.isBlockBorder(column + firstPosition) ? view.cssVariables.blockBorderWidth :
+            view.blocksData.isInstructionBorder(column + firstPosition) ? view.cssVariables.instrBorder : 1;
+          this.bg_ctx.fillRect(xaxis_pos - canvas_left - borderWidth, 0, borderWidth, canvas_height);
+          if (header_pos_el.classList.contains("selected")) {
+            this.bg_ctx.fillStyle = C.RANGE_BACKGROUND_SELECT_COLOR;
+            const rectWidth =  header_pos_el.offsetWidth - borderWidth;
+            this.bg_ctx.fillRect(xaxis_pos - canvas_left - rectWidth - borderWidth, 0, rectWidth, canvas_height);
+            this.bg_ctx.fillStyle = C.RANGE_BACKGROUND_BORDER_COLOR;
+          }
+        } else {
+          break;
+        }
+      }
+      const startRow = this.bitSelectLeft(this.rows, (index: number) => {
+        const yaxis_reg_el = view.divs.getRangeRegInYAxis(index);
+        return yaxis_reg_el !== undefined && yaxis_reg_el.offsetTop + yaxis_reg_el.offsetHeight - offsetTop >= canvas_top;
+      });
+      for (let row = startRow; row < this.rows; row++) {
+        const yaxis_reg_el = view.divs.getRangeRegInYAxis(row);
+        if (yaxis_reg_el === undefined) return;
+        const yaxis_pos = yaxis_reg_el.offsetTop + yaxis_reg_el.offsetHeight - offsetTop;
+        if (yaxis_pos <= canvas_bottom) {
+          const borderWidth = view.cssVariables.positionWidth;
+          this.bg_ctx.fillRect(0, yaxis_pos - canvas_top - borderWidth, canvas_width, borderWidth);
+        } else {
+          break;
+        }
+      }
+    } else {
+      const offsetTop = header_firstChild.offsetTop;
+      const offsetLeft = yaxis_firstChild.offsetLeft;
+      const startRow = this.bitSelectLeft(positionsNum, (index: number) => {
+        const header_pos_el = view.divs.getPositionInHeader(index);
+        return header_pos_el !== undefined && header_pos_el.offsetTop + header_pos_el.offsetHeight - offsetTop >= canvas_top;
+      });
+      for (let row = startRow; row < positionsNum; row++) {
+        const header_pos_el = view.divs.getPositionInHeader(row);
+        if (header_pos_el === undefined) return;
+        const yaxis_pos = header_pos_el.offsetTop + header_pos_el.offsetHeight - offsetTop;
+        if (yaxis_pos <= canvas_bottom) {
+          const borderWidth = view.blocksData.isBlockBorder(row + firstPosition) ? view.cssVariables.blockBorderWidth :
+            view.blocksData.isInstructionBorder(row + firstPosition) ? view.cssVariables.instrBorder : 1;
+          this.bg_ctx.fillRect(0, yaxis_pos - canvas_top - borderWidth, canvas_width, borderWidth);
+          if (header_pos_el.classList.contains("selected")) {
+            this.bg_ctx.fillStyle = C.RANGE_BACKGROUND_SELECT_COLOR;
+            const rectHeight = header_pos_el.offsetHeight - borderWidth;
+            this.bg_ctx.fillRect(0, yaxis_pos - canvas_top - rectHeight - borderWidth, canvas_width, rectHeight);
+            this.bg_ctx.fillStyle = C.RANGE_BACKGROUND_BORDER_COLOR;
+          }
+        } else {
+          break;
+        }
+      }
+      const startColumn = this.bitSelectLeft(this.rows, (index: number) => {
+        const yaxis_reg_el = view.divs.getRangeRegInYAxis(index);
+        return yaxis_reg_el !== undefined && yaxis_reg_el.offsetLeft + yaxis_reg_el.offsetWidth - offsetLeft >= canvas_left;
+      });
+      for (let column = startColumn; column < this.rows; column++) {
+        const yaxis_reg_el = view.divs.getRangeRegInYAxis(column);
+        if (yaxis_reg_el === undefined) continue;
+        const xaxis_pos = yaxis_reg_el.offsetLeft + yaxis_reg_el.offsetWidth - offsetLeft;
+        if (xaxis_pos <= canvas_right) {
+          const borderWidth = view.cssVariables.positionWidth;
+          this.bg_ctx.fillRect(xaxis_pos - canvas_left - borderWidth, 0, borderWidth, canvas_height);
+        } else {
+          break;
+        }
+      }
+    }
   }
 
   public getCell(row: number, column: number): HTMLElement {
@@ -28,6 +155,21 @@ class Grid {
   public getInterval(row: number, column: number): HTMLElement {
     // The cell is within an inner wrapper div which is within the interval div.
     return this.getCell(row, column).parentElement.parentElement;
+  }
+
+  // Find the first element within the background canvas using binary search.
+  private bitSelectLeft(maxIndex: number, checkFunc: (index: number) => boolean): number {
+    if (maxIndex <= 0) return -1;
+    let left = 0, right = maxIndex;
+    while (left < right) {
+      const mid = Math.floor((left + right) / 2);
+      if (checkFunc(mid)) {
+        right = mid;
+      } else {
+        left = mid + 1;
+      }
+    }
+    return left;
   }
 }
 
@@ -64,7 +206,7 @@ class GridAccessor {
     return this.currentGrid().getInterval(row, column);
   }
 
-  private currentGrid(): Grid {
+  public currentGrid(): Grid {
     return this.grids.get(this.sequenceView.currentPhaseIndex);
   }
 }
@@ -107,12 +249,14 @@ class CSSVariables {
   positionBorder: number;
   blockBorderWidth: number;
   flippedPositionHeight: number;
+  instrBorder: number;
 
   constructor() {
     this.positionWidth = getNumericCssValue("--range-position-width");
     this.positionBorder = getNumericCssValue("--range-position-border");
     this.blockBorderWidth = getNumericCssValue("--range-block-border");
     this.flippedPositionHeight = getNumericCssValue("--range-flipped-position-height");
+    this.instrBorder = getNumericCssValue("--range-instr-border");
   }
 
   setVariables(numPositions: number, numRegisters: number) {
@@ -301,6 +445,21 @@ class Divs {
     titleEl.appendChild(userSettings.getToggleElement("flipped", "Switched Axes"));
     return titleEl;
   }
+
+  // Returns the range positions header element at the given column.
+  public getPositionInHeader(column: number): HTMLElement {
+    if (this.positionHeaders === null) return undefined;
+    const positions = this.positionHeaders.lastChild as HTMLElement;
+    if (positions.children.length < column) return undefined;
+    return positions.children[column] as HTMLElement;
+  }
+
+  public getRangeRegInYAxis(row: number): HTMLElement {
+    if (this.registers === null || this.registers.children.length < row) {
+      return undefined;
+    }
+    return this.registers.children[row] as HTMLElement;
+  }
 }
 
 class RowConstructor {
@@ -335,12 +494,18 @@ class RowConstructor {
     const positionsArray = new Array<HTMLElement>(this.view.instructionRangeHandler.numPositions);
     const posOffset = this.view.instructionRangeHandler.getPositionFromIndex(0);
     let blockId = this.view.instructionRangeHandler.getBlockIdFromIndex(0);
+    let last_interval_end_pos = -1;
     for (let column = 0; column < this.view.instructionRangeHandler.numPositions; ++column) {
       const interval = intervalMap.get(column);
       if (interval === undefined) {
-        positionsArray[column] = getElementForEmptyPosition(column);
-        this.view.selectionHandler.addCell(positionsArray[column], row, column + posOffset,
-                                           blockId, registerId);
+        if (column == last_interval_end_pos || column == this.view.instructionRangeHandler.numPositions - 1) {
+          // Add one empty div element at the end of interval to display the use mark.
+          positionsArray[column] = getElementForEmptyPosition(column);
+          this.view.selectionHandler.addCell(positionsArray[column], row, column + posOffset,
+                                            blockId, registerId);
+        } else {
+          positionsArray[column] = undefined;
+        }
         if (this.view.blocksData.isBlockBorder(column + posOffset)) ++blockId;
       } else {
         callbackForInterval(column, interval);
@@ -358,6 +523,7 @@ class RowConstructor {
           if (this.view.blocksData.isBlockBorder(intervalColumn + posOffset)) ++blockId;
         }
         column += intervalPositionElements.length - 1;
+        last_interval_end_pos = column + 1;
       }
     }
 
@@ -461,7 +627,10 @@ class RowConstructor {
           if (!this.view.instructionRangeHandler.isPositionInRange(use)) continue;
           use = this.view.instructionRangeHandler.getIndexFromPosition(use);
         }
-        grid.getCell(row, use).classList.toggle("range-use", true);
+        let gridCell = grid.getCell(row, use);
+        if (gridCell !== undefined) {
+          gridCell.classList.toggle("range-use", true);
+        }
       }
     }
   }
@@ -597,7 +766,11 @@ class RangeViewConstructor {
   }
 
   public construct(): void {
-    this.grid = new Grid();
+    const bg_canvas = document.createElement("canvas");
+    let bg_canvas_div = createElement("div", "range-background-canvas-div");
+    bg_canvas_div.appendChild(bg_canvas);
+
+    this.grid = new Grid(bg_canvas);
     this.view.gridAccessor.addGrid(this.grid);
 
     this.view.divs.wholeHeader = this.elementForHeader();
@@ -611,6 +784,8 @@ class RangeViewConstructor {
       this.view.scrollHandler.syncScroll(ToSync.TOP, this.view.divs.yAxis, this.view.divs.grid);
       this.view.scrollHandler.saveScroll();
     };
+
+    gridContainer.appendChild(bg_canvas_div);
     gridContainer.appendChild(this.view.divs.yAxis);
     gridContainer.appendChild(this.view.divs.grid);
     this.view.divs.showOnLoad.appendChild(gridContainer);
@@ -928,7 +1103,7 @@ class PhaseChangeHandler {
     // All Grids should point to the same HTMLElement for empty cells in the grid,
     // so as to avoid duplication. The current Grid is used to retrieve these elements.
     const currentGrid = this.view.gridAccessor.getAnyGrid();
-    const newGrid = new Grid();
+    const newGrid = new Grid(currentGrid.background);
     this.view.gridAccessor.addGrid(newGrid);
 
     let row = 0;
@@ -1060,6 +1235,10 @@ class InstructionRangeHandler {
     return this.positionRange[1] - 1;
   }
 
+  public getFirstPosition(): number {
+    return this.positionRange[0];
+  }
+
   public getPositionFromIndex(index: number): number {
     return index + this.positionRange[0];
   }
@@ -1185,7 +1364,7 @@ class InstructionRangeHandler {
 
 // This class works in tandem with the selectionHandlers defined in text-view.ts
 // rather than updating HTMLElements explicitly itself.
-class RangeViewSelectionHandler {
+export class RangeViewSelectionHandler {
   sequenceView: SequenceView;
   rangeView: RangeView;
 
@@ -1289,6 +1468,11 @@ class RangeViewSelectionHandler {
     this.sequenceView.addHtmlElementForBlockId(blockId, element);
     this.sequenceView.addHtmlElementForInstructionId(instrId, element);
     this.sequenceView.addHtmlElementForNodeId("position-" + position, element);
+  }
+
+  public updateBackground(): void {
+    this.rangeView.gridAccessor.currentGrid().updateBackground(this.rangeView,
+      this.rangeView.divs.grid.scrollTop, this.rangeView.divs.grid.scrollLeft);
   }
 
   private canSelectRow(row: number, rowGroupIndex: number): boolean {
@@ -1446,6 +1630,8 @@ class ScrollHandler {
 
   constructor(view: RangeView) {
     this.view = view;
+    this.scrollTop = 0;
+    this.scrollLeft = 0;
   }
 
   // This function is used to hide the rows which are not currently in view and
@@ -1497,6 +1683,11 @@ class ScrollHandler {
       mainGroup.classList.toggle("range-hidden", true);
       placeholderGroup.classList.toggle("range-hidden", false);
     }
+
+    let currentGrid = this.view.gridAccessor.currentGrid();
+    if (currentGrid !== undefined) {
+      currentGrid.updateBackground(this.view, this.scrollTop, this.scrollLeft);
+    }
   }
 
   // This function is required to keep the axes labels in line with the grid
@@ -1528,12 +1719,12 @@ class ScrollHandler {
       this.scrollTopTimeout = setTimeout(() => {
         target.onscroll = this.scrollTopFunc;
         this.syncHidden();
-      }, 500);
+      }, 0);
     } else {
       this.scrollLeftTimeout = setTimeout(() => {
         target.onscroll = this.scrollLeftFunc;
         this.syncHidden();
-      }, 500);
+      }, 0);
     }
   }
 
@@ -1611,6 +1802,7 @@ export class RangeView {
       this.rowConstructor = new RowConstructor(this);
       this.stringConstructor = new StringConstructor(this);
       this.selectionHandler = new RangeViewSelectionHandler(this);
+      this.sequenceView.setRangeViewSelectionHandler(this.selectionHandler);
       const constructor = new RangeViewConstructor(this);
       constructor.construct();
       this.cssVariables.setVariables(this.instructionRangeHandler.numPositions,
