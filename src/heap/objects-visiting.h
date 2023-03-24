@@ -83,6 +83,29 @@ TYPED_VISITOR_ID_LIST(FORWARD_DECLARE)
 TORQUE_VISITOR_ID_LIST(FORWARD_DECLARE)
 #undef FORWARD_DECLARE
 
+// These strings can be sources of safe string transitions. Transitions are safe
+// if they don't result in invalidated slots. It's safe to read the length field
+// on such strings as that's common for all.
+//
+// No special visitors are generated for such strings.
+// V(VisitorId, Typename)
+#define SAFE_STRING_TRANSITION_SOURCES(V) \
+  V(SeqOneByteString, SeqOneByteString)   \
+  V(SeqTwoByteString, SeqTwoByteString)
+
+// These strings can be sources of unsafe string transitions.
+// V(VisitorId, TypeName)
+#define UNSAFE_STRING_TRANSITION_SOURCES(V) \
+  V(ExternalString, ExternalString)         \
+  V(ConsString, ConsString)                 \
+  V(SlicedString, SlicedString)
+
+// V(VisitorId, TypeName)
+#define UNSAFE_STRING_TRANSITION_TARGETS(V) \
+  UNSAFE_STRING_TRANSITION_SOURCES(V)       \
+  V(ShortcutCandidate, ConsString)          \
+  V(ThinString, ThinString)
+
 // The base class for visitors that need to dispatch on object type. The default
 // behavior of all visit functions is to iterate body of the given object using
 // the BodyDescriptor of the object.
@@ -147,7 +170,7 @@ class NewSpaceVisitor : public HeapVisitor<int, ConcreteVisitor> {
   void VisitCodePointer(Code, CodeObjectSlot) final { UNREACHABLE(); }
   void VisitCodeTarget(RelocInfo*) final { UNREACHABLE(); }
   void VisitEmbeddedPointer(RelocInfo*) final { UNREACHABLE(); }
-  void VisitMapPointer(HeapObject) final { UNREACHABLE(); }
+  void VisitMapPointer(HeapObject) override { UNREACHABLE(); }
 
  protected:
   V8_INLINE static constexpr bool ShouldVisitMapPointer() { return false; }
