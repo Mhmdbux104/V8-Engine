@@ -11410,9 +11410,8 @@ uint64_t ConvertDouble(double d) {
   return internal::DoubleToWebIDLUint64(d);
 }
 
-template <>
-EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
-bool ConvertDouble(double d) {
+template <typename T>
+V8_EXPORT_PRIVATE bool ConvertDouble(double d) {
   // Implements https://tc39.es/ecma262/#sec-toboolean.
   return !std::isnan(d) && d != 0;
 }
@@ -11421,6 +11420,77 @@ bool ConvertDouble(double d) {
 #undef SET_FIELD_WRAPPED
 #undef NEW_STRING
 #undef CALLBACK_SETTER
+
+template <typename T>
+bool ValidateFunctionCallbackInfo(const FunctionCallbackInfo<T>& info) {
+  CHECK_GE(info.Length(), 0);
+  CHECK_LE(info.Length(), 1024);
+  if (info.Length() > 0) {
+    CHECK(!info[0].IsEmpty());
+    CHECK(!info[info.Length() - 1].IsEmpty());
+  }
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
+  CHECK_EQ(i_isolate, Isolate::Current());
+  CHECK(info.This()->IsObject());
+  CHECK(!info.Holder().IsEmpty());
+  CHECK(!info.GetReturnValue().Get().IsEmpty());
+  return true;
+}
+
+template <typename T>
+bool ValidatePropertyCallbackInfo(const PropertyCallbackInfo<T>& info) {
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
+  CHECK_EQ(i_isolate, Isolate::Current());
+  if (!std::is_same<T, void>::value) {
+    CHECK(!info.GetReturnValue().Get().IsEmpty());
+  }
+  // TODO(cbruni): figure out why this doesn't always hold.
+  // CHECK(info.This()->IsObject());
+  CHECK(!info.Data().IsEmpty());
+  CHECK(!info.Holder().IsEmpty());
+  USE(info.ShouldThrowOnError());
+  return true;
+}
+
+template <>
+bool V8_EXPORT ValidateCallbackInfo(const FunctionCallbackInfo<void>& info) {
+  return ValidateFunctionCallbackInfo(info);
+}
+
+template <>
+bool V8_EXPORT
+ValidateCallbackInfo(const FunctionCallbackInfo<v8::Value>& info) {
+  return ValidateFunctionCallbackInfo(info);
+}
+
+template <>
+bool V8_EXPORT
+ValidateCallbackInfo(const PropertyCallbackInfo<v8::Value>& info) {
+  return ValidatePropertyCallbackInfo(info);
+}
+
+template <>
+bool V8_EXPORT
+ValidateCallbackInfo(const PropertyCallbackInfo<v8::Array>& info) {
+  return ValidatePropertyCallbackInfo(info);
+}
+
+template <>
+bool V8_EXPORT
+ValidateCallbackInfo(const PropertyCallbackInfo<v8::Boolean>& info) {
+  return ValidatePropertyCallbackInfo(info);
+}
+
+template <>
+bool V8_EXPORT
+ValidateCallbackInfo(const PropertyCallbackInfo<v8::Integer>& info) {
+  return ValidatePropertyCallbackInfo(info);
+}
+
+template <>
+bool V8_EXPORT ValidateCallbackInfo(const PropertyCallbackInfo<void>& info) {
+  return ValidatePropertyCallbackInfo(info);
+}
 
 }  // namespace internal
 
