@@ -141,6 +141,9 @@ class V8_EXPORT_PRIVATE LookupIterator final {
 
   bool HolderIsReceiver() const;
   bool HolderIsReceiverOrHiddenPrototype() const;
+  static bool HolderIsReceiverOrHiddenPrototype(Isolate* isolate,
+                                                JSReceiver holder,
+                                                Object receiver);
 
   bool check_prototype_chain() const {
     return (configuration_ & kPrototypeChain) != 0;
