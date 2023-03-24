@@ -157,7 +157,7 @@ class OpenFDCloser {
 class ExecArgs {
  public:
   ExecArgs() { exec_args_[0] = nullptr; }
-  bool Init(Isolate* isolate, Local<Value> arg0, Local<Array> command_args) {
+  bool Init(Isolate* isolate, Local<Value> arg0, Local<Array> command_info) {
     String::Utf8Value prog(isolate, arg0);
     if (*prog == nullptr) {
       isolate->ThrowError(
@@ -171,9 +171,9 @@ class ExecArgs {
       exec_args_[0] = c_arg;
     }
     int i = 1;
-    for (unsigned j = 0; j < command_args->Length(); i++, j++) {
+    for (unsigned j = 0; j < command_info->Length(); i++, j++) {
       Local<Value> arg(
-          command_args
+          command_info
               ->Get(isolate->GetCurrentContext(), Integer::New(isolate, j))
               .ToLocalChecked());
       String::Utf8Value utf8_arg(isolate, arg);
@@ -411,21 +411,22 @@ static bool WaitForChild(Isolate* isolate, int pid,
 
 // Implementation of the system() function (see d8.h for details).
 void Shell::System(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  CHECK(i::ValidateCallbackInfo(info));
   HandleScope scope(info.GetIsolate());
   int read_timeout = -1;
   int total_timeout = -1;
   if (!GetTimeouts(info, &read_timeout, &total_timeout)) return;
-  Local<Array> command_args;
+  Local<Array> command_info;
   if (info.Length() > 1) {
     if (!info[1]->IsArray()) {
       info.GetIsolate()->ThrowError("system: Argument 2 must be an array");
       return;
     }
-    command_args = info[1].As<Array>();
+    command_info = info[1].As<Array>();
   } else {
-    command_args = Array::New(info.GetIsolate(), 0);
+    command_info = Array::New(info.GetIsolate(), 0);
   }
-  if (command_args->Length() > ExecArgs::kMaxArgs) {
+  if (command_info->Length() > ExecArgs::kMaxArgs) {
     info.GetIsolate()->ThrowError("Too many arguments to system()");
     return;
   }
@@ -438,7 +439,7 @@ void Shell::System(const v8::FunctionCallbackInfo<v8::Value>& info) {
   gettimeofday(&start_time, nullptr);
 
   ExecArgs exec_args;
-  if (!exec_args.Init(info.GetIsolate(), info[0], command_args)) {
+  if (!exec_args.Init(info.GetIsolate(), info[0], command_info)) {
     return;
   }
   int exec_error_fds[2];
@@ -486,6 +487,7 @@ void Shell::System(const v8::FunctionCallbackInfo<v8::Value>& info) {
 }
 
 void Shell::ChangeDirectory(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  CHECK(i::ValidateCallbackInfo(info));
   if (info.Length() != 1) {
     info.GetIsolate()->ThrowError("chdir() takes one argument");
     return;
@@ -503,6 +505,7 @@ void Shell::ChangeDirectory(const v8::FunctionCallbackInfo<v8::Value>& info) {
 }
 
 void Shell::SetUMask(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  CHECK(i::ValidateCallbackInfo(info));
   if (info.Length() != 1) {
     info.GetIsolate()->ThrowError("umask() takes one argument");
     return;
@@ -560,6 +563,7 @@ static bool mkdirp(Isolate* isolate, char* directory, mode_t mask) {
 }
 
 void Shell::MakeDirectory(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  CHECK(i::ValidateCallbackInfo(info));
   mode_t mask = 0777;
   if (info.Length() == 2) {
     if (info[1]->IsNumber()) {
@@ -584,6 +588,7 @@ void Shell::MakeDirectory(const v8::FunctionCallbackInfo<v8::Value>& info) {
 }
 
 void Shell::RemoveDirectory(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  CHECK(i::ValidateCallbackInfo(info));
   if (info.Length() != 1) {
     info.GetIsolate()->ThrowError("rmdir() takes one or two arguments");
     return;
@@ -598,6 +603,7 @@ void Shell::RemoveDirectory(const v8::FunctionCallbackInfo<v8::Value>& info) {
 }
 
 void Shell::SetEnvironment(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  CHECK(i::ValidateCallbackInfo(info));
   if (info.Length() != 2) {
     info.GetIsolate()->ThrowError("setenv() takes two arguments");
     return;
@@ -618,6 +624,7 @@ void Shell::SetEnvironment(const v8::FunctionCallbackInfo<v8::Value>& info) {
 }
 
 void Shell::UnsetEnvironment(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  CHECK(i::ValidateCallbackInfo(info));
   if (info.Length() != 1) {
     info.GetIsolate()->ThrowError("unsetenv() takes one argument");
     return;

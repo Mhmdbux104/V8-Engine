@@ -19,6 +19,7 @@ namespace v8 {
 namespace {
 std::shared_ptr<AsyncHooksWrap> UnwrapHook(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
+  CHECK(i::ValidateCallbackInfo(info));
   Isolate* isolate = info.GetIsolate();
   HandleScope scope(isolate);
   Local<Object> hook = info.This();
@@ -35,11 +36,13 @@ std::shared_ptr<AsyncHooksWrap> UnwrapHook(
 }
 
 void EnableHook(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  CHECK(i::ValidateCallbackInfo(info));
   auto wrap = UnwrapHook(info);
   if (wrap) wrap->Enable();
 }
 
 void DisableHook(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  CHECK(i::ValidateCallbackInfo(info));
   auto wrap = UnwrapHook(info);
   if (wrap) wrap->Disable();
 }
@@ -119,6 +122,7 @@ async_id_t AsyncHooks::GetTriggerAsyncId() const {
 
 Local<Object> AsyncHooks::CreateHook(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
+  CHECK(i::ValidateCallbackInfo(info));
   Isolate* isolate = info.GetIsolate();
   EscapableHandleScope handle_scope(isolate);
 
@@ -259,7 +263,7 @@ void AsyncHooks::PromiseHookDispatch(PromiseHookType type,
   Local<Value> async_id =
       promise->GetPrivate(context, hooks->async_id_symbol.Get(v8_isolate))
           .ToLocalChecked();
-  Local<Value> args[1] = {async_id};
+  Local<Value> info[1] = {async_id};
 
   switch (type) {
     case PromiseHookType::kInit:
@@ -275,17 +279,17 @@ void AsyncHooks::PromiseHookDispatch(PromiseHookType type,
       break;
     case PromiseHookType::kBefore:
       if (!wrap.before_function().IsEmpty()) {
-        USE(wrap.before_function()->Call(context, rcv, 1, args));
+        USE(wrap.before_function()->Call(context, rcv, 1, info));
       }
       break;
     case PromiseHookType::kAfter:
       if (!wrap.after_function().IsEmpty()) {
-        USE(wrap.after_function()->Call(context, rcv, 1, args));
+        USE(wrap.after_function()->Call(context, rcv, 1, info));
       }
       break;
     case PromiseHookType::kResolve:
       if (!wrap.promiseResolve_function().IsEmpty()) {
-        USE(wrap.promiseResolve_function()->Call(context, rcv, 1, args));
+        USE(wrap.promiseResolve_function()->Call(context, rcv, 1, info));
       }
   }
 }

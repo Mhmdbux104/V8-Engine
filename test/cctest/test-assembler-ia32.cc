@@ -389,6 +389,7 @@ TEST(AssemblerMultiByteNop) {
 #define ELEMENT_COUNT 4u
 
 void DoSSE2(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  CHECK(i::ValidateCallbackInfo(info));
   Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
   v8::Local<v8::Context> context = CcTest::isolate()->GetCurrentContext();
@@ -461,9 +462,9 @@ TEST(StackAlignmentForSSE2) {
     v8_vec->Set(env.local(), i, v8_num(vec[i])).FromJust();
   }
 
-  v8::Local<v8::Value> args[] = {v8_vec};
+  v8::Local<v8::Value> info[] = {v8_vec};
   v8::Local<v8::Value> result =
-      foo->Call(env.local(), global_object, 1, args).ToLocalChecked();
+      foo->Call(env.local(), global_object, 1, info).ToLocalChecked();
 
   // The mask should be 0b1000.
   CHECK_EQ(8, result->Int32Value(env.local()).FromJust());
