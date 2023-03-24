@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ece7afc5_95693a36",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5835,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-24T16:42:00Z",
+      "side": 1,
+      "message": "Is it too late because Visit would already determine there are no pointers and bailout, making it close to a no-op?\nIn that case I don\u0027t understand why it\u0027s too late here but not in `MarkYoungObject` above. `MarkYoungObject` does the same thing afaict.",
+      "parentUuid": "036f699b_7daab1c8",
+      "range": {
+        "startLine": 5835,
+        "startChar": 39,
+        "endLine": 5835,
+        "endChar": 44
+      },
+      "revId": "c9a5853b5947a8cbfaf74f903d2fb56226b75f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1be11e45_b3a48df9",
         "filename": "src/heap/marking-visitor-inl.h",
         "patchSetId": 1
