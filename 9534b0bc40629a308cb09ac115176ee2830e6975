@@ -20,6 +20,58 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f8f63213_a9d22842",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-24T12:37:24Z",
+      "side": 1,
+      "message": "Ack, let me rebase the CL (parent CL not reviewed yet) and land it.",
+      "parentUuid": "40150832_36fd7472",
+      "revId": "9534b0bc40629a308cb09ac115176ee2830e6975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97c2fee2_b26de323",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1276,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-24T12:37:24Z",
+      "side": 1,
+      "message": "What does this return if `x` is not in Smi-range? This might be assumed knowledge, but I don\u0027t know :)",
+      "revId": "9534b0bc40629a308cb09ac115176ee2830e6975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd2b20cf_867fe5b9",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-24T12:37:24Z",
+      "side": 1,
+      "message": "Just wondering: Whouldn\u0027t it also be OK to use any supertype of `stringref` (i.e. `any`)?",
+      "revId": "9534b0bc40629a308cb09ac115176ee2830e6975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "272f8fe6_ccb85431",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 2
