@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fc01757_37edfbc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-24T08:47:13Z",
+      "side": 1,
+      "message": "I just don\u0027t understand how the patch ensures that we still don\u0027t merge blocks with different frame deconstruction flags. And as I said in the last meeting, maybe it is easier and more robust to do this optimization earlier in the pipeline?",
+      "parentUuid": "693774bc_41370eb9",
+      "revId": "a1625bea894bddb16074b23c0051c157db4c9cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73c8c0f0_59808ce7",
