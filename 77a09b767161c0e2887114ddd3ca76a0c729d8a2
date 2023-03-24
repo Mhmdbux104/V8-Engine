@@ -181,6 +181,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34baed70_89dc4dac",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-03-24T10:16:09Z",
+      "side": 1,
+      "message": "I wanted to avoid the mem copy during the vector expanding so I choose deque. \nAnd I thought it\u0027s only used during mksnapshots so I ignored the larger memory footprint.\n\nI will do some experiments to test those containers and choose the most efficient one.\n\nThanks for your suggestion!",
+      "parentUuid": "6808071c_d6d6cfc1",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 35
+      },
+      "revId": "77a09b767161c0e2887114ddd3ca76a0c729d8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f8b6d6d_00326d85",
         "filename": "src/codegen/x64/assembler-x64.cc",
         "patchSetId": 4
