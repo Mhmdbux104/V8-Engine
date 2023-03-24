@@ -157,6 +157,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6808071c_d6d6cfc1",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-24T09:13:26Z",
+      "side": 1,
+      "message": "This is still a quadratic algorithm, which could be a problem for big functions. Also, `std::deque` is almost never the right choice (because it allocates huge chunks while being slower than std::vector, with almost the only advantage over it being that it has stable pointers/iterators), why did you pick it?",
+      "parentUuid": "edfe48ea_833fb4ef",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 35
+      },
+      "revId": "77a09b767161c0e2887114ddd3ca76a0c729d8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f8b6d6d_00326d85",
         "filename": "src/codegen/x64/assembler-x64.cc",
         "patchSetId": 4
@@ -263,6 +287,30 @@
       "side": 1,
       "message": "Hi Tobias, do you have any other comments about this?",
       "parentUuid": "c2d351f9_f9010374",
+      "range": {
+        "startLine": 581,
+        "startChar": 8,
+        "endLine": 581,
+        "endChar": 80
+      },
+      "revId": "77a09b767161c0e2887114ddd3ca76a0c729d8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28d76118_c1a55465",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-24T09:13:26Z",
+      "side": 1,
+      "message": "Thank you for the explanation, I got it now. I misread the code at first, thinking that `record_pos - pc_offset()` was the jump distance, when it is actually how much the current position has moved after optimization. Now it makes perfect sense, your explanation was very helpful!",
+      "parentUuid": "f9200488_fea21784",
       "range": {
         "startLine": 581,
         "startChar": 8,

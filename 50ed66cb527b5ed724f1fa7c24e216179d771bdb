@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "823aa5b8_983ed376",
+        "filename": "src/codegen/ia32/assembler-ia32.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1633,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-24T09:13:26Z",
+      "side": 1,
+      "message": "How about:\n```\n// The shorter encoding may further decrease the base address of the\n// relative jump, while the jump target could stay in place because of\n// alignment.\n```",
+      "range": {
+        "startLine": 1632,
+        "startChar": 4,
+        "endLine": 1633,
+        "endChar": 28
+      },
+      "revId": "50ed66cb527b5ed724f1fa7c24e216179d771bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
