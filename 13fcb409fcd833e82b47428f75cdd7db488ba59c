@@ -33,6 +33,24 @@
       "message": "optional nit: drop the i:: and perhaps inline into the TryLookupCode call.",
       "revId": "13fcb409fcd833e82b47428f75cdd7db488ba59c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee778cf_32b703db",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4191,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-24T10:44:42Z",
+      "side": 1,
+      "message": "inlined. Had two call-sites before, so this is not needed anymore.",
+      "parentUuid": "831b1f48_24037bcb",
+      "revId": "13fcb409fcd833e82b47428f75cdd7db488ba59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
