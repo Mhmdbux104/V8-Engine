@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33a8877a_62d0cc04",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-24T14:01:29Z",
+      "side": 1,
+      "message": "Done, PTAL again.",
+      "parentUuid": "e84cc018_fa630025",
+      "revId": "00937199f12047e6fefc453737276fb309d47172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
