@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b60cd4ef_dba263d2",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-03-26T14:39:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1a45c6e5_edbefc08",
+      "revId": "6e9b2c5e93b9d081c925c87842b938dc20750507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9240fba_b33ae5e9",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-03-23T18:20:41Z",
       "side": 1,
       "message": "Why is this change needed?",
+      "revId": "6e9b2c5e93b9d081c925c87842b938dc20750507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d307d3d0_fec8d24d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5004,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-03-26T14:39:01Z",
+      "side": 1,
+      "message": "Cause that `full_index` will be a gp_pair on 32-bit architecture when `memory64` is on, but gp_pair is not allowed to be compared to gp.",
+      "parentUuid": "d9240fba_b33ae5e9",
       "revId": "6e9b2c5e93b9d081c925c87842b938dc20750507",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08861b30_8a86296c",
+        "filename": "test/mjsunit/wasm/atomics-memory64.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-03-26T14:39:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "47d2d281_eb92748a",
+      "revId": "6e9b2c5e93b9d081c925c87842b938dc20750507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f3e2e8e_6f0e1861",
@@ -120,6 +174,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f47d0a63_60d928aa",
+        "filename": "test/mjsunit/wasm/atomics-memory64.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-03-26T14:39:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1f3e2e8e_6f0e1861",
+      "revId": "6e9b2c5e93b9d081c925c87842b938dc20750507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cedcd852_6e2b9e6d",
@@ -133,6 +205,24 @@
       "writtenOn": "2023-03-23T18:20:41Z",
       "side": 1,
       "message": "What is \"right divided\"?\nAlso, please use proper capitalization and punctuation for comments, as per the style guide.",
+      "revId": "6e9b2c5e93b9d081c925c87842b938dc20750507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebe4d171_5d31529b",
+        "filename": "test/mjsunit/wasm/atomics-memory64.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-03-26T14:39:01Z",
+      "side": 1,
+      "message": "Deleted~",
+      "parentUuid": "cedcd852_6e2b9e6d",
       "revId": "6e9b2c5e93b9d081c925c87842b938dc20750507",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
