@@ -16,6 +16,46 @@
       "message": "LGTM",
       "revId": "bccdadca69c020faba95679810da944ba2631d24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8319dbda_85fd6846",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-27T08:52:07Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "bccdadca69c020faba95679810da944ba2631d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce422d60_96189db7",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5824,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-27T08:52:07Z",
+      "side": 1,
+      "message": "I think this is the part I was missing. That any object getting here was already filtered. I.e. it\u0027s not that bailing out of visitation wouldn\u0027t be helpful, it\u0027s just that we already know we need to visit all objects here.",
+      "range": {
+        "startLine": 5824,
+        "startChar": 29,
+        "endLine": 5824,
+        "endChar": 45
+      },
+      "revId": "bccdadca69c020faba95679810da944ba2631d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
