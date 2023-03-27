@@ -209,6 +209,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6dcc645e_18bb5c33",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-27T12:47:47Z",
+      "side": 1,
+      "message": "I meant sharing via a toggle `ShouldVisitStringsLocked()`. We should definitely preserve the other way to just get outgoing pointers.",
+      "parentUuid": "3797a186_2e93302a",
+      "range": {
+        "startLine": 793,
+        "startChar": 8,
+        "endLine": 793,
+        "endChar": 30
+      },
+      "revId": "51d8202417bbad51a55602dff8ea64c7750dde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "040ad1df_77836624",
         "filename": "src/heap/sweeper.cc",
         "patchSetId": 2
