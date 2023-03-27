@@ -140,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "729726f0_cfc38aca",
+        "filename": "test/mjsunit/wasm/atomics-memory64-arch64.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-03-27T04:02:49Z",
+      "side": 1,
+      "message": "These 3 test files are merged into one single file for both 32-bit and 64-bit now. OOMs caused by tests requires large memory is allowed.",
+      "parentUuid": "3f788ac3_a1f1a55c",
+      "revId": "6e9b2c5e93b9d081c925c87842b938dc20750507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47d2d281_eb92748a",
