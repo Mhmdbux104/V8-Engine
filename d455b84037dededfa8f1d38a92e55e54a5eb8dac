@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ed16954_14e19398",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-27T08:15:09Z",
+      "side": 1,
+      "message": "This is now gone (single markbit).",
+      "parentUuid": "05a45485_b100d186",
+      "range": {
+        "startLine": 54,
+        "startChar": 23,
+        "endLine": 54,
+        "endChar": 34
+      },
+      "revId": "d455b84037dededfa8f1d38a92e55e54a5eb8dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a4ecbcf_604ba99e",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44fa27e3_0efaeb3c",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-27T08:15:09Z",
+      "side": 1,
+      "message": "`SizeFromMap()` is always \u003e0. The other callsites are gated behind visitation through the worklist which may not always return a size. \n\n(In theory we\u0027d need to check that data objects have never custom weakness handling that would require a special branch somewhere but they are always trivial, so there\u0027s nothing to do.)",
+      "parentUuid": "4a4ecbcf_604ba99e",
+      "range": {
+        "startLine": 56,
+        "startChar": 23,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "d455b84037dededfa8f1d38a92e55e54a5eb8dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79cb71ec_e25e6d3f",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-03-24T16:42:00Z",
       "side": 1,
       "message": "Should we CHECK this one as well?",
+      "range": {
+        "startLine": 5814,
+        "startChar": 22,
+        "endLine": 5814,
+        "endChar": 33
+      },
+      "revId": "d455b84037dededfa8f1d38a92e55e54a5eb8dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e612ad_9bbf1623",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5814,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-27T08:15:09Z",
+      "side": 1,
+      "message": "This is now gone (single markbit).",
+      "parentUuid": "79cb71ec_e25e6d3f",
       "range": {
         "startLine": 5814,
         "startChar": 22,
