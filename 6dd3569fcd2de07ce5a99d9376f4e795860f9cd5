@@ -325,6 +325,30 @@
       },
       "revId": "6dd3569fcd2de07ce5a99d9376f4e795860f9cd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6110fe4_4c325edc",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-27T14:43:56Z",
+      "side": 1,
+      "message": "that\u0027s quite a bit clearer, yeah. Maybe consider something like `Only Float64` vs. `Possibly Float64`?\n\nMaybe some of the confusion is coming from trying to use the same syntax for covariance vs. contravariance -- the input repr is a single choice out of a set of possibilities, while the use repr is compatibility with _all_ the representations. So it\u0027s more like `|` for inputs and `,` for uses, i.e.\n\n```\n//        Inputs repr      |     Use repr          |   phi repr\n//  -----------------------+-----------------------+------------------\n//           Int32         |         Int32         |     Int32\n//        Float64|...      |        Float64        |    Float64\n//           Int32         |     Float64,Int32     |    Float64\n//  -----------------------+-----------------------+------------------\n//        Float64|...      |       Int32,...       |     Tagged\n```\n\nWhether this is clearer than using words or not is up to you.",
+      "parentUuid": "8100a56a_ccbe8db5",
+      "range": {
+        "startLine": 106,
+        "startChar": 63,
+        "endLine": 106,
+        "endChar": 72
+      },
+      "revId": "6dd3569fcd2de07ce5a99d9376f4e795860f9cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
