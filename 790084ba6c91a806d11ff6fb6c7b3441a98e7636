@@ -142,6 +142,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c68370_ee748dd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-03-27T08:45:00Z",
+      "side": 1,
+      "message": "Ping...\n\nHow did you think of these two ways for combine hints for sorting builtins? Is there any better solutions? thanks!",
+      "parentUuid": "371b2931_501b24be",
+      "revId": "790084ba6c91a806d11ff6fb6c7b3441a98e7636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e580e050_13b1b00c",
