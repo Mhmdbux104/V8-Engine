@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff55f6ed_b926e755",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-27T15:08:56Z",
+      "side": 1,
+      "message": "update these comments too.",
+      "range": {
+        "startLine": 117,
+        "startChar": 10,
+        "endLine": 117,
+        "endChar": 40
+      },
+      "revId": "4097e1f7c0ff72d07fe41bf98b12230688066dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0db6bd68_a0920cab",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-27T15:08:56Z",
+      "side": 1,
+      "message": "comments about invariants are better as DCHECKs",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 4
+      },
+      "revId": "4097e1f7c0ff72d07fe41bf98b12230688066dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
