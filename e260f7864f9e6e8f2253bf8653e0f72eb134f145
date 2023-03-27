@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "607bcf3c_97d74ea1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-27T14:55:06Z",
+      "side": 1,
+      "message": "wdyt? any ideas on how to make this less messy..?",
+      "revId": "e260f7864f9e6e8f2253bf8653e0f72eb134f145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
