@@ -233,6 +233,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd8b91f2_2246911e",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-27T13:27:09Z",
+      "side": 1,
+      "message": "Imo it\u0027s fine for HeapVisitor to branch based on `ShouldVisitStringsLocked` for the few types that need it.",
+      "parentUuid": "6dcc645e_18bb5c33",
+      "range": {
+        "startLine": 793,
+        "startChar": 8,
+        "endLine": 793,
+        "endChar": 30
+      },
+      "revId": "51d8202417bbad51a55602dff8ea64c7750dde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "040ad1df_77836624",
         "filename": "src/heap/sweeper.cc",
         "patchSetId": 2
