@@ -253,6 +253,30 @@
       },
       "revId": "6dd3569fcd2de07ce5a99d9376f4e795860f9cd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b335b324_dcb3e4da",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-27T14:12:24Z",
+      "side": 1,
+      "message": "There is precisely a difference: `Float64 (+Int32)` means that the representation _has to_ contain `Float64`, and _could_ contain `Int32`. On the other hand, `Int32 (+ Float64)` has to contain `Int32` and could contain `Float64`. \nSo, if the inputs of a Phi all have `Float64` repr, then it matches `Float64 (+Int32)` but not `Int32 (+Float64)`.\nLet me know if that\u0027s clear and if you have a better suggestion to explain this in the comments.\n(also, this is shown in the checks under: to check `Int32` I do a `contains_only(Int32)`, while to check `Int32 (+Float64)`, I do a `.contains(Int32)`)",
+      "parentUuid": "30639d7b_490232af",
+      "range": {
+        "startLine": 106,
+        "startChar": 63,
+        "endLine": 106,
+        "endChar": 72
+      },
+      "revId": "6dd3569fcd2de07ce5a99d9376f4e795860f9cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
