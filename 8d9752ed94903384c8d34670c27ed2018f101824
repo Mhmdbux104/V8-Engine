@@ -146,6 +146,30 @@
       },
       "revId": "8d9752ed94903384c8d34670c27ed2018f101824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "750ff54f_d86ed6c4",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5844,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-27T16:37:23Z",
+      "side": 1,
+      "message": "\u003e The main reason is to keep it consistent.\n\u003e For allocation site updates for example, we flush on Finalize and then verify in the dtor that we didn\u0027t forget to flush. I implemented it like that because I remember that, when working on the original concurrent marking for Oilpan, doing it like was useful for finding bugs (e.g. places where we needed to flush periodically and forgot to do so).\n\u003e \n\u003e Establishing an empty state in std::array would in this case just mean resetting the counters whenever we flush.\n\u003e \n\u003e If you feel strongly about using RAII for this, then fine.\n\nI think verifying makes sense if there\u0027s an intermediate Flush(). Right now there\u0027s none and we would not be really verifying anything, I think.\n\nLet\u0027s fix this when we move the concurrent marker over. I missed this part but it seems we mostly are single-threaded in Octane. (Parallel marking would use the other state.)",
+      "parentUuid": "1cf10896_a36660ee",
+      "range": {
+        "startLine": 5844,
+        "startChar": 55,
+        "endLine": 5844,
+        "endChar": 63
+      },
+      "revId": "8d9752ed94903384c8d34670c27ed2018f101824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
