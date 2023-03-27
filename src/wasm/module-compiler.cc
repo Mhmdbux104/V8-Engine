@@ -1854,7 +1854,7 @@ class BaseCompileJSToWasmWrapperJob : public JobTask {
   // Returns true if the last unit was completed.
   bool CompleteUnit() {
     size_t outstanding_units =
-        outstanding_units_.fetch_sub(1, std::memory_order_relaxed);
+        outstanding_units_.fetch_sub(1, std::memory_order_acq_rel);
     DCHECK_GE(outstanding_units, 1);
     return outstanding_units == 1;
   }
