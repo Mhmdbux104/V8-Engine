@@ -1007,8 +1007,6 @@ ValueNode* MaglevGraphBuilder::GetFloat64ForToNumber(ValueNode* value,
           // NumberOrOddball->Float64 conversions are not exact alternatives,
           // since they lose the information that this is an oddball, so they
           // cannot become the canonical float64_alternative.
-          // TODO(leszeks): Avoid normalizing the hole if being anyway passed
-          // into arithmetic.
           return AddNewNode<HoleyFloat64ToMaybeNanFloat64>({value});
       }
     }
@@ -1017,6 +1015,15 @@ ValueNode* MaglevGraphBuilder::GetFloat64ForToNumber(ValueNode* value,
       UNREACHABLE();
   }
   UNREACHABLE();
+}
+
+ValueNode* MaglevGraphBuilder::GetHoleyFloat64ForToNumber(ValueNode* value,
+                                                          ToNumberHint hint) {
+  ValueRepresentation representation =
+      value->properties().value_representation();
+  // Ignore the hint for
+  if (representation == ValueRepresentation::kHoleyFloat64) return value;
+  return GetFloat64ForToNumber(value, hint);
 }
 
 namespace {
@@ -1383,8 +1390,9 @@ void MaglevGraphBuilder::BuildTruncatingInt32BinarySmiOperationNodeForToNumber(
 template <Operation kOperation>
 void MaglevGraphBuilder::BuildFloat64BinarySmiOperationNodeForToNumber(
     ToNumberHint hint) {
-  // TODO(v8:7700): Do constant folding.
-  ValueNode* left = GetAccumulatorFloat64ForToNumber(hint);
+  // TODO(v8:7700): Do constant folding. Make sure to normalize HoleyFloat64
+  // nodes if constant folded.
+  ValueNode* left = GetAccumulatorHoleyFloat64ForToNumber(hint);
   double constant = static_cast<double>(iterator_.GetImmediateOperand(0));
   ValueNode* right = GetFloat64Constant(constant);
   SetAccumulator(AddNewNode<Float64NodeFor<kOperation>>({left, right}));
@@ -1393,8 +1401,9 @@ void MaglevGraphBuilder::BuildFloat64BinarySmiOperationNodeForToNumber(
 template <Operation kOperation>
 void MaglevGraphBuilder::BuildFloat64UnaryOperationNodeForToNumber(
     ToNumberHint hint) {
-  // TODO(v8:7700): Do constant folding.
-  ValueNode* value = GetAccumulatorFloat64ForToNumber(hint);
+  // TODO(v8:7700): Do constant folding. Make sure to normalize HoleyFloat64
+  // nodes if constant folded.
+  ValueNode* value = GetAccumulatorHoleyFloat64ForToNumber(hint);
   switch (kOperation) {
     case Operation::kNegate:
       SetAccumulator(AddNewNode<Float64Negate>({value}));
@@ -1414,9 +1423,10 @@ void MaglevGraphBuilder::BuildFloat64UnaryOperationNodeForToNumber(
 template <Operation kOperation>
 void MaglevGraphBuilder::BuildFloat64BinaryOperationNodeForToNumber(
     ToNumberHint hint) {
-  // TODO(v8:7700): Do constant folding.
-  ValueNode* left = LoadRegisterFloat64ForToNumber(0, hint);
-  ValueNode* right = GetAccumulatorFloat64ForToNumber(hint);
+  // TODO(v8:7700): Do constant folding. Make sure to normalize HoleyFloat64
+  // nodes if constant folded.
+  ValueNode* left = LoadRegisterHoleyFloat64ForToNumber(0, hint);
+  ValueNode* right = GetAccumulatorHoleyFloat64ForToNumber(hint);
   SetAccumulator(AddNewNode<Float64NodeFor<kOperation>>({left, right}));
 }
 
@@ -3214,11 +3224,11 @@ void MaglevGraphBuilder::BuildStoreTypedArrayElement(
       break;
     case FLOAT32_ELEMENTS:
     case FLOAT64_ELEMENTS:
-      BUILD_STORE_TYPED_ARRAY(
-          Double,
-          {object, index,
-           GetAccumulatorFloat64ForToNumber(ToNumberHint::kNumberOrOddball)},
-          elements_kind)
+      BUILD_STORE_TYPED_ARRAY(Double,
+                              {object, index,
+                               GetAccumulatorHoleyFloat64ForToNumber(
+                                   ToNumberHint::kNumberOrOddball)},
+                              elements_kind)
       break;
     default:
       UNREACHABLE();
@@ -4476,8 +4486,8 @@ ReduceResult MaglevGraphBuilder::TryReduceDataViewPrototypeSetFloat64(
     compiler::JSFunctionRef target, CallArguments& args) {
   return TryBuildStoreDataView<StoreDoubleDataViewElement>(
       args, ExternalArrayType::kExternalFloat64Array, [&](ValueNode* value) {
-        return value ? GetFloat64ForToNumber(value,
-                                             ToNumberHint::kNumberOrOddball)
+        return value ? GetHoleyFloat64ForToNumber(
+                           value, ToNumberHint::kNumberOrOddball)
                      : GetFloat64Constant(
                            std::numeric_limits<double>::quiet_NaN());
       });
@@ -4541,7 +4551,7 @@ ReduceResult MaglevGraphBuilder::DoTryReduceMathRound(
     case ValueRepresentation::kTagged:
       if (CheckType(arg, NodeType::kSmi)) return arg;
       if (CheckType(arg, NodeType::kNumberOrOddball)) {
-        arg = GetFloat64ForToNumber(arg, ToNumberHint::kNumberOrOddball);
+        arg = GetHoleyFloat64ForToNumber(arg, ToNumberHint::kNumberOrOddball);
       } else {
         LazyDeoptContinuationScope continuation_scope(
             this, Float64Round::continuation(kind));
@@ -4554,10 +4564,8 @@ ReduceResult MaglevGraphBuilder::DoTryReduceMathRound(
     case ValueRepresentation::kWord64:
       UNREACHABLE();
     case ValueRepresentation::kFloat64:
+    case ValueRepresentation::kHoleyFloat64:
       break;
-    case ValueRepresentation::kHoleyFloat64: {
-      arg = AddNewNode<HoleyFloat64ToMaybeNanFloat64>({arg});
-    }
   }
   if (IsSupported(CpuOperation::kFloat64Round)) {
     return AddNewNode<Float64Round>({arg}, kind);
@@ -4581,8 +4589,8 @@ ReduceResult MaglevGraphBuilder::TryReduceMathPow(
     // The Math.pow call will be created in CallKnownJSFunction reduction.
     return ReduceResult::Fail();
   }
-  ValueNode* left = GetFloat64ForToNumber(args[0], ToNumberHint::kNumber);
-  ValueNode* right = GetFloat64ForToNumber(args[1], ToNumberHint::kNumber);
+  ValueNode* left = GetHoleyFloat64ForToNumber(args[0], ToNumberHint::kNumber);
+  ValueNode* right = GetHoleyFloat64ForToNumber(args[1], ToNumberHint::kNumber);
   return AddNewNode<Float64Exponentiate>({left, right});
 }
 

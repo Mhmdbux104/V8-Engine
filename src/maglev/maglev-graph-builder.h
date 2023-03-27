@@ -981,6 +981,14 @@ class MaglevGraphBuilder {
     return GetFloat64ForToNumber(current_interpreter_frame_.get(reg), hint);
   }
 
+  ValueNode* GetHoleyFloat64ForToNumber(ValueNode* value, ToNumberHint hint);
+
+  ValueNode* GetHoleyFloat64ForToNumber(interpreter::Register reg,
+                                        ToNumberHint hint) {
+    return GetHoleyFloat64ForToNumber(current_interpreter_frame_.get(reg),
+                                      hint);
+  }
+
   ValueNode* GetRawAccumulator() {
     return current_interpreter_frame_.get(
         interpreter::Register::virtual_accumulator());
@@ -1015,6 +1023,11 @@ class MaglevGraphBuilder {
   ValueNode* GetAccumulatorFloat64ForToNumber(ToNumberHint hint) {
     return GetFloat64ForToNumber(interpreter::Register::virtual_accumulator(),
                                  hint);
+  }
+
+  ValueNode* GetAccumulatorHoleyFloat64ForToNumber(ToNumberHint hint) {
+    return GetHoleyFloat64ForToNumber(
+        interpreter::Register::virtual_accumulator(), hint);
   }
 
   ValueNode* GetSilencedNaN(ValueNode* value) {
@@ -1068,6 +1081,12 @@ class MaglevGraphBuilder {
                                             ToNumberHint hint) {
     return GetFloat64ForToNumber(iterator_.GetRegisterOperand(operand_index),
                                  hint);
+  }
+
+  ValueNode* LoadRegisterHoleyFloat64ForToNumber(int operand_index,
+                                                 ToNumberHint hint) {
+    return GetHoleyFloat64ForToNumber(
+        iterator_.GetRegisterOperand(operand_index), hint);
   }
 
   ValueNode* BuildLoadFixedArrayElement(ValueNode* node, int index) {
