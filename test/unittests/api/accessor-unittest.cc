@@ -290,9 +290,8 @@ TEST_F(AccessorTest, RedeclareAccessor) {
 
 class NoopDelegate : public v8::debug::DebugDelegate {};
 
-static void CheckSideEffectFreeAccesses(v8::Isolate* isolate,
-                                        v8::Local<v8::String> call_getter,
-                                        v8::Local<v8::String> call_setter) {
+static void CheckSideEffects(v8::Isolate* isolate, v8::Local<v8::String> src,
+                             i::ShouldThrow check_side_effect_result) {
   const int kIterationsCountForICProgression = 20;
   v8::Local<v8::Context> context = isolate->GetCurrentContext();
 
@@ -300,33 +299,19 @@ static void CheckSideEffectFreeAccesses(v8::Isolate* isolate,
   NoopDelegate delegate;
   i_isolate->debug()->SetDebugDelegate(&delegate);
   v8::Local<v8::Script> func =
-      v8::Script::Compile(context, call_getter).ToLocalChecked();
-  // Check getter. Run enough number of times to ensure IC creates data handler.
+      v8::Script::Compile(context, src).ToLocalChecked();
+
+  // Run enough number of times to ensure IC creates data handler.
   for (int i = 0; i < kIterationsCountForICProgression; i++) {
     v8::TryCatch try_catch(isolate);
-    CHECK(EvaluateGlobalForTesting(
-              isolate, func,
-              v8::debug::EvaluateGlobalMode::kDisableBreaksAndThrowOnSideEffect,
-              true)
-              .IsEmpty());
+    v8::MaybeLocal<v8::Value> result = EvaluateGlobalForTesting(
+        isolate, func,
+        v8::debug::EvaluateGlobalMode::kDisableBreaksAndThrowOnSideEffect,
+        true);
 
-    CHECK(try_catch.HasCaught());
-
-    // Ensure that IC state progresses.
-    CHECK(!func->Run(context).IsEmpty());
-  }
-
-  func = v8::Script::Compile(context, call_setter).ToLocalChecked();
-  // Check setter. Run enough number of times to ensure IC creates data handler.
-  for (int i = 0; i < kIterationsCountForICProgression; i++) {
-    v8::TryCatch try_catch(isolate);
-    CHECK(EvaluateGlobalForTesting(
-              isolate, func,
-              v8::debug::EvaluateGlobalMode::kDisableBreaksAndThrowOnSideEffect,
-              true)
-              .IsEmpty());
-
-    CHECK(try_catch.HasCaught());
+    bool expect_exception = check_side_effect_result == i::kThrowOnError;
+    CHECK_EQ(expect_exception, result.IsEmpty());
+    CHECK_EQ(expect_exception, try_catch.HasCaught());
 
     // Ensure that IC state progresses.
     CHECK(!func->Run(context).IsEmpty());
@@ -367,8 +352,10 @@ TEST_F(AccessorTest, AccessorsWithSideEffects) {
       templ_with_sideffect->GetFunction(context()).ToLocalChecked(),
       v8::PropertyAttribute::None, v8::AccessControl::DEFAULT);
 
-  CheckSideEffectFreeAccesses(isolate(), NewString("obj.get"),
-                              NewString("obj.set = 123;"));
+  CheckSideEffects(isolate(), NewString("obj.get"), i::kThrowOnError);
+  CheckSideEffects(isolate(), NewString("obj.set = 123"), i::kThrowOnError);
+  // The |set| getter is side-effect free.
+  CheckSideEffects(isolate(), NewString("obj.set"), i::kDontThrow);
 }
 
 TEST_F(AccessorTest, TemplateAccessorsWithSideEffects) {
@@ -396,8 +383,10 @@ TEST_F(AccessorTest, TemplateAccessorsWithSideEffects) {
   v8::Local<v8::Object> obj = templ->NewInstance(context()).ToLocalChecked();
   CHECK(context()->Global()->Set(context(), NewString("obj"), obj).FromJust());
 
-  CheckSideEffectFreeAccesses(isolate(), NewString("obj.get"),
-                              NewString("obj.set = 123;"));
+  CheckSideEffects(isolate(), NewString("obj.get"), i::kThrowOnError);
+  CheckSideEffects(isolate(), NewString("obj.set = 123"), i::kThrowOnError);
+  // The |set| getter is side-effect free.
+  CheckSideEffects(isolate(), NewString("obj.set"), i::kDontThrow);
 }
 
 TEST_F(AccessorTest, NativeTemplateAccessorWithSideEffects) {
@@ -419,8 +408,10 @@ TEST_F(AccessorTest, NativeTemplateAccessorWithSideEffects) {
   v8::Local<v8::Object> obj = templ->NewInstance(context()).ToLocalChecked();
   CHECK(context()->Global()->Set(context(), NewString("obj"), obj).FromJust());
 
-  CheckSideEffectFreeAccesses(isolate(), NewString("obj.get"),
-                              NewString("obj.set = 123;"));
+  CheckSideEffects(isolate(), NewString("obj.get"), i::kThrowOnError);
+  CheckSideEffects(isolate(), NewString("obj.set = 123"), i::kThrowOnError);
+  // The |set| getter is side-effect free.
+  CheckSideEffects(isolate(), NewString("obj.set"), i::kDontThrow);
 }
 
 TEST_F(AccessorTest, NativeAccessorsWithSideEffects) {
@@ -443,8 +434,10 @@ TEST_F(AccessorTest, NativeAccessorsWithSideEffects) {
                    v8::SideEffectType::kHasSideEffect)
       .ToChecked();
 
-  CheckSideEffectFreeAccesses(isolate(), NewString("obj.get"),
-                              NewString("obj.set = 123;"));
+  CheckSideEffects(isolate(), NewString("obj.get"), i::kThrowOnError);
+  CheckSideEffects(isolate(), NewString("obj.set = 123"), i::kThrowOnError);
+  // The |set| getter is side-effect free.
+  CheckSideEffects(isolate(), NewString("obj.set"), i::kDontThrow);
 }
 
 // Accessors can be allowlisted as side-effect-free via SetAccessor.

@@ -8,6 +8,7 @@
 #include "include/v8-template.h"
 #include "src/builtins/builtins-utils.h"
 #include "src/execution/isolate.h"
+#include "src/objects/api-callbacks.h"
 #include "src/objects/slots.h"
 #include "src/objects/visitors.h"
 
@@ -81,8 +82,14 @@ class PropertyCallbackArguments final
   static constexpr int kIsolateIndex = T::kIsolateIndex;
   static constexpr int kShouldThrowOnErrorIndex = T::kShouldThrowOnErrorIndex;
 
-  PropertyCallbackArguments(Isolate* isolate, Object data, Object self,
-                            JSObject holder, Maybe<ShouldThrow> should_throw);
+  inline PropertyCallbackArguments(Isolate* isolate, AccessorInfo info,
+                                   Object self, JSObject holder,
+                                   Maybe<ShouldThrow> should_throw);
+
+  inline PropertyCallbackArguments(Isolate* isolate, InterceptorInfo info,
+                                   Object self, JSObject holder,
+                                   Maybe<ShouldThrow> should_throw);
+
   inline ~PropertyCallbackArguments();
 
   // Don't copy PropertyCallbackArguments, because they would both have the
@@ -161,6 +168,9 @@ class PropertyCallbackArguments final
   inline JSObject holder() const;
   inline Object receiver() const;
 
+  PropertyCallbackArguments(Isolate* isolate, Object data, Object self,
+                            JSObject holder, Maybe<ShouldThrow> should_throw);
+
 #ifdef DEBUG
   // This stores current value of Isolate::javascript_execution_counter().
   // It's used for detecting whether JavaScript code was executed between
@@ -190,8 +200,9 @@ class FunctionCallbackArguments
   static_assert(T::kValuesOffset == offsetof(T, values_));
   static_assert(T::kLengthOffset == offsetof(T, length_));
 
-  FunctionCallbackArguments(Isolate* isolate, Object data, Object holder,
-                            HeapObject new_target, Address* argv, int argc);
+  FunctionCallbackArguments(Isolate* isolate, CallHandlerInfo data,
+                            Object holder, HeapObject new_target, Address* argv,
+                            int argc);
 
   /*
    * The following Call function wraps the calling of all callbacks to handle

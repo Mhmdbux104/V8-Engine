@@ -1253,8 +1253,8 @@ MaybeHandle<Object> GetPropertyWithInterceptorInternal(
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, receiver, Object::ConvertReceiver(isolate, receiver), Object);
   }
-  PropertyCallbackArguments args(isolate, interceptor->data(), *receiver,
-                                 *holder, Just(kDontThrow));
+  PropertyCallbackArguments args(isolate, *interceptor, *receiver, *holder,
+                                 Just(kDontThrow));
 
   if (it->IsElement(*holder)) {
     result = args.CallIndexedGetter(interceptor, it->array_index());
@@ -1288,8 +1288,8 @@ Maybe<PropertyAttributes> GetPropertyAttributesWithInterceptorInternal(
                                      Object::ConvertReceiver(isolate, receiver),
                                      Nothing<PropertyAttributes>());
   }
-  PropertyCallbackArguments args(isolate, interceptor->data(), *receiver,
-                                 *holder, Just(kDontThrow));
+  PropertyCallbackArguments args(isolate, *interceptor, *receiver, *holder,
+                                 Just(kDontThrow));
   if (!interceptor->query().IsUndefined(isolate)) {
     Handle<Object> result;
     if (it->IsElement(*holder)) {
@@ -1345,8 +1345,8 @@ Maybe<bool> SetPropertyWithInterceptorInternal(
                                      Object::ConvertReceiver(isolate, receiver),
                                      Nothing<bool>());
   }
-  PropertyCallbackArguments args(isolate, interceptor->data(), *receiver,
-                                 *holder, should_throw);
+  PropertyCallbackArguments args(isolate, *interceptor, *receiver, *holder,
+                                 should_throw);
 
   if (it->IsElement(*holder)) {
     // TODO(neis): In the future, we may want to actually return the
@@ -1403,8 +1403,8 @@ Maybe<bool> DefinePropertyWithInterceptorInternal(
     descriptor->set_configurable(desc->configurable());
   }
 
-  PropertyCallbackArguments args(isolate, interceptor->data(), *receiver,
-                                 *holder, should_throw);
+  PropertyCallbackArguments args(isolate, *interceptor, *receiver, *holder,
+                                 should_throw);
   if (it->IsElement(*holder)) {
     result =
         !args.CallIndexedDefiner(interceptor, it->array_index(), *descriptor)
@@ -1862,8 +1862,8 @@ Maybe<bool> GetPropertyDescriptorWithInterceptor(LookupIterator* it,
                                      Nothing<bool>());
   }
 
-  PropertyCallbackArguments args(isolate, interceptor->data(), *receiver,
-                                 *holder, Just(kDontThrow));
+  PropertyCallbackArguments args(isolate, *interceptor, *receiver, *holder,
+                                 Just(kDontThrow));
   if (it->IsElement(*holder)) {
     result = args.CallIndexedDescriptor(interceptor, it->array_index());
   } else {
@@ -4102,8 +4102,8 @@ Maybe<bool> JSObject::DeletePropertyWithInterceptor(LookupIterator* it,
                                      Nothing<bool>());
   }
 
-  PropertyCallbackArguments args(isolate, interceptor->data(), *receiver,
-                                 *holder, Just(should_throw));
+  PropertyCallbackArguments args(isolate, *interceptor, *receiver, *holder,
+                                 Just(should_throw));
   Handle<Object> result;
   if (it->IsElement(*holder)) {
     result = args.CallIndexedDeleter(interceptor, it->array_index());

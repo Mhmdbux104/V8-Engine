@@ -334,6 +334,7 @@ Type::bitset BitsetType::Lub(const MapRefLike& map, JSHeapBroker* broker) {
     case MAP_TYPE:
     case ALLOCATION_SITE_TYPE:
     case ACCESSOR_INFO_TYPE:
+    case CALL_HANDLER_INFO_TYPE:
     case SHARED_FUNCTION_INFO_TYPE:
     case FUNCTION_TEMPLATE_INFO_TYPE:
     case FUNCTION_TEMPLATE_RARE_DATA_TYPE:

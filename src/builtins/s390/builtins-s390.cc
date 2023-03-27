@@ -3277,7 +3277,7 @@ static void CallApiFunctionAndReturn(MacroAssembler* masm,
   Label profiler_enabled, done_api_call;
   __ LoadU8(scratch,
             __ ExternalReferenceAsOperand(
-                ExternalReference::is_profiling_address(isolate), scratch));
+                ExternalReference::execution_mode_address(isolate), scratch));
   __ CmpS64(scratch, Operand::Zero());
   __ bne(&profiler_enabled, Label::kNear);
 #ifdef V8_RUNTIME_CALL_STATS
@@ -3517,10 +3517,7 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
   Register api_function_address = r4;
 
   __ push(receiver);
-  // Push data from AccessorInfo.
-  __ LoadTaggedField(scratch,
-                     FieldMemOperand(callback, AccessorInfo::kDataOffset), r1);
-  __ push(scratch);
+  __ push(callback);
   __ LoadRoot(scratch, RootIndex::kUndefinedValue);
   __ Push(scratch, scratch);
   __ Move(scratch, ExternalReference::isolate_address(masm->isolate()));

@@ -696,8 +696,8 @@ KeyAccumulator::FilterForEnumerableProperties(
 
     // args are invalid after args.Call(), create a new one in every iteration.
     // Query callbacks are not expected to have side effects.
-    PropertyCallbackArguments args(isolate_, interceptor->data(), *receiver,
-                                   *object, Just(kDontThrow));
+    PropertyCallbackArguments args(isolate_, *interceptor, *receiver, *object,
+                                   Just(kDontThrow));
 
     Handle<Object> element = accessor->Get(isolate_, result, entry);
     Handle<Object> attributes;
@@ -726,7 +726,7 @@ KeyAccumulator::FilterForEnumerableProperties(
 Maybe<bool> KeyAccumulator::CollectInterceptorKeysInternal(
     Handle<JSReceiver> receiver, Handle<JSObject> object,
     Handle<InterceptorInfo> interceptor, IndexedOrNamed type) {
-  PropertyCallbackArguments enum_args(isolate_, interceptor->data(), *receiver,
+  PropertyCallbackArguments enum_args(isolate_, *interceptor, *receiver,
                                       *object, Just(kDontThrow));
 
   Handle<JSObject> result;

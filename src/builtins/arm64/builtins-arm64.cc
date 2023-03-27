@@ -5095,7 +5095,7 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
 
   Label profiler_enabled, done_api_call;
   __ Ldrb(w10, __ ExternalReferenceAsOperand(
-                   ExternalReference::is_profiling_address(isolate), x10));
+                   ExternalReference::execution_mode_address(isolate), x10));
   __ Cbnz(w10, &profiler_enabled);
 #ifdef V8_RUNTIME_CALL_STATS
   __ Mov(x10, ExternalReference::address_of_runtime_stats_flag());
@@ -5338,26 +5338,23 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
   Register receiver = ApiGetterDescriptor::ReceiverRegister();
   Register holder = ApiGetterDescriptor::HolderRegister();
   Register callback = ApiGetterDescriptor::CallbackRegister();
-  Register data = x4;
   Register undef = x5;
   Register isolate_address = x6;
   Register name = x7;
   DCHECK(!AreAliased(receiver, holder, callback, data, undef, isolate_address,
                      name));
 
-  __ LoadTaggedField(data,
-                     FieldMemOperand(callback, AccessorInfo::kDataOffset));
   __ LoadRoot(undef, RootIndex::kUndefinedValue);
   __ Mov(isolate_address, ExternalReference::isolate_address(masm->isolate()));
   __ LoadTaggedField(name,
                      FieldMemOperand(callback, AccessorInfo::kNameOffset));
 
   // PropertyCallbackArguments:
-  //   receiver, data, return value, return value default, isolate, holder,
+  //   receiver, callback, return value, return value default, isolate, holder,
   //   should_throw_on_error
   // These are followed by the property name, which is also pushed below the
   // exit frame to make the GC aware of it.
-  __ Push(receiver, data, undef, undef, isolate_address, holder, xzr, name);
+  __ Push(receiver, callback, undef, undef, isolate_address, holder, xzr, name);
 
   // v8::PropertyCallbackInfo::args_ array and name handle.
   static constexpr int kNameHandleStackSize = 1;

@@ -19,6 +19,7 @@ bitfield struct InterceptorInfoFlags extends uint31 {
 }
 
 extern class InterceptorInfo extends Struct {
+  data: Object;
   getter: NonNullForeign|Zero|Undefined;
   setter: NonNullForeign|Zero|Undefined;
   query: NonNullForeign|Zero|Undefined;
@@ -26,7 +27,6 @@ extern class InterceptorInfo extends Struct {
   deleter: NonNullForeign|Zero|Undefined;
   enumerator: NonNullForeign|Zero|Undefined;
   definer: NonNullForeign|Zero|Undefined;
-  data: Object;
   flags: SmiTagged<InterceptorInfoFlags>;
 }
 
@@ -51,8 +51,8 @@ bitfield struct AccessorInfoFlags extends uint32 {
 }
 
 extern class AccessorInfo extends HeapObject {
-  name: Name;
   data: Object;
+  name: Name;
   // For simulator builds this field contains the address of the trampoline
   // callable from generated code and for native builds - the address of
   // the getter C function.

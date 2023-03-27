@@ -734,11 +734,10 @@ void CallOrConstructBuiltinsAssembler::CallFunctionTemplate(
   TNode<CallHandlerInfo> call_handler_info = LoadObjectField<CallHandlerInfo>(
       function_template_info, FunctionTemplateInfo::kCallCodeOffset);
   TNode<RawPtrT> callback = LoadCallHandlerInfoJsCallbackPtr(call_handler_info);
-  TNode<Object> call_data =
-      LoadObjectField<Object>(call_handler_info, CallHandlerInfo::kDataOffset);
+
   TailCallStub(CodeFactory::CallApiCallback(isolate()), context, callback,
                TruncateIntPtrToInt32(args.GetLengthWithoutReceiver()),
-               call_data, holder);
+               call_handler_info, holder);
 }
 
 TF_BUILTIN(CallFunctionTemplate_CheckAccess, CallOrConstructBuiltinsAssembler) {

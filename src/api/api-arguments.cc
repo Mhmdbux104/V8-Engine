@@ -18,6 +18,11 @@ PropertyCallbackArguments::PropertyCallbackArguments(
       javascript_execution_counter_(isolate->javascript_execution_counter())
 #endif  // DEBUG
 {
+  // PropertyCallbackInfo implementation relies on the fact that we can read
+  // the data value without checking the info object type.
+  static_assert(AccessorInfo::kDataOffset == InterceptorInfo::kDataOffset);
+  DCHECK(data.IsAccessorInfo() || data.IsInterceptorInfo());
+
   slot_at(T::kThisIndex).store(self);
   slot_at(T::kHolderIndex).store(holder);
   slot_at(T::kDataIndex).store(data);
@@ -38,8 +43,9 @@ PropertyCallbackArguments::PropertyCallbackArguments(
 }
 
 FunctionCallbackArguments::FunctionCallbackArguments(
-    internal::Isolate* isolate, internal::Object data, internal::Object holder,
-    internal::HeapObject new_target, internal::Address* argv, int argc)
+    internal::Isolate* isolate, internal::CallHandlerInfo data,
+    internal::Object holder, internal::HeapObject new_target,
+    internal::Address* argv, int argc)
     : Super(isolate), argv_(argv), argc_(argc) {
   slot_at(T::kDataIndex).store(data);
   slot_at(T::kHolderIndex).store(holder);

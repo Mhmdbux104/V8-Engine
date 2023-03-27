@@ -3311,7 +3311,7 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
 
   Label profiler_enabled, done_api_call;
   __ cmpb(__ ExternalReferenceAsOperand(
-              ExternalReference::is_profiling_address(isolate), eax),
+              ExternalReference::execution_mode_address(isolate), eax),
           Immediate(0));
   __ j(not_zero, &profiler_enabled);
 #ifdef V8_RUNTIME_CALL_STATS
@@ -3562,7 +3562,7 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
 
   __ pop(scratch);  // Pop return address to extend the frame.
   __ push(receiver);
-  __ push(FieldOperand(callback, AccessorInfo::kDataOffset));
+  __ push(callback);
   __ PushRoot(RootIndex::kUndefinedValue);  // ReturnValue
   // ReturnValue default value
   __ PushRoot(RootIndex::kUndefinedValue);

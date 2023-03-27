@@ -46,7 +46,7 @@
 #include "src/common/globals.h"
 #include "src/compiler-dispatcher/lazy-compile-dispatcher.h"
 #include "src/date/date.h"
-#include "src/debug/liveedit.h"
+#include "src/debug/debug.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/embedder-state.h"
 #include "src/execution/execution.h"
@@ -5482,7 +5482,7 @@ MaybeLocal<Object> Function::NewInstanceWithSideEffectType(
   static_assert(sizeof(v8::Local<v8::Value>) == sizeof(i::Handle<i::Object>));
   bool should_set_has_no_side_effect =
       side_effect_type == SideEffectType::kHasNoSideEffect &&
-      i_isolate->debug_execution_mode() == i::DebugInfo::kSideEffects;
+      i_isolate->should_check_side_effects();
   if (should_set_has_no_side_effect) {
     CHECK(self->IsJSFunction() &&
           i::JSFunction::cast(*self).shared().IsApiFunction());
@@ -5491,8 +5491,9 @@ MaybeLocal<Object> Function::NewInstanceWithSideEffectType(
             kAcquireLoad);
     if (obj.IsCallHandlerInfo()) {
       i::CallHandlerInfo handler_info = i::CallHandlerInfo::cast(obj);
-      if (!handler_info.IsSideEffectFreeCallHandlerInfo()) {
-        handler_info.SetNextCallHasNoSideEffect();
+      if (handler_info.IsSideEffectCallHandlerInfo()) {
+        i_isolate->debug()->IgnoreSideEffectsOnNextCallTo(
+            handle(handler_info, i_isolate));
       }
     }
   }
@@ -5500,21 +5501,6 @@ MaybeLocal<Object> Function::NewInstanceWithSideEffectType(
   Local<Object> result;
   has_pending_exception = !ToLocal<Object>(
       i::Execution::New(i_isolate, self, self, argc, args), &result);
-  if (should_set_has_no_side_effect) {
-    i::Object obj =
-        i::JSFunction::cast(*self).shared().get_api_func_data().call_code(
-            kAcquireLoad);
-    if (obj.IsCallHandlerInfo()) {
-      i::CallHandlerInfo handler_info = i::CallHandlerInfo::cast(obj);
-      if (has_pending_exception) {
-        // Restore the map if an exception prevented restoration.
-        handler_info.NextCallHasNoSideEffect();
-      } else {
-        DCHECK(handler_info.IsSideEffectCallHandlerInfo() ||
-               handler_info.IsSideEffectFreeCallHandlerInfo());
-      }
-    }
-  }
   RETURN_ON_FAILED_EXECUTION(Object);
   RETURN_ESCAPED(result);
 }
@@ -11336,6 +11322,27 @@ void InvokeAccessorGetterCallback(
   // Leaving JavaScript.
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
   RCS_SCOPE(i_isolate, RuntimeCallCounterId::kAccessorGetterCallback);
+
+  if (V8_UNLIKELY(i_isolate->should_check_side_effects())) {
+    i::Handle<Object> receiver_check_unsupported;
+    i::Handle<HeapObject> info_object = i::Handle<HeapObject>::cast(
+        Utils::OpenHandle(*info.AccessorOrInterceptorInfo()));
+
+    if (info_object->IsAccessorInfo()) {
+      if (!i_isolate->debug()->PerformSideEffectCheckForAccessor(
+              i::Handle<AccessorInfo>::cast(info_object),
+              receiver_check_unsupported, ACCESSOR_GETTER)) {
+        return;
+      }
+
+    } else {
+      DCHECK(info_object->IsInterceptorInfo());
+      if (!i_isolate->debug()->PerformSideEffectCheckForInterceptor(
+              i::Handle<InterceptorInfo>::cast(info_object))) {
+        return;
+      }
+    }
+  }
   Address getter_address = reinterpret_cast<Address>(getter);
   ExternalCallbackScope call_scope(i_isolate, getter_address);
   getter(property, info);
@@ -11345,6 +11352,16 @@ void InvokeFunctionCallback(const v8::FunctionCallbackInfo<v8::Value>& info,
                             v8::FunctionCallback callback) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
   RCS_SCOPE(i_isolate, RuntimeCallCounterId::kFunctionCallback);
+  if (V8_UNLIKELY(i_isolate->should_check_side_effects())) {
+    i::Handle<HeapObject> info_object =
+        i::Handle<HeapObject>::cast(Utils::OpenHandle(*info.CallHandlerInfo()));
+
+    DCHECK(info_object->IsCallHandlerInfo());
+    if (!i_isolate->debug()->PerformSideEffectCheckForCallback(
+            i::Handle<CallHandlerInfo>::cast(info_object))) {
+      return;
+    }
+  }
   Address callback_address = reinterpret_cast<Address>(callback);
   ExternalCallbackScope call_scope(i_isolate, callback_address);
   callback(info);

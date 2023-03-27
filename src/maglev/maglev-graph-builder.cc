@@ -2492,7 +2492,7 @@ ReduceResult MaglevGraphBuilder::TryBuildPropertyGetterCall(
         &function, ExternalReference::DIRECT_API_CALL);
     return BuildCallBuiltin<Builtin::kCallApiCallback>(
         {GetExternalConstant(reference), GetInt32Constant(0),
-         GetConstant(call_handler_info.data(broker())), api_holder, receiver});
+         GetConstant(call_handler_info), api_holder, receiver});
   }
 }
 

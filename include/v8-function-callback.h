@@ -123,6 +123,10 @@ class FunctionCallbackInfo {
   /** The ReturnValue for the call. */
   V8_INLINE ReturnValue<T> GetReturnValue() const;
 
+  V8_INLINE Local<v8::Data> CallHandlerInfo() const {
+    return Local<v8::Data>::FromSlot(&implicit_args_[kDataIndex]);
+  }
+
  private:
   friend class internal::FunctionCallbackArguments;
   friend class internal::CustomArguments<FunctionCallbackInfo>;
@@ -251,7 +255,15 @@ class PropertyCallbackInfo {
    */
   V8_INLINE bool ShouldThrowOnError() const;
 
+  V8_INLINE Local<v8::Data> AccessorOrInterceptorInfo() const {
+    return Local<v8::Data>::FromSlot(&args_[kDataIndex]);
+  }
+
  private:
+  // V8_INLINE internal::Address AccessorInfo() {
+  //   return args_[kDataIndex];
+  // }
+
   friend class MacroAssembler;
   friend class internal::PropertyCallbackArguments;
   friend class internal::CustomArguments<PropertyCallbackInfo>;
@@ -438,7 +450,12 @@ Local<Value> FunctionCallbackInfo<T>::NewTarget() const {
 
 template <typename T>
 Local<Value> FunctionCallbackInfo<T>::Data() const {
-  return Local<Value>::FromSlot(&implicit_args_[kDataIndex]);
+  // return Local<Value>::FromSlot(&implicit_args_[kDataIndex]);
+  using I = internal::Internals;
+  internal::Address call_handler_info = implicit_args_[kDataIndex];
+  internal::Address data = I::ReadTaggedPointerField(
+      call_handler_info, I::kCallHandlerInfoInfoDataOffset);
+  return Local<Value>::New(GetIsolate(), reinterpret_cast<Value*>(&data));
 }
 
 template <typename T>
@@ -468,7 +485,12 @@ Isolate* PropertyCallbackInfo<T>::GetIsolate() const {
 
 template <typename T>
 Local<Value> PropertyCallbackInfo<T>::Data() const {
-  return Local<Value>::FromSlot(&args_[kDataIndex]);
+  // return Local<Value>::FromSlot(&args_[kDataIndex]);
+  using I = internal::Internals;
+  internal::Address accessor_info = args_[kDataIndex];
+  internal::Address data = I::ReadTaggedPointerField(
+      accessor_info, I::kAccessorOrInterceptorInfoDataOffset);
+  return Local<Value>::New(GetIsolate(), reinterpret_cast<Value*>(&data));
 }
 
 template <typename T>

@@ -7764,18 +7764,15 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     Node* function_template_info = gasm_->Load(
         MachineType::TaggedPointer(), shared_function_info,
         wasm::ObjectAccess::ToTagged(SharedFunctionInfo::kFunctionDataOffset));
-    Node* call_code = gasm_->Load(
+    Node* call_handler_info = gasm_->Load(
         MachineType::TaggedPointer(), function_template_info,
         wasm::ObjectAccess::ToTagged(FunctionTemplateInfo::kCallCodeOffset));
-    Node* api_data_argument =
-        gasm_->Load(MachineType::TaggedPointer(), call_code,
-                    wasm::ObjectAccess::ToTagged(CallHandlerInfo::kDataOffset));
 
     FastApiCallFunctionVector fast_api_call_function_vector(mcgraph()->zone());
     fast_api_call_function_vector.push_back({c_address, c_signature});
     Node* call = fast_api_call::BuildFastApiCall(
         target->GetIsolate(), graph(), gasm_.get(),
-        fast_api_call_function_vector, c_signature, api_data_argument,
+        fast_api_call_function_vector, c_signature, call_handler_info,
         // Load and convert parameters passed to C function
         [this, c_signature, receiver_node](
             int param_index,

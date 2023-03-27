@@ -10218,9 +10218,7 @@ TNode<Object> CodeStubAssembler::CallGetterIfAccessor(
 
       BIND(&if_function_template_info);
       {
-        Label runtime(this, Label::kDeferred);
         Label use_cached_property(this);
-        GotoIf(IsSideEffectFreeDebuggingActive(), &runtime);
         TNode<HeapObject> cached_property_name = LoadObjectField<HeapObject>(
             getter, FunctionTemplateInfo::kCachedPropertyNameOffset);
 
@@ -10242,13 +10240,6 @@ TNode<Object> CodeStubAssembler::CallGetterIfAccessor(
 
           var_value = GetProperty(context, holder, cached_property_name);
 
-          Goto(&done);
-        }
-
-        BIND(&runtime);
-        {
-          var_value = CallRuntime(Runtime::kGetProperty, context, holder, name,
-                                  receiver);
           Goto(&done);
         }
       }
@@ -15494,17 +15485,6 @@ TNode<BoolT> CodeStubAssembler::IsDebugActive() {
   return Word32NotEqual(is_debug_active, Int32Constant(0));
 }
 
-TNode<BoolT> CodeStubAssembler::IsSideEffectFreeDebuggingActive() {
-  TNode<Uint8T> debug_execution_mode = Load<Uint8T>(ExternalConstant(
-      ExternalReference::debug_execution_mode_address(isolate())));
-
-  TNode<BoolT> is_active =
-      Word32Equal(debug_execution_mode,
-                  Int32Constant(DebugInfo::ExecutionMode::kSideEffects));
-
-  return is_active;
-}
-
 TNode<BoolT> CodeStubAssembler::HasAsyncEventDelegate() {
   const TNode<RawPtrT> async_event_delegate = Load<RawPtrT>(ExternalConstant(
       ExternalReference::async_event_delegate_address(isolate())));
@@ -15930,14 +15910,14 @@ void CodeStubAssembler::PerformStackCheck(TNode<Context> context) {
 
 TNode<Object> CodeStubAssembler::CallApiCallback(
     TNode<Object> context, TNode<RawPtrT> callback, TNode<Int32T> argc,
-    TNode<Object> data, TNode<Object> holder, TNode<Object> receiver) {
+    TNode<CallHandlerInfo> data, TNode<Object> holder, TNode<Object> receiver) {
   Callable callable = CodeFactory::CallApiCallback(isolate());
   return CallStub(callable, context, callback, argc, data, holder, receiver);
 }
 
 TNode<Object> CodeStubAssembler::CallApiCallback(
     TNode<Object> context, TNode<RawPtrT> callback, TNode<Int32T> argc,
-    TNode<Object> data, TNode<Object> holder, TNode<Object> receiver,
+    TNode<CallHandlerInfo> data, TNode<Object> holder, TNode<Object> receiver,
     TNode<Object> value) {
   Callable callable = CodeFactory::CallApiCallback(isolate());
   return CallStub(callable, context, callback, argc, data, holder, receiver,

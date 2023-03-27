@@ -1572,9 +1572,9 @@ HolderLookupResult FunctionTemplateInfoRef::LookupHolderOfExpectedType(
                             prototype.AsJSObject());
 }
 
-ObjectRef CallHandlerInfoRef::data(JSHeapBroker* broker) const {
-  return MakeRefAssumeMemoryFence(broker, object()->data());
-}
+// ObjectRef CallHandlerInfoRef::data(JSHeapBroker* broker) const {
+//   return MakeRefAssumeMemoryFence(broker, object()->data());
+// }
 
 HEAP_ACCESSOR_C(ScopeInfo, int, ContextLength)
 HEAP_ACCESSOR_C(ScopeInfo, bool, HasContextExtensionSlot)

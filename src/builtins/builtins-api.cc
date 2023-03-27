@@ -106,10 +106,9 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> HandleApiCallHelper(
   if (!raw_call_data.IsUndefined(isolate)) {
     DCHECK(raw_call_data.IsCallHandlerInfo());
     CallHandlerInfo call_data = CallHandlerInfo::cast(raw_call_data);
-    Object data_obj = call_data.data();
 
-    FunctionCallbackArguments custom(isolate, data_obj, raw_holder, *new_target,
-                                     argv, argc);
+    FunctionCallbackArguments custom(isolate, call_data, raw_holder,
+                                     *new_target, argv, argc);
     Handle<Object> result = custom.Call(call_data);
 
     RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate, Object);
@@ -243,7 +242,7 @@ V8_WARN_UNUSED_RESULT static Object HandleApiCallAsFunctionOrConstructor(
   Object result;
   {
     HandleScope scope(isolate);
-    FunctionCallbackArguments custom(isolate, call_data.data(), obj, new_target,
+    FunctionCallbackArguments custom(isolate, call_data, obj, new_target,
                                      args.address_of_first_argument(),
                                      args.length() - 1);
     Handle<Object> result_handle = custom.Call(call_data);
