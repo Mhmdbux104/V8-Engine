@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90310e40_044bae7b",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-27T10:24:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd2484f8_77269721",
+      "range": {
+        "startLine": 169,
+        "startChar": 22,
+        "endLine": 169,
+        "endChar": 50
+      },
+      "revId": "2c348a18b29c2b40234faae3f5941c391b55eebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "888fa244_e2e6a135",
@@ -129,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e8c9c6_edbdf5ce",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-27T10:24:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78c21c88_74635462",
+      "range": {
+        "startLine": 210,
+        "startChar": 26,
+        "endLine": 212,
+        "endChar": 68
+      },
+      "revId": "2c348a18b29c2b40234faae3f5941c391b55eebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5582c332_00951709",
@@ -160,6 +208,24 @@
       "side": 1,
       "message": "Do we have a check in DEBUG mode, that all deopting nodes have had their deopt infos set up? If not, I think it would make sense to add such DHECK.",
       "parentUuid": "5582c332_00951709",
+      "revId": "2c348a18b29c2b40234faae3f5941c391b55eebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c616f413_f089d827",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-27T10:24:54Z",
+      "side": 1,
+      "message": "Good point, though I realised that CheckedSmiTagFloat64 will anyway deopt for the hole NaN, so I don\u0027t need the extra check.",
+      "parentUuid": "3cc70a4b_0b937516",
       "revId": "2c348a18b29c2b40234faae3f5941c391b55eebf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
