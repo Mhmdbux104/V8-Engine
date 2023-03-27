@@ -301,8 +301,6 @@ class NewSpace : NON_EXPORTED_BASE(public SpaceWithLinearArea) {
 
   virtual void GarbageCollectionEpilogue() = 0;
 
-  virtual bool IsPromotionCandidate(const MemoryChunk* page) const = 0;
-
   virtual bool EnsureCurrentCapacity() = 0;
 
  protected:
@@ -501,8 +499,6 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
   void GarbageCollectionEpilogue() final;
 
   void ZapUnusedMemory();
-
-  bool IsPromotionCandidate(const MemoryChunk* page) const final;
 
   void MakeLinearAllocationAreaIterable() final;
 
@@ -780,10 +776,6 @@ class V8_EXPORT_PRIVATE PagedNewSpace final : public NewSpace {
 
   void GarbageCollectionEpilogue() final {
     paged_space_.GarbageCollectionEpilogue();
-  }
-
-  bool IsPromotionCandidate(const MemoryChunk* page) const final {
-    return true;
   }
 
   bool EnsureCurrentCapacity() final {

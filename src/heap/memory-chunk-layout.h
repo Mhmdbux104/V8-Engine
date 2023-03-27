@@ -68,7 +68,6 @@ class V8_EXPORT_PRIVATE MemoryChunkLayout {
     FIELD(CodeObjectRegistry*, CodeObjectRegistry),
     FIELD(PossiblyEmptyBuckets, PossiblyEmptyBuckets),
     FIELD(ActiveSystemPages*, ActiveSystemPages),
-    FIELD(size_t, WasUsedForAllocation),
     kMarkingBitmapOffset,
     kMemoryChunkHeaderSize =
         kMarkingBitmapOffset +

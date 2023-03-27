@@ -465,7 +465,6 @@ void NewSpace::VerifyTop() const {
 void NewSpace::PromotePageToOldSpace(Page* page) {
   DCHECK(!page->IsFlagSet(Page::PAGE_NEW_OLD_PROMOTION));
   DCHECK(page->InYoungGeneration());
-  page->ClearWasUsedForAllocation();
   RemovePage(page);
   Page* new_page = Page::ConvertNewToOld(page);
   DCHECK(!new_page->InYoungGeneration());
@@ -864,10 +863,6 @@ void SemiSpaceNewSpace::PromotePageInNewSpace(Page* page) {
   from_space_.RemovePage(page);
   to_space_.PrependPage(page);
   page->SetFlag(Page::PAGE_NEW_NEW_PROMOTION);
-}
-
-bool SemiSpaceNewSpace::IsPromotionCandidate(const MemoryChunk* page) const {
-  return !page->Contains(age_mark());
 }
 
 void SemiSpaceNewSpace::MakeLinearAllocationAreaIterable() {
