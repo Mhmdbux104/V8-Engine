@@ -299,7 +299,10 @@ ReadOnlySpace::ReadOnlySpace(Heap* heap)
 
 // Needs to be defined in the cc file to force the vtable to be emitted in
 // component builds.
-ReadOnlySpace::~ReadOnlySpace() = default;
+ReadOnlySpace::~ReadOnlySpace() {
+  // Too many read only pages allocated. Decrease kNumberOfReadOnlyPages.
+  CHECK_EQ(pre_allocated_pages_.size(), 0);
+}
 
 void SharedReadOnlySpace::TearDown(MemoryAllocator* memory_allocator) {
   // SharedReadOnlySpaces do not tear down their own pages since they are either
@@ -548,12 +551,23 @@ void ReadOnlySpace::FreeLinearAllocationArea() {
   limit_ = kNullAddress;
 }
 
-void ReadOnlySpace::EnsurePage() {
-  if (pages_.empty()) EnsureSpaceForAllocation(1);
+ReadOnlyPage* ReadOnlySpace::AllocatePage() {
+  return heap()->memory_allocator()->AllocateReadOnlyPage(this);
+}
+
+void ReadOnlySpace::Initialize() {
+#if V8_STATIC_ROOTS_BOOL || V8_STATIC_ROOT_GENERATION_BOOL
+  CHECK(pre_allocated_pages_.empty());
+  for (size_t i = 0; i < kNumberOfReadOnlyPages; ++i) {
+    pre_allocated_pages_.push_back(AllocatePage());
+  }
+  CHECK(pages_.empty());
+#endif
+  EnsureSpaceForAllocation(1);
   CHECK(!pages_.empty());
   // For all configurations where static roots are supported the read only roots
   // are currently allocated in the first page of the cage.
-  CHECK_IMPLIES(V8_STATIC_ROOTS_BOOL,
+  CHECK_IMPLIES(V8_STATIC_ROOTS_BOOL || V8_STATIC_ROOT_GENERATION_BOOL,
                 heap_->isolate()->cage_base() == pages_.back()->address());
 }
 
@@ -566,8 +580,16 @@ void ReadOnlySpace::EnsureSpaceForAllocation(int size_in_bytes) {
 
   FreeLinearAllocationArea();
 
-  BasicMemoryChunk* chunk =
-      heap()->memory_allocator()->AllocateReadOnlyPage(this);
+  BasicMemoryChunk* chunk;
+  if (!pre_allocated_pages_.empty()) {
+    chunk = pre_allocated_pages_.front();
+    pre_allocated_pages_.erase(pre_allocated_pages_.begin());
+  } else {
+    CHECK_WITH_MSG(
+        !(V8_STATIC_ROOT_GENERATION_BOOL || V8_STATIC_ROOTS_BOOL),
+        "Read only pages exhausted. Increase kNumberOfReadOnlyPages");
+    chunk = AllocatePage();
+  }
   capacity_ += AreaSize();
 
   accounting_stats_.IncreaseCapacity(chunk->area_size());

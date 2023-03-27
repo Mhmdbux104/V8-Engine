@@ -766,6 +766,7 @@ struct StaticReadOnlyRoot {
   static constexpr Tagged_t kNativeScopeInfo = 0x61f1;
   static constexpr Tagged_t kShadowRealmScopeInfo = 0x6209;
   static constexpr Tagged_t kWasmNull = 0xfffd;
+  static constexpr Tagged_t kReadOnlyHeapLimit = 0x73756c70;
 };
 
 static constexpr std::array<Tagged_t, 738> StaticReadOnlyRootsPointerTable = {

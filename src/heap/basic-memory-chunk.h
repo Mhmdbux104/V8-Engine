@@ -15,6 +15,7 @@
 #include "src/heap/marking.h"
 #include "src/heap/memory-chunk-layout.h"
 #include "src/objects/heap-object.h"
+#include "src/roots/static-roots.h"
 #include "src/utils/allocation.h"
 
 namespace v8 {
@@ -204,7 +205,14 @@ class BasicMemoryChunk {
   MainThreadFlags GetFlags() const { return main_thread_flags_; }
 
  private:
-  bool InReadOnlySpaceRaw() const { return IsFlagSet(READ_ONLY_HEAP); }
+  bool InReadOnlySpaceRaw() const {
+#if V8_STATIC_ROOTS_BOOL
+    return static_cast<Tagged_t>(reinterpret_cast<uintptr_t>(this)) <
+           StaticReadOnlyRoot::kReadOnlyHeapLimit;
+#else
+    return IsFlagSet(READ_ONLY_HEAP);
+#endif
+  }
 
  public:
   bool InReadOnlySpace() const {
@@ -213,7 +221,12 @@ class BasicMemoryChunk {
     // emitted after page initialization.
     SynchronizedHeapLoad();
 #endif
+#if V8_STATIC_ROOTS_BOOL
+    return static_cast<Tagged_t>(reinterpret_cast<uintptr_t>(this)) <
+           StaticReadOnlyRoot::kReadOnlyHeapLimit;
+#else
     return IsFlagSet(READ_ONLY_HEAP);
+#endif
   }
 
   bool NeverEvacuate() const { return IsFlagSet(NEVER_EVACUATE); }

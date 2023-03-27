@@ -101,7 +101,7 @@ void ReadOnlyHeap::SetUp(Isolate* isolate,
       ro_heap = CreateInitalHeapForBootstrapping(isolate, artifacts);
 
       // Ensure the first read-only page ends up first in the cage.
-      ro_heap->read_only_space()->EnsurePage();
+      ro_heap->read_only_space()->Initialize();
       artifacts->VerifyChecksum(read_only_snapshot_data, true);
     }
   } else {

@@ -96,12 +96,12 @@ void StaticRootsTableGen::write(Isolate* isolate, const char* file) {
   const auto size = static_cast<int>(RootIndex::kReadOnlyRootsCount);
   StaticRootsTableGenImpl gen(isolate);
 
+  static const char* kPreString = "  static constexpr Tagged_t k";
   for (auto& entry : gen.sorted_roots()) {
     Tagged_t ptr = entry.first;
     const std::list<RootIndex>& roots = entry.second;
 
     for (RootIndex root : roots) {
-      static const char* kPreString = "  static constexpr Tagged_t k";
       const std::string& name = gen.camel_name(root);
       size_t ptr_len = ceil(log2(ptr) / 4.0);
       // Full line is: "kPreString|name = 0x.....;"
@@ -111,6 +111,11 @@ void StaticRootsTableGen::write(Isolate* isolate, const char* file) {
       out << " 0x" << std::hex << ptr << std::dec << ";\n";
     }
   }
+  out << "\n";
+  Tagged_t ptr = V8HeapCompressionScheme::CompressAny(
+      isolate->read_only_heap()->read_only_space()->top());
+  out << kPreString << "ReadOnlyHeapLimit = "
+      << " 0x" << std::hex << ptr << std::dec << ";\n";
   out << "};\n";
 
   // Output in order of roots table

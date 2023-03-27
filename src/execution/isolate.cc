@@ -4122,6 +4122,10 @@ void Isolate::VerifyStaticRoots() {
     CHECK_WITH_MSG(the_root == ptr, STATIC_ROOTS_FAILED_MSG);
     ++idx;
   }
+  CHECK_WITH_MSG(V8HeapCompressionScheme::CompressAny(
+                     read_only_heap()->read_only_space()->top()) ==
+                     StaticReadOnlyRoot::kReadOnlyHeapLimit,
+                 STATIC_ROOTS_FAILED_MSG);
 
   idx = RootIndex::kFirstReadOnlyRoot;
 #define CHECK_NAME(_1, _2, CamelName)                                     \

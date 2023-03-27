@@ -237,7 +237,9 @@ class ReadOnlySpace : public BaseSpace {
   Address FirstPageAddress() const { return pages_.front()->address(); }
 
   // Ensure the read only space has at least one allocated page
-  void EnsurePage();
+  void Initialize();
+
+  Address top() { return top_; }
 
  protected:
   friend class SingleCopyReadOnlyArtifacts;
@@ -255,6 +257,15 @@ class ReadOnlySpace : public BaseSpace {
   Address top_;
   Address limit_;
 
+#if V8_STATIC_ROOTS_BOOL || V8_STATIC_ROOT_GENERATION_BOOL
+  constexpr static size_t kNumberOfReadOnlyPages =
+#ifdef DEBUG
+      5;
+#else
+      2;
+#endif
+#endif
+
  private:
   // Unseal the space after it has been sealed, by making it writable.
   void Unseal();
@@ -271,8 +282,11 @@ class ReadOnlySpace : public BaseSpace {
   void EnsureSpaceForAllocation(int size_in_bytes);
   void FreeLinearAllocationArea();
 
+  ReadOnlyPage* AllocatePage();
+
   size_t capacity_;
   const size_t area_size_;
+  std::vector<ReadOnlyPage*> pre_allocated_pages_;
 
   friend class Heap;
   friend class ReadOnlySerializer;  // For Unseal.
