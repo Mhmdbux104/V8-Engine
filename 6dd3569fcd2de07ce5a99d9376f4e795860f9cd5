@@ -349,6 +349,30 @@
       },
       "revId": "6dd3569fcd2de07ce5a99d9376f4e795860f9cd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a40d5316_7ce6ab12",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-27T15:03:00Z",
+      "side": 1,
+      "message": "Mmmh, I\u0027m not sure there is really a difference between inputs and uses. In both cases, what I really want is a `.contains`.\nAlso, `Float64` does indeed mean `OnlyFloat64`, but `Float64 (+Int32)` (or `.contains(Float64)`) does not mean `Possibly Float64` because \"possibly\" implies \"but maybe not\", which is not the case here. What about:\n```\n    //        Inputs repr      |     Uses repr         |   phi repr\n    //  -----------------------+-----------------------+------------------\n    //       Only Int32        |       Only Int32      |     Int32\n    //   At least one Float64  |      Only Float64     |    Float64\n    //       Only Int32        |  At least one Float64 |    Float64\n    //  -----------------------+-----------------------+------------------\n    //   At least one Float64  |  At least one Int32   |     Tagged\n ```",
+      "parentUuid": "d6110fe4_4c325edc",
+      "range": {
+        "startLine": 106,
+        "startChar": 63,
+        "endLine": 106,
+        "endChar": 72
+      },
+      "revId": "6dd3569fcd2de07ce5a99d9376f4e795860f9cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
