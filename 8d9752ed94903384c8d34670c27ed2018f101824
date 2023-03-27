@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "8d9752ed94903384c8d34670c27ed2018f101824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a9c83a_86940921",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-27T15:43:36Z",
+      "side": 1,
+      "message": "lgtm\n\nShould we do something similar for concurrent marking as well? Full GCs may require large arrays but might still be worth it.\n\nAlso, do you think this is good enough or should we replace it with a flat_map once available?",
+      "revId": "8d9752ed94903384c8d34670c27ed2018f101824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cdc585b_7af2d7de",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5844,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-27T15:43:36Z",
+      "side": 1,
+      "message": "Can we move flushing the live bytes to the Visitor\u0027s `Finalize` and have the marking state dtor only DCHECK that the array is \"empty\"?",
+      "range": {
+        "startLine": 5844,
+        "startChar": 55,
+        "endLine": 5844,
+        "endChar": 63
+      },
+      "revId": "8d9752ed94903384c8d34670c27ed2018f101824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
