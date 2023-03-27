@@ -16,6 +16,24 @@
       "message": "It feels not worth to keep this. We would have to check this additional scope as well now, basically duplicating parts of HandleBase::IsHandleDereferenceAllowed. It feels better to rely on the \"handle deref\" DCHECK + TSAN.",
       "revId": "c8f2e6e24abc2b444345c7b2ff50baaa9173cfba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02aaf8cd_684837fe",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-27T08:26:43Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "07665042_dcb02361",
+      "revId": "c8f2e6e24abc2b444345c7b2ff50baaa9173cfba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
