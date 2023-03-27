@@ -159,10 +159,9 @@ Reduction WasmLoadElimination::ReduceWasmStructGet(Node* node) {
   if (struct_type == wasm::kWasmNullRef) {
     return NoChange();
   }
-  // The node is in unreachable code if its input is uninhabitable (bottom or
-  // ref none type).
-  if (struct_type.is_bottom() ||
-      struct_type.is_reference_to(wasm::HeapType::kNone)) {
+  // The node is in unreachable code if its input is uninhabited (bottom or
+  // (ref none)).
+  if (struct_type.is_uninhabited()) {
     Node* unreachable =
         graph()->NewNode(jsgraph()->common()->Unreachable(), effect, control);
     MachineRepresentation rep =
@@ -174,8 +173,8 @@ Reduction WasmLoadElimination::ReduceWasmStructGet(Node* node) {
     node->Kill();
     return Replace(dead_value);
   }
-  // If the input type is not (ref null? none) or bottom, we can't have type
-  // inconsistencies and therefore the field may not be in the wrong half-state.
+  // If the input type is not uninhabited, we can't have type inconsistencies
+  // and therefore the field may not be in the wrong half-state.
   DCHECK(!NodeProperties::GetType(node).AsWasm().type.is_bottom());
   DCHECK((is_mutable ? &state->immutable_state : &state->mutable_state)
              ->LookupField(field_info.field_index, object)
@@ -226,9 +225,8 @@ Reduction WasmLoadElimination::ReduceWasmStructSet(Node* node) {
     return NoChange();
   }
 
-  // The struct.set is unreachable if its input struct is an uninhabitable type.
-  if (struct_type.is_bottom() ||
-      struct_type.is_reference_to(wasm::HeapType::kNone)) {
+  // The struct.set is unreachable if its input struct is an uninhabited type.
+  if (struct_type.is_uninhabited()) {
     Node* unreachable =
         graph()->NewNode(jsgraph()->common()->Unreachable(), effect, control);
     ReplaceWithValue(node, unreachable, unreachable, control);
