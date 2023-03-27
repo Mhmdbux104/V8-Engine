@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "153f6bad_c3499f76",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-27T18:56:31Z",
+      "side": 1,
+      "message": "Outdated.",
+      "parentUuid": "8938420b_2444bd4f",
+      "revId": "14dd5903f5f9ae3684fad0861e158bfff3db2206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad2aae28_f3a3030e",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-03-27T12:44:46Z",
       "side": 1,
       "message": "Nit: I don\u0027t think we have exclusive access here, right? We have a shared lock which guarantees us that no concurrent modification happens.",
+      "revId": "14dd5903f5f9ae3684fad0861e158bfff3db2206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9b4322f_a2dee2a5",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-27T18:56:31Z",
+      "side": 1,
+      "message": "Updated that comment on the shared (pun intended) implementation.",
+      "parentUuid": "ad2aae28_f3a3030e",
       "revId": "14dd5903f5f9ae3684fad0861e158bfff3db2206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
