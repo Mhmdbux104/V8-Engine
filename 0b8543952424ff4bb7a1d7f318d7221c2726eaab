@@ -16,6 +16,29 @@
       "message": "Thanks for reviewing, Jakob!",
       "revId": "0b8543952424ff4bb7a1d7f318d7221c2726eaab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c2ee005_6c0cc792",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-27T13:53:26Z",
+      "side": 1,
+      "message": "instead of passing this into SnapshotCreator, could we assume it\u0027s always non-owning and call isolate-\u003eDispose() explicitly in this method?",
+      "range": {
+        "startLine": 758,
+        "startChar": 66,
+        "endLine": 758,
+        "endChar": 78
+      },
+      "revId": "0b8543952424ff4bb7a1d7f318d7221c2726eaab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
