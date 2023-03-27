@@ -278,6 +278,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "208d1248_9099898a",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-27T12:40:07Z",
+      "side": 1,
+      "message": "Locally, I see that the load doesn\u0027t show up significantly.",
+      "parentUuid": "1be11e45_b3a48df9",
+      "range": {
+        "startLine": 693,
+        "startChar": 28,
+        "endLine": 693,
+        "endChar": 31
+      },
+      "revId": "c9a5853b5947a8cbfaf74f903d2fb56226b75f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef0c1c74_2a8650f0",

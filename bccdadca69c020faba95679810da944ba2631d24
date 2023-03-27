@@ -56,6 +56,29 @@
       },
       "revId": "bccdadca69c020faba95679810da944ba2631d24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25748105_31f38fbc",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-27T12:40:07Z",
+      "side": 1,
+      "message": "This adds back the synchronized live byte counter. I will address this in a follow up.",
+      "range": {
+        "startLine": 695,
+        "startChar": 45,
+        "endLine": 695,
+        "endChar": 63
+      },
+      "revId": "bccdadca69c020faba95679810da944ba2631d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
