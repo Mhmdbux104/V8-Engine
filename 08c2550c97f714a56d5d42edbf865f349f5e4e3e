@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acc0c5dc_dce9cc11",
+        "filename": "src/api/api.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 11435,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-27T13:49:34Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to hold in our cctests.",
+      "parentUuid": "1e7d8a4e_54490412",
+      "revId": "08c2550c97f714a56d5d42edbf865f349f5e4e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a634a88_4bb1d793",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0be3b89_12f74d27",
+        "filename": "src/api/api.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 11446,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-27T13:49:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a634a88_4bb1d793",
+      "revId": "08c2550c97f714a56d5d42edbf865f349f5e4e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6643add1_736e3091",
@@ -82,6 +118,30 @@
       "writtenOn": "2023-03-27T13:27:46Z",
       "side": 1,
       "message": "Here and below: `SLOW_DCHECK` might be a better choice here but I\u0027ll leave it up to Wasm owners.",
+      "range": {
+        "startLine": 176,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 10
+      },
+      "revId": "08c2550c97f714a56d5d42edbf865f349f5e4e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08e69b01_224b72cb",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-27T13:49:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6643add1_736e3091",
       "range": {
         "startLine": 176,
         "startChar": 4,
