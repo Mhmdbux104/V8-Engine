@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "71b8fc78_5f0e13bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-27T12:44:46Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "5115055c_00ebecf2",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "51d8202417bbad51a55602dff8ea64c7750dde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d91f1991_40567477",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "+1.\nThat would seem to be less error prone for the future, and I\u0027m always in favor of reducing code duplication.\n\nPerhaps we could also DCHECK that the lock is omitted only on main thread.",
       "parentUuid": "bbdb5c92_3b520a6c",
+      "range": {
+        "startLine": 793,
+        "startChar": 8,
+        "endLine": 793,
+        "endChar": 30
+      },
+      "revId": "51d8202417bbad51a55602dff8ea64c7750dde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3797a186_2e93302a",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-27T12:44:46Z",
+      "side": 1,
+      "message": "+1 in general to the idea of sharing code. I am not sure about sharing this code in the HeapVisitor though, as it may be helpful to limit the HeapVisitor to simply iterate outgoing pointers. We could introduce `ShouldVisitStringsLocked()` in a class derived from HeapVisitor that allows to handle concurrent shape changes, etc.",
+      "parentUuid": "4509d633_d884f914",
       "range": {
         "startLine": 793,
         "startChar": 8,

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07f2dcca_1c910bbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-27T12:44:46Z",
+      "side": 1,
+      "message": "Cool! LGTM",
+      "revId": "14dd5903f5f9ae3684fad0861e158bfff3db2206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8938420b_2444bd4f",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-27T12:44:46Z",
+      "side": 1,
+      "message": "Nit: TypeName here similar to the other comments?",
+      "revId": "14dd5903f5f9ae3684fad0861e158bfff3db2206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad2aae28_f3a3030e",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-27T12:44:46Z",
+      "side": 1,
+      "message": "Nit: I don\u0027t think we have exclusive access here, right? We have a shared lock which guarantees us that no concurrent modification happens.",
+      "revId": "14dd5903f5f9ae3684fad0861e158bfff3db2206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
