@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc78582a_d07a16d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-27T18:44:18Z",
+      "side": 1,
+      "message": "ptal\n\nThe sweeper CL could reuse these parts here without modification, I think.",
+      "revId": "8120c9f66dea6f98de880427367bc10eeec2e048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
