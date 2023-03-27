@@ -301,6 +301,30 @@
       },
       "revId": "6dd3569fcd2de07ce5a99d9376f4e795860f9cd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8100a56a_ccbe8db5",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-27T14:19:32Z",
+      "side": 1,
+      "message": "That\u0027s right, but it doesn\u0027t matter in the table below: in the cases where we do untag, there is no ambiguity. Actually, it might be clearer if I update the table below as:\n```\n//        Inputs repr      |     Use repr          |   phi repr\n//  -----------------------+-----------------------+------------------\n//   .contains_only(Int32) | .contains_only(Int32) |     Int32\n//     .contains(Float64)  |.contains_only(Float64)|    Float64\n//   .contains_only(Int32) |   .contains(Float64)  |    Float64\n//  -----------------------+-----------------------+------------------\n```\nSo that there is no more weird `(+xxx)` representation.",
+      "parentUuid": "5fc33b6c_73b082fa",
+      "range": {
+        "startLine": 106,
+        "startChar": 63,
+        "endLine": 106,
+        "endChar": 72
+      },
+      "revId": "6dd3569fcd2de07ce5a99d9376f4e795860f9cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
