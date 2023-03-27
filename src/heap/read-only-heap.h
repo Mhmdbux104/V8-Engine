@@ -104,6 +104,10 @@ class ReadOnlyHeap {
 
   bool roots_init_complete() const { return roots_init_complete_; }
 
+#ifdef V8_STATIC_READ_ONLY_HEAP_LIMIT_GENERATION_BOOL
+  Tagged_t read_only_root_limit_ = -1;
+#endif
+
  protected:
   friend class ReadOnlyArtifacts;
   friend class PointerCompressedReadOnlyArtifacts;

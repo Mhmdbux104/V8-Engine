@@ -4189,7 +4189,6 @@ void Isolate::VerifyStaticRoots() {
       v8::internal::Internals::GetRoot(reinterpret_cast<v8::Isolate*>(this),
                                        static_cast<int>(RootIndex::kNullValue)),
       ReadOnlyRoots(this).null_value().ptr());
-#undef STATIC_ROOTS_FAILED_MSG
 #endif  // V8_STATIC_ROOTS_BOOL
 }
 
@@ -4587,6 +4586,13 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   DCHECK_IMPLIES(heap()->new_space(), heap()->new_space()->Size() == 0);
   DCHECK_IMPLIES(heap()->new_lo_space(), heap()->new_lo_space()->Size() == 0);
   DCHECK_EQ(heap()->gc_count(), 0);
+
+#if V8_STATIC_READ_ONLY_HEAP_LIMIT
+  CHECK_WITH_MSG(V8HeapCompressionScheme::CompressAny(
+                     read_only_heap()->read_only_space()->top()) ==
+                     StaticReadOnlyRoot::kReadOnlyHeapLimit,
+                 STATIC_ROOTS_FAILED_MSG);
+#endif
 
   initialized_ = true;
 

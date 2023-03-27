@@ -96,12 +96,12 @@ void StaticRootsTableGen::write(Isolate* isolate, const char* file) {
   const auto size = static_cast<int>(RootIndex::kReadOnlyRootsCount);
   StaticRootsTableGenImpl gen(isolate);
 
+  static const char* kPreString = "  static constexpr Tagged_t k";
   for (auto& entry : gen.sorted_roots()) {
     Tagged_t ptr = entry.first;
     const std::list<RootIndex>& roots = entry.second;
 
     for (RootIndex root : roots) {
-      static const char* kPreString = "  static constexpr Tagged_t k";
       const std::string& name = gen.camel_name(root);
       size_t ptr_len = ceil(log2(ptr) / 4.0);
       // Full line is: "kPreString|name = 0x.....;"
@@ -111,7 +111,20 @@ void StaticRootsTableGen::write(Isolate* isolate, const char* file) {
       out << " 0x" << std::hex << ptr << std::dec << ";\n";
     }
   }
-  out << "};\n";
+  out << "\n"
+      << "#if V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL\n"
+      << kPreString << "ReadOnlyHeapLimit = "
+      << " 0x" << std::hex << isolate->read_only_heap()->read_only_root_limit_
+      << std::dec << ";\n"
+      << "#endif\n"
+#if !V8_STATIC_READ_ONLY_HEAP_LIMIT_GENERATION_BOOL
+      << "  static_assert(!V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL, \"Heap limit "
+         "not valid since roots were generated with DEBUG enabled. Most likely "
+         "`tools/dev/gen-static-roots.py` should not use debug builds. Disable "
+         "V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL temporarily if you must "
+         "proceed.\");\n"
+#endif
+      << "};\n";
 
   // Output in order of roots table
   out << "\nstatic constexpr std::array<Tagged_t, " << size
