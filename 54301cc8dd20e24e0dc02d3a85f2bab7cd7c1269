@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c158372_89c8c136",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 6167,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-27T13:55:54Z",
+      "side": 1,
+      "message": "maybe typedef this (e.g. ValueRepresentationSet)?",
+      "range": {
+        "startLine": 6167,
+        "startChar": 2,
+        "endLine": 6167,
+        "endChar": 36
+      },
+      "revId": "54301cc8dd20e24e0dc02d3a85f2bab7cd7c1269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80b771da_4545b46e",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-27T13:55:54Z",
+      "side": 1,
+      "message": "might be worth adding a method to EnumSet, something like `contains_only` or similar",
+      "range": {
+        "startLine": 111,
+        "startChar": 20,
+        "endLine": 111,
+        "endChar": 22
+      },
+      "revId": "54301cc8dd20e24e0dc02d3a85f2bab7cd7c1269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
