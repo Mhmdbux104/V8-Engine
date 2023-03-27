@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8199ba23_2f6620ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-27T16:00:48Z",
+      "side": 1,
+      "message": "\u003e lgtm\n\u003e \n\u003e Should we do something similar for concurrent marking as well? Full GCs may require large arrays but might still be worth it.\n\u003e \n\nFull GCs require more investigation as heaps can get way larger on a regular basis.\n\n\u003e Also, do you think this is good enough or should we replace it with a flat_map once available?\n\nUp for experimentation. If flat_map is similarly fast, I\u0027d love to just replace it.",
+      "parentUuid": "39a9c83a_86940921",
+      "revId": "8d9752ed94903384c8d34670c27ed2018f101824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cdc585b_7af2d7de",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-03-27T15:43:36Z",
       "side": 1,
       "message": "Can we move flushing the live bytes to the Visitor\u0027s `Finalize` and have the marking state dtor only DCHECK that the array is \"empty\"?",
+      "range": {
+        "startLine": 5844,
+        "startChar": 55,
+        "endLine": 5844,
+        "endChar": 63
+      },
+      "revId": "8d9752ed94903384c8d34670c27ed2018f101824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4770e2f_e2e20ff1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5844,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-27T16:00:48Z",
+      "side": 1,
+      "message": "Why are we not using RAII for the whole `Finalize`? All callsites finalize exactly where we destroy the visitors.\n\nEstablishing empty state in std::array is non-trivial (memset) and checking in destructors means that we already assume those are correctly invoked.\n\n(Just noticed that we are not using the marking state in the concurrent young gen marker which is a mistake)",
+      "parentUuid": "2cdc585b_7af2d7de",
       "range": {
         "startLine": 5844,
         "startChar": 55,
