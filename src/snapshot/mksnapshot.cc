@@ -19,7 +19,6 @@
 #include "src/flags/flags.h"
 #include "src/snapshot/embedded/embedded-file-writer.h"
 #include "src/snapshot/snapshot.h"
-#include "src/snapshot/static-roots-gen.h"
 
 namespace {
 
@@ -291,10 +290,6 @@ int main(int argc, char** argv) {
       // is still alive (we called DisableEmbeddedBlobRefcounting above).
       // That's fine as far as the embedded file writer is concerned.
       WriteEmbeddedFile(&embedded_writer);
-
-      if (i::v8_flags.static_roots_src) {
-        i::StaticRootsTableGen::write(i_isolate, i::v8_flags.static_roots_src);
-      }
     }
 
     if (warmup_script) {

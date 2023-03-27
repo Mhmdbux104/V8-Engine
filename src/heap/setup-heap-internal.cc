@@ -671,7 +671,7 @@ bool Heap::CreateImportantReadOnlyObjects() {
   // For static roots we need the r/o space to have identical layout on all
   // compile targets. Varying objects are padded to their biggest size.
   auto StaticRootsEnsureAllocatedSize = [&](HeapObject obj, int required) {
-    if (V8_STATIC_ROOTS_BOOL || v8_flags.static_roots_src) {
+    if (V8_STATIC_ROOTS_BOOL || V8_STATIC_ROOT_GENERATION_BOOL) {
       if (required == obj.Size()) return;
       CHECK_LT(obj.Size(), required);
       int filler_size = required - obj.Size();

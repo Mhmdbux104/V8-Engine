@@ -25,6 +25,10 @@
 #include "src/snapshot/snapshot-compression.h"
 #endif
 
+#if V8_STATIC_ROOT_GENERATION_BOOL
+#include "src/snapshot/static-roots-gen.h"
+#endif
+
 namespace v8 {
 namespace internal {
 
@@ -761,6 +765,14 @@ v8::StartupData CreateSnapshotDataBlobInternal(
     }
     snapshot_creator.SetDefaultContext(context);
   }
+
+#if V8_STATIC_ROOT_GENERATION_BOOL
+  if (i::v8_flags.static_roots_src) {
+    StaticRootsTableGen::write(reinterpret_cast<Isolate*>(isolate),
+                               v8_flags.static_roots_src);
+  }
+#endif
+
   return snapshot_creator.CreateBlob(function_code_handling);
 }
 
