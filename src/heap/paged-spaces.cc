@@ -396,10 +396,8 @@ void PagedSpaceBase::SetLinearAllocationArea(Address top, Address limit,
   SetTopAndLimit(top, limit, end);
   if (top != kNullAddress && top != limit) {
     Page* page = Page::FromAllocationAreaAddress(top);
-    if (identity() == NEW_SPACE) {
-      page->MarkWasUsedForAllocation();
-    } else if (heap()->incremental_marking()->black_allocation()) {
-      DCHECK_NE(NEW_SPACE, identity());
+    if ((identity() != NEW_SPACE) &&
+        (heap()->incremental_marking()->black_allocation())) {
       page->CreateBlackArea(top, limit);
     }
   }
@@ -708,7 +706,6 @@ void PagedSpaceBase::Verify(Isolate* isolate,
   PtrComprCageBase cage_base(isolate);
   for (const Page* page : *this) {
     CHECK_EQ(page->owner(), this);
-    CHECK_IMPLIES(identity() != NEW_SPACE, !page->WasUsedForAllocation());
     visitor->VerifyPage(page);
 
     for (int i = 0; i < kNumTypes; i++) {
@@ -983,19 +980,27 @@ bool PagedSpaceBase::ContributeToSweepingMain(
     AllocationOrigin origin, GCTracer::Scope::ScopeId sweeping_scope_id,
     ThreadKind sweeping_scope_kind) {
   if (!heap()->sweeping_in_progress()) return false;
-  if (!heap()->sweeper()->AreSweeperTasksRunning() &&
-      heap()->sweeper()->IsSweepingDoneForSpace(identity()))
-    return false;
+
+  bool should_sweep = heap()->sweeper()->AreSweeperTasksRunning() ||
+                      !heap()->sweeper()->IsSweepingDoneForSpace(identity());
+  bool should_refill =
+      should_sweep ||
+      heap()->sweeper()->ShouldRefillFreelistForSpace(identity());
+  if (!should_refill) return false;
 
   TRACE_GC_EPOCH(heap()->tracer(), sweeping_scope_id, sweeping_scope_kind);
-  // Cleanup invalidated old-to-new refs for compaction space in the
-  // final atomic pause.
-  Sweeper::SweepingMode sweeping_mode =
-      is_compaction_space() ? Sweeper::SweepingMode::kEagerDuringGC
-                            : Sweeper::SweepingMode::kLazyOrConcurrent;
 
-  heap()->sweeper()->ParallelSweepSpace(identity(), sweeping_mode,
-                                        required_freed_bytes, max_pages);
+  if (should_sweep) {
+    // Cleanup invalidated old-to-new refs for compaction space in the
+    // final atomic pause.
+    Sweeper::SweepingMode sweeping_mode =
+        is_compaction_space() ? Sweeper::SweepingMode::kEagerDuringGC
+                              : Sweeper::SweepingMode::kLazyOrConcurrent;
+
+    heap()->sweeper()->ParallelSweepSpace(identity(), sweeping_mode,
+                                          required_freed_bytes, max_pages);
+  }
+
   RefillFreeList();
   return TryAllocationFromFreeListMain(size_in_bytes, origin);
 }
