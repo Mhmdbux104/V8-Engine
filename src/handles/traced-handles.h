@@ -76,6 +76,9 @@ class V8_EXPORT_PRIVATE TracedHandles final {
   void IterateAndMarkYoungRootsWithOldHosts(RootVisitor*);
   void IterateYoungRootsWithOldHostsForTesting(RootVisitor*);
 
+  void ComputeWeaknessAndIterateYoungObjects(WeakSlotCallback is_unmodified,
+                                             RootVisitor* visitor);
+
   size_t used_node_count() const;
   size_t total_size_bytes() const;
   size_t used_size_bytes() const;

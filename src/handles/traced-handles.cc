@@ -15,6 +15,7 @@
 #include "src/common/globals.h"
 #include "src/handles/handles.h"
 #include "src/heap/heap-write-barrier-inl.h"
+#include "src/objects/objects-inl.h"
 #include "src/objects/objects.h"
 #include "src/objects/visitors.h"
 
@@ -535,6 +536,9 @@ class TracedHandlesImpl final {
   void IterateAndMarkYoungRootsWithOldHosts(RootVisitor* visitor);
   void IterateYoungRootsWithOldHostsForTesting(RootVisitor* visitor);
 
+  void ComputeWeaknessAndIterateYoungObjects(WeakSlotCallback is_unmodified,
+                                             RootVisitor* visitor);
+
   size_t used_node_count() const { return used_nodes_; }
   size_t used_size_bytes() const { return sizeof(TracedNode) * used_nodes_; }
   size_t total_size_bytes() const { return block_size_bytes_; }
@@ -929,7 +933,7 @@ void TracedHandlesImpl::ProcessYoungObjects(
       if (!node->is_root()) {
         node->set_root(true);
         if (visitor) {
-          visitor->VisitRootPointer(Root::kGlobalHandles, nullptr,
+          visitor->VisitRootPointer(Root::kTracedHandles, nullptr,
                                     node->location());
         }
       }
@@ -998,6 +1002,47 @@ void TracedHandlesImpl::IterateYoungRootsWithOldHostsForTesting(
   }
 }
 
+void TracedHandlesImpl::ComputeWeaknessAndIterateYoungObjects(
+    WeakSlotCallback is_unmodified, RootVisitor* visitor) {
+  if (!v8_flags.reclaim_unmodified_wrappers) return;
+  auto* const handler = isolate_->heap()->GetEmbedderRootsHandler();
+  // Treat all objects as roots during incremental marking to avoid corrupting
+  // marking worklists.
+  const bool dont_compute_weakness = !handler || is_marking_;
+  if (dont_compute_weakness) {
+    for (TracedNode* node : young_nodes_) {
+      if (!node->is_in_use()) continue;
+      CHECK_IMPLIES(is_marking_, node->is_root());
+      if (!node->is_root()) continue;
+      visitor->VisitRootPointer(Root::kTracedHandles, nullptr,
+                                node->location());
+    }
+    return;
+  }
+
+  for (TracedNode* node : young_nodes_) {
+    if (!node->is_in_use()) continue;
+    DCHECK(node->is_root());
+
+    // First, update potentially visited slot.
+    const bool was_visited = visitor->UpdateVisitedSlot(node->location());
+
+    // Then check if the wrapper is unmodified and set root accordingly.
+    if (is_unmodified(node->location())) {
+      v8::Value* value = ToApi<v8::Value>(node->handle());
+      bool r = handler->IsRoot(
+          *reinterpret_cast<v8::TracedReference<v8::Value>*>(&value));
+      node->set_root(r);
+    }
+
+    // Visit the wrapper if it's root and was not visited.
+    if (!was_visited && node->is_root()) {
+      visitor->VisitRootPointer(Root::kTracedHandles, nullptr,
+                                node->location());
+    }
+  }
+}
+
 TracedHandles::TracedHandles(Isolate* isolate)
     : impl_(std::make_unique<TracedHandlesImpl>(isolate)) {}
 
@@ -1063,6 +1108,12 @@ void TracedHandles::IterateAndMarkYoungRootsWithOldHosts(RootVisitor* visitor) {
 void TracedHandles::IterateYoungRootsWithOldHostsForTesting(
     RootVisitor* visitor) {
   impl_->IterateYoungRootsWithOldHostsForTesting(visitor);
+}
+
+void TracedHandles::ComputeWeaknessAndIterateYoungObjects(
+    WeakSlotCallback is_unmodified, RootVisitor* visitor) {
+  impl_->ComputeWeaknessAndIterateYoungObjects(std::move(is_unmodified),
+                                               visitor);
 }
 
 size_t TracedHandles::used_node_count() const {

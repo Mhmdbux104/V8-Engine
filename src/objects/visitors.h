@@ -106,6 +106,9 @@ class RootVisitor {
   // Also used for marking up GC roots in heap snapshots.
   virtual void Synchronize(VisitorSynchronization::SyncTag tag) {}
 
+  // Returns whether slot was visited.
+  virtual bool UpdateVisitedSlot(FullObjectSlot) { return false; }
+
   static const char* RootName(Root root);
 
   // The type of collector that invokes this visitor. This is used by the

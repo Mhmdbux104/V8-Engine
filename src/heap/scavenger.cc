@@ -359,14 +359,6 @@ void ScavengerCollector::CollectGarbage() {
     RootScavengeVisitor root_scavenge_visitor(scavengers[kMainThreadId].get());
 
     {
-      // Identify weak unmodified handles. Requires an unmodified graph.
-      TRACE_GC(
-          heap_->tracer(),
-          GCTracer::Scope::SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY);
-      isolate_->traced_handles()->ComputeWeaknessForYoungObjects(
-          &JSObject::IsUnmodifiedApiObject);
-    }
-    {
       // Copy roots.
       TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE_ROOTS);
       // Scavenger treats all weak roots except for global handles as strong.
@@ -378,10 +370,12 @@ void ScavengerCollector::CollectGarbage() {
       if (V8_UNLIKELY(v8_flags.scavenge_separate_stack_scanning)) {
         options.Add(SkipRoot::kStack);
       }
+      // Iterate traced handles first since it requires an unmodified graph.
+      isolate_->traced_handles()->ComputeWeaknessAndIterateYoungObjects(
+          &JSObject::IsUnmodifiedApiObject, &root_scavenge_visitor);
       heap_->IterateRoots(&root_scavenge_visitor, options);
       isolate_->global_handles()->IterateYoungStrongAndDependentRoots(
           &root_scavenge_visitor);
-      isolate_->traced_handles()->IterateYoungRoots(&root_scavenge_visitor);
       scavengers[kMainThreadId]->Publish();
     }
     {
@@ -912,6 +906,21 @@ void RootScavengeVisitor::ScavengePointer(FullObjectSlot p) {
   if (Heap::InYoungGeneration(object)) {
     scavenger_->ScavengeObject(FullHeapObjectSlot(p), HeapObject::cast(object));
   }
+}
+
+bool RootScavengeVisitor::UpdateVisitedSlot(FullObjectSlot slot) {
+  // If the first word is a forwarding address, the object has already been
+  // copied.
+  Object object = *slot;
+  if (!object.IsHeapObject()) return false;
+
+  HeapObject heap_object = HeapObject::cast(object);
+  MapWord first_word = heap_object.map_word(kRelaxedLoad);
+  if (!first_word.IsForwardingAddress()) return false;
+
+  HeapObject dest = first_word.ToForwardingAddress(heap_object);
+  HeapObjectReference::Update(FullHeapObjectSlot(slot), dest);
+  return true;
 }
 
 RootScavengeVisitor::RootScavengeVisitor(Scavenger* scavenger)
