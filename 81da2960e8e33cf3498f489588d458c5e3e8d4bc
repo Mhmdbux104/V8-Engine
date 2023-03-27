@@ -68,6 +68,24 @@
       "parentUuid": "4111021d_03e3d285",
       "revId": "81da2960e8e33cf3498f489588d458c5e3e8d4bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "832e8984_e335ec24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-03-27T11:33:20Z",
+      "side": 1,
+      "message": "Hi @George, thank you very much for pointing out those issues! I have uploaded the patch set 3 that may fix them. Could you please help to verify if those issues still exist?",
+      "parentUuid": "43715449_1c42e6be",
+      "revId": "81da2960e8e33cf3498f489588d458c5e3e8d4bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
