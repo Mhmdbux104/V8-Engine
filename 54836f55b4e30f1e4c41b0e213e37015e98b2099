@@ -16,6 +16,23 @@
       "message": "PTAL, and let me know when you think we can land this.",
       "revId": "54836f55b4e30f1e4c41b0e213e37015e98b2099",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6623125f_93cfef1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-27T15:21:16Z",
+      "side": 1,
+      "message": "LGTM, after checking with partners that this won\u0027t cause avoidable friction.",
+      "revId": "54836f55b4e30f1e4c41b0e213e37015e98b2099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
