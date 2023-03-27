@@ -130,6 +130,18 @@ namespace internal {
 #define V8_STATIC_ROOT_GENERATION_BOOL false
 #endif
 
+#if !defined(DEBUG) && V8_STATIC_ROOTS_BOOL
+#define V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL true
+#else
+#define V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL false
+#endif
+
+#if !defined(DEBUG) && V8_STATIC_ROOT_GENERATION_BOOL
+#define V8_STATIC_READ_ONLY_HEAP_LIMIT_GENERATION_BOOL true
+#else
+#define V8_STATIC_READ_ONLY_HEAP_LIMIT_GENERATION_BOOL false
+#endif
+
 #ifdef V8_ENABLE_SANDBOX
 #define V8_ENABLE_SANDBOX_BOOL true
 #else

@@ -3657,6 +3657,7 @@ v8_header_set("v8_internal_headers") {
     "src/snapshot/snapshot.h",
     "src/snapshot/startup-deserializer.h",
     "src/snapshot/startup-serializer.h",
+    "src/snapshot/static-roots-gen.h",
     "src/strings/char-predicates-inl.h",
     "src/strings/char-predicates.h",
     "src/strings/string-builder-inl.h",
@@ -6422,7 +6423,6 @@ if (current_toolchain == v8_snapshot_toolchain) {
       "src/snapshot/mksnapshot.cc",
       "src/snapshot/snapshot-empty.cc",
       "src/snapshot/static-roots-gen.cc",
-      "src/snapshot/static-roots-gen.h",
     ]
 
     if (v8_control_flow_integrity) {
