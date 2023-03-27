@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ebada0e_340af75e",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-03-27T07:37:04Z",
+      "side": 1,
+      "message": "I moved the check before this.",
+      "parentUuid": "1b8c71e8_b42509ed",
+      "range": {
+        "startLine": 1035,
+        "startChar": 0,
+        "endLine": 1037,
+        "endChar": 52
+      },
+      "revId": "b73dc441d8ee8767ab2fa41b583e00c43675450f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d61532c_f5f5f526",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-03-24T08:26:41Z",
       "side": 1,
       "message": "`NoSymbol` is not quite accurate, as we only forbid the symbols that would make a number/string regexp-like. So how about `NumberStringNotRegexpLikeProtector`?",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 42
+      },
+      "revId": "b73dc441d8ee8767ab2fa41b583e00c43675450f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8baaf52_0516adbe",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-03-27T07:37:04Z",
+      "side": 1,
+      "message": "Nice name, I changed to you recommended one.",
+      "parentUuid": "1d61532c_f5f5f526",
       "range": {
         "startLine": 85,
         "startChar": 4,
