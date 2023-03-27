@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "291c0044_d8c4989c",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-27T12:47:57Z",
+      "side": 1,
+      "message": "On indeed, that\u0027s cleaner! Thanks :)",
+      "parentUuid": "77b4cab5_218b3ab8",
+      "range": {
+        "startLine": 451,
+        "startChar": 14,
+        "endLine": 451,
+        "endChar": 37
+      },
+      "revId": "6dd3569fcd2de07ce5a99d9376f4e795860f9cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05c916b0_72a3ab24",
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "Good idea, will do.",
       "parentUuid": "05c916b0_72a3ab24",
+      "range": {
+        "startLine": 6153,
+        "startChar": 13,
+        "endLine": 6153,
+        "endChar": 20
+      },
+      "revId": "6dd3569fcd2de07ce5a99d9376f4e795860f9cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b257c8f7_4965ce24",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 6153,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-27T12:47:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30c13441_45693d3d",
       "range": {
         "startLine": 6153,
         "startChar": 13,
@@ -149,6 +197,30 @@
       "side": 1,
       "message": "Ok, in that case I\u0027d avoid using the term \"optionally\" since it implies some sort of asymmetry that isn\u0027t there. This should be `Float64|Int32`.",
       "parentUuid": "1dab37b7_a691404d",
+      "range": {
+        "startLine": 106,
+        "startChar": 63,
+        "endLine": 106,
+        "endChar": 72
+      },
+      "revId": "6dd3569fcd2de07ce5a99d9376f4e795860f9cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b63854_6ae473b9",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-27T12:47:57Z",
+      "side": 1,
+      "message": "`Float64|Int32` kinda implies that it would trigger when only one of the 2 is present (or that the 2 representations are somewhat equal there), which is not the case: it has to have Float64, and could additionally have Int32. I rephrased the comment, let me know what you think.",
+      "parentUuid": "880b571f_9d46f73b",
       "range": {
         "startLine": 106,
         "startChar": 63,
