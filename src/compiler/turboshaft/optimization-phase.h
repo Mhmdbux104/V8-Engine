@@ -594,8 +594,13 @@ class GraphVisitor {
                                       op.input_assumptions);
   }
   OpIndex AssembleOutputGraphFloatIs(const FloatIsOp& op) {
-    return assembler().ReduceFloatIs(MapToNewGraph(op.input()), op.kind,
-                                     op.input_rep);
+    return assembler().ReduceFloatIs(MapToNewGraph(op.input()), op.numeric.kind,
+                                     op.numeric.input_rep);
+  }
+  OpIndex AssembleOutputGraphObjectIsNumericValue(
+      const ObjectIsNumericValueOp& op) {
+    return assembler().ReduceObjectIsNumericValue(
+        MapToNewGraph(op.input()), op.numeric.kind, op.numeric.input_rep);
   }
   OpIndex AssembleOutputGraphConvertToObject(const ConvertToObjectOp& op) {
     return assembler().ReduceConvertToObject(

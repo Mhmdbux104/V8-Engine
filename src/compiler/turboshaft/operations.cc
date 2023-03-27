@@ -761,19 +761,19 @@ std::ostream& operator<<(std::ostream& os,
   }
 }
 
-std::ostream& operator<<(std::ostream& os, FloatIsOp::Kind kind) {
+std::ostream& operator<<(std::ostream& os, Numeric::Kind kind) {
   switch (kind) {
-    case FloatIsOp::Kind::kFloat64Hole:
+    case Numeric::Kind::kFloat64Hole:
       return os << "Float64Hole";
-    case FloatIsOp::Kind::kFinite:
+    case Numeric::Kind::kFinite:
       return os << "Finite";
-    case FloatIsOp::Kind::kInteger:
+    case Numeric::Kind::kInteger:
       return os << "Integer";
-    case FloatIsOp::Kind::kSafeInteger:
+    case Numeric::Kind::kSafeInteger:
       return os << "SafeInteger";
-    case FloatIsOp::Kind::kMinusZero:
+    case Numeric::Kind::kMinusZero:
       return os << "MinusZero";
-    case FloatIsOp::Kind::kNaN:
+    case Numeric::Kind::kNaN:
       return os << "NaN";
   }
 }
