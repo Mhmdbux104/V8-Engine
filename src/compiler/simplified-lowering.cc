@@ -4547,7 +4547,9 @@ class RepresentationSelector {
 
   void DisconnectFromEffectAndControl(Node* node) {
     if (node->op()->EffectInputCount() == 1) {
-      Node* control = NodeProperties::GetControlInput(node);
+      Node* control = node->op()->ControlInputCount() == 1
+                          ? NodeProperties::GetControlInput(node)
+                          : nullptr;
       Node* effect = NodeProperties::GetEffectInput(node);
       ReplaceEffectControlUses(node, effect, control);
     } else {
