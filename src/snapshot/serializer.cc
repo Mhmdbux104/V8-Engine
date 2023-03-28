@@ -778,8 +778,12 @@ void Serializer::ObjectSerializer::Serialize() {
         undefined);
   }
 
-  // We don't expect fillers.
-  DCHECK(!object_->IsFreeSpaceOrFiller(cage_base));
+  // The padding for wasm null is a free space filler. We put it into the roots
+  // table to be able to skip its payload when serializing the read only heap
+  // in the ReadOnlyHeapImageSerializer.
+  DCHECK_IMPLIES(
+      !object_->SafeEquals(ReadOnlyRoots(isolate()).wasm_null_padding()),
+      !object_->IsFreeSpaceOrFiller(cage_base));
 
   SerializeObject();
 }
