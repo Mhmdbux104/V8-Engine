@@ -32,10 +32,13 @@ const objs = [
   a, b, c, d, e, f
 ];
 
+print("test");
 function test() {
   let result = 0;
   for (let i = 0; i < objs.length; i++) {
+print("test" + i);
     result += load(objs[i]);
+    print("done");
   }
 
   try {

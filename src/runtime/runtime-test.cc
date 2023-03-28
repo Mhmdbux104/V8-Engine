@@ -522,6 +522,11 @@ RUNTIME_FUNCTION(Runtime_PrepareFunctionForOptimization) {
     return CrashUnlessFuzzing(isolate);
   }
 
+  int invocation_count = function->feedback_vector().invocation_count();
+  int minimum_invocations = v8_flags.minimum_invocations_before_optimization;
+  function->feedback_vector().set_invocation_count(
+      std::max(invocation_count, minimum_invocations));
+
   // If optimization is disabled for the function, return without marking it for
   // manual optimization
   if (function->shared().optimization_disabled() &&
