@@ -11,6 +11,7 @@
 #include <type_traits>
 
 #include "src/base/atomicops.h"
+#include "src/base/bits.h"
 #include "src/base/macros.h"
 
 namespace v8 {
@@ -149,6 +150,14 @@ class AsAtomicImpl {
         cast_helper<T>::to_storage_type(new_value)));
   }
 
+  template <typename T>
+  static T Release_FetchOr(T* addr,
+                           typename std::remove_reference<T>::type new_value) {
+    static_assert(sizeof(T) <= sizeof(AtomicStorageType));
+    return cast_helper<T>::to_return_type(base::Release_FetchOr(
+        to_storage_addr(addr), cast_helper<T>::to_storage_type(new_value)));
+  }
+
   // Atomically sets bits selected by the mask to the given value.
   // Returns false if the bits are already set as needed.
   template <typename T>
@@ -164,6 +173,13 @@ class AsAtomicImpl {
       old_value = Release_CompareAndSwap(addr, old_value, new_value);
     } while (old_value != old_value_before_cas);
     return true;
+  }
+
+  template <typename T>
+  static bool Release_SetBitUsingOr(T* addr, T bit) {
+    DCHECK(bits::IsPowerOfTwo(bit));
+    static_assert(sizeof(T) <= sizeof(AtomicStorageType));
+    return !(Release_FetchOr(addr, bit) & bit);
   }
 
  private:
