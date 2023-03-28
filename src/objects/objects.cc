@@ -1434,7 +1434,7 @@ MaybeHandle<Object> Object::GetPropertyWithAccessor(LookupIterator* it) {
                                  Object);
     }
 
-    PropertyCallbackArguments args(isolate, info->data(), *receiver, *holder,
+    PropertyCallbackArguments args(isolate, *info, *receiver, *holder,
                                    Just(kDontThrow));
     Handle<Object> result = args.CallAccessorGetter(info, name);
     RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate, Object);
@@ -1513,7 +1513,7 @@ Maybe<bool> Object::SetPropertyWithAccessor(
     // AccessorInfo was created by the API or internally (see accessors.cc).
     // Here we handle both cases using GenericNamedPropertySetterCallback and
     // its Call method.
-    PropertyCallbackArguments args(isolate, info->data(), *receiver, *holder,
+    PropertyCallbackArguments args(isolate, *info, *receiver, *holder,
                                    maybe_should_throw);
     Handle<Object> result = args.CallAccessorSetter(info, name, value);
     // In the case of AccessorNameSetterCallback, we know that the result value

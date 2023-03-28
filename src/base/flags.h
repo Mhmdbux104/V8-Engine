@@ -5,6 +5,7 @@
 #ifndef V8_BASE_FLAGS_H_
 #define V8_BASE_FLAGS_H_
 
+#include <atomic>
 #include <cstddef>
 
 #include "src/base/compiler-specific.h"
@@ -21,22 +22,23 @@ namespace base {
 // that there's no type checking at all; any enum value can be OR'd with any
 // other enum value and passed on to a function that takes an int or unsigned
 // int.
-template <typename T, typename S = int>
+template <typename T, typename MaskType = int, typename StorageType = MaskType>
 class Flags final {
  public:
   using flag_type = T;
-  using mask_type = S;
+  using mask_type = MaskType;
 
   constexpr Flags() : mask_(0) {}
   constexpr Flags(flag_type flag)  // NOLINT(runtime/explicit)
-      : mask_(static_cast<S>(flag)) {}
-  constexpr explicit Flags(mask_type mask) : mask_(static_cast<S>(mask)) {}
+      : mask_(static_cast<mask_type>(flag)) {}
+  constexpr explicit Flags(mask_type mask)
+      : mask_(static_cast<mask_type>(mask)) {}
 
   constexpr bool operator==(flag_type flag) const {
-    return mask_ == static_cast<S>(flag);
+    return mask_ == static_cast<mask_type>(flag);
   }
   constexpr bool operator!=(flag_type flag) const {
-    return mask_ != static_cast<S>(flag);
+    return mask_ != static_cast<mask_type>(flag);
   }
 
   Flags& operator&=(const Flags& flags) {
@@ -66,6 +68,12 @@ class Flags final {
   Flags& operator|=(flag_type flag) { return operator|=(Flags(flag)); }
   Flags& operator^=(flag_type flag) { return operator^=(Flags(flag)); }
 
+  // Sets or clears given flag.
+  Flags& set(flag_type flag, bool value) {
+    if (value) return operator|=(Flags(flag));
+    return operator&=(Flags(~flag));
+  }
+
   constexpr Flags operator&(flag_type flag) const {
     return operator&(Flags(flag));
   }
@@ -86,7 +94,8 @@ class Flags final {
   friend size_t hash_value(const Flags& flags) { return flags.mask_; }
 
  private:
-  mask_type mask_;
+  // std::atomic<mask_type> mask_;
+  StorageType mask_;
 };
 
 #define DEFINE_OPERATORS_FOR_FLAGS(Type)                                 \

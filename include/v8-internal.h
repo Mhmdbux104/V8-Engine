@@ -527,6 +527,10 @@ class Internals {
   static const int kExternalPointerTableBufferOffset = 0;
   static const int kExternalPointerTableSize = 4 * kApiSystemPointerSize;
 
+  // AccessorInfo, InterceptorInfo and CallHandlerInfo layout.
+  static const int kAccessorOrInterceptorInfoDataOffset = kApiTaggedSize;
+  static const int kCallHandlerInfoInfoDataOffset = kApiTaggedSize;
+
   // IsolateData layout guarantees.
   static const int kIsolateCageBaseOffset = 0;
   static const int kIsolateStackGuardOffset =

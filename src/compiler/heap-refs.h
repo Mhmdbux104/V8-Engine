@@ -714,7 +714,7 @@ class CallHandlerInfoRef : public HeapObjectRef {
   Handle<CallHandlerInfo> object() const;
 
   Address callback() const;
-  ObjectRef data(JSHeapBroker* broker) const;
+  // ObjectRef data(JSHeapBroker* broker) const;
 };
 
 class AccessorInfoRef : public HeapObjectRef {

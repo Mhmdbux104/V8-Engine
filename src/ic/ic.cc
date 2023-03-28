@@ -3260,7 +3260,7 @@ RUNTIME_FUNCTION(Runtime_StoreCallbackProperty) {
   }
 #endif
 
-  PropertyCallbackArguments arguments(isolate, info->data(), *receiver, *holder,
+  PropertyCallbackArguments arguments(isolate, *info, *receiver, *holder,
                                       Nothing<ShouldThrow>());
   arguments.CallAccessorSetter(info, name, value);
   RETURN_FAILURE_IF_SCHEDULED_EXCEPTION(isolate);
@@ -3285,7 +3285,7 @@ RUNTIME_FUNCTION(Runtime_LoadPropertyWithInterceptor) {
 
   {
     Handle<InterceptorInfo> interceptor(holder->GetNamedInterceptor(), isolate);
-    PropertyCallbackArguments arguments(isolate, interceptor->data(), *receiver,
+    PropertyCallbackArguments arguments(isolate, *interceptor, *receiver,
                                         *holder, Just(kDontThrow));
 
     Handle<Object> result = arguments.CallNamedGetter(interceptor, name);
@@ -3352,7 +3352,7 @@ RUNTIME_FUNCTION(Runtime_StorePropertyWithInterceptor) {
         interceptor_holder->GetNamedInterceptor(), isolate);
 
     DCHECK(!interceptor->non_masking());
-    PropertyCallbackArguments arguments(isolate, interceptor->data(), *receiver,
+    PropertyCallbackArguments arguments(isolate, *interceptor, *receiver,
                                         *receiver, Just(kDontThrow));
 
     Handle<Object> result = arguments.CallNamedSetter(interceptor, name, value);
@@ -3386,7 +3386,7 @@ RUNTIME_FUNCTION(Runtime_LoadElementWithInterceptor) {
 
   Handle<InterceptorInfo> interceptor(receiver->GetIndexedInterceptor(),
                                       isolate);
-  PropertyCallbackArguments arguments(isolate, interceptor->data(), *receiver,
+  PropertyCallbackArguments arguments(isolate, *interceptor, *receiver,
                                       *receiver, Just(kDontThrow));
   Handle<Object> result = arguments.CallIndexedGetter(interceptor, index);
 
@@ -3432,7 +3432,7 @@ RUNTIME_FUNCTION(Runtime_HasElementWithInterceptor) {
   {
     Handle<InterceptorInfo> interceptor(receiver->GetIndexedInterceptor(),
                                         isolate);
-    PropertyCallbackArguments arguments(isolate, interceptor->data(), *receiver,
+    PropertyCallbackArguments arguments(isolate, *interceptor, *receiver,
                                         *receiver, Just(kDontThrow));
 
     if (!interceptor->query().IsUndefined(isolate)) {

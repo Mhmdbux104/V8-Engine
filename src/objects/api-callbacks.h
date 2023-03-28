@@ -76,6 +76,8 @@ class AccessorInfo
 
   class BodyDescriptor;
 
+  static_assert(kDataOffset == Internals::kAccessorOrInterceptorInfoDataOffset);
+
  private:
   // When simulator is enabled the field stores the "redirected" address of the
   // C function (the one that's callabled from simulated compiled code), in
@@ -115,6 +117,9 @@ class InterceptorInfo
 
   using BodyDescriptor = StructBodyDescriptor;
 
+  static_assert(kDataOffset == Internals::kAccessorOrInterceptorInfoDataOffset);
+
+ private:
   TQ_OBJECT_CONSTRUCTORS(InterceptorInfo)
 };
 
@@ -136,6 +141,8 @@ class CallHandlerInfo
   inline void remove_callback_redirection(i::Isolate* isolate);
 
   class BodyDescriptor;
+
+  static_assert(kDataOffset == Internals::kCallHandlerInfoInfoDataOffset);
 
  private:
   // When simulator is enabled the field stores the "redirected" address of the

@@ -281,8 +281,6 @@ void AccessorAssembler::HandleLoadAccessor(
   TNode<HeapObject> context = GetHeapObjectAssumeWeak(maybe_context);
 
   TNode<RawPtrT> callback = LoadCallHandlerInfoJsCallbackPtr(call_handler_info);
-  TNode<Object> data =
-      LoadObjectField(call_handler_info, CallHandlerInfo::kDataOffset);
 
   TVARIABLE(HeapObject, api_holder, CAST(p->lookup_start_object()));
   Label load(this);
@@ -296,7 +294,7 @@ void AccessorAssembler::HandleLoadAccessor(
 
   BIND(&load);
   TNode<Int32T> argc = Int32Constant(0);
-  exit_point->Return(CallApiCallback(context, callback, argc, data,
+  exit_point->Return(CallApiCallback(context, callback, argc, call_handler_info,
                                      api_holder.value(), p->receiver()));
 }
 
@@ -759,10 +757,7 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
   }
 
   BIND(&native_data_property);
-  {
-    GotoIf(IsSideEffectFreeDebuggingActive(), &slow);
-    HandleLoadCallbackProperty(p, CAST(holder), handler_word, exit_point);
-  }
+  { HandleLoadCallbackProperty(p, CAST(holder), handler_word, exit_point); }
 
   BIND(&api_getter);
   {
@@ -771,7 +766,6 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
       // the correct receiver checks.
       Goto(&slow);
     } else {
-      GotoIf(IsSideEffectFreeDebuggingActive(), &slow);
       HandleLoadAccessor(p, CAST(holder), handler_word, CAST(handler),
                          handler_kind, exit_point);
     }
@@ -1962,8 +1956,6 @@ void AccessorAssembler::HandleStoreICProtoHandler(
 
       TNode<RawPtrT> callback =
           LoadCallHandlerInfoJsCallbackPtr(call_handler_info);
-      TNode<Object> data =
-          LoadObjectField(call_handler_info, CallHandlerInfo::kDataOffset);
 
       TVARIABLE(Object, api_holder, p->receiver());
       Label store(this);
@@ -1977,9 +1969,8 @@ void AccessorAssembler::HandleStoreICProtoHandler(
 
       BIND(&store);
       {
-        GotoIf(IsSideEffectFreeDebuggingActive(), &if_slow);
         TNode<Int32T> argc = Int32Constant(1);
-        Return(CallApiCallback(context, callback, argc, data,
+        Return(CallApiCallback(context, callback, argc, call_handler_info,
                                api_holder.value(), p->receiver(), p->value()));
       }
     }
