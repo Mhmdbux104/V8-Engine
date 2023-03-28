@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc278a52_f9e5a9ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-03-28T08:00:37Z",
+      "side": 1,
+      "message": "Yes it is on my TODO list to fix all tests that externalize young gen strings and then consolidate checks for externalization for the extension and the API.\nNo ETA right now. Hopefully will find time to do it in Q2.",
+      "parentUuid": "71b8fc78_5f0e13bb",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "51d8202417bbad51a55602dff8ea64c7750dde13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d91f1991_40567477",
