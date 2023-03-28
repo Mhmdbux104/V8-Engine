@@ -2675,7 +2675,7 @@ class ParallelClearingJob final : public v8::JobTask {
 
   size_t GetMaxConcurrency(size_t worker_count) const override {
     base::MutexGuard guard(&items_mutex_);
-    return items_.size();
+    return items_.size() + worker_count;
   }
 
   void Add(std::unique_ptr<ClearingItem> item) {
