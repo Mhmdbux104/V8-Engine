@@ -41,7 +41,7 @@ TEST_F(NonAtomicBitmapTest, Cells) {
 }
 
 TEST_F(NonAtomicBitmapTest, CellsCount) {
-  size_t last_cell_index = bitmap()->CellsCount() - 1;
+  size_t last_cell_index = Bitmap::kCellsCount - 1;
   bitmap()->cells()[last_cell_index] = kBlackCell;
   // Manually verify on raw memory.
   uint8_t* raw = raw_bitmap();
@@ -70,14 +70,6 @@ TYPED_TEST(BitmapTest, Clear) {
   bm->Clear();
   for (size_t i = 0; i < Bitmap::kSize; i++) {
     EXPECT_EQ(this->raw_bitmap()[i], 0);
-  }
-}
-
-TYPED_TEST(BitmapTest, MarkAllBits) {
-  auto bm = this->bitmap();
-  bm->MarkAllBits();
-  for (size_t i = 0; i < Bitmap::kSize; i++) {
-    EXPECT_EQ(this->raw_bitmap()[i], 0xFF);
   }
 }
 
