@@ -45,6 +45,30 @@
       },
       "revId": "3b81c08ccfe22409b3e10236ffd366c863f53fa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd1bbc11_e59691d4",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-03-28T19:44:15Z",
+      "side": 1,
+      "message": "Moved down to the tsan-specific section, which amounts to the same thing.",
+      "parentUuid": "54ff75fa_9de47310",
+      "range": {
+        "startLine": 222,
+        "startChar": 30,
+        "endLine": 222,
+        "endChar": 36
+      },
+      "revId": "3b81c08ccfe22409b3e10236ffd366c863f53fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
