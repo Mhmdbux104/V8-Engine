@@ -16,6 +16,24 @@
       "message": "Just wondering: This is not needed any more?",
       "revId": "3bb15a7a013f2415ebedae91e2d6a3b0be41184d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae581b84_988615f9",
+        "filename": "src/d8/async-hooks-wrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-28T13:47:36Z",
+      "side": 0,
+      "message": "In theory we could still be executing a hook from `PromiseHookDispatch` while freeing the AsyncHooks object, but since d8 is the only user of this test vehicle, I don\u0027t think it will happen. Thanks!",
+      "parentUuid": "eb379767_61590f9c",
+      "revId": "3bb15a7a013f2415ebedae91e2d6a3b0be41184d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
