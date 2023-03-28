@@ -16,6 +16,29 @@
       "message": "Thanks for your review comments!",
       "revId": "cd0bcb473f5c0ac11ff35b923e8e020b549a71cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f5680aa_3f9511b2",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-28T14:49:17Z",
+      "side": 1,
+      "message": "This check should be done *after* we found a number or string. Currently, if `object` is a regexp, we will check if it is a number or string twice.",
+      "range": {
+        "startLine": 1038,
+        "startChar": 2,
+        "endLine": 1038,
+        "endChar": 67
+      },
+      "revId": "cd0bcb473f5c0ac11ff35b923e8e020b549a71cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
