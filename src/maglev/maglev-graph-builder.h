@@ -235,11 +235,17 @@ class MaglevGraphBuilder {
                                         ValueNode* closure = nullptr);
   void BuildMergeStates();
   BasicBlock* EndPrologue();
+  void ResetLoopAfterPeeling(int loop_header);
 
   void BuildBody() {
-    for (iterator_.Reset(); !iterator_.done(); iterator_.Advance()) {
+    for (iterator_.Reset(); !iterator_.done();) {
       local_isolate_->heap()->Safepoint();
       VisitSingleBytecode();
+      if (do_not_advance_iterator_) {
+        do_not_advance_iterator_ = false;
+      } else {
+        iterator_.Advance();
+      }
     }
   }
 
@@ -360,6 +366,7 @@ class MaglevGraphBuilder {
       // index by one.
       DCHECK(merge_state.is_unmerged_loop());
       predecessor_index--;
+      current_for_in_state.inside_of_loop_body = true;
     }
     BasicBlockRef* old_jump_targets = jump_targets_[offset].Reset();
     while (old_jump_targets != nullptr) {
@@ -428,9 +435,14 @@ class MaglevGraphBuilder {
         MergeDeadIntoFrameState(iterator_.next_offset());
       }
     } else if (bytecode == interpreter::Bytecode::kJumpLoop) {
+      int target = iterator_.GetJumpTargetOffset();
+      if (loop_headers_to_peel_.contains(target)) {
+        ResetLoopAfterPeeling(target);
+        return;
+      }
       // JumpLoop merges into its loop header, which has to be treated
       // specially by the merge.
-      MergeDeadLoopIntoFrameState(iterator_.GetJumpTargetOffset());
+      MergeDeadLoopIntoFrameState(target);
     } else if (interpreter::Bytecodes::IsSwitch(bytecode)) {
       // Switches merge into their targets, and into the fallthrough.
       for (auto offset : iterator_.GetJumpTableTargetOffsets()) {
@@ -1604,27 +1616,67 @@ class MaglevGraphBuilder {
     MemsetUint32(predecessors_, 1, array_length);
 
     interpreter::BytecodeArrayIterator iterator(bytecode().object());
-    for (; !iterator.done(); iterator.Advance()) {
+    bool do_loop_peeling = v8_flags.maglev_loop_peeling;
+    bool is_loop_peeling_iteration = false;
+    std::optional<int> peeled_loop_end;
+    while (!iterator.done()) {
       interpreter::Bytecode bytecode = iterator.current_bytecode();
-      if (interpreter::Bytecodes::IsJump(bytecode)) {
-        predecessors_[iterator.GetJumpTargetOffset()]++;
-        if (!interpreter::Bytecodes::IsConditionalJump(bytecode)) {
-          predecessors_[iterator.next_offset()]--;
-        }
-      } else if (interpreter::Bytecodes::IsSwitch(bytecode)) {
-        for (auto offset : iterator.GetJumpTableTargetOffsets()) {
-          predecessors_[offset.target_offset]++;
-        }
-      } else if (interpreter::Bytecodes::Returns(bytecode) ||
-                 interpreter::Bytecodes::UnconditionallyThrows(bytecode)) {
-        predecessors_[iterator.next_offset()]--;
-        // Collect inline return jumps in the slot after the last bytecode.
-        if (is_inline() && interpreter::Bytecodes::Returns(bytecode)) {
-          predecessors_[array_length - 1]++;
+      if (bytecode == interpreter::Bytecode::kSwitchOnGeneratorState) {
+        // Generators use irreducible control flow, which makes loop peeling too
+        // complicated.
+        do_loop_peeling = false;
+      }
+      if (do_loop_peeling &&
+          bytecode_analysis().IsLoopHeader(iterator.current_offset()) &&
+          bytecode_analysis()
+              .GetLoopInfoFor(iterator.current_offset())
+              .innermost()) {
+        if (is_loop_peeling_iteration) {
+          is_loop_peeling_iteration = false;
+          peeled_loop_end = {};
+        } else {
+          is_loop_peeling_iteration = true;
+          loop_headers_to_peel_.insert(iterator.current_offset());
+          peeled_loop_end = bytecode_analysis().GetLoopEndOffsetForInnermost(
+              iterator.current_offset());
         }
       }
+      if (is_loop_peeling_iteration) {
+        if (interpreter::Bytecodes::IsJump(bytecode)) {
+          if (bytecode == interpreter::Bytecode::kJumpLoop) {
+            iterator.SetOffset(iterator.GetJumpTargetOffset());
+            continue;
+          }
+          if (iterator.GetJumpTargetOffset() >= *peeled_loop_end) {
+            predecessors_[iterator.GetJumpTargetOffset()]++;
+          }
+        }
+      } else {
+        if (interpreter::Bytecodes::IsJump(bytecode)) {
+          if (!is_loop_peeling_iteration ||
+              iterator.GetJumpTargetOffset() >= *peeled_loop_end) {
+            predecessors_[iterator.GetJumpTargetOffset()]++;
+          }
+          if (!interpreter::Bytecodes::IsConditionalJump(bytecode)) {
+            predecessors_[iterator.next_offset()]--;
+          }
+        } else if (interpreter::Bytecodes::IsSwitch(bytecode)) {
+          for (auto offset : iterator.GetJumpTableTargetOffsets()) {
+            predecessors_[offset.target_offset]++;
+          }
+        } else if (interpreter::Bytecodes::Returns(bytecode) ||
+                   interpreter::Bytecodes::UnconditionallyThrows(bytecode)) {
+          predecessors_[iterator.next_offset()]--;
+          // Collect inline return jumps in the slot after the last bytecode.
+          if (is_inline() && interpreter::Bytecodes::Returns(bytecode)) {
+            predecessors_[array_length - 1]++;
+          }
+        }
+      }
+
       // TODO(leszeks): Also consider handler entries (the bytecode analysis)
       // will do this automatically I guess if we merge this into that.
+      iterator.Advance();
     }
     if (!is_inline()) {
       DCHECK_EQ(0, predecessors_[bytecode().length()]);
@@ -1685,8 +1737,11 @@ class MaglevGraphBuilder {
   Graph* const graph_;
   compiler::BytecodeAnalysis bytecode_analysis_;
   interpreter::BytecodeArrayIterator iterator_;
+  bool do_not_advance_iterator_ = false;
   SourcePositionTableIterator source_position_iterator_;
   uint32_t* predecessors_;
+  ZoneVector<int> decremented_predecessor_offsets_;
+  ZoneSet<int> loop_headers_to_peel_;
 
   // Current block information.
   BasicBlock* current_block_ = nullptr;
@@ -1699,6 +1754,8 @@ class MaglevGraphBuilder {
     ValueNode* key = nullptr;
     ValueNode* index = nullptr;
     bool receiver_needs_map_check = false;
+    // as opposed to the peeled iteration
+    bool inside_of_loop_body = false;
   };
   // TODO(leszeks): Allow having a stack of these.
   ForInState current_for_in_state = ForInState();
