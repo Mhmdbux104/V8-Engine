@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "743baed6_e7e362f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-03-28T13:52:35Z",
+      "side": 1,
+      "message": "FYI, for skips, I\u0027d add:\nNo-Try: true",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 52
+      },
+      "revId": "3b81c08ccfe22409b3e10236ffd366c863f53fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ff75fa_9de47310",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-03-28T13:52:35Z",
+      "side": 1,
+      "message": "Can you configure this as:\n[PASS, [\u0027tsan\u0027, SKIP]]",
+      "range": {
+        "startLine": 222,
+        "startChar": 30,
+        "endLine": 222,
+        "endChar": 36
+      },
+      "revId": "3b81c08ccfe22409b3e10236ffd366c863f53fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
