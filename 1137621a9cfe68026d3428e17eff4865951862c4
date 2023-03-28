@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2696fc08_8bce9eaa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-28T09:02:37Z",
+      "side": 1,
+      "message": "Please explain here how it\u0027s elided",
+      "revId": "1137621a9cfe68026d3428e17eff4865951862c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f1178d25_74b22779",
@@ -14,6 +31,74 @@
       "writtenOn": "2023-03-28T09:01:48Z",
       "side": 1,
       "message": "src/heap LGTM",
+      "revId": "1137621a9cfe68026d3428e17eff4865951862c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56620f2c_a5de615b",
+        "filename": "src/objects/free-space.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-28T09:02:37Z",
+      "side": 1,
+      "message": "This is already be defined by tq (see gen/torque-generated/src/objects/free-space-tq.inc).",
+      "revId": "1137621a9cfe68026d3428e17eff4865951862c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35145b1c_32d03540",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-28T09:02:37Z",
+      "side": 1,
+      "message": "Let\u0027s briefly explain the leading padding \u0026 inline unmapped mem here.",
+      "revId": "1137621a9cfe68026d3428e17eff4865951862c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d00e8153_9762ed1e",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-28T09:02:37Z",
+      "side": 1,
+      "message": "If I\u0027m reading https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.cc;l\u003d3166;drc\u003d8101d6d81854e4f437e0f03f77694a01aaa8df7a correctly, this is true unless the filler size is 1 or 2 * kTaggedSize. Unlikely, but can happen.",
+      "revId": "1137621a9cfe68026d3428e17eff4865951862c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89873279_18b504f7",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-28T09:02:37Z",
+      "side": 1,
+      "message": "Please update the comment (ideally not just to repeat the DCHECK but also point to the relevant spot in the RO serializer).\n\nAlso, couldn\u0027t you do `object_ !\u003d ReadOnlyRoots(isolate()).wasm_null_padding()`?",
       "revId": "1137621a9cfe68026d3428e17eff4865951862c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
