@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "0a5a3093a50844faf707c705d15d7bc2e73c4eb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0affbcec_4ae53830",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-03-28T18:43:08Z",
+      "side": 1,
+      "message": "It seems that we need to check that `length_value` is not null here...",
+      "revId": "0a5a3093a50844faf707c705d15d7bc2e73c4eb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
