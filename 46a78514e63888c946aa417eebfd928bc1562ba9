@@ -87,6 +87,30 @@
       },
       "revId": "46a78514e63888c946aa417eebfd928bc1562ba9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c0321a_7d160952",
+        "filename": "src/heap/objects-visiting-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-28T07:20:43Z",
+      "side": 1,
+      "message": "Introducing a new visitor down the hierarchy should not require changing this CHECK here.",
+      "parentUuid": "76c1b15a_c7fc45f7",
+      "range": {
+        "startLine": 251,
+        "startChar": 2,
+        "endLine": 251,
+        "endChar": 4
+      },
+      "revId": "46a78514e63888c946aa417eebfd928bc1562ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
