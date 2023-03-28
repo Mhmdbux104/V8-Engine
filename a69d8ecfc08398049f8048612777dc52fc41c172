@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e7503b_5ccc0a12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-28T12:02:14Z",
+      "side": 1,
+      "message": "Thanks, fixed in https://crrev.com/c/4376637",
+      "parentUuid": "29dbfa56_21d5780b",
+      "revId": "a69d8ecfc08398049f8048612777dc52fc41c172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c171df0_ce22d77f",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-27T19:40:35Z",
       "side": 1,
       "message": "Please add `USE(input_phi)` in this branch to fix the GCC build, which was broken by this change (https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20gcc%20-%20builder/3305/overview).",
+      "revId": "a69d8ecfc08398049f8048612777dc52fc41c172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ae5a25_2b60a940",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-28T12:02:14Z",
+      "side": 1,
+      "message": "Thanks. Fixed in https://crrev.com/c/4376637",
+      "parentUuid": "2c171df0_ce22d77f",
       "revId": "a69d8ecfc08398049f8048612777dc52fc41c172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
