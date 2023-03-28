@@ -779,7 +779,9 @@ void Serializer::ObjectSerializer::Serialize() {
   }
 
   // We don't expect fillers.
-  DCHECK(!object_->IsFreeSpaceOrFiller(cage_base));
+  DCHECK_IMPLIES(object_->address() !=
+                     ReadOnlyRoots(isolate()).wasm_null_padding().address(),
+                 !object_->IsFreeSpaceOrFiller(cage_base));
 
   SerializeObject();
 }

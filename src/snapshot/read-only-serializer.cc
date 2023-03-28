@@ -171,11 +171,15 @@ void ReadOnlySerializer::SerializeReadOnlyRoots() {
 
   // WasmNull contains unmapped memory and must be skipped during
   // serialization.
-  Handle<WasmNull> wasm_null = isolate()->factory()->wasm_null();
-
+  ReadOnlyRoots ro_roots(isolate());
+  WasmNull wasm_null = ro_roots.wasm_null();
+  HeapObject wasm_null_padding = ro_roots.wasm_null_padding();
+  Address wasm_null_padding_start =
+      wasm_null_padding.address() + FreeSpace::kHeaderSize;
   ReadOnlyHeapImageSerializer::Serialize(
       isolate()->read_only_heap()->read_only_space(), sink_, isolate(),
-      {{wasm_null->payload(), WasmNull::kPayloadSize}});
+      {{wasm_null_padding_start, wasm_null.address() - wasm_null_padding_start},
+       {wasm_null.payload(), WasmNull::kPayloadSize}});
 
   RestoreCodeEntryPoints(saved_entry_points);
   isolate()->heap()->read_only_space()->Seal(

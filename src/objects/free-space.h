@@ -36,6 +36,7 @@ class FreeSpace : public TorqueGeneratedFreeSpace<FreeSpace, HeapObject> {
   DECL_RELAXED_SMI_ACCESSORS(size)
 
   inline int Size();
+  static constexpr int kHeaderSize = HeapObject::kMapOffset + 2 * kTaggedSize;
 
   // Accessors for the next field.
   inline FreeSpace next() const;

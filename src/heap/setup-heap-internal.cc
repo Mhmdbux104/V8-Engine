@@ -1094,6 +1094,7 @@ bool Heap::CreateReadOnlyObjects() {
             AllocationAlignment::kTaggedAligned);
     CreateFillerObjectAt(filler.address(), filler_size,
                          ClearFreedMemoryMode::kClearFreedMemory);
+    set_wasm_null_padding(filler);
     CHECK_EQ(read_only_space_->top() + kOffsetAfterMapWord, next_page);
   }
 
