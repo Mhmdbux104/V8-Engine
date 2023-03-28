@@ -35,7 +35,7 @@ class ValueHelper final {
   template <template <typename T, typename... Ms> typename H, typename T,
             typename... Ms>
   V8_INLINE static T* HandleAsValue(const H<T, Ms...>& handle) {
-    return *handle;
+    return handle.template value<T>();
   }
 
 #ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
@@ -114,9 +114,8 @@ class IndirectHandleBase {
   V8_INLINE void Clear() { location_ = nullptr; }
 
  protected:
+  friend class internal::ValueHelper;
   friend class internal::HandleHelper;
-  template <class T>
-  friend class PersistentBase;
 
   V8_INLINE IndirectHandleBase() = default;
   V8_INLINE IndirectHandleBase(const IndirectHandleBase& other) = default;
@@ -163,9 +162,8 @@ class DirectHandleBase {
   V8_INLINE void Clear() { ptr_ = internal::ValueHelper::kEmpty; }
 
  protected:
+  friend class internal::ValueHelper;
   friend class internal::HandleHelper;
-  template <class T>
-  friend class PersistentBase;
 
   V8_INLINE DirectHandleBase() = default;
   V8_INLINE DirectHandleBase(const DirectHandleBase& other) = default;

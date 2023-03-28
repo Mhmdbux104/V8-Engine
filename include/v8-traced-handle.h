@@ -130,6 +130,25 @@ template <typename T>
 class BasicTracedReference : public TracedReferenceBase {
  public:
   /**
+   * {ObjectRef} is returned by {BasicTracedReference::operator->}. It should
+   * never be stored anywhere or used in any other code; no one should ever have
+   * to spell out {ObjectRef} in code. Its only purpose is to be dereferenced
+   * immediately by "operator-> chaining". Returning the address of the field is
+   * valid because this objects lifetime only ends at the end of the full
+   * statement.
+   */
+  class ObjectRef {
+   public:
+    T* operator->() { return internal::ValueHelper::SlotAsValue<T>(&val_); }
+
+   private:
+    friend class BasicTracedReference<T>;
+
+    explicit ObjectRef(internal::Address value) : val_(value) {}
+    internal::Address val_;
+  };
+
+  /**
    * Construct a Local<T> from this handle.
    */
   Local<T> Get(Isolate* isolate) const { return Local<T>::New(isolate, *this); }
@@ -140,14 +159,20 @@ class BasicTracedReference : public TracedReferenceBase {
         const_cast<BasicTracedReference<T>&>(*this));
   }
 
-  V8_INLINE T* operator->() const {
+  V8_INLINE ObjectRef operator->() const {
+#ifdef V8_ENABLE_CHECKS
+    CheckValue();
+#endif  // V8_ENABLE_CHECKS
+    return ObjectRef(ptr());
+  }
+
+  V8_DEPRECATE_SOON("Use Get to convert to Local instead")
+  V8_INLINE T* operator*() const {
 #ifdef V8_ENABLE_CHECKS
     CheckValue();
 #endif  // V8_ENABLE_CHECKS
     return this->template value<T>();
   }
-
-  V8_INLINE T* operator*() const { return this->operator->(); }
 
  private:
   /**
