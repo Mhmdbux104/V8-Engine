@@ -263,6 +263,7 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
       }
     } else if (Phi* input_phi = input->TryCast<Phi>()) {
       DCHECK_EQ(input_phi->value_representation(), repr);
+      USE(input_phi);
     }
   }
 }
