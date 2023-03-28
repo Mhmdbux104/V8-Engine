@@ -33,6 +33,23 @@
       "message": "LGTM.\n@jkummerow@chromium.org: The generated code for the two loops now look consistent between the two variants we compared. I can still see a very minor difference with the \"fast\" variant still being about 2% faster (results are somewhat unstable) but loop peeling seems to do its job now for the given benchmark.",
       "revId": "c3dcf7ef1ed8bbb7525166470ae215d0d4a3bfc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6ca74fc_f01c5d1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-28T08:42:20Z",
+      "side": 1,
+      "message": "Thanks for the reviews and the performance check! Landing.",
+      "revId": "c3dcf7ef1ed8bbb7525166470ae215d0d4a3bfc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
