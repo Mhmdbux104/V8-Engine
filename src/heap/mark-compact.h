@@ -40,6 +40,7 @@ class YoungGenerationMarkingTask;
 
 class MarkBitCellIterator {
  public:
+  MarkBitCellIterator() = default;
   MarkBitCellIterator(const MemoryChunk* chunk, Bitmap* bitmap)
       : chunk_(chunk) {
     last_cell_index_ =
@@ -92,16 +93,13 @@ class MarkBitCellIterator {
   }
 
  private:
-  const MemoryChunk* chunk_;
-  MarkBit::CellType* cells_;
+  const MemoryChunk* chunk_ = nullptr;
+  MarkBit::CellType* cells_ = nullptr;
   unsigned int last_cell_index_;
   unsigned int cell_index_;
   Address cell_base_;
 };
 
-enum LiveObjectIterationMode { kBlackObjects, kGreyObjects, kAllLiveObjects };
-
-template <LiveObjectIterationMode mode>
 class LiveObjectRange {
  public:
   class iterator {
@@ -111,16 +109,16 @@ class LiveObjectRange {
     using reference = const value_type&;
     using iterator_category = std::forward_iterator_tag;
 
+    inline iterator() = default;
     inline iterator(const MemoryChunk* chunk, Bitmap* bitmap, Address start);
 
     inline iterator& operator++();
     inline iterator operator++(int);
 
-    bool operator==(iterator other) const {
+    bool operator==(const iterator& other) const {
       return current_object_ == other.current_object_;
     }
-
-    bool operator!=(iterator other) const { return !(*this == other); }
+    bool operator!=(const iterator& other) const { return !(*this == other); }
 
     value_type operator*() {
       return std::make_pair(current_object_, current_size_);
@@ -129,7 +127,7 @@ class LiveObjectRange {
    private:
     inline void AdvanceToNextValidObject();
 
-    const MemoryChunk* const chunk_;
+    const MemoryChunk* const chunk_ = nullptr;
     Map const one_word_filler_map_;
     Map const two_word_filler_map_;
     Map const free_space_map_;
@@ -140,30 +138,21 @@ class LiveObjectRange {
     int current_size_;
   };
 
-  LiveObjectRange(const MemoryChunk* chunk, Bitmap* bitmap)
-      : chunk_(chunk),
-        bitmap_(bitmap),
-        start_(chunk_->area_start()),
-        end_(chunk->area_end()) {
-    DCHECK(!chunk->IsLargePage());
-  }
+  explicit LiveObjectRange(const Page* page) : page_(page) {}
 
   inline iterator begin();
   inline iterator end();
 
  private:
-  const MemoryChunk* const chunk_;
-  Bitmap* bitmap_;
-  Address start_;
-  Address end_;
+  const Page* const page_;
 };
 
 class LiveObjectVisitor : AllStatic {
  public:
-  // Visits black objects on a MemoryChunk until the Visitor returns |false| for
+  // Visits black objects on a Page until the Visitor returns |false| for
   // an object.
   template <class Visitor, typename MarkingState>
-  static bool VisitBlackObjects(MemoryChunk* chunk, MarkingState* state,
+  static bool VisitBlackObjects(Page* page, MarkingState* state,
                                 Visitor* visitor, HeapObject* failed_object);
 
   // Visits black objects on a MemoryChunk. The visitor is not allowed to fail
@@ -173,7 +162,7 @@ class LiveObjectVisitor : AllStatic {
                                       Visitor* visitor);
 
   template <typename MarkingState>
-  static void RecomputeLiveBytes(MemoryChunk* chunk, MarkingState* state);
+  static void RecomputeLiveBytes(Page* page, MarkingState* state);
 };
 
 enum class AlwaysPromoteYoung { kYes, kNo };

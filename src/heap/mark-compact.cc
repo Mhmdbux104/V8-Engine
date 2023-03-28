@@ -157,10 +157,7 @@ void MarkingVerifier::VerifyMarkingOnPage(const Page* page, Address start,
                                           Address end) {
   Address next_object_must_be_here_or_later = start;
 
-  for (auto object_and_size :
-       LiveObjectRange<kAllLiveObjects>(page, bitmap(page))) {
-    HeapObject object = object_and_size.first;
-    size_t size = object_and_size.second;
+  for (auto [object, size] : LiveObjectRange(page)) {
     Address current = object.address();
     if (current < start) continue;
     if (current >= end) break;
@@ -4248,7 +4245,8 @@ bool Evacuator::RawEvacuatePage(MemoryChunk* chunk, intptr_t* live_bytes) {
       old_space_visitor_.SetUpAbortEvacuationAtAddress(chunk);
 #endif  // DEBUG
       const bool success = LiveObjectVisitor::VisitBlackObjects(
-          chunk, marking_state, &old_space_visitor_, &failed_object);
+          Page::cast(chunk), marking_state, &old_space_visitor_,
+          &failed_object);
       if (success) {
         marking_state->ClearLiveness(chunk);
       } else {
@@ -4514,16 +4512,14 @@ class EvacuationWeakObjectRetainer : public WeakObjectRetainer {
 };
 
 template <class Visitor, typename MarkingState>
-bool LiveObjectVisitor::VisitBlackObjects(MemoryChunk* chunk,
+bool LiveObjectVisitor::VisitBlackObjects(Page* page,
                                           MarkingState* marking_state,
                                           Visitor* visitor,
                                           HeapObject* failed_object) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
                "LiveObjectVisitor::VisitBlackObjects");
-  for (auto object_and_size :
-       LiveObjectRange<kAllLiveObjects>(chunk, marking_state->bitmap(chunk))) {
-    HeapObject const object = object_and_size.first;
-    if (!visitor->Visit(object, object_and_size.second)) {
+  for (auto [object, size] : LiveObjectRange(page)) {
+    if (!visitor->Visit(object, size)) {
       *failed_object = object;
       return false;
     }
@@ -4545,11 +4541,9 @@ void LiveObjectVisitor::VisitBlackObjectsNoFail(MemoryChunk* chunk,
       DCHECK(success);
     }
   } else {
-    for (auto object_and_size : LiveObjectRange<kAllLiveObjects>(
-             chunk, marking_state->bitmap(chunk))) {
-      HeapObject const object = object_and_size.first;
+    for (auto [object, size] : LiveObjectRange(Page::cast(chunk))) {
       DCHECK(marking_state->IsMarked(object));
-      const bool success = visitor->Visit(object, object_and_size.second);
+      const bool success = visitor->Visit(object, size);
       USE(success);
       DCHECK(success);
     }
@@ -4557,14 +4551,13 @@ void LiveObjectVisitor::VisitBlackObjectsNoFail(MemoryChunk* chunk,
 }
 
 template <typename MarkingState>
-void LiveObjectVisitor::RecomputeLiveBytes(MemoryChunk* chunk,
+void LiveObjectVisitor::RecomputeLiveBytes(Page* page,
                                            MarkingState* marking_state) {
   int new_live_size = 0;
-  for (auto object_and_size :
-       LiveObjectRange<kAllLiveObjects>(chunk, marking_state->bitmap(chunk))) {
-    new_live_size += ALIGN_TO_ALLOCATION_ALIGNMENT(object_and_size.second);
+  for (auto [unused_object, size] : LiveObjectRange(page)) {
+    new_live_size += ALIGN_TO_ALLOCATION_ALIGNMENT(size);
   }
-  marking_state->SetLiveBytes(chunk, new_live_size);
+  marking_state->SetLiveBytes(page, new_live_size);
 }
 
 void MarkCompactCollector::Evacuate() {
@@ -4743,9 +4736,8 @@ class ToSpaceUpdatingItem : public UpdatingItem {
     // For young generation evacuations we want to visit grey objects, for
     // full MC, we need to visit black objects.
     PointersUpdatingVisitor visitor(heap_);
-    for (auto object_and_size : LiveObjectRange<kAllLiveObjects>(
-             chunk_, marking_state_->bitmap(chunk_))) {
-      object_and_size.first.IterateBodyFast(visitor.cage_base(), &visitor);
+    for (auto [object, unused_size] : LiveObjectRange(chunk_)) {
+      object.IterateBodyFast(visitor.cage_base(), &visitor);
     }
   }
 
@@ -5708,9 +5700,7 @@ void MinorMarkCompactCollector::MakeIterable(
   // remove here.
   Address free_start = p->area_start();
 
-  for (auto object_and_size :
-       LiveObjectRange<kAllLiveObjects>(p, marking_state()->bitmap(p))) {
-    HeapObject const object = object_and_size.first;
+  for (auto [object, unused_size] : LiveObjectRange(p)) {
     DCHECK(non_atomic_marking_state()->IsMarked(object));
     Address free_end = object.address();
     if (free_end != free_start) {
@@ -6148,9 +6138,7 @@ void MinorMarkCompactCollector::TraceFragmentation() {
   for (Page* p :
        PageRange(new_space->first_allocatable_address(), new_space->top())) {
     Address free_start = p->area_start();
-    for (auto object_and_size : LiveObjectRange<kAllLiveObjects>(
-             p, non_atomic_marking_state()->bitmap(p))) {
-      HeapObject const object = object_and_size.first;
+    for (auto [object, unused_size] : LiveObjectRange(p)) {
       Address free_end = object.address();
       if (free_end != free_start) {
         size_t free_bytes = free_end - free_start;
