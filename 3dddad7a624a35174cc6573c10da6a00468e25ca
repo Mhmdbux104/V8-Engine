@@ -50,6 +50,24 @@
       "message": "Thinking about this: Could be that we need that `SynchronizedHeapLoad()` invocation to satisfy TSAN here? However, I would probably only add it when reported by TSAN.",
       "revId": "3dddad7a624a35174cc6573c10da6a00468e25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "573a7d68_50251c19",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-28T07:18:04Z",
+      "side": 1,
+      "message": "It\u0027s there because TSAN already required it. We don\u0027t generally add it randomly without reason.",
+      "parentUuid": "a26528ee_c691a01c",
+      "revId": "3dddad7a624a35174cc6573c10da6a00468e25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
