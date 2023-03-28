@@ -372,6 +372,12 @@ MemoryAllocator::AllocateUninitializedChunkAt(BaseSpace* space,
       executable, reinterpret_cast<void*>(hint), &reservation);
   if (base == kNullAddress) return {};
 
+#if V8_STATIC_ROOTS_BOOL
+  DCHECK_EQ(V8HeapCompressionScheme::CompressAny(base) <
+                BasicMemoryChunk::kReadOnlyHeapLimit,
+            space->identity() == RO_SPACE);
+#endif
+
   size_ += reservation.size();
 
   // Update executable memory size.
