@@ -86,6 +86,24 @@
       "parentUuid": "573a7d68_50251c19",
       "revId": "3dddad7a624a35174cc6573c10da6a00468e25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b2c56eb_606d4215",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-28T07:33:38Z",
+      "side": 1,
+      "message": "Oh sorry, I didn\u0027t see line 834 above at all and just skimmed it. Although I even looked into `InYoungGeneration()` whether it was in there ;) So `SynchronizedHeapLoad()` is already here and we shouldn\u0027t see a race caused by that. Sorry for the noise.",
+      "parentUuid": "2eb869c1_659519c2",
+      "revId": "3dddad7a624a35174cc6573c10da6a00468e25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
