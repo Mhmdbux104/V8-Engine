@@ -16,6 +16,23 @@
       "message": "One-line change, plus comments.\n\nTobias: Please review (as OWNER).\n\nMatthias: I\u0027d appreciate if you could give this a spin on your workstation to see if it addresses the regression you saw earlier.",
       "revId": "c3dcf7ef1ed8bbb7525166470ae215d0d4a3bfc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c283181e_dc763517",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-28T08:39:28Z",
+      "side": 1,
+      "message": "LGTM.\n@jkummerow@chromium.org: The generated code for the two loops now look consistent between the two variants we compared. I can still see a very minor difference with the \"fast\" variant still being about 2% faster (results are somewhat unstable) but loop peeling seems to do its job now for the given benchmark.",
+      "revId": "c3dcf7ef1ed8bbb7525166470ae215d0d4a3bfc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
