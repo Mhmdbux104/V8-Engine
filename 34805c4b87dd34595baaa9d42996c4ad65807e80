@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2a0472d_3122e47a",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-03-28T15:59:32Z",
+      "side": 1,
+      "message": "I assume this is ready for fuzzing since it\u0027s enabled by default?\nIf not quite, feel free to put it behind maglev-future which we\u0027re also fuzzing on a few of our instances (but not all of them).",
+      "revId": "34805c4b87dd34595baaa9d42996c4ad65807e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
