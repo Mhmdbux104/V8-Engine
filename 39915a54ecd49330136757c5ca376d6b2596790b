@@ -106,6 +106,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd81e1d_b2803a8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1558499
+      },
+      "writtenOn": "2023-03-28T18:00:40Z",
+      "side": 1,
+      "message": "Hello from Deno side.\n\nWe\u0027re also seeing this issue and at least with a `while(true)` type of reproduction loop are unable to solve the issue with this CL alone. We\u0027ll be testing if providing V8 with a chance to perform GC would make the CL work, I\u0027ll try and remember to report back if it works or not.\n\nOne thing I\u0027d personally like to bring up is that as of December and my Fast API pointer support CL (https://chromium-review.googlesource.com/c/v8/v8/+/3957815) it\u0027s become possible for Fast API to perform additions into the `ExternalPointerTable`.\n\nAs such, it\u0027s possible for V8 to be running a live loop where only Fast API calls are performed with EPT still getting new entries. I do not know if this will cause an issue, but it\u0027s one edge case that might be worth a look into: Can the `RequestInterrupt` call get handled from Fast API -only live loops? It is quite the theoretical case, though.",
+      "revId": "39915a54ecd49330136757c5ca376d6b2596790b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fba96af_9063a009",
