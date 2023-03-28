@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e33ee22b_8a436da9",
+        "filename": "src/snapshot/memory-serializer-deserializer.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-28T08:30:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f0dedb3b_fbf4cb95",
+      "revId": "bc42c8c5f393ddf5594145736f2c88e79c93c3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4527f76_a178ec4a",
