@@ -121,6 +121,24 @@
       "parentUuid": "2eb869c1_659519c2",
       "revId": "3dddad7a624a35174cc6573c10da6a00468e25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "030359b4_fcc23114",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-28T15:03:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9b2c56eb_606d4215",
+      "revId": "3dddad7a624a35174cc6573c10da6a00468e25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
