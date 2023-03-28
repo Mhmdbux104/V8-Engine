@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5699c432_f895ae92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-03-28T05:56:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f147372_778a92f3",
+      "revId": "77a09b767161c0e2887114ddd3ca76a0c729d8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3def19d6_2b98c175",
@@ -193,6 +211,30 @@
       "side": 1,
       "message": "I wanted to avoid the mem copy during the vector expanding so I choose deque. \nAnd I thought it\u0027s only used during mksnapshots so I ignored the larger memory footprint.\n\nI will do some experiments to test those containers and choose the most efficient one.\n\nThanks for your suggestion!",
       "parentUuid": "6808071c_d6d6cfc1",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 35
+      },
+      "revId": "77a09b767161c0e2887114ddd3ca76a0c729d8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c64e62be_1a0c3bb1",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-03-28T05:56:14Z",
+      "side": 1,
+      "message": "I did some mini tests and found the vector may be better for here. \nThe `std::map` may not be a good choice because it\u0027s data structure is Red-black tree. The element inserting is expensive because it needs to adjust the tree frequently to make it balance, and consider each tree node needs to store value and two pointers to their successor nodes, the memory footprint is also larger than vector and deque.",
+      "parentUuid": "34baed70_89dc4dac",
       "range": {
         "startLine": 107,
         "startChar": 4,
