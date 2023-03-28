@@ -24,6 +24,11 @@ class AlwaysSharedSpaceJSObject
       Handle<Object> key, PropertyDescriptor* desc,
       Maybe<ShouldThrow> should_throw);
 
+  static inline bool IsInstance(Map& constructor_map, Map& current_map);
+  static Maybe<bool> HasInstance(Isolate* isolate,
+                                 Handle<JSFunction> constructor,
+                                 Handle<Object> object);
+
   static_assert(kHeaderSize == JSObject::kHeaderSize);
   TQ_OBJECT_CONSTRUCTORS(AlwaysSharedSpaceJSObject)
 };
