@@ -39,6 +39,30 @@
       },
       "revId": "46a78514e63888c946aa417eebfd928bc1562ba9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d2a3fc_7fb7e233",
+        "filename": "src/heap/objects-visiting-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-28T06:02:44Z",
+      "side": 1,
+      "message": "The previous versions were defined in classes where `ShouldVisit()` was defined in the same class or upwards the hierarchy, so we knew that it should always work.\n\nNow it\u0027s defined almost at the top where `ShouldVisit()` could be specialized further down the hierarchy to actually fail.\n\nWe could reconsider whether there\u0027s still valid use cases for `ShouldVisit()` or whether we should just remove it. The marker will always return true. (It is also easy for the compiler to optimize.)",
+      "parentUuid": "cac643a1_26ad6cc6",
+      "range": {
+        "startLine": 251,
+        "startChar": 2,
+        "endLine": 251,
+        "endChar": 4
+      },
+      "revId": "46a78514e63888c946aa417eebfd928bc1562ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
