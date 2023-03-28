@@ -86,6 +86,24 @@
       "parentUuid": "43715449_1c42e6be",
       "revId": "81da2960e8e33cf3498f489588d458c5e3e8d4bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9ce768_698354ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-03-28T13:51:01Z",
+      "side": 1,
+      "message": "Hi @George, I rebased on your CL:https://chromium-review.googlesource.com/c/v8/v8/+/4373652. The new added \"Scroll the selected element into view in RangeView\" feature works well with this CL. Can you help to verify if everything is OK? And if you don\u0027t have any more features to add, I will land this CL. Thanks!",
+      "parentUuid": "832e8984_e335ec24",
+      "revId": "81da2960e8e33cf3498f489588d458c5e3e8d4bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
