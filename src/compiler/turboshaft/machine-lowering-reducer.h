@@ -5,6 +5,7 @@
 #ifndef V8_COMPILER_TURBOSHAFT_MACHINE_LOWERING_REDUCER_H_
 #define V8_COMPILER_TURBOSHAFT_MACHINE_LOWERING_REDUCER_H_
 
+#include "src/base/logging.h"
 #include "src/base/v8-fallthrough.h"
 #include "src/common/globals.h"
 #include "src/compiler/access-builder.h"
@@ -364,24 +365,24 @@ class MachineLoweringReducer : public Next {
     UNREACHABLE();
   }
 
-  V<Word32> REDUCE(FloatIs)(OpIndex value, FloatIsOp::Kind kind,
+  V<Word32> REDUCE(FloatIs)(OpIndex value, Numeric::Kind kind,
                             FloatRepresentation input_rep) {
     DCHECK_EQ(input_rep, FloatRepresentation::Float64());
     switch (kind) {
-      case FloatIsOp::Kind::kFloat64Hole: {
+      case Numeric::Kind::kFloat64Hole: {
         return __ Word32Equal(__ Float64ExtractHighWord32(value),
                               kHoleNanUpper32);
       }
-      case FloatIsOp::Kind::kFinite: {
+      case Numeric::Kind::kFinite: {
         V<Float64> diff = __ Float64Sub(value, value);
         return __ Float64Equal(diff, diff);
       }
-      case FloatIsOp::Kind::kInteger: {
+      case Numeric::Kind::kInteger: {
         V<Float64> trunc = BuildFloat64RoundTruncate(value);
         V<Float64> diff = __ Float64Sub(value, trunc);
         return __ Float64Equal(diff, 0.0);
       }
-      case FloatIsOp::Kind::kSafeInteger: {
+      case Numeric::Kind::kSafeInteger: {
         Label<Word32> done(this);
         V<Float64> trunc = BuildFloat64RoundTruncate(value);
         V<Float64> diff = __ Float64Sub(value, trunc);
@@ -393,7 +394,7 @@ class MachineLoweringReducer : public Next {
         BIND(done, result);
         return result;
       }
-      case FloatIsOp::Kind::kMinusZero: {
+      case Numeric::Kind::kMinusZero: {
         if (Is64()) {
           V<Word64> value64 = __ BitcastFloat64ToWord64(value);
           return __ Word64Equal(value64, kMinusZeroBits);
@@ -408,13 +409,43 @@ class MachineLoweringReducer : public Next {
           return result;
         }
       }
-      case FloatIsOp::Kind::kNaN: {
+      case Numeric::Kind::kNaN: {
         V<Word32> diff = __ Float64Equal(value, value);
         return __ Word32Equal(diff, 0);
       }
     }
 
     UNREACHABLE();
+  }
+
+  OpIndex REDUCE(ObjectIsNumericValue)(OpIndex input, Numeric::Kind kind,
+                                       FloatRepresentation input_rep) {
+    DCHECK_EQ(input_rep, FloatRepresentation::Float64());
+    // ObjectIsFloat64Hole is not used, but could be implemented too.
+    DCHECK_NE(kind, Numeric::Kind::kFloat64Hole);
+    Label<Word32> done(this);
+
+    // The return value in case the object is a Smi.
+    int if_smi = 0;
+    if (kind == Numeric::Kind::kFinite || kind == Numeric::Kind::kInteger ||
+        kind == Numeric::Kind::kSafeInteger) {
+      if_smi = 1;
+    }
+
+    // Check for Smi if necessary.
+    GOTO_IF(IsSmi(input), done, if_smi);
+
+    V<Tagged> map = __ LoadMapField(input);
+    GOTO_IF_NOT(
+        __ TaggedEqual(map, __ HeapConstant(factory_->heap_number_map())), done,
+        0);
+
+    V<Float64> value = __ template LoadField<Float64>(
+        input, AccessBuilder::ForHeapNumberValue());
+    GOTO(done, __ FloatIs(value, kind, input_rep));
+
+    BIND(done, result);
+    return result;
   }
 
   OpIndex REDUCE(ConvertToObject)(
