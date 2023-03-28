@@ -4989,8 +4989,13 @@ class LiftoffCompiler {
           __ cache_state()->is_used(LiftoffRegister(index_reg))
               ? pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp()
               : index_reg;
-      // TODO(clemensb): Skip this if memory is 64 bit.
-      __ emit_ptrsize_zeroextend_i32(index_plus_offset, index_reg);
+      if (env_->module->is_memory64) {
+        if (index_plus_offset != index_reg) {
+          __ Move(index_plus_offset, index_reg, kNeedI64RegPair ? kI32 : kI64);
+        }
+      } else {
+        __ emit_ptrsize_zeroextend_i32(index_plus_offset, index_reg);
+      }
       if (offset) {
         __ emit_ptrsize_addi(index_plus_offset, index_plus_offset, offset);
       }
@@ -5001,8 +5006,14 @@ class LiftoffCompiler {
       // We replace the index on the value stack with the `index_plus_offset`
       // calculated above. Thereby the BigInt allocation below does not
       // overwrite the calculated value by accident.
-      if (full_index != LiftoffRegister(index_plus_offset)) {
-        __ cache_state()->dec_used(full_index);
+      // We may get 'full_index' as a register pair here on 32-bit architecture,
+      // and it cannot be equal to 'full_index'. 'full_index' can also be
+      // unused, because operations above may spill it.
+      if (full_index.is_gp_pair() ||
+          full_index != LiftoffRegister(index_plus_offset)) {
+        if (__ cache_state()->is_used(full_index)) {
+          __ cache_state()->dec_used(full_index);
+        }
         __ cache_state()->inc_used(LiftoffRegister(index_plus_offset));
       }
       index = LiftoffAssembler::VarState{
@@ -5068,8 +5079,14 @@ class LiftoffCompiler {
         __ cache_state()->is_used(LiftoffRegister(index_reg))
             ? pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp()
             : index_reg;
-    // TODO(clemensb): Skip this if memory is 64 bit.
-    __ emit_ptrsize_zeroextend_i32(index_plus_offset, index_reg);
+
+    if (env_->module->is_memory64) {
+      if (index_plus_offset != index_reg) {
+        __ Move(index_plus_offset, index_reg, kNeedI64RegPair ? kI32 : kI64);
+      }
+    } else {
+      __ emit_ptrsize_zeroextend_i32(index_plus_offset, index_reg);
+    }
     if (offset) {
       __ emit_ptrsize_addi(index_plus_offset, index_plus_offset, offset);
     }
