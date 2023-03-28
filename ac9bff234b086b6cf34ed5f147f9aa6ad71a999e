@@ -16,6 +16,24 @@
       "message": "Should we set this even lower when --jit-fuzzing or is this already reasonably low for fuzzing (I assume it is, since `invocation_count_for_osr` is lowered from 500 to 5)?",
       "revId": "ac9bff234b086b6cf34ed5f147f9aa6ad71a999e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b316d07_9b59aab3",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-03-28T12:00:59Z",
+      "side": 1,
+      "message": "I don\u0027t think it matters too much, since it\u0027s already very low.\nNote that this number is unrelated to `invocation_count_for_osr` beyond that they are both related to OSR. This backs off regular optimization after we\u0027ve almost certainly OSR\u0027d until we\u0027ve seen enough invocations for code before a loop to have feedback at all.",
+      "parentUuid": "627b84e1_e76c135b",
+      "revId": "ac9bff234b086b6cf34ed5f147f9aa6ad71a999e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
