@@ -871,22 +871,38 @@ static bool IsTypeof(Expression* expr) {
   return maybe_unary != nullptr && maybe_unary->op() == Token::TYPEOF;
 }
 
+static bool IsTypeofVariable(Expression* expr) {
+  VariableProxy* proxy = expr->AsVariableProxy();
+  return proxy != nullptr && proxy->is_resolved() &&
+         proxy->var()->type_hint() == Variable::TypeHint::kTypeof;
+}
+
 // Check for the pattern: typeof <expression> equals <string literal>.
 static bool MatchLiteralCompareTypeof(Expression* left, Token::Value op,
                                       Expression* right, Expression** expr,
-                                      Literal** literal) {
-  if (IsTypeof(left) && right->IsStringLiteral() && Token::IsEqualityOp(op)) {
-    *expr = left->AsUnaryOperation()->expression();
-    *literal = right->AsLiteral();
-    return true;
+                                      Literal** literal, bool& is_typeof_var) {
+  if (right->IsStringLiteral() && Token::IsEqualityOp(op)) {
+    if (IsTypeof(left)) {
+      *expr = left->AsUnaryOperation()->expression();
+      *literal = right->AsLiteral();
+      return true;
+    } else if (IsTypeofVariable(left)) {
+      *expr = left->AsVariableProxy();
+      *literal = right->AsLiteral();
+      is_typeof_var = true;
+      return true;
+    }
   }
   return false;
 }
 
 bool CompareOperation::IsLiteralCompareTypeof(Expression** expr,
-                                              Literal** literal) {
-  return MatchLiteralCompareTypeof(left_, op(), right_, expr, literal) ||
-         MatchLiteralCompareTypeof(right_, op(), left_, expr, literal);
+                                              Literal** literal,
+                                              bool& is_typeof_var) {
+  return MatchLiteralCompareTypeof(left_, op(), right_, expr, literal,
+                                   is_typeof_var) ||
+         MatchLiteralCompareTypeof(right_, op(), left_, expr, literal,
+                                   is_typeof_var);
 }
 
 static bool IsVoidOfLiteral(Expression* expr) {

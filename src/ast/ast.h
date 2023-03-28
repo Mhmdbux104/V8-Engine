@@ -1974,7 +1974,8 @@ class CompareOperation final : public Expression {
   Expression* right() const { return right_; }
 
   // Match special cases.
-  bool IsLiteralCompareTypeof(Expression** expr, Literal** literal);
+  bool IsLiteralCompareTypeof(Expression** expr, Literal** literal,
+                              bool& is_typeof_var);
   bool IsLiteralStrictCompareBoolean(Expression** expr, Literal** literal);
   bool IsLiteralCompareUndefined(Expression** expr);
   bool IsLiteralCompareNull(Expression** expr);
