@@ -206,10 +206,10 @@ class DescriptorArray
 #ifdef DEBUG
   // Is the descriptor array sorted and without duplicates?
   V8_EXPORT_PRIVATE bool IsSortedNoDuplicates();
+#endif
 
   // Are two DescriptorArrays equal?
   bool IsEqualTo(DescriptorArray other);
-#endif
 
   static constexpr int ToDetailsIndex(int descriptor_number) {
     return (descriptor_number * kEntrySize) + kEntryDetailsIndex;
