@@ -54,6 +54,7 @@ void StaticRootsTableGen::write(Isolate* isolate, const char* file) {
   CHECK_WITH_MSG(!V8_STATIC_ROOTS_BOOL,
                  "Re-generating the table of roots is only supported in builds "
                  "with v8_enable_static_roots disabled");
+  CHECK(V8_STATIC_ROOTS_GENERATION_BOOL);
   CHECK(file);
   static_assert(static_cast<int>(RootIndex::kFirstReadOnlyRoot) == 0);
 
@@ -96,12 +97,12 @@ void StaticRootsTableGen::write(Isolate* isolate, const char* file) {
   const auto size = static_cast<int>(RootIndex::kReadOnlyRootsCount);
   StaticRootsTableGenImpl gen(isolate);
 
+  static const char* kPreString = "  static constexpr Tagged_t k";
   for (auto& entry : gen.sorted_roots()) {
     Tagged_t ptr = entry.first;
     const std::list<RootIndex>& roots = entry.second;
 
     for (RootIndex root : roots) {
-      static const char* kPreString = "  static constexpr Tagged_t k";
       const std::string& name = gen.camel_name(root);
       size_t ptr_len = ceil(log2(ptr) / 4.0);
       // Full line is: "kPreString|name = 0x.....;"

@@ -203,8 +203,26 @@ class BasicMemoryChunk {
   // Return all current flags.
   MainThreadFlags GetFlags() const { return main_thread_flags_; }
 
+  // Page size in bytes.  This must be a multiple of the OS page size.
+  static const int kPageSize = 1 << kPageSizeBits;
+
+#if V8_STATIC_ROOTS_BOOL || V8_STATIC_ROOTS_GENERATION_BOOL
+  constexpr static size_t kNumberOfReadOnlyPages = DEBUG_BOOL ? 5 : 2;
+#endif
+#if V8_STATIC_ROOTS_BOOL
+  constexpr static size_t kReadOnlyHeapLimit =
+      kNumberOfReadOnlyPages * kPageSize;
+#endif
+
  private:
-  bool InReadOnlySpaceRaw() const { return IsFlagSet(READ_ONLY_HEAP); }
+  bool InReadOnlySpaceRaw() const {
+#if V8_STATIC_ROOTS_BOOL
+    return static_cast<Tagged_t>(reinterpret_cast<uintptr_t>(this)) <
+           kReadOnlyHeapLimit;
+#else
+    return IsFlagSet(READ_ONLY_HEAP);
+#endif
+  }
 
  public:
   bool InReadOnlySpace() const {
@@ -213,7 +231,12 @@ class BasicMemoryChunk {
     // emitted after page initialization.
     SynchronizedHeapLoad();
 #endif
+#if V8_STATIC_ROOTS_BOOL
+    return static_cast<Tagged_t>(reinterpret_cast<uintptr_t>(this)) <
+           kReadOnlyHeapLimit;
+#else
     return IsFlagSet(READ_ONLY_HEAP);
+#endif
   }
 
   bool NeverEvacuate() const { return IsFlagSet(NEVER_EVACUATE); }
