@@ -82,10 +82,27 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   class ValueResultScope;
 
   using ToBooleanMode = BytecodeArrayBuilder::ToBooleanMode;
+  using VariableTypeHint = Variable::TypeHint;
 
   enum class TestFallthrough { kThen, kElse, kNone };
-  enum class TypeHint { kAny, kBoolean, kString };
+  enum class TypeHint { kAny, kBoolean, kString, kTypeof };
   enum class AccumulatorPreservingMode { kNone, kPreserve };
+
+  static VariableTypeHint ToVariableTypeHint(TypeHint type_hint) {
+    switch (type_hint) {
+      case TypeHint::kAny:
+        return VariableTypeHint::kAny;
+      case TypeHint::kBoolean:
+        return VariableTypeHint::kBoolean;
+      case TypeHint::kString:
+        return VariableTypeHint::kString;
+      case TypeHint::kTypeof:
+        return VariableTypeHint::kTypeof;
+      default:
+        UNREACHABLE();
+    }
+    UNREACHABLE();
+  }
 
   // An assignment has to evaluate its LHS before its RHS, but has to assign to
   // the LHS after both evaluations are done. This class stores the data
@@ -235,7 +252,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
       Expression* lhs, AccumulatorPreservingMode accumulator_preserving_mode =
                            AccumulatorPreservingMode::kNone);
   void BuildAssignment(const AssignmentLhsData& data, Token::Value op,
-                       LookupHoistingMode lookup_hoisting_mode);
+                       LookupHoistingMode lookup_hoisting_mode,
+                       TypeHint type_hint = TypeHint::kAny);
 
   void BuildThisVariableLoad();
 
