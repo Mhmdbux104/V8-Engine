@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "759d5d19_e307f5f6",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-28T12:01:34Z",
+      "side": 1,
+      "message": "Ah good catch thanks :)",
+      "parentUuid": "e2925c80_420ebfbd",
+      "range": {
+        "startLine": 90,
+        "startChar": 46,
+        "endLine": 90,
+        "endChar": 49
+      },
+      "revId": "60ed89ac1eb404fc4b68191d2458934f65c7042d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd2de29f_c41079b1",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-28T10:48:20Z",
       "side": 1,
       "message": "maybe encode the actual reason here (basically the comment above), so that people don\u0027t have to refer back to the source to look up the number (and so that you don\u0027t have to renumber when the conditions change).",
+      "range": {
+        "startLine": 127,
+        "startChar": 48,
+        "endLine": 127,
+        "endChar": 49
+      },
+      "revId": "60ed89ac1eb404fc4b68191d2458934f65c7042d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32136dfc_4715ceab",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-28T12:01:34Z",
+      "side": 1,
+      "message": "Makes sense, done.\n(the numbers initially were starting at 1 and I then added the [0] because I had forgotten the 1st trace, but it would make subsequent updates awkward unless you feel comfortable with [1.5] :D)",
+      "parentUuid": "cd2de29f_c41079b1",
       "range": {
         "startLine": 127,
         "startChar": 48,
