@@ -45,5 +45,33 @@ Maybe<bool> AlwaysSharedSpaceJSObject::DefineOwnProperty(
   return Just(true);
 }
 
+Maybe<bool> AlwaysSharedSpaceJSObject::HasInstance(
+    Isolate* isolate, Handle<JSFunction> constructor, Handle<Object> object) {
+  Map constructor_map = constructor->initial_map();
+  if (!object->IsJSReceiver()) return Just(false);
+  PrototypeIterator iter(isolate, Handle<JSReceiver>::cast(object),
+                         kStartAtReceiver);
+  Map current_map = PrototypeIterator::GetCurrent(iter)->map();
+  while (true) {
+    if (IsInstance(constructor_map, current_map)) {
+      return Just(true);
+    }
+    if (!iter.AdvanceFollowingProxies()) return Nothing<bool>();
+    if (iter.IsAtEnd()) return Just(false);
+  }
+}
+
+bool AlwaysSharedSpaceJSObject::IsInstance(Map& constructor_map,
+                                           Map& current_map) {
+  if (current_map.instance_type() == constructor_map.instance_type()) {
+    if (current_map.instance_type() != JS_SHARED_STRUCT_TYPE) {
+      return true;
+    }
+    return current_map.instance_descriptors().IsEqualTo(
+        constructor_map.instance_descriptors());
+  }
+  return false;
+}
+
 }  // namespace internal
 }  // namespace v8

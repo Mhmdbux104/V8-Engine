@@ -7,6 +7,7 @@
 #include "src/builtins/builtins-utils-inl.h"
 #include "src/objects/js-struct-inl.h"
 #include "src/objects/property-details.h"
+#include "src/objects/prototype.h"
 
 namespace v8 {
 namespace internal {
@@ -34,7 +35,36 @@ struct UniqueNameHandleEqual {
 using UniqueNameHandleSet =
     std::unordered_set<Handle<Name>, NameHandleHasher, UniqueNameHandleEqual>;
 
+V8_NOINLINE Handle<JSFunction> CreateHasInstance(Isolate* isolate) {
+  DCHECK(Builtins::HasJSLinkage(builtin));
+  Handle<NativeContext> context(isolate->native_context());
+  Handle<Map> map = isolate->strict_function_without_prototype_map();
+  Handle<String> internalized_symbol =
+      isolate->factory()->InternalizeUtf8String("[Symbol.hasInstance]");
+
+  Handle<SharedFunctionInfo> info =
+      isolate->factory()->NewSharedFunctionInfoForBuiltin(
+          internalized_symbol, Builtin::kSharedSpaceJSObjectHasInstance);
+  info->set_language_mode(LanguageMode::kStrict);
+
+  Handle<JSFunction> fun =
+      Factory::JSFunctionBuilder{isolate, info, context}.set_map(map).Build();
+
+  JSObject::MakePrototypesFast(fun, kStartAtReceiver, isolate);
+  fun->shared().set_native(true);
+  fun->shared().set_internal_formal_parameter_count(JSParameterCount(1));
+  fun->shared().set_length(1);
+  return fun;
+}
 }  // namespace
+
+BUILTIN(SharedSpaceJSObjectHasInstance) {
+  HandleScope scope(isolate);
+  Maybe<bool> result = AlwaysSharedSpaceJSObject::HasInstance(
+      isolate, Handle<JSFunction>::cast(args.atOrUndefined(isolate, 0)),
+      args.atOrUndefined(isolate, 1));
+  return *isolate->factory()->ToBoolean(result.FromJust());
+}
 
 BUILTIN(SharedStructTypeConstructor) {
   DCHECK(v8_flags.shared_string_table);
@@ -146,6 +176,19 @@ BUILTIN(SharedStructTypeConstructor) {
         isolate, instance_map, num_properties, AllocationType::kSharedOld);
     DCHECK_EQ(num_properties, instance_map->EnumLength());
   }
+
+  Handle<String> internalized_symbol =
+      isolate->factory()->InternalizeUtf8String("[Symbol.hasInstance]");
+
+  Handle<SharedFunctionInfo> has_instance_info =
+      factory->NewSharedFunctionInfoForBuiltin(
+          internalized_symbol, Builtin::kSharedSpaceJSObjectHasInstance);
+  has_instance_info->set_language_mode(LanguageMode::kStrict);
+
+  Handle<JSFunction> has_instance_fun = CreateHasInstance(isolate);
+  JSObject::AddProperty(
+      isolate, constructor, factory->has_instance_symbol(), has_instance_fun,
+      static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE | READ_ONLY));
 
   return *constructor;
 }
