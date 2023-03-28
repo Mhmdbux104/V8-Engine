@@ -4580,7 +4580,6 @@ Handle<Object> AccessorPair::GetComponent(Isolate* isolate,
   return accessor;
 }
 
-#ifdef DEBUG
 bool DescriptorArray::IsEqualTo(DescriptorArray other) {
   if (number_of_all_descriptors() != other.number_of_all_descriptors()) {
     return false;
@@ -4592,7 +4591,6 @@ bool DescriptorArray::IsEqualTo(DescriptorArray other) {
   }
   return true;
 }
-#endif
 
 // static
 MaybeHandle<String> Name::ToFunctionName(Isolate* isolate, Handle<Name> name) {
