@@ -16,6 +16,23 @@
       "message": "Sorry for the noise with the Pinpoint job, the CL is ready for reland with the fix for the crash. Ptal, thanks!",
       "revId": "246c7fae65aed41e00bc395d035452899090ed7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00a96da6_e002526b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-28T08:56:09Z",
+      "side": 1,
+      "message": "base still LGTM.",
+      "revId": "246c7fae65aed41e00bc395d035452899090ed7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
