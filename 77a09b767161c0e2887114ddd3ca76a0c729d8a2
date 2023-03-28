@@ -247,6 +247,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "366ad286_d9f39c4e",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-03-28T14:38:25Z",
+      "side": 1,
+      "message": "My main point is that the code currently uses a quadratic algorithm. While `std::map` is slower for small numbers of elements, the asymptotically better behavior makes it more robust for big code sizes. Therefore, a non-quadratic solution with `std::map` is probably better.",
+      "parentUuid": "c64e62be_1a0c3bb1",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 35
+      },
+      "revId": "77a09b767161c0e2887114ddd3ca76a0c729d8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f8b6d6d_00326d85",
         "filename": "src/codegen/x64/assembler-x64.cc",
         "patchSetId": 4
