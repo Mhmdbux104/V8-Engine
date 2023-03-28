@@ -131,7 +131,7 @@ namespace internal {
 #endif
 
 #if !defined(DEBUG) && V8_STATIC_ROOTS_BOOL
-#define V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL true
+#define V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL false
 #else
 #define V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL false
 #endif
