@@ -178,6 +178,11 @@ inline Atomic32 AcquireRelease_CompareAndSwap(volatile Atomic32* ptr,
   return old_value;
 }
 
+inline Atomic32 Release_FetchOr(volatile Atomic32* ptr, Atomic32 value) {
+  return std::atomic_fetch_or_explicit(helper::to_std_atomic(ptr), value,
+                                       std::memory_order_release);
+}
+
 inline void Relaxed_Store(volatile Atomic8* ptr, Atomic8 value) {
   std::atomic_store_explicit(helper::to_std_atomic(ptr), value,
                              std::memory_order_relaxed);
@@ -310,6 +315,11 @@ inline Atomic64 AcquireRelease_CompareAndSwap(volatile Atomic64* ptr,
       helper::to_std_atomic(ptr), &old_value, new_value,
       std::memory_order_acq_rel, std::memory_order_acquire);
   return old_value;
+}
+
+inline Atomic64 Release_FetchOr(volatile Atomic64* ptr, Atomic64 value) {
+  return std::atomic_fetch_or_explicit(helper::to_std_atomic(ptr), value,
+                                       std::memory_order_release);
 }
 
 inline void Relaxed_Store(volatile Atomic64* ptr, Atomic64 value) {
