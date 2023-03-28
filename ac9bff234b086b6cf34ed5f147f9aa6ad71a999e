@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "627b84e1_e76c135b",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-03-28T11:56:43Z",
+      "side": 1,
+      "message": "Should we set this even lower when --jit-fuzzing or is this already reasonably low for fuzzing (I assume it is, since `invocation_count_for_osr` is lowered from 500 to 5)?",
+      "revId": "ac9bff234b086b6cf34ed5f147f9aa6ad71a999e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
