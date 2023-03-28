@@ -16,6 +16,24 @@
       "message": "Thanks for the prompt review! Removed the mutex, ptal again.",
       "revId": "a659005c75ca7dbad4b0c42606f07bdd12d25617",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68d20e9_e2fddba4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-28T14:44:20Z",
+      "side": 1,
+      "message": "Ack, still LGTM. I triggered TSan bots just to be sure, maybe wait for them to turn green :)",
+      "parentUuid": "7f2264cc_af3d1275",
+      "revId": "a659005c75ca7dbad4b0c42606f07bdd12d25617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
