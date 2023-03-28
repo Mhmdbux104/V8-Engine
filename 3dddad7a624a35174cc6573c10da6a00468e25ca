@@ -68,6 +68,24 @@
       "parentUuid": "a26528ee_c691a01c",
       "revId": "3dddad7a624a35174cc6573c10da6a00468e25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb869c1_659519c2",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-28T07:22:25Z",
+      "side": 1,
+      "message": "I think we need this one here for TSAN. The mutator can write a value to a newly acquired page without synchronization which we will read here.",
+      "parentUuid": "573a7d68_50251c19",
+      "revId": "3dddad7a624a35174cc6573c10da6a00468e25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
