@@ -63,6 +63,30 @@
       },
       "revId": "46a78514e63888c946aa417eebfd928bc1562ba9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c1b15a_c7fc45f7",
+        "filename": "src/heap/objects-visiting-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-28T07:07:47Z",
+      "side": 1,
+      "message": "I understood all of that. I meant that all the implementations we have will always return true, so we could still CHECK (at least for now, and change it later if we introduce a new visitor). Regardless, this is negligible.",
+      "parentUuid": "73d2a3fc_7fb7e233",
+      "range": {
+        "startLine": 251,
+        "startChar": 2,
+        "endLine": 251,
+        "endChar": 4
+      },
+      "revId": "46a78514e63888c946aa417eebfd928bc1562ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
