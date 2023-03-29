@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d5767f3_e6b3fcb2",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2023-03-29T18:24:10Z",
+      "side": 1,
+      "message": "The shared-ia32-x64 directory is for macro assembler methods that can share code between both the intel platforms. Is the intent that you will be shortly following up with an ia32 implementation as well? If not, please move to the x64 specific macro assembler.",
+      "revId": "7942f0faa169ff4f6b396778fe2ff19060522658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
