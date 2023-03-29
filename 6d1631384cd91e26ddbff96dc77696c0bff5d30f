@@ -16,6 +16,24 @@
       "message": "There\u0027s no way this can cause a missed truncation, because the use hints are just hints, correct?",
       "revId": "6d1631384cd91e26ddbff96dc77696c0bff5d30f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08d2d31a_29339710",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-29T09:21:21Z",
+      "side": 1,
+      "message": "Correct. Also, if a Tagged-\u003eInt32 truncation is actually needed, the graph builder will insert one, and during phi untagging, it will be updated if needed, and it could become a TruncateFloat64ToInt32, but not a CheckedFloat64ToInt32 :)",
+      "parentUuid": "0d38997a_ce38aede",
+      "revId": "6d1631384cd91e26ddbff96dc77696c0bff5d30f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
