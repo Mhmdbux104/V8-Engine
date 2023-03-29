@@ -2009,14 +2009,14 @@ TEST(DebugStepKeyedLoadLoop) {
 
   // Call function without any break points to ensure inlining is in place.
   const int kArgc = 1;
-  v8::Local<v8::Value> args[kArgc] = {a};
-  foo->Call(context, env->Global(), kArgc, args).ToLocalChecked();
+  v8::Local<v8::Value> info[kArgc] = {a};
+  foo->Call(context, env->Global(), kArgc, info).ToLocalChecked();
 
   // Set up break point and step through the function.
   SetBreakPoint(foo, 3);
   run_step.set_step_action(StepOver);
   break_point_hit_count = 0;
-  foo->Call(context, env->Global(), kArgc, args).ToLocalChecked();
+  foo->Call(context, env->Global(), kArgc, info).ToLocalChecked();
 
   // With stepping all break locations are hit.
   CHECK_EQ(44, break_point_hit_count);
@@ -2060,14 +2060,14 @@ TEST(DebugStepKeyedStoreLoop) {
 
   // Call function without any break points to ensure inlining is in place.
   const int kArgc = 1;
-  v8::Local<v8::Value> args[kArgc] = {a};
-  foo->Call(context, env->Global(), kArgc, args).ToLocalChecked();
+  v8::Local<v8::Value> info[kArgc] = {a};
+  foo->Call(context, env->Global(), kArgc, info).ToLocalChecked();
 
   // Set up break point and step through the function.
   SetBreakPoint(foo, 3);
   run_step.set_step_action(StepOver);
   break_point_hit_count = 0;
-  foo->Call(context, env->Global(), kArgc, args).ToLocalChecked();
+  foo->Call(context, env->Global(), kArgc, info).ToLocalChecked();
 
   // With stepping all break locations are hit.
   CHECK_EQ(44, break_point_hit_count);
@@ -4126,9 +4126,9 @@ class ArchiveRestoreThread : public v8::base::Thread,
       debug_->SetDebugDelegate(this);
       v8::internal::DisableBreak enable_break(debug_, false);
 
-      v8::Local<v8::Value> args[1] = {v8::Integer::New(isolate_, spawn_count_)};
+      v8::Local<v8::Value> info[1] = {v8::Integer::New(isolate_, spawn_count_)};
 
-      int result = test->Call(context, context->Global(), 1, args)
+      int result = test->Call(context, context->Global(), 1, info)
                        .ToLocalChecked()
                        ->Int32Value(context)
                        .FromJust();

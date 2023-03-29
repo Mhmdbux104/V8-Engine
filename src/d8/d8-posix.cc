@@ -157,7 +157,7 @@ class OpenFDCloser {
 class ExecArgs {
  public:
   ExecArgs() { exec_args_[0] = nullptr; }
-  bool Init(Isolate* isolate, Local<Value> arg0, Local<Array> command_args) {
+  bool Init(Isolate* isolate, Local<Value> arg0, Local<Array> command_info) {
     String::Utf8Value prog(isolate, arg0);
     if (*prog == nullptr) {
       isolate->ThrowError(
@@ -171,9 +171,9 @@ class ExecArgs {
       exec_args_[0] = c_arg;
     }
     int i = 1;
-    for (unsigned j = 0; j < command_args->Length(); i++, j++) {
+    for (unsigned j = 0; j < command_info->Length(); i++, j++) {
       Local<Value> arg(
-          command_args
+          command_info
               ->Get(isolate->GetCurrentContext(), Integer::New(isolate, j))
               .ToLocalChecked());
       String::Utf8Value utf8_arg(isolate, arg);

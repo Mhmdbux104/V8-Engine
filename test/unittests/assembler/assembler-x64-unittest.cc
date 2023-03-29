@@ -808,9 +808,9 @@ TEST_F(AssemblerX64Test, StackAlignmentForSSE2) {
     v8_vec->Set(context, i, v8::Number::New(isolate, vec[i])).FromJust();
   }
 
-  v8::Local<v8::Value> args[] = {v8_vec};
+  v8::Local<v8::Value> info[] = {v8_vec};
   v8::Local<v8::Value> result =
-      foo->Call(context, global_object, 1, args).ToLocalChecked();
+      foo->Call(context, global_object, 1, info).ToLocalChecked();
 
   // The mask should be 0b1000.
   CHECK_EQ(8, result->Int32Value(context).FromJust());

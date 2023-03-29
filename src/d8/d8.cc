@@ -3690,12 +3690,12 @@ MaybeLocal<Context> Shell::CreateEvaluationContext(Isolate* isolate) {
   InitializeModuleEmbedderData(context);
   Context::Scope scope(context);
   if (options.include_arguments) {
-    const std::vector<const char*>& args = options.arguments;
-    int size = static_cast<int>(args.size());
+    const std::vector<const char*>& info = options.arguments;
+    int size = static_cast<int>(info.size());
     Local<Array> array = Array::New(isolate, size);
     for (int i = 0; i < size; i++) {
       Local<String> arg =
-          v8::String::NewFromUtf8(isolate, args[i]).ToLocalChecked();
+          v8::String::NewFromUtf8(isolate, info[i]).ToLocalChecked();
       Local<Number> index = v8::Number::New(isolate, i);
       array->Set(context, index, arg).FromJust();
     }
@@ -4152,8 +4152,8 @@ class InspectorFrontend final : public v8_inspector::V8Inspector::Channel {
         context->Global()->Get(context, callback_name).ToLocalChecked();
     if (callback->IsFunction()) {
       v8::TryCatch try_catch(isolate_);
-      Local<Value> args[] = {message};
-      USE(callback.As<Function>()->Call(context, Undefined(isolate_), 1, args));
+      Local<Value> info[] = {message};
+      USE(callback.As<Function>()->Call(context, Undefined(isolate_), 1, info));
 #ifdef DEBUG
       if (try_catch.HasCaught()) {
         Local<Object> exception = try_catch.Exception().As<Object>();
@@ -5689,8 +5689,8 @@ int Shell::Main(int argc, char* argv[]) {
     // Set up the in-process backend that the tracing controller will connect
     // to.
     perfetto::TracingInitArgs init_args;
-    init_args.backends = perfetto::BackendType::kInProcessBackend;
-    perfetto::Tracing::Initialize(init_args);
+    init_info.backends = perfetto::BackendType::kInProcessBackend;
+    perfetto::Tracing::Initialize(init_info);
 
     tracing->InitializeForPerfetto(&trace_file);
 #else

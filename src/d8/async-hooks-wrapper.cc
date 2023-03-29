@@ -259,7 +259,7 @@ void AsyncHooks::PromiseHookDispatch(PromiseHookType type,
   Local<Value> async_id =
       promise->GetPrivate(context, hooks->async_id_symbol.Get(v8_isolate))
           .ToLocalChecked();
-  Local<Value> args[1] = {async_id};
+  Local<Value> info[1] = {async_id};
 
   switch (type) {
     case PromiseHookType::kInit:
@@ -275,17 +275,17 @@ void AsyncHooks::PromiseHookDispatch(PromiseHookType type,
       break;
     case PromiseHookType::kBefore:
       if (!wrap.before_function().IsEmpty()) {
-        USE(wrap.before_function()->Call(context, rcv, 1, args));
+        USE(wrap.before_function()->Call(context, rcv, 1, info));
       }
       break;
     case PromiseHookType::kAfter:
       if (!wrap.after_function().IsEmpty()) {
-        USE(wrap.after_function()->Call(context, rcv, 1, args));
+        USE(wrap.after_function()->Call(context, rcv, 1, info));
       }
       break;
     case PromiseHookType::kResolve:
       if (!wrap.promiseResolve_function().IsEmpty()) {
-        USE(wrap.promiseResolve_function()->Call(context, rcv, 1, args));
+        USE(wrap.promiseResolve_function()->Call(context, rcv, 1, info));
       }
   }
 }
