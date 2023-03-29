@@ -74,12 +74,16 @@ class PropertyCallbackArguments final
   using Super = CustomArguments<T>;
   static constexpr int kArgsLength = T::kArgsLength;
   static constexpr int kThisIndex = T::kThisIndex;
-  static constexpr int kHolderIndex = T::kHolderIndex;
   static constexpr int kDataIndex = T::kDataIndex;
-  static constexpr int kReturnValueDefaultValueIndex =
-      T::kReturnValueDefaultValueIndex;
+  static constexpr int kUnusedIndex = T::kUnusedIndex;
+  static constexpr int kHolderIndex = T::kHolderIndex;
   static constexpr int kIsolateIndex = T::kIsolateIndex;
   static constexpr int kShouldThrowOnErrorIndex = T::kShouldThrowOnErrorIndex;
+
+#ifdef V8_TARGET_ARCH_ARM64
+  // +1 for the name on the stack before PropertyCallbackArguments.
+  static_assert((kArgsLength + 1) % 2 == 0);
+#endif
 
   PropertyCallbackArguments(Isolate* isolate, Object data, Object self,
                             JSObject holder, Maybe<ShouldThrow> should_throw);
@@ -178,10 +182,9 @@ class FunctionCallbackArguments
   static constexpr int kArgsLengthWithReceiver = T::kArgsLengthWithReceiver;
 
   static constexpr int kHolderIndex = T::kHolderIndex;
-  static constexpr int kDataIndex = T::kDataIndex;
-  static constexpr int kReturnValueDefaultValueIndex =
-      T::kReturnValueDefaultValueIndex;
   static constexpr int kIsolateIndex = T::kIsolateIndex;
+  static constexpr int kUnusedIndex = T::kUnusedIndex;
+  static constexpr int kDataIndex = T::kDataIndex;
   static constexpr int kNewTargetIndex = T::kNewTargetIndex;
 
   static_assert(T::kThisValuesIndex == BuiltinArguments::kReceiverArgsOffset);
@@ -189,6 +192,10 @@ class FunctionCallbackArguments
   static_assert(T::kImplicitArgsOffset == offsetof(T, implicit_args_));
   static_assert(T::kValuesOffset == offsetof(T, values_));
   static_assert(T::kLengthOffset == offsetof(T, length_));
+
+#ifdef V8_TARGET_ARCH_ARM64
+  static_assert(kArgsLength % 2 == 0);
+#endif
 
   FunctionCallbackArguments(Isolate* isolate, Object data, Object holder,
                             HeapObject new_target, Address* argv, int argc);
