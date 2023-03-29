@@ -1984,6 +1984,10 @@ Object Isolate::UnwindAndFindHandler() {
       uintptr_t limit =
           reinterpret_cast<uintptr_t>(parent_stack->jmpbuf()->stack_limit);
       stack_guard()->SetStackLimit(limit);
+      // Stack switching before, so on_central_stack flag should be updated
+      // accordingly.
+      thread_local_top()->on_central_stack_flag_ =
+          current_stack.parent().IsUndefined();
     }
 #endif
     // Handler must exist.
@@ -3101,6 +3105,7 @@ void Isolate::RecordStackSwitchForScanning() {
           .get();
   current = WasmContinuationObject::cast(current).parent();
   heap()->SetStackStart(reinterpret_cast<void*>(wasm_stack->base()));
+  thread_local_top()->on_central_stack_flag_ = current.IsUndefined();
   // We don't need to add all inactive stacks. Only the ones in the active chain
   // may contain cpp heap pointers.
   while (!current.IsUndefined()) {
@@ -3111,6 +3116,13 @@ void Isolate::RecordStackSwitchForScanning() {
         reinterpret_cast<const void*>(wasm_stack->base()),
         reinterpret_cast<const void*>(wasm_stack->jmpbuf()->sp));
     current = cont.parent();
+    // If a parent is undefined it is a central stack.
+    // Update the central stack SP for switching in CEntry.
+    if (current.IsUndefined()) {
+      thread_local_top()->central_stack_sp_address_ = wasm_stack->jmpbuf()->sp;
+      thread_local_top()->central_stack_limit_address_ =
+        reinterpret_cast<Address>(wasm_stack->jmpbuf()->stack_limit);
+    }
   }
 }
 
