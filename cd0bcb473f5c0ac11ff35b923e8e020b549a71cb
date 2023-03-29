@@ -39,6 +39,30 @@
       },
       "revId": "cd0bcb473f5c0ac11ff35b923e8e020b549a71cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c887f83c_8462c46c",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-03-29T03:53:10Z",
+      "side": 1,
+      "message": "I don\u0027t understand check if it is a number or string twice. I wrote below test case.\n\n    Object.prototype[Symbol.replace] \u003d () \u003d\u003e { print(\"hi\"); };\n    \"hello world$\".replace(\"world\", \"aaa\");\n\nAfter this check is executed, go to label next.\nIf comment out the first line of the test case, after this check is executed, the lines check if it is smi or string are executed, then go to label out.\nI didn\u0027t find check if it is a number or string twice.",
+      "parentUuid": "2f5680aa_3f9511b2",
+      "range": {
+        "startLine": 1038,
+        "startChar": 2,
+        "endLine": 1038,
+        "endChar": 67
+      },
+      "revId": "cd0bcb473f5c0ac11ff35b923e8e020b549a71cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
