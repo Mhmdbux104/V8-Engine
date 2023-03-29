@@ -16,6 +16,24 @@
       "message": "Is it possible to break this function down a bit so it\u0027s not quite as long and dense?\nAlso, could you keep the lines to 100 characters wide?",
       "revId": "4219fa25490a120362d6164a7c5dc2d45b400a1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c2c8ae_5212c5a8",
+        "filename": "tools/turbolizer/src/views/range-view.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-03-29T07:37:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5758f224_7931a8c4",
+      "revId": "4219fa25490a120362d6164a7c5dc2d45b400a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
