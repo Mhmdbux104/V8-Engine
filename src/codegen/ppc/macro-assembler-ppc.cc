@@ -1178,7 +1178,8 @@ void MacroAssembler::LoadConstantPoolPointerRegisterFromCodeTargetAddress(
   static_assert(InstructionStream::kOnHeapBodyIsContiguous);
 
   // TODO(miladfarca): Pass in scratch registers.
-  LoadU64(ip, FieldMemOperand(code_target_address, Code::kCodeEntryPointOffset),
+  LoadU64(ip,
+          FieldMemOperand(code_target_address, Code::kInstructionStartOffset),
           r0);
   LoadU32(r0,
           FieldMemOperand(code_target_address, Code::kInstructionSizeOffset),
@@ -5088,7 +5089,7 @@ MemOperand MacroAssembler::EntryFromBuiltinAsOperand(Builtin builtin) {
 void MacroAssembler::LoadCodeEntry(Register destination, Register code_object) {
   ASM_CODE_COMMENT(this);
   LoadU64(destination,
-          FieldMemOperand(code_object, Code::kCodeEntryPointOffset), r0);
+          FieldMemOperand(code_object, Code::kInstructionStartOffset), r0);
 }
 
 void MacroAssembler::CallCodeObject(Register code_object) {

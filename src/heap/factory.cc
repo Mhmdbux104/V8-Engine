@@ -179,10 +179,14 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
     InstructionStream raw_istream = *instruction_stream;
     DisallowGarbageCollection no_gc;
 
-    // This might impact direct concurrent reads from TF if we are resetting
-    // this field. We currently assume it's immutable thus a relaxed read (after
-    // passing IsPendingAllocation).
+    if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+      raw_istream.set_main_cage_base(isolate_->cage_base(), kRelaxedStore);
+    }
+    raw_istream.set_body_size(new_code_options.instruction_size +
+                              new_code_options.metadata_size);
+    DCHECK_EQ(raw_istream.body_size(), code->body_size());
     raw_istream.set_code(*code, kReleaseStore);
+    raw_istream.ClearPadding();
 
     // Allow self references to created code object by patching the handle to
     // point to the newly allocated InstructionStream object.
@@ -207,10 +211,7 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
               handle(on_heap_profiler_data->counts(), isolate_));
     }
 
-    if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-      raw_istream.set_main_cage_base(isolate_->cage_base(), kRelaxedStore);
-    }
-    code->SetInstructionStreamAndEntryPoint(isolate_, raw_istream);
+    code->SetInstructionStreamAndInstructionStart(isolate_, raw_istream);
 
     // Migrate generated code.
     // The generated code can contain embedded objects (typically from
@@ -219,8 +220,6 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
     // to the actual heap objects. These pointers can include references to
     // the code object itself, through the self_reference parameter.
     code->CopyFromNoFlush(*reloc_info, heap, code_desc_);
-
-    code->ClearInstructionStreamPadding();
 
 #ifdef VERIFY_HEAP
     if (v8_flags.verify_heap) {
@@ -2544,8 +2543,8 @@ Handle<Code> Factory::NewOffHeapTrampolineFor(Handle<Code> code,
       Handle<ByteArray>(read_only_roots().empty_byte_array(), isolate())};
 
   Handle<Code> off_heap_trampoline = NewCode(new_code_options);
-  off_heap_trampoline->set_code_entry_point(isolate(),
-                                            code->code_entry_point());
+  off_heap_trampoline->set_instruction_start(isolate(),
+                                             code->instruction_start());
 
   DCHECK_EQ(code->inlined_bytecode_size(), 0);
   DCHECK_EQ(code->osr_offset(), BytecodeOffset::None());
@@ -3252,8 +3251,8 @@ MaybeHandle<JSBoundFunction> Factory::NewJSBoundFunction(
     Handle<JSReceiver> target_function, Handle<Object> bound_this,
     base::Vector<Handle<Object>> bound_args) {
   DCHECK(target_function->IsCallable());
-  static_assert(InstructionStream::kMaxArguments <= FixedArray::kMaxLength);
-  if (bound_args.length() >= InstructionStream::kMaxArguments) {
+  static_assert(Code::kMaxArguments <= FixedArray::kMaxLength);
+  if (bound_args.length() >= Code::kMaxArguments) {
     THROW_NEW_ERROR(isolate(),
                     NewRangeError(MessageTemplate::kTooManyArguments),
                     JSBoundFunction);
