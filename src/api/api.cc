@@ -11432,6 +11432,7 @@ bool ValidatePropertyCallbackInfo(const PropertyCallbackInfo<T>& info) {
   CHECK_EQ(i_isolate, Isolate::Current());
   CHECK(info.This()->IsValue());
   CHECK(info.Holder()->IsObject());
+  CHECK(!info.Data().IsEmpty());
   CHECK(info.Data()->IsValue());
   USE(info.ShouldThrowOnError());
   if (!std::is_same<T, void>::value) {
