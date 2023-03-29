@@ -116,9 +116,8 @@ void MainMarkingVisitor<MarkingState>::RecordRelocSlot(RelocInfo* rinfo,
   MarkCompactCollector::RecordRelocSlot(rinfo, target);
 }
 
-template <LiveObjectIterationMode mode>
-LiveObjectRange<mode>::iterator::iterator(const MemoryChunk* chunk,
-                                          Bitmap* bitmap, Address start)
+LiveObjectRange::iterator::iterator(const MemoryChunk* chunk, Bitmap* bitmap,
+                                    Address start)
     : chunk_(chunk),
       one_word_filler_map_(
           ReadOnlyRoots(chunk->heap()).one_pointer_filler_map()),
@@ -135,23 +134,18 @@ LiveObjectRange<mode>::iterator::iterator(const MemoryChunk* chunk,
   }
 }
 
-template <LiveObjectIterationMode mode>
-typename LiveObjectRange<mode>::iterator& LiveObjectRange<mode>::iterator::
-operator++() {
+typename LiveObjectRange::iterator& LiveObjectRange::iterator::operator++() {
   AdvanceToNextValidObject();
   return *this;
 }
 
-template <LiveObjectIterationMode mode>
-typename LiveObjectRange<mode>::iterator LiveObjectRange<mode>::iterator::
-operator++(int) {
+typename LiveObjectRange::iterator LiveObjectRange::iterator::operator++(int) {
   iterator retval = *this;
   ++(*this);
   return retval;
 }
 
-template <LiveObjectIterationMode mode>
-void LiveObjectRange<mode>::iterator::AdvanceToNextValidObject() {
+void LiveObjectRange::iterator::AdvanceToNextValidObject() {
   PtrComprCageBase cage_base(chunk_->heap()->isolate());
   while (!it_.Done()) {
     HeapObject object;
@@ -215,10 +209,8 @@ void LiveObjectRange<mode>::iterator::AdvanceToNextValidObject() {
           current_cell_ &= ~(end_index_mask + end_index_mask - 1);
         }
 
-        if (mode == kBlackObjects || mode == kAllLiveObjects) {
-          object = black_object;
-        }
-      } else if ((mode == kGreyObjects || mode == kAllLiveObjects)) {
+        object = black_object;
+      } else {
         object = HeapObject::FromAddress(addr);
         map = object.map(cage_base, kAcquireLoad);
         // Map might be forwarded during GC.
@@ -263,13 +255,11 @@ void LiveObjectRange<mode>::iterator::AdvanceToNextValidObject() {
   current_object_ = HeapObject();
 }
 
-template <LiveObjectIterationMode mode>
-typename LiveObjectRange<mode>::iterator LiveObjectRange<mode>::begin() {
+typename LiveObjectRange::iterator LiveObjectRange::begin() {
   return iterator(chunk_, bitmap_, start_);
 }
 
-template <LiveObjectIterationMode mode>
-typename LiveObjectRange<mode>::iterator LiveObjectRange<mode>::end() {
+typename LiveObjectRange::iterator LiveObjectRange::end() {
   return iterator(chunk_, bitmap_, end_);
 }
 

@@ -357,7 +357,7 @@ TEST(Regress5829) {
   Page* page = Page::FromAddress(array->address());
   MarkingState* marking_state = heap->marking_state();
   for (auto object_and_size :
-       LiveObjectRange<kGreyObjects>(page, marking_state->bitmap(page))) {
+       LiveObjectRange(page, marking_state->bitmap(page))) {
     CHECK(!object_and_size.first.IsFreeSpaceOrFiller());
   }
 }

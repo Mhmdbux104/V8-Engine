@@ -83,14 +83,6 @@ class MarkBitCellIterator {
     return false;
   }
 
-  // Return the next mark bit cell. If there is no next it returns 0;
-  inline MarkBit::CellType PeekNext() {
-    if (HasNext()) {
-      return cells_[cell_index_ + 1];
-    }
-    return 0;
-  }
-
  private:
   const MemoryChunk* chunk_;
   MarkBit::CellType* cells_;
@@ -99,12 +91,9 @@ class MarkBitCellIterator {
   Address cell_base_;
 };
 
-enum LiveObjectIterationMode { kBlackObjects, kGreyObjects, kAllLiveObjects };
-
-template <LiveObjectIterationMode mode>
-class LiveObjectRange {
+class LiveObjectRange final {
  public:
-  class iterator {
+  class iterator final {
    public:
     using value_type = std::pair<HeapObject, int /* size */>;
     using pointer = const value_type*;
@@ -119,7 +108,6 @@ class LiveObjectRange {
     bool operator==(iterator other) const {
       return current_object_ == other.current_object_;
     }
-
     bool operator!=(iterator other) const { return !(*this == other); }
 
     value_type operator*() {
