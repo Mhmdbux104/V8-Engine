@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b84816b6_c66c7e84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-03-29T18:22:48Z",
+      "side": 1,
+      "message": "While we did find this new bug while trying to find the reason for  https://crbug.com/1403594, I think they are separate bugs I\u0027m afraid :-/. \n\nIn 1403594, we see a SIGILL, which indicates a failed authentication because the CPU supports \"FPAC\" (aka. faulting-PAC, an further extension for pointer authentication where the CPU crashes immediately on a failed `aut*` instruction, rather than yield an invalid pointer). \n\nWhereas in this bug, the authentication succeeds, but the code we added to simulate the FPAC behaviour with an extra load was incorrect.",
+      "parentUuid": "83bdd5da_e1adbd31",
+      "revId": "6054d7cb8e78be8e98b83e99849d5d494f254abb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c625fdab_9ff97789",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-29T17:56:19Z",
       "side": 1,
       "message": "Out of curiosity, would this also work?\n```\n  mov x16, x17\n  xpaci x16\n  cmp x16, x17\n```",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "6054d7cb8e78be8e98b83e99849d5d494f254abb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "534f8cbf_851cfcea",
+        "filename": "src/execution/arm64/pointer-authentication-arm64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-03-29T18:22:48Z",
+      "side": 1,
+      "message": "`xpaci` has the same behaviour yes, however this instruction is only available on CPUs which support pointer authentication, and will crash on CPUs that don\u0027t. On the other hand, `xpaclri` is encoded in the no-op space, so we can use it freely without a runtime check.\n\nIt\u0027s also the reason why we use `autib1716` and `pacib1716` instead of the more generic (as in arbitrary register operands) `autib x0, x1` and `pacib x0, x1` instructions.",
+      "parentUuid": "c625fdab_9ff97789",
       "range": {
         "startLine": 34,
         "startChar": 0,
