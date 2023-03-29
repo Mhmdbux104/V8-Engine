@@ -8,6 +8,7 @@
 #include "src/base/bits.h"
 #include "src/base/build_config.h"
 #include "src/codegen/assembler-inl.h"
+#include "src/common/globals.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/incremental-marking.h"
 #include "src/heap/index-generator.h"
@@ -116,43 +117,37 @@ void MainMarkingVisitor<MarkingState>::RecordRelocSlot(RelocInfo* rinfo,
   MarkCompactCollector::RecordRelocSlot(rinfo, target);
 }
 
-template <LiveObjectIterationMode mode>
-LiveObjectRange<mode>::iterator::iterator(const MemoryChunk* chunk,
-                                          Bitmap* bitmap, Address start)
-    : chunk_(chunk),
+LiveObjectRange::iterator::iterator(const Page* page, Bitmap* bitmap,
+                                    Address start)
+    : page_(page),
       one_word_filler_map_(
-          ReadOnlyRoots(chunk->heap()).one_pointer_filler_map()),
+          ReadOnlyRoots(page->heap()).one_pointer_filler_map()),
       two_word_filler_map_(
-          ReadOnlyRoots(chunk->heap()).two_pointer_filler_map()),
-      free_space_map_(ReadOnlyRoots(chunk->heap()).free_space_map()),
-      it_(chunk, bitmap) {
+          ReadOnlyRoots(page->heap()).two_pointer_filler_map()),
+      free_space_map_(ReadOnlyRoots(page->heap()).free_space_map()),
+      it_(page, bitmap) {
   it_.Advance(Bitmap::IndexToCell(
-      Bitmap::CellAlignIndex(chunk_->AddressToMarkbitIndex(start))));
+      Bitmap::CellAlignIndex(page_->AddressToMarkbitIndex(start))));
   if (!it_.Done()) {
     cell_base_ = it_.CurrentCellBase();
-    current_cell_ = *it_.CurrentCell();
+    current_cell_ = it_.CurrentCell();
     AdvanceToNextValidObject();
   }
 }
 
-template <LiveObjectIterationMode mode>
-typename LiveObjectRange<mode>::iterator& LiveObjectRange<mode>::iterator::
-operator++() {
+typename LiveObjectRange::iterator& LiveObjectRange::iterator::operator++() {
   AdvanceToNextValidObject();
   return *this;
 }
 
-template <LiveObjectIterationMode mode>
-typename LiveObjectRange<mode>::iterator LiveObjectRange<mode>::iterator::
-operator++(int) {
+typename LiveObjectRange::iterator LiveObjectRange::iterator::operator++(int) {
   iterator retval = *this;
   ++(*this);
   return retval;
 }
 
-template <LiveObjectIterationMode mode>
-void LiveObjectRange<mode>::iterator::AdvanceToNextValidObject() {
-  PtrComprCageBase cage_base(chunk_->heap()->isolate());
+void LiveObjectRange::iterator::AdvanceToNextValidObject() {
+  PtrComprCageBase cage_base(page_->heap()->isolate());
   while (!it_.Done()) {
     HeapObject object;
     int size = 0;
@@ -177,7 +172,7 @@ void LiveObjectRange<mode>::iterator::AdvanceToNextValidObject() {
           return;
         }
         cell_base_ = it_.CurrentCellBase();
-        current_cell_ = *it_.CurrentCell();
+        current_cell_ = it_.CurrentCell();
       } else {
         second_bit_index = 1u << (trailing_zeros + 1);
       }
@@ -193,39 +188,36 @@ void LiveObjectRange<mode>::iterator::AdvanceToNextValidObject() {
         DCHECK(MarkCompactCollector::IsMapOrForwarded(map));
         size = black_object.SizeFromMap(map);
         int aligned_size = ALIGN_TO_ALLOCATION_ALIGNMENT(size);
-        CHECK_LE(addr + aligned_size, chunk_->area_end());
+        CHECK_LE(addr + aligned_size, page_->area_end());
         Address end = addr + aligned_size - kTaggedSize;
         // One word filler objects do not borrow the second mark bit. We have
         // to jump over the advancing and clearing part.
         // Note that we know that we are at a one word filler when
         // object_start + object_size - kTaggedSize == object_start.
         if (addr != end) {
-          DCHECK_EQ(chunk_, BasicMemoryChunk::FromAddress(end));
-          uint32_t end_mark_bit_index = chunk_->AddressToMarkbitIndex(end);
+          DCHECK_EQ(page_, BasicMemoryChunk::FromAddress(end));
+          uint32_t end_mark_bit_index = page_->AddressToMarkbitIndex(end);
           unsigned int end_cell_index =
               end_mark_bit_index >> Bitmap::kBitsPerCellLog2;
           MarkBit::CellType end_index_mask =
               1u << Bitmap::IndexInCell(end_mark_bit_index);
           if (it_.Advance(end_cell_index)) {
             cell_base_ = it_.CurrentCellBase();
-            current_cell_ = *it_.CurrentCell();
+            current_cell_ = it_.CurrentCell();
           }
 
           // Clear all bits in current_cell, including the end index.
           current_cell_ &= ~(end_index_mask + end_index_mask - 1);
         }
 
-        if (mode == kBlackObjects || mode == kAllLiveObjects) {
-          object = black_object;
-        }
-      } else if ((mode == kGreyObjects || mode == kAllLiveObjects)) {
+        object = black_object;
+      } else {
         object = HeapObject::FromAddress(addr);
         map = object.map(cage_base, kAcquireLoad);
         // Map might be forwarded during GC.
         DCHECK(MarkCompactCollector::IsMapOrForwarded(map));
         size = object.SizeFromMap(map);
-        CHECK_LE(addr + ALIGN_TO_ALLOCATION_ALIGNMENT(size),
-                 chunk_->area_end());
+        CHECK_LE(addr + ALIGN_TO_ALLOCATION_ALIGNMENT(size), page_->area_end());
       }
 
       // We found a live object.
@@ -251,7 +243,7 @@ void LiveObjectRange<mode>::iterator::AdvanceToNextValidObject() {
     if (current_cell_ == 0) {
       if (it_.Advance()) {
         cell_base_ = it_.CurrentCellBase();
-        current_cell_ = *it_.CurrentCell();
+        current_cell_ = it_.CurrentCell();
       }
     }
     if (!object.is_null()) {
@@ -263,14 +255,14 @@ void LiveObjectRange<mode>::iterator::AdvanceToNextValidObject() {
   current_object_ = HeapObject();
 }
 
-template <LiveObjectIterationMode mode>
-typename LiveObjectRange<mode>::iterator LiveObjectRange<mode>::begin() {
-  return iterator(chunk_, bitmap_, start_);
+typename LiveObjectRange::iterator LiveObjectRange::begin() {
+  return iterator(page_, page_->marking_bitmap<AccessMode::ATOMIC>(),
+                  page_->area_start());
 }
 
-template <LiveObjectIterationMode mode>
-typename LiveObjectRange<mode>::iterator LiveObjectRange<mode>::end() {
-  return iterator(chunk_, bitmap_, end_);
+typename LiveObjectRange::iterator LiveObjectRange::end() {
+  return iterator(page_, page_->marking_bitmap<AccessMode::ATOMIC>(),
+                  page_->area_end());
 }
 
 Isolate* CollectorBase::isolate() { return heap()->isolate(); }

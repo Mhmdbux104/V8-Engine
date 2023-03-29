@@ -52,12 +52,10 @@ class MarkBitCellIterator {
 
   inline bool Done() { return cell_index_ >= last_cell_index_; }
 
-  inline bool HasNext() { return cell_index_ < last_cell_index_ - 1; }
-
-  inline MarkBit::CellType* CurrentCell() {
+  inline MarkBit::CellType CurrentCell() {
     DCHECK_EQ(cell_index_, Bitmap::IndexToCell(Bitmap::CellAlignIndex(
                                chunk_->AddressToMarkbitIndex(cell_base_))));
-    return &cells_[cell_index_];
+    return cells_[cell_index_];
   }
 
   inline Address CurrentCellBase() {
@@ -83,14 +81,6 @@ class MarkBitCellIterator {
     return false;
   }
 
-  // Return the next mark bit cell. If there is no next it returns 0;
-  inline MarkBit::CellType PeekNext() {
-    if (HasNext()) {
-      return cells_[cell_index_ + 1];
-    }
-    return 0;
-  }
-
  private:
   const MemoryChunk* chunk_;
   MarkBit::CellType* cells_;
@@ -99,19 +89,16 @@ class MarkBitCellIterator {
   Address cell_base_;
 };
 
-enum LiveObjectIterationMode { kBlackObjects, kGreyObjects, kAllLiveObjects };
-
-template <LiveObjectIterationMode mode>
-class LiveObjectRange {
+class LiveObjectRange final {
  public:
-  class iterator {
+  class iterator final {
    public:
     using value_type = std::pair<HeapObject, int /* size */>;
     using pointer = const value_type*;
     using reference = const value_type&;
     using iterator_category = std::forward_iterator_tag;
 
-    inline iterator(const MemoryChunk* chunk, Bitmap* bitmap, Address start);
+    inline iterator(const Page* page, Bitmap* bitmap, Address start);
 
     inline iterator& operator++();
     inline iterator operator++(int);
@@ -119,7 +106,6 @@ class LiveObjectRange {
     bool operator==(iterator other) const {
       return current_object_ == other.current_object_;
     }
-
     bool operator!=(iterator other) const { return !(*this == other); }
 
     value_type operator*() {
@@ -129,7 +115,7 @@ class LiveObjectRange {
    private:
     inline void AdvanceToNextValidObject();
 
-    const MemoryChunk* const chunk_;
+    const MemoryChunk* const page_;
     Map const one_word_filler_map_;
     Map const two_word_filler_map_;
     Map const free_space_map_;
@@ -140,22 +126,13 @@ class LiveObjectRange {
     int current_size_;
   };
 
-  LiveObjectRange(const MemoryChunk* chunk, Bitmap* bitmap)
-      : chunk_(chunk),
-        bitmap_(bitmap),
-        start_(chunk_->area_start()),
-        end_(chunk->area_end()) {
-    DCHECK(!chunk->IsLargePage());
-  }
+  explicit LiveObjectRange(const Page* page) : page_(page) {}
 
   inline iterator begin();
   inline iterator end();
 
  private:
-  const MemoryChunk* const chunk_;
-  Bitmap* bitmap_;
-  Address start_;
-  Address end_;
+  const Page* const page_;
 };
 
 class LiveObjectVisitor : AllStatic {
