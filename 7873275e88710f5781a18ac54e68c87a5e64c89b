@@ -50,6 +50,23 @@
       "message": "Hi Lutz, would you please take a look at this back-port when you have a chance, thank you.",
       "revId": "7873275e88710f5781a18ac54e68c87a5e64c89b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c097973_66eadcdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-03-29T11:50:06Z",
+      "side": 1,
+      "message": "Hi Clemens,\nNot sure of Lutz is receiving my message but his last reply at https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1428029 says he is ok with landing the merge request.",
+      "revId": "7873275e88710f5781a18ac54e68c87a5e64c89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
