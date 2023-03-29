@@ -211,6 +211,9 @@ class DescriptorArray
   bool IsEqualTo(DescriptorArray other);
 #endif
 
+  // Does two DescriptorArrays have the same keys?
+  bool HasSameKeys(DescriptorArray other);
+
   static constexpr int ToDetailsIndex(int descriptor_number) {
     return (descriptor_number * kEntrySize) + kEntryDetailsIndex;
   }
