@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d38997a_ce38aede",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-29T09:17:15Z",
+      "side": 1,
+      "message": "There\u0027s no way this can cause a missed truncation, because the use hints are just hints, correct?",
+      "revId": "6d1631384cd91e26ddbff96dc77696c0bff5d30f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
