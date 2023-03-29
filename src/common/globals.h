@@ -1334,10 +1334,6 @@ constexpr int kIeeeDoubleExponentWordOffset = 0;
 #define ALIGN_TO_ALLOCATION_ALIGNMENT(value) (value)
 #endif
 
-// OBJECT_POINTER_PADDING returns the padding size required to align value
-// as a HeapObject pointer
-#define OBJECT_POINTER_PADDING(value) (OBJECT_POINTER_ALIGN(value) - (value))
-
 // POINTER_SIZE_ALIGN returns the value aligned as a system pointer.
 #define POINTER_SIZE_ALIGN(value) \
   (((value) + ::i::kPointerAlignmentMask) & ~::i::kPointerAlignmentMask)
