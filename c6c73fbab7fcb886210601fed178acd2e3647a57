@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a45caee5_358e58a3",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 3104,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-29T12:47:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faf24b55_7739c759",
+      "revId": "c6c73fbab7fcb886210601fed178acd2e3647a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7deb649_07cf9985",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4e2f0ce_1b7fac48",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-29T12:47:40Z",
+      "side": 1,
+      "message": "arg... damn vscode auto-imports.",
+      "parentUuid": "b7deb649_07cf9985",
+      "revId": "c6c73fbab7fcb886210601fed178acd2e3647a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eaf009eb_419cfc6d",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-03-29T12:21:34Z",
       "side": 1,
       "message": "`if (!v8_flags.debug_code) return;`",
+      "revId": "c6c73fbab7fcb886210601fed178acd2e3647a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b41ee766_1a91c137",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-29T12:47:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaf009eb_419cfc6d",
       "revId": "c6c73fbab7fcb886210601fed178acd2e3647a57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc82347_df4d3140",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-29T12:47:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecf55226_62293c3f",
+      "range": {
+        "startLine": 1828,
+        "startChar": 10,
+        "endLine": 1828,
+        "endChar": 16
+      },
+      "revId": "c6c73fbab7fcb886210601fed178acd2e3647a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb361b31_3844350c",
@@ -88,6 +166,24 @@
       "writtenOn": "2023-03-29T12:21:34Z",
       "side": 1,
       "message": "Please consider defining them as `) NOOP_UNLESS_DEBUG_CODE;` and moving down to other AssertXX functions. That way it wouldn\u0027t be necessary to use `#if DEBUG` on the caller side.",
+      "revId": "c6c73fbab7fcb886210601fed178acd2e3647a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d27d2b_3ec305de",
+        "filename": "src/codegen/arm/macro-assembler-arm.h",
+        "patchSetId": 44
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-29T12:47:40Z",
+      "side": 1,
+      "message": "oh sweet, didn\u0027t know this one yet.",
+      "parentUuid": "eb361b31_3844350c",
       "revId": "c6c73fbab7fcb886210601fed178acd2e3647a57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
