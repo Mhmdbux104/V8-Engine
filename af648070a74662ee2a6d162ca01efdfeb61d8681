@@ -20,6 +20,40 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7b1a6e0a_456a1e55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-29T17:18:20Z",
+      "side": 1,
+      "message": "Cool! Looking forward to see the results. LGTM",
+      "revId": "af648070a74662ee2a6d162ca01efdfeb61d8681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c16daf08_612050a9",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1592,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-29T17:18:20Z",
+      "side": 1,
+      "message": "I wonder whether we know in Turbofan if value is already uncompressed or not. If so we might be able to get rid of this instruction here?",
+      "revId": "af648070a74662ee2a6d162ca01efdfeb61d8681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f618f863_e0b55aaa",
         "filename": "src/execution/arm/simulator-arm.cc",
         "patchSetId": 1
