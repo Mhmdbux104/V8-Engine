@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0625c72_a0df4bd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-29T12:02:48Z",
+      "side": 1,
+      "message": "The test looks good now, thanks for refactoring this. The code modifications still do not look right. I added comments to fix and simplify that.",
+      "revId": "8d4765a60bd2b568ea47d17d08245c1b3e2e58ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d12d6c46_06f1f7cd",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4994,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-29T12:02:48Z",
+      "side": 1,
+      "message": "This code looks very misleading. The type of the index reg is \"ptrsize\" here, so you could just use `kIntPtrKind` instead of the ternary at the end.\n\nBut overall, I think this can be simplified. Even the zero-extension for memory32 should not be needed, this is already done as part of `BoundsCheckMem` above.\n\nI think we could just do:\n\n    Register index_plus_offset \u003d index_reg;\n    if (__ cache_state()-\u003eis_used(LiftoffRegister{index_reg})) {\n      index_plus_offset \u003d pinned.set(__ GetUnusedRegister(kGpReg, pinned).gp();\n      __ Move(index_plus_offset, index_reg, kIntPtrKind);\n    }",
+      "revId": "8d4765a60bd2b568ea47d17d08245c1b3e2e58ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84ad7d01_6da3bf6d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5020,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-29T12:02:48Z",
+      "side": 1,
+      "message": "All this can be moved inside the proposed `if` above (see previous comment).\n\nJust do\n\n    if (index.is_reg()) __ cahce_state()-\u003edec_used(index.reg());\n    index \u003d ...",
+      "range": {
+        "startLine": 5012,
+        "startChar": 0,
+        "endLine": 5020,
+        "endChar": 75
+      },
+      "revId": "8d4765a60bd2b568ea47d17d08245c1b3e2e58ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e840fb3_6ba1937a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5085,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-29T12:02:48Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "8d4765a60bd2b568ea47d17d08245c1b3e2e58ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7fdec79_640006cd",
+        "filename": "test/mjsunit/wasm/atomics-memory64.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-29T12:02:48Z",
+      "side": 1,
+      "message": "this is not true any more, right?",
+      "range": {
+        "startLine": 296,
+        "startChar": 34,
+        "endLine": 296,
+        "endChar": 65
+      },
+      "revId": "8d4765a60bd2b568ea47d17d08245c1b3e2e58ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
