@@ -16,6 +16,24 @@
       "message": "Hi @jialu.zhang@intel.com, I noticed but forgot to mention, but is there an easy way of reinstating the on hover tone change on cells outside of intervals? If you are unsure what I mean it\u0027s the same behaviour as the cells within the interval have. This is by no means essential.",
       "revId": "e0e5e4e5a13ad799d4277b74ea255a74860f252d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be006093_021b721c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-03-29T13:18:32Z",
+      "side": 1,
+      "message": "Yes, I have considered to implement the on hover reaction. This can be implement in theory, but the code maybe a little complex. Because I have to manage the pixel update on the background canvas element. Thanks for mention that, I will have a try!",
+      "parentUuid": "2616da18_02e998f6",
+      "revId": "e0e5e4e5a13ad799d4277b74ea255a74860f252d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
