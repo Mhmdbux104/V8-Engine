@@ -277,3 +277,5 @@ CAST_ACCESSOR(HeapObject)
 #include "src/objects/object-macros-undef.h"
 
 #endif  // V8_OBJECTS_HEAP_OBJECT_H_
+#if 0
+#endif

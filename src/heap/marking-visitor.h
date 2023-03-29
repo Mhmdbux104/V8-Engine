@@ -252,3 +252,5 @@ class YoungGenerationMarkingVisitorBase
 }  // namespace v8
 
 #endif  // V8_HEAP_MARKING_VISITOR_H_
+#if 0
+#endif

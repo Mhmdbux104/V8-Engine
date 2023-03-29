@@ -2361,3 +2361,5 @@ void NormalizedMapCache::Set(Handle<Map> fast_map, Handle<Map> normalized_map) {
 
 }  // namespace internal
 }  // namespace v8
+#if 0
+#endif

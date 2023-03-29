@@ -404,3 +404,5 @@ static_assert(std::is_standard_layout<BasicMemoryChunk>::value);
 }  // namespace v8
 
 #endif  // V8_HEAP_BASIC_MEMORY_CHUNK_H_
+#if 0
+#endif

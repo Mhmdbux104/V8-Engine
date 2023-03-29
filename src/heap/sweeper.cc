@@ -1235,3 +1235,5 @@ void Sweeper::SweepEmptyNewSpacePage(Page* page) {
 
 }  // namespace internal
 }  // namespace v8
+#if 0
+#endif

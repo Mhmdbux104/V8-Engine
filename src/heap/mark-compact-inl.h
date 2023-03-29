@@ -316,3 +316,5 @@ YoungGenerationMarkingState::~YoungGenerationMarkingState() {
 }  // namespace v8
 
 #endif  // V8_HEAP_MARK_COMPACT_INL_H_
+#if 0
+#endif

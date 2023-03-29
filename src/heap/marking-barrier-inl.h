@@ -116,3 +116,5 @@ bool MarkingBarrier::WhiteToGreyAndPush(HeapObject obj) {
 }  // namespace v8
 
 #endif  // V8_HEAP_MARKING_BARRIER_INL_H_
+#if 0
+#endif

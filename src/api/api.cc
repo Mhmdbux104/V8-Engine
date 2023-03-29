@@ -11529,3 +11529,5 @@ TryToCopyAndConvertArrayToCppBuffer<CTypeInfoBuilder<double>::Build().GetId(),
 }  // namespace v8
 
 #include "src/api/api-macros-undef.h"
+#if 0
+#endif

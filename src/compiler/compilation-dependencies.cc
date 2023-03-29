@@ -1418,3 +1418,5 @@ bool CompilationDependencies::IsFieldRepresentationDependencyOnMap(
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
+#if 0
+#endif
