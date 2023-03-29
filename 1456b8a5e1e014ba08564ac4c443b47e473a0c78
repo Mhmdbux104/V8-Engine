@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35208a9c_a3c1bd71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-03-29T02:32:02Z",
+      "side": 1,
+      "message": "syg@ PTAL. I think it is useful for a shared struct to be considered an instance of any shared struct constructor with the same fields, particularly because constructors are not shared. Right now, I\u0027m comparing the descriptor keys to do it, but we could do something more optimal in the future.",
+      "revId": "1456b8a5e1e014ba08564ac4c443b47e473a0c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
