@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf24b55_7739c759",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 3104,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-29T12:21:34Z",
+      "side": 1,
+      "message": "Please consider using defining it as `) NOOP_UNLESS_DEBUG_CODE;`",
+      "revId": "c6c73fbab7fcb886210601fed178acd2e3647a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7deb649_07cf9985",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-29T12:21:34Z",
+      "side": 1,
+      "message": "Here and below: please either remove these includes or move them down behind `#if V8_TARGET_xxx`.",
+      "revId": "c6c73fbab7fcb886210601fed178acd2e3647a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaf009eb_419cfc6d",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-29T12:21:34Z",
+      "side": 1,
+      "message": "`if (!v8_flags.debug_code) return;`",
+      "revId": "c6c73fbab7fcb886210601fed178acd2e3647a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecf55226_62293c3f",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-29T12:21:34Z",
+      "side": 1,
+      "message": "Here and below: `tmp_map` unless we want to corrupt the value.",
+      "range": {
+        "startLine": 1828,
+        "startChar": 10,
+        "endLine": 1828,
+        "endChar": 16
+      },
+      "revId": "c6c73fbab7fcb886210601fed178acd2e3647a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb361b31_3844350c",
+        "filename": "src/codegen/arm/macro-assembler-arm.h",
+        "patchSetId": 44
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-29T12:21:34Z",
+      "side": 1,
+      "message": "Please consider defining them as `) NOOP_UNLESS_DEBUG_CODE;` and moving down to other AssertXX functions. That way it wouldn\u0027t be necessary to use `#if DEBUG` on the caller side.",
+      "revId": "c6c73fbab7fcb886210601fed178acd2e3647a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
