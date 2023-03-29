@@ -962,7 +962,8 @@ class InstructionStream::BodyDescriptor final : public BodyDescriptorBase {
  public:
   static_assert(static_cast<int>(HeapObject::kHeaderSize) ==
                 static_cast<int>(kCodeOffset));
-  static_assert(kCodeOffset + kTaggedSize == kDataStart);
+  static_assert(kCodeOffset + kTaggedSize == kRelocationInfoOffset);
+  static_assert(kRelocationInfoOffset + kTaggedSize == kDataStart);
 
   static bool IsValidSlot(Map map, HeapObject obj, int offset) {
     // Slots in code can't be invalid because we never trim code objects.
@@ -987,7 +988,7 @@ class InstructionStream::BodyDescriptor final : public BodyDescriptorBase {
 
     InstructionStream istream = InstructionStream::cast(obj);
     Code code = istream.unchecked_code();
-    RelocIterator it(code, istream, code.unchecked_relocation_info(),
+    RelocIterator it(code, istream, istream.unchecked_relocation_info(),
                      kRelocModeMask);
     v->VisitRelocInfo(&it);
   }
