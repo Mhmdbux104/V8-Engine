@@ -842,7 +842,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<InstructionStream> FromCodeNonBuiltin(TNode<Code> code) {
     // Compute the InstructionStream object pointer from the code entry point.
     TNode<RawPtrT> code_entry = Load<RawPtrT>(
-        code, IntPtrConstant(Code::kCodeEntryPointOffset - kHeapObjectTag));
+        code, IntPtrConstant(Code::kInstructionStartOffset - kHeapObjectTag));
     TNode<Object> o = BitcastWordToTagged(IntPtrSub(
         code_entry,
         IntPtrConstant(InstructionStream::kHeaderSize - kHeapObjectTag)));
