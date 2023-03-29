@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eaba571_6e690da6",
+        "filename": "src/heap/marking.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-29T17:01:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4a560aea_07c0d098",
+      "range": {
+        "startLine": 109,
+        "startChar": 38,
+        "endLine": 109,
+        "endChar": 52
+      },
+      "revId": "765f7a6e6f2b45e6e283dc14798532f4683e8fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7f19cea_fe746df1",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-28T19:32:56Z",
       "side": 1,
       "message": "This is a new dependency.",
+      "range": {
+        "startLine": 161,
+        "startChar": 50,
+        "endLine": 161,
+        "endChar": 70
+      },
+      "revId": "765f7a6e6f2b45e6e283dc14798532f4683e8fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa956b6_8b1bde32",
+        "filename": "src/heap/marking.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-29T17:01:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f7f19cea_fe746df1",
       "range": {
         "startLine": 161,
         "startChar": 50,
