@@ -141,6 +141,30 @@
       },
       "revId": "995217a31b1c110de5b1aceae2e0d8fc34a1142d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec6df97_b7fea10d",
+        "filename": "src/maglev/maglev-concurrent-dispatcher.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-29T07:07:43Z",
+      "side": 1,
+      "message": "\u003e I can send a CL that updates the doc to make this more explicit, and fix the 3 cases that I\u0027ve found.\n\nThat sounds great, thank you.",
+      "parentUuid": "2ad8cfe5_fac9f8ea",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 36
+      },
+      "revId": "995217a31b1c110de5b1aceae2e0d8fc34a1142d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
