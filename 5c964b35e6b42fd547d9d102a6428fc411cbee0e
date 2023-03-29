@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dcdd5e6_aef3b9f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-03-29T12:03:56Z",
+      "side": 1,
+      "message": "Hi @George and @Nico, I just noticed that the live ranges panel can\u0027t display the allocated register id tooltips. This is a quick fix, PTAL!",
+      "revId": "5c964b35e6b42fd547d9d102a6428fc411cbee0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
