@@ -52,6 +52,24 @@
       "parentUuid": "0fb48117_2e923bf9",
       "revId": "00e738a420e152aa367fe29acc5e96fd039a47fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb5bd7b_e07394fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-03-29T07:30:04Z",
+      "side": 1,
+      "message": "Me neither. Maybe it\u0027s a clang issue. But it started with your CL. Might repro locally? I just wonder if it could be worked around by tuning file sizes or similar. The described of filing an upstream clang issue would be another thing, but it\u0027d also mean we won\u0027t have coverage bots for a long time again.\n\nAlso, I wonder if this might break code-coverage in Chrome? They have similar builders...",
+      "parentUuid": "e327bf47_5e197b56",
+      "revId": "00e738a420e152aa367fe29acc5e96fd039a47fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
