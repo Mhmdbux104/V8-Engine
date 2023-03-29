@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af0e4e2_dc677f9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-29T11:45:38Z",
+      "side": 1,
+      "message": "PTAL (3/4 in the series about error offsets, and fixing an issue found by the fuzzers)",
+      "revId": "7289bc9d9682e8ccc3b07a16fcdcb1067993e4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
