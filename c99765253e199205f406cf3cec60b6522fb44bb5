@@ -16,6 +16,24 @@
       "message": "It seems a null pointer check is missing in function `AccessInfoFactory::LookupSpecialFieldAccessor` in `compiler/access-info.cc` (`length_value` can be null).\nI\u0027m not sure what is the best way to fix that.\nhttps://bugs.chromium.org/p/chromium/issues/detail?id\u003d1428580",
       "revId": "c99765253e199205f406cf3cec60b6522fb44bb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61634819_36d4f3bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-29T05:42:45Z",
+      "side": 1,
+      "message": "I can\u0027t see the bug (please cc me), but reverting until the fix. If this is about the OptionalRef, you can check with has_value: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/heap-refs.h;l\u003d267;drc\u003d8101d6d81854e4f437e0f03f77694a01aaa8df7a.",
+      "parentUuid": "5954d47c_ee6afdc7",
+      "revId": "c99765253e199205f406cf3cec60b6522fb44bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
