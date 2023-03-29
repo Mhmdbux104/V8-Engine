@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caffc312_dfb4209a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-29T10:07:43Z",
+      "side": 1,
+      "message": "PTAL again, this is ready for further review (I merged the followup into this one)",
+      "revId": "40d6bd800305f8737ac59d337313e7c8eb2580c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
