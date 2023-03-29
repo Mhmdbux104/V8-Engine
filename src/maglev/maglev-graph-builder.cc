@@ -4428,6 +4428,14 @@ ReduceResult MaglevGraphBuilder::DoTryReduceMathRound(
 ReduceResult MaglevGraphBuilder::TryReduceMathPow(
     compiler::JSFunctionRef target, CallArguments& args) {
   if (args.count() < 2) {
+    // For < 2 args, we'll be calculating Math.Pow(arg[0], undefined), which is
+    // ToNumber(arg[0]) ** NaN == NaN. So we can just return NaN.
+    // If there is a single argument and it's tagged, call ToNumber on it before
+    // returning NaN, for side effects.
+    if (args.count() == 1 && args[0]->properties().is_tagged()) {
+      AddNewNode<ToNumberOrNumeric>({GetContext(), args[0]},
+                                    Object::Conversion::kToNumber);
+    }
     return GetRootConstant(RootIndex::kNanValue);
   }
   // If both arguments are tagged, it is cheaper to call Math.Pow builtin,
