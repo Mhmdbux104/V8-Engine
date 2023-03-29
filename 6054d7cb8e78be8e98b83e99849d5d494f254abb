@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83bdd5da_e1adbd31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-29T17:56:19Z",
+      "side": 1,
+      "message": "lgtm with a couple of questions.\n\nCould this CL fix https://crbug.com/1403594 ?",
+      "revId": "6054d7cb8e78be8e98b83e99849d5d494f254abb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c625fdab_9ff97789",
+        "filename": "src/execution/arm64/pointer-authentication-arm64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-29T17:56:19Z",
+      "side": 1,
+      "message": "Out of curiosity, would this also work?\n```\n  mov x16, x17\n  xpaci x16\n  cmp x16, x17\n```",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "6054d7cb8e78be8e98b83e99849d5d494f254abb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
