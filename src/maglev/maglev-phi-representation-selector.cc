@@ -114,19 +114,21 @@ void MaglevPhiRepresentationSelector::Process(Phi* node,
     return EnsurePhiInputsTagged(node);
   }
 
-  // Only allowed to have Int32 and Float64 inputs from here.
-  DCHECK_EQ(input_reprs - base::EnumSet<ValueRepresentation>(
-                              {ValueRepresentation::kInt32,
-                               ValueRepresentation::kFloat64}),
+  // Only allowed to have Int32, Float64 and HoleyFloat64 inputs from here.
+  DCHECK_EQ(input_reprs -
+                base::EnumSet<ValueRepresentation>(
+                    {ValueRepresentation::kInt32, ValueRepresentation::kFloat64,
+                     ValueRepresentation::kHoleyFloat64}),
             base::EnumSet<ValueRepresentation>());
 
-  DCHECK_EQ(use_reprs - base::EnumSet<ValueRepresentation>(
-                            {ValueRepresentation::kInt32,
-                             ValueRepresentation::kFloat64}),
+  DCHECK_EQ(use_reprs -
+                base::EnumSet<ValueRepresentation>(
+                    {ValueRepresentation::kInt32, ValueRepresentation::kFloat64,
+                     ValueRepresentation::kHoleyFloat64}),
             base::EnumSet<ValueRepresentation>());
 
   // The rules for untagging are that we can only widen input representations,
-  // i.e. promote Int32 -> Float64.
+  // i.e. promote Int32 -> Float64 -> HoleyFloat64.
   //
   // Inputs can always be used as more generic uses, and tighter uses always
   // block more generic inputs. So, we can find the minimum generic use and
@@ -142,28 +144,39 @@ void MaglevPhiRepresentationSelector::Process(Phi* node,
   // representations were contiguous.
 
   base::EnumSet<ValueRepresentation> possible_inputs;
-  if (input_reprs.contains(ValueRepresentation::kFloat64)) {
-    possible_inputs = {ValueRepresentation::kFloat64};
+  if (input_reprs.contains(ValueRepresentation::kHoleyFloat64)) {
+    possible_inputs = {ValueRepresentation::kHoleyFloat64};
+  } else if (input_reprs.contains(ValueRepresentation::kFloat64)) {
+    possible_inputs = {ValueRepresentation::kFloat64,
+                       ValueRepresentation::kHoleyFloat64};
   } else {
     DCHECK(input_reprs.contains_only(ValueRepresentation::kInt32));
     possible_inputs = {ValueRepresentation::kInt32,
-                       ValueRepresentation::kFloat64};
+                       ValueRepresentation::kFloat64,
+                       ValueRepresentation::kHoleyFloat64};
   }
 
   base::EnumSet<ValueRepresentation> allowed_inputs_for_uses;
   if (use_reprs.contains(ValueRepresentation::kInt32)) {
     allowed_inputs_for_uses = {ValueRepresentation::kInt32};
-  } else {
-    DCHECK(use_reprs.contains_only(ValueRepresentation::kFloat64));
+  } else if (use_reprs.contains(ValueRepresentation::kFloat64)) {
     allowed_inputs_for_uses = {ValueRepresentation::kInt32,
                                ValueRepresentation::kFloat64};
+  } else {
+    DCHECK(use_reprs.contains_only(ValueRepresentation::kHoleyFloat64));
+    allowed_inputs_for_uses = {ValueRepresentation::kInt32,
+                               ValueRepresentation::kFloat64,
+                               ValueRepresentation::kHoleyFloat64};
   }
 
   auto intersection = possible_inputs & allowed_inputs_for_uses;
 
   TRACE_UNTAGGING("  + intersection reprs: "
                   << std::hex << intersection.ToIntegral() << std::dec);
-  if (intersection.contains(ValueRepresentation::kFloat64)) {
+  if (intersection.contains(ValueRepresentation::kHoleyFloat64)) {
+    TRACE_UNTAGGING("  => Untagging to HoleyFloat64");
+    return ConvertTaggedPhiTo(node, ValueRepresentation::kHoleyFloat64);
+  } else if (intersection.contains(ValueRepresentation::kFloat64)) {
     TRACE_UNTAGGING("  => Untagging to kFloat64");
     return ConvertTaggedPhiTo(node, ValueRepresentation::kFloat64);
   } else if (intersection.contains(ValueRepresentation::kInt32)) {
@@ -213,6 +226,7 @@ Opcode GetOpcodeForConversion(ValueRepresentation from, ValueRepresentation to,
           return Opcode::kChangeInt32ToFloat64;
 
         case ValueRepresentation::kInt32:
+        case ValueRepresentation::kHoleyFloat64:
         case ValueRepresentation::kTagged:
         case ValueRepresentation::kWord64:
           UNREACHABLE();
@@ -226,6 +240,7 @@ Opcode GetOpcodeForConversion(ValueRepresentation from, ValueRepresentation to,
           return Opcode::kChangeUint32ToFloat64;
 
         case ValueRepresentation::kUint32:
+        case ValueRepresentation::kHoleyFloat64:
         case ValueRepresentation::kTagged:
         case ValueRepresentation::kWord64:
           UNREACHABLE();
@@ -243,10 +258,32 @@ Opcode GetOpcodeForConversion(ValueRepresentation from, ValueRepresentation to,
           UNREACHABLE();
 
         case ValueRepresentation::kFloat64:
+        case ValueRepresentation::kHoleyFloat64:
         case ValueRepresentation::kTagged:
         case ValueRepresentation::kWord64:
           UNREACHABLE();
       }
+    case ValueRepresentation::kHoleyFloat64:
+      switch (to) {
+        case ValueRepresentation::kInt32:
+          // Holes are NaNs, so we can truncate them to int32 same as real NaNs.
+          if (truncating) {
+            return Opcode::kTruncateFloat64ToInt32;
+          }
+          return Opcode::kCheckedTruncateFloat64ToInt32;
+        case ValueRepresentation::kUint32:
+          // The graph builder never inserts Tagged->Uint32 conversions, so we
+          // don't have to handle this case.
+          UNREACHABLE();
+        case ValueRepresentation::kFloat64:
+          return Opcode::kCheckedHoleyFloat64ToFloat64;
+
+        case ValueRepresentation::kHoleyFloat64:
+        case ValueRepresentation::kTagged:
+        case ValueRepresentation::kWord64:
+          UNREACHABLE();
+      }
+
     case ValueRepresentation::kTagged:
     case ValueRepresentation::kWord64:
       UNREACHABLE();
@@ -277,6 +314,7 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
                                 input->Cast<SmiConstant>()->value().value()));
           break;
         case ValueRepresentation::kFloat64:
+        case ValueRepresentation::kHoleyFloat64:
           TRACE_UNTAGGING(TRACE_INPUT_LABEL
                           << ": Making Float64 instead of Smi");
           phi->change_input(i,
@@ -394,7 +432,8 @@ void MaglevPhiRepresentationSelector::UpdateUntaggingOfPhi(
     // current phi has a Float64/Uint32 representation, then we can safely
     // truncate it to Int32, because we know that the Float64/Uint32 fits in a
     // Smi, and therefore in a Int32.
-    if (from_repr == ValueRepresentation::kFloat64) {
+    if (from_repr == ValueRepresentation::kFloat64 ||
+        from_repr == ValueRepresentation::kHoleyFloat64) {
       old_untagging->OverwriteWith<UnsafeTruncateFloat64ToInt32>();
     } else if (from_repr == ValueRepresentation::kUint32) {
       old_untagging->OverwriteWith<UnsafeTruncateUint32ToInt32>();
@@ -567,6 +606,8 @@ ValueNode* MaglevPhiRepresentationSelector::SmiTagPhi(
   tagged = NodeBase::New<tagging_op>(builder_->zone(), {phi}); \
   break;
     case ValueRepresentation::kFloat64:
+    // CheckedSmiTagFloat64 will gracefully deopt on hole values.
+    case ValueRepresentation::kHoleyFloat64:
       TAG_INPUT(CheckedSmiTagFloat64)
     case ValueRepresentation::kInt32:
       TAG_INPUT(CheckedSmiTagInt32)
@@ -629,6 +670,10 @@ ValueNode* MaglevPhiRepresentationSelector::EnsurePhiTagged(
     case ValueRepresentation::kFloat64:
       return AddNode(NodeBase::New<Float64ToTagged>(builder_->zone(), {phi}),
                      block, pos);
+    case ValueRepresentation::kHoleyFloat64:
+      return AddNode(
+          NodeBase::New<HoleyFloat64ToTagged>(builder_->zone(), {phi}), block,
+          pos);
     case ValueRepresentation::kInt32:
       return AddNode(NodeBase::New<Int32ToNumber>(builder_->zone(), {phi}),
                      block, pos);
