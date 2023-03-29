@@ -16,6 +16,29 @@
       "message": "PTAL again, this is ready for further review (I merged the followup into this one)",
       "revId": "40d6bd800305f8737ac59d337313e7c8eb2580c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4dc9986_84fca0df",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-29T11:55:21Z",
+      "side": 1,
+      "message": "Would it make sense to add an additional case here:\n```\nif (constant is undefined) {\n   input_reprs.Add(ValueRepresentation::kHoleyFloat64)\n}\n```\n?",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 8
+      },
+      "revId": "40d6bd800305f8737ac59d337313e7c8eb2580c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

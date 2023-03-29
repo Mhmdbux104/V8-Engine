@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa85e9d_8d69561b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-29T11:55:21Z",
+      "side": 1,
+      "message": "I haven\u0027t checked everything, but I\u0027m sending an early comment now because I think that there is a bug in Phi untagging, which may or may not fail in the dry run ;)\n(and if it\u0027s doesn\u0027t, I\u0027m fairly confident I can write a test to make it fail :D)",
+      "revId": "165a075238f101797c7634bc1b15900b72b9f698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5af1b909_64ae9bb2",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-29T11:55:21Z",
+      "side": 1,
+      "message": "I\u0027m a bit surprised that this is correct, since a Phi could be untagged to HoleyFloat64 despite having Int32 inputs. I think that for Int32-\u003eHoleyFloat64 input, you should return Opcode::kChangeInt32ToFloat64 (same as Int32-\u003eFloat64 a few lines above).",
+      "range": {
+        "startLine": 229,
+        "startChar": 8,
+        "endLine": 229,
+        "endChar": 48
+      },
+      "revId": "165a075238f101797c7634bc1b15900b72b9f698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
