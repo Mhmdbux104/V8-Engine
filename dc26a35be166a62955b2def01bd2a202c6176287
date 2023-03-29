@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55c7fa2_11bad9e9",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-29T14:27:27Z",
+      "side": 1,
+      "message": "Very nice suggestion, thanks!",
+      "parentUuid": "b85d7bbf_cc3c43fe",
+      "range": {
+        "startLine": 429,
+        "startChar": 4,
+        "endLine": 433,
+        "endChar": 5
+      },
+      "revId": "dc26a35be166a62955b2def01bd2a202c6176287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43d640b1_d6863b55",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-03-29T07:44:06Z",
       "side": 1,
       "message": "nit: In general, I would like to get rid of `Tagged` here eventually and have all of them use `Object` instead (because it is more consistent with overall naming). In this particular case, you should just use `V\u003cMap\u003e map` though 😊",
+      "range": {
+        "startLine": 438,
+        "startChar": 6,
+        "endLine": 438,
+        "endChar": 12
+      },
+      "revId": "dc26a35be166a62955b2def01bd2a202c6176287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6bf7d83_a5264f5a",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-29T14:27:27Z",
+      "side": 1,
+      "message": "Cool, +1 for more precise typing.",
+      "parentUuid": "43d640b1_d6863b55",
       "range": {
         "startLine": 438,
         "startChar": 6,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "702e7451_7c697d36",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-29T14:27:27Z",
+      "side": 1,
+      "message": "This was Tobias\u0027es idea. 😊",
+      "parentUuid": "e40fc1b2_93a54a22",
+      "range": {
+        "startLine": 445,
+        "startChar": 14,
+        "endLine": 445,
+        "endChar": 49
+      },
+      "revId": "dc26a35be166a62955b2def01bd2a202c6176287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b344865c_d1772b54",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-03-29T07:44:06Z",
       "side": 1,
       "message": "I like the idea of having a shared enum for both operations. I think I would slightly prefer it to just be an enum (e.g. `NumericKind`) and have the `input_rep` field in the operations directly. This would also eliminate the need to write `numeric.input_rep` everywhere. Wdyt?\n\nEdit: It also slightly breaks the pattern of having the operation be constructible with `Operation(field1, field2, ...)` and then being able to access them through `op.field1`, `op.field2`, ...  because now it is constructed with `Operation(..., input_rep, ...)` but accessed with `op.numeric.input_rep`.",
+      "range": {
+        "startLine": 2495,
+        "startChar": 0,
+        "endLine": 2495,
+        "endChar": 14
+      },
+      "revId": "dc26a35be166a62955b2def01bd2a202c6176287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f827946_13e7b89a",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2495,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-29T14:27:27Z",
+      "side": 1,
+      "message": "Thanks! I tried doing a small refactoring like this already yesterday, but didn\u0027t like the end result. What you\u0027re suggesting is cleaner though.",
+      "parentUuid": "b344865c_d1772b54",
       "range": {
         "startLine": 2495,
         "startChar": 0,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a0e077_42700ebe",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2522,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-29T14:27:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c67e9439_47e82357",
+      "range": {
+        "startLine": 2522,
+        "startChar": 2,
+        "endLine": 2522,
+        "endChar": 18
+      },
+      "revId": "dc26a35be166a62955b2def01bd2a202c6176287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5b6f39a_8ffd04ae",
@@ -163,6 +283,30 @@
       "writtenOn": "2023-03-29T07:44:06Z",
       "side": 1,
       "message": "nit: I tried to keep those in alphabetical order, so you could move this below `ObjectIs`.",
+      "range": {
+        "startLine": 199,
+        "startChar": 25,
+        "endLine": 199,
+        "endChar": 45
+      },
+      "revId": "dc26a35be166a62955b2def01bd2a202c6176287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68500645_b05059fa",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-03-29T14:27:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5b6f39a_8ffd04ae",
       "range": {
         "startLine": 199,
         "startChar": 25,
