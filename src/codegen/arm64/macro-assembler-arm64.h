@@ -2038,6 +2038,8 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
                                 InstanceType lower_limit,
                                 InstanceType higher_limit);
 
+  void AssertIsJSAny(Register object, Register map_tmp, Register tmp);
+
   // Load the elements kind field from a map, and return it in the result
   // register.
   void LoadElementsKindFromMap(Register result, Register map);

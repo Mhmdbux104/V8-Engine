@@ -4,6 +4,8 @@
 
 #include <limits.h>  // For LONG_MIN, LONG_MAX.
 
+#include "src/codegen/register.h"
+
 #if V8_TARGET_ARCH_ARM
 
 #include "src/base/bits.h"
@@ -1813,6 +1815,44 @@ void MacroAssembler::CompareInstanceTypeRange(Register map, Register type_reg,
   DCHECK_LT(lower_limit, higher_limit);
   ldrh(type_reg, FieldMemOperand(map, Map::kInstanceTypeOffset));
   CompareRange(type_reg, lower_limit, higher_limit);
+}
+
+void MacroAssembler::AssertIsJSAny(Register object, Register map_tmp,
+                                   Register tmp) {
+  ASM_CODE_COMMENT(this);
+  DCHECK(!AreAliased(object, map_tmp, tmp));
+  Label ok;
+
+  JumpIfSmi(object, &ok);
+
+  LoadMap(object, object);
+  CompareInstanceType(object, tmp, LAST_NAME_TYPE);
+  b(kUnsignedLessThanEqual, &ok);
+
+  CompareInstanceType(object, tmp, FIRST_JS_RECEIVER_TYPE);
+  b(kUnsignedGreaterThanEqual, &ok);
+
+  CompareRoot(object, RootIndex::kHeapNumberMap);
+  b(kEqual, &ok);
+
+  CompareRoot(object, RootIndex::kBigIntMap);
+  b(kEqual, &ok);
+
+  CompareRoot(object, RootIndex::kUndefinedValue);
+  b(kEqual, &ok);
+
+  CompareRoot(object, RootIndex::kTrueValue);
+  b(kEqual, &ok);
+
+  CompareRoot(object, RootIndex::kFalseValue);
+  b(kEqual, &ok);
+
+  CompareRoot(object, RootIndex::kNullValue);
+  b(kEqual, &ok);
+
+  Abort(AbortReason::kAPICallReturnedInvalidObject);
+
+  bind(&ok);
 }
 
 void MacroAssembler::CompareRoot(Register obj, RootIndex index) {

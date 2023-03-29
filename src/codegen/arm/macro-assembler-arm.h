@@ -700,6 +700,8 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
                                 InstanceType lower_limit,
                                 InstanceType higher_limit);
 
+  void AssertIsJSAny(Register object, Register map_tmp, Register tmp);
+
   // Compare the object in a register to a value from the root list.
   // Acquires a scratch register.
   void CompareRoot(Register obj, RootIndex index);

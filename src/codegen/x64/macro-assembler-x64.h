@@ -786,6 +786,8 @@ class V8_EXPORT_PRIVATE MacroAssembler
   void CmpInstanceTypeRange(Register map, Register instance_type_out,
                             InstanceType low, InstanceType high);
 
+  void AssertIsJSAny(Register object, Register map_tmp);
+
   template <typename Field>
   void DecodeField(Register reg) {
     static const int shift = Field::kShift;

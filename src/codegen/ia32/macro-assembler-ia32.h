@@ -505,6 +505,8 @@ class V8_EXPORT_PRIVATE MacroAssembler
                             Register scratch, InstanceType lower_limit,
                             InstanceType higher_limit);
 
+  void AssertIsJSAny(Register object, Register map_tmp);
+
   // Smi tagging support.
   void SmiTag(Register reg) {
     static_assert(kSmiTag == 0);
