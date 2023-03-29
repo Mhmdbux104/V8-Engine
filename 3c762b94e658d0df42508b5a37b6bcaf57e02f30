@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10506d49_24259157",
+        "filename": "include/v8-function-callback.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-29T11:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b46b1027_f12711cd",
+      "revId": "3c762b94e658d0df42508b5a37b6bcaf57e02f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc759009_76734e65",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-29T11:08:18Z",
       "side": 1,
       "message": "Outdated comment.\nGiven that we have to convert hole to undefined anyway until resetting the return value to the hole is available, how about keeping setting the return value to the hole just to be uniform?",
+      "revId": "3c762b94e658d0df42508b5a37b6bcaf57e02f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4cec44d_1fa9634b",
+        "filename": "src/api/api-arguments.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-29T11:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc759009_76734e65",
       "revId": "3c762b94e658d0df42508b5a37b6bcaf57e02f30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
