@@ -189,6 +189,7 @@ SHOULD_HAVE_BEEN_LOWERED(BigIntUnary)
 SHOULD_HAVE_BEEN_LOWERED(ChangeOrDeopt)
 SHOULD_HAVE_BEEN_LOWERED(CheckMaps)
 SHOULD_HAVE_BEEN_LOWERED(CompareMaps)
+SHOULD_HAVE_BEEN_LOWERED(Convert)
 SHOULD_HAVE_BEEN_LOWERED(ConvertToObject)
 SHOULD_HAVE_BEEN_LOWERED(ConvertToObjectOrDeopt)
 SHOULD_HAVE_BEEN_LOWERED(ConvertObjectToPrimitive)
@@ -436,7 +437,6 @@ Node* ScheduleBuilder::ProcessOperation(const WordUnaryOp& op) {
   return AddNode(o, {GetNode(op.input())});
 }
 Node* ScheduleBuilder::ProcessOperation(const FloatUnaryOp& op) {
-  DCHECK(FloatUnaryOp::IsSupported(op.kind, op.rep));
   bool float64 = op.rep == FloatRepresentation::Float64();
   const Operator* o;
   switch (op.kind) {
