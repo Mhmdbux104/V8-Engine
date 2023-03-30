@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a1c905b_efea28e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-30T16:18:52Z",
+      "side": 1,
+      "message": "With two markbits, `ptr+4` would hit a set markbit for a black object and an unset one for a grey. With one markbit it always hits an unset markbit. The test needed to be fixed.",
+      "revId": "4bedffeb3c02c1f465b10f33315ae501aef4b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
