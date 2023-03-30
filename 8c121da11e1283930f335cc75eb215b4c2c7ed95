@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f902dfdd_cf9a3185",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-30T18:59:30Z",
+      "side": 1,
+      "message": "I think we should better document why our internal use cases are safe. The argument that it\u0027s safe when we know it can\u0027t trigger GC makes sense to me.",
+      "parentUuid": "db0fa822_d9dabe8c",
+      "range": {
+        "startLine": 16,
+        "startChar": 34,
+        "endLine": 16,
+        "endChar": 43
+      },
+      "revId": "8c121da11e1283930f335cc75eb215b4c2c7ed95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "067c87cc_247ccdaf",
