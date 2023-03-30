@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c365647_2cdffe64",
+        "filename": "src/objects/js-struct.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-03-30T23:13:28Z",
+      "side": 1,
+      "message": "IIUC `Object::OrdinaryHasInstance` will redirect the flow to the JS `@@hasInstance` property if it is set, without iterating through the chain. So, if we don\u0027t do the prototype iteration here, we will return false for objects that have the shared object in the prototype chain, but that are not instances themselves.\n\nThe spec says that `instanceof` is resolved by consulting the target `@@hasInstance` method or determining whether the value of target\u0027s \"prototype\" property is present in the prototype chain. So, I guess it is up to us to determine the behavior here, what do you prefer?",
+      "parentUuid": "09ea90a8_a736825c",
+      "revId": "30b7bcdebe7f0c0eee65625fb6db4cfd8390a6f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "197f9a1e_45cf0755",
         "filename": "src/objects/js-struct.cc",
         "patchSetId": 9
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-30T22:52:07Z",
       "side": 1,
       "message": "I assume the reason you\u0027re doing field checking is so that if so that shared structs with the same fields but made by different constructor functions from Workers will still return true for `instanceof`. This is an unfortunately still an unsolved problem, depending on how we solve sharing code, and I\u0027m not comfortable baking in field name checking as the default behavior.\n\nWe should use `Map` pointer equality for the default `hasInstance` check. If user-defined shared struct constructors want to do field name checking themselves, they can assign a user-written `hasInstance` to the constructor.\n\nWDYT?",
+      "revId": "30b7bcdebe7f0c0eee65625fb6db4cfd8390a6f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b549ab9e_d89290d0",
+        "filename": "src/objects/js-struct.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-03-30T23:13:28Z",
+      "side": 1,
+      "message": "Yes, that is what I\u0027m doing the field comparison. I\u0027m happy to keep it to a simple map equality and modify it later if necessary.",
+      "parentUuid": "197f9a1e_45cf0755",
       "revId": "30b7bcdebe7f0c0eee65625fb6db4cfd8390a6f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
