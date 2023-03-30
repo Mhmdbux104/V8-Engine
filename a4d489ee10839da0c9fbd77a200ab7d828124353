@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f8926ae_1a695fdf",
+        "filename": "src/base/pointer-with-payload.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-30T11:56:19Z",
+      "side": 1,
+      "message": "These overloads looks surprising to me, since the pointer itself is just ignored. Shouldn\u0027t the caller explicitly extract the payload from the `PointerWithPayload` and then compare that?",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 1
+      },
+      "revId": "a4d489ee10839da0c9fbd77a200ab7d828124353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
