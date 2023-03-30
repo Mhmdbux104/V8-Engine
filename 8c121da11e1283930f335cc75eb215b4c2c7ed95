@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de07a93c_cdcafef9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-30T15:59:59Z",
+      "side": 1,
+      "message": "The idea is to remove them entirely. But they are public in the API, so we have to deprecate them first and remove them in a second step.\n\nInternally, this CL replaces them by the protected `value()` method in places where it\u0027s safe to use that, for calling:\n- `Local::New`\n- `Object::InternalFieldCount`\n- `Object::GetAlignedPointerFromInternalField`\n- `Object::GetCreationContext` (for a persistent, not a traced reference).\n\nIn particular, when `handle` is a `TracedReference\u003cT\u003e`, it\u0027s safe to use:\n```\nhandle.template value\u003cT\u003e()-\u003efoo(args);\n```\n**if** invocation of `foo(args)` is guaranteed not to trigger a GC.",
+      "parentUuid": "a1a5cc91_372c920f",
+      "range": {
+        "startLine": 16,
+        "startChar": 34,
+        "endLine": 16,
+        "endChar": 43
+      },
+      "revId": "8c121da11e1283930f335cc75eb215b4c2c7ed95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "067c87cc_247ccdaf",
