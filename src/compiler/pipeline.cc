@@ -2435,7 +2435,8 @@ struct BitcastElisionPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(BitcastElision)
 
   void Run(PipelineData* data, Zone* temp_zone, bool is_builtin) {
-    BitcastElider bitcast_optimizer(temp_zone, data->graph(), is_builtin);
+    BitcastElider bitcast_optimizer(temp_zone, data->graph(), data->machine(),
+                                    is_builtin);
     bitcast_optimizer.Reduce();
   }
 };
