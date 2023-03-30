@@ -6152,6 +6152,9 @@ class Phi : public ValueNodeT<Phi> {
     return uses_repr_hint_.contains(repr);
   }
 
+  bool has_truncated_int32_use() { return has_truncated_int32_use_; }
+  void record_truncated_int32_use() { has_truncated_int32_use_ = true; }
+
   ValueRepresentationSet get_uses_repr_hints() { return uses_repr_hint_; }
 
  private:
@@ -6162,6 +6165,10 @@ class Phi : public ValueNodeT<Phi> {
   MergePointInterpreterFrameState* const merge_state_;
 
   ValueRepresentationSet uses_repr_hint_;
+  // Truncated Int32 uses are a bit special, as they are compatible with both
+  // Int32 and Float64 untagging (unlike regular Int32 use, which are
+  // incompatible with Float64 untagging, because the conversion could deopt).
+  bool has_truncated_int32_use_ = false;
 
   friend base::ThreadedListTraits<Phi>;
 };
