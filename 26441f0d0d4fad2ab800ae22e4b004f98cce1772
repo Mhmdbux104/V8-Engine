@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b180077d_65a0706b",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 3319,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-30T13:03:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebde93e5_fc472f62",
+      "range": {
+        "startLine": 3309,
+        "startChar": 0,
+        "endLine": 3319,
+        "endChar": 0
+      },
+      "revId": "26441f0d0d4fad2ab800ae22e4b004f98cce1772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd6a3951_db0be849",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-03-30T08:48:16Z",
       "side": 1,
       "message": "// Load address of v8::PropertyAccessorInfo::args_ array and name handle.",
+      "revId": "26441f0d0d4fad2ab800ae22e4b004f98cce1772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc9212a_270d87ea",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 5397,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-30T13:03:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd6a3951_db0be849",
       "revId": "26441f0d0d4fad2ab800ae22e4b004f98cce1772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -89,6 +131,24 @@
       "writtenOn": "2023-03-30T10:04:52Z",
       "side": 1,
       "message": "// Load address of v8::PropertyAccessorInfo::args_ array and name handle.",
+      "revId": "26441f0d0d4fad2ab800ae22e4b004f98cce1772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c09917ba_695084a2",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 4899,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-03-30T13:03:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baf1a532_d9d9b34a",
       "revId": "26441f0d0d4fad2ab800ae22e4b004f98cce1772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
