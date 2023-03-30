@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "435b564f_d6be7963",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1558499
+      },
+      "writtenOn": "2023-03-30T19:37:56Z",
+      "side": 1,
+      "message": "`Int64Representation` sounds good to me.\n\nThe only thing I\u0027m slightly worried about is that currently this two-bit enum fits nicely inside the existing `CFunctionInfo` class without changing its size. However, if V8 sees a need to define some other flags here then either the size needs to grow, or this enum needs to be expanded to accommodate more values. In this case it would be beneficial to have the name rather be \"wide\" than \"narrow\".",
+      "parentUuid": "f93c8e04_dd8c84fd",
+      "range": {
+        "startLine": 391,
+        "startChar": 13,
+        "endLine": 391,
+        "endChar": 23
+      },
+      "revId": "1cbf581b920ba132da08a205260b310f0bb0100f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a22f367_22b690fd",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 23
@@ -88,6 +112,30 @@
       "writtenOn": "2023-03-30T10:18:10Z",
       "side": 1,
       "message": "I still think that all (or at least most) of these return value conversions should be generated automatically by the SimplifiedLowering mechanisms. We can improve this in a follow up CL, though.",
+      "range": {
+        "startLine": 5906,
+        "startChar": 7,
+        "endLine": 5906,
+        "endChar": 71
+      },
+      "revId": "1cbf581b920ba132da08a205260b310f0bb0100f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89a43c30_46f400b0",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 5906,
+      "author": {
+        "id": 1558499
+      },
+      "writtenOn": "2023-03-30T19:37:56Z",
+      "side": 1,
+      "message": "Especially if that brings performance benefits through eg. skipping the conversions when the return value is not used, then I\u0027m very much all for it. Even if it doesn\u0027t bring performance benefits, I\u0027m still very much interested in doing it.\n\nBut yeah, definitely a follow-up.",
+      "parentUuid": "3a22f367_22b690fd",
       "range": {
         "startLine": 5906,
         "startChar": 7,
@@ -111,6 +159,30 @@
       "writtenOn": "2023-03-30T10:18:10Z",
       "side": 1,
       "message": "nit: 2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "1cbf581b920ba132da08a205260b310f0bb0100f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61fb8ac6_650e4767",
+        "filename": "test/mjsunit/compiler/fast-api-calls-64-bit-integer-values.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1558499
+      },
+      "writtenOn": "2023-03-30T19:37:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5cf9e440_fadd1df7",
       "range": {
         "startLine": 1,
         "startChar": 13,
