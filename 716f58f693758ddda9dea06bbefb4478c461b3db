@@ -33,6 +33,24 @@
       "message": "lgtm",
       "revId": "716f58f693758ddda9dea06bbefb4478c461b3db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51b096c5_08226eba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-30T15:42:32Z",
+      "side": 1,
+      "message": "OK, I\u0027m keeping this simple and landing the suggested fix.",
+      "parentUuid": "8581bb53_e8bff41d",
+      "revId": "716f58f693758ddda9dea06bbefb4478c461b3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
