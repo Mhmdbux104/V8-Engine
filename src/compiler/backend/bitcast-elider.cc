@@ -5,6 +5,8 @@
 #include "src/compiler/backend/bitcast-elider.h"
 
 #include "src/compiler/graph.h"
+#include "src/compiler/machine-operator.h"
+#include "src/compiler/node-properties.h"
 
 namespace v8 {
 namespace internal {
@@ -12,32 +14,27 @@ namespace compiler {
 
 namespace {
 
-bool IsBitcast(Node* node) {
-  // We can only elide kBitcastTaggedToWordForTagAndSmiBits and
-  // kBitcastWordToTaggedSigned because others might affect GC / safepoint
-  // tables.
-  return node->opcode() == IrOpcode::kBitcastTaggedToWordForTagAndSmiBits ||
-         node->opcode() == IrOpcode::kBitcastWordToTaggedSigned;
-}
-
-bool OwnedByWord32Op(Node* node) {
+bool ValueUsedByWord32Op(Node* node) {
 #if V8_TARGET_ARCH_LOONG64 || V8_TARGET_ARCH_MIPS64
   return false;
 #else
-  for (Node* const use : node->uses()) {
-    switch (use->opcode()) {
-      case IrOpcode::kWord32Equal:
-      case IrOpcode::kInt32LessThan:
-      case IrOpcode::kInt32LessThanOrEqual:
-      case IrOpcode::kUint32LessThan:
-      case IrOpcode::kUint32LessThanOrEqual:
-      case IrOpcode::kChangeInt32ToInt64:
+  for (Edge const edge : node->use_edges()) {
+    if (NodeProperties::IsValueEdge(edge)) {
+      Node* use = edge.from();
+      switch (use->opcode()) {
+        case IrOpcode::kWord32Equal:
+        case IrOpcode::kInt32LessThan:
+        case IrOpcode::kInt32LessThanOrEqual:
+        case IrOpcode::kUint32LessThan:
+        case IrOpcode::kUint32LessThanOrEqual:
+        case IrOpcode::kChangeInt32ToInt64:
 #define Word32Op(Name) case IrOpcode::k##Name:
-        MACHINE_BINOP_32_LIST(Word32Op)
+          MACHINE_BINOP_32_LIST(Word32Op)
 #undef Word32Op
-        break;
-      default:
-        return false;
+          break;
+        default:
+          return false;
+      }
     }
   }
   return true;
@@ -65,15 +62,52 @@ void BitcastElider::VisitNode(Node* node) {
   for (int i = 0; i < node->InputCount(); i++) {
     Node* input = node->InputAt(i);
     if (input->opcode() == IrOpcode::kTruncateInt64ToInt32 &&
-        OwnedByWord32Op(input)) {
+        ValueUsedByWord32Op(input)) {
       Replace(input, input->InputAt(0));
       Revisit(node);
-    } else if (is_builtin_ && IsBitcast(input)) {
-      Replace(input, input->InputAt(0));
-      Revisit(node);
+    } else if (is_builtin_) {
+      switch (input->opcode()) {
+        case IrOpcode::kBitcastTaggedToWordForTagAndSmiBits:
+        case IrOpcode::kBitcastWordToTaggedSigned: {
+          Replace(input, input->InputAt(0));
+          Revisit(node);
+          break;
+        }
+        case IrOpcode::kBitcastWordToTagged: {
+          Node* word = input->InputAt(0);
+          if (word->OwnedBy(input) && ValueUsedByWord32Op(input)) {
+            ReplaceWord64OpByWord32Op(word);
+          }
+          break;
+        }
+        default:
+          break;
+      }
     } else {
       Enqueue(input);
     }
+  }
+}
+
+void BitcastElider::ReplaceWord64OpByWord32Op(Node* node) {
+  switch (node->opcode()) {
+    case IrOpcode::kWord64And: {
+      NodeProperties::ChangeOp(node, machine()->Word32And());
+      break;
+    }
+    case IrOpcode::kWord64Or: {
+      NodeProperties::ChangeOp(node, machine()->Word32Or());
+      break;
+    }
+    case IrOpcode::kLoad: {
+      LoadRepresentation load_rep = LoadRepresentationOf(node->op());
+      if (load_rep.representation() == MachineRepresentation::kWord64) {
+        NodeProperties::ChangeOp(node, machine()->Load(MachineType::Uint32()));
+      }
+      break;
+    }
+    default:
+      break;
   }
 }
 
@@ -86,8 +120,10 @@ void BitcastElider::ProcessGraph() {
   }
 }
 
-BitcastElider::BitcastElider(Zone* zone, Graph* graph, bool is_builtin)
+BitcastElider::BitcastElider(Zone* zone, Graph* graph,
+                             MachineOperatorBuilder* machine, bool is_builtin)
     : graph_(graph),
+      machine_(machine),
       to_visit_(zone),
       seen_(graph, 2),
       is_builtin_(is_builtin) {}
