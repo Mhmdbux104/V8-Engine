@@ -231,6 +231,26 @@ bool Runtime::IsAllowListedForFuzzing(FunctionId id) {
   }
 }
 
+bool Runtime::IsStackLocal(FunctionId id) {
+  // We do not need to switch to the central stack at all,
+  // if stack switching flag is not enabled.
+  if (!v8_flags.experimental_wasm_stack_switching) {
+    return true;
+  }
+  switch (id) {
+    case Runtime::kThrowStackOverflow:
+#if V8_ENABLE_WEBASSEMBLY
+    case Runtime::kThrowWasmStackOverflow:
+    case Runtime::kWasmStackGuard:
+    case Runtime::kWasmSyncStackLimit:
+    case Runtime::kWasmSetStackLimit:
+#endif  // V8_ENABLE_WEBASSEMBLY
+      return true;
+    default:
+      return false;
+  }
+}
+
 const Runtime::Function* Runtime::FunctionForName(const unsigned char* name,
                                                   int length) {
   base::CallOnce(&initialize_function_name_map_once,
