@@ -26,25 +26,6 @@
 namespace v8 {
 namespace internal {
 
-// TODO(13036): See if we can find a way to have the stack walker visit
-// tagged values being passed from Wasm to runtime functions. In the meantime,
-// disallow access to safe-looking-but-actually-unsafe stack-backed handles
-// and thereby force manual creation of safe handles (backed by HandleScope).
-class RuntimeArgumentsWithoutHandles : public RuntimeArguments {
- public:
-  RuntimeArgumentsWithoutHandles(int length, Address* arguments)
-      : RuntimeArguments(length, arguments) {}
-
- private:
-  // Disallowing the superclass method.
-  template <class S = Object>
-  V8_INLINE Handle<S> at(int index) const;
-};
-
-#define RuntimeArguments RuntimeArgumentsWithoutHandles
-
-// (End of TODO(13036)-related hackery.)
-
 namespace {
 
 template <typename FrameType>
@@ -132,7 +113,7 @@ RUNTIME_FUNCTION(Runtime_WasmJSToWasmObject) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   // 'raw_instance' can be either a WasmInstanceObject or undefined.
-  Handle<Object> value(args[0], isolate);
+  Handle<Object> value = args.at(0);
   // Make sure ValueType fits properly in a Smi.
   static_assert(wasm::ValueType::kLastUsedBit + 1 <= kSmiValueSize);
   int raw_type = args.smi_value_at(1);
@@ -158,13 +139,14 @@ RUNTIME_FUNCTION(Runtime_WasmMemoryGrow) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  WasmInstanceObject instance = WasmInstanceObject::cast(args[0]);
+
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
   // {delta_pages} is checked to be a positive smi in the WasmMemoryGrow builtin
   // which calls this runtime function.
   uint32_t delta_pages = args.positive_smi_value_at(1);
 
   int ret = WasmMemoryObject::Grow(
-      isolate, handle(instance.memory_object(), isolate), delta_pages);
+      isolate, handle(instance->memory_object(), isolate), delta_pages);
   // The WasmMemoryGrow builtin which calls this runtime function expects us to
   // always return a Smi.
   DCHECK(!isolate->has_pending_exception());
@@ -212,7 +194,7 @@ RUNTIME_FUNCTION(Runtime_WasmThrowTypeError) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   MessageTemplate message_id = MessageTemplateFromInt(args.smi_value_at(0));
-  Handle<Object> arg(args[1], isolate);
+  Handle<Object> arg = args.at(1);
   THROW_NEW_ERROR_RETURN_FAILURE(isolate, NewTypeError(message_id, arg));
 }
 
@@ -221,8 +203,8 @@ RUNTIME_FUNCTION(Runtime_WasmThrow) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   isolate->set_context(GetNativeContextFromWasmInstanceOnStackTop(isolate));
-  Handle<WasmExceptionTag> tag(WasmExceptionTag::cast(args[0]), isolate);
-  Handle<FixedArray> values(FixedArray::cast(args[1]), isolate);
+  Handle<WasmExceptionTag> tag = args.at<WasmExceptionTag>(0);
+  Handle<FixedArray> values = args.at<FixedArray>(1);
   Handle<WasmExceptionPackage> exception =
       WasmExceptionPackage::New(isolate, tag, values);
   wasm::GetWasmEngine()->SampleThrowEvent(isolate);
@@ -251,33 +233,32 @@ RUNTIME_FUNCTION(Runtime_WasmStackGuard) {
 
 RUNTIME_FUNCTION(Runtime_WasmCompileLazy) {
   ClearThreadInWasmScope wasm_flag(isolate);
-  DisallowHeapAllocation no_gc;
   HandleScope scope(isolate);
+  DisallowHeapAllocation no_gc;
   DCHECK_EQ(2, args.length());
-  WasmInstanceObject instance = WasmInstanceObject::cast(args[0]);
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
   int func_index = args.smi_value_at(1);
 
   DCHECK(isolate->context().is_null());
-  isolate->set_context(instance.native_context());
-  bool success = wasm::CompileLazy(isolate, instance, func_index);
+  isolate->set_context(instance->native_context());
+  bool success = wasm::CompileLazy(isolate, *instance, func_index);
   if (!success) {
     DCHECK(v8_flags.wasm_lazy_validation);
     AllowHeapAllocation throwing_unwinds_the_stack;
     wasm::ThrowLazyCompilationError(
-        isolate, instance.module_object().native_module(), func_index);
+        isolate, instance->module_object().native_module(), func_index);
     DCHECK(isolate->has_pending_exception());
     return ReadOnlyRoots{isolate}.exception();
   }
 
-  return Smi::FromInt(wasm::JumpTableOffset(instance.module(), func_index));
+  return Smi::FromInt(wasm::JumpTableOffset(instance->module(), func_index));
 }
 
 RUNTIME_FUNCTION(Runtime_WasmAllocateFeedbackVector) {
   ClearThreadInWasmScope wasm_flag(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
-  Handle<WasmInstanceObject> instance(WasmInstanceObject::cast(args[0]),
-                                      isolate);
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
   int declared_func_index = args.smi_value_at(1);
   wasm::NativeModule** native_module_stack_slot =
       reinterpret_cast<wasm::NativeModule**>(args.address_of_arg_at(2));
@@ -321,10 +302,9 @@ void ReplaceWrapper(Isolate* isolate, Handle<WasmInstanceObject> instance,
 RUNTIME_FUNCTION(Runtime_WasmCompileWrapper) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  Handle<WasmInstanceObject> instance(WasmInstanceObject::cast(args[0]),
-                                      isolate);
-  Handle<WasmExportedFunctionData> function_data(
-      WasmExportedFunctionData::cast(args[1]), isolate);
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
+  Handle<WasmExportedFunctionData> function_data =
+      args.at<WasmExportedFunctionData>(1);
   DCHECK(isolate->context().is_null());
   isolate->set_context(instance->native_context());
 
@@ -378,13 +358,13 @@ RUNTIME_FUNCTION(Runtime_WasmTriggerTierUp) {
   {
     DisallowGarbageCollection no_gc;
     DCHECK_EQ(1, args.length());
-    WasmInstanceObject instance = WasmInstanceObject::cast(args[0]);
+    Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
 
     FrameFinder<WasmFrame> frame_finder(isolate);
     int func_index = frame_finder.frame()->function_index();
-    DCHECK_EQ(instance, frame_finder.frame()->wasm_instance());
+    DCHECK_EQ(*instance, frame_finder.frame()->wasm_instance());
 
-    wasm::TriggerTierUp(instance, func_index);
+    wasm::TriggerTierUp(*instance, func_index);
   }
 
   // We're reusing this interrupt mechanism to interrupt long-running loops.
@@ -409,11 +389,11 @@ RUNTIME_FUNCTION(Runtime_WasmAtomicNotify) {
   ClearThreadInWasmScope clear_wasm_flag(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
-  WasmInstanceObject instance = WasmInstanceObject::cast(args[0]);
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
   double offset_double = args.number_value_at(1);
   uintptr_t offset = static_cast<uintptr_t>(offset_double);
   uint32_t count = NumberToUint32(args[2]);
-  Handle<JSArrayBuffer> array_buffer{instance.memory_object().array_buffer(),
+  Handle<JSArrayBuffer> array_buffer{instance->memory_object().array_buffer(),
                                      isolate};
   // Should have trapped if address was OOB.
   DCHECK_LT(offset, array_buffer->byte_length());
@@ -425,13 +405,13 @@ RUNTIME_FUNCTION(Runtime_WasmI32AtomicWait) {
   ClearThreadInWasmScope clear_wasm_flag(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
-  WasmInstanceObject instance = WasmInstanceObject::cast(args[0]);
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
   double offset_double = args.number_value_at(1);
   uintptr_t offset = static_cast<uintptr_t>(offset_double);
   int32_t expected_value = NumberToInt32(args[2]);
-  BigInt timeout_ns = BigInt::cast(args[3]);
+  Handle<BigInt> timeout_ns = args.at<BigInt>(3);
 
-  Handle<JSArrayBuffer> array_buffer{instance.memory_object().array_buffer(),
+  Handle<JSArrayBuffer> array_buffer{instance->memory_object().array_buffer(),
                                      isolate};
   // Should have trapped if address was OOB.
   DCHECK_LT(offset, array_buffer->byte_length());
@@ -443,20 +423,20 @@ RUNTIME_FUNCTION(Runtime_WasmI32AtomicWait) {
         isolate->factory()->NewStringFromAsciiChecked("Atomics.wait"));
   }
   return FutexEmulation::WaitWasm32(isolate, array_buffer, offset,
-                                    expected_value, timeout_ns.AsInt64());
+                                    expected_value, timeout_ns->AsInt64());
 }
 
 RUNTIME_FUNCTION(Runtime_WasmI64AtomicWait) {
   ClearThreadInWasmScope clear_wasm_flag(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
-  WasmInstanceObject instance = WasmInstanceObject::cast(args[0]);
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
   double offset_double = args.number_value_at(1);
   uintptr_t offset = static_cast<uintptr_t>(offset_double);
-  BigInt expected_value = BigInt::cast(args[2]);
-  BigInt timeout_ns = BigInt::cast(args[3]);
+  Handle<BigInt> expected_value = args.at<BigInt>(2);
+  Handle<BigInt> timeout_ns = args.at<BigInt>(3);
 
-  Handle<JSArrayBuffer> array_buffer{instance.memory_object().array_buffer(),
+  Handle<JSArrayBuffer> array_buffer{instance->memory_object().array_buffer(),
                                      isolate};
   // Should have trapped if address was OOB.
   DCHECK_LT(offset, array_buffer->byte_length());
@@ -468,8 +448,8 @@ RUNTIME_FUNCTION(Runtime_WasmI64AtomicWait) {
         isolate->factory()->NewStringFromAsciiChecked("Atomics.wait"));
   }
   return FutexEmulation::WaitWasm64(isolate, array_buffer, offset,
-                                    expected_value.AsInt64(),
-                                    timeout_ns.AsInt64());
+                                    expected_value->AsInt64(),
+                                    timeout_ns->AsInt64());
 }
 
 namespace {
@@ -488,8 +468,7 @@ RUNTIME_FUNCTION(Runtime_WasmRefFunc) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  Handle<WasmInstanceObject> instance(WasmInstanceObject::cast(args[0]),
-                                      isolate);
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
   uint32_t function_index = args.positive_smi_value_at(1);
 
   return *WasmInstanceObject::GetOrCreateWasmInternalFunction(isolate, instance,
@@ -500,12 +479,12 @@ RUNTIME_FUNCTION(Runtime_WasmFunctionTableGet) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
-  WasmInstanceObject instance = WasmInstanceObject::cast(args[0]);
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
   uint32_t table_index = args.positive_smi_value_at(1);
   uint32_t entry_index = args.positive_smi_value_at(2);
-  DCHECK_LT(table_index, instance.tables().length());
-  auto table = handle(WasmTableObject::cast(instance.tables().get(table_index)),
-                      isolate);
+  DCHECK_LT(table_index, instance->tables().length());
+  auto table = handle(
+      WasmTableObject::cast(instance->tables().get(table_index)), isolate);
   // We only use the runtime call for lazily initialized function references.
   DCHECK(
       table->instance().IsUndefined()
@@ -524,13 +503,13 @@ RUNTIME_FUNCTION(Runtime_WasmFunctionTableSet) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
-  WasmInstanceObject instance = WasmInstanceObject::cast(args[0]);
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
   uint32_t table_index = args.positive_smi_value_at(1);
   uint32_t entry_index = args.positive_smi_value_at(2);
-  Handle<Object> element(args[3], isolate);
-  DCHECK_LT(table_index, instance.tables().length());
-  auto table = handle(WasmTableObject::cast(instance.tables().get(table_index)),
-                      isolate);
+  Handle<Object> element = args.at(3);
+  DCHECK_LT(table_index, instance->tables().length());
+  auto table = handle(
+      WasmTableObject::cast(instance->tables().get(table_index)), isolate);
   // We only use the runtime call for lazily initialized function references.
   DCHECK(
       table->instance().IsUndefined()
@@ -549,8 +528,7 @@ RUNTIME_FUNCTION(Runtime_WasmTableInit) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(6, args.length());
-  Handle<WasmInstanceObject> instance(WasmInstanceObject::cast(args[0]),
-                                      isolate);
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
   uint32_t table_index = args.positive_smi_value_at(1);
   uint32_t elem_segment_index = args.positive_smi_value_at(2);
   static_assert(
@@ -575,8 +553,7 @@ RUNTIME_FUNCTION(Runtime_WasmTableCopy) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(6, args.length());
-  Handle<WasmInstanceObject> instance(WasmInstanceObject::cast(args[0]),
-                                      isolate);
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
   uint32_t table_dst_index = args.positive_smi_value_at(1);
   uint32_t table_src_index = args.positive_smi_value_at(2);
   static_assert(
@@ -598,13 +575,13 @@ RUNTIME_FUNCTION(Runtime_WasmTableGrow) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
-  WasmInstanceObject instance = WasmInstanceObject::cast(args[0]);
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
   uint32_t table_index = args.positive_smi_value_at(1);
-  Handle<Object> value(args[2], isolate);
+  Handle<Object> value = args.at(2);
   uint32_t delta = args.positive_smi_value_at(3);
 
   Handle<WasmTableObject> table(
-      WasmTableObject::cast(instance.tables().get(table_index)), isolate);
+      WasmTableObject::cast(instance->tables().get(table_index)), isolate);
   int result = WasmTableObject::Grow(isolate, table, delta, value);
 
   return Smi::FromInt(result);
@@ -614,11 +591,10 @@ RUNTIME_FUNCTION(Runtime_WasmTableFill) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
-  Handle<WasmInstanceObject> instance(WasmInstanceObject::cast(args[0]),
-                                      isolate);
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
   uint32_t table_index = args.positive_smi_value_at(1);
   uint32_t start = args.positive_smi_value_at(2);
-  Handle<Object> value(args[3], isolate);
+  Handle<Object> value = args.at(3);
   uint32_t count = args.positive_smi_value_at(4);
 
   Handle<WasmTableObject> table(
@@ -741,33 +717,32 @@ RUNTIME_FUNCTION(Runtime_WasmDebugBreak) {
 // Assumes copy ranges are in-bounds and copy length > 0.
 RUNTIME_FUNCTION(Runtime_WasmArrayCopy) {
   ClearThreadInWasmScope flag_scope(isolate);
-  HandleScope scope(isolate);
   DisallowGarbageCollection no_gc;
   DCHECK_EQ(5, args.length());
-  WasmArray dst_array = WasmArray::cast(args[0]);
+  Handle<WasmArray> dst_array = args.at<WasmArray>(0);
   uint32_t dst_index = args.positive_smi_value_at(1);
-  WasmArray src_array = WasmArray::cast(args[2]);
+  Handle<WasmArray> src_array = args.at<WasmArray>(2);
   uint32_t src_index = args.positive_smi_value_at(3);
   uint32_t length = args.positive_smi_value_at(4);
   DCHECK_GT(length, 0);
   bool overlapping_ranges =
-      dst_array.ptr() == src_array.ptr() &&
+      dst_array->ptr() == src_array->ptr() &&
       (dst_index < src_index ? dst_index + length > src_index
                              : src_index + length > dst_index);
-  wasm::ValueType element_type = src_array.type()->element_type();
+  wasm::ValueType element_type = src_array->type()->element_type();
   if (element_type.is_reference()) {
-    ObjectSlot dst_slot = dst_array.ElementSlot(dst_index);
-    ObjectSlot src_slot = src_array.ElementSlot(src_index);
+    ObjectSlot dst_slot = dst_array->ElementSlot(dst_index);
+    ObjectSlot src_slot = src_array->ElementSlot(src_index);
     if (overlapping_ranges) {
-      isolate->heap()->MoveRange(dst_array, dst_slot, src_slot, length,
+      isolate->heap()->MoveRange(*dst_array, dst_slot, src_slot, length,
                                  UPDATE_WRITE_BARRIER);
     } else {
-      isolate->heap()->CopyRange(dst_array, dst_slot, src_slot, length,
+      isolate->heap()->CopyRange(*dst_array, dst_slot, src_slot, length,
                                  UPDATE_WRITE_BARRIER);
     }
   } else {
-    void* dst = reinterpret_cast<void*>(dst_array.ElementAddress(dst_index));
-    void* src = reinterpret_cast<void*>(src_array.ElementAddress(src_index));
+    void* dst = reinterpret_cast<void*>(dst_array->ElementAddress(dst_index));
+    void* src = reinterpret_cast<void*>(src_array->ElementAddress(src_index));
     size_t copy_size = length * element_type.value_kind_size();
     if (overlapping_ranges) {
       MemMove(dst, src, copy_size);
@@ -782,12 +757,11 @@ RUNTIME_FUNCTION(Runtime_WasmArrayNewSegment) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
-  Handle<WasmInstanceObject> instance(WasmInstanceObject::cast(args[0]),
-                                      isolate);
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
   uint32_t segment_index = args.positive_smi_value_at(1);
   uint32_t offset = args.positive_smi_value_at(2);
   uint32_t length = args.positive_smi_value_at(3);
-  Handle<Map> rtt(Map::cast(args[4]), isolate);
+  Handle<Map> rtt = args.at<Map>(4);
 
   wasm::ArrayType* type =
       reinterpret_cast<wasm::ArrayType*>(rtt->wasm_type_info().native_type());
@@ -908,11 +882,11 @@ RUNTIME_FUNCTION(Runtime_WasmSyncStackLimit) {
 RUNTIME_FUNCTION(Runtime_WasmCreateResumePromise) {
   CHECK(v8_flags.experimental_wasm_stack_switching);
   HandleScope scope(isolate);
-  Handle<Object> promise(args[0], isolate);
-  WasmSuspenderObject suspender = WasmSuspenderObject::cast(args[1]);
+  Handle<Object> promise = args.at(0);
+  Handle<WasmSuspenderObject> suspender = args.at<WasmSuspenderObject>(1);
 
-  i::Handle<i::Object> argv[] = {handle(suspender.resume(), isolate),
-                                 handle(suspender.reject(), isolate)};
+  i::Handle<i::Object> argv[] = {handle(suspender->resume(), isolate),
+                                 handle(suspender->reject(), isolate)};
   i::Handle<i::Object> result;
   bool has_pending_exception =
       !i::Execution::CallBuiltin(isolate, isolate->promise_then(), promise,
@@ -950,7 +924,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringNewWtf8) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(5, args.length());
   HandleScope scope(isolate);
-  WasmInstanceObject instance = WasmInstanceObject::cast(args[0]);
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
   uint32_t memory = args.positive_smi_value_at(1);
   uint32_t utf8_variant_value = args.positive_smi_value_at(2);
   uint32_t offset = NumberToUint32(args[3]);
@@ -963,12 +937,12 @@ RUNTIME_FUNCTION(Runtime_WasmStringNewWtf8) {
 
   auto utf8_variant = static_cast<unibrow::Utf8Variant>(utf8_variant_value);
 
-  uint64_t mem_size = instance.memory_size();
+  uint64_t mem_size = instance->memory_size();
   if (!base::IsInBounds<uint64_t>(offset, size, mem_size)) {
     return ThrowWasmError(isolate, MessageTemplate::kWasmTrapMemOutOfBounds);
   }
 
-  const base::Vector<const uint8_t> bytes{instance.memory_start() + offset,
+  const base::Vector<const uint8_t> bytes{instance->memory_start() + offset,
                                           size};
   MaybeHandle<v8::internal::String> result_string =
       isolate->factory()->NewStringFromUtf8(bytes, utf8_variant);
@@ -987,7 +961,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringNewWtf8Array) {
   DCHECK_EQ(4, args.length());
   HandleScope scope(isolate);
   uint32_t utf8_variant_value = args.positive_smi_value_at(0);
-  Handle<WasmArray> array(WasmArray::cast(args[1]), isolate);
+  Handle<WasmArray> array = args.at<WasmArray>(1);
   uint32_t start = NumberToUint32(args[2]);
   uint32_t end = NumberToUint32(args[3]);
 
@@ -1011,7 +985,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringNewWtf16) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(4, args.length());
   HandleScope scope(isolate);
-  WasmInstanceObject instance = WasmInstanceObject::cast(args[0]);
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
   uint32_t memory = args.positive_smi_value_at(1);
   uint32_t offset = NumberToUint32(args[2]);
   uint32_t size_in_codeunits = NumberToUint32(args[3]);
@@ -1019,7 +993,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringNewWtf16) {
   DCHECK_EQ(memory, 0);
   USE(memory);
 
-  uint64_t mem_size = instance.memory_size();
+  uint64_t mem_size = instance->memory_size();
   if (size_in_codeunits > kMaxUInt32 / 2 ||
       !base::IsInBounds<uint64_t>(offset, size_in_codeunits * 2, mem_size)) {
     return ThrowWasmError(isolate, MessageTemplate::kWasmTrapMemOutOfBounds);
@@ -1028,7 +1002,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringNewWtf16) {
     return ThrowWasmError(isolate, MessageTemplate::kWasmTrapUnalignedAccess);
   }
 
-  const byte* bytes = instance.memory_start() + offset;
+  const byte* bytes = instance->memory_start() + offset;
   const base::uc16* codeunits = reinterpret_cast<const base::uc16*>(bytes);
   RETURN_RESULT_OR_TRAP(isolate->factory()->NewStringFromTwoByteLittleEndian(
       {codeunits, size_in_codeunits}));
@@ -1038,7 +1012,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringNewWtf16Array) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(3, args.length());
   HandleScope scope(isolate);
-  Handle<WasmArray> array(WasmArray::cast(args[0]), isolate);
+  Handle<WasmArray> array = args.at<WasmArray>(0);
   uint32_t start = NumberToUint32(args[1]);
   uint32_t end = NumberToUint32(args[2]);
 
@@ -1051,17 +1025,17 @@ RUNTIME_FUNCTION(Runtime_WasmStringConst) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(2, args.length());
   HandleScope scope(isolate);
-  WasmInstanceObject instance = WasmInstanceObject::cast(args[0]);
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
   static_assert(
       base::IsInRange(wasm::kV8MaxWasmStringLiterals, 0, Smi::kMaxValue));
   uint32_t index = args.positive_smi_value_at(1);
 
-  DCHECK_LT(index, instance.module()->stringref_literals.size());
+  DCHECK_LT(index, instance->module()->stringref_literals.size());
 
   const wasm::WasmStringRefLiteral& literal =
-      instance.module()->stringref_literals[index];
+      instance->module()->stringref_literals[index];
   const base::Vector<const uint8_t> module_bytes =
-      instance.module_object().native_module()->wire_bytes();
+      instance->module_object().native_module()->wire_bytes();
   const base::Vector<const uint8_t> string_bytes =
       module_bytes.SubVector(literal.source.offset(),
                              literal.source.offset() + literal.source.length());
@@ -1178,7 +1152,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringMeasureUtf8) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(1, args.length());
   HandleScope scope(isolate);
-  Handle<String> string(String::cast(args[0]), isolate);
+  Handle<String> string = args.at<String>(0);
 
   string = String::Flatten(isolate, string);
   int length;
@@ -1205,7 +1179,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringMeasureWtf8) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(1, args.length());
   HandleScope scope(isolate);
-  Handle<String> string(String::cast(args[0]), isolate);
+  Handle<String> string = args.at<String>(0);
 
   int length = MeasureWtf8(isolate, string);
   return *isolate->factory()->NewNumberFromInt(length);
@@ -1215,10 +1189,10 @@ RUNTIME_FUNCTION(Runtime_WasmStringEncodeWtf8) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(5, args.length());
   HandleScope scope(isolate);
-  WasmInstanceObject instance = WasmInstanceObject::cast(args[0]);
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
   uint32_t memory = args.positive_smi_value_at(1);
   uint32_t utf8_variant_value = args.positive_smi_value_at(2);
-  Handle<String> string(String::cast(args[3]), isolate);
+  Handle<String> string = args.at<String>(3);
   uint32_t offset = NumberToUint32(args[4]);
 
   DCHECK_EQ(memory, 0);
@@ -1226,11 +1200,11 @@ RUNTIME_FUNCTION(Runtime_WasmStringEncodeWtf8) {
   DCHECK(utf8_variant_value <=
          static_cast<uint32_t>(unibrow::Utf8Variant::kLastUtf8Variant));
 
-  char* memory_start = reinterpret_cast<char*>(instance.memory_start());
+  char* memory_start = reinterpret_cast<char*>(instance->memory_start());
   auto utf8_variant = static_cast<unibrow::Utf8Variant>(utf8_variant_value);
   auto get_writable_bytes =
       [&](const DisallowGarbageCollection&) -> base::Vector<char> {
-    return {memory_start, instance.memory_size()};
+    return {memory_start, instance->memory_size()};
   };
   return EncodeWtf8(isolate, utf8_variant, string, get_writable_bytes, offset,
                     MessageTemplate::kWasmTrapMemOutOfBounds);
@@ -1241,8 +1215,8 @@ RUNTIME_FUNCTION(Runtime_WasmStringEncodeWtf8Array) {
   DCHECK_EQ(4, args.length());
   HandleScope scope(isolate);
   uint32_t utf8_variant_value = args.positive_smi_value_at(0);
-  Handle<String> string(String::cast(args[1]), isolate);
-  Handle<WasmArray> array(WasmArray::cast(args[2]), isolate);
+  Handle<String> string = args.at<String>(1);
+  Handle<WasmArray> array = args.at<WasmArray>(2);
   uint32_t start = NumberToUint32(args[3]);
 
   DCHECK(utf8_variant_value <=
@@ -1260,18 +1234,18 @@ RUNTIME_FUNCTION(Runtime_WasmStringEncodeWtf16) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(6, args.length());
   HandleScope scope(isolate);
-  WasmInstanceObject instance = WasmInstanceObject::cast(args[0]);
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
   uint32_t memory = args.positive_smi_value_at(1);
-  String string = String::cast(args[2]);
+  Handle<String> string = args.at<String>(2);
   uint32_t offset = NumberToUint32(args[3]);
   uint32_t start = args.positive_smi_value_at(4);
   uint32_t length = args.positive_smi_value_at(5);
 
   DCHECK_EQ(memory, 0);
   USE(memory);
-  DCHECK(base::IsInBounds<uint32_t>(start, length, string.length()));
+  DCHECK(base::IsInBounds<uint32_t>(start, length, string->length()));
 
-  size_t mem_size = instance.memory_size();
+  size_t mem_size = instance->memory_size();
   static_assert(String::kMaxLength <=
                 (std::numeric_limits<size_t>::max() / sizeof(base::uc16)));
   if (!base::IsInBounds<size_t>(offset, length * sizeof(base::uc16),
@@ -1283,8 +1257,9 @@ RUNTIME_FUNCTION(Runtime_WasmStringEncodeWtf16) {
   }
 
 #if defined(V8_TARGET_LITTLE_ENDIAN)
-  uint16_t* dst = reinterpret_cast<uint16_t*>(instance.memory_start() + offset);
-  String::WriteToFlat(string, dst, start, length);
+  uint16_t* dst =
+      reinterpret_cast<uint16_t*>(instance->memory_start() + offset);
+  String::WriteToFlat(*string, dst, start, length);
 #elif defined(V8_TARGET_BIG_ENDIAN)
   // TODO(12868): The host is big-endian but we need to write the string
   // contents as little-endian.
@@ -1302,7 +1277,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringAsWtf8) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(1, args.length());
   HandleScope scope(isolate);
-  Handle<String> string(String::cast(args[0]), isolate);
+  Handle<String> string = args.at<String>(0);
   int wtf8_length = MeasureWtf8(isolate, string);
   Handle<ByteArray> array = isolate->factory()->NewByteArray(wtf8_length);
 
@@ -1321,9 +1296,9 @@ RUNTIME_FUNCTION(Runtime_WasmStringViewWtf8Encode) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(6, args.length());
   HandleScope scope(isolate);
-  WasmInstanceObject instance = WasmInstanceObject::cast(args[0]);
+  Handle<WasmInstanceObject> instance = args.at<WasmInstanceObject>(0);
   uint32_t utf8_variant_value = args.positive_smi_value_at(1);
-  Handle<ByteArray> array(ByteArray::cast(args[2]), isolate);
+  Handle<ByteArray> array = args.at<ByteArray>(2);
   uint32_t addr = NumberToUint32(args[3]);
   uint32_t start = NumberToUint32(args[4]);
   uint32_t end = NumberToUint32(args[5]);
@@ -1336,11 +1311,11 @@ RUNTIME_FUNCTION(Runtime_WasmStringViewWtf8Encode) {
   auto utf8_variant = static_cast<unibrow::Utf8Variant>(utf8_variant_value);
   size_t length = end - start;
 
-  if (!base::IsInBounds<size_t>(addr, length, instance.memory_size())) {
+  if (!base::IsInBounds<size_t>(addr, length, instance->memory_size())) {
     return ThrowWasmError(isolate, MessageTemplate::kWasmTrapMemOutOfBounds);
   }
 
-  byte* memory_start = reinterpret_cast<byte*>(instance.memory_start());
+  byte* memory_start = reinterpret_cast<byte*>(instance->memory_start());
   const byte* src =
       reinterpret_cast<const byte*>(array->GetDataStartAddress() + start);
   byte* dst = memory_start + addr;
@@ -1371,7 +1346,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringViewWtf8Slice) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(3, args.length());
   HandleScope scope(isolate);
-  Handle<ByteArray> array(ByteArray::cast(args[0]), isolate);
+  Handle<ByteArray> array = args.at<ByteArray>(0);
   uint32_t start = NumberToUint32(args[1]);
   uint32_t end = NumberToUint32(args[2]);
 
@@ -1397,7 +1372,7 @@ RUNTIME_FUNCTION(Runtime_WasmStringFromCodePoint) {
   }
   if (code_point > 0x10FFFF) {
     return ThrowWasmError(isolate, MessageTemplate::kInvalidCodePoint,
-                          handle(args[0], isolate));
+                          args.at(0));
   }
 
   base::uc16 char_buffer[] = {
@@ -1416,8 +1391,8 @@ RUNTIME_FUNCTION(Runtime_WasmStringFromCodePoint) {
 RUNTIME_FUNCTION(Runtime_WasmStringHash) {
   ClearThreadInWasmScope flag_scope(isolate);
   DCHECK_EQ(1, args.length());
-  String string(String::cast(args[0]));
-  uint32_t hash = string.EnsureHash();
+  Handle<String> string = args.at<String>(0);
+  uint32_t hash = string->EnsureHash();
   return Smi::FromInt(static_cast<int>(hash));
 }
 
