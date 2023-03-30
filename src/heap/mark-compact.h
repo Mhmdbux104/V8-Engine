@@ -38,80 +38,17 @@ class RecordMigratedSlotVisitor;
 class UpdatingItem;
 class YoungGenerationMarkingTask;
 
-class MarkBitCellIterator {
+class LiveObjectRange final {
  public:
-  MarkBitCellIterator(const MemoryChunk* chunk, Bitmap* bitmap)
-      : chunk_(chunk) {
-    last_cell_index_ =
-        Bitmap::IndexToCell(chunk_->AddressToMarkbitIndex(chunk_->area_end()));
-    cell_base_ = chunk_->address();
-    cell_index_ =
-        Bitmap::IndexToCell(chunk_->AddressToMarkbitIndex(cell_base_));
-    cells_ = bitmap->cells();
-  }
-
-  inline bool Done() { return cell_index_ >= last_cell_index_; }
-
-  inline bool HasNext() { return cell_index_ < last_cell_index_ - 1; }
-
-  inline MarkBit::CellType* CurrentCell() {
-    DCHECK_EQ(cell_index_, Bitmap::IndexToCell(Bitmap::CellAlignIndex(
-                               chunk_->AddressToMarkbitIndex(cell_base_))));
-    return &cells_[cell_index_];
-  }
-
-  inline Address CurrentCellBase() {
-    DCHECK_EQ(cell_index_, Bitmap::IndexToCell(Bitmap::CellAlignIndex(
-                               chunk_->AddressToMarkbitIndex(cell_base_))));
-    return cell_base_;
-  }
-
-  V8_WARN_UNUSED_RESULT inline bool Advance() {
-    cell_base_ += Bitmap::kBitsPerCell * kTaggedSize;
-    return ++cell_index_ != last_cell_index_;
-  }
-
-  inline bool Advance(unsigned int new_cell_index) {
-    if (new_cell_index != cell_index_) {
-      DCHECK_GT(new_cell_index, cell_index_);
-      DCHECK_LE(new_cell_index, last_cell_index_);
-      unsigned int diff = new_cell_index - cell_index_;
-      cell_index_ = new_cell_index;
-      cell_base_ += diff * (Bitmap::kBitsPerCell * kTaggedSize);
-      return true;
-    }
-    return false;
-  }
-
-  // Return the next mark bit cell. If there is no next it returns 0;
-  inline MarkBit::CellType PeekNext() {
-    if (HasNext()) {
-      return cells_[cell_index_ + 1];
-    }
-    return 0;
-  }
-
- private:
-  const MemoryChunk* chunk_;
-  MarkBit::CellType* cells_;
-  unsigned int last_cell_index_;
-  unsigned int cell_index_;
-  Address cell_base_;
-};
-
-enum LiveObjectIterationMode { kBlackObjects, kGreyObjects, kAllLiveObjects };
-
-template <LiveObjectIterationMode mode>
-class LiveObjectRange {
- public:
-  class iterator {
+  class iterator final {
    public:
     using value_type = std::pair<HeapObject, int /* size */>;
     using pointer = const value_type*;
     using reference = const value_type&;
     using iterator_category = std::forward_iterator_tag;
 
-    inline iterator(const MemoryChunk* chunk, Bitmap* bitmap, Address start);
+    inline iterator() = default;
+    inline iterator(const Page* page, Bitmap* bitmap, Address start);
 
     inline iterator& operator++();
     inline iterator operator++(int);
@@ -119,7 +56,6 @@ class LiveObjectRange {
     bool operator==(iterator other) const {
       return current_object_ == other.current_object_;
     }
-
     bool operator!=(iterator other) const { return !(*this == other); }
 
     value_type operator*() {
@@ -129,33 +65,22 @@ class LiveObjectRange {
    private:
     inline void AdvanceToNextValidObject();
 
-    const MemoryChunk* const chunk_;
-    Map const one_word_filler_map_;
-    Map const two_word_filler_map_;
-    Map const free_space_map_;
-    MarkBitCellIterator it_;
-    Address cell_base_;
-    MarkBit::CellType current_cell_;
+    const Page* const page_ = nullptr;
+    Bitmap* bitmap_ = nullptr;
+    Bitmap::CellIndex current_cell_index_ = 0;
+    Address current_cell_base_ = kNullAddress;
+    Bitmap::CellType current_cell_ = 0;
     HeapObject current_object_;
-    int current_size_;
+    int current_size_ = 0;
   };
 
-  LiveObjectRange(const MemoryChunk* chunk, Bitmap* bitmap)
-      : chunk_(chunk),
-        bitmap_(bitmap),
-        start_(chunk_->area_start()),
-        end_(chunk->area_end()) {
-    DCHECK(!chunk->IsLargePage());
-  }
+  explicit LiveObjectRange(const Page* page) : page_(page) {}
 
   inline iterator begin();
   inline iterator end();
 
  private:
-  const MemoryChunk* const chunk_;
-  Bitmap* bitmap_;
-  Address start_;
-  Address end_;
+  const Page* const page_;
 };
 
 class LiveObjectVisitor : AllStatic {
@@ -401,8 +326,6 @@ class MarkCompactCollector final : public CollectorBase {
     SlotType slot_type;
     uint32_t offset;
   };
-
-  static V8_EXPORT_PRIVATE bool IsMapOrForwarded(Map map);
 
   static bool ShouldRecordRelocSlot(RelocInfo* rinfo, HeapObject target);
   static RecordRelocSlotInfo ProcessRelocInfo(RelocInfo* rinfo,
