@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d5074ca_f014d062",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-30T15:21:53Z",
+      "side": 1,
+      "message": "The guide for deprecation says \"Write in CL motivation for the change and high-level update instructions.\" That\u0027s why I addressed API users. I\u0027m adding a mention for internal use.",
+      "parentUuid": "235941e8_cc0b0481",
+      "range": {
+        "startLine": 16,
+        "startChar": 34,
+        "endLine": 16,
+        "endChar": 43
+      },
+      "revId": "8c121da11e1283930f335cc75eb215b4c2c7ed95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "067c87cc_247ccdaf",
