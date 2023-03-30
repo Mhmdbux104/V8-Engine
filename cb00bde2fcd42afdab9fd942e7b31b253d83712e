@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adbcae62_bdad91c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-30T14:30:52Z",
+      "side": 1,
+      "message": "Thanks all!",
+      "revId": "cb00bde2fcd42afdab9fd942e7b31b253d83712e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b026751_4c0f7d19",
@@ -48,6 +65,24 @@
       "writtenOn": "2023-03-30T14:28:48Z",
       "side": 1,
       "message": "This operator could be implemented inline now (inside the class definition), which would also avoid the need for the `raw()` accessor. But both is fine, in case you prefer to leave this here.",
+      "revId": "cb00bde2fcd42afdab9fd942e7b31b253d83712e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36ff90b1_bfc92cca",
+        "filename": "src/base/pointer-with-payload.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-30T14:30:52Z",
+      "side": 1,
+      "message": "the `raw()` accessor is also used in the hash computation of `ZoneCompactSet`, so if this is optional I\u0027ll leave as is (mostly due to a weak stylistic preference for operators being defined outside of classes)",
+      "parentUuid": "8b026751_4c0f7d19",
       "revId": "cb00bde2fcd42afdab9fd942e7b31b253d83712e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
