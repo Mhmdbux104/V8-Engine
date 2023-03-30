@@ -94,8 +94,9 @@ void MaglevPhiRepresentationSelector::Process(Phi* node,
   TRACE_UNTAGGING("  + input_reprs: " << std::hex << use_reprs.ToIntegral()
                                       << std::dec);
 
+  bool no_use_reprs = use_reprs.empty() && !node->has_truncated_int32_use();
   if (use_reprs.contains(ValueRepresentation::kTagged) ||
-      use_reprs.contains(ValueRepresentation::kUint32) || use_reprs.empty()) {
+      use_reprs.contains(ValueRepresentation::kUint32) || no_use_reprs) {
     // We don't untag phis that are used as tagged (because we'd have to retag
     // them later). We also ignore phis that are used as Uint32, because this is
     // a fairly rare case and supporting it doesn't improve performance all that
@@ -154,7 +155,8 @@ void MaglevPhiRepresentationSelector::Process(Phi* node,
   if (use_reprs.contains(ValueRepresentation::kInt32)) {
     allowed_inputs_for_uses = {ValueRepresentation::kInt32};
   } else {
-    DCHECK(use_reprs.contains_only(ValueRepresentation::kFloat64));
+    DCHECK(use_reprs.contains_only(ValueRepresentation::kFloat64) ||
+           node->has_truncated_int32_use());
     allowed_inputs_for_uses = {ValueRepresentation::kInt32,
                                ValueRepresentation::kFloat64};
   }
