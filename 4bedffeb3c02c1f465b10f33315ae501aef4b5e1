@@ -56,6 +56,30 @@
       },
       "revId": "4bedffeb3c02c1f465b10f33315ae501aef4b5e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e46f55_f2608240",
+        "filename": "test/unittests/heap/marking-inner-pointer-resolution-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-30T18:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a3a0496_838a026c",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "4bedffeb3c02c1f465b10f33315ae501aef4b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
