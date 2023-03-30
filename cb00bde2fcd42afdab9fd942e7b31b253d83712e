@@ -16,6 +16,40 @@
       "message": "Clemens, PTAL again.",
       "revId": "cb00bde2fcd42afdab9fd942e7b31b253d83712e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b7b16f4_07038f8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-30T14:28:48Z",
+      "side": 1,
+      "message": "LGTM with a final (optional) comment.",
+      "revId": "cb00bde2fcd42afdab9fd942e7b31b253d83712e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b026751_4c0f7d19",
+        "filename": "src/base/pointer-with-payload.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-30T14:28:48Z",
+      "side": 1,
+      "message": "This operator could be implemented inline now (inside the class definition), which would also avoid the need for the `raw()` accessor. But both is fine, in case you prefer to leave this here.",
+      "revId": "cb00bde2fcd42afdab9fd942e7b31b253d83712e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
