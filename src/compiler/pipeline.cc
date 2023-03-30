@@ -2435,7 +2435,8 @@ struct BitcastElisionPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(BitcastElision)
 
   void Run(PipelineData* data, Zone* temp_zone, bool is_builtin) {
-    BitcastElider bitcast_optimizer(temp_zone, data->graph(), is_builtin);
+    BitcastElider bitcast_optimizer(temp_zone, data->graph(), data->machine(),
+                                    is_builtin);
     bitcast_optimizer.Reduce();
   }
 };
@@ -3255,7 +3256,6 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
   if (v8_flags.turbo_profiling) {
     info.profiler_data()->SetHash(initial_graph_hash);
   }
-
   if (jump_opt.is_optimizable()) {
     jump_opt.set_optimizing();
     return pipeline.GenerateCode(call_descriptor);
