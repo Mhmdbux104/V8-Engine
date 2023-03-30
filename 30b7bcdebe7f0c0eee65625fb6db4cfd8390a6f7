@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ea90a8_a736825c",
+        "filename": "src/objects/js-struct.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-30T22:52:07Z",
+      "side": 1,
+      "message": "Do you need the `PrototypeIterator`, since shared objects have a null [[Prototype]]? Can you get the map directly and assert there\u0027s no prototype chain to follow?",
+      "revId": "30b7bcdebe7f0c0eee65625fb6db4cfd8390a6f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "197f9a1e_45cf0755",
+        "filename": "src/objects/js-struct.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-30T22:52:07Z",
+      "side": 1,
+      "message": "I assume the reason you\u0027re doing field checking is so that if so that shared structs with the same fields but made by different constructor functions from Workers will still return true for `instanceof`. This is an unfortunately still an unsolved problem, depending on how we solve sharing code, and I\u0027m not comfortable baking in field name checking as the default behavior.\n\nWe should use `Map` pointer equality for the default `hasInstance` check. If user-defined shared struct constructors want to do field name checking themselves, they can assign a user-written `hasInstance` to the constructor.\n\nWDYT?",
+      "revId": "30b7bcdebe7f0c0eee65625fb6db4cfd8390a6f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
