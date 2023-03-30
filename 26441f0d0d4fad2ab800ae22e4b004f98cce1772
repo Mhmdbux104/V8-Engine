@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebde93e5_fc472f62",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 3319,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-30T08:48:16Z",
+      "side": 1,
+      "message": "This code should still set `r0` to the handle of the name parameter.\n```\n  __ ldr(scratch, FieldMemOperand(callback, AccessorInfo::kNameOffset));\n  __ Push(smi_zero, scratch);  // should_throw_on_error -\u003e false, name\n  // v8::PropertyCallbackInfo::args_ array and name handle.\n  constexpr int kNameOnStackSize \u003d 1;\n  constexpr int kStackUnwindSpace \u003d PCA::kArgsLength + kNameOnStackSize;\n\n  // Load address of v8::PropertyAccessorInfo::args_ array and name handle.\n  __ mov(r0, sp);                             // r0 \u003d Handle\u003cName\u003e\n  __ add(r1, r0, Operand(1 * kPointerSize));  // r1 \u003d v8::PCI::args_\n```",
+      "range": {
+        "startLine": 3309,
+        "startChar": 0,
+        "endLine": 3319,
+        "endChar": 0
+      },
+      "revId": "26441f0d0d4fad2ab800ae22e4b004f98cce1772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6a3951_db0be849",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 5397,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-30T08:48:16Z",
+      "side": 1,
+      "message": "// Load address of v8::PropertyAccessorInfo::args_ array and name handle.",
+      "revId": "26441f0d0d4fad2ab800ae22e4b004f98cce1772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a75194af_d4d263ae",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 4880,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-30T08:48:16Z",
+      "side": 1,
+      "message": "// Load address of v8::PropertyAccessorInfo::args_ array and name handle.",
+      "revId": "26441f0d0d4fad2ab800ae22e4b004f98cce1772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
