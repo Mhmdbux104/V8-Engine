@@ -84,6 +84,9 @@ inline bool MarkBit::Clear() {
 class V8_EXPORT_PRIVATE Bitmap {
  public:
   using CellType = MarkBit::CellType;
+  using CellIndex = uint32_t;
+  using MarkBitIndex = uint32_t;
+
   static constexpr uint32_t kBitsPerCell = 32;
   static_assert(kBitsPerCell == (sizeof(CellType) * kBitsPerByte));
   static constexpr uint32_t kBitsPerCellLog2 = 5;
@@ -106,12 +109,16 @@ class V8_EXPORT_PRIVATE Bitmap {
   // The size of the bitmap in bytes is CellsCount() * kBytesPerCell.
   static constexpr size_t kSize = kCellsCount * kBytesPerCell;
 
-  V8_INLINE static constexpr uint32_t AddressToIndex(Address address) {
+  V8_INLINE static constexpr MarkBitIndex AddressToIndex(Address address) {
     return (address & kPageAlignmentMask) >> kTaggedSizeLog2;
   }
 
-  V8_INLINE static constexpr uint32_t IndexToCell(uint32_t index) {
+  V8_INLINE static constexpr CellIndex IndexToCell(MarkBitIndex index) {
     return index >> kBitsPerCellLog2;
+  }
+
+  V8_INLINE static constexpr Address IndexToBase(MarkBitIndex index) {
+    return index << kBitsPerCellLog2 << kTaggedSizeLog2;
   }
 
   V8_INLINE static constexpr uint32_t IndexInCell(uint32_t index) {
