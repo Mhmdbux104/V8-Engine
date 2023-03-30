@@ -118,6 +118,30 @@
       },
       "revId": "a4d489ee10839da0c9fbd77a200ab7d828124353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f161823f_e03dea54",
+        "filename": "src/base/pointer-with-payload.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-30T13:13:37Z",
+      "side": 1,
+      "message": "Done, with a sentinel value on the zone-compact-set side to make this neater.",
+      "parentUuid": "29f5f375_a591ed56",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 1
+      },
+      "revId": "a4d489ee10839da0c9fbd77a200ab7d828124353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

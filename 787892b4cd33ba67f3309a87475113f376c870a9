@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c72bac9_2696a9ce",
+        "filename": "src/zone/zone-compact-set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-30T13:13:37Z",
+      "side": 1,
+      "message": "the list has to be a `base::Vector*` so that a) it fits in a single pointer-with-payload, and b) is aligned so that the payload fits in it. It used to be a `ZoneVector*`, for the same reason",
+      "parentUuid": "0e5b4f0f_b0bc3ccb",
+      "revId": "787892b4cd33ba67f3309a87475113f376c870a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e575ae1_dd5c711f",
         "filename": "src/zone/zone-compact-set.h",
         "patchSetId": 4
@@ -65,6 +83,24 @@
       "writtenOn": "2023-03-30T13:08:23Z",
       "side": 1,
       "message": "Would it be worth using binary search? If so a TODO is fine.",
+      "revId": "787892b4cd33ba67f3309a87475113f376c870a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a8cfaf4_8b62666c",
+        "filename": "src/zone/zone-compact-set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-30T13:13:37Z",
+      "side": 1,
+      "message": "`lower_bound` is a binary search.",
+      "parentUuid": "3e575ae1_dd5c711f",
       "revId": "787892b4cd33ba67f3309a87475113f376c870a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +118,24 @@
       "writtenOn": "2023-03-30T13:08:23Z",
       "side": 1,
       "message": "Also here, binary search and since both lists are sorted we only need to check the first and last elem, no?",
+      "revId": "787892b4cd33ba67f3309a87475113f376c870a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e535be90_33a67c86",
+        "filename": "src/zone/zone-compact-set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-30T13:13:37Z",
+      "side": 1,
+      "message": "as above",
+      "parentUuid": "afb284ad_a1e89ee4",
       "revId": "787892b4cd33ba67f3309a87475113f376c870a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fefaacbb_c1e27901",
+        "filename": "src/zone/zone-compact-set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-30T13:13:37Z",
+      "side": 1,
+      "message": "ouch, good point. let me whip up some tests.",
+      "parentUuid": "f3e0be9e_fefa7ef7",
+      "revId": "787892b4cd33ba67f3309a87475113f376c870a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1f66f60_3b42de8b",
         "filename": "src/zone/zone-compact-set.h",
         "patchSetId": 4
@@ -116,6 +188,24 @@
       "writtenOn": "2023-03-30T13:08:23Z",
       "side": 1,
       "message": "Could we use `List` instead of void here?",
+      "revId": "787892b4cd33ba67f3309a87475113f376c870a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc9fe8d1_52abb42e",
+        "filename": "src/zone/zone-compact-set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-30T13:13:37Z",
+      "side": 1,
+      "message": "well, it\u0027s either `List*` or `data_type*`, so I\u0027d still have to reinterpret cast between them.",
+      "parentUuid": "d1f66f60_3b42de8b",
       "revId": "787892b4cd33ba67f3309a87475113f376c870a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
