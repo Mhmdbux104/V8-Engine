@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba19f49c_87d6d9eb",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 6171,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-30T14:53:10Z",
+      "side": 1,
+      "message": "maybe it\u0027s worth having a \"sub enum\" of `ValueRepresentation`, which includes TruncatedInt32, and possibly other things in the future (e.g. Float64ToNumber)",
+      "range": {
+        "startLine": 6171,
+        "startChar": 7,
+        "endLine": 6171,
+        "endChar": 31
+      },
+      "revId": "227fbf59d961ed2c9b5fd896cc56564473647604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
