@@ -331,12 +331,12 @@ void CheckMaps::GenerateCode(MaglevAssembler* masm,
   __ LoadMap(object_map, object);
   size_t map_count = maps().size();
   for (size_t i = 0; i < map_count - 1; ++i) {
-    Handle<Map> map_handle = maps().at(i);
+    Handle<Map> map_handle = maps().at(i).object();
     __ Move(map, map_handle);
     __ CmpTagged(object_map, map);
     __ B(&done, eq);
   }
-  Handle<Map> last_map_handle = maps().at(map_count - 1);
+  Handle<Map> last_map_handle = maps().at(map_count - 1).object();
   __ Move(map, last_map_handle);
   __ CmpTagged(object_map, map);
   __ EmitEagerDeoptIf(ne, DeoptimizeReason::kWrongMap, this);
