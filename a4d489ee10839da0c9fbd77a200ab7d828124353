@@ -94,6 +94,30 @@
       },
       "revId": "a4d489ee10839da0c9fbd77a200ab7d828124353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f5f375_a591ed56",
+        "filename": "src/base/pointer-with-payload.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-30T12:11:06Z",
+      "side": 1,
+      "message": "fwiw I agree spelling out `{nullptr,payload}` is clearer about semantics.",
+      "parentUuid": "5b1919a0_442f7b77",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 1
+      },
+      "revId": "a4d489ee10839da0c9fbd77a200ab7d828124353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
