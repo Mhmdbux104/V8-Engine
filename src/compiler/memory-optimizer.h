@@ -31,7 +31,8 @@ class MemoryOptimizer final {
  public:
   MemoryOptimizer(JSHeapBroker* broker, JSGraph* jsgraph, Zone* zone,
                   MemoryLowering::AllocationFolding allocation_folding,
-                  const char* function_debug_name, TickCounter* tick_counter);
+                  const char* function_debug_name, TickCounter* tick_counter,
+                  bool pair_stores);
   ~MemoryOptimizer() = default;
 
   void Optimize();
@@ -67,6 +68,8 @@ class MemoryOptimizer final {
   void EnqueueUses(Node*, AllocationState const*);
   void EnqueueUse(Node*, int, AllocationState const*);
 
+  void EnqueueNewStores(Reduction rep);
+
   void ReplaceUsesAndKillNode(Node* node, Node* replacement);
 
   // Returns true if the AllocationType of the current AllocateRaw node that we
@@ -86,8 +89,10 @@ class MemoryOptimizer final {
   AllocationState const* const empty_state_;
   ZoneMap<NodeId, AllocationStates> pending_;
   ZoneQueue<Token> tokens_;
+  ZoneQueue<Node*> new_stores_;
   Zone* const zone_;
   TickCounter* const tick_counter_;
+  bool pair_stores_;
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(MemoryOptimizer);
 };

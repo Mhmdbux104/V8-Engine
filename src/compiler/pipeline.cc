@@ -2026,7 +2026,8 @@ struct MemoryOptimizationPhase {
         data->info()->allocation_folding()
             ? MemoryLowering::AllocationFolding::kDoAllocationFolding
             : MemoryLowering::AllocationFolding::kDontAllocationFolding,
-        data->debug_name(), &data->info()->tick_counter());
+        data->debug_name(), &data->info()->tick_counter(),
+        data->machine()->SupportsLoadStorePairs());
     optimizer.Optimize();
   }
 };
