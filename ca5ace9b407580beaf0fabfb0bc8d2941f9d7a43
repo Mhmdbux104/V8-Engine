@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "513c1dc0_bec76b6d",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-30T08:53:08Z",
+      "side": 0,
+      "message": "Why not use the one on istream?",
+      "revId": "ca5ace9b407580beaf0fabfb0bc8d2941f9d7a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
