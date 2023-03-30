@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbe4998c_d52fe810",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-03-30T10:45:26Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "98b9832658be629cb05619475fcb195a1cb5ad2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d8d1467_eb18387a",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-03-30T10:45:26Z",
+      "side": 1,
+      "message": "If I understand these macros correctly, then they could both be just normal functions. This would make the code more readable.",
+      "revId": "98b9832658be629cb05619475fcb195a1cb5ad2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
