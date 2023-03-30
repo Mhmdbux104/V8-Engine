@@ -16,6 +16,24 @@
       "message": "oh wow. thanks!\n\nwould it make sense to zap isolate data in debug after teardown to avoid this mistake in the future?",
       "revId": "4f94782e87a227072295dde051c50634af3eda05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e14bb3e_cc53d2f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-03-30T12:24:39Z",
+      "side": 1,
+      "message": "You\u0027re welcome 😊. I expect zapping to be the responsibility of the allocator, not of each individual type which gets deleted, so I\u0027d prefer to not add zapping code for the Isolate. I think this bug would have been easily caught by a debug build, but gen-static-roots always builds release (so that it gets the right set of roots), which allowed this bug to hide for a while.",
+      "parentUuid": "5d947519_ac236aae",
+      "revId": "4f94782e87a227072295dde051c50634af3eda05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
