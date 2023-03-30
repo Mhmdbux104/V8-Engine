@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1a5cc91_372c920f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-30T15:39:18Z",
+      "side": 1,
+      "message": "Let me clarify what I meant. If operator* and operator-\u003e are unsafe and users should use Get instead, then why aren\u0027t we doing that or something like that internally as well?\nThis CL merely inlines the implementation of operator*/operator-\u003e to the callsites, which doesn\u0027t affect the safety issue. We should use the safe alternative of the operators imo.",
+      "parentUuid": "3d5074ca_f014d062",
+      "range": {
+        "startLine": 16,
+        "startChar": 34,
+        "endLine": 16,
+        "endChar": 43
+      },
+      "revId": "8c121da11e1283930f335cc75eb215b4c2c7ed95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "067c87cc_247ccdaf",
         "filename": "include/v8-handle-base.h",
         "patchSetId": 4
