@@ -46,6 +46,30 @@
       },
       "revId": "a4d489ee10839da0c9fbd77a200ab7d828124353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2c901a1_e2632855",
+        "filename": "src/base/pointer-with-payload.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-30T11:59:59Z",
+      "side": 1,
+      "message": "I didn\u0027t check how this is being used in this CL, but maybe it would be better to make this explicit at the callsite, i.e. using `pointer_with_payload \u003d\u003d {nullptr, payload}` instead of `pointer_with_payload \u003d\u003d payload`.",
+      "parentUuid": "1134a7cb_c7e7ba10",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 1
+      },
+      "revId": "a4d489ee10839da0c9fbd77a200ab7d828124353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
