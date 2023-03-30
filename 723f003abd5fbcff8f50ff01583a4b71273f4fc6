@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3d86b2c8_ad8f72cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-30T14:25:38Z",
+      "side": 1,
+      "message": "LGTM with a few comments.",
+      "revId": "723f003abd5fbcff8f50ff01583a4b71273f4fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "455cb1c7_5fe42340",
         "filename": "src/wasm/wasm-disassembler.cc",
         "patchSetId": 1
@@ -36,6 +53,98 @@
         "startChar": 5,
         "endLine": 148,
         "endChar": 19
+      },
+      "revId": "723f003abd5fbcff8f50ff01583a4b71273f4fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26208a67_ed215e64",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-30T14:25:38Z",
+      "side": 1,
+      "message": "As the disassembler doesn\u0027t verify everything, can this be out of bounds?\nIf so, we should probably just skip printing the string prefix in such case or print some dummy `\u003cinvalid string index\u003e` or sth. similar.",
+      "range": {
+        "startLine": 521,
+        "startChar": 44,
+        "endLine": 521,
+        "endChar": 53
+      },
+      "revId": "723f003abd5fbcff8f50ff01583a4b71273f4fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7493ee10_2f87070f",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-30T14:25:38Z",
+      "side": 1,
+      "message": "Nit: `-1`, so that max fully printed strings and string prefixes ending with `…` both have the same length?",
+      "range": {
+        "startLine": 528,
+        "startChar": 18,
+        "endLine": 528,
+        "endChar": 21
+      },
+      "revId": "723f003abd5fbcff8f50ff01583a4b71273f4fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbbd454e_8df6ca7f",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-30T14:25:38Z",
+      "side": 1,
+      "message": "Nit: Just use `\u0027\"\u0027`?",
+      "range": {
+        "startLine": 532,
+        "startChar": 12,
+        "endLine": 532,
+        "endChar": 16
+      },
+      "revId": "723f003abd5fbcff8f50ff01583a4b71273f4fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4397ee5f_7fca8bea",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-03-30T14:25:38Z",
+      "side": 1,
+      "message": "Where does the tracing appear and what is the magic `3` about?",
+      "range": {
+        "startLine": 561,
+        "startChar": 0,
+        "endLine": 562,
+        "endChar": 61
       },
       "revId": "723f003abd5fbcff8f50ff01583a4b71273f4fc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
