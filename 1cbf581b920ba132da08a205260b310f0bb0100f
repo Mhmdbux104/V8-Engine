@@ -33,6 +33,92 @@
       "message": "LGTM for src/compiler and overall. @Victor and @Nico could you ptal? Thanks.",
       "revId": "1cbf581b920ba132da08a205260b310f0bb0100f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d789fcc8_0be119e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-30T10:18:10Z",
+      "side": 1,
+      "message": "LGTM with a few minor comments",
+      "revId": "1cbf581b920ba132da08a205260b310f0bb0100f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f93c8e04_dd8c84fd",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-30T10:18:10Z",
+      "side": 1,
+      "message": "I think `Conversion` is not a very descriptive name here. Maybe something like `Int64Representation`, `Int64Object`, `Int64Mapping` (or any other name you can think of that better describes that this is not about generic conversions but rather about the question how to represent 64 bit integers on JS side).",
+      "range": {
+        "startLine": 391,
+        "startChar": 13,
+        "endLine": 391,
+        "endChar": 23
+      },
+      "revId": "1cbf581b920ba132da08a205260b310f0bb0100f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a22f367_22b690fd",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 5906,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-30T10:18:10Z",
+      "side": 1,
+      "message": "I still think that all (or at least most) of these return value conversions should be generated automatically by the SimplifiedLowering mechanisms. We can improve this in a follow up CL, though.",
+      "range": {
+        "startLine": 5906,
+        "startChar": 7,
+        "endLine": 5906,
+        "endChar": 71
+      },
+      "revId": "1cbf581b920ba132da08a205260b310f0bb0100f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cf9e440_fadd1df7",
+        "filename": "test/mjsunit/compiler/fast-api-calls-64-bit-integer-values.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-30T10:18:10Z",
+      "side": 1,
+      "message": "nit: 2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "1cbf581b920ba132da08a205260b310f0bb0100f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
