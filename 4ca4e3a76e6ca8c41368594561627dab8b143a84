@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "923af7d1_39fd1bbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-30T18:56:32Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "4ca4e3a76e6ca8c41368594561627dab8b143a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7161a0d_9a46dc08",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-30T18:56:32Z",
+      "side": 1,
+      "message": "I think `LiveObjectRange` could also move to `marking.h`. wdyt?",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "revId": "4ca4e3a76e6ca8c41368594561627dab8b143a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
