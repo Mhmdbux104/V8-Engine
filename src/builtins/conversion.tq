@@ -157,55 +157,19 @@ transitioning builtin ToObject(implicit context: Context)(input: JSAny):
 
 // ES6 section 7.1.1 ToPrimitive ( input [ , PreferredType ] )
 
-transitioning macro TryGetExoticToPrimitive(implicit context: Context)(
-    input: JSAny): JSAny labels OrdinaryToPrimitive {
-  // Look up the @@toPrimitive property.
-  const exoticToPrimitive: JSAny =
-      GetProperty(input, ToPrimitiveSymbolConstant());
-  if (IsNullOrUndefined(exoticToPrimitive)) goto OrdinaryToPrimitive;
-  return exoticToPrimitive;
-}
-
-transitioning macro CallExoticToPrimitive(implicit context: Context)(
-    input: JSAny, exoticToPrimitive: JSAny, hint: String): JSPrimitive {
-  // Invoke the exoticToPrimitive method on the input with a string
-  // representation of the hint.
-  const result: JSAny = Call(context, exoticToPrimitive, input, hint);
-
-  // Verify that the result is primitive.
-  typeswitch (result) {
-    case (o: JSPrimitive): {
-      return o;
-    }
-    case (JSReceiver): {
-      // Somehow the @@toPrimitive method on input didn't yield a primitive.
-      ThrowTypeError(MessageTemplate::kCannotConvertToPrimitive);
-    }
-  }
-}
-
 transitioning builtin NonPrimitiveToPrimitive_Default(
     implicit context: Context)(input: JSReceiver): JSPrimitive {
-  const exoticToPrimitive: JSAny = TryGetExoticToPrimitive(input)
-      otherwise return OrdinaryToPrimitive_Number_Inline(input);
-  return CallExoticToPrimitive(
-      input, exoticToPrimitive, DefaultStringConstant());
+  return OrdinaryToPrimitive_Number_Inline(input);
 }
 
 transitioning builtin NonPrimitiveToPrimitive_Number(implicit context: Context)(
     input: JSReceiver): JSPrimitive {
-  const exoticToPrimitive: JSAny = TryGetExoticToPrimitive(input)
-      otherwise return OrdinaryToPrimitive_Number_Inline(input);
-  return CallExoticToPrimitive(
-      input, exoticToPrimitive, NumberStringConstant());
+  return OrdinaryToPrimitive_Number_Inline(input);
 }
 
 transitioning macro NonPrimitiveToPrimitive_String_Inline(
     implicit context: Context)(input: JSReceiver): JSPrimitive {
-  const exoticToPrimitive: JSAny = TryGetExoticToPrimitive(input)
-      otherwise return OrdinaryToPrimitive_String_Inline(input);
-  return CallExoticToPrimitive(
-      input, exoticToPrimitive, StringStringConstant());
+  return OrdinaryToPrimitive_String_Inline(input);
 }
 
 transitioning builtin NonPrimitiveToPrimitive_String(implicit context: Context)(
