@@ -56,6 +56,41 @@
       "message": "// Load address of v8::PropertyAccessorInfo::args_ array and name handle.",
       "revId": "26441f0d0d4fad2ab800ae22e4b004f98cce1772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fadb217b_733bd858",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 4880,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-30T10:04:52Z",
+      "side": 1,
+      "message": "Actually I meant to add this comment elsewhere.",
+      "parentUuid": "a75194af_d4d263ae",
+      "revId": "26441f0d0d4fad2ab800ae22e4b004f98cce1772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baf1a532_d9d9b34a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 4899,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-03-30T10:04:52Z",
+      "side": 1,
+      "message": "// Load address of v8::PropertyAccessorInfo::args_ array and name handle.",
+      "revId": "26441f0d0d4fad2ab800ae22e4b004f98cce1772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
