@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c14df05_063a9597",
+        "filename": "src/zone/zone-compact-set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-30T13:58:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b87c5da8_e2630ed6",
+      "revId": "787892b4cd33ba67f3309a87475113f376c870a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e51d01a1_00bbf62f",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-30T13:08:23Z",
       "side": 1,
       "message": "IMO it\u0027s worth documenting up here that T must be a handle-like type.",
+      "revId": "787892b4cd33ba67f3309a87475113f376c870a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe386e47_2dd5870b",
+        "filename": "src/zone/zone-compact-set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-30T13:58:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e51d01a1_00bbf62f",
       "revId": "787892b4cd33ba67f3309a87475113f376c870a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -225,6 +261,24 @@
       "side": 1,
       "message": "ouch, good point. let me whip up some tests.",
       "parentUuid": "f3e0be9e_fefa7ef7",
+      "revId": "787892b4cd33ba67f3309a87475113f376c870a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01eb05ed_7f92ad14",
+        "filename": "src/zone/zone-compact-set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-30T13:58:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fefaacbb_c1e27901",
       "revId": "787892b4cd33ba67f3309a87475113f376c870a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
