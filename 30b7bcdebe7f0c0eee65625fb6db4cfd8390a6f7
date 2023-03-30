@@ -69,6 +69,24 @@
       "parentUuid": "197f9a1e_45cf0755",
       "revId": "30b7bcdebe7f0c0eee65625fb6db4cfd8390a6f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48d4b9d2_a03db0ab",
+        "filename": "src/objects/js-struct.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-30T23:14:30Z",
+      "side": 1,
+      "message": "Yeah, let\u0027s keep it map equality for now. I feel like a properly designed solution needs to be done in tandem with function sharing.",
+      "parentUuid": "b549ab9e_d89290d0",
+      "revId": "30b7bcdebe7f0c0eee65625fb6db4cfd8390a6f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
