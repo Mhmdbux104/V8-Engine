@@ -16,6 +16,24 @@
       "message": "Why not use the one on istream?",
       "revId": "ca5ace9b407580beaf0fabfb0bc8d2941f9d7a43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74d73291_fcbfd12b",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-30T11:22:46Z",
+      "side": 0,
+      "message": "Maybe I misunderstand the code, but last time I modified this, I couldn\u0027t mix and match between code and istream.\nI.e. I think entry should always be the currently processed object here. In SetInternalReference, it will call `MarkVisitedField(field_offset);` which then clashes between the InstructionStream::kRelocationInfoOffset and another Code offset below.\nIf we want to track this reference, we should probably add an ExtractInstructionStreamReferences function?",
+      "parentUuid": "513c1dc0_bec76b6d",
+      "revId": "ca5ace9b407580beaf0fabfb0bc8d2941f9d7a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca6898a4_00ef0dd2",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-30T11:22:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46572bd4_c9d170ef",
+      "revId": "8393359dd599e337ef18d35ef689362d99159d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ecdd420_84e945d8",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-03-30T08:53:08Z",
       "side": 1,
       "message": "This method is a bit misleading - it should only wipe the header beginning at kDataStart (see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/snapshot/serializer.cc;l\u003d1312;drc\u003d48340c1e35efad5fb0253025dcc36b3a9573e258). \n\nSo I\u0027d propose removing the kCodeOffset wipe instead, and adding a comment to explain what should be wiped.\n\n.. Actually, instead of wiping specific fields, let\u0027s define a kDataEnd constant and memset from kDataStart to kDataEnd?",
+      "revId": "8393359dd599e337ef18d35ef689362d99159d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34845c2f_bbc34b22",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-30T11:22:46Z",
+      "side": 1,
+      "message": "Should it wipe out all data though? I.e. there\u0027s the body size after the main_cage_base now which I assume shouldn\u0027t be wiped?",
+      "parentUuid": "5ecdd420_84e945d8",
       "revId": "8393359dd599e337ef18d35ef689362d99159d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a48e228c_c3d2afc6",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-30T11:22:46Z",
+      "side": 1,
+      "message": "you\u0027re right. I wondered why this doesn\u0027t fail the tests and it just works like this if V8_COMPRESS_POINTERS_IN_SHARED_CAGE is not set.",
+      "parentUuid": "04ed91d7_319eba3b",
+      "revId": "8393359dd599e337ef18d35ef689362d99159d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "317da497_ede87fc2",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-03-30T08:53:08Z",
       "side": 1,
       "message": "Suggestion: add a named constant kStartOfStrongFieldsOffset and kEndOfStrongFieldsOffset (this equals the torque-generated naming convention) so we don\u0027t have to refer to kCodeOffset and kDataStart here. Then we could also remove the static asserts above.",
+      "revId": "8393359dd599e337ef18d35ef689362d99159d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "565317b5_355934ec",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-30T11:22:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "317da497_ede87fc2",
       "revId": "8393359dd599e337ef18d35ef689362d99159d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac779855_63f668d8",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-30T11:22:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20266b0b_61129dd5",
+      "revId": "8393359dd599e337ef18d35ef689362d99159d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "089b6c2a_6f2882d1",
@@ -120,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "776b615c_2d03d671",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-30T11:22:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "089b6c2a_6f2882d1",
+      "revId": "8393359dd599e337ef18d35ef689362d99159d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f97f22cd_78090761",
@@ -133,6 +241,24 @@
       "writtenOn": "2023-03-30T08:53:08Z",
       "side": 1,
       "message": "Why use the unchecked version? IMO we should only use it when actually necessary due to forwarding ptrs.",
+      "revId": "8393359dd599e337ef18d35ef689362d99159d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b76f0d8b_9d33b484",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-30T11:22:46Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "f97f22cd_78090761",
       "revId": "8393359dd599e337ef18d35ef689362d99159d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
