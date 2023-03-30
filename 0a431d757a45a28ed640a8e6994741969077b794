@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60632084_519a80f8",
+        "filename": "src/compiler/backend/bitcast-elider.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-03-30T08:38:17Z",
+      "side": 1,
+      "message": "Other 64-bit opcode might benefit from this too, but I only saw the above opcodes in builtins.",
+      "revId": "0a431d757a45a28ed640a8e6994741969077b794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
