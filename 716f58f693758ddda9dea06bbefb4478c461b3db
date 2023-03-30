@@ -16,6 +16,23 @@
       "message": "I came across this because we had the same bug in `HeapTest.GrowAndShrinkNewSpace`.\n\nI considered adding a `begin`/`end` to `Space` using `PageIteratorImpl\u003cMemoryChunk\u003e`, but this template uses `next_page()` which only works for parameter types that are derived from `Page`. I suppose we can easily change it, unless there\u0027s some reason why this way of iterating does not work with memory chunks in general.\n\nwdyt?",
       "revId": "716f58f693758ddda9dea06bbefb4478c461b3db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f5e699_5a29f97a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-30T15:36:15Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "716f58f693758ddda9dea06bbefb4478c461b3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
