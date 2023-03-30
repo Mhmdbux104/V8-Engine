@@ -4594,6 +4594,16 @@ bool DescriptorArray::IsEqualTo(DescriptorArray other) {
 }
 #endif
 
+bool DescriptorArray::HasSameKeys(DescriptorArray other) {
+  if (number_of_all_descriptors() != other.number_of_all_descriptors()) {
+    return false;
+  }
+  for (InternalIndex i : InternalIndex::Range(number_of_descriptors())) {
+    if (GetKey(i) != other.GetKey(i)) return false;
+  }
+  return true;
+}
+
 // static
 MaybeHandle<String> Name::ToFunctionName(Isolate* isolate, Handle<Name> name) {
   if (name->IsString()) return Handle<String>::cast(name);
