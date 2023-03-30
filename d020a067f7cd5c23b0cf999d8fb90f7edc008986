@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "593d9291_0a381dad",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-30T15:17:50Z",
+      "side": 1,
+      "message": "why is it impossible for use_reprs to contain both a Float64 and TruncatedInt32 use? I\u0027m thinking of:\n\n```\n   let phi \u003d x ? a : 0.5;\n   phi | 0xff; // Truncating use\n   phi + 0.5;  // Float64 use\n```",
+      "range": {
+        "startLine": 156,
+        "startChar": 64,
+        "endLine": 156,
+        "endChar": 66
+      },
+      "revId": "d020a067f7cd5c23b0cf999d8fb90f7edc008986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
