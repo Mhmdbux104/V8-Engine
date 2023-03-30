@@ -885,6 +885,19 @@ void ExitFrame::ComputeCallerState(State* state) const {
 void ExitFrame::Iterate(RootVisitor* v) const {
   // The arguments are traversed as part of the expression stack of
   // the calling frame.
+  auto* wasm_code = wasm::GetWasmCodeManager()->LookupCode(caller_pc());
+  if (wasm_code) {
+    int stack_slots = (wasm_code->stack_slots() -
+                       StandardFrameConstants::kFixedSlotCountAboveFp) *
+                      kSystemPointerSize;
+    int actual_size = static_cast<int>(caller_fp() - caller_sp());
+
+    int parameters_space = actual_size - stack_slots;
+    FullObjectSlot parameters_base(&Memory<Address>(caller_sp()));
+    FullObjectSlot parameters_limit(caller_sp() + parameters_space);
+    v->VisitRootPointers(Root::kStackRoots, "Parameters from wasm to runtime",
+                         parameters_base, parameters_limit);
+  }
   IteratePc(v, pc_address(), constant_pool_address(), GcSafeLookupCode());
 }
 
