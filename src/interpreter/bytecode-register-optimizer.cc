@@ -358,6 +358,11 @@ void BytecodeRegisterOptimizer::OutputRegisterTransfer(
     max_register_index_ = std::max(max_register_index_, output.index());
   }
   output_info->set_materialized(true);
+  // Clear the type hint information in variable.
+  Variable* var = output_info->var_in_reg();
+  if (var != nullptr) {
+    var->clear_type_hint();
+  }
 }
 
 void BytecodeRegisterOptimizer::CreateMaterializedEquivalent(

@@ -19,6 +19,8 @@ namespace internal {
 // after binding and variable allocation.
 class Variable final : public ZoneObject {
  public:
+  enum class TypeHint : uint8_t { kAny, kBoolean, kString, kTypeof, kNone };
+
   Variable(Scope* scope, const AstRawString* name, VariableMode mode,
            VariableKind kind, InitializationFlag initialization_flag,
            MaybeAssignedFlag maybe_assigned_flag = kNotAssigned,
@@ -208,6 +210,18 @@ class Variable final : public ZoneObject {
 
   int index() const { return index_; }
 
+  void set_type_hint(TypeHint hint) {
+    /*
+    if (type_hint_ == TypeHint::kNone) {
+      type_hint_ = hint;
+    } else if (type_hint_ != hint && type_hint_ != TypeHint::kAny) {
+      type_hint_ = TypeHint::kAny;
+    }
+    */
+  }
+  void clear_type_hint() { /*type_hint_ = TypeHint::kAny;*/ }
+  TypeHint type_hint() const { return TypeHint::kAny; }
+
   bool IsReceiver() const {
     DCHECK(IsParameter());
 
@@ -260,6 +274,7 @@ class Variable final : public ZoneObject {
   int index_;
   int initializer_position_;
   uint16_t bit_field_;
+  //TypeHint type_hint_;
 
   void set_maybe_assigned() {
     bit_field_ = MaybeAssignedFlagField::update(bit_field_, kMaybeAssigned);
