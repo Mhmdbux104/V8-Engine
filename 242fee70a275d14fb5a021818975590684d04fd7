@@ -33,6 +33,23 @@
       "message": "base LGTM",
       "revId": "242fee70a275d14fb5a021818975590684d04fd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba432b00_a690654e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-30T16:27:02Z",
+      "side": 1,
+      "message": "Thanks, Leszek and Clemens :)",
+      "revId": "242fee70a275d14fb5a021818975590684d04fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
