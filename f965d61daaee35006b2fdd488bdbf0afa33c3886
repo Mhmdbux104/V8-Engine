@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "215a9ca0_124ce1a7",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-30T14:27:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1d0ea71_0ec2fef2",
+      "revId": "f965d61daaee35006b2fdd488bdbf0afa33c3886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cf57acc9_6521b9c4",
         "filename": "src/maglev/maglev-graph-printer.cc",
         "patchSetId": 12
@@ -81,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85dca720_79825867",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2570,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-30T14:27:29Z",
+      "side": 1,
+      "message": "It\u0027s not clear because it\u0027s wrong, I had a copy \u0026 paste mistake from Float64ToTagged. Thanks for catching it!",
+      "parentUuid": "6d947f2e_c747a40e",
+      "range": {
+        "startLine": 2568,
+        "startChar": 2,
+        "endLine": 2570,
+        "endChar": 3
+      },
+      "revId": "f965d61daaee35006b2fdd488bdbf0afa33c3886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97213e2f_b1b1e981",
@@ -104,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37e3a179_468aecc7",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-30T14:27:29Z",
+      "side": 1,
+      "message": "Done (by moving into assembler)",
+      "parentUuid": "97213e2f_b1b1e981",
+      "range": {
+        "startLine": 617,
+        "startChar": 0,
+        "endLine": 628,
+        "endChar": 68
+      },
+      "revId": "f965d61daaee35006b2fdd488bdbf0afa33c3886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64c478b0_f639c372",
@@ -117,6 +183,30 @@
       "writtenOn": "2023-03-30T11:34:16Z",
       "side": 1,
       "message": "As far as I can tell, this code is the same for x64 and arm64. Maybe move it to maglev-ir.cc?",
+      "range": {
+        "startLine": 1917,
+        "startChar": 0,
+        "endLine": 1930,
+        "endChar": 1
+      },
+      "revId": "f965d61daaee35006b2fdd488bdbf0afa33c3886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51606a27_7e178d8d",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1930,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-30T14:27:29Z",
+      "side": 1,
+      "message": "Good call, done.",
+      "parentUuid": "64c478b0_f639c372",
       "range": {
         "startLine": 1917,
         "startChar": 0,
