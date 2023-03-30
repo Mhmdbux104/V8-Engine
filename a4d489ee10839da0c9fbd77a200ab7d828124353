@@ -70,6 +70,30 @@
       },
       "revId": "a4d489ee10839da0c9fbd77a200ab7d828124353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b1919a0_442f7b77",
+        "filename": "src/base/pointer-with-payload.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-30T12:01:39Z",
+      "side": 1,
+      "message": "the only annoying thing there is having to spell out the type, since you can\u0027t have an initialiser list as one of the sides of an operator. it\u0027s an option though, if you prefer that.",
+      "parentUuid": "b2c901a1_e2632855",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 1
+      },
+      "revId": "a4d489ee10839da0c9fbd77a200ab7d828124353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
