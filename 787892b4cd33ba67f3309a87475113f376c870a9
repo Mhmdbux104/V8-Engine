@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b87c5da8_e2630ed6",
+        "filename": "src/zone/zone-compact-set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-30T13:08:23Z",
+      "side": 1,
+      "message": "Also seems worth documenting good use cases since the behavior is so specialized (\u003d any mutations past 2 elements cause copying and involve linear search).",
+      "revId": "787892b4cd33ba67f3309a87475113f376c870a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e51d01a1_00bbf62f",
+        "filename": "src/zone/zone-compact-set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-30T13:08:23Z",
+      "side": 1,
+      "message": "IMO it\u0027s worth documenting up here that T must be a handle-like type.",
+      "revId": "787892b4cd33ba67f3309a87475113f376c870a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e5b4f0f_b0bc3ccb",
+        "filename": "src/zone/zone-compact-set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-30T13:08:23Z",
+      "side": 1,
+      "message": "Ah I see, List is now a base::Vector.. I don\u0027t get what this is constructing, is the outer zone-\u003eNew\u003cList\u003e call the copy ctor? Should this be just `list \u003d zone-\u003eNewVector\u003cdata_type*\u003e(size)`? Same at other spots.",
+      "revId": "787892b4cd33ba67f3309a87475113f376c870a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e575ae1_dd5c711f",
+        "filename": "src/zone/zone-compact-set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-30T13:08:23Z",
+      "side": 1,
+      "message": "Would it be worth using binary search? If so a TODO is fine.",
+      "revId": "787892b4cd33ba67f3309a87475113f376c870a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afb284ad_a1e89ee4",
+        "filename": "src/zone/zone-compact-set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-30T13:08:23Z",
+      "side": 1,
+      "message": "Also here, binary search and since both lists are sorted we only need to check the first and last elem, no?",
+      "revId": "787892b4cd33ba67f3309a87475113f376c870a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3e0be9e_fefa7ef7",
+        "filename": "src/zone/zone-compact-set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-30T13:08:23Z",
+      "side": 1,
+      "message": "||\nPerhaps some more test coverage would be good :)",
+      "revId": "787892b4cd33ba67f3309a87475113f376c870a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1f66f60_3b42de8b",
+        "filename": "src/zone/zone-compact-set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-03-30T13:08:23Z",
+      "side": 1,
+      "message": "Could we use `List` instead of void here?",
+      "revId": "787892b4cd33ba67f3309a87475113f376c870a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
