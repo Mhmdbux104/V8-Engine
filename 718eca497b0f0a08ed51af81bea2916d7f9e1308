@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c29392e6_43a077e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-30T12:18:00Z",
+      "side": 1,
+      "message": "Jakob, PTAL -- most of this CL is pretty mechanical, the interesting parts are:\n\n  1) in `heap-refs.h`, the trait specialisation of `ZoneCompactSet`\n  2) LoadElimination takes a HeapBroker now, to be able to access the broker\u0027s root refs\n  3) I had to introduce `OptionalRef` hash values since they can now be hashed as part of `ConstFieldInfo` hashing. These are not good hashes btw, I\u0027m thinking of generating better hashes in a followup.\n  4) Added an `is_ref` trait\n  5) Not sure if this should be `ZoneRefSet\u003cMap\u003e` or `ZoneRefSet\u003cMapRef\u003e`",
+      "revId": "718eca497b0f0a08ed51af81bea2916d7f9e1308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
