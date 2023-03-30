@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "235941e8_cc0b0481",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-30T15:16:34Z",
+      "side": 1,
+      "message": "Why only \"API users\"? If these operators are unsafe then I expect we shouldn\u0027t use then internally either.\nThis CL merely inlines the implementation of the operators, which doesn\u0027t get rid of the unsafeness afaict.",
+      "range": {
+        "startLine": 16,
+        "startChar": 34,
+        "endLine": 16,
+        "endChar": 43
+      },
+      "revId": "8c121da11e1283930f335cc75eb215b4c2c7ed95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "067c87cc_247ccdaf",
         "filename": "include/v8-handle-base.h",
         "patchSetId": 4
@@ -14,6 +37,24 @@
       "writtenOn": "2023-03-29T15:32:12Z",
       "side": 1,
       "message": "This helper function could replace invocations of the protected method `handle.typename value\u003cT\u003e()`, which are the reason for many `friend` declarations in abstract handle classes.",
+      "revId": "8c121da11e1283930f335cc75eb215b4c2c7ed95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d54d30d_7bf5b21f",
+        "filename": "include/v8-handle-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-03-30T15:16:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "067c87cc_247ccdaf",
       "revId": "8c121da11e1283930f335cc75eb215b4c2c7ed95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
