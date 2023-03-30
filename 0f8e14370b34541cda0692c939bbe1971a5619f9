@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a183812e_c9fdf1c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-03-30T13:31:40Z",
+      "side": 1,
+      "message": "Trying to resolve the issues on the current DEPS roll https://chromium-review.googlesource.com/c/v8/v8/+/4381647?tab\u003dchecks\n\nThis resolves the issue locally, not sure this is the appropriate fix, though.",
+      "revId": "0f8e14370b34541cda0692c939bbe1971a5619f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
