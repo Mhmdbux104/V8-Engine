@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58f28ac0_630658ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-30T11:34:16Z",
+      "side": 1,
+      "message": "LGTM with some small comments :)\nI wouldn\u0027t be surprised if I missed some subtleties; I\u0027m not so familiar with the deoptimizer, and even in the graph builder, with all the Get(Holey)xxx(ForToNumber), my head is starting to hurt... but still, since you probably know what you\u0027re doing, and I did my best to review as best I could, I guess it might be enough to land :)",
+      "revId": "f965d61daaee35006b2fdd488bdbf0afa33c3886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d0ea71_0ec2fef2",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-30T11:34:16Z",
+      "side": 1,
+      "message": "The x64 version also checks that the index is not negative. Maybe add this check here as well? (and then probably to LoadFixedDoubleArrayElement::GenerateCode also)",
+      "revId": "f965d61daaee35006b2fdd488bdbf0afa33c3886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf57acc9_6521b9c4",
+        "filename": "src/maglev/maglev-graph-printer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-30T11:34:16Z",
+      "side": 1,
+      "message": "Thanks, you too :)",
+      "range": {
+        "startLine": 621,
+        "startChar": 14,
+        "endLine": 621,
+        "endChar": 16
+      },
+      "revId": "f965d61daaee35006b2fdd488bdbf0afa33c3886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d947f2e_c747a40e",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2570,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-30T11:34:16Z",
+      "side": 1,
+      "message": "It\u0027s not super clear to me why this can\u0027t be reached if `canonicalize_smi()` is false.",
+      "range": {
+        "startLine": 2568,
+        "startChar": 2,
+        "endLine": 2570,
+        "endChar": 3
+      },
+      "revId": "f965d61daaee35006b2fdd488bdbf0afa33c3886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97213e2f_b1b1e981",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-30T11:34:16Z",
+      "side": 1,
+      "message": "Could be nice to factorize with LoadFixedDoubleArrayElement::GenerateCode (I think that this is exactly the same code). But I don\u0027t mind if we don\u0027t either.",
+      "range": {
+        "startLine": 617,
+        "startChar": 0,
+        "endLine": 628,
+        "endChar": 68
+      },
+      "revId": "f965d61daaee35006b2fdd488bdbf0afa33c3886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c478b0_f639c372",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1930,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-03-30T11:34:16Z",
+      "side": 1,
+      "message": "As far as I can tell, this code is the same for x64 and arm64. Maybe move it to maglev-ir.cc?",
+      "range": {
+        "startLine": 1917,
+        "startChar": 0,
+        "endLine": 1930,
+        "endChar": 1
+      },
+      "revId": "f965d61daaee35006b2fdd488bdbf0afa33c3886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
