@@ -31,7 +31,7 @@ class InnerPointerResolutionTest
   struct ObjectRequest {
     int size;  // The only required field.
     enum { REGULAR, FREE, LARGE } type = REGULAR;
-    enum { WHITE, GREY, BLACK, BLACK_AREA } marked = WHITE;
+    enum { WHITE, BLACK, BLACK_AREA } marked = WHITE;
     // If index_in_cell >= 0, the object is placed at the lowest address s.t.
     // Bitmap::IndexInCell(AddressToMarkbitIndex(address)) == index_in_cell.
     // To achieve this, padding (i.e., introducing a free-space object of the
@@ -214,13 +214,8 @@ class InnerPointerResolutionTest
     switch (object.marked) {
       case ObjectRequest::WHITE:
         break;
-      case ObjectRequest::GREY:
-        heap()->marking_state()->TryMark(
-            HeapObject::FromAddress(object.address));
-        break;
       case ObjectRequest::BLACK:
-        DCHECK_LE(2 * Tagged, object.size);
-        heap()->marking_state()->TryMarkAndAccountLiveBytes(
+        heap()->marking_state()->TryMark(
             HeapObject::FromAddress(object.address));
         break;
       case ObjectRequest::BLACK_AREA: {
@@ -242,8 +237,7 @@ class InnerPointerResolutionTest
         !IsPageAlive(object.page_id) || (object.type == ObjectRequest::FREE) ||
         (object.type == ObjectRequest::REGULAR &&
          (object.marked == ObjectRequest::BLACK_AREA ||
-          (object.marked == ObjectRequest::BLACK && offset < 2 * Tagged) ||
-          (object.marked == ObjectRequest::GREY && offset < Tagged)));
+          (object.marked == ObjectRequest::BLACK && offset < Tagged)));
     if (should_return_null)
       EXPECT_EQ(kNullAddress, base_ptr);
     else
@@ -309,12 +303,12 @@ TEST_F(InnerPointerResolutionTest, AllMarked) {
   if (v8_flags.enable_third_party_heap) return;
   CreateObjectsInPage({
       {16 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
-      {12 * Tagged, ObjectRequest::REGULAR, ObjectRequest::GREY},
+      {12 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
       {13 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
       {128 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
-      {1 * Tagged, ObjectRequest::FREE, ObjectRequest::GREY},
+      {1 * Tagged, ObjectRequest::FREE, ObjectRequest::BLACK},
       {15 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
-      {2 * Tagged, ObjectRequest::FREE, ObjectRequest::GREY},
+      {2 * Tagged, ObjectRequest::FREE, ObjectRequest::BLACK},
       {2 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
       {10544 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
   });
@@ -328,11 +322,11 @@ TEST_F(InnerPointerResolutionTest, SomeMarked) {
       {12 * Tagged, ObjectRequest::REGULAR, ObjectRequest::WHITE},
       {13 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
       {128 * Tagged, ObjectRequest::REGULAR, ObjectRequest::WHITE},
-      {1 * Tagged, ObjectRequest::FREE, ObjectRequest::GREY},
+      {1 * Tagged, ObjectRequest::FREE, ObjectRequest::BLACK},
       {15 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
-      {2 * Tagged, ObjectRequest::FREE, ObjectRequest::GREY},
+      {2 * Tagged, ObjectRequest::FREE, ObjectRequest::BLACK},
       {2 * Tagged, ObjectRequest::REGULAR, ObjectRequest::WHITE},
-      {10544 * Tagged, ObjectRequest::REGULAR, ObjectRequest::GREY},
+      {10544 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
   });
   TestAll();
 }
@@ -344,11 +338,11 @@ TEST_F(InnerPointerResolutionTest, BlackAreas) {
       {12 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK_AREA},
       {13 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
       {128 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK_AREA},
-      {1 * Tagged, ObjectRequest::FREE, ObjectRequest::GREY},
+      {1 * Tagged, ObjectRequest::FREE, ObjectRequest::BLACK},
       {15 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
-      {2 * Tagged, ObjectRequest::FREE, ObjectRequest::GREY},
+      {2 * Tagged, ObjectRequest::FREE, ObjectRequest::BLACK},
       {2 * Tagged, ObjectRequest::REGULAR, ObjectRequest::WHITE},
-      {10544 * Tagged, ObjectRequest::REGULAR, ObjectRequest::GREY},
+      {10544 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
   });
   TestAll();
 }
@@ -521,15 +515,15 @@ TEST_F(InnerPointerResolutionTest, TwoPages) {
       {13 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
       {128 * Tagged, ObjectRequest::REGULAR, ObjectRequest::WHITE},
       {15 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
-      {10544 * Tagged, ObjectRequest::REGULAR, ObjectRequest::GREY},
+      {10544 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
   });
   CreateObjectsInPage({
       {128 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK_AREA},
       {16 * Tagged, ObjectRequest::REGULAR, ObjectRequest::WHITE},
       {12 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK_AREA},
       {13 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
-      {1 * Tagged, ObjectRequest::FREE, ObjectRequest::GREY},
-      {2 * Tagged, ObjectRequest::FREE, ObjectRequest::GREY},
+      {1 * Tagged, ObjectRequest::FREE, ObjectRequest::BLACK},
+      {2 * Tagged, ObjectRequest::FREE, ObjectRequest::BLACK},
       {2 * Tagged, ObjectRequest::REGULAR, ObjectRequest::WHITE},
       {15 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
   });
@@ -560,15 +554,15 @@ TEST_F(InnerPointerResolutionTest, PagesOfBothKind) {
       {13 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
       {128 * Tagged, ObjectRequest::REGULAR, ObjectRequest::WHITE},
       {15 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
-      {10544 * Tagged, ObjectRequest::REGULAR, ObjectRequest::GREY},
+      {10544 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
   });
   CreateObjectsInPage({
       {128 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK_AREA},
       {16 * Tagged, ObjectRequest::REGULAR, ObjectRequest::WHITE},
       {12 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK_AREA},
       {13 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
-      {1 * Tagged, ObjectRequest::FREE, ObjectRequest::GREY},
-      {2 * Tagged, ObjectRequest::FREE, ObjectRequest::GREY},
+      {1 * Tagged, ObjectRequest::FREE, ObjectRequest::BLACK},
+      {2 * Tagged, ObjectRequest::FREE, ObjectRequest::BLACK},
       {2 * Tagged, ObjectRequest::REGULAR, ObjectRequest::WHITE},
       {15 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
   });
@@ -586,15 +580,15 @@ TEST_F(InnerPointerResolutionTest, FreePages) {
       {13 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
       {128 * Tagged, ObjectRequest::REGULAR, ObjectRequest::WHITE},
       {15 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
-      {10544 * Tagged, ObjectRequest::REGULAR, ObjectRequest::GREY},
+      {10544 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
   });
   CreateObjectsInPage({
       {128 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK_AREA},
       {16 * Tagged, ObjectRequest::REGULAR, ObjectRequest::WHITE},
       {12 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK_AREA},
       {13 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
-      {1 * Tagged, ObjectRequest::FREE, ObjectRequest::GREY},
-      {2 * Tagged, ObjectRequest::FREE, ObjectRequest::GREY},
+      {1 * Tagged, ObjectRequest::FREE, ObjectRequest::BLACK},
+      {2 * Tagged, ObjectRequest::FREE, ObjectRequest::BLACK},
       {2 * Tagged, ObjectRequest::REGULAR, ObjectRequest::WHITE},
       {15 * Tagged, ObjectRequest::REGULAR, ObjectRequest::BLACK},
   });
