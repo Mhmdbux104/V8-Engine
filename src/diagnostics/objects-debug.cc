@@ -1110,7 +1110,7 @@ void Code::CodeVerify(Isolate* isolate) {
     CHECK_LE(code_comments_offset(), unwinding_info_offset());
     CHECK_LE(unwinding_info_offset(), metadata_size());
 
-    relocation_info().ObjectVerify(isolate);
+    istream.relocation_info().ObjectVerify(isolate);
 
     // Ensure the cached code entry point corresponds to the InstructionStream
     // object associated with this Code.

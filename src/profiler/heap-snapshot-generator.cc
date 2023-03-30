@@ -1590,10 +1590,6 @@ void V8HeapExplorer::TagBuiltinCodeObject(Code code, const char* name) {
 void V8HeapExplorer::ExtractCodeReferences(HeapEntry* entry, Code code) {
   if (!code.has_instruction_stream()) return;
 
-  TagObject(code.relocation_info(), "(code relocation info)", HeapEntry::kCode);
-  SetInternalReference(entry, "relocation_info", code.relocation_info(),
-                       Code::kRelocationInfoOffset);
-
   if (code.kind() == CodeKind::BASELINE) {
     TagObject(code.bytecode_or_interpreter_data(), "(interpreter data)");
     SetInternalReference(entry, "interpreter_data",
