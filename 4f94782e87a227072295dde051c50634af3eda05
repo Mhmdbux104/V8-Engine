@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d947519_ac236aae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-03-30T07:11:51Z",
+      "side": 1,
+      "message": "oh wow. thanks!\n\nwould it make sense to zap isolate data in debug after teardown to avoid this mistake in the future?",
+      "revId": "4f94782e87a227072295dde051c50634af3eda05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
