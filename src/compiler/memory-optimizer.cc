@@ -19,6 +19,86 @@ namespace compiler {
 
 namespace {
 
+StoreRepresentation CombineStoreRepresentation(Node* a, Node* b) {
+  auto arep = StoreRepresentationOf(a->op());
+  auto brep = StoreRepresentationOf(b->op());
+  CHECK(arep.write_barrier_kind() == brep.write_barrier_kind());
+  int sz = ElementSizeLog2Of(arep.representation());
+  CHECK(sz == ElementSizeLog2Of(brep.representation()));
+  MachineRepresentation merged;
+  switch (sz) {
+    case 2:
+      merged = MachineRepresentation::kWord32;
+      break;
+    case 3:
+      merged = MachineRepresentation::kWord64;
+      break;
+    default:
+      UNREACHABLE();
+  }
+  return StoreRepresentation(merged, arep.write_barrier_kind());
+}
+
+int CanBePaired(Node* node1, Node* node2, Isolate* isolate) {
+  if (node1->opcode() != IrOpcode::kStore &&
+      node1->opcode() != IrOpcode::kStore) {
+    return 0;
+  }
+
+  // Same control input
+  if (node1->InputAt(4) != node2->InputAt(4)) {
+    return 0;
+  }
+
+  Node* base1 = node1->InputAt(0);
+  Node* base2 = node2->InputAt(0);
+  if (base1 != base2) {
+    return 0;
+  }
+
+  auto rep1 = StoreRepresentationOf(node1->op());
+  auto rep2 = StoreRepresentationOf(node2->op());
+  int sz = ElementSizeLog2Of(rep1.representation());
+  if (rep1.write_barrier_kind() != WriteBarrierKind::kNoWriteBarrier ||
+      rep2.write_barrier_kind() != WriteBarrierKind::kNoWriteBarrier ||
+      sz != ElementSizeLog2Of(rep2.representation())) {
+    return 0;
+  }
+
+  if (rep1.representation() == MachineRepresentation::kFloat32 ||
+      rep1.representation() == MachineRepresentation::kFloat64) {
+    return 0;
+  }
+  if (sz < 2 || sz > 3) return 0;
+
+  Node* index1 = node1->InputAt(1);
+  Node* index2 = node2->InputAt(1);
+
+  int idx1, idx2;
+  if (index1->opcode() == IrOpcode::kInt64Constant) {
+    idx1 = static_cast<int>(OpParameter<int64_t>(index1->op()));
+  } else if (index1->opcode() == IrOpcode::kInt32Constant) {
+    idx1 = static_cast<int>(OpParameter<int32_t>(index1->op()));
+  } else {
+    return 0;
+  }
+  if (index2->opcode() == IrOpcode::kInt64Constant) {
+    idx2 = static_cast<int>(OpParameter<int64_t>(index2->op()));
+  } else if (index2->opcode() == IrOpcode::kInt32Constant) {
+    idx2 = static_cast<int>(OpParameter<int32_t>(index2->op()));
+  } else {
+    return 0;
+  }
+
+  int bytesize = 1 << sz;
+  int diff = idx2 - idx1;
+  if (diff != bytesize && diff != -bytesize) {
+    return 0;
+  }
+
+  return diff;
+}
+
 bool CanAllocate(const Node* node) {
   switch (node->opcode()) {
     case IrOpcode::kAbortCSADcheck:
@@ -186,7 +266,8 @@ void WriteBarrierAssertFailed(Node* node, Node* object, const char* name,
 MemoryOptimizer::MemoryOptimizer(
     JSHeapBroker* broker, JSGraph* jsgraph, Zone* zone,
     MemoryLowering::AllocationFolding allocation_folding,
-    const char* function_debug_name, TickCounter* tick_counter)
+    const char* function_debug_name, TickCounter* tick_counter,
+    bool pair_stores)
     : graph_assembler_(broker, jsgraph, zone, BranchSemantics::kMachine),
       memory_lowering_(jsgraph, zone, &graph_assembler_, allocation_folding,
                        WriteBarrierAssertFailed, function_debug_name),
@@ -194,8 +275,10 @@ MemoryOptimizer::MemoryOptimizer(
       empty_state_(AllocationState::Empty(zone)),
       pending_(zone),
       tokens_(zone),
+      new_stores_(zone),
       zone_(zone),
-      tick_counter_(tick_counter) {}
+      tick_counter_(tick_counter),
+      pair_stores_(pair_stores) {}
 
 void MemoryOptimizer::Optimize() {
   EnqueueUses(graph()->start(), empty_state());
@@ -206,6 +289,43 @@ void MemoryOptimizer::Optimize() {
   }
   DCHECK(pending_.empty());
   DCHECK(tokens_.empty());
+  CHECK_IMPLIES(!pair_stores_, new_stores_.empty());
+  while (!new_stores_.empty()) {
+    Node* node = new_stores_.front();
+    CHECK(node->opcode() == IrOpcode::kStore);
+    new_stores_.pop();
+    if (node->InputAt(0) == nullptr) continue;
+    Node* prev = node->InputAt(3);
+    int diff = CanBePaired(prev, node, jsgraph()->isolate());
+    if (diff != 0) {
+      graph_assembler_.InitializeEffectControl(prev->InputAt(3),
+                                               prev->InputAt(4));
+      Node* replacement;
+      if (diff > 0) {
+        replacement = graph_assembler_.StorePair(
+            CombineStoreRepresentation(prev, node), prev->InputAt(0),
+            prev->InputAt(1), prev->InputAt(2), node->InputAt(2));
+      } else {
+        replacement = graph_assembler_.StorePair(
+            CombineStoreRepresentation(prev, node), node->InputAt(0),
+            node->InputAt(1), node->InputAt(2), prev->InputAt(2));
+      }
+      //      std::cout << diff << "\n";
+      //      prev->Print();
+      //      node->Print();
+      //      replacement->Print();
+      //      std::cout << "\n\n\n";
+      //      NodeProperties::ReplaceUses(prev, replacement,
+      //      graph_assembler_.effect(),
+      //                              graph_assembler_.control());
+      NodeProperties::ReplaceUses(node, replacement, graph_assembler_.effect(),
+                                  graph_assembler_.control());
+      prev->NullAllInputs();
+      node->NullAllInputs();
+      node->Kill();
+      prev->Kill();
+    }
+  }
 }
 
 void MemoryOptimizer::VisitNode(Node* node, AllocationState const* state) {
@@ -307,6 +427,7 @@ void MemoryOptimizer::VisitAllocateRaw(Node* node,
   CHECK(reduction.Changed() && reduction.replacement() != node);
 
   ReplaceUsesAndKillNode(node, reduction.replacement());
+  EnqueueNewStores(reduction);
 
   EnqueueUses(state->effect(), state);
 }
@@ -322,11 +443,29 @@ void MemoryOptimizer::VisitLoadFromObject(Node* node,
   }
 }
 
+void MemoryOptimizer::EnqueueNewStores(Reduction red) {
+  if (!pair_stores_) return;
+  if (red.Changed()) {
+    Node* node = red.replacement();
+    if (node->opcode() == IrOpcode::kStore) {
+      new_stores_.push(node);
+    } else {
+      for (auto e : node->input_edges()) {
+        if (NodeProperties::IsEffectEdge(e)) {
+          if (e.to()->opcode() == IrOpcode::kStore) {
+            new_stores_.push(e.to());
+          }
+        }
+      }
+    }
+  }
+}
+
 void MemoryOptimizer::VisitStoreToObject(Node* node,
                                          AllocationState const* state) {
   DCHECK(node->opcode() == IrOpcode::kStoreToObject ||
          node->opcode() == IrOpcode::kInitializeImmutableInObject);
-  memory_lowering()->ReduceStoreToObject(node, state);
+  EnqueueNewStores(memory_lowering()->ReduceStoreToObject(node, state));
   EnqueueUses(node, state);
 }
 
@@ -359,19 +498,19 @@ void MemoryOptimizer::VisitLoadField(Node* node, AllocationState const* state) {
 void MemoryOptimizer::VisitStoreElement(Node* node,
                                         AllocationState const* state) {
   DCHECK_EQ(IrOpcode::kStoreElement, node->opcode());
-  memory_lowering()->ReduceStoreElement(node, state);
+  EnqueueNewStores(memory_lowering()->ReduceStoreElement(node, state));
   EnqueueUses(node, state);
 }
 
 void MemoryOptimizer::VisitStoreField(Node* node,
                                       AllocationState const* state) {
   DCHECK_EQ(IrOpcode::kStoreField, node->opcode());
-  memory_lowering()->ReduceStoreField(node, state);
+  EnqueueNewStores(memory_lowering()->ReduceStoreField(node, state));
   EnqueueUses(node, state);
 }
 void MemoryOptimizer::VisitStore(Node* node, AllocationState const* state) {
   DCHECK_EQ(IrOpcode::kStore, node->opcode());
-  memory_lowering()->ReduceStore(node, state);
+  EnqueueNewStores(memory_lowering()->ReduceStore(node, state));
   EnqueueUses(node, state);
 }
 
