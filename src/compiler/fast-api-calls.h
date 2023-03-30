@@ -35,14 +35,16 @@ struct OverloadsResolutionResult {
   // The element type in the typed array argument.
   CTypeInfo::Type element_type;
 
-  Node* target_address = nullptr;
+  union {
+    Node* target_address = nullptr;
+    uint32_t turboshaft_opindex;
+  };
 };
 
 ElementsKind GetTypedArrayElementsKind(CTypeInfo::Type type);
 
 OverloadsResolutionResult ResolveOverloads(
-    Zone* zone, const FastApiCallFunctionVector& candidates,
-    unsigned int arg_count);
+    const FastApiCallFunctionVector& candidates, unsigned int arg_count);
 
 bool CanOptimizeFastSignature(const CFunctionInfo* c_signature);
 

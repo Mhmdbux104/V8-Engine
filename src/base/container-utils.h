@@ -106,6 +106,19 @@ inline bool all_equal(const C& container) {
                      [&](const auto& v) { return v == value; });
 }
 
+#if 0
+// Returns true iff all elements of {container} compare equal after {F} is
+// applied to the elements.
+template <typename C, typename F>
+inline bool all_equal(const C& container, F&& fn) {
+  if (std::size(container) <= 1) return true;
+  auto b = std::begin(container);
+  const auto& value = fn(*b);
+  return std::all_of(++b, std::end(container),
+              [&](const auto& v) { return fn(v) == value; });
+}
+#endif
+
 // Returns true iff all elements of {container} compare equal to {value} using
 // operator==.
 template <typename C, typename T>

@@ -23,6 +23,7 @@
 #include "src/codegen/external-reference.h"
 #include "src/common/globals.h"
 #include "src/compiler/common-operator.h"
+#include "src/compiler/fast-api-calls.h"
 #include "src/compiler/globals.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/turboshaft/deopt-data.h"
@@ -152,7 +153,8 @@ struct FrameStateOp;
   V(ArgumentsLength)                 \
   V(NewArgumentsElements)            \
   V(CompareMaps)                     \
-  V(CheckMaps)
+  V(CheckMaps)                       \
+  V(FastApiCall)
 
 enum class Opcode : uint8_t {
 #define ENUM_CONSTANT(Name) k##Name,
@@ -2360,39 +2362,6 @@ struct fast_hash<SwitchOp::Case> {
   }
 };
 
-inline base::SmallVector<Block*, 4> SuccessorBlocks(const Operation& op) {
-  DCHECK(op.Properties().is_block_terminator);
-  switch (op.opcode) {
-    case Opcode::kCallAndCatchException: {
-      auto& casted = op.Cast<CallAndCatchExceptionOp>();
-      return {casted.if_success, casted.if_exception};
-    }
-    case Opcode::kGoto: {
-      auto& casted = op.Cast<GotoOp>();
-      return {casted.destination};
-    }
-    case Opcode::kBranch: {
-      auto& casted = op.Cast<BranchOp>();
-      return {casted.if_true, casted.if_false};
-    }
-    case Opcode::kReturn:
-    case Opcode::kDeoptimize:
-    case Opcode::kUnreachable:
-      return base::SmallVector<Block*, 4>{};
-    case Opcode::kSwitch: {
-      auto& casted = op.Cast<SwitchOp>();
-      base::SmallVector<Block*, 4> result;
-      for (const SwitchOp::Case& c : casted.cases) {
-        result.push_back(c.destination);
-      }
-      result.push_back(casted.default_case);
-      return result;
-    }
-    default:
-      UNREACHABLE();
-  }
-}
-
 // Tuples are only used to lower operations with multiple outputs.
 // `TupleOp` should be folded away by subsequent `ProjectionOp`s.
 struct TupleOp : OperationT<TupleOp> {
@@ -3350,6 +3319,133 @@ struct CheckMapsOp : FixedArityOperationT<2, CheckMapsOp> {
 
   auto options() const { return std::tuple{maps, flags, feedback}; }
 };
+
+struct FastApiCallParameters : public NON_EXPORTED_BASE(ZoneObject) {
+  const FastApiCallFunctionVector c_functions;
+  const CFunctionInfo* const c_signature;
+  fast_api_call::OverloadsResolutionResult resolution_result;
+
+  FastApiCallParameters(
+      const FastApiCallFunctionVector& c_functions,
+      const fast_api_call::OverloadsResolutionResult& resolution_result)
+      : c_functions(c_functions),
+        c_signature(c_functions[0].signature),
+        resolution_result(resolution_result) {}
+
+  static const FastApiCallParameters* Create(
+      const FastApiCallFunctionVector& c_functions,
+      const fast_api_call::OverloadsResolutionResult& resolution_result,
+      Zone* graph_zone) {
+    return graph_zone->New<FastApiCallParameters>(std::move(c_functions),
+                                                  resolution_result);
+  }
+};
+
+struct FastApiCallOp : OperationT<FastApiCallOp> {
+  static constexpr uint32_t kSuccessValue = 1;
+  static constexpr uint32_t kFailureValue = 0;
+  const FastApiCallParameters* parameters;
+
+  static constexpr OpProperties properties = OpProperties::AnySideEffects();
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Word32(),
+                     RegisterRepresentation::Tagged()>();
+  }
+
+  OpIndex data_argument() const { return input(0); }
+  base::Vector<const OpIndex> arguments() const {
+    return inputs().SubVector(1, inputs().size());
+  }
+
+  FastApiCallOp(OpIndex data_argument, base::Vector<const OpIndex> arguments,
+                const FastApiCallParameters* parameters)
+      : Base(1 + arguments.size()), parameters(parameters) {
+    base::Vector<OpIndex> inputs = this->inputs();
+    inputs[0] = data_argument;
+    inputs.SubVector(1, 1 + arguments.size()).OverwriteWith(arguments);
+  }
+
+  //  bool HasFrameState() const {
+  //    return descriptor->descriptor->NeedsFrameState();
+  //  }
+  //
+  //  OpIndex callee() const { return input(0); }
+  //  OpIndex frame_state() const {
+  //    return HasFrameState() ? input(1) : OpIndex::Invalid();
+  //  }
+  //  base::Vector<const OpIndex> arguments() const {
+  //    return inputs().SubVector(1 + HasFrameState(), input_count);
+  //  }
+  //
+  //  CallOp(OpIndex callee, OpIndex frame_state,
+  //         base::Vector<const OpIndex> arguments,
+  //         const TSCallDescriptor* descriptor)
+  //      : Base(1 + frame_state.valid() + arguments.size()),
+  //        descriptor(descriptor) {
+  //    base::Vector<OpIndex> inputs = this->inputs();
+  //    inputs[0] = callee;
+  //    if (frame_state.valid()) {
+  //      inputs[1] = frame_state;
+  //    }
+  //    inputs.SubVector(1 + frame_state.valid(), inputs.size())
+  //        .OverwriteWith(arguments);
+  //  }
+  void Validate(const Graph& graph) const {
+    // TODO(nicohartmann@): Implement validation.
+  }
+
+  static FastApiCallOp& New(Graph* graph, OpIndex data_argument,
+                            base::Vector<const OpIndex> arguments,
+                            const FastApiCallParameters* parameters) {
+    return Base::New(graph, 1 + arguments.size(), data_argument, arguments,
+                     parameters);
+  }
+
+  //  static CallOp& New(Graph* graph, OpIndex callee, OpIndex frame_state,
+  //                     base::Vector<const OpIndex> arguments,
+  //                     const TSCallDescriptor* descriptor) {
+  //    return Base::New(graph, 1 + frame_state.valid() + arguments.size(),
+  //    callee,
+  //                     frame_state, arguments, descriptor);
+  //  }
+  //  auto options() const { return std::tuple{descriptor}; }
+  auto options() const { return std::tuple{}; }
+  // return std::tuple{c_functions, c_signature, slow_call_descriptor,
+  // argument_count }; }
+};
+
+inline base::SmallVector<Block*, 4> SuccessorBlocks(const Operation& op) {
+  DCHECK(op.Properties().is_block_terminator);
+  switch (op.opcode) {
+    case Opcode::kCallAndCatchException: {
+      auto& casted = op.Cast<CallAndCatchExceptionOp>();
+      return {casted.if_success, casted.if_exception};
+    }
+    case Opcode::kGoto: {
+      auto& casted = op.Cast<GotoOp>();
+      return {casted.destination};
+    }
+    case Opcode::kBranch: {
+      auto& casted = op.Cast<BranchOp>();
+      return {casted.if_true, casted.if_false};
+    }
+    case Opcode::kReturn:
+    case Opcode::kDeoptimize:
+    case Opcode::kUnreachable:
+      return base::SmallVector<Block*, 4>{};
+    case Opcode::kSwitch: {
+      auto& casted = op.Cast<SwitchOp>();
+      base::SmallVector<Block*, 4> result;
+      for (const SwitchOp::Case& c : casted.cases) {
+        result.push_back(c.destination);
+      }
+      result.push_back(casted.default_case);
+      return result;
+    }
+    default:
+      UNREACHABLE();
+  }
+}
 
 #define OPERATION_PROPERTIES_CASE(Name) Name##Op::PropertiesIfStatic(),
 static constexpr base::Optional<OpProperties>

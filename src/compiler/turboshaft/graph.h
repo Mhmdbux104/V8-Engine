@@ -404,6 +404,7 @@ class Block : public RandomAccessStackDominatorNode<Block> {
       case Opcode::kBranch:
       case Opcode::kSwitch:
       case Opcode::kCallAndCatchException:
+      case Opcode::kFastApiCall:
         return true;
       default:
         return false;
