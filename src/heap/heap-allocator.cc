@@ -80,15 +80,22 @@ AllocationResult HeapAllocator::AllocateRawWithLightRetrySlowPath(
     return result;
   }
 
+  const bool is_large_allocation =
+      size > heap_->MaxRegularHeapObjectSize(allocation);
+
   // Two GCs before returning failure.
   for (int i = 0; i < 2; i++) {
     if (IsSharedAllocationType(allocation)) {
-      heap_->CollectGarbageShared(heap_->main_thread_local_heap(),
-                                  GarbageCollectionReason::kAllocationFailure);
+      heap_->CollectGarbageShared(
+          heap_->main_thread_local_heap(),
+          is_large_allocation ? GarbageCollectionReason::kLargeAllocationFailure
+                              : GarbageCollectionReason::kAllocationFailure);
     } else {
       AllocationSpace space_to_gc = AllocationTypeToGCSpace(allocation);
-      heap_->CollectGarbage(space_to_gc,
-                            GarbageCollectionReason::kAllocationFailure);
+      heap_->CollectGarbage(
+          space_to_gc, is_large_allocation
+                           ? GarbageCollectionReason::kLargeAllocationFailure
+                           : GarbageCollectionReason::kAllocationFailure);
     }
     result = AllocateRaw(size, allocation, origin, alignment);
     if (!result.IsFailure()) {
