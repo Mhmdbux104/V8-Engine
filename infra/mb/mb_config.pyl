@@ -54,7 +54,9 @@
     'client.v8': {
       # PGO
       'V8 Linux PGO instrumentation - builder' : 'builtins_profiling_x86',
+      'V8 Linux gcc PGO instrumentation - builder' : 'builtins_profiling_x86_gcc',
       'V8 Linux64 PGO instrumentation - builder' : 'builtins_profiling_x64',
+      'V8 Linux64 gcc PGO instrumentation - builder' : 'builtins_profiling_x64_gcc',
 
       # Linux.
       'V8 Linux - builder': 'release_x86_gcmole',
@@ -708,6 +710,10 @@
     # PGO
     'builtins_profiling_x86': ['builtins_profiling', 'x86'],
     'builtins_profiling_x64': ['builtins_profiling', 'x64'],
+    'builtins_profiling_x86_gcc': [
+      'builtins_profiling', 'x86', 'gcc', 'no_custom_libcxx'],
+    'builtins_profiling_x64_gcc': [
+      'builtins_profiling', 'x64', 'gcc', 'no_custom_libcxx'],
   },
 
   'mixins': {
