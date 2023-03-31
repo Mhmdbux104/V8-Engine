@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b20641c3_d77dc3ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2023-03-31T04:35:15Z",
+      "side": 1,
+      "message": "Nice! This also fixes chromium:1315997 (which I\u0027ve added to the description).\n\nSimon, can you rubber-stamp please?",
+      "revId": "1e655f0595349d216eaf13c98202a071e3be1018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
