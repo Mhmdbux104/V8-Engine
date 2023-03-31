@@ -3118,67 +3118,70 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
       ExternalReference::handle_scope_level_address(isolate), next_address);
 
   DCHECK(function_address == a1 || function_address == a2);
-
-  Label profiler_enabled, end_profiler_check;
+  __ Push(s1, s2);
+  __ Push(s5, s10);
   {
-    UseScratchRegisterScope temp(masm);
-    Register scratch = temp.Acquire();
-    __ li(scratch, ExternalReference::is_profiling_address(isolate));
-    __ Lb(scratch, MemOperand(scratch, 0));
-    __ Branch(&profiler_enabled, ne, scratch, Operand(zero_reg),
-              Label::Distance::kNear);
-    __ li(scratch, ExternalReference::address_of_runtime_stats_flag());
-    __ Lw(scratch, MemOperand(scratch, 0));
-    __ Branch(&profiler_enabled, ne, scratch, Operand(zero_reg),
-              Label::Distance::kNear);
-    {
-      // Call the api function directly.
-      __ Move(scratch, function_address);
-      __ BranchShort(&end_profiler_check);
-    }
-
-    __ bind(&profiler_enabled);
-    {
-      // Additional parameter is the address of the actual callback.
-      __ li(scratch, thunk_ref);
-    }
-    __ bind(&end_profiler_check);
-
-    // Allocate HandleScope in callee-save registers.
+    ASM_CODE_COMMENT_STRING(masm,
+                            "Allocate HandleScope in callee-save registers.");
     __ li(s5, next_address);
-    __ LoadWord(s3, MemOperand(s5, kNextOffset));
+    __ LoadWord(s10, MemOperand(s5, kNextOffset));
     __ LoadWord(s1, MemOperand(s5, kLimitOffset));
     __ Lw(s2, MemOperand(s5, kLevelOffset));
     __ Add32(s2, s2, Operand(1));
     __ Sw(s2, MemOperand(s5, kLevelOffset));
-
-    __ StoreReturnAddressAndCall(scratch);
   }
+
+  Label profiler_enabled, done_api_call;
+  __ RecordComment("Check if profiler is enabled");
+  __ Lb(kScratchReg,
+        __ ExternalReferenceAsOperand(
+            ExternalReference::is_profiling_address(isolate), kScratchReg));
+  __ Branch(&profiler_enabled, ne, kScratchReg, Operand(zero_reg));
+#ifdef V8_RUNTIME_CALL_STATS
+  __ RecordComment("Check if RCS is enabled");
+  __ li(kScratchReg, ExternalReference::address_of_runtime_stats_flag());
+  __ Lw(kScratchReg, MemOperand(kScratchReg, 0));
+  __ Branch(&profiler_enabled, ne, kScratchReg, Operand(zero_reg));
+#endif  // V8_RUNTIME_CALL_STATS
+
+  __ RecordComment("Call the api function directly.");
+  __ mv(kScratchReg, function_address);
+  __ StoreReturnAddressAndCall(kScratchReg);
+  __ bind(&done_api_call);
 
   Label promote_scheduled_exception;
   Label delete_allocated_handles;
   Label leave_exit_frame;
   Label return_value_loaded;
 
-  // Load value from ReturnValue.
+  __ RecordComment("Load the value from ReturnValue");
   __ LoadWord(a0, return_value_operand);
   __ bind(&return_value_loaded);
 
   // No more valid handles (the result handle was the last one). Restore
   // previous handle scope.
-  __ StoreWord(s3, MemOperand(s5, kNextOffset));
+  __ StoreWord(s10, MemOperand(s5, kNextOffset));
   if (v8_flags.debug_code) {
     __ Lw(a1, MemOperand(s5, kLevelOffset));
     __ Check(eq, AbortReason::kUnexpectedLevelAfterReturnFromApiCall, a1,
              Operand(s2));
   }
-  __ Sub32(s2, s2, Operand(1));
-  __ Sw(s2, MemOperand(s5, kLevelOffset));
-  __ LoadWord(kScratchReg, MemOperand(s5, kLimitOffset));
-  __ Branch(&delete_allocated_handles, ne, s1, Operand(kScratchReg));
+  {
+    ASM_CODE_COMMENT_STRING(
+        masm,
+        "No more valid handles (the result handle was the last one)."
+        "Restore previous handle scope.");
+    __ Sub32(s2, s2, Operand(1));
+    __ Sw(s2, MemOperand(s5, kLevelOffset));
+    __ LoadWord(kScratchReg, MemOperand(s5, kLimitOffset));
+    __ Branch(&delete_allocated_handles, ne, s1, Operand(kScratchReg));
+  }
 
-  // Leave the API exit frame.
+  __ RecordComment("Leave the API exit frame.");
   __ bind(&leave_exit_frame);
+
+  __ Pop(s5, s10);
+  __ Pop(s1, s2);
 
   if (stack_space_operand == nullptr) {
     DCHECK_NE(stack_space, 0);
@@ -3192,28 +3195,42 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
   static constexpr bool kRegisterContainsSlotCount = false;
   __ LeaveExitFrame(s3, NO_EMIT_RETURN, kRegisterContainsSlotCount);
 
-  // Check if the function scheduled an exception.
-  __ LoadRoot(a4, RootIndex::kTheHoleValue);
-  __ li(kScratchReg, ExternalReference::scheduled_exception_address(isolate));
-  __ LoadWord(a5, MemOperand(kScratchReg));
-  __ Branch(&promote_scheduled_exception, ne, a4, Operand(a5),
-            Label::Distance::kNear);
-
+  {
+    ASM_CODE_COMMENT_STRING(masm,
+                            "Check if the function scheduled an exception.");
+    __ LoadRoot(a4, RootIndex::kTheHoleValue);
+    __ li(kScratchReg, ExternalReference::scheduled_exception_address(isolate));
+    __ LoadWord(a5, MemOperand(kScratchReg));
+    __ Branch(&promote_scheduled_exception, ne, a4, Operand(a5),
+              Label::Distance::kNear);
+  }
   __ Ret();
 
-  // Re-throw by promoting a scheduled exception.
+  {
+    ASM_CODE_COMMENT_STRING(masm, "Call the api function via thunk wrapper.");
+    __ bind(&profiler_enabled);
+    // Additional parameter is the address of the actual callback.
+    __ li(kScratchReg, thunk_ref);
+    __ StoreReturnAddressAndCall(kScratchReg);
+    __ Branch(&done_api_call);
+  }
+
+  __ RecordComment("Re-throw by promoting a scheduled exception.");
   __ bind(&promote_scheduled_exception);
   __ TailCallRuntime(Runtime::kPromoteScheduledException);
 
-  // HandleScope limit has changed. Delete allocated extensions.
-  __ bind(&delete_allocated_handles);
-  __ StoreWord(s1, MemOperand(s5, kLimitOffset));
-  __ Move(s3, a0);
-  __ PrepareCallCFunction(1, s1);
-  __ li(a0, ExternalReference::isolate_address(isolate));
-  __ CallCFunction(ExternalReference::delete_handle_scope_extensions(), 1);
-  __ Move(a0, s3);
-  __ Branch(&leave_exit_frame);
+  {
+    ASM_CODE_COMMENT_STRING(
+        masm, "HandleScope limit has changed. Delete allocated extensions.");
+    __ bind(&delete_allocated_handles);
+    __ StoreWord(s1, MemOperand(s5, kLimitOffset));
+    __ Move(s10, a0);
+    __ PrepareCallCFunction(1, s1);
+    __ li(a0, ExternalReference::isolate_address(isolate));
+    __ CallCFunction(ExternalReference::delete_handle_scope_extensions(), 1);
+    __ Move(a0, s10);
+    __ Branch(&leave_exit_frame);
+  }
 }
 
 MemOperand ExitFrameCallerStackSlotOperand(int index) {
@@ -3254,7 +3271,7 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
   static_assert(FCA::kNewTargetIndex == 5);
   static_assert(FCA::kDataIndex == 4);
   static_assert(FCA::kReturnValueIndex == 3);
-  static_assert(FCA::kReturnValueDefaultValueIndex == 2);
+  static_assert(FCA::kUnusedIndex == 2);
   static_assert(FCA::kIsolateIndex == 1);
   static_assert(FCA::kHolderIndex == 0);
 
@@ -3352,7 +3369,7 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
   static_assert(PCA::kShouldThrowOnErrorIndex == 0);
   static_assert(PCA::kHolderIndex == 1);
   static_assert(PCA::kIsolateIndex == 2);
-  static_assert(PCA::kReturnValueDefaultValueIndex == 3);
+  static_assert(PCA::kUnusedIndex == 3);
   static_assert(PCA::kReturnValueIndex == 4);
   static_assert(PCA::kDataIndex == 5);
   static_assert(PCA::kThisIndex == 6);
@@ -3379,8 +3396,7 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
   __ StoreWord(scratch, MemOperand(sp, (PCA::kReturnValueIndex + 1) *
                                            kSystemPointerSize));
   __ StoreWord(scratch,
-               MemOperand(sp, (PCA::kReturnValueDefaultValueIndex + 1) *
-                                  kSystemPointerSize));
+               MemOperand(sp, (PCA::kUnusedIndex + 1) * kSystemPointerSize));
   __ li(scratch, ExternalReference::isolate_address(masm->isolate()));
   __ StoreWord(scratch,
                MemOperand(sp, (PCA::kIsolateIndex + 1) * kSystemPointerSize));
