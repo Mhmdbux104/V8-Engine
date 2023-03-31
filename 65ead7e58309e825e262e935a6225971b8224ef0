@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12db75ba_a908f58c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-31T12:40:58Z",
+      "side": 1,
+      "message": "The CL for the actual deprecation, as both V8 and blink fixes landed.",
+      "revId": "65ead7e58309e825e262e935a6225971b8224ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
