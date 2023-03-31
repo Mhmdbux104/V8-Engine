@@ -51,6 +51,24 @@
       "parentUuid": "4d8d1467_eb18387a",
       "revId": "98b9832658be629cb05619475fcb195a1cb5ad2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ffb32c6_f2dfd2f3",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-03-31T14:03:20Z",
+      "side": 1,
+      "message": "```\nnamespace {\nExternalReference ExternalRefFromFunc(BufferedRawMachineAssemblerTester\u003cT\u003e* m, Address func_address) {\n  ExternalReference::Type func_type \u003d ExternalReference::FAST_C_CALL;\n  ApiFunction func(func_address);\n  ExternalReference ref \u003d ExternalReference::Create(\u0026func, func_type);\n#ifdef V8_USE_SIMULATOR_WITH_GENERIC_C_CALLS\n  EncodedCSignature sig \u003d m.call_descriptor()-\u003eToEncodedCSignature();\n  m.main_isolate()-\u003esimulator_data()-\u003eAddSignatureForTargetForTesting(\n      func_address, sig);\n#endif\n  return ref;\n}\n}  // namespace\n```\n\nSomething like this.\n\nThe call would then be\n```\n   ExternalReference ref \u003d ExternalRefFromFunc(\u0026m, FUNCTION_ADDR(FooForSelect));\n```",
+      "parentUuid": "ee99eece_a8114291",
+      "revId": "98b9832658be629cb05619475fcb195a1cb5ad2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
