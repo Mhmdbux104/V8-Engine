@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70638e67_57a75330",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-03-31T10:25:32Z",
+      "side": 1,
+      "message": "With this, all unittests should be OK on the CSS bot.\nA few cctests are remaining.",
+      "revId": "7245552a2c4450e5a4c03846ea0f16d9d5f4011b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
