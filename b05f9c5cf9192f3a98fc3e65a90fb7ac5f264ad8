@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "151a74a0_e303820d",
+        "filename": "src/builtins/builtins-struct.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-31T19:04:03Z",
+      "side": 1,
+      "message": "It\u0027s the receiver, so `C[Symbol.hasInstance](x)` gets `C`, but you can also do `C[Symbol.hasInstance].call(whatever, x)` and get `whatever`.",
+      "parentUuid": "4fe65046_09d428ba",
+      "revId": "b05f9c5cf9192f3a98fc3e65a90fb7ac5f264ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80b0aba0_332749cf",
         "filename": "src/builtins/builtins-struct.cc",
         "patchSetId": 11
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "This path should be called only with the shared constructors, which have an initial map. Maybe a DCHECK would fit better?",
       "parentUuid": "3826fb76_319e8d69",
+      "revId": "b05f9c5cf9192f3a98fc3e65a90fb7ac5f264ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b360df_576dab28",
+        "filename": "src/objects/js-struct.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-31T19:04:03Z",
+      "side": 1,
+      "message": "The function is user-visible via `Symbol.hasInstance` so it can get arbitrary values passed in, see also above.",
+      "parentUuid": "8b9858fa_2603cb99",
       "revId": "b05f9c5cf9192f3a98fc3e65a90fb7ac5f264ad8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
