@@ -9,6 +9,7 @@
 #include "src/base/macros.h"
 #include "src/base/optional.h"
 #include "src/base/platform/mutex.h"
+#include "src/codegen/optimized-compilation-info.h"
 #include "src/common/globals.h"
 #include "src/compiler/access-info.h"
 #include "src/compiler/feedback-source.h"
@@ -38,6 +39,8 @@ class MaglevCompilationInfo;
 
 namespace compiler {
 
+template <typename CompilationInfo>
+class JSHeapBrokerInitializationScope;
 class ObjectRef;
 
 std::ostream& operator<<(std::ostream& os, ObjectRef ref);
@@ -115,7 +118,7 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   }
   void SetTargetNativeContextRef(Handle<NativeContext> native_context);
 
-  void InitializeAndStartSerializing();
+  void InitializeAndStartSerializing(Handle<NativeContext> native_context);
 
   Isolate* isolate() const { return isolate_; }
 
@@ -266,40 +269,61 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
 
   // Return the corresponding canonical persistent handle for {object}. Create
   // one if it does not exist.
-  // If we have the canonical map, we can create the canonical & persistent
-  // handle through it. This commonly happens during the Execute phase.
+  // If a local isolate is attached, we can create the persistent handle through
+  // it. This commonly happens during the Execute phase.
   // If we don't, that means we are calling this method from serialization. If
-  // that happens, we should be inside a canonical and a persistent handle
-  // scope. Then, we would just use the regular handle creation.
+  // that happens, we should be inside a persistent handle scope. Then, we would
+  // just use the regular handle creation.
   template <typename T>
   Handle<T> CanonicalPersistentHandle(T object) {
-    if (canonical_handles_) {
-      Address address = object.ptr();
-      if (Internals::HasHeapObjectTag(address)) {
-        RootIndex root_index;
-        if (root_index_map_.Lookup(address, &root_index)) {
-          return Handle<T>(isolate_->root_handle(root_index).location());
-        }
+    DCHECK_NOT_NULL(canonical_handles_);
+    Address address = object.ptr();
+    if (Internals::HasHeapObjectTag(address)) {
+      RootIndex root_index;
+      if (root_index_map_.Lookup(address, &root_index)) {
+        return Handle<T>(isolate_->root_handle(root_index).location());
       }
+    }
 
-      Object obj(address);
-      auto find_result = canonical_handles_->FindOrInsert(obj);
-      if (!find_result.already_exists) {
-        // Allocate new PersistentHandle if one wasn't created before.
-        DCHECK_NOT_NULL(local_isolate());
+    Object obj(address);
+    auto find_result = canonical_handles_->FindOrInsert(obj);
+    if (!find_result.already_exists) {
+      // Allocate new PersistentHandle if one wasn't created before.
+      if (local_isolate()) {
         *find_result.entry =
             local_isolate()->heap()->NewPersistentHandle(obj).location();
+      } else {
+        DCHECK(PersistentHandlesScope::IsActive(isolate()));
+        *find_result.entry = Handle<T>(object, isolate()).location();
       }
-      return Handle<T>(*find_result.entry);
-    } else {
-      return Handle<T>(object, isolate());
     }
+    return Handle<T>(*find_result.entry);
   }
 
   template <typename T>
   Handle<T> CanonicalPersistentHandle(Handle<T> object) {
     if (object.is_null()) return object;  // Can't deref a null handle.
     return CanonicalPersistentHandle<T>(*object);
+  }
+
+  // Checks if a canonical persistent handle for {object} exists.
+  template <typename T>
+  bool IsCanonicalHandle(Handle<T> handle) {
+    DCHECK_NOT_NULL(canonical_handles_);
+    Address* location = handle.location();
+    Address address = *location;
+    if (Internals::HasHeapObjectTag(address)) {
+      RootIndex root_index;
+      if (root_index_map_.Lookup(address, &root_index)) {
+        return true;
+      }
+      // Builtins use pseudo handles that are canonical and persistent by
+      // design.
+      if (isolate()->IsBuiltinTableHandleLocation(location)) {
+        return true;
+      }
+    }
+    return canonical_handles_->Find(Object(address)) != nullptr;
   }
 
   // Find the corresponding handle in the CanonicalHandlesMap. The entry must be
@@ -386,6 +410,9 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
 #undef V
 
  private:
+  template <typename CompilationInfo>
+  friend class JSHeapBrokerInitializationScope;
+  friend class JSHeapBrokerScopeForTesting;
   friend class HeapObjectRef;
   friend class ObjectRef;
   friend class ObjectData;
@@ -561,6 +588,45 @@ class V8_NODISCARD UnparkedScopeIfNeeded {
   base::Optional<UnparkedScope> unparked_scope;
 };
 
+// Scope that transfers ownership of canonical handles from the compilation info
+// to the heap broker. Ownership is transferred back to the compilation info
+// when going out of this scope.
+template <typename CompInfo>
+class V8_NODISCARD JSHeapBrokerInitializationScope {
+ public:
+  JSHeapBrokerInitializationScope(JSHeapBroker* broker, CompInfo* info)
+      : broker_(broker), info_(info) {
+    broker_->set_canonical_handles(info_->DetachCanonicalHandles());
+  }
+  ~JSHeapBrokerInitializationScope() {
+    info_->set_canonical_handles(broker_->DetachCanonicalHandles());
+  }
+
+ private:
+  JSHeapBroker* broker_;
+  CompInfo* info_;
+};
+
+class V8_NODISCARD JSHeapBrokerScopeForTesting {
+ public:
+  explicit JSHeapBrokerScopeForTesting(JSHeapBroker* broker, Isolate* isolate,
+                                       Zone* zone)
+      : broker_(broker) {
+    broker_->set_canonical_handles(std::make_unique<CanonicalHandlesMap>(
+        isolate->heap(), ZoneAllocationPolicy(zone)));
+  }
+  JSHeapBrokerScopeForTesting(
+      JSHeapBroker* broker,
+      std::unique_ptr<CanonicalHandlesMap> canonical_handles)
+      : broker_(broker) {
+    broker_->set_canonical_handles(std::move(canonical_handles));
+  }
+  ~JSHeapBrokerScopeForTesting() { broker_->DetachCanonicalHandles(); }
+
+ private:
+  JSHeapBroker* broker_;
+};
+
 template <class T,
           typename = std::enable_if_t<std::is_convertible<T*, Object*>::value>>
 OptionalRef<typename ref_traits<T>::ref_type> TryMakeRef(JSHeapBroker* broker,
@@ -636,6 +702,11 @@ typename ref_traits<T>::ref_type MakeRefAssumeMemoryFence(JSHeapBroker* broker,
   }
 READ_ONLY_ROOT_LIST(V)
 #undef V
+
+JSHeapBrokerInitializationScope(JSHeapBroker*, OptimizedCompilationInfo*)
+    ->JSHeapBrokerInitializationScope<OptimizedCompilationInfo>;
+JSHeapBrokerInitializationScope(JSHeapBroker*, maglev::MaglevCompilationInfo*)
+    ->JSHeapBrokerInitializationScope<maglev::MaglevCompilationInfo>;
 
 }  // namespace compiler
 }  // namespace internal
