@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45518dfd_65dd2c79",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-31T09:53:39Z",
+      "side": 1,
+      "message": "Ah that makes sense then. I thought we would always set current_cell_index_ to 0 here.",
+      "parentUuid": "48c0ac28_b7e59426",
+      "revId": "74aa6cb2f6632a89e0b8f899e1281f41a022a43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b34a649c_8aaa4b96",
