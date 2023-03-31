@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab0ea8a_f4440cca",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-31T11:35:58Z",
+      "side": 1,
+      "message": "Used a local variable. I guess it\u0027s a trade off here and there\u0027s no clear winner. Mostly empty pages benefit from lazy computation. For full ones it\u0027s less clear.",
+      "parentUuid": "a3de248d_a1fad669",
+      "revId": "74aa6cb2f6632a89e0b8f899e1281f41a022a43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b313ba33_55aa92b3",
@@ -158,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a16e7a6e_0c342747",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-31T11:35:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "697b9a9c_20107da0",
+      "revId": "74aa6cb2f6632a89e0b8f899e1281f41a022a43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b122983e_7552bbae",
@@ -175,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35095502_f65cc53a",
+        "filename": "src/heap/marking.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-31T11:35:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b122983e_7552bbae",
+      "revId": "74aa6cb2f6632a89e0b8f899e1281f41a022a43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ff5eaf9_2f22fe9a",
@@ -188,6 +242,24 @@
       "writtenOn": "2023-03-31T08:10:47Z",
       "side": 1,
       "message": "`MapWord` is indeed a much better spot for this method 👍",
+      "revId": "74aa6cb2f6632a89e0b8f899e1281f41a022a43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ae5c9cd_69aad0c4",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 7090,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-31T11:35:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3ff5eaf9_2f22fe9a",
       "revId": "74aa6cb2f6632a89e0b8f899e1281f41a022a43f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

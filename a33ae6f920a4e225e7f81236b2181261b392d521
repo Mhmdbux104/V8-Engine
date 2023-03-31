@@ -52,6 +52,24 @@
       "parentUuid": "5d7e04ab_6a3ff13e",
       "revId": "a33ae6f920a4e225e7f81236b2181261b392d521",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "773ad1c6_3140a281",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-31T11:35:58Z",
+      "side": 1,
+      "message": "It\u0027s a few instructions more but overall not significant. We can go with the version the separates the algorithm into 3 blocks: skipping fillers, moving ahead from an object, iterating over the bitmap.",
+      "parentUuid": "0678d360_5411004a",
+      "revId": "a33ae6f920a4e225e7f81236b2181261b392d521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
