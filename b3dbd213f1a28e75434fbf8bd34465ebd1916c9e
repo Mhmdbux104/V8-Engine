@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f787e2_24b16853",
+        "filename": "src/heap/marking-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-31T20:13:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "381e170e_284dda72",
+      "revId": "b3dbd213f1a28e75434fbf8bd34465ebd1916c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d251e219_b9351c7c",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-03-31T19:30:33Z",
       "side": 1,
       "message": "For me personally it was non-obvious why we need `- kTaggedSize` here. We could also check whether the new address is page aligned and bail out immediately. This wouldn\u0027t require any additional branches or so.\n\n```\n  if (!current_object_.is_null()) {\n    Address next \u003d current_object_.address() + current_size_;\n    current_object_ \u003d HeapObject();\n    if (IsAligned(next, kPageSize)) return false;\n    DCHECK_LT(next, page_-\u003eaddress_end());\n    const auto next_mark_bit_index \u003d Bitmap::AddressToIndex(next);\n    current_cell_index_ \u003d Bitmap::IndexToCell(next_mark_bit_index);\n    DCHECK_LT(current_cell_index_, kCells);\n    const MarkBit::CellType mask \u003d\n          ~((1 \u003c\u003c Bitmap::IndexInCellMask(next_mark_bit_index))-1);\n    current_cell_ \u003d cells_[current_cell_index_] \u0026 mask;\n  }\n```\n\nIn case you don\u0027t like this, I think we could at least add a comment+DCHECK for `DCHECK_LT(end, page_-\u003eaddress_end())` to explain the reason for this.",
+      "revId": "b3dbd213f1a28e75434fbf8bd34465ebd1916c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f6793dc_faa8a117",
+        "filename": "src/heap/marking-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-31T20:13:06Z",
+      "side": 1,
+      "message": "I don\u0027t have a specific preference here. I liked the fact that we were guaranteed to operate on the same page. If it\u0027s harder to understand then we should go with this version.\n\nThe comparison with the branch doesn\u0027t seem completely fair as you traded the branch checking for a new cell index with the branch checking for page alignment :) Either way it\u0027s hard to say what\u0027s faster.",
+      "parentUuid": "d251e219_b9351c7c",
       "revId": "b3dbd213f1a28e75434fbf8bd34465ebd1916c9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
