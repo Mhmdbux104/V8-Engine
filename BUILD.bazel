@@ -1537,6 +1537,7 @@ filegroup(
         "src/heap/marking-worklist.cc",
         "src/heap/marking-worklist.h",
         "src/heap/marking.cc",
+        "src/heap/marking-inl.h",
         "src/heap/marking.h",
         "src/heap/memory-allocator.cc",
         "src/heap/memory-allocator.h",
