@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d16d9af_a1782f10",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-31T12:26:33Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "26208a67_ed215e64",
+      "range": {
+        "startLine": 521,
+        "startChar": 44,
+        "endLine": 521,
+        "endChar": 53
+      },
+      "revId": "723f003abd5fbcff8f50ff01583a4b71273f4fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7493ee10_2f87070f",
@@ -94,6 +118,30 @@
       "writtenOn": "2023-03-30T14:25:38Z",
       "side": 1,
       "message": "Nit: `-1`, so that max fully printed strings and string prefixes ending with `…` both have the same length?",
+      "range": {
+        "startLine": 528,
+        "startChar": 18,
+        "endLine": 528,
+        "endChar": 21
+      },
+      "revId": "723f003abd5fbcff8f50ff01583a4b71273f4fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "885960db_d1b07766",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-31T12:26:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7493ee10_2f87070f",
       "range": {
         "startLine": 528,
         "startChar": 18,
@@ -127,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ce50463_bfe4d253",
+        "filename": "src/wasm/wasm-disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-31T12:26:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbbd454e_8df6ca7f",
+      "range": {
+        "startLine": 532,
+        "startChar": 12,
+        "endLine": 532,
+        "endChar": 16
+      },
+      "revId": "723f003abd5fbcff8f50ff01583a4b71273f4fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4397ee5f_7fca8bea",
@@ -140,6 +212,30 @@
       "writtenOn": "2023-03-30T14:25:38Z",
       "side": 1,
       "message": "Where does the tracing appear and what is the magic `3` about?",
+      "range": {
+        "startLine": 561,
+        "startChar": 0,
+        "endLine": 562,
+        "endChar": 61
+      },
+      "revId": "723f003abd5fbcff8f50ff01583a4b71273f4fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ee4bf3_e0017bae",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-31T12:26:33Z",
+      "side": 1,
+      "message": "This is wami\u0027s `--full-hexdump` mode. It is intentionally integrated with the module decoder (using the tracer hook) to ensure that what we print is exactly what we decode (as opposed to incurring a risk of diverging separate implementations).\n\nThe magic `3` is an arbitrary choice to trade off verbosity and convenience: when there are only a few items in a given category (e.g. string constants), finding the n-th is trivial so we don\u0027t print the extra descriptions; whereas if you\u0027re trying to find string constant number 1234 in a large module, it would be tedious to have to count from the beginning, so we emit the extra annotations in that case.",
+      "parentUuid": "4397ee5f_7fca8bea",
       "range": {
         "startLine": 561,
         "startChar": 0,
