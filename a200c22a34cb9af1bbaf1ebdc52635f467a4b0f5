@@ -73,6 +73,30 @@
       },
       "revId": "a200c22a34cb9af1bbaf1ebdc52635f467a4b0f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04b73728_65acc6b7",
+        "filename": "src/base/enum-set.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-31T11:37:48Z",
+      "side": 1,
+      "message": "I like it.",
+      "parentUuid": "de9b9142_11a58714",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 5
+      },
+      "revId": "a200c22a34cb9af1bbaf1ebdc52635f467a4b0f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
