@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c4300e_8e47ab47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-31T19:30:33Z",
+      "side": 1,
+      "message": "Very cool! LGTM",
+      "revId": "0d78be1d7c31ffedc5c6104fea2c2a3ba8ff5d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f5e7aef_b36f7385",
+        "filename": "src/heap/marking-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-31T19:30:33Z",
+      "side": 1,
+      "message": "Great catch!",
+      "revId": "0d78be1d7c31ffedc5c6104fea2c2a3ba8ff5d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
