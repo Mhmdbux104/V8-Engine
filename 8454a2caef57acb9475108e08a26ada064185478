@@ -33,6 +33,24 @@
       "message": "The second case is missing here.",
       "revId": "8454a2caef57acb9475108e08a26ada064185478",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21b57e27_37619d02",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2023-03-31T09:36:51Z",
+      "side": 1,
+      "message": "Ah, sorry, done.",
+      "parentUuid": "556dc41c_14923fb8",
+      "revId": "8454a2caef57acb9475108e08a26ada064185478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
