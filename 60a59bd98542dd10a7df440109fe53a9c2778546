@@ -16,6 +16,69 @@
       "message": "PTAL.",
       "revId": "60a59bd98542dd10a7df440109fe53a9c2778546",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "960c2ad2_375f54e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-31T11:44:08Z",
+      "side": 1,
+      "message": "LGTM with a nit and an optional suggestion.",
+      "revId": "60a59bd98542dd10a7df440109fe53a9c2778546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a3b410f_f524a039",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1784,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-31T11:44:08Z",
+      "side": 1,
+      "message": "C++ compilers aren\u0027t very good at eliminating handle derefs, so I wouldn\u0027t be surprised if this change had measurable impact for large arrays.\n\nSuggestion: return a non-handlified `WasmArray` from `NewWasmArrayUninitialized`. That would serve two purposes:\n- it would avoid handle derefs in the loops here and below\n- it would be an additional hint (beyond the comment in factory.h) to the reader that the object isn\u0027t in a GC-safe state, whereas returning a Handle suggests GC-safety.\nThe drawback would be that you\u0027d have to duplicate the handle creation from line 1768 to the four `return result` lines below.\n\nI don\u0027t feel very strongly about it, but overall I\u0027m leaning towards thinking that\u0027d be an improvement. WDYT?",
+      "range": {
+        "startLine": 1784,
+        "startChar": 32,
+        "endLine": 1784,
+        "endChar": 34
+      },
+      "revId": "60a59bd98542dd10a7df440109fe53a9c2778546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70a3257b_f1a78049",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-03-31T11:44:08Z",
+      "side": 1,
+      "message": "nit: superfluous word",
+      "range": {
+        "startLine": 1171,
+        "startChar": 74,
+        "endLine": 1171,
+        "endChar": 76
+      },
+      "revId": "60a59bd98542dd10a7df440109fe53a9c2778546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
