@@ -56,6 +56,30 @@
       },
       "revId": "4ca4e3a76e6ca8c41368594561627dab8b143a84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "803eb368_95563013",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-31T08:10:47Z",
+      "side": 1,
+      "message": "+1, I like that. Maybe also rename that file to `marking-bitmap.h`? Might make it a bit easier to find the right file when looking for `Bitmap` (which I usually tend to start with).\n\nBut neither has to happen in this CL imho.",
+      "parentUuid": "f7161a0d_9a46dc08",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "revId": "4ca4e3a76e6ca8c41368594561627dab8b143a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

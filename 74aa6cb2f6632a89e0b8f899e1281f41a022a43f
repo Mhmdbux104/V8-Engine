@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e15fc1_1f7bdf31",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-31T08:10:47Z",
+      "side": 1,
+      "message": "Nit: Just use 0 here?",
+      "revId": "74aa6cb2f6632a89e0b8f899e1281f41a022a43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b34a649c_8aaa4b96",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-31T08:10:47Z",
+      "side": 1,
+      "message": "Is `current_object_` ever non-null here? We only set it when we find an object and return immediately.",
+      "revId": "74aa6cb2f6632a89e0b8f899e1281f41a022a43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3de248d_a1fad669",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-31T08:10:47Z",
+      "side": 1,
+      "message": "Nit: Can we make `current_cell_base_` a local variable here? IIUC `current_cell_index_` and `current_cell_` are already enough to describe the iterator state and we could recompute `current_cell_base_` at function entry. In the beginning I was a bit lost because I didn\u0027t know what `current_cell_base_` was used for. If we define it in here as a local function it would also serve as documentation. Alternatively I guess we could also only compute the address right before setting `current_object_`.",
+      "revId": "74aa6cb2f6632a89e0b8f899e1281f41a022a43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b313ba33_55aa92b3",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-31T08:10:47Z",
+      "side": 1,
+      "message": "Same here as above: Is `current_object_` ever non-null?",
+      "revId": "74aa6cb2f6632a89e0b8f899e1281f41a022a43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697b9a9c_20107da0",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-31T08:10:47Z",
+      "side": 1,
+      "message": "Nit: We could only expect `page` as an argument here. It seems `bitmap` and `start` should always be computed from `page`.",
+      "revId": "74aa6cb2f6632a89e0b8f899e1281f41a022a43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b122983e_7552bbae",
+        "filename": "src/heap/marking.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-31T08:10:47Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "74aa6cb2f6632a89e0b8f899e1281f41a022a43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ff5eaf9_2f22fe9a",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 7090,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-31T08:10:47Z",
+      "side": 1,
+      "message": "`MapWord` is indeed a much better spot for this method 👍",
+      "revId": "74aa6cb2f6632a89e0b8f899e1281f41a022a43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
