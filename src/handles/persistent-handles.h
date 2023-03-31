@@ -113,6 +113,10 @@ class V8_NODISCARD PersistentHandlesScope {
   // Moves all blocks of this scope into PersistentHandles and returns it.
   V8_EXPORT_PRIVATE std::unique_ptr<PersistentHandles> Detach();
 
+#ifdef DEBUG
+  static bool IsActive(Isolate* isolate);
+#endif
+
  private:
   Address* first_block_;
   Address* prev_limit_;

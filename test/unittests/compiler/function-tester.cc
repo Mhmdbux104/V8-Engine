@@ -36,7 +36,6 @@ v8::Local<v8::Value> CompileRun(Isolate* isolate, const char* source) {
 FunctionTester::FunctionTester(Isolate* isolate, const char* source,
                                uint32_t flags)
     : isolate(isolate),
-      canonical(isolate),
       function((v8_flags.allow_natives_syntax = true, NewFunction(source))),
       flags_(flags) {
   Compile(function);
@@ -46,7 +45,6 @@ FunctionTester::FunctionTester(Isolate* isolate, const char* source,
 
 FunctionTester::FunctionTester(Isolate* isolate, Graph* graph, int param_count)
     : isolate(isolate),
-      canonical(isolate),
       function(NewFunction(BuildFunction(param_count).c_str())),
       flags_(0) {
   CompileGraph(graph);
@@ -55,7 +53,6 @@ FunctionTester::FunctionTester(Isolate* isolate, Graph* graph, int param_count)
 FunctionTester::FunctionTester(Isolate* isolate, Handle<Code> code,
                                int param_count)
     : isolate(isolate),
-      canonical(isolate),
       function((v8_flags.allow_natives_syntax = true,
                 NewFunction(BuildFunction(param_count).c_str()))),
       flags_(0) {

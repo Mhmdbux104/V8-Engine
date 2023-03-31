@@ -169,5 +169,15 @@ std::unique_ptr<PersistentHandles> PersistentHandlesScope::Detach() {
   return ph;
 }
 
+#ifdef DEBUG
+
+// static
+bool PersistentHandlesScope::IsActive(Isolate* isolate) {
+  return isolate->handle_scope_implementer()
+             ->last_handle_before_deferred_block_ != nullptr;
+}
+
+#endif
+
 }  // namespace internal
 }  // namespace v8
