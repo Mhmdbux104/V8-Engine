@@ -33,6 +33,24 @@
       "message": "If I understand these macros correctly, then they could both be just normal functions. This would make the code more readable.",
       "revId": "98b9832658be629cb05619475fcb195a1cb5ad2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee99eece_a8114291",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2023-03-31T12:20:23Z",
+      "side": 1,
+      "message": "Could you please clarify what \u0027normal\u0027 means? I\u0027m looking at other tests that generate calls, using `CallN` and a `JSCallDescriptor` specifically, and it seems a little more involved that the current C invocation. I would prefer to avoid using this macro though.",
+      "parentUuid": "4d8d1467_eb18387a",
+      "revId": "98b9832658be629cb05619475fcb195a1cb5ad2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
