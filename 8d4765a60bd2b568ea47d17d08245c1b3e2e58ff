@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a278d3d_285c1e0a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4994,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-03-31T04:22:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d12d6c46_06f1f7cd",
+      "revId": "8d4765a60bd2b568ea47d17d08245c1b3e2e58ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84ad7d01_6da3bf6d",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-03-29T12:02:48Z",
       "side": 1,
       "message": "All this can be moved inside the proposed `if` above (see previous comment).\n\nJust do\n\n    if (index.is_reg()) __ cahce_state()-\u003edec_used(index.reg());\n    index \u003d ...",
+      "range": {
+        "startLine": 5012,
+        "startChar": 0,
+        "endLine": 5020,
+        "endChar": 75
+      },
+      "revId": "8d4765a60bd2b568ea47d17d08245c1b3e2e58ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af86296e_0f12730d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5020,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-03-31T04:22:46Z",
+      "side": 1,
+      "message": "`index \u003d ..` have to be placed outside that `if` otherwise the slot kind can not be updated.",
+      "parentUuid": "84ad7d01_6da3bf6d",
       "range": {
         "startLine": 5012,
         "startChar": 0,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65754eaf_1c1f8012",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5085,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-03-31T04:22:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2e840fb3_6ba1937a",
+      "revId": "8d4765a60bd2b568ea47d17d08245c1b3e2e58ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7fdec79_640006cd",
@@ -88,6 +148,30 @@
       "writtenOn": "2023-03-29T12:02:48Z",
       "side": 1,
       "message": "this is not true any more, right?",
+      "range": {
+        "startLine": 296,
+        "startChar": 34,
+        "endLine": 296,
+        "endChar": 65
+      },
+      "revId": "8d4765a60bd2b568ea47d17d08245c1b3e2e58ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f94d2a_deba24e2",
+        "filename": "test/mjsunit/wasm/atomics-memory64.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-03-31T04:22:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7fdec79_640006cd",
       "range": {
         "startLine": 296,
         "startChar": 34,
