@@ -895,6 +895,12 @@ Node* GraphAssembler::Store(StoreRepresentation rep, Node* object, Node* offset,
                                   effect(), control()));
 }
 
+Node* GraphAssembler::StorePair(StoreRepresentation rep, Node* object,
+                                Node* offset, Node* value1, Node* value2) {
+  return AddNode(graph()->NewNode(machine()->StorePair(rep), object, offset,
+                                  value1, value2, effect(), control()));
+}
+
 Node* GraphAssembler::Store(StoreRepresentation rep, Node* object, int offset,
                             Node* value) {
   return Store(rep, object, IntPtrConstant(offset), value);
