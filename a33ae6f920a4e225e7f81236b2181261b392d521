@@ -16,6 +16,24 @@
       "message": "I think we could simplify iteration when we would have one method that iterates ALL marked objects (including FreeSpace) e.g. `AdvanceToNextValidObject`.\n\n`AdvanceToNextValidObject` would act as a wrapper around that which would filter FreeSpace objects out. Something like this:\n\n```\nAdvanceToNextValidObject() {\n    while (AdvanceToNextMarkedObject() \u0026\u0026 IsFreeSpaceOrFiller(current_object_));\n}\n\nAdvanceToNextMarkedObject() {\n    if (current_object_) {\n        // Skip bits for current object.\n        Address next_possible_object_start \u003d current_object_.address() + current_size_;\n        // Compute fields from next_possible_object_start\n        current_cell_index_ \u003d ...;\n        current_cell_ \u003d ...;\n    }\n\n    for (; current_cell_index_ \u003c kCells; current_cell_index_++, current_cell_ \u003d *current_cell_index_) {\n        if (current_cell_) {\n            // found object\n            current_object_  \u003d ...;\n            current_size_ \u003d ...;\n            return true;\n        }\n    }\n\n    return false;\n}\n```",
       "revId": "a33ae6f920a4e225e7f81236b2181261b392d521",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d7e04ab_6a3ff13e",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-31T09:40:45Z",
+      "side": 1,
+      "message": "Will try and check the generated code on a minimal repro of\n```\nvoid foo(Page* page){ \n  for (auto [object, size] : LiveObjectRange(page)) {\n    USE(object);\n    USE(size);\n  }\n}\n```\n\nComplexity here is very well contained and this is a hot path of sweep and evacuation.",
+      "parentUuid": "19ecb9e3_4beaabad",
+      "revId": "a33ae6f920a4e225e7f81236b2181261b392d521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
