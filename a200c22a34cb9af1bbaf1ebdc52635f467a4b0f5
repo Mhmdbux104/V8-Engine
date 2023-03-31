@@ -33,6 +33,46 @@
       "message": "Good idea, src/maglev LGTM :)",
       "revId": "a200c22a34cb9af1bbaf1ebdc52635f467a4b0f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe825cb7_45ec463a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-31T11:36:04Z",
+      "side": 1,
+      "message": "base LGTM with a proposal.",
+      "revId": "a200c22a34cb9af1bbaf1ebdc52635f467a4b0f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de9b9142_11a58714",
+        "filename": "src/base/enum-set.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-31T11:36:04Z",
+      "side": 1,
+      "message": "Maybe just:\n\n    if (!first) os \u003c\u003c \", \";\n    first \u003d false;",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 5
+      },
+      "revId": "a200c22a34cb9af1bbaf1ebdc52635f467a4b0f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
