@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30645272_80e0aab9",
+        "filename": "src/builtins/builtins-struct.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-31T18:38:14Z",
+      "side": 1,
+      "message": "This cast might fail, since this is a user-exposed function, and can be called with arbitrary receivers. `HasInstance` should return false if passed a non-`JSFunction`.",
+      "revId": "b05f9c5cf9192f3a98fc3e65a90fb7ac5f264ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80b0aba0_332749cf",
+        "filename": "src/builtins/builtins-struct.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-31T18:38:14Z",
+      "side": 1,
+      "message": "This function is fully generic, since it checks against the `initial_map` of the constructor. You could make it just once and store it on the native context (like `function_has_instance`), and then use that copy for all shared space objects.",
+      "revId": "b05f9c5cf9192f3a98fc3e65a90fb7ac5f264ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3826fb76_319e8d69",
+        "filename": "src/objects/js-struct.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-31T18:38:14Z",
+      "side": 1,
+      "message": "I think this needs to check that `constructor-\u003ehas_initial_map()` and return `Just(false)` if not.",
+      "revId": "b05f9c5cf9192f3a98fc3e65a90fb7ac5f264ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d37761_685e744e",
+        "filename": "test/mjsunit/shared-memory/shared-object-has-instance.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-31T18:38:14Z",
+      "side": 1,
+      "message": "Thorough tests, nice!",
+      "revId": "b05f9c5cf9192f3a98fc3e65a90fb7ac5f264ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
