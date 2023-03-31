@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48c0ac28_b7e59426",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-31T08:34:57Z",
+      "side": 1,
+      "message": "That would mean we iterate the page header. Since this happens for every page all the time, I think we should fast-forward.",
+      "parentUuid": "a4e15fc1_1f7bdf31",
+      "revId": "74aa6cb2f6632a89e0b8f899e1281f41a022a43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b34a649c_8aaa4b96",
         "filename": "src/heap/mark-compact-inl.h",
         "patchSetId": 10
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-31T08:10:47Z",
       "side": 1,
       "message": "Is `current_object_` ever non-null here? We only set it when we find an object and return immediately.",
+      "revId": "74aa6cb2f6632a89e0b8f899e1281f41a022a43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd6000a3_c4f5b505",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-31T08:34:57Z",
+      "side": 1,
+      "message": "Done, that was a left over from when there was no bailout.",
+      "parentUuid": "b34a649c_8aaa4b96",
       "revId": "74aa6cb2f6632a89e0b8f899e1281f41a022a43f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2023-03-31T08:10:47Z",
       "side": 1,
       "message": "Same here as above: Is `current_object_` ever non-null?",
+      "revId": "74aa6cb2f6632a89e0b8f899e1281f41a022a43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e29a5663_d5923225",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-03-31T08:34:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b313ba33_55aa92b3",
       "revId": "74aa6cb2f6632a89e0b8f899e1281f41a022a43f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
