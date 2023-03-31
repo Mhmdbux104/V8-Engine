@@ -326,14 +326,19 @@ MaybeHandle<JSArray> Runtime::GetInternalProperties(Isolate* isolate,
           isolate->factory()->true_value());
     } else {
       const size_t byte_length = js_array_buffer->byte_length();
-      static const ExternalArrayType kTypes[] = {
-          kExternalInt8Array,
-          kExternalUint8Array,
-          kExternalInt16Array,
-          kExternalInt32Array,
-      };
-      for (auto type : kTypes) {
-        switch (type) {
+      // TODO(v8:4153): Remove this code once the maximum lengths are equal (and
+      // add a static assertion that it stays that way).
+      static_assert(JSTypedArray::kMaxLength < JSArrayBuffer::kMaxByteLength);
+      CHECK_LE(byte_length, JSArrayBuffer::kMaxByteLength);
+      if (byte_length < JSTypedArray::kMaxLength) {
+        static const ExternalArrayType kTypes[] = {
+            kExternalInt8Array,
+            kExternalUint8Array,
+            kExternalInt16Array,
+            kExternalInt32Array,
+        };
+        for (auto type : kTypes) {
+          switch (type) {
 #define TYPED_ARRAY_CASE(Type, type, TYPE, ctype)                           \
   case kExternal##Type##Array: {                                            \
     if ((byte_length % sizeof(ctype)) != 0) continue;                       \
@@ -345,10 +350,11 @@ MaybeHandle<JSArray> Runtime::GetInternalProperties(Isolate* isolate,
                                             byte_length / sizeof(ctype)));  \
     break;                                                                  \
   }
-          TYPED_ARRAYS(TYPED_ARRAY_CASE)
+            TYPED_ARRAYS(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
-        default:
-          UNREACHABLE();
+            default:
+              UNREACHABLE();
+          }
         }
       }
       result =
