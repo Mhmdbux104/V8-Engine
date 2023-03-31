@@ -34,6 +34,24 @@
       "parentUuid": "e51a0ce9_ba63a811",
       "revId": "384d2d1ec8718e32b304bc064cc28e604bd491c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7896fbd1_487ee7db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-31T11:15:17Z",
+      "side": 1,
+      "message": "FYI, the Linux arm64 bot might actually be happening soon: https://crrev.com/c/4378800",
+      "parentUuid": "50f6ff93_0b2828ea",
+      "revId": "384d2d1ec8718e32b304bc064cc28e604bd491c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
