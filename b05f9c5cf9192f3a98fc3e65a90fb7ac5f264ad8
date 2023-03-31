@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "042ed04d_c506cb36",
+        "filename": "src/objects/js-struct.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-03-31T18:40:34Z",
+      "side": 1,
+      "message": "Maybe a comment somewhere that this method is actually a generic HasInstance that checks initial_map instead of the constructor object, but is on `AlwaysSharedSpaceJSObject` because the logic is only used for shared space objects.",
+      "revId": "b05f9c5cf9192f3a98fc3e65a90fb7ac5f264ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3826fb76_319e8d69",
         "filename": "src/objects/js-struct.cc",
         "patchSetId": 11
