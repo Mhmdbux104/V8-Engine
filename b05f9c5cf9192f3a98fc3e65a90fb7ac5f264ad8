@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0a9493_2d8dc29e",
+        "filename": "src/builtins/builtins-struct.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-03-31T22:43:09Z",
+      "side": 1,
+      "message": "Done. We will have things like `Atomics.Mutex[Symbol.hasInstance].call(SharedArray, new SharedArray())` returning true, which I think is acceptable.",
+      "parentUuid": "151a74a0_e303820d",
+      "revId": "b05f9c5cf9192f3a98fc3e65a90fb7ac5f264ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80b0aba0_332749cf",
@@ -89,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98651696_b6df753a",
+        "filename": "src/builtins/builtins-struct.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-03-31T22:43:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62fcf6c4_3310dd67",
+      "revId": "b05f9c5cf9192f3a98fc3e65a90fb7ac5f264ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "042ed04d_c506cb36",
@@ -102,6 +138,24 @@
       "writtenOn": "2023-03-31T18:40:34Z",
       "side": 1,
       "message": "Maybe a comment somewhere that this method is actually a generic HasInstance that checks initial_map instead of the constructor object, but is on `AlwaysSharedSpaceJSObject` because the logic is only used for shared space objects.",
+      "revId": "b05f9c5cf9192f3a98fc3e65a90fb7ac5f264ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b80380b_abc9ff75",
+        "filename": "src/objects/js-struct.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-03-31T22:43:09Z",
+      "side": 1,
+      "message": "Added it in js-struct.h",
+      "parentUuid": "042ed04d_c506cb36",
       "revId": "b05f9c5cf9192f3a98fc3e65a90fb7ac5f264ad8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +209,24 @@
       "side": 1,
       "message": "The function is user-visible via `Symbol.hasInstance` so it can get arbitrary values passed in, see also above.",
       "parentUuid": "8b9858fa_2603cb99",
+      "revId": "b05f9c5cf9192f3a98fc3e65a90fb7ac5f264ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e412c6ed_5e31a988",
+        "filename": "src/objects/js-struct.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-03-31T22:43:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4b360df_576dab28",
       "revId": "b05f9c5cf9192f3a98fc3e65a90fb7ac5f264ad8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
