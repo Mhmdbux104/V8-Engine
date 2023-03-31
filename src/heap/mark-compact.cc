@@ -6313,3 +6313,5 @@ void MinorMarkCompactCollector::Sweep() {
 
 }  // namespace internal
 }  // namespace v8
+#if 0
+#endif

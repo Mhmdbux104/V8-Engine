@@ -387,3 +387,5 @@ void StringForwardingTable::UpdateAfterFullEvacuation() {
 
 }  // namespace internal
 }  // namespace v8
+#if 0
+#endif

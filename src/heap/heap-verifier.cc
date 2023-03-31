@@ -800,3 +800,5 @@ void HeapVerifier::VerifySafeMapTransition(Heap* heap, HeapObject object,
 }  // namespace internal
 }  // namespace v8
 #endif  // VERIFY_HEAP
+#if 0
+#endif

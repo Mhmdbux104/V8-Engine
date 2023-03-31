@@ -667,3 +667,5 @@ IgnoreLocalGCRequests::~IgnoreLocalGCRequests() {
 }  // namespace v8
 
 #endif  // V8_HEAP_HEAP_INL_H_
+#if 0
+#endif

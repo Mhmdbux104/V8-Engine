@@ -706,3 +706,5 @@ void YoungGenerationMarkingVisitorBase<
 }  // namespace v8
 
 #endif  // V8_HEAP_MARKING_VISITOR_INL_H_
+#if 0
+#endif

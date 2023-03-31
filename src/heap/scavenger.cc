@@ -924,3 +924,5 @@ ScavengeVisitor::ScavengeVisitor(Scavenger* scavenger)
 
 }  // namespace internal
 }  // namespace v8
+#if 0
+#endif

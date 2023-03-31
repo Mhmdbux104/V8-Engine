@@ -1359,3 +1359,5 @@ FreshlyAllocatedBigInt FreshlyAllocatedBigInt::cast(Object object) {
 #include "src/objects/object-macros-undef.h"
 
 #endif  // V8_OBJECTS_OBJECTS_INL_H_
+#if 0
+#endif
