@@ -1278,13 +1278,13 @@ static void TickLines(bool optimize) {
     base::SNPrintF(optimize_call, "%%OptimizeFunctionOnNextCall(%s);\n",
                    func_name);
   } else {
-    prepare_opt[0] = '\0';
+    base::SNPrintF(prepare_opt, "%%CompileBaseline(%s);\n", func_name);
     optimize_call[0] = '\0';
   }
   base::SNPrintF(script,
                  "function %s() {\n"
                  "  var n = 0;\n"
-                 "  var m = 100*100;\n"
+                 "  var m = 20;\n"
                  "  while (m > 1) {\n"
                  "    m--;\n"
                  "    n += m * m * m;\n"
