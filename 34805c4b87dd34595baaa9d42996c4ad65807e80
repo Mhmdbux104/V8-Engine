@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aa8a9a4_adecc105",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-31T09:51:23Z",
+      "side": 1,
+      "message": "Right now `",
+      "revId": "34805c4b87dd34595baaa9d42996c4ad65807e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2a0472d_3122e47a",
@@ -14,6 +31,29 @@
       "writtenOn": "2023-03-28T15:59:32Z",
       "side": 1,
       "message": "I assume this is ready for fuzzing since it\u0027s enabled by default?\nIf not quite, feel free to put it behind maglev-future which we\u0027re also fuzzing on a few of our instances (but not all of them).",
+      "revId": "34805c4b87dd34595baaa9d42996c4ad65807e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfa8bbff_96f31f00",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6129,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-03-31T09:51:23Z",
+      "side": 1,
+      "message": "Right now JumpLoop controls the peeling -- we do something like\n\n```\n...process loop header\n...process loop body\n...jump loop\n   -\u003e reset state\n...process loop header again\n...process loop body again\n...jump loop again\n```\n\nI\u0027m wondering if it would be cleaner to have the loop header control the peeling, conceptually making the peeling a nested operation within loop header processing. Then the logic would be closer to\n\n```\n...process loop header\n   -\u003e oops we want to peel this\n   ... process loop header as peeled\n   ... process loop body as peeled\n   ... process jump loop as peeled -\u003e reset state\n...process loop body for real\n...jump loop for real\n```\n\nThe order of operations is the same (obviously, it has to be since at the end of the day the visitation order has to stay the same), but the it\u0027s closer to the \"concept\" of peeling, and could make it easier in the future to peel multiple loops. Perhaps then we could even get rid of the additional logic in CalculatePredecessorCounts, the `oops we want to peel this` step could trim off the backedge predecessor and would be responsible for creating the new merge state for the true loop header (based on the predecessor count of the JumpLoop block).",
+      "range": {
+        "startLine": 6129,
+        "startChar": 4,
+        "endLine": 6129,
+        "endChar": 25
+      },
       "revId": "34805c4b87dd34595baaa9d42996c4ad65807e80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
