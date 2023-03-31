@@ -52,6 +52,24 @@
       "parentUuid": "74d73291_fcbfd12b",
       "revId": "ca5ace9b407580beaf0fabfb0bc8d2941f9d7a43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24187c22_84599010",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-03-31T07:48:59Z",
+      "side": 0,
+      "message": "added ExtractInstructionStreamReferences",
+      "parentUuid": "43d405a1_00497711",
+      "revId": "ca5ace9b407580beaf0fabfb0bc8d2941f9d7a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
