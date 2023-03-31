@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ecb9e3_4beaabad",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-31T08:55:54Z",
+      "side": 1,
+      "message": "I think we could simplify iteration when we would have one method that iterates ALL marked objects (including FreeSpace) e.g. `AdvanceToNextValidObject`.\n\n`AdvanceToNextValidObject` would act as a wrapper around that which would filter FreeSpace objects out. Something like this:\n\n```\nAdvanceToNextValidObject() {\n    while (AdvanceToNextMarkedObject() \u0026\u0026 IsFreeSpaceOrFiller(current_object_));\n}\n\nAdvanceToNextMarkedObject() {\n    if (current_object_) {\n        // Skip bits for current object.\n        Address next_possible_object_start \u003d current_object_.address() + current_size_;\n        // Compute fields from next_possible_object_start\n        current_cell_index_ \u003d ...;\n        current_cell_ \u003d ...;\n    }\n\n    for (; current_cell_index_ \u003c kCells; current_cell_index_++, current_cell_ \u003d *current_cell_index_) {\n        if (current_cell_) {\n            // found object\n            current_object_  \u003d ...;\n            current_size_ \u003d ...;\n            return true;\n        }\n    }\n\n    return false;\n}\n```",
+      "revId": "a33ae6f920a4e225e7f81236b2181261b392d521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
