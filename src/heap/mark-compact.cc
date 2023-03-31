@@ -6192,11 +6192,12 @@ bool MinorMarkCompactCollector::StartSweepNewSpace() {
       continue;
     }
 
-    if (ShouldMovePage(p, live_bytes_on_page, p->wasted_memory(),
-                       MemoryReductionMode::kNone, AlwaysPromoteYoung::kNo,
-                       heap()->tracer()->IsCurrentGCDueToAllocationFailure()
-                           ? PromoteUnusablePages::kYes
-                           : PromoteUnusablePages::kNo)) {
+    if (ShouldMovePage(
+            p, live_bytes_on_page, p->wasted_memory(),
+            MemoryReductionMode::kNone, AlwaysPromoteYoung::kNo,
+            heap()->tracer()->IsCurrentGCDueToNormalAllocationFailure()
+                ? PromoteUnusablePages::kYes
+                : PromoteUnusablePages::kNo)) {
       EvacuateNewSpacePageVisitor<NEW_TO_OLD>::Move(p);
       has_promoted_pages = true;
       sweeper()->AddPromotedPageForIteration(p);
