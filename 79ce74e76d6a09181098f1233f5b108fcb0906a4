@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea91acc5_1eed9e95",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4999,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-31T09:43:55Z",
+      "side": 1,
+      "message": "This assignment is overwriting the previous state of {index} by a register state for {index_plus_offset}. So we need to decrement the register use count for the previous register held in {index}, if any. This is what the line `if (index.is_reg()) __ cache_state()-\u003edec_used(index.reg());` is doing. So this needs to move out of the if. Similarly, we need to increment the use count for {index_plus_offset}, as in the old code.\nThe old code was only doing this if the registers were different, but that\u0027s an unnecessary optimization that we can skip.",
+      "range": {
+        "startLine": 4998,
+        "startChar": 0,
+        "endLine": 4999,
+        "endChar": 75
+      },
+      "revId": "79ce74e76d6a09181098f1233f5b108fcb0906a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ddd8581_133ee4ec",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5003,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-31T09:43:55Z",
+      "side": 0,
+      "message": "Please keep this comment, I think this was helpful to understand why we even manipulate the {index} slot.",
+      "range": {
+        "startLine": 5001,
+        "startChar": 0,
+        "endLine": 5003,
+        "endChar": 52
+      },
+      "revId": "03710c94e40429721514cabcd7958b50e7d6d092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
