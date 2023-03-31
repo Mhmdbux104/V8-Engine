@@ -1166,6 +1166,11 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 
   Handle<WeakArrayList> NewUninitializedWeakArrayList(
       int capacity, AllocationType allocation = AllocationType::kYoung);
+
+  // The resulting array will be uninitialized, which means GC might fail if
+  // for reference arrays until initialization. Follow this up with a
+  // {DisallowGarbageCollection} scope.
+  Handle<WasmArray> NewWasmArrayUninitialized(uint32_t length, Handle<Map> map);
 };
 
 }  // namespace internal
