@@ -34,6 +34,24 @@
       "parentUuid": "19ecb9e3_4beaabad",
       "revId": "a33ae6f920a4e225e7f81236b2181261b392d521",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0678d360_5411004a",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-03-31T09:51:41Z",
+      "side": 1,
+      "message": "I mean it doesn\u0027t hurt to check but sweeping and evacuation will most likely be fully dominated by the loop body anyways and not the iteration (e.g. by copying objects or maintaining remembered sets/freelists).",
+      "parentUuid": "5d7e04ab_6a3ff13e",
+      "revId": "a33ae6f920a4e225e7f81236b2181261b392d521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
