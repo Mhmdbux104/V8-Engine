@@ -4250,6 +4250,7 @@ const char* Heap::GarbageCollectionReasonToString(
     GarbageCollectionReason gc_reason) {
   switch (gc_reason) {
     case GarbageCollectionReason::kAllocationFailure:
+    case GarbageCollectionReason::kLargeAllocationFailure:
       return "allocation failure";
     case GarbageCollectionReason::kAllocationLimit:
       return "allocation limit";
