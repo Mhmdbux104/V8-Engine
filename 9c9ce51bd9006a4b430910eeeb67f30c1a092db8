@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3aeb81f_989c05c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-03-31T14:08:09Z",
+      "side": 1,
+      "message": "PTAL; https://crrev.com/c/4359712 for context.",
+      "revId": "9c9ce51bd9006a4b430910eeeb67f30c1a092db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
