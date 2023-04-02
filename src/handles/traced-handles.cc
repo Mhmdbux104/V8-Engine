@@ -499,6 +499,166 @@ void SetSlotThreadSafe(Address** slot, Address* val) {
       val, std::memory_order_relaxed);
 }
 
+template <typename Derived>
+class TracedHandlesParallelJob : public v8::JobTask {
+  static constexpr size_t kHandlesPerWorker = 1024;
+
+  class SliceView final {
+   public:
+    SliceView(const std::vector<TracedNode*>& young_handles,
+              size_t slice_number)
+        : young_handles_(young_handles), slice_index_(slice_number) {}
+
+    auto begin() const {
+      return std::next(young_handles_.begin(),
+                       slice_index_ * kHandlesPerWorker);
+    }
+
+    auto end() const {
+      return std::min(young_handles_.end(),
+                      std::next(begin(), kHandlesPerWorker));
+    }
+
+    const std::vector<TracedNode*>& young_handles_;
+    size_t slice_index_ = 0;
+  };
+
+ public:
+  TracedHandlesParallelJob(Isolate& isolate,
+                           EmbedderRootsHandler& embedder_handler,
+                           const std::vector<TracedNode*>& young_handles)
+      : isolate_(isolate),
+        embedder_handler_(embedder_handler),
+        young_handles_(young_handles),
+        slices_to_process_((young_handles.size() + kHandlesPerWorker - 1) /
+                           kHandlesPerWorker),
+        generator_(slices_to_process_.load(std::memory_order_relaxed)) {}
+
+#ifdef DEBUG
+  ~TracedHandlesParallelJob() noexcept override {
+    DCHECK_EQ(handles_processed_.load(std::memory_order_relaxed),
+              young_handles_.size());
+  }
+#endif  // DEBUG
+
+  void Run(JobDelegate* delegate) override {
+    const auto index = generator_.GetNext();
+    if (!index) return;
+    for (auto* handle : SliceView(young_handles_, *index)) {
+      static_cast<Derived&>(*this).ProcessNode(handle);
+#ifdef DEBUG
+      handles_processed_.fetch_add(1, std::memory_order_relaxed);
+#endif  // DEBUG
+    }
+    slices_to_process_.fetch_sub(1, std::memory_order_relaxed);
+  }
+
+  void RunAsSingleJob() && {
+    for (auto* handle : young_handles_) {
+      static_cast<Derived&>(*this).ProcessNode(handle);
+#ifdef DEBUG
+      handles_processed_.fetch_add(1, std::memory_order_relaxed);
+#endif  // DEBUG
+    }
+  }
+
+  size_t GetMaxConcurrency(size_t worker_count) const override {
+    return slices_to_process_.load(std::memory_order_relaxed);
+  }
+
+ protected:
+  Isolate& isolate_;
+  EmbedderRootsHandler& embedder_handler_;
+  const std::vector<TracedNode*>& young_handles_;
+  std::atomic<size_t> slices_to_process_;
+  IndexGenerator generator_;
+#ifdef DEBUG
+  std::atomic<size_t> handles_processed_;
+#endif  // DEBUG
+};
+
+class TracedHandlesWeaknessComputationJob
+    : public TracedHandlesParallelJob<TracedHandlesWeaknessComputationJob> {
+ public:
+  TracedHandlesWeaknessComputationJob(
+      Isolate& isolate, EmbedderRootsHandler& embedder_handler,
+      const std::vector<TracedNode*>& young_handles,
+      WeakSlotCallback is_unmodified)
+      : TracedHandlesParallelJob(isolate, embedder_handler, young_handles),
+        is_unmodified_(std::move(is_unmodified)) {}
+
+  void ProcessNode(TracedNode* node) {
+    if (!node->is_in_use()) return;
+    DCHECK(node->is_root());
+    if (is_unmodified_(node->location())) {
+      v8::Value* value = ToApi<v8::Value>(node->handle());
+      bool r = embedder_handler_.IsRoot(
+          *reinterpret_cast<v8::TracedReference<v8::Value>*>(&value));
+      node->set_root(r);
+    }
+  }
+
+ private:
+  WeakSlotCallback is_unmodified_;
+};
+
+class TracedHandlesProcessingJob final
+    : public TracedHandlesParallelJob<TracedHandlesProcessingJob> {
+ public:
+  TracedHandlesProcessingJob(Isolate& isolate,
+                             EmbedderRootsHandler& embedder_handler,
+                             const std::vector<TracedNode*>& young_handles,
+                             RootVisitor* root_visitor,
+                             WeakSlotCallbackWithHeap should_reset_handle,
+                             bool is_marking)
+      : TracedHandlesParallelJob(isolate, embedder_handler, young_handles),
+        root_visitor_(root_visitor),
+        should_reset_handle_(std::move(should_reset_handle)),
+        is_marking_(is_marking) {}
+
+  void ProcessNode(TracedNode* node) {
+    if (!node->is_in_use()) return;
+
+    bool should_reset = should_reset_handle_(isolate_.heap(), node->location());
+    CHECK_IMPLIES(node->is_root(), !should_reset);
+    if (should_reset) {
+      CHECK(!is_marking_);
+      v8::Value* value = ToApi<v8::Value>(node->handle());
+      embedder_handler_.ResetRoot(
+          *reinterpret_cast<v8::TracedReference<v8::Value>*>(&value));
+      // We cannot check whether a node is in use here as the reset behavior
+      // depends on whether incremental marking is running when reclaiming
+      // young objects.
+    } else {
+      if (!node->is_root()) {
+        node->set_root(true);
+        if (root_visitor_) {
+          root_visitor_->VisitRootPointer(Root::kGlobalHandles, nullptr,
+                                          node->location());
+        }
+      }
+    }
+  }
+
+ private:
+  RootVisitor* root_visitor_;
+  WeakSlotCallbackWithHeap should_reset_handle_;
+  const bool is_marking_;
+};
+
+template <typename JobT>
+void TracedHandlesProcessParallelJobs(std::unique_ptr<JobT> job) {
+  // Heuristic that aims to avoid scheduling/syncing overhead.
+  static constexpr size_t kTaskThreshold = 2;
+  if (job->GetMaxConcurrency(0) <= kTaskThreshold) {
+    std::move(*job).RunAsSingleJob();
+  } else {
+    V8::GetCurrentPlatform()
+        ->CreateJob(v8::TaskPriority::kUserBlocking, std::move(job))
+        ->Join();
+  }
+}
+
 }  // namespace
 
 class TracedHandlesImpl final {
@@ -892,17 +1052,9 @@ void TracedHandlesImpl::ComputeWeaknessForYoungObjects(
   auto* const handler = isolate_->heap()->GetEmbedderRootsHandler();
   if (!handler) return;
 
-  for (TracedNode* node : young_nodes_) {
-    if (node->is_in_use()) {
-      DCHECK(node->is_root());
-      if (is_unmodified(node->location())) {
-        v8::Value* value = ToApi<v8::Value>(node->handle());
-        bool r = handler->IsRoot(
-            *reinterpret_cast<v8::TracedReference<v8::Value>*>(&value));
-        node->set_root(r);
-      }
-    }
-  }
+  TracedHandlesProcessParallelJobs(
+      std::make_unique<TracedHandlesWeaknessComputationJob>(
+          *isolate_, *handler, young_nodes_, std::move(is_unmodified)));
 }
 
 void TracedHandlesImpl::ProcessYoungObjects(
@@ -912,6 +1064,12 @@ void TracedHandlesImpl::ProcessYoungObjects(
   auto* const handler = isolate_->heap()->GetEmbedderRootsHandler();
   if (!handler) return;
 
+  // V8::GetCurrentPlatform()
+  //->CreateJob(v8::TaskPriority::kUserBlocking,
+  // std::make_unique<TracedHandlesProcessingJob>(
+  //*isolate_, *handler, young_nodes_, visitor,
+  // should_reset_handle, is_marking_))
+  //->Join();
   for (TracedNode* node : young_nodes_) {
     if (!node->is_in_use()) continue;
 
