@@ -111,6 +111,15 @@ struct Flag {
 
   const char* comment() const { return cmt_; }
 
+  std::string normalized_name() const {
+    std::string normalized_name_;
+    for (const char* p = name(); *p; ++p) {
+      normalized_name_ += NormalizeChar(*p);
+    }
+
+    return normalized_name_;
+  }
+
   bool PointsTo(const void* ptr) const { return valptr_ == ptr; }
 
   bool bool_variable() const { return GetValue<TYPE_BOOL, bool>(); }
@@ -441,6 +450,13 @@ bool EqualNames(const char* a, const char* b) {
     }
   }
   return false;
+}
+
+const char* FindFlagComment(const char* name) {
+  for (size_t i = 0; i < kNumFlags; ++i) {
+    if (EqualNames(name, flags[i].name())) return flags[i].comment();
+  }
+  return nullptr;
 }
 
 Flag* FindFlagByName(const char* name) {
@@ -858,6 +874,21 @@ void FlagList::PrintHelp() {
        << "        type: " << Type2String(f.type()) << "  default: " << f
        << "\n";
   }
+}
+
+// static
+std::vector<std::string> FlagList::GetNames() {
+  std::vector<std::string> stor;
+  for (Flag& flag : flags) {
+    stor.push_back(flag.normalized_name());
+  }
+
+  return stor;
+}
+
+// static
+const char* FlagList::GetFlagComment(const char* flag_name) {
+  return FindFlagComment(flag_name);
 }
 
 // static

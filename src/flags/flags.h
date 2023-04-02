@@ -140,6 +140,12 @@ class V8_EXPORT_PRIVATE FlagList {
   // This hash is calculated during V8::Initialize and cached.
   static uint32_t Hash();
 
+  // Get all the flags names and store them in the privided vector.
+  static std::vector<std::string> GetNames();
+
+  // Get the flag comment
+  static const char* GetFlagComment(const char*);
+
  private:
   // Reset the flag hash on flag changes. This is a private method called from
   // {FlagValue<T>::operator=}; there should be no need to call it from any

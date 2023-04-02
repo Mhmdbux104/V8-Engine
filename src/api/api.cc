@@ -57,6 +57,7 @@
 #include "src/execution/simulator.h"
 #include "src/execution/v8threads.h"
 #include "src/execution/vm-state-inl.h"
+#include "src/flags/flags.h"
 #include "src/handles/global-handles.h"
 #include "src/handles/persistent-handles.h"
 #include "src/handles/shared-object-conveyor-handles.h"
@@ -803,6 +804,14 @@ void V8::SetFlagsFromString(const char* str) {
 void V8::SetFlagsFromString(const char* str, size_t length) {
   i::FlagList::SetFlagsFromString(str, length);
   i::FlagList::EnforceFlagImplications();
+}
+
+std::vector<std::string> V8::GetAvailableFlags() {
+  return i::FlagList::GetNames();
+}
+
+const char* V8::GetFlagComment(const char* flag_name) {
+  return i::FlagList::GetFlagComment(flag_name);
 }
 
 void V8::SetFlagsFromCommandLine(int* argc, char** argv, bool remove_flags) {

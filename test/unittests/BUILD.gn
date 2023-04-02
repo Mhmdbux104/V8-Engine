@@ -315,6 +315,7 @@ v8_source_set("v8_unittests_sources") {
     "execution/thread-termination-unittest.cc",
     "execution/threads-unittest.cc",
     "flags/flag-definitions-unittest.cc",
+    "flags/flags-getters-setters.cc",
     "gay-fixed.cc",
     "gay-fixed.h",
     "gay-precision.cc",

@@ -89,6 +89,16 @@ class V8_EXPORT V8 {
   static void SetFlagsFromCommandLine(int* argc, char** argv,
                                       bool remove_flags);
 
+  /**
+   * Get V8 flags.
+   */
+  static std::vector<std::string> GetAvailableFlags();
+
+  /**
+   * Get a specific V8 flag comment.
+   */
+  static const char* GetFlagComment(const char* flag_name);
+
   /** Get the version string. */
   static const char* GetVersion();
 
