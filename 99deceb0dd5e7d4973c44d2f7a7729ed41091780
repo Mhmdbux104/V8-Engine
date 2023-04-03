@@ -22,6 +22,30 @@
       },
       "revId": "99deceb0dd5e7d4973c44d2f7a7729ed41091780",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69f760d4_2ce9b147",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-03T12:11:56Z",
+      "side": 1,
+      "message": "What you need is:\nproperties \u003d {\"target_arch\": \"arm\", \"target_bits\": 64},\n\nTo make this code work:\nhttps://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipe_modules/v8/api.py;l\u003d454?q\u003dv8%2Fapi",
+      "parentUuid": "0c1f1858_aeceb055",
+      "range": {
+        "startLine": 125,
+        "startChar": 13,
+        "endLine": 125,
+        "endChar": 27
+      },
+      "revId": "99deceb0dd5e7d4973c44d2f7a7729ed41091780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
