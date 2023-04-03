@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ad7138_b0b760d8",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-04-03T08:01:45Z",
+      "side": 1,
+      "message": "...come to think, this would have been better-off in `elements.cc`. \nOh well, another time :).",
+      "range": {
+        "startLine": 936,
+        "startChar": 0,
+        "endLine": 937,
+        "endChar": 76
+      },
+      "revId": "983401fe624ece256bcccb6481955ffffe0c087d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
