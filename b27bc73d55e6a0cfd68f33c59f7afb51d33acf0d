@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "123f4e48_f7447a96",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 2315,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-03T07:07:35Z",
+      "side": 1,
+      "message": "Here the another round of mksnapshot is.",
+      "range": {
+        "startLine": 2315,
+        "startChar": 4,
+        "endLine": 2315,
+        "endChar": 32
+      },
+      "revId": "b27bc73d55e6a0cfd68f33c59f7afb51d33acf0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

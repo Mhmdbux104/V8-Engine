@@ -33,6 +33,24 @@
       "message": "It would simplify the profile application workflow a lot if we could avoid yet another recompilation of C++ sources.\nGiven that the only thing we actually care about is the layout of builtins in embedded.S file which is the output of mksnapshot. Instead of generating a header file with builtins ID reshuffling we could just\n1) give mksnapshot a \"script\" containing instructions to \"compile and put certain builtin here and insert certain padding\",\n2) reimplement TryLookupCode to use a map from offset in embedded builtins blob to the builtin ID.\n\nThat way we\u0027d still have to run mksnapshot 2 times - one for getting actual sizes of builtins and second for applying the order but still the whole process will be much smoother.",
       "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "936774f4_66fb9bb6",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-03T07:07:35Z",
+      "side": 1,
+      "message": "Thanks for your reply! According to these comments, I have some details would like to confirm with you.\n\n1) I understand you would like to directly feed a \"script\" to `src/snapshot/embedded/embedded-file-writer.cc`, this \"script\" may comprise the order of builtins, then according to the order to put builtins. Just like current builtin PGO workflow(read the `x64.profile` and defer specific block,instead of generating c++ files or code). So my question is the \"script\" just contain the order of builtins not something else(like c++ or python code), is it correct?\n\n2) Did you mean we could maintain a data structure to store the map information from offset to builtin ID to replace the binary search in the `TryLookupCode` function, is my understand correct? \n\n3) IIUC, you may perfer to run another round of mksnapshot instead of recompilation to get the static data(call graph and builtin size). I tried it in previous patchset with modify `BUILD.gn` file with add another round of `run_mksnapshot` when we use `v8_enable_builtins_profiling` flag to build the v8 with instrument. I will pin it in another comment, how did you think of this way? Or we could pass an argument about compiled mksnapshot path to the `get_hint.py`? Any suggestion would be very appreciated!\n\nBTW, how did you think of `combine_hint.py` for decoupling from branch hint?",
+      "parentUuid": "b1d7401c_98a83f9c",
+      "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
