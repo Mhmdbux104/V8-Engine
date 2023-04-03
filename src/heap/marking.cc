@@ -7,17 +7,17 @@
 namespace v8 {
 namespace internal {
 
-template <>
-bool ConcurrentBitmap<AccessMode::NON_ATOMIC>::AllBitsSetInRange(
-    uint32_t start_index, uint32_t end_index) {
+bool MarkBitmap::AllBitsSetInRange(uint32_t start_index,
+                                   uint32_t end_index) const {
   if (start_index >= end_index) return false;
   end_index--;
 
-  unsigned int start_cell_index = start_index >> Bitmap::kBitsPerCellLog2;
-  MarkBit::CellType start_index_mask = 1u << Bitmap::IndexInCell(start_index);
+  unsigned int start_cell_index = start_index >> MarkBitmap::kBitsPerCellLog2;
+  MarkBit::CellType start_index_mask = 1u
+                                       << MarkBitmap::IndexInCell(start_index);
 
-  unsigned int end_cell_index = end_index >> Bitmap::kBitsPerCellLog2;
-  MarkBit::CellType end_index_mask = 1u << Bitmap::IndexInCell(end_index);
+  unsigned int end_cell_index = end_index >> MarkBitmap::kBitsPerCellLog2;
+  MarkBit::CellType end_index_mask = 1u << MarkBitmap::IndexInCell(end_index);
 
   MarkBit::CellType matching_mask;
   if (start_cell_index != end_cell_index) {
@@ -36,17 +36,17 @@ bool ConcurrentBitmap<AccessMode::NON_ATOMIC>::AllBitsSetInRange(
   }
 }
 
-template <>
-bool ConcurrentBitmap<AccessMode::NON_ATOMIC>::AllBitsClearInRange(
-    uint32_t start_index, uint32_t end_index) {
+bool MarkBitmap::AllBitsClearInRange(uint32_t start_index,
+                                     uint32_t end_index) const {
   if (start_index >= end_index) return true;
   end_index--;
 
-  unsigned int start_cell_index = start_index >> Bitmap::kBitsPerCellLog2;
-  MarkBit::CellType start_index_mask = 1u << Bitmap::IndexInCell(start_index);
+  unsigned int start_cell_index = start_index >> MarkBitmap::kBitsPerCellLog2;
+  MarkBit::CellType start_index_mask = 1u
+                                       << MarkBitmap::IndexInCell(start_index);
 
-  unsigned int end_cell_index = end_index >> Bitmap::kBitsPerCellLog2;
-  MarkBit::CellType end_index_mask = 1u << Bitmap::IndexInCell(end_index);
+  unsigned int end_cell_index = end_index >> MarkBitmap::kBitsPerCellLog2;
+  MarkBit::CellType end_index_mask = 1u << MarkBitmap::IndexInCell(end_index);
 
   MarkBit::CellType matching_mask;
   if (start_cell_index != end_cell_index) {
@@ -100,7 +100,7 @@ class CellPrinter {
   void Flush() {
     if (seq_length > 0) {
       PrintF("%zu: %dx%zu\n", seq_start, seq_type == 0 ? 0 : 1,
-             seq_length * Bitmap::kBitsPerCell);
+             seq_length * MarkBitmap::kBitsPerCell);
       seq_length = 0;
     }
   }
@@ -115,8 +115,7 @@ class CellPrinter {
 
 }  // anonymous namespace
 
-template <>
-void ConcurrentBitmap<AccessMode::NON_ATOMIC>::Print() {
+void MarkBitmap::Print() const {
   CellPrinter printer;
   for (size_t i = 0; i < kCellsCount; i++) {
     printer.Print(i, cells()[i]);
@@ -125,8 +124,7 @@ void ConcurrentBitmap<AccessMode::NON_ATOMIC>::Print() {
   PrintF("\n");
 }
 
-template <>
-bool ConcurrentBitmap<AccessMode::NON_ATOMIC>::IsClean() {
+bool MarkBitmap::IsClean() const {
   for (size_t i = 0; i < kCellsCount; i++) {
     if (cells()[i] != 0) {
       return false;
