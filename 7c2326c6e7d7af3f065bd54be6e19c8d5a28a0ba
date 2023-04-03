@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "829ebf4b_b09c536c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2564,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-04-03T11:24:42Z",
+      "side": 1,
+      "message": "Let\u0027s rename this one once we remove the deprecated versions.",
+      "parentUuid": "848c21be_7eb87c82",
+      "revId": "7c2326c6e7d7af3f065bd54be6e19c8d5a28a0ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58260fa0_06364ca7",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d64438c_3144c557",
+        "filename": "test/mjsunit/wasm/gc-casts-from-any.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-04-03T11:24:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "58260fa0_06364ca7",
+      "range": {
+        "startLine": 780,
+        "startChar": 2,
+        "endLine": 780,
+        "endChar": 15
+      },
+      "revId": "7c2326c6e7d7af3f065bd54be6e19c8d5a28a0ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a162752_2a94f8d1",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-03-31T14:16:54Z",
       "side": 1,
       "message": "Any comment appreciated. 😊",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 52
+      },
+      "revId": "7c2326c6e7d7af3f065bd54be6e19c8d5a28a0ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3edae89_f17a93cd",
+        "filename": "test/mjsunit/wasm/gc-casts-invalid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-04-03T11:24:42Z",
+      "side": 1,
+      "message": "The indices are not about immediates, they are about stack parameters. So this should be 0.",
+      "parentUuid": "7a162752_2a94f8d1",
       "range": {
         "startLine": 71,
         "startChar": 0,

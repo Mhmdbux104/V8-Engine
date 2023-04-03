@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1229b58f_98622fb4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5698,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-04-03T11:24:42Z",
+      "side": 1,
+      "message": "0",
+      "range": {
+        "startLine": 5698,
+        "startChar": 14,
+        "endLine": 5698,
+        "endChar": 15
+      },
+      "revId": "e21a8a1bb9f00854c03abc170969fd303480cd75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01508141_14e966ad",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5830,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-04-03T11:24:42Z",
+      "side": 1,
+      "message": "0",
+      "range": {
+        "startLine": 5830,
+        "startChar": 14,
+        "endLine": 5830,
+        "endChar": 15
+      },
+      "revId": "e21a8a1bb9f00854c03abc170969fd303480cd75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dd2ed6e_37a6f782",
+        "filename": "test/mjsunit/wasm/gc-casts-from-any.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-04-03T11:24:42Z",
+      "side": 1,
+      "message": "nit: Maybe spell out flags in binary?",
+      "range": {
+        "startLine": 160,
+        "startChar": 41,
+        "endLine": 160,
+        "endChar": 42
+      },
+      "revId": "e21a8a1bb9f00854c03abc170969fd303480cd75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
