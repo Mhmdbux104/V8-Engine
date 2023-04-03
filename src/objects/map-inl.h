@@ -949,3 +949,5 @@ DEF_GETTER(HeapObject, IsNormalizedMapCache, bool) {
 #include "src/objects/object-macros-undef.h"
 
 #endif  // V8_OBJECTS_MAP_INL_H_
+#if 0
+#endif

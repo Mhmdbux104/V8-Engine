@@ -2783,3 +2783,5 @@ class V8_NODISCARD CppClassNamesAsHeapObjectNameScope final {
 }  // namespace v8
 
 #endif  // V8_HEAP_HEAP_H_
+#if 0
+#endif

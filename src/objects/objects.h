@@ -1053,3 +1053,5 @@ class V8_NODISCARD SharedObjectSafePublishGuard final {
 #include "src/objects/object-macros-undef.h"
 
 #endif  // V8_OBJECTS_OBJECTS_H_
+#if 0
+#endif

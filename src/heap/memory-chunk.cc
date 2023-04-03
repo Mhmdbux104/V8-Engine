@@ -538,3 +538,5 @@ void MemoryChunk::ValidateOffsets(MemoryChunk* chunk) {
 
 }  // namespace internal
 }  // namespace v8
+#if 0
+#endif

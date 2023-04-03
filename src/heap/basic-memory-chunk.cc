@@ -116,3 +116,5 @@ class BasicMemoryChunkValidator {
 
 }  // namespace internal
 }  // namespace v8
+#if 0
+#endif

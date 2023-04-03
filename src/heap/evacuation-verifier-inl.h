@@ -62,3 +62,5 @@ void YoungGenerationEvacuationVerifier::VerifyPointersImpl(TSlot start,
 }  // namespace v8
 
 #endif  // V8_HEAP_EVACUATION_VERIFIER_INL_H_
+#if 0
+#endif
