@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ceb645_ed1ff848",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2023-04-03T14:41:50Z",
+      "side": 1,
+      "message": "Pls see the comment.",
+      "revId": "f3fc8a8f603014bc876a5097b35bfa46ee4181eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e2d8008_365b99d8",
+        "filename": "src/regexp/riscv/regexp-macro-assembler-riscv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2023-04-03T14:41:50Z",
+      "side": 1,
+      "message": "\"s78\" should be changed to \"s11\"",
+      "revId": "f3fc8a8f603014bc876a5097b35bfa46ee4181eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef7b393c_13625e8b",
+        "filename": "src/regexp/riscv/regexp-macro-assembler-riscv.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2023-04-03T14:41:50Z",
+      "side": 1,
+      "message": "This comment should be changed according to the modified kNumCalleeRegsToRetain.",
+      "revId": "f3fc8a8f603014bc876a5097b35bfa46ee4181eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1203ffe_2491a2a5",
+        "filename": "src/regexp/riscv/regexp-macro-assembler-riscv.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2023-04-03T14:41:50Z",
+      "side": 1,
+      "message": "Perhaps it\u0027s better to add some comment here, like \"s7 should not be used here because baseline sparkplug uses s7 as context register\"",
+      "revId": "f3fc8a8f603014bc876a5097b35bfa46ee4181eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
