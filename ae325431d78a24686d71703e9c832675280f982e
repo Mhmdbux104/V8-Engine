@@ -70,6 +70,30 @@
       },
       "revId": "ae325431d78a24686d71703e9c832675280f982e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "190e417f_3f7f95ea",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-04-03T10:53:57Z",
+      "side": 1,
+      "message": "I kept the `--profile-name` parameter if the script is called manually. The pgo builder itself (https://crrev.com/c/4388421) just uses the default (which is either `args.v8_target_cpu \u003d \u0027pgo\u0027` or `args.profile_name \u003d \u0027pgo\u0027`.",
+      "parentUuid": "fb9326bc_1d0e3835",
+      "range": {
+        "startLine": 25,
+        "startChar": 24,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "ae325431d78a24686d71703e9c832675280f982e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
