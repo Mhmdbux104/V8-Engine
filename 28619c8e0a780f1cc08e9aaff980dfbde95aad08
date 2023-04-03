@@ -56,6 +56,30 @@
       },
       "revId": "28619c8e0a780f1cc08e9aaff980dfbde95aad08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27883dd0_cc07c0ad",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-04-03T13:04:37Z",
+      "side": 1,
+      "message": "If unaligned load is supported, it means that the `Load` operation doesn\u0027t require the address to be aligned, so it can just be used for any load. If it does not support that, we have to use a specific (usually more expensive) load operation that reads unaligned memory.",
+      "parentUuid": "c13db9a5_b6c6de28",
+      "range": {
+        "startLine": 984,
+        "startChar": 16,
+        "endLine": 984,
+        "endChar": 38
+      },
+      "revId": "28619c8e0a780f1cc08e9aaff980dfbde95aad08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
