@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45d0b237_c61e0aa6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-04-03T16:34:17Z",
+      "side": 1,
+      "message": "Nit: Please mention whether this is a clean reland and if not what changed to the previous version.",
+      "revId": "aad85fcc6d7f9e1916f92b0e8dbbbec067194eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7185f824_f663b775",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-04-03T16:34:17Z",
+      "side": 1,
+      "message": "src/heap LGTM",
+      "revId": "aad85fcc6d7f9e1916f92b0e8dbbbec067194eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
