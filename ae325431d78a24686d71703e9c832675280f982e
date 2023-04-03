@@ -22,6 +22,30 @@
       },
       "revId": "ae325431d78a24686d71703e9c832675280f982e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9e6b4cc_5a30025f",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-04-03T10:41:11Z",
+      "side": 1,
+      "message": "Copy from the other CL:\n\nWe are removing references to this parameter in https://crrev.com/c/4388421, and remove it from this script in https://crrev.com/c/4388888.\n\nAs it only affects the name of the generated profile, any value does suffice. Though, it affects the pgo builder recipe which requires the same path.",
+      "parentUuid": "fdbf6dba_f068c3f7",
+      "range": {
+        "startLine": 25,
+        "startChar": 24,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "ae325431d78a24686d71703e9c832675280f982e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
