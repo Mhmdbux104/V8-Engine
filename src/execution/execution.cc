@@ -313,14 +313,19 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
       SaveAndSwitchContext save(isolate, function->context());
       DCHECK(function->context().global_object().IsJSGlobalObject());
 
-      Handle<Object> receiver = params.is_construct
-                                    ? isolate->factory()->the_hole_value()
-                                    : params.receiver;
       Handle<FunctionTemplateInfo> fun_data(
           function->shared().get_api_func_data(), isolate);
-      auto value = Builtins::InvokeApiFunction(
-          isolate, params.is_construct, fun_data, receiver, params.argc,
-          params.argv, Handle<HeapObject>::cast(params.new_target));
+      MaybeHandle<Object> value;
+      if (params.is_construct) {
+        value = Builtins::InvokeApiFunction<true>(
+            isolate, fun_data, isolate->factory()->the_hole_value(),
+            params.argc, params.argv,
+            Handle<HeapObject>::cast(params.new_target));
+      } else {
+        value = Builtins::InvokeApiFunction<false>(
+            isolate, fun_data, params.receiver, params.argc, params.argv,
+            Handle<HeapObject>::cast(params.new_target));
+      }
       bool has_exception = value.is_null();
       DCHECK(has_exception == isolate->has_pending_exception());
       if (has_exception) {

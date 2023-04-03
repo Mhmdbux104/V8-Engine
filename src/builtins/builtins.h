@@ -217,10 +217,11 @@ class Builtins {
     initialized_ = true;
   }
 
+  template <bool is_construct>
   V8_WARN_UNUSED_RESULT static MaybeHandle<Object> InvokeApiFunction(
-      Isolate* isolate, bool is_construct,
-      Handle<FunctionTemplateInfo> function, Handle<Object> receiver, int argc,
-      Handle<Object> args[], Handle<HeapObject> new_target);
+      Isolate* isolate, Handle<FunctionTemplateInfo> function,
+      Handle<Object> receiver, int argc, Handle<Object> args[],
+      Handle<HeapObject> new_target);
 
   static void Generate_Adaptor(MacroAssembler* masm, Address builtin_address);
 

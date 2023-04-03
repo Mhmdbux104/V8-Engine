@@ -176,8 +176,9 @@ class RelocatableArguments : public Relocatable {
 
 }  // namespace
 
+template <bool is_construct>
 MaybeHandle<Object> Builtins::InvokeApiFunction(
-    Isolate* isolate, bool is_construct, Handle<FunctionTemplateInfo> function,
+    Isolate* isolate, Handle<FunctionTemplateInfo> function,
     Handle<Object> receiver, int argc, Handle<Object> args[],
     Handle<HeapObject> new_target) {
   RCS_SCOPE(isolate, RuntimeCallCounterId::kInvokeApiFunction);
@@ -257,6 +258,15 @@ V8_WARN_UNUSED_RESULT static Object HandleApiCallAsFunctionOrConstructor(
   RETURN_FAILURE_IF_SCHEDULED_EXCEPTION(isolate);
   return result;
 }
+
+template MaybeHandle<Object> Builtins::InvokeApiFunction<false>(
+    Isolate* isolate, Handle<FunctionTemplateInfo> function,
+    Handle<Object> receiver, int argc, Handle<Object> args[],
+    Handle<HeapObject> new_target);
+template MaybeHandle<Object> Builtins::InvokeApiFunction<true>(
+    Isolate* isolate, Handle<FunctionTemplateInfo> function,
+    Handle<Object> receiver, int argc, Handle<Object> args[],
+    Handle<HeapObject> new_target);
 
 // Handle calls to non-function objects created through the API. This delegate
 // function is used when the call is a normal function call.
