@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c3c50bb_2d92fa0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-03T18:45:34Z",
+      "side": 1,
+      "message": "Just one comment, we discussed it offline.\nThe rest of the code looks good.",
+      "revId": "f348ae8be7cf9fe7d2381201dc7d798af2eb09c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42acbc0e_c56a6825",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-04-03T16:08:18Z",
       "side": 1,
       "message": "This should be protected / privated, but my C++ is not strong enough to deal with the warnings.\n\nAt least this makes printing MaybeLocal in gdb working again.",
+      "range": {
+        "startLine": 417,
+        "startChar": 19,
+        "endLine": 417,
+        "endChar": 25
+      },
+      "revId": "f348ae8be7cf9fe7d2381201dc7d798af2eb09c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8bbe860_2da1e7eb",
+        "filename": "include/v8-local-handle.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-03T18:45:34Z",
+      "side": 1,
+      "message": "We should either have this public and remove all methods that we do not want to support, or make this private. Making it public temporarily is probably a bad idea, as we would technically have to deprecate the extra methods when we make it private again.",
+      "parentUuid": "42acbc0e_c56a6825",
       "range": {
         "startLine": 417,
         "startChar": 19,
