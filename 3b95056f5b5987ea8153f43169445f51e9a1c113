@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "704566eb_ebf401d3",
+        "filename": "include/v8-local-handle.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-04-03T15:29:44Z",
+      "side": 1,
+      "message": "This makes debug printing MaybeLocal a bit tricky.\n\nInternally both Handle and MaybeHandle have a location_ field, which is obviously much easier to deal with in the gdb helpers.",
+      "range": {
+        "startLine": 450,
+        "startChar": 0,
+        "endLine": 450,
+        "endChar": 18
+      },
+      "revId": "3b95056f5b5987ea8153f43169445f51e9a1c113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
