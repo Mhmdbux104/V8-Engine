@@ -101,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bcbb804_40b74039",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-04-03T10:02:38Z",
+      "side": 1,
+      "message": "In general I agree with Nico\u0027s comment that the name is very broad.\n\nI think at some point we discussed the possibility to use `BitField` for the other necessary conversion modes like restricted/unrestricted float or double. Since the `BitField` class is not exposed in the public API, I can suggest a few options and maybe @Victor can chime in from the maintainability point of view:\n\n1) Rename the current enum to `Int64Representation` (or similar) and leave it for future extensions to add separate enum for restricted/unrestricted. The main downside is that it changes the size of `CFunctionInfo`.\n2) Keep the enum name broad as it is, but add more detailed names to its values, e.g. the current ones could become `kInt64AsNumber` and `kInt64AsBigInt`, then add `kUnrestrictedFP` and `kRestrictedFP`. The main downside is that the API will need to be extended to allow for passing more than one value to a given function.\n3) Rename the enum to e.g. `Int64Representation` and later introduce `kFPRepresentation` or similar and manually construct a bitfield to be passed to the API. The main downside would be making the API slightly more complex atm, but allows for future extensions without changing the existing class\u0027es size.",
+      "parentUuid": "435b564f_d6be7963",
+      "range": {
+        "startLine": 391,
+        "startChar": 13,
+        "endLine": 391,
+        "endChar": 23
+      },
+      "revId": "1cbf581b920ba132da08a205260b310f0bb0100f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a22f367_22b690fd",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 23
