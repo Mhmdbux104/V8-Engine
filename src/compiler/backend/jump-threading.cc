@@ -56,7 +56,10 @@ struct JumpThreadingState {
 };
 
 struct GapJumpRecord {
-  explicit GapJumpRecord(Zone* zone) : zone_(zone), gap_jump_records_(zone) {}
+  explicit GapJumpRecord(Zone* zone)
+      : zone_(zone),
+        gap_jump_records_(zone),
+        gap_jump_records_deferred_(zone) {}
 
   struct Record {
     RpoNumber block;
@@ -70,11 +73,15 @@ struct GapJumpRecord {
   };
 
   bool CanForwardGapJump(Instruction* instr, RpoNumber instr_block,
-                         RpoNumber target_block, RpoNumber* forward_to) {
+                         RpoNumber target_block, RpoNumber* forward_to,
+                         bool is_deferred) {
     DCHECK_EQ(instr->arch_opcode(), kArchJmp);
+    ZoneUnorderedMap<RpoNumber, ZoneVector<Record>, RpoNumberHash>*
+        gap_jump_records =
+            is_deferred ? &gap_jump_records_deferred_ : &gap_jump_records_;
     bool can_forward = false;
-    auto search = gap_jump_records_.find(target_block);
-    if (search != gap_jump_records_.end()) {
+    auto search = gap_jump_records->find(target_block);
+    if (search != gap_jump_records->end()) {
       for (Record& record : search->second) {
         Instruction* record_instr = record.instr;
         DCHECK_EQ(record_instr->arch_opcode(), kArchJmp);
@@ -107,7 +114,7 @@ struct GapJumpRecord {
     } else {
       // This is the first explored gap jump to target block.
       auto ins =
-          gap_jump_records_.insert({target_block, ZoneVector<Record>(zone_)});
+          gap_jump_records->insert({target_block, ZoneVector<Record>(zone_)});
       if (ins.second) {
         ins.first->second.reserve(4);
         ins.first->second.push_back({instr_block, instr});
@@ -119,6 +126,8 @@ struct GapJumpRecord {
   Zone* zone_;
   ZoneUnorderedMap<RpoNumber, ZoneVector<Record>, RpoNumberHash>
       gap_jump_records_;
+  ZoneUnorderedMap<RpoNumber, ZoneVector<Record>, RpoNumberHash>
+      gap_jump_records_deferred_;
 };
 
 }  // namespace
@@ -161,8 +170,8 @@ bool JumpThreading::ComputeForwarding(Zone* local_zone,
             if ((frame_at_start || !(block->must_deconstruct_frame() ||
                                      block->must_construct_frame())) &&
                 record.CanForwardGapJump(instr, block->rpo_number(),
-                                         code->InputRpo(instr, 0),
-                                         &forward_to)) {
+                                         code->InputRpo(instr, 0), &forward_to,
+                                         block->IsDeferred())) {
               DCHECK(forward_to.IsValid());
               fw = forward_to;
               TRACE("\n  merge B%d into B%d", block->rpo_number().ToInt(),
