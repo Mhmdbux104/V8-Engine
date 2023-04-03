@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b6602a4_ced4a253",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-03T14:15:49Z",
+      "side": 1,
+      "message": "ptal, only mechanical changes in this CL",
+      "revId": "fda0071fb0ef3d1d82137533c662eaf6d58017cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e289ae_640dd830",
+        "filename": "src/heap/basic-memory-chunk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-03T14:15:49Z",
+      "side": 1,
+      "message": "I am saving the changes in here for a follow up.",
+      "range": {
+        "startLine": 307,
+        "startChar": 37,
+        "endLine": 307,
+        "endChar": 57
+      },
+      "revId": "fda0071fb0ef3d1d82137533c662eaf6d58017cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c0f2895_85dac099",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3501,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-03T14:15:49Z",
+      "side": 1,
+      "message": "I will remove this in a follow up as I don\u0027t think this is needed/beneficial.",
+      "range": {
+        "startLine": 3501,
+        "startChar": 60,
+        "endLine": 3501,
+        "endChar": 66
+      },
+      "revId": "fda0071fb0ef3d1d82137533c662eaf6d58017cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
