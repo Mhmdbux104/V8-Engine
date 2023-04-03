@@ -377,7 +377,6 @@ static void EmptyGetter(Local<String> name,
   CheckAccessorArgsCorrect(name, info);
   ApiTestFuzzer::Fuzz();
   CheckAccessorArgsCorrect(name, info);
-  info.GetReturnValue().Set(v8::Local<v8::Value>());
 }
 
 

@@ -119,7 +119,7 @@ async_id_t AsyncHooks::GetTriggerAsyncId() const {
   return asyncContexts.top().trigger_async_id;
 }
 
-Local<Object> AsyncHooks::CreateHook(
+MaybeLocal<Object> AsyncHooks::CreateHook(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
   DCHECK(i::ValidateCallbackInfo(info));
   Isolate* isolate = info.GetIsolate();
@@ -129,7 +129,7 @@ Local<Object> AsyncHooks::CreateHook(
 
   if (info.Length() != 1 || !info[0]->IsObject()) {
     isolate->ThrowError("Invalid arguments passed to createHook");
-    return Local<Object>();
+    return MaybeLocal<Object>();
   }
 
   std::shared_ptr<AsyncHooksWrap> wrap =

@@ -952,8 +952,7 @@ void InterceptorLoadXICGetter(Local<Name> name,
           .FromJust()) {
     // Side effects are allowed only when the property is present or throws.
     ApiTestFuzzer::Fuzz();
-    info.GetReturnValue().Set(
-        v8::Local<v8::Value>(v8::Integer::New(info.GetIsolate(), 42)));
+    info.GetReturnValue().Set(42);
   }
 }
 
@@ -961,12 +960,13 @@ void InterceptorLoadXICGetterWithSideEffects(
     Local<Name> name, const v8::PropertyCallbackInfo<v8::Value>& info) {
   ApiTestFuzzer::Fuzz();
   CompileRun("interceptor_getter_side_effect()");
-  info.GetReturnValue().Set(
-      v8_str("x")
-              ->Equals(info.GetIsolate()->GetCurrentContext(), name)
-              .FromJust()
-          ? v8::Local<v8::Value>(v8::Integer::New(info.GetIsolate(), 42))
-          : v8::Local<v8::Value>());
+  if (v8_str("x")
+          ->Equals(info.GetIsolate()->GetCurrentContext(), name)
+          .FromJust()) {
+    info.GetReturnValue().Set(42);
+  } else {
+    info.GetReturnValue().SetUndefined();
+  }
 }
 
 }  // namespace
