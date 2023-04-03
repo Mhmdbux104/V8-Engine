@@ -16,6 +16,91 @@
       "message": "Could you please take a look at this? It is the CL4 as we discussed here:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/4065267/comments/cbb819b3_a0c1ab9c",
       "revId": "c27e3e7ac36876afd14328fd1ba50fe8e933b21c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db1f2c59_f4c593dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-03T11:35:41Z",
+      "side": 1,
+      "message": "I doesn\u0027t look like the benefits are worth the complexity so far. Maybe the results will be different if we apply this to enabled builtins PGO.\n\nCould you please address the comments and then try to pinpoint \"this CL with kCompareInChunks set to false with enabled PGO and corresponding profiles\" as a base vs \"this CL with enabled PGO and corresponding profiles\"?",
+      "revId": "c27e3e7ac36876afd14328fd1ba50fe8e933b21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ff3047_64f0e5a0",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-03T11:35:41Z",
+      "side": 1,
+      "message": "Please replace this C++ `if` with a CSA `if`: \n```\n// It\u0027s not guaranteed that the external string start is 4-byte aligned, so\n// comparison in chunks is only possible on architectures that support\n// unaligned accesses.\nconst bool kCompareInChunks \u003d\n    ARCH_SUPPORT_UNALIGNED_ACCESS \u0026\u0026 lhs_type \u003d\u003d rhs_type;\n\n// Use UniqueInt32Constant instead of BoolConstant here in order to ensure\n// that the graph structure does not depend on the value of the predicate\n// (BoolConstant uses cached nodes).\nBranch(UniqueInt32Constant(kCompareInChunks),\n       \u0026if_supports_unaligned, \u0026if_only_aligned);\nBIND(\u0026if_supports_unaligned);\n{\n  ...\n}\nBIND(\u0026if_only_aligned);\n{\n  ...\n}\n```\nThis is necessary for making builtins PGO profiles reusable across architectures.",
+      "revId": "c27e3e7ac36876afd14328fd1ba50fe8e933b21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e45e49b9_ed1da20d",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-03T11:35:41Z",
+      "side": 1,
+      "message": "// double_body",
+      "revId": "c27e3e7ac36876afd14328fd1ba50fe8e933b21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30d8bbcc_b5644d41",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-03T11:35:41Z",
+      "side": 1,
+      "message": "// body",
+      "revId": "c27e3e7ac36876afd14328fd1ba50fe8e933b21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b38bea0_3f652261",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3586,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-03T11:35:41Z",
+      "side": 1,
+      "message": "Could you please swap the bodies arguments?",
+      "revId": "c27e3e7ac36876afd14328fd1ba50fe8e933b21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

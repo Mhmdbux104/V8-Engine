@@ -33,6 +33,24 @@
       "message": "`var_index` no longer points to the end. Dose this matter?",
       "revId": "cbf66c16854828764344e360843e3e71978ccd8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c00e68af_9e529cf4",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 12350,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-03T11:35:41Z",
+      "side": 1,
+      "message": "I\u0027m not sure I follow. It should be equivalent to `loop_body(body, increment);`x2, right?",
+      "parentUuid": "8c3d83b3_7d1bb94b",
+      "revId": "cbf66c16854828764344e360843e3e71978ccd8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
