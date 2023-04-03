@@ -88,6 +88,23 @@
       "parentUuid": "47b7a0af_12eaf7ec",
       "revId": "c28f9219c9769bd18daf3065c14481ce083f73ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b934575_9e3cadbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2023-04-03T02:23:26Z",
+      "side": 1,
+      "message": "Hi Thibaud,\nWhen can I merge this CL to 11.2?",
+      "revId": "c28f9219c9769bd18daf3065c14481ce083f73ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
