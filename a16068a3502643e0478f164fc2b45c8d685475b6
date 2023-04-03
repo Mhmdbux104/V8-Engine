@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67059af9_0b06b168",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-03T10:34:36Z",
+      "side": 1,
+      "message": "What does this mean in this context? Is that relevant?",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 19
+      },
+      "revId": "a16068a3502643e0478f164fc2b45c8d685475b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
