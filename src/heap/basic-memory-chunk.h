@@ -301,11 +301,10 @@ class BasicMemoryChunk {
     return reinterpret_cast<BasicMemoryChunk*>(BaseAddress(o.ptr()));
   }
 
-  template <AccessMode mode>
-  ConcurrentBitmap<mode>* marking_bitmap() const {
+  MarkBitmap* marking_bitmap() const {
     DCHECK(!InReadOnlySpace());
-    return static_cast<ConcurrentBitmap<mode>*>(
-        Bitmap::Cast(address() + kMarkingBitmapOffset));
+    return static_cast<MarkBitmap*>(
+        MarkBitmap::Cast(address() + kMarkingBitmapOffset));
   }
 
   Address HighWaterMark() const { return address() + high_water_mark_; }

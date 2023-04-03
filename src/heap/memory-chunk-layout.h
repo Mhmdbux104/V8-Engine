@@ -15,7 +15,7 @@
 namespace v8 {
 namespace internal {
 
-class Bitmap;
+class MarkBitmap;
 class CodeObjectRegistry;
 class FreeListCategory;
 class Heap;
