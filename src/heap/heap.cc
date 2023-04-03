@@ -11,6 +11,7 @@
 #include <unordered_map>
 #include <unordered_set>
 
+#include "heap.h"
 #include "include/v8-locker.h"
 #include "src/api/api-inl.h"
 #include "src/base/bits.h"
@@ -3777,7 +3778,11 @@ void Heap::ExpandNewSpaceSize() {
   // Grow the size of new space if there is room to grow, and enough data
   // has survived scavenge since the last expansion.
   new_space_->Grow();
-  new_lo_space()->SetCapacity(new_space()->TotalCapacity());
+  size_t new_space_capacity = new_space()->TotalCapacity();
+  if (v8_flags.minor_mc && (new_space_capacity == DefaultMaxSemiSpaceSize())) {
+    new_space_capacity /= 2;
+  }
+  new_lo_space()->SetCapacity(new_space_capacity);
 }
 
 void Heap::ReduceNewSpaceSize() {
@@ -3787,7 +3792,11 @@ void Heap::ReduceNewSpaceSize() {
   } else {
     paged_new_space()->FinishShrinking();
   }
-  new_lo_space_->SetCapacity(new_space()->TotalCapacity());
+  size_t new_space_capacity = new_space()->TotalCapacity();
+  if (v8_flags.minor_mc && (new_space_capacity == DefaultMaxSemiSpaceSize())) {
+    new_space_capacity /= 2;
+  }
+  new_lo_space()->SetCapacity(new_space_capacity);
 }
 
 size_t Heap::NewSpaceSize() { return new_space() ? new_space()->Size() : 0; }
