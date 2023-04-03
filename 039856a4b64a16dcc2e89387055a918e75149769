@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a3c670_97d66409",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-04-03T16:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89d29c92_ae62da51",
+      "range": {
+        "startLine": 10,
+        "startChar": 49,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "039856a4b64a16dcc2e89387055a918e75149769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "450b2043_d694d6bd",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-04-03T14:57:46Z",
       "side": 1,
       "message": "The commit message is not exactly accurate.\nMy CL introduced a common base class for **abstract** handles, i.e. `Local`, `Persistent`, `TracedReference`, etc.\nThese are the ones that have `location_` now, instead of `val_`.\nIt did not touch `Handle`.",
+      "revId": "039856a4b64a16dcc2e89387055a918e75149769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec491a9_663b68eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-04-03T16:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "450b2043_d694d6bd",
       "revId": "039856a4b64a16dcc2e89387055a918e75149769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
