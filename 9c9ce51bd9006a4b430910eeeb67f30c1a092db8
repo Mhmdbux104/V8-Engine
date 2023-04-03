@@ -16,6 +16,23 @@
       "message": "PTAL; https://crrev.com/c/4359712 for context.",
       "revId": "9c9ce51bd9006a4b430910eeeb67f30c1a092db8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30be01b4_27035c3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-04-03T12:51:40Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "9c9ce51bd9006a4b430910eeeb67f30c1a092db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
