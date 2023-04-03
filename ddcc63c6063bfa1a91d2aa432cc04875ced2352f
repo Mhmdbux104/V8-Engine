@@ -16,6 +16,40 @@
       "message": "Addressed the feedback, can you take another look?",
       "revId": "ddcc63c6063bfa1a91d2aa432cc04875ced2352f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6014d2a0_2f6fd055",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-03T18:30:11Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "ddcc63c6063bfa1a91d2aa432cc04875ced2352f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c8e834_77803b60",
+        "filename": "src/objects/js-struct.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-03T18:30:11Z",
+      "side": 1,
+      "message": "Nit: \"instanceof resolution\" instead of \"prototype lookup resolution\" is probably more accurate.",
+      "revId": "ddcc63c6063bfa1a91d2aa432cc04875ced2352f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
