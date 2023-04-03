@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7db64d8_6a9f5d09",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-04-03T11:27:53Z",
+      "side": 1,
+      "message": "There is no chance of overflow here due to the array-length check. I am reordering checks, removing the DCHECK and adding a comment and a test.",
+      "parentUuid": "1153bc1f_14ca934f",
+      "range": {
+        "startLine": 871,
+        "startChar": 4,
+        "endLine": 871,
+        "endChar": 54
+      },
+      "revId": "c676a3bab421670a98fcd256a507583269d8c233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "941b1b83_36382a3b",
@@ -88,6 +112,30 @@
       "writtenOn": "2023-04-03T10:09:05Z",
       "side": 1,
       "message": "How is this done lazily? Don\u0027t we just call it for any non-numeric type in line 915? Also `if needed`: In which cases is it not needed?\nI\u0027m a bit unsure if I understand the comment.",
+      "range": {
+        "startLine": 911,
+        "startChar": 7,
+        "endLine": 911,
+        "endChar": 55
+      },
+      "revId": "c676a3bab421670a98fcd256a507583269d8c233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b63775b0_f066064b",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-04-03T11:27:53Z",
+      "side": 1,
+      "message": "I improved the comment, is it more clear now?",
+      "parentUuid": "941b1b83_36382a3b",
       "range": {
         "startLine": 911,
         "startChar": 7,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44bf7239_de6c313b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5947,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-04-03T11:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43f5cb53_cd9cc248",
+      "range": {
+        "startLine": 5947,
+        "startChar": 4,
+        "endLine": 5947,
+        "endChar": 46
+      },
+      "revId": "c676a3bab421670a98fcd256a507583269d8c233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df53dfe3_cc2cc96b",
@@ -134,6 +206,30 @@
       "writtenOn": "2023-04-03T10:09:05Z",
       "side": 1,
       "message": "Unused?",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 66
+      },
+      "revId": "c676a3bab421670a98fcd256a507583269d8c233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ddf1a5b_be82e19b",
+        "filename": "test/mjsunit/wasm/array-bulk-operations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-04-03T11:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df53dfe3_cc2cc96b",
       "range": {
         "startLine": 361,
         "startChar": 0,
