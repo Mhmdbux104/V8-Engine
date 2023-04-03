@@ -68,9 +68,9 @@ class DeclarationContext {
   int query_count() const { return query_count_; }
 
  protected:
-  virtual v8::Local<Value> Get(Local<Name> key);
-  virtual v8::Local<Value> Set(Local<Name> key, Local<Value> value);
-  virtual v8::Local<Integer> Query(Local<Name> key);
+  virtual v8::MaybeLocal<Value> Get(Local<Name> key);
+  virtual v8::MaybeLocal<Value> Set(Local<Name> key, Local<Value> value);
+  virtual v8::MaybeLocal<Integer> Query(Local<Name> key);
 
   void InitializeIfNeeded();
 
@@ -206,16 +206,17 @@ DeclarationContext* DeclarationContext::GetInstance(Local<Value> data) {
   return static_cast<DeclarationContext*>(value);
 }
 
-v8::Local<Value> DeclarationContext::Get(Local<Name> key) {
-  return v8::Local<Value>();
+v8::MaybeLocal<Value> DeclarationContext::Get(Local<Name> key) {
+  return v8::MaybeLocal<Value>();
 }
 
-v8::Local<Value> DeclarationContext::Set(Local<Name> key, Local<Value> value) {
-  return v8::Local<Value>();
+v8::MaybeLocal<Value> DeclarationContext::Set(Local<Name> key,
+                                              Local<Value> value) {
+  return v8::MaybeLocal<Value>();
 }
 
-v8::Local<Integer> DeclarationContext::Query(Local<Name> key) {
-  return v8::Local<Integer>();
+v8::MaybeLocal<Integer> DeclarationContext::Query(Local<Name> key) {
+  return v8::MaybeLocal<Integer>();
 }
 
 }  // namespace
@@ -250,8 +251,8 @@ TEST_F(DeclsTest, Unknown) {
 
 class AbsentPropertyContext : public DeclarationContext {
  protected:
-  v8::Local<Integer> Query(Local<Name> key) override {
-    return v8::Local<Integer>();
+  v8::MaybeLocal<Integer> Query(Local<Name> key) override {
+    return v8::MaybeLocal<Integer>();
   }
 };
 
@@ -295,7 +296,7 @@ class AppearingPropertyContext : public DeclarationContext {
   AppearingPropertyContext() : state_(DECLARE) {}
 
  protected:
-  v8::Local<Integer> Query(Local<Name> key) override {
+  v8::MaybeLocal<Integer> Query(Local<Name> key) override {
     switch (state_) {
       case DECLARE:
         // Force declaration by returning that the
@@ -312,7 +313,7 @@ class AppearingPropertyContext : public DeclarationContext {
         break;
     }
     // Do the lookup in the object.
-    return v8::Local<Integer>();
+    return v8::MaybeLocal<Integer>();
   }
 
  private:
@@ -350,7 +351,7 @@ class ExistsInPrototypeContext : public DeclarationContext {
   ExistsInPrototypeContext() { InitializeIfNeeded(); }
 
  protected:
-  v8::Local<Integer> Query(Local<Name> key) override {
+  v8::MaybeLocal<Integer> Query(Local<Name> key) override {
     // Let it seem that the property exists in the prototype object.
     return Integer::New(isolate(), v8::None);
   }
@@ -386,7 +387,7 @@ TEST_F(DeclsTest, ExistsInPrototype) {
 
 class AbsentInPrototypeContext : public DeclarationContext {
  protected:
-  v8::Local<Integer> Query(Local<Name> key) override {
+  v8::MaybeLocal<Integer> Query(Local<Name> key) override {
     // Let it seem that the property is absent in the prototype object.
     return Local<Integer>();
   }

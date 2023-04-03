@@ -30,9 +30,8 @@ static void CheckReturnValue(const T& info, i::Address callback) {
   }
   returnValue.Set(true);
   CHECK_EQ(*returnObjectSlot, i::ReadOnlyRoots(isolate).true_value());
-  returnValue.Set(v8::Local<v8::Object>());
-  CHECK((*returnObjectSlot).IsTheHole(isolate) ||
-        (*returnObjectSlot).IsUndefined(isolate));
+  returnValue.Set(123456);
+  CHECK_EQ(*returnObjectSlot, i::Smi::FromInt(123456));
   // If CPU profiler is active check that when API callback is invoked
   // VMState is set to EXTERNAL.
   if (isolate->is_profiling()) {

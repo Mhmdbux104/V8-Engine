@@ -42,6 +42,8 @@ class ReturnValue {
   V8_INLINE void Set(const BasicTracedReference<S>& handle);
   template <typename S>
   V8_INLINE void Set(const Local<S> handle);
+  template <typename S>
+  V8_INLINE void Set(const MaybeLocal<S> handle);
   // Fast primitive setters
   V8_INLINE void Set(bool value);
   V8_INLINE void Set(double i);
@@ -281,22 +283,24 @@ template <typename T>
 template <typename S>
 void ReturnValue<T>::Set(const Global<S>& handle) {
   static_assert(std::is_base_of<T, S>::value, "type check");
-  if (V8_UNLIKELY(handle.IsEmpty())) {
-    *value_ = GetDefaultValue();
-  } else {
-    *value_ = handle.ptr();
-  }
+  // if (V8_UNLIKELY(handle.IsEmpty())) {
+  //   *value_ = GetDefaultValue();
+  // } else {
+  DCHECK(!handle.IsEmpty());
+  *value_ = handle.ptr();
+  // }
 }
 
 template <typename T>
 template <typename S>
 void ReturnValue<T>::Set(const BasicTracedReference<S>& handle) {
   static_assert(std::is_base_of<T, S>::value, "type check");
-  if (V8_UNLIKELY(handle.IsEmpty())) {
-    *value_ = GetDefaultValue();
-  } else {
-    *value_ = handle.ptr();
-  }
+  // if (V8_UNLIKELY(handle.IsEmpty())) {
+  //   *value_ = GetDefaultValue();
+  // } else {
+  DCHECK(!handle.IsEmpty());
+  *value_ = handle.ptr();
+  // }
 }
 
 template <typename T>
@@ -304,10 +308,24 @@ template <typename S>
 void ReturnValue<T>::Set(const Local<S> handle) {
   static_assert(std::is_void<T>::value || std::is_base_of<T, S>::value,
                 "type check");
-  if (V8_UNLIKELY(handle.IsEmpty())) {
-    *value_ = GetDefaultValue();
+  // if (V8_UNLIKELY(handle.IsEmpty())) {
+  //   *value_ = GetDefaultValue();
+  // } else {
+  DCHECK(!handle.IsEmpty());
+  *value_ = handle.ptr();
+  // }
+}
+template <typename T>
+template <typename S>
+void ReturnValue<T>::Set(const MaybeLocal<S> maybe_handle) {
+  static_assert(std::is_void<T>::value || std::is_base_of<T, S>::value,
+                "type check");
+  Local<S> value;
+  if (maybe_handle.ToLocal(&value)) {
+    *value_ = value.ptr();
   } else {
-    *value_ = handle.ptr();
+    using I = internal::Internals;
+    *value_ = I::GetRoot(GetIsolate(), I::kUndefinedValueRootIndex);
   }
 }
 
@@ -400,6 +418,7 @@ void ReturnValue<T>::Set(S* whatever) {
 
 template <typename T>
 internal::Address ReturnValue<T>::GetDefaultValue() {
+  UNREACHABLE();
   using I = internal::Internals;
   return I::GetRoot(GetIsolate(), I::kTheHoleValueRootIndex);
 }
