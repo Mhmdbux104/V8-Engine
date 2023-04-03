@@ -16,6 +16,46 @@
       "message": "PTAL, thanks",
       "revId": "28619c8e0a780f1cc08e9aaff980dfbde95aad08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af7cad2c_e489d1cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-04-03T12:59:48Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "28619c8e0a780f1cc08e9aaff980dfbde95aad08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c13db9a5_b6c6de28",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-04-03T12:59:48Z",
+      "side": 1,
+      "message": "Why do we check for `UnalignedLoadSupported`, but instead use `UnalignedLoad` in the `else` block?",
+      "range": {
+        "startLine": 984,
+        "startChar": 16,
+        "endLine": 984,
+        "endChar": 38
+      },
+      "revId": "28619c8e0a780f1cc08e9aaff980dfbde95aad08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
