@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c1f1858_aeceb055",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-04-03T11:54:06Z",
+      "side": 1,
+      "message": "Not sure how this works. Is it handled by the recipe? Or by gclient? I guess it does not hurt to have it.",
+      "range": {
+        "startLine": 125,
+        "startChar": 13,
+        "endLine": 125,
+        "endChar": 27
+      },
+      "revId": "99deceb0dd5e7d4973c44d2f7a7729ed41091780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
