@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "34f038038279b8601fa14d4c92460eed5d63c024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54eda909_3d8065f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-04-03T12:48:52Z",
+      "side": 1,
+      "message": "LGTM! Nice, you could also use a bitvector for the two flags and save another byte if needed.",
+      "revId": "34f038038279b8601fa14d4c92460eed5d63c024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
