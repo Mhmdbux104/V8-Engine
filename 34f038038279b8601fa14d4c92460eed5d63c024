@@ -33,6 +33,23 @@
       "message": "LGTM! Nice, you could also use a bitvector for the two flags and save another byte if needed.",
       "revId": "34f038038279b8601fa14d4c92460eed5d63c024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb10bf37_daf71375",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-04-03T12:50:25Z",
+      "side": 1,
+      "message": "Right, I stuck with full bytes for now, since most of the time that\u0027s a bit faster to access. If we\u0027d ever need more bits then a flag/butfield makes definitely more sense.",
+      "revId": "34f038038279b8601fa14d4c92460eed5d63c024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
