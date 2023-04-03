@@ -130,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f91dfd50_2d58114e",
+        "filename": "test/mjsunit/wasm/gc-casts-invalid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-03T12:23:26Z",
+      "side": 1,
+      "message": "Thanks, I renamed the parameter in `Peek` in the decoder now. I think, this is the second time I misunderstood this index. 😊",
+      "parentUuid": "f3edae89_f17a93cd",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 52
+      },
+      "revId": "7c2326c6e7d7af3f065bd54be6e19c8d5a28a0ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33f86d26_cc1bc0d2",
