@@ -33,6 +33,115 @@
       "message": "PTAL.",
       "revId": "c676a3bab421670a98fcd256a507583269d8c233",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e76a57_d6f74ed0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-03T10:09:05Z",
+      "side": 1,
+      "message": "LGTM with a few nits.",
+      "revId": "c676a3bab421670a98fcd256a507583269d8c233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1153bc1f_14ca934f",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-03T10:09:05Z",
+      "side": 1,
+      "message": "This is pretty much just the reverse of the line above. What should it guard against? If it\u0027s an overflow check, could we instead do ```\nDCHECK_LE(static_cast\u003cuint64_t\u003e(length) * element_size,\n           std::numeric_limits\u003cuint32_t\u003e::max());\n```\nwhich makes it more explicit?",
+      "range": {
+        "startLine": 871,
+        "startChar": 4,
+        "endLine": 871,
+        "endChar": 54
+      },
+      "revId": "c676a3bab421670a98fcd256a507583269d8c233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "941b1b83_36382a3b",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-03T10:09:05Z",
+      "side": 1,
+      "message": "How is this done lazily? Don\u0027t we just call it for any non-numeric type in line 915? Also `if needed`: In which cases is it not needed?\nI\u0027m a bit unsure if I understand the comment.",
+      "range": {
+        "startLine": 911,
+        "startChar": 7,
+        "endLine": 911,
+        "endChar": 55
+      },
+      "revId": "c676a3bab421670a98fcd256a507583269d8c233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f5cb53_cd9cc248",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5947,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-03T10:09:05Z",
+      "side": 1,
+      "message": "Should this be `DropValues(4);`?",
+      "range": {
+        "startLine": 5947,
+        "startChar": 4,
+        "endLine": 5947,
+        "endChar": 46
+      },
+      "revId": "c676a3bab421670a98fcd256a507583269d8c233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df53dfe3_cc2cc96b",
+        "filename": "test/mjsunit/wasm/array-bulk-operations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-03T10:09:05Z",
+      "side": 1,
+      "message": "Unused?",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 66
+      },
+      "revId": "c676a3bab421670a98fcd256a507583269d8c233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
