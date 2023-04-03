@@ -5,6 +5,8 @@
 #ifndef INCLUDE_V8_UNWINDER_H_
 #define INCLUDE_V8_UNWINDER_H_
 
+#include <sys/types.h>
+
 #include <memory>
 
 #include "v8-embedder-state-scope.h"  // NOLINT(build/include_directory)
@@ -33,7 +35,7 @@ struct V8_EXPORT RegisterState {
 };
 
 // A StateTag represents a possible state of the VM.
-enum StateTag : int {
+enum StateTag : uint16_t {
   JS,
   GC,
   PARSER,
