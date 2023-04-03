@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe994286_a4d6a600",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-03T08:21:50Z",
+      "side": 1,
+      "message": "Note that all these builders don\u0027t use the goma recipe module, because they don\u0027t build. So this is just a dead config variable, which isn\u0027t ideal, but it\u0027s also not very harmful. I assume at some point soon the default for use_goma on the recipe side could be set to False if it isn\u0027t already? If it is, we could also stop setting this property.",
+      "range": {
+        "startLine": 9,
+        "startChar": 48,
+        "endLine": 9,
+        "endChar": 99
+      },
+      "revId": "2bb3787b549a2934a3c472aecef64b099b1bf2ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e2e7f66_c5325fd2",
+        "filename": "builders/integration.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-03T08:21:50Z",
+      "side": 1,
+      "message": "I guess in a follow up you could also make RECLIENT.DEFAULT the default within v8_builder, so that we don\u0027t need that either. I think we only need the case where reclient is switched off on a few builders.",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 42
+      },
+      "revId": "2bb3787b549a2934a3c472aecef64b099b1bf2ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
