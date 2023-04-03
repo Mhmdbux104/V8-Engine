@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0d28669_efbe3835",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6083,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-03T14:08:59Z",
+      "side": 1,
+      "message": "Yeah, the \"clean\" alternative would be to have a second predecessor count table for the peeled iteration, but that has much higher memory overhead than the vector...",
+      "parentUuid": "07efaa4f_673eac5b",
+      "range": {
+        "startLine": 6083,
+        "startChar": 10,
+        "endLine": 6083,
+        "endChar": 42
+      },
+      "revId": "6188cf4b8d42df53e79843f2e1b30e1b630b038e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "408995e2_a5351358",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-03T14:02:17Z",
       "side": 1,
       "message": "what does `continue` do? Jump to the \"real\" JumpLoop? Will there be irreducibility issue then?",
+      "range": {
+        "startLine": 6121,
+        "startChar": 63,
+        "endLine": 6121,
+        "endChar": 77
+      },
+      "revId": "6188cf4b8d42df53e79843f2e1b30e1b630b038e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "846a89bb_76ee7374",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6121,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-03T14:08:59Z",
+      "side": 1,
+      "message": "I think that\u0027s fine. We always have a single `JumpLoop`, and `continue` jumps to it. (Otherwise, we would already have issues with more complex loop phis, and the loop analysis would become more complex because you could never be sure which `JumpLoop` is the last one). For the peeled iteration `JumpLoop` will become a merge point for all of the predecessors. That\u0027s just what happened kind of naturally, so we happen to end up with exactly two predecessors.",
+      "parentUuid": "408995e2_a5351358",
       "range": {
         "startLine": 6121,
         "startChar": 63,
