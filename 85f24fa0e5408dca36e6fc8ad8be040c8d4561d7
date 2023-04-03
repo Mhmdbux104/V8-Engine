@@ -51,6 +51,24 @@
       "parentUuid": "b1d7401c_98a83f9c",
       "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6428d369_c6ba0d1c",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-03T10:50:38Z",
+      "side": 1,
+      "message": "1) I\u0027m afraid that reordering in `embedded-file-writer.cc` is too late because it\u0027ll break PC-relative jumps/calls between builtins. I\u0027d suggest to apply reordering in `SetupIsolateDelegate::SetupBuiltinsInternal()`.\nYes, by \"script\" I meant a simple file with something like \n```\n...\nCall_ReceiverIsAny 1234\nCallVarargs 456\nFastNewObject 17890\n...\n```\nwhere numbers are code object sizes that\u0027ll make the code objects properly laid out in memory taking into account page boundaries, etc.\n`mksnapshot` will read it line by line and call respective `SetupIsolateDelegate::BuildXXX()` function. \n\n2) Yes. Given that there will be no gaps between builtins in the embedded code blob, just a simple global\n```\nstd::map\u003cuint32_t, Builtin\u003e map \u003d {\n  ...\n  {offset1, Builtin::kFoo},\n  ...\n};\n```\nand `map.upper_bound(offset)` should work just fine. The reason I\u0027m suggesting using offsets instead of Address is that this table will work both for the main embedded code blob and for the remapped one.\n\n3) I added comments there. Given that for getting hints we\u0027d need both instrumented builtins AND the sizes, in case `v8_enable_builtins_profiling` is enabled we could have called `run_mksnapshot` twice: first with `--turbo_log_builtins_static_data` and second with `--turbo-profiling`. That way we\u0027ll have builtin sizes without instrumentation (for further feeding to the sorting script) and instrumented binaries.\n\nIf all the above makes sense for you, we can discuss `combine_hints.py` in the design doc.\nThe handwavy idea is that CFG structure plus the processed `xxx.profile` file give us a notion of fast path in the CFG, so if we knew which builtin is called from which block then we can figure out the expected \"hotness\" of a particular builtin call. We don\u0027t even need to have a precise execution counts for this.",
+      "parentUuid": "936774f4_66fb9bb6",
+      "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
