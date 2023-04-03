@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a05d62b_677a9e43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-04-03T21:07:56Z",
+      "side": 1,
+      "message": "Hi Igor and Victor, \n\nNode.js has rectally picked up this change and it\u0027s causing intermittent timeouts on certain test cases on PPC and S390. It seems to be related to a deadlock caused during GC and concurrent baseline compilation and goes away if it\u0027s turned off. No V8 tests are failing and only Node tests are effected. Here is a trace on the thread running V8:\n```\n#0 pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libpthread.so.0 \n#1 v8::internal::CollectionBarrier::AwaitCollectionBackground(v8::internal::LocalHeap*) ()\n#2 v8::internal::LocalHeap::PerformCollectionAndAllocateAgain(int, v8::internal::AllocationType, v8::internal::AllocationOrigin, v8::internal::AllocationAlignment) ()\n#3 v8::internal::LocalFactory::AllocateRaw(int, v8::internal::AllocationType, v8::internal::AllocationAlignment) ()\n#4 v8::internal::FactoryBase\u003cv8::internal::LocalFactory\u003e::AllocateRaw(int, v8::internal::AllocationType, v8::internal::AllocationAlignment) ()\n#5 v8::internal::FactoryBase\u003cv8::internal::LocalFactory\u003e::AllocateRawWithImmortalMap(int, v8::internal::AllocationType, v8::internal::Map, v8::internal::AllocationAlignment)\n#6 v8::internal::FactoryBase\u003cv8::internal::LocalFactory\u003e::NewByteArray(int, v8::internal::AllocationType) ()\n#7 v8::internal::baseline::BaselineCompiler::Build(v8::internal::LocalIsolate*) ()\n#8 v8::internal::baseline::ConcurrentBaselineCompiler::JobDispatcher::Run(v8::JobDelegate*) ()\n#9 v8::platform::DefaultJobWorker::Run() ()\n#10 node::(anonymous namespace)::PlatformWorkerThread(void*) ()\n#11 start_thread () from /lib64/libpthread.so.0\n#12 thread_start () from /lib64/libc.so.6\n```\nWould you have any suggestions on how to resolve this?",
+      "revId": "b8bef82b1ab6555b4a4c0f77d91b975cde636ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
