@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdbf6dba_f068c3f7",
+        "filename": "tools/builtins-pgo/profile_only.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-03T10:36:51Z",
+      "side": 1,
+      "message": "Asked on wrong CL before. Why do we need this? Isn\u0027t this mandatory?",
+      "range": {
+        "startLine": 25,
+        "startChar": 24,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "ae325431d78a24686d71703e9c832675280f982e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
