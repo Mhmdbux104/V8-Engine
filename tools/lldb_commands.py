@@ -31,8 +31,8 @@ def no_arg_cmd(debugger, cmd):
   kNoResult = 0x1001
   error = evaluate_result.GetError()
   if error.fail and error.value != kNoResult:
-      print("Failed to evaluate command {} :".format(cmd))
-      print(error.description)
+    print("Failed to evaluate command {} :".format(cmd))
+    print(error.description)
   else:
     print("")
 
@@ -50,10 +50,25 @@ def job(debugger, param, *args):
   """Print a v8 heap object"""
   ptr_arg_cmd(debugger, 'job', param, "_v8_internal_Print_Object({})")
 
+
+def jh(debugger, param, *args):
+  """Print v8::internal::Handle value"""
+  ptr_arg_cmd(
+      debugger, 'jh', param,
+      "_v8_internal_Print_Object(*(v8::internal::Object**)({}.location_))")
+
+
 def jlh(debugger, param, *args):
   """Print v8::Local handle value"""
-  ptr_arg_cmd(debugger, 'jlh', param,
-              "_v8_internal_Print_Object(*(v8::internal::Object**)({}.val_))")
+  ptr_arg_cmd(
+      debugger, 'jlh', param,
+      "_v8_internal_Print_Object(*(v8::internal::Object**)({}.location_))")
+
+
+def jl(debugger, param, *args):
+  """Print v8::Local handle value"""
+  jlh(debugger, param, *args)
+
 
 def jco(debugger, param, *args):
   """Print the code object at the given pc (default: current pc)"""
