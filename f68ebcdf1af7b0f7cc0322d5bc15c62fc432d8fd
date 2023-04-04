@@ -16,6 +16,24 @@
       "message": "Hi @Tobias, you mentioned in the last meeting that we should avoid to mix up the deferred and no deferred blocks in the jump threading phase. I checked and found this optimization(https://chromium-review.googlesource.com/c/v8/v8/+/3858528) will cause a few deferred and no deferred blocks mix up when forward jump with gap moves instructions. Sorry for that, this is a fix patch, please take a look!",
       "revId": "f68ebcdf1af7b0f7cc0322d5bc15c62fc432d8fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff0179d_68adc878",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-04T15:26:23Z",
+      "side": 1,
+      "message": "After register allocation, I think it is fine to merge deferred and non-deferred blocks as long as the resulting block is marked as non-deferred. Before register allocation, merging them could cause worse register allocation decisions, so I think there we should avoid it.",
+      "parentUuid": "135fb118_a4ab0417",
+      "revId": "f68ebcdf1af7b0f7cc0322d5bc15c62fc432d8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
