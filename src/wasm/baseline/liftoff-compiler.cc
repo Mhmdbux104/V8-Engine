@@ -3441,6 +3441,12 @@ class LiftoffCompiler {
   }
 
   void MemoryGrow(FullDecoder* decoder, const Value& value, Value* result_val) {
+    // For testing the linux arm64 bot: Fail on native (non-simulator) arm64
+    // builds on Linux when executing the memory.grow opcode.
+#if V8_TARGET_ARCH_ARM64 && V8_HOST_ARCH_ARM64 && \
+    (V8_OS_LINUX && !V8_OS_ANDROID)
+    __ AssertUnreachable(AbortReason::kNoReason);
+#endif
     // Pop the input, then spill all cache registers to make the runtime call.
     LiftoffRegList pinned;
     LiftoffRegister input = pinned.set(__ PopToRegister());
