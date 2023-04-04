@@ -165,7 +165,7 @@ class FreeList {
 
   // Return the number of bytes available on the free list.
   size_t Available() {
-    DCHECK(available_ == SumFreeLists());
+    DCHECK(IsVeryLong() || available_ == SumFreeLists());
     return available_;
   }
 
