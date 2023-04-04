@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a19fb9e9_1de6fc5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-04-04T08:55:58Z",
+      "side": 1,
+      "message": "LGTM, thanks! Only a comment request and questions for my own understanding.",
+      "revId": "9b9676d8cbaf23749def5acbff57a224be2f2963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c451fc47_6fc45853",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-04-04T08:55:58Z",
+      "side": 1,
+      "message": "Nice for making the assumption explicit! Do you mind also adding a comment with the story from the chat to explain why it is here?",
+      "range": {
+        "startLine": 1286,
+        "startChar": 8,
+        "endLine": 1286,
+        "endChar": 22
+      },
+      "revId": "9b9676d8cbaf23749def5acbff57a224be2f2963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6791824a_ff89875c",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-04-04T08:55:58Z",
+      "side": 1,
+      "message": "Is it that `ConvertOrDeopt` only checks for Smi/HeapObject conversion currently and we plan to add more conversions to it in the future? If not, then I\u0027m somewhat surprised by the name, as it doesn\u0027t actually convert the input.",
+      "range": {
+        "startLine": 488,
+        "startChar": 19,
+        "endLine": 488,
+        "endChar": 33
+      },
+      "revId": "9b9676d8cbaf23749def5acbff57a224be2f2963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d59c6204_7e612c29",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-04-04T08:55:58Z",
+      "side": 1,
+      "message": "Q: this is the fix you discussed with Tobias over chat, right?",
+      "range": {
+        "startLine": 1350,
+        "startChar": 51,
+        "endLine": 1350,
+        "endChar": 62
+      },
+      "revId": "9b9676d8cbaf23749def5acbff57a224be2f2963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
