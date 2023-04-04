@@ -1190,6 +1190,18 @@ void SharedMacroAssemblerBase::S128Not(XMMRegister dst, XMMRegister src,
   }
 }
 
+void SharedMacroAssemblerBase::S256Not(YMMRegister dst, YMMRegister src,
+                                       YMMRegister scratch) {
+  ASM_CODE_COMMENT(this);
+  if (dst == src) {
+    vpcmpeqd(scratch, scratch, scratch);
+    vpxor(dst, dst, scratch);
+  } else {
+    vpcmpeqd(dst, dst, dst);
+    vpxor(dst, dst, src);
+  }
+}
+
 void SharedMacroAssemblerBase::S128Select(XMMRegister dst, XMMRegister mask,
                                           XMMRegister src1, XMMRegister src2,
                                           XMMRegister scratch) {
@@ -1209,6 +1221,18 @@ void SharedMacroAssemblerBase::S128Select(XMMRegister dst, XMMRegister mask,
     andps(dst, src1);
     orps(dst, scratch);
   }
+}
+
+void SharedMacroAssemblerBase::S256Select(YMMRegister dst, YMMRegister mask,
+                                          YMMRegister src1, YMMRegister src2,
+                                          YMMRegister scratch) {
+  ASM_CODE_COMMENT(this);
+  // v256.select = v256.or(v256.and(v1, c), v256.andnot(v2, c)).
+  // pandn(x, y) = !x & y, so we have to flip the mask and input.
+  CpuFeatureScope avx_scope(this, AVX);
+  vpandn(scratch, mask, src2);
+  vpand(dst, src1, mask);
+  vpor(dst, dst, scratch);
 }
 
 void SharedMacroAssemblerBase::S128Load8Splat(XMMRegister dst, Operand src,
