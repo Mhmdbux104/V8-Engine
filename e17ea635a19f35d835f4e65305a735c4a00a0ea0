@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ac655c_6af9b810",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-04-04T10:45:21Z",
+      "side": 1,
+      "message": "Nice! Thanks for the fix!",
+      "revId": "e17ea635a19f35d835f4e65305a735c4a00a0ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42958221_4a154ed5",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1520,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-04-04T10:45:21Z",
+      "side": 1,
+      "message": "Maybe remove this all together? See next comment.",
+      "range": {
+        "startLine": 1515,
+        "startChar": 0,
+        "endLine": 1520,
+        "endChar": 0
+      },
+      "revId": "e17ea635a19f35d835f4e65305a735c4a00a0ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7713873d_95c27415",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-04-04T10:45:21Z",
+      "side": 1,
+      "message": "Check if it is a heap number and do CompareRoot instead (which is cheaper).\nThis subsumes the first if.",
+      "range": {
+        "startLine": 1528,
+        "startChar": 0,
+        "endLine": 1531,
+        "endChar": 0
+      },
+      "revId": "e17ea635a19f35d835f4e65305a735c4a00a0ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
