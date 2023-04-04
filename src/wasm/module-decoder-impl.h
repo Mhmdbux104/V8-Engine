@@ -1653,19 +1653,29 @@ class ModuleDecoderImpl : public Decoder {
       section_iter.advance(true);
     }
 
-    if (ok() && validate_functions) {
-      // Pass nullptr for an "empty" filter function.
-      error_ = ValidateFunctions(module_.get(), enabled_features_, wire_bytes,
-                                 nullptr);
-    }
-
-    if (v8_flags.dump_wasm_module) DumpModule(wire_bytes);
-
+    // Check for module structure errors before validating function bodies, to
+    // produce consistent error message independent of whether validation
+    // happens here or later.
     if (section_iterator_decoder.failed()) {
       return section_iterator_decoder.toResult(nullptr);
     }
 
-    return FinishDecoding();
+    ModuleResult result = FinishDecoding();
+    if (result.failed()) return result;
+
+    if (ok() && validate_functions) {
+      // Pass nullptr for an "empty" filter function.
+      if (WasmError validation_error = ValidateFunctions(
+              module_.get(), enabled_features_, wire_bytes, nullptr)) {
+        // The error field is still read by {DumpModule}.
+        error_ = validation_error;
+        result = ModuleResult{validation_error};
+      }
+    }
+
+    if (v8_flags.dump_wasm_module) DumpModule(wire_bytes);
+
+    return result;
   }
 
   // Decodes a single anonymous function starting at {start_}.
