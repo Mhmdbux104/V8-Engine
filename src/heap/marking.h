@@ -9,6 +9,7 @@
 
 #include "src/base/atomic-utils.h"
 #include "src/common/globals.h"
+#include "src/heap/basic-memory-chunk.h"
 #include "src/objects/heap-object.h"
 #include "src/objects/map.h"
 #include "src/utils/utils.h"
@@ -107,6 +108,11 @@ class V8_EXPORT_PRIVATE MarkingBitmap final {
 
   V8_INLINE static constexpr MarkBitIndex AddressToIndex(Address address) {
     return (address & kPageAlignmentMask) >> kTaggedSizeLog2;
+  }
+
+  V8_INLINE static constexpr MarkBitIndex LimitAddressToIndex(Address address) {
+    if (IsAligned(address, BasicMemoryChunk::kAlignment)) return kLength;
+    return AddressToIndex(address);
   }
 
   V8_INLINE static constexpr CellIndex IndexToCell(MarkBitIndex index) {
