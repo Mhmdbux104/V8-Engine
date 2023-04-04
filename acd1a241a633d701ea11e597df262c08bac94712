@@ -16,6 +16,63 @@
       "message": "PTAL",
       "revId": "acd1a241a633d701ea11e597df262c08bac94712",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc2b24d_6eab1cb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-04-04T15:53:42Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "acd1a241a633d701ea11e597df262c08bac94712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac724b9_bc48890b",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1666,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-04-04T15:53:42Z",
+      "side": 1,
+      "message": "Can `ok()` ever return false if `result.failed()` was false before?",
+      "range": {
+        "startLine": 1666,
+        "startChar": 8,
+        "endLine": 1666,
+        "endChar": 16
+      },
+      "revId": "acd1a241a633d701ea11e597df262c08bac94712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7252a6d5_f1d2f753",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-04-04T15:53:42Z",
+      "side": 1,
+      "message": "Now we would not dump the module anymore if there is a decoding error in the header sections, would we?",
+      "revId": "acd1a241a633d701ea11e597df262c08bac94712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
