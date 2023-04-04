@@ -200,7 +200,7 @@ InspectedContext* V8InspectorImpl::getContext(int contextId) const {
 
 v8::MaybeLocal<v8::Context> V8InspectorImpl::contextById(int contextId) {
   InspectedContext* context = getContext(contextId);
-  return context ? context->context() : v8::MaybeLocal<v8::Context>();
+  return context ? context->context() : v8::Local<v8::Context>();
 }
 
 V8DebuggerId V8InspectorImpl::uniqueDebuggerId(int contextId) {

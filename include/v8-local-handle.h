@@ -342,8 +342,6 @@ class Local : public LocalBase<T> {
   friend class Global;
   template <class F>
   friend class Local;
-  template <class F>
-  friend class MaybeLocal;
   template <class F, class M>
   friend class Persistent;
   template <class F>
@@ -414,13 +412,13 @@ using Handle = Local<T>;
  * empty MaybeLocal is returned.
  */
 template <class T>
-class MaybeLocal {
+class MaybeLocal : private Local<T> {
  public:
-  V8_INLINE MaybeLocal() : local_() {}
+  V8_INLINE MaybeLocal() = default;
   template <class S>
-  V8_INLINE MaybeLocal(Local<S> that) : local_(that) {}
+  V8_INLINE MaybeLocal(Local<S> that) : Local<T>(that) {}
 
-  V8_INLINE bool IsEmpty() const { return local_.IsEmpty(); }
+  using Local<T>::IsEmpty;
 
   /**
    * Converts this MaybeLocal<> to a Local<>. If this MaybeLocal<> is empty,
@@ -428,7 +426,7 @@ class MaybeLocal {
    */
   template <class S>
   V8_WARN_UNUSED_RESULT V8_INLINE bool ToLocal(Local<S>* out) const {
-    *out = local_;
+    *out = *this;
     return !IsEmpty();
   }
 
@@ -438,7 +436,7 @@ class MaybeLocal {
    */
   V8_INLINE Local<T> ToLocalChecked() {
     if (V8_UNLIKELY(IsEmpty())) api_internal::ToLocalEmpty();
-    return local_;
+    return *this;
   }
 
   /**
@@ -447,11 +445,8 @@ class MaybeLocal {
    */
   template <class S>
   V8_INLINE Local<S> FromMaybe(Local<S> default_value) const {
-    return IsEmpty() ? default_value : Local<S>(local_);
+    return IsEmpty() ? default_value : Local<S>(*this);
   }
-
- private:
-  Local<T> local_;
 };
 
 /**

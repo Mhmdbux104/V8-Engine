@@ -103,8 +103,7 @@ class InjectedScript::ProtocolPromiseHandler {
     if (!response.IsSuccess()) return;
 
     v8::MaybeLocal<v8::Promise> originalPromise =
-        value->IsPromise() ? value.As<v8::Promise>()
-                           : v8::MaybeLocal<v8::Promise>();
+        value->IsPromise() ? value.As<v8::Promise>() : v8::Local<v8::Promise>();
     V8InspectorImpl* inspector = session->inspector();
     ProtocolPromiseHandler* handler = new ProtocolPromiseHandler(
         session, executionContextId, objectGroup, wrapMode, replMode,
