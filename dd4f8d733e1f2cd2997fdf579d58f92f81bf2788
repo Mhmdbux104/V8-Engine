@@ -16,6 +16,24 @@
       "message": "Should this be `access_mode`?",
       "revId": "dd4f8d733e1f2cd2997fdf579d58f92f81bf2788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88393ea6_e644f0a9",
+        "filename": "test/unittests/heap/bitmap-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-04T11:02:15Z",
+      "side": 1,
+      "message": "Yes, thanks",
+      "parentUuid": "4afad1ca_9338f23d",
+      "revId": "dd4f8d733e1f2cd2997fdf579d58f92f81bf2788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
