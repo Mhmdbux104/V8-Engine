@@ -884,12 +884,10 @@ inline void HandleFreeSpace(Address free_start, Address free_end, Heap* heap) {
   if (!heap->ShouldZapGarbage()) return;
   if (free_end == free_start) return;
   size_t size = static_cast<size_t>(free_end - free_start);
-  DCHECK(
-      heap->non_atomic_marking_state()
-          ->bitmap(Page::FromAddress(free_start))
-          ->AllBitsClearInRange(
-              Page::FromAddress(free_start)->AddressToMarkbitIndex(free_start),
-              Page::FromAddress(free_start)->AddressToMarkbitIndex(free_end)));
+  DCHECK(heap->non_atomic_marking_state()
+             ->bitmap(Page::FromAddress(free_start))
+             ->AllBitsClearInRange(MarkingBitmap::AddressToIndex(free_start),
+                                   MarkingBitmap::AddressToIndex(free_end)));
   AtomicZapBlock(free_start, size);
   heap->CreateFillerObjectAtSweeper(free_start, static_cast<int>(size));
 }
