@@ -4,6 +4,8 @@
 
 #include "src/heap/marking.h"
 
+#include "src/heap/memory-chunk-layout.h"
+
 namespace v8 {
 namespace internal {
 
