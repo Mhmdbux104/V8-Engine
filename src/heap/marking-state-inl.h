@@ -69,17 +69,17 @@ MarkingBitmap* MarkingState::bitmap(MemoryChunk* chunk) const {
 void MarkingState::IncrementLiveBytes(MemoryChunk* chunk, intptr_t by) {
   DCHECK_IMPLIES(V8_COMPRESS_POINTERS_8GB_BOOL,
                  IsAligned(by, kObjectAlignment8GbHeap));
-  chunk->live_byte_count_.fetch_add(by, std::memory_order_relaxed);
+  chunk->fields_.live_byte_count_.fetch_add(by, std::memory_order_relaxed);
 }
 
 intptr_t MarkingState::live_bytes(const MemoryChunk* chunk) const {
-  return chunk->live_byte_count_.load(std::memory_order_relaxed);
+  return chunk->fields_.live_byte_count_.load(std::memory_order_relaxed);
 }
 
 void MarkingState::SetLiveBytes(MemoryChunk* chunk, intptr_t value) {
   DCHECK_IMPLIES(V8_COMPRESS_POINTERS_8GB_BOOL,
                  IsAligned(value, kObjectAlignment8GbHeap));
-  chunk->live_byte_count_.store(value, std::memory_order_relaxed);
+  chunk->fields_.live_byte_count_.store(value, std::memory_order_relaxed);
 }
 
 MarkingBitmap* NonAtomicMarkingState::bitmap(MemoryChunk* chunk) const {
@@ -90,17 +90,17 @@ void NonAtomicMarkingState::IncrementLiveBytes(MemoryChunk* chunk,
                                                intptr_t by) {
   DCHECK_IMPLIES(V8_COMPRESS_POINTERS_8GB_BOOL,
                  IsAligned(by, kObjectAlignment8GbHeap));
-  chunk->live_byte_count_.fetch_add(by, std::memory_order_relaxed);
+  chunk->fields_.live_byte_count_.fetch_add(by, std::memory_order_relaxed);
 }
 
 intptr_t NonAtomicMarkingState::live_bytes(const MemoryChunk* chunk) const {
-  return chunk->live_byte_count_.load(std::memory_order_relaxed);
+  return chunk->fields_.live_byte_count_.load(std::memory_order_relaxed);
 }
 
 void NonAtomicMarkingState::SetLiveBytes(MemoryChunk* chunk, intptr_t value) {
   DCHECK_IMPLIES(V8_COMPRESS_POINTERS_8GB_BOOL,
                  IsAligned(value, kObjectAlignment8GbHeap));
-  chunk->live_byte_count_.store(value, std::memory_order_relaxed);
+  chunk->fields_.live_byte_count_.store(value, std::memory_order_relaxed);
 }
 
 MarkingBitmap* AtomicMarkingState::bitmap(MemoryChunk* chunk) const {
@@ -110,7 +110,7 @@ MarkingBitmap* AtomicMarkingState::bitmap(MemoryChunk* chunk) const {
 void AtomicMarkingState::IncrementLiveBytes(MemoryChunk* chunk, intptr_t by) {
   DCHECK_IMPLIES(V8_COMPRESS_POINTERS_8GB_BOOL,
                  IsAligned(by, kObjectAlignment8GbHeap));
-  chunk->live_byte_count_.fetch_add(by);
+  chunk->fields_.live_byte_count_.fetch_add(by);
 }
 
 }  // namespace internal

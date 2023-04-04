@@ -43,9 +43,11 @@ class LargePage : public MemoryChunk {
 
   HeapObject GetObject() const { return HeapObject::FromAddress(area_start()); }
 
-  LargePage* next_page() { return static_cast<LargePage*>(list_node_.next()); }
+  LargePage* next_page() {
+    return static_cast<LargePage*>(fields_.list_node_.next());
+  }
   const LargePage* next_page() const {
-    return static_cast<const LargePage*>(list_node_.next());
+    return static_cast<const LargePage*>(fields_.list_node_.next());
   }
 
   void ClearOutOfLiveRangeSlots(Address free_start);

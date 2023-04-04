@@ -275,21 +275,21 @@ class Page : public MemoryChunk {
   inline void MarkEvacuationCandidate();
   inline void ClearEvacuationCandidate();
 
-  Page* next_page() { return static_cast<Page*>(list_node_.next()); }
-  Page* prev_page() { return static_cast<Page*>(list_node_.prev()); }
+  Page* next_page() { return static_cast<Page*>(fields_.list_node_.next()); }
+  Page* prev_page() { return static_cast<Page*>(fields_.list_node_.prev()); }
 
   const Page* next_page() const {
-    return static_cast<const Page*>(list_node_.next());
+    return static_cast<const Page*>(fields_.list_node_.next());
   }
   const Page* prev_page() const {
-    return static_cast<const Page*>(list_node_.prev());
+    return static_cast<const Page*>(fields_.list_node_.prev());
   }
 
   template <typename Callback>
   inline void ForAllFreeListCategories(Callback callback) {
     for (int i = kFirstCategory;
          i < owner()->free_list()->number_of_categories(); i++) {
-      callback(categories_[i]);
+      callback(fields_.categories_[i]);
     }
   }
 
@@ -301,7 +301,7 @@ class Page : public MemoryChunk {
   }
 
   FreeListCategory* free_list_category(FreeListCategoryType type) {
-    return categories_[type];
+    return fields_.categories_[type];
   }
 
   V8_EXPORT_PRIVATE size_t ShrinkToHighWaterMark();
@@ -315,7 +315,9 @@ class Page : public MemoryChunk {
   void AllocateFreeListCategories();
   void ReleaseFreeListCategories();
 
-  ActiveSystemPages* active_system_pages() { return active_system_pages_; }
+  ActiveSystemPages* active_system_pages() {
+    return fields_.active_system_pages_;
+  }
 
   template <RememberedSetType remembered_set>
   void ClearTypedSlotsInFreeMemory(const TypedSlotSet::FreeRangesMap& ranges) {

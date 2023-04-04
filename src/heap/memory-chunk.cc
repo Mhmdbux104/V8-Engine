@@ -53,15 +53,15 @@ void MemoryChunk::DecrementWriteUnprotectCounterAndMaybeSetPermissions(
   DCHECK(owner_identity() == CODE_SPACE || owner_identity() == CODE_LO_SPACE);
   // Decrementing the write_unprotect_counter_ and changing the page
   // protection mode has to be atomic.
-  base::MutexGuard guard(page_protection_change_mutex_);
-  if (write_unprotect_counter_ == 0) {
+  base::MutexGuard guard(fields_.page_protection_change_mutex_);
+  if (fields_.write_unprotect_counter_ == 0) {
     // This is a corner case that may happen when we have a
     // CodeSpaceMemoryModificationScope open and this page was newly
     // added.
     return;
   }
-  write_unprotect_counter_--;
-  if (write_unprotect_counter_ == 0) {
+  fields_.write_unprotect_counter_--;
+  if (fields_.write_unprotect_counter_ == 0) {
     Address protect_start =
         address() + MemoryChunkLayout::ObjectStartOffsetInCodePage();
     size_t page_size = MemoryAllocator::GetCommitPageSize();
@@ -87,9 +87,9 @@ void MemoryChunk::SetCodeModificationPermissions() {
   DCHECK(owner_identity() == CODE_SPACE || owner_identity() == CODE_LO_SPACE);
   // Incrementing the write_unprotect_counter_ and changing the page
   // protection mode has to be atomic.
-  base::MutexGuard guard(page_protection_change_mutex_);
-  write_unprotect_counter_++;
-  if (write_unprotect_counter_ == 1) {
+  base::MutexGuard guard(fields_.page_protection_change_mutex_);
+  fields_.write_unprotect_counter_++;
+  if (fields_.write_unprotect_counter_ == 1) {
     Address unprotect_start =
         address() + MemoryChunkLayout::ObjectStartOffsetInCodePage();
     size_t page_size = MemoryAllocator::GetCommitPageSize();
@@ -125,24 +125,31 @@ PageAllocator::Permission DefaultWritableCodePermissions() {
 
 }  // namespace
 
+MemoryChunkFields::MemoryChunkFields(Heap* heap, BaseSpace* space, size_t size,
+                                     Address area_start, Address area_end,
+                                     Executability executable,
+                                     PageSize page_size)
+    : mutex_(new base::Mutex()),
+      shared_mutex_(new base::SharedMutex()),
+      page_protection_change_mutex_(new base::Mutex()),
+      code_object_registry_(space->identity() == CODE_SPACE
+                                ? new CodeObjectRegistry()
+                                : nullptr) {}
+
 MemoryChunk::MemoryChunk(Heap* heap, BaseSpace* space, size_t chunk_size,
                          Address area_start, Address area_end,
                          VirtualMemory reservation, Executability executable,
                          PageSize page_size)
     : BasicMemoryChunk(heap, space, chunk_size, area_start, area_end,
                        std::move(reservation)),
-      mutex_(new base::Mutex()),
-      shared_mutex_(new base::SharedMutex()),
-      page_protection_change_mutex_(new base::Mutex()),
-      code_object_registry_(owner()->identity() == CODE_SPACE
-                                ? new CodeObjectRegistry()
-                                : nullptr) {
+      fields_(heap, space, chunk_size, area_start, area_end, executable,
+              page_size) {
   DCHECK_NE(space->identity(), RO_SPACE);
 
   if (executable == EXECUTABLE) {
     SetFlag(IS_EXECUTABLE);
     if (heap->write_protect_code_memory()) {
-      write_unprotect_counter_ =
+      fields_.write_unprotect_counter_ =
           heap->code_space_memory_modification_scope_depth();
     } else if (!V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT) {
       size_t page_size = MemoryAllocator::GetCommitPageSize();
@@ -158,13 +165,13 @@ MemoryChunk::MemoryChunk(Heap* heap, BaseSpace* space, size_t chunk_size,
   }
 
   if (page_size == PageSize::kRegular) {
-    active_system_pages_ = new ActiveSystemPages;
-    active_system_pages_->Init(MemoryChunkLayout::kMemoryChunkHeaderSize,
-                               MemoryAllocator::GetCommitPageSizeBits(),
-                               size());
+    fields_.active_system_pages_ = new ActiveSystemPages;
+    fields_.active_system_pages_->Init(
+        MemoryChunkLayout::kMemoryChunkHeaderSize,
+        MemoryAllocator::GetCommitPageSizeBits(), size());
   } else {
     // We do not track active system pages for large pages.
-    active_system_pages_ = nullptr;
+    fields_.active_system_pages_ = nullptr;
   }
 
   // All pages of a shared heap need to be marked with this flag.
@@ -180,7 +187,8 @@ MemoryChunk::MemoryChunk(Heap* heap, BaseSpace* space, size_t chunk_size,
 
 size_t MemoryChunk::CommittedPhysicalMemory() const {
   if (!base::OS::HasLazyCommits() || IsLargePage()) return size();
-  return active_system_pages_->Size(MemoryAllocator::GetCommitPageSizeBits());
+  return fields_.active_system_pages_->Size(
+      MemoryAllocator::GetCommitPageSizeBits());
 }
 
 void MemoryChunk::SetOldGenerationPageFlags(bool is_marking) {
@@ -218,29 +226,29 @@ void MemoryChunk::SetYoungGenerationPageFlags(bool is_marking) {
 
 void MemoryChunk::ReleaseAllocatedMemoryNeededForWritableChunk() {
   DCHECK(SweepingDone());
-  if (mutex_ != nullptr) {
-    delete mutex_;
-    mutex_ = nullptr;
+  if (fields_.mutex_ != nullptr) {
+    delete fields_.mutex_;
+    fields_.mutex_ = nullptr;
   }
-  if (shared_mutex_) {
-    delete shared_mutex_;
-    shared_mutex_ = nullptr;
+  if (fields_.shared_mutex_) {
+    delete fields_.shared_mutex_;
+    fields_.shared_mutex_ = nullptr;
   }
-  if (page_protection_change_mutex_ != nullptr) {
-    delete page_protection_change_mutex_;
-    page_protection_change_mutex_ = nullptr;
+  if (fields_.page_protection_change_mutex_ != nullptr) {
+    delete fields_.page_protection_change_mutex_;
+    fields_.page_protection_change_mutex_ = nullptr;
   }
-  if (code_object_registry_ != nullptr) {
-    delete code_object_registry_;
-    code_object_registry_ = nullptr;
-  }
-
-  if (active_system_pages_ != nullptr) {
-    delete active_system_pages_;
-    active_system_pages_ = nullptr;
+  if (fields_.code_object_registry_ != nullptr) {
+    delete fields_.code_object_registry_;
+    fields_.code_object_registry_ = nullptr;
   }
 
-  possibly_empty_buckets_.Release();
+  if (fields_.active_system_pages_ != nullptr) {
+    delete fields_.active_system_pages_;
+    fields_.active_system_pages_ = nullptr;
+  }
+
+  fields_.possibly_empty_buckets_.Release();
   ReleaseSlotSet<OLD_TO_NEW>();
   ReleaseSlotSet<OLD_TO_OLD>();
   ReleaseSlotSet<OLD_TO_CODE>();
@@ -270,7 +278,7 @@ template V8_EXPORT_PRIVATE SlotSet* MemoryChunk::AllocateSlotSet<OLD_TO_CODE>();
 
 template <RememberedSetType type>
 SlotSet* MemoryChunk::AllocateSlotSet() {
-  return AllocateSlotSet(&slot_set_[type]);
+  return AllocateSlotSet(&fields_.slot_set_[type]);
 }
 
 SlotSet* MemoryChunk::AllocateSlotSet(SlotSet** slot_set) {
@@ -292,7 +300,7 @@ template void MemoryChunk::ReleaseSlotSet<OLD_TO_CODE>();
 
 template <RememberedSetType type>
 void MemoryChunk::ReleaseSlotSet() {
-  ReleaseSlotSet(&slot_set_[type]);
+  ReleaseSlotSet(&fields_.slot_set_[type]);
 }
 
 void MemoryChunk::ReleaseSlotSet(SlotSet** slot_set) {
@@ -310,7 +318,7 @@ template <RememberedSetType type>
 TypedSlotSet* MemoryChunk::AllocateTypedSlotSet() {
   TypedSlotSet* typed_slot_set = new TypedSlotSet(address());
   TypedSlotSet* old_value = base::AsAtomicPointer::Release_CompareAndSwap(
-      &typed_slot_set_[type], nullptr, typed_slot_set);
+      &fields_.typed_slot_set_[type], nullptr, typed_slot_set);
   if (old_value != nullptr) {
     delete typed_slot_set;
     typed_slot_set = old_value;
@@ -325,9 +333,9 @@ template void MemoryChunk::ReleaseTypedSlotSet<OLD_TO_SHARED>();
 
 template <RememberedSetType type>
 void MemoryChunk::ReleaseTypedSlotSet() {
-  TypedSlotSet* typed_slot_set = typed_slot_set_[type];
+  TypedSlotSet* typed_slot_set = fields_.typed_slot_set_[type];
   if (typed_slot_set) {
-    typed_slot_set_[type] = nullptr;
+    fields_.typed_slot_set_[type] = nullptr;
     delete typed_slot_set;
   }
 }
@@ -337,9 +345,9 @@ template InvalidatedSlots* MemoryChunk::AllocateInvalidatedSlots<OLD_TO_OLD>();
 
 template <RememberedSetType type>
 InvalidatedSlots* MemoryChunk::AllocateInvalidatedSlots() {
-  DCHECK_NULL(invalidated_slots_[type]);
-  invalidated_slots_[type] = new InvalidatedSlots();
-  return invalidated_slots_[type];
+  DCHECK_NULL(fields_.invalidated_slots_[type]);
+  fields_.invalidated_slots_[type] = new InvalidatedSlots();
+  return fields_.invalidated_slots_[type];
 }
 
 template void MemoryChunk::ReleaseInvalidatedSlots<OLD_TO_NEW>();
@@ -348,9 +356,9 @@ template void MemoryChunk::ReleaseInvalidatedSlots<OLD_TO_SHARED>();
 
 template <RememberedSetType type>
 void MemoryChunk::ReleaseInvalidatedSlots() {
-  if (invalidated_slots_[type]) {
-    delete invalidated_slots_[type];
-    invalidated_slots_[type] = nullptr;
+  if (fields_.invalidated_slots_[type]) {
+    delete fields_.invalidated_slots_[type];
+    fields_.invalidated_slots_[type] = nullptr;
   }
 }
 
@@ -446,8 +454,8 @@ bool MemoryChunk::RegisteredObjectWithInvalidatedSlots(HeapObject object) {
 
 bool MemoryChunk::HasRecordedSlots() const {
   for (int rs_type = 0; rs_type < NUMBER_OF_REMEMBERED_SET_TYPES; rs_type++) {
-    if (slot_set_[rs_type] || typed_slot_set_[rs_type] ||
-        invalidated_slots_[rs_type]) {
+    if (fields_.slot_set_[rs_type] || fields_.typed_slot_set_[rs_type] ||
+        fields_.invalidated_slots_[rs_type]) {
       return true;
     }
   }
@@ -456,58 +464,68 @@ bool MemoryChunk::HasRecordedSlots() const {
 }
 
 bool MemoryChunk::HasRecordedOldToNewSlots() const {
-  return slot_set_[OLD_TO_NEW] || typed_slot_set_[OLD_TO_NEW] ||
-         invalidated_slots_[OLD_TO_NEW];
+  return fields_.slot_set_[OLD_TO_NEW] || fields_.typed_slot_set_[OLD_TO_NEW] ||
+         fields_.invalidated_slots_[OLD_TO_NEW];
 }
 
 #ifdef DEBUG
 void MemoryChunk::ValidateOffsets(MemoryChunk* chunk) {
   // Note that we cannot use offsetof because MemoryChunk is not a POD.
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->slot_set_) - chunk->address(),
-            MemoryChunkLayout::kSlotSetOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->progress_bar_) - chunk->address(),
+  DCHECK_EQ(
+      reinterpret_cast<Address>(&chunk->fields_.slot_set_) - chunk->address(),
+      MemoryChunkLayout::kSlotSetOffset);
+  DCHECK_EQ(reinterpret_cast<Address>(&chunk->fields_.progress_bar_) -
+                chunk->address(),
             MemoryChunkLayout::kProgressBarOffset);
+  DCHECK_EQ(reinterpret_cast<Address>(&chunk->fields_.live_byte_count_) -
+                chunk->address(),
+            MemoryChunkLayout::kLiveByteCountOffset);
+  DCHECK_EQ(reinterpret_cast<Address>(&chunk->fields_.typed_slot_set_) -
+                chunk->address(),
+            MemoryChunkLayout::kTypedSlotSetOffset);
+  DCHECK_EQ(reinterpret_cast<Address>(&chunk->fields_.invalidated_slots_) -
+                chunk->address(),
+            MemoryChunkLayout::kInvalidatedSlotsOffset);
   DCHECK_EQ(
-      reinterpret_cast<Address>(&chunk->live_byte_count_) - chunk->address(),
-      MemoryChunkLayout::kLiveByteCountOffset);
-  DCHECK_EQ(
-      reinterpret_cast<Address>(&chunk->typed_slot_set_) - chunk->address(),
-      MemoryChunkLayout::kTypedSlotSetOffset);
-  DCHECK_EQ(
-      reinterpret_cast<Address>(&chunk->invalidated_slots_) - chunk->address(),
-      MemoryChunkLayout::kInvalidatedSlotsOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->mutex_) - chunk->address(),
-            MemoryChunkLayout::kMutexOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->shared_mutex_) - chunk->address(),
+      reinterpret_cast<Address>(&chunk->fields_.mutex_) - chunk->address(),
+      MemoryChunkLayout::kMutexOffset);
+  DCHECK_EQ(reinterpret_cast<Address>(&chunk->fields_.shared_mutex_) -
+                chunk->address(),
             MemoryChunkLayout::kSharedMutexOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->concurrent_sweeping_) -
+  DCHECK_EQ(reinterpret_cast<Address>(&chunk->fields_.concurrent_sweeping_) -
                 chunk->address(),
             MemoryChunkLayout::kConcurrentSweepingOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->page_protection_change_mutex_) -
-                chunk->address(),
-            MemoryChunkLayout::kPageProtectionChangeMutexOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->write_unprotect_counter_) -
-                chunk->address(),
-            MemoryChunkLayout::kWriteUnprotectCounterOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->external_backing_store_bytes_) -
-                chunk->address(),
-            MemoryChunkLayout::kExternalBackingStoreBytesOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->list_node_) - chunk->address(),
-            MemoryChunkLayout::kListNodeOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->categories_) - chunk->address(),
-            MemoryChunkLayout::kCategoriesOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->code_object_registry_) -
+  DCHECK_EQ(
+      reinterpret_cast<Address>(&chunk->fields_.page_protection_change_mutex_) -
+          chunk->address(),
+      MemoryChunkLayout::kPageProtectionChangeMutexOffset);
+  DCHECK_EQ(
+      reinterpret_cast<Address>(&chunk->fields_.write_unprotect_counter_) -
+          chunk->address(),
+      MemoryChunkLayout::kWriteUnprotectCounterOffset);
+  DCHECK_EQ(
+      reinterpret_cast<Address>(&chunk->fields_.external_backing_store_bytes_) -
+          chunk->address(),
+      MemoryChunkLayout::kExternalBackingStoreBytesOffset);
+  DCHECK_EQ(
+      reinterpret_cast<Address>(&chunk->fields_.list_node_) - chunk->address(),
+      MemoryChunkLayout::kListNodeOffset);
+  DCHECK_EQ(
+      reinterpret_cast<Address>(&chunk->fields_.categories_) - chunk->address(),
+      MemoryChunkLayout::kCategoriesOffset);
+  DCHECK_EQ(reinterpret_cast<Address>(&chunk->fields_.code_object_registry_) -
                 chunk->address(),
             MemoryChunkLayout::kCodeObjectRegistryOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->possibly_empty_buckets_) -
+  DCHECK_EQ(reinterpret_cast<Address>(&chunk->fields_.possibly_empty_buckets_) -
                 chunk->address(),
             MemoryChunkLayout::kPossiblyEmptyBucketsOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->active_system_pages_) -
+  DCHECK_EQ(reinterpret_cast<Address>(&chunk->fields_.active_system_pages_) -
                 chunk->address(),
             MemoryChunkLayout::kActiveSystemPagesOffset);
-  DCHECK_EQ(reinterpret_cast<Address>(&chunk->was_used_for_allocation_) -
-                chunk->address(),
-            MemoryChunkLayout::kWasUsedForAllocationOffset);
+  DCHECK_EQ(
+      reinterpret_cast<Address>(&chunk->fields_.was_used_for_allocation_) -
+          chunk->address(),
+      MemoryChunkLayout::kWasUsedForAllocationOffset);
 }
 #endif
 

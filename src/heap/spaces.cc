@@ -54,34 +54,34 @@ Page::Page(Heap* heap, BaseSpace* space, size_t size, Address area_start,
                   std::move(reservation), executable, PageSize::kRegular) {}
 
 void Page::AllocateFreeListCategories() {
-  DCHECK_NULL(categories_);
-  categories_ =
+  DCHECK_NULL(fields_.categories_);
+  fields_.categories_ =
       new FreeListCategory*[owner()->free_list()->number_of_categories()]();
   for (int i = kFirstCategory; i <= owner()->free_list()->last_category();
        i++) {
-    DCHECK_NULL(categories_[i]);
-    categories_[i] = new FreeListCategory();
+    DCHECK_NULL(fields_.categories_[i]);
+    fields_.categories_[i] = new FreeListCategory();
   }
 }
 
 void Page::InitializeFreeListCategories() {
   for (int i = kFirstCategory; i <= owner()->free_list()->last_category();
        i++) {
-    categories_[i]->Initialize(static_cast<FreeListCategoryType>(i));
+    fields_.categories_[i]->Initialize(static_cast<FreeListCategoryType>(i));
   }
 }
 
 void Page::ReleaseFreeListCategories() {
-  if (categories_ != nullptr) {
+  if (fields_.categories_ != nullptr) {
     for (int i = kFirstCategory; i <= owner()->free_list()->last_category();
          i++) {
-      if (categories_[i] != nullptr) {
-        delete categories_[i];
-        categories_[i] = nullptr;
+      if (fields_.categories_[i] != nullptr) {
+        delete fields_.categories_[i];
+        fields_.categories_[i] = nullptr;
       }
     }
-    delete[] categories_;
-    categories_ = nullptr;
+    delete[] fields_.categories_;
+    fields_.categories_ = nullptr;
   }
 }
 
@@ -434,8 +434,8 @@ int MemoryChunk::FreeListsLength() {
   int length = 0;
   for (int cat = kFirstCategory; cat <= owner()->free_list()->last_category();
        cat++) {
-    if (categories_[cat] != nullptr) {
-      length += categories_[cat]->FreeListLength();
+    if (fields_.categories_[cat] != nullptr) {
+      length += fields_.categories_[cat]->FreeListLength();
     }
   }
   return length;
