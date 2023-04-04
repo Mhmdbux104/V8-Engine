@@ -39,6 +39,30 @@
       },
       "revId": "41fdcd2255a916fb0747c3e2276f967177193442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "354e859a_c8fdbdbe",
+        "filename": "BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-04T14:32:09Z",
+      "side": 1,
+      "message": "Leaving this as is, as discussed offline.",
+      "parentUuid": "c1fe6b83_b11fb627",
+      "range": {
+        "startLine": 595,
+        "startChar": 39,
+        "endLine": 595,
+        "endChar": 42
+      },
+      "revId": "41fdcd2255a916fb0747c3e2276f967177193442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
