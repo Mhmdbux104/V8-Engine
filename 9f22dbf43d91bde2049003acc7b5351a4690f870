@@ -16,6 +16,23 @@
       "message": "PTAL, this is a mistake in https://chromium-review.googlesource.com/c/v8/v8/+/4381640 you reviewed.\n\nThanks",
       "revId": "9f22dbf43d91bde2049003acc7b5351a4690f870",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed87e05f_9ca373ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-04-04T08:58:42Z",
+      "side": 1,
+      "message": "LGTM, it slipped through indeed.",
+      "revId": "9f22dbf43d91bde2049003acc7b5351a4690f870",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
