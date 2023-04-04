@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40dacfa4_5887e5f6",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-04T20:23:55Z",
+      "side": 1,
+      "message": "This is what we can use this for.\n\nHowever, there\u0027s still one implicit assumption that `fields_` is the first field in the class and lives at offset 0.",
+      "range": {
+        "startLine": 120,
+        "startChar": 26,
+        "endLine": 120,
+        "endChar": 46
+      },
+      "revId": "a54ca00c529f1fad2396dcf72624356be940b9cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
