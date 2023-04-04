@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c61feabe_548a46ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-04T14:25:31Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "3e25f2e08cdd20548d12bf9af512e8c705ad6416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70ab766e_761806c3",
+        "filename": "src/heap/memory-chunk-layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-04T14:25:31Z",
+      "side": 1,
+      "message": "I think it would make more sense to rely on `__builtin_offsetof()` for the few offsets we want to expose (e.g. slot set and marking bitmap) and rely on `sizeof(MemoryChunk)` and friends for generating the layout. We can discuss this offline.\n\n(I don\u0027t think that\u0027s worse from an UB perspective than what we are doing right now.)",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 9
+      },
+      "revId": "3e25f2e08cdd20548d12bf9af512e8c705ad6416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
