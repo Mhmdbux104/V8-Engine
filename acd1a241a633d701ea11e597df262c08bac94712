@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4480bf9a_eb5e1959",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1666,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-04T16:00:42Z",
+      "side": 1,
+      "message": "Right, it can not. I refactored the code accordingly.",
+      "parentUuid": "7ac724b9_bc48890b",
+      "range": {
+        "startLine": 1666,
+        "startChar": 8,
+        "endLine": 1666,
+        "endChar": 16
+      },
+      "revId": "acd1a241a633d701ea11e597df262c08bac94712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7252a6d5_f1d2f753",
@@ -71,6 +95,24 @@
       "writtenOn": "2023-04-04T15:53:42Z",
       "side": 1,
       "message": "Now we would not dump the module anymore if there is a decoding error in the header sections, would we?",
+      "revId": "acd1a241a633d701ea11e597df262c08bac94712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "708cf29f_6ad99215",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-04T16:00:42Z",
+      "side": 1,
+      "message": "Good point. I moved `DumpModule` out of the decoder now so we pass in the `ok` status explicitly. This avoids writing the `error_` field above, and make the whole thing a bit nicer IMO.",
+      "parentUuid": "7252a6d5_f1d2f753",
       "revId": "acd1a241a633d701ea11e597df262c08bac94712",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
