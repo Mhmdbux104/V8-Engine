@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35428cdf_0e15c845",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4682,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-04-04T18:26:50Z",
+      "side": 1,
+      "message": "This method here seems to be dead code. Should we add a DCHECK instead of this branch here? Otherwise I am not sure whether it\u0027s better here to invoke IterateYoungRoots or IterateYoung. Would be nice if we could get rid of one or the other.",
+      "revId": "97c5e94fe03eb76e49cd0ab2082f71e97861aa37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
