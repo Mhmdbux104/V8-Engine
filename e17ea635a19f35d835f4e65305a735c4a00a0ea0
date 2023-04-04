@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8a426c_71617eb7",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1520,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-04T10:52:42Z",
+      "side": 1,
+      "message": "Good idea, done :)",
+      "parentUuid": "42958221_4a154ed5",
+      "range": {
+        "startLine": 1515,
+        "startChar": 0,
+        "endLine": 1520,
+        "endChar": 0
+      },
+      "revId": "e17ea635a19f35d835f4e65305a735c4a00a0ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7713873d_95c27415",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-04T10:45:21Z",
       "side": 1,
       "message": "Check if it is a heap number and do CompareRoot instead (which is cheaper).\nThis subsumes the first if.",
+      "range": {
+        "startLine": 1528,
+        "startChar": 0,
+        "endLine": 1531,
+        "endChar": 0
+      },
+      "revId": "e17ea635a19f35d835f4e65305a735c4a00a0ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25248ccc_0fd687ac",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-04T10:52:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7713873d_95c27415",
       "range": {
         "startLine": 1528,
         "startChar": 0,
