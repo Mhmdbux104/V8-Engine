@@ -105,6 +105,41 @@
       "parentUuid": "754bb0f8_f172f0a3",
       "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad59a132_f105648f",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-04T13:01:29Z",
+      "side": 1,
+      "message": "3) Good point! Deferring a block also affects code size (TurboFan tries to put gap moves there instead of hot branch). My gut feeling is that having a lot of deferred blocks can noticeably affect the code size compared to non-PGO build mode. I\u0027d say it\u0027s hard to predict. Multiply that by the effect of other optimizations that affect code sizes (for example, https://crrev.com/c/4317594).\n\n1) Indeed, the `FinalizeEmbeddedCodeTargets` will also fix up the builtin-to-builtin calls. So, reordering can be applied in `EmbeddedData::NewFromIsolate` too.\n\nRe \"script\" file format. IIUC we\u0027d like to avoid putting\n`LoadICTrampoline_Megamorphic` and `LoadIC_Megamorphic` into different pages to reduce the number of TLB misses, which means that we need full control of where to put certain builtin. Otherwise, we might have unexpected and unexplainable perf side effects after making changes in an unrelated builtin.\n\na) One way to achieve that would be to let `sort_builtins.py` know the exact builtin sizes on current platform and let it add some padding into builtins to ensure proper builtins layout in memory. So the idea was that the number in the \"script\" would mean the size of the builtin + padding.\nHowever, you are right, this approach will require running `sort_builtins.py` using builtin sizes with applied builtins PGO profile for each particular architecture.\n\nb) Another option, as you mentioned, would be to port C3 to C++ and run it in `mksnapshot` right before `FinalizeEmbeddedCodeTargets`, that way we\u0027d could collect builtin sizes and run C3 in one go at a cost of running C3 for every build with enabled PGO.\n\nSummary: I think now I\u0027m leaning towards (b) but given that you prepared the scripts already we can start with a less effective (a) for now. WDYT?",
+      "parentUuid": "887fda8e_be3e01a2",
+      "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4db4fb14_b7c43c9d",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-04T13:01:29Z",
+      "side": 1,
+      "message": "Thinking out loud... \n\nSpeaking of `FinalizeEmbeddedCodeTargets` and reloc info iteration, we can reconstruct the builtin-to-builtin call graph right from the reloc info. The only thing that\u0027s missing is the information about which call instruction was in the deferred block. \nWe can probably hook in here\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/code-generator.cc;l\u003d755?q\u003d%22AssembleArchInstruction(instr);%22\u0026ss\u003dchromium\n\nPros: C3 can be applied to ASM/CPP builtins too.",
+      "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
