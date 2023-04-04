@@ -259,6 +259,7 @@ class ConcurrentMarking::JobTaskMinor : public v8::JobTask {
 
 ConcurrentMarking::ConcurrentMarking(Heap* heap, WeakObjects* weak_objects)
     : heap_(heap), weak_objects_(weak_objects) {
+  static constexpr int kMaxConcurrentMarkingTasks = 4;
 #ifndef V8_ATOMIC_OBJECT_FIELD_WRITES
   // Concurrent marking requires atomic object field writes.
   CHECK(!v8_flags.concurrent_marking);
@@ -269,6 +270,7 @@ ConcurrentMarking::ConcurrentMarking(Heap* heap, WeakObjects* weak_objects)
   } else {
     max_tasks = v8_flags.concurrent_marking_max_worker_num;
   }
+  max_tasks = std::min(max_tasks, kMaxConcurrentMarkingTasks);
 
   task_state_.reserve(max_tasks + 1);
   for (int i = 0; i <= max_tasks; ++i) {

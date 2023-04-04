@@ -580,6 +580,7 @@ void ScavengerCollector::MergeSurvivingNewLargeObjects(
 }
 
 int ScavengerCollector::NumberOfScavengeTasks() {
+  static constexpr int kMaxScavengerTasks = 4;
   if (!v8_flags.parallel_scavenge) return 1;
   const int num_scavenge_tasks =
       static_cast<int>(
@@ -594,7 +595,7 @@ int ScavengerCollector::NumberOfScavengeTasks() {
     // Optimize for memory usage near the heap limit.
     tasks = 1;
   }
-  return tasks;
+  return std::min(tasks, kMaxScavengerTasks);
 }
 
 Scavenger::PromotionList::Local::Local(Scavenger::PromotionList* promotion_list)

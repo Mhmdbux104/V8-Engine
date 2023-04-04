@@ -328,13 +328,14 @@ int NumberOfAvailableCores() {
 }
 
 int NumberOfParallelCompactionTasks(Heap* heap) {
+  static constexpr int kMaxCompactionTasks = 4;
   int tasks = v8_flags.parallel_compaction ? NumberOfAvailableCores() : 1;
   if (!heap->CanPromoteYoungAndExpandOldGeneration(
           static_cast<size_t>(tasks * Page::kPageSize))) {
     // Optimize for memory usage near the heap limit.
     tasks = 1;
   }
-  return tasks;
+  return std::min(tasks, kMaxCompactionTasks);
 }
 }  // namespace
 
@@ -2660,7 +2661,8 @@ class ParallelClearingJob final : public v8::JobTask {
 
   size_t GetMaxConcurrency(size_t worker_count) const override {
     base::MutexGuard guard(&items_mutex_);
-    return items_.size();
+    static constexpr size_t kMaxClearingTasks = 4;
+    return std::min(items_.size(), kMaxClearingTasks);
   }
 
   void Add(std::unique_ptr<ClearingItem> item) {
@@ -4667,7 +4669,7 @@ class PointersUpdatingJob : public v8::JobTask {
   size_t GetMaxConcurrency(size_t worker_count) const override {
     size_t items = remaining_updating_items_.load(std::memory_order_relaxed);
     if (!v8_flags.parallel_pointer_update) return items > 0;
-    const size_t kMaxPointerUpdateTasks = 8;
+    const size_t kMaxPointerUpdateTasks = 4;
     size_t max_concurrency = std::min<size_t>(kMaxPointerUpdateTasks, items);
     DCHECK_IMPLIES(items > 0, max_concurrency > 0);
     return max_concurrency;

@@ -565,7 +565,7 @@ class MarkCompactCollector final : public CollectorBase {
 // Collector for young-generation only.
 class MinorMarkCompactCollector final : public CollectorBase {
  public:
-  static constexpr size_t kMaxParallelTasks = 8;
+  static constexpr size_t kMaxParallelTasks = 4;
 
   static MinorMarkCompactCollector* From(CollectorBase* collector) {
     return static_cast<MinorMarkCompactCollector*>(collector);
