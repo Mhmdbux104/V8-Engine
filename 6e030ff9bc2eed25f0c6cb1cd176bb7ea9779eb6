@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16488fae_29a55ba6",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4592,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-04T12:09:23Z",
+      "side": 0,
+      "message": "what was this code even testing?!",
+      "range": {
+        "startLine": 4592,
+        "startChar": 9,
+        "endLine": 4592,
+        "endChar": 13
+      },
+      "revId": "6e030ff9bc2eed25f0c6cb1cd176bb7ea9779eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
