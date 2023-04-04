@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e25256_3b631a1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-04T15:21:49Z",
+      "side": 1,
+      "message": "This works without changing MaybeLocal.\nI tested it with gdb/lldb, on ToT and before 4335544.",
+      "revId": "b45269adbfde5629dafbedde7852c9600e7493e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
