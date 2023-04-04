@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "41fdcd2255a916fb0747c3e2276f967177193442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1fe6b83_b11fb627",
+        "filename": "BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-04-04T13:54:05Z",
+      "side": 1,
+      "message": "nit: Extract this into a `pgo_profile_arch` and construct `v8_builtins_profiling_log_file` outside the if-else block.",
+      "range": {
+        "startLine": 595,
+        "startChar": 39,
+        "endLine": 595,
+        "endChar": 42
+      },
+      "revId": "41fdcd2255a916fb0747c3e2276f967177193442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
