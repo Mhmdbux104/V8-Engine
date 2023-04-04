@@ -294,8 +294,8 @@ void HeapVerification::Verify() {
   // TODO(v8:13257): Currently we don't iterate through the stack conservatively
   // when verifying the heap.
   VerifyPointersVisitor visitor(heap());
-  heap()->IterateRoots(&visitor,
-                       base::EnumSet<SkipRoot>{SkipRoot::kConservativeStack});
+  heap()->IterateRootsIncludingClients(
+      &visitor, base::EnumSet<SkipRoot>{SkipRoot::kConservativeStack});
 
   if (!isolate()->context().is_null() &&
       !isolate()->raw_native_context().is_null()) {
