@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3127d517_0646b264",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-04T14:27:19Z",
+      "side": 1,
+      "message": "Sam, this is a copy of your CL with the changes to `liftoff-compiler.cc` removed. It still passes on the new bots. Is that because the semantics of partial out-of-bounds writes is undefined, so it just happens to trigger the trap handler on our hardware?\n\nIf so, can we detect this at runtime and rely on this behavior?",
+      "revId": "8d29f28f10d47b93b2fab6f59ca92d105512594b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
