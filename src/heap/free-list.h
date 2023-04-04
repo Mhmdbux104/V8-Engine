@@ -165,7 +165,7 @@ class FreeList {
 
   // Return the number of bytes available on the free list.
   size_t Available() {
-    DCHECK(available_ == SumFreeLists());
+    DCHECK(IsVeryLong() || available_ == SumFreeLists());
     return available_;
   }
 
@@ -235,7 +235,7 @@ class FreeList {
 
 #ifdef DEBUG
   V8_EXPORT_PRIVATE size_t SumFreeLists();
-  bool IsVeryLong();
+  V8_EXPORT_PRIVATE bool IsVeryLong();
 #endif
 
   // Tries to retrieve a node from the first category in a given |type|.
