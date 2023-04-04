@@ -63,6 +63,30 @@
       },
       "revId": "b27bc73d55e6a0cfd68f33c59f7afb51d33acf0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b58ec0_72b03ef8",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 2315,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-04T06:59:40Z",
+      "side": 1,
+      "message": "Thanks for your suggestion, I will survey on `embedded_variant`.",
+      "parentUuid": "c1b11fe8_6b6444b3",
+      "range": {
+        "startLine": 2315,
+        "startChar": 4,
+        "endLine": 2315,
+        "endChar": 32
+      },
+      "revId": "b27bc73d55e6a0cfd68f33c59f7afb51d33acf0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

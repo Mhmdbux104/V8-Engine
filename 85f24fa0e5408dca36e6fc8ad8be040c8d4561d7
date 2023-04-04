@@ -69,6 +69,24 @@
       "parentUuid": "936774f4_66fb9bb6",
       "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "754bb0f8_f172f0a3",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-04T06:59:40Z",
+      "side": 1,
+      "message": "Thanks for the clarification, but I still have some questions would like to check with you.\n\n1) I found `mksnapshot` will call `FinalizeEmbeddedCodeTargets` before invoke `EmbeddedFileWriter::WriteCodeSection`, It looks like it will patch code which call or jump to another builtin with new relocation info. I understand that you may concern on it because it may miss some corner case, is it right?\n\nI\u0027m confused about the format of the script file. In my mind it should looks like:\n```\nbuiltin_order,LoadICBaseline,368 \nbuiltin_order,LoadIC,364\nbuiltin_order,LoadICTrampoline_Megamorphic,369\nbuiltin_order,LoadIC_Megamorphic,365\n```\nEach line may represent a order of a builtin. It means `LoadICBaseline` should be put before `LoadIC`.\nI\u0027m not very clear about why you feed the size information into `mksnapshot`. Did you want to run `sort_builtin.py` inside `mksnapshot` or embed C3 algroithm into c++, is my understand right? Or you example is also means `Call_ReceiverIsAny` should be put before `CallVarargs`.\n\n2) Got it, thanks!\n\n3) I didn\u0027t be notified by your previous comment in the design doc, I just notice it now, based on it you may perfer to get the percise builtins size after feed the branch defer hint (it\u0027s the finnal step for recompilation v8), I understand that you may think branch defer hint may influence alignment and padding, which may influence code size too. I think we may ignore it because it may not bring a huge code size change, is it right? \nIf the assumption make sense, we could get the builtin size with the builtin call graph at the same time, like we discussed in another comment whne we run mksnapshot twice with `v8_enable_builtins_profiling` flag, in that way, we could run `sort_builtins.py` and \u0027get_hint.py\u0027 together, otherwise we have to add a step in the final compilation of V8 to sort builtins(like run `sort_builtin.py` spearated or embed C3 into C++ code).\nI will update the workflow in the design doc, PTAL.",
+      "parentUuid": "6428d369_c6ba0d1c",
+      "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
