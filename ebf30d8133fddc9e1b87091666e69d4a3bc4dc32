@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e53649_bee5f563",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-04T17:57:57Z",
+      "side": 1,
+      "message": "Drive-by: If that\u0027s the only reason for moving the field back then this mid-initialization GC could have been handled in `InstructionStream::Relocate()` by checking if the unchecked_code() value is a Smi.",
+      "revId": "ebf30d8133fddc9e1b87091666e69d4a3bc4dc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
