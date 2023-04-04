@@ -16,6 +16,69 @@
       "message": "PTAL, as discussed",
       "revId": "42e9ab980cf5fc8b3eb20e1817529f95597065d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ce9afbd_35740f76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-04T06:30:15Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "42e9ab980cf5fc8b3eb20e1817529f95597065d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27dd7f1b_b7aa4d34",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-04T06:30:15Z",
+      "side": 1,
+      "message": "`GetInt32` will set a Int32 hint for `value`, which sounds unexpected for a call to GetFloat64ForToNumber... That being said, in the graph, there will effectively be a Tagged-\u003eInt32 conversion for value, so it\u0027s probably ok to leave this GetInt32 there. But we could think about improving that by inserting a new SmiToFloat64 node or something like that.",
+      "range": {
+        "startLine": 942,
+        "startChar": 17,
+        "endLine": 942,
+        "endChar": 45
+      },
+      "revId": "42e9ab980cf5fc8b3eb20e1817529f95597065d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53771d28_a53dd45d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-04T06:30:15Z",
+      "side": 1,
+      "message": "I guess you can static_assert here as well, no?",
+      "range": {
+        "startLine": 1209,
+        "startChar": 2,
+        "endLine": 1209,
+        "endChar": 8
+      },
+      "revId": "42e9ab980cf5fc8b3eb20e1817529f95597065d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
