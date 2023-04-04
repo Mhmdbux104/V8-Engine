@@ -87,6 +87,24 @@
       "parentUuid": "6428d369_c6ba0d1c",
       "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "887fda8e_be3e01a2",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-04T09:02:50Z",
+      "side": 1,
+      "message": "My question about 1) came from that I\u0027m thinking about another optimization, it\u0027s dependent on these reloacation info, if these relocation info don\u0027t cover all the call to another builtin, I may have to find another way to achieve it. \nAt this CL, I found it\u0027s OK to use these relocation info to patch code of all the builtins, because it pass all the test, so I suppose which means it may not miss builtin call, but if there are any potential case, could you please show me some examples, which may help me a lot in another optimization, thanks!",
+      "parentUuid": "754bb0f8_f172f0a3",
+      "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
