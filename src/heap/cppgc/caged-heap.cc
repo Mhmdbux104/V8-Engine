@@ -54,9 +54,10 @@ VirtualMemory ReserveCagedHeap(PageAllocator& platform_allocator) {
     // compression.
     // TODO(chromium:1325007): Provide API in PageAllocator to left trim
     // allocations and return the half of the reservation back to the OS.
-    static constexpr size_t kTryReserveSize = 2 * kCagedHeapReservationSize;
+    // DRAFT: Reserve a large enough region for 3-bit shift to work.
+    static constexpr size_t kTryReserveSize = static_cast<size_t>(32) * kGB;
     static constexpr size_t kTryReserveAlignment =
-        2 * kCagedHeapReservationAlignment;
+        static_cast<size_t>(32) * kGB;
 #else   // !defined(CPPGC_POINTER_COMPRESSION)
     static constexpr size_t kTryReserveSize = kCagedHeapReservationSize;
     static constexpr size_t kTryReserveAlignment =
@@ -92,7 +93,8 @@ CagedHeap::CagedHeap(PageAllocator& platform_allocator)
   using CagedAddress = CagedHeap::AllocatorType::Address;
 
 #if defined(CPPGC_POINTER_COMPRESSION)
-  static constexpr size_t kBaseOffset = kCagedHeapReservationSize;
+  // DRAFT: Pick a base offset conducive to 3-bit shift.
+  static constexpr size_t kBaseOffset = static_cast<size_t>(16) * kGB;
 #else   // !defined(CPPGC_POINTER_COMPRESSION)
   static constexpr size_t kBaseOffset = 0;
 #endif  //! defined(CPPGC_POINTER_COMPRESSION)

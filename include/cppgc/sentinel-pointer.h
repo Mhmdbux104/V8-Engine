@@ -13,7 +13,7 @@ namespace internal {
 // Special tag type used to denote some sentinel member. The semantics of the
 // sentinel is defined by the embedder.
 struct SentinelPointer {
-  static constexpr intptr_t kSentinelValue = 0b10;
+  static constexpr intptr_t kSentinelValue = 0b1000;
   template <typename T>
   operator T*() const {
     return reinterpret_cast<T*>(kSentinelValue);
