@@ -186,17 +186,10 @@ int TieringManager::InterruptBudgetFor(Isolate* isolate, JSFunction function) {
 }
 
 // static
-int TieringManager::InitialInterruptBudget() {
-  return V8_LIKELY(v8_flags.lazy_feedback_allocation)
-             ? v8_flags.interrupt_budget_for_feedback_allocation
-             : v8_flags.interrupt_budget;
-}
+int TieringManager::InitialInterruptBudget() { return 0; }
 
 // static
-int TieringManager::OsrTierupWeight() {
-  return static_cast<int>(static_cast<double>(v8_flags.interrupt_budget) /
-                          v8_flags.osr_to_tierup);
-}
+int TieringManager::OsrTierupWeight() { return v8_flags.osr_to_tierup; }
 
 namespace {
 
