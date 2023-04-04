@@ -177,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f3702ba_eb095ed5",
+        "filename": "test/mjsunit/wasm/gc-casts-subtypes.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-04T10:07:23Z",
+      "side": 1,
+      "message": "resolved",
+      "parentUuid": "33f86d26_cc1bc0d2",
+      "range": {
+        "startLine": 397,
+        "startChar": 10,
+        "endLine": 397,
+        "endChar": 25
+      },
+      "revId": "7c2326c6e7d7af3f065bd54be6e19c8d5a28a0ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "219f3ac2_842e681a",
@@ -190,6 +214,30 @@
       "writtenOn": "2023-03-31T14:16:54Z",
       "side": 1,
       "message": "These tests are based on using `wasm-as`. I\u0027d prefer to wait for binaryen supporting the new instruction and then updating these tests based on the `.wat` file.",
+      "range": {
+        "startLine": 127,
+        "startChar": 5,
+        "endLine": 127,
+        "endChar": 20
+      },
+      "revId": "7c2326c6e7d7af3f065bd54be6e19c8d5a28a0ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e82fb9e3_7663734d",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wasm.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-04T10:07:23Z",
+      "side": 1,
+      "message": "resolved",
+      "parentUuid": "219f3ac2_842e681a",
       "range": {
         "startLine": 127,
         "startChar": 5,
