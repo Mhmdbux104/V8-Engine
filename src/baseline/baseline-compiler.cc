@@ -610,20 +610,14 @@ void BaselineCompiler::UpdateInterruptBudgetAndJumpToLabel(
   if (label) __ Jump(label);
 }
 
-void BaselineCompiler::UpdateInterruptBudgetAndDoInterpreterJump() {
-  int weight = v8_flags.increase_budget_forward_jump
-                   ? (iterator().GetRelativeJumpTargetOffset() -
-                      iterator().current_bytecode_size_without_prefix())
-                   : 0;
-  UpdateInterruptBudgetAndJumpToLabel(weight, BuildForwardJumpLabel(), nullptr);
-}
+void BaselineCompiler::DoInterpreterJump() { __ Jump(BuildForwardJumpLabel()); }
 
 void BaselineCompiler::UpdateInterruptBudgetAndDoInterpreterJumpIfRoot(
     RootIndex root) {
   Label dont_jump;
   __ JumpIfNotRoot(kInterpreterAccumulatorRegister, root, &dont_jump,
                    Label::kNear);
-  UpdateInterruptBudgetAndDoInterpreterJump();
+  DoInterpreterJump();
   __ Bind(&dont_jump);
 }
 
@@ -632,7 +626,7 @@ void BaselineCompiler::UpdateInterruptBudgetAndDoInterpreterJumpIfNotRoot(
   Label dont_jump;
   __ JumpIfRoot(kInterpreterAccumulatorRegister, root, &dont_jump,
                 Label::kNear);
-  UpdateInterruptBudgetAndDoInterpreterJump();
+  DoInterpreterJump();
   __ Bind(&dont_jump);
 }
 
@@ -1960,9 +1954,7 @@ void BaselineCompiler::VisitJumpLoop() {
 #endif  // !V8_JITLESS
 }
 
-void BaselineCompiler::VisitJump() {
-  UpdateInterruptBudgetAndDoInterpreterJump();
-}
+void BaselineCompiler::VisitJump() { DoInterpreterJump(); }
 
 void BaselineCompiler::VisitJumpConstant() { VisitJump(); }
 
@@ -2001,14 +1993,14 @@ void BaselineCompiler::VisitJumpIfToBooleanFalseConstant() {
 void BaselineCompiler::VisitJumpIfToBooleanTrue() {
   Label dont_jump;
   JumpIfToBoolean(false, &dont_jump, Label::kNear);
-  UpdateInterruptBudgetAndDoInterpreterJump();
+  DoInterpreterJump();
   __ Bind(&dont_jump);
 }
 
 void BaselineCompiler::VisitJumpIfToBooleanFalse() {
   Label dont_jump;
   JumpIfToBoolean(true, &dont_jump, Label::kNear);
-  UpdateInterruptBudgetAndDoInterpreterJump();
+  DoInterpreterJump();
   __ Bind(&dont_jump);
 }
 
@@ -2044,7 +2036,7 @@ void BaselineCompiler::VisitJumpIfUndefinedOrNull() {
   __ JumpIfNotRoot(kInterpreterAccumulatorRegister, RootIndex::kNullValue,
                    &dont_jump, Label::kNear);
   __ Bind(&do_jump);
-  UpdateInterruptBudgetAndDoInterpreterJump();
+  DoInterpreterJump();
   __ Bind(&dont_jump);
 }
 
@@ -2059,7 +2051,7 @@ void BaselineCompiler::VisitJumpIfJSReceiver() {
   __ JumpIfObjectTypeFast(kLessThan, kInterpreterAccumulatorRegister,
                           FIRST_JS_RECEIVER_TYPE, &dont_jump);
 #endif
-  UpdateInterruptBudgetAndDoInterpreterJump();
+  DoInterpreterJump();
 
   __ Bind(&is_smi);
   __ Bind(&dont_jump);
