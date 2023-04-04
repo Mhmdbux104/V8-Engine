@@ -123,6 +123,24 @@
       "parentUuid": "39304291_58433875",
       "revId": "384d2d1ec8718e32b304bc064cc28e604bd491c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02042d8f_ad07c09a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-04T10:42:49Z",
+      "side": 1,
+      "message": "I triggered them manually. You can also add this line to the CL footer to automatically include them:\n\nCq-Include-Trybots: luci.v8.try:v8_linux64_arm64_rel\nCq-Include-Trybots: luci.v8.try:v8_linux64_arm64_dbg",
+      "parentUuid": "6514bf08_56be1aaf",
+      "revId": "384d2d1ec8718e32b304bc064cc28e604bd491c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
