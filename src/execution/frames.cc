@@ -249,9 +249,10 @@ FrameSummary DebuggableStackFrameIterator::GetTopValidFrame() const {
   frame()->Summarize(&frames);
   if (is_javascript()) {
     for (int i = static_cast<int>(frames.size()) - 1; i >= 0; i--) {
-      JSFunction function = *frames[i].AsJavaScript().function();
-      if (!function.shared().IsSubjectToDebugging()) continue;
-      return frames[i];
+      const FrameSummary& summary = frames[i];
+      if (summary.is_subject_to_debugging()) {
+        return summary;
+      }
     }
     UNREACHABLE();
   }
@@ -1547,6 +1548,7 @@ bool CommonFrame::HasTaggedOutgoingParams(GcSafeCode code_lookup) const {
   // With inlined JS-to-Wasm calls, we can be in an OptimizedFrame and
   // directly call a Wasm function from JavaScript. In this case the
   // parameters we pass to the callee are not tagged.
+  // FIXME(mliedtke): Does this still hold true with WasmGC?
   wasm::WasmCode* wasm_callee =
       wasm::GetWasmCodeManager()->LookupCode(callee_pc());
   return (wasm_callee == nullptr) && code_lookup.has_tagged_outgoing_params();
@@ -2059,6 +2061,44 @@ Handle<StackFrameInfo> FrameSummary::WasmFrameSummary::CreateStackFrameInfo()
   return isolate()->factory()->NewStackFrameInfo(script(), SourcePosition(),
                                                  function_name, false);
 }
+
+FrameSummary::WasmInlinedFrameSummary::WasmInlinedFrameSummary(
+    Isolate* isolate, Handle<WasmInstanceObject> instance, int function_index,
+    int op_wire_bytes_offset)
+    : FrameSummaryBase(isolate, WASM_INLINED),
+      wasm_instance_(instance),
+      function_index_(function_index),
+      op_wire_bytes_offset_(op_wire_bytes_offset) {}
+
+Handle<Object> FrameSummary::WasmInlinedFrameSummary::receiver() const {
+  return wasm_instance_->GetIsolate()->global_proxy();
+}
+
+uint32_t FrameSummary::WasmInlinedFrameSummary::function_index() const {
+  return function_index_;
+}
+
+int FrameSummary::WasmInlinedFrameSummary::SourcePosition() const {
+  const wasm::WasmModule* module = wasm_instance()->module_object().module();
+  return GetSourcePosition(module, function_index(), code_offset(), false);
+}
+
+Handle<Script> FrameSummary::WasmInlinedFrameSummary::script() const {
+  return handle(wasm_instance()->module_object().script(),
+                wasm_instance()->GetIsolate());
+}
+
+Handle<Context> FrameSummary::WasmInlinedFrameSummary::native_context() const {
+  return handle(wasm_instance()->native_context(), isolate());
+}
+
+Handle<StackFrameInfo>
+FrameSummary::WasmInlinedFrameSummary::CreateStackFrameInfo() const {
+  Handle<String> function_name =
+      GetWasmFunctionDebugName(isolate(), wasm_instance(), function_index());
+  return isolate()->factory()->NewStackFrameInfo(script(), SourcePosition(),
+                                                 function_name, false);
+}
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 FrameSummary::~FrameSummary() {
@@ -2101,16 +2141,18 @@ FrameSummary FrameSummary::Get(const CommonFrame* frame, int index) {
 }
 
 #if V8_ENABLE_WEBASSEMBLY
-#define FRAME_SUMMARY_DISPATCH(ret, name)   \
-  ret FrameSummary::name() const {          \
-    switch (base_.kind()) {                 \
-      case JAVA_SCRIPT:                     \
-        return java_script_summary_.name(); \
-      case WASM:                            \
-        return wasm_summary_.name();        \
-      default:                              \
-        UNREACHABLE();                      \
-    }                                       \
+#define FRAME_SUMMARY_DISPATCH(ret, name)    \
+  ret FrameSummary::name() const {           \
+    switch (base_.kind()) {                  \
+      case JAVA_SCRIPT:                      \
+        return java_script_summary_.name();  \
+      case WASM:                             \
+        return wasm_summary_.name();         \
+      case WASM_INLINED:                     \
+        return wasm_inlined_summary_.name(); \
+      default:                               \
+        UNREACHABLE();                       \
+    }                                        \
   }
 #else
 #define FRAME_SUMMARY_DISPATCH(ret, name) \
@@ -2165,6 +2207,78 @@ void OptimizedFrame::Summarize(std::vector<FrameSummary>* frames) const {
 #endif
     ) {
       DCHECK(frames->empty());
+      // Inlined WebAssembly: Use source location table to restore inlined
+      // frames.
+      if (code.kind() == CodeKind::TURBOFAN) {
+        // FIXME(mliedtke): Ensure it is webassembly. What happens if we have
+        // an inlined JS frame here that calls the inlined wasm?
+        // FIXME(mliedtke): No gc scope here to be allowed to cast to code?
+        Code js_code = code.UnsafeCastToCode();
+        SourcePositionTableIterator iter(js_code.source_position_table());
+        const int offset = code.GetOffsetFromInstructionStart(isolate(), pc());
+        printf("Searching for offset = %d\n", offset);
+        SourcePosition pos;
+        // Search for the source position before or at the current pc.
+        while (!iter.done() && iter.code_offset() < offset) {
+          pos = iter.source_position();
+          iter.Advance();
+        }
+        if (pos.IsKnown()) {
+          std::vector<SourcePositionInfo> inline_positions =
+              pos.InliningStack(isolate(), js_code);
+          DCHECK_GE(inline_positions.size(), 2);
+          auto end = inline_positions.rend() - 1;
+          for (auto inlinee_iter = inline_positions.rbegin();
+               inlinee_iter != end; ++inlinee_iter) {
+            int js_source_offset = inlinee_iter->position.ScriptOffset();
+            // For the JavaScriptFrameSummary we need the byte code offset, not
+            // the source offset. So we need to iterate over the byte code
+            // positions until we find the one mapping to the right script
+            // offset.
+            SourcePositionTableIterator iter(function()
+                                                 .shared()
+                                                 .GetBytecodeArray(isolate())
+                                                 .SourcePositionTable());
+            int js_bytecode_offset = kFunctionEntryBytecodeOffset;
+            while (!iter.done()) {
+              SourcePosition pos = iter.source_position();
+              if (pos.ScriptOffset() == js_source_offset) {
+                js_bytecode_offset = iter.code_offset();
+                break;
+              }
+              iter.Advance();
+            }
+            Handle<SharedFunctionInfo> fct_info = inlinee_iter->shared;
+            Handle<AbstractCode> abstract_code(
+                AbstractCode::cast(fct_info->GetActiveBytecodeArray()),
+                isolate());
+            Handle<FixedArray> params = GetParameters();
+            // FIXME(mliedtke): We need to get the correct function here...
+            // And what about the receiver and is_constructor? :/
+            JSFunction js_function = function();
+            FrameSummary::JavaScriptFrameSummary summary(
+                isolate(), receiver(), js_function, *abstract_code,
+                js_bytecode_offset, IsConstructor(), *params);
+            frames->push_back(summary);
+          }
+
+          printf("known pos = %d, %d\n", pos.ScriptOffset(), pos.InliningId());
+          SharedFunctionInfo sfi =
+              DeoptimizationData::cast(js_code.deoptimization_data())
+                  .GetInlinedFunction(pos.InliningId());
+          DCHECK(sfi.HasWasmExportedFunctionData());
+          WasmExportedFunctionData function_data =
+              WasmExportedFunctionData::cast(sfi.wasm_function_data());
+          Handle<WasmInstanceObject> instance =
+              handle(function_data.instance(), isolate());
+          int func_index = function_data.function_index();
+          FrameSummary::WasmInlinedFrameSummary summary(
+              isolate(), instance, func_index, pos.ScriptOffset());
+          frames->push_back(summary);
+        }
+        return;
+      }
+
       Handle<AbstractCode> abstract_code(
           AbstractCode::cast(function().shared().GetBytecodeArray(isolate())),
           isolate());

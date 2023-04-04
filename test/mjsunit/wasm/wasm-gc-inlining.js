@@ -637,3 +637,46 @@ function testOptimized(run, fctToOptimize) {
     () => assertTraps(kTrapNullDereference, () => writeAndRead(null, 0n),
     writeAndRead));
 })();
+
+(function TestInliningTrapStackTrace() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  let struct = builder.addStruct([makeField(kWasmI32, true)]);
+
+  builder.addFunction('createStruct', makeSig([kWasmI32], [kWasmExternRef]))
+    .addBody([
+      kExprLocalGet, 0,
+      kGCPrefix, kExprStructNew, struct,
+      kGCPrefix, kExprExternExternalize,
+    ])
+    .exportFunc();
+
+  builder.addFunction('getElement', makeSig([kWasmExternRef], [kWasmI32]))
+    .addBody([
+      kExprLocalGet, 0,
+      kGCPrefix, kExprExternInternalize,
+      kGCPrefix, kExprRefCast, struct,
+      kGCPrefix, kExprStructGet, struct, 0])
+    .exportFunc();
+
+  let instance = builder.instantiate({});
+  let wasm = instance.exports;
+
+  const getTrap = () => {
+    return wasm.getElement(null);
+  };
+
+  const testTrap = () => {
+    try {
+      getTrap();
+      assertUnreachable();
+    } catch(e) {
+      let trace = e.stack;
+      print(trace);
+      assertMatches(
+        /illegal cast[\s]+at getElement .*:wasm-function\[1\]:0x52\)[\s]+at getTrap .*js:666:17/,
+        trace);
+    }
+  };
+  testOptimized(testTrap, getTrap);
+})();
