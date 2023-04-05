@@ -23,8 +23,8 @@ void FreeListCategory::UpdateCountersAfterAllocation(size_t allocation_size) {
 Page* FreeList::GetPageForCategoryType(FreeListCategoryType type) {
   FreeListCategory* category_top = top(type);
   if (category_top != nullptr) {
-    DCHECK(!category_top->top().is_null());
-    return Page::FromHeapObject(category_top->top());
+    DCHECK(category_top->TopAddress() != kNullAddress);
+    return Page::FromAddress(category_top->TopAddress());
   } else {
     return nullptr;
   }

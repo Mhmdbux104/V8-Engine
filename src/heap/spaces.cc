@@ -60,7 +60,11 @@ void Page::AllocateFreeListCategories() {
   for (int i = kFirstCategory; i <= owner()->free_list()->last_category();
        i++) {
     DCHECK_NULL(categories_[i]);
-    categories_[i] = new FreeListCategory();
+    if (owner_identity() == CODE_SPACE) {
+      categories_[i] = FreeListCategory::CreateFreeListCategoryForCodeSpace();
+    } else {
+      categories_[i] = FreeListCategory::CreateFreeListCategory();
+    }
   }
 }
 
