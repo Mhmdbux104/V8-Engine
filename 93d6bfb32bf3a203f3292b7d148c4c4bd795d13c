@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d56301_f0b06d09",
+        "filename": "src/heap/marking.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-05T15:21:36Z",
+      "side": 1,
+      "message": "Isn\u0027t that rather `IndexToAddressOffset()` or something similar? It\u0027s not a base unless it\u0027s fed a base index.",
+      "range": {
+        "startLine": 118,
+        "startChar": 37,
+        "endLine": 118,
+        "endChar": 48
+      },
+      "revId": "93d6bfb32bf3a203f3292b7d148c4c4bd795d13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
