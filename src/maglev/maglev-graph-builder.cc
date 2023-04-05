@@ -4752,7 +4752,8 @@ ReduceResult MaglevGraphBuilder::TryBuildCallKnownJSFunction(
     // directly if arguments list is an array.
     return ReduceResult::Fail();
   }
-  if (!is_inline() && TargetIsCurrentCompilingUnit(function)) {
+  if (MaglevIsTopTier() && !is_inline() &&
+      TargetIsCurrentCompilingUnit(function)) {
     return BuildCallSelf(function, args);
   }
   if (v8_flags.maglev_inlining) {
