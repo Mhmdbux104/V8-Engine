@@ -16,6 +16,29 @@
       "message": "PTAL :)",
       "revId": "5642c0d6e92a0728dbe412f6300f66948ed01e9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a6df11_129b86e6",
+        "filename": "src/heap/free-list.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-05T16:01:51Z",
+      "side": 1,
+      "message": "How about we move this condition into something like `VerifyAvailable()` that is a nop on release builds and the DCHECK otherwise.\n\nYou can then use it from all callsites the same way.\n\n(Or alternatively have function returning a bool and place that in a DCHECK in all callsites)",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 10
+      },
+      "revId": "5642c0d6e92a0728dbe412f6300f66948ed01e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
