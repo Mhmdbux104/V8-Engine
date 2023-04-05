@@ -242,7 +242,7 @@ class RootScavengeVisitor final : public RootVisitor {
 
 class ScavengerCollector {
  public:
-  static const int kMaxScavengerTasks = 8;
+  static const int kMaxScavengerTasks = 4;
   static const int kMainThreadId = 0;
 
   explicit ScavengerCollector(Heap* heap);
