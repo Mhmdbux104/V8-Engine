@@ -3176,6 +3176,12 @@ void Heap::CreateFillerObjectAtBackground(Address addr, int size) {
                           ClearRecordedSlots::kNo, VerifyNoSlotsRecorded::kNo);
 }
 
+void Heap::CreateFillerObjectAtForFreeList(Address addr, int size) {
+  CreateFillerObjectAtRaw(
+      addr, size, ClearFreedMemoryMode::kDontClearFreedMemory,
+      ClearRecordedSlots::kNo, VerifyNoSlotsRecorded::kNo, false);
+}
+
 void Heap::CreateFillerObjectAtSweeper(Address addr, int size) {
   // Do not verify whether slots are cleared here: the concurrent sweeper is not
   // allowed to access the main thread's remembered set.
@@ -3193,12 +3199,16 @@ void Heap::CreateFillerObjectAt(Address addr, int size,
 void Heap::CreateFillerObjectAtRaw(
     Address addr, int size, ClearFreedMemoryMode clear_memory_mode,
     ClearRecordedSlots clear_slots_mode,
-    VerifyNoSlotsRecorded verify_no_slots_recorded) {
+    VerifyNoSlotsRecorded verify_no_slots_recorded, bool skip_code_space) {
   // TODO(mlippautz): It would be nice to DCHECK that we never call this
   // with {addr} pointing into large object space; however we currently
   // initialize LO allocations with a filler, see
   // LargeObjectSpace::AllocateLargePage.
   if (size == 0) return;
+  if (skip_code_space &&
+      Page::FromAddress(addr)->owner_identity() == CODE_SPACE) {
+    return;
+  }
   CreateFillerObjectAtImpl(this, addr, size, clear_memory_mode);
   if (!V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {
     if (clear_slots_mode == ClearRecordedSlots::kYes) {
@@ -4485,15 +4495,7 @@ void Heap::ZapCodeObject(Address start_address, int size_in_bytes) {
 #endif
 }
 
-void Heap::RegisterCodeObject(Handle<Code> code) {
-  InstructionStream istream = code->instruction_stream();
-  Address addr = istream.address();
-  if (!V8_ENABLE_THIRD_PARTY_HEAP_BOOL && code_space()->Contains(addr)) {
-    MemoryChunk::FromHeapObject(istream)
-        ->GetCodeObjectRegistry()
-        ->RegisterNewlyAllocatedCodeObject(addr);
-  }
-}
+void Heap::RegisterCodeObject(Handle<Code> code) {}
 
 void Heap::IterateWeakRoots(RootVisitor* v, base::EnumSet<SkipRoot> options) {
   DCHECK(!options.contains(SkipRoot::kWeak));

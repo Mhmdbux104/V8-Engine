@@ -25,6 +25,8 @@ class V8_EXPORT_PRIVATE CodeObjectRegistry {
   bool Contains(Address code) const;
   Address GetCodeObjectStartFromInnerAddress(Address address) const;
 
+  const std::vector<Address>& Vector() const { return code_object_registry_; }
+
  private:
   // A vector of addresses, which may be sorted. This is set to 'mutable' so
   // that it can be lazily sorted during GetCodeObjectStartFromInnerAddress.

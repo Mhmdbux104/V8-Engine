@@ -184,6 +184,12 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
       DisallowGarbageCollection no_gc;
       InstructionStream raw_istream = *istream;
 
+      CodeObjectRegistry* registry =
+          MemoryChunk::FromHeapObject(raw_istream)->GetCodeObjectRegistry();
+      if (registry) {
+        registry->RegisterNewlyAllocatedCodeObject((raw_istream).address());
+      }
+
       if (V8_EXTERNAL_CODE_SPACE_BOOL) {
         raw_istream.set_main_cage_base(isolate_->cage_base(), kRelaxedStore);
       }

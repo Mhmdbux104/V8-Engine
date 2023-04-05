@@ -44,7 +44,16 @@ void EvacuationVerifier::VerifyRoots() {
       base::EnumSet<SkipRoot>{SkipRoot::kWeak, SkipRoot::kConservativeStack});
 }
 
-void EvacuationVerifier::VerifyEvacuationOnPage(Address start, Address end) {
+void EvacuationVerifier::VerifyEvacuationOnPage(Page* page, Address start,
+                                                Address end) {
+  if (page->owner_identity() == CODE_SPACE) {
+    for (Address address : page->GetCodeObjectRegistry()->Vector()) {
+      if (address < start || address >= end) continue;
+      HeapObject object = HeapObject::FromAddress(address);
+      object.Iterate(cage_base(), this);
+    }
+    return;
+  }
   Address current = start;
   while (current < end) {
     HeapObject object = HeapObject::FromAddress(current);
@@ -67,7 +76,7 @@ void EvacuationVerifier::VerifyEvacuation(NewSpace* space) {
     Address current = page->area_start();
     Address limit = it != range.end() ? page->area_end() : space->top();
     CHECK(limit == space->top() || !page->Contains(space->top()));
-    VerifyEvacuationOnPage(current, limit);
+    VerifyEvacuationOnPage(page, current, limit);
   }
 }
 
@@ -79,7 +88,7 @@ void EvacuationVerifier::VerifyEvacuation(PagedSpaceBase* space) {
       heap_->CreateFillerObjectAt(
           space->top(), static_cast<int>(space->limit() - space->top()));
     }
-    VerifyEvacuationOnPage(p->area_start(), p->area_end());
+    VerifyEvacuationOnPage(p, p->area_start(), p->area_end());
   }
 }
 

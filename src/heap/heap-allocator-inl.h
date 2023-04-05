@@ -132,11 +132,6 @@ V8_WARN_UNUSED_RESULT V8_INLINE AllocationResult HeapAllocator::AllocateRaw(
       heap_->UnprotectAndRegisterMemoryChunk(
           object, UnprotectMemoryOrigin::kMainThread);
       heap_->ZapCodeObject(object.address(), size_in_bytes);
-      if (!large_object) {
-        MemoryChunk::FromHeapObject(object)
-            ->GetCodeObjectRegistry()
-            ->RegisterNewlyAllocatedCodeObject(object.address());
-      }
     }
 
     for (auto& tracker : heap_->allocation_trackers_) {
