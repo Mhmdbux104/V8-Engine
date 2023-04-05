@@ -39,6 +39,30 @@
       },
       "revId": "c2257f5f5220c0883051b57d9114e3295727b359",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66350e41_603fbbe0",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-04-05T18:34:40Z",
+      "side": 1,
+      "message": "Since embedders today override CreateJob(), they don\u0027t need to override CreateJobImpl() (yet). Once an embedders updates v8, it can override CreateJobImpl() instead of CreateJob(); though it must always override either one.\n\nSteps to migration (for chrome):\n1- update v8\n2- Override CreateJobImpl() instead of CreateJob() in gin\n\nOnce all embedders implement CreateJobImpl() and we waited long enough, we can:\n3- Have CreateJob() take SourceLocation by default. Downside: we can only do this once all embedders are updated. An alternative is to create a new function CreateJobWithLocation, then we can benefit from source-location earlier and rename later (with the same end state). WDYT?\n4- Make CreateJobImpl() pure virtual.\nSame applies for PostTaskOnWorkerThreadImpl().",
+      "parentUuid": "a6b3a112_4456b4cf",
+      "range": {
+        "startLine": 1083,
+        "startChar": 54,
+        "endLine": 1083,
+        "endChar": 62
+      },
+      "revId": "c2257f5f5220c0883051b57d9114e3295727b359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
