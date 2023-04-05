@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f7066d1_8df3ab44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-04-05T06:34:42Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "4e0432a6377324908b6de205ef7c5eb72771c32f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8a67def_d07e7de3",
+        "filename": "src/builtins/builtins-struct.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-04-05T06:34:42Z",
+      "side": 1,
+      "message": "Nit: would it be more intuitive to structure this like this:\n\nif (property_name-\u003eAsIntegerIndex(\u0026index) \u0026\u0026 index \u003c\u003d JSObject::kMaxElementIndex) {\n  // that case\n} else {\n  // the other case, which afaics doesn\u0027t use \u0027index\u0027\n}\n\nLooks like you\u0027re setting index \u003d JSObject::kMaxElementIndex + 1 as a dummy value to make the comparison right after go into the correct branch.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 5
+      },
+      "revId": "4e0432a6377324908b6de205ef7c5eb72771c32f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
