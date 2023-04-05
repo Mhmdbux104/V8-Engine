@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa1c547e_8ffea1c7",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-04-05T04:29:26Z",
+      "side": 1,
+      "message": "Can you add an extra sentence to the comment to explain the V8_OS_MACOS check, please?  e.g. \"However, the ARM64 CPUs used in Macs currently do provide trapping behaviour for partially-out-of-bound writes, so we assume we can rely on that on Mac OS, since doing so provides better performance for writes.\"",
+      "revId": "5791a95ff5682aeb4f4d438a4559acb0cf1acf6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
