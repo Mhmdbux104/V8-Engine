@@ -16,6 +16,23 @@
       "message": "PTAL\nJakob for src/execution\nAndreas for the rest",
       "revId": "423132c651b6bc4ae9963df67969d6ca12cc7263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deeeda9d_7e3e6b3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-04-05T13:48:59Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "423132c651b6bc4ae9963df67969d6ca12cc7263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
