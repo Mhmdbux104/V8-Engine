@@ -320,6 +320,12 @@ class MemoryChunk : public BasicMemoryChunk {
   template <RememberedSetType>
   friend class RememberedSet;
   friend class YoungGenerationMarkingState;
+  friend struct NewOffsets;
+};
+
+struct NewOffsets {
+  static constexpr size_t kMarkingBitmapOffset =
+      offsetof(MemoryChunk, marking_bitmap_);
 };
 
 }  // namespace internal

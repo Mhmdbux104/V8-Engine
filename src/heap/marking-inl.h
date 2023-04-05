@@ -147,7 +147,9 @@ inline void MarkingBitmap::ClearRange(MarkBitIndex start_index,
 // static
 MarkingBitmap* MarkingBitmap::FromAddress(Address address) {
   Address page_address = address & ~kPageAlignmentMask;
-  return Cast(page_address + MemoryChunkLayout::kMarkingBitmapOffset);
+  static_assert(MemoryChunkLayout::kMarkingBitmapOffset ==
+                NewOffsets::kMarkingBitmapOffset);
+  return Cast(page_address + NewOffsets::kMarkingBitmapOffset);
 }
 
 // static
