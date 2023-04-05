@@ -87,6 +87,30 @@
       },
       "revId": "c2257f5f5220c0883051b57d9114e3295727b359",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da8f83d0_d22d15d2",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-04-05T19:46:24Z",
+      "side": 1,
+      "message": "Discussed offline: embedder will get rid of all the overrides of CreateJob(). Then it\u0027ll be ok to change its signature.\nI added a comment on CreateJob() (and other functions) to specify it shouldn\u0027t be overriden.",
+      "parentUuid": "012bdf7e_96cc948c",
+      "range": {
+        "startLine": 1083,
+        "startChar": 54,
+        "endLine": 1083,
+        "endChar": 62
+      },
+      "revId": "c2257f5f5220c0883051b57d9114e3295727b359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
