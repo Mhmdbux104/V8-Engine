@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02bbfc0d_8a35bc8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-05T08:43:22Z",
+      "side": 1,
+      "message": "I updated this CL to lift the incompatibility between CSS and stack switching.\nI am not sure if this works now because of changes in stack switching (re:\nhttps://docs.google.com/document/d/1pX60KUI7U7b6B0pel4IZ1rpOabffv9GV_2Pchi18C_I)\nor because we now check the marker not in `Stack::SetMarkerToCurrentStackPosition`\nbut in `Stack::IteratePointers`.",
+      "revId": "be6cff77e934659da1e2a768d79e5e71542612db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
