@@ -46,6 +46,30 @@
       },
       "revId": "c337b32580ff890da6432fd98892d1e0253fd9d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c208326_e30ef624",
+        "filename": "include/cppgc/source-location.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-05T18:04:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e461a6bb_e0cccd63",
+      "range": {
+        "startLine": 8,
+        "startChar": 12,
+        "endLine": 8,
+        "endChar": 13
+      },
+      "revId": "c337b32580ff890da6432fd98892d1e0253fd9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

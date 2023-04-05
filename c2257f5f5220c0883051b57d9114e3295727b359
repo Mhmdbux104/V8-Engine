@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb1f4edb_8e923aa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-05T18:04:46Z",
+      "side": 1,
+      "message": "Generally looks good. I am curious about the update sequence (see below)",
+      "revId": "c2257f5f5220c0883051b57d9114e3295727b359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6b3a112_4456b4cf",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-05T18:04:46Z",
+      "side": 1,
+      "message": "How do you envision the switch? Embedders should implement `CreateJobImpl()` and we just add the default parameter here? I think this breaks our promise that V8 embedders do not need to update V8 and the embedder code in one atomic commit.\n\n_In particular, we cannot assume that an embedder updates to the new V8 version and adjusts their code to the new API in one atomic change._\nhttps://v8.dev/docs/api#how-to-change-v8%E2%80%99s-public-api",
+      "range": {
+        "startLine": 1083,
+        "startChar": 54,
+        "endLine": 1083,
+        "endChar": 62
+      },
+      "revId": "c2257f5f5220c0883051b57d9114e3295727b359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
