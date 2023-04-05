@@ -2218,8 +2218,10 @@ IGNITION_HANDLER(JumpLoop, InterpreterAssembler) {
   {
     TNode<Context> context = GetContext();
     TNode<IntPtrT> slot_index = Signed(BytecodeOperandIdx(2));
-    UpdateInterruptBudget(Int32Constant(TieringManager::OsrTierupWeight()),
-                          true);
+    TNode<IntPtrT> length = BytecodeArrayLength();
+    TNode<IntPtrT> weight =
+        IntPtrMul(length, IntPtrConstant(v8_flags.osr_to_tierup));
+    UpdateInterruptBudget(TruncateWordToInt32(weight));
     OnStackReplacement(context, feedback_vector, relative_jump, loop_depth,
                        slot_index, osr_state,
                        OnStackReplacementParams::kDefault);

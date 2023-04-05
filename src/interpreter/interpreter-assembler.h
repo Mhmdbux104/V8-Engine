@@ -317,6 +317,7 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
 
   // Load the bytecode at |bytecode_offset|.
   TNode<WordT> LoadBytecode(TNode<IntPtrT> bytecode_offset);
+  TNode<IntPtrT> BytecodeArrayLength();
 
  private:
   // Returns a pointer to the current function's BytecodeArray object.
