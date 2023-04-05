@@ -116,7 +116,11 @@ class V8_EXPORT_PRIVATE MarkingBitmap final {
   }
 
   V8_INLINE static constexpr Address IndexToBase(MarkBitIndex index) {
-    return index << kBitsPerCellLog2 << kTaggedSizeLog2;
+    return index << kTaggedSizeLog2;
+  }
+
+  V8_INLINE static constexpr Address CellToBase(CellIndex cell_index) {
+    return IndexToBase(cell_index << kBitsPerCellLog2);
   }
 
   V8_INLINE static constexpr uint32_t IndexInCell(MarkBitIndex index) {
