@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd9d4545_bfbef29a",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-05T13:17:28Z",
+      "side": 1,
+      "message": "I don\u0027t understand this description or the flag name, please extend it a bit.",
+      "revId": "82819809ca8876b23e68ffd07ca56c5019d039e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5cb9128_8ef8d66e",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-05T13:17:28Z",
+      "side": 1,
+      "message": "Remove this, now that it equals the default value?",
+      "revId": "82819809ca8876b23e68ffd07ca56c5019d039e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad63d742_23f5a0cb",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1939,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-05T13:17:28Z",
+      "side": 1,
+      "message": "Please define initialize_interrupt_budget or similar with a comment explaining how the real interrupt budget is set and that the initial value is never used.",
+      "revId": "82819809ca8876b23e68ffd07ca56c5019d039e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cecf3ac_4464901d",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2224,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-05T13:17:28Z",
+      "side": 1,
+      "message": "If this is intended to be the budget-update-on-osr, we haven\u0027t actually decided to OSR here yet. OnStackReplacement can do JumpBackward instead.",
+      "revId": "82819809ca8876b23e68ffd07ca56c5019d039e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
