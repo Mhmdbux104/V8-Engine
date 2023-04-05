@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3e58481_02cb8986",
+        "filename": "src/heap/free-list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1126912
+      },
+      "writtenOn": "2023-04-05T15:50:48Z",
+      "side": 1,
+      "message": "(this is the functional change, the rest is drive-by to make sure we don\u0027t call SumFreeLists twice from the .cc DCHECKs)",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 4
+      },
+      "revId": "99fb01db1ff9c410024aff2a99bf4395798f5871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
