@@ -39,6 +39,30 @@
       },
       "revId": "88b38c09f2bec88c007b985e8447e159ae1f8e40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d260237b_6d406059",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-04-05T11:07:51Z",
+      "side": 1,
+      "message": "Agreed, imho that doesn\u0027t have to happen in this CL. What makes this especially tricky is that a user needs to know about AddressToIndex vs LimitAddressToIndex here. Maybe we can get rid of one of these methods as well.",
+      "parentUuid": "60ebd9a7_641127b5",
+      "range": {
+        "startLine": 177,
+        "startChar": 6,
+        "endLine": 177,
+        "endChar": 19
+      },
+      "revId": "88b38c09f2bec88c007b985e8447e159ae1f8e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
