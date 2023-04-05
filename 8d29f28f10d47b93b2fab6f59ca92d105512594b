@@ -16,6 +16,24 @@
       "message": "Sam, this is a copy of your CL with the changes to `liftoff-compiler.cc` removed. It still passes on the new bots. Is that because the semantics of partial out-of-bounds writes is undefined, so it just happens to trigger the trap handler on our hardware?\n\nIf so, can we detect this at runtime and rely on this behavior?",
       "revId": "8d29f28f10d47b93b2fab6f59ca92d105512594b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4dbf03f_5c5e0d30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-04-05T04:37:27Z",
+      "side": 1,
+      "message": "\u003e Sam, this is a copy of your CL with the changes to `liftoff-compiler.cc` removed. It still passes on the new bots.\n\n\u003e Is that because the semantics of partial out-of-bounds writes is undefined, so it just happens to trigger the trap handler on our hardware?\n\nYes, that\u0027s what I would expect: it\u0027s undefined, so hardware can trap or not trap, according to whatever the designers found preferable or convenient.  (That\u0027s what I\u0027m assuming, without having read the ARM64 spec.)\n\n\u003e If so, can we detect this at runtime and rely on this behavior?\n\nI don\u0027t think that would be safe.  I don\u0027t think you can observe that the system traps in one partially-out-of-bounds case and then infer that it will do so in all such cases.  An example would be a big.LITTLE system: the different cores could have different behaviour.",
+      "parentUuid": "3127d517_0646b264",
+      "revId": "8d29f28f10d47b93b2fab6f59ca92d105512594b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
