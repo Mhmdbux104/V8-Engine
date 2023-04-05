@@ -126,6 +126,10 @@ void InterpreterAssembler::SaveBytecodeOffset() {
   }
 }
 
+TNode<IntPtrT> InterpreterAssembler::BytecodeArrayLength() {
+  return LoadAndUntagFixedArrayBaseLength(BytecodeArrayTaggedPointer());
+}
+
 TNode<BytecodeArray> InterpreterAssembler::BytecodeArrayTaggedPointer() {
   // Force a re-load of the bytecode array after every call in case the debugger
   // has been activated.
