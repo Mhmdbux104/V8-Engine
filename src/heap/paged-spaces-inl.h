@@ -64,6 +64,8 @@ class V8_EXPORT_PRIVATE PagedSpaceObjectIterator : public ObjectIterator {
 #if V8_COMPRESS_POINTERS
   const PtrComprCageBase cage_base_;
 #endif  // V8_COMPRESS_POINTERS
+  std::vector<Address>::const_iterator code_objects_it_;
+  std::vector<Address>::const_iterator code_objects_end_;
 };
 
 HeapObject PagedSpaceObjectIterator::Next() {
@@ -75,6 +77,13 @@ HeapObject PagedSpaceObjectIterator::Next() {
 }
 
 HeapObject PagedSpaceObjectIterator::FromCurrentPage() {
+  if (space_->identity() == CODE_SPACE) {
+    if (code_objects_it_ == code_objects_end_) {
+      return HeapObject();
+    }
+    return HeapObject::FromAddress(*(code_objects_it_++));
+  }
+
   while (cur_addr_ != cur_end_) {
     HeapObject obj = HeapObject::FromAddress(cur_addr_);
     const int obj_size = ALIGN_TO_ALLOCATION_ALIGNMENT(obj.Size(cage_base()));

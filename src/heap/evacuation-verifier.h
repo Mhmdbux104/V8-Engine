@@ -45,7 +45,7 @@ class EvacuationVerifier : public ObjectVisitorWithCageBases,
   virtual void VerifyRootPointers(FullObjectSlot start, FullObjectSlot end) = 0;
 
   void VerifyRoots();
-  void VerifyEvacuationOnPage(Address start, Address end);
+  void VerifyEvacuationOnPage(Page* page, Address start, Address end);
   void VerifyEvacuation(NewSpace* new_space);
   void VerifyEvacuation(PagedSpaceBase* paged_space);
 

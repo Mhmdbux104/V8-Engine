@@ -537,6 +537,12 @@ class Heap {
   // this would race on background threads.
   void CreateFillerObjectAtBackground(Address addr, int size);
 
+  // A special version of `CreateFillerObjectAt` to be used when a filler is
+  // needed by the FreeList.
+  // Contrary to the default version, this one doesn't skip filler objects in
+  // the code space.
+  void CreateFillerObjectAtForFreeList(Address addr, int size);
+
   // This method is used by the sweeper on free memory ranges to make the page
   // iterable again. Unlike `CreateFillerObjectAt` this method will not verify
   // slots since the sweeper can run concurrently.
@@ -1801,7 +1807,8 @@ class Heap {
   void CreateFillerObjectAtRaw(Address addr, int size,
                                ClearFreedMemoryMode clear_memory_mode,
                                ClearRecordedSlots clear_slots_mode,
-                               VerifyNoSlotsRecorded verify_no_slots_recorded);
+                               VerifyNoSlotsRecorded verify_no_slots_recorded,
+                               bool skip_code_space = true);
 
   // Range write barrier implementation.
   template <int kModeMask, typename TSlot>

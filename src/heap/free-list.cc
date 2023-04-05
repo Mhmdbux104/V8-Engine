@@ -74,6 +74,12 @@ FreeSpace FreeListCategory::SearchForNodeInList(size_t minimum_size,
 
 void FreeListCategory::Free(Address start, size_t size_in_bytes, FreeMode mode,
                             FreeList* owner) {
+  Page* page = Page::FromAddress(start);
+  if (page->owner_identity() == CODE_SPACE) {
+    // We don't write a filler by default in the CODE_SPACE, so create one here.
+    page->heap()->CreateFillerObjectAtForFreeList(
+        start, static_cast<int>(size_in_bytes));
+  }
   FreeSpace free_space = FreeSpace::cast(HeapObject::FromAddress(start));
   free_space.set_next(top());
   set_top(free_space);

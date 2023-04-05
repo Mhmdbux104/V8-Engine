@@ -93,13 +93,24 @@ PagedSpaceObjectIterator::PagedSpaceObjectIterator(Heap* heap,
 // We have hit the end of the page and should advance to the next block of
 // objects.  This happens at the end of the page.
 bool PagedSpaceObjectIterator::AdvanceToNextPage() {
-  DCHECK_EQ(cur_addr_, cur_end_);
+  if (space_->identity() == CODE_SPACE) {
+    DCHECK_EQ(code_objects_it_, code_objects_end_);
+  } else {
+    DCHECK_EQ(cur_addr_, cur_end_);
+  }
   if (current_page_ == page_range_.end()) return false;
   const Page* cur_page = *(current_page_++);
 
   cur_addr_ = cur_page->area_start();
   cur_end_ = cur_page->area_end();
   DCHECK(cur_page->SweepingDone());
+
+  if (space_->identity() == CODE_SPACE) {
+    const CodeObjectRegistry* registry = cur_page->GetCodeObjectRegistry();
+    code_objects_it_ = registry->Vector().begin();
+    code_objects_end_ = registry->Vector().end();
+  }
+
   return true;
 }
 
@@ -729,7 +740,8 @@ void PagedSpaceBase::Verify(Isolate* isolate,
     Address top = page->area_end();
 
     for (HeapObject object = it.Next(); !object.is_null(); object = it.Next()) {
-      CHECK(end_of_previous_object <= object.address());
+      CHECK_IMPLIES(page->owner_identity() != CODE_SPACE,
+                    end_of_previous_object <= object.address());
 
       // Invoke verification method for each object.
       visitor->VerifyObject(object);

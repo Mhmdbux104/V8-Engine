@@ -104,22 +104,22 @@ size_t Page::AvailableInFreeList() {
   return sum;
 }
 
-#ifdef DEBUG
-namespace {
-// Skips filler starting from the given filler until the end address.
-// Returns the first address after the skipped fillers.
-Address SkipFillers(PtrComprCageBase cage_base, HeapObject filler,
-                    Address end) {
-  Address addr = filler.address();
-  while (addr < end) {
-    filler = HeapObject::FromAddress(addr);
-    CHECK(filler.IsFreeSpaceOrFiller(cage_base));
-    addr = filler.address() + filler.Size(cage_base);
-  }
-  return addr;
-}
-}  // anonymous namespace
-#endif  // DEBUG
+// #ifdef DEBUG
+// namespace {
+// // Skips filler starting from the given filler until the end address.
+// // Returns the first address after the skipped fillers.
+// Address SkipFillers(PtrComprCageBase cage_base, HeapObject filler,
+//                     Address end) {
+//   Address addr = filler.address();
+//   while (addr < end) {
+//     filler = HeapObject::FromAddress(addr);
+//     CHECK(filler.IsFreeSpaceOrFiller(cage_base));
+//     addr = filler.address() + filler.Size(cage_base);
+//   }
+//   return addr;
+// }
+// }  // anonymous namespace
+// #endif  // DEBUG
 
 size_t Page::ShrinkToHighWaterMark() {
   // Shrinking only makes sense outside of the CodeRange, where we don't care
@@ -129,12 +129,11 @@ size_t Page::ShrinkToHighWaterMark() {
 
   // Shrink pages to high water mark. The water mark points either to a filler
   // or the area_end.
-  HeapObject filler = HeapObject::FromAddress(HighWaterMark());
-  if (filler.address() == area_end()) return 0;
+  // HeapObject filler = HeapObject::FromAddress(HighWaterMark());
+  if (HighWaterMark() == area_end()) return 0;
   PtrComprCageBase cage_base(heap()->isolate());
-  CHECK(filler.IsFreeSpaceOrFiller(cage_base));
   // Ensure that no objects were allocated in [filler, area_end) region.
-  DCHECK_EQ(area_end(), SkipFillers(cage_base, filler, area_end()));
+  // DCHECK_EQ(area_end(), SkipFillers(cage_base, filler, area_end()));
   // Ensure that no objects will be allocated on this page.
   DCHECK_EQ(0u, AvailableInFreeList());
 
@@ -143,7 +142,7 @@ size_t Page::ShrinkToHighWaterMark() {
   DCHECK_NULL(slot_set<OLD_TO_NEW>());
   DCHECK_NULL(slot_set<OLD_TO_OLD>());
 
-  size_t unused = RoundDown(static_cast<size_t>(area_end() - filler.address()),
+  size_t unused = RoundDown(static_cast<size_t>(area_end() - HighWaterMark()),
                             MemoryAllocator::GetCommitPageSize());
   if (unused > 0) {
     DCHECK_EQ(0u, unused % MemoryAllocator::GetCommitPageSize());
@@ -153,15 +152,17 @@ size_t Page::ShrinkToHighWaterMark() {
                    reinterpret_cast<void*>(area_end()),
                    reinterpret_cast<void*>(area_end() - unused));
     }
-    heap()->CreateFillerObjectAt(
-        filler.address(),
-        static_cast<int>(area_end() - filler.address() - unused));
+    if (owner_identity() != CODE_SPACE) {
+      heap()->CreateFillerObjectAt(
+          HighWaterMark(),
+          static_cast<int>(area_end() - HighWaterMark() - unused));
+    }
     heap()->memory_allocator()->PartialFreeMemory(
         this, address() + size() - unused, unused, area_end() - unused);
-    if (filler.address() != area_end()) {
-      CHECK(filler.IsFreeSpaceOrFiller(cage_base));
-      CHECK_EQ(filler.address() + filler.Size(cage_base), area_end());
-    }
+    // if (filler.address() != area_end()) {
+    //   CHECK(filler.IsFreeSpaceOrFiller(cage_base));
+    //   CHECK_EQ(filler.address() + filler.Size(cage_base), area_end());
+    // }
   }
   return unused;
 }

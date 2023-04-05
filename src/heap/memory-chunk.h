@@ -207,6 +207,9 @@ class MemoryChunk : public BasicMemoryChunk {
   const heap::ListNode<MemoryChunk>& list_node() const { return list_node_; }
 
   CodeObjectRegistry* GetCodeObjectRegistry() { return code_object_registry_; }
+  const CodeObjectRegistry* GetCodeObjectRegistry() const {
+    return code_object_registry_;
+  }
 
   PossiblyEmptyBuckets* possibly_empty_buckets() {
     return &possibly_empty_buckets_;
