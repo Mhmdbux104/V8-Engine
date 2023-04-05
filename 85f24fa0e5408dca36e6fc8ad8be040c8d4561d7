@@ -145,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "364f9ea1_4bb6e4c7",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-05T10:05:13Z",
+      "side": 1,
+      "message": "Yes, that was the idea.\n\nThe exact builtins layout is an area for experiments. Maybe we can start with a first version that doesn\u0027t take builtin sizes into account at all and then gradually improve it while tracking the performance impact of each change.\n\nInserting padding would be one option, another option would be to play with the order of builtin clusters. \nWe could have put another big/multi-page builtin instead of padding so that after this builtin there will be enough space for the head of another cluster.\n\nThe goal should be to minimize both TLB misses AND the amount of wasted memory due to padding. \n\nAnother thing we can take into account is the range of non-deferred code in the builtin - we\u0027d like the hot code execution to produce as less TLB misses as possible while ignoring them in case the deferred code is hit.",
+      "parentUuid": "20fa9d4c_3a40c124",
+      "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4db4fb14_b7c43c9d",
         "filename": "src/snapshot/embedded/embedded-data.cc",
         "patchSetId": 10
@@ -174,6 +192,24 @@
       "side": 1,
       "message": "That\u0027s a interesting idea, but we didn\u0027t have the profiling information(execution count) for ASM/CPP builtins, how could we apply C3 to them, or we just consider the call from builtin(TurboFan compiled) to builtin(ASM/CPP)?",
       "parentUuid": "4db4fb14_b7c43c9d",
+      "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9653f42_16b5e1dc",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-05T10:05:13Z",
+      "side": 1,
+      "message": "Given that ASM and CPP trampoline builtins are quite small, we can just treat them as hot, so that C3 could try to group them together with the ones they call/tail call.",
+      "parentUuid": "79b10b62_5cd896cb",
       "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
