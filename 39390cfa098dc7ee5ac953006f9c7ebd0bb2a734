@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7281a33_a81e7498",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-05T11:30:12Z",
+      "side": 1,
+      "message": "Ptal.\n\nAccording to pinpoint:\nSpeedometer is unaffected on M1 and improves by 0.2% on Linux (likely mostly noise on Speedometer).\nOctane on Linux improves by 0.5%.\nJetStream on Linux improves by 0.2%.\n\nThis one is only for scavenger unfortunately but I\u0027m trying out similar reductions on MinorMC as well.",
+      "revId": "39390cfa098dc7ee5ac953006f9c7ebd0bb2a734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
