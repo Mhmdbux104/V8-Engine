@@ -501,6 +501,7 @@ MaybeHandle<Object> LoadIC::Load(Handle<Object> object, Handle<Name> name,
       return result;
     }
   }
+
   return ReferenceError(name);
 }
 
