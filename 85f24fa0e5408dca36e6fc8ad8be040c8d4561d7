@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20fa9d4c_3a40c124",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-05T09:14:50Z",
+      "side": 1,
+      "message": "I got your point! If the builtin size change came from defer is unignorable, I suppose it would be better to port C3 from python into C++ in `mksnapshot`, I will try it later.\n\nAnother point you mentioned is \"avoid putting\n`LoadICTrampoline_Megamorphic` and `LoadIC_Megamorphic` into different pages\". IIUC, in the current C3 algo, It didn\u0027t consider on this, what C3 did is try to make the caller and callee as close as possible (that bring a higher possibility for put them in a same page), but it didn\u0027t add page alignment for builtins, hence these two builtins may be in a same page, or two neighboring pages. \n\nIf we would like to achieve this we may have to add more paddings in builtin or between builtins, just like:\n```\nbuiltin_order,LoadICBaseline,368\nbuiltin_order,LoadIC,364\npadding for page alignment 500 (%4096 \u003d 0)\nbuiltin_order,LoadICTrampoline_Megamorphic,369\nbuiltin_order,LoadIC_Megamorphic,365 \n```\nis it right?",
+      "parentUuid": "ad59a132_f105648f",
+      "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4db4fb14_b7c43c9d",
         "filename": "src/snapshot/embedded/embedded-data.cc",
         "patchSetId": 10
@@ -138,6 +156,24 @@
       "writtenOn": "2023-04-04T13:01:29Z",
       "side": 1,
       "message": "Thinking out loud... \n\nSpeaking of `FinalizeEmbeddedCodeTargets` and reloc info iteration, we can reconstruct the builtin-to-builtin call graph right from the reloc info. The only thing that\u0027s missing is the information about which call instruction was in the deferred block. \nWe can probably hook in here\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/code-generator.cc;l\u003d755?q\u003d%22AssembleArchInstruction(instr);%22\u0026ss\u003dchromium\n\nPros: C3 can be applied to ASM/CPP builtins too.",
+      "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79b10b62_5cd896cb",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-05T09:14:50Z",
+      "side": 1,
+      "message": "That\u0027s a interesting idea, but we didn\u0027t have the profiling information(execution count) for ASM/CPP builtins, how could we apply C3 to them, or we just consider the call from builtin(TurboFan compiled) to builtin(ASM/CPP)?",
+      "parentUuid": "4db4fb14_b7c43c9d",
       "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
