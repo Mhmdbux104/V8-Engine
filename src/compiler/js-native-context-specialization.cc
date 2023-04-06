@@ -1961,6 +1961,17 @@ Reduction JSNativeContextSpecialization::ReduceJSGetIterator(Node* node) {
     control = graph()->NewNode(common()->IfSuccess(), control);
   }
 
+  {
+    Node* if_exception =
+        graph()->NewNode(common()->IfException(), effect, control);
+
+    Node* throw_node =
+        graph()->NewNode(common()->Throw(), call_property, if_exception);
+    NodeProperties::MergeControlToEnd(graph(), common(), throw_node);
+  }
+
+  control = graph()->NewNode(common()->IfSuccess(), control);
+
   // If the result is not JSReceiver, throw invalid iterator exception.
   Node* is_receiver =
       graph()->NewNode(simplified()->ObjectIsReceiver(), call_property);
