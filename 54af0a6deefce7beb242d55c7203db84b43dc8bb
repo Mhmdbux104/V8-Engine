@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd61184_6b98af15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-04-06T11:08:33Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "54af0a6deefce7beb242d55c7203db84b43dc8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a894c60_f59ae09e",
@@ -41,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "404beaec_967bb61a",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-04-06T11:08:33Z",
+      "side": 1,
+      "message": "Will do!",
+      "parentUuid": "2a894c60_f59ae09e",
+      "range": {
+        "startLine": 1153,
+        "startChar": 5,
+        "endLine": 1153,
+        "endChar": 9
+      },
+      "revId": "54af0a6deefce7beb242d55c7203db84b43dc8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26dc72c1_17e92c60",
@@ -54,6 +95,30 @@
       "writtenOn": "2023-04-06T11:04:07Z",
       "side": 1,
       "message": "can you use `RETURN_IF_DONE` and avoid the varargs `PROCESS_AND_RETURN_IF_DONE`?",
+      "range": {
+        "startLine": 2163,
+        "startChar": 4,
+        "endLine": 2163,
+        "endChar": 30
+      },
+      "revId": "54af0a6deefce7beb242d55c7203db84b43dc8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3070c00b_c48042af",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2163,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-04-06T11:08:33Z",
+      "side": 1,
+      "message": "Not really, RETURN_IF_DONE returns the ReduceResult value, we don\u0027t want to return anything here. 😞",
+      "parentUuid": "26dc72c1_17e92c60",
       "range": {
         "startLine": 2163,
         "startChar": 4,
