@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ea9a29_9d0c0fa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-06T11:34:46Z",
+      "side": 1,
+      "message": "ptal\n\nThis CL show minor improvements on the benchmarks.\nLet me know if you think it\u0027s incompatible with the changes you are working on or already covered by them.",
+      "revId": "e8999ef6310994d3c8c691025dd005047ad7d1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
