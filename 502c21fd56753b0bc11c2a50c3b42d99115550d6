@@ -16,6 +16,125 @@
       "message": "PTAL",
       "revId": "502c21fd56753b0bc11c2a50c3b42d99115550d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e314058_2c59cd7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-04-06T14:31:14Z",
+      "side": 1,
+      "message": "looks good to me overall, a few comments.",
+      "revId": "502c21fd56753b0bc11c2a50c3b42d99115550d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0af8e3f4_955d88bb",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-04-06T14:31:14Z",
+      "side": 1,
+      "message": "DCHECK_EQ",
+      "revId": "502c21fd56753b0bc11c2a50c3b42d99115550d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da4a37e8_b2575a3e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6239,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-04-06T14:31:14Z",
+      "side": 1,
+      "message": "do/while?",
+      "revId": "502c21fd56753b0bc11c2a50c3b42d99115550d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1801959d_08dcba26",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6315,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-04-06T14:31:14Z",
+      "side": 1,
+      "message": "Why don\u0027t we emit interrupt budget checks and adjustments for the peeled iteration?",
+      "revId": "502c21fd56753b0bc11c2a50c3b42d99115550d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78beee6d_148ca0a7",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-04-06T14:31:14Z",
+      "side": 1,
+      "message": "Can we move this to the place in VisitSingleBytecode where we\u0027re handling loop headers? It\u0027s a bit messy since it\u0027s a little recursive, but adding a single check there seems cheaper than doing it before every bytecode visit.",
+      "revId": "502c21fd56753b0bc11c2a50c3b42d99115550d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04c6fa1e_4bd44a69",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1689,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-04-06T14:31:14Z",
+      "side": 1,
+      "message": "Isn\u0027t there a cheaper way to check this than in the middle of this phase? By checking the FunctionKind for example?",
+      "revId": "502c21fd56753b0bc11c2a50c3b42d99115550d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f20e314c_7a5e9f10",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1691,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-04-06T14:31:14Z",
+      "side": 1,
+      "message": "It probably only makes sense to optimize loops in generates that don\u0027t have yield points in them. For those it might still make sense to optimize to avoid cliffs though... Should be fairly easy to check assuming GetLoopEndOffsetForInnerMost anyway walks bytecode? TODO?",
+      "revId": "502c21fd56753b0bc11c2a50c3b42d99115550d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
