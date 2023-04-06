@@ -1643,6 +1643,18 @@ void CheckedSmiTagUint32::GenerateCode(MaglevAssembler* masm,
   __ Assert(no_overflow, AbortReason::kInputDoesNotFitSmi);
 }
 
+void CheckValueEqualsFloat64::SetValueLocationConstraints() {
+  UseRegister(target_input());
+}
+void CheckValueEqualsFloat64::GenerateCode(MaglevAssembler* masm,
+                                           const ProcessingState& state) {
+  DoubleRegister target = ToDoubleRegister(target_input());
+  __ Move(kScratchDoubleReg, value());
+  __ Ucomisd(target, kScratchDoubleReg);
+  __ EmitEagerDeoptIf(parity_even, DeoptimizeReason::kWrongValue, this);
+  __ EmitEagerDeoptIf(not_equal, DeoptimizeReason::kWrongValue, this);
+}
+
 void UnsafeSmiTag::SetValueLocationConstraints() {
   UseRegister(input());
   DefineSameAsFirst(this);

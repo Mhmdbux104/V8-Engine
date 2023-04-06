@@ -172,15 +172,15 @@ struct FastLiteralField {
     }                          \
   } while (false)
 
-#define PROCESS_AND_RETURN_IF_DONE(result, value_processor) \
-  do {                                                      \
-    auto res = result;                                      \
-    if (res.IsDone()) {                                     \
-      if (res.IsDoneWithValue()) {                          \
-        value_processor(res.value());                       \
-      }                                                     \
-      return;                                               \
-    }                                                       \
+#define PROCESS_AND_RETURN_IF_DONE(result, value_processor...) \
+  do {                                                         \
+    auto res = result;                                         \
+    if (res.IsDone()) {                                        \
+      if (res.IsDoneWithValue()) {                             \
+        value_processor(res.value());                          \
+      }                                                        \
+      return;                                                  \
+    }                                                          \
   } while (false)
 
 #define RETURN_IF_ABORT(result)           \
@@ -1440,11 +1440,20 @@ class MaglevGraphBuilder {
   void BuildCallFromRegisters(int argc_count,
                               ConvertReceiverMode receiver_mode);
 
-  bool TryBuildScriptContextConstantAccess(
+  ReduceResult TryBuildScriptContextStore(
       const compiler::GlobalAccessFeedback& global_access_feedback);
-  bool TryBuildScriptContextAccess(
+  ReduceResult TryBuildPropertyCellStore(
       const compiler::GlobalAccessFeedback& global_access_feedback);
-  bool TryBuildPropertyCellAccess(
+  ReduceResult TryBuildGlobalStore(
+      const compiler::GlobalAccessFeedback& global_access_feedback);
+
+  ReduceResult TryBuildScriptContextConstantLoad(
+      const compiler::GlobalAccessFeedback& global_access_feedback);
+  ReduceResult TryBuildScriptContextLoad(
+      const compiler::GlobalAccessFeedback& global_access_feedback);
+  ReduceResult TryBuildPropertyCellLoad(
+      const compiler::GlobalAccessFeedback& global_access_feedback);
+  ReduceResult TryBuildGlobalLoad(
       const compiler::GlobalAccessFeedback& global_access_feedback);
 
   ValueNode* BuildSmiUntag(ValueNode* node);
@@ -1460,6 +1469,7 @@ class MaglevGraphBuilder {
                       base::Vector<const compiler::MapRef> maps);
   // Emits an unconditional deopt and returns false if the node is a constant
   // that doesn't match the ref.
+  ReduceResult BuildCheckValue(ValueNode* node, compiler::ObjectRef ref);
   ReduceResult BuildCheckValue(ValueNode* node, compiler::HeapObjectRef ref);
 
   bool CanElideWriteBarrier(ValueNode* object, ValueNode* value);

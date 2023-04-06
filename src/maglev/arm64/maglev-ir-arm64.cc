@@ -1140,6 +1140,20 @@ void CheckedSmiTagUint32::GenerateCode(MaglevAssembler* masm,
   __ Assert(vc, AbortReason::kInputDoesNotFitSmi);
 }
 
+void CheckValueEqualsFloat64::SetValueLocationConstraints() {
+  UseRegister(target_input());
+}
+void CheckValueEqualsFloat64::GenerateCode(MaglevAssembler* masm,
+                                           const ProcessingState& state) {
+  MaglevAssembler::ScratchRegisterScope temps(masm);
+  DoubleRegister scratch = temps.AcquireDouble();
+  DoubleRegister target = ToDoubleRegister(target_input());
+  __ Move(scratch, value());
+  __ Fcmp(target, scratch);
+  __ EmitEagerDeoptIf(vs, DeoptimizeReason::kWrongValue, this);
+  __ EmitEagerDeoptIf(ne, DeoptimizeReason::kWrongValue, this);
+}
+
 void CheckJSTypedArrayBounds::SetValueLocationConstraints() {
   UseRegister(receiver_input());
   if (ElementsKindSize(elements_kind_) == 1) {
