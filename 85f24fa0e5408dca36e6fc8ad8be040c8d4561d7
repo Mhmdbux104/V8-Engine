@@ -163,6 +163,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3eab20a0_029d0e0c",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-06T05:23:46Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m not very clear about \"a first version that doesn\u0027t take builtin sizes into account at all\", because the current C3 algo using the sizes information as an input, if we don\u0027t pass it to the algo, it may bring much code change and may not achieve the performance progeression in [here](https://pinpoint-dot-chromeperf.appspot.com/job/1596ae3bda0000).\n\nAnd you also mentioned that we could do futher optimization with builtin size (like add padding, tune the order of builtin clusters etc.).\n\nThe question is that I don\u0027t know what we want to achive in this CL(whether or not to pass the precise builtin size to C3). In this CL, I suppose we could just introduce the mechanism of reading the precise builtin size with defer block hint and run C3(just port current python script with builtin size as an input into C++) in the finnal round of `mksnapshot`. After this CL we may do futher expermiment for other optimization, WDYT?\n\nBTW, I\u0027m investigating on splitting builtins, the current `embedded.S` looks like:\n`A non defer blocks| A defer blocks | B non defer blocks | B defer blocks | ....`\n\nAfter splitting, it will look like:\n`A non defer blocks| B non defer blocks | ... |A defer blocks | B defer blocks |....`\n\nIt just like \"Another thing we can take into account is the range of non-deferred code in the builtin...\" you mentioned, WDYT?",
+      "parentUuid": "364f9ea1_4bb6e4c7",
+      "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4db4fb14_b7c43c9d",
         "filename": "src/snapshot/embedded/embedded-data.cc",
         "patchSetId": 10
@@ -210,6 +228,24 @@
       "side": 1,
       "message": "Given that ASM and CPP trampoline builtins are quite small, we can just treat them as hot, so that C3 could try to group them together with the ones they call/tail call.",
       "parentUuid": "79b10b62_5cd896cb",
+      "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "307aa773_ef9cb42d",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-06T05:23:46Z",
+      "side": 1,
+      "message": "Thanks for this clarification, I would like to investigate on it after this CL was landed.",
+      "parentUuid": "a9653f42_16b5e1dc",
       "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
