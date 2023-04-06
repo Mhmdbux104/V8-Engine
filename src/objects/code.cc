@@ -8,7 +8,7 @@
 
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/flush-instruction-cache.h"
-#include "src/codegen/reloc-info.h"
+#include "src/codegen/reloc-info-inl.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/objects/code-inl.h"
 
@@ -30,11 +30,13 @@ HeapObject Code::raw_deoptimization_data_or_interpreter_data() const {
 }
 
 void Code::ClearEmbeddedObjects(Heap* heap) {
+  DisallowGarbageCollection no_gc;
   HeapObject undefined = ReadOnlyRoots(heap).undefined_value();
+  InstructionStream istream = unchecked_instruction_stream();
   int mode_mask = RelocInfo::EmbeddedObjectModeMask();
   for (RelocIterator it(*this, mode_mask); !it.done(); it.next()) {
     DCHECK(RelocInfo::IsEmbeddedObjectMode(it.rinfo()->rmode()));
-    it.rinfo()->set_target_object(heap, undefined, SKIP_WRITE_BARRIER);
+    it.rinfo()->set_target_object(heap, istream, undefined, SKIP_WRITE_BARRIER);
   }
   set_embedded_objects_cleared(true);
 }
@@ -65,29 +67,32 @@ void Code::CopyFromNoFlush(ByteArray reloc_info, Heap* heap,
 
 void Code::RelocateFromDesc(ByteArray reloc_info, Heap* heap,
                             const CodeDesc& desc) {
+  DisallowGarbageCollection no_gc;
   // Unbox handles and relocate.
   Assembler* origin = desc.origin;
+  InstructionStream istream = instruction_stream();
   const int mode_mask = RelocInfo::PostCodegenRelocationMask();
   for (RelocIterator it(*this, reloc_info, mode_mask); !it.done(); it.next()) {
     RelocInfo::Mode mode = it.rinfo()->rmode();
     if (RelocInfo::IsEmbeddedObjectMode(mode)) {
       Handle<HeapObject> p = it.rinfo()->target_object_handle(origin);
-      it.rinfo()->set_target_object(heap, *p, UPDATE_WRITE_BARRIER,
+      it.rinfo()->set_target_object(heap, istream, *p, UPDATE_WRITE_BARRIER,
                                     SKIP_ICACHE_FLUSH);
     } else if (RelocInfo::IsCodeTargetMode(mode)) {
       // Rewrite code handles to direct pointers to the first instruction in the
       // code object.
       Handle<HeapObject> p = it.rinfo()->target_object_handle(origin);
       DCHECK(p->IsCode(GetPtrComprCageBaseSlow(*p)));
-      InstructionStream istream = Code::cast(*p).instruction_stream();
-      it.rinfo()->set_target_address(istream.instruction_start(),
+      InstructionStream target_istream = Code::cast(*p).instruction_stream();
+      it.rinfo()->set_target_address(istream,
+                                     target_istream.instruction_start(),
                                      UPDATE_WRITE_BARRIER, SKIP_ICACHE_FLUSH);
     } else if (RelocInfo::IsNearBuiltinEntry(mode)) {
       // Rewrite builtin IDs to PC-relative offset to the builtin entry point.
       Builtin builtin = it.rinfo()->target_builtin_at(origin);
       Address p =
           heap->isolate()->builtin_entry_table()[Builtins::ToInt(builtin)];
-      it.rinfo()->set_target_address(p, UPDATE_WRITE_BARRIER,
+      it.rinfo()->set_target_address(istream, p, UPDATE_WRITE_BARRIER,
                                      SKIP_ICACHE_FLUSH);
       DCHECK_EQ(p, it.rinfo()->target_address());
     } else if (RelocInfo::IsWasmStubCall(mode)) {

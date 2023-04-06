@@ -466,11 +466,15 @@ class Serializer::ObjectSerializer : public ObjectVisitor {
   void VisitPointers(HeapObject host, MaybeObjectSlot start,
                      MaybeObjectSlot end) override;
   void VisitCodePointer(Code host, CodeObjectSlot slot) override;
-  void VisitEmbeddedPointer(RelocInfo* target) override;
-  void VisitExternalReference(RelocInfo* rinfo) override;
-  void VisitInternalReference(RelocInfo* rinfo) override;
-  void VisitCodeTarget(RelocInfo* target) override;
-  void VisitOffHeapTarget(RelocInfo* target) override;
+  void VisitEmbeddedPointer(InstructionStream istream,
+                            RelocInfo* target) override;
+  void VisitExternalReference(InstructionStream istream,
+                              RelocInfo* rinfo) override;
+  void VisitInternalReference(InstructionStream istream,
+                              RelocInfo* rinfo) override;
+  void VisitCodeTarget(InstructionStream istream, RelocInfo* target) override;
+  void VisitOffHeapTarget(InstructionStream istream,
+                          RelocInfo* target) override;
 
   void VisitExternalPointer(HeapObject host, ExternalPointerSlot slot,
                             ExternalPointerTag tag) override;
