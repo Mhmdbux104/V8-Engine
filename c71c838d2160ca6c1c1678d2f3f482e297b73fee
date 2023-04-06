@@ -16,6 +16,47 @@
       "message": "Hi Leszek, it looks like you intentionally made sourceMappingURL take precedence over the API (https://chromium-review.googlesource.com/c/v8/v8/+/2126912). Do you happen to remember why? If not, how about making the API take precedence over the comment so that we are consistent with other browsers?",
       "revId": "c71c838d2160ca6c1c1678d2f3f482e297b73fee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29acd5ce_756520d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-06T15:12:24Z",
+      "side": 1,
+      "message": "This linked CL was just for consistency, to make off-thread compilation behaviour match main-thread compilation -- the main-thread behaviour is from the first source mapping url API commit: https://codereview.chromium.org/983603003.\n\nAn API consistent with other browsers sgtm",
+      "parentUuid": "1e82df44_a189344c",
+      "revId": "c71c838d2160ca6c1c1678d2f3f482e297b73fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3408c88e_1a920029",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1650,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-06T15:12:24Z",
+      "side": 1,
+      "message": "Now you\u0027ve got me thinking about edge cases. Are there any expectations for what happens if you compile a script multiple times, with different source mapping urls? If a script is served from (code) cache etc?",
+      "range": {
+        "startLine": 1650,
+        "startChar": 11,
+        "endLine": 1650,
+        "endChar": 33
+      },
+      "revId": "c71c838d2160ca6c1c1678d2f3f482e297b73fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
