@@ -1409,8 +1409,15 @@ void InterpreterAssembler::OnStackReplacement(
 
   BIND(&osr_to_turbofan);
   {
+    TNode<IntPtrT> length =
+        LoadAndUntagFixedArrayBaseLength(BytecodeArrayTaggedPointer());
+    TNode<IntPtrT> weight =
+        IntPtrMul(length, IntPtrConstant(v8_flags.osr_to_tierup));
+    UpdateInterruptBudget(TruncateWordToInt32(weight));
     Callable callable = CodeFactory::InterpreterOnStackReplacement(isolate());
     CallStub(callable, context, maybe_target_code.value());
+    UpdateInterruptBudget(
+        Int32Mul(TruncateWordToInt32(weight), Int32Constant(-1)));
     JumpBackward(relative_jump);
   }
 
