@@ -610,9 +610,9 @@ bool PagedSpaceBase::TryAllocationFromFreeListMain(size_t size_in_bytes,
   FreeLinearAllocationArea();
 
   size_t new_node_size = 0;
-  FreeSpace new_node =
+  Address new_node =
       free_list_->Allocate(size_in_bytes, &new_node_size, origin);
-  if (new_node.is_null()) return false;
+  if (!new_node) return false;
   DCHECK_GE(new_node_size, size_in_bytes);
 
   // The old-space-step might have finished sweeping and restarted marking.
@@ -622,12 +622,12 @@ bool PagedSpaceBase::TryAllocationFromFreeListMain(size_t size_in_bytes,
 
   // Memory in the linear allocation area is counted as allocated.  We may free
   // a little of this again immediately - see below.
-  Page* page = Page::FromHeapObject(new_node);
+  Page* page = Page::FromAddress(new_node);
   IncreaseAllocatedBytes(new_node_size, page);
 
   DCHECK_EQ(allocation_info_.start(), allocation_info_.top());
-  Address start = new_node.address();
-  Address end = new_node.address() + new_node_size;
+  Address start = new_node;
+  Address end = new_node + new_node_size;
   Address limit = ComputeLimit(start, end, size_in_bytes);
   DCHECK_LE(limit, end);
   DCHECK_LE(size_in_bytes, limit - start);
@@ -660,9 +660,9 @@ PagedSpaceBase::TryAllocationFromFreeListBackground(size_t min_size_in_bytes,
          identity() == SHARED_SPACE);
 
   size_t new_node_size = 0;
-  FreeSpace new_node =
+  Address new_node =
       free_list_->Allocate(min_size_in_bytes, &new_node_size, origin);
-  if (new_node.is_null()) return {};
+  if (!new_node) return {};
   DCHECK_GE(new_node_size, min_size_in_bytes);
 
   // The old-space-step might have finished sweeping and restarted marking.
@@ -672,14 +672,14 @@ PagedSpaceBase::TryAllocationFromFreeListBackground(size_t min_size_in_bytes,
 
   // Memory in the linear allocation area is counted as allocated.  We may free
   // a little of this again immediately - see below.
-  Page* page = Page::FromHeapObject(new_node);
+  Page* page = Page::FromAddress(new_node);
   IncreaseAllocatedBytes(new_node_size, page);
 
   size_t used_size_in_bytes = std::min(new_node_size, max_size_in_bytes);
 
-  Address start = new_node.address();
-  Address end = new_node.address() + new_node_size;
-  Address limit = new_node.address() + used_size_in_bytes;
+  Address start = new_node;
+  Address end = new_node + new_node_size;
+  Address limit = new_node + used_size_in_bytes;
   DCHECK_LE(limit, end);
   DCHECK_LE(min_size_in_bytes, limit - start);
   if (limit != end) {

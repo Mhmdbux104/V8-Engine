@@ -391,7 +391,11 @@ class MarkCompactCollector final : public CollectorBase {
   void StartMarking() final;
 
   static inline bool IsOnEvacuationCandidate(Object obj) {
-    return Page::FromAddress(obj.ptr())->IsEvacuationCandidate();
+    return IsOnEvacuationCandidate(obj.ptr());
+  }
+
+  static inline bool IsOnEvacuationCandidate(Address addr) {
+    return Page::FromAddress(addr)->IsEvacuationCandidate();
   }
 
   static bool IsOnEvacuationCandidate(MaybeObject obj);

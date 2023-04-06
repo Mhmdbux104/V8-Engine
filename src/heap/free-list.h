@@ -41,9 +41,16 @@ enum FreeMode { kLinkCategory, kDoNotLinkCategory };
 
 enum class SpaceAccountingMode { kSpaceAccounted, kSpaceUnaccounted };
 
-// A free list category maintains a linked list of free memory blocks.
 class FreeListCategory {
  public:
+  // Creates a Freelist of the default class.
+  V8_EXPORT_PRIVATE static FreeListCategory* CreateFreeListCategory();
+  // Creates a Freelist for new space.
+  V8_EXPORT_PRIVATE static FreeListCategory*
+  CreateFreeListCategoryForCodeSpace();
+
+  virtual ~FreeListCategory() = default;
+
   void Initialize(FreeListCategoryType type) {
     type_ = type;
     available_ = 0;
@@ -53,54 +60,68 @@ class FreeListCategory {
 
   void Reset(FreeList* owner);
 
-  void RepairFreeList(Heap* heap);
+  virtual void RepairFreeList(Heap* heap) = 0;
 
   // Relinks the category into the currently owning free list. Requires that the
   // category is currently unlinked.
   void Relink(FreeList* owner);
 
-  void Free(Address address, size_t size_in_bytes, FreeMode mode,
-            FreeList* owner);
+  virtual void Free(Address address, size_t size_in_bytes, FreeMode mode,
+                    FreeList* owner) = 0;
 
   // Performs a single try to pick a node of at least |minimum_size| from the
   // category. Stores the actual size in |node_size|. Returns nullptr if no
   // node is found.
-  V8_EXPORT_PRIVATE FreeSpace PickNodeFromList(size_t minimum_size,
-                                               size_t* node_size);
+  V8_EXPORT_PRIVATE virtual Address PickNodeFromList(size_t minimum_size,
+                                                     size_t* node_size) = 0;
 
   // Picks a node of at least |minimum_size| from the category. Stores the
   // actual size in |node_size|. Returns nullptr if no node is found.
-  FreeSpace SearchForNodeInList(size_t minimum_size, size_t* node_size);
+  virtual Address SearchForNodeInList(size_t minimum_size,
+                                      size_t* node_size) = 0;
 
   inline bool is_linked(FreeList* owner) const;
-  bool is_empty() { return top().is_null(); }
+  virtual bool is_empty() = 0;
   uint32_t available() const { return available_; }
 
-  size_t SumFreeList();
-  int FreeListLength();
+  virtual size_t SumFreeList() = 0;
+  virtual int FreeListLength() = 0;
 
-  template <typename Callback>
-  void IterateNodesForTesting(Callback callback) {
-    for (FreeSpace cur_node = top(); !cur_node.is_null();
-         cur_node = cur_node.next()) {
-      callback(cur_node);
+  typedef std::function<void(Address, int)> IteratorCallback;
+  virtual void IterateNodesForTesting(IteratorCallback callback) = 0;
+
+  virtual Address TopAddress() = 0;
+
+  FreeListCategory* next() { return next_; }
+  FreeListCategory* prev() { return prev_; }
+  FreeListCategoryType type() { return type_; }
+
+  void Unlink() {
+    if (prev() != nullptr) {
+      prev()->set_next(next());
     }
+    if (next() != nullptr) {
+      next()->set_prev(prev());
+    }
+    set_next(nullptr);
+    set_prev(nullptr);
   }
 
- private:
-  // For debug builds we accurately compute free lists lengths up until
-  // {kVeryLongFreeList} by manually walking the list.
-  static const int kVeryLongFreeList = 500;
+  void InsertBefore(FreeListCategory* category) {
+    DCHECK(category->prev() == nullptr);
+    DCHECK(prev() == nullptr);
+    set_next(category);
+    category->set_prev(this);
+  }
+
+ protected:
+  virtual void ClearStorage() = 0;
 
   // Updates |available_|, |length_| and free_list_->Available() after an
   // allocation of size |allocation_size|.
   inline void UpdateCountersAfterAllocation(size_t allocation_size);
 
-  FreeSpace top() { return top_; }
-  void set_top(FreeSpace top) { top_ = top; }
-  FreeListCategory* prev() { return prev_; }
   void set_prev(FreeListCategory* prev) { prev_ = prev; }
-  FreeListCategory* next() { return next_; }
   void set_next(FreeListCategory* next) { next_ = next; }
 
   // |type_|: The type of this free list category.
@@ -110,16 +131,88 @@ class FreeListCategory {
   // category.
   uint32_t available_ = 0;
 
-  // |top_|: Points to the top FreeSpace in the free list category.
-  FreeSpace top_;
-
   FreeListCategory* prev_ = nullptr;
   FreeListCategory* next_ = nullptr;
+};
 
-  friend class FreeList;
-  friend class FreeListManyCached;
-  friend class PagedSpace;
-  friend class MapSpace;
+class FreeListCategoryInline final : public FreeListCategory {
+ public:
+  ~FreeListCategoryInline() override = default;
+
+  void RepairFreeList(Heap* heap) override;
+
+  void Free(Address address, size_t size_in_bytes, FreeMode mode,
+            FreeList* owner) override;
+
+  void IterateNodesForTesting(IteratorCallback callback) override;
+
+  V8_EXPORT_PRIVATE Address PickNodeFromList(size_t minimum_size,
+                                             size_t* node_size) override;
+
+  Address SearchForNodeInList(size_t minimum_size, size_t* node_size) override;
+
+  Address TopAddress() override;
+  bool is_empty() override;
+
+  size_t SumFreeList() override;
+  int FreeListLength() override;
+
+ private:
+  void ClearStorage() override;
+
+  FreeSpace top() { return top_; }
+  void pop_top();
+  void push_top(FreeSpace node);
+
+  // |top_|: Points to the top FreeSpace in the free list category.
+  FreeSpace top_;
+};
+
+class FreeSpaceNonInline {
+ public:
+  FreeSpaceNonInline(Address address, int size)
+      : address_(address), size_(size) {}
+  void Initialize(Address address, int size) {
+    address_ = address;
+    size_ = size;
+  }
+  int Size() const { return size_; }
+  Address address() const { return address_; }
+  bool operator==(const FreeSpaceNonInline& other) const {
+    return address_ == other.address_;
+  }
+
+ private:
+  Address address_;
+  int size_;
+};
+
+class FreeListCategoryNonInline final : public FreeListCategory {
+ public:
+  ~FreeListCategoryNonInline() override = default;
+
+  void RepairFreeList(Heap* heap) override;
+
+  void Free(Address address, size_t size_in_bytes, FreeMode mode,
+            FreeList* owner) override;
+
+  void IterateNodesForTesting(IteratorCallback callback) override;
+
+  V8_EXPORT_PRIVATE Address PickNodeFromList(size_t minimum_size,
+                                             size_t* node_size) override;
+
+  Address SearchForNodeInList(size_t minimum_size, size_t* node_size) override;
+
+  Address TopAddress() override;
+  bool is_empty() override;
+
+  size_t SumFreeList() override;
+  int FreeListLength() override;
+
+ private:
+  void ClearStorage() override;
+
+  std::vector<FreeSpaceNonInline> free_space_storage_;
 };
 
 // A free list maintains free blocks of memory. The free list is organized in
@@ -154,9 +247,9 @@ class FreeList {
   // bytes. Returns the actual node size in node_size which can be bigger than
   // size_in_bytes. This method returns null if the allocation request cannot be
   // handled by the free list.
-  virtual V8_WARN_UNUSED_RESULT FreeSpace Allocate(size_t size_in_bytes,
-                                                   size_t* node_size,
-                                                   AllocationOrigin origin) = 0;
+  virtual V8_WARN_UNUSED_RESULT Address Allocate(size_t size_in_bytes,
+                                                 size_t* node_size,
+                                                 AllocationOrigin origin) = 0;
 
   // Returns a page containing an entry for a given type, or nullptr otherwise.
   V8_EXPORT_PRIVATE virtual Page* GetPageForSize(size_t size_in_bytes) = 0;
@@ -236,17 +329,21 @@ class FreeList {
 #ifdef DEBUG
   V8_EXPORT_PRIVATE size_t SumFreeLists();
   bool IsVeryLong();
+
+  // For debug builds we accurately compute free lists lengths up until
+  // {kVeryLongFreeList} by manually walking the list.
+  static const int kVeryLongFreeList = 500;
 #endif
 
   // Tries to retrieve a node from the first category in a given |type|.
   // Returns nullptr if the category is empty or the top entry is smaller
   // than minimum_size.
-  FreeSpace TryFindNodeIn(FreeListCategoryType type, size_t minimum_size,
-                          size_t* node_size);
+  Address TryFindNodeIn(FreeListCategoryType type, size_t minimum_size,
+                        size_t* node_size);
 
   // Searches a given |type| for a node of at least |minimum_size|.
-  FreeSpace SearchForNodeInList(FreeListCategoryType type, size_t minimum_size,
-                                size_t* node_size);
+  Address SearchForNodeInList(FreeListCategoryType type, size_t minimum_size,
+                              size_t* node_size);
 
   // Returns the smallest category in which an object of |size_in_bytes| could
   // fit.
@@ -286,9 +383,9 @@ class NoFreeList final : public FreeList {
   size_t Free(Address start, size_t size_in_bytes, FreeMode mode) final {
     FATAL("NoFreeList can't be used as a standard FreeList.");
   }
-  V8_WARN_UNUSED_RESULT FreeSpace Allocate(size_t size_in_bytes,
-                                           size_t* node_size,
-                                           AllocationOrigin origin) final {
+  V8_WARN_UNUSED_RESULT Address Allocate(size_t size_in_bytes,
+                                         size_t* node_size,
+                                         AllocationOrigin origin) final {
     FATAL("NoFreeList can't be used as a standard FreeList.");
   }
   Page* GetPageForSize(size_t size_in_bytes) final {
@@ -316,9 +413,9 @@ class V8_EXPORT_PRIVATE FreeListMany : public FreeList {
   FreeListMany();
   ~FreeListMany() override;
 
-  V8_WARN_UNUSED_RESULT FreeSpace Allocate(size_t size_in_bytes,
-                                           size_t* node_size,
-                                           AllocationOrigin origin) override;
+  V8_WARN_UNUSED_RESULT Address Allocate(size_t size_in_bytes,
+                                         size_t* node_size,
+                                         AllocationOrigin origin) override;
 
  protected:
   static const size_t kMinBlockSize = 3 * kTaggedSize;
@@ -372,9 +469,9 @@ class V8_EXPORT_PRIVATE FreeListManyCached : public FreeListMany {
  public:
   FreeListManyCached();
 
-  V8_WARN_UNUSED_RESULT FreeSpace Allocate(size_t size_in_bytes,
-                                           size_t* node_size,
-                                           AllocationOrigin origin) override;
+  V8_WARN_UNUSED_RESULT Address Allocate(size_t size_in_bytes,
+                                         size_t* node_size,
+                                         AllocationOrigin origin) override;
 
   size_t Free(Address start, size_t size_in_bytes, FreeMode mode) override;
 
@@ -459,9 +556,9 @@ class V8_EXPORT_PRIVATE FreeListManyCachedFastPathBase
     }
   }
 
-  V8_WARN_UNUSED_RESULT FreeSpace Allocate(size_t size_in_bytes,
-                                           size_t* node_size,
-                                           AllocationOrigin origin) override;
+  V8_WARN_UNUSED_RESULT Address Allocate(size_t size_in_bytes,
+                                         size_t* node_size,
+                                         AllocationOrigin origin) override;
 
  protected:
   // Objects in the 18th category are at least 2048 bytes
@@ -523,9 +620,9 @@ class FreeListManyCachedFastPathForNewSpace
 class V8_EXPORT_PRIVATE FreeListManyCachedOrigin
     : public FreeListManyCachedFastPath {
  public:
-  V8_WARN_UNUSED_RESULT FreeSpace Allocate(size_t size_in_bytes,
-                                           size_t* node_size,
-                                           AllocationOrigin origin) override;
+  V8_WARN_UNUSED_RESULT Address Allocate(size_t size_in_bytes,
+                                         size_t* node_size,
+                                         AllocationOrigin origin) override;
 };
 
 }  // namespace internal
