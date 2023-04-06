@@ -16,6 +16,23 @@
       "message": "This works without changing MaybeLocal.\nI tested it with gdb/lldb, on ToT and before 4335544.",
       "revId": "b45269adbfde5629dafbedde7852c9600e7493e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98005e03_f802270a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-04-06T09:29:59Z",
+      "side": 1,
+      "message": "LGTM (sorry, I thought I had reviewed it already).\nThanks!",
+      "revId": "b45269adbfde5629dafbedde7852c9600e7493e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
