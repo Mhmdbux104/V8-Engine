@@ -181,6 +181,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4245ef02_f27f0ba4",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-06T10:44:11Z",
+      "side": 1,
+      "message": "Sorry, by \"a first version that doesn\u0027t take builtin sizes into account at all\" I meant the version with python C3 script that doesn\u0027t use precise builtin sizes.\n\nHow about this:\nCL1) prepare TryLookupCode for reordered builtins (the respective offset-\u003eBuiltinID table can be made a part of the embedded blob data).\nCL2) (this CL) port C3 to C++ and run it as a part of `mksnapshot` using the precise builtin sizes as you suggested.\nCL3...) experiment with padding and further ideas.\n\n+1 for exploring the `A non defer blocks| B non defer blocks | ... |A defer blocks | B defer blocks |....` layout idea!",
+      "parentUuid": "3eab20a0_029d0e0c",
+      "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4db4fb14_b7c43c9d",
         "filename": "src/snapshot/embedded/embedded-data.cc",
         "patchSetId": 10
