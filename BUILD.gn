@@ -195,7 +195,8 @@ declare_args() {
   #    step 3 into a single file.
   # 5. Build again with v8_builtins_profiling_log_file set to the file created
   #    in step 3 or 4.
-  v8_builtins_profiling_log_file = "default"
+  v8_builtins_profiling_log_file =
+      "tools/builtins-pgo/profiles/x64.profile.test"
 
   # Enables various testing features.
   v8_enable_test_features = ""
@@ -576,8 +577,8 @@ if (v8_builtins_profiling_log_file == "default") {
   # * !is_clang because it might affect argument evaluation order, which
   #    makes node IDs not predictable for subgraphs like Op1(Op2(), Op3()) and
   #    as a result different graph hash.
-  if (v8_enable_builtins_optimization && !v8_enable_builtins_profiling &&
-      is_clang && !is_debug && !dcheck_always_on && v8_enable_webassembly) {
+  if (!v8_enable_builtins_profiling && is_clang && !is_debug &&
+      !dcheck_always_on && v8_enable_webassembly) {
     if ((v8_current_cpu == "x64" || v8_current_cpu == "arm64") &&
         v8_enable_pointer_compression && v8_enable_external_code_space &&
         v8_enable_sandbox) {
@@ -2229,7 +2230,7 @@ template("run_mksnapshot") {
       # Replace this with --warn-about-builtin-profile-data to see the full
       # list of builtins with incompatible profiles.
       # TODO(crbug.com/v8/13647): Do not fail for invalid profiles
-      # args += [ "--abort-on-bad-builtin-profile-data" ]
+      args += [ "--abort-on-bad-builtin-profile-data" ]
       args += [ "--warn-about-builtin-profile-data" ]
     }
 

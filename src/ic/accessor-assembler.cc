@@ -120,28 +120,41 @@ void AccessorAssembler::HandlePolymorphicCase(
   // against zero at the end, since we already know that we will have at least a
   // single entry in the {feedback} array anyways.
   TVARIABLE(IntPtrT, var_index, IntPtrSub(length, IntPtrConstant(kEntrySize)));
-  Label loop(this, &var_index), loop_next(this);
-  Goto(&loop);
-  BIND(&loop);
-  {
+  Label found_handler(this, &var_index);
+
+  auto loop_body = [&]() {
     TNode<MaybeObject> maybe_cached_map =
         LoadWeakFixedArrayElement(feedback, var_index.value());
     CSA_DCHECK(this,
                IsMap(GetHeapObjectAssumeWeak(weak_lookup_start_object_map)));
-    GotoIfNot(TaggedEqual(maybe_cached_map, weak_lookup_start_object_map),
-              &loop_next);
+    GotoIf(TaggedEqual(maybe_cached_map, weak_lookup_start_object_map),
+           &found_handler);
 
+    // Loop next.
+    var_index =
+        Signed(IntPtrSub(var_index.value(), IntPtrConstant(kEntrySize)));
+  };
+
+  loop_body();
+  GotoIfNot(IntPtrGreaterThanOrEqual(var_index.value(), IntPtrConstant(0)),
+            if_miss);
+  loop_body();
+  GotoIfNot(IntPtrGreaterThanOrEqual(var_index.value(), IntPtrConstant(0)),
+            if_miss);
+  loop_body();
+  GotoIfNot(IntPtrGreaterThanOrEqual(var_index.value(), IntPtrConstant(0)),
+            if_miss);
+  loop_body();
+  CSA_DCHECK(this, IntPtrLessThan(var_index.value(), IntPtrConstant(0)));
+  Goto(if_miss);
+
+  BIND(&found_handler);
+  {
     // Found, now call handler.
     TNode<MaybeObject> handler =
         LoadWeakFixedArrayElement(feedback, var_index.value(), kTaggedSize);
     *var_handler = handler;
     Goto(if_handler);
-
-    BIND(&loop_next);
-    var_index =
-        Signed(IntPtrSub(var_index.value(), IntPtrConstant(kEntrySize)));
-    Branch(IntPtrGreaterThanOrEqual(var_index.value(), IntPtrConstant(0)),
-           &loop, if_miss);
   }
 }
 
