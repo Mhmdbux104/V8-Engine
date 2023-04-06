@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba60d2d1_0e0bee65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-06T12:09:17Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "77ab16a688066328cb69e04dc6ba18a279a54f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d0e411_173a5480",
+        "filename": "src/objects/instruction-stream.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-06T12:09:17Z",
+      "side": 1,
+      "message": "- Reordered to somewhat match field order.\n- Explicitly defined accessors as we need them.",
+      "revId": "77ab16a688066328cb69e04dc6ba18a279a54f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
