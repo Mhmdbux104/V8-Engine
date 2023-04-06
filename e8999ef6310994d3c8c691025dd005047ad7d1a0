@@ -52,6 +52,41 @@
       "parentUuid": "760810b4_e0f67ffc",
       "revId": "e8999ef6310994d3c8c691025dd005047ad7d1a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3bbb3de_1a81a0dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-06T17:49:01Z",
+      "side": 1,
+      "message": "I think we need both actually. The last page is likely all live still and we shouldn\u0027t promote it. New pages should also not be promoted (my CL). \n\nWe can expand from there with something more sophosticated. Really, we are mitigating the problem that we don\u0027t have sub-page generations (that sticky bits would give).",
+      "parentUuid": "9d4e454a_a4a06ed4",
+      "revId": "e8999ef6310994d3c8c691025dd005047ad7d1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f83550_80b8adf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-06T17:49:01Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e8999ef6310994d3c8c691025dd005047ad7d1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
