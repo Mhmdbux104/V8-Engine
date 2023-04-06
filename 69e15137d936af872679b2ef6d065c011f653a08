@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d8037f1_70b34bc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-06T13:11:10Z",
+      "side": 1,
+      "message": "The br_on_cast code in the decoder becomes harder to understand with every iteration.\nI hope we can remove the legacy branches soon, so we can clean this up...",
+      "revId": "69e15137d936af872679b2ef6d065c011f653a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
