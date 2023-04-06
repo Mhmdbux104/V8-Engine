@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e82df44_a189344c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2023-04-06T14:47:34Z",
+      "side": 1,
+      "message": "Hi Leszek, it looks like you intentionally made sourceMappingURL take precedence over the API (https://chromium-review.googlesource.com/c/v8/v8/+/2126912). Do you happen to remember why? If not, how about making the API take precedence over the comment so that we are consistent with other browsers?",
+      "revId": "c71c838d2160ca6c1c1678d2f3f482e297b73fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
