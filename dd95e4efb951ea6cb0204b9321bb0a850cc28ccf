@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c5cd737_0d8e3a5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-04-06T16:15:03Z",
+      "side": 1,
+      "message": "LGTM, thanks! 2 perfectly ignorable nits.",
+      "revId": "dd95e4efb951ea6cb0204b9321bb0a850cc28ccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95cc3209_4545d104",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1931,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-04-06T16:15:03Z",
+      "side": 1,
+      "message": "Unrelated to this CL question: why is there the \"not\" in the name of this operator? Isn\u0027t that the opposite semantics of CheckFloat64Hole? (just ranting, otherwise the lowering is perfectly fine)",
+      "range": {
+        "startLine": 1931,
+        "startChar": 19,
+        "endLine": 1931,
+        "endChar": 38
+      },
+      "revId": "dd95e4efb951ea6cb0204b9321bb0a850cc28ccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4ee14e8_a586c237",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-04-06T16:15:03Z",
+      "side": 1,
+      "message": "Sorry for missing this. 😞",
+      "range": {
+        "startLine": 373,
+        "startChar": 11,
+        "endLine": 373,
+        "endChar": 54
+      },
+      "revId": "dd95e4efb951ea6cb0204b9321bb0a850cc28ccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed9d7de5_4f6001be",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-04-06T16:15:03Z",
+      "side": 1,
+      "message": "nit: `mode \u003d\u003d ConvertReceiverMode::kAny` might be simpler.",
+      "range": {
+        "startLine": 1331,
+        "startChar": 14,
+        "endLine": 1331,
+        "endChar": 62
+      },
+      "revId": "dd95e4efb951ea6cb0204b9321bb0a850cc28ccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81abde6_782cbc74",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-04-06T16:15:03Z",
+      "side": 1,
+      "message": "nit: I don\u0027t know if we have a style guide rule for this, but I think we avoid `map` as a name for variables because of possible name collisions with `std::map` (not that we have such here, so please feel free to ignore).",
+      "range": {
+        "startLine": 2535,
+        "startChar": 11,
+        "endLine": 2535,
+        "endChar": 14
+      },
+      "revId": "dd95e4efb951ea6cb0204b9321bb0a850cc28ccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
