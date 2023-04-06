@@ -349,7 +349,7 @@ void RelocInfo::set_target_object(Heap* heap, HeapObject target,
   if (icache_flush_mode != SKIP_ICACHE_FLUSH) {
     FlushInstructionCache(pc_, sizeof(Address));
   }
-  if (!instruction_stream().is_null() && !v8_flags.disable_write_barriers) {
+  if (has_instruction_stream() && !v8_flags.disable_write_barriers) {
     WriteBarrierForCode(instruction_stream(), this, target, write_barrier_mode);
   }
 }
