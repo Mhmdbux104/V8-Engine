@@ -256,6 +256,7 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   // Decrements the bytecode array's interrupt budget by a 32-bit unsigned
   // |weight| and calls Runtime::kInterrupt if counter reaches zero.
   void UpdateInterruptBudget(TNode<Int32T> weight);
+  void DoUpdateInterruptBudget(TNode<Int32T> weight);
 
   TNode<Int8T> LoadOsrState(TNode<FeedbackVector> feedback_vector);
 
