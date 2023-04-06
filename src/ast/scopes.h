@@ -697,9 +697,12 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
                                     bool force_context_allocation);
   static void ResolvePreparsedVariable(VariableProxy* proxy, Scope* scope,
                                        Scope* end);
-  void ResolveTo(VariableProxy* proxy, Variable* var);
-  void ResolveVariable(VariableProxy* proxy);
-  V8_WARN_UNUSED_RESULT bool ResolveVariablesRecursively(Scope* end);
+  void ResolveTo(VariableProxy* proxy, Variable* var,
+                 uint16_t& hole_check_bitmap_index_serial);
+  void ResolveVariable(VariableProxy* proxy,
+                       uint16_t& hole_check_bitmap_index_serial);
+  V8_WARN_UNUSED_RESULT bool ResolveVariablesRecursively(
+      Scope* end, uint16_t& hole_check_bitmap_index_serial);
 
   // Finds free variables of this scope. This mutates the unresolved variables
   // list along the way, so full resolution cannot be done afterwards.
@@ -718,7 +721,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   void AllocateNonParameterLocal(Variable* var);
   void AllocateDeclaredGlobal(Variable* var);
   V8_INLINE void AllocateNonParameterLocalsAndDeclaredGlobals();
-  void AllocateVariablesRecursively();
+  void AllocateVariablesRecursively(uint16_t& hole_check_bitmap_index_serial);
 
   template <typename IsolateT>
   void AllocateScopeInfosRecursively(IsolateT* isolate,
@@ -1179,7 +1182,7 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
 
   V8_INLINE void AllocateLocals();
   V8_INLINE void AllocateParameterLocals();
-  V8_INLINE void AllocateReceiver();
+  V8_INLINE void AllocateReceiver(uint16_t& hole_check_bitmap_index_serial);
 
   void ResetAfterPreparsing(AstValueFactory* ast_value_factory, bool aborted);
 
