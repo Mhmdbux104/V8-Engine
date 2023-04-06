@@ -34,6 +34,24 @@
       "parentUuid": "135fb118_a4ab0417",
       "revId": "f68ebcdf1af7b0f7cc0322d5bc15c62fc432d8fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ab74b60_8d9ce886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-04-06T03:07:45Z",
+      "side": 1,
+      "message": "Thanks for your explanation! Looks like it\u0027s not a problem. I will close this CL.",
+      "parentUuid": "2ff0179d_68adc878",
+      "revId": "f68ebcdf1af7b0f7cc0322d5bc15c62fc432d8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
