@@ -1021,27 +1021,17 @@ InterpreterAssembler::CallRuntimeN(TNode<Uint32T> function_id,
                                    const RegListNodePair& args,
                                    int return_count);
 
-void InterpreterAssembler::UpdateInterruptBudget(TNode<Int32T> weight) {
-  Comment("[ UpdateInterruptBudget");
-
-  // Assert that the weight is positive.
-  CSA_DCHECK(this, Int32GreaterThanOrEqual(weight, Int32Constant(0)));
-
-  Label load_budget_from_bytecode(this), load_budget_done(this);
+void InterpreterAssembler::DoUpdateInterruptBudget(TNode<Int32T> weight) {
+  Label done(this);
   TNode<JSFunction> function = CAST(LoadRegister(Register::function_closure()));
   TNode<FeedbackCell> feedback_cell =
       LoadObjectField<FeedbackCell>(function, JSFunction::kFeedbackCellOffset);
   TNode<Int32T> old_budget = LoadObjectField<Int32T>(
       feedback_cell, FeedbackCell::kInterruptBudgetOffset);
 
-  // Make sure we include the current bytecode in the budget calculation.
-  TNode<Int32T> budget_after_bytecode =
-      Int32Sub(old_budget, Int32Constant(CurrentBytecodeSize()));
-
-  Label done(this);
   TVARIABLE(Int32T, new_budget);
   // Update budget by |weight| and check if it reaches zero.
-  new_budget = Int32Sub(budget_after_bytecode, weight);
+  new_budget = Int32Sub(old_budget, weight);
   TNode<BoolT> condition =
       Int32GreaterThanOrEqual(new_budget.value(), Int32Constant(0));
   Label ok(this), interrupt_check(this, Label::kDeferred);
@@ -1061,6 +1051,19 @@ void InterpreterAssembler::UpdateInterruptBudget(TNode<Int32T> weight) {
       feedback_cell, FeedbackCell::kInterruptBudgetOffset, new_budget.value());
   Goto(&done);
   BIND(&done);
+}
+
+void InterpreterAssembler::UpdateInterruptBudget(TNode<Int32T> weight) {
+  Comment("[ UpdateInterruptBudget");
+
+  // Assert that the weight is positive.
+  CSA_DCHECK(this, Int32GreaterThanOrEqual(weight, Int32Constant(0)));
+
+  // Make sure we include the current bytecode in the budget calculation.
+  TNode<Int32T> weight_after_bytecode =
+      Int32Add(weight, Int32Constant(CurrentBytecodeSize()));
+  DoUpdateInterruptBudget(weight_after_bytecode);
+
   Comment("] UpdateInterruptBudget");
 }
 
@@ -1409,8 +1412,15 @@ void InterpreterAssembler::OnStackReplacement(
 
   BIND(&osr_to_turbofan);
   {
+    TNode<IntPtrT> length =
+        LoadAndUntagFixedArrayBaseLength(BytecodeArrayTaggedPointer());
+    TNode<IntPtrT> weight =
+        IntPtrMul(length, IntPtrConstant(v8_flags.osr_to_tierup));
+    DoUpdateInterruptBudget(TruncateWordToInt32(weight));
     Callable callable = CodeFactory::InterpreterOnStackReplacement(isolate());
     CallStub(callable, context, maybe_target_code.value());
+    DoUpdateInterruptBudget(
+        Int32Mul(TruncateWordToInt32(weight), Int32Constant(-1)));
     JumpBackward(relative_jump);
   }
 
