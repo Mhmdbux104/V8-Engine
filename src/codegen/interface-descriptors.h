@@ -1736,14 +1736,19 @@ class ApiCallbackDescriptor
     : public StaticCallInterfaceDescriptor<ApiCallbackDescriptor> {
  public:
   DEFINE_PARAMETERS_VARARGS(kApiFunctionAddress, kActualArgumentsCount,
-                            kCallData, kHolder)
+                            kCallHandlerInfo, kHolder)
   //                           receiver is implicit stack argument 1
   //                           argv are implicit stack arguments [2, 2 + kArgc[
   DEFINE_PARAMETER_TYPES(MachineType::Pointer(),    // kApiFunctionAddress
                          MachineType::Int32(),      // kActualArgumentsCount
-                         MachineType::AnyTagged(),  // kCallData
+                         MachineType::AnyTagged(),  // kCallHandlerInfo
                          MachineType::AnyTagged())  // kHolder
   DECLARE_DESCRIPTOR(ApiCallbackDescriptor)
+
+  static constexpr inline Register ApiFunctionAddressRegister();
+  static constexpr inline Register ActualArgumentsCountRegister();
+  static constexpr inline Register CallHandlerInfoRegister();
+  static constexpr inline Register HolderRegister();
 
   static constexpr inline auto registers();
 };

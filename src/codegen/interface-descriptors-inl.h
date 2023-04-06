@@ -260,11 +260,6 @@ constexpr RegList WriteBarrierDescriptor::ComputeSavedRegisters(
 }
 
 // static
-constexpr Register ApiGetterDescriptor::ReceiverRegister() {
-  return LoadDescriptor::ReceiverRegister();
-}
-
-// static
 constexpr Register LoadGlobalNoFeedbackDescriptor::ICKindRegister() {
   return LoadDescriptor::SlotRegister();
 }
@@ -559,6 +554,13 @@ constexpr auto DefineKeyedOwnWithVectorDescriptor::registers() {
                        StoreDescriptor::ValueRegister(),
                        DefineKeyedOwnDescriptor::FlagsRegister(),
                        StoreDescriptor::SlotRegister());
+}
+
+// static
+constexpr auto ApiCallbackDescriptor::registers() {
+  return RegisterArray(ApiFunctionAddressRegister(),
+                       ActualArgumentsCountRegister(),
+                       CallHandlerInfoRegister(), HolderRegister());
 }
 
 // static

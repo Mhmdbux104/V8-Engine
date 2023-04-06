@@ -41,7 +41,7 @@ class V8_EXPORT_PRIVATE CodeFactory final {
 
   static Callable ResumeGenerator(Isolate* isolate);
 
-  static Callable ApiGetter(Isolate* isolate);
+  static Callable CallApiGetter(Isolate* isolate);
   static Callable CallApiCallback(Isolate* isolate);
 
   static Callable NonPrimitiveToPrimitive(

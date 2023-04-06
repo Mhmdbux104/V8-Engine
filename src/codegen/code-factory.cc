@@ -44,7 +44,7 @@ Handle<Code> CodeFactory::CEntry(Isolate* isolate, int result_size,
 }
 
 // static
-Callable CodeFactory::ApiGetter(Isolate* isolate) {
+Callable CodeFactory::CallApiGetter(Isolate* isolate) {
   return Builtins::CallableFor(isolate, Builtin::kCallApiGetter);
 }
 

@@ -3564,7 +3564,7 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
 
   __ pop(scratch);  // Pop return address to extend the frame.
   __ push(receiver);
-  __ push(FieldOperand(callback, AccessorInfo::kDataOffset));
+  __ push(callback);
   __ PushRoot(RootIndex::kUndefinedValue);  // ReturnValue
   __ Push(Smi::zero());                     // unused
   __ Push(Immediate(ExternalReference::isolate_address(masm->isolate())));

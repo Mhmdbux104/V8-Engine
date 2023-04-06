@@ -260,12 +260,19 @@ constexpr auto BinarySmiOp_BaselineDescriptor::registers() {
 }
 
 // static
-constexpr auto ApiCallbackDescriptor::registers() {
-  return RegisterArray(r4,   // kApiFunctionAddress
-                       r5,   // kArgc
-                       r6,   // kCallData
-                       r3);  // kHolder
+constexpr Register ApiCallbackDescriptor::ApiFunctionAddressRegister() {
+  return r4;
 }
+// static
+constexpr Register ApiCallbackDescriptor::ActualArgumentsCountRegister() {
+  return r5;
+}
+// static
+constexpr Register ApiCallbackDescriptor::CallHandlerInfoRegister() {
+  return r6;
+}
+// static
+constexpr Register ApiCallbackDescriptor::HolderRegister() { return r3; }
 
 // static
 constexpr auto InterpreterDispatchDescriptor::registers() {

@@ -115,6 +115,7 @@ class InterceptorInfo
 
   using BodyDescriptor = StructBodyDescriptor;
 
+ private:
   TQ_OBJECT_CONSTRUCTORS(InterceptorInfo)
 };
 

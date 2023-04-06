@@ -4592,8 +4592,8 @@ int Offset(ExternalReference ref0, ExternalReference ref1) {
 // stack_space * kSystemPointerSize (GCed).
 void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
                               ExternalReference thunk_ref,
-                              Register thunk_last_arg, int stack_space,
-                              Operand* stack_space_operand,
+                              Register thunk_last_arg, Register callback_info,
+                              int stack_space, Operand* stack_space_operand,
                               Operand return_value_operand) {
   ASM_CODE_COMMENT(masm);
   Label promote_scheduled_exception;
@@ -4609,10 +4609,30 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
   const int kLevelOffset = Offset(
       ExternalReference::handle_scope_level_address(isolate), next_address);
 
-  DCHECK(rdx == function_address || r8 == function_address);
   Register prev_next_address_reg = r12;
   Register prev_limit_reg = rbx;
   Register base_reg = r15;
+
+  // Check that these registers do not overlap with other values needed for
+  // the call.
+  if (arg_reg_2 == thunk_last_arg) {
+    // CallApiCallback passes
+    // DCHECK_EQ(thunk_last_arg, callback_info);
+    if (thunk_last_arg != callback_info) {
+      DCHECK(!AreAliased(function_address, arg_reg_1, thunk_last_arg,
+                         callback_info,  //
+                         prev_next_address_reg, prev_limit_reg, base_reg));
+    } else {
+      DCHECK(!AreAliased(function_address, arg_reg_1, callback_info,
+                         prev_next_address_reg, prev_limit_reg, base_reg));
+    }
+  } else {
+    // CallApiGetter requires
+    DCHECK_EQ(thunk_last_arg, arg_reg_3);
+    DCHECK(!AreAliased(function_address, arg_reg_1, arg_reg_2, thunk_last_arg,
+                       callback_info,  //
+                       prev_next_address_reg, prev_limit_reg, base_reg));
+  }
   {
     ASM_CODE_COMMENT_STRING(masm,
                             "Allocate HandleScope in callee-save registers.");
@@ -4704,8 +4724,10 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
     ASM_CODE_COMMENT_STRING(masm, "Call the api function via thunk wrapper.");
     // Call the api function via thunk wrapper.
     __ bind(&profiler_or_side_effects_check_enabled);
-    // Third parameter is the address of the actual getter function.
-    __ Move(thunk_last_arg, function_address);
+    // Additional thunk parameter is the callback info object.
+    if (callback_info != no_reg) {
+      __ Move(thunk_last_arg, callback_info);
+    }
     __ Move(rax, thunk_ref);
     __ call(rax);
     __ jmp(&done_api_call);
@@ -4740,8 +4762,8 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
   // ----------- S t a t e -------------
   //  -- rsi                 : context
   //  -- rdx                 : api function address
-  //  -- rcx                 : arguments count (not including the receiver)
-  //  -- rbx                 : call data
+  //  -- rbx                 : arguments count (not including the receiver)
+  //  -- rcx                 : call data
   //  -- rdi                 : holder
   //  -- rsp[0]              : return address
   //  -- rsp[8]              : argument 0 (receiver)
@@ -4750,14 +4772,24 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
   //  -- rsp[argc * 8]       : argument (argc - 1)
   //  -- rsp[(argc + 1) * 8] : argument argc
   // -----------------------------------
+  Register arguments_arg = arg_reg_1;
+  Register callback_arg = arg_reg_2;
 
-  Register api_function_address = rdx;
-  Register argc = rcx;
-  Register call_data = rbx;
-  Register holder = rdi;
+  Register api_function_address =
+      ApiCallbackDescriptor::ApiFunctionAddressRegister();
+  Register argc = ApiCallbackDescriptor::ActualArgumentsCountRegister();
+  Register call_handler_info = ApiCallbackDescriptor::CallHandlerInfoRegister();
+  Register holder = ApiCallbackDescriptor::HolderRegister();
+  Register decompr_scratch1 = COMPRESS_POINTERS_BOOL ? r15 : no_reg;
 
-  DCHECK(!AreAliased(api_function_address, argc, holder, call_data,
-                     kScratchRegister));
+  // Register receiver = ApiCallbackDescriptor::ReceiverRegister();
+  // Register holder = ApiCallbackDescriptor::HolderRegister();
+  // Register callback = ApiCallbackDescriptor::CallbackRegister();
+
+  // This helps to avoid saving callback value in case profiling is enabled.
+  // DCHECK_EQ(getter_arg, callback);
+  DCHECK(!AreAliased(api_function_address, argc, holder, call_handler_info,
+                     kScratchRegister, decompr_scratch1));
 
   using FCI = FunctionCallbackInfo<v8::Value>;
   using FCA = FunctionCallbackArguments;
@@ -4789,15 +4821,16 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
   __ PopReturnAddressTo(rax);
   __ LoadRoot(kScratchRegister, RootIndex::kUndefinedValue);
   __ Push(kScratchRegister);  // kNewTarget
-  __ Push(call_data);
+  __ PushTaggedField(
+      FieldOperand(call_handler_info, CallHandlerInfo::kDataOffset),
+      decompr_scratch1);
   __ Push(kScratchRegister);  // kReturnValue
   __ Push(kScratchRegister);  // kUnused
   __ PushAddress(ExternalReference::isolate_address(masm->isolate()));
   __ Push(holder);
-  // Keep a pointer to kHolder (= implicit_args) in a scratch register.
+  // Keep a pointer to kHolder (= implicit_args) in a |holder| register.
   // We use it below to set up the FunctionCallbackInfo object.
-  Register scratch = rbx;
-  __ movq(scratch, rsp);
+  __ movq(holder, rsp);
 
   __ PushReturnAddressFrom(rax);
 
@@ -4812,20 +4845,17 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
   {
     ASM_CODE_COMMENT_STRING(masm, "Initialize FunctionCallbackInfo");
     // FunctionCallbackInfo::implicit_args_ (points at kHolder as set up above).
-    __ movq(ExitFrameStackSlotOperand(0), scratch);
-
-    // FunctionCallbackInfo::implicit_args_ (points at kHolder as set up above).
     static_assert(kImplicitArgsOffset ==
                   offsetof(FCI, implicit_args_) / kSystemPointerSize);
-    __ movq(ExitFrameStackSlotOperand(kImplicitArgsOffset), scratch);
+    __ movq(ExitFrameStackSlotOperand(kImplicitArgsOffset), holder);
 
     // FunctionCallbackInfo::values_ (points at the first varargs argument
     // passed on the stack).
     constexpr int kValuesOffset = 1;
     static_assert(kValuesOffset == offsetof(FCI, values_) / kSystemPointerSize);
-    __ leaq(scratch,
-            Operand(scratch, (FCA::kArgsLength + 1) * kSystemPointerSize));
-    __ movq(ExitFrameStackSlotOperand(kValuesOffset), scratch);
+    __ leaq(kScratchRegister,
+            Operand(holder, (FCA::kArgsLength + 1) * kSystemPointerSize));
+    __ movq(ExitFrameStackSlotOperand(kValuesOffset), kScratchRegister);
 
     // FunctionCallbackInfo::length_.
     static_assert(kLengthOffset == offsetof(FCI, length_) / kSystemPointerSize);
@@ -4841,9 +4871,6 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
                                         kReceiverOnStackSize));
   __ movq(ExitFrameStackSlotOperand(kBytesToDropOffset), kScratchRegister);
 
-  Register arguments_arg = arg_reg_1;
-  Register callback_arg = arg_reg_2;
-
   // It's okay if api_function_address == callback_arg, but not arguments_arg.
   DCHECK(api_function_address != arguments_arg);
 
@@ -4857,22 +4884,34 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
   static constexpr int kUseExitFrameStackSlotOperand = 0;
   Operand stack_space_operand = ExitFrameStackSlotOperand(3);
   CallApiFunctionAndReturn(masm, api_function_address, thunk_ref, callback_arg,
-                           kUseExitFrameStackSlotOperand, &stack_space_operand,
-                           return_value_operand);
+                           call_handler_info, kUseExitFrameStackSlotOperand,
+                           &stack_space_operand, return_value_operand);
 }
 
 void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
+  // ----------- S t a t e -------------
+  //  -- rsi                 : context
+  //  -- rdx                 : receiver
+  //  -- rbx                 : holder
+  //  -- rcx                 : accessor_info
+  //  -- rdi                 : holder
+  //  -- rsp[0]              : return address
+  // -----------------------------------
   Register name_arg = arg_reg_1;
-  Register accessor_info_arg = arg_reg_2;
-  Register getter_arg = arg_reg_3;
-  Register api_function_address = r8;
+  Register property_callback_info_arg = arg_reg_2;
+  Register accessor_info_arg = arg_reg_3;
+  Register api_function_address = r9;
+
   Register receiver = ApiGetterDescriptor::ReceiverRegister();
   Register holder = ApiGetterDescriptor::HolderRegister();
-  Register callback = ApiGetterDescriptor::CallbackRegister();
+  Register accessor_info = ApiGetterDescriptor::CallbackRegister();
   Register scratch = rax;
   Register decompr_scratch1 = COMPRESS_POINTERS_BOOL ? r15 : no_reg;
 
-  DCHECK(!AreAliased(receiver, holder, callback, scratch, decompr_scratch1));
+  // This helps to avoid saving callback value in case profiling is enabled.
+  // DCHECK_EQ(accessor_info_arg, accessor_info);
+  DCHECK(
+      !AreAliased(receiver, holder, accessor_info, scratch, decompr_scratch1));
 
   // Build v8::PropertyCallbackInfo::args_ array on the stack and push property
   // name below the exit frame to make GC aware of them.
@@ -4889,7 +4928,7 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
   // Insert additional parameters into the stack frame above return address.
   __ PopReturnAddressTo(scratch);
   __ Push(receiver);
-  __ PushTaggedField(FieldOperand(callback, AccessorInfo::kDataOffset),
+  __ PushTaggedField(FieldOperand(accessor_info, AccessorInfo::kDataOffset),
                      decompr_scratch1);
   __ LoadRoot(kScratchRegister, RootIndex::kUndefinedValue);
   __ Push(kScratchRegister);  // return value
@@ -4901,7 +4940,7 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
   __ RecordComment("Load address of v8::PropertyAccessorInfo::args_ array.");
   __ Move(kScratchRegister, rsp);
 
-  __ PushTaggedField(FieldOperand(callback, AccessorInfo::kNameOffset),
+  __ PushTaggedField(FieldOperand(accessor_info, AccessorInfo::kNameOffset),
                      decompr_scratch1);
   __ PushReturnAddressFrom(scratch);
 
@@ -4924,16 +4963,16 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
   __ leaq(name_arg, Operand(kScratchRegister, -kSystemPointerSize));
   // The context register (rsi) has been saved in EnterApiExitFrame and
   // could be used to pass arguments.
-  __ leaq(accessor_info_arg, info_object);
+  __ leaq(property_callback_info_arg, info_object);
 
-  // It's okay if api_function_address == getter_arg, but not accessor_info_arg
-  // or name_arg.
-  DCHECK(api_function_address != accessor_info_arg);
-  DCHECK(api_function_address != name_arg);
+  // It's okay if api_function_address == accessor_info_arg, but it shouldn't
+  // overlap with name_arg, property_callback_info_arg or accessor_info.
+  DCHECK(!AreAliased(name_arg, property_callback_info_arg, api_function_address,
+                     accessor_info));
   __ RecordComment("Load api_function_address");
   __ LoadExternalPointerField(
       api_function_address,
-      FieldOperand(callback, AccessorInfo::kMaybeRedirectedGetterOffset),
+      FieldOperand(accessor_info, AccessorInfo::kMaybeRedirectedGetterOffset),
       kAccessorInfoGetterTag, kScratchRegister);
 
   ExternalReference thunk_ref =
@@ -4942,9 +4981,10 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
       PCA::kReturnValueIndex + kNameOnStackSize);
   Operand* const kUseStackSpaceConstant = nullptr;
 
-  CallApiFunctionAndReturn(masm, api_function_address, thunk_ref, getter_arg,
-                           kStackUnwindSpace, kUseStackSpaceConstant,
-                           return_value_operand);
+  CallApiFunctionAndReturn(
+      masm, api_function_address, thunk_ref, accessor_info_arg,
+      accessor_info_arg == accessor_info ? no_reg : accessor_info,
+      kStackUnwindSpace, kUseStackSpaceConstant, return_value_operand);
 }
 
 void Builtins::Generate_DirectCEntry(MacroAssembler* masm) {

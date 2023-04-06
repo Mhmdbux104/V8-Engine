@@ -11325,29 +11325,44 @@ void HandleScopeImplementer::BeginDeferredScope() {
 void InvokeAccessorGetterCallback(
     v8::Local<v8::Name> property,
     const v8::PropertyCallbackInfo<v8::Value>& info,
-    v8::AccessorNameGetterCallback getter) {
+    AccessorInfo accessor_info) {
   // Leaving JavaScript.
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
   RCS_SCOPE(i_isolate, RuntimeCallCounterId::kAccessorGetterCallback);
 
-  // TODO(v8:13825): perform side effect checks if necessary once
-  // AccessorInfo/InterceptorInfo is passed here.
+  // Currently we don't call InterceptorInfo callbacks via CallApiGetter.
+  DCHECK(accessor_info.IsAccessorInfo(i_isolate));
 
-  Address getter_address = reinterpret_cast<Address>(getter);
-  ExternalCallbackScope call_scope(i_isolate, getter_address);
+  if (V8_UNLIKELY(i_isolate->should_check_side_effects())) {
+    i::Handle<Object> receiver_check_unsupported;
+
+    if (!i_isolate->debug()->PerformSideEffectCheckForAccessor(
+            handle(accessor_info, i_isolate), receiver_check_unsupported,
+            ACCESSOR_GETTER)) {
+      return;
+    }
+  }
+  AccessorNameGetterCallback getter =
+      reinterpret_cast<AccessorNameGetterCallback>(accessor_info.getter());
+  ExternalCallbackScope call_scope(i_isolate, FUNCTION_ADDR(getter));
   getter(property, info);
 }
 
 void InvokeFunctionCallback(const v8::FunctionCallbackInfo<v8::Value>& info,
-                            v8::FunctionCallback callback) {
+                            CallHandlerInfo call_handler_info) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
   RCS_SCOPE(i_isolate, RuntimeCallCounterId::kFunctionCallback);
+  DCHECK(call_handler_info.IsCallHandlerInfo(i_isolate));
 
-  // TODO(v8:13825): perform side effect checks if necessary once
-  // CallHandlerInfo is passed here.
-
-  Address callback_address = reinterpret_cast<Address>(callback);
-  ExternalCallbackScope call_scope(i_isolate, callback_address);
+  if (V8_UNLIKELY(i_isolate->should_check_side_effects())) {
+    if (!i_isolate->debug()->PerformSideEffectCheckForCallback(
+            handle(call_handler_info, i_isolate))) {
+      return;
+    }
+  }
+  FunctionCallback callback =
+      reinterpret_cast<FunctionCallback>(call_handler_info.callback());
+  ExternalCallbackScope call_scope(i_isolate, FUNCTION_ADDR(callback));
   callback(info);
 }
 

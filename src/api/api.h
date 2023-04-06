@@ -477,10 +477,10 @@ void HandleScopeImplementer::DeleteExtensions(internal::Address* prev_limit) {
 void InvokeAccessorGetterCallback(
     v8::Local<v8::Name> property,
     const v8::PropertyCallbackInfo<v8::Value>& info,
-    v8::AccessorNameGetterCallback getter);
+    AccessorInfo accessor_info);
 
 void InvokeFunctionCallback(const v8::FunctionCallbackInfo<v8::Value>& info,
-                            v8::FunctionCallback callback);
+                            CallHandlerInfo call_handler_info);
 
 void InvokeFinalizationRegistryCleanupFromTask(
     Handle<Context> context,

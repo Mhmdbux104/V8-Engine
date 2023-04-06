@@ -6,6 +6,7 @@
 
 #include "src/codegen/cpu-features.h"
 #include "src/compiler/globals.h"
+#include "src/objects/api-callbacks.h"
 
 namespace v8 {
 namespace internal {
@@ -327,9 +328,15 @@ Node* FastApiCallBuilder::Build(const FastApiCallFunctionVector& c_functions,
         __ Int32Constant(0));
 
     Node* data_stack_slot = __ StackSlot(sizeof(uintptr_t), alignof(uintptr_t));
+    // |data_argument| is a CallHandlerInfo object here, load the actual data
+    // value.
+    Node* fast_api_data_argument =
+        __ Load(MachineType::TaggedPointer(), data_argument,
+                CallHandlerInfo::kDataOffset - kHeapObjectTag);
     __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
                                  kNoWriteBarrier),
-             data_stack_slot, 0, __ BitcastTaggedToWord(data_argument));
+             data_stack_slot, 0,
+             __ BitcastTaggedToWord(fast_api_data_argument));
 
     __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
                                  kNoWriteBarrier),

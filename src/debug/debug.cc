@@ -2923,28 +2923,31 @@ bool Debug::PerformSideEffectCheckForAccessor(
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   DCHECK_EQ(isolate_->debug_execution_mode(), DebugInfo::kSideEffects);
 
-  // List of allowlisted internal accessors can be found in accessors.h.
-  SideEffectType side_effect_type =
-      component == AccessorComponent::ACCESSOR_SETTER
-          ? accessor_info->setter_side_effect_type()
-          : accessor_info->getter_side_effect_type();
+  // Empty CallHandlerInfo represents callbacks that produce side effects.
+  if (!accessor_info.is_null()) {
+    // List of allowlisted internal accessors can be found in accessors.h.
+    SideEffectType side_effect_type =
+        component == AccessorComponent::ACCESSOR_SETTER
+            ? accessor_info->setter_side_effect_type()
+            : accessor_info->getter_side_effect_type();
 
-  switch (side_effect_type) {
-    case SideEffectType::kHasNoSideEffect:
-      // We do not support setter accessors with no side effects, since
-      // calling set accessors go through a store bytecode. Store bytecodes
-      // are considered to cause side effects (to non-temporary objects).
-      DCHECK_NE(AccessorComponent::ACCESSOR_SETTER, component);
-      return true;
+    switch (side_effect_type) {
+      case SideEffectType::kHasNoSideEffect:
+        // We do not support setter accessors with no side effects, since
+        // calling set accessors go through a store bytecode. Store bytecodes
+        // are considered to cause side effects (to non-temporary objects).
+        DCHECK_NE(AccessorComponent::ACCESSOR_SETTER, component);
+        return true;
 
-    case SideEffectType::kHasSideEffectToReceiver:
-      DCHECK(!receiver.is_null());
-      if (PerformSideEffectCheckForObject(receiver)) return true;
-      isolate_->OptionalRescheduleException(false);
-      return false;
+      case SideEffectType::kHasSideEffectToReceiver:
+        DCHECK(!receiver.is_null());
+        if (PerformSideEffectCheckForObject(receiver)) return true;
+        isolate_->OptionalRescheduleException(false);
+        return false;
 
-    case SideEffectType::kHasSideEffect:
-      break;
+      case SideEffectType::kHasSideEffect:
+        break;
+    }
   }
   if (v8_flags.trace_side_effect_free_debug_evaluate) {
     PrintF("[debug-evaluate] API Callback '");
@@ -2972,18 +2975,22 @@ bool Debug::PerformSideEffectCheckForCallback(
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   DCHECK_EQ(isolate_->debug_execution_mode(), DebugInfo::kSideEffects);
 
-  CallHandlerInfo info = CallHandlerInfo::cast(*call_handler_info);
-  if (info.IsSideEffectFreeCallHandlerInfo()) {
-    return true;
+  // Empty CallHandlerInfo represents callbacks that produce side effects.
+  if (!call_handler_info.is_null()) {
+    CallHandlerInfo info = CallHandlerInfo::cast(*call_handler_info);
+    if (info.IsSideEffectFreeCallHandlerInfo()) {
+      return true;
+    }
+    if (!ignore_side_effects_for_call_handler_info_.is_null()) {
+      // If the |ignore_side_effects_for_call_handler_info_| is set then the
+      // next API callback call must be made to this function.
+      CHECK(ignore_side_effects_for_call_handler_info_.is_identical_to(
+          call_handler_info));
+      ignore_side_effects_for_call_handler_info_ = {};
+      return true;
+    }
   }
-  if (!ignore_side_effects_for_call_handler_info_.is_null()) {
-    // If the |ignore_side_effects_for_call_handler_info_| is set then the next
-    // API callback call must be made to this function.
-    CHECK(ignore_side_effects_for_call_handler_info_.is_identical_to(
-        call_handler_info));
-    ignore_side_effects_for_call_handler_info_ = {};
-    return true;
-  }
+  CHECK(ignore_side_effects_for_call_handler_info_.is_null());
 
   if (v8_flags.trace_side_effect_free_debug_evaluate) {
     PrintF("[debug-evaluate] API CallHandlerInfo may cause side effect.\n");

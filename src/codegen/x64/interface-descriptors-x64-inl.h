@@ -118,9 +118,11 @@ constexpr Register DefineKeyedOwnDescriptor::FlagsRegister() { return r11; }
 constexpr Register StoreTransitionDescriptor::MapRegister() { return r11; }
 
 // static
-constexpr Register ApiGetterDescriptor::HolderRegister() { return rcx; }
+constexpr Register ApiGetterDescriptor::ReceiverRegister() { return arg_reg_1; }
 // static
-constexpr Register ApiGetterDescriptor::CallbackRegister() { return rbx; }
+constexpr Register ApiGetterDescriptor::HolderRegister() { return rbx; }
+// static
+constexpr Register ApiGetterDescriptor::CallbackRegister() { return arg_reg_3; }
 
 // static
 constexpr Register GrowArrayElementsDescriptor::ObjectRegister() { return rax; }
@@ -276,12 +278,19 @@ constexpr auto BinarySmiOp_BaselineDescriptor::registers() {
 }
 
 // static
-constexpr auto ApiCallbackDescriptor::registers() {
-  return RegisterArray(rdx,   // api function address
-                       rcx,   // argument count (not including receiver)
-                       rbx,   // call data
-                       rdi);  // holder
+constexpr Register ApiCallbackDescriptor::ApiFunctionAddressRegister() {
+  return rdx;
 }
+// static
+constexpr Register ApiCallbackDescriptor::ActualArgumentsCountRegister() {
+  return rbx;
+}
+// static
+constexpr Register ApiCallbackDescriptor::CallHandlerInfoRegister() {
+  return rcx;
+}
+// static
+constexpr Register ApiCallbackDescriptor::HolderRegister() { return rdi; }
 
 // static
 constexpr auto InterpreterDispatchDescriptor::registers() {
