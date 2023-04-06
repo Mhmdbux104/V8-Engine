@@ -1371,13 +1371,20 @@ bool DeclarationScope::AllocateVariables(ParseInfo* info) {
     return false;
   }
 
-  if (!ResolveVariablesRecursively(info->scope())) {
+  uint16_t hole_check_bitmap_index_serial =
+      v8_flags.ignition_elide_redundant_tdz_checks
+          ? Variable::kFirstHoleCheckBitmapIndex
+          : Variable::kHoleCheckBitmapBits;
+  if (!ResolveVariablesRecursively(info->scope(),
+                                   hole_check_bitmap_index_serial)) {
     DCHECK(info->pending_error_handler()->has_pending_error());
     return false;
   }
 
   // Don't allocate variables of preparsed scopes.
-  if (!was_lazily_parsed()) AllocateVariablesRecursively();
+  if (!was_lazily_parsed()) {
+    AllocateVariablesRecursively(hole_check_bitmap_index_serial);
+  }
 
   return true;
 }
@@ -2277,37 +2284,48 @@ Variable* Scope::LookupSloppyEval(VariableProxy* proxy, Scope* scope,
   return var;
 }
 
-void Scope::ResolveVariable(VariableProxy* proxy) {
+void Scope::ResolveVariable(VariableProxy* proxy,
+                            uint16_t& hole_check_bitmap_index_serial) {
   DCHECK(!proxy->is_resolved());
   Variable* var = Lookup<kParsedScope>(proxy, this, nullptr);
   DCHECK_NOT_NULL(var);
-  ResolveTo(proxy, var);
+  ResolveTo(proxy, var, hole_check_bitmap_index_serial);
 }
 
 namespace {
 
-void SetNeedsHoleCheck(Variable* var, VariableProxy* proxy) {
+void SetNeedsHoleCheck(Variable* var, VariableProxy* proxy,
+                       uint16_t& hole_check_bitmap_index_serial) {
   proxy->set_needs_hole_check();
-  var->ForceHoleInitialization();
+  var->ForceHoleInitialization(hole_check_bitmap_index_serial);
 }
 
-void UpdateNeedsHoleCheck(Variable* var, VariableProxy* proxy, Scope* scope) {
+void UpdateNeedsHoleCheck(Variable* var, VariableProxy* proxy, Scope* scope,
+                          uint16_t& hole_check_bitmap_index_serial) {
   if (var->mode() == VariableMode::kDynamicLocal) {
     // Dynamically introduced variables never need a hole check (since they're
     // VariableMode::kVar bindings, either from var or function declarations),
     // but the variable they shadow might need a hole check, which we want to do
     // if we decide that no shadowing variable was dynamically introduced.
     DCHECK_EQ(kCreatedInitialized, var->initialization_flag());
-    return UpdateNeedsHoleCheck(var->local_if_not_shadowed(), proxy, scope);
+    return UpdateNeedsHoleCheck(var->local_if_not_shadowed(), proxy, scope,
+                                hole_check_bitmap_index_serial);
   }
 
   if (var->initialization_flag() == kCreatedInitialized) return;
+
+  /* Is this extra thing needed?
+  if (var->is_dynamic() || var->is_this()) {
+    var->hole_check_number_ = hole_check_bitmap_index_serial++;
+  }
+  */
 
   // It's impossible to eliminate module import hole checks here, because it's
   // unknown at compilation time whether the binding referred to in the
   // exporting module itself requires hole checks.
   if (var->location() == VariableLocation::MODULE && !var->IsExport()) {
-    return SetNeedsHoleCheck(var, proxy);
+    SetNeedsHoleCheck(var, proxy, hole_check_bitmap_index_serial);
+    return;
   }
 
   // Check if the binding really needs an initialization check. The check
@@ -2329,7 +2347,8 @@ void UpdateNeedsHoleCheck(Variable* var, VariableProxy* proxy, Scope* scope) {
   // The scope of the variable needs to be checked, in case the use is
   // in a sub-block which may be linear.
   if (var->scope()->GetClosureScope() != scope->GetClosureScope()) {
-    return SetNeedsHoleCheck(var, proxy);
+    SetNeedsHoleCheck(var, proxy, hole_check_bitmap_index_serial);
+    return;
   }
 
   // We should always have valid source positions.
@@ -2338,15 +2357,17 @@ void UpdateNeedsHoleCheck(Variable* var, VariableProxy* proxy, Scope* scope) {
 
   if (var->scope()->is_nonlinear() ||
       var->initializer_position() >= proxy->position()) {
-    return SetNeedsHoleCheck(var, proxy);
+    SetNeedsHoleCheck(var, proxy, hole_check_bitmap_index_serial);
+    return;
   }
 }
 
 }  // anonymous namespace
 
-void Scope::ResolveTo(VariableProxy* proxy, Variable* var) {
+void Scope::ResolveTo(VariableProxy* proxy, Variable* var,
+                      uint16_t& hole_check_bitmap_index_serial) {
   DCHECK_NOT_NULL(var);
-  UpdateNeedsHoleCheck(var, proxy, this);
+  UpdateNeedsHoleCheck(var, proxy, this, hole_check_bitmap_index_serial);
   proxy->BindTo(var);
 }
 
@@ -2366,7 +2387,8 @@ void Scope::ResolvePreparsedVariable(VariableProxy* proxy, Scope* scope,
   }
 }
 
-bool Scope::ResolveVariablesRecursively(Scope* end) {
+bool Scope::ResolveVariablesRecursively(
+    Scope* end, uint16_t& hole_check_bitmap_index_serial) {
   // Lazy parsed declaration scopes are already partially analyzed. If there are
   // unresolved references remaining, they just need to be resolved in outer
   // scopes.
@@ -2381,13 +2403,15 @@ bool Scope::ResolveVariablesRecursively(Scope* end) {
   } else {
     // Resolve unresolved variables for this scope.
     for (VariableProxy* proxy : unresolved_list_) {
-      ResolveVariable(proxy);
+      ResolveVariable(proxy, hole_check_bitmap_index_serial);
     }
 
     // Resolve unresolved variables for inner scopes.
     for (Scope* scope = inner_scope_; scope != nullptr;
          scope = scope->sibling_) {
-      if (!scope->ResolveVariablesRecursively(end)) return false;
+      if (!scope->ResolveVariablesRecursively(end,
+                                              hole_check_bitmap_index_serial))
+        return false;
     }
   }
   return true;
@@ -2493,10 +2517,12 @@ void DeclarationScope::AllocateParameter(Variable* var, int index) {
   }
 }
 
-void DeclarationScope::AllocateReceiver() {
+void DeclarationScope::AllocateReceiver(
+    uint16_t& hole_check_bitmap_index_serial) {
   if (!has_this_declaration()) return;
   DCHECK_NOT_NULL(receiver());
   DCHECK_EQ(receiver()->scope(), this);
+  receiver()->SetHoleCheckBitmapIndexOnce(hole_check_bitmap_index_serial);
   AllocateParameter(receiver(), -1);
 }
 
@@ -2574,8 +2600,9 @@ void ModuleScope::AllocateModuleVariables() {
   }
 }
 
-void Scope::AllocateVariablesRecursively() {
-  this->ForEach([](Scope* scope) -> Iteration {
+void Scope::AllocateVariablesRecursively(
+    uint16_t& hole_check_bitmap_index_serial) {
+  this->ForEach([&](Scope* scope) -> Iteration {
     DCHECK(!scope->already_resolved_);
     if (WasLazilyParsed(scope)) return Iteration::kContinue;
     if (scope->sloppy_eval_can_extend_vars_) {
@@ -2586,7 +2613,11 @@ void Scope::AllocateVariablesRecursively() {
     // Allocate variables for this scope.
     // Parameters must be allocated first, if any.
     if (scope->is_declaration_scope()) {
-      scope->AsDeclarationScope()->AllocateReceiver();
+      // The 'this' variable does not get resolved like a normal binding, so it
+      // won't be numbered for hole check elision even if there are uses. Number
+      // it now.
+      scope->AsDeclarationScope()->AllocateReceiver(
+          hole_check_bitmap_index_serial);
       if (scope->is_function_scope()) {
         scope->AsDeclarationScope()->AllocateParameterLocals();
       }

@@ -998,6 +998,69 @@ class BytecodeGenerator::FeedbackSlotCache : public ZoneObject {
   ZoneMap<Key, int> map_;
 };
 
+// Scoped class to help elide hole checks within a conditionally executed basic
+// block. Each conditionally executed basic block must have a scope to emit
+// hole checks correctly.
+//
+// The duration of the scope must correspond to a basic block. Numbered
+// Variables (see Variable::HoleCheckBitmap) are remembered in the bitmap when
+// the first hole check is emitted. Subsequent hole checks are elided.
+//
+// On scope exit, the hole check state at construction time is restored.
+class V8_NODISCARD BytecodeGenerator::HoleCheckElisionScope {
+ public:
+  explicit HoleCheckElisionScope(BytecodeGenerator* bytecode_generator)
+      : HoleCheckElisionScope(&bytecode_generator->hole_check_bitmap_) {}
+
+  ~HoleCheckElisionScope() { *bitmap_ = prev_bitmap_value_; }
+
+ protected:
+  explicit HoleCheckElisionScope(uint64_t* bitmap)
+      : bitmap_(bitmap), prev_bitmap_value_(*bitmap) {}
+
+  uint64_t* bitmap_;
+  uint64_t prev_bitmap_value_;
+};
+
+// Scoped class to help elide hole checks within control flow that branch and
+// merge.
+//
+// Each such control flow construct (e.g., if-else, ternary expressions, and
+// switches) must have a scope to emit hole checks correctly. Additionally, each
+// branch must have a Branch.
+//
+// Upon each Branch exit, the hole check state at Branch construction time is
+// restored. When the entire merge scope exits, variables that have been
+// hole-checked along every branch are marked as no longer needing a hole check.
+class V8_NODISCARD BytecodeGenerator::HoleCheckElisionMergeScope final {
+ public:
+  explicit HoleCheckElisionMergeScope(BytecodeGenerator* bytecode_generator)
+      : bitmap_(&bytecode_generator->hole_check_bitmap_) {}
+
+  ~HoleCheckElisionMergeScope() {
+    if (branches_ > 1) *bitmap_ = merge_value_;
+  }
+
+  class V8_NODISCARD Branch final : public HoleCheckElisionScope {
+   public:
+    explicit Branch(HoleCheckElisionMergeScope& merge_into)
+        : HoleCheckElisionScope(merge_into.bitmap_),
+          merge_into_bitmap_(&merge_into.merge_value_) {
+      merge_into.branches_++;
+    }
+
+    ~Branch() { *merge_into_bitmap_ &= *bitmap_; }
+
+   private:
+    uint64_t* merge_into_bitmap_;
+  };
+
+ private:
+  uint64_t* bitmap_;
+  uint64_t merge_value_ = UINT64_MAX;
+  int branches_ = 0;
+};
+
 class BytecodeGenerator::IteratorRecord final {
  public:
   IteratorRecord(Register object_register, Register next_register,
@@ -1160,6 +1223,7 @@ BytecodeGenerator::BytecodeGenerator(
       generator_jump_table_(nullptr),
       suspend_count_(0),
       loop_depth_(0),
+      hole_check_bitmap_(0),
       current_loop_scope_(nullptr),
       catch_prediction_(HandlerTable::UNCAUGHT) {
   DCHECK_EQ(closure_scope(), closure_scope()->GetClosureScope());
@@ -1723,12 +1787,12 @@ void BytecodeGenerator::VisitIfStatement(IfStatement* stmt) {
   if (stmt->condition()->ToBooleanIsTrue()) {
     // Generate then block unconditionally as always true.
     conditional_builder.Then();
-    Visit(stmt->then_statement());
+    VisitInHoleCheckElisionScope(stmt->then_statement());
   } else if (stmt->condition()->ToBooleanIsFalse()) {
     // Generate else block unconditionally if it exists.
     if (stmt->HasElseStatement()) {
       conditional_builder.Else();
-      Visit(stmt->else_statement());
+      VisitInHoleCheckElisionScope(stmt->else_statement());
     }
   } else {
     // TODO(oth): If then statement is BreakStatement or
@@ -1737,12 +1801,17 @@ void BytecodeGenerator::VisitIfStatement(IfStatement* stmt) {
     VisitForTest(stmt->condition(), conditional_builder.then_labels(),
                  conditional_builder.else_labels(), TestFallthrough::kThen);
 
+    HoleCheckElisionMergeScope merge_elider(this);
     conditional_builder.Then();
-    Visit(stmt->then_statement());
+    {
+      HoleCheckElisionMergeScope::Branch branch_elider(merge_elider);
+      Visit(stmt->then_statement());
+    }
 
     if (stmt->HasElseStatement()) {
       conditional_builder.JumpToEnd();
       conditional_builder.Else();
+      HoleCheckElisionMergeScope::Branch branch_elider(merge_elider);
       Visit(stmt->else_statement());
     }
   }
@@ -2065,12 +2134,14 @@ void BytecodeGenerator::VisitSwitchStatement(SwitchStatement* stmt) {
                             : FeedbackSlot::Invalid();
     builder()->StoreAccumulatorInRegister(tag_holder);
 
+    HoleCheckElisionMergeScope merge_elider(this);
     for (int i = 0; i < clauses->length(); ++i) {
       CaseClause* clause = clauses->at(i);
       if (clause->is_default()) {
         info.default_case = i;
       } else if (!info.CaseExists(clause->label())) {
         // Perform label comparison as if via '===' with tag.
+        HoleCheckElisionMergeScope::Branch branch_elider(merge_elider);
         VisitForAccumulatorValue(clause->label());
         builder()->CompareOperation(Token::Value::EQ_STRICT, tag_holder,
                                     feedback_index(slot));
@@ -2115,6 +2186,7 @@ void BytecodeGenerator::VisitSwitchStatement(SwitchStatement* stmt) {
       switch_builder.BindDefault(clause);
     }
     // Regardless, generate code (in case of fall throughs).
+    HoleCheckElisionScope elider(this);
     VisitStatements(clause->statements());
   }
 }
@@ -2233,6 +2305,9 @@ void BytecodeGenerator::VisitIterationBody(IterationStatement* stmt,
 }
 
 void BytecodeGenerator::VisitDoWhileStatement(DoWhileStatement* stmt) {
+  // For hole check elision, do-while loops always execute at least once, and so
+  // don't need its own HoleCheckElisionScope.
+
   LoopBuilder loop_builder(builder(), block_coverage_builder_, stmt,
                            feedback_spec());
   if (stmt->cond()->ToBooleanIsFalse()) {
@@ -2272,6 +2347,7 @@ void BytecodeGenerator::VisitWhileStatement(WhileStatement* stmt) {
                  TestFallthrough::kThen);
     loop_body.Bind(builder());
   }
+  HoleCheckElisionScope elider(this);
   VisitIterationBody(stmt, &loop_builder);
 }
 
@@ -2296,6 +2372,22 @@ void BytecodeGenerator::VisitForStatement(ForStatement* stmt) {
                  TestFallthrough::kThen);
     loop_body.Bind(builder());
   }
+
+  // C-style for loops' textual order differs from dominator order.
+  //
+  // for (INIT; TEST; NEXT) BODY
+  // REST
+  //
+  //   has the dominator order of
+  //
+  // INIT dominates TEST dominates BODY dominates NEXT
+  //   and
+  // INIT dominates TEST dominates REST
+  //
+  // INIT and TEST are always evaluated and so do not have their own
+  // HoleCheckElisionScope. BODY and NEXT are conditionally evaluated and so
+  // have their own HoleCheckElisionScope.
+  HoleCheckElisionScope elider(this);
   VisitIterationBody(stmt, &loop_builder);
   if (stmt->next() != nullptr) {
     builder()->SetStatementPosition(stmt->next());
@@ -2354,6 +2446,7 @@ void BytecodeGenerator::VisitForInStatement(ForInStatement* stmt) {
       BuildAssignment(lhs_data, Token::ASSIGN, LookupHoistingMode::kNormal);
     }
 
+    HoleCheckElisionScope elider(this);
     VisitIterationBody(stmt, &loop_builder);
     builder()->ForInStep(index);
     builder()->StoreAccumulatorInRegister(index);
@@ -2443,6 +2536,7 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
           BuildAssignment(lhs_data, Token::ASSIGN, LookupHoistingMode::kNormal);
         }
 
+        HoleCheckElisionScope elider(this);
         VisitIterationBody(stmt, &loop_builder);
       },
       // Finally block.
@@ -2483,6 +2577,7 @@ void BytecodeGenerator::VisitTryCatchStatement(TryCatchStatement* stmt) {
         builder()->LoadAccumulatorWithRegister(context);
 
         // Evaluate the catch-block.
+        HoleCheckElisionScope elider(this);
         if (stmt->scope()) {
           VisitInScope(stmt->catch_block(), stmt->scope());
         } else {
@@ -2988,12 +3083,19 @@ void BytecodeGenerator::VisitConditional(Conditional* expr) {
     VisitForTest(expr->condition(), conditional_builder.then_labels(),
                  conditional_builder.else_labels(), TestFallthrough::kThen);
 
+    HoleCheckElisionMergeScope merge_elider(this);
     conditional_builder.Then();
-    VisitForAccumulatorValue(expr->then_expression());
+    {
+      HoleCheckElisionMergeScope::Branch branch_elider(merge_elider);
+      VisitForAccumulatorValue(expr->then_expression());
+    }
     conditional_builder.JumpToEnd();
 
     conditional_builder.Else();
-    VisitForAccumulatorValue(expr->else_expression());
+    {
+      HoleCheckElisionMergeScope::Branch branch_elider(merge_elider);
+      VisitForAccumulatorValue(expr->else_expression());
+    }
   }
 }
 
@@ -3558,7 +3660,8 @@ void BytecodeGenerator::BuildVariableLoad(Variable* variable,
       // VisitForRegisterScope, in order to avoid register aliasing if
       // subsequent expressions assign to the same variable.
       builder()->LoadAccumulatorWithRegister(source);
-      if (hole_check_mode == HoleCheckMode::kRequired) {
+      if (hole_check_mode == HoleCheckMode::kRequired &&
+          VariableNeedsHoleCheckInCurrentBlock(variable)) {
         BuildThrowIfHole(variable);
       }
       break;
@@ -3574,7 +3677,8 @@ void BytecodeGenerator::BuildVariableLoad(Variable* variable,
       // VisitForRegisterScope, in order to avoid register aliasing if
       // subsequent expressions assign to the same variable.
       builder()->LoadAccumulatorWithRegister(source);
-      if (hole_check_mode == HoleCheckMode::kRequired) {
+      if (hole_check_mode == HoleCheckMode::kRequired &&
+          VariableNeedsHoleCheckInCurrentBlock(variable)) {
         BuildThrowIfHole(variable);
       }
       break;
@@ -3615,7 +3719,8 @@ void BytecodeGenerator::BuildVariableLoad(Variable* variable,
 
       builder()->LoadContextSlot(context_reg, variable->index(), depth,
                                  immutable);
-      if (hole_check_mode == HoleCheckMode::kRequired) {
+      if (hole_check_mode == HoleCheckMode::kRequired &&
+          VariableNeedsHoleCheckInCurrentBlock(variable)) {
         BuildThrowIfHole(variable);
       }
       if (immutable == BytecodeArrayBuilder::kImmutableSlot) {
@@ -3631,8 +3736,9 @@ void BytecodeGenerator::BuildVariableLoad(Variable* variable,
               execution_context()->ContextChainDepth(local_variable->scope());
           builder()->LoadLookupContextSlot(variable->raw_name(), typeof_mode,
                                            local_variable->index(), depth);
-          if (hole_check_mode == HoleCheckMode::kRequired) {
-            BuildThrowIfHole(variable);
+          if (hole_check_mode == HoleCheckMode::kRequired &&
+              VariableNeedsHoleCheckInCurrentBlock(local_variable)) {
+            BuildThrowIfHole(local_variable);
           }
           break;
         }
@@ -3661,7 +3767,8 @@ void BytecodeGenerator::BuildVariableLoad(Variable* variable,
     case VariableLocation::MODULE: {
       int depth = execution_context()->ContextChainDepth(variable->scope());
       builder()->LoadModuleVariable(variable->index(), depth);
-      if (hole_check_mode == HoleCheckMode::kRequired) {
+      if (hole_check_mode == HoleCheckMode::kRequired &&
+          VariableNeedsHoleCheckInCurrentBlock(variable)) {
         BuildThrowIfHole(variable);
       }
       break;
@@ -3720,6 +3827,14 @@ void BytecodeGenerator::BuildAsyncReturn(int source_position) {
 
 void BytecodeGenerator::BuildReThrow() { builder()->ReThrow(); }
 
+void BytecodeGenerator::RememberHoleCheckInCurrentBlock(Variable* variable) {
+  DCHECK_IMPLIES(!v8_flags.ignition_elide_redundant_tdz_checks,
+                 variable->hole_check_bitmap_index() ==
+                     Variable::kUncacheableHoleCheckBitmapIndex);
+  hole_check_bitmap_ |= (1 << variable->hole_check_bitmap_index()) &
+                        ~(1 << Variable::kUncacheableHoleCheckBitmapIndex);
+}
+
 void BytecodeGenerator::BuildThrowIfHole(Variable* variable) {
   if (variable->is_this()) {
     DCHECK(variable->mode() == VariableMode::kConst);
@@ -3727,16 +3842,38 @@ void BytecodeGenerator::BuildThrowIfHole(Variable* variable) {
   } else {
     builder()->ThrowReferenceErrorIfHole(variable->raw_name());
   }
+  RememberHoleCheckInCurrentBlock(variable);
+}
+
+bool BytecodeGenerator::VariableNeedsHoleCheckInCurrentBlock(
+    Variable* variable) {
+  bool result =
+      !(hole_check_bitmap_ & (1 << variable->hole_check_bitmap_index()));
+  DCHECK_IMPLIES(variable->hole_check_bitmap_index() ==
+                     Variable::kUncacheableHoleCheckBitmapIndex,
+                 result);
+  return result;
+}
+
+bool BytecodeGenerator::VariableNeedsHoleCheckInCurrentBlockForAssignment(
+    Variable* variable, Token::Value op) {
+  return VariableNeedsHoleCheckInCurrentBlock(variable) ||
+         (variable->is_this() && variable->mode() == VariableMode::kConst &&
+          op == Token::INIT);
 }
 
 void BytecodeGenerator::BuildHoleCheckForVariableAssignment(Variable* variable,
                                                             Token::Value op) {
   DCHECK(!IsPrivateMethodOrAccessorVariableMode(variable->mode()));
-  if (variable->is_this() && variable->mode() == VariableMode::kConst &&
-      op == Token::INIT) {
+  DCHECK(VariableNeedsHoleCheckInCurrentBlockForAssignment(variable, op));
+  if (variable->is_this()) {
+    DCHECK(variable->mode() == VariableMode::kConst && op == Token::INIT);
     // Perform an initialization check for 'this'. 'this' variable is the
     // only variable able to trigger bind operations outside the TDZ
     // via 'super' calls.
+    //
+    // That this ignores remembering the hole check because this throws if
+    // 'this' is *not* the hole, i.e. the opposite of the TDZ hole check.
     builder()->ThrowSuperAlreadyCalledIfNotHole();
   } else {
     // Perform an initialization check for let/const declared variables.
@@ -3766,18 +3903,24 @@ void BytecodeGenerator::BuildVariableAssignment(
         destination = builder()->Local(variable->index());
       }
 
-      if (hole_check_mode == HoleCheckMode::kRequired) {
+      if (hole_check_mode == HoleCheckMode::kRequired &&
+          VariableNeedsHoleCheckInCurrentBlockForAssignment(variable, op)) {
         // Load destination to check for hole.
         Register value_temp = register_allocator()->NewRegister();
         builder()
             ->StoreAccumulatorInRegister(value_temp)
             .LoadAccumulatorWithRegister(destination);
-
         BuildHoleCheckForVariableAssignment(variable, op);
         builder()->LoadAccumulatorWithRegister(value_temp);
       }
 
       if (mode != VariableMode::kConst || op == Token::INIT) {
+        // After initializing a variable it won't be the hole anymore, so
+        // elide subsequent checks.
+        if (op == Token::INIT &&
+            VariableNeedsHoleCheckInCurrentBlock(variable)) {
+          RememberHoleCheckInCurrentBlock(variable);
+        }
         builder()->StoreAccumulatorInRegister(destination);
       } else if (variable->throw_on_const_assignment(language_mode())) {
         builder()->CallRuntime(Runtime::kThrowConstAssignError);
@@ -3800,7 +3943,8 @@ void BytecodeGenerator::BuildVariableAssignment(
         context_reg = execution_context()->reg();
       }
 
-      if (hole_check_mode == HoleCheckMode::kRequired) {
+      if (hole_check_mode == HoleCheckMode::kRequired &&
+          VariableNeedsHoleCheckInCurrentBlockForAssignment(variable, op)) {
         // Load destination to check for hole.
         Register value_temp = register_allocator()->NewRegister();
         builder()
@@ -3813,6 +3957,12 @@ void BytecodeGenerator::BuildVariableAssignment(
       }
 
       if (mode != VariableMode::kConst || op == Token::INIT) {
+        if (op == Token::INIT &&
+            VariableNeedsHoleCheckInCurrentBlock(variable)) {
+          // After initializing a variable it won't be the hole anymore, so
+          // elide subsequent checks.
+          RememberHoleCheckInCurrentBlock(variable);
+        }
         builder()->StoreContextSlot(context_reg, variable->index(), depth);
       } else if (variable->throw_on_const_assignment(language_mode())) {
         builder()->CallRuntime(Runtime::kThrowConstAssignError);
@@ -3838,7 +3988,8 @@ void BytecodeGenerator::BuildVariableAssignment(
       DCHECK(variable->IsExport());
 
       int depth = execution_context()->ContextChainDepth(variable->scope());
-      if (hole_check_mode == HoleCheckMode::kRequired) {
+      if (hole_check_mode == HoleCheckMode::kRequired &&
+          VariableNeedsHoleCheckInCurrentBlockForAssignment(variable, op)) {
         Register value_temp = register_allocator()->NewRegister();
         builder()
             ->StoreAccumulatorInRegister(value_temp)
@@ -4283,7 +4434,7 @@ void BytecodeGenerator::BuildDestructuringArrayAssignment(
               // Since done == true => temp == undefined, jump directly to using
               // the default value for that case.
               is_done.Bind(builder());
-              VisitForAccumulatorValue(default_value);
+              VisitInHoleCheckElisionScopeForAccumulatorValue(default_value);
             } else {
               builder()->Jump(&do_assignment);
               is_done.Bind(builder());
@@ -4494,7 +4645,7 @@ void BytecodeGenerator::BuildDestructuringObjectAssignment(
     if (default_value) {
       BytecodeLabel value_not_undefined;
       builder()->JumpIfNotUndefined(&value_not_undefined);
-      VisitForAccumulatorValue(default_value);
+      VisitInHoleCheckElisionScopeForAccumulatorValue(default_value);
       builder()->Bind(&value_not_undefined);
     }
 
@@ -4687,13 +4838,13 @@ void BytecodeGenerator::VisitCompoundAssignment(CompoundAssignment* expr) {
         ->JumpIfUndefinedOrNull(&nullish)
         .Jump(&short_circuit)
         .Bind(&nullish);
-    VisitForAccumulatorValue(expr->value());
+    VisitInHoleCheckElisionScopeForAccumulatorValue(expr->value());
   } else if (binop->op() == Token::OR) {
     builder()->JumpIfTrue(ToBooleanMode::kConvertToBoolean, &short_circuit);
-    VisitForAccumulatorValue(expr->value());
+    VisitInHoleCheckElisionScopeForAccumulatorValue(expr->value());
   } else if (binop->op() == Token::AND) {
     builder()->JumpIfFalse(ToBooleanMode::kConvertToBoolean, &short_circuit);
-    VisitForAccumulatorValue(expr->value());
+    VisitInHoleCheckElisionScopeForAccumulatorValue(expr->value());
   } else if (expr->value()->IsSmiLiteral()) {
     builder()->BinaryOperationSmiLiteral(
         binop->op(), expr->value()->AsLiteral()->AsSmiLiteral(),
@@ -5134,12 +5285,14 @@ void BytecodeGenerator::VisitThrow(Throw* expr) {
 }
 
 void BytecodeGenerator::VisitPropertyLoad(Register obj, Property* property) {
+  base::Optional<HoleCheckElisionScope> elider;
   if (property->is_optional_chain_link()) {
     DCHECK_NOT_NULL(optional_chaining_null_labels_);
     int right_range =
         AllocateBlockCoverageSlotIfEnabled(property, SourceRangeKind::kRight);
     builder()->LoadAccumulatorWithRegister(obj).JumpIfUndefinedOrNull(
         optional_chaining_null_labels_->New());
+    elider.emplace(this);
     BuildIncrementBlockCoverageCounterIfEnabled(right_range);
   }
 
@@ -5593,12 +5746,14 @@ void BytecodeGenerator::VisitCall(Call* expr) {
       UNREACHABLE();
   }
 
+  base::Optional<HoleCheckElisionScope> elider;
   if (expr->is_optional_chain_link()) {
     DCHECK_NOT_NULL(optional_chaining_null_labels_);
     int right_range =
         AllocateBlockCoverageSlotIfEnabled(expr, SourceRangeKind::kRight);
     builder()->LoadAccumulatorWithRegister(callee).JumpIfUndefinedOrNull(
         optional_chaining_null_labels_->New());
+    elider.emplace(this);
     BuildIncrementBlockCoverageCounterIfEnabled(right_range);
   }
 
@@ -6017,7 +6172,11 @@ void BytecodeGenerator::VisitDelete(UnaryOperation* unary) {
       }
       Register object = register_allocator()->NewRegister();
       builder()->StoreAccumulatorInRegister(object);
-      VisitForAccumulatorValue(property->key());
+      if (property->is_optional_chain_link()) {
+        VisitInHoleCheckElisionScopeForAccumulatorValue(property->key());
+      } else {
+        VisitForAccumulatorValue(property->key());
+      }
       builder()->Delete(object, language_mode());
       builder()->Jump(&done);
       label_scope.labels()->Bind(builder());
@@ -6743,6 +6902,7 @@ void BytecodeGenerator::VisitLogicalTest(Token::Value token, Expression* left,
   VisitLogicalTestSubExpression(token, left, then_labels, else_labels,
                                 right_coverage_slot);
   // The last test has the same then, else and fallthrough as the parent test.
+  HoleCheckElisionScope elider(this);
   VisitForTest(right, then_labels, else_labels, fallthrough);
 }
 
@@ -6759,6 +6919,7 @@ void BytecodeGenerator::VisitNaryLogicalTest(
 
   VisitLogicalTestSubExpression(token, expr->first(), then_labels, else_labels,
                                 coverage_slots->GetSlotFor(0));
+  HoleCheckElisionScope elider(this);
   for (size_t i = 0; i < expr->subsequent_length() - 1; ++i) {
     VisitLogicalTestSubExpression(token, expr->subsequent(i), then_labels,
                                   else_labels,
@@ -6849,7 +7010,7 @@ void BytecodeGenerator::VisitLogicalOrExpression(BinaryOperation* binop) {
     if (VisitLogicalOrSubExpression(left, &end_labels, right_coverage_slot)) {
       return;
     }
-    VisitForAccumulatorValue(right);
+    VisitInHoleCheckElisionScopeForAccumulatorValue(right);
     end_labels.Bind(builder());
   }
 }
@@ -6874,6 +7035,8 @@ void BytecodeGenerator::VisitNaryLogicalOrExpression(NaryOperation* expr) {
                                     coverage_slots.GetSlotFor(0))) {
       return;
     }
+
+    HoleCheckElisionScope elider(this);
     for (size_t i = 0; i < expr->subsequent_length() - 1; ++i) {
       if (VisitLogicalOrSubExpression(expr->subsequent(i), &end_labels,
                                       coverage_slots.GetSlotFor(i + 1))) {
@@ -6910,7 +7073,7 @@ void BytecodeGenerator::VisitLogicalAndExpression(BinaryOperation* binop) {
     if (VisitLogicalAndSubExpression(left, &end_labels, right_coverage_slot)) {
       return;
     }
-    VisitForAccumulatorValue(right);
+    VisitInHoleCheckElisionScopeForAccumulatorValue(right);
     end_labels.Bind(builder());
   }
 }
@@ -6935,6 +7098,7 @@ void BytecodeGenerator::VisitNaryLogicalAndExpression(NaryOperation* expr) {
                                      coverage_slots.GetSlotFor(0))) {
       return;
     }
+    HoleCheckElisionScope elider(this);
     for (size_t i = 0; i < expr->subsequent_length() - 1; ++i) {
       if (VisitLogicalAndSubExpression(expr->subsequent(i), &end_labels,
                                        coverage_slots.GetSlotFor(i + 1))) {
@@ -6972,7 +7136,7 @@ void BytecodeGenerator::VisitNullishExpression(BinaryOperation* binop) {
     if (VisitNullishSubExpression(left, &end_labels, right_coverage_slot)) {
       return;
     }
-    VisitForAccumulatorValue(right);
+    VisitInHoleCheckElisionScopeForAccumulatorValue(right);
     end_labels.Bind(builder());
   }
 }
@@ -6997,6 +7161,7 @@ void BytecodeGenerator::VisitNaryNullishExpression(NaryOperation* expr) {
                                   coverage_slots.GetSlotFor(0))) {
       return;
     }
+    HoleCheckElisionScope elider(this);
     for (size_t i = 0; i < expr->subsequent_length() - 1; ++i) {
       if (VisitNullishSubExpression(expr->subsequent(i), &end_labels,
                                     coverage_slots.GetSlotFor(i + 1))) {
@@ -7366,6 +7531,19 @@ void BytecodeGenerator::VisitInScope(Statement* stmt, Scope* scope) {
   CurrentScope current_scope(this, scope);
   ContextScope context_scope(this, scope);
   Visit(stmt);
+}
+
+template <typename T>
+void BytecodeGenerator::VisitInHoleCheckElisionScope(T* node) {
+  HoleCheckElisionScope elider(this);
+  Visit(node);
+}
+
+BytecodeGenerator::TypeHint
+BytecodeGenerator::VisitInHoleCheckElisionScopeForAccumulatorValue(
+    Expression* expr) {
+  HoleCheckElisionScope elider(this);
+  return VisitForAccumulatorValue(expr);
 }
 
 Register BytecodeGenerator::GetRegisterForLocalVariable(Variable* variable) {

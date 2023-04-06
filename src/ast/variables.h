@@ -29,6 +29,7 @@ class Variable final : public ZoneObject {
         next_(nullptr),
         index_(-1),
         initializer_position_(kNoSourcePosition),
+        hole_check_bitmap_index_(kUncacheableHoleCheckBitmapIndex),
         bit_field_(MaybeAssignedFlagField::encode(maybe_assigned_flag) |
                    InitializationFlagField::encode(initialization_flag) |
                    VariableModeField::encode(mode) |
@@ -165,11 +166,23 @@ class Variable final : public ZoneObject {
   // Called during scope analysis when a VariableProxy is found to
   // reference this Variable in such a way that a hole check will
   // be required at runtime.
-  void ForceHoleInitialization() {
+  void ForceHoleInitialization(uint16_t& hole_check_bitmap_index_serial) {
     DCHECK_EQ(kNeedsInitialization, initialization_flag());
     DCHECK(IsLexicalVariableMode(mode()) ||
            IsPrivateMethodOrAccessorVariableMode(mode()));
     bit_field_ = ForceHoleInitializationField::update(bit_field_, true);
+    SetHoleCheckBitmapIndexOnce(hole_check_bitmap_index_serial);
+  }
+
+  void SetHoleCheckBitmapIndexOnce(uint16_t& hole_check_bitmap_index_serial) {
+    if (hole_check_bitmap_index_serial == kHoleCheckBitmapBits) return;
+    if (hole_check_bitmap_index_ != kUncacheableHoleCheckBitmapIndex) return;
+    hole_check_bitmap_index_ = hole_check_bitmap_index_serial++;
+  }
+
+  uint16_t hole_check_bitmap_index() const {
+    DCHECK_LE(hole_check_bitmap_index_, kHoleCheckBitmapBits);
+    return hole_check_bitmap_index_;
   }
 
   bool throw_on_const_assignment(LanguageMode language_mode) const {
@@ -247,6 +260,19 @@ class Variable final : public ZoneObject {
 
   using List = base::ThreadedList<Variable>;
 
+  // The first N-1 lexical bindings that need hole checks are numbered, where N
+  // is the number of bits in HoleCheckBitmap. This number is an index into a
+  // bitmap that the BytecodeGenerator uses to elide redundant hole checks.
+  //
+  // The 0th index is reserved for bindings for which the BytecodeGenerator
+  // should not elide hole checks, such as for bindings beyond the first N-1.
+  using HoleCheckBitmap = uint64_t;
+  static constexpr uint16_t kUncacheableHoleCheckBitmapIndex = 0;
+  static constexpr uint16_t kFirstHoleCheckBitmapIndex =
+      kUncacheableHoleCheckBitmapIndex + 1;
+  static constexpr uint16_t kHoleCheckBitmapBits =
+      std::numeric_limits<HoleCheckBitmap>::digits;
+
  private:
   Scope* scope_;
   const AstRawString* name_;
@@ -259,6 +285,7 @@ class Variable final : public ZoneObject {
   Variable* next_;
   int index_;
   int initializer_position_;
+  uint16_t hole_check_bitmap_index_;
   uint16_t bit_field_;
 
   void set_maybe_assigned() {
