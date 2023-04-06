@@ -4423,7 +4423,8 @@ bool ShouldMovePage(Page* p, intptr_t live_bytes, intptr_t wasted_bytes,
   return v8_flags.page_promotion &&
          (memory_reduction_mode == MemoryReductionMode::kNone) &&
          !p->NeverEvacuate() &&
-         ((live_bytes + wasted_bytes > NewSpacePageEvacuationThreshold()) ||
+         ((promote_unusable_pages == PromoteUnusablePages::kNo &&
+           live_bytes + wasted_bytes > NewSpacePageEvacuationThreshold()) ||
           (promote_unusable_pages == PromoteUnusablePages::kYes &&
            !p->WasUsedForAllocation())) &&
          (always_promote_young == AlwaysPromoteYoung::kYes ||
@@ -6259,9 +6260,7 @@ bool MinorMarkCompactCollector::StartSweepNewSpace() {
 
     if (ShouldMovePage(p, live_bytes_on_page, p->wasted_memory(),
                        MemoryReductionMode::kNone, AlwaysPromoteYoung::kNo,
-                       heap()->tracer()->IsCurrentGCDueToAllocationFailure()
-                           ? PromoteUnusablePages::kYes
-                           : PromoteUnusablePages::kNo)) {
+                       PromoteUnusablePages::kYes)) {
       EvacuateNewSpacePageVisitor<NEW_TO_OLD>::Move(p);
       has_promoted_pages = true;
       sweeper()->AddPromotedPageForIteration(p);
