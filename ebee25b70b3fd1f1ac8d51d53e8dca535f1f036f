@@ -16,6 +16,24 @@
       "message": "I\u0027m thinking we should rather do the opposite here, and change the baseline descriptor to not need the context (maybe the other ones too?), to keep code size low.",
       "revId": "ebee25b70b3fd1f1ac8d51d53e8dca535f1f036f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a1b61a8_d2716656",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2023-04-06T02:53:45Z",
+      "side": 1,
+      "message": "Do you mean adding a new descriptor \"BaselineOnStackReplacementDescriptor\" which can replace OnStackReplacementDescriptor in Baseline?",
+      "parentUuid": "90111da5_8033a0ca",
+      "revId": "ebee25b70b3fd1f1ac8d51d53e8dca535f1f036f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
