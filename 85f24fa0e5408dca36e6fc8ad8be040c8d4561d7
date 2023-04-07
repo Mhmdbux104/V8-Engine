@@ -199,6 +199,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf909525_2ae1efd1",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-07T09:15:01Z",
+      "side": 1,
+      "message": "Thanks for the clarification, I got your point! I will try to prepare for these CLs.",
+      "parentUuid": "4245ef02_f27f0ba4",
+      "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4db4fb14_b7c43c9d",
         "filename": "src/snapshot/embedded/embedded-data.cc",
         "patchSetId": 10
