@@ -16,6 +16,23 @@
       "message": "Hi Shu, \n\nThis CL is ready for review.\n\nThanks",
       "revId": "56b086608e90a5391d6f3d34c84e972b82f34e49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed285aae_a2a32d10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-07T14:31:11Z",
+      "side": 1,
+      "message": "Perfect, thanks!",
+      "revId": "56b086608e90a5391d6f3d34c84e972b82f34e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
