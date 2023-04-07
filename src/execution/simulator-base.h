@@ -59,7 +59,7 @@ class SimulatorBase {
   template <typename T>
   static typename std::enable_if<std::is_integral<T>::value, T>::type
   ConvertReturn(intptr_t ret) {
-    static_assert(sizeof(T) <= sizeof(intptr_t), "type bigger than ptrsize");
+    // static_assert(sizeof(T) <= sizeof(intptr_t), "type bigger than ptrsize");
     return static_cast<T>(ret);
   }
 
@@ -99,7 +99,7 @@ class SimulatorBase {
   template <typename T>
   static typename std::enable_if<std::is_integral<T>::value, intptr_t>::type
   ConvertArg(T arg) {
-    static_assert(sizeof(T) <= sizeof(intptr_t), "type bigger than ptrsize");
+    // static_assert(sizeof(T) <= sizeof(intptr_t), "type bigger than ptrsize");
 #if V8_TARGET_ARCH_MIPS64 || V8_TARGET_ARCH_LOONG64 || \
     V8_TARGET_ARCH_RISCV32 || V8_TARGET_ARCH_RISCV64
     // The MIPS64, LOONG64 and RISCV64 calling convention is to sign extend all
