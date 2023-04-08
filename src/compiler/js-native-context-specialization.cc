@@ -1854,6 +1854,18 @@ Reduction JSNativeContextSpecialization::ReduceJSGetIterator(Node* node) {
   Effect effect = n.effect();
   Control control = n.control();
 
+  HeapObjectMatcher mreceiver(receiver);
+  HeapObjectRef receiver_ref = mreceiver.Ref(broker());
+  // The receiver type must me handled before performing the whole reduction.
+  if (receiver_ref.map(broker()).oddball_type(broker()) == OddballType::kHole ||
+      receiver_ref.map(broker()).oddball_type(broker()) == OddballType::kNull ||
+      receiver_ref.map(broker()).oddball_type(broker()) ==
+          OddballType::kUndefined ||
+      receiver_ref.map(broker()).oddball_type(broker()) ==
+          OddballType::kBoolean) {
+    return NoChange();
+  }
+
   Node* iterator_exception_node = nullptr;
   Node* if_exception_merge = nullptr;
   Node* if_exception_effect_phi = nullptr;
