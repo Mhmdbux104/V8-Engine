@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "864665c6_cf3ecf97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-04-08T06:33:29Z",
+      "side": 1,
+      "message": "Hey! I found the actual problem in the whole thing.\n\nThe expression `true[Symbol.iterator]` will return undefined and won\u0027t throw anything; after that first reduction (load the iterator), the JSCall will throw a different error, `undefined is not a function` because it is trying to call the iterator\u0027s \"next\" method (which is, as mentioned, undefined)\n\nAdding an early return `return Replace(load_property);` (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/js-native-context-specialization.cc;l\u003d1914?q\u003dBranch%5C(BranchHint::kTrue%5C)\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F) The error message after compilation/opt will be \"Cannot read properties of undefined (reading \u0027next\u0027)\"\n\nUnder this CL, I intend to create a branch that validates if `whatever[Symbol. iterator] \u003d\u003d\u003d undefined` throws, but I\u0027m getting the next crash :/\n\nIt would be really appreciated if you could give me a hand/guidance about what I\u0027m doing wrong.",
+      "revId": "ca645b02d7472b71e256d1ded14944ff979c44e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
