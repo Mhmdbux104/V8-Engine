@@ -16,6 +16,41 @@
       "message": "Hey! I found the actual problem in the whole thing.\n\nThe expression `true[Symbol.iterator]` will return undefined and won\u0027t throw anything; after that first reduction (load the iterator), the JSCall will throw a different error, `undefined is not a function` because it is trying to call the iterator\u0027s \"next\" method (which is, as mentioned, undefined)\n\nAdding an early return `return Replace(load_property);` (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/js-native-context-specialization.cc;l\u003d1914?q\u003dBranch%5C(BranchHint::kTrue%5C)\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F) The error message after compilation/opt will be \"Cannot read properties of undefined (reading \u0027next\u0027)\"\n\nUnder this CL, I intend to create a branch that validates if `whatever[Symbol. iterator] \u003d\u003d\u003d undefined` throws, but I\u0027m getting the next crash :/\n\nIt would be really appreciated if you could give me a hand/guidance about what I\u0027m doing wrong.",
       "revId": "ca645b02d7472b71e256d1ded14944ff979c44e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2508ce39_ef0f8f38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-04-08T06:36:21Z",
+      "side": 1,
+      "message": "This is the backtrace running the code provided in the issue",
+      "revId": "ca645b02d7472b71e256d1ded14944ff979c44e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd152acb_c7b22d60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-04-08T06:36:21Z",
+      "side": 1,
+      "message": "```\nBegin compiling method foo using TurboFan\n\n\n#\n# Fatal error in ../../src/compiler/schedule.cc, line 246\n# Check failed: BasicBlock::kNone \u003d\u003d block-\u003econtrol() (none (0) vs. call (2)).\n#\n#\n#\n#FailureMessage Object: 0x7ff7bfefca00\n\u003d\u003d\u003d\u003d C stack trace \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n    0   libv8_libbase.dylib                 0x00000001006ade1e v8::base::debug::StackTrace::StackTrace() + 30\n    1   libv8_libbase.dylib                 0x00000001006ade55 v8::base::debug::StackTrace::StackTrace() + 21\n    2   libv8_libplatform.dylib             0x0000000100892b2b v8::platform::(anonymous namespace)::PrintStackTrace() + 59\n    3   libv8_libbase.dylib                 0x00000001006780e2 V8_Fatal(char const*, int, char const*, ...) + 402\n    4   libv8.dylib                         0x000000010e4998e0 v8::internal::compiler::Schedule::AddCall(v8::internal::compiler::BasicBlock*, v8::internal::compiler::Node*, v8::internal::compiler::BasicBlock*, v8::internal::compiler::BasicBlock*) + 128\n    5   libv8.dylib                         0x000000010e4a47ff v8::internal::compiler::CFGBuilder::ConnectCall(v8::internal::compiler::Node*) + 223\n    6   libv8.dylib                         0x000000010e4a1d27 v8::internal::compiler::CFGBuilder::ConnectBlocks(v8::internal::compiler::Node*) + 391\n    7   libv8.dylib                         0x000000010e49e1c6 v8::internal::compiler::CFGBuilder::Run() + 326\n    8   libv8.dylib                         0x000000010e49c2ed v8::internal::compiler::Scheduler::BuildCFG() + 157\n    9   libv8.dylib                         0x000000010e49c0c4 v8::internal::compiler::Scheduler::ComputeSchedule(v8::internal::Zone*, v8::internal::compiler::Graph*, v8::base::Flags\u003cv8::internal::compiler::Scheduler::Flag, int\u003e, v8::internal::TickCounter*, v8::internal::ProfileDataFromFile const*) + 548\n    10  libv8.dylib                         0x000000010e46950a v8::internal::compiler::EffectControlLinearizationPhase::Run(v8::internal::compiler::PipelineData*, v8::internal::Zone*) + 506\n    11  libv8.dylib                         0x000000010e44f96f auto v8::internal::compiler::PipelineImpl::Run\u003cv8::internal::compiler::EffectControlLinearizationPhase\u003e() + 159\n    12  libv8.dylib                         0x000000010e44b7a1 v8::internal::compiler::PipelineImpl::OptimizeGraph(v8::internal::compiler::Linkage*) + 1105\n    13  libv8.dylib                         0x000000010e44b09c v8::internal::compiler::PipelineCompilationJob::ExecuteJobImpl(v8::internal::RuntimeCallStats*, v8::internal::LocalIsolate*) + 252\n    14  libv8.dylib                         0x000000010bef2a1e v8::internal::OptimizedCompilationJob::ExecuteJob(v8::internal::RuntimeCallStats*, v8::internal::LocalIsolate*) + 334\n    15  libv8.dylib                         0x000000010bf2c15f v8::internal::(anonymous namespace)::CompileTurbofan_NotConcurrent(v8::internal::Isolate*, v8::internal::TurbofanCompilationJob*) + 927\n    16  libv8.dylib                         0x000000010bf29ee7 v8::internal::(anonymous namespace)::CompileTurbofan(v8::internal::Isolate*, v8::internal::Handle\u003cv8::internal::JSFunction\u003e, v8::internal::Handle\u003cv8::internal::SharedFunctionInfo\u003e, v8::internal::ConcurrencyMode, v8::internal::BytecodeOffset, v8::internal::(anonymous namespace)::CompileResultBehavior) + 1287\n    17  libv8.dylib                         0x000000010bf00694 v8::internal::(anonymous namespace)::GetOrCompileOptimized(v8::internal::Isolate*, v8::internal::Handle\u003cv8::internal::JSFunction\u003e, v8::internal::ConcurrencyMode, v8::internal::CodeKind, v8::internal::BytecodeOffset, v8::internal::(anonymous namespace)::CompileResultBehavior) + 1300\n    18  libv8.dylib                         0x000000010bf01e12 v8::internal::Compiler::CompileOptimized(v8::internal::Isolate*, v8::internal::Handle\u003cv8::internal::JSFunction\u003e, v8::internal::ConcurrencyMode, v8::internal::CodeKind) + 386\n    19  libv8.dylib                         0x000000010d046415 v8::internal::__RT_impl_Runtime_CompileOptimized(v8::internal::Arguments\u003c(v8::internal::ArgumentsType)0\u003e, v8::internal::Isolate*) + 885\n    20  libv8.dylib                         0x000000010d045dc9 v8::internal::Runtime_CompileOptimized(int, unsigned long*, v8::internal::Isolate*) + 313\n    21  libv8.dylib                         0x000000010b50523d Builtins_CEntry_Return1_ArgvOnStack_NoBuiltinExit + 61\n```",
+      "parentUuid": "864665c6_cf3ecf97",
+      "revId": "ca645b02d7472b71e256d1ded14944ff979c44e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
