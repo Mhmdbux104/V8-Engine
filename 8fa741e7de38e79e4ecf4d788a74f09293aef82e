@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df64c1ea_0a21c182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2023-04-10T11:53:50Z",
+      "side": 1,
+      "message": "Hi Tobias and Deepti,\nThis patch will help improve performance for JPEG XL decoder using Highway. Please help take a look.",
+      "revId": "8fa741e7de38e79e4ecf4d788a74f09293aef82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
