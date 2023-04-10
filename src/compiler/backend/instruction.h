@@ -540,7 +540,8 @@ class LocationOperand : public InstructionOperand {
 
 #if defined(V8_TARGET_ARCH_X64)
   Simd256Register GetSimd256Register() const {
-    DCHECK(IsSimd256Register());
+    // Simd256 and Simd128 register share register code.
+    DCHECK(IsSimd256Register() || IsSimd128Register());
     return Simd256Register::from_code(register_code());
   }
 #endif
