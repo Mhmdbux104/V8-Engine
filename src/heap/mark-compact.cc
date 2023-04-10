@@ -4411,7 +4411,7 @@ intptr_t NewSpacePageEvacuationThreshold() {
          MemoryChunkLayout::AllocatableMemoryInDataPage() / 100;
 }
 
-bool ShouldMovePage(Page* p, intptr_t live_bytes, intptr_t wasted_bytes,
+bool ShouldMovePage(Page* p, intptr_t live_bytes,
                     MemoryReductionMode memory_reduction_mode,
                     AlwaysPromoteYoung always_promote_young,
                     PromoteUnusablePages promote_unusable_pages) {
@@ -4419,7 +4419,7 @@ bool ShouldMovePage(Page* p, intptr_t live_bytes, intptr_t wasted_bytes,
   return v8_flags.page_promotion &&
          (memory_reduction_mode == MemoryReductionMode::kNone) &&
          !p->NeverEvacuate() &&
-         ((live_bytes + wasted_bytes > NewSpacePageEvacuationThreshold()) ||
+         ((live_bytes > NewSpacePageEvacuationThreshold()) ||
           (promote_unusable_pages == PromoteUnusablePages::kYes &&
            !p->WasUsedForAllocation())) &&
          (always_promote_young == AlwaysPromoteYoung::kYes ||
@@ -4461,7 +4461,7 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
     MemoryReductionMode memory_reduction_mode =
         heap()->ShouldReduceMemory() ? MemoryReductionMode::kShouldReduceMemory
                                      : MemoryReductionMode::kNone;
-    if (ShouldMovePage(page, live_bytes_on_page, 0, memory_reduction_mode,
+    if (ShouldMovePage(page, live_bytes_on_page, memory_reduction_mode,
                        AlwaysPromoteYoung::kYes, PromoteUnusablePages::kNo) ||
         force_page_promotion) {
       EvacuateNewSpacePageVisitor<NEW_TO_OLD>::Move(page);
@@ -6253,8 +6253,8 @@ bool MinorMarkCompactCollector::StartSweepNewSpace() {
       continue;
     }
 
-    if (ShouldMovePage(p, live_bytes_on_page, p->wasted_memory(),
-                       MemoryReductionMode::kNone, AlwaysPromoteYoung::kNo,
+    if (ShouldMovePage(p, live_bytes_on_page, MemoryReductionMode::kNone,
+                       AlwaysPromoteYoung::kNo,
                        heap()->tracer()->IsCurrentGCDueToAllocationFailure()
                            ? PromoteUnusablePages::kYes
                            : PromoteUnusablePages::kNo)) {
