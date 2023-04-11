@@ -70,8 +70,9 @@ class FullEvacuationVerifier : public EvacuationVerifier {
   void VerifyPointers(ObjectSlot start, ObjectSlot end) override;
   void VerifyPointers(MaybeObjectSlot start, MaybeObjectSlot end) override;
   void VerifyCodePointer(CodeObjectSlot slot) override;
-  void VisitCodeTarget(RelocInfo* rinfo) override;
-  void VisitEmbeddedPointer(RelocInfo* rinfo) override;
+  void VisitCodeTarget(InstructionStream istream, RelocInfo* rinfo) override;
+  void VisitEmbeddedPointer(InstructionStream istream,
+                            RelocInfo* rinfo) override;
   void VerifyRootPointers(FullObjectSlot start, FullObjectSlot end) override;
 };
 
@@ -91,8 +92,9 @@ class YoungGenerationEvacuationVerifier : public EvacuationVerifier {
   void VerifyPointers(ObjectSlot start, ObjectSlot end) override;
   void VerifyPointers(MaybeObjectSlot start, MaybeObjectSlot end) override;
   void VerifyCodePointer(CodeObjectSlot slot) override;
-  void VisitCodeTarget(RelocInfo* rinfo) override;
-  void VisitEmbeddedPointer(RelocInfo* rinfo) override;
+  void VisitCodeTarget(InstructionStream istream, RelocInfo* rinfo) override;
+  void VisitEmbeddedPointer(InstructionStream istream,
+                            RelocInfo* rinfo) override;
   void VerifyRootPointers(FullObjectSlot start, FullObjectSlot end) override;
 };
 
