@@ -868,7 +868,7 @@ void SemiSpaceNewSpace::PromotePageInNewSpace(Page* page) {
 }
 
 bool SemiSpaceNewSpace::IsPromotionCandidate(const MemoryChunk* page) const {
-  return !page->Contains(age_mark());
+  return !page->Contains(age_mark()) && page->SweptInYounGenCount() > 0;
 }
 
 void SemiSpaceNewSpace::MakeLinearAllocationAreaIterable() {

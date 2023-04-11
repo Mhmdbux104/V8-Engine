@@ -220,6 +220,9 @@ class MemoryChunk : public BasicMemoryChunk {
   void ClearWasUsedForAllocation() { was_used_for_allocation_ = false; }
   bool WasUsedForAllocation() const { return was_used_for_allocation_; }
 
+  void IncrementSweptInYoungGenCount() { swept_in_young_gen_count_++; }
+  size_t SweptInYounGenCount() const { return swept_in_young_gen_count_; }
+
   MarkingBitmap* marking_bitmap() {
     DCHECK(!InReadOnlySpace());
     return &marking_bitmap_;
@@ -306,6 +309,8 @@ class MemoryChunk : public BasicMemoryChunk {
   // Marks a chunk that was used for allocation since it was last swept. Used
   // only for new space pages.
   size_t was_used_for_allocation_ = false;
+
+  size_t swept_in_young_gen_count_ = 0;
 
   MarkingBitmap marking_bitmap_;
 
