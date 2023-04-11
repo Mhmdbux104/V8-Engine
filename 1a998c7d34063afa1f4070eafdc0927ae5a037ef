@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03bf3676_7a035112",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-11T14:43:32Z",
+      "side": 1,
+      "message": "What I\u0027d actually like to do is do the same but with `tail Throw()` and `tail ThrowAsBuiltin()`, however the second one doesn\u0027t work (the first one does).\nI\u0027m not quite sure what the differences are between tail calling a runtime function and tail calling another builtin but it seems to use different code and in the end the instruction selector is unhappy about `caller-\u003eCanTailCall(callee)` as the builtin which returns never has a return count of 0...\n\nIf you don\u0027t have an easy suggestion, I\u0027d just merge this PR as an improvement but not spend more time on trying to figure out the tail call stuff.",
+      "range": {
+        "startLine": 1421,
+        "startChar": 8,
+        "endLine": 1421,
+        "endChar": 21
+      },
+      "revId": "1a998c7d34063afa1f4070eafdc0927ae5a037ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
