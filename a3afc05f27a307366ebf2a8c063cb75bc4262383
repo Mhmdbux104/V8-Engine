@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "051f89f6_74cca928",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-04-11T18:47:09Z",
+      "side": 1,
+      "message": "The included regression test unfortunately doesn\u0027t reach this line. If it did, it would have told us that the arm64 instruction selector also needs this fix.\n\nWhen fixing bugs in platform-specific code, please check whether other platforms need the same fix. Hunting down these bugs one platform at a time is not an efficient use of our collective engineering time.\n\nFollow-up: crrev.com/c/4416016",
+      "range": {
+        "startLine": 1678,
+        "startChar": 24,
+        "endLine": 1678,
+        "endChar": 49
+      },
+      "revId": "a3afc05f27a307366ebf2a8c063cb75bc4262383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
