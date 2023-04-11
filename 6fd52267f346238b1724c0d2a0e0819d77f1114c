@@ -22,6 +22,30 @@
       },
       "revId": "6fd52267f346238b1724c0d2a0e0819d77f1114c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd53cef2_a6579587",
+        "filename": "tools/v8heapconst.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-11T17:01:30Z",
+      "side": 1,
+      "message": "Apparently it\u0027s not the builtins but the string constants in `test-torque.tq`.\nWhile this is therefore something easily fixable, it\u0027s a bit worrying: How much of that file ends up in production v8 / Chrome?",
+      "parentUuid": "a0efc248_efa71f8b",
+      "range": {
+        "startLine": 583,
+        "startChar": 21,
+        "endLine": 583,
+        "endChar": 23
+      },
+      "revId": "6fd52267f346238b1724c0d2a0e0819d77f1114c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
