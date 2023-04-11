@@ -16,6 +16,178 @@
       "message": "PTAL, Igor overall and Michael for heap/.",
       "revId": "5ece38f1624f6cc8c921fc61476da53a74036c6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8884aba7_0de06048",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-11T13:55:47Z",
+      "side": 1,
+      "message": "looks good, mostly nits",
+      "revId": "5ece38f1624f6cc8c921fc61476da53a74036c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f31afe36_00974bbe",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1739,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-11T13:55:47Z",
+      "side": 1,
+      "message": "Here and below: `host` or `host_istream` might make things more clear.",
+      "range": {
+        "startLine": 1739,
+        "startChar": 23,
+        "endLine": 1739,
+        "endChar": 48
+      },
+      "revId": "5ece38f1624f6cc8c921fc61476da53a74036c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5f52fbd_32082a46",
+        "filename": "src/codegen/reloc-info.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-11T13:55:47Z",
+      "side": 1,
+      "message": "WDYT about `host_istream`?",
+      "range": {
+        "startLine": 300,
+        "startChar": 24,
+        "endLine": 300,
+        "endChar": 31
+      },
+      "revId": "5ece38f1624f6cc8c921fc61476da53a74036c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9b55cd6_8f4c5ffb",
+        "filename": "src/codegen/reloc-info.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-11T13:55:47Z",
+      "side": 1,
+      "message": "This one is supposed to be called only from the overload at line 319, how about making it private to avoid misuse?\nBTW, it doesn\u0027t seem to use the `heap` parameter.",
+      "revId": "5ece38f1624f6cc8c921fc61476da53a74036c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a422c076_d971f29f",
+        "filename": "src/objects/visitors.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-11T13:55:47Z",
+      "side": 1,
+      "message": "Here and below: `host`.",
+      "range": {
+        "startLine": 169,
+        "startChar": 22,
+        "endLine": 169,
+        "endChar": 47
+      },
+      "revId": "5ece38f1624f6cc8c921fc61476da53a74036c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "305ee9c4_a254aaa2",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-11T13:55:47Z",
+      "side": 1,
+      "message": "Here and below: I\u0027m not sure we need to pass Code object here. Maybe you can clean `Assembler::deserialization_set_special_target_at()` up in a follow-up CL.",
+      "range": {
+        "startLine": 774,
+        "startChar": 33,
+        "endLine": 774,
+        "endChar": 59
+      },
+      "revId": "5ece38f1624f6cc8c921fc61476da53a74036c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "671b1477_46efe75d",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-11T13:55:47Z",
+      "side": 1,
+      "message": "Why do we have to get the instruction start via Code?",
+      "range": {
+        "startLine": 792,
+        "startChar": 6,
+        "endLine": 792,
+        "endChar": 52
+      },
+      "revId": "5ece38f1624f6cc8c921fc61476da53a74036c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b26828ad_f71c07fe",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-11T13:55:47Z",
+      "side": 1,
+      "message": "Ditto: `istream.instruction_start()`?",
+      "range": {
+        "startLine": 1114,
+        "startChar": 18,
+        "endLine": 1114,
+        "endChar": 64
+      },
+      "revId": "5ece38f1624f6cc8c921fc61476da53a74036c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
