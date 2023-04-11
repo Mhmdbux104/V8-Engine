@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "288b9f57_8710e217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-04-11T14:13:05Z",
+      "side": 1,
+      "message": "Still LGTM, thanks!",
+      "revId": "dd95e4efb951ea6cb0204b9321bb0a850cc28ccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "95cc3209_4545d104",
         "filename": "src/compiler/turboshaft/graph-builder.cc",
         "patchSetId": 4
@@ -135,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3d6783_f1c926d2",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-04-11T14:13:05Z",
+      "side": 1,
+      "message": "I agree with your reasoning, so let\u0027s keep it that way. Thanks!",
+      "parentUuid": "edde25ef_d27fa866",
+      "range": {
+        "startLine": 1331,
+        "startChar": 14,
+        "endLine": 1331,
+        "endChar": 62
+      },
+      "revId": "dd95e4efb951ea6cb0204b9321bb0a850cc28ccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a81abde6_782cbc74",
@@ -172,6 +213,30 @@
       "side": 1,
       "message": "`map` is used as a variable name in many places in Turobshaft now and I don\u0027t think that this is an issue. Since we do not allow `using namespace std`, we will always explicitly scope `std::map` (which are not used a lot in our codebase anyway). I\u0027m fine with keeping it like that and I think it doesn\u0027t make the code any better by always having to find pointless prefixes to `map`-variable names (like `value_map`, `object_map`, `input_map`, ... and such). If you prefer, we can discuss and change this in a follow up CL, as this involes many other existing places (outside of this CL) anyway.",
       "parentUuid": "a81abde6_782cbc74",
+      "range": {
+        "startLine": 2535,
+        "startChar": 11,
+        "endLine": 2535,
+        "endChar": 14
+      },
+      "revId": "dd95e4efb951ea6cb0204b9321bb0a850cc28ccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45594559_0fd25019",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2023-04-11T14:13:05Z",
+      "side": 1,
+      "message": "No worries at all, you\u0027re right we use it in other places.",
+      "parentUuid": "85ba03c3_26c767b0",
       "range": {
         "startLine": 2535,
         "startChar": 11,
