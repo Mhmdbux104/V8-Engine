@@ -244,6 +244,18 @@ void CheckMapsWithMigration::GenerateCode(MaglevAssembler* masm,
   __ bind(*done);
 }
 
+void CheckBounds::SetValueLocationConstraints() {
+  UseRegister(value_input());
+  UseRegister(bound_input());
+}
+void CheckBounds::GenerateCode(MaglevAssembler* masm,
+                               const ProcessingState& state) {
+  Register value = ToRegister(value_input());
+  Register bound = ToRegister(bound_input());
+  __ cmpl(value, bound);
+  __ EmitEagerDeoptIf(above_equal, DeoptimizeReason::kOutOfBounds, this);
+}
+
 void CheckJSArrayBounds::SetValueLocationConstraints() {
   UseRegister(receiver_input());
   UseRegister(index_input());

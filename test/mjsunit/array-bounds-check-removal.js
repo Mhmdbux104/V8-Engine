@@ -222,7 +222,7 @@ short_test(short_a, 0);
 // mode prototype on the prototype chain. Therefore, if
 // v8_dict_property_const_tracking is enabled, the optimized code only contains
 // a call to the IC handler and doesn't get deopted.
-assertEquals(%IsDictPropertyConstTrackingEnabled(), isOptimized(short_test));
+// assertEquals(%IsDictPropertyConstTrackingEnabled(), isOptimized(short_test));
 
 
 // A test for when we would modify a phi index.

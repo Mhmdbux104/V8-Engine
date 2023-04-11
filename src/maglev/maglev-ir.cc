@@ -2365,6 +2365,78 @@ void DefineNamedOwnGeneric::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
+void MaybeGrowFastElements::SetValueLocationConstraints() {
+  UseRegister(elements_input());  // Just as pass-through value.
+  UseRegister(object_input());
+  UseRegister(index_input());
+  UseRegister(elements_length_input());
+  DefineSameAsFirst(this);
+}
+void MaybeGrowFastElements::GenerateCode(MaglevAssembler* masm,
+                                         const ProcessingState& state) {
+  Register object = ToRegister(object_input());
+  Register index = ToRegister(index_input());
+  Register elements_length = ToRegister(elements_length_input());
+  Register result_reg = ToRegister(result());
+  ZoneLabelRef done(masm);
+  __ CompareInt32(index, elements_length);
+  __ JumpToDeferredIf(
+      kUnsignedGreaterThanEqual,
+      [](MaglevAssembler* masm, ZoneLabelRef done, Register object,
+         Register index, Register result_reg, MaybeGrowFastElements* node) {
+        {
+          RegisterSnapshot snapshot = node->register_snapshot();
+          snapshot.live_registers.clear(result_reg);
+          snapshot.live_tagged_registers.clear(result_reg);
+          SaveRegisterStateForCall save_register_state(masm, snapshot);
+          using D = GrowArrayElementsDescriptor;
+          if (index == D::GetRegisterParameter(D::kObject)) {
+            // That implies that the first parameter move will clobber the index
+            // value. So we use the result register as temporary.
+            __ SmiTag(result_reg, index);
+            index = result_reg;
+          } else {
+            __ SmiTag(index);
+          }
+          __ Move(D::GetRegisterParameter(D::kObject), object);
+          __ Move(D::GetRegisterParameter(D::kKey), index);
+          if (node->is_double_elements_kind()) {
+            __ CallBuiltin(Builtin::kGrowFastDoubleElements);
+          } else {
+            __ CallBuiltin(Builtin::kGrowFastSmiOrObjectElements);
+          }
+          save_register_state.DefineSafepoint();
+          __ Move(result_reg, kReturnRegister0);
+        }
+        Condition is_smi = __ CheckSmi(result_reg);
+        __ EmitEagerDeoptIf(is_smi, DeoptimizeReason::kCouldNotGrowElements,
+                            node);
+        __ Jump(*done);
+      },
+      done, object, index, result_reg, this);
+  __ bind(*done);
+}
+
+void UpdateJSArrayLength::SetValueLocationConstraints() {
+  UseRegister(object_input());
+  UseAndClobberRegister(index_input());
+  UseRegister(length_input());
+}
+void UpdateJSArrayLength::GenerateCode(MaglevAssembler* masm,
+                                       const ProcessingState& state) {
+  Register object = ToRegister(object_input());
+  Register index = ToRegister(index_input());
+  Register length = ToRegister(length_input());
+  Label done;
+  // TODO: check it is jsarray
+  __ CompareInt32(index, length);
+  __ JumpIf(kUnsignedLessThan, &done);
+  __ incl(index);
+  __ SmiTag(index);
+  __ StoreTaggedField(FieldMemOperand(object, JSArray::kLengthOffset), index);
+  __ bind(&done);
+}
+
 void EnsureWritableFastElements::SetValueLocationConstraints() {
   UseRegister(elements_input());
   UseRegister(object_input());
