@@ -16,6 +16,98 @@
       "message": "PTAL!",
       "revId": "5c903c1b899a44c0a4e697a83b607f714b4b2fdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35cb4a20_792e8ce2",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3475,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-11T13:09:50Z",
+      "side": 1,
+      "message": "can this also perform `EnsureWritableFastElements`?",
+      "range": {
+        "startLine": 3475,
+        "startChar": 32,
+        "endLine": 3475,
+        "endChar": 53
+      },
+      "revId": "5c903c1b899a44c0a4e697a83b607f714b4b2fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42a50580_fe7e720c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3502,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-11T13:09:50Z",
+      "side": 1,
+      "message": "this can deopt -- we need to do it before growing the array length.",
+      "range": {
+        "startLine": 3502,
+        "startChar": 23,
+        "endLine": 3502,
+        "endChar": 44
+      },
+      "revId": "5c903c1b899a44c0a4e697a83b607f714b4b2fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f19edd4f_b0f4554d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3511,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-11T13:09:50Z",
+      "side": 1,
+      "message": "oh... this one is trickier from a \"this can deopt\" perspective. We might need to package everything up in a growing store IR node...",
+      "range": {
+        "startLine": 3511,
+        "startChar": 17,
+        "endLine": 3511,
+        "endChar": 49
+      },
+      "revId": "5c903c1b899a44c0a4e697a83b607f714b4b2fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa034565_4823703d",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2454,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-11T13:09:50Z",
+      "side": 1,
+      "message": "worth adding an assert that this is in Smi range? I guess it\u0027s all implied by the code above...",
+      "range": {
+        "startLine": 2454,
+        "startChar": 29,
+        "endLine": 2454,
+        "endChar": 53
+      },
+      "revId": "5c903c1b899a44c0a4e697a83b607f714b4b2fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
