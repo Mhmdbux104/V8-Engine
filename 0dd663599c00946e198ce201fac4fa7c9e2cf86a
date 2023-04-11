@@ -16,6 +16,299 @@
       "message": "Leszek, PTAL.\n\nCurrently the CL has the flag default to true to get CQ to run it against the test suite. The plan is land it default to false, and fuzz it with correctness fuzzing for a while before flipping it.",
       "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "968e22c6_955a42b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-11T13:13:05Z",
+      "side": 1,
+      "message": "Overall lgtm, with comments",
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37afc050_c4404ad8",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2306,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-11T13:13:05Z",
+      "side": 1,
+      "message": "probably not?",
+      "range": {
+        "startLine": 2306,
+        "startChar": 5,
+        "endLine": 2306,
+        "endChar": 32
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e39a17cf_1dd6aecb",
+        "filename": "src/ast/variables.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-11T13:13:05Z",
+      "side": 1,
+      "message": "to double check I understand -- you force the bitmap index 0 value to be unconditionally `0`, so that you can elide a `hole_check_bitmap_index_ \u003d\u003d Variable::kUncacheableHoleCheckBitmapIndex` branch in `HasRememberedHoleCheck`? Might we worth explicitly mentioning that `bitmap[kUncacheableHoleCheckBitmapIndex]` is required to be `0`",
+      "range": {
+        "startLine": 189,
+        "startChar": 28,
+        "endLine": 189,
+        "endChar": 60
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32e704ff_20b15bc9",
+        "filename": "src/ast/variables.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-11T13:13:05Z",
+      "side": 1,
+      "message": "also the whole bitmap should be zero",
+      "range": {
+        "startLine": 211,
+        "startChar": 78,
+        "endLine": 211,
+        "endChar": 80
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d36c526_35aea0a1",
+        "filename": "src/ast/variables.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-11T13:13:05Z",
+      "side": 1,
+      "message": "could even be `uint8_t` since its maximum value is 63 (not that it makes a difference with padding, but could give us space for another value in the future). Alternatively, you could make it part of the bitfield and extend that to `uint32_t`",
+      "range": {
+        "startLine": 311,
+        "startChar": 2,
+        "endLine": 311,
+        "endChar": 10
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c3470d2_362d5362",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-11T13:13:05Z",
+      "side": 1,
+      "message": "why not `\u003e\u003d 1`?",
+      "range": {
+        "startLine": 1041,
+        "startChar": 18,
+        "endLine": 1041,
+        "endChar": 21
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f25ef75_1148bfe7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-11T13:13:05Z",
+      "side": 1,
+      "message": "optional: Since you guarantee that all bitmaps have index 0 \u003d\u003d 0, but `merge_value_` is initialised to all ones, you could check for `merge_value_[0] \u003d\u003d 0` to see if any branches happened and drop the `branches` counter.\n\nAlso, it looks like in all cases below, we\u0027re guaranteed to have at least one branch, maybe we can elide the test and just DCHECK that there was a branch for the merge?",
+      "range": {
+        "startLine": 1061,
+        "startChar": 0,
+        "endLine": 1061,
+        "endChar": 20
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65927e4d_377bdd2e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1797,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-11T13:13:05Z",
+      "side": 1,
+      "message": "why open a new scope when this is visited unconditionally?",
+      "range": {
+        "startLine": 1797,
+        "startChar": 4,
+        "endLine": 1797,
+        "endChar": 32
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12e45d40_2c3fd333",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-11T13:13:05Z",
+      "side": 1,
+      "message": "also here.",
+      "range": {
+        "startLine": 1802,
+        "startChar": 6,
+        "endLine": 1802,
+        "endChar": 34
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ace97bd_d9aa447e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3858,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-11T13:13:05Z",
+      "side": 1,
+      "message": "if these two functions are unconditionally called together, can they be merged? Then you could also remove the masking out of index 0 in `RememberHoleCheckInBitmap`, because you already checked for both 0 and overflow (plus then you could dcheck that `vars_in_hole_check_bitmap_[variable-\u003ehole_check_index_] \u003d\u003d variable`)",
+      "range": {
+        "startLine": 3857,
+        "startChar": 0,
+        "endLine": 3858,
+        "endChar": 79
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55bcff1c_ad969d08",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3924,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-11T13:13:05Z",
+      "side": 1,
+      "message": "would it be cleaner to push `hole_check_mode` into `VariableNeedsHoleCheckInCurrentBlockForAssignment` and early return on `hole_check_mode !\u003d HoleCheckMode::kRequired` there?",
+      "range": {
+        "startLine": 3924,
+        "startChar": 10,
+        "endLine": 3924,
+        "endChar": 53
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba018eba_1181212a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5311,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-11T13:13:05Z",
+      "side": 1,
+      "message": "could we move this elider to `BuildOptionalChain`, and share a single `HoleCheckElisionScope` for the entire chain (for as long as it doesn\u0027t jump)?",
+      "range": {
+        "startLine": 5311,
+        "startChar": 4,
+        "endLine": 5311,
+        "endChar": 25
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e96d4b7d_08acef1a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5772,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-11T13:13:05Z",
+      "side": 1,
+      "message": "also this one",
+      "range": {
+        "startLine": 5772,
+        "startChar": 4,
+        "endLine": 5772,
+        "endChar": 10
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
