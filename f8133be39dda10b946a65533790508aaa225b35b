@@ -16,6 +16,46 @@
       "message": "Hi Nico, I added a small fix to an existing issue with TypedArray backing stores. PTAL and feel free to reassign.",
       "revId": "f8133be39dda10b946a65533790508aaa225b35b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3301cc82_55043df2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-04-11T15:11:37Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "f8133be39dda10b946a65533790508aaa225b35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141abe54_4f61849b",
+        "filename": "src/compiler/turboshaft/fast-api-call-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-04-11T15:11:37Z",
+      "side": 1,
+      "message": "nit: Maybe `done` is not the best name here as it is mostly used as the return block label.",
+      "range": {
+        "startLine": 450,
+        "startChar": 19,
+        "endLine": 450,
+        "endChar": 23
+      },
+      "revId": "f8133be39dda10b946a65533790508aaa225b35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
