@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0efc248_efa71f8b",
+        "filename": "tools/v8heapconst.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-11T16:52:29Z",
+      "side": 1,
+      "message": "Does this mean that changing `test/torque/test-torque.tq` has an effect on release builds of v8? If so, why is this file in `test` and not in `src`?",
+      "range": {
+        "startLine": 583,
+        "startChar": 21,
+        "endLine": 583,
+        "endChar": 23
+      },
+      "revId": "6fd52267f346238b1724c0d2a0e0819d77f1114c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
