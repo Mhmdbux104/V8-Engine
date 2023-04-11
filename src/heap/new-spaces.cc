@@ -1088,7 +1088,19 @@ bool PagedSpaceForNewSpace::WaitForSweepingForAllocation(
 
 bool PagedSpaceForNewSpace::IsPromotionCandidate(
     const MemoryChunk* page) const {
-  return page != last_lab_page_;
+  if (page == last_lab_page_) return false;
+  auto it = labs_allocated_since_last_gc_.find(page);
+  if (it != labs_allocated_since_last_gc_.end()) {
+    const MarkingBitmap* bitmap =
+        heap()->non_atomic_marking_state()->bitmap(page);
+    for (std::pair<Address, Address> lab : it->second) {
+      if (!bitmap->AllBitsClearInRange(
+              MarkingBitmap::AddressToIndex(lab.first),
+              MarkingBitmap::AddressToIndex(lab.second)))
+        return false;
+    }
+  }
+  return true;
 }
 
 // -----------------------------------------------------------------------------

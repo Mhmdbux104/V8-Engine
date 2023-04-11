@@ -495,6 +495,9 @@ class LinearAreaOriginalData {
   Address get_original_top_acquire() const {
     return original_top_.load(std::memory_order_acquire);
   }
+  Address get_original_top_relaxed() const {
+    return original_top_.load(std::memory_order_relaxed);
+  }
   Address get_original_limit_relaxed() const {
     return original_limit_.load(std::memory_order_relaxed);
   }
@@ -606,6 +609,10 @@ class SpaceWithLinearArea : public Space {
   }
 
  protected:
+  Address original_top_relaxed() const {
+    return linear_area_original_data_.get_original_top_relaxed();
+  }
+
   V8_EXPORT_PRIVATE void UpdateAllocationOrigins(AllocationOrigin origin);
 
   // Allocates an object from the linear allocation area. Assumes that the

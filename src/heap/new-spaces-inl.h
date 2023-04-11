@@ -106,6 +106,8 @@ V8_INLINE bool SemiSpaceNewSpace::EnsureAllocation(
 V8_INLINE bool PagedSpaceForNewSpace::EnsureAllocation(
     int size_in_bytes, AllocationAlignment alignment, AllocationOrigin origin,
     int* out_max_aligned_size) {
+  Address old_original_top = original_top_relaxed();
+
   if (!PagedSpaceBase::EnsureAllocation(size_in_bytes, alignment, origin,
                                         out_max_aligned_size)) {
     if (!AddPageBeyondCapacity(size_in_bytes, origin)) {
@@ -115,8 +117,13 @@ V8_INLINE bool PagedSpaceForNewSpace::EnsureAllocation(
     }
   }
 
+  Address new_original_top = original_top_relaxed();
   allocated_linear_areas_ += limit() - top();
   last_lab_page_ = Page::FromAllocationAreaAddress(top());
+  if (new_original_top != old_original_top) {
+    labs_allocated_since_last_gc_[last_lab_page_].emplace_back(
+        new_original_top, original_limit_relaxed());
+  }
   return true;
 }
 

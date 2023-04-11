@@ -7,6 +7,7 @@
 
 #include <atomic>
 #include <memory>
+#include <unordered_map>
 
 #include "src/base/logging.h"
 #include "src/base/macros.h"
@@ -577,6 +578,7 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
     allocated_linear_areas_ = 0;
     force_allocation_success_ = false;
     last_lab_page_ = nullptr;
+    labs_allocated_since_last_gc_.clear();
   }
 
   // When inline allocation stepping is active, either because of incremental
@@ -652,6 +654,10 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
   bool force_allocation_success_ = false;
 
   Page* last_lab_page_ = nullptr;
+
+  std::unordered_map<const MemoryChunk*,
+                     std::vector<std::pair<Address, Address>>>
+      labs_allocated_since_last_gc_;
 };
 
 // TODO(v8:12612): PagedNewSpace is a bridge between the NewSpace interface and

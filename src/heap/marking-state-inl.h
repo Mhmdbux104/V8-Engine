@@ -86,6 +86,11 @@ MarkingBitmap* NonAtomicMarkingState::bitmap(MemoryChunk* chunk) const {
   return chunk->marking_bitmap();
 }
 
+const MarkingBitmap* NonAtomicMarkingState::bitmap(
+    const MemoryChunk* chunk) const {
+  return chunk->marking_bitmap();
+}
+
 void NonAtomicMarkingState::IncrementLiveBytes(MemoryChunk* chunk,
                                                intptr_t by) {
   DCHECK_IMPLIES(V8_COMPRESS_POINTERS_8GB_BOOL,

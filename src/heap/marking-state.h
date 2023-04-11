@@ -94,6 +94,8 @@ class NonAtomicMarkingState final
 
   V8_INLINE MarkingBitmap* bitmap(MemoryChunk* chunk) const;
 
+  V8_INLINE const MarkingBitmap* bitmap(const MemoryChunk* chunk) const;
+
   V8_INLINE void IncrementLiveBytes(MemoryChunk* chunk, intptr_t by);
 
   V8_INLINE intptr_t live_bytes(const MemoryChunk* chunk) const;
