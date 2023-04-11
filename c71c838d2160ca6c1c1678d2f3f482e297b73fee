@@ -36,6 +36,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6155c6fd_0418c8c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2023-04-11T07:30:06Z",
+      "side": 1,
+      "message": "Thank you for the review!",
+      "revId": "c71c838d2160ca6c1c1678d2f3f482e297b73fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3408c88e_1a920029",
@@ -49,6 +66,30 @@
       "writtenOn": "2023-04-06T15:12:24Z",
       "side": 1,
       "message": "Now you\u0027ve got me thinking about edge cases. Are there any expectations for what happens if you compile a script multiple times, with different source mapping urls? If a script is served from (code) cache etc?",
+      "range": {
+        "startLine": 1650,
+        "startChar": 11,
+        "endLine": 1650,
+        "endChar": 33
+      },
+      "revId": "c71c838d2160ca6c1c1678d2f3f482e297b73fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6537e605_dda61efe",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1650,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2023-04-11T07:30:06Z",
+      "side": 1,
+      "message": "No expectations that I know of. The SourceMap header is a fringe feature - apparently only 0.1% of page use it (as opposed to 14% pages using the sourceMappingURL comment).",
+      "parentUuid": "3408c88e_1a920029",
       "range": {
         "startLine": 1650,
         "startChar": 11,
