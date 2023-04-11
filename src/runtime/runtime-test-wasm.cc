@@ -557,5 +557,13 @@ RUNTIME_FUNCTION(Runtime_WasmCompiledExportWrappersCount) {
   return Smi::FromInt(count);
 }
 
+RUNTIME_FUNCTION(Runtime_WasmStackLimitUpdateCount) {
+  int count = isolate->counters()
+                  ->wasm_stack_limit_update()
+                  ->GetInternalPointer()
+                  ->load();
+  return Smi::FromInt(count);
+}
+
 }  // namespace internal
 }  // namespace v8

@@ -996,6 +996,15 @@ RUNTIME_FUNCTION(Runtime_WasmSyncStackLimit) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
+RUNTIME_FUNCTION(Runtime_WasmSetStackLimit) {
+  CHECK(v8_flags.experimental_wasm_stack_switching);
+  DCHECK_EQ(1, args.length());
+  uintptr_t limit = static_cast<uintptr_t>(*args.address_of_arg_at(0));
+  isolate->stack_guard()->SetStackLimit(limit);
+  isolate->counters()->wasm_stack_limit_update()->Increment(1);
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 // Takes a promise and a suspender, and returns
 // promise.then(suspender.resume(), suspender.reject());
 RUNTIME_FUNCTION(Runtime_WasmCreateResumePromise) {

@@ -1302,35 +1302,15 @@ TF_BUILTIN(AbortCSADcheck, CodeStubAssembler) {
   TailCallRuntime(Runtime::kAbortCSADcheck, NoContextConstant(), message);
 }
 
-void Builtins::Generate_CEntry_Return1_ArgvOnStack_NoBuiltinExit(
-    MacroAssembler* masm) {
-  Generate_CEntry(masm, 1, ArgvMode::kStack, false);
-}
+#define F(RS, RS_arg, AM, AM_arg, BE, BE_arg, SS, SS_arg)   \
+  void Builtins::Generate_CEntry_##RS##_##AM##_##BE##_##SS( \
+      MacroAssembler* masm) {                               \
+    Generate_CEntry(masm, RS_arg, AM_arg, BE_arg, SS_arg);  \
+  }
 
-void Builtins::Generate_CEntry_Return1_ArgvOnStack_BuiltinExit(
-    MacroAssembler* masm) {
-  Generate_CEntry(masm, 1, ArgvMode::kStack, true);
-}
+BUILTIN_CENTRY(F)
 
-void Builtins::Generate_CEntry_Return1_ArgvInRegister_NoBuiltinExit(
-    MacroAssembler* masm) {
-  Generate_CEntry(masm, 1, ArgvMode::kRegister, false);
-}
-
-void Builtins::Generate_CEntry_Return2_ArgvOnStack_NoBuiltinExit(
-    MacroAssembler* masm) {
-  Generate_CEntry(masm, 2, ArgvMode::kStack, false);
-}
-
-void Builtins::Generate_CEntry_Return2_ArgvOnStack_BuiltinExit(
-    MacroAssembler* masm) {
-  Generate_CEntry(masm, 2, ArgvMode::kStack, true);
-}
-
-void Builtins::Generate_CEntry_Return2_ArgvInRegister_NoBuiltinExit(
-    MacroAssembler* masm) {
-  Generate_CEntry(masm, 2, ArgvMode::kRegister, false);
-}
+#undef F
 
 #if !defined(V8_TARGET_ARCH_ARM)
 void Builtins::Generate_MemCopyUint8Uint8(MacroAssembler* masm) {
