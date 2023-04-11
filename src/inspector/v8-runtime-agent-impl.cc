@@ -671,7 +671,7 @@ Response V8RuntimeAgentImpl::queryObjects(
       scope.context(), scope.object().As<v8::Object>());
   return scope.injectedScript()->wrapObject(
       resultArray, objectGroup.fromMaybe(scope.objectGroupName()),
-      WrapMode::kNoPreview, objects);
+      WrapOptions::kNoPreview(), objects);
 }
 
 Response V8RuntimeAgentImpl::globalLexicalScopeNames(

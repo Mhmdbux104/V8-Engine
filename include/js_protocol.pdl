@@ -1014,6 +1014,19 @@ domain Runtime
   # Unique script identifier.
   type ScriptId extends string
 
+  # Represents options for WebDriver serializtion.
+  type WebDriverSerializationOptions extends object
+    properties
+      # Serialization depth for DOM Nodes. Defaults to `0`.
+      optional integer maxDomDepth
+      # Serialization depth for iterables. Defaults to full-depth. Analog of `JSON.stringify()`.
+      optional integer maxObjectDepth
+      # Wether shadow tree should be included or not. Defaults to `none`.
+      optional enum includeShadowTree
+        none
+        open
+        all
+
   # Represents the value serialiazed by the WebDriver BiDi specification
   # https://w3c.github.io/webdriver-bidi.
   type WebDriverValue extends object
@@ -1415,6 +1428,7 @@ domain Runtime
       # https://w3c.github.io/webdriver-bidi. This is mutually exclusive with `returnByValue`, but
       # resulting `objectId` is still provided.
       experimental optional boolean generateWebDriverValue
+      # experimental optional WebDriverSerializationOptions webDriverSerializationOptions
     returns
       # Call result.
       RemoteObject result
