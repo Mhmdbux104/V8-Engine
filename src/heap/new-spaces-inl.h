@@ -115,8 +115,15 @@ V8_INLINE bool PagedSpaceForNewSpace::EnsureAllocation(
     }
   }
 
-  allocated_linear_areas_ += limit() - top();
   last_lab_page_ = Page::FromAllocationAreaAddress(top());
+  size_t lab_size = limit() - top();
+  auto it = allocated_linear_areas_.find(last_lab_page_);
+  if (it == allocated_linear_areas_.end()) {
+    allocated_linear_areas_.emplace(last_lab_page_, lab_size);
+  } else {
+    it->second += lab_size;
+  }
+
   return true;
 }
 

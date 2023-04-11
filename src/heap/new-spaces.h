@@ -7,6 +7,7 @@
 
 #include <atomic>
 #include <memory>
+#include <numeric>
 
 #include "src/base/logging.h"
 #include "src/base/macros.h"
@@ -558,7 +559,13 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
   size_t AllocatedSinceLastGC() const {
     // allocated since last gc is compiuted as allocated linear areas minus
     // currently remaining linear area.
-    return allocated_linear_areas_ - (limit() - top());
+    return std::accumulate(
+               allocated_linear_areas_.begin(), allocated_linear_areas_.end(),
+               0,
+               [](size_t sum, std::pair<const MemoryChunk*, size_t> element) {
+                 return sum + element.second;
+               }) -
+           (limit() - top());
   }
 
   // Return the maximum capacity of the space.
@@ -574,7 +581,7 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
 
   // Reset the allocation pointer.
   void GarbageCollectionEpilogue() {
-    allocated_linear_areas_ = 0;
+    allocated_linear_areas_.clear();
     force_allocation_success_ = false;
     last_lab_page_ = nullptr;
   }
@@ -647,7 +654,7 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
   size_t target_capacity_ = 0;
   size_t current_capacity_ = 0;
 
-  size_t allocated_linear_areas_ = 0;
+  std::unordered_map<const MemoryChunk*, size_t> allocated_linear_areas_;
 
   bool force_allocation_success_ = false;
 
