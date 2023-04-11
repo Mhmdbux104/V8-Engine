@@ -209,6 +209,8 @@ class MaglevAssembler : public MacroAssembler {
 
   inline void MaterialiseValueNode(Register dst, ValueNode* value);
 
+  inline void IncrementInt32(Register reg);
+
   inline MemOperand StackSlotOperand(StackSlot slot);
   inline void Move(StackSlot dst, Register src);
   inline void Move(StackSlot dst, DoubleRegister src);
