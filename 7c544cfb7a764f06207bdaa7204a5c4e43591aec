@@ -22,6 +22,53 @@
       },
       "revId": "7c544cfb7a764f06207bdaa7204a5c4e43591aec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd38d5e7_d8399cdb",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-11T16:46:22Z",
+      "side": 1,
+      "message": "This is a good catch! I could see this causing issues with sufficiently crafty code.",
+      "parentUuid": "3307e808_c45f433e",
+      "range": {
+        "startLine": 2011,
+        "startChar": 27,
+        "endLine": 2011,
+        "endChar": 48
+      },
+      "revId": "7c544cfb7a764f06207bdaa7204a5c4e43591aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dd0cbd0_92277948",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-11T16:46:22Z",
+      "side": 1,
+      "message": "is this static assert helpful? it\u0027s only checking something that you\u0027re setting immediately above.",
+      "range": {
+        "startLine": 618,
+        "startChar": 10,
+        "endLine": 618,
+        "endChar": 73
+      },
+      "revId": "7c544cfb7a764f06207bdaa7204a5c4e43591aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
