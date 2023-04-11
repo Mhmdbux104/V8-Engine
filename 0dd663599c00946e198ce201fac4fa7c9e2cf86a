@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54172931_14aa55a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-11T23:39:49Z",
+      "side": 1,
+      "message": "I guess things changed enough that it needs a re-stamp.",
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37afc050_c4404ad8",
@@ -48,6 +65,30 @@
       "writtenOn": "2023-04-11T13:13:05Z",
       "side": 1,
       "message": "probably not?",
+      "range": {
+        "startLine": 2306,
+        "startChar": 5,
+        "endLine": 2306,
+        "endChar": 32
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d515bcbf_3c3a4079",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2306,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-11T23:39:49Z",
+      "side": 1,
+      "message": "Oops, forgot to remove leftover from a previous iteration.",
+      "parentUuid": "37afc050_c4404ad8",
       "range": {
         "startLine": 2306,
         "startChar": 5,
@@ -81,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "428f8c77_b5bdf9c0",
+        "filename": "src/ast/variables.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-11T23:39:49Z",
+      "side": 1,
+      "message": "Yep, that\u0027s correct, it\u0027s to elide that check.\n\nAdded a note that that index is required to be 0.",
+      "parentUuid": "e39a17cf_1dd6aecb",
+      "range": {
+        "startLine": 189,
+        "startChar": 28,
+        "endLine": 189,
+        "endChar": 60
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32e704ff_20b15bc9",
@@ -104,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dc98f1b_b6123739",
+        "filename": "src/ast/variables.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-11T23:39:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32e704ff_20b15bc9",
+      "range": {
+        "startLine": 211,
+        "startChar": 78,
+        "endLine": 211,
+        "endChar": 80
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d36c526_35aea0a1",
@@ -117,6 +206,30 @@
       "writtenOn": "2023-04-11T13:13:05Z",
       "side": 1,
       "message": "could even be `uint8_t` since its maximum value is 63 (not that it makes a difference with padding, but could give us space for another value in the future). Alternatively, you could make it part of the bitfield and extend that to `uint32_t`",
+      "range": {
+        "startLine": 311,
+        "startChar": 2,
+        "endLine": 311,
+        "endChar": 10
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d91e131_19accb49",
+        "filename": "src/ast/variables.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-11T23:39:49Z",
+      "side": 1,
+      "message": "I\u0027ll change to `uint8_t`.",
+      "parentUuid": "3d36c526_35aea0a1",
       "range": {
         "startLine": 311,
         "startChar": 2,
@@ -152,6 +265,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89857b53_2618a6bb",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-11T23:39:49Z",
+      "side": 1,
+      "message": "Because conditionals with only one branch (like an `if` without an `else`) shouldn\u0027t propagate the merged state back. E.g., where `x` is a lexical binding,\n\n```\nif (...) {\n  use(x); // Has hole check\n}\nuse(x); // Should also have hole check\n```\n\nThis class is designed to be used this way because of how we generate bytecode for if-else:\n\n```\nVisitForTest(...);\nElisionMergeScope;\n{\n  Branch;\n  Visit(stmt-\u003ethen_statement());\n}\n\nif (stmt-\u003eHasElseStatement()) {\n  Branch;\n  Visit(stmt-\u003eelse_statement());\n}\n```\n\nI\u0027ve changed it so that it should only be used for scopes that actually merge.",
+      "parentUuid": "0c3470d2_362d5362",
+      "range": {
+        "startLine": 1041,
+        "startChar": 18,
+        "endLine": 1041,
+        "endChar": 21
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f25ef75_1148bfe7",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 4
@@ -163,6 +300,30 @@
       "writtenOn": "2023-04-11T13:13:05Z",
       "side": 1,
       "message": "optional: Since you guarantee that all bitmaps have index 0 \u003d\u003d 0, but `merge_value_` is initialised to all ones, you could check for `merge_value_[0] \u003d\u003d 0` to see if any branches happened and drop the `branches` counter.\n\nAlso, it looks like in all cases below, we\u0027re guaranteed to have at least one branch, maybe we can elide the test and just DCHECK that there was a branch for the merge?",
+      "range": {
+        "startLine": 1061,
+        "startChar": 0,
+        "endLine": 1061,
+        "endChar": 20
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d85af15b_b956ec21",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-11T23:39:49Z",
+      "side": 1,
+      "message": "Addressed as part of previous comment.",
+      "parentUuid": "3f25ef75_1148bfe7",
       "range": {
         "startLine": 1061,
         "startChar": 0,
@@ -196,6 +357,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fff95c5_789f89ae",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1797,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-11T23:39:49Z",
+      "side": 1,
+      "message": "Oops, good point.",
+      "parentUuid": "65927e4d_377bdd2e",
+      "range": {
+        "startLine": 1797,
+        "startChar": 4,
+        "endLine": 1797,
+        "endChar": 32
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12e45d40_2c3fd333",
@@ -209,6 +394,30 @@
       "writtenOn": "2023-04-11T13:13:05Z",
       "side": 1,
       "message": "also here.",
+      "range": {
+        "startLine": 1802,
+        "startChar": 6,
+        "endLine": 1802,
+        "endChar": 34
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5205172_75635f6d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-11T23:39:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12e45d40_2c3fd333",
       "range": {
         "startLine": 1802,
         "startChar": 6,
@@ -242,6 +451,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b2d89f_143663b5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3858,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-11T23:39:49Z",
+      "side": 1,
+      "message": "I\u0027ve combined them into one function, and split out the `list.push` part into a non-inlined slow path, since that only happens once per `Variable` per bytecode compilation.",
+      "parentUuid": "9ace97bd_d9aa447e",
+      "range": {
+        "startLine": 3857,
+        "startChar": 0,
+        "endLine": 3858,
+        "endChar": 79
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55bcff1c_ad969d08",
@@ -255,6 +488,30 @@
       "writtenOn": "2023-04-11T13:13:05Z",
       "side": 1,
       "message": "would it be cleaner to push `hole_check_mode` into `VariableNeedsHoleCheckInCurrentBlockForAssignment` and early return on `hole_check_mode !\u003d HoleCheckMode::kRequired` there?",
+      "range": {
+        "startLine": 3924,
+        "startChar": 10,
+        "endLine": 3924,
+        "endChar": 53
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a89d3f75_af12f0c7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3924,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-11T23:39:49Z",
+      "side": 1,
+      "message": "Indeed it would. Done.",
+      "parentUuid": "55bcff1c_ad969d08",
       "range": {
         "startLine": 3924,
         "startChar": 10,
@@ -288,6 +545,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01badcae_65c673b8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5311,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-11T23:39:49Z",
+      "side": 1,
+      "message": "Good call. Done.",
+      "parentUuid": "ba018eba_1181212a",
+      "range": {
+        "startLine": 5311,
+        "startChar": 4,
+        "endLine": 5311,
+        "endChar": 25
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e96d4b7d_08acef1a",
@@ -301,6 +582,30 @@
       "writtenOn": "2023-04-11T13:13:05Z",
       "side": 1,
       "message": "also this one",
+      "range": {
+        "startLine": 5772,
+        "startChar": 4,
+        "endLine": 5772,
+        "endChar": 10
+      },
+      "revId": "0dd663599c00946e198ce201fac4fa7c9e2cf86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fcf217d_aa6d321c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5772,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-11T23:39:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e96d4b7d_08acef1a",
       "range": {
         "startLine": 5772,
         "startChar": 4,
