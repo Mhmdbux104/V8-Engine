@@ -1033,6 +1033,7 @@ void Sweeper::AddNewSpacePage(Page* page, AccessMode mutex_mode) {
   heap_->IncrementNewSpaceSurvivingObjectSize(live_bytes);
   heap_->IncrementYoungSurvivorsCounter(live_bytes);
   page->ClearWasUsedForAllocation();
+  page->IncrementSweptInYoungGenCount();
   AddPageImpl(NEW_SPACE, page, AddPageMode::REGULAR, mutex_mode);
 }
 
