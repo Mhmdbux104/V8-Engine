@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3307e808_c45f433e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-11T16:08:17Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this one, but as far as I can tell, this is required, and it was missing before, which could have lead to storing HeapNumber into smi PropertyCell. Or maybe not, I\u0027m not sure how PropertyCell stores work... PTAL",
+      "range": {
+        "startLine": 2011,
+        "startChar": 27,
+        "endLine": 2011,
+        "endChar": 48
+      },
+      "revId": "7c544cfb7a764f06207bdaa7204a5c4e43591aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
