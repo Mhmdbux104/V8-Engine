@@ -346,7 +346,7 @@ class UpdateTypedSlotHelper {
     DCHECK(!HasWeakHeapObjectTag(new_target));
     if (new_target != old_target) {
       rinfo->set_target_address(
-          InstructionStream::cast(new_target).instruction_start());
+          {}, InstructionStream::cast(new_target).instruction_start());
     }
     return result;
   }
