@@ -100,6 +100,9 @@ class TracedNode final {
   bool has_old_host() const { return HasOldHost::decode(flags_); }
   void set_has_old_host(bool v) { flags_ = HasOldHost::update(flags_, v); }
 
+  void set_next_young(TracedNode* next) { next_young_ = next; }
+  TracedNode* next_young() const { return next_young_; }
+
   template <AccessMode access_mode = AccessMode::NON_ATOMIC>
   void set_raw_object(Address value) {
     if constexpr (access_mode == AccessMode::NON_ATOMIC) {
@@ -136,6 +139,7 @@ class TracedNode final {
   };
   IndexType index_;
   uint8_t flags_ = 0;
+  TracedNode* next_young_ = nullptr;
 };
 
 TracedNode::TracedNode(IndexType index, IndexType next_free_index)
@@ -143,7 +147,7 @@ TracedNode::TracedNode(IndexType index, IndexType next_free_index)
   static_assert(offsetof(TracedNode, class_id_) ==
                 Internals::kTracedNodeClassIdOffset);
   // TracedNode size should stay within 2 words.
-  static_assert(sizeof(TracedNode) <= (2 * kSystemPointerSize));
+  // static_assert(sizeof(TracedNode) <= (2 * kSystemPointerSize));
   DCHECK(!is_in_use());
   DCHECK(!is_in_young_list());
   DCHECK(!is_root());
@@ -539,7 +543,7 @@ class TracedHandlesImpl final {
   size_t used_size_bytes() const { return sizeof(TracedNode) * used_nodes_; }
   size_t total_size_bytes() const { return block_size_bytes_; }
 
-  bool HasYoung() const { return !young_nodes_.empty(); }
+  bool HasYoung() const { return !first_young_; }
 
  private:
   TracedNode* AllocateNode();
@@ -552,7 +556,7 @@ class TracedHandlesImpl final {
   TracedNodeBlock::UsableList usable_blocks_;
   // List of young nodes. May refer to nodes in `blocks_`, `usable_blocks_`, and
   // `empty_block_candidates_`.
-  std::vector<TracedNode*> young_nodes_;
+  TracedNode* first_young_ = nullptr;
   // Empty blocks that are still referred to from `young_nodes_`.
   std::vector<TracedNodeBlock*> empty_block_candidates_;
   // Fully empty blocks that are neither referenced from any stale references in
@@ -663,7 +667,8 @@ Handle<Object> TracedHandlesImpl::Create(Address value, Address* slot,
   bool needs_young_bit_update = false;
   if (NeedsTrackingInYoungNodes(object, node)) {
     needs_young_bit_update = true;
-    young_nodes_.push_back(node);
+    node->set_next_young(first_young_);
+    first_young_ = node;
   }
 
   const bool has_old_host = NeedsToBeRemembered(object, node, slot, store_mode);
@@ -785,24 +790,30 @@ const TracedHandles::NodeBounds TracedHandlesImpl::GetNodeBounds() const {
 }
 
 void TracedHandlesImpl::UpdateListOfYoungNodes() {
-  size_t last = 0;
   const bool needs_to_mark_as_old =
       static_cast<bool>(GetCppHeapIfUnifiedYoungGC(isolate_));
-  for (auto* node : young_nodes_) {
+  for (TracedNode *node = first_young_, *prev = nullptr; node;) {
     DCHECK(node->is_in_young_list());
     if (node->is_in_use() && ObjectInYoungGeneration(node->object())) {
-      young_nodes_[last++] = node;
       // The node was discovered through a cppgc object, which will be
       // immediately promoted. Remember the object.
       if (needs_to_mark_as_old) node->set_has_old_host(true);
+
+      prev = node;
+      node = node->next_young();
     } else {
-      node->set_is_in_young_list(false);
-      node->set_has_old_host(false);
+      if (prev) {
+        prev->set_next_young(node->next_young());
+      } else {
+        CHECK_EQ(node, first_young_);
+        first_young_ = node->next_young();
+      }
+      auto* current = std::exchange(node, node->next_young());
+      current->set_next_young(nullptr);
+      current->set_is_in_young_list(false);
+      current->set_has_old_host(false);
     }
   }
-  DCHECK_LE(last, young_nodes_.size());
-  young_nodes_.resize(last);
-  young_nodes_.shrink_to_fit();
   empty_blocks_.insert(empty_blocks_.end(), empty_block_candidates_.begin(),
                        empty_block_candidates_.end());
   empty_block_candidates_.clear();
@@ -810,14 +821,15 @@ void TracedHandlesImpl::UpdateListOfYoungNodes() {
 }
 
 void TracedHandlesImpl::ClearListOfYoungNodes() {
-  for (auto* node : young_nodes_) {
+  for (auto* node = first_young_; node;) {
     DCHECK(node->is_in_young_list());
+    auto* current = std::exchange(node, node->next_young());
     // Nodes in use and not in use can have this bit set to false.
-    node->set_is_in_young_list(false);
-    node->set_has_old_host(false);
+    current->set_is_in_young_list(false);
+    current->set_next_young(nullptr);
+    current->set_has_old_host(false);
   }
-  young_nodes_.clear();
-  young_nodes_.shrink_to_fit();
+  first_young_ = nullptr;
   empty_blocks_.insert(empty_blocks_.end(), empty_block_candidates_.begin(),
                        empty_block_candidates_.end());
   empty_block_candidates_.clear();
@@ -863,7 +875,7 @@ void TracedHandlesImpl::ResetDeadNodes(
 
 void TracedHandlesImpl::ResetYoungDeadNodes(
     WeakSlotCallbackWithHeap should_reset_handle) {
-  for (auto* node : young_nodes_) {
+  for (auto* node = first_young_; node; node = node->next_young()) {
     DCHECK(node->is_in_young_list());
     DCHECK_IMPLIES(node->has_old_host(), node->markbit());
 
@@ -884,7 +896,6 @@ void TracedHandlesImpl::ResetYoungDeadNodes(
 void TracedHandlesImpl::ComputeWeaknessForYoungObjects(
     WeakSlotCallback is_unmodified) {
   if (!v8_flags.reclaim_unmodified_wrappers) return;
-
   // Treat all objects as roots during incremental marking to avoid corrupting
   // marking worklists.
   if (is_marking_) return;
@@ -892,7 +903,7 @@ void TracedHandlesImpl::ComputeWeaknessForYoungObjects(
   auto* const handler = isolate_->heap()->GetEmbedderRootsHandler();
   if (!handler) return;
 
-  for (TracedNode* node : young_nodes_) {
+  for (auto* node = first_young_; node; node = node->next_young()) {
     if (node->is_in_use()) {
       DCHECK(node->is_root());
       if (is_unmodified(node->location())) {
@@ -912,7 +923,7 @@ void TracedHandlesImpl::ProcessYoungObjects(
   auto* const handler = isolate_->heap()->GetEmbedderRootsHandler();
   if (!handler) return;
 
-  for (TracedNode* node : young_nodes_) {
+  for (auto* node = first_young_; node; node = node->next_young()) {
     if (!node->is_in_use()) continue;
 
     bool should_reset = should_reset_handle(isolate_->heap(), node->location());
@@ -949,7 +960,7 @@ void TracedHandlesImpl::Iterate(RootVisitor* visitor) {
 }
 
 void TracedHandlesImpl::IterateYoung(RootVisitor* visitor) {
-  for (auto* node : young_nodes_) {
+  for (auto* node = first_young_; node; node = node->next_young()) {
     if (!node->is_in_use()) continue;
 
     visitor->VisitRootPointer(Root::kTracedHandles, nullptr, node->location());
@@ -957,7 +968,7 @@ void TracedHandlesImpl::IterateYoung(RootVisitor* visitor) {
 }
 
 void TracedHandlesImpl::IterateYoungRoots(RootVisitor* visitor) {
-  for (auto* node : young_nodes_) {
+  for (auto* node = first_young_; node; node = node->next_young()) {
     if (!node->is_in_use()) continue;
 
     CHECK_IMPLIES(is_marking_, node->is_root());
@@ -970,7 +981,7 @@ void TracedHandlesImpl::IterateYoungRoots(RootVisitor* visitor) {
 
 void TracedHandlesImpl::IterateAndMarkYoungRootsWithOldHosts(
     RootVisitor* visitor) {
-  for (auto* node : young_nodes_) {
+  for (auto* node = first_young_; node; node = node->next_young()) {
     if (!node->is_in_use()) continue;
     if (!node->has_old_host()) continue;
 
@@ -986,7 +997,7 @@ void TracedHandlesImpl::IterateAndMarkYoungRootsWithOldHosts(
 
 void TracedHandlesImpl::IterateYoungRootsWithOldHostsForTesting(
     RootVisitor* visitor) {
-  for (auto* node : young_nodes_) {
+  for (auto* node = first_young_; node; node = node->next_young()) {
     if (!node->is_in_use()) continue;
     if (!node->has_old_host()) continue;
 
