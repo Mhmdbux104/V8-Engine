@@ -4532,6 +4532,8 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 
   Builtins::InitializeIsolateDataTables(this);
 
+  EmbeddedData d = EmbeddedData::FromBlob();
+  EmbeddedData::InitializedBuiltinOffsetMap(d);
   // Extra steps in the logger after the heap has been set up.
   v8_file_logger_->LateSetup(this);
 
