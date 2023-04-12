@@ -90,6 +90,8 @@ class V8RuntimeAgentImpl : public protocol::Runtime::Backend {
       Maybe<bool> awaitPromise, Maybe<int> executionContextId,
       Maybe<String16> objectGroup, Maybe<bool> throwOnSideEffect,
       Maybe<String16> uniqueContextId, Maybe<bool> generateWebDriverValue,
+      Maybe<protocol::Runtime::SerializationOptions>
+          in_resultSerializationOptions,
       std::unique_ptr<CallFunctionOnCallback>) override;
   Response releaseObject(const String16& objectId) override;
   Response getProperties(
