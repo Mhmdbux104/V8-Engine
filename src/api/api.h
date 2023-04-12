@@ -209,8 +209,8 @@ class Utils {
 
   TYPED_ARRAYS(DECLARE_TO_LOCAL_TYPED_ARRAY)
 
-#define DECLARE_OPEN_HANDLE(From, To)                              \
-  static inline v8::internal::Handle<v8::internal::To> OpenHandle( \
+#define DECLARE_OPEN_HANDLE(From, To)                                    \
+  static inline v8::internal::DirectHandle<v8::internal::To> OpenHandle( \
       const From* that, bool allow_empty_handle = false);
 
   OPEN_HANDLE_LIST(DECLARE_OPEN_HANDLE)
@@ -235,7 +235,8 @@ class Utils {
   }
 
   template <class From, class To>
-  static inline v8::internal::Handle<To> OpenHandle(v8::Local<From> handle) {
+  static inline v8::internal::DirectHandle<To> OpenHandle(
+      v8::Local<From> handle) {
     return OpenHandle(*handle);
   }
 
@@ -250,7 +251,7 @@ inline T* ToApi(v8::internal::Handle<v8::internal::Object> obj) {
 
 template <class T>
 inline v8::Local<T> ToApiHandle(
-    v8::internal::Handle<v8::internal::Object> obj) {
+    v8::internal::DirectHandle<v8::internal::Object> obj) {
   return Utils::Convert<v8::internal::Object, T>(obj);
 }
 

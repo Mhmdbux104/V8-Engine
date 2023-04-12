@@ -1586,7 +1586,7 @@ void WebAssemblyGlobal(const v8::FunctionCallbackInfo<v8::Value>& info) {
       // We need the wasm default value {null} over {undefined}.
       i::Handle<i::Object> value_handle =
           (info.Length() < 2) ? i_isolate->factory()->null_value()
-                              : Utils::OpenHandle(*value);
+                              : i::Handle<i::Object>{Utils::OpenHandle(*value)};
       const char* error_message;
       // The JS API does not allow for indexed types.
       // TODO(7748): Fix this if that changes.
