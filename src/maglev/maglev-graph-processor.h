@@ -46,8 +46,13 @@ class GraphProcessor;
 class ProcessingState {
  public:
   explicit ProcessingState(BlockConstIterator block_it,
-                           NodeIterator* node_it = nullptr)
-      : block_it_(block_it), node_it_(node_it) {}
+                           NodeIterator* node_it = nullptr,
+                           bool* remove_current = nullptr)
+      : block_it_(block_it),
+        node_it_(node_it),
+        remove_current_(remove_current) {
+    DCHECK_IMPLIES(remove_current_ != nullptr, *remove_current_ == false);
+  }
 
   // Disallow copies, since the underlying frame states stay mutable.
   ProcessingState(const ProcessingState&) = delete;
@@ -61,9 +66,15 @@ class ProcessingState {
     return node_it_;
   }
 
+  void remove_current() const {
+    DCHECK_NOT_NULL(remove_current_);
+    *remove_current_ = true;
+  }
+
  private:
   BlockConstIterator block_it_;
   NodeIterator* node_it_;
+  bool* remove_current_;
 };
 
 template <typename NodeProcessor, bool visit_identity_nodes>
@@ -111,13 +122,20 @@ class GraphProcessor {
       if (block->has_phi()) {
         for (Phi* phi : *block->phis()) {
           node_processor_.Process(phi, GetCurrentState());
+          DCHECK(!remove_current_);
         }
       }
 
-      for (node_it_ = block->nodes().begin(); node_it_ != block->nodes().end();
-           ++node_it_) {
+      for (node_it_ = block->nodes().begin();
+           node_it_ != block->nodes().end();) {
         Node* node = *node_it_;
         ProcessNodeBase(node, GetCurrentState());
+        if (V8_UNLIKELY(remove_current_)) {
+          node_it_ = block->nodes().RemoveAt(node_it_);
+          remove_current_ = false;
+        } else {
+          ++node_it_;
+        }
       }
 
       ProcessNodeBase(block->control_node(), GetCurrentState());
@@ -131,7 +149,7 @@ class GraphProcessor {
 
  private:
   ProcessingState GetCurrentState() {
-    return ProcessingState(block_it_, &node_it_);
+    return ProcessingState(block_it_, &node_it_, &remove_current_);
   }
 
   void ProcessNodeBase(NodeBase* node, const ProcessingState& state) {
@@ -156,6 +174,7 @@ class GraphProcessor {
   Graph* graph_;
   BlockConstIterator block_it_;
   NodeIterator node_it_;
+  bool remove_current_ = false;
 };
 
 // A NodeProcessor that wraps multiple NodeProcessors, and forwards to each of

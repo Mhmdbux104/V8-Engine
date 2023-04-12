@@ -501,6 +501,18 @@ void MaglevPhiRepresentationSelector::UpdateNodePhiInput(
   }
 }
 
+void MaglevPhiRepresentationSelector::UpdateNodePhiInput(
+    CheckNumber* node, Phi* phi, int input_index,
+    const ProcessingState& state) {
+  if (phi->value_representation() != ValueRepresentation::kTagged) {
+    // The phi was untagged, so we know that it's a number. We thus remove this
+    // CheckNumber from the graph.
+    state.remove_current();
+  } else {
+    UpdateNodePhiInput(static_cast<NodeBase*>(node), phi, input_index, state);
+  }
+}
+
 // If the input of a StoreTaggedFieldNoWriteBarrier was a Phi that got
 // untagged, then we need to retag it, and we might need to actually use a write
 // barrier.

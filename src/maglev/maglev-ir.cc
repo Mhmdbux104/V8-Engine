@@ -104,6 +104,7 @@ void NodeBase::CheckCanOverwriteWith(Opcode new_opcode,
 bool Phi::is_loop_phi() const { return merge_state()->is_loop(); }
 
 void Phi::RecordUseReprHint(UseRepresentationSet repr_mask) {
+  std::cout << "Recording use repr: " << repr_mask << "\n";
   uses_repr_hint_.Add(repr_mask);
 }
 
