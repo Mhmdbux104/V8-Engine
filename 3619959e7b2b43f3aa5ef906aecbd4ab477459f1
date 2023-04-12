@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e1ad53_ed5ce03a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3512,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-04-12T09:45:33Z",
+      "side": 1,
+      "message": "as discussed offline, in some situations (polymorphic with transitions) we can have a store_mode STORE_HANDLE_COW and a double elements kind.",
+      "parentUuid": "c26d4e5f_f893649e",
+      "range": {
+        "startLine": 3512,
+        "startChar": 4,
+        "endLine": 3512,
+        "endChar": 5
+      },
+      "revId": "3619959e7b2b43f3aa5ef906aecbd4ab477459f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "125de3a6_be155e1a",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-12T08:40:50Z",
       "side": 1,
       "message": "nit: this could jump to after `EnsureWritableFastElements` (I think?)",
+      "range": {
+        "startLine": 2476,
+        "startChar": 8,
+        "endLine": 2476,
+        "endChar": 23
+      },
+      "revId": "3619959e7b2b43f3aa5ef906aecbd4ab477459f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d35f44cb_559cf289",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2476,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-04-12T09:45:33Z",
+      "side": 1,
+      "message": "Honestly, idk! But according to https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/js-native-context-specialization.cc;drc\u003d244cbf67c573ad21bb9bc1fb1202fb501224c58e;l\u003d3437\nit seems you have a point!\nDone.",
+      "parentUuid": "125de3a6_be155e1a",
       "range": {
         "startLine": 2476,
         "startChar": 8,
