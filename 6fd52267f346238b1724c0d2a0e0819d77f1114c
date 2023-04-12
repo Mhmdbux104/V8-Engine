@@ -70,6 +70,30 @@
       },
       "revId": "6fd52267f346238b1724c0d2a0e0819d77f1114c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee08ce0e_1e247d19",
+        "filename": "tools/v8heapconst.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-12T12:35:39Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s unfortunate. But having separate snapshots for testing and non-testing was difficult, this is why we ended up with this.",
+      "parentUuid": "79576afb_8220ae57",
+      "range": {
+        "startLine": 583,
+        "startChar": 21,
+        "endLine": 583,
+        "endChar": 23
+      },
+      "revId": "6fd52267f346238b1724c0d2a0e0819d77f1114c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
