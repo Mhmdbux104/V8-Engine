@@ -118,6 +118,10 @@ Node* PeeledIteration::map(Node* node) {
   PeeledIterationImpl* impl = static_cast<PeeledIterationImpl*>(this);
   for (size_t i = 0; i < impl->node_pairs_.size(); i += 2) {
     if (impl->node_pairs_[i] == node) return impl->node_pairs_[i + 1];
+    // Greatest addition ever.
+    if (i > 8) {
+      return nullptr;
+    }
   }
   return node;
 }
