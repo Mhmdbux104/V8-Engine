@@ -4,6 +4,8 @@
 
 #include "src/snapshot/embedded/embedded-data.h"
 
+#include <map>
+
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/callable.h"
 #include "src/snapshot/embedded/embedded-data-inl.h"
@@ -13,6 +15,18 @@ namespace v8 {
 namespace internal {
 
 namespace {
+
+static std::map<uint64_t, Builtin>* builtin_offset_map_;
+
+bool InitializedBuiltinOffsetMap(const EmbeddedData& d) {
+  builtin_offset_map_ = new std::map<uint64_t, Builtin>();
+  for (Builtin i = Builtins::kFirst; i <= Builtins::kLast; ++i) {
+    uint64_t end_offset = static_cast<uint64_t>(d.InstructionStartOf(i) +
+                                                d.PaddedInstructionSizeOf(i));
+    builtin_offset_map_->insert(std::pair<uint64_t, Builtin>(end_offset, i));
+  }
+  return true;
+}
 
 Builtin TryLookupCode(const EmbeddedData& d, Address address) {
   if (!d.IsInCodeRange(address)) return Builtin::kNoBuiltinId;
@@ -24,24 +38,8 @@ Builtin TryLookupCode(const EmbeddedData& d, Address address) {
   // Note: Addresses within the padding section between builtins (i.e. within
   // start + size <= address < start + padded_size) are interpreted as belonging
   // to the preceding builtin.
-
-  int l = 0, r = Builtins::kBuiltinCount;
-  while (l < r) {
-    const int mid = (l + r) / 2;
-    const Builtin builtin = Builtins::FromInt(mid);
-    Address start = d.InstructionStartOf(builtin);
-    Address end = start + d.PaddedInstructionSizeOf(builtin);
-
-    if (address < start) {
-      r = mid;
-    } else if (address >= end) {
-      l = mid + 1;
-    } else {
-      return builtin;
-    }
-  }
-
-  UNREACHABLE();
+  return builtin_offset_map_->upper_bound(static_cast<uint64_t>(address))
+      ->second;
 }
 
 }  // namespace
@@ -431,6 +429,10 @@ void EmbeddedData::PrintStatistics() const {
   PrintF("  Instruction size (90th percentile): %d\n", sizes[k90th]);
   PrintF("  Instruction size (99th percentile): %d\n", sizes[k99th]);
   PrintF("\n");
+}
+
+bool EmbeddedData::InitializedBuiltinOffsetMap(const EmbeddedData& d) {
+  return i::InitializedBuiltinOffsetMap(d);
 }
 
 }  // namespace internal
