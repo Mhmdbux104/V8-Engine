@@ -294,8 +294,12 @@ class Code : public HeapObject {
                                      Address current_pc = kNullAddress);
 #endif  // ENABLE_DISASSEMBLER
 
+#ifdef OBJECT_PRINT
+  void CodePrint(std::ostream& os, const char* name = nullptr,
+                 Address current_pc = kNullAddress);
+#endif
+
   DECL_CAST(Code)
-  DECL_PRINTER(Code)
   DECL_VERIFIER(Code)
 
 // Layout description.
