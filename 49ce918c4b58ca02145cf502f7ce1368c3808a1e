@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cead128b_838b4a81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-12T08:41:22Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "49ce918c4b58ca02145cf502f7ce1368c3808a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "227289d4_212a1c7d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-12T08:41:22Z",
+      "side": 1,
+      "message": "Here and below: note that if we were able to start iteration of the instruction stream then the IS-\u003eCode link must already be initialized. So, using `host.code(kAcquireLoad)` might be cleaner here.",
+      "range": {
+        "startLine": 279,
+        "startChar": 8,
+        "endLine": 279,
+        "endChar": 32
+      },
+      "revId": "49ce918c4b58ca02145cf502f7ce1368c3808a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

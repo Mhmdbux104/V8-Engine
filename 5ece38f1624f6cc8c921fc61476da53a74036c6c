@@ -260,6 +260,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0cec8da_8cf487ac",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-12T08:41:22Z",
+      "side": 1,
+      "message": "Note that it\u0027s easier to get constant pool from `rinfo` object.",
+      "parentUuid": "4a6cdc26_9b43f7b5",
+      "range": {
+        "startLine": 774,
+        "startChar": 33,
+        "endLine": 774,
+        "endChar": 59
+      },
+      "revId": "5ece38f1624f6cc8c921fc61476da53a74036c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "671b1477_46efe75d",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 11
