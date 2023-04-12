@@ -4579,13 +4579,6 @@ void Builtins::Generate_DoubleToI(MacroAssembler* masm) {
 
 namespace {
 
-int Offset(ExternalReference ref0, ExternalReference ref1) {
-  int64_t offset = (ref0.address() - ref1.address());
-  // Check that fits into int.
-  DCHECK(static_cast<int>(offset) == offset);
-  return static_cast<int>(offset);
-}
-
 // Calls an API function.  Allocates HandleScope, extracts returned value
 // from handle and propagates exceptions.  Clobbers r12, r15, rbx and
 // caller-save registers.  Restores context.  On return removes
@@ -4600,38 +4593,42 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
   Label delete_allocated_handles;
   Label leave_exit_frame;
 
+  using ER = ExternalReference;
+
   Isolate* isolate = masm->isolate();
-  ExternalReference next_address =
-      ExternalReference::handle_scope_next_address(isolate);
-  const int kNextOffset = 0;
-  const int kLimitOffset = Offset(
-      ExternalReference::handle_scope_limit_address(isolate), next_address);
-  const int kLevelOffset = Offset(
-      ExternalReference::handle_scope_level_address(isolate), next_address);
+  ExternalReference next_address = ER::handle_scope_next_address(isolate);
+  ExternalReference limit_address = ER::handle_scope_limit_address(isolate);
+  ExternalReference level_address = ER::handle_scope_level_address(isolate);
 
   DCHECK(rdx == function_address || r8 == function_address);
+  Register return_value = rax;
+  Register scratch = rcx;
   Register prev_next_address_reg = r12;
-  Register prev_limit_reg = rbx;
-  Register base_reg = r15;
+  Register prev_limit_reg = r15;
+
+  DCHECK(!AreAliased(function_address, thunk_last_arg,         //
+                     return_value, scratch, kScratchRegister,  //
+                     prev_next_address_reg, prev_limit_reg));
   {
     ASM_CODE_COMMENT_STRING(masm,
                             "Allocate HandleScope in callee-save registers.");
-    __ Move(base_reg, next_address);
-    __ movq(prev_next_address_reg, Operand(base_reg, kNextOffset));
-    __ movq(prev_limit_reg, Operand(base_reg, kLimitOffset));
-    __ addl(Operand(base_reg, kLevelOffset), Immediate(1));
+    __ movq(prev_next_address_reg,
+            __ ExternalReferenceAsOperand(next_address, no_reg));
+    __ movq(prev_limit_reg,
+            __ ExternalReferenceAsOperand(limit_address, no_reg));
+    __ addl(__ ExternalReferenceAsOperand(level_address, no_reg), Immediate(1));
   }
 
   Label profiler_or_side_effects_check_enabled, done_api_call;
   __ RecordComment("Check if profiler or side effects check is enabled");
-  __ cmpb(__ ExternalReferenceAsOperand(
-              ExternalReference::execution_mode_address(isolate), rax),
+  __ cmpb(__ ExternalReferenceAsOperand(ER::execution_mode_address(isolate),
+                                        scratch),
           Immediate(0));
   __ j(not_zero, &profiler_or_side_effects_check_enabled);
 #ifdef V8_RUNTIME_CALL_STATS
   __ RecordComment("Check if RCS is enabled");
-  __ Move(rax, ExternalReference::address_of_runtime_stats_flag());
-  __ cmpl(Operand(rax, 0), Immediate(0));
+  __ Move(scratch, ER::address_of_runtime_stats_flag());
+  __ cmpl(Operand(scratch, 0), Immediate(0));
   __ j(not_zero, &profiler_or_side_effects_check_enabled);
 #endif  // V8_RUNTIME_CALL_STATS
 
@@ -4640,7 +4637,6 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
   __ bind(&done_api_call);
 
   __ RecordComment("Load the value from ReturnValue");
-  Register return_value = rax;
   __ movq(return_value, return_value_operand);
 
   {
@@ -4648,27 +4644,30 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
         masm,
         "No more valid handles (the result handle was the last one)."
         "Restore previous handle scope.");
-    __ subl(Operand(base_reg, kLevelOffset), Immediate(1));
-    __ movq(Operand(base_reg, kNextOffset), prev_next_address_reg);
-    __ cmpq(prev_limit_reg, Operand(base_reg, kLimitOffset));
+    __ subl(__ ExternalReferenceAsOperand(level_address, no_reg), Immediate(1));
+    __ movq(__ ExternalReferenceAsOperand(next_address, no_reg),
+            prev_next_address_reg);
+    __ cmpq(prev_limit_reg,
+            __ ExternalReferenceAsOperand(limit_address, no_reg));
     __ j(not_equal, &delete_allocated_handles);
   }
 
   __ RecordComment("Leave the API exit frame.");
   __ bind(&leave_exit_frame);
+
+  Register stack_space_reg = prev_limit_reg;
   if (stack_space_operand != nullptr) {
     DCHECK_EQ(stack_space, 0);
-    __ movq(rbx, *stack_space_operand);
+    __ movq(stack_space_reg, *stack_space_operand);
   }
   __ LeaveExitFrame();
 
   {
     ASM_CODE_COMMENT_STRING(masm,
                             "Check if the function scheduled an exception.");
-    ExternalReference scheduled_exception_address =
-        ExternalReference::scheduled_exception_address(isolate);
-    __ Move(rdi, scheduled_exception_address);
-    __ CompareRoot(Operand(rdi, 0), RootIndex::kTheHoleValue);
+    __ CompareRoot(__ ExternalReferenceAsOperand(
+                       ER::scheduled_exception_address(isolate), no_reg),
+                   RootIndex::kTheHoleValue);
     __ j(not_equal, &promote_scheduled_exception);
   }
 
@@ -4681,23 +4680,20 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
     __ bind(&finish_return);
   }
 
-  {
-    Register map_tmp = rcx;
-    __ AssertJSAny(return_value, map_tmp,
-                   AbortReason::kAPICallReturnedInvalidObject);
-  }
+  __ AssertJSAny(return_value, kScratchRegister,
+                 AbortReason::kAPICallReturnedInvalidObject);
 
   if (stack_space_operand == nullptr) {
     DCHECK_NE(stack_space, 0);
     __ ret(stack_space * kSystemPointerSize);
   } else {
     DCHECK_EQ(stack_space, 0);
-    __ PopReturnAddressTo(rcx);
-    // {stack_space_operand} was loaded into {rbx} above.
-    __ addq(rsp, rbx);
+    __ PopReturnAddressTo(scratch);
+    // {stack_space_operand} was loaded into {stack_space_reg} above.
+    __ addq(rsp, stack_space_reg);
     // Push and ret (instead of jmp) to keep the RSB and the CET shadow stack
     // balanced.
-    __ PushReturnAddressFrom(rcx);
+    __ PushReturnAddressFrom(scratch);
     __ ret(0);
   }
   {
@@ -4706,8 +4702,7 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
     __ bind(&profiler_or_side_effects_check_enabled);
     // Third parameter is the address of the actual getter function.
     __ Move(thunk_last_arg, function_address);
-    __ Move(rax, thunk_ref);
-    __ call(rax);
+    __ Call(thunk_ref);
     __ jmp(&done_api_call);
   }
   __ RecordComment("Re-throw by promoting a scheduled exception.");
@@ -4717,12 +4712,13 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
     ASM_CODE_COMMENT_STRING(
         masm, "HandleScope limit has changed. Delete allocated extensions.");
     __ bind(&delete_allocated_handles);
-    __ movq(Operand(base_reg, kLimitOffset), prev_limit_reg);
-    __ movq(prev_limit_reg, rax);
-    __ LoadAddress(arg_reg_1, ExternalReference::isolate_address(isolate));
-    __ LoadAddress(rax, ExternalReference::delete_handle_scope_extensions());
-    __ call(rax);
-    __ movq(rax, prev_limit_reg);
+    __ movq(__ ExternalReferenceAsOperand(limit_address, no_reg),
+            prev_limit_reg);
+    // Save the return value in a callee-save register.
+    __ movq(prev_limit_reg, return_value);
+    __ LoadAddress(arg_reg_1, ER::isolate_address(isolate));
+    __ Call(ER::delete_handle_scope_extensions());
+    __ movq(return_value, prev_limit_reg);
     __ jmp(&leave_exit_frame);
   }
 }
