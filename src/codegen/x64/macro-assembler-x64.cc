@@ -749,7 +749,10 @@ void MacroAssembler::CallRuntime(const Runtime::Function* f,
   // smarter.
   Move(rax, num_arguments);
   LoadAddress(rbx, ExternalReference::Create(f));
-  Handle<Code> code = CodeFactory::CEntry(isolate(), f->result_size);
+  bool switch_to_central = Runtime::IsWasmFunction(f->function_id)
+    && !Runtime::IsStackLocal(f->function_id);
+  Handle<Code> code =
+      CodeFactory::RuntimeCEntry(isolate(), f->result_size, switch_to_central);
   Call(code, RelocInfo::CODE_TARGET);
 }
 
