@@ -168,10 +168,10 @@ void TestReturnMultipleValues(MachineType type, int min_count, int max_count) {
                               AssemblerOptions::Default(handles.main_isolate()),
                               m.ExportForTest())
                               .ToHandleChecked();
-#ifdef ENABLE_DISASSEMBLER
+#ifdef OBJECT_PRINT
       if (v8_flags.print_code) {
         StdoutStream os;
-        code->Disassemble("multi_value", os, handles.main_isolate());
+        code->CodePrint(os, "multi_value");
       }
 #endif
 
@@ -215,11 +215,11 @@ void TestReturnMultipleValues(MachineType type, int min_count, int max_count) {
         if (i % 4 == 0) sign = !sign;
       }
       mt.Return(ToInt32(&mt, type, ret));
-#ifdef ENABLE_DISASSEMBLER
+#ifdef OBJECT_PRINT
       if (v8_flags.print_code) {
         StdoutStream os;
         Handle<Code> code2 = mt.GetCode();
-        code2->Disassemble("multi_value_call", os, handles.main_isolate());
+        code2->CodePrint(os, "multi_value_call");
       }
 #endif
       CHECK_EQ(expect, mt.Call());

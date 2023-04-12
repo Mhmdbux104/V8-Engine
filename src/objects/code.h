@@ -288,14 +288,12 @@ class Code : public HeapObject {
 
   static inline Code FromTargetAddress(Address address);
 
-#ifdef ENABLE_DISASSEMBLER
-  V8_EXPORT_PRIVATE void Disassemble(const char* name, std::ostream& os,
-                                     Isolate* isolate,
-                                     Address current_pc = kNullAddress);
-#endif  // ENABLE_DISASSEMBLER
+#ifdef OBJECT_PRINT
+  void CodePrint(std::ostream& os, const char* name = nullptr,
+                 Address current_pc = kNullAddress);
+#endif
 
   DECL_CAST(Code)
-  DECL_PRINTER(Code)
   DECL_VERIFIER(Code)
 
 // Layout description.
@@ -384,6 +382,12 @@ class Code : public HeapObject {
   inline uintptr_t GetBaselinePCForBytecodeOffset(int bytecode_offset,
                                                   BytecodeToPCPosition position,
                                                   BytecodeArray bytecodes);
+
+#ifdef ENABLE_DISASSEMBLER
+  V8_EXPORT_PRIVATE void Disassemble(const char* name, std::ostream& os,
+                                     Isolate* isolate,
+                                     Address current_pc = kNullAddress);
+#endif  // ENABLE_DISASSEMBLER
 
   template <typename IsolateT>
   friend class Deserializer;

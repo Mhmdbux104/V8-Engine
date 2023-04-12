@@ -529,12 +529,11 @@ Handle<Code> WasmFunctionWrapper::GetWrapperCode(Isolate* isolate) {
         &info, isolate, call_descriptor, graph(),
         AssemblerOptions::Default(isolate));
     code = code_.ToHandleChecked();
-#ifdef ENABLE_DISASSEMBLER
+#ifdef OBJECT_PRINT
     if (v8_flags.print_opt_code) {
       CodeTracer::Scope tracing_scope(isolate->GetCodeTracer());
       OFStream os(tracing_scope.file());
-
-      code->Disassemble("wasm wrapper", os, isolate);
+      code->CodePrint(os, "wasm wrapper");
     }
 #endif
   }

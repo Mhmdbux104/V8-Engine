@@ -250,10 +250,10 @@ Handle<Code> CompileGraph(const char* name, CallDescriptor* call_descriptor,
                           &info, isolate, call_descriptor, graph,
                           AssemblerOptions::Default(isolate), schedule)
                           .ToHandleChecked();
-#ifdef ENABLE_DISASSEMBLER
+#ifdef OBJECT_PRINT
   if (v8_flags.print_opt_code) {
     StdoutStream os;
-    code->Disassemble(name, os, isolate);
+    code->CodePrint(os, name);
   }
 #endif
   return code;
