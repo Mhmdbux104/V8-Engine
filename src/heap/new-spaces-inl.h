@@ -116,7 +116,11 @@ V8_INLINE bool PagedSpaceForNewSpace::EnsureAllocation(
   }
 
   allocated_linear_areas_ += limit() - top();
-  last_lab_page_ = Page::FromAllocationAreaAddress(top());
+
+  auto* page = Page::FromAllocationAreaAddress(top());
+  if (page != lru_lab_pages_[lru_lab_page_index_]) {
+    lru_lab_pages_[lru_lab_page_index_++ % kNumLABPagesToRecord] = page;
+  }
   return true;
 }
 

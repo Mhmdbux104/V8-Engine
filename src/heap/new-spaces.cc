@@ -1088,7 +1088,10 @@ bool PagedSpaceForNewSpace::WaitForSweepingForAllocation(
 
 bool PagedSpaceForNewSpace::IsPromotionCandidate(
     const MemoryChunk* page) const {
-  return page != last_lab_page_;
+  for (size_t i = 0; i < kNumLABPagesToRecord; i++) {
+    if (lru_lab_pages_[i] == page) return false;
+  }
+  return true;
 }
 
 // -----------------------------------------------------------------------------

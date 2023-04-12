@@ -6,6 +6,7 @@
 #define V8_HEAP_NEW_SPACES_H_
 
 #include <atomic>
+#include <cstddef>
 #include <memory>
 
 #include "src/base/logging.h"
@@ -576,7 +577,9 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
   void GarbageCollectionEpilogue() {
     allocated_linear_areas_ = 0;
     force_allocation_success_ = false;
-    last_lab_page_ = nullptr;
+    for (size_t i = 0; i < kNumLABPagesToRecord; i++) {
+      lru_lab_pages_[i] = nullptr;
+    }
   }
 
   // When inline allocation stepping is active, either because of incremental
@@ -634,6 +637,8 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
   bool IsPromotionCandidate(const MemoryChunk* page) const;
 
  private:
+  static constexpr size_t kNumLABPagesToRecord = 4;
+
   size_t UsableCapacity() const {
     DCHECK_LE(free_list_->wasted_bytes(), current_capacity_);
     return current_capacity_ - free_list_->wasted_bytes();
@@ -651,7 +656,8 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
 
   bool force_allocation_success_ = false;
 
-  Page* last_lab_page_ = nullptr;
+  uint8_t lru_lab_page_index_ = 0;
+  Page* lru_lab_pages_[kNumLABPagesToRecord] = {nullptr};
 };
 
 // TODO(v8:12612): PagedNewSpace is a bridge between the NewSpace interface and
