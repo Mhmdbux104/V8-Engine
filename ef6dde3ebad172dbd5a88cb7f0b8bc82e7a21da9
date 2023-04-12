@@ -136,6 +136,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5aef7d7a_644b9e02",
+        "filename": "src/api/api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-12T14:42:18Z",
+      "side": 1,
+      "message": "I am reverting this change as --- in addition to the above --- it is responsible for the test `WasmCapiTest.Regressions` failing with CSS.",
+      "parentUuid": "23d14614_463a9a87",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c48c7ef3_9b5e5514",
         "filename": "src/handles/handles-inl.h",
         "patchSetId": 3
