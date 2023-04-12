@@ -282,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e522483_3191bf0a",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-12T10:47:49Z",
+      "side": 1,
+      "message": "Ah that\u0027s what you meant, right we could get the cp from rinfo instead of host.code and omit the atomic load. Is it easier? Both are just `constant_pool` accessor calls. \n\nFrom a performance perspective, I don\u0027t think this matters in practice since we only have very limited Code serialization support, and at least our main embedders don\u0027t use that.",
+      "parentUuid": "e0cec8da_8cf487ac",
+      "range": {
+        "startLine": 774,
+        "startChar": 33,
+        "endLine": 774,
+        "endChar": 59
+      },
+      "revId": "5ece38f1624f6cc8c921fc61476da53a74036c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "671b1477_46efe75d",
