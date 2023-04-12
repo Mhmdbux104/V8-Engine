@@ -16,6 +16,40 @@
       "message": "Hi Shu,\n\nThis CL is ready for review. Thanks!",
       "revId": "167cd931cb7ce0b9037b0176c94d9032c7532a2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52367170_f7653c81",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-12T19:06:30Z",
+      "side": 1,
+      "message": "Any reason for capitalizing here and below? I liked the lowercase version because it\u0027s how it appears in JS.",
+      "revId": "167cd931cb7ce0b9037b0176c94d9032c7532a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17b920bc_fddbd403",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-12T19:06:30Z",
+      "side": 1,
+      "message": "By my reading we shouldn\u0027t catch `IteratorClose`\u0027s exceptions, since there\u0027s no `IfAbruptCloseIterator` for step f. So this should look like:\n\n```\ntry {\n  result \u003d Call(predicate);\n} catch {\n  IteratorCloseOnException;\n  ReThrow;\n}\nif (result \u003d\u003d true) {\n  IteratorClose;\n  return True;\n}\ncounter \u003d counter + 1;\n```\n \nCould you also add a test testing this?",
+      "revId": "167cd931cb7ce0b9037b0176c94d9032c7532a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
