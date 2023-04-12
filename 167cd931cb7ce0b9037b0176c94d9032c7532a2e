@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59b1ccfb_e6720f15",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-04-12T20:58:35Z",
+      "side": 1,
+      "message": "We had the rest of the helpers capitalized, like `Map` or `Filter`. I think we should be consistent. If you prefer the lower case version, we should change all of them to lowecase.",
+      "parentUuid": "52367170_f7653c81",
+      "revId": "167cd931cb7ce0b9037b0176c94d9032c7532a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17b920bc_fddbd403",
         "filename": "src/builtins/iterator-helpers.tq",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2023-04-12T19:06:30Z",
       "side": 1,
       "message": "By my reading we shouldn\u0027t catch `IteratorClose`\u0027s exceptions, since there\u0027s no `IfAbruptCloseIterator` for step f. So this should look like:\n\n```\ntry {\n  result \u003d Call(predicate);\n} catch {\n  IteratorCloseOnException;\n  ReThrow;\n}\nif (result \u003d\u003d true) {\n  IteratorClose;\n  return True;\n}\ncounter \u003d counter + 1;\n```\n \nCould you also add a test testing this?",
+      "revId": "167cd931cb7ce0b9037b0176c94d9032c7532a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "626f3904_4cc82297",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-04-12T20:58:35Z",
+      "side": 1,
+      "message": "I have applied your comment. About the test, `TestSomeOnConsumedIterator` is actually testing `IteratorClose`. What test do you want to be added?",
+      "parentUuid": "17b920bc_fddbd403",
       "revId": "167cd931cb7ce0b9037b0176c94d9032c7532a2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
