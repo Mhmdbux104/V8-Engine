@@ -626,7 +626,7 @@ function TestHelperPrototypeSurface(helper) {
   assertEquals([], toArrayResult);
 })();
 
-// --- Test forEach helper
+// --- Test ForEach helper
 
 (function TestForEach() {
   const iter = gen();
@@ -639,4 +639,30 @@ function TestHelperPrototypeSurface(helper) {
 
   assertEquals(undefined, iter.forEach(fn));
   assertEquals([42, 43], log);
+})();
+
+// --- Test Some helper
+
+(function TestSome() {
+  const iter = gen();
+  assertEquals('function', typeof iter.some);
+  assertEquals(1, iter.some.length);
+  assertEquals('some', iter.some.name);
+
+  assertEquals(true, iter.some(v => v == 42));
+})();
+
+(function TestSomeOnConsumedIterator() {
+  const iter = gen();
+
+  assertEquals(true, iter.some(v => v == 42));
+  assertEquals(false, iter.some(v => v == 43));
+})();
+
+(function TestSomeOnNotConsumedIterator() {
+  const iter = gen();
+  const secondIter = gen();
+
+  assertEquals(true, iter.some(v => v == 43));
+  assertEquals(true, secondIter.some(v => v == 42));
 })();
