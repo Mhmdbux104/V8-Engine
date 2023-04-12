@@ -1428,9 +1428,7 @@ void V8FileLogger::LogCodeDisassemble(Handle<AbstractCode> code) {
   {
     std::ostringstream stream;
     if (code->IsCode(cage_base)) {
-#ifdef ENABLE_DISASSEMBLER
-      Code::cast(*code).Disassemble(nullptr, stream, isolate_);
-#endif
+      Code::cast(*code).CodePrint(stream);
     } else {
       BytecodeArray::cast(*code).Disassemble(stream);
     }

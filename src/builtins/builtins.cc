@@ -256,8 +256,7 @@ void Builtins::PrintBuiltinCode() {
                      base::CStrVector(v8_flags.print_builtin_code_filter))) {
       CodeTracer::Scope trace_scope(isolate_->GetCodeTracer());
       OFStream os(trace_scope.file());
-      Code builtin_code = code(builtin);
-      builtin_code.Disassemble(builtin_name, os, isolate_);
+      code(builtin).CodePrint(os, builtin_name);
       os << "\n";
     }
   }

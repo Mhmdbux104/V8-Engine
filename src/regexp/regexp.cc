@@ -1025,7 +1025,7 @@ bool RegExpImpl::Compile(Isolate* isolate, Zone* zone, RegExpCompileData* data,
       OFStream os(trace_scope.file());
       Handle<Code> code = Handle<Code>::cast(result.code);
       std::unique_ptr<char[]> pattern_cstring = pattern->ToCString();
-      code->Disassemble(pattern_cstring.get(), os, isolate);
+      code->CodePrint(os, pattern_cstring.get());
     }
 #endif
     if (v8_flags.print_regexp_bytecode &&

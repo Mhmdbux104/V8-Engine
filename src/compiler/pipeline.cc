@@ -1015,7 +1015,7 @@ void PrintCode(Isolate* isolate, Handle<Code> code,
       Handle<SharedFunctionInfo> shared = info->shared_info();
       os << "source_position = " << shared->StartPosition() << "\n";
     }
-    code->Disassemble(debug_name.get(), os, isolate);
+    code->CodePrint(os, debug_name.get());
     os << "--- End code ---\n";
   }
 #endif  // ENABLE_DISASSEMBLER
@@ -2833,8 +2833,8 @@ CompilationJob::Status WasmHeapStubCompilationJob::FinalizeJobImpl(
 #ifdef ENABLE_DISASSEMBLER
     if (v8_flags.print_opt_code) {
       CodeTracer::StreamScope tracing_scope(isolate->GetCodeTracer());
-      code->Disassemble(compilation_info()->GetDebugName().get(),
-                        tracing_scope.stream(), isolate);
+      code->CodePrint(tracing_scope.stream(),
+                      compilation_info()->GetDebugName().get());
     }
 #endif
     PROFILE(isolate, CodeCreateEvent(LogEventListener::CodeTag::kStub,
@@ -4065,7 +4065,7 @@ MaybeHandle<Code> PipelineImpl::FinalizeCode(bool retire_broker) {
             << "\"data\":\"";
 #ifdef ENABLE_DISASSEMBLER
     std::stringstream disassembly_stream;
-    code->Disassemble(nullptr, disassembly_stream, isolate());
+    code->CodePrint(disassembly_stream);
     std::string disassembly_string(disassembly_stream.str());
     for (const auto& c : disassembly_string) {
       json_of << AsEscapedUC16ForJSON(c);

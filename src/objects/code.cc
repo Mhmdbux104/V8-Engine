@@ -239,24 +239,13 @@ void DisassembleCodeRange(Isolate* isolate, std::ostream& os, Code code,
 
 void Disassemble(const char* name, std::ostream& os, Isolate* isolate,
                  Code code, Address current_pc) {
-  CodeKind kind = code.kind();
-  os << "kind = " << CodeKindToString(kind) << "\n";
   if (name == nullptr && code.is_builtin()) {
     name = Builtins::name(code.builtin_id());
   }
-  if ((name != nullptr) && (name[0] != '\0')) {
+  if (name != nullptr && name[0] != '\0') {
     os << "name = " << name << "\n";
   }
-  if (CodeKindIsOptimizedJSFunction(kind) && kind != CodeKind::BASELINE) {
-    os << "stack_slots = " << code.stack_slots() << "\n";
-  }
-  os << "compiler = "
-     << (code.is_turbofanned()        ? "turbofan"
-         : code.is_maglevved()        ? "maglev"
-         : kind == CodeKind::BASELINE ? "baseline"
-                                      : "unknown")
-     << "\n";
-  os << "address = " << reinterpret_cast<void*>(code.ptr()) << "\n\n";
+  os << "\n";
 
   {
     int code_size = code.instruction_size();
@@ -278,6 +267,7 @@ void Disassemble(const char* name, std::ostream& os, Isolate* isolate,
   os << "\n";
 
   // TODO(cbruni): add support for baseline code.
+  const CodeKind kind = code.kind();
   if (kind != CodeKind::BASELINE) {
     {
       SourcePositionTableIterator it(
