@@ -687,7 +687,7 @@ transitioning javascript builtin IteratorPrototypeReduce(
   unreachable;
 }
 
-// --- toArray helper
+// --- ToArray helper
 
 // https://tc39.es/proposal-iterator-helpers/#sec-iteratorprototype.toarray
 transitioning javascript builtin IteratorPrototypeToArray(
@@ -728,7 +728,7 @@ transitioning javascript builtin IteratorPrototypeToArray(
   unreachable;
 }
 
-// --- forEach helper
+// --- ForEach helper
 
 // https://tc39.es/proposal-iterator-helpers/#sec-iteratorprototype.foreach
 transitioning javascript builtin IteratorPrototypeForEach(
@@ -773,6 +773,69 @@ transitioning javascript builtin IteratorPrototypeForEach(
       Call(context, fn, Undefined, value, counter);
 
       //  f. Set counter to counter + 1.
+      counter = counter + 1;
+    } catch (e, message) {
+      //  e. IfAbruptCloseIterator(result, iterated).
+      IteratorCloseOnException(iterated);
+      ReThrowWithMessage(context, e, message);
+    }
+  }
+  unreachable;
+}
+
+// --- Some helper
+
+// https://tc39.es/proposal-iterator-helpers/#sec-iteratorprototype.some
+transitioning javascript builtin IteratorPrototypeSome(
+    js-implicit context: NativeContext,
+    receiver: JSAny)(predicate: JSAny): JSAny {
+  const methodName: constexpr string = 'Iterator.prototype.some';
+
+  // 1. Let O be the this value.
+  // 2. If O is not an Object, throw a TypeError exception.
+  const o = Cast<JSReceiver>(receiver)
+      otherwise ThrowTypeError(MessageTemplate::kCalledOnNonObject, methodName);
+
+  // 3. If IsCallable(predicate) is false, throw a TypeError exception.
+  const predicate = Cast<Callable>(predicate)
+      otherwise ThrowTypeError(MessageTemplate::kCalledNonCallable, methodName);
+
+  // 4. Let iterated be ? GetIteratorDirect(O).
+  const iterated = GetIteratorDirect(o);
+
+  // 5. Let counter be 0.
+  let counter: Number = 0;
+
+  const fastIteratorResultMap = GetIteratorResultMap();
+
+  // 5. Repeat,
+  while (true) {
+    let next: JSReceiver;
+    try {
+      //  a. Let next be ? IteratorStep(iterated).
+      next = IteratorStep(iterated, fastIteratorResultMap)
+          otherwise Done;
+    } label Done {
+      //  b. If next is false, return false.
+      return False;
+    }
+
+    //  c. Let value be ? IteratorValue(next).
+    const value = IteratorValue(next, fastIteratorResultMap);
+
+    try {
+      //  d. Let result be Completion(Call(predicate, undefined, « value,
+      //  𝔽(counter) »)).
+      const result = Call(context, predicate, Undefined, value, counter);
+
+      //  f. If ToBoolean(result) is true, return ? IteratorClose(iterated,
+      //  NormalCompletion(true)).
+      if (ToBoolean(result) == true) {
+        IteratorClose(iterated);
+        return True;
+      }
+
+      //  g. Set counter to counter + 1.
       counter = counter + 1;
     } catch (e, message) {
       //  e. IfAbruptCloseIterator(result, iterated).
