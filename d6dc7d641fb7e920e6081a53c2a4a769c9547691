@@ -16,6 +16,52 @@
       "message": "The mechanism I introduced to remove nodes is a bit awkward, because the processors defer the removing to the GraphProcessor (which means that a \"to remove\" node can still be processed by other processors of the stack) rather than removing it directly themselves. However, I thought that it was the easiest alternative because:\n  - NodeIterator doesn\u0027t have a RemoveAt method; the method is on the ThreadedList itself indeed (and it doesn\u0027t change the iterator in place)\n  - the main loop of GraphProcessor has a ++node_it_, which doesn\u0027t play nicely with removing nodes\n  - ProcessingState is passed as \"const\u0026\" around, it would be annoying to have to change that\n  - Introducing a Nop node (and replacing nodes to remove by Nop) means a special handling for yet another node; Identity already introduces a bit of complexity left and right, so I\u0027m not sure we want more. (we can\u0027t use Identity for nodes to remove because it\u0027s a ValueNode, and hence larger than regular non-value Nodes)\n  \nLet me know what you think :)",
       "revId": "d6dc7d641fb7e920e6081a53c2a4a769c9547691",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "607e4b87_d19c6031",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5724,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-12T11:29:30Z",
+      "side": 1,
+      "message": "what would happen if you got a raw accumulator here, and early returned on non-tagged (since it\u0027ll be numeric anyway, as long as you additionally normalize holey floats)?",
+      "range": {
+        "startLine": 5724,
+        "startChar": 42,
+        "endLine": 5724,
+        "endChar": 76
+      },
+      "revId": "d6dc7d641fb7e920e6081a53c2a4a769c9547691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd16e718_adf4f089",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-12T11:29:30Z",
+      "side": 1,
+      "message": "could we instead add a mechanism like ReduceResult, and return some sort of abort sentinel here (updating ProcessNode to allow returning a continue/remove sentinel)?",
+      "range": {
+        "startLine": 510,
+        "startChar": 4,
+        "endLine": 510,
+        "endChar": 27
+      },
+      "revId": "d6dc7d641fb7e920e6081a53c2a4a769c9547691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
