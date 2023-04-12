@@ -13,6 +13,7 @@
 
 #include "include/v8-inspector.h"
 #include "src/base/macros.h"
+#include "src/base/optional.h"
 #include "src/inspector/inspected-context.h"
 #include "src/inspector/protocol/Debugger.h"
 #include "src/inspector/protocol/Forward.h"
@@ -36,6 +37,35 @@ enum class WrapMode {
   kNoPreview,
   kWithPreview,
   kGenerateWebDriverValue
+};
+
+struct WrapSerializationOptinons {
+  enum class IncludeShadowTree { kNone, kOpen, kAll };
+  int maxDomDepth;
+  int maxObjectDepth;
+  IncludeShadowTree includeShadowTree;
+};
+
+struct WrapOptions {
+  WrapMode mode;
+  WrapSerializationOptinons serializationOptinons;
+
+  static WrapOptions create(WrapMode mode) {
+    return {mode, WrapSerializationOptinons()};
+  }
+
+  static WrapOptions kForceValue() {
+    return {WrapMode::kForceValue, WrapSerializationOptinons()};
+  }
+  static WrapOptions kNoPreview() {
+    return {WrapMode::kNoPreview, WrapSerializationOptinons()};
+  }
+  static WrapOptions kWithPreview() {
+    return {WrapMode::kWithPreview, WrapSerializationOptinons()};
+  }
+  static WrapOptions kGenerateWebDriverValue() {
+    return {WrapMode::kGenerateWebDriverValue, WrapSerializationOptinons()};
+  }
 };
 
 using protocol::Response;
