@@ -46,6 +46,30 @@
       },
       "revId": "1a998c7d34063afa1f4070eafdc0927ae5a037ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0585f1a3_76f4dcd8",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-12T12:37:37Z",
+      "side": 1,
+      "message": "Thanks, resolved.",
+      "parentUuid": "8c91898f_f6128166",
+      "range": {
+        "startLine": 1421,
+        "startChar": 8,
+        "endLine": 1421,
+        "endChar": 21
+      },
+      "revId": "1a998c7d34063afa1f4070eafdc0927ae5a037ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -94,6 +94,30 @@
       },
       "revId": "6fd52267f346238b1724c0d2a0e0819d77f1114c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85d28a3b_7ecf76fa",
+        "filename": "tools/v8heapconst.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-12T12:37:37Z",
+      "side": 1,
+      "message": "Thanks for clarifying!",
+      "parentUuid": "ee08ce0e_1e247d19",
+      "range": {
+        "startLine": 583,
+        "startChar": 21,
+        "endLine": 583,
+        "endChar": 23
+      },
+      "revId": "6fd52267f346238b1724c0d2a0e0819d77f1114c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
