@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a333cee0_6a780683",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5724,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-12T14:58:48Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "607e4b87_d19c6031",
+      "range": {
+        "startLine": 5724,
+        "startChar": 42,
+        "endLine": 5724,
+        "endChar": 76
+      },
+      "revId": "d6dc7d641fb7e920e6081a53c2a4a769c9547691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd16e718_adf4f089",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-12T11:29:30Z",
       "side": 1,
       "message": "could we instead add a mechanism like ReduceResult, and return some sort of abort sentinel here (updating ProcessNode to allow returning a continue/remove sentinel)?",
+      "range": {
+        "startLine": 510,
+        "startChar": 4,
+        "endLine": 510,
+        "endChar": 27
+      },
+      "revId": "d6dc7d641fb7e920e6081a53c2a4a769c9547691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bd5e084_d11006d2",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-12T14:58:48Z",
+      "side": 1,
+      "message": "True, it will indeed be cleaner in the long run. PTAL :)",
+      "parentUuid": "bd16e718_adf4f089",
       "range": {
         "startLine": 510,
         "startChar": 4,
