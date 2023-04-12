@@ -73,14 +73,14 @@ InspectorTest.runAsyncTestSuite([
     await testExpression("{key_level_1: {key_level_2: {key_level_3: 'value_level_3'}}}");
  }]);
 
-async function serializeViaEvaluate(expression) {
+async function serializeViaEvaluate(expression, options) {
   return await Protocol.Runtime.evaluate({
     expression: "("+expression+")",
-    generateWebDriverValue: true
+    ...options
   });
 }
 
-async function serializeViaCallFunctionOn(expression) {
+async function serializeViaCallFunctionOn(expression, options) {
   const objectId = (await Protocol.Runtime.evaluate({
     expression: "({})",
     generateWebDriverValue: true
@@ -89,17 +89,26 @@ async function serializeViaCallFunctionOn(expression) {
   return await Protocol.Runtime.callFunctionOn({
     functionDeclaration: "()=>{return " + expression + "}",
     objectId,
-    generateWebDriverValue: true
+    ...options
   });
 }
 
 async function testExpression(expression) {
+  const generateWebDriverValueOptions = { generateWebDriverValue: true };
+  const resultSerializationOptions = { resultSerializationOptions: { serialization: 'deep', deepSerializationOptions: { maxObjectDepth: 999 } } }
   InspectorTest.logMessage("testing expression: "+expression);
 
-  InspectorTest.logMessage("Runtime.evaluate");
-  dumpResult(await serializeViaEvaluate(expression));
-  InspectorTest.logMessage("Runtime.callFunctionOn");
-  dumpResult(await serializeViaCallFunctionOn(expression));
+  InspectorTest.logMessage("Runtime.evaluate generateWebDriverValue");
+  dumpResult(await serializeViaEvaluate(expression, generateWebDriverValueOptions));
+
+  InspectorTest.logMessage("Runtime.evaluate resultSerializationOptions");
+  dumpResult(await serializeViaEvaluate(expression, resultSerializationOptions));
+
+  InspectorTest.logMessage("Runtime.callFunctionOn generateWebDriverValue");
+  dumpResult(await serializeViaCallFunctionOn(expression, generateWebDriverValueOptions));
+
+  InspectorTest.logMessage("Runtime.callFunctionOn resultSerializationOptions");
+  dumpResult(await serializeViaCallFunctionOn(expression, resultSerializationOptions));
 }
 
 function dumpResult(result) {
