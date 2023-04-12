@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66a27781_ba52cafb",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-12T06:32:12Z",
+      "side": 1,
+      "message": "I\u0027ve looked a little bit into it and actually I think that this is safe with the current implementation, because there is a GetAccumulatorTagged before, which records a Tagged use hint, which prevents untagging. Once we have speculative untagging for loops though (which we\u0027ll have once unrolling has landed), this won\u0027t be true anymore and we could break this. (before the addition of the `false` here I mean)",
+      "parentUuid": "fd38d5e7_d8399cdb",
+      "range": {
+        "startLine": 2011,
+        "startChar": 27,
+        "endLine": 2011,
+        "endChar": 48
+      },
+      "revId": "7c544cfb7a764f06207bdaa7204a5c4e43591aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dd0cbd0_92277948",
@@ -61,6 +85,30 @@
       "writtenOn": "2023-04-11T16:46:22Z",
       "side": 1,
       "message": "is this static assert helpful? it\u0027s only checking something that you\u0027re setting immediately above.",
+      "range": {
+        "startLine": 618,
+        "startChar": 10,
+        "endLine": 618,
+        "endChar": 73
+      },
+      "revId": "7c544cfb7a764f06207bdaa7204a5c4e43591aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae355225_ae37619c",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-12T06:32:12Z",
+      "side": 1,
+      "message": "It\u0027s quite important to have CanonicalizeSmi here, and I wanted a way to draw attention to that, in case a future refactoring changes this behavior. But I\u0027ve instead added a comment, it should be enough :)",
+      "parentUuid": "5dd0cbd0_92277948",
       "range": {
         "startLine": 618,
         "startChar": 10,
