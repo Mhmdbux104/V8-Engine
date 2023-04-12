@@ -63,6 +63,30 @@
       },
       "revId": "cd0bcb473f5c0ac11ff35b923e8e020b549a71cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d50c43_824f6817",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-12T13:03:24Z",
+      "side": 1,
+      "message": "Suppose the protector is invalid and `object` is a regex object. Then we will execute lines 1038, 1040, 1042, 1044, 1046, 1049. But 1049 is a repetition of the check in line 1040.",
+      "parentUuid": "c887f83c_8462c46c",
+      "range": {
+        "startLine": 1038,
+        "startChar": 2,
+        "endLine": 1038,
+        "endChar": 67
+      },
+      "revId": "cd0bcb473f5c0ac11ff35b923e8e020b549a71cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
