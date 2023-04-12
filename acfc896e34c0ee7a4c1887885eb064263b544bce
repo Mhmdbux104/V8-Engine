@@ -16,6 +16,46 @@
       "message": "Thanks!\n@Camillo could you ptal at d8-test.cc?",
       "revId": "acfc896e34c0ee7a4c1887885eb064263b544bce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0923acec_4f95a299",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-04-12T09:45:27Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "acfc896e34c0ee7a4c1887885eb064263b544bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb8a1d88_d6a8dd69",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-04-12T09:45:27Z",
+      "side": 1,
+      "message": "`.Set(true)` and `.Set(false)` work directly and are much faster",
+      "range": {
+        "startLine": 515,
+        "startChar": 28,
+        "endLine": 515,
+        "endChar": 61
+      },
+      "revId": "acfc896e34c0ee7a4c1887885eb064263b544bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
