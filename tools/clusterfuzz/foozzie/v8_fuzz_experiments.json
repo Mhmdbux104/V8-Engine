@@ -1,6 +1,7 @@
 [
   [10, "ignition", "jitless", "d8"],
-  [10, "ignition", "slow_path", "d8"],
+  [5, "ignition", "slow_path", "d8"],
+  [5, "ignition", "ignition_elide_redundant_tdz_checks", "d8"],
   [5, "ignition_no_ic", "slow_path", "d8"],
   [5, "ignition", "slow_path_opt", "d8"],
   [5, "ignition", "ignition_turbo_no_ic", "d8"],

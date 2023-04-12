@@ -81,6 +81,9 @@ CONFIGS = dict(
         '--turbo-filter=~',
         '--no-turbofan',
     ],
+    ignition_elide_redundant_tdz_checks=[
+        '--ignition-elide-redundant-tdz-checks',
+    ],
     jitless=[
         '--jitless',
     ],
