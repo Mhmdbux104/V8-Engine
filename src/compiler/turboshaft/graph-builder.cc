@@ -2272,6 +2272,9 @@ OpIndex GraphBuilder::Process(
 
 base::Optional<BailoutReason> BuildGraph(Schedule* schedule, Zone* phase_zone,
                                          Linkage* linkage) {
+  if (schedule == nullptr) {
+    return GraphBuilder{phase_zone, *schedule, nullptr}.Run();
+  }
   return GraphBuilder{phase_zone, *schedule, linkage}.Run();
 }
 
