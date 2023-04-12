@@ -1014,6 +1014,36 @@ domain Runtime
   # Unique script identifier.
   type ScriptId extends string
 
+  # Represents deep serialization options https://w3c.github.io/webdriver-bidi/#type-script-SerializationOptions.
+  type DeepSerializationOptions extends object
+    properties
+      # Serialization depth for iterables. Defaults to full-depth. Analog of `JSON.stringify()`.
+      optional integer maxObjectDepth
+      # # Serialization depth for DOM Nodes. Defaults to `0`.
+      # optional integer maxDomDepth
+      # # Wether shadow tree should be included or not. Defaults to `none`.
+      # optional enum includeShadowTree
+      #   none
+      #   open
+      #   all
+
+  # Represents options for WebDriver serializtion.
+  type SerializationOptions extends object
+    properties
+      enum serialization
+        # The result should contain `webDriverValue`, serialized according to
+        # https://w3c.github.io/webdriver-bidi. This is mutually exclusive with `returnByValue`, but
+        # resulting `objectId` is still provided. Overrides `generateWebDriverValue`.
+        deep
+        # TODO: extend.
+        # # The result is expected to be a JSON object that should be sent by value. Overrides `returnByValue`.
+        # json
+        # # Preview should be generated for the result. Overrides `generatePreview`.
+        # preview
+        # none
+      # Sets deep serializtion options. Ignored unless serialization->deep is selected.
+      DeepSerializationOptions deepSerializationOptions
+
   # Represents the value serialiazed by the WebDriver BiDi specification
   # https://w3c.github.io/webdriver-bidi.
   type WebDriverValue extends object
@@ -1415,6 +1445,8 @@ domain Runtime
       # https://w3c.github.io/webdriver-bidi. This is mutually exclusive with `returnByValue`, but
       # resulting `objectId` is still provided.
       experimental optional boolean generateWebDriverValue
+      # TODO: add description
+      experimental optional SerializationOptions resultSerializationOptions
     returns
       # Call result.
       RemoteObject result
@@ -1502,6 +1534,8 @@ domain Runtime
       experimental optional string uniqueContextId
       # Whether the result should be serialized according to https://w3c.github.io/webdriver-bidi.
       experimental optional boolean generateWebDriverValue
+      # TODO: add description
+      experimental optional SerializationOptions resultSerializationOptions
     returns
       # Evaluation result.
       RemoteObject result
