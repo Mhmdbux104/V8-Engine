@@ -1129,6 +1129,13 @@ enum AllocationAlignment {
 // allow tagged-aligned access to doubles and full words.
 #define USE_ALLOCATION_ALIGNMENT_BOOL false
 
+#if V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_IA32 || V8_TARGET_ARCH_LOONG64 || \
+    V8_TARGET_ARCH_PPC || V8_TARGET_ARCH_S390 || V8_TARGET_ARCH_X64
+#define ARCH_SUPPORT_UNALIGNED_ACCESS true
+#else
+#define ARCH_SUPPORT_UNALIGNED_ACCESS false
+#endif
+
 enum class AccessMode { ATOMIC, NON_ATOMIC };
 
 enum class AllowLargeObjects { kFalse, kTrue };

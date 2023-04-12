@@ -364,28 +364,70 @@ void StringBuiltinsAssembler::StringEqual_Loop(
   TVARIABLE(RawPtrT, rhs_ptr, rhs_data);
   VariableList vars({&rhs_ptr}, zone());
 
+  auto compare_chunk = [&](TNode<RawPtrT> lhs, MachineType lhs_type,
+                           TNode<RawPtrT> rhs, MachineType rhs_type) {
+    TNode<Word32T> lhs_value = UncheckedCast<Word32T>(Load(lhs_type, lhs));
+    TNode<Word32T> rhs_value = UncheckedCast<Word32T>(Load(rhs_type, rhs));
+
+    // Check if the characters match.
+    GotoIf(Word32NotEqual(lhs_value, rhs_value), if_not_equal);
+
+    // Advance {rhs_ptr} to next characters. {lhs_ptr} will be
+    // advanced along loop's {var_index}.
+    Increment(&rhs_ptr, ElementSizeInBytes(rhs_type.representation()));
+  };
+
   // Loop over the {lhs} and {rhs} strings to see if they are equal.
-  BuildFastLoop<RawPtrT>(
-      vars, lhs_data, lhs_end,
-      [&](TNode<RawPtrT> lhs_ptr) {
-        TNode<Word32T> lhs_value =
-            UncheckedCast<Word32T>(Load(lhs_type, lhs_ptr));
-        TNode<Word32T> rhs_value =
-            UncheckedCast<Word32T>(Load(rhs_type, rhs_ptr.value()));
+  // It's not guaranteed that the external string start is 4-byte aligned, so
+  // comparison in chunks is only possible on architectures that support
+  // unaligned accesses.
+  const bool kCompareInChunks =
+      ARCH_SUPPORT_UNALIGNED_ACCESS && lhs_type == rhs_type;
 
-        // Check if the characters match.
-        GotoIf(Word32NotEqual(lhs_value, rhs_value), if_not_equal);
-
-        // Advance {rhs_ptr} to next characters. {lhs_ptr} will be
-        // advanced along loop's {var_index}.
-        Increment(&rhs_ptr, ElementSizeInBytes(rhs_type.representation()));
-      },
-      ElementSizeInBytes(lhs_type.representation()), LoopUnrollingMode::kNo,
-      IndexAdvanceMode::kPost);
-
-  // All characters are checked and no difference was found, so the strings
-  // are equal.
-  Goto(if_equal);
+  // Use UniqueInt32Constant instead of BoolConstant here in order to ensure
+  // that the graph structure does not depend on the value of the predicate
+  // (BoolConstant uses cached nodes).
+  Label if_supports_unaligned(this), if_only_aligned(this);
+  Branch(UniqueInt32Constant(kCompareInChunks), &if_supports_unaligned,
+         &if_only_aligned);
+  BIND(&if_supports_unaligned);
+  {
+    MachineType chunk_type;
+    if (lhs_type == MachineType::Uint8()) {
+      chunk_type = MachineType::Uint16();
+    } else {
+      DCHECK_EQ(lhs_type, MachineType::Uint16());
+      chunk_type = MachineType::Uint32();
+    }
+    BuildFastLoop<RawPtrT>(
+        vars, lhs_data, lhs_end,
+        // body
+        [&](TNode<RawPtrT> lhs_ptr) {
+          compare_chunk(lhs_ptr, lhs_type, rhs_ptr.value(), rhs_type);
+        },
+        // double_body
+        [&](TNode<RawPtrT> lhs_ptr) {
+          compare_chunk(lhs_ptr, chunk_type, rhs_ptr.value(), chunk_type);
+        },
+        ElementSizeInBytes(lhs_type.representation()), LoopUnrollingMode::kYes,
+        IndexAdvanceMode::kPost);
+    // All characters are checked and no difference was found, so the strings
+    // are equal.
+    Goto(if_equal);
+  }
+  BIND(&if_only_aligned);
+  {
+    BuildFastLoop<RawPtrT>(
+        vars, lhs_data, lhs_end,
+        [&](TNode<RawPtrT> lhs_ptr) {
+          compare_chunk(lhs_ptr, lhs_type, rhs_ptr.value(), rhs_type);
+        },
+        ElementSizeInBytes(lhs_type.representation()), LoopUnrollingMode::kYes,
+        IndexAdvanceMode::kPost);
+    // All characters are checked and no difference was found, so the strings
+    // are equal.
+    Goto(if_equal);
+  }
 }
 
 TNode<String> StringBuiltinsAssembler::StringFromSingleUTF16EncodedCodePoint(

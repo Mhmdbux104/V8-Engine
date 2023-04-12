@@ -3580,9 +3580,20 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<TIndex> BuildFastLoop(
       const VariableList& vars, TVariable<TIndex>& var_index,
       TNode<TIndex> start_index, TNode<TIndex> end_index,
+      const FastLoopBody<TIndex>& body, const FastLoopBody<TIndex>& double_body,
+      int increment, LoopUnrollingMode unrolling_mode,
+      IndexAdvanceMode advance_mode = IndexAdvanceMode::kPre);
+
+  template <typename TIndex>
+  TNode<TIndex> BuildFastLoop(
+      const VariableList& vars, TVariable<TIndex>& var_index,
+      TNode<TIndex> start_index, TNode<TIndex> end_index,
       const FastLoopBody<TIndex>& body, int increment,
       LoopUnrollingMode unrolling_mode,
-      IndexAdvanceMode advance_mode = IndexAdvanceMode::kPre);
+      IndexAdvanceMode advance_mode = IndexAdvanceMode::kPre) {
+    return BuildFastLoop(vars, var_index, start_index, end_index, body, {},
+                         increment, unrolling_mode, advance_mode);
+  }
 
   template <typename TIndex>
   TNode<TIndex> BuildFastLoop(
@@ -3599,12 +3610,24 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<TIndex> BuildFastLoop(const VariableList& vars,
                               TNode<TIndex> start_index,
                               TNode<TIndex> end_index,
-                              const FastLoopBody<TIndex>& body, int increment,
-                              LoopUnrollingMode unrolling_mode,
+                              const FastLoopBody<TIndex>& body,
+                              const FastLoopBody<TIndex>& double_body,
+                              int increment, LoopUnrollingMode unrolling_mode,
                               IndexAdvanceMode advance_mode) {
     TVARIABLE(TIndex, var_index);
     return BuildFastLoop(vars, var_index, start_index, end_index, body,
-                         increment, unrolling_mode, advance_mode);
+                         double_body, increment, unrolling_mode, advance_mode);
+  }
+
+  template <typename TIndex>
+  TNode<TIndex> BuildFastLoop(const VariableList& vars,
+                              TNode<TIndex> start_index,
+                              TNode<TIndex> end_index,
+                              const FastLoopBody<TIndex>& body, int increment,
+                              LoopUnrollingMode unrolling_mode,
+                              IndexAdvanceMode advance_mode) {
+    return BuildFastLoop(vars, start_index, end_index, body, {}, increment,
+                         unrolling_mode, advance_mode);
   }
 
   template <typename TIndex>
