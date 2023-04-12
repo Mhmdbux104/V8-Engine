@@ -670,12 +670,22 @@ base::Optional<ObjectSlotKind> ClassType::ComputeArraySlotKind() const {
       .Throw();
 }
 
-bool ClassType::HasNoPointerSlots() const {
+bool ClassType::HasNoPointerSlotsExceptMap() const {
+  DCHECK_EQ(ComputeHeaderFields()[0].name_and_type.type->SimpleName(), "Map");
+  bool first = true;
   for (ObjectSlotKind slot : ComputeHeaderSlotKinds()) {
-    if (slot != ObjectSlotKind::kNoPointer) return false;
+    if (first) {
+      first = false;
+      continue;
+    }
+    if (slot != ObjectSlotKind::kNoPointer) {
+      return false;
+    }
   }
   if (auto slot = ComputeArraySlotKind()) {
-    if (*slot != ObjectSlotKind::kNoPointer) return false;
+    if (*slot != ObjectSlotKind::kNoPointer) {
+      return false;
+    }
   }
   return true;
 }
