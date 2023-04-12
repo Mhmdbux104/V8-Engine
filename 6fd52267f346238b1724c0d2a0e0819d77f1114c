@@ -46,6 +46,30 @@
       },
       "revId": "6fd52267f346238b1724c0d2a0e0819d77f1114c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79576afb_8220ae57",
+        "filename": "tools/v8heapconst.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-12T09:55:14Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/chromium/src/+/main:v8/BUILD.gn;l\u003d1945?\nSo it looks like we just include this file completely in our snapshot builds?",
+      "parentUuid": "cd53cef2_a6579587",
+      "range": {
+        "startLine": 583,
+        "startChar": 21,
+        "endLine": 583,
+        "endChar": 23
+      },
+      "revId": "6fd52267f346238b1724c0d2a0e0819d77f1114c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
