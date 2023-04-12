@@ -16,6 +16,75 @@
       "message": "PTAnotherL :)",
       "revId": "f15293a87153916dff5cf365d60db0f8ab64ecc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b2db9fc_d29e7857",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5864,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-12T15:06:00Z",
+      "side": 1,
+      "message": "you can\u0027t set the accumulator to a conversion node (to avoid cycles in alternatives) -- you could probably get away with doing nothing if an alternative is available, since that alternative will have already checked the hole? But it\u0027s mildly scary and this is a bit of an edge case, so if I were you I\u0027d leave it as unconditionally converting the holey float64 to NaN, it\u0027s a cheap mistake to make.",
+      "range": {
+        "startLine": 5864,
+        "startChar": 10,
+        "endLine": 5864,
+        "endChar": 55
+      },
+      "revId": "f15293a87153916dff5cf365d60db0f8ab64ecc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30c8a39e_3fa18894",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-12T15:06:00Z",
+      "side": 1,
+      "message": "nittiest nit of all nits: it\u0027s cheaper to encode `0` than `1` in `rax`, so make the common case (kContinue) be zero.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "revId": "f15293a87153916dff5cf365d60db0f8ab64ecc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66030332_a124ba30",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-12T15:06:00Z",
+      "side": 1,
+      "message": "nit: you can drop the `else` since you\u0027re returning",
+      "range": {
+        "startLine": 517,
+        "startChar": 4,
+        "endLine": 517,
+        "endChar": 8
+      },
+      "revId": "f15293a87153916dff5cf365d60db0f8ab64ecc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
