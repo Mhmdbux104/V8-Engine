@@ -788,6 +788,14 @@ class MaglevCodeGeneratingNodeProcessor {
         }
       }
     }
+
+    for (Input& input : *node) {
+      if (input.node()->is_tagged() && input.node()->is_spilled() &&
+          input.node()->live_range().end == node->id()) {
+        __ RecordComment("--   Clear dead spill slot");
+        __ Move(masm()->GetStackSlot(input.node()->spill_slot()), 0);
+      }
+    }
   }
 
   void EmitBlockEndGapMoves(UnconditionalControlNode* node,
