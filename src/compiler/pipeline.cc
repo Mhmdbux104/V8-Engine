@@ -70,6 +70,7 @@
 #include "src/compiler/node-observer.h"
 #include "src/compiler/node-origin-table.h"
 #include "src/compiler/osr.h"
+#include "src/compiler/pair-load-store-optimizer.h"
 #include "src/compiler/phase.h"
 #include "src/compiler/pipeline-statistics.h"
 #include "src/compiler/redundancy-elimination.h"
@@ -2107,6 +2108,21 @@ struct MachineOperatorOptimizationPhase {
   }
 };
 
+struct PairingOptimizationPhase {
+  DECL_PIPELINE_PHASE_CONSTANTS(PairingOptimization)
+
+  void Run(PipelineData* data, Zone* temp_zone) {
+    if (!data->machine()->SupportsLoadStorePairs()) return;
+    PairLoadStoreOptimizer optimizer(
+        data->broker(), data->jsgraph(), temp_zone,
+        data->info()->allocation_folding()
+            ? MemoryLowering::AllocationFolding::kDoAllocationFolding
+            : MemoryLowering::AllocationFolding::kDontAllocationFolding,
+        data->debug_name(), &data->info()->tick_counter());
+    optimizer.Optimize();
+  }
+};
+
 struct WasmBaseOptimizationPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(WasmBaseOptimization)
 
@@ -3045,6 +3061,9 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
   Run<BranchConditionDuplicationPhase>();
   RunPrintAndVerify(BranchConditionDuplicationPhase::phase_name(), true);
 
+  Run<PairingOptimizationPhase>();
+  RunPrintAndVerify(PairingOptimizationPhase::phase_name(), true);
+
   data->source_positions()->RemoveDecorator();
   if (data->info()->trace_turbo_json()) {
     data->node_origins()->RemoveDecorator();
@@ -3262,6 +3281,9 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
   pipeline.RunPrintAndVerify(BranchConditionDuplicationPhase::phase_name(),
                              true);
 
+  pipeline.Run<PairingOptimizationPhase>();
+  pipeline.RunPrintAndVerify(PairingOptimizationPhase::phase_name(), true);
+
   pipeline.Run<VerifyGraphPhase>(true);
 
   pipeline.ComputeScheduledGraph();
@@ -3360,6 +3382,9 @@ wasm::WasmCompilationResult Pipeline::GenerateCodeForWasmNativeStub(
 
   pipeline.Run<MemoryOptimizationPhase>();
   pipeline.RunPrintAndVerify(MemoryOptimizationPhase::phase_name(), true);
+
+  pipeline.Run<PairingOptimizationPhase>();
+  pipeline.RunPrintAndVerify(PairingOptimizationPhase::phase_name(), true);
 
   pipeline.ComputeScheduledGraph();
 
@@ -3568,6 +3593,8 @@ void Pipeline::GenerateCodeForWasmFunction(
     pipeline.Run<BranchConditionDuplicationPhase>();
     pipeline.RunPrintAndVerify(BranchConditionDuplicationPhase::phase_name(),
                                true);
+    pipeline.Run<PairingOptimizationPhase>();
+    pipeline.RunPrintAndVerify(PairingOptimizationPhase::phase_name(), true);
   }
 
   if (v8_flags.turboshaft_wasm) {
