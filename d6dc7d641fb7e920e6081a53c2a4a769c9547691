@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ed1bfb_35784589",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-12T10:02:45Z",
+      "side": 1,
+      "message": "The mechanism I introduced to remove nodes is a bit awkward, because the processors defer the removing to the GraphProcessor (which means that a \"to remove\" node can still be processed by other processors of the stack) rather than removing it directly themselves. However, I thought that it was the easiest alternative because:\n  - NodeIterator doesn\u0027t have a RemoveAt method; the method is on the ThreadedList itself indeed (and it doesn\u0027t change the iterator in place)\n  - the main loop of GraphProcessor has a ++node_it_, which doesn\u0027t play nicely with removing nodes\n  - ProcessingState is passed as \"const\u0026\" around, it would be annoying to have to change that\n  - Introducing a Nop node (and replacing nodes to remove by Nop) means a special handling for yet another node; Identity already introduces a bit of complexity left and right, so I\u0027m not sure we want more. (we can\u0027t use Identity for nodes to remove because it\u0027s a ValueNode, and hence larger than regular non-value Nodes)\n  \nLet me know what you think :)",
+      "revId": "d6dc7d641fb7e920e6081a53c2a4a769c9547691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
