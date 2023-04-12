@@ -125,6 +125,31 @@ class ArrayBuiltinsAssembler : public CodeStubAssembler {
   ElementsKind source_elements_kind_ = ElementsKind::NO_ELEMENTS;
 };
 
+class ArrayBuiltins {
+ public:
+  enum ArrayFromAsyncResolveContextSlots {
+
+    kArrayFromAsyncResolvePromiseSlot,
+
+    kArrayFromAsyncResolveValuesSlot,
+
+    kArrayFromAsyncResolveCounterSlot,
+
+    // This slot and Nextmethod slot create an IteratorRecord.
+    kArrayFromAsyncResolveIteratorSlot,
+
+    kArrayFromAsyncResolveNextMethodSlot,
+
+    kArrayFromAsyncResolveMappingSlot,
+
+    kArrayFromAsyncResolveMapfnSlot,
+
+    kArrayFromAsyncResolveThisArgSlot,
+
+    kArrayFromAsyncResolveLength
+  };
+};
+
 }  // namespace internal
 }  // namespace v8
 

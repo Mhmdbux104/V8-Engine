@@ -63,6 +63,7 @@ FEATURE_FLAGS = {
     'String.prototype.toWellFormed': '--harmony-string-is-well-formed',
     'arraybuffer-transfer': '--harmony-rab-gsab-transfer',
     'json-parse-with-source': '--harmony-json-parse-with-source',
+    'Array.fromAsync': '--harmony-array-from-async',
 }
 
 SKIPPED_FEATURES = set([])
