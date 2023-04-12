@@ -46,6 +46,7 @@
 #include "src/inspector/remote-object-id.h"
 #include "src/inspector/string-util.h"
 #include "src/inspector/v8-console.h"
+#include "src/inspector/v8-debugger.h"
 #include "src/inspector/v8-inspector-impl.h"
 #include "src/inspector/v8-inspector-session-impl.h"
 #include "src/inspector/v8-stack-trace-impl.h"
@@ -250,8 +251,8 @@ class InjectedScript::ProtocolPromiseHandler {
     }
 
     std::unique_ptr<protocol::Runtime::RemoteObject> wrappedValue;
-    response = scope.injectedScript()->wrapObject(result, m_objectGroup,
-                                                  m_wrapMode, &wrappedValue);
+    response = scope.injectedScript()->wrapObject(
+        result, m_objectGroup, WrapOptions::create(m_wrapMode), &wrappedValue);
     if (!response.IsSuccess()) {
       EvaluateCallback::sendFailure(m_callback, scope.injectedScript(),
                                     response);
@@ -270,8 +271,8 @@ class InjectedScript::ProtocolPromiseHandler {
     Response response = scope.initialize();
     if (!response.IsSuccess()) return;
     std::unique_ptr<protocol::Runtime::RemoteObject> wrappedValue;
-    response = scope.injectedScript()->wrapObject(result, m_objectGroup,
-                                                  m_wrapMode, &wrappedValue);
+    response = scope.injectedScript()->wrapObject(
+        result, m_objectGroup, WrapOptions::create(m_wrapMode), &wrappedValue);
     if (!response.IsSuccess()) {
       EvaluateCallback::sendFailure(m_callback, scope.injectedScript(),
                                     response);
@@ -435,8 +436,8 @@ Response InjectedScript::getProperties(
     std::unique_ptr<RemoteObject> remoteObject;
     if (mirror.value) {
       Response response = wrapObjectMirror(
-          *mirror.value, groupName, wrapMode, v8::MaybeLocal<v8::Value>(),
-          kMaxCustomPreviewDepth, &remoteObject);
+          *mirror.value, groupName, WrapOptions::create(wrapMode),
+          v8::MaybeLocal<v8::Value>(), kMaxCustomPreviewDepth, &remoteObject);
       if (!response.IsSuccess()) return response;
       descriptor->setValue(std::move(remoteObject));
       descriptor->setWritable(mirror.writable);
@@ -582,33 +583,37 @@ void InjectedScript::releaseObject(const String16& objectId) {
 }
 
 Response InjectedScript::wrapObject(
-    v8::Local<v8::Value> value, const String16& groupName, WrapMode wrapMode,
+    v8::Local<v8::Value> value, const String16& groupName,
+    WrapOptions wrapOptions,
     std::unique_ptr<protocol::Runtime::RemoteObject>* result) {
-  return wrapObject(value, groupName, wrapMode, v8::MaybeLocal<v8::Value>(),
+  return wrapObject(value, groupName, wrapOptions, v8::MaybeLocal<v8::Value>(),
                     kMaxCustomPreviewDepth, result);
 }
 
 Response InjectedScript::wrapObject(
-    v8::Local<v8::Value> value, const String16& groupName, WrapMode wrapMode,
-    v8::MaybeLocal<v8::Value> customPreviewConfig, int maxCustomPreviewDepth,
+    v8::Local<v8::Value> value, const String16& groupName,
+    WrapOptions wrapOptions, v8::MaybeLocal<v8::Value> customPreviewConfig,
+    int maxCustomPreviewDepth,
     std::unique_ptr<protocol::Runtime::RemoteObject>* result) {
   v8::Local<v8::Context> context = m_context->context();
   v8::Context::Scope contextScope(context);
   std::unique_ptr<ValueMirror> mirror = ValueMirror::create(context, value);
   if (!mirror) return Response::InternalError();
-  return wrapObjectMirror(*mirror, groupName, wrapMode, customPreviewConfig,
+  return wrapObjectMirror(*mirror, groupName, wrapOptions, customPreviewConfig,
                           maxCustomPreviewDepth, result);
 }
 
 Response InjectedScript::wrapObjectMirror(
-    const ValueMirror& mirror, const String16& groupName, WrapMode wrapMode,
-    v8::MaybeLocal<v8::Value> customPreviewConfig, int maxCustomPreviewDepth,
+    const ValueMirror& mirror, const String16& groupName,
+    WrapOptions wrapOptions, v8::MaybeLocal<v8::Value> customPreviewConfig,
+    int maxCustomPreviewDepth,
     std::unique_ptr<protocol::Runtime::RemoteObject>* result) {
   int customPreviewEnabled = m_customPreviewEnabled;
   int sessionId = m_sessionId;
   v8::Local<v8::Context> context = m_context->context();
   v8::Context::Scope contextScope(context);
-  Response response = mirror.buildRemoteObject(context, wrapMode, result);
+  Response response =
+      mirror.buildRemoteObject(context, wrapOptions.mode, result);
   if (!response.IsSuccess()) return response;
   v8::Local<v8::Value> value = mirror.v8Value();
   response = bindRemoteObjectIfNeeded(sessionId, context, value, groupName,
@@ -621,8 +626,8 @@ Response InjectedScript::wrapObjectMirror(
                           &customPreview);
     if (customPreview) (*result)->setCustomPreview(std::move(customPreview));
   }
-  if (wrapMode == WrapMode::kGenerateWebDriverValue) {
-    int maxDepth = 1;
+  if (wrapOptions.mode == WrapMode::kGenerateWebDriverValue) {
+    int maxDepth = wrapOptions.serializationOptinons.maxObjectDepth;
     std::unique_ptr<protocol::Runtime::WebDriverValue> webDriverValue =
         mirror.buildWebDriverValue(context, maxDepth);
     if (!response.IsSuccess()) return response;
@@ -645,7 +650,7 @@ std::unique_ptr<protocol::Runtime::RemoteObject> InjectedScript::wrapTable(
 
   std::unique_ptr<RemoteObject> remoteObject;
   Response response =
-      wrapObject(table, "console", WrapMode::kNoPreview, &remoteObject);
+      wrapObject(table, "console", WrapOptions::NoPreview(), &remoteObject);
   if (!remoteObject || !response.IsSuccess()) return nullptr;
 
   auto mirror = ValueMirror::create(context, table);
@@ -697,7 +702,7 @@ std::unique_ptr<protocol::Runtime::RemoteObject> InjectedScript::wrapTable(
 
 void InjectedScript::addPromiseCallback(
     V8InspectorSessionImpl* session, v8::MaybeLocal<v8::Value> value,
-    const String16& objectGroup, WrapMode wrapMode, bool replMode,
+    const String16& objectGroup, WrapOptions wrapOptions, bool replMode,
     bool throwOnSideEffect, std::shared_ptr<EvaluateCallback> callback) {
   m_evaluateCallbacks.insert(callback);
   // After stashing the shared_ptr in `m_evaluateCallback`, we reset `callback`.
@@ -717,7 +722,7 @@ void InjectedScript::addPromiseCallback(
                                       v8::MicrotasksScope::kRunMicrotasks);
   ProtocolPromiseHandler::add(session, m_context->context(),
                               value.ToLocalChecked(), m_context->contextId(),
-                              objectGroup, wrapMode, replMode,
+                              objectGroup, wrapOptions.mode, replMode,
                               throwOnSideEffect, weak_callback);
   // Do not add any code here! `this` might be invalid.
   // `ProtocolPromiseHandler::add` calls into JS which could kill this
@@ -835,8 +840,8 @@ Response InjectedScript::addExceptionToDetails(
   std::unique_ptr<protocol::Runtime::RemoteObject> wrapped;
   Response response =
       wrapObject(exception, objectGroup,
-                 exception->IsNativeError() ? WrapMode::kNoPreview
-                                            : WrapMode::kWithPreview,
+                 exception->IsNativeError() ? WrapOptions::NoPreview()
+                                            : WrapOptions::WithPreview(),
                  &wrapped);
   if (!response.IsSuccess()) return response;
   exceptionDetails->setException(std::move(wrapped));
@@ -896,14 +901,16 @@ Response InjectedScript::createExceptionDetails(
 
 Response InjectedScript::wrapEvaluateResult(
     v8::MaybeLocal<v8::Value> maybeResultValue, const v8::TryCatch& tryCatch,
-    const String16& objectGroup, WrapMode wrapMode, bool throwOnSideEffect,
+    const String16& objectGroup, WrapOptions wrapOptions,
+    bool throwOnSideEffect,
     std::unique_ptr<protocol::Runtime::RemoteObject>* result,
     Maybe<protocol::Runtime::ExceptionDetails>* exceptionDetails) {
   v8::Local<v8::Value> resultValue;
   if (!tryCatch.HasCaught()) {
     if (!maybeResultValue.ToLocal(&resultValue))
       return Response::InternalError();
-    Response response = wrapObject(resultValue, objectGroup, wrapMode, result);
+    Response response =
+        wrapObject(resultValue, objectGroup, wrapOptions, result);
     if (!response.IsSuccess()) return response;
     if (objectGroup == "console") {
       m_lastEvaluationResult.Reset(m_context->isolate(), resultValue);
@@ -920,8 +927,8 @@ Response InjectedScript::wrapEvaluateResult(
     }
     Response response =
         wrapObject(exception, objectGroup,
-                   exception->IsNativeError() ? WrapMode::kNoPreview
-                                              : WrapMode::kWithPreview,
+                   exception->IsNativeError() ? WrapOptions::NoPreview()
+                                              : WrapOptions::WithPreview(),
                    result);
     if (!response.IsSuccess()) return response;
     // We send exception in result for compatibility reasons, even though it's

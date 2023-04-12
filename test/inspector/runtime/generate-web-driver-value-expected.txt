@@ -2,36 +2,62 @@ RemoteObject.webDriverValue
 
 Running test: PrimitiveValue
 testing expression: undefined
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : undefined
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : undefined
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : undefined
+}
+Runtime.callFunctionOn resultSerializationOptions
 {
     type : undefined
 }
 testing expression: null
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : null
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : null
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : null
+}
+Runtime.callFunctionOn resultSerializationOptions
 {
     type : null
 }
 testing expression: 'foo'
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : string
     value : foo
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : string
+    value : foo
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : string
+    value : foo
+}
+Runtime.callFunctionOn resultSerializationOptions
 {
     type : string
     value : foo
 }
 testing expression: [true, false]
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : array
     value : [
@@ -45,7 +71,35 @@ Runtime.evaluate
         }
     ]
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : array
+    value : [
+        [0] : {
+            type : boolean
+            value : true
+        }
+        [1] : {
+            type : boolean
+            value : false
+        }
+    ]
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : array
+    value : [
+        [0] : {
+            type : boolean
+            value : true
+        }
+        [1] : {
+            type : boolean
+            value : false
+        }
+    ]
+}
+Runtime.callFunctionOn resultSerializationOptions
 {
     type : array
     value : [
@@ -62,7 +116,7 @@ Runtime.callFunctionOn
 
 Running test: Number
 testing expression: [123, 0.56, -0, +Infinity, -Infinity, NaN]
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : array
     value : [
@@ -92,7 +146,67 @@ Runtime.evaluate
         }
     ]
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : 123
+        }
+        [1] : {
+            type : number
+            value : 0.56
+        }
+        [2] : {
+            type : number
+            value : -0
+        }
+        [3] : {
+            type : number
+            value : Infinity
+        }
+        [4] : {
+            type : number
+            value : -Infinity
+        }
+        [5] : {
+            type : number
+            value : NaN
+        }
+    ]
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : 123
+        }
+        [1] : {
+            type : number
+            value : 0.56
+        }
+        [2] : {
+            type : number
+            value : -0
+        }
+        [3] : {
+            type : number
+            value : Infinity
+        }
+        [4] : {
+            type : number
+            value : -Infinity
+        }
+        [5] : {
+            type : number
+            value : NaN
+        }
+    ]
+}
+Runtime.callFunctionOn resultSerializationOptions
 {
     type : array
     value : [
@@ -125,7 +239,7 @@ Runtime.callFunctionOn
 
 Running test: BigInt
 testing expression: [123n, 1234567890n]
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : array
     value : [
@@ -139,7 +253,35 @@ Runtime.evaluate
         }
     ]
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : array
+    value : [
+        [0] : {
+            type : bigint
+            value : 123
+        }
+        [1] : {
+            type : bigint
+            value : 1234567890
+        }
+    ]
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : array
+    value : [
+        [0] : {
+            type : bigint
+            value : 123
+        }
+        [1] : {
+            type : bigint
+            value : 1234567890
+        }
+    ]
+}
+Runtime.callFunctionOn resultSerializationOptions
 {
     type : array
     value : [
@@ -156,18 +298,26 @@ Runtime.callFunctionOn
 
 Running test: Symbol
 testing expression: Symbol('foo')
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : symbol
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : symbol
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : symbol
+}
+Runtime.callFunctionOn resultSerializationOptions
 {
     type : symbol
 }
 
 Running test: Function
 testing expression: [function qwe(){}, ()=>{}]
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : array
     value : [
@@ -179,7 +329,31 @@ Runtime.evaluate
         }
     ]
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : array
+    value : [
+        [0] : {
+            type : function
+        }
+        [1] : {
+            type : function
+        }
+    ]
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : array
+    value : [
+        [0] : {
+            type : function
+        }
+        [1] : {
+            type : function
+        }
+    ]
+}
+Runtime.callFunctionOn resultSerializationOptions
 {
     type : array
     value : [
@@ -194,7 +368,7 @@ Runtime.callFunctionOn
 
 Running test: Array
 testing expression: [1,2,undefined]
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : array
     value : [
@@ -211,7 +385,41 @@ Runtime.evaluate
         }
     ]
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : 1
+        }
+        [1] : {
+            type : number
+            value : 2
+        }
+        [2] : {
+            type : undefined
+        }
+    ]
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : 1
+        }
+        [1] : {
+            type : number
+            value : 2
+        }
+        [2] : {
+            type : undefined
+        }
+    ]
+}
+Runtime.callFunctionOn resultSerializationOptions
 {
     type : array
     value : [
@@ -229,7 +437,7 @@ Runtime.callFunctionOn
     ]
 }
 testing expression: new Array(1,2,undefined)
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : array
     value : [
@@ -246,7 +454,41 @@ Runtime.evaluate
         }
     ]
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : 1
+        }
+        [1] : {
+            type : number
+            value : 2
+        }
+        [2] : {
+            type : undefined
+        }
+    ]
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : 1
+        }
+        [1] : {
+            type : number
+            value : 2
+        }
+        [2] : {
+            type : undefined
+        }
+    ]
+}
+Runtime.callFunctionOn resultSerializationOptions
 {
     type : array
     value : [
@@ -266,7 +508,7 @@ Runtime.callFunctionOn
 
 Running test: RegExp
 testing expression: [new RegExp('ab+c'), new RegExp('ab+c', 'ig')]
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : array
     value : [
@@ -285,7 +527,45 @@ Runtime.evaluate
         }
     ]
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : array
+    value : [
+        [0] : {
+            type : regexp
+            value : {
+                pattern : ab+c
+            }
+        }
+        [1] : {
+            type : regexp
+            value : {
+                flags : gi
+                pattern : ab+c
+            }
+        }
+    ]
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : array
+    value : [
+        [0] : {
+            type : regexp
+            value : {
+                pattern : ab+c
+            }
+        }
+        [1] : {
+            type : regexp
+            value : {
+                flags : gi
+                pattern : ab+c
+            }
+        }
+    ]
+}
+Runtime.callFunctionOn resultSerializationOptions
 {
     type : array
     value : [
@@ -307,34 +587,64 @@ Runtime.callFunctionOn
 
 Running test: Date
 testing expression: new Date('Thu Apr 07 2022 16:17:18 GMT')
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : date
     value : 2022-04-07T16:17:18.000Z
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : date
+    value : 2022-04-07T16:17:18.000Z
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : date
+    value : 2022-04-07T16:17:18.000Z
+}
+Runtime.callFunctionOn resultSerializationOptions
 {
     type : date
     value : 2022-04-07T16:17:18.000Z
 }
 testing expression: new Date('Thu Apr 07 2022 16:17:18 GMT+1100')
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : date
     value : 2022-04-07T05:17:18.000Z
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : date
+    value : 2022-04-07T05:17:18.000Z
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : date
+    value : 2022-04-07T05:17:18.000Z
+}
+Runtime.callFunctionOn resultSerializationOptions
 {
     type : date
     value : 2022-04-07T05:17:18.000Z
 }
 testing expression: new Date('Thu Apr 07 2022 16:17:18 GMT-1100')
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : date
     value : 2022-04-08T03:17:18.000Z
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : date
+    value : 2022-04-08T03:17:18.000Z
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : date
+    value : 2022-04-08T03:17:18.000Z
+}
+Runtime.callFunctionOn resultSerializationOptions
 {
     type : date
     value : 2022-04-08T03:17:18.000Z
@@ -342,7 +652,7 @@ Runtime.callFunctionOn
 
 Running test: Error
 testing expression: [new Error(), new Error('qwe')]
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : array
     value : [
@@ -354,7 +664,31 @@ Runtime.evaluate
         }
     ]
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : array
+    value : [
+        [0] : {
+            type : error
+        }
+        [1] : {
+            type : error
+        }
+    ]
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : array
+    value : [
+        [0] : {
+            type : error
+        }
+        [1] : {
+            type : error
+        }
+    ]
+}
+Runtime.callFunctionOn resultSerializationOptions
 {
     type : array
     value : [
@@ -369,7 +703,7 @@ Runtime.callFunctionOn
 
 Running test: Map
 testing expression: new Map([['keyString1', {valueObject1: 1}], [{keyObject2: 2}, 'valueString2'], ['keyString3', new Array()]])
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : map
     value : [
@@ -396,7 +730,54 @@ Runtime.evaluate
         ]
     ]
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : map
+    value : [
+        [0] : [
+            [0] : keyString1
+            [1] : {
+                type : object
+                value : [
+                    [0] : [
+                        [0] : valueObject1
+                        [1] : {
+                            type : number
+                            value : 1
+                        }
+                    ]
+                ]
+            }
+        ]
+        [1] : [
+            [0] : {
+                type : object
+                value : [
+                    [0] : [
+                        [0] : keyObject2
+                        [1] : {
+                            type : number
+                            value : 2
+                        }
+                    ]
+                ]
+            }
+            [1] : {
+                type : string
+                value : valueString2
+            }
+        ]
+        [2] : [
+            [0] : keyString3
+            [1] : {
+                type : array
+                value : [
+                ]
+            }
+        ]
+    ]
+}
+Runtime.callFunctionOn generateWebDriverValue
 {
     type : map
     value : [
@@ -419,6 +800,53 @@ Runtime.callFunctionOn
             [0] : keyString3
             [1] : {
                 type : array
+            }
+        ]
+    ]
+}
+Runtime.callFunctionOn resultSerializationOptions
+{
+    type : map
+    value : [
+        [0] : [
+            [0] : keyString1
+            [1] : {
+                type : object
+                value : [
+                    [0] : [
+                        [0] : valueObject1
+                        [1] : {
+                            type : number
+                            value : 1
+                        }
+                    ]
+                ]
+            }
+        ]
+        [1] : [
+            [0] : {
+                type : object
+                value : [
+                    [0] : [
+                        [0] : keyObject2
+                        [1] : {
+                            type : number
+                            value : 2
+                        }
+                    ]
+                ]
+            }
+            [1] : {
+                type : string
+                value : valueString2
+            }
+        ]
+        [2] : [
+            [0] : keyString3
+            [1] : {
+                type : array
+                value : [
+                ]
             }
         ]
     ]
@@ -426,18 +854,26 @@ Runtime.callFunctionOn
 
 Running test: WeakMap
 testing expression: new WeakMap([[{valueObject1: 1}, 'keyString1'],[{valueObject2: 2}, 'keyString2']])
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : weakmap
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : weakmap
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : weakmap
+}
+Runtime.callFunctionOn resultSerializationOptions
 {
     type : weakmap
 }
 
 Running test: Set
 testing expression: new Set([{valueObject1: 1}, 'valueString2', new Array(), undefined])
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : set
     value : [
@@ -456,7 +892,37 @@ Runtime.evaluate
         }
     ]
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : set
+    value : [
+        [0] : {
+            type : object
+            value : [
+                [0] : [
+                    [0] : valueObject1
+                    [1] : {
+                        type : number
+                        value : 1
+                    }
+                ]
+            ]
+        }
+        [1] : {
+            type : string
+            value : valueString2
+        }
+        [2] : {
+            type : array
+            value : [
+            ]
+        }
+        [3] : {
+            type : undefined
+        }
+    ]
+}
+Runtime.callFunctionOn generateWebDriverValue
 {
     type : set
     value : [
@@ -469,6 +935,36 @@ Runtime.callFunctionOn
         }
         [2] : {
             type : array
+        }
+        [3] : {
+            type : undefined
+        }
+    ]
+}
+Runtime.callFunctionOn resultSerializationOptions
+{
+    type : set
+    value : [
+        [0] : {
+            type : object
+            value : [
+                [0] : [
+                    [0] : valueObject1
+                    [1] : {
+                        type : number
+                        value : 1
+                    }
+                ]
+            ]
+        }
+        [1] : {
+            type : string
+            value : valueString2
+        }
+        [2] : {
+            type : array
+            value : [
+            ]
         }
         [3] : {
             type : undefined
@@ -478,62 +974,102 @@ Runtime.callFunctionOn
 
 Running test: Weakset
 testing expression: new WeakSet([{valueObject1: 1}, {valueObject2: 2}])
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : weakset
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : weakset
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : weakset
+}
+Runtime.callFunctionOn resultSerializationOptions
 {
     type : weakset
 }
 
 Running test: Proxy
 testing expression: new Proxy({}, ()=>{})
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : proxy
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : proxy
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : proxy
+}
+Runtime.callFunctionOn resultSerializationOptions
 {
     type : proxy
 }
 
 Running test: Promise
 testing expression: new Promise(()=>{})
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : promise
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : promise
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : promise
+}
+Runtime.callFunctionOn resultSerializationOptions
 {
     type : promise
 }
 
 Running test: Typedarray
 testing expression: new Uint16Array()
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : typedarray
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : typedarray
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : typedarray
+}
+Runtime.callFunctionOn resultSerializationOptions
 {
     type : typedarray
 }
 
 Running test: ArrayBuffer
 testing expression: new ArrayBuffer()
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : arraybuffer
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
+{
+    type : arraybuffer
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : arraybuffer
+}
+Runtime.callFunctionOn resultSerializationOptions
 {
     type : arraybuffer
 }
 
 Running test: Object
 testing expression: {nullKey: null, stringKey: 'foo',boolKey: true,numberKey: 123,bigintKey: 123n,symbolKey: Symbol('foo'),functionKey: () => {},arrayKey:[1],undefinedKey:undefined}
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : object
     value : [
@@ -597,7 +1133,7 @@ Runtime.evaluate
         ]
     ]
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
 {
     type : object
     value : [
@@ -651,6 +1187,146 @@ Runtime.callFunctionOn
             [0] : arrayKey
             [1] : {
                 type : array
+                value : [
+                    [0] : {
+                        type : number
+                        value : 1
+                    }
+                ]
+            }
+        ]
+        [8] : [
+            [0] : undefinedKey
+            [1] : {
+                type : undefined
+            }
+        ]
+    ]
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : object
+    value : [
+        [0] : [
+            [0] : nullKey
+            [1] : {
+                type : null
+            }
+        ]
+        [1] : [
+            [0] : stringKey
+            [1] : {
+                type : string
+                value : foo
+            }
+        ]
+        [2] : [
+            [0] : boolKey
+            [1] : {
+                type : boolean
+                value : true
+            }
+        ]
+        [3] : [
+            [0] : numberKey
+            [1] : {
+                type : number
+                value : 123
+            }
+        ]
+        [4] : [
+            [0] : bigintKey
+            [1] : {
+                type : bigint
+                value : 123
+            }
+        ]
+        [5] : [
+            [0] : symbolKey
+            [1] : {
+                type : symbol
+            }
+        ]
+        [6] : [
+            [0] : functionKey
+            [1] : {
+                type : function
+            }
+        ]
+        [7] : [
+            [0] : arrayKey
+            [1] : {
+                type : array
+            }
+        ]
+        [8] : [
+            [0] : undefinedKey
+            [1] : {
+                type : undefined
+            }
+        ]
+    ]
+}
+Runtime.callFunctionOn resultSerializationOptions
+{
+    type : object
+    value : [
+        [0] : [
+            [0] : nullKey
+            [1] : {
+                type : null
+            }
+        ]
+        [1] : [
+            [0] : stringKey
+            [1] : {
+                type : string
+                value : foo
+            }
+        ]
+        [2] : [
+            [0] : boolKey
+            [1] : {
+                type : boolean
+                value : true
+            }
+        ]
+        [3] : [
+            [0] : numberKey
+            [1] : {
+                type : number
+                value : 123
+            }
+        ]
+        [4] : [
+            [0] : bigintKey
+            [1] : {
+                type : bigint
+                value : 123
+            }
+        ]
+        [5] : [
+            [0] : symbolKey
+            [1] : {
+                type : symbol
+            }
+        ]
+        [6] : [
+            [0] : functionKey
+            [1] : {
+                type : function
+            }
+        ]
+        [7] : [
+            [0] : arrayKey
+            [1] : {
+                type : array
+                value : [
+                    [0] : {
+                        type : number
+                        value : 1
+                    }
+                ]
             }
         ]
         [8] : [
@@ -662,7 +1338,7 @@ Runtime.callFunctionOn
     ]
 }
 testing expression: {key_level_1: {key_level_2: {key_level_3: 'value_level_3'}}}
-Runtime.evaluate
+Runtime.evaluate generateWebDriverValue
 {
     type : object
     value : [
@@ -674,7 +1350,7 @@ Runtime.evaluate
         ]
     ]
 }
-Runtime.callFunctionOn
+Runtime.evaluate resultSerializationOptions
 {
     type : object
     value : [
@@ -682,6 +1358,64 @@ Runtime.callFunctionOn
             [0] : key_level_1
             [1] : {
                 type : object
+                value : [
+                    [0] : [
+                        [0] : key_level_2
+                        [1] : {
+                            type : object
+                            value : [
+                                [0] : [
+                                    [0] : key_level_3
+                                    [1] : {
+                                        type : string
+                                        value : value_level_3
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+        ]
+    ]
+}
+Runtime.callFunctionOn generateWebDriverValue
+{
+    type : object
+    value : [
+        [0] : [
+            [0] : key_level_1
+            [1] : {
+                type : object
+            }
+        ]
+    ]
+}
+Runtime.callFunctionOn resultSerializationOptions
+{
+    type : object
+    value : [
+        [0] : [
+            [0] : key_level_1
+            [1] : {
+                type : object
+                value : [
+                    [0] : [
+                        [0] : key_level_2
+                        [1] : {
+                            type : object
+                            value : [
+                                [0] : [
+                                    [0] : key_level_3
+                                    [1] : {
+                                        type : string
+                                        value : value_level_3
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
             }
         ]
     ]
