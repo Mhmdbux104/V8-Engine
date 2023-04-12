@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad16b73_d4651a2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-12T11:53:42Z",
+      "side": 1,
+      "message": "lgtm, all remaining comments are optional.",
+      "revId": "2b184582c10413518295660945c18a8c26631b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d405346_f424c35b",
+        "filename": "src/ast/variables.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-12T11:53:42Z",
+      "side": 1,
+      "message": "optional: this could be passed by ref/ptr instead of mutate-and-return.",
+      "range": {
+        "startLine": 199,
+        "startChar": 2,
+        "endLine": 199,
+        "endChar": 17
+      },
+      "revId": "2b184582c10413518295660945c18a8c26631b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5d86377_f910d98a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2153,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-12T11:53:42Z",
+      "side": 1,
+      "message": "these clauses linearly dominate each other -- you probably want a `Branch` without a `HoleCheckElisionScope` for them (or a `merge_elider.Merge(this)` method that you call at the end of the loop)",
+      "range": {
+        "startLine": 2153,
+        "startChar": 6,
+        "endLine": 2153,
+        "endChar": 69
+      },
+      "revId": "2b184582c10413518295660945c18a8c26631b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b50d706_ff1c136e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2203,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-12T11:53:42Z",
+      "side": 1,
+      "message": "if there\u0027s a default clause, could clauses be branches of a HoleCheckElisionMergeScope too? I\u0027m thinking something like\n\n```\nlet x;\nswitch (foo) {\n   case 1: x \u003d 5; break;\n   default: x \u003d 0; break;\n}\nx;\n```",
+      "range": {
+        "startLine": 2203,
+        "startChar": 4,
+        "endLine": 2203,
+        "endChar": 25
+      },
+      "revId": "2b184582c10413518295660945c18a8c26631b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

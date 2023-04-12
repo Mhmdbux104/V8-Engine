@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cbdefbe_311cd01e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1740,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-12T11:53:42Z",
+      "side": 0,
+      "message": "optional: maybe we could keep the unconditional `Then` by making the `Else` branch elider unconditional:\n\n```\n    HoleCheckElisionMergeScope merge_elider(this);\n    {\n      HoleCheckElisionMergeScope::Branch branch_elider(merge_elider);\n      conditional_builder.Then();\n      Visit(stmt-\u003ethen_statement());\n    }\n    {\n      HoleCheckElisionMergeScope::Branch branch_elider(merge_elider);\n      if (stmt-\u003eHasElseStatement()) {\n        conditional_builder.JumpToEnd();\n        conditional_builder.Else();\n        Visit(stmt-\u003eelse_statement());\n      }\n    }\n ```",
+      "range": {
+        "startLine": 1740,
+        "startChar": 4,
+        "endLine": 1740,
+        "endChar": 31
+      },
+      "revId": "2d09c006cc9dc91f3ee58ac89357642144d4ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
