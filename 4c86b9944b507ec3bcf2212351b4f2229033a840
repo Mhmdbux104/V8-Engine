@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "659158c3_dc549db4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-12T10:04:28Z",
+      "side": 1,
+      "message": "After communicating offline with Jake, I\u0027m taking over landing this.\nPatchset #4 contains my proposed changes (see comments), now slightly outdated.\nRebase, and more changes are about to follow, so please don\u0027t review this yet.",
+      "revId": "4c86b9944b507ec3bcf2212351b4f2229033a840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

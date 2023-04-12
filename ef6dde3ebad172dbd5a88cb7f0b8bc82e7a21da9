@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a2fadf_f043d80f",
+        "filename": "src/api/api-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-12T10:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "015ebdbe_737722e1",
+      "range": {
+        "startLine": 141,
+        "startChar": 16,
+        "endLine": 141,
+        "endChar": 22
+      },
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc5db3bd_a71b0bfc",
@@ -71,6 +95,24 @@
       "writtenOn": "2023-03-22T17:41:20Z",
       "side": 1,
       "message": "`Handle::New` suggests that a new handle will be constructed, which is not the case `#ifndef CSS`. Here we only want to guide C++\u0027s type system (as you did above). Let\u0027s use:\n```\ni::Handle\u003ci::Object\u003e{Utils::OpenHandle(*(host_defined_options))}\n```\nThe same below and in all places where this variant of `Handle::New` is used.",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b269e9e9_a03eede8",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2677,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-12T10:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc5db3bd_a71b0bfc",
       "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +157,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d33fc6b5_d6aadc2e",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-12T10:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c48c7ef3_9b5e5514",
+      "range": {
+        "startLine": 102,
+        "startChar": 7,
+        "endLine": 102,
+        "endChar": 13
+      },
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8db9d82_8d6669a5",
@@ -128,6 +194,24 @@
       "writtenOn": "2023-03-22T17:41:20Z",
       "side": 1,
       "message": "If we don\u0027t need to introduce `DirectObjectSlot` for other reasons, this could simply be:\n```\n  T::cast(Object(that.address()));\n```",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "144f0a19_4c9e933b",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-12T10:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8db9d82_8d6669a5",
       "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -149,6 +233,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09efc4cc_dbb9fb93",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-12T10:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83044ab6_4ce54705",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86a612d7_402c83d7",
@@ -162,6 +264,24 @@
       "writtenOn": "2023-03-22T17:41:20Z",
       "side": 1,
       "message": "This could also be made private, publicly replaced by the constructor (above) that invokes it.",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eba0d8b1_91c74093",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-12T10:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86a612d7_402c83d7",
       "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -183,6 +303,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de66b35_bb98e63f",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-12T10:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02168824_74e408e8",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6f0a30e_c02c5dce",
@@ -196,6 +334,24 @@
       "writtenOn": "2023-03-22T17:41:20Z",
       "side": 1,
       "message": "Why is this necessary?",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65fbf2f3_dd4703f5",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-12T10:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6f0a30e_c02c5dce",
       "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -217,6 +373,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9e66318_91d41680",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-12T10:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77e074cb_7ad6cb7e",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e35eab05_c2963068",
@@ -234,6 +408,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f2e7627_bbe1c555",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-12T10:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e35eab05_c2963068",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "887c1504_75ddfbb6",
@@ -247,6 +439,24 @@
       "writtenOn": "2023-03-22T17:41:20Z",
       "side": 1,
       "message": "Why does this one have a different implementation from the others?\nI expected that these would be:\n```\nV8_INLINE DirectHandle(T object, Isolate* isolate) : DirectHandle(object) {};\n```\nand so on. The first one could either have the `base::bit_cast`, or be implemented in `handles-inl.h` as it is now.",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61edd94_d591835a",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-12T10:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "887c1504_75ddfbb6",
       "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -285,6 +495,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f24b29c8_5c69b2af",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-12T10:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6581195d_27b6fd05",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b2c8a6d_1e5c2a17",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-12T10:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d090762b_c07a01bc",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "958b6883_bf9db06b",
@@ -302,6 +548,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc99b7d_23b4136f",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-12T10:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "958b6883_bf9db06b",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da414d55_007376f7",
@@ -315,6 +579,24 @@
       "writtenOn": "2023-03-22T17:41:20Z",
       "side": 1,
       "message": "There used to be a `SLOW_DCHECK(IsDereferenceAllowed())` that has been deleted.\nI am not sure if we want it for direct handles.\n\nAlso, there\u0027s a comment in `Handle\u003cT\u003e::operator*` about the unchecked cast, we should probably repeat it here.",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccd4a70a_5fb806a1",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-12T10:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da414d55_007376f7",
       "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -349,6 +631,24 @@
       "writtenOn": "2023-03-22T17:41:20Z",
       "side": 1,
       "message": "Is this class expected to be useful in general?\nATM, it\u0027s only used in the implementation of `Handle::cast` and `DirectHandle::cast`.\nIf yes, it should probably be `#ifdef CSS`.",
+      "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8277962_74baba13",
+        "filename": "src/objects/slots.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-12T10:04:28Z",
+      "side": 1,
+      "message": "I\u0027m deleting this. Let\u0027s re-introduce it if it\u0027s really needed.",
+      "parentUuid": "c488db65_156c5e78",
       "revId": "ef6dde3ebad172dbd5a88cb7f0b8bc82e7a21da9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -16,6 +16,24 @@
       "message": "I suppose this `DCHECK` was deleted for some reason. When is it violated? It\u0027s probable that we\u0027re doing something wrong elsewhere, if we pass an unaligned slot address.",
       "revId": "90628ae33d880b51dbdc2ab59a67177d12f8121a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9cfdc72_03c926c8",
+        "filename": "src/objects/slots.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-12T10:04:28Z",
+      "side": 0,
+      "message": "Not relevant anymore.",
+      "parentUuid": "78e16937_6bcfe1fa",
+      "revId": "90628ae33d880b51dbdc2ab59a67177d12f8121a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
