@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "53d630fa_7858ef05",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3593,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-12T09:08:32Z",
+      "side": 1,
+      "message": "Yeah, we can for object literal initialisation (the previous value is the uninitialised sentinel).",
+      "parentUuid": "7ff7195b_478a7efa",
+      "range": {
+        "startLine": 3593,
+        "startChar": 6,
+        "endLine": 3593,
+        "endChar": 41
+      },
+      "revId": "e7618b5a7628cd01461d8595c9009a44e3a36dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2974b8ec_6d770a5a",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 1
@@ -71,6 +95,30 @@
       "writtenOn": "2023-04-12T07:33:10Z",
       "side": 1,
       "message": "I am more fan of Optional\u003cValueNode\u003e, but it is a matter of style! :)\nActually in a weird way, even ReduceResult could be used here.",
+      "range": {
+        "startLine": 3621,
+        "startChar": 0,
+        "endLine": 3621,
+        "endChar": 4
+      },
+      "revId": "e7618b5a7628cd01461d8595c9009a44e3a36dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d60f2fc_e085b2cd",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3621,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-12T09:08:32Z",
+      "side": 1,
+      "message": "you know, ReduceResult is probably the right choice here, in case we wanted to deopt or something if something happened.",
+      "parentUuid": "2974b8ec_6d770a5a",
       "range": {
         "startLine": 3621,
         "startChar": 0,
