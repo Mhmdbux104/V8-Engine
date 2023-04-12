@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdfc76e6_eae897e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-12T10:37:49Z",
+      "side": 1,
+      "message": "The last patchset #7 contains a few additional fixes which are necessary, in order to keep the tests passing on the CSS bot.\n\nMost importantly, it changes the return type of `Utils::OpenHandle` back to `Handle`, unless the compile-time flag for direct locals is used. IMO, we are not\nyet mature enough to use DirectHandles by default when the compile-time flag for conservative stack scanning is enabled. Implicit conversion from DirectHandles to Handles is problematic in some cases, because of two reasons:\n\n1. It requires that a handle scope is in place when converting. This is not necessarily true when we have a local that points to an eternal object, or a local that is obtained during a fast API call.\n2. It increases the total number of handles, which breaks many unittests and cctests whose purpose is exactly to count how many handles are used.\n\nPTAL.",
+      "revId": "ddec8632db6b7bb4226fd97848ff248c69aa9fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
