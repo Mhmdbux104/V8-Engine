@@ -256,11 +256,19 @@ Node* WasmGraphAssembler::LoadFixedArrayLengthAsSmi(Node* fixed_array) {
 
 Node* WasmGraphAssembler::LoadFixedArrayElement(Node* fixed_array,
                                                 Node* index_intptr,
+                                                int element_size,
                                                 MachineType type) {
+  DCHECK_EQ(element_size, ElementSizeInBytes(type.representation()));
   Node* offset = IntAdd(
-      IntMul(index_intptr, IntPtrConstant(kTaggedSize)),
+      IntMul(index_intptr, IntPtrConstant(element_size)),
       IntPtrConstant(wasm::ObjectAccess::ToTagged(FixedArray::kHeaderSize)));
   return LoadFromObject(type, fixed_array, offset);
+}
+
+Node* WasmGraphAssembler::LoadFixedArrayElement(Node* fixed_array,
+                                                Node* index_intptr,
+                                                MachineType type) {
+  return LoadFixedArrayElement(fixed_array, index_intptr, kTaggedSize, type);
 }
 
 Node* WasmGraphAssembler::LoadWeakArrayListElement(Node* fixed_array,

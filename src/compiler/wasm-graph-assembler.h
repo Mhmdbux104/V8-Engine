@@ -180,6 +180,10 @@ class WasmGraphAssembler : public GraphAssembler {
   Node* LoadFixedArrayLengthAsSmi(Node* fixed_array);
 
   Node* LoadFixedArrayElement(Node* fixed_array, Node* index_intptr,
+                              int element_size,
+                              MachineType type = MachineType::AnyTagged());
+
+  Node* LoadFixedArrayElement(Node* fixed_array, Node* index_intptr,
                               MachineType type = MachineType::AnyTagged());
 
   Node* LoadImmutableFixedArrayElement(
