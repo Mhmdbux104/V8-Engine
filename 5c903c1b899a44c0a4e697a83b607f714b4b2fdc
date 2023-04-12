@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73531f1e_1aafce69",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3475,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-04-12T08:24:05Z",
+      "side": 1,
+      "message": "Indeed, added and renamed the node (to be more explicit since these names are also used in TF).",
+      "parentUuid": "35cb4a20_792e8ce2",
+      "range": {
+        "startLine": 3475,
+        "startChar": 32,
+        "endLine": 3475,
+        "endChar": 53
+      },
+      "revId": "5c903c1b899a44c0a4e697a83b607f714b4b2fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42a50580_fe7e720c",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-11T13:09:50Z",
       "side": 1,
       "message": "this can deopt -- we need to do it before growing the array length.",
+      "range": {
+        "startLine": 3502,
+        "startChar": 23,
+        "endLine": 3502,
+        "endChar": 44
+      },
+      "revId": "5c903c1b899a44c0a4e697a83b607f714b4b2fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "119ee9a1_c153362f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3502,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-04-12T08:24:05Z",
+      "side": 1,
+      "message": "Moved to the beginning of the function.",
+      "parentUuid": "42a50580_fe7e720c",
       "range": {
         "startLine": 3502,
         "startChar": 23,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf5bbaa_632e242d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3511,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-04-12T08:24:05Z",
+      "side": 1,
+      "message": "This is okay now after Darius rework. Also moved the CheckSmi up before any JS side effects.",
+      "parentUuid": "f19edd4f_b0f4554d",
+      "range": {
+        "startLine": 3511,
+        "startChar": 17,
+        "endLine": 3511,
+        "endChar": 49
+      },
+      "revId": "5c903c1b899a44c0a4e697a83b607f714b4b2fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa034565_4823703d",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-04-11T13:09:50Z",
       "side": 1,
       "message": "worth adding an assert that this is in Smi range? I guess it\u0027s all implied by the code above...",
+      "range": {
+        "startLine": 2454,
+        "startChar": 29,
+        "endLine": 2454,
+        "endChar": 53
+      },
+      "revId": "5c903c1b899a44c0a4e697a83b607f714b4b2fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c86e30_0b3e59b5",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2454,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-04-12T08:24:05Z",
+      "side": 1,
+      "message": "imo no. it is pretty clear with the debug code above, index + 1 \u003c\u003d max_length which fits in a smi.",
+      "parentUuid": "aa034565_4823703d",
       "range": {
         "startLine": 2454,
         "startChar": 29,
