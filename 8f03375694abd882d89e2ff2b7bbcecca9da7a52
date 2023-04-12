@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "896544f9_c3bb3a98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-12T06:05:45Z",
+      "side": 1,
+      "message": "Still needs to be updated",
+      "revId": "8f03375694abd882d89e2ff2b7bbcecca9da7a52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edfff598_c51d837a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-12T06:05:45Z",
+      "side": 1,
+      "message": "Nice, thanks for the change!",
+      "revId": "8f03375694abd882d89e2ff2b7bbcecca9da7a52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
