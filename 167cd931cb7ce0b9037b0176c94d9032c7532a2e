@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56606459_91bb752d",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-04-12T21:29:06Z",
+      "side": 1,
+      "message": "Great. I\u0027ve changed all of them to lowercase.",
+      "parentUuid": "f33b2630_f61bbdb9",
+      "revId": "167cd931cb7ce0b9037b0176c94d9032c7532a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17b920bc_fddbd403",
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "We should test the case when `IteratorClose` in step f itself throws due to having an iterator whose `return()` method throws. That exception shouldn\u0027t be cause a second attempt to close the iterator.",
       "parentUuid": "626f3904_4cc82297",
+      "revId": "167cd931cb7ce0b9037b0176c94d9032c7532a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01565a48_70bd16c6",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-04-12T21:29:06Z",
+      "side": 1,
+      "message": "Got it. Done!",
+      "parentUuid": "e98bad32_34c6c2cb",
       "revId": "167cd931cb7ce0b9037b0176c94d9032c7532a2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
