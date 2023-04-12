@@ -115,6 +115,8 @@ class MaglevPhiRepresentationSelector {
 
   void UpdateNodePhiInput(CheckSmi* node, Phi* phi, int input_index,
                           const ProcessingState& state);
+  void UpdateNodePhiInput(CheckNumber* node, Phi* phi, int input_index,
+                          const ProcessingState& state);
   void UpdateNodePhiInput(StoreTaggedFieldNoWriteBarrier* node, Phi* phi,
                           int input_index, const ProcessingState& state);
   void UpdateNodePhiInput(StoreFixedArrayElementNoWriteBarrier* node, Phi* phi,

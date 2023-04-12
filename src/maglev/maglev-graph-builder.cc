@@ -5721,7 +5721,7 @@ void MaglevGraphBuilder::VisitToName() {
 }
 
 void MaglevGraphBuilder::BuildToNumberOrToNumeric(Object::Conversion mode) {
-  ValueNode* value = GetAccumulatorTagged();
+  ValueNode* value = GetAccumulatorTagged(UseReprHintRecording::kDoNotRecord);
   FeedbackSlot slot = GetSlotOperand(0);
   switch (broker()->GetFeedbackForBinaryOperation(
       compiler::FeedbackSource(feedback(), slot))) {
