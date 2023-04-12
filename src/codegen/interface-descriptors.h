@@ -136,6 +136,7 @@ namespace internal {
   V(Void)                                            \
   V(WasmFloat32ToNumber)                             \
   V(WasmFloat64ToNumber)                             \
+  V(WasmNewJSToWasmWrapper)                          \
   V(WasmSuspend)                                     \
   V(WriteBarrier)                                    \
   IF_TSAN(V, TSANLoad)                               \
@@ -2016,6 +2017,20 @@ class WasmFloat64ToNumberDescriptor final
   // We need a custom descriptor on ia32 to avoid using xmm0.
   static constexpr inline auto registers();
 #endif
+};
+
+class WasmNewJSToWasmWrapperDescriptor final
+    : public StaticCallInterfaceDescriptor<WasmNewJSToWasmWrapperDescriptor> {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kInstance, kParamBuffer, kResultJSArray)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::IntPtr(),     // result
+                                    MachineType::AnyTagged(),  // Instance
+                                    MachineType::IntPtr(),     // ParamBuffer
+                                    MachineType::AnyTagged())  // Result jsarray
+  DECLARE_DESCRIPTOR(WasmNewJSToWasmWrapperDescriptor)
+
+  static constexpr int kMaxRegisterParams = 2;
+  static constexpr inline auto registers();
 };
 
 class WasmSuspendDescriptor final

@@ -35,6 +35,15 @@ type Frame = FrameWithArguments|StubFrame;
 
 extern macro LoadFramePointer(): Frame;
 extern macro LoadParentFramePointer(): Frame;
+extern macro StackSlotPtr(constexpr int32, constexpr int32): RawPtr;
+macro StackSlotArray<T: type>(size: constexpr int32): MutableSlice<T> {
+  return unsafe::NewOffHeapMutableSlice(
+      %RawDownCast<RawPtr<T>>(StackSlotPtr(size*sizeof(T), alignof(T))), size);
+}
+macro AllocateSlice<T: type>(size: intptr): MutableSlice<T> {
+  const byteSlice = &AllocateByteArray(size * sizeof(T)).bytes;
+  return unsafe::NewMutableSlice<T>(byteSlice.object, byteSlice.offset, size);
+}
 
 // Load values from a specified frame by given offset in bytes.
 macro LoadObjectFromFrame(f: Frame, o: constexpr int32): Object {
