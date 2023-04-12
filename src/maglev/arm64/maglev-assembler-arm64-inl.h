@@ -613,6 +613,19 @@ inline void MaglevAssembler::LoadByte(Register dst, MemOperand src) {
   Ldrb(dst, src);
 }
 
+inline void MaglevAssembler::LoadCallableOrUndetectableMask(Register result,
+                                                            Register map) {
+  Ldr(result.W(), FieldMemOperand(map, Map::kBitFieldOffset));
+  And(result.W(), result.W(),
+      Immediate(Map::Bits1::IsUndetectableBit::kMask |
+                Map::Bits1::IsCallableBit::kMask));
+}
+
+inline void MaglevAssembler::LoadInstanceType(Register instance_type,
+                                              Register map) {
+  Ldrh(instance_type, FieldMemOperand(map, Map::kInstanceTypeOffset));
+}
+
 inline void MaglevAssembler::IsObjectType(Register heap_object,
                                           InstanceType type) {
   ScratchRegisterScope temps(this);

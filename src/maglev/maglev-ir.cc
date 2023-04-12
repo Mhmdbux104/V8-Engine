@@ -2967,6 +2967,79 @@ void ToString::GenerateCode(MaglevAssembler* masm,
   __ bind(&done);
 }
 
+void Typeof::SetValueLocationConstraints() {
+  UseRegister(value_input());
+  DefineAsRegister(this);
+  set_temporaries_needed(2);
+}
+void Typeof::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
+  Register value = ToRegister(value_input());
+  Register result_reg = ToRegister(result());
+  MaglevAssembler::ScratchRegisterScope temps(masm);
+  Register scratch = temps.Acquire();
+
+  ZoneLabelRef done(masm);
+
+#define MAKE_RETURN_LABEL(name)                                                \
+  Label* return_##name = __ MakeDeferredCode(                                  \
+      [](MaglevAssembler* masm, ZoneLabelRef done, Register result) {          \
+        __ Move(result,                                                        \
+                masm->compilation_info()->broker()->name##_string().object()); \
+        __ Jump(*done);                                                        \
+      },                                                                       \
+      done, result_reg);
+  MAKE_RETURN_LABEL(number);
+  MAKE_RETURN_LABEL(function);
+  MAKE_RETURN_LABEL(undefined);
+  MAKE_RETURN_LABEL(object);
+  MAKE_RETURN_LABEL(string);
+  MAKE_RETURN_LABEL(bigint);
+  MAKE_RETURN_LABEL(symbol);
+#undef MAKE_RETURN_LABEL
+
+  Label* is_oddball = __ MakeDeferredCode(
+      [](MaglevAssembler* masm, ZoneLabelRef done, Register result,
+         Register value) {
+        __ LoadTaggedField(result, value, Oddball::kTypeOfOffset);
+        __ Jump(*done);
+      },
+      done, result_reg, value);
+
+  __ JumpIfSmi(value, return_number);
+  __ CompareMapWithRoot(value, RootIndex::kHeapNumberMap, scratch);
+  __ JumpIf(kEqual, return_number);
+
+  Register map = temps.Acquire();
+  __ LoadMap(map, value);
+
+  Register instance_type = scratch;
+  __ LoadInstanceType(instance_type, map);
+  __ CompareInt32AndJumpIf(instance_type, ODDBALL_TYPE, kEqual, is_oddball);
+
+  Register callable_or_undetectable_mask = map;
+  __ LoadCallableOrUndetectableMask(callable_or_undetectable_mask, map);
+  __ CompareInt32AndJumpIf(callable_or_undetectable_mask,
+                           Map::Bits1::IsCallableBit::kMask, kEqual,
+                           return_function);
+  __ CompareInt32AndJumpIf(callable_or_undetectable_mask, 0, kNotEqual,
+                           return_undefined);
+
+  static_assert(LAST_JS_RECEIVER_TYPE == LAST_TYPE);
+  __ CompareInt32AndJumpIf(instance_type, FIRST_JS_RECEIVER_TYPE,
+                           kGreaterThanEqual, return_object);
+  static_assert(INTERNALIZED_STRING_TYPE == FIRST_TYPE);
+  __ CompareInt32AndJumpIf(instance_type, FIRST_NONSTRING_TYPE, kLessThan,
+                           return_string);
+  __ CompareInt32AndJumpIf(instance_type, BIGINT_TYPE, kEqual, return_bigint);
+  if (v8_flags.debug_code) {
+    __ CompareInt32(instance_type, SYMBOL_TYPE);
+    __ Assert(kEqual, AbortReason::kUnexpectedValue);
+  }
+  __ Jump(return_symbol);
+
+  __ bind(*done);
+}
+
 int ThrowReferenceErrorIfHole::MaxCallStackArgs() const { return 1; }
 void ThrowReferenceErrorIfHole::SetValueLocationConstraints() {
   UseAny(value());

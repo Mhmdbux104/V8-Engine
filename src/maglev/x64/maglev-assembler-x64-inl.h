@@ -506,6 +506,18 @@ inline void MaglevAssembler::LoadByte(Register dst, MemOperand src) {
   movzxbl(dst, src);
 }
 
+inline void MaglevAssembler::LoadCallableOrUndetectableMask(Register result,
+                                                            Register map) {
+  movl(result, FieldOperand(map, Map::kBitFieldOffset));
+  andl(result, Immediate(Map::Bits1::IsUndetectableBit::kMask |
+                         Map::Bits1::IsCallableBit::kMask));
+}
+
+inline void MaglevAssembler::LoadInstanceType(Register instance_type,
+                                              Register map) {
+  movzxwl(instance_type, FieldOperand(map, Map::kInstanceTypeOffset));
+}
+
 inline void MaglevAssembler::IsObjectType(Register heap_object,
                                           InstanceType type) {
   MacroAssembler::IsObjectType(heap_object, type, kScratchRegister);
