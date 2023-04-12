@@ -306,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a9033b8_65b4aa66",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-12T11:14:52Z",
+      "side": 1,
+      "message": "I agree re performance, I think it\u0027s just less surprising to not refer to the Code object again.",
+      "parentUuid": "2e522483_3191bf0a",
+      "range": {
+        "startLine": 774,
+        "startChar": 33,
+        "endLine": 774,
+        "endChar": 59
+      },
+      "revId": "5ece38f1624f6cc8c921fc61476da53a74036c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "671b1477_46efe75d",
