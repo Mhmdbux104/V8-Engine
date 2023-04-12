@@ -131,7 +131,6 @@ Handle<Map> CreateStructMap(Isolate* isolate, const WasmModule* module,
   map->SetInstanceDescriptors(isolate,
                               *isolate->factory()->empty_descriptor_array(), 0);
   map->set_is_extensible(false);
-  WasmStruct::EncodeInstanceSizeInMap(real_instance_size, *map);
   return map;
 }
 

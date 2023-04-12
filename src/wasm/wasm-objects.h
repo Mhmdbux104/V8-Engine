@@ -956,8 +956,6 @@ class WasmStruct : public TorqueGeneratedWasmStruct<WasmStruct, WasmObject> {
   static inline wasm::StructType* GcSafeType(Map map);
   static inline int Size(const wasm::StructType* type);
   static inline int GcSafeSize(Map map);
-  static inline void EncodeInstanceSizeInMap(int instance_size, Map map);
-  static inline int DecodeInstanceSizeFromMap(Map map);
 
   // Returns the address of the field at given offset.
   inline Address RawFieldAddress(int raw_offset);
@@ -1079,7 +1077,8 @@ class WasmNull : public TorqueGeneratedWasmNull<WasmNull, HeapObject> {
   static_assert((kSize - kTaggedSize) % kMinimumOSPageSize == 0);
   // Any wasm struct offset should fit in the object.
   static_assert(kSize >= WasmStruct::kHeaderSize +
-                             wasm::kV8MaxWasmStructFields * kSimd128Size);
+                             wasm::kMaxStructFieldIndexForImplicitNullCheck *
+                                 kSimd128Size);
 
   Address payload() { return ptr() + kHeaderSize - kHeapObjectTag; }
   static constexpr size_t kPayloadSize = kSize - kTaggedSize;
