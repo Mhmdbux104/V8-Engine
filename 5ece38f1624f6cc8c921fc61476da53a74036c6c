@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a7c4402_b70561b2",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1739,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-12T06:44:12Z",
+      "side": 1,
+      "message": "Done. I\u0027ve updated all visitor methods to the `host` name.",
+      "parentUuid": "f31afe36_00974bbe",
+      "range": {
+        "startLine": 1739,
+        "startChar": 23,
+        "endLine": 1739,
+        "endChar": 48
+      },
+      "revId": "5ece38f1624f6cc8c921fc61476da53a74036c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5f52fbd_32082a46",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-04-11T13:55:47Z",
       "side": 1,
       "message": "WDYT about `host_istream`?",
+      "range": {
+        "startLine": 300,
+        "startChar": 24,
+        "endLine": 300,
+        "endChar": 31
+      },
+      "revId": "5ece38f1624f6cc8c921fc61476da53a74036c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5155a182_cfd492ad",
+        "filename": "src/codegen/reloc-info.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-12T06:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5f52fbd_32082a46",
       "range": {
         "startLine": 300,
         "startChar": 24,
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08cb3502_2ee5f264",
+        "filename": "src/codegen/reloc-info.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-12T06:44:12Z",
+      "side": 1,
+      "message": "It\u0027s public on purpose for those spots that had a nulled `istream` inside the RelocInfo before (e.g. deserializer.cc, remembered-set.h).\n\nRemoved the unused param, thanks :)",
+      "parentUuid": "b9b55cd6_8f4c5ffb",
+      "revId": "5ece38f1624f6cc8c921fc61476da53a74036c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a422c076_d971f29f",
@@ -111,6 +177,30 @@
       "writtenOn": "2023-04-11T13:55:47Z",
       "side": 1,
       "message": "Here and below: `host`.",
+      "range": {
+        "startLine": 169,
+        "startChar": 22,
+        "endLine": 169,
+        "endChar": 47
+      },
+      "revId": "5ece38f1624f6cc8c921fc61476da53a74036c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f3538b_325c9d5a",
+        "filename": "src/objects/visitors.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-12T06:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a422c076_d971f29f",
       "range": {
         "startLine": 169,
         "startChar": 22,
@@ -144,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a6cdc26_9b43f7b5",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-12T06:44:12Z",
+      "side": 1,
+      "message": "AFAICT we need `code` to get to the constant_pool. Kinda unfortunate, since it\u0027s only used on arm, but still it does appear to be needed.",
+      "parentUuid": "305ee9c4_a254aaa2",
+      "range": {
+        "startLine": 774,
+        "startChar": 33,
+        "endLine": 774,
+        "endChar": 59
+      },
+      "revId": "5ece38f1624f6cc8c921fc61476da53a74036c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "671b1477_46efe75d",
@@ -167,6 +281,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89983bd8_934acb57",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-12T06:44:12Z",
+      "side": 1,
+      "message": "We don\u0027t :) Nice find.",
+      "parentUuid": "671b1477_46efe75d",
+      "range": {
+        "startLine": 792,
+        "startChar": 6,
+        "endLine": 792,
+        "endChar": 52
+      },
+      "revId": "5ece38f1624f6cc8c921fc61476da53a74036c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b26828ad_f71c07fe",
@@ -180,6 +318,30 @@
       "writtenOn": "2023-04-11T13:55:47Z",
       "side": 1,
       "message": "Ditto: `istream.instruction_start()`?",
+      "range": {
+        "startLine": 1114,
+        "startChar": 18,
+        "endLine": 1114,
+        "endChar": 64
+      },
+      "revId": "5ece38f1624f6cc8c921fc61476da53a74036c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcaff09d_41047397",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-12T06:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b26828ad_f71c07fe",
       "range": {
         "startLine": 1114,
         "startChar": 18,
