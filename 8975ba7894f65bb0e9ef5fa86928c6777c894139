@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca407ed9_eb9a9c85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-12T11:29:20Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "8975ba7894f65bb0e9ef5fa86928c6777c894139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce869eb_91774671",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-12T11:29:20Z",
+      "side": 1,
+      "message": "These methods should be `UNREACHABLE()` but I can do that as a follow up :) \n\n(I don\u0027t see how we can find objects to iterate with such pointers as this visitors is merely used for iterating promoted young gen objects.)\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/objects-visiting.h;l\u003d200?q\u003dNewSpaceVisitor\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 72,
+        "startChar": 17,
+        "endLine": 72,
+        "endChar": 32
+      },
+      "revId": "8975ba7894f65bb0e9ef5fa86928c6777c894139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
