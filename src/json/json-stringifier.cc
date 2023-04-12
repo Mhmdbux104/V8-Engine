@@ -521,6 +521,7 @@ Handle<String> JsonStringifier::ConstructCircularStructureErrorMessage(
   return result;
 }
 
+extern bool added_property_toJSON;
 template <bool deferred_string_key>
 JsonStringifier::Result JsonStringifier::Serialize_(Handle<Object> object,
                                                     bool comma,
@@ -536,8 +537,10 @@ JsonStringifier::Result JsonStringifier::Serialize_(Handle<Object> object,
   if (!object->IsSmi()) {
     InstanceType instance_type =
         HeapObject::cast(*object).map(cage_base).instance_type();
-    if (InstanceTypeChecker::IsJSReceiver(instance_type) ||
-        InstanceTypeChecker::IsBigInt(instance_type)) {
+    if ((InstanceTypeChecker::IsJSReceiver(instance_type) ||
+         InstanceTypeChecker::IsBigInt(instance_type)) &&
+        (added_property_toJSON || object->IsJSProxy() ||
+         object->IsJSGlobalProxy())) {
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate_, object, ApplyToJsonFunction(object, key), EXCEPTION);
     }

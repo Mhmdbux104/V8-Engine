@@ -2865,11 +2865,17 @@ Maybe<bool> Object::SetDataProperty(LookupIterator* it, Handle<Object> value) {
   return Just(true);
 }
 
+bool added_property_toJSON = false;
 Maybe<bool> Object::AddDataProperty(LookupIterator* it, Handle<Object> value,
                                     PropertyAttributes attributes,
                                     Maybe<ShouldThrow> should_throw,
                                     StoreOrigin store_origin,
                                     EnforceDefineSemantics semantics) {
+  if (!it->name().is_null() && it->name()->IsString() &&
+      strcmp(Handle<String>::cast(it->name())->ToCString().get(), "toJSON") ==
+          0) {
+    added_property_toJSON = true;
+  }
   if (!it->GetReceiver()->IsJSReceiver()) {
     return CannotCreateProperty(it->isolate(), it->GetReceiver(), it->GetName(),
                                 value, should_throw);
