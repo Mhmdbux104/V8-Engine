@@ -16,6 +16,24 @@
       "message": "So, what is the process for getting this back in? Is it possible to land the change(s) to chrome first, without it being broken?",
       "revId": "33f94f123ac8aef09c478d389c0efce548dee416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "762bf777_cd7b3b11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-04-12T23:56:59Z",
+      "side": 1,
+      "message": "I think the process is:\n\n1) Figure out whether this did actually cause the failure that was claimed.\n\n2) If it did cause that failure, figure out why.\n\nThe failure is the one linked to in the revert:\nhttps://ci.chromium.org/ui/p/chromium/builders/ci/Linux%20MSan%20Tests/39523/overview\n\nThat seems to be an x64 build.  It\u0027s not clear to me how this CL could affect x64.",
+      "parentUuid": "bf3acb8b_d4392e11",
+      "revId": "33f94f123ac8aef09c478d389c0efce548dee416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
