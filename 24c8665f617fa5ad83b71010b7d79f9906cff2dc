@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "666c14f1_4efb2715",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-12T12:32:55Z",
+      "side": 1,
+      "message": "It happens in Octane or JetStream, but I don\u0027t remember which story. A few weeks ago I was trying to verify that all new space pages were swept and in the free list when we reach an allocation failure, and came across it when my verification was failing due to a large allocation.\nI agree that it shouldn\u0027t matter overall since it\u0027s rather rare (which is why I didn\u0027t send it out until now). I\u0027m wondering now if it will remove some noise from the page promotions to make it easier for us to investigate the current issues.\nBenchmark scores don\u0027t indicate that this is significant in any way for performance.",
+      "parentUuid": "0b598c35_016e70ea",
+      "revId": "24c8665f617fa5ad83b71010b7d79f9906cff2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "065e706a_a1c51738",
