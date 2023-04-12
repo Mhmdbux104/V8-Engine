@@ -14,6 +14,12 @@ d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
       makeField(kWasmF64, true), makeField(kWasmF32, true)]);
   let struct_ref =
       builder.addStruct([makeField(wasmRefNullType(struct), true)]);
+  // Keep in sync with wasm-limits.h.
+  let kWasmMaxStructFields = 10000;
+  // Keep in sync with wasm-constants.h.
+  let kMaxStructFieldIndexForImplicitNullCheck = 4000;
+  let struct_large = builder.addStruct(
+      new Array(kWasmMaxStructFields).fill(makeField(kWasmS128, true)));
   let array = builder.addArray(kWasmI64, true);
   let array_ref = builder.addArray(wasmRefNullType(struct), true);
   let sig = builder.addType(kSig_i_i);
@@ -47,6 +53,34 @@ d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
     .addBody([kExprLocalGet, 0, kExprLocalGet, 1,
               kGCPrefix, kExprStructSet, struct_ref, 0])
     .exportFunc();
+
+  let struct_large_indices = [
+    0, kMaxStructFieldIndexForImplicitNullCheck,
+    kMaxStructFieldIndexForImplicitNullCheck + 1,
+    kWasmMaxStructFields - 1];
+
+  for (let field_index of struct_large_indices) {
+    builder.addFunction(
+        "structLargeGet" + field_index,
+        makeSig([wasmRefNullType(struct_large)], [kWasmI32]))
+      .addBody([
+        kExprLocalGet, 0,
+        kGCPrefix, kExprStructGet, struct_large,
+        ...wasmUnsignedLeb(field_index),
+        kSimdPrefix, kExprI32x4ExtractLane, 0])
+      .exportFunc();
+
+    builder.addFunction(
+        "structLargeSet" + field_index,
+        makeSig([wasmRefNullType(struct_large)], []))
+      .addBody([
+        kExprLocalGet, 0,
+        kSimdPrefix, kExprS128Const,
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf,
+        kGCPrefix, kExprStructSet, struct_large,
+        ...wasmUnsignedLeb(field_index)])
+      .exportFunc();
+  }
 
   builder.addFunction(
       "arrayGet", makeSig([wasmRefNullType(array), kWasmI32], [kWasmI64]))
@@ -140,6 +174,16 @@ d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
   assertTraps(kTrapNullDereference, () => instance.exports.structRefGet(null));
   assertTraps(kTrapNullDereference,
               () => instance.exports.structRefSet(null, null));
+
+  for (let field_index of struct_large_indices) {
+    assertTraps(kTrapNullDereference,
+                () => instance.exports[
+                    "structLargeGet" + field_index](null));
+    assertTraps(kTrapNullDereference,
+                () => instance.exports[
+                    "structLargeSet" + field_index](null));
+  }
+
   assertTraps(kTrapNullDereference, () => instance.exports.arrayGet(null, 0));
   assertTraps(kTrapNullDereference,
               () => instance.exports.arrayGet(null, 2000000000));
