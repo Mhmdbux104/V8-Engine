@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31016c81_1aaafab4",
+        "filename": "src/ast/variables.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-12T18:36:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d405346_f424c35b",
+      "range": {
+        "startLine": 199,
+        "startChar": 2,
+        "endLine": 199,
+        "endChar": 17
+      },
+      "revId": "2b184582c10413518295660945c18a8c26631b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5d86377_f910d98a",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d53045d_dc56de3f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2153,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-12T18:36:24Z",
+      "side": 1,
+      "message": "Thanks for pointing this out, this is currently just wrong. Because it\u0027s a linearly dominated chain of `if (label) goto case`s, there\u0027s no reason to do any merging here. Instead, there should be a single `HoleCheckElisionScope` that\u0027s emplaced _after_ the first jump is emitted. The first non-default condition is unconditionally executed, so it doesn\u0027t need to be in a new elision scope.",
+      "parentUuid": "d5d86377_f910d98a",
+      "range": {
+        "startLine": 2153,
+        "startChar": 6,
+        "endLine": 2153,
+        "endChar": 69
+      },
+      "revId": "2b184582c10413518295660945c18a8c26631b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b50d706_ff1c136e",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-04-12T11:53:42Z",
       "side": 1,
       "message": "if there\u0027s a default clause, could clauses be branches of a HoleCheckElisionMergeScope too? I\u0027m thinking something like\n\n```\nlet x;\nswitch (foo) {\n   case 1: x \u003d 5; break;\n   default: x \u003d 0; break;\n}\nx;\n```",
+      "range": {
+        "startLine": 2203,
+        "startChar": 4,
+        "endLine": 2203,
+        "endChar": 25
+      },
+      "revId": "2b184582c10413518295660945c18a8c26631b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "866b8089_4dded457",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2203,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-12T18:36:24Z",
+      "side": 1,
+      "message": "Yep, good suggestion, we can only do this iff there is a `default` clause, as otherwise we have way to prove exhaustiveness.\n\nDone.",
+      "parentUuid": "1b50d706_ff1c136e",
       "range": {
         "startLine": 2203,
         "startChar": 4,
