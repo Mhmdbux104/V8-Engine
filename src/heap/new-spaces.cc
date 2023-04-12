@@ -20,6 +20,7 @@
 #include "src/heap/safepoint.h"
 #include "src/heap/spaces-inl.h"
 #include "src/heap/spaces.h"
+#include "v8-internal.h"
 
 namespace v8 {
 namespace internal {
@@ -957,7 +958,18 @@ void PagedSpaceForNewSpace::FinishShrinking() {
 }
 
 void PagedSpaceForNewSpace::UpdateInlineAllocationLimit() {
+  Address old_limit = limit();
   PagedSpaceBase::UpdateInlineAllocationLimit();
+  Address new_limit = limit();
+  DCHECK_LE(new_limit, old_limit);
+  if (new_limit != old_limit) {
+    auto it =
+        allocated_linear_areas_.find(Page::FromAllocationAreaAddress(top()));
+    DCHECK_NE(it, allocated_linear_areas_.end());
+    size_t reduced_limit = old_limit - new_limit;
+    DCHECK_GE(it->second, reduced_limit);
+    it->second -= reduced_limit;
+  }
 }
 
 size_t PagedSpaceForNewSpace::AddPage(Page* page) {
@@ -997,9 +1009,16 @@ bool PagedSpaceForNewSpace::EnsureCurrentCapacity() {
 }
 
 void PagedSpaceForNewSpace::FreeLinearAllocationArea() {
+  if (top() == kNullAddress) {
+    DCHECK_EQ(kNullAddress, limit());
+    return;
+  }
   size_t remaining_allocation_area_size = limit() - top();
-  DCHECK_GE(allocated_linear_areas_, remaining_allocation_area_size);
-  allocated_linear_areas_ -= remaining_allocation_area_size;
+  auto it =
+      allocated_linear_areas_.find(Page::FromAllocationAreaAddress(top()));
+  DCHECK_NE(it, allocated_linear_areas_.end());
+  DCHECK_GE(it->second, remaining_allocation_area_size);
+  it->second -= remaining_allocation_area_size;
   PagedSpaceBase::FreeLinearAllocationArea();
 }
 
@@ -1088,7 +1107,12 @@ bool PagedSpaceForNewSpace::WaitForSweepingForAllocation(
 
 bool PagedSpaceForNewSpace::IsPromotionCandidate(
     const MemoryChunk* page) const {
-  return page != last_lab_page_;
+  if (page == last_lab_page_) return false;
+  auto it = allocated_linear_areas_.find(page);
+  if (it == allocated_linear_areas_.end()) return true;
+  return it->second <=
+         static_cast<size_t>(Page::kPageSize *
+                             v8_flags.page_promotion_max_lab_threshold / 100);
 }
 
 // -----------------------------------------------------------------------------
