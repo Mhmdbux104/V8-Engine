@@ -16,6 +16,24 @@
       "message": "Oops, this was deleted by mistake. I\u0027ll restore this.",
       "revId": "8caefadf8ada073460cb0ff636137ae824ef9fde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24276577_8c14184f",
+        "filename": "src/objects/slots.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-12T10:45:37Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "3fe66dbe_1fde3c1d",
+      "revId": "8caefadf8ada073460cb0ff636137ae824ef9fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
