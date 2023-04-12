@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "807afaef_7b882053",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-12T14:54:27Z",
+      "side": 1,
+      "message": "I am not too excited here if we cannot prove that it is useful today. We would always carry things thing along in future without knowing whether it actually helps.",
+      "revId": "c8ad39914d4830931daa0a9f709677a9b1bea12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
