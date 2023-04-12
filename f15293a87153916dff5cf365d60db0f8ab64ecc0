@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9dd5ef8_d3d1ef96",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5864,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-12T15:49:58Z",
+      "side": 1,
+      "message": "Ah I see. All right, then let\u0027s always convert the hole to NaN; as you say, it should be cheap :)\n(and indeed, a few DCHECKs were failing because conversions nodes ended up where they shouldn\u0027t have been)",
+      "parentUuid": "1b2db9fc_d29e7857",
+      "range": {
+        "startLine": 5864,
+        "startChar": 10,
+        "endLine": 5864,
+        "endChar": 55
+      },
+      "revId": "f15293a87153916dff5cf365d60db0f8ab64ecc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30c8a39e_3fa18894",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41454bfa_6bf484ca",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-12T15:49:58Z",
+      "side": 1,
+      "message": "Right good point. I chose this order because I thought that checking `value \u003d\u003d 0` was maybe cheaper than `value \u003d\u003d 1`, but that\u0027s probably not true. (and since 0-elimination is a proper documented thing, it makes more sense to swap the order to benefit from it in most cases :) )",
+      "parentUuid": "30c8a39e_3fa18894",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "revId": "f15293a87153916dff5cf365d60db0f8ab64ecc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66030332_a124ba30",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-04-12T15:06:00Z",
       "side": 1,
       "message": "nit: you can drop the `else` since you\u0027re returning",
+      "range": {
+        "startLine": 517,
+        "startChar": 4,
+        "endLine": 517,
+        "endChar": 8
+      },
+      "revId": "f15293a87153916dff5cf365d60db0f8ab64ecc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7adbac9e_f7d2d39b",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-12T15:49:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66030332_a124ba30",
       "range": {
         "startLine": 517,
         "startChar": 4,
