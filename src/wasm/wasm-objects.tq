@@ -91,11 +91,8 @@ extern class WasmResumeData extends HeapObject {
 
 extern class WasmIndirectFunctionTable extends Struct {
   size: uint32;
-  @if(TAGGED_SIZE_8_BYTES) optional_padding: uint32;
-  @ifnot(TAGGED_SIZE_8_BYTES) optional_padding: void;
-  sig_ids: RawPtr;
-  targets: RawPtr;
-  managed_native_allocations: Foreign|Undefined;
+  sig_ids: ByteArray;
+  targets: ByteArray;
   refs: FixedArray;
 }
 
