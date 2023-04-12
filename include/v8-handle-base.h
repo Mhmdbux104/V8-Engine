@@ -49,11 +49,6 @@ class ValueHelper final {
     return *reinterpret_cast<T**>(slot);
   }
 
-  template <typename T>
-  V8_INLINE static T* ValueAsSlot(T* const& value) {
-    return reinterpret_cast<T*>(const_cast<T**>(&value));
-  }
-
 #else  // !V8_ENABLE_DIRECT_LOCAL
 
   template <typename T>
@@ -67,8 +62,8 @@ class ValueHelper final {
   }
 
   template <typename T>
-  V8_INLINE static T* ValueAsSlot(T* const& value) {
-    return value;
+  V8_INLINE static Address* ValueAsSlot(T* value) {
+    return const_cast<Address*>(reinterpret_cast<const Address*>(value));
   }
 
 #endif  // V8_ENABLE_DIRECT_LOCAL

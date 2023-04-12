@@ -75,9 +75,7 @@ class SlotBase {
   TData* location() const { return reinterpret_cast<TData*>(ptr_); }
 
  protected:
-  explicit SlotBase(Address ptr) : ptr_(ptr) {
-    DCHECK(IsAligned(ptr, kSlotDataAlignment));
-  }
+  explicit SlotBase(Address ptr) : ptr_(ptr) {}
 
  private:
   // This field usually describes an on-heap address (a slot within an object),
