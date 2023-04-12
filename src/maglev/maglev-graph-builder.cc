@@ -5847,7 +5847,39 @@ void MaglevGraphBuilder::VisitToName() {
 }
 
 void MaglevGraphBuilder::BuildToNumberOrToNumeric(Object::Conversion mode) {
-  ValueNode* value = GetAccumulatorTagged();
+  ValueNode* value = GetRawAccumulator();
+  switch (value->value_representation()) {
+    case ValueRepresentation::kInt32:
+    case ValueRepresentation::kUint32:
+    case ValueRepresentation::kFloat64:
+      return;
+
+    case ValueRepresentation::kHoleyFloat64: {
+      // We need to normalize the hole.
+      if (const NodeInfo* node_info =
+              known_node_aspects().TryGetInfoFor(value)) {
+        // If there is a Int32/Float64 alternative, then we'll have deopted on
+        // the_hole, so we can return those.
+        if (node_info->int32_alternative) {
+          SetAccumulator(node_info->int32_alternative);
+          return;
+        } else if (node_info->float64_alternative) {
+          SetAccumulator(node_info->float64_alternative);
+          return;
+        }
+      }
+      SetAccumulator(AddNewNode<HoleyFloat64ToMaybeNanFloat64>({value}));
+      return;
+    }
+
+    case ValueRepresentation::kTagged:
+      // We'll insert the required checks depending on the feedback.
+      break;
+
+    case ValueRepresentation::kWord64:
+      UNREACHABLE();
+  }
+
   FeedbackSlot slot = GetSlotOperand(0);
   switch (broker()->GetFeedbackForBinaryOperation(
       compiler::FeedbackSource(feedback(), slot))) {
