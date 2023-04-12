@@ -5019,80 +5019,72 @@ void Builtins::Generate_DoubleToI(MacroAssembler* masm) {
 
 namespace {
 
-// The number of register that CallApiFunctionAndReturn will need to save on
-// the stack. The space for these registers need to be allocated in the
-// ExitFrame before calling CallApiFunctionAndReturn.
-constexpr int kCallApiFunctionSpillSpace = 4;
-
-int AddressOffset(ExternalReference ref0, ExternalReference ref1) {
-  return static_cast<int>(ref0.address() - ref1.address());
-}
-
 // Calls an API function. Allocates HandleScope, extracts returned value
 // from handle and propagates exceptions.
 // 'stack_space' is the space to be unwound on exit (includes the call JS
 // arguments space and the additional space allocated for the fast call).
-// 'spill_offset' is the offset from the stack pointer where
-// CallApiFunctionAndReturn can spill registers.
 void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
-                              ExternalReference thunk_ref, int stack_space,
-                              MemOperand* stack_space_operand, int spill_offset,
+                              ExternalReference thunk_ref,
+                              Register thunk_last_arg, int stack_space,
+                              MemOperand* stack_space_operand,
                               MemOperand return_value_operand) {
   ASM_CODE_COMMENT(masm);
   ASM_LOCATION("CallApiFunctionAndReturn");
+
+  using ER = ExternalReference;
+
   Isolate* isolate = masm->isolate();
-  ExternalReference next_address =
-      ExternalReference::handle_scope_next_address(isolate);
-  const int kNextOffset = 0;
-  const int kLimitOffset = AddressOffset(
-      ExternalReference::handle_scope_limit_address(isolate), next_address);
-  const int kLevelOffset = AddressOffset(
-      ExternalReference::handle_scope_level_address(isolate), next_address);
+  ExternalReference next_address = ER::handle_scope_next_address(isolate);
+  ExternalReference limit_address = ER::handle_scope_limit_address(isolate);
+  ExternalReference level_address = ER::handle_scope_level_address(isolate);
 
   DCHECK(function_address == x1 || function_address == x2);
 
-  // Save the callee-save registers we are going to use.
-  // TODO(all): Is this necessary? ARM doesn't do it.
-  static_assert(kCallApiFunctionSpillSpace == 4);
-  __ Poke(x19, (spill_offset + 0) * kXRegSize);
-  __ Poke(x20, (spill_offset + 1) * kXRegSize);
-  __ Poke(x21, (spill_offset + 2) * kXRegSize);
-  __ Poke(x22, (spill_offset + 3) * kXRegSize);
+  Register return_value = x0;
+  Register scratch = x5;
+  Register scratch2 = x6;
 
   // Allocate HandleScope in callee-save registers.
   // We will need to restore the HandleScope after the call to the API function,
   // by allocating it in callee-save registers they will be preserved by C code.
-  Register handle_scope_base = x22;
-  Register next_address_reg = x19;
-  Register limit_reg = x20;
-  Register level_reg = w21;
+  Register prev_next_address_reg = x19;
+  Register prev_limit_reg = x20;
+  Register prev_level_reg = w21;
+
+  // Ensure the additional argument for thunk_ref is already in the right
+  // register.
+  DCHECK_EQ(function_address, thunk_last_arg);
+  DCHECK(!AreAliased(function_address,                 //
+                     return_value, scratch, scratch2,  //
+                     prev_next_address_reg, prev_limit_reg, prev_level_reg));
 
   {
     ASM_CODE_COMMENT_STRING(masm,
                             "Allocate HandleScope in callee-save registers.");
-    __ Mov(handle_scope_base, next_address);
-    __ Ldr(next_address_reg, MemOperand(handle_scope_base, kNextOffset));
-    __ Ldr(limit_reg, MemOperand(handle_scope_base, kLimitOffset));
-    __ Ldr(level_reg, MemOperand(handle_scope_base, kLevelOffset));
-    __ Add(level_reg, level_reg, 1);
-    __ Str(level_reg, MemOperand(handle_scope_base, kLevelOffset));
+    __ Ldr(prev_next_address_reg,
+           __ ExternalReferenceAsOperand(next_address, no_reg));
+    __ Ldr(prev_limit_reg,
+           __ ExternalReferenceAsOperand(limit_address, no_reg));
+    __ Ldr(prev_level_reg,
+           __ ExternalReferenceAsOperand(level_address, no_reg));
+    __ Add(scratch.W(), prev_level_reg, 1);
+    __ Str(scratch.W(), __ ExternalReferenceAsOperand(level_address, no_reg));
   }
 
   Label profiler_or_side_effects_check_enabled, done_api_call;
   __ RecordComment("Check if profiler or side effects check is enabled");
-  __ Ldrb(w10, __ ExternalReferenceAsOperand(
-                   ExternalReference::execution_mode_address(isolate), x10));
-  __ Cbnz(w10, &profiler_or_side_effects_check_enabled);
+  __ Ldrb(scratch.W(), __ ExternalReferenceAsOperand(
+                           ER::execution_mode_address(isolate), no_reg));
+  __ Cbnz(scratch.W(), &profiler_or_side_effects_check_enabled);
 #ifdef V8_RUNTIME_CALL_STATS
   __ RecordComment("Check if RCS is enabled");
-  __ Mov(x10, ExternalReference::address_of_runtime_stats_flag());
-  __ Ldrsw(w10, MemOperand(x10));
-  __ Cbnz(w10, &profiler_or_side_effects_check_enabled);
+  __ Mov(scratch, ER::address_of_runtime_stats_flag());
+  __ Ldrsw(scratch.W(), MemOperand(scratch));
+  __ Cbnz(scratch.W(), &profiler_or_side_effects_check_enabled);
 #endif  // V8_RUNTIME_CALL_STATS
 
   __ RecordComment("Call the api function directly.");
-  __ Mov(x10, function_address);
-  __ StoreReturnAddressAndCall(x10);
+  __ StoreReturnAddressAndCall(function_address);
   __ Bind(&done_api_call);
 
   Label promote_scheduled_exception;
@@ -5100,7 +5092,6 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
   Label leave_exit_frame;
 
   __ RecordComment("Load the value from ReturnValue");
-  Register return_value = x0;
   __ Ldr(return_value, return_value_operand);
 
   {
@@ -5108,31 +5099,30 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
         masm,
         "No more valid handles (the result handle was the last one)."
         "Restore previous handle scope.");
-    __ Str(next_address_reg, MemOperand(handle_scope_base, kNextOffset));
+    __ Str(prev_next_address_reg,
+           __ ExternalReferenceAsOperand(next_address, no_reg));
     if (v8_flags.debug_code) {
-      __ Ldr(w1, MemOperand(handle_scope_base, kLevelOffset));
-      __ Cmp(w1, level_reg);
+      __ Ldr(scratch.W(), __ ExternalReferenceAsOperand(level_address, no_reg));
+      __ Sub(scratch.W(), scratch.W(), 1);
+      __ Cmp(scratch.W(), prev_level_reg);
       __ Check(eq, AbortReason::kUnexpectedLevelAfterReturnFromApiCall);
     }
-    __ Sub(level_reg, level_reg, 1);
-    __ Str(level_reg, MemOperand(handle_scope_base, kLevelOffset));
-    __ Ldr(x1, MemOperand(handle_scope_base, kLimitOffset));
-    __ Cmp(limit_reg, x1);
+    __ Str(prev_level_reg,
+           __ ExternalReferenceAsOperand(level_address, no_reg));
+
+    __ Ldr(scratch, __ ExternalReferenceAsOperand(limit_address, no_reg));
+    __ Cmp(prev_limit_reg, scratch);
     __ B(ne, &delete_allocated_handles);
   }
 
   __ RecordComment("Leave the API exit frame.");
   __ Bind(&leave_exit_frame);
-  // Restore callee-saved registers.
-  __ Peek(x19, (spill_offset + 0) * kXRegSize);
-  __ Peek(x20, (spill_offset + 1) * kXRegSize);
-  __ Peek(x21, (spill_offset + 2) * kXRegSize);
-  __ Peek(x22, (spill_offset + 3) * kXRegSize);
 
+  Register stack_space_reg = prev_limit_reg;
   if (stack_space_operand != nullptr) {
     DCHECK_EQ(stack_space, 0);
     // Load the number of stack slots to drop before LeaveExitFrame modifies sp.
-    __ Ldr(x19, *stack_space_operand);
+    __ Ldr(stack_space_reg, *stack_space_operand);
   }
 
   __ LeaveExitFrame(x1, x5);
@@ -5140,7 +5130,7 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
   {
     ASM_CODE_COMMENT_STRING(masm,
                             "Check if the function scheduled an exception.");
-    __ Mov(x5, ExternalReference::scheduled_exception_address(isolate));
+    __ Mov(x5, ER::scheduled_exception_address(isolate));
     __ Ldr(x5, MemOperand(x5));
     __ JumpIfNotRoot(x5, RootIndex::kTheHoleValue,
                      &promote_scheduled_exception);
@@ -5155,19 +5145,16 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
     __ bind(&finish_return);
   }
 
-  {
-    Register map = x4;
-    Register tmp = x5;
-    __ AssertJSAny(return_value, map, tmp,
-                   AbortReason::kAPICallReturnedInvalidObject);
-  }
+  __ AssertJSAny(return_value, scratch, scratch2,
+                 AbortReason::kAPICallReturnedInvalidObject);
 
   if (stack_space_operand == nullptr) {
     DCHECK_NE(stack_space, 0);
     __ DropSlots(stack_space);
   } else {
     DCHECK_EQ(stack_space, 0);
-    __ DropArguments(x19);
+    // {stack_space_operand} was loaded into {stack_space_reg} above.
+    __ DropArguments(stack_space_reg);
   }
 
   __ Ret();
@@ -5176,9 +5163,9 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
     ASM_CODE_COMMENT_STRING(masm, "Call the api function via thunk wrapper.");
     __ Bind(&profiler_or_side_effects_check_enabled);
     // Additional parameter is the address of the actual callback.
-    __ Mov(x3, function_address);
-    __ Mov(x10, thunk_ref);
-    __ StoreReturnAddressAndCall(x10);
+    __ Mov(thunk_last_arg, function_address);
+    __ Mov(scratch, thunk_ref);
+    __ StoreReturnAddressAndCall(scratch);
     __ B(&done_api_call);
   }
 
@@ -5190,12 +5177,13 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
     ASM_CODE_COMMENT_STRING(
         masm, "HandleScope limit has changed. Delete allocated extensions.");
     __ Bind(&delete_allocated_handles);
-    __ Str(limit_reg, MemOperand(handle_scope_base, kLimitOffset));
+    __ Str(prev_limit_reg,
+           __ ExternalReferenceAsOperand(limit_address, no_reg));
     // Save the return value in a callee-save register.
-    Register saved_result = x19;
+    Register saved_result = prev_limit_reg;
     __ Mov(saved_result, x0);
-    __ Mov(x0, ExternalReference::isolate_address(isolate));
-    __ CallCFunction(ExternalReference::delete_handle_scope_extensions(), 1);
+    __ Mov(x0, ER::isolate_address(isolate));
+    __ CallCFunction(ER::delete_handle_scope_extensions(), 1);
     __ Mov(x0, saved_result);
     __ B(&leave_exit_frame);
   }
@@ -5297,8 +5285,7 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
   static_assert(FCI::kLengthOffset == 2 * kSystemPointerSize);
 
   FrameScope frame_scope(masm, StackFrame::MANUAL);
-  __ EnterExitFrame(x10, kApiStackSpace + kCallApiFunctionSpillSpace,
-                    StackFrame::EXIT);
+  __ EnterExitFrame(x10, kApiStackSpace, StackFrame::EXIT);
 
   {
     ASM_CODE_COMMENT_STRING(masm, "Initialize FunctionCallbackInfo");
@@ -5332,19 +5319,19 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
   __ add(x0, sp, Operand(1 * kSystemPointerSize));
 
   ExternalReference thunk_ref = ExternalReference::invoke_function_callback();
+  Register thunk_callback_arg = x1;
 
   // The current frame needs to be aligned.
   DCHECK_EQ(FCA::kArgsLength % 2, 0);
 
   MemOperand return_value_operand =
       ExitFrameCallerStackSlotOperand(FCA::kReturnValueIndex);
-  static constexpr int kSpillOffset = 1 + kApiStackSpace;
   static constexpr int kUseStackSpaceOperand = 0;
 
   AllowExternalCallThatCantCauseGC scope(masm);
   CallApiFunctionAndReturn(masm, api_function_address, thunk_ref,
-                           kUseStackSpaceOperand, &stack_space_operand,
-                           kSpillOffset, return_value_operand);
+                           thunk_callback_arg, kUseStackSpaceOperand,
+                           &stack_space_operand, return_value_operand);
 }
 
 void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
@@ -5418,8 +5405,7 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
   const int kApiStackSpace = 1;
 
   FrameScope frame_scope(masm, StackFrame::MANUAL);
-  __ EnterExitFrame(x10, kApiStackSpace + kCallApiFunctionSpillSpace,
-                    StackFrame::EXIT);
+  __ EnterExitFrame(x10, kApiStackSpace, StackFrame::EXIT);
 
   __ RecordComment("Create v8::PropertyCallbackInfo object on the stack.");
   // Iitialize it's args_ field.
@@ -5427,6 +5413,8 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
   __ SlotAddress(x1, 1);  // x1 = v8::PropertyCallbackInfo&
 
   Register api_function_address = x2;
+  Register thunk_getter_arg = x2;
+
   __ LoadExternalPointerField(
       api_function_address,
       FieldMemOperand(callback, AccessorInfo::kMaybeRedirectedGetterOffset),
@@ -5434,14 +5422,13 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
 
   ExternalReference thunk_ref =
       ExternalReference::invoke_accessor_getter_callback();
-  static constexpr int kSpillOffset = 1 + kApiStackSpace;
   MemOperand return_value_operand =
       ExitFrameCallerStackSlotOperand(kPCAStackIndex + PCA::kReturnValueIndex);
   MemOperand* const kUseStackSpaceConstant = nullptr;
 
   CallApiFunctionAndReturn(masm, api_function_address, thunk_ref,
-                           kStackUnwindSpace, kUseStackSpaceConstant,
-                           kSpillOffset, return_value_operand);
+                           thunk_getter_arg, kStackUnwindSpace,
+                           kUseStackSpaceConstant, return_value_operand);
 }
 
 void Builtins::Generate_DirectCEntry(MacroAssembler* masm) {
