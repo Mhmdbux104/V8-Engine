@@ -6939,8 +6939,6 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
     VisitPointer(host, host.map_slot());
   }
   void VisitCodePointer(i::Code host, i::CodeObjectSlot slot) final {}
-  void VisitCodeTarget(i::RelocInfo* rinfo) final {}
-  void VisitEmbeddedPointer(i::RelocInfo* rinfo) final {}
   void VisitCustomWeakPointers(i::HeapObject host, i::ObjectSlot start,
                                i::ObjectSlot end) final {}
 
