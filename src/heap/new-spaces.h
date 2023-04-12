@@ -7,6 +7,7 @@
 
 #include <atomic>
 #include <memory>
+#include <numeric>
 
 #include "src/base/logging.h"
 #include "src/base/macros.h"
@@ -558,7 +559,14 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
   size_t AllocatedSinceLastGC() const {
     // allocated since last gc is compiuted as allocated linear areas minus
     // currently remaining linear area.
-    return allocated_linear_areas_ - (limit() - top());
+    size_t allocated = std::accumulate(
+        allocated_linear_areas_.begin(), allocated_linear_areas_.end(), 0,
+        [](size_t sum, std::pair<const MemoryChunk*, size_t> element) {
+          return sum + element.second;
+        });
+    size_t remaining_lab = limit() - top();
+    DCHECK_LE(remaining_lab, allocated);
+    return allocated - remaining_lab;
   }
 
   // Return the maximum capacity of the space.
@@ -574,9 +582,12 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
 
   // Reset the allocation pointer.
   void GarbageCollectionEpilogue() {
-    allocated_linear_areas_ = 0;
+    allocated_linear_areas_.clear();
     force_allocation_success_ = false;
     last_lab_page_ = nullptr;
+#ifdef VERIFY_HEAP
+    size_at_last_gc_ = Size();
+#endif
   }
 
   // When inline allocation stepping is active, either because of incremental
@@ -617,8 +628,11 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
     PagedSpaceBase::Verify(isolate, visitor);
 
     DCHECK_EQ(current_capacity_, Page::kPageSize * CountTotalPages());
+
+    DCHECK_EQ(Size() - size_at_last_gc_,
+              AllocatedSinceLastGC() + original_limit_relaxed() - top());
   }
-#endif
+#endif  // VERIFY_HEAP
 
   void MakeIterable() { free_list()->RepairLists(heap()); }
 
@@ -647,11 +661,16 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
   size_t target_capacity_ = 0;
   size_t current_capacity_ = 0;
 
-  size_t allocated_linear_areas_ = 0;
-
-  bool force_allocation_success_ = false;
+  std::unordered_map<const MemoryChunk*, size_t, MemoryChunk::Hasher>
+      allocated_linear_areas_;
 
   Page* last_lab_page_ = nullptr;
+
+#ifdef VERIFY_HEAP
+  size_t size_at_last_gc_ = 0;
+#endif
+
+  bool force_allocation_success_ = false;
 };
 
 // TODO(v8:12612): PagedNewSpace is a bridge between the NewSpace interface and
