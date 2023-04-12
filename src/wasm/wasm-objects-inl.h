@@ -516,25 +516,9 @@ int WasmStruct::Size(const wasm::StructType* type) {
                   Heap::kMinObjectSizeInTaggedWords * kTaggedSize);
 }
 
-// static
-void WasmStruct::EncodeInstanceSizeInMap(int instance_size, Map map) {
-  // WasmStructs can be bigger than the {map.instance_size_in_words} field
-  // can describe; yet we have to store the instance size somewhere on the
-  // map so that the GC can read it without relying on any other objects
-  // still being around. To solve this problem, we store the instance size
-  // in two other fields that are otherwise unused for WasmStructs.
-  static_assert(0xFFFF - kHeaderSize >
-                wasm::kMaxValueTypeSize * wasm::kV8MaxWasmStructFields);
-  map.SetWasmByte1(instance_size & 0xFF);
-  map.SetWasmByte2(instance_size >> 8);
+int WasmStruct::GcSafeSize(Map map) {
+  return WasmStruct::Size(GcSafeType(map));
 }
-
-// static
-int WasmStruct::DecodeInstanceSizeFromMap(Map map) {
-  return (map.WasmByte2() << 8) | map.WasmByte1();
-}
-
-int WasmStruct::GcSafeSize(Map map) { return DecodeInstanceSizeFromMap(map); }
 
 wasm::StructType* WasmStruct::type() const { return type(map()); }
 
