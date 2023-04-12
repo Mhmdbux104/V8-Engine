@@ -55,6 +55,11 @@ class EmbeddedData final {
   // Create the embedded blob from the given Isolate's heap state.
   static EmbeddedData NewFromIsolate(Isolate* isolate);
 
+  static EmbeddedData NewFromMetaData(const uint8_t* code, uint32_t code_size,
+                                      const uint8_t* data, uint32_t data_size) {
+    return EmbeddedData(code, code_size, data, data_size);
+  }
+
   // Returns the global embedded blob (usually physically located in .text and
   // .rodata).
   static EmbeddedData FromBlob() {
@@ -223,6 +228,8 @@ class EmbeddedData final {
 
   // Code is in its own dedicated section.
   static constexpr uint32_t RawCodeOffset() { return 0; }
+
+  static bool InitializedBuiltinOffsetMap(const EmbeddedData& d);
 
  private:
   EmbeddedData(const uint8_t* code, uint32_t code_size, const uint8_t* data,
