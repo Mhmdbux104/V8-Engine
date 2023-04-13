@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b4a3667_81f36038",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-13T05:27:30Z",
+      "side": 1,
+      "message": "Hey Igor, wdyt? This extends Code::Print and jco output.",
+      "revId": "8fb256b5a1299d60a29db5aff16c33137f236dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
