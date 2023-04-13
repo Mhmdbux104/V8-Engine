@@ -209,9 +209,15 @@ class Utils {
 
   TYPED_ARRAYS(DECLARE_TO_LOCAL_TYPED_ARRAY)
 
+#ifdef V8_ENABLE_DIRECT_LOCAL
+#define DECLARE_OPEN_HANDLE(From, To)                                    \
+  static inline v8::internal::DirectHandle<v8::internal::To> OpenHandle( \
+      const From* that, bool allow_empty_handle = false);
+#else
 #define DECLARE_OPEN_HANDLE(From, To)                              \
   static inline v8::internal::Handle<v8::internal::To> OpenHandle( \
       const From* that, bool allow_empty_handle = false);
+#endif  // V8_ENABLE_DIRECT_LOCAL
 
   OPEN_HANDLE_LIST(DECLARE_OPEN_HANDLE)
 
@@ -235,7 +241,13 @@ class Utils {
   }
 
   template <class From, class To>
-  static inline v8::internal::Handle<To> OpenHandle(v8::Local<From> handle) {
+  static inline
+#ifdef V8_ENABLE_DIRECT_LOCAL
+      v8::internal::DirectHandle<To>
+#else
+      v8::internal::Handle<To>
+#endif  // V8_ENABLE_DIRECT_LOCAL
+      OpenHandle(v8::Local<From> handle) {
     return OpenHandle(*handle);
   }
 
