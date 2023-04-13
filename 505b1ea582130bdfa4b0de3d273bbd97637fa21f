@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb2b9e3b_be915e92",
+        "filename": "include/v8-handle-base.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-13T11:59:18Z",
+      "side": 1,
+      "message": "Is this one needed? Afaict there is only a single caller of it (which is introduced in this CL).\nAlso it\u0027s only implemented for indirect locals and I would expect `ValueHelper` to have the same api regardless of direct/indirect locals.",
+      "range": {
+        "startLine": 65,
+        "startChar": 28,
+        "endLine": 65,
+        "endChar": 39
+      },
+      "revId": "505b1ea582130bdfa4b0de3d273bbd97637fa21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84fd66dc_ce00ed2d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-13T11:59:18Z",
+      "side": 1,
+      "message": "Should this one also be wrappen with `i::Handle\u003ci::Object\u003e` like line 2680 below?\n(same for line 4856?)",
+      "range": {
+        "startLine": 1350,
+        "startChar": 30,
+        "endLine": 1350,
+        "endChar": 47
+      },
+      "revId": "505b1ea582130bdfa4b0de3d273bbd97637fa21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "934669ef_6996ff1d",
+        "filename": "src/debug/debug-interface.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-13T11:59:18Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the call here and in line 1196 use the same pattern as line 1263 of converting to a Handle? (in case OpenHandle return a DirectHandle I suppose)",
+      "range": {
+        "startLine": 1182,
+        "startChar": 41,
+        "endLine": 1182,
+        "endChar": 51
+      },
+      "revId": "505b1ea582130bdfa4b0de3d273bbd97637fa21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677b073d_7ed3fd0a",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-13T11:59:18Z",
+      "side": 1,
+      "message": "Is this used only for the checks during cast? Is it optimized away on non-debug builds?\n(same for lines 125 and 133 below)",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 34
+      },
+      "revId": "505b1ea582130bdfa4b0de3d273bbd97637fa21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7341c6fe_146eae6a",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-13T11:59:18Z",
+      "side": 1,
+      "message": "nit: Make assignment operator private so that ObjectRef can\u0027t be assigned anywhere?",
+      "range": {
+        "startLine": 352,
+        "startChar": 8,
+        "endLine": 352,
+        "endChar": 17
+      },
+      "revId": "505b1ea582130bdfa4b0de3d273bbd97637fa21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
