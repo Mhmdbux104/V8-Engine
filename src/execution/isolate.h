@@ -2047,6 +2047,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   void VerifyStaticRoots();
 
+  std::map<uint32_t, Builtin>* builtin_offset_map();
+
  private:
   explicit Isolate(std::unique_ptr<IsolateAllocator> isolate_allocator);
   ~Isolate();
@@ -2411,11 +2413,13 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   void SetEmbeddedBlob(const uint8_t* code, uint32_t code_size,
                        const uint8_t* data, uint32_t data_size);
   void ClearEmbeddedBlob();
+  void SetBuiltinOffsetMap();
 
   const uint8_t* embedded_blob_code_ = nullptr;
   uint32_t embedded_blob_code_size_ = 0;
   const uint8_t* embedded_blob_data_ = nullptr;
   uint32_t embedded_blob_data_size_ = 0;
+  std::map<uint32_t, Builtin>* builtin_offset_map_ = nullptr;
 
   v8::ArrayBuffer::Allocator* array_buffer_allocator_ = nullptr;
   std::shared_ptr<v8::ArrayBuffer::Allocator> array_buffer_allocator_shared_;

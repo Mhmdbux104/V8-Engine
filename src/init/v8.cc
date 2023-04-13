@@ -36,6 +36,11 @@
 #include "src/diagnostics/etw-jit-win.h"
 #endif
 
+extern "C" const uint8_t v8_Default_embedded_blob_code_[];
+extern "C" uint32_t v8_Default_embedded_blob_code_size_;
+extern "C" const uint8_t v8_Default_embedded_blob_data_[];
+extern "C" uint32_t v8_Default_embedded_blob_data_size_;
+
 namespace v8 {
 namespace internal {
 
@@ -272,6 +277,15 @@ void V8::Initialize() {
 #if V8_ENABLE_WEBASSEMBLY
   wasm::WasmEngine::InitializeOncePerProcess();
 #endif  // V8_ENABLE_WEBASSEMBLY
+
+  if (v8_Default_embedded_blob_code_size_ != 0 &&
+      v8_Default_embedded_blob_data_size_ != 0) {
+    // don't initialize in mksnapshot
+    EmbeddedData d = EmbeddedData::NewFromMetaData(
+        v8_Default_embedded_blob_code_, v8_Default_embedded_blob_code_size_,
+        v8_Default_embedded_blob_data_, v8_Default_embedded_blob_data_size_);
+    EmbeddedData::InitializedBuiltinOffsetMap(d);
+  }
 
   ExternalReferenceTable::InitializeOncePerProcess();
 
