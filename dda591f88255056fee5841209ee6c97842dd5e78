@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e16d7f0a_94faca54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-13T08:33:06Z",
+      "side": 1,
+      "message": "Nice! lgtm with suggestions",
+      "revId": "dda591f88255056fee5841209ee6c97842dd5e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc802e85_df63b4c0",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1903,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-13T08:33:06Z",
+      "side": 1,
+      "message": "How about printing each bitfield separately instead of just flags as integer?",
+      "revId": "dda591f88255056fee5841209ee6c97842dd5e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75f60b19_bc31258e",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-13T08:33:06Z",
+      "side": 1,
+      "message": "I think it\u0027ll be nicer to print this after the kind field.",
+      "revId": "dda591f88255056fee5841209ee6c97842dd5e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
