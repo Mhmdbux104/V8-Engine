@@ -124,6 +124,24 @@
       "parentUuid": "c5b18c42_ba310847",
       "revId": "33f94f123ac8aef09c478d389c0efce548dee416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e7a661e_bca07891",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2023-04-13T10:37:45Z",
+      "side": 1,
+      "message": "This is similar to the test v8, where we still make a rough calculation. Here I needed to query %IsWasmPartialOOBWriteNoop to choose my expected threshold, do you think the same could be done for the chrome test?",
+      "parentUuid": "3c5d8e7f_afc36641",
+      "revId": "33f94f123ac8aef09c478d389c0efce548dee416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
