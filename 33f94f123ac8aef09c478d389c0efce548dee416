@@ -106,6 +106,24 @@
       "parentUuid": "95464c73_a1ca4190",
       "revId": "33f94f123ac8aef09c478d389c0efce548dee416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c5d8e7f_afc36641",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-13T10:29:56Z",
+      "side": 1,
+      "message": "So the test assumes that after an OOB trap we have at least one more invocation of the trap handler recorded. If the OOB was triggered by a store, this is not the case on arm64 Linux.\nWe should try to extend the test to encode exactly how many recovered traps we expect, but that will be some work...\n\nFYI, it fails after `poke_out_of_bounds`, which only executes `i32.store`s.",
+      "parentUuid": "c5b18c42_ba310847",
+      "revId": "33f94f123ac8aef09c478d389c0efce548dee416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
