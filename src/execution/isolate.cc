@@ -306,6 +306,7 @@ void Isolate::SetEmbeddedBlob(const uint8_t* code, uint32_t code_size,
   current_embedded_blob_code_size_.store(code_size, std::memory_order_relaxed);
   current_embedded_blob_data_.store(data, std::memory_order_relaxed);
   current_embedded_blob_data_size_.store(data_size, std::memory_order_relaxed);
+  SetBuiltinOffsetMap();
 
 #ifdef DEBUG
   // Verify that the contents of the embedded blob are unchanged from
@@ -348,6 +349,24 @@ void Isolate::ClearEmbeddedBlob() {
   sticky_embedded_blob_code_size_ = 0;
   sticky_embedded_blob_data_ = nullptr;
   sticky_embedded_blob_data_size_ = 0;
+}
+
+std::map<uint32_t, Builtin>* Isolate::builtin_offset_map() {
+  return builtin_offset_map_;
+}
+
+void Isolate::SetBuiltinOffsetMap() {
+  if (builtin_offset_map_) {
+    delete builtin_offset_map_;
+  }
+  builtin_offset_map_ = new std::map<uint32_t, Builtin>();
+  EmbeddedData d = EmbeddedData::FromBlob();
+  for (Builtin i = Builtins::kFirst; i <= Builtins::kLast; ++i) {
+    uint32_t end_offset = static_cast<uint32_t>(
+        d.InstructionStartOf(i) + d.PaddedInstructionSizeOf(i) -
+        d.InstructionStartOf(static_cast<Builtin>(0)));
+    builtin_offset_map_->insert(std::pair<uint32_t, Builtin>(end_offset, i));
+  }
 }
 
 const uint8_t* Isolate::embedded_blob_code() const {
