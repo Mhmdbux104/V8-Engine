@@ -19,6 +19,7 @@
 #include "src/heap/remembered-set-inl.h"
 #include "src/objects/js-collection-inl.h"
 #include "src/objects/js-weak-refs-inl.h"
+#include "src/objects/map.h"
 #include "src/objects/slots-inl.h"
 #include "src/objects/transitions.h"
 
@@ -41,23 +42,6 @@ void MarkCompactCollector::MarkRootObject(Root root, HeapObject obj) {
     local_marking_worklists()->Push(obj);
     if (V8_UNLIKELY(v8_flags.track_retaining_path)) {
       heap_->AddRetainingRoot(root, obj);
-    }
-  }
-}
-
-void MinorMarkCompactCollector::MarkRootObject(HeapObject heap_object) {
-  if (Heap::InYoungGeneration(heap_object) &&
-      non_atomic_marking_state()->TryMark(heap_object)) {
-    // Maps won't change in the atomic pause, so the map can be read without
-    // atomics.
-    Map map = Map::cast(*heap_object.map_slot());
-    if (Map::ObjectFieldsFrom(map.visitor_id()) == ObjectFields::kDataOnly) {
-      const int size = heap_object.SizeFromMap(map);
-      marking_state()->IncrementLiveBytes(
-          MemoryChunk::cast(BasicMemoryChunk::FromHeapObject(heap_object)),
-          ALIGN_TO_ALLOCATION_ALIGNMENT(size));
-    } else {
-      local_marking_worklists_->Push(heap_object);
     }
   }
 }
@@ -119,13 +103,76 @@ void MainMarkingVisitor<MarkingState>::RecordRelocSlot(InstructionStream host,
 
 Isolate* CollectorBase::isolate() { return heap()->isolate(); }
 
+template <bool visit_object_directly, typename TSlot, typename TObject>
+V8_INLINE bool YoungGenerationMainMarkingVisitor::VisitObjectAndSlot(
+    TSlot slot, TObject object) {
+  HeapObject heap_object;
+  bool recheck_generation = false;
+  // Treat weak references as strong.
+  if (object.GetHeapObject(&heap_object) &&
+      Heap::InYoungGeneration(heap_object)) {
+    if (shortcut_strings_) {
+      const VisitorId visitor_id =
+          heap_object.map(ObjectVisitorWithCageBases::cage_base()).visitor_id();
+      switch (visitor_id) {
+        case kVisitThinString: {
+          heap_object = ThinString::cast(heap_object).actual();
+          recheck_generation = true;
+          // ThinStrings always refer to internalized strings, which are always
+          // in old space.
+          DCHECK(!Heap::InYoungGeneration(heap_object));
+          reinterpret_cast<HeapObjectSlot&>(slot).StoreHeapObject(heap_object);
+          break;
+        }
+        case kVisitShortcutCandidate: {
+          ConsString string = ConsString::cast(heap_object);
+          if (string.second() == read_only_roots_.empty_string()) {
+            heap_object = string.first();
+            recheck_generation = true;
+            reinterpret_cast<HeapObjectSlot&>(slot).StoreHeapObject(
+                heap_object);
+          }
+          break;
+        }
+        default:
+          break;
+      }
+    }
+
+    if ((!recheck_generation || Heap::InYoungGeneration(heap_object)) &&
+        concrete_visitor()->marking_state()->TryMark(heap_object)) {
+      Map map = heap_object.map(ObjectVisitorWithCageBases::cage_base());
+      const VisitorId visitor_id = map.visitor_id();
+      if (Map::ObjectFieldsFrom(visitor_id) == ObjectFields::kDataOnly) {
+        const int visited_size = heap_object.SizeFromMap(map);
+        concrete_visitor()->marking_state()->IncrementLiveBytes(
+            MemoryChunk::cast(BasicMemoryChunk::FromHeapObject(heap_object)),
+            ALIGN_TO_ALLOCATION_ALIGNMENT(visited_size));
+        return true;
+      }
+      if (visit_object_directly) {
+        const int visited_size = Visit(map, heap_object);
+        if (visited_size) {
+          concrete_visitor()->marking_state()->IncrementLiveBytes(
+              MemoryChunk::cast(BasicMemoryChunk::FromHeapObject(heap_object)),
+              ALIGN_TO_ALLOCATION_ALIGNMENT(visited_size));
+        }
+      } else {
+        worklists_local()->Push(heap_object);
+      }
+      return true;
+    }
+  }
+  return false;
+}
+
 template <typename TSlot>
 void YoungGenerationMainMarkingVisitor::VisitPointersImpl(HeapObject host,
                                                           TSlot start,
                                                           TSlot end) {
   for (TSlot slot = start; slot < end; ++slot) {
     typename TSlot::TObject target = *slot;
-    VisitObjectImpl(target);
+    VisitObjectAndSlot<false>(slot, target);
   }
 }
 

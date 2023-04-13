@@ -242,11 +242,10 @@ class YoungGenerationMarkingVisitorBase
     return static_cast<ConcreteVisitor*>(this);
   }
 
+  MarkingWorklists::Local* worklists_local() const { return worklists_local_; }
+
   template <typename T>
   int VisitEmbedderTracingSubClassWithEmbedderTracing(Map map, T object);
-
-  template <typename TObject>
-  V8_INLINE void VisitObjectImpl(TObject object);
 
  private:
   MarkingWorklists::Local* worklists_local_;
