@@ -16,6 +16,24 @@
       "message": "Another fix for do-while blocks. We could do a little better by tracking if an iteration body in fact contains control flow like break or continue during AST generation. But do-while should be rare relatively speaking, so opting to do the simple thing for now.",
       "revId": "cecd46f980d48546b23975ca75f0c0101b552614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41da3e8c_34cbcd84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-13T17:02:16Z",
+      "side": 1,
+      "message": "+1 to keeping it simple",
+      "parentUuid": "fce47a89_2d2ec413",
+      "revId": "cecd46f980d48546b23975ca75f0c0101b552614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
