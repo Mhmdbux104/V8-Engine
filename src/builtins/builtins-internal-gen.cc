@@ -49,8 +49,8 @@ TF_BUILTIN(GrowFastDoubleElements, CodeStubAssembler) {
   Return(elements);
 
   BIND(&runtime);
-  TailCallRuntime(Runtime::kGrowArrayElements, NoContextConstant(), object,
-                  key);
+  TailCallRuntime(Runtime::kGrowArrayElements,
+                  Parameter<Context>(Descriptor::kContext), object, key);
 }
 
 TF_BUILTIN(GrowFastSmiOrObjectElements, CodeStubAssembler) {
@@ -64,8 +64,8 @@ TF_BUILTIN(GrowFastSmiOrObjectElements, CodeStubAssembler) {
   Return(elements);
 
   BIND(&runtime);
-  TailCallRuntime(Runtime::kGrowArrayElements, NoContextConstant(), object,
-                  key);
+  TailCallRuntime(Runtime::kGrowArrayElements,
+                  Parameter<Context>(Descriptor::kContext), object, key);
 }
 
 TF_BUILTIN(ReturnReceiver, CodeStubAssembler) {

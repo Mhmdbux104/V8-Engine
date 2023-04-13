@@ -6479,13 +6479,14 @@ Node* EffectControlLinearizer::LowerMaybeGrowFastElements(Node* node,
           ? Builtins::CallableFor(isolate(), Builtin::kGrowFastDoubleElements)
           : Builtins::CallableFor(isolate(),
                                   Builtin::kGrowFastSmiOrObjectElements);
-  CallDescriptor::Flags call_flags = CallDescriptor::kNoFlags;
+  CallDescriptor::Flags call_flags = CallDescriptor::kNeedsFrameState;
   auto call_descriptor = Linkage::GetStubCallDescriptor(
       graph()->zone(), callable.descriptor(),
       callable.descriptor().GetStackParameterCount(), call_flags, properties);
-  Node* new_elements =
-      __ Call(call_descriptor, __ HeapConstant(callable.code()), object,
-              ChangeInt32ToSmi(index), __ NoContextConstant());
+  Node* new_elements = __ Call(
+      call_descriptor, __ HeapConstant(callable.code()), object,
+      ChangeInt32ToSmi(index),
+      __ HeapConstant(broker()->target_native_context().object()), frame_state);
 
   // Ensure that we were able to grow the {elements}.
   __ DeoptimizeIf(DeoptimizeReason::kCouldNotGrowElements, params.feedback(),
