@@ -69,6 +69,24 @@
       "parentUuid": "f3215192_bbaa1008",
       "revId": "9d6bd9097e2c58d55860ec48bd95dc69fa77c948",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a4860b5_2512ca66",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-13T10:01:35Z",
+      "side": 1,
+      "message": "I think it would be better/uniform if we just put this table inside `EmbeddedData::data_` blob and access it in a similar way we access other medatata, see `EmbeddedData::InstructionStartOf()` for example. \n\nSo, the whole `TryLookupCode` can be moved to `EmbeddedData::TryLookupCode()`.",
+      "parentUuid": "f3be9136_c305b4ac",
+      "revId": "9d6bd9097e2c58d55860ec48bd95dc69fa77c948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
