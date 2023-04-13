@@ -16,6 +16,24 @@
       "message": "Do you see perf improvements locally? The latest pinpoint jobs suggest that it\u0027s not an improvement? What am I missing?",
       "revId": "b1ab5863b39544e16562a1de3890d46fd6b18046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d00a0a90_e2e3fc18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-04-13T16:08:11Z",
+      "side": 1,
+      "message": "latest M1 jobs do show the slight improvement I was talking about (1-1.5% jQuery, 0.1-0.2% RPM):\nscavenger: https://pinpoint-dot-chromeperf.appspot.com/job/14808bb5460000\nminor-mc:  https://pinpoint-dot-chromeperf.appspot.com/job/168f2179460000",
+      "parentUuid": "cc1fe22e_681d3c8d",
+      "revId": "b1ab5863b39544e16562a1de3890d46fd6b18046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
