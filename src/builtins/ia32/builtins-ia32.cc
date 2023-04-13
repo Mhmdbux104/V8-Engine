@@ -3295,34 +3295,46 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
                               Operand* stack_space_operand,
                               Operand return_value_operand) {
   ASM_CODE_COMMENT(masm);
+
+  using ER = ExternalReference;
+
   Isolate* isolate = masm->isolate();
+  ExternalReference next_address = ER::handle_scope_next_address(isolate);
+  ExternalReference limit_address = ER::handle_scope_limit_address(isolate);
+  ExternalReference level_address = ER::handle_scope_level_address(isolate);
 
-  ExternalReference next_address =
-      ExternalReference::handle_scope_next_address(isolate);
-  ExternalReference limit_address =
-      ExternalReference::handle_scope_limit_address(isolate);
-  ExternalReference level_address =
-      ExternalReference::handle_scope_level_address(isolate);
+  Register return_value = eax;
+  Register scratch = ecx;
 
-  DCHECK(edx == function_address);
+  // Allocate HandleScope in callee-save registers.
+  // We will need to restore the HandleScope after the call to the API function,
+  // by allocating it in callee-save registers they will be preserved by C code.
+  Register prev_next_address_reg = esi;
+  Register prev_limit_reg = edi;
+
+  DCHECK(!AreAliased(function_address, return_value, scratch,
+                     prev_next_address_reg, prev_limit_reg));
+
   {
     ASM_CODE_COMMENT_STRING(masm,
                             "Allocate HandleScope in callee-save registers.");
-    __ add(__ ExternalReferenceAsOperand(level_address, esi), Immediate(1));
-    __ mov(esi, __ ExternalReferenceAsOperand(next_address, esi));
-    __ mov(edi, __ ExternalReferenceAsOperand(limit_address, edi));
+    __ add(__ ExternalReferenceAsOperand(level_address, no_reg), Immediate(1));
+    __ mov(prev_next_address_reg,
+           __ ExternalReferenceAsOperand(next_address, no_reg));
+    __ mov(prev_limit_reg,
+           __ ExternalReferenceAsOperand(limit_address, no_reg));
   }
 
   Label profiler_or_side_effects_check_enabled, done_api_call;
   __ RecordComment("Check if profiler or side effects check is enabled");
-  __ cmpb(__ ExternalReferenceAsOperand(
-              ExternalReference::execution_mode_address(isolate), eax),
+  __ cmpb(__ ExternalReferenceAsOperand(ER::execution_mode_address(isolate),
+                                        no_reg),
           Immediate(0));
   __ j(not_zero, &profiler_or_side_effects_check_enabled);
 #ifdef V8_RUNTIME_CALL_STATS
   __ RecordComment("Check if RCS is enabled");
-  __ Move(eax, Immediate(ExternalReference::address_of_runtime_stats_flag()));
-  __ cmp(Operand(eax, 0), Immediate(0));
+  __ Move(scratch, Immediate(ER::address_of_runtime_stats_flag()));
+  __ cmp(Operand(scratch, 0), Immediate(0));
   __ j(not_zero, &profiler_or_side_effects_check_enabled);
 #endif  // V8_RUNTIME_CALL_STATS
 
@@ -3331,7 +3343,6 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
   __ bind(&done_api_call);
 
   __ RecordComment("Load the value from ReturnValue");
-  Register return_value = eax;
   __ mov(return_value, return_value_operand);
 
   Label promote_scheduled_exception;
@@ -3343,29 +3354,30 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
         masm,
         "No more valid handles (the result handle was the last one)."
         "Restore previous handle scope.");
-    __ mov(__ ExternalReferenceAsOperand(next_address, ecx), esi);
-    __ sub(__ ExternalReferenceAsOperand(level_address, ecx), Immediate(1));
+    __ mov(__ ExternalReferenceAsOperand(next_address, no_reg),
+           prev_next_address_reg);
+    __ sub(__ ExternalReferenceAsOperand(level_address, no_reg), Immediate(1));
     __ Assert(above_equal, AbortReason::kInvalidHandleScopeLevel);
-    __ cmp(edi, __ ExternalReferenceAsOperand(limit_address, ecx));
+    __ cmp(prev_limit_reg,
+           __ ExternalReferenceAsOperand(limit_address, no_reg));
     __ j(not_equal, &delete_allocated_handles);
   }
 
   __ RecordComment("Leave the API exit frame.");
   __ bind(&leave_exit_frame);
+  Register stack_space_reg = prev_limit_reg;
   if (stack_space_operand != nullptr) {
     DCHECK_EQ(stack_space, 0);
-    __ mov(edx, *stack_space_operand);
+    __ mov(stack_space_reg, *stack_space_operand);
   }
-  __ LeaveExitFrame(esi);
+  __ LeaveExitFrame(scratch);
 
   {
     ASM_CODE_COMMENT_STRING(masm,
                             "Check if the function scheduled an exception.");
-    ExternalReference scheduled_exception_address =
-        ExternalReference::scheduled_exception_address(isolate);
-    __ mov(ecx,
-           __ ExternalReferenceAsOperand(scheduled_exception_address, ecx));
-    __ CompareRoot(ecx, RootIndex::kTheHoleValue);
+    __ mov(scratch, __ ExternalReferenceAsOperand(
+                        ER::scheduled_exception_address(isolate), no_reg));
+    __ CompareRoot(scratch, RootIndex::kTheHoleValue);
     __ j(not_equal, &promote_scheduled_exception);
   }
 
@@ -3378,29 +3390,27 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
     __ bind(&finish_return);
   }
 
-  {
-    Register map_tmp = ecx;
-    __ AssertJSAny(return_value, map_tmp,
-                   AbortReason::kAPICallReturnedInvalidObject);
-  }
+  __ AssertJSAny(return_value, scratch,
+                 AbortReason::kAPICallReturnedInvalidObject);
 
   if (stack_space_operand == nullptr) {
     DCHECK_NE(stack_space, 0);
     __ ret(stack_space * kSystemPointerSize);
   } else {
     DCHECK_EQ(0, stack_space);
-    __ pop(ecx);
-    __ add(esp, edx);
-    __ jmp(ecx);
+    __ pop(scratch);
+    // {stack_space_operand} was loaded into {stack_space_reg} above.
+    __ add(esp, stack_space_reg);
+    __ jmp(scratch);
   }
 
   {
     ASM_CODE_COMMENT_STRING(masm, "Call the api function via thunk wrapper.");
     __ bind(&profiler_or_side_effects_check_enabled);
-    // Additional parameter is the address of the actual getter function.
+    // Additional parameter is the address of the actual callback function.
     __ mov(thunk_last_arg, function_address);
-    __ Move(eax, Immediate(thunk_ref));
-    __ call(eax);
+    __ Move(scratch, Immediate(thunk_ref));
+    __ call(scratch);
     __ jmp(&done_api_call);
   }
 
@@ -3411,16 +3421,17 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
   {
     ASM_CODE_COMMENT_STRING(
         masm, "HandleScope limit has changed. Delete allocated extensions.");
-    ExternalReference delete_extensions =
-        ExternalReference::delete_handle_scope_extensions();
     __ bind(&delete_allocated_handles);
-    __ mov(__ ExternalReferenceAsOperand(limit_address, ecx), edi);
-    __ mov(edi, eax);
-    __ Move(eax, Immediate(ExternalReference::isolate_address(isolate)));
-    __ mov(Operand(esp, 0), eax);
-    __ Move(eax, Immediate(delete_extensions));
-    __ call(eax);
-    __ mov(eax, edi);
+    __ mov(__ ExternalReferenceAsOperand(limit_address, no_reg),
+           prev_limit_reg);
+    // Save the return value in a callee-save register.
+    Register saved_result = prev_limit_reg;
+    __ mov(saved_result, return_value);
+    __ Move(scratch, Immediate(ER::isolate_address(isolate)));
+    __ mov(Operand(esp, 0), scratch);
+    __ Move(scratch, Immediate(ER::delete_handle_scope_extensions()));
+    __ call(scratch);
+    __ mov(return_value, saved_result);
     __ jmp(&leave_exit_frame);
   }
 }
@@ -3529,7 +3540,7 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
                  (FCA::kArgsLength + 1 /* receiver */) * kSystemPointerSize));
   __ mov(ApiParameterOperand(kApiArgc + 3), scratch);
 
-  __ RecordComment("v8::InvocationCallback's argument.");
+  __ RecordComment("v8::FunctionCallback's argument.");
   __ lea(scratch, ApiParameterOperand(kApiArgc + 0));
   __ mov(ApiParameterOperand(0), scratch);
 
@@ -3544,6 +3555,14 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
 }
 
 void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
+  // ----------- S t a t e -------------
+  //  -- esi                 : context
+  //  -- edx                 : receiver
+  //  -- ecx                 : holder
+  //  -- eax                 : accessor info
+  //  -- esp[0]              : return address
+  // -----------------------------------
+
   Register receiver = ApiGetterDescriptor::ReceiverRegister();
   Register holder = ApiGetterDescriptor::HolderRegister();
   Register callback = ApiGetterDescriptor::CallbackRegister();
@@ -3607,6 +3626,7 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
   __ RecordComment("Load function_address");
   __ mov(function_address,
          FieldOperand(callback, AccessorInfo::kMaybeRedirectedGetterOffset));
+
   ExternalReference thunk_ref =
       ExternalReference::invoke_accessor_getter_callback();
   Operand return_value_operand = ExitFrameCallerStackSlotOperand(
