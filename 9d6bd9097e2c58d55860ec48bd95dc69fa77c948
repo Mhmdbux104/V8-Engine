@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c94798a_f44c159f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-13T08:22:50Z",
+      "side": 1,
+      "message": "Hi Igor, this CL introduce a new map to store the map between builtin offset\nand builtin. You said using a \"global map\", I tried it in patchset 3 with `v8_Default_embedded_blob_code_`, but I found that in some test case, it will use its snapshot to initialize instead of the default one, it will bring test failed, and I don\u0027t know is there potential v8 embedder to initialized it with their snapshot. Hence I tried to initialized the map in the `Isolate`, WDYT?",
+      "revId": "9d6bd9097e2c58d55860ec48bd95dc69fa77c948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
