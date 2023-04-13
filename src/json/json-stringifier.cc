@@ -36,8 +36,6 @@ class JsonStringifier {
   bool InitializeReplacer(Handle<Object> replacer);
   bool InitializeGap(Handle<Object> gap);
 
-  V8_WARN_UNUSED_RESULT MaybeHandle<Object> ApplyToJsonFunction(
-      Handle<Object> object, Handle<Object> key);
   V8_WARN_UNUSED_RESULT MaybeHandle<Object> ApplyReplacerFunction(
       Handle<Object> value, Handle<Object> key, Handle<Object> initial_holder);
 
@@ -333,27 +331,6 @@ bool JsonStringifier::InitializeGap(Handle<Object> gap) {
   return true;
 }
 
-MaybeHandle<Object> JsonStringifier::ApplyToJsonFunction(Handle<Object> object,
-                                                         Handle<Object> key) {
-  HandleScope scope(isolate_);
-
-  // Retrieve toJSON function. The LookupIterator automatically handles
-  // the ToObject() equivalent ("GetRoot") if {object} is a BigInt.
-  Handle<Object> fun;
-  LookupIterator it(isolate_, object, tojson_string_,
-                    LookupIterator::PROTOTYPE_CHAIN_SKIP_INTERCEPTOR);
-  ASSIGN_RETURN_ON_EXCEPTION(isolate_, fun, Object::GetProperty(&it), Object);
-  if (!fun->IsCallable()) return object;
-
-  // Call toJSON function.
-  if (key->IsSmi()) key = factory()->NumberToString(key);
-  Handle<Object> argv[] = {key};
-  ASSIGN_RETURN_ON_EXCEPTION(isolate_, object,
-                             Execution::Call(isolate_, fun, object, 1, argv),
-                             Object);
-  return scope.CloseAndEscape(object);
-}
-
 MaybeHandle<Object> JsonStringifier::ApplyReplacerFunction(
     Handle<Object> value, Handle<Object> key, Handle<Object> initial_holder) {
   HandleScope scope(isolate_);
@@ -533,15 +510,6 @@ JsonStringifier::Result JsonStringifier::Serialize_(Handle<Object> object,
 
   Handle<Object> initial_value = object;
   PtrComprCageBase cage_base(isolate_);
-  if (!object->IsSmi()) {
-    InstanceType instance_type =
-        HeapObject::cast(*object).map(cage_base).instance_type();
-    if (InstanceTypeChecker::IsJSReceiver(instance_type) ||
-        InstanceTypeChecker::IsBigInt(instance_type)) {
-      ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-          isolate_, object, ApplyToJsonFunction(object, key), EXCEPTION);
-    }
-  }
   if (!replacer_function_.is_null()) {
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
         isolate_, object, ApplyReplacerFunction(object, key, initial_value),
