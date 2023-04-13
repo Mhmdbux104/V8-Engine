@@ -67,6 +67,12 @@ in_category(
         name = "V8 Linux64",
         parent_builder = "V8 Linux64 - builder",
     ),
+    main_multibranch_builder_pair(
+        name = "V8 Linux64 css - debug",
+        dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
+        use_remoteexec = RECLIENT.DEFAULT,
+        first_branch_version = "11.4",
+    ),
     main_multibranch_builder(
         name = "V8 Linux64 - debug builder",
         triggering_policy = greedy_batching_of_1,
