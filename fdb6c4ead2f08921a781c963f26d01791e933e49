@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b781c017_2d6a5c22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550427
+      },
+      "writtenOn": "2023-04-13T19:00:42Z",
+      "side": 1,
+      "message": "Hi Patrick. Sending you this CL per discussion on Google Groups: \u003chttps://groups.google.com/g/v8-dev/c/nn3X4ozt2KE\u003e. But feel free to redirect if you are not the right reviewer.\n\nTests pass locally and my employer has signed the CLA. Thanks!",
+      "revId": "fdb6c4ead2f08921a781c963f26d01791e933e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
