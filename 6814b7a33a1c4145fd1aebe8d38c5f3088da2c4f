@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9b31008_a14718e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-04-13T09:22:16Z",
+      "side": 1,
+      "message": "Hi! This should fix the V8 sandbox escape used by the most recent ITW exploit. There\u0027s more work to do here (see comments and CL description, this will need code pointer sandboxing infrastructure, which is still WIP), but this already breaks the technique used by the exploit to corrupt memory outside of the sandbox.",
+      "revId": "6814b7a33a1c4145fd1aebe8d38c5f3088da2c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
