@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cd617f5_fd7e602e",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-13T16:03:38Z",
+      "side": 0,
+      "message": "Great that we can finally get rid of this!",
+      "revId": "0156efb6a3d53df5be6fa4ea5ec1f3856993bd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

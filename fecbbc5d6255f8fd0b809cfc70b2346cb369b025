@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d947092_fd960a77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-13T16:03:38Z",
+      "side": 1,
+      "message": "Nice! LGTM with some nits.\n\nWe should watch out for regressions, as this will probably make indirect calls a little bit slower.\n\nI find the names for FixedArray / ByteArray / FixedUint32Array chosen really confusingly; feel free to ignore those comments and we can clean that up later during a cleanup Friday.",
+      "revId": "fecbbc5d6255f8fd0b809cfc70b2346cb369b025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dceabb2_1f163dca",
+        "filename": "src/compiler/wasm-graph-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-13T16:03:38Z",
+      "side": 1,
+      "message": "We use this method to also load from ByteArray now.\nIn my understanding, FixedArrays contain tagged values whereas byte arrays contain untagged raw bytes. Maybe we should have a separate `LoadFromByteArray` method, and enforce that the `type` here is a tagged type?",
+      "revId": "fecbbc5d6255f8fd0b809cfc70b2346cb369b025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df8bf18c_91e27c9e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7608,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-13T16:03:38Z",
+      "side": 1,
+      "message": "Haha, cute :) \n\nThis assertion does not make sense here any more after https://crrev.com/c/3854309; can you please remove it?",
+      "revId": "fecbbc5d6255f8fd0b809cfc70b2346cb369b025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b2eceb_4bdef3b7",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7610,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-13T16:03:38Z",
+      "side": 1,
+      "message": "The names are really confusing. Here it is called a \"FixedUint32Array\", but it\u0027s really a ByteArray interpreted as uint32s...\nMaybe leave a TODO to clean up the names?",
+      "revId": "fecbbc5d6255f8fd0b809cfc70b2346cb369b025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "838cad66_5b5e4f1f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7703,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-13T16:03:38Z",
+      "side": 1,
+      "message": "Same two comments as above :)",
+      "range": {
+        "startLine": 7701,
+        "startChar": 0,
+        "endLine": 7703,
+        "endChar": 71
+      },
+      "revId": "fecbbc5d6255f8fd0b809cfc70b2346cb369b025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0b5f5f9_b32b0e7f",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-13T16:03:38Z",
+      "side": 1,
+      "message": "We should use the same pattern as for the new arrays, and move this a few lines down before the `table-\u003eset_refs`.",
+      "revId": "fecbbc5d6255f8fd0b809cfc70b2346cb369b025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc051bf4_24a01287",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-13T16:03:38Z",
+      "side": 1,
+      "message": "Can we use `ReadOnlyRoots(isolate).empty_byte_array()` as above?",
+      "revId": "fecbbc5d6255f8fd0b809cfc70b2346cb369b025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
