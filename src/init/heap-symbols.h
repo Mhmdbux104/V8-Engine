@@ -432,6 +432,7 @@
   V(_, Symbol_species_string, "Symbol.species")                      \
   V(_, Symbol_string, "Symbol")                                      \
   V(_, symbol_string, "symbol")                                      \
+  V(_, Symbol_to_primitive, "Symbol.toPrimitive")                    \
   V(_, SyntaxError_string, "SyntaxError")                            \
   V(_, target_string, "target")                                      \
   V(_, this_function_string, ".this_function")                       \
@@ -526,7 +527,6 @@
   V(_, match_symbol, Symbol.match)                        \
   V(_, search_symbol, Symbol.search)                      \
   V(_, split_symbol, Symbol.split)                        \
-  V(_, to_primitive_symbol, Symbol.toPrimitive)           \
   V(_, unscopables_symbol, Symbol.unscopables)
 
 // Well-Known Symbols are "Public" symbols, which have a bit set which causes
@@ -551,7 +551,8 @@
 #define SYMBOL_FOR_PROTECTOR_LIST_GENERATOR(V, _) \
   V(_, iterator_symbol, Symbol.iterator)          \
   V(_, replace_symbol, Symbol.replace)            \
-  V(_, species_symbol, Symbol.species)
+  V(_, species_symbol, Symbol.species)            \
+  V(_, to_primitive_symbol, Symbol.toPrimitive)
 
 #define WELL_KNOWN_SYMBOL_FOR_PROTECTOR_LIST_GENERATOR(V, _) \
   V(_, is_concat_spreadable_symbol, Symbol.isConcatSpreadable)
