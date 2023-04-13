@@ -5576,7 +5576,9 @@ YoungGenerationMainMarkingVisitor::YoungGenerationMainMarkingVisitor(
     MarkingWorklists::Local* worklists_local)
     : YoungGenerationMarkingVisitorBase<YoungGenerationMainMarkingVisitor,
                                         MarkingState>(isolate, worklists_local),
-      marking_state_(cage_base) {}
+      marking_state_(cage_base),
+      read_only_roots_(isolate->heap()),
+      shortcut_strings_(isolate->heap()->CanShortcutStringsDuringGC()) {}
 
 MinorMarkCompactCollector::~MinorMarkCompactCollector() = default;
 
@@ -5629,8 +5631,9 @@ void MinorMarkCompactCollector::PerformWrapperTracing() {
 
 class MinorMarkCompactCollector::RootMarkingVisitor : public RootVisitor {
  public:
-  explicit RootMarkingVisitor(MinorMarkCompactCollector* collector)
-      : collector_(collector) {}
+  explicit RootMarkingVisitor(
+      YoungGenerationMainMarkingVisitor* main_marking_visitor)
+      : main_marking_visitor_(main_marking_visitor) {}
 
   void VisitRootPointer(Root root, const char* description,
                         FullObjectSlot p) final {
@@ -5652,9 +5655,11 @@ class MinorMarkCompactCollector::RootMarkingVisitor : public RootVisitor {
  private:
   V8_INLINE void MarkObjectByPointer(FullObjectSlot p) {
     if (!(*p).IsHeapObject()) return;
-    collector_->MarkRootObject(HeapObject::cast(*p));
+
+    main_marking_visitor_->VisitObjectAndSlot<false>(p, HeapObject::cast(*p));
   }
-  MinorMarkCompactCollector* const collector_;
+
+  YoungGenerationMainMarkingVisitor* const main_marking_visitor_;
 };
 
 void MinorMarkCompactCollector::StartMarking() {
@@ -5849,27 +5854,6 @@ YoungGenerationMarkingTask::YoungGenerationMarkingTask(
       visitor_(isolate, heap->marking_state()->cage_base(),
                marking_worklists_local()) {}
 
-void YoungGenerationMarkingTask::MarkYoungObject(HeapObject heap_object) {
-  if (visitor_.marking_state()->TryMark(heap_object)) {
-    // Maps won't change in the atomic pause, so the map can be read without
-    // atomics.
-    Map map = Map::cast(*heap_object.map_slot());
-    int visited_size;
-    if (Map::ObjectFieldsFrom(map.visitor_id()) == ObjectFields::kDataOnly) {
-      visited_size = heap_object.SizeFromMap(map);
-    } else {
-      visited_size = visitor_.Visit(map, heap_object);
-    }
-    if (visited_size) {
-      visitor_.marking_state()->IncrementLiveBytes(
-          MemoryChunk::cast(BasicMemoryChunk::FromHeapObject(heap_object)),
-          ALIGN_TO_ALLOCATION_ALIGNMENT(visited_size));
-    }
-    // Objects transition to black when visited.
-    DCHECK(visitor_.marking_state()->IsMarked(heap_object));
-  }
-}
-
 void YoungGenerationMarkingTask::DrainMarkingWorklist() {
   HeapObject heap_object;
   while (marking_worklists_local_->Pop(&heap_object) ||
@@ -5944,12 +5928,8 @@ V8_INLINE SlotCallbackResult PageMarkingItem::CheckAndMarkObject(
           std::is_same<TSlot, MaybeObjectSlot>::value,
       "Only FullMaybeObjectSlot and MaybeObjectSlot are expected here");
   MaybeObject object = *slot;
-  HeapObject heap_object;
-  if (object.GetHeapObject(&heap_object) &&
-      Heap::InYoungGeneration(heap_object)) {
-    task->MarkYoungObject(heap_object);
-    return KEEP_SLOT;
-  }
+  if (task->visitor()->VisitObjectAndSlot<true>(slot, object)) return KEEP_SLOT;
+
   return REMOVE_SLOT;
 }
 
@@ -6147,7 +6127,7 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
   DCHECK_NOT_NULL(local_marking_worklists_);
   DCHECK_NOT_NULL(main_marking_visitor_);
 
-  RootMarkingVisitor root_visitor(this);
+  RootMarkingVisitor root_visitor(main_marking_visitor_.get());
 
   MarkLiveObjectsInParallel(&root_visitor, was_marked_incrementally);
 
