@@ -4,6 +4,8 @@
 
 #include "src/snapshot/embedded/embedded-data.h"
 
+#include <map>
+
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/callable.h"
 #include "src/snapshot/embedded/embedded-data-inl.h"
@@ -14,7 +16,8 @@ namespace internal {
 
 namespace {
 
-Builtin TryLookupCode(const EmbeddedData& d, Address address) {
+Builtin TryLookupCode(const EmbeddedData& d, Address address,
+                      std::map<uint32_t, Builtin>* map) {
   if (!d.IsInCodeRange(address)) return Builtin::kNoBuiltinId;
 
   if (address < d.InstructionStartOf(static_cast<Builtin>(0))) {
@@ -24,24 +27,10 @@ Builtin TryLookupCode(const EmbeddedData& d, Address address) {
   // Note: Addresses within the padding section between builtins (i.e. within
   // start + size <= address < start + padded_size) are interpreted as belonging
   // to the preceding builtin.
+  uint32_t offset = static_cast<uint32_t>(
+      address - d.InstructionStartOf(static_cast<Builtin>(0)));
 
-  int l = 0, r = Builtins::kBuiltinCount;
-  while (l < r) {
-    const int mid = (l + r) / 2;
-    const Builtin builtin = Builtins::FromInt(mid);
-    Address start = d.InstructionStartOf(builtin);
-    Address end = start + d.PaddedInstructionSizeOf(builtin);
-
-    if (address < start) {
-      r = mid;
-    } else if (address >= end) {
-      l = mid + 1;
-    } else {
-      return builtin;
-    }
-  }
-
-  UNREACHABLE();
+  return map->upper_bound(static_cast<uint32_t>(offset))->second;
 }
 
 }  // namespace
@@ -87,11 +76,13 @@ Builtin OffHeapInstructionStream::TryLookupCode(Isolate* isolate,
   if (isolate->embedded_blob_code() == nullptr) return Builtin::kNoBuiltinId;
   DCHECK_NOT_NULL(Isolate::CurrentEmbeddedBlobCode());
 
-  Builtin builtin = i::TryLookupCode(EmbeddedData::FromBlob(isolate), address);
+  Builtin builtin = i::TryLookupCode(EmbeddedData::FromBlob(isolate), address,
+                                     isolate->builtin_offset_map());
 
   if (isolate->is_short_builtin_calls_enabled() &&
       !Builtins::IsBuiltinId(builtin)) {
-    builtin = i::TryLookupCode(EmbeddedData::FromBlob(), address);
+    builtin = i::TryLookupCode(EmbeddedData::FromBlob(), address,
+                               isolate->builtin_offset_map());
   }
 
 #ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
@@ -103,7 +94,8 @@ Builtin OffHeapInstructionStream::TryLookupCode(Isolate* isolate,
     // So, this blob has to be checked too.
     CodeRange* code_range = CodeRange::GetProcessWideCodeRange();
     if (code_range && code_range->embedded_blob_code_copy() != nullptr) {
-      builtin = i::TryLookupCode(EmbeddedData::FromBlob(code_range), address);
+      builtin = i::TryLookupCode(EmbeddedData::FromBlob(code_range), address,
+                                 isolate->builtin_offset_map());
     }
   }
 #endif
