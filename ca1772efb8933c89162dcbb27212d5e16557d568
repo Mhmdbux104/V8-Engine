@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a30e50ab_c85491f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-13T09:21:08Z",
+      "side": 1,
+      "message": "Please add a high level description (what is switched, where, how, ...) and a tracking bug. And what doesn\u0027t work yet, what\u0027s left to future CLs? Is this all implemented behind a flag?",
+      "revId": "ca1772efb8933c89162dcbb27212d5e16557d568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c6f7699_06f7b9a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-13T09:21:08Z",
+      "side": 1,
+      "message": "I have a few general qs:\n\nFrom the last meeting, I gathered we\u0027d switch to/from the central stacks on all outgoing Wasm boundaries, i.e.: Wasm-\u003eJS, Wasm-\u003eRuntime, Wasm-\u003eCallCFunction. In this CL, I only see Wasm-\u003eRuntime, what about the others?\n\nI still don\u0027t really like having the stack switching logic inside CEntry, it complicates the code and doubles the # of CEntry variants. Since you\u0027ll need to switch stacks on multiple boundaries anyways, why not add short dedicated builtins that do the stack switch? Affected call sequences could become\n\n```\ncall MaybeSwitchToCentralStack\ncall CEntry  // .. or JS, or CallCFunction\ncall MaybeSwitchFromCentralStack\n\nor\n\ncall MaybeSwitchToCentralStackThenCEntry  // wraps the CEntry call.\n```\n\nWould that work?\n\nWhat about StackFrameIteratorForProfiler support?\n\nI assume test coverage is currently very low. What about a --stress-wasm-stack-switching mode that runs *all* wasm code on a secondary stack?",
+      "revId": "ca1772efb8933c89162dcbb27212d5e16557d568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c4204d3_516aa837",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 2022,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-13T09:21:08Z",
+      "side": 1,
+      "message": "Let\u0027s please just spell out the full builtin list instead of this complex macro.",
+      "revId": "ca1772efb8933c89162dcbb27212d5e16557d568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ceea317_37ebf8db",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 4406,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-13T09:21:08Z",
+      "side": 1,
+      "message": "because",
+      "revId": "ca1772efb8933c89162dcbb27212d5e16557d568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55a50b00_98dabf0e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 4444,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-13T09:21:08Z",
+      "side": 1,
+      "message": "aligned, guaranteed",
+      "revId": "ca1772efb8933c89162dcbb27212d5e16557d568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f9093e6_d2401f28",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-13T09:21:08Z",
+      "side": 1,
+      "message": "The `IsWasmFunction \u0026\u0026 !IsStackLocal` condition is used in multiple spots, let\u0027s wrap it in a helper fn.",
+      "revId": "ca1772efb8933c89162dcbb27212d5e16557d568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "481fd382_a2a8d418",
+        "filename": "src/common/globals.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 2036,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-13T09:21:08Z",
+      "side": 1,
+      "message": "nit: consistent names please (i.e. CamelCase and lower_case contents should be the same)",
+      "revId": "ca1772efb8933c89162dcbb27212d5e16557d568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ac7ae2_3148e65c",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-13T09:21:08Z",
+      "side": 1,
+      "message": "The condition seems a bit brittle to me, since it seems to rely on Wasm code only calling runtime functions for which `Runtime::IsWasmFunction \u003d\u003d true`. \n\nMy understanding is, what we actually want to express is \"caller-is-wasm \u0026\u0026 !callee-is-stack-local\", no? \n\nWhich boundary is this for, anyways - WasmBuiltins-Runtime? Wouldn\u0027t it make sense to switch to the central stack before calling the builtin?",
+      "revId": "ca1772efb8933c89162dcbb27212d5e16557d568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "736907fe_9996d1fb",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3145,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-13T09:21:08Z",
+      "side": 1,
+      "message": "Note this doesn\u0027t update the counter, should it?",
+      "revId": "ca1772efb8933c89162dcbb27212d5e16557d568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2006ebc_f38c4667",
+        "filename": "src/execution/thread-local-top.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-13T09:21:08Z",
+      "side": 1,
+      "message": "Why not initialize to `true` here? That seems the reasonable default value.",
+      "revId": "ca1772efb8933c89162dcbb27212d5e16557d568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d46d0a_27c9eedb",
+        "filename": "src/execution/thread-local-top.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-13T09:21:08Z",
+      "side": 1,
+      "message": "Please comment these extensively (mention that they\u0027re all related to Wasm stack switching) and let\u0027s settle on consistent names. I\u0027d suggest something like:\n\nis_on_central_stack (the common bool naming convention)\ncentral_stack_sp (the address_ suffix doesn\u0027t make sense to me here because it usually implies the value is stored at the given address, not that the given address itself is the value)\ncentral_stack_limit",
+      "revId": "ca1772efb8933c89162dcbb27212d5e16557d568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a57d192_ff92138c",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-13T09:21:08Z",
+      "side": 1,
+      "message": "suggest: wasm_stack_limit_updates or better yet wasm_stack_limit_update_count. Is this actually tracking the # of stack switches? If so then maybe wasm_stack_switch_count.",
+      "revId": "ca1772efb8933c89162dcbb27212d5e16557d568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3a635f8_5e5d9cd6",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-13T09:21:08Z",
+      "side": 1,
+      "message": "Untagged args aren\u0027t allowed for runtime fns. This should be a plain C++ function called through CallCFunction. Or was that not possible for some reason?",
+      "revId": "ca1772efb8933c89162dcbb27212d5e16557d568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3ee5195_a87fda2e",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-13T09:21:08Z",
+      "side": 1,
+      "message": "IMO we should be extra-explicit for names related to stack switching since it\u0027s kind of a niche Wasm feature and people in V8 land probably don\u0027t know much about it. I\u0027d suggest CanRunOnWasmSecondaryStack or something.\n\nAlso, I\u0027d like to extract this optimization into a followup if possible - that way we skip all the CEntry complications in this CL. I\u0027d like to know how much they actually affect performance before introducing it.",
+      "revId": "ca1772efb8933c89162dcbb27212d5e16557d568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
