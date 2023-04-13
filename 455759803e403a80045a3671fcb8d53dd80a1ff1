@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "455759803e403a80045a3671fcb8d53dd80a1ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff804164_41360070",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-13T09:14:07Z",
+      "side": 1,
+      "message": "nit: this name doesn\u0027t match anymore, maybe \"TryToParseMagicComment\"?",
+      "range": {
+        "startLine": 226,
+        "startChar": 14,
+        "endLine": 226,
+        "endChar": 40
+      },
+      "revId": "455759803e403a80045a3671fcb8d53dd80a1ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
