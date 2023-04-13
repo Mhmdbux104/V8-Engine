@@ -52,6 +52,24 @@
       "parentUuid": "762bf777_cd7b3b11",
       "revId": "33f94f123ac8aef09c478d389c0efce548dee416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e54f9d1_ff07d92d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-13T08:57:18Z",
+      "side": 1,
+      "message": "It is a simulator build, actually. That\u0027s implied by `is_msan`: https://source.chromium.org/chromium/chromium/src/+/main:build/config/v8_target_cpu.gni;l\u003d51;drc\u003d73a09d1a67a9bab66eba08b51372f431ab709b2d\n\nNote that the revert never landed, so we can just fix the test on the chromium side and re-enable it. I can look into this later (haven\u0027t built an msan build since a while...).",
+      "parentUuid": "7d8ddc52_217bc316",
+      "revId": "33f94f123ac8aef09c478d389c0efce548dee416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
