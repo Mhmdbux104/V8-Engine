@@ -160,6 +160,24 @@
       "parentUuid": "0e7a661e_bca07891",
       "revId": "33f94f123ac8aef09c478d389c0efce548dee416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af44597_2f35203a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-13T12:54:59Z",
+      "side": 1,
+      "message": "I think we can fully remove the `kIsTrapHandlerSupported` from the test, as it checks anyway whether the trap handler was actually enabled.\n\nWe should not distinguish between simulator and native then, but the test probably needs to be aware of `kPartialOOBWritesAreNoops`, and we need to encode somewhere how many traps we expect depending on that flag.\n\nOr alternatively we just skip some tests (or don\u0027t expect trap handling) if `kPartialOOBWritesAreNoops` is not set. But that would make the test weaker.",
+      "parentUuid": "daecb9d9_1f0d6605",
+      "revId": "33f94f123ac8aef09c478d389c0efce548dee416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
