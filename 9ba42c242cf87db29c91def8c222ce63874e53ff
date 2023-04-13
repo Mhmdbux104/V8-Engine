@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1fd64a1_b51d96b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-13T06:30:19Z",
+      "side": 1,
+      "message": "I removed the ConversionNode property from HoleyFloat64ToMaybeNanFloat64 in maglev-ir.h and thus lost your +1. Please +1 again :)",
+      "revId": "9ba42c242cf87db29c91def8c222ce63874e53ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
