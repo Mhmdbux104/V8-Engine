@@ -3161,7 +3161,7 @@ void CreateFillerObjectAtImpl(Heap* heap, Address addr, int size,
 #ifdef DEBUG
 void VerifyNoNeedToClearSlots(Address start, Address end) {
   BasicMemoryChunk* basic_chunk = BasicMemoryChunk::FromAddress(start);
-  if (basic_chunk->InReadOnlySpace()) return;
+  if (basic_chunk->InReadOnlySpaceSlow()) return;
   MemoryChunk* chunk = static_cast<MemoryChunk*>(basic_chunk);
   if (chunk->InYoungGeneration()) return;
   BaseSpace* space = chunk->owner();

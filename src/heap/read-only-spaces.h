@@ -237,7 +237,21 @@ class ReadOnlySpace : public BaseSpace {
   Address FirstPageAddress() const { return pages_.front()->address(); }
 
   // Ensure the read only space has at least one allocated page
-  void EnsurePage();
+  void Initialize();
+
+#if V8_STATIC_ROOTS_BOOL || V8_STATIC_ROOTS_GENERATION_BOOL
+  class ForTesting {
+   public:
+    // With static roots the r/o space is supposed to be a continuous block from
+    // the start of the cage up to BasicMemoryChunk::kReadOnlyHeapLimit. Setting
+    // the following flag disables checks to enforce this invariant for the sake
+    // of creating multiple r/o spaces for testing.
+    static bool allow_create_misplaced_space_;
+    friend class ReadOnlySpace;
+    friend class TestSerializer;
+    friend class MemoryAllocator;
+  };
+#endif
 
  protected:
   friend class SingleCopyReadOnlyArtifacts;
@@ -270,6 +284,8 @@ class ReadOnlySpace : public BaseSpace {
   void FinalizeExternallyInitializedPage();
   void EnsureSpaceForAllocation(int size_in_bytes);
   void FreeLinearAllocationArea();
+
+  ReadOnlyPage* AllocatePage();
 
   size_t capacity_;
   const size_t area_size_;

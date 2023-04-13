@@ -110,6 +110,7 @@ class TestSerializer {
   }
 
   static v8::Isolate* NewIsolateFromBlob(const StartupBlobs& blobs) {
+    ReadOnlySpace::ForTesting::allow_create_misplaced_space_ = true;
     SnapshotData startup_snapshot(blobs.startup);
     SnapshotData read_only_snapshot(blobs.read_only);
     SnapshotData shared_space_snapshot(blobs.shared_space);
@@ -125,6 +126,7 @@ class TestSerializer {
  private:
   // Creates an Isolate instance configured for testing.
   static v8::Isolate* NewIsolate(bool with_serializer) {
+    ReadOnlySpace::ForTesting::allow_create_misplaced_space_ = true;
     i::Isolate* isolate = i::Isolate::New();
     v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
 
