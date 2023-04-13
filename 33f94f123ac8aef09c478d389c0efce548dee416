@@ -142,6 +142,24 @@
       "parentUuid": "3c5d8e7f_afc36641",
       "revId": "33f94f123ac8aef09c478d389c0efce548dee416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daecb9d9_1f0d6605",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2023-04-13T12:23:32Z",
+      "side": 1,
+      "message": "If I simply enable trap handler support in the test, with\n\n#if (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)) \u0026\u0026 (defined(ARCH_CPU_X86_64) || defined(ARCH_CPU_ARM64))\nconstexpr bool kIsTrapHandlerSupported \u003d true;\n\nThe test passes, even without my change, which makes sense (I think) because trap handling support is there with the simulator already. So, should that test be trying to differentiate between a simulator and a native run?",
+      "parentUuid": "0e7a661e_bca07891",
+      "revId": "33f94f123ac8aef09c478d389c0efce548dee416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
