@@ -605,6 +605,22 @@ bool Heap::IsGCWithStack() const {
          cppgc::EmbedderStackState::kMayContainHeapPointers;
 }
 
+bool Heap::CanShortcutStringsDuringGC() const {
+  if (!v8_flags.shortcut_strings_with_stack && IsGCWithStack()) return false;
+
+  if (incremental_marking()->IsMarking()) return false;
+
+  if (isolate()->has_shared_space() && !isolate()->is_shared_space_isolate() &&
+      isolate()
+          ->shared_space_isolate()
+          ->heap()
+          ->incremental_marking()
+          ->IsMarking())
+    return false;
+
+  return true;
+}
+
 void Heap::PrintShortHeapStatistics() {
   if (!v8_flags.trace_gc_verbose) return;
   PrintIsolate(isolate_,
