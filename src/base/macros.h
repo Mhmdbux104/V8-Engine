@@ -22,12 +22,19 @@
 // Creates an unique identifier. Useful for scopes to avoid shadowing names.
 #define UNIQUE_IDENTIFIER(base) CONCAT(base, __COUNTER__)
 
-// TODO(all) Replace all uses of this macro with C++'s offsetof. To do that, we
-// have to make sure that only standard-layout types and simple field
-// designators are used.
-#define OFFSET_OF(type, field) \
-  (reinterpret_cast<intptr_t>(&(reinterpret_cast<type*>(16)->field)) - 16)
-
+// offsetof is only specified for standard-layout types, but its behaviour on
+// non-standard-layout types is implementation defined (rather than UB), and our
+// implementations have the expected reasonable behaviour.
+#if defined(__GNUC__)
+// Silence warnings about non-standard-layout uses of offsetof in GCC/clang.
+#define OFFSET_OF(type, field)                                 \
+  _Pragma("GCC diagnostic push")                               \
+      _Pragma("GCC diagnostic ignored \"-Winvalid-offsetof\"") \
+          offsetof(type, field) _Pragma("GCC diagnostic pop")
+#else
+// Other compilers don't appear to warn about this.
+#define OFFSET_OF(type, field) offsetof(type, field)
+#endif
 
 // The arraysize(arr) macro returns the # of elements in an array arr.
 // The expression is a compile-time constant, and therefore can be
