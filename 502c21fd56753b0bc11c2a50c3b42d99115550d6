@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f53a9d25_76f50263",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-14T14:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0af8e3f4_955d88bb",
+      "revId": "502c21fd56753b0bc11c2a50c3b42d99115550d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da4a37e8_b2575a3e",
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d43dac22_25c74135",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6239,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-14T14:29:11Z",
+      "side": 1,
+      "message": "`function foo() { for(;;); }` is a counterexample, it produces a loop where `JumpLoop` is the first bytecode.",
+      "parentUuid": "da4a37e8_b2575a3e",
+      "revId": "502c21fd56753b0bc11c2a50c3b42d99115550d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1801959d_08dcba26",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 8
@@ -82,6 +118,24 @@
       "writtenOn": "2023-04-06T14:31:14Z",
       "side": 1,
       "message": "Why don\u0027t we emit interrupt budget checks and adjustments for the peeled iteration?",
+      "revId": "502c21fd56753b0bc11c2a50c3b42d99115550d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17bc8184_5fb6d0a0",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6315,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-14T14:29:11Z",
+      "side": 1,
+      "message": "No strong reason, I\u0027ll add it.",
+      "parentUuid": "1801959d_08dcba26",
       "revId": "502c21fd56753b0bc11c2a50c3b42d99115550d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24e754ae_15d92069",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-14T14:29:11Z",
+      "side": 1,
+      "message": "I changed the handling of peeled loop headers by at first treating them like a normal block: not allocating a merge state initially. So there might not be a merge state at all when we first hit it. That\u0027s why I moved the check here.\nIt would be possible to pre-allocate merge states for non-loop blocks too, but this breaks many Maglev invariants. I tried to do that for many hours, and the code became more and more complicated and hacky.  This is not really a dense loop, the cost of processing a bytecode and emitting graph for it is much higher than a single, cheap, predictable branch.",
+      "parentUuid": "78beee6d_148ca0a7",
+      "revId": "502c21fd56753b0bc11c2a50c3b42d99115550d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04c6fa1e_4bd44a69",
         "filename": "src/maglev/maglev-graph-builder.h",
         "patchSetId": 8
@@ -116,6 +188,24 @@
       "writtenOn": "2023-04-06T14:31:14Z",
       "side": 1,
       "message": "Isn\u0027t there a cheaper way to check this than in the middle of this phase? By checking the FunctionKind for example?",
+      "revId": "502c21fd56753b0bc11c2a50c3b42d99115550d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba01078_e6533bd0",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1689,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-14T14:29:11Z",
+      "side": 1,
+      "message": "Yes, I used `LoopInfo::resumable()`.",
+      "parentUuid": "04c6fa1e_4bd44a69",
       "revId": "502c21fd56753b0bc11c2a50c3b42d99115550d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -133,6 +223,24 @@
       "writtenOn": "2023-04-06T14:31:14Z",
       "side": 1,
       "message": "It probably only makes sense to optimize loops in generates that don\u0027t have yield points in them. For those it might still make sense to optimize to avoid cliffs though... Should be fairly easy to check assuming GetLoopEndOffsetForInnerMost anyway walks bytecode? TODO?",
+      "revId": "502c21fd56753b0bc11c2a50c3b42d99115550d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b02399a_ea950113",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1691,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-14T14:29:11Z",
+      "side": 1,
+      "message": "I got that for free by using `LoopInfo::resumable()`.",
+      "parentUuid": "f20e314c_7a5e9f10",
       "revId": "502c21fd56753b0bc11c2a50c3b42d99115550d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
