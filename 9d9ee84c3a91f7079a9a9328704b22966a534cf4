@@ -33,6 +33,41 @@
       "message": "lgtm!\n\nSomething to think about: `some`, `every`, and `find` have a similar structure. They differ in when to early return, and what the default return value is. Possibly worth refactoring in the future.",
       "revId": "9d9ee84c3a91f7079a9a9328704b22966a534cf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c97eacdd_90b35497",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-04-14T21:12:52Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "9d9ee84c3a91f7079a9a9328704b22966a534cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e27fb1a3_ac237e1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-04-14T21:12:52Z",
+      "side": 1,
+      "message": "That\u0027s a good point! I don\u0027t know why I missed that.",
+      "parentUuid": "d4393efe_5b796db7",
+      "revId": "9d9ee84c3a91f7079a9a9328704b22966a534cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
