@@ -51,6 +51,24 @@
       "parentUuid": "8c3d83b3_7d1bb94b",
       "revId": "cbf66c16854828764344e360843e3e71978ccd8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c6475a5_3cfc1b26",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 12350,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-04-14T08:25:49Z",
+      "side": 1,
+      "message": "Some of the users of BuildFastLoop might assume the `var_index` pointing to the index where the loop exits. (For example, the first different character in StringEqual) Maybe they need to be informed that `var_index` might no longer point to the exit index if they use `double_body` lambda?",
+      "parentUuid": "c00e68af_9e529cf4",
+      "revId": "cbf66c16854828764344e360843e3e71978ccd8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
