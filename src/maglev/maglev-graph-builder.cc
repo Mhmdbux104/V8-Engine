@@ -2290,6 +2290,8 @@ NodeType StaticTypeForNode(ValueNode* node) {
       }
       return NodeType::kHeapObjectWithKnownMap;
     }
+    case Opcode::kRootConstant:
+      return NodeType::kAnyHeapObject;
     case Opcode::kLoadPolymorphicTaggedField: {
       Representation field_representation =
           node->Cast<LoadPolymorphicTaggedField>()->field_representation();
