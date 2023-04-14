@@ -16,6 +16,29 @@
       "message": "I think we all don\u0027t like the idea of implicit conversion from `DirectHandle` to `Handle`. For the `direct-local` configuration, it is necessary, otherwise this CL requires major surgery.\n\nLet\u0027s decide if we want to introduce this conversion only for the `direct-local` configuration.",
       "revId": "03417494273633c2f8e4cb65eca06fa165cb3bd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53a57d46_297eee1c",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-14T07:44:20Z",
+      "side": 1,
+      "message": "Is this still needed? I think this will be very confusing for people not working in this area.",
+      "range": {
+        "startLine": 1589,
+        "startChar": 35,
+        "endLine": 1589,
+        "endChar": 41
+      },
+      "revId": "03417494273633c2f8e4cb65eca06fa165cb3bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
