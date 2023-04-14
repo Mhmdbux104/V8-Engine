@@ -69,6 +69,24 @@
       "parentUuid": "39c2921d_97a3bb7f",
       "revId": "f31319e04e68c65ec4f72fda29cfaeb0351bb2b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "556ad12c_e62d92a6",
+        "filename": "src/base/macros.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-14T10:28:54Z",
+      "side": 1,
+      "message": "Given that I\u0027m having trouble getting gcc to accept these pragmas, this may be the easier option anyway 😊",
+      "parentUuid": "e1e63dd2_2d98eca6",
+      "revId": "f31319e04e68c65ec4f72fda29cfaeb0351bb2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
