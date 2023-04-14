@@ -51,6 +51,24 @@
       "parentUuid": "97d28f23_0bef65fd",
       "revId": "f31319e04e68c65ec4f72fda29cfaeb0351bb2b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1e63dd2_2d98eca6",
+        "filename": "src/base/macros.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-04-14T10:18:55Z",
+      "side": 1,
+      "message": "This shouldn\u0027t cause ODR violations, so not exposing it to the outside world should be fine, I guess.",
+      "parentUuid": "39c2921d_97a3bb7f",
+      "revId": "f31319e04e68c65ec4f72fda29cfaeb0351bb2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
