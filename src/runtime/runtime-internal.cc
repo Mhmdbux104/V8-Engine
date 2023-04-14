@@ -549,6 +549,14 @@ RUNTIME_FUNCTION(Runtime_ThrowIteratorError) {
   return isolate->Throw(*ErrorUtils::NewIteratorError(isolate, object));
 }
 
+RUNTIME_FUNCTION(Runtime_ThrowIteratorFromUndefinedError) {
+  HandleScope scope(isolate);
+  DCHECK_GE(1, args.length());
+  Handle<Object> object = args.at(0);
+  isolate->Throw(*ErrorUtils::NewIteratorError(isolate, object));
+  return ReadOnlyRoots(isolate).exception();
+}
+
 RUNTIME_FUNCTION(Runtime_ThrowSpreadArgError) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
