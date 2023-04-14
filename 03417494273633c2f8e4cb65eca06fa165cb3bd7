@@ -39,6 +39,30 @@
       },
       "revId": "03417494273633c2f8e4cb65eca06fa165cb3bd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe38255_d3ad8a7d",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-14T12:53:33Z",
+      "side": 1,
+      "message": "Without this, the two configurations (production and CSS), that have `DH \u003d H`, compile fine. The third configuration (DL), that does not, requires an implicit conversion `DH -\u003e H` and, as the reverse conversion is also possible, the type of the ternary operator is ambiguous --- should it be `DH` or `H`?\n\nI don\u0027t like it either but I think the only way to avoid it now is to introduce `OpenDirectHandle` from this CL. This will also eliminate the other wrappings that Omer commented on. I was planning to do that in a sequel, as we discussed offline. WDYT?",
+      "parentUuid": "53a57d46_297eee1c",
+      "range": {
+        "startLine": 1589,
+        "startChar": 35,
+        "endLine": 1589,
+        "endChar": 41
+      },
+      "revId": "03417494273633c2f8e4cb65eca06fa165cb3bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
