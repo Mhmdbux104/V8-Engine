@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaea2106_2cd62554",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-14T13:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19539fb2_f0c9b580",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "55fa7a283b1356b03fec8c12347ff58f30289af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eec14a6f_11f194b6",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-14T11:27:38Z",
       "side": 1,
       "message": "Please update the comment.",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "55fa7a283b1356b03fec8c12347ff58f30289af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f34bd3_193d5925",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-14T13:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eec14a6f_11f194b6",
       "range": {
         "startLine": 9,
         "startChar": 18,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ac87f6b_e2fec6ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-14T13:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fb893cb_9a00f623",
+      "range": {
+        "startLine": 10,
+        "startChar": 41,
+        "endLine": 10,
+        "endChar": 48
+      },
+      "revId": "55fa7a283b1356b03fec8c12347ff58f30289af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f865a35_8e3e0558",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbab7501_fec823b8",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-14T13:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f865a35_8e3e0558",
+      "range": {
+        "startLine": 31,
+        "startChar": 23,
+        "endLine": 31,
+        "endChar": 37
+      },
+      "revId": "55fa7a283b1356b03fec8c12347ff58f30289af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbc34ffc_a1d9301c",
@@ -106,6 +202,24 @@
       "writtenOn": "2023-04-14T11:27:38Z",
       "side": 1,
       "message": "Please add a DCHECK that the builtin actually contains the address.",
+      "revId": "55fa7a283b1356b03fec8c12347ff58f30289af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dacebbf8_59d0e075",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-14T13:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbc34ffc_a1d9301c",
       "revId": "55fa7a283b1356b03fec8c12347ff58f30289af4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
