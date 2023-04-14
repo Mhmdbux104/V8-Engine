@@ -256,6 +256,7 @@ namespace internal {
   F(ThrowInvalidStringLength, 0, 1)                        \
   F(ThrowInvalidTypedArrayAlignment, 2, 1)                 \
   F(ThrowIteratorError, 1, 1)                              \
+  F(ThrowIteratorFromUndefinedError, 1, 1)                 \
   F(ThrowSpreadArgError, 2, 1)                             \
   F(ThrowIteratorResultNotAnObject, 1, 1)                  \
   F(ThrowNoAccess, 0, 1)                                   \
