@@ -16,6 +16,24 @@
       "message": "LGTM. Note there are other fuzz configs as well, for other fuzzing:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/tools/testrunner/testproc/fuzzer.py;l\u003d11?q\u003dfuzzer.py\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/tools/clusterfuzz/trials/clusterfuzz_trials_config.json\n\nBefore shipping, it\u0027d be useful to add them there as well, of simply add an implication --future -\u003e your flag.",
       "revId": "907574d31aea369cc3036f918dccd09784b1ee48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fbb2ff2_3d515714",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-14T14:40:59Z",
+      "side": 1,
+      "message": "Ooh, the --future implication sounds like a much better idea. If I do that, no need to change any fuzzing flags, right?",
+      "parentUuid": "ffbb1f4e_eb39a2f3",
+      "revId": "907574d31aea369cc3036f918dccd09784b1ee48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
