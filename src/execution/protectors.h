@@ -49,6 +49,7 @@ class Protectors : public AllStatic {
   /* the property Symbol.replace.                                          */ \
   V(NumberStringPrototypeNoReplace, NumberStringPrototypeNoReplaceProtector,  \
     number_string_prototype_no_replace_protector)                             \
+  V(ToPrimitive, ToPrimitiveProtector, to_primitive_protector)                \
   V(RegExpSpeciesLookupChain, RegExpSpeciesProtector,                         \
     regexp_species_protector)                                                 \
   V(PromiseHook, PromiseHookProtector, promise_hook_protector)                \
