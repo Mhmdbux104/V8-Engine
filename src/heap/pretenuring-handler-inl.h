@@ -16,7 +16,7 @@
 namespace v8 {
 namespace internal {
 
-void PretenuringHandler::UpdateAllocationSite(
+bool PretenuringHandler::UpdateAllocationSite(
     Map map, HeapObject object, PretenuringFeedbackMap* pretenuring_feedback) {
   DCHECK_NE(pretenuring_feedback, &global_pretenuring_feedback_);
 #ifdef DEBUG
@@ -29,11 +29,11 @@ void PretenuringHandler::UpdateAllocationSite(
 #endif
   if (!v8_flags.allocation_site_pretenuring ||
       !AllocationSite::CanTrack(map.instance_type())) {
-    return;
+    return false;
   }
   AllocationMemento memento_candidate =
       FindAllocationMemento<kForGC>(map, object);
-  if (memento_candidate.is_null()) return;
+  if (memento_candidate.is_null()) return false;
   DCHECK(map.IsJSObjectMap());
 
   // Entering cached feedback is used in the parallel case. We are not allowed
@@ -41,6 +41,7 @@ void PretenuringHandler::UpdateAllocationSite(
   // till actually merging the data.
   Address key = memento_candidate.GetAllocationSiteUnchecked();
   (*pretenuring_feedback)[AllocationSite::unchecked_cast(Object(key))]++;
+  return true;
 }
 
 template <PretenuringHandler::FindMementoMode mode>

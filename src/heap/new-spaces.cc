@@ -1099,10 +1099,13 @@ bool PagedSpaceForNewSpace::IsPromotionCandidate(
     const MemoryChunk* page) const {
   DCHECK_EQ(this, page->owner());
   if (page == last_lab_page_) return false;
-  return page->AllocatedLabSize() <=
-         static_cast<size_t>(
-             Page::kPageSize *
-             v8_flags.minor_mc_page_promotion_max_lab_threshold / 100);
+  if (page->AllocatedLabSize() <=
+      static_cast<size_t>(Page::kPageSize *
+                          v8_flags.minor_mc_page_promotion_max_lab_threshold /
+                          100))
+    return false;
+  if (page->HasLiveYoungObjects()) return false;
+  return true;
 }
 
 #ifdef VERIFY_HEAP

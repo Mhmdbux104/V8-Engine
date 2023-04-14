@@ -636,8 +636,10 @@ int YoungGenerationMarkingVisitorBase<
     ConcreteVisitor, MarkingState>::VisitJSObject(Map map, JSObject object) {
   int result = NewSpaceVisitor<ConcreteVisitor>::VisitJSObject(map, object);
   DCHECK_LT(0, result);
-  pretenuring_handler_->UpdateAllocationSite(map, object,
-                                             &local_pretenuring_feedback_);
+  if (pretenuring_handler_->UpdateAllocationSite(
+          map, object, &local_pretenuring_feedback_)) {
+    Page::FromHeapObject(object)->MarkHasLiveYoungObjects();
+  }
   return result;
 }
 
@@ -647,8 +649,10 @@ int YoungGenerationMarkingVisitorBase<
                                                       JSObject object) {
   int result = NewSpaceVisitor<ConcreteVisitor>::VisitJSObjectFast(map, object);
   DCHECK_LT(0, result);
-  pretenuring_handler_->UpdateAllocationSite(map, object,
-                                             &local_pretenuring_feedback_);
+  if (pretenuring_handler_->UpdateAllocationSite(
+          map, object, &local_pretenuring_feedback_)) {
+    Page::FromHeapObject(object)->MarkHasLiveYoungObjects();
+  }
   return result;
 }
 
@@ -659,8 +663,10 @@ int YoungGenerationMarkingVisitorBase<
   int result = NewSpaceVisitor<ConcreteVisitor>::template VisitJSObjectSubclass<
       T, TBodyDescriptor>(map, object);
   DCHECK_LT(0, result);
-  pretenuring_handler_->UpdateAllocationSite(map, object,
-                                             &local_pretenuring_feedback_);
+  if (pretenuring_handler_->UpdateAllocationSite(
+          map, object, &local_pretenuring_feedback_)) {
+    Page::FromHeapObject(object)->MarkHasLiveYoungObjects();
+  }
   return result;
 }
 

@@ -41,7 +41,7 @@ class PretenuringHandler final {
 
   // Updates the AllocationSite of a given {object}. The entry (including the
   // count) is cached on the local pretenuring feedback.
-  inline void UpdateAllocationSite(
+  inline bool UpdateAllocationSite(
       Map map, HeapObject object, PretenuringFeedbackMap* pretenuring_feedback);
 
   // Merges local pretenuring feedback into the global one. Note that this

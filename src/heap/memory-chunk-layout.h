@@ -71,6 +71,7 @@ class V8_EXPORT_PRIVATE MemoryChunkLayout {
     FIELD(ActiveSystemPages*, ActiveSystemPages),
     FIELD(size_t, WasUsedForAllocation),
     FIELD(size_t, AllocatedLabSize),
+    FIELD(size_t, HasLiveYoungObjects),
     FIELD(MarkingBitmap, MarkingBitmap),
     kEndOfMarkingBitmap,
     kMemoryChunkHeaderSize =
