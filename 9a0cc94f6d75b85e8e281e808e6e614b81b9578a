@@ -16,6 +16,46 @@
       "message": "Nits fixed, PTAL, thanks!",
       "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9858dc45_9c9adddc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-14T15:50:09Z",
+      "side": 1,
+      "message": "lgtm with final nit from my side\nThank you!",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e37df5c6_b684ca69",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-14T15:50:09Z",
+      "side": 1,
+      "message": "Please make it return `const BuiltinOffsetDescription*` and move it down to the private part.",
+      "range": {
+        "startLine": 144,
+        "startChar": 9,
+        "endLine": 144,
+        "endChar": 16
+      },
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
