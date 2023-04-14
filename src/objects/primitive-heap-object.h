@@ -15,6 +15,8 @@ namespace internal {
 
 #include "torque-generated/src/objects/primitive-heap-object-tq.inc"
 
+struct V8_OBJECT_LAYOUT PrimitiveHeapObjectLayout : public HeapObjectLayout {};
+
 // An abstract superclass for classes representing JavaScript primitive values
 // other than Smi. It doesn't carry any functionality but allows primitive
 // classes to be identified in the type system.

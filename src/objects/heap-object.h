@@ -22,6 +22,26 @@ namespace internal {
 class Heap;
 class PrimitiveHeapObject;
 
+// V8_OBJECT_LAYOUT is a macro for defining object layouts, in the style:
+//
+//     struct V8_OBJECT_LAYOUT FooLayout : public BarLayout {
+//       int32_t some_int32_field;
+//       TaggedMember<Object> some_tagged_field;
+//     }
+//
+// It ensures that the object fields are packed, and that the object has the
+// appropriate alignment.
+
+#define V8_OBJECT_LAYOUT __attribute__((packed, aligned(kTaggedSize)))
+
+// TaggedMember<T> represents a tagged member field in a layout object.
+template <typename T>
+struct TaggedMember : public StrongTaggedValue {};
+
+struct V8_OBJECT_LAYOUT HeapObjectLayout {
+  TaggedMember<Map> map;
+};
+
 // HeapObject is the superclass for all classes describing heap allocated
 // objects.
 class HeapObject : public Object {
@@ -231,13 +251,8 @@ class HeapObject : public Object {
   void RehashBasedOnMap(IsolateT* isolate);
 
   // Layout description.
-#define HEAP_OBJECT_FIELDS(V) \
-  V(kMapOffset, kTaggedSize)  \
-  /* Header size. */          \
-  V(kHeaderSize, 0)
-
-  DEFINE_FIELD_OFFSET_CONSTANTS(Object::kHeaderSize, HEAP_OBJECT_FIELDS)
-#undef HEAP_OBJECT_FIELDS
+  static constexpr int kMapOffset = offsetof(HeapObjectLayout, map);
+  static const int kHeaderSize = sizeof(HeapObjectLayout);
 
   static_assert(kMapOffset == Internals::kHeapObjectMapOffset);
 
