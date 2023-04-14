@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f853f192_96b0b967",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-04-14T14:37:16Z",
+      "side": 1,
+      "message": "ouch, CR was lost due to accidental changes in other files..",
+      "revId": "dc12be10c2924661e83e865d5558aaf4df3540c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
