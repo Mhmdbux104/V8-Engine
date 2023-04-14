@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "96752684_5898816a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-14T14:37:25Z",
+      "side": 1,
+      "message": "Well, overall it should be beneficial to represent a string as internalized version vs some indirection, so I think we should keep it in some form.\n\nWe should also align Scavenger/Minor MC here.\n\nIt seems like it doesn\u0027t work well on Typescript though right now which is likely why Minor MC is a bit ahead here.",
+      "parentUuid": "cd48277d_fcf5b3dc",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "dc4bab14d696f1de4e655e5c5b63237b4e2bdba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7a45bccc_8d739fbb",
