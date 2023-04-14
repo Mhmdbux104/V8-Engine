@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ebcd0c_b3ff99f0",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-14T15:09:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bb84705_8e3ffd8b",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "19dd67849b9a44a9b84e7631ea5751a75255de41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dff495a3_667f45b2",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-14T13:33:25Z",
       "side": 1,
       "message": "Please drop these prefixes.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "19dd67849b9a44a9b84e7631ea5751a75255de41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65398caa_4785e654",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-14T15:09:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dff495a3_667f45b2",
       "range": {
         "startLine": 28,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f8415b_830f70ff",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-14T15:09:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11b231ea_b7704d5b",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "19dd67849b9a44a9b84e7631ea5751a75255de41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5742e81_97466403",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-04-14T13:33:25Z",
       "side": 1,
       "message": "Please define a `Builtin builtin` variable.",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 63
+      },
+      "revId": "19dd67849b9a44a9b84e7631ea5751a75255de41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7255c57a_b02edcaf",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-14T15:09:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5742e81_97466403",
       "range": {
         "startLine": 40,
         "startChar": 25,
