@@ -178,6 +178,24 @@
       "parentUuid": "daecb9d9_1f0d6605",
       "revId": "33f94f123ac8aef09c478d389c0efce548dee416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6cbbc36_c597a76e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2023-04-14T08:39:12Z",
+      "side": 1,
+      "message": "I\u0027m not sure we can remove `kIsTrapHandlerSupported` because the last test in the file appears to be testing that everyone agrees whether a trap handler should be, and is, enabled. Unless you think this test isn\u0027t worth while?",
+      "parentUuid": "2af44597_2f35203a",
+      "revId": "33f94f123ac8aef09c478d389c0efce548dee416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
