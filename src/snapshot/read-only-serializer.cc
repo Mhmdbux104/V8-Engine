@@ -188,6 +188,7 @@ void ReadOnlySerializer::SerializeReadOnlyRoots() {
   ReadOnlyHeapImageSerializer::Serialize(
       isolate()->read_only_heap()->read_only_space(), sink_, isolate(),
       unmapped);
+  Pad();
 
   RestoreInstructionStarts(saved_entry_points);
   isolate()->heap()->read_only_space()->Seal(
