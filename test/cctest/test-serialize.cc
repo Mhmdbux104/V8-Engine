@@ -91,6 +91,10 @@ class TestSerializer {
  public:
   static v8::Isolate* NewIsolateInitialized() {
     const bool kEnableSerializer = true;
+#if V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL
+    auto smaller_space_scope =
+        ReadOnlySpaceTesting::allow_create_smaller_space();
+#endif
     DisableEmbeddedBlobRefcounting();
     v8::Isolate* v8_isolate = NewIsolate(kEnableSerializer);
     v8::Isolate::Scope isolate_scope(v8_isolate);
@@ -104,6 +108,10 @@ class TestSerializer {
   // the production Isolate class has one or the other behavior baked in.
   static v8::Isolate* NewIsolate(const v8::Isolate::CreateParams& params) {
     const bool kEnableSerializer = false;
+#if V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL
+    auto smaller_space_scope =
+        ReadOnlySpaceTesting::allow_create_smaller_space();
+#endif
     v8::Isolate* v8_isolate = NewIsolate(kEnableSerializer);
     v8::Isolate::Initialize(v8_isolate, params);
     return v8_isolate;

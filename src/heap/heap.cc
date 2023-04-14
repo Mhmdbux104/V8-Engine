@@ -3158,20 +3158,33 @@ void CreateFillerObjectAtImpl(Heap* heap, Address addr, int size,
   }
 }
 
-#ifdef DEBUG
-void VerifyNoNeedToClearSlots(Address start, Address end) {
-  BasicMemoryChunk* basic_chunk = BasicMemoryChunk::FromAddress(start);
-  if (basic_chunk->InReadOnlySpace()) return;
-  MemoryChunk* chunk = static_cast<MemoryChunk*>(basic_chunk);
-  if (chunk->InYoungGeneration()) return;
-  BaseSpace* space = chunk->owner();
-  space->heap()->VerifySlotRangeHasNoRecordedSlots(start, end);
-}
-#else
-void VerifyNoNeedToClearSlots(Address start, Address end) {}
-#endif  // DEBUG
-
 }  // namespace
+
+class VerifyNoNeedToClearSlots {
+ public:
+#ifdef DEBUG
+  void operator()(Address start, Address end) {
+    BasicMemoryChunk* basic_chunk = BasicMemoryChunk::FromAddress(start);
+#if V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL
+    if (ReadOnlySpace::ForTesting::allow_create_pages_above_limit_) {
+      if (basic_chunk->InReadOnlySpaceSlow()) return;
+    } else {
+      CHECK_EQ(basic_chunk->InReadOnlySpace(),
+               basic_chunk->InReadOnlySpaceSlow());
+      if (basic_chunk->InReadOnlySpace()) return;
+    }
+#else
+    if (basic_chunk->InReadOnlySpace()) return;
+#endif  // V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL
+    MemoryChunk* chunk = static_cast<MemoryChunk*>(basic_chunk);
+    if (chunk->InYoungGeneration()) return;
+    BaseSpace* space = chunk->owner();
+    space->heap()->VerifySlotRangeHasNoRecordedSlots(start, end);
+  }
+#else
+  void operator()(Address start, Address end) {}
+#endif  // DEBUG
+};
 
 void Heap::CreateFillerObjectAtBackground(Address addr, int size) {
   // TODO(leszeks): Verify that no slots need to be recorded.
@@ -3210,7 +3223,7 @@ void Heap::CreateFillerObjectAtRaw(
     if (clear_slots_mode == ClearRecordedSlots::kYes) {
       ClearRecordedSlotRange(addr, addr + size);
     } else if (verify_no_slots_recorded == VerifyNoSlotsRecorded::kYes) {
-      VerifyNoNeedToClearSlots(addr, addr + size);
+      VerifyNoNeedToClearSlots()(addr, addr + size);
     }
   }
 }
