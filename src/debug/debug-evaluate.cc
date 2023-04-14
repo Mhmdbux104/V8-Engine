@@ -342,6 +342,7 @@ bool DebugEvaluate::IsSideEffectFreeIntrinsic(Runtime::FunctionId id) {
   V(ThrowCalledNonCallable)                   \
   V(ThrowInvalidStringLength)                 \
   V(ThrowIteratorError)                       \
+  V(ThrowIteratorFromUndefinedError)          \
   V(ThrowIteratorResultNotAnObject)           \
   V(ThrowPatternAssignmentNonCoercible)       \
   V(ThrowReferenceError)                      \
