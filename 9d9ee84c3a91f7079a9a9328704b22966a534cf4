@@ -16,6 +16,23 @@
       "message": "Hi Shu. This CL (last iterator helper!) is ready for review. Thanks!",
       "revId": "9d9ee84c3a91f7079a9a9328704b22966a534cf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4393efe_5b796db7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-14T21:05:09Z",
+      "side": 1,
+      "message": "lgtm!\n\nSomething to think about: `some`, `every`, and `find` have a similar structure. They differ in when to early return, and what the default return value is. Possibly worth refactoring in the future.",
+      "revId": "9d9ee84c3a91f7079a9a9328704b22966a534cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
