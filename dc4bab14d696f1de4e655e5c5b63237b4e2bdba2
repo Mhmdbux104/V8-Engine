@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd48277d_fcf5b3dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-14T14:11:19Z",
+      "side": 1,
+      "message": "I see that Typescript regresses by 3.3% and overall the benchmarks suites are not affected by this.\nI assume the main impact should be in memory consumption, but are we sure this optimization is worthwhile to maintain?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "dc4bab14d696f1de4e655e5c5b63237b4e2bdba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7a45bccc_8d739fbb",
