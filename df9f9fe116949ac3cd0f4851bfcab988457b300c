@@ -33,6 +33,23 @@
       "message": "LGTM from my side. Not more ugly than the current solution :)",
       "revId": "df9f9fe116949ac3cd0f4851bfcab988457b300c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c993109_a5988c4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-14T09:18:19Z",
+      "side": 1,
+      "message": "Oh wow, we have some interesting uses of `OFFSET_OF` that can\u0027t be used like this. Retracting the LGTM until we figure out a solution.",
+      "revId": "df9f9fe116949ac3cd0f4851bfcab988457b300c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
