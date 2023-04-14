@@ -73,6 +73,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "10994c05_469e95b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-04-14T14:00:09Z",
+      "side": 1,
+      "message": "Thanks for taking a look!",
+      "revId": "b1ab5863b39544e16562a1de3890d46fd6b18046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6cdbde09_7604fa88",
         "filename": "src/handles/traced-handles.cc",
         "patchSetId": 14
@@ -117,6 +134,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a679ac8_b89dcf91",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-04-14T14:00:09Z",
+      "side": 1,
+      "message": "It does. I\u0027ve tried various thresholds. On my machine both 2 and 4 led to the same results whereas 8 seemed to start slightly regress the main thread-time.",
+      "parentUuid": "9be747b8_91711d67",
+      "range": {
+        "startLine": 563,
+        "startChar": 11,
+        "endLine": 563,
+        "endChar": 28
+      },
+      "revId": "b1ab5863b39544e16562a1de3890d46fd6b18046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9a69151_3a885b49",
@@ -130,6 +171,30 @@
       "writtenOn": "2023-04-14T07:57:02Z",
       "side": 1,
       "message": "super nit: Don\u0027t we usually call this `Run()`?",
+      "range": {
+        "startLine": 605,
+        "startChar": 7,
+        "endLine": 605,
+        "endChar": 14
+      },
+      "revId": "b1ab5863b39544e16562a1de3890d46fd6b18046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b72786bc_203548f7",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-04-14T14:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9a69151_3a885b49",
       "range": {
         "startLine": 605,
         "startChar": 7,
@@ -163,6 +228,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e38c90dc_2e3bc89c",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-04-14T14:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c066237_76977432",
+      "range": {
+        "startLine": 607,
+        "startChar": 28,
+        "endLine": 607,
+        "endChar": 42
+      },
+      "revId": "b1ab5863b39544e16562a1de3890d46fd6b18046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c4c6952_cdb20cb3",
@@ -176,6 +265,30 @@
       "writtenOn": "2023-04-14T07:57:02Z",
       "side": 1,
       "message": "This assumes that the RootVisitor can work in parallel. I think it is the case for all uses here (updating pointers). Not sure we should state this somewhere.",
+      "range": {
+        "startLine": 1185,
+        "startChar": 25,
+        "endLine": 1185,
+        "endChar": 41
+      },
+      "revId": "b1ab5863b39544e16562a1de3890d46fd6b18046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7921472_c22d49d3",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-04-14T14:00:09Z",
+      "side": 1,
+      "message": "(documented).\n\ndrive-by: Fixed `Root::kGlobalHandles` to `Root::kTracedHandles`.",
+      "parentUuid": "0c4c6952_cdb20cb3",
       "range": {
         "startLine": 1185,
         "startChar": 25,
