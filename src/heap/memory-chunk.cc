@@ -511,6 +511,9 @@ void MemoryChunk::ValidateOffsets(MemoryChunk* chunk) {
   DCHECK_EQ(
       reinterpret_cast<Address>(&chunk->allocated_lab_size_) - chunk->address(),
       MemoryChunkLayout::kAllocatedLabSizeOffset);
+  DCHECK_EQ(reinterpret_cast<Address>(&chunk->has_live_young_objects_) -
+                chunk->address(),
+            MemoryChunkLayout::kHasLiveYoungObjectsOffset);
 }
 #endif
 

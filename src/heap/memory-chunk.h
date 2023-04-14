@@ -226,10 +226,14 @@ class MemoryChunk : public BasicMemoryChunk {
   }
   size_t AllocatedLabSize() const { return allocated_lab_size_; }
 
+  void MarkHasLiveYoungObjects() { has_live_young_objects_ = true; }
+  bool HasLiveYoungObjects() const { return has_live_young_objects_; }
+
   void ResetAllocationStatistics() {
     BasicMemoryChunk::ResetAllocationStatistics();
     was_used_for_allocation_ = false;
     allocated_lab_size_ = 0;
+    has_live_young_objects_ = false;
   }
 
   MarkingBitmap* marking_bitmap() {
@@ -322,6 +326,8 @@ class MemoryChunk : public BasicMemoryChunk {
   // Counts overall allocated LAB size on the page since the last GC. Used
   // only for new space pages.
   size_t allocated_lab_size_ = 0;
+
+  size_t has_live_young_objects_ = false;
 
   MarkingBitmap marking_bitmap_;
 
