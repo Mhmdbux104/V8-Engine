@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7cf1d813_2c6c26d8",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-14T16:03:33Z",
+      "side": 1,
+      "message": "Where can NEW-\u003eSHARED happen? There\u0027s no remembered set for it.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/memory-chunk-layout.h;l\u003d26?q\u003dmemory-chunk-layout\u0026ss\u003dchromium\n\nhttps://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/heap/heap-verifier.cc;l\u003d672;drc\u003d11ff9071e6112d0b830036e7c5bc2b00560649c0;bpv\u003d1;bpt\u003d1?q\u003dheap-verifier.cc\u0026ss\u003dchromium",
+      "parentUuid": "e01007ba_dd65fe63",
+      "range": {
+        "startLine": 619,
+        "startChar": 9,
+        "endLine": 619,
+        "endChar": 20
+      },
+      "revId": "439a999e6d683a806a4e8dcf38e29bf7d01d3784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c596dad_c7dc7213",
         "filename": "src/heap/heap.cc",
         "patchSetId": 13
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-14T15:54:40Z",
       "side": 1,
       "message": "Why do we require static roots for this?\nScavenger does it without static roots so I assume we can as well.",
+      "range": {
+        "startLine": 622,
+        "startChar": 9,
+        "endLine": 622,
+        "endChar": 35
+      },
+      "revId": "439a999e6d683a806a4e8dcf38e29bf7d01d3784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "884dd550_93f74b9b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-14T16:03:33Z",
+      "side": 1,
+      "message": "We don\u0027t need to but it\u0027s faster.\n\nWe need to check for _all_ references before we mark an object. Static roots allows us to avoid dereferencing the map for the visitor id and instead gets away with just loading the compressed Map value.",
+      "parentUuid": "8c596dad_c7dc7213",
       "range": {
         "startLine": 622,
         "startChar": 9,
