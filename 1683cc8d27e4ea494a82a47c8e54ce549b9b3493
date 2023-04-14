@@ -33,6 +33,23 @@
       "message": "lgtm if you get it to compile :/",
       "revId": "1683cc8d27e4ea494a82a47c8e54ce549b9b3493",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2049ddb_9b331c3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-14T10:21:02Z",
+      "side": 1,
+      "message": "Looks like this has to wait until our min gcc version is 11",
+      "revId": "1683cc8d27e4ea494a82a47c8e54ce549b9b3493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
