@@ -52,6 +52,138 @@
       "parentUuid": "d00a0a90_e2e3fc18",
       "revId": "b1ab5863b39544e16562a1de3890d46fd6b18046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "495a2935_7bfa8a98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-14T07:57:02Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b1ab5863b39544e16562a1de3890d46fd6b18046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cdbde09_7604fa88",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-14T07:57:02Z",
+      "side": 1,
+      "message": "Thanks for adding this :)",
+      "range": {
+        "startLine": 527,
+        "startChar": 11,
+        "endLine": 527,
+        "endChar": 32
+      },
+      "revId": "b1ab5863b39544e16562a1de3890d46fd6b18046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be747b8_91711d67",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-14T07:57:02Z",
+      "side": 1,
+      "message": "I wonder if you want to limit this to 4 or 8 to avoid excessive jobs. Does it scale that well?",
+      "range": {
+        "startLine": 563,
+        "startChar": 11,
+        "endLine": 563,
+        "endChar": 28
+      },
+      "revId": "b1ab5863b39544e16562a1de3890d46fd6b18046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9a69151_3a885b49",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-14T07:57:02Z",
+      "side": 1,
+      "message": "super nit: Don\u0027t we usually call this `Run()`?",
+      "range": {
+        "startLine": 605,
+        "startChar": 7,
+        "endLine": 605,
+        "endChar": 14
+      },
+      "revId": "b1ab5863b39544e16562a1de3890d46fd6b18046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c066237_76977432",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-14T07:57:02Z",
+      "side": 1,
+      "message": "kMaxSlicesToRunSingleThreaded",
+      "range": {
+        "startLine": 607,
+        "startChar": 28,
+        "endLine": 607,
+        "endChar": 42
+      },
+      "revId": "b1ab5863b39544e16562a1de3890d46fd6b18046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4c6952_cdb20cb3",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-14T07:57:02Z",
+      "side": 1,
+      "message": "This assumes that the RootVisitor can work in parallel. I think it is the case for all uses here (updating pointers). Not sure we should state this somewhere.",
+      "range": {
+        "startLine": 1185,
+        "startChar": 25,
+        "endLine": 1185,
+        "endChar": 41
+      },
+      "revId": "b1ab5863b39544e16562a1de3890d46fd6b18046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
