@@ -27,6 +27,16 @@
 namespace v8 {
 namespace internal {
 
+#if V8_STATIC_ROOTS_BOOL || V8_STATIC_ROOTS_GENERATION_BOOL
+namespace {
+// Only used during mksnapshot.
+static std::vector<ReadOnlyPage*>* pre_allocated_pages = nullptr;
+}  // namespace
+
+bool ReadOnlySpace::ForTesting::allow_create_pages_above_limit_ = false;
+bool ReadOnlySpace::ForTesting::allow_create_smaller_space_ = false;
+#endif
+
 void CopyAndRebaseRoots(Address* src, Address* dst, Address new_base) {
   Address src_base =
       V8HeapCompressionScheme::GetPtrComprCageBaseAddress(src[0]);
@@ -299,7 +309,20 @@ ReadOnlySpace::ReadOnlySpace(Heap* heap)
 
 // Needs to be defined in the cc file to force the vtable to be emitted in
 // component builds.
-ReadOnlySpace::~ReadOnlySpace() = default;
+ReadOnlySpace::~ReadOnlySpace()
+#if V8_STATIC_ROOTS_BOOL || V8_STATIC_ROOTS_GENERATION_BOOL
+{
+  if (pre_allocated_pages) {
+    CHECK_WITH_MSG(
+        pre_allocated_pages && pre_allocated_pages->empty(),
+        "Not all read only pages were used. Decrease kNumberOfReadOnlyPages.");
+    delete pre_allocated_pages;
+    pre_allocated_pages = nullptr;
+  }
+}
+#else
+    = default;
+#endif
 
 void SharedReadOnlySpace::TearDown(MemoryAllocator* memory_allocator) {
   // SharedReadOnlySpaces do not tear down their own pages since they are either
@@ -314,6 +337,9 @@ void ReadOnlySpace::TearDown(MemoryAllocator* memory_allocator) {
   for (ReadOnlyPage* chunk : pages_) {
     memory_allocator->FreeReadOnlyPage(chunk);
   }
+#if V8_STATIC_ROOTS_BOOL || V8_STATIC_ROOTS_GENERATION_BOOL
+  CHECK_IMPLIES(pre_allocated_pages, pre_allocated_pages->empty());
+#endif
   pages_.resize(0);
   accounting_stats_.Clear();
 }
@@ -321,6 +347,20 @@ void ReadOnlySpace::TearDown(MemoryAllocator* memory_allocator) {
 void ReadOnlySpace::DetachPagesAndAddToArtifacts(
     std::shared_ptr<ReadOnlyArtifacts> artifacts) {
   DCHECK(ReadOnlyHeap::IsReadOnlySpaceShared());
+
+#if V8_STATIC_ROOTS_BOOL || V8_STATIC_ROOTS_GENERATION_BOOL
+  // Some serializer tests do not use up all pages. Ensure they are kept live to
+  // avoid subsequent non-r/o pages being allocated in the r/o heap region.
+  if (ForTesting::allow_create_smaller_space_) {
+    if (pre_allocated_pages) {
+      while (!pre_allocated_pages->empty()) {
+        EnsureSpaceForAllocation(static_cast<int>(
+            MemoryChunkLayout::AllocatableMemoryInMemoryChunk(RO_SPACE)));
+        accounting_stats_.IncreaseAllocatedBytes(0, pages_.back());
+      }
+    }
+  }
+#endif
 
   Heap* heap = ReadOnlySpace::heap();
   // Without pointer compression in a per-Isolate cage, ReadOnlySpace pages are
@@ -548,12 +588,24 @@ void ReadOnlySpace::FreeLinearAllocationArea() {
   limit_ = kNullAddress;
 }
 
-void ReadOnlySpace::EnsurePage() {
-  if (pages_.empty()) EnsureSpaceForAllocation(1);
+ReadOnlyPage* ReadOnlySpace::AllocatePage() {
+  return heap()->memory_allocator()->AllocateReadOnlyPage(this);
+}
+
+void ReadOnlySpace::Initialize() {
+#if V8_STATIC_ROOTS_BOOL || V8_STATIC_ROOTS_GENERATION_BOOL
+  CHECK(!pre_allocated_pages);
+  pre_allocated_pages = new std::vector<ReadOnlyPage*>;
+  for (size_t i = 0; i < BasicMemoryChunk::kNumberOfReadOnlyPages; ++i) {
+    pre_allocated_pages->push_back(AllocatePage());
+  }
+#endif
+  CHECK(pages_.empty());
+  EnsureSpaceForAllocation(1);
   CHECK(!pages_.empty());
   // For all configurations where static roots are supported the read only roots
   // are currently allocated in the first page of the cage.
-  CHECK_IMPLIES(V8_STATIC_ROOTS_BOOL,
+  CHECK_IMPLIES(V8_STATIC_ROOTS_BOOL || V8_STATIC_ROOTS_GENERATION_BOOL,
                 heap_->isolate()->cage_base() == pages_.back()->address());
 }
 
@@ -566,8 +618,22 @@ void ReadOnlySpace::EnsureSpaceForAllocation(int size_in_bytes) {
 
   FreeLinearAllocationArea();
 
-  BasicMemoryChunk* chunk =
-      heap()->memory_allocator()->AllocateReadOnlyPage(this);
+  BasicMemoryChunk* chunk;
+#if V8_STATIC_ROOTS_BOOL || V8_STATIC_ROOTS_GENERATION_BOOL
+  if (!ForTesting::allow_create_pages_above_limit_) {
+    CHECK_WITH_MSG(
+        pre_allocated_pages && !pre_allocated_pages->empty(),
+        "Read only pages exhausted. Increase kNumberOfReadOnlyPages");
+  }
+  if (pre_allocated_pages && !pre_allocated_pages->empty()) {
+    chunk = pre_allocated_pages->front();
+    pre_allocated_pages->erase(pre_allocated_pages->begin());
+  } else {
+    chunk = AllocatePage();
+  }
+#else
+  chunk = AllocatePage();
+#endif
   capacity_ += AreaSize();
 
   accounting_stats_.IncreaseCapacity(chunk->area_size());

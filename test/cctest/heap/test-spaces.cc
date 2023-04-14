@@ -890,6 +890,7 @@ class V8_NODISCARD ReadOnlySpaceScope {
  private:
   ReadOnlySpace ro_space_;
 };
+
 }  // namespace
 
 TEST(ReadOnlySpaceMetrics_OnePage) {
@@ -899,6 +900,8 @@ TEST(ReadOnlySpaceMetrics_OnePage) {
   // Create a read-only space and allocate some memory, shrink the pages and
   // check the allocated object size is as expected.
 
+  auto pages_above_limit_scope =
+      ReadOnlySpaceTesting::allow_create_pages_above_limit();
   ReadOnlySpaceScope scope(heap);
   ReadOnlySpace* faked_space = scope.space();
 
@@ -938,6 +941,8 @@ TEST(ReadOnlySpaceMetrics_AlignedAllocations) {
   // Create a read-only space and allocate some memory, shrink the pages and
   // check the allocated object size is as expected.
 
+  auto pages_above_limit_scope =
+      ReadOnlySpaceTesting::allow_create_pages_above_limit();
   ReadOnlySpaceScope scope(heap);
   ReadOnlySpace* faked_space = scope.space();
 
@@ -994,6 +999,8 @@ TEST(ReadOnlySpaceMetrics_TwoPages) {
   // Create a read-only space and allocate some memory, shrink the pages and
   // check the allocated object size is as expected.
 
+  auto pages_above_limit_scope =
+      ReadOnlySpaceTesting::allow_create_pages_above_limit();
   ReadOnlySpaceScope scope(heap);
   ReadOnlySpace* faked_space = scope.space();
 
