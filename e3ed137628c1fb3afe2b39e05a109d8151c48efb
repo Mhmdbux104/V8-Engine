@@ -16,6 +16,98 @@
       "message": "PTAL, thanks!",
       "revId": "e3ed137628c1fb3afe2b39e05a109d8151c48efb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56515adb_3b9d471a",
+        "filename": "src/builtins/profile-data-reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-14T15:53:54Z",
+      "side": 1,
+      "message": "How about calling this `AddBlockExecutionCount()`?",
+      "range": {
+        "startLine": 37,
+        "startChar": 7,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "revId": "e3ed137628c1fb3afe2b39e05a109d8151c48efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53f4347d_6a91b0d1",
+        "filename": "src/compiler/schedule.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-14T15:53:54Z",
+      "side": 1,
+      "message": "How about `\" PGO Execution Count: \"`",
+      "range": {
+        "startLine": 465,
+        "startChar": 12,
+        "endLine": 465,
+        "endChar": 17
+      },
+      "revId": "e3ed137628c1fb3afe2b39e05a109d8151c48efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61ce18e6_f98dca1a",
+        "filename": "src/compiler/schedule.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-14T15:53:54Z",
+      "side": 1,
+      "message": "How about calling this `pgo_execution_count`.",
+      "range": {
+        "startLine": 162,
+        "startChar": 11,
+        "endLine": 162,
+        "endChar": 16
+      },
+      "revId": "e3ed137628c1fb3afe2b39e05a109d8151c48efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "902399ee_1c7db836",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1890,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-14T15:53:54Z",
+      "side": 1,
+      "message": "How about instead just default-initializing the count to 0?",
+      "range": {
+        "startLine": 1890,
+        "startChar": 6,
+        "endLine": 1890,
+        "endChar": 26
+      },
+      "revId": "e3ed137628c1fb3afe2b39e05a109d8151c48efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
