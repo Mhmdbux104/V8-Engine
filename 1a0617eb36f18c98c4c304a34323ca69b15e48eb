@@ -16,6 +16,23 @@
       "message": "The nodeci failure will be fixed by https://github.com/v8/node/pull/156",
       "revId": "1a0617eb36f18c98c4c304a34323ca69b15e48eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c89e8e0e_58b72d74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-14T22:55:27Z",
+      "side": 1,
+      "message": "This is real satisfying.",
+      "revId": "1a0617eb36f18c98c4c304a34323ca69b15e48eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
