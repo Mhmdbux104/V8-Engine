@@ -16,6 +16,23 @@
       "message": "Anton, PTAL as C++ expert\nClements, PTAL as base owner",
       "revId": "df9f9fe116949ac3cd0f4851bfcab988457b300c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b112332_7b7b5607",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-14T09:16:15Z",
+      "side": 1,
+      "message": "LGTM from my side. Not more ugly than the current solution :)",
+      "revId": "df9f9fe116949ac3cd0f4851bfcab988457b300c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
