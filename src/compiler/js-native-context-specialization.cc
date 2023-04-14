@@ -1912,16 +1912,40 @@ Reduction JSNativeContextSpecialization::ReduceJSGetIterator(Node* node) {
   effect = load_property;
   control = load_property;
 
-  // Merge the exception path for LoadNamed.
-  if (has_exception_node) {
-    Node* if_exception =
-        graph()->NewNode(common()->IfException(), effect, control);
-    if_exception_merge->ReplaceInput(exception_node_index, if_exception);
-    if_exception_phi->ReplaceInput(exception_node_index, if_exception);
-    if_exception_effect_phi->ReplaceInput(exception_node_index, if_exception);
-    exception_node_index++;
-    control = graph()->NewNode(common()->IfSuccess(), control);
+  Node* check = graph()->NewNode(simplified()->ReferenceEqual(), load_property,
+                                 jsgraph()->UndefinedConstant());
+  Node* branch =
+      graph()->NewNode(common()->Branch(BranchHint::kTrue), check, control);
+
+  {
+    Node* if_not_iterator = graph()->NewNode(common()->IfTrue(), branch);
+    Node* effect_not_iterator = effect;
+    Node* control_not_iterator = if_not_iterator;
+    Node* call_runtime = effect_not_iterator = control_not_iterator =
+        graph()->NewNode(
+            // call kThrowNotConstructor with 1 arg, being receiver that first
+            // arg
+            javascript()->CallRuntime(Runtime::kThrowIteratorFromUndefinedError,
+                                      1),
+            receiver, context, frame_state, effect_not_iterator,
+            control_not_iterator);
+    // Merge the exception path for CallRuntime.
+    if (has_exception_node) {
+      Node* if_exception = graph()->NewNode(
+          common()->IfException(), effect_not_iterator, control_not_iterator);
+      if_exception_merge->ReplaceInput(exception_node_index, if_exception);
+      if_exception_phi->ReplaceInput(exception_node_index, if_exception);
+      if_exception_effect_phi->ReplaceInput(exception_node_index, if_exception);
+      exception_node_index++;
+      control_not_iterator =
+          graph()->NewNode(common()->IfSuccess(), control_not_iterator);
+    }
+    Node* throw_node =
+        graph()->NewNode(common()->Throw(), call_runtime, control_not_iterator);
+    NodeProperties::MergeControlToEnd(graph(), common(), throw_node);
   }
+
+  control = graph()->NewNode(common()->IfFalse(), branch);
 
   // Eager deopt of call iterator property
   Node* parameters[] = {receiver, load_property, call_slot, call_feedback};

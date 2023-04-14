@@ -544,9 +544,18 @@ RUNTIME_FUNCTION(Runtime_AllocateSeqTwoByteString) {
 
 RUNTIME_FUNCTION(Runtime_ThrowIteratorError) {
   HandleScope scope(isolate);
-  DCHECK_EQ(1, args.length());
+  DCHECK_GE(1, args.length());
   Handle<Object> object = args.at(0);
+
   return isolate->Throw(*ErrorUtils::NewIteratorError(isolate, object));
+}
+
+RUNTIME_FUNCTION(Runtime_ThrowIteratorFromUndefinedError) {
+  HandleScope scope(isolate);
+  DCHECK_GE(1, args.length());
+  Handle<Object> object = args.at(0);
+  isolate->Throw(*ErrorUtils::NewIteratorError(isolate, object));
+  return ReadOnlyRoots(isolate).exception();
 }
 
 RUNTIME_FUNCTION(Runtime_ThrowSpreadArgError) {
