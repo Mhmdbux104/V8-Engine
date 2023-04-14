@@ -87,6 +87,24 @@
       "parentUuid": "f3be9136_c305b4ac",
       "revId": "9d6bd9097e2c58d55860ec48bd95dc69fa77c948",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab3f8769_cfc3e275",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-14T11:07:38Z",
+      "side": 1,
+      "message": "I added the `BuiltinOffsetDescription` in embedded data, PTAL, if it make sense for you, could you please help add reviewers for these files, thanks!",
+      "parentUuid": "4a4860b5_2512ca66",
+      "revId": "9d6bd9097e2c58d55860ec48bd95dc69fa77c948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
