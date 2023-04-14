@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a45bccc_8d739fbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-14T09:35:53Z",
+      "side": 1,
+      "message": "ptal, pinpoint seems neutral for both Octane and JetStream\n\nWeirdly enough, it regresses TypeScript even though that\u0027s the benchmark where we can get rid of the intermediate strings the most.\n\nI think we need this for feature parity though...",
+      "revId": "dc4bab14d696f1de4e655e5c5b63237b4e2bdba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
