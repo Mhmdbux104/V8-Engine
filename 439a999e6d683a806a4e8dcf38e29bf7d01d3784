@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e01007ba_dd65fe63",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-14T15:54:40Z",
+      "side": 1,
+      "message": "I don\u0027t think this is an issue.\nNEW-\u003eSHARED references can already happen and shared GC would iirc just iterate new space to find them.",
+      "range": {
+        "startLine": 619,
+        "startChar": 9,
+        "endLine": 619,
+        "endChar": 20
+      },
+      "revId": "439a999e6d683a806a4e8dcf38e29bf7d01d3784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c596dad_c7dc7213",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-14T15:54:40Z",
+      "side": 1,
+      "message": "Why do we require static roots for this?\nScavenger does it without static roots so I assume we can as well.",
+      "range": {
+        "startLine": 622,
+        "startChar": 9,
+        "endLine": 622,
+        "endChar": 35
+      },
+      "revId": "439a999e6d683a806a4e8dcf38e29bf7d01d3784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
