@@ -16,6 +16,23 @@
       "message": "Oops, switching to the google.com address. PTAL.",
       "revId": "99e886d5acd7bbac50bea2c0a63a683030c6a4a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7005f5e_0c197887",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-04-14T07:05:36Z",
+      "side": 1,
+      "message": "lgtm, but I don\u0027t have vote permission. Adding saelo@ as a reviewer",
+      "revId": "99e886d5acd7bbac50bea2c0a63a683030c6a4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
