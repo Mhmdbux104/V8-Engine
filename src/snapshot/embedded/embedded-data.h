@@ -141,6 +141,7 @@ class EmbeddedData final {
   inline Address InstructionStartOfBytecodeHandlers() const;
   inline Address InstructionEndOfBytecodeHandlers() const;
   inline Address MetadataStartOf(Builtin builtin) const;
+  inline Address ArrayStartOfBuiltinOffset() const;
 
   uint32_t AddressForHashing(Address addr) {
     DCHECK(IsInCodeRange(addr));
@@ -183,6 +184,20 @@ class EmbeddedData final {
   static_assert(offsetof(LayoutDescription, metadata_offset) ==
                 2 * kUInt32Size);
 
+  // Blob builtin end offset information for a single instruction stream.
+  struct BuiltinOffsetDescription {
+    // The end offset (including padding) of builtin, the end_offset feild
+    // should be in ascending order in the array in snapshot, because we will
+    // use it in TryLookupCode.
+    uint32_t end_offset;
+    // The id of builtin.
+    uint32_t builtin_id;
+  };
+  static_assert(offsetof(BuiltinOffsetDescription, end_offset) ==
+                0 * kUInt32Size);
+  static_assert(offsetof(BuiltinOffsetDescription, builtin_id) ==
+                1 * kUInt32Size);
+
   // The layout of the blob is as follows:
   //
   // data:
@@ -190,7 +205,9 @@ class EmbeddedData final {
   // [1] hash of the code section
   // [2] hash of embedded-blob-relevant heap objects
   // [3] layout description of instruction stream 0
-  // ... layout descriptions
+  // ... layout descriptions (builtin id order)
+  // [n] builtin offset description of instruction stream 0
+  // ... builtin offset descriptions (embedded snapshot order)
   // [x] metadata section of builtin 0
   // ... metadata sections
   //
@@ -215,8 +232,15 @@ class EmbeddedData final {
   static constexpr uint32_t LayoutDescriptionTableSize() {
     return sizeof(struct LayoutDescription) * kTableSize;
   }
-  static constexpr uint32_t FixedDataSize() {
+  static constexpr uint32_t BuiltinOffsetDescriptionTableOffset() {
     return LayoutDescriptionTableOffset() + LayoutDescriptionTableSize();
+  }
+  static constexpr uint32_t BuiltinOffsetDescriptionTableSize() {
+    return sizeof(struct BuiltinOffsetDescription) * kTableSize;
+  }
+  static constexpr uint32_t FixedDataSize() {
+    return BuiltinOffsetDescriptionTableOffset() +
+           BuiltinOffsetDescriptionTableSize();
   }
   // The variable-size data section starts here.
   static constexpr uint32_t RawMetadataOffset() { return FixedDataSize(); }

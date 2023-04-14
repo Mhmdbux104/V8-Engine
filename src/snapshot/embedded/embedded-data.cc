@@ -24,24 +24,20 @@ Builtin TryLookupCode(const EmbeddedData& d, Address address) {
   // Note: Addresses within the padding section between builtins (i.e. within
   // start + size <= address < start + padded_size) are interpreted as belonging
   // to the preceding builtin.
+  uint32_t add_offset = static_cast<uint32_t>(
+      address - d.InstructionStartOf(static_cast<Builtin>(0)));
 
-  int l = 0, r = Builtins::kBuiltinCount;
-  while (l < r) {
-    const int mid = (l + r) / 2;
-    const Builtin builtin = Builtins::FromInt(mid);
-    Address start = d.InstructionStartOf(builtin);
-    Address end = start + d.PaddedInstructionSizeOf(builtin);
-
-    if (address < start) {
-      r = mid;
-    } else if (address >= end) {
-      l = mid + 1;
-    } else {
-      return builtin;
-    }
-  }
-
-  UNREACHABLE();
+  EmbeddedData::BuiltinOffsetDescription* builtin_offset_decs_start =
+      reinterpret_cast<EmbeddedData::BuiltinOffsetDescription*>(
+          d.ArrayStartOfBuiltinOffset());
+  EmbeddedData::BuiltinOffsetDescription* builtin_offset_decs_end =
+      builtin_offset_decs_start + EmbeddedData::kTableSize;
+  EmbeddedData::BuiltinOffsetDescription* desc = std::upper_bound(
+      builtin_offset_decs_start, builtin_offset_decs_end, add_offset,
+      [](uint32_t offset, EmbeddedData::BuiltinOffsetDescription& desc) {
+        return offset < desc.end_offset;
+      });
+  return static_cast<Builtin>(desc->builtin_id);
 }
 
 }  // namespace
@@ -246,6 +242,7 @@ EmbeddedData EmbeddedData::NewFromIsolate(Isolate* isolate) {
 
   // Store instruction stream lengths and offsets.
   std::vector<struct LayoutDescription> layout_descriptions(kTableSize);
+  std::vector<struct BuiltinOffsetDescription> offset_descriptions(kTableSize);
 
   bool saw_unsafe_builtin = false;
   uint32_t raw_code_size = 0;
@@ -275,6 +272,14 @@ EmbeddedData EmbeddedData::NewFromIsolate(Isolate* isolate) {
     // Align the start of each section.
     raw_code_size += PadAndAlignCode(instruction_size);
     raw_data_size += PadAndAlignData(code.metadata_size());
+
+    {
+      const int index_in_embededdata = static_cast<int>(builtin);
+      struct BuiltinOffsetDescription& offset_desc =
+          offset_descriptions[index_in_embededdata];
+      offset_desc.end_offset = raw_code_size;
+      offset_desc.builtin_id = static_cast<uint32_t>(builtin);
+    }
   }
   CHECK_WITH_MSG(
       !saw_unsafe_builtin,
@@ -309,6 +314,12 @@ EmbeddedData EmbeddedData::NewFromIsolate(Isolate* isolate) {
             sizeof(layout_descriptions[0]) * layout_descriptions.size());
   std::memcpy(blob_data + LayoutDescriptionTableOffset(),
               layout_descriptions.data(), LayoutDescriptionTableSize());
+
+  // Write the builtin_offset_descriptions tables.
+  DCHECK_EQ(BuiltinOffsetDescriptionTableSize(),
+            sizeof(offset_descriptions[0]) * offset_descriptions.size());
+  std::memcpy(blob_data + BuiltinOffsetDescriptionTableOffset(),
+              offset_descriptions.data(), BuiltinOffsetDescriptionTableSize());
 
   // .. and the variable-size data section.
   uint8_t* const raw_metadata_start = blob_data + RawMetadataOffset();
