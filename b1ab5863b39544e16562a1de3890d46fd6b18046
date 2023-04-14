@@ -160,6 +160,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b3bbcc4_c26bd7d1",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-14T15:24:51Z",
+      "side": 1,
+      "message": "I don\u0027t see a limit here. There\u0027s an initial limit but nothing once we go past it.\n\nE.g., what happens if we have 100 slices? Does that scale?",
+      "parentUuid": "1a679ac8_b89dcf91",
+      "range": {
+        "startLine": 563,
+        "startChar": 11,
+        "endLine": 563,
+        "endChar": 28
+      },
+      "revId": "b1ab5863b39544e16562a1de3890d46fd6b18046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9a69151_3a885b49",
         "filename": "src/handles/traced-handles.cc",
         "patchSetId": 14
