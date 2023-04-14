@@ -104,6 +104,24 @@
       "parentUuid": "e1e63dd2_2d98eca6",
       "revId": "f31319e04e68c65ec4f72fda29cfaeb0351bb2b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32beaf1d_4b7cf02a",
+        "filename": "src/base/macros.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-14T10:54:33Z",
+      "side": 1,
+      "message": "Done (kept the macro to keep the diff small, we can inline it if this change sticks)",
+      "parentUuid": "556ad12c_e62d92a6",
+      "revId": "f31319e04e68c65ec4f72fda29cfaeb0351bb2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
