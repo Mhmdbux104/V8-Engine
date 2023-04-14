@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b33eca_42924b24",
+        "filename": "src/compiler/backend/bitcast-elider.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-14T15:33:45Z",
+      "side": 1,
+      "message": "This overlaps with what `DecompressionOptimization` does. Maybe it makes more sense to add the 64/32 bit logic there, as it already analyzes if values are used as 64 or as 32 bit.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 9
+      },
+      "revId": "0a431d757a45a28ed640a8e6994741969077b794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "60632084_519a80f8",
