@@ -5576,7 +5576,9 @@ YoungGenerationMainMarkingVisitor::YoungGenerationMainMarkingVisitor(
     MarkingWorklists::Local* worklists_local)
     : YoungGenerationMarkingVisitorBase<YoungGenerationMainMarkingVisitor,
                                         MarkingState>(isolate, worklists_local),
-      marking_state_(cage_base) {}
+      marking_state_(cage_base),
+      shortcut_strings_(isolate->heap()->CanShortcutStringsDuringGC(
+          GarbageCollector::MINOR_MARK_COMPACTOR)) {}
 
 MinorMarkCompactCollector::~MinorMarkCompactCollector() = default;
 
@@ -6144,6 +6146,10 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
   if (v8_flags.minor_mc_trace_fragmentation) {
     TraceFragmentation();
   }
+
+  main_marking_visitor_->Finalize();
+  local_marking_worklists_.reset();
+  main_marking_visitor_.reset();
 }
 
 void MinorMarkCompactCollector::DrainMarkingWorklist() {
