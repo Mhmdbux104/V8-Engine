@@ -22,6 +22,30 @@
       },
       "revId": "a33e804951b1d264b5b4938cae86c774c13ab1bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed170a5_3f1779b5",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-14T11:43:32Z",
+      "side": 1,
+      "message": "I\u0027ve added a TODO.\nThe reason I wrote this CL in the 1st place was that there was a CheckHeapObject(RootConstant) that was not getting eliminated, so NodeType::kAnyHeapObject is enough to fix that. But yeah, if we want more precise type for better optimizations later, why not :)",
+      "parentUuid": "008502be_125c31e1",
+      "range": {
+        "startLine": 2294,
+        "startChar": 23,
+        "endLine": 2294,
+        "endChar": 37
+      },
+      "revId": "a33e804951b1d264b5b4938cae86c774c13ab1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
