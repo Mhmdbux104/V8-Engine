@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32f9b542_7ddac2a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-14T10:05:11Z",
+      "side": 1,
+      "message": "PTAL, I\u0027m having my own personal cleanup friday 😊",
+      "revId": "1683cc8d27e4ea494a82a47c8e54ce549b9b3493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
