@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e47ea015_96b544e8",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-14T15:43:28Z",
+      "side": 1,
+      "message": "Bailing out is not needed if the protector is valid.",
+      "range": {
+        "startLine": 1035,
+        "startChar": 0,
+        "endLine": 1037,
+        "endChar": 52
+      },
+      "revId": "d4bd34885fc07ba0f81cd4813703d90b0de14d9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
