@@ -28,7 +28,6 @@
 #define OFFSET_OF(type, field) \
   (reinterpret_cast<intptr_t>(&(reinterpret_cast<type*>(16)->field)) - 16)
 
-
 // The arraysize(arr) macro returns the # of elements in an array arr.
 // The expression is a compile-time constant, and therefore can be
 // used in defining new arrays, for example.  If you use arraysize on
@@ -88,32 +87,18 @@ char (&ArraySizeHelper(const T (&array)[N]))[N];
 // The C++ standard is more subtle and complex than this, but that
 // is the basic idea.
 //
-// Anyways ...
-//
-// bit_cast<> calls memcpy() which is blessed by the standard,
-// especially by the example in section 3.9 .  Also, of course,
-// bit_cast<> wraps up the nasty logic in one place.
-//
-// Fortunately memcpy() is very fast.  In optimized mode, with a
-// constant size, gcc 2.95.3, gcc 4.0.1, and msvc 7.1 produce inline
-// code with the minimal amount of data movement.  On a 32-bit system,
-// memcpy(d,s,4) compiles to one load and one store, and memcpy(d,s,8)
-// compiles to two loads and two stores.
-//
-// I tested this code with gcc 2.95.3, gcc 4.0.1, icc 8.1, and msvc 7.1.
-//
-// WARNING: if Dest or Source is a non-POD type, the result of the memcpy
-// is likely to surprise you.
+// Anyways, bit_cast is first supported in C++20, but we can backport it
+// to C++17 by using the __builtin_bit_cast compiler builtin.
+#if __has_builtin(__builtin_bit_cast)
 namespace v8::base {
 template <class Dest, class Source>
-V8_INLINE Dest bit_cast(Source const& source) {
-  static_assert(sizeof(Dest) == sizeof(Source),
-                "source and dest must be same size");
-  Dest dest;
-  memcpy(&dest, &source, sizeof(dest));
-  return dest;
+constexpr V8_INLINE Dest bit_cast(Source const& source) noexcept {
+  return __builtin_bit_cast(Dest, source);
 }
 }  // namespace v8::base
+#else
+#error __builtin_bit_cast is required
+#endif
 
 // Explicitly declare the assignment operator as deleted.
 // Note: This macro is deprecated and will be removed soon. Please explicitly
