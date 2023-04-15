@@ -34,6 +34,24 @@
       "parentUuid": "ffbb1f4e_eb39a2f3",
       "revId": "907574d31aea369cc3036f918dccd09784b1ee48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "334359da_450925bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-15T15:07:43Z",
+      "side": 1,
+      "message": "Correct! I think most features that are close to being shipped use the future implication. Separate flags in these fuzzer files is for features whose shipping state is much further away. Or for stress flags or switch-something-off flags.",
+      "parentUuid": "7fbb2ff2_3d515714",
+      "revId": "907574d31aea369cc3036f918dccd09784b1ee48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
