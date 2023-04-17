@@ -1954,11 +1954,15 @@ void AllocationSite::AllocationSiteVerify(Isolate* isolate) {
 
 void Script::ScriptVerify(Isolate* isolate) {
   TorqueGeneratedClassVerifiers::ScriptVerify(*this, isolate);
-  if (type() == Script::TYPE_WASM) {
+#if V8_ENABLE_WEBASSEMBLY
+  if (type() == Script::Type::kWasm) {
     CHECK_EQ(line_ends(), ReadOnlyRoots(isolate).empty_fixed_array());
   } else {
     CHECK(CanHaveLineEnds());
   }
+#else   // V8_ENABLE_WEBASSEMBLY
+  CHECK_NE(type(), Script::Type::kWasm);
+#endif  // V8_ENABLE_WEBASSEMBLY
   for (int i = 0; i < shared_function_info_count(); ++i) {
     MaybeObject maybe_object = shared_function_infos().Get(i);
     HeapObject heap_object;
