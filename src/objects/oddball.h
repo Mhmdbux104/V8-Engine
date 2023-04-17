@@ -5,6 +5,7 @@
 #ifndef V8_OBJECTS_ODDBALL_H_
 #define V8_OBJECTS_ODDBALL_H_
 
+#include "src/common/globals.h"
 #include "src/objects/primitive-heap-object.h"
 
 // Has to be the last include (doesn't have include guards):
@@ -13,7 +14,13 @@
 namespace v8 {
 namespace internal {
 
-#include "torque-generated/src/objects/oddball-tq.inc"
+struct V8_OBJECT_LAYOUT OddballLayout : public PrimitiveHeapObjectLayout {
+  double to_number_raw;
+  TaggedMember<String> to_string;
+  TaggedMember<Number> to_number;
+  TaggedMember<String> type_of;
+  TaggedMember<Smi> kind;
+} V8_OBJECT_LAYOUT_END;
 
 // The Oddball describes objects null, undefined, true, and false.
 class Oddball : public PrimitiveHeapObject {
@@ -50,13 +57,14 @@ class Oddball : public PrimitiveHeapObject {
                          const char* to_string, Handle<Object> to_number,
                          const char* type_of, byte kind);
 
-  // Layout description.
-  DECL_FIELD_OFFSET_TQ(ToNumberRaw, HeapObject::kHeaderSize, "float64")
-  DECL_FIELD_OFFSET_TQ(ToString, kToNumberRawOffset + kDoubleSize, "String")
-  DECL_FIELD_OFFSET_TQ(ToNumber, kToStringOffset + kTaggedSize, "Number")
-  DECL_FIELD_OFFSET_TQ(TypeOf, kToNumberOffset + kTaggedSize, "String")
-  DECL_FIELD_OFFSET_TQ(Kind, kTypeOfOffset + kTaggedSize, "Smi")
-  static const int kSize = kKindOffset + kTaggedSize;
+  static constexpr int kToNumberRawOffset =
+      offsetof(OddballLayout, to_number_raw);
+  static constexpr int kToStringOffset = offsetof(OddballLayout, to_string);
+  static constexpr int kToNumberOffset = offsetof(OddballLayout, to_number);
+  static constexpr int kTypeOfOffset = offsetof(OddballLayout, type_of);
+  static constexpr int kKindOffset = offsetof(OddballLayout, kind);
+
+  static const int kSize = sizeof(OddballLayout);
 
   static const byte kFalse = 0;
   static const byte kTrue = 1;
@@ -84,6 +92,8 @@ class Oddball : public PrimitiveHeapObject {
 
   OBJECT_CONSTRUCTORS(Oddball, PrimitiveHeapObject);
 };
+
+#include "torque-generated/src/objects/oddball-tq.inc"
 
 }  // namespace internal
 }  // namespace v8
