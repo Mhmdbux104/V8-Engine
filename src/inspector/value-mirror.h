@@ -13,6 +13,7 @@
 #include "src/inspector/protocol/Protocol.h"
 #include "src/inspector/protocol/Runtime.h"
 #include "src/inspector/string-16.h"
+#include "src/inspector/v8-webdriver-serializer.h"
 
 namespace v8_inspector {
 
@@ -67,7 +68,9 @@ class ValueMirror {
       std::unique_ptr<protocol::Runtime::ObjectPreview>*) const {}
   virtual v8::Local<v8::Value> v8Value() const = 0;
   virtual std::unique_ptr<protocol::Runtime::WebDriverValue>
-  buildWebDriverValue(v8::Local<v8::Context> context, int max_depth) const = 0;
+  buildWebDriverValue(
+      v8::Local<v8::Context> context, int max_depth,
+      DeepSerializationInternalIdTracker known_objects) const = 0;
 
   class PropertyAccumulator {
    public:
