@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e97d51_5a151bee",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6759,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-17T13:44:14Z",
+      "side": 1,
+      "message": "We don\u0027t record because it would prevent to untag Phis later (because we don\u0027t untag Phis that have tagged use). And a BranchIfToBooleanTrue is never a \"good\" reason not to untag a phi, since we can always update it to BranchIfInt32ToBooleanTrue/BranchIfFloat64ToBooleanTrue. I\u0027ve added a comment.",
+      "parentUuid": "deb4eb6a_472b5234",
+      "range": {
+        "startLine": 6759,
+        "startChar": 34,
+        "endLine": 6759,
+        "endChar": 68
+      },
+      "revId": "491cb38c6afdbee6bb86ec842b62de9e02ff0b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9dc7c1d_7ade9600",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6737cee_b1773f4e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6771,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-17T13:44:14Z",
+      "side": 1,
+      "message": "Good point, done :)",
+      "parentUuid": "e9dc7c1d_7ade9600",
+      "range": {
+        "startLine": 6771,
+        "startChar": 6,
+        "endLine": 6771,
+        "endChar": 20
+      },
+      "revId": "491cb38c6afdbee6bb86ec842b62de9e02ff0b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d91c6032_ae3562d6",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-04-17T11:37:36Z",
       "side": 1,
       "message": "you could probably do this in BuildBranchIfTrue as well",
+      "range": {
+        "startLine": 6793,
+        "startChar": 0,
+        "endLine": 6798,
+        "endChar": 3
+      },
+      "revId": "491cb38c6afdbee6bb86ec842b62de9e02ff0b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a513ba4f_2af4d221",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6798,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-17T13:44:14Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "d91c6032_ae3562d6",
       "range": {
         "startLine": 6793,
         "startChar": 0,
