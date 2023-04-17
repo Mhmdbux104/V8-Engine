@@ -22,6 +22,30 @@
       },
       "revId": "d4bd34885fc07ba0f81cd4813703d90b0de14d9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fe1b9f1_b647edb6",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-04-17T05:42:19Z",
+      "side": 1,
+      "message": "Yes. Thanks. I moved this Smi check after the protector check.",
+      "parentUuid": "e47ea015_96b544e8",
+      "range": {
+        "startLine": 1035,
+        "startChar": 0,
+        "endLine": 1037,
+        "endChar": 52
+      },
+      "revId": "d4bd34885fc07ba0f81cd4813703d90b0de14d9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
