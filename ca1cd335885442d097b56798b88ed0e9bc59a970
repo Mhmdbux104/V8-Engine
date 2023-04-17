@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1265026_300c1b3d",
+        "filename": "third_party/google_benchmark/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-17T08:18:04Z",
+      "side": 1,
+      "message": "These were removed here https://github.com/google/benchmark/pull/1549.",
+      "revId": "ca1cd335885442d097b56798b88ed0e9bc59a970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
