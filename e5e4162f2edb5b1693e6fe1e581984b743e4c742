@@ -63,6 +63,30 @@
       },
       "revId": "e5e4162f2edb5b1693e6fe1e581984b743e4c742",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ff5bd7a_ad466b17",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 5930,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-17T15:27:26Z",
+      "side": 1,
+      "message": "That\u0027s not what I meant. There are now 2 cases where we will get REMOVE_SLOT here:\n1) If the page was promoted to old space in the previous GC.\n2) A string that was shortcut (this CL).\n\nIn case, OLD_TO_NEW was already replaced with a OLD_TO_SHARED by the sweeper so there\u0027s no reason to check.\nThe check of `result \u003d\u003d REMOVE_SLOT \u0026\u0026 record_old_to_shared_slots` would trigger for both cases, and I suspect most times it will be case 1 rather than case 2.\nUsing only REMOVE_SLOT we won\u0027t know whether or not you need to check for shared heap. We could introduce another way to distinguish case 1 and case 2 so we really only check when we need it, but I\u0027m not sure that will be worth it.",
+      "parentUuid": "b49875ad_4500e11e",
+      "range": {
+        "startLine": 5930,
+        "startChar": 12,
+        "endLine": 5930,
+        "endChar": 33
+      },
+      "revId": "e5e4162f2edb5b1693e6fe1e581984b743e4c742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
