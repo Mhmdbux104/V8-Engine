@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "16b46df5_25232b3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-04-17T15:55:03Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "5bfc9cb62ab20b05f989487223ee2d2038c34ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b2bd603d_3ac39e31",
         "filename": "test/inspector/debugger/wasm-gc-multi-module-expected.txt",
         "patchSetId": 2
@@ -54,6 +71,29 @@
       "writtenOn": "2023-04-17T14:07:38Z",
       "side": 1,
       "message": "This function is copied from wasm-gc-anyref.js`.",
+      "revId": "5bfc9cb62ab20b05f989487223ee2d2038c34ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79d89a1a_deec89f8",
+        "filename": "test/inspector/debugger/wasm-gc-multi-module.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-04-17T15:55:03Z",
+      "side": 1,
+      "message": "I\u0027m sure you\u0027d be excited to upload another patch set just to shorten this one line by one character. 😊",
+      "range": {
+        "startLine": 133,
+        "startChar": 80,
+        "endLine": 133,
+        "endChar": 81
+      },
       "revId": "5bfc9cb62ab20b05f989487223ee2d2038c34ac9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
