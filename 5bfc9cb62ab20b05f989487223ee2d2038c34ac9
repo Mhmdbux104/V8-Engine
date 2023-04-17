@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b16c1143_69a71771",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-17T14:07:38Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: PTAL.\nI guess, it makes sense to commit the test just to ensure that if we ever change the behavior, we have a test pointing this out and also to ensure that this never gets flaky.\n\nI have some readability concerns with the test case but I\u0027m not really sure, how to make it more concise and easier to read. All the async parts are somewhat hard to follow what happens in which order...",
+      "revId": "5bfc9cb62ab20b05f989487223ee2d2038c34ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2bd603d_3ac39e31",
+        "filename": "test/inspector/debugger/wasm-gc-multi-module-expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-17T14:07:38Z",
+      "side": 1,
+      "message": "This (and the same pattern below for the second module) is what the test is about.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "5bfc9cb62ab20b05f989487223ee2d2038c34ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef374765_41c99ed6",
+        "filename": "test/inspector/debugger/wasm-gc-multi-module.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-17T14:07:38Z",
+      "side": 1,
+      "message": "This function is copied from wasm-gc-anyref.js`.",
+      "revId": "5bfc9cb62ab20b05f989487223ee2d2038c34ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
