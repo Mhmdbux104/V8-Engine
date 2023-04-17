@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "329ba6c8_f37c8281",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-17T15:56:04Z",
+      "side": 1,
+      "message": "As discussed offline this shouldn\u0027t be necessary since the whole CodeRange should have been already initialized as kNoAccessWillJitLater region (https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/heap/code-range.cc;drc\u003d658513873aafd7e3b6e89072d4f220b0e9292883;bpv\u003d1;bpt\u003d1;l\u003d128).",
+      "range": {
+        "startLine": 365,
+        "startChar": 25,
+        "endLine": 365,
+        "endChar": 46
+      },
+      "revId": "cac2a7b8b17976d9a7c75abea9405cc973b2d460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
