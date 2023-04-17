@@ -6,7 +6,9 @@
 
 #include "include/v8-wasm.h"
 #include "src/base/memory.h"
+#include "src/base/virtual-address-space.h"
 #include "src/base/platform/mutex.h"
+#include "src/base/platform/platform.h"
 #include "src/execution/arguments-inl.h"
 #include "src/execution/frames-inl.h"
 #include "src/heap/heap-inl.h"
@@ -463,6 +465,28 @@ RUNTIME_FUNCTION(Runtime_WasmLeaveDebugging) {
   wasm::GetWasmEngine()->LeaveDebuggingForIsolate(isolate);
   return ReadOnlyRoots(isolate).undefined_value();
 }
+
+RUNTIME_FUNCTION(Runtime_WasmAllocateMemory) {
+  base::VirtualAddressSpace vas;
+  Address buffer[100000];
+  int next = 0;
+  Address result;
+  do {
+    printf("next: %d: ", next);
+    result = vas.AllocatePages(0, 1024 * 1024 * 1024, size_t{1} << 32,
+                               v8::PagePermissions::kReadWrite);
+    printf("allocated %lx\n", result);
+    buffer[next++] = result;
+  } while (result);
+  printf("Failing allocation: %d\n", next);
+
+  CHECK_LT(next, 100000);
+  for (int i = 0; i < next - 1; ++i) {
+    vas.FreePages(buffer[i], 1024 * 1024 * 1024);
+  }
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 
 RUNTIME_FUNCTION(Runtime_IsWasmDebugFunction) {
   HandleScope scope(isolate);
