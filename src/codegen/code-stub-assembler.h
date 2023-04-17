@@ -113,6 +113,7 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(PromiseThenFinallySharedFun, promise_then_finally_shared_fun,              \
     PromiseThenFinallySharedFun)                                               \
   V(PromiseThenProtector, promise_then_protector, PromiseThenProtector)        \
+  V(PromiseToJSONProtector, promise_toJSON_protector, PromiseToJSONProtector)  \
   V(PromiseThrowerFinallySharedFun, promise_thrower_finally_shared_fun,        \
     PromiseThrowerFinallySharedFun)                                            \
   V(PromiseValueThunkFinallySharedFun, promise_value_thunk_finally_shared_fun, \
@@ -222,6 +223,7 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(StringMap, string_map, StringMap)                                        \
   V(TheHoleValue, the_hole_value, TheHole)                                   \
   V(then_string, then_string, ThenString)                                    \
+  V(toJSON_string, toJSON_string, ToJSONString)                              \
   V(toString_string, toString_string, ToStringString)                        \
   V(to_primitive_symbol, to_primitive_symbol, ToPrimitiveSymbol)             \
   V(to_string_tag_symbol, to_string_tag_symbol, ToStringTagSymbol)           \
@@ -2691,6 +2693,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsRegExpSpeciesProtectorCellInvalid();
   TNode<BoolT> IsPromiseSpeciesProtectorCellInvalid();
   TNode<BoolT> IsNumberStringPrototypeNoReplaceProtectorCellInvalid();
+  TNode<BoolT> IsPromiseToJSONProtectorCellInvalid();
 
   TNode<IntPtrT> LoadBasicMemoryChunkFlags(TNode<HeapObject> object);
 

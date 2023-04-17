@@ -324,6 +324,9 @@ void LookupIterator::InternalUpdateProtector(Isolate* isolate,
         receiver->IsJSPromisePrototype()) {
       Protectors::InvalidatePromiseThenLookupChain(isolate);
     }
+  } else if (*name == roots.toJSON_string()) {
+    if (!Protectors::IsPromiseToJSONLookupChainIntact(isolate)) return;
+    Protectors::InvalidatePromiseToJSONLookupChain(isolate);
   } else if (*name == roots.replace_symbol()) {
     if (!Protectors::IsNumberStringPrototypeNoReplaceIntact(isolate)) return;
     // We need to protect the prototype chains of `Number.prototype` and

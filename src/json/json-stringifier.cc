@@ -6,6 +6,7 @@
 
 #include "src/base/strings.h"
 #include "src/common/message-template.h"
+#include "src/execution/protectors-inl.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/heap-number-inl.h"
 #include "src/objects/js-array-inl.h"
@@ -536,8 +537,11 @@ JsonStringifier::Result JsonStringifier::Serialize_(Handle<Object> object,
   if (!object->IsSmi()) {
     InstanceType instance_type =
         HeapObject::cast(*object).map(cage_base).instance_type();
-    if (InstanceTypeChecker::IsJSReceiver(instance_type) ||
-        InstanceTypeChecker::IsBigInt(instance_type)) {
+    if (InstanceTypeChecker::IsJSProxy(instance_type) ||
+        InstanceTypeChecker::IsJSGlobalProxy(instance_type) ||
+        ((InstanceTypeChecker::IsJSReceiver(instance_type) ||
+          InstanceTypeChecker::IsBigInt(instance_type)) &&
+         !Protectors::IsPromiseToJSONLookupChainIntact(isolate_))) {
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate_, object, ApplyToJsonFunction(object, key), EXCEPTION);
     }
