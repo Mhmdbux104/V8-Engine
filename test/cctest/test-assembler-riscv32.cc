@@ -1771,7 +1771,7 @@ TEST(li_estimate) {
       __ vl(v2, a0, 0, SEW);                                                 \
       __ vs(v2, a1, 0, SEW);                                                 \
     };                                                                       \
-    GenAndRunTest<int32_t, int64_t>((int64_t)src, (int64_t)dst, fn);         \
+    GenAndRunTest<int32_t, int32_t>((int32_t)src, (int32_t)dst, fn);         \
     CHECK(!memcmp(src, dst, sizeof(src)));                                   \
   }
 
@@ -1793,7 +1793,7 @@ TEST(RVV_VFMV) {
       __ vfmv_vf(v2, fa1);
       __ vs(v2, a1, 0, VSew::E32);
     };
-    GenAndRunTest<int32_t, int64_t>((int64_t)&src, (int64_t)dst, fn);
+    GenAndRunTest<int32_t, int32_t>((int32_t)&src, (int32_t)dst, fn);
     CHECK(!memcmp(ref, dst, sizeof(ref)));
   }
 }
@@ -1975,7 +1975,7 @@ UTEST_RVV_VI_VX_FORM_WITH_FN(vminu_vx, 32, ARRAY_INT32, std::min<uint32_t>)
       __ vfmv_vf(v1, fa1);                                                 \
       __ instr_name(v0, v0, v1);                                           \
       __ vfmv_fs(fa0, v0);                                                 \
-      __ li(a3, Operand(int64_t(result)));                                 \
+      __ li(a3, Operand(int32_t(result)));                                 \
       __ vs(v0, a3, 0, E32);                                               \
     };                                                                     \
     for (float rs1_fval : compiler::ValueHelper::GetVector<float>()) {     \
@@ -1994,16 +1994,19 @@ UTEST_RVV_VI_VX_FORM_WITH_FN(vminu_vx, 32, ARRAY_INT32, std::min<uint32_t>)
     double result[2] = {0.0};                                              \
     auto fn = [&result](MacroAssembler& assm) {                            \
       __ VU.set(t0, VSew::E64, Vlmul::m1);                                 \
+      __ fld(fa0, a0, 0);                                                  \
+      __ fld(fa1, a1, 0);                                                  \
       __ vfmv_vf(v0, fa0);                                                 \
       __ vfmv_vf(v1, fa1);                                                 \
       __ instr_name(v0, v0, v1);                                           \
       __ vfmv_fs(fa0, v0);                                                 \
-      __ li(a3, Operand(int64_t(result)));                                 \
+      __ li(a3, Operand(int32_t(result)));                                 \
       __ vs(v0, a3, 0, E64);                                               \
     };                                                                     \
     for (double rs1_fval : compiler::ValueHelper::GetVector<double>()) {   \
       for (double rs2_fval : compiler::ValueHelper::GetVector<double>()) { \
-        GenAndRunTest<double, double>(rs1_fval, rs2_fval, fn);             \
+        GenAndRunTest<int32_t, int32_t>((int32_t)&rs1_fval,                \
+                                        (int32_t)&rs2_fval, fn);           \
         for (int i = 0; i < 2; i++) {                                      \
           CHECK_DOUBLE_EQ(UseCanonicalNan<double>(expect_res), result[i]); \
           result[i] = 0.0;                                                 \
@@ -2035,11 +2038,14 @@ UTEST_RVV_VI_VX_FORM_WITH_FN(vminu_vx, 32, ARRAY_INT32, std::min<uint32_t>)
 #define UTEST_RVV_VF_VV_FORM_WITH_OP(instr_name, tested_op) \
   UTEST_RVV_VF_VV_FORM_WITH_RES(instr_name, ((rs1_fval)tested_op(rs2_fval)))
 
-#define UTEST_RVV_VF_VF_FORM_WITH_OP(instr_name, tested_op) \
-  UTEST_RVV_VF_VF_FORM_WITH_RES(instr_name, ((rs1_fval)tested_op(rs2_fval)))
+#define UTEST_RVV_VF_VF_FORM_WITH_OP(instr_name, array, tested_op) \
+  UTEST_RVV_VF_VF_FORM_WITH_RES(instr_name, array,                 \
+                                ((rs1_fval)tested_op(rs2_fval)))
+
+#define ARRAY_FLOAT compiler::ValueHelper::GetVector<float>()
 
 UTEST_RVV_VF_VV_FORM_WITH_OP(vfadd_vv, +)
-// UTEST_RVV_VF_VF_FORM_WITH_OP(vfadd_vf, ARRAY_FLOAT, +)
+UTEST_RVV_VF_VF_FORM_WITH_OP(vfadd_vf, ARRAY_FLOAT, +)
 UTEST_RVV_VF_VV_FORM_WITH_OP(vfsub_vv, -)
 // UTEST_RVV_VF_VF_FORM_WITH_OP(vfsub_vf, ARRAY_FLOAT, -)
 UTEST_RVV_VF_VV_FORM_WITH_OP(vfmul_vv, *)
@@ -2072,12 +2078,12 @@ UTEST_RVV_VF_VV_FORM_WITH_OP(vfdiv_vv, /)
       }                                                                        \
       __ vfmv_vf(v4, fa1);                                                     \
       __ instr_name(v0, v2, v4);                                               \
-      __ li(t1, Operand(int64_t(result)));                                     \
+      __ li(t1, Operand(int32_t(result)));                                     \
       __ vs(v0, t1, 0, VSew::E64);                                             \
     };                                                                         \
     for (float rs1_fval : compiler::ValueHelper::GetVector<float>()) {         \
       for (float rs2_fval : compiler::ValueHelper::GetVector<float>()) {       \
-        GenAndRunTest<double, float>(rs1_fval, rs2_fval, fn);                  \
+        GenAndRunTest<double*, float>(rs1_fval, rs2_fval, fn);                 \
         for (size_t i = 0; i < n; i++) {                                       \
           CHECK_DOUBLE_EQ(                                                     \
               check_fn(rs1_fval, rs2_fval)                                     \
@@ -2112,12 +2118,12 @@ UTEST_RVV_VF_VV_FORM_WITH_OP(vfdiv_vv, /)
         __ vfmv_vf(v2, fa0);                                                   \
       }                                                                        \
       __ instr_name(v0, v2, fa1);                                              \
-      __ li(t1, Operand(int64_t(result)));                                     \
+      __ li(t1, Operand(int32_t(result)));                                     \
       __ vs(v0, t1, 0, VSew::E64);                                             \
     };                                                                         \
     for (float rs1_fval : compiler::ValueHelper::GetVector<float>()) {         \
       for (float rs2_fval : compiler::ValueHelper::GetVector<float>()) {       \
-        GenAndRunTest<double, float>(rs1_fval, rs2_fval, fn);                  \
+        GenAndRunTest<double*, float>(rs1_fval, rs2_fval, fn);                 \
         for (size_t i = 0; i < n; i++) {                                       \
           CHECK_DOUBLE_EQ(                                                     \
               check_fn(rs1_fval, rs2_fval)                                     \
@@ -2174,63 +2180,65 @@ UTEST_RVV_VFW_VF_FORM_WITH_OP(vfwmul_vf, *, false, is_invalid_fmul)
 
 // Tests for vector widening floating-point fused multiply-add Instructions
 // between vectors
-#define UTEST_RVV_VFW_FMA_VV_FORM_WITH_RES(instr_name, array, expect_res)     \
-  TEST(RISCV_UTEST_FLOAT_WIDENING_##instr_name) {                             \
-    if (!CpuFeatures::IsSupported(RISCV_SIMD)) return;                        \
-    CcTest::InitializeVM();                                                   \
-    auto fn = [](MacroAssembler& assm) {                                      \
-      __ VU.set(t0, VSew::E32, Vlmul::m1);                                    \
-      __ vfmv_vf(v0, fa0);                                                    \
-      __ vfmv_vf(v2, fa1);                                                    \
-      __ vfmv_vf(v4, fa2);                                                    \
-      __ instr_name(v0, v2, v4);                                              \
-      __ VU.set(t0, VSew::E64, Vlmul::m1);                                    \
-      __ vfmv_fs(fa0, v0);                                                    \
-    };                                                                        \
-    for (float rs1_fval : array) {                                            \
-      for (float rs2_fval : array) {                                          \
-        for (float rs3_fval : array) {                                        \
-          double rs1_dval = base::bit_cast<double>(                           \
-              (uint64_t)base::bit_cast<uint32_t>(rs1_fval) << 32 |            \
-              base::bit_cast<uint32_t>(rs1_fval));                            \
-          double rs2_dval = static_cast<double>(rs2_fval);                    \
-          double rs3_dval = static_cast<double>(rs3_fval);                    \
-          double res =                                                        \
-              GenAndRunTest<double, float>(rs1_fval, rs2_fval, rs3_fval, fn); \
-          CHECK_DOUBLE_EQ((expect_res), res);                                 \
-        }                                                                     \
-      }                                                                       \
-    }                                                                         \
+#define UTEST_RVV_VFW_FMA_VV_FORM_WITH_RES(instr_name, array, expect_res)  \
+  TEST(RISCV_UTEST_FLOAT_WIDENING_##instr_name) {                          \
+    if (!CpuFeatures::IsSupported(RISCV_SIMD)) return;                     \
+    CcTest::InitializeVM();                                                \
+    double result = 0;                                                     \
+    auto fn = [&result](MacroAssembler& assm) {                            \
+      __ VU.set(t0, VSew::E32, Vlmul::m1);                                 \
+      __ vfmv_vf(v0, fa0);                                                 \
+      __ vfmv_vf(v2, fa1);                                                 \
+      __ vfmv_vf(v4, fa2);                                                 \
+      __ instr_name(v0, v2, v4);                                           \
+      __ VU.set(t0, VSew::E64, Vlmul::m1);                                 \
+      __ li(a0, Operand(int32_t(&result)));                                \
+      __ vs(v0, a0, 0, VSew::E64);                                         \
+    };                                                                     \
+    for (float rs1_fval : array) {                                         \
+      for (float rs2_fval : array) {                                       \
+        for (float rs3_fval : array) {                                     \
+          double rs1_dval = base::bit_cast<double>(                        \
+              (uint64_t)base::bit_cast<uint32_t>(rs1_fval) << 32 |         \
+              base::bit_cast<uint32_t>(rs1_fval));                         \
+          double rs2_dval = static_cast<double>(rs2_fval);                 \
+          double rs3_dval = static_cast<double>(rs3_fval);                 \
+          GenAndRunTest<int32_t, float>(rs1_fval, rs2_fval, rs3_fval, fn); \
+          CHECK_DOUBLE_EQ((expect_res), result);                           \
+        }                                                                  \
+      }                                                                    \
+    }                                                                      \
   }
 
 // Tests for vector single-width floating-point fused multiply-add Instructions
 // between vectors and scalar
-#define UTEST_RVV_VFW_FMA_VF_FORM_WITH_RES(instr_name, array, expect_res)     \
-  TEST(RISCV_UTEST_FLOAT_WIDENING_##instr_name) {                             \
-    if (!CpuFeatures::IsSupported(RISCV_SIMD)) return;                        \
-    CcTest::InitializeVM();                                                   \
-    auto fn = [](MacroAssembler& assm) {                                      \
-      __ VU.set(t0, VSew::E32, Vlmul::m1);                                    \
-      __ vfmv_vf(v0, fa0);                                                    \
-      __ vfmv_vf(v2, fa2);                                                    \
-      __ instr_name(v0, fa1, v2);                                             \
-      __ VU.set(t0, VSew::E64, Vlmul::m1);                                    \
-      __ vfmv_fs(fa0, v0);                                                    \
-    };                                                                        \
-    for (float rs1_fval : array) {                                            \
-      for (float rs2_fval : array) {                                          \
-        for (float rs3_fval : array) {                                        \
-          double rs1_dval = base::bit_cast<double>(                           \
-              (uint64_t)base::bit_cast<uint32_t>(rs1_fval) << 32 |            \
-              base::bit_cast<uint32_t>(rs1_fval));                            \
-          double rs2_dval = static_cast<double>(rs2_fval);                    \
-          double rs3_dval = static_cast<double>(rs3_fval);                    \
-          double res =                                                        \
-              GenAndRunTest<double, float>(rs1_fval, rs2_fval, rs3_fval, fn); \
-          CHECK_DOUBLE_EQ((expect_res), res);                                 \
-        }                                                                     \
-      }                                                                       \
-    }                                                                         \
+#define UTEST_RVV_VFW_FMA_VF_FORM_WITH_RES(instr_name, array, expect_res)  \
+  TEST(RISCV_UTEST_FLOAT_WIDENING_##instr_name) {                          \
+    if (!CpuFeatures::IsSupported(RISCV_SIMD)) return;                     \
+    CcTest::InitializeVM();                                                \
+    double result = 0;                                                     \
+    auto fn = [&result](MacroAssembler& assm) {                            \
+      __ VU.set(t0, VSew::E32, Vlmul::m1);                                 \
+      __ vfmv_vf(v0, fa0);                                                 \
+      __ vfmv_vf(v2, fa2);                                                 \
+      __ instr_name(v0, fa1, v2);                                          \
+      __ VU.set(t0, VSew::E64, Vlmul::m1);                                 \
+      __ li(a0, Operand(int32_t(&result)));                                \
+      __ vs(v0, a0, 0, VSew::E64);                                         \
+    };                                                                     \
+    for (float rs1_fval : array) {                                         \
+      for (float rs2_fval : array) {                                       \
+        for (float rs3_fval : array) {                                     \
+          double rs1_dval = base::bit_cast<double>(                        \
+              (uint64_t)base::bit_cast<uint32_t>(rs1_fval) << 32 |         \
+              base::bit_cast<uint32_t>(rs1_fval));                         \
+          double rs2_dval = static_cast<double>(rs2_fval);                 \
+          double rs3_dval = static_cast<double>(rs3_fval);                 \
+          GenAndRunTest<int32_t, float>(rs1_fval, rs2_fval, rs3_fval, fn); \
+          CHECK_DOUBLE_EQ((expect_res), result);                           \
+        }                                                                  \
+      }                                                                    \
+    }                                                                      \
   }
 
 #define ARRAY_FLOAT compiler::ValueHelper::GetVector<float>()
@@ -2348,13 +2356,15 @@ UTEST_RVV_FMA_VF_FORM_WITH_RES(vfnmsac_vf, ARRAY_FLOAT,
   TEST(RISCV_UTEST_FLOAT_WIDENING_##instr_name) {                      \
     if (!CpuFeatures::IsSupported(RISCV_SIMD)) return;                 \
     CcTest::InitializeVM();                                            \
-    auto fn = [](MacroAssembler& assm) {                               \
+    double result = 0;                                                 \
+    auto fn = [&result](MacroAssembler& assm) {                        \
       __ VU.set(t0, VSew::E32, Vlmul::m1);                             \
       __ vfmv_vf(v2, fa0);                                             \
       __ vfmv_vf(v4, fa0);                                             \
       __ instr_name(v0, v2, v4);                                       \
       __ VU.set(t0, VSew::E64, Vlmul::m1);                             \
-      __ vfmv_fs(fa0, v0);                                             \
+      __ li(a0, Operand(int32_t(&result)));                            \
+      __ vs(v0, a0, 0, VSew::E64);                                     \
     };                                                                 \
     for (float rs1_fval : compiler::ValueHelper::GetVector<float>()) { \
       std::vector<double> temp_arr(kRvvVLEN / 32,                      \
@@ -2369,8 +2379,8 @@ UTEST_RVV_FMA_VF_FORM_WITH_RES(vfnmsac_vf, ARRAY_FLOAT,
           break;                                                       \
         }                                                              \
       }                                                                \
-      double res = GenAndRunTest<double, float>(rs1_fval, fn);         \
-      CHECK_DOUBLE_EQ(UseCanonicalNan<double>(expect_res), res);       \
+      GenAndRunTest<double*, float>(rs1_fval, fn);                     \
+      CHECK_DOUBLE_EQ(UseCanonicalNan<double>(expect_res), result);    \
     }                                                                  \
   }
 
@@ -2409,37 +2419,38 @@ static inline uint8_t get_round(int vxrm, uint64_t v, uint8_t shift) {
   return 0; /* round-down (truncate) */
 }
 
-#define UTEST_RVV_VNCLIP_E32M2_E16M1(instr_name, sign)                       \
-  TEST(RISCV_UTEST_##instr_name##_E32M2_E16M1) {                             \
-    if (!CpuFeatures::IsSupported(RISCV_SIMD)) return;                       \
-    constexpr FPURoundingMode vxrm = RNE;                                    \
-    CcTest::InitializeVM();                                                  \
-    Isolate* isolate = CcTest::i_isolate();                                  \
-    HandleScope scope(isolate);                                              \
-    for (int32_t x : compiler::ValueHelper::GetVector<int>()) {              \
-      for (uint8_t shift = 0; shift < 32; shift++) {                         \
-        auto fn = [shift](MacroAssembler& assm) {                            \
-          __ VU.set(vxrm);                                                   \
-          __ VU.set(t0, VSew::E32, Vlmul::m2);                               \
-          __ vl(v2, a0, 0, VSew::E32);                                       \
-          __ VU.set(t0, VSew::E16, Vlmul::m1);                               \
-          __ instr_name(v4, v2, shift);                                      \
-          __ vs(v4, a1, 0, VSew::E16);                                       \
-        };                                                                   \
-        struct T {                                                           \
-          sign##int32_t src[8] = {0};                                        \
-          sign##int16_t dst[8] = {0};                                        \
-          sign##int16_t ref[8] = {0};                                        \
-        } t;                                                                 \
-        for (auto& src : t.src) src = static_cast<sign##int32_t>(x);         \
-        for (auto& ref : t.ref)                                              \
-          ref = base::saturated_cast<sign##int16_t>(                         \
-              (static_cast<sign##int32_t>(x) >> shift) +                     \
-              get_round(vxrm, x, shift));                                    \
-        GenAndRunTest<int32_t, int64_t>((int64_t)t.src, (int64_t)t.dst, fn); \
-        CHECK(!memcmp(t.dst, t.ref, sizeof(t.ref)));                         \
-      }                                                                      \
-    }                                                                        \
+#define UTEST_RVV_VNCLIP_E32M2_E16M1(instr_name, sign)                     \
+  TEST(RISCV_UTEST_##instr_name##_E32M2_E16M1) {                           \
+    if (!CpuFeatures::IsSupported(RISCV_SIMD)) return;                     \
+    constexpr FPURoundingMode vxrm = RNE;                                  \
+    CcTest::InitializeVM();                                                \
+    Isolate* isolate = CcTest::i_isolate();                                \
+    HandleScope scope(isolate);                                            \
+    for (int32_t x : compiler::ValueHelper::GetVector<int>()) {            \
+      for (uint8_t shift = 0; shift < 32; shift++) {                       \
+        auto fn = [shift](MacroAssembler& assm) {                          \
+          __ VU.set(vxrm);                                                 \
+          __ VU.set(t0, VSew::E32, Vlmul::m2);                             \
+          __ vl(v2, a0, 0, VSew::E32);                                     \
+          __ VU.set(t0, VSew::E16, Vlmul::m1);                             \
+          __ instr_name(v4, v2, shift);                                    \
+          __ vs(v4, a1, 0, VSew::E16);                                     \
+        };                                                                 \
+        struct T {                                                         \
+          sign##int32_t src[8] = {0};                                      \
+          sign##int16_t dst[8] = {0};                                      \
+          sign##int16_t ref[8] = {0};                                      \
+        } t;                                                               \
+        for (auto& src : t.src) src = static_cast<sign##int32_t>(x);       \
+        for (auto& ref : t.ref)                                            \
+          ref = base::saturated_cast<sign##int16_t>(                       \
+              (static_cast<sign##int32_t>(x) >> shift) +                   \
+              get_round(vxrm, x, shift));                                  \
+        GenAndRunTest<int32_t, int32_t>((int32_t)t.src, (int32_t)t.dst, \
+                                         fn);                              \
+        CHECK(!memcmp(t.dst, t.ref, sizeof(t.ref)));                       \
+      }                                                                    \
+    }                                                                      \
   }
 
 UTEST_RVV_VNCLIP_E32M2_E16M1(vnclipu_vi, u)
@@ -2465,7 +2476,7 @@ UTEST_RVV_VNCLIP_E32M2_E16M1(vnclip_vi, )
         __ instr_name(v2, v1);                                              \
         __ vs(v2, a1, 0, VSew::E##width);                                   \
       };                                                                    \
-      GenAndRunTest<int64_t, int64_t>((int64_t)src, (int64_t)dst, fn);      \
+      GenAndRunTest<int32_t, int32_t>((int32_t)src, (int32_t)dst, fn);  \
       for (uint32_t i = 0; i < n; i++) {                                    \
         CHECK_EQ(expect_res, dst[i]);                                       \
       }                                                                     \
@@ -2503,34 +2514,34 @@ UTEST_RVV_VI_VIE_FORM_WITH_RES(vsext_vf2, int16_t, 16, 8, ARRAY(int8_t),
 #undef UTEST_RVV_VI_VIE_FORM_WITH_RES
 
 // Tests for vector Floating-Point merge instruction
-#define UTEST_RVV_VF_VFMERGE_VF_FORM_WITH_RES(type, int_type, width,     \
-                                              expect_res)                \
-  TEST(RISCV_UTEST_vfmerge_vf_##type) {                                  \
-    if (!CpuFeatures::IsSupported(RISCV_SIMD)) return;                   \
-    constexpr uint32_t n = kRvvVLEN / width;                             \
-    CcTest::InitializeVM();                                              \
-    for (type fval : compiler::ValueHelper::GetVector<type>()) {         \
-      int_type rs1_fval = base::bit_cast<int_type>(fval);                \
-      for (uint32_t mask = 0; mask < (1 << n); mask++) {                 \
-        int_type src[n] = {0};                                           \
-        int_type dst[n] = {0};                                           \
-        dst[0] = rs1_fval;                                               \
-        for (uint32_t i = 0; i < n; i++) src[i] = i;                     \
-        auto fn = [mask](MacroAssembler& assm) {                         \
-          __ VU.set(t0, VSew::E##width, Vlmul::m1);                      \
-          __ vl(v1, a0, 0, VSew::E##width);                              \
-          __ vl(v24, a1, 0, VSew::E##width);                             \
-          __ vmv_vi(v0, mask);                                           \
-          __ vfmv_fs(ft0, v24);                                          \
-          __ vfmerge_vf(v2, ft0, v1);                                    \
-          __ vs(v2, a1, 0, VSew::E##width);                              \
-        };                                                               \
-        GenAndRunTest<int64_t, int64_t>((int64_t)src, (int64_t)dst, fn); \
-        for (uint32_t i = 0; i < n; i++) {                               \
-          CHECK_EQ(expect_res, dst[i]);                                  \
-        }                                                                \
-      }                                                                  \
-    }                                                                    \
+#define UTEST_RVV_VF_VFMERGE_VF_FORM_WITH_RES(type, int_type, width,         \
+                                              expect_res)                    \
+  TEST(RISCV_UTEST_vfmerge_vf_##type) {                                      \
+    if (!CpuFeatures::IsSupported(RISCV_SIMD)) return;                       \
+    constexpr uint32_t n = kRvvVLEN / width;                                 \
+    CcTest::InitializeVM();                                                  \
+    for (type fval : compiler::ValueHelper::GetVector<type>()) {             \
+      int_type rs1_fval = base::bit_cast<int_type>(fval);                    \
+      for (uint32_t mask = 0; mask < (1 << n); mask++) {                     \
+        int_type src[n] = {0};                                               \
+        int_type dst[n] = {0};                                               \
+        dst[0] = rs1_fval;                                                   \
+        for (uint32_t i = 0; i < n; i++) src[i] = i;                         \
+        auto fn = [mask](MacroAssembler& assm) {                             \
+          __ VU.set(t0, VSew::E##width, Vlmul::m1);                          \
+          __ vl(v1, a0, 0, VSew::E##width);                                  \
+          __ vl(v24, a1, 0, VSew::E##width);                                 \
+          __ vmv_vi(v0, mask);                                               \
+          __ vfmv_fs(ft0, v24);                                              \
+          __ vfmerge_vf(v2, ft0, v1);                                        \
+          __ vs(v2, a1, 0, VSew::E##width);                                  \
+        };                                                                   \
+        GenAndRunTest<int32_t, int32_t>((int32_t)src, (int32_t)dst, fn); \
+        for (uint32_t i = 0; i < n; i++) {                                   \
+          CHECK_EQ(expect_res, dst[i]);                                      \
+        }                                                                    \
+      }                                                                      \
+    }                                                                        \
   }
 
 UTEST_RVV_VF_VFMERGE_VF_FORM_WITH_RES(double, int64_t, 64,
@@ -2557,7 +2568,7 @@ UTEST_RVV_VF_VFMERGE_VF_FORM_WITH_RES(float, int32_t, 32,
           __ instr_name(v2, v1, offset);                                     \
           __ vs(v2, a1, 0, VSew::E##width);                                  \
         };                                                                   \
-        GenAndRunTest<int64_t, int64_t>((int64_t)src, (int64_t)dst, fn);     \
+        GenAndRunTest<int32_t, int32_t>((int32_t)src, (int32_t)dst, fn);     \
         for (uint32_t i = 0; i < n; i++) {                                   \
           CHECK_EQ(expect_res, dst[i]);                                      \
         }                                                                    \
@@ -2620,7 +2631,7 @@ UTEST_RVV_VP_VSLIDE_VI_FORM_WITH_RES(vslideup_vi, uint8_t, 8, ARRAY(uint8_t),
           __ vs(v2, a1, 0, VSew::E##width);                                  \
         };                                                                   \
         type rs2_val = (type)offset;                                         \
-        GenAndRunTest<int64_t, int64_t>((int64_t)src, (int64_t)dst, rs2_val, \
+        GenAndRunTest<int32_t, int32_t>((int32_t)src, (int32_t)dst, rs2_val, \
                                         fn);                                 \
         for (uint32_t i = 0; i < n; i++) {                                   \
           CHECK_EQ(expect_res, dst[i]);                                      \
@@ -2690,7 +2701,7 @@ UTEST_RVV_VP_VSLIDE_VX_FORM_WITH_RES(vslideup_vx, uint8_t, 8, ARRAY(uint8_t),
         __ vs(v2, a1, 0, VSew::E##width);                                     \
       };                                                                      \
       type rs2_val = x + x;                                                   \
-      GenAndRunTest<int64_t, int64_t>((int64_t)src, (int64_t)dst, rs2_val,    \
+      GenAndRunTest<int32_t, int32_t>((int32_t)src, (int32_t)dst, rs2_val,    \
                                       fn);                                    \
       for (uint32_t i = 0; i < n; i++) {                                      \
         CHECK_EQ(expect_res, dst[i]);                                         \
@@ -2759,7 +2770,7 @@ UTEST_RVV_VP_VSLIDE1_VX_FORM_WITH_RES(vslide1up_vx, uint8_t, 8, ARRAY(uint8_t),
         __ instr_name(v2, v1, fa0);                                          \
         __ vs(v2, a1, 0, VSew::E##width);                                    \
       };                                                                     \
-      GenAndRunTest<int64_t, int64_t>((int64_t)src, (int64_t)dst, fn);       \
+      GenAndRunTest<int32_t, int32_t>((int32_t)src, (int32_t)dst, fn);       \
       for (uint32_t i = 0; i < n; i++) {                                     \
         CHECK_EQ(expect_res, dst[i]);                                        \
       }                                                                      \
@@ -2797,8 +2808,8 @@ UTEST_RVV_VP_VSLIDE1_VF_FORM_WITH_RES(vfslide1up_vf, int32_t, 32, 1234.56f,
         __ vl(v2, a0, 0, VSew::E##width);                           \
         __ vfirst_m(a0, v2);                                        \
       };                                                            \
-      auto res = GenAndRunTest<int64_t, int64_t>((int64_t)src, fn); \
-      CHECK_EQ(i < n ? i : (int64_t)-1, res);                       \
+      auto res = GenAndRunTest<int32_t, int32_t>((int32_t)src, fn); \
+      CHECK_EQ(i < n ? i : (int32_t)-1, res);                       \
     }                                                               \
   }
 
@@ -2823,8 +2834,8 @@ UTEST_VFIRST_M_WITH_WIDTH(8)
         __ vl(v2, a0, 0, VSew::E##width);                             \
         __ vcpop_m(a0, v2);                                           \
       };                                                              \
-      auto res = GenAndRunTest<int64_t, int64_t>((int64_t)src, fn);   \
-      CHECK_EQ(std::__popcount(src[0]), res);                         \
+      auto res = GenAndRunTest<int32_t, int32_t>((int32_t)src, fn);   \
+      CHECK_EQ(__builtin_popcountl(src[0]), res);                     \
     }                                                                 \
   }
 
@@ -2832,6 +2843,32 @@ UTEST_VCPOP_M_WITH_WIDTH(64)
 UTEST_VCPOP_M_WITH_WIDTH(32)
 UTEST_VCPOP_M_WITH_WIDTH(16)
 UTEST_VCPOP_M_WITH_WIDTH(8)
+
+TEST(RISCV_UTEST_WasmRvvS128const) {
+  if (!CpuFeatures::IsSupported(RISCV_SIMD)) return;
+  CcTest::InitializeVM();
+  for (uint64_t x : compiler::ValueHelper::GetVector<int64_t>()) {
+    for (uint64_t y : compiler::ValueHelper::GetVector<int64_t>()) {
+      uint64_t src[2] = {x, y};
+      uint8_t vals[16];
+      volatile uint32_t result[kRvvVLEN / 32] = {0};
+      memcpy(vals, src, sizeof(vals));
+      auto fn = [vals, &result](MacroAssembler& assm) {
+        __ Push(kScratchReg);
+        __ WasmRvvS128const(v10, vals);
+        __ li(t1, Operand(int32_t(result)));
+        __ VU.set(t0, VSew::E32, Vlmul::m1);
+        __ vs(v10, t1, 0, VSew::E32);
+        __ Pop(kScratchReg);
+      };
+      GenAndRunTest(fn);
+      volatile uint64_t* result_addr =
+          reinterpret_cast<volatile uint64_t*>(&result[0]);
+      CHECK_EQ((uint64_t)*result_addr, x);
+      CHECK_EQ((uint64_t) * (result_addr + 1), y);
+    }
+  }
+}
 
 #undef UTEST_VCPOP_M_WITH_WIDTH
 #endif  // CAN_USE_RVV_INSTRUCTIONS
