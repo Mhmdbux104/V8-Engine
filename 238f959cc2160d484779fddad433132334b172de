@@ -16,6 +16,23 @@
       "message": "WDYT, might drop the SmallVector part.",
       "revId": "238f959cc2160d484779fddad433132334b172de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c9ac15_85d4a916",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-17T13:08:31Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "238f959cc2160d484779fddad433132334b172de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
