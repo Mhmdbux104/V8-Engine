@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01802f51_89f76b00",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-04-17T09:00:10Z",
+      "side": 1,
+      "message": "I\u0027m also curious whether we need to extend this even if we don\u0027t do this optimization in `decompression-optimizer`?",
+      "revId": "e385ca1e5de6381cf0cf992f64b2d7aac85db810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6404406_6c06e759",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-04-17T09:00:10Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "e385ca1e5de6381cf0cf992f64b2d7aac85db810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
