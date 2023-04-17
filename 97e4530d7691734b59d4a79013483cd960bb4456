@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0440b917_a7d6e858",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-17T13:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2015b077_d545e166",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "97e4530d7691734b59d4a79013483cd960bb4456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4e9d6222_ae83dc37",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-17T12:54:37Z",
       "side": 1,
       "message": "Is this always like this? The function gets invoked exactly twice? First for the rollback from current to the common ancestor and then from there to the merged state? There is no way for the function to know which is which (without having a global state). Can this be an issue? Would it make sense to either\n1.) Call it only once for current -\u003e merged (without the rollback change)\n2.) Have an additional argument indicating what kind of change this is?\n\nIn either case some comment that explains this somewhere would be helpful.",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 28
+      },
+      "revId": "97e4530d7691734b59d4a79013483cd960bb4456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3164d7e_44d991d9",
+        "filename": "test/unittests/compiler/turboshaft/snapshot-table-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-17T13:38:56Z",
+      "side": 1,
+      "message": "For the applications I have in mind, we don\u0027t need to distinguish between going up and going down. The specification should be: There is a sequence of modifications to the table that transforms it from one state to the other, and for each individual transformation, the `change_callback` function is invoked with the old and the new value. That\u0027s all we need to update secondary indices, so I\u0027d like to avoid exposing more implementation details.\n\nCalling it once per snapshot switch/merge and key would be nice, but I don\u0027t see how to implement that efficiently without additional memory. Note that when we roll-back, we don\u0027t even know what will be merged later. And when we merge, we have already rolled back and lost the original value. I don\u0027t think it makes a big difference whether the function is invoked once or twice, we just shouldn\u0027t care.",
+      "parentUuid": "93f66986_8b7b740e",
       "range": {
         "startLine": 243,
         "startChar": 0,
