@@ -375,7 +375,7 @@ void Sweeper::StartSweeping(GarbageCollector collector) {
 int Sweeper::NumberOfConcurrentSweepers() const {
   DCHECK(v8_flags.concurrent_sweeping);
   return std::min(Sweeper::kMaxSweeperTasks,
-                  V8::GetCurrentPlatform()->NumberOfWorkerThreads() + 1);
+                  V8::GetCurrentPlatform()->NumberOfWorkerThreads());
 }
 
 namespace {

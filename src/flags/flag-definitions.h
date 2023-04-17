@@ -1470,7 +1470,7 @@ DEFINE_BOOL(concurrent_marking, true, "use concurrent marking")
 DEFINE_BOOL(concurrent_marking, false, "use concurrent marking")
 #endif
 DEFINE_INT(
-    concurrent_marking_max_worker_num, 7,
+    concurrent_marking_max_worker_num, 0,
     "max worker number of concurrent marking, 0 for NumberOfWorkerThreads")
 DEFINE_BOOL(concurrent_array_buffer_sweeping, true,
             "concurrently sweep array buffers")

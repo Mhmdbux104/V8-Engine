@@ -4,6 +4,7 @@
 
 #include "src/heap/concurrent-marking.h"
 
+#include <algorithm>
 #include <stack>
 #include <unordered_map>
 
@@ -507,12 +508,24 @@ size_t ConcurrentMarking::GetMaxConcurrency(size_t worker_count) {
   marking_items += marking_worklists_->other()->Size();
   for (auto& worklist : marking_worklists_->context_worklists())
     marking_items += worklist.worklist->Size();
-  return std::min<size_t>(
-      task_state_.size() - 1,
+#if BUILDFLAG(IS_ANDROID)
+  // For Android, the workers are already sized by the amount of tasks
+  // so we should assign a single worker for each task.
+  int available_workers = 1;
+#else
+  // Make sure that we don't overflow the size_t value and make it become
+  // a huge positive number which causes this to lose the cap of threads used.
+  int available_workers = (int)task_state_.size() - 1;
+  // At least we should allow one worker to perform tasks otherwise waiters
+  // could assume the task is done when its not if 0 are used.
+  available_workers = std::max(available_workers, 1);
+#endif
+  size_t workers_required =
       worker_count +
-          std::max<size_t>({marking_items,
-                            weak_objects_->discovered_ephemerons.Size(),
-                            weak_objects_->current_ephemerons.Size()}));
+      std::max<size_t>({marking_items,
+                        weak_objects_->discovered_ephemerons.Size(),
+                        weak_objects_->current_ephemerons.Size()});
+  return std::min<size_t>(available_workers, workers_required);
 }
 
 void ConcurrentMarking::ScheduleJob(GarbageCollector garbage_collector,
