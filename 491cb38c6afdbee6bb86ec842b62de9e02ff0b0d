@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deb4eb6a_472b5234",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6759,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-17T11:37:36Z",
+      "side": 1,
+      "message": "drive-by question -- I forget, why don\u0027t we record this use?",
+      "range": {
+        "startLine": 6759,
+        "startChar": 34,
+        "endLine": 6759,
+        "endChar": 68
+      },
+      "revId": "491cb38c6afdbee6bb86ec842b62de9e02ff0b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9dc7c1d_7ade9600",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6771,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-17T11:37:36Z",
+      "side": 1,
+      "message": "maybe this should be after the LogicalNot loop?",
+      "range": {
+        "startLine": 6771,
+        "startChar": 6,
+        "endLine": 6771,
+        "endChar": 20
+      },
+      "revId": "491cb38c6afdbee6bb86ec842b62de9e02ff0b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d91c6032_ae3562d6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6798,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-17T11:37:36Z",
+      "side": 1,
+      "message": "you could probably do this in BuildBranchIfTrue as well",
+      "range": {
+        "startLine": 6793,
+        "startChar": 0,
+        "endLine": 6798,
+        "endChar": 3
+      },
+      "revId": "491cb38c6afdbee6bb86ec842b62de9e02ff0b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
