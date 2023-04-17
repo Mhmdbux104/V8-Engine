@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "d448ef80da7649b11c6a2ac31f781f48aca930fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe4058ee_034783b9",
+        "filename": "src/objects/script.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-17T10:32:59Z",
+      "side": 1,
+      "message": "`enum class` here as well?",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 11
+      },
+      "revId": "d448ef80da7649b11c6a2ac31f781f48aca930fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
