@@ -33,6 +33,24 @@
       "message": "This is required due to a deprecation warning issued if the object passed is a temporary (as that resolves to `const T\u0026` but not to `T\u0026` during overload resolution): https://github.com/google/benchmark/pull/1493",
       "revId": "bb8dd1c72a47195365c3dd329a1994630868ff3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da03bd7b_e8342ac3",
+        "filename": "test/benchmarks/cpp/cppgc/allocation_perf.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-04-17T11:41:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4be9815c_6debc293",
+      "revId": "bb8dd1c72a47195365c3dd329a1994630868ff3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
