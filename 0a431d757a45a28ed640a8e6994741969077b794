@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e86717d1_444a6f73",
+        "filename": "src/compiler/backend/bitcast-elider.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-04-17T08:51:34Z",
+      "side": 1,
+      "message": "Yes, I think they do the same thing. I tried this solution in Patchset 7, but given that `DecompressionOptimization` is before `MachineGraphVerifier`, if we simply change the op, the verifier will report error. For example in Builtin_RecordWriteSaveFP, there is code like:\n\n      1: Word64Shl\n      2: ChangeInt32ToInt64\n      3: Word64Or(1, 2)\n      4: TruncateInt64ToInt32(3)\n      5: Store[kRepWord32, NoWriteBarrier](xx, xx, 4, xx, xx)\n\nWe can not replace the `Word64Or` by `Word32Or` because its input `Word64Shl` has to be in 64-bit mode.",
+      "parentUuid": "c7b33eca_42924b24",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 9
+      },
+      "revId": "0a431d757a45a28ed640a8e6994741969077b794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "60632084_519a80f8",
