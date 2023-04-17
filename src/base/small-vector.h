@@ -6,6 +6,7 @@
 #define V8_BASE_SMALL_VECTOR_H_
 
 #include <algorithm>
+#include <cstddef>
 #include <type_traits>
 #include <utility>
 
@@ -190,6 +191,12 @@ class SmallVector {
     ASSERT_TRIVIALLY_COPYABLE(T);
     if (new_size > capacity()) Grow(new_size);
     end_ = begin_ + new_size;
+  }
+
+  void reserve_no_init(size_t new_capacity) {
+    // Resizing without initialization is safe if T is trivially copyable.
+    ASSERT_TRIVIALLY_COPYABLE(T);
+    if (new_capacity > capacity()) Grow(new_capacity);
   }
 
   // Clear without reverting back to inline storage.
