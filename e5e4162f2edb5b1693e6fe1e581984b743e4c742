@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c58701f2_509cdce4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-17T14:33:24Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e5e4162f2edb5b1693e6fe1e581984b743e4c742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff6b45b4_fea7ec23",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 5930,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-17T14:33:24Z",
+      "side": 1,
+      "message": "Mentioning this for documentation:\nI suspect most cases where we return REMOVE_SLOT would be because a page was promoted in the previous GC. Checking for references to the shared heap in those case would be redundant (remembered set is updated by the sweeper). However, I believe that getting the HeapObject from the slot and checking if it\u0027s in the shared heap should be fast enough such that the redundant checks don\u0027t impact benchmarks scores negatively, so this is probably good enough.",
+      "range": {
+        "startLine": 5930,
+        "startChar": 12,
+        "endLine": 5930,
+        "endChar": 33
+      },
+      "revId": "e5e4162f2edb5b1693e6fe1e581984b743e4c742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
