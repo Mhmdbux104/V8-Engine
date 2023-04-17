@@ -182,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e45930d4_d2ca2948",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-04-17T13:07:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b3bbcc4_c26bd7d1",
+      "range": {
+        "startLine": 563,
+        "startChar": 11,
+        "endLine": 563,
+        "endChar": 28
+      },
+      "revId": "b1ab5863b39544e16562a1de3890d46fd6b18046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9a69151_3a885b49",
