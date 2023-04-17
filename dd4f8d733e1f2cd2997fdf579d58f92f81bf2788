@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2be82cd_a82eaec0",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-04-17T13:03:54Z",
+      "side": 0,
+      "message": "We have lost this case completely now. There is no `IfException` projection for `load_property` anymore. Why is this not an issue?",
+      "range": {
+        "startLine": 1917,
+        "startChar": 4,
+        "endLine": 1918,
+        "endChar": 67
+      },
+      "revId": "dd4f8d733e1f2cd2997fdf579d58f92f81bf2788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
