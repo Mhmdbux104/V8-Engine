@@ -22,6 +22,50 @@ namespace internal {
 class Heap;
 class PrimitiveHeapObject;
 
+// V8_OBJECT_LAYOUT is a macro for defining object layouts, in the style:
+//
+//     V8_OBJECT_LAYOUT struct FooLayout : public BarLayout {
+//       int32_t some_int32_field;
+//       TaggedMember<Object> some_tagged_field;
+//     }
+//
+// It ensures that the object fields are packed, and that the object has the
+// appropriate alignment.
+
+#ifdef V8_CC_MSVC
+#define V8_OBJECT_LAYOUT
+#define V8_OBJECT_LAYOUT_END
+#else
+#define V8_OBJECT_LAYOUT \
+  _Pragma("GCC diagnostic push") _Pragma("GCC diagnostic error \"-Wpadded\"")
+#define V8_OBJECT_LAYOUT_END \
+  ;                          \
+  _Pragma("GCC diagnostic pop") static_assert(true)
+#endif
+
+// TaggedMember<T> represents a tagged member field in a layout object.
+template <typename T>
+struct TaggedMember : public StrongTaggedValue {};
+
+// TaggedAlignmentDouble represents a double field with tagged alignmed in a
+// layout object.
+class TaggedAlignmentDouble {
+ public:
+  // NOLINTNEXTLINE
+  operator double() const noexcept { return base::bit_cast<double>(buf); }
+  TaggedAlignmentDouble& operator=(double t) noexcept {
+    memcpy(&buf, &t, sizeof(double));
+    return *this;
+  }
+
+ private:
+  std::aligned_storage_t<sizeof(double), kTaggedSize> buf;
+};
+
+V8_OBJECT_LAYOUT struct HeapObjectLayout {
+  TaggedMember<Map> map;
+} V8_OBJECT_LAYOUT_END;
+
 // HeapObject is the superclass for all classes describing heap allocated
 // objects.
 class HeapObject : public Object {
@@ -231,13 +275,8 @@ class HeapObject : public Object {
   void RehashBasedOnMap(IsolateT* isolate);
 
   // Layout description.
-#define HEAP_OBJECT_FIELDS(V) \
-  V(kMapOffset, kTaggedSize)  \
-  /* Header size. */          \
-  V(kHeaderSize, 0)
-
-  DEFINE_FIELD_OFFSET_CONSTANTS(Object::kHeaderSize, HEAP_OBJECT_FIELDS)
-#undef HEAP_OBJECT_FIELDS
+  static constexpr int kMapOffset = offsetof(HeapObjectLayout, map);
+  static const int kHeaderSize = sizeof(HeapObjectLayout);
 
   static_assert(kMapOffset == Internals::kHeapObjectMapOffset);
 

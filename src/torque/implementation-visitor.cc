@@ -4276,13 +4276,22 @@ void CppClassGenerator::GenerateCppObjectDefinitionAsserts() {
   for (auto f : type_->fields()) {
     std::string field = "k" + CamelifyString(f.name_and_type.name) + "Offset";
     std::string type = f.name_and_type.type->SimpleName();
-    hdr_ << "  static_assert(" << field << " == D::" << field << ",\n"
+    hdr_ << "  static_assert(" << field << " == " << name_ << "::" << field
+         << ",\n"
          << "                \"Values of " << name_ << "::" << field
          << " defined in Torque and C++ do not match\");\n"
-         << "  static_assert(StaticStringsEqual(\"" << type << "\", D::k"
-         << CamelifyString(f.name_and_type.name) << "TqFieldType),\n"
-         << "                \"Types of " << name_ << "::" << field
-         << " specified in Torque and C++ do not match\");\n";
+         << "  static_assert(" << field << " == offsetof(" << name_
+         << "Layout, " << f.name_and_type.name << "),\n"
+         << "                \"Offset of " << name_ << "."
+         << f.name_and_type.name
+         << " defined in Torque and C++ do not match\");\n";
+
+    // TODO(leszeks): Assert that the field type in the layout object matches
+    //
+    //  << "  static_assert(StaticStringsEqual(\"" << type << "\", D::k"
+    //  << CamelifyString(f.name_and_type.name) << "::TqType()),\n"
+    //  << "                \"Types of " << name_ << "::" << field
+    //  << " specified in Torque and C++ do not match\");\n";
   }
   hdr_ << "  static_assert(kSize == D::kSize);\n";
 
