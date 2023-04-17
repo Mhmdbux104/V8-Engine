@@ -493,6 +493,8 @@ class Counters : public std::enable_shared_from_this<Counters> {
  public:
   explicit Counters(Isolate* isolate);
 
+  void PrintCounters(std::ostream& os);
+
   // Register an application-defined function for recording
   // subsequent counter statistics. Note: Must be called on the main
   // thread.
@@ -669,24 +671,6 @@ class Counters : public std::enable_shared_from_this<Counters> {
 #define SC(name, caption) StatsCounter name##_;
   STATS_COUNTER_LIST(SC)
   STATS_COUNTER_NATIVE_CODE_LIST(SC)
-#undef SC
-
-#define SC(name)                  \
-  StatsCounter size_of_##name##_; \
-  StatsCounter count_of_##name##_;
-  INSTANCE_TYPE_LIST(SC)
-#undef SC
-
-#define SC(name)                            \
-  StatsCounter size_of_CODE_TYPE_##name##_; \
-  StatsCounter count_of_CODE_TYPE_##name##_;
-  CODE_KIND_LIST(SC)
-#undef SC
-
-#define SC(name)                              \
-  StatsCounter size_of_FIXED_ARRAY_##name##_; \
-  StatsCounter count_of_FIXED_ARRAY_##name##_;
-  FIXED_ARRAY_SUB_INSTANCE_TYPE_LIST(SC)
 #undef SC
 
 #ifdef V8_RUNTIME_CALL_STATS
