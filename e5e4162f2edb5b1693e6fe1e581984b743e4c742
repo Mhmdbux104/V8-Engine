@@ -87,6 +87,30 @@
       },
       "revId": "e5e4162f2edb5b1693e6fe1e581984b743e4c742",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b451f861_59ac5294",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 5930,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-17T15:34:42Z",
+      "side": 1,
+      "message": "Understood.\n\nI don\u0027t have an intuition on case 1) vs 2) distributions and I don\u0027t think it\u0027s needed. TOT will currently bail out on `record_old_to_shared_slots`.",
+      "parentUuid": "1ff5bd7a_ad466b17",
+      "range": {
+        "startLine": 5930,
+        "startChar": 12,
+        "endLine": 5930,
+        "endChar": 33
+      },
+      "revId": "e5e4162f2edb5b1693e6fe1e581984b743e4c742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
