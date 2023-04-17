@@ -21,6 +21,7 @@
 #include "src/base/vector.h"
 #include "src/common/globals.h"
 #include "src/debug/interface-types.h"
+#include "src/objects/hash-table.h"
 
 namespace v8_inspector {
 class V8Inspector;
@@ -598,13 +599,13 @@ class V8_NODISCARD DisableBreakScope {
 class EphemeronTable : public v8::Object {
  public:
   EphemeronTable() = delete;
-  V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT v8::MaybeLocal<v8::Value> Get(
+  V8_EXPORT V8_WARN_UNUSED_RESULT v8::MaybeLocal<v8::Value> Get(
       v8::Isolate* isolate, v8::Local<v8::Value> key);
-  V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT v8::Local<EphemeronTable> Set(
+  V8_EXPORT V8_WARN_UNUSED_RESULT v8::Local<EphemeronTable> Set(
       v8::Isolate* isolate, v8::Local<v8::Value> key,
       v8::Local<v8::Value> value);
 
-  V8_EXPORT_PRIVATE static Local<EphemeronTable> New(v8::Isolate* isolate);
+  V8_EXPORT static Local<EphemeronTable> New(v8::Isolate* isolate);
   V8_INLINE static EphemeronTable* Cast(Value* obj);
 };
 

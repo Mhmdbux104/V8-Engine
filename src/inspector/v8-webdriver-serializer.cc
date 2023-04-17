@@ -9,18 +9,40 @@
 #include "include/v8-date.h"
 #include "include/v8-exception.h"
 #include "include/v8-regexp.h"
+#include "src/base/logging.h"
+#include "src/debug/debug-interface.h"
 #include "src/inspector/protocol/Forward.h"
+#include "src/inspector/string-16.h"
+#include "src/inspector/string-util.h"
 #include "src/inspector/value-mirror.h"
 
 namespace v8_inspector {
 
+V8_EXPORT bool DeepSerializationInternalIdTracker::Get(
+    v8::Isolate* isolate, v8::Local<v8::Value> v8_value,
+    v8_inspector::String16* internal_id) {
+  // TODO(sadym): implement.
+  return false;
+}
+
+void DeepSerializationInternalIdTracker::Set(
+    v8::Isolate* isolate, v8::Local<v8::Value> v8_value,
+    std::unique_ptr<protocol::Runtime::WebDriverValue> protocol_value) {
+  // TODO(sadym): implement.
+}
+DeepSerializationInternalIdTracker::DeepSerializationInternalIdTracker(
+    v8::Isolate* isolate) {
+  this->isolate_ = isolate;
+}
+
 namespace {
 using protocol::Response;
 std::unique_ptr<protocol::Value> SerializeRecursively(
-    v8::Local<v8::Value> value, v8::Local<v8::Context> context, int max_depth) {
+    v8::Local<v8::Value> value, v8::Local<v8::Context> context, int max_depth,
+    DeepSerializationInternalIdTracker known_objects) {
   std::unique_ptr<ValueMirror> mirror = ValueMirror::create(context, value);
   std::unique_ptr<protocol::Runtime::WebDriverValue> web_driver_value =
-      mirror->buildWebDriverValue(context, max_depth - 1);
+      mirror->buildWebDriverValue(context, max_depth - 1, known_objects);
   DCHECK(web_driver_value);
 
   std::unique_ptr<protocol::DictionaryValue> result_dict =
@@ -101,7 +123,8 @@ std::unique_ptr<protocol::Runtime::WebDriverValue> SerializeDate(
 }
 
 std::unique_ptr<protocol::Value> SerializeArrayValue(
-    v8::Local<v8::Array> value, v8::Local<v8::Context> context, int max_depth) {
+    v8::Local<v8::Array> value, v8::Local<v8::Context> context, int max_depth,
+    DeepSerializationInternalIdTracker known_objects) {
   std::unique_ptr<protocol::ListValue> result = protocol::ListValue::create();
   uint32_t length = value->Length();
   result->reserve(length);
@@ -112,7 +135,7 @@ std::unique_ptr<protocol::Value> SerializeArrayValue(
     USE(success);
 
     std::unique_ptr<protocol::Value> element_protocol_value =
-        SerializeRecursively(element_value, context, max_depth);
+        SerializeRecursively(element_value, context, max_depth, known_objects);
 
     result->pushValue(std::move(element_protocol_value));
   }
@@ -120,20 +143,23 @@ std::unique_ptr<protocol::Value> SerializeArrayValue(
 }
 
 std::unique_ptr<protocol::Runtime::WebDriverValue> SerializeArray(
-    v8::Local<v8::Array> value, v8::Local<v8::Context> context, int max_depth) {
+    v8::Local<v8::Array> value, v8::Local<v8::Context> context, int max_depth,
+    DeepSerializationInternalIdTracker known_objects) {
   std::unique_ptr<protocol::Runtime::WebDriverValue> result =
       protocol::Runtime::WebDriverValue::create()
           .setType(protocol::Runtime::WebDriverValue::TypeEnum::Array)
           .build();
   if (max_depth > 0) {
-    result->setValue(SerializeArrayValue(value, context, max_depth));
+    result->setValue(
+        SerializeArrayValue(value, context, max_depth, known_objects));
   }
 
   return result;
 }
 
 std::unique_ptr<protocol::Runtime::WebDriverValue> SerializeMap(
-    v8::Local<v8::Map> value, v8::Local<v8::Context> context, int max_depth) {
+    v8::Local<v8::Map> value, v8::Local<v8::Context> context, int max_depth,
+    DeepSerializationInternalIdTracker known_objects) {
   std::unique_ptr<protocol::Runtime::WebDriverValue> result =
       protocol::Runtime::WebDriverValue::create()
           .setType(protocol::Runtime::WebDriverValue::TypeEnum::Map)
@@ -164,11 +190,11 @@ std::unique_ptr<protocol::Runtime::WebDriverValue> SerializeMap(
             context->GetIsolate(), key_value.As<v8::String>()));
       } else {
         key_protocol_value =
-            SerializeRecursively(key_value, context, max_depth);
+            SerializeRecursively(key_value, context, max_depth, known_objects);
       }
 
-      property_protocol_value =
-          SerializeRecursively(property_value, context, max_depth);
+      property_protocol_value = SerializeRecursively(property_value, context,
+                                                     max_depth, known_objects);
 
       std::unique_ptr<protocol::ListValue> key_value_list =
           protocol::ListValue::create();
@@ -185,21 +211,23 @@ std::unique_ptr<protocol::Runtime::WebDriverValue> SerializeMap(
 }
 
 std::unique_ptr<protocol::Runtime::WebDriverValue> SerializeSet(
-    v8::Local<v8::Set> value, v8::Local<v8::Context> context, int max_depth) {
+    v8::Local<v8::Set> value, v8::Local<v8::Context> context, int max_depth,
+    DeepSerializationInternalIdTracker known_objects) {
   std::unique_ptr<protocol::Runtime::WebDriverValue> result =
       protocol::Runtime::WebDriverValue::create()
           .setType(protocol::Runtime::WebDriverValue::TypeEnum::Set)
           .build();
 
   if (max_depth > 0) {
-    result->setValue(SerializeArrayValue(value->AsArray(), context, max_depth));
+    result->setValue(SerializeArrayValue(value->AsArray(), context, max_depth,
+                                         known_objects));
   }
   return result;
 }
 
 std::unique_ptr<protocol::Value> SerializeObjectValue(
-    v8::Local<v8::Object> value, v8::Local<v8::Context> context,
-    int max_depth) {
+    v8::Local<v8::Object> value, v8::Local<v8::Context> context, int max_depth,
+    DeepSerializationInternalIdTracker known_objects) {
   std::unique_ptr<protocol::ListValue> result = protocol::ListValue::create();
   // Iterate through object's properties.
   v8::Local<v8::Array> property_names;
@@ -227,7 +255,8 @@ std::unique_ptr<protocol::Value> SerializeObjectValue(
       key_protocol_value = protocol::StringValue::create(
           toProtocolString(context->GetIsolate(), key_value.As<v8::String>()));
     } else {
-      key_protocol_value = SerializeRecursively(key_value, context, max_depth);
+      key_protocol_value =
+          SerializeRecursively(key_value, context, max_depth, known_objects);
     }
 
     success = value->Get(context, key_value).ToLocal(&property_value);
@@ -235,7 +264,7 @@ std::unique_ptr<protocol::Value> SerializeObjectValue(
     USE(success);
 
     property_protocol_value =
-        SerializeRecursively(property_value, context, max_depth);
+        SerializeRecursively(property_value, context, max_depth, known_objects);
 
     std::unique_ptr<protocol::ListValue> key_value_list =
         protocol::ListValue::create();
@@ -250,27 +279,36 @@ std::unique_ptr<protocol::Value> SerializeObjectValue(
 }
 
 std::unique_ptr<protocol::Runtime::WebDriverValue> SerializeObject(
-    v8::Local<v8::Object> value, v8::Local<v8::Context> context,
-    int max_depth) {
+    v8::Local<v8::Object> value, v8::Local<v8::Context> context, int max_depth,
+    DeepSerializationInternalIdTracker known_objects) {
   std::unique_ptr<protocol::Runtime::WebDriverValue> result =
       protocol::Runtime::WebDriverValue::create()
           .setType(protocol::Runtime::WebDriverValue::TypeEnum::Object)
           .build();
 
+  // v8::Isolate* isolate = context->GetIsolate();
+  // String16 internalId;
+  // if (known_objects.Get(isolate, value, &internalId)) {
+  //   result->setInternalId(protocol::String(internalId));
+  //   // result->setInternalId(typeValue);
+  // } else {
+  //   known_objects.Set(isolate, value, std::move(result));
   if (max_depth > 0) {
-    result->setValue(
-        SerializeObjectValue(value.As<v8::Object>(), context, max_depth));
+    result->setValue(SerializeObjectValue(value.As<v8::Object>(), context,
+                                          max_depth, known_objects));
   }
+  // }
   return result;
 }
 }  // namespace
 
 std::unique_ptr<protocol::Runtime::WebDriverValue>
-V8WebDriverSerializer::serializeV8Value(v8::Local<v8::Object> value,
-                                        v8::Local<v8::Context> context,
-                                        int max_depth) {
+V8WebDriverSerializer::serializeV8Value(
+    v8::Local<v8::Object> value, v8::Local<v8::Context> context, int max_depth,
+    DeepSerializationInternalIdTracker known_objects) {
   if (value->IsArray()) {
-    return SerializeArray(value.As<v8::Array>(), context, max_depth);
+    return SerializeArray(value.As<v8::Array>(), context, max_depth,
+                          known_objects);
   }
   if (value->IsRegExp()) {
     return SerializeRegexp(value.As<v8::RegExp>(), context);
@@ -279,10 +317,10 @@ V8WebDriverSerializer::serializeV8Value(v8::Local<v8::Object> value,
     return SerializeDate(value.As<v8::Date>(), context);
   }
   if (value->IsMap()) {
-    return SerializeMap(value.As<v8::Map>(), context, max_depth);
+    return SerializeMap(value.As<v8::Map>(), context, max_depth, known_objects);
   }
   if (value->IsSet()) {
-    return SerializeSet(value.As<v8::Set>(), context, max_depth);
+    return SerializeSet(value.As<v8::Set>(), context, max_depth, known_objects);
   }
   if (value->IsWeakMap()) {
     return protocol::Runtime::WebDriverValue::create()
@@ -326,7 +364,8 @@ V8WebDriverSerializer::serializeV8Value(v8::Local<v8::Object> value,
   }
 
   // Serialize as an Object.
-  return SerializeObject(value.As<v8::Object>(), context, max_depth);
+  return SerializeObject(value.As<v8::Object>(), context, max_depth,
+                         known_objects);
 }
 
 }  // namespace v8_inspector
