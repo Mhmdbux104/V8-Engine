@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "6b13b7b98560153ae12c04736ac77ebedac9d569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df9956e4_c4c309aa",
+        "filename": "src/logging/counters.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-04-17T16:08:13Z",
+      "side": 1,
+      "message": "Can you re-add the `// clang-format off` so the two defs are on separate lines?",
+      "revId": "6b13b7b98560153ae12c04736ac77ebedac9d569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
