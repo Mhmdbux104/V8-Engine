@@ -6702,33 +6702,9 @@ void MaglevGraphBuilder::BuildBranchIfUndefined(ValueNode* node,
                                                 JumpType jump_type) {
   BuildBranchIfRootConstant(node, jump_type, RootIndex::kUndefinedValue);
 }
-void MaglevGraphBuilder::BuildBranchIfToBooleanTrue(ValueNode* node,
-                                                    JumpType jump_type) {
-  int fallthrough_offset = next_offset();
-  int jump_offset = iterator_.GetJumpTargetOffset();
 
-  if (IsConstantNode(node->opcode())) {
-    bool constant_is_true = FromConstantToBool(local_isolate(), node);
-    bool is_jump_taken = constant_is_true == (jump_type == kJumpIfTrue);
-    if (is_jump_taken) {
-      BasicBlock* block = FinishBlock<Jump>({}, &jump_targets_[jump_offset]);
-      MergeDeadIntoFrameState(fallthrough_offset);
-      MergeIntoFrameState(block, jump_offset);
-    } else {
-      MergeDeadIntoFrameState(jump_offset);
-    }
-    return;
-  }
-
-  BasicBlockRef *true_target, *false_target;
-  if (jump_type == kJumpIfTrue) {
-    true_target = &jump_targets_[jump_offset];
-    false_target = &jump_targets_[fallthrough_offset];
-  } else {
-    true_target = &jump_targets_[fallthrough_offset];
-    false_target = &jump_targets_[jump_offset];
-  }
-
+BasicBlock* MaglevGraphBuilder::BuildSpecializedBranchIfCompareNode(
+    ValueNode* node, BasicBlockRef* true_target, BasicBlockRef* false_target) {
   auto make_specialized_branch_if_compare = [&](ValueRepresentation repr,
                                                 ValueNode* cond) {
     // Note that this function (BuildBranchIfToBooleanTrue) generates either a
@@ -6758,33 +6734,80 @@ void MaglevGraphBuilder::BuildBranchIfToBooleanTrue(ValueNode* node,
     }
   };
 
-  BasicBlock* block;
   if (node->value_representation() == ValueRepresentation::kInt32) {
-    block =
-        make_specialized_branch_if_compare(ValueRepresentation::kInt32, node);
+    return make_specialized_branch_if_compare(ValueRepresentation::kInt32,
+                                              node);
   } else if (node->value_representation() == ValueRepresentation::kFloat64 ||
              node->value_representation() ==
                  ValueRepresentation::kHoleyFloat64) {
-    block =
-        make_specialized_branch_if_compare(ValueRepresentation::kFloat64, node);
+    return make_specialized_branch_if_compare(ValueRepresentation::kFloat64,
+                                              node);
   } else {
     NodeInfo* node_info = known_node_aspects().GetOrCreateInfoFor(node);
     if (ValueNode* as_int32 = node_info->int32_alternative) {
-      block = make_specialized_branch_if_compare(ValueRepresentation::kInt32,
-                                                 as_int32);
+      return make_specialized_branch_if_compare(ValueRepresentation::kInt32,
+                                                as_int32);
     } else if (ValueNode* as_float64 = node_info->float64_alternative) {
-      block = make_specialized_branch_if_compare(ValueRepresentation::kFloat64,
-                                                 as_float64);
+      return make_specialized_branch_if_compare(ValueRepresentation::kFloat64,
+                                                as_float64);
     } else {
       DCHECK(node->value_representation() == ValueRepresentation::kTagged ||
              node->value_representation() == ValueRepresentation::kUint32);
       // Uint32 should be rare enough that tagging them shouldn't be too
-      // expensive (we don't have a `BranchIfUint32Compare` node, and adding one
-      // doesn't seem worth it at this point).
+      // expensive (we don't have a `BranchIfUint32Compare` node, and adding
+      // one doesn't seem worth it at this point).
       node = GetTaggedValue(node, UseReprHintRecording::kDoNotRecord);
-      block =
-          FinishBlock<BranchIfToBooleanTrue>({node}, true_target, false_target);
+      return FinishBlock<BranchIfToBooleanTrue>({node}, true_target,
+                                                false_target);
     }
+  }
+}
+
+void MaglevGraphBuilder::BuildBranchIfToBooleanTrue(ValueNode* node,
+                                                    JumpType jump_type) {
+  int fallthrough_offset = next_offset();
+  int jump_offset = iterator_.GetJumpTargetOffset();
+
+  if (IsConstantNode(node->opcode())) {
+    bool constant_is_true = FromConstantToBool(local_isolate(), node);
+    bool is_jump_taken = constant_is_true == (jump_type == kJumpIfTrue);
+    if (is_jump_taken) {
+      BasicBlock* block = FinishBlock<Jump>({}, &jump_targets_[jump_offset]);
+      MergeDeadIntoFrameState(fallthrough_offset);
+      MergeIntoFrameState(block, jump_offset);
+    } else {
+      MergeDeadIntoFrameState(jump_offset);
+    }
+    return;
+  }
+
+  BasicBlockRef *true_target, *false_target;
+  if (jump_type == kJumpIfTrue) {
+    true_target = &jump_targets_[jump_offset];
+    false_target = &jump_targets_[fallthrough_offset];
+  } else {
+    true_target = &jump_targets_[fallthrough_offset];
+    false_target = &jump_targets_[jump_offset];
+  }
+
+  while (LogicalNot* logical_not = node->TryCast<LogicalNot>()) {
+    // Bypassing logical not(s) on the input and swapping true/false
+    // destinations.
+    node = logical_not->value().node();
+    std::swap(true_target, false_target);
+  }
+
+  BasicBlock* block;
+  if (Int32Equal* int32_equal = node->TryCast<Int32Equal>()) {
+    // Int32Equal returns a Tagged True/False root, which will have to be
+    // compared to RootIndex::kTrueValue/kFalseValue. We simplify this case by
+    // instead re-performing the comparison through a BranchIfInt32Compare.
+    block = FinishBlock<BranchIfInt32Compare>(
+        {int32_equal->left_input().node(), int32_equal->right_input().node()},
+        Operation::kEqual, true_target, false_target);
+  } else {
+    block =
+        BuildSpecializedBranchIfCompareNode(node, true_target, false_target);
   }
 
   MergeIntoFrameState(block, jump_offset);
