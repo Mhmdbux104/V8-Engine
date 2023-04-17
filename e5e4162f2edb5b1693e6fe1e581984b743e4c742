@@ -39,6 +39,30 @@
       },
       "revId": "e5e4162f2edb5b1693e6fe1e581984b743e4c742",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b49875ad_4500e11e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 5930,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-17T14:59:29Z",
+      "side": 1,
+      "message": "KEEP_SLOT would mean keepng an OLD-\u003eNEW slot which can never be shared. We shouldn\u0027t check anything if we already know the answer.",
+      "parentUuid": "ff6b45b4_fea7ec23",
+      "range": {
+        "startLine": 5930,
+        "startChar": 12,
+        "endLine": 5930,
+        "endChar": 33
+      },
+      "revId": "e5e4162f2edb5b1693e6fe1e581984b743e4c742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
