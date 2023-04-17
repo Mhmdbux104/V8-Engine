@@ -654,6 +654,11 @@ class V8_NODISCARD BytecodeGenerator::ExpressionResultScope {
     type_hint_ = TypeHint::kString;
   }
 
+  void SetResultIsTypeof() {
+    DCHECK_EQ(type_hint_, TypeHint::kAny);
+    type_hint_ = TypeHint::kTypeof;
+  }
+
   TypeHint type_hint() const { return type_hint_; }
 
  private:
@@ -4508,9 +4513,10 @@ void BytecodeGenerator::BuildDestructuringObjectAssignment(
   }
 }
 
-void BytecodeGenerator::BuildAssignment(
-    const AssignmentLhsData& lhs_data, Token::Value op,
-    LookupHoistingMode lookup_hoisting_mode) {
+void BytecodeGenerator::BuildAssignment(const AssignmentLhsData& lhs_data,
+                                        Token::Value op,
+                                        LookupHoistingMode lookup_hoisting_mode,
+                                        TypeHint type_hint) {
   // Assign the value to the LHS.
   switch (lhs_data.assign_type()) {
     case NON_PROPERTY: {
@@ -4529,6 +4535,13 @@ void BytecodeGenerator::BuildAssignment(
         VariableProxy* proxy = lhs_data.expr()->AsVariableProxy();
         BuildVariableAssignment(proxy->var(), op, proxy->hole_check_mode(),
                                 lookup_hoisting_mode);
+        if (proxy->is_resolved()) {
+          Variable* var = proxy->var();
+          if (var->IsStackLocal()) {
+            SetRegisterTypeHintForLocalVariable(var,
+                                                ToRegisterTypeHint(type_hint));
+          }
+        }
       }
       break;
     }
@@ -4606,10 +4619,11 @@ void BytecodeGenerator::BuildAssignment(
 void BytecodeGenerator::VisitAssignment(Assignment* expr) {
   AssignmentLhsData lhs_data = PrepareAssignmentLhs(expr->target());
 
-  VisitForAccumulatorValue(expr->value());
+  TypeHint type_hint = VisitForAccumulatorValue(expr->value());
 
   builder()->SetExpressionPosition(expr);
-  BuildAssignment(lhs_data, expr->op(), expr->lookup_hoisting_mode());
+  BuildAssignment(lhs_data, expr->op(), expr->lookup_hoisting_mode(),
+                  type_hint);
 }
 
 void BytecodeGenerator::VisitCompoundAssignment(CompoundAssignment* expr) {
@@ -5938,6 +5952,7 @@ void BytecodeGenerator::VisitForTypeOfValue(Expression* expr) {
 void BytecodeGenerator::VisitTypeOf(UnaryOperation* expr) {
   VisitForTypeOfValue(expr->expression());
   builder()->TypeOf();
+  execution_result()->SetResultIsTypeof();
 }
 
 void BytecodeGenerator::VisitNot(UnaryOperation* expr) {
@@ -6333,20 +6348,43 @@ void BytecodeGenerator::BuildLiteralStrictCompareBoolean(Literal* literal) {
   builder()->CompareReference(result);
 }
 
+bool BytecodeGenerator::IsTypeofVariableExpression(Expression* expr) {
+  VariableProxy* proxy = expr->AsVariableProxy();
+  return proxy != nullptr && proxy->is_resolved() &&
+         proxy->var()->IsStackLocal() &&
+         GetRegisterTypeHintForLocalVariable(proxy->var()) ==
+             RegisterTypeHint::kTypeof;
+}
+
+bool BytecodeGenerator::IsTypeofExpression(Expression* expr) {
+  UnaryOperation* unary_expr = expr->AsUnaryOperation();
+  return unary_expr != nullptr && unary_expr->op() == Token::TYPEOF;
+}
+
 void BytecodeGenerator::VisitCompareOperation(CompareOperation* expr) {
   Expression* sub_expr;
   Literal* literal;
-  if (expr->IsLiteralCompareTypeof(&sub_expr, &literal)) {
+  if (expr->IsLiteralCompareUnaryOrVariableProxy(&sub_expr, &literal) &&
+      (IsTypeofExpression(sub_expr) || IsTypeofVariableExpression(sub_expr))) {
     // Emit a fast literal comparion for expressions of the form:
     // typeof(x) === 'string'.
-    VisitForTypeOfValue(sub_expr);
+    if (IsTypeofExpression(sub_expr)) {
+      VisitForTypeOfValue(sub_expr->AsUnaryOperation()->expression());
+    } else {
+      builder()->LoadLiteral(literal->AsRawString());
+    }
     builder()->SetExpressionPosition(expr);
     TestTypeOfFlags::LiteralFlag literal_flag =
         TestTypeOfFlags::GetFlagForLiteral(ast_string_constants(), literal);
     if (literal_flag == TestTypeOfFlags::LiteralFlag::kOther) {
       builder()->LoadFalse();
     } else {
-      builder()->CompareTypeOf(literal_flag);
+      if (IsTypeofExpression(sub_expr)) {
+        builder()->CompareTypeOf(literal_flag);
+      } else {
+        builder()->CompareReference(
+            GetRegisterForLocalVariable(sub_expr->AsVariableProxy()->var()));
+      }
     }
   } else if (expr->IsLiteralStrictCompareBoolean(&sub_expr, &literal)) {
     DCHECK(expr->op() == Token::EQ_STRICT);
@@ -7371,6 +7409,25 @@ void BytecodeGenerator::VisitInScope(Statement* stmt, Scope* scope) {
 Register BytecodeGenerator::GetRegisterForLocalVariable(Variable* variable) {
   DCHECK_EQ(VariableLocation::LOCAL, variable->location());
   return builder()->Local(variable->index());
+}
+
+RegisterTypeHint BytecodeGenerator::GetRegisterTypeHintForLocalVariable(
+    Variable* variable) {
+  BytecodeRegisterOptimizer* optimizer = builder()->GetRegisterOptimizer();
+  if (optimizer) {
+    Register reg = GetRegisterForLocalVariable(variable);
+    return optimizer->GetRegisterTypeHint(reg);
+  }
+  return RegisterTypeHint::kAny;
+}
+
+void BytecodeGenerator::SetRegisterTypeHintForLocalVariable(
+    Variable* variable, RegisterTypeHint hint) {
+  BytecodeRegisterOptimizer* optimizer = builder()->GetRegisterOptimizer();
+  if (optimizer) {
+    Register reg = GetRegisterForLocalVariable(variable);
+    optimizer->SetRegisterTypeHint(reg, hint);
+  }
 }
 
 FunctionKind BytecodeGenerator::function_kind() const {

@@ -23,6 +23,7 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
         allocated_(allocated),
         needs_flush_(false),
         var_in_reg_(nullptr),
+        type_hint_(RegisterTypeHint::kAny),
         next_(this),
         prev_(this) {}
   RegisterInfo(const RegisterInfo&) = delete;
@@ -80,6 +81,8 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
   void set_needs_flush(bool needs_flush) { needs_flush_ = needs_flush; }
   Variable* var_in_reg() const { return var_in_reg_; }
   void set_var_in_reg(Variable* var) { var_in_reg_ = var; }
+  RegisterTypeHint type_hint() const { return type_hint_; }
+  void set_type_hint(RegisterTypeHint hint) { type_hint_ = hint; }
 
  private:
   Register register_;
@@ -88,6 +91,7 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
   bool allocated_;
   bool needs_flush_;
   Variable* var_in_reg_;
+  RegisterTypeHint type_hint_;
 
   // Equivalence set pointers.
   RegisterInfo* next_;
@@ -118,6 +122,7 @@ void BytecodeRegisterOptimizer::RegisterInfo::MoveToNewEquivalenceSet(
   equivalence_id_ = equivalence_id;
   materialized_ = materialized;
   var_in_reg_ = var;
+  type_hint_ = RegisterTypeHint::kAny;
 }
 
 bool BytecodeRegisterOptimizer::RegisterInfo::IsOnlyMemberOfEquivalenceSet()
@@ -142,6 +147,17 @@ bool BytecodeRegisterOptimizer::IsVariableInRegister(Variable* var,
   DCHECK_NOT_NULL(var);
   RegisterInfo* info = GetRegisterInfo(reg);
   return info->var_in_reg() == var;
+}
+
+RegisterTypeHint BytecodeRegisterOptimizer::GetRegisterTypeHint(Register reg) {
+  RegisterInfo* info = GetRegisterInfo(reg);
+  return info->type_hint();
+}
+
+void BytecodeRegisterOptimizer::SetRegisterTypeHint(Register reg,
+                                                    RegisterTypeHint hint) {
+  RegisterInfo* info = GetRegisterInfo(reg);
+  info->set_type_hint(hint);
 }
 
 bool BytecodeRegisterOptimizer::RegisterInfo::
@@ -311,6 +327,7 @@ void BytecodeRegisterOptimizer::Flush() {
     if (!reg_info->needs_flush()) continue;
     reg_info->set_needs_flush(false);
     reg_info->set_var_in_reg(nullptr);
+    reg_info->set_type_hint(RegisterTypeHint::kAny);
 
     RegisterInfo* materialized = reg_info->materialized()
                                      ? reg_info
