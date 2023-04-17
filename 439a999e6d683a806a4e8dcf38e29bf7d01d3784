@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b595ead7_d91101ec",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-17T13:35:25Z",
+      "side": 1,
+      "message": "This is now fixed: I missed that case that an OLD-\u003eNEW slot could now become an OLD-\u003eSHARED slot without going through the sweeper that would record the slot.",
+      "parentUuid": "d180f30d_7bb8a54f",
+      "range": {
+        "startLine": 619,
+        "startChar": 9,
+        "endLine": 619,
+        "endChar": 20
+      },
+      "revId": "439a999e6d683a806a4e8dcf38e29bf7d01d3784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c596dad_c7dc7213",
