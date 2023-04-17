@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9cab9c5b_2a4f0a4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-17T18:40:59Z",
+      "side": 1,
+      "message": "It seems like Octane overall is happy and slightly positive (although not significant; +0.3%). Typescript looks unhappy but I could not really reproduce locally. JetStream2 also reports +0.5% overall improvement (likely also close to noise). \n\nI will go ahead now and revert if I see any overall regressions.",
+      "parentUuid": "96752684_5898816a",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "dc4bab14d696f1de4e655e5c5b63237b4e2bdba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7a45bccc_8d739fbb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 11
