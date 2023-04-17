@@ -85,11 +85,6 @@
   /* V8 side owner: clemensb */                                                \
   V(memory64, "memory64", false)                                               \
                                                                                \
-  /* Relaxed SIMD proposal. */                                                 \
-  /* https://github.com/WebAssembly/relaxed-simd */                            \
-  /* V8 side owner: gdeepti */                                                 \
-  V(relaxed_simd, "relaxed simd", false)                                       \
-                                                                               \
   /* Not user-visible, defined here so an Origin Trial can control it. */      \
   /* V8 side owner: manoskouk, clemensb */                                     \
   /* Staged in v11.3 */                                                        \
@@ -114,7 +109,14 @@
   /* V8 side owner: manoskouk */                                               \
   /* Staged in v11.3. */                                                       \
   /* Shipped in v11.4. */                                                      \
-  V(extended_const, "extended constant expressions", true)
+  V(extended_const, "extended constant expressions", true)                     \
+                                                                               \
+  /* Relaxed SIMD proposal. */                                                 \
+  /* https://github.com/WebAssembly/relaxed-simd */                            \
+  /* V8 side owner: gdeepti */                                                 \
+  /* Staged in v11.2. */                                                       \
+  /* Shipped in v11.4. */                                                      \
+  V(relaxed_simd, "relaxed simd", true)
 
 // Combination of all available wasm feature flags.
 #define FOREACH_WASM_FEATURE_FLAG(V)        \
