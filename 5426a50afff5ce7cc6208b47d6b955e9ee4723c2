@@ -16,6 +16,40 @@
       "message": "Hi Shu. This CL is ready for review. Thanks!",
       "revId": "5426a50afff5ce7cc6208b47d6b955e9ee4723c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98fa16cb_62179b35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-17T22:01:55Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "5426a50afff5ce7cc6208b47d6b955e9ee4723c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e3256d6_eb381069",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4603,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-17T22:01:55Z",
+      "side": 1,
+      "message": "Please add a comment that we can\u0027t use `InstallToStringTag` because this one, unlike other toStringTag values, is writable.",
+      "revId": "5426a50afff5ce7cc6208b47d6b955e9ee4723c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
