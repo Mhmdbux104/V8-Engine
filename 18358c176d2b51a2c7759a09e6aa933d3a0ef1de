@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d34a537c_d823cbd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-17T14:21:14Z",
+      "side": 1,
+      "message": "It might make sense to wait for the chromium version bump (https://chromium-review.googlesource.com/c/chromium/src/+/4431196) to be landed first, so the v8 autoroll doesn\u0027t try to go back to an older version.",
+      "revId": "18358c176d2b51a2c7759a09e6aa933d3a0ef1de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
