@@ -407,19 +407,6 @@ void BaselineAssembler::AddToInterruptBudgetAndJumpIfNotExceeded(
   }
 }
 
-void BaselineAssembler::AddToInterruptBudgetAndJumpIfNotExceeded(
-    Register weight, Label* skip_interrupt_label) {
-  ASM_CODE_COMMENT(masm_);
-  ScratchRegisterScope scratch_scope(this);
-  Register feedback_cell = scratch_scope.AcquireScratch();
-  LoadFunction(feedback_cell);
-  // Decompresses pointer by complex addressing mode when necessary.
-  TaggedRegister tagged(feedback_cell);
-  LoadTaggedField(tagged, feedback_cell, JSFunction::kFeedbackCellOffset);
-  __ addl(FieldOperand(tagged, FeedbackCell::kInterruptBudgetOffset), weight);
-  if (skip_interrupt_label) __ j(greater_equal, skip_interrupt_label);
-}
-
 void BaselineAssembler::LdaContextSlot(Register context, uint32_t index,
                                        uint32_t depth) {
   // [context] is coming from interpreter frame so it is already decompressed
@@ -547,14 +534,14 @@ void BaselineAssembler::EmitReturn(MacroAssembler* masm) {
   ASM_CODE_COMMENT(masm);
   BaselineAssembler basm(masm);
 
-  Register weight = BaselineLeaveFrameDescriptor::WeightRegister();
   Register params_size = BaselineLeaveFrameDescriptor::ParamsSizeRegister();
 
   {
     ASM_CODE_COMMENT_STRING(masm, "Update Interrupt Budget");
 
     Label skip_interrupt_label;
-    __ AddToInterruptBudgetAndJumpIfNotExceeded(weight, &skip_interrupt_label);
+    __ AddToInterruptBudgetAndJumpIfNotExceeded(-v8_flags.return_weight,
+                                                &skip_interrupt_label);
     {
       __ masm()->SmiTag(params_size);
       __ Push(params_size, kInterpreterAccumulatorRegister);

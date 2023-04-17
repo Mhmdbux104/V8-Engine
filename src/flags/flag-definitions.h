@@ -671,21 +671,23 @@ DEFINE_INT(invocation_count_for_feedback_allocation, 8,
            "invocation count required for allocating feedback vectors")
 
 // Tiering: Maglev.
-DEFINE_INT(invocation_count_for_maglev, 100,
+DEFINE_INT(invocation_count_for_maglev, 200,
            "invocation count required for optimizing with Maglev")
 
 // Tiering: Turbofan.
 DEFINE_INT(invocation_count_for_turbofan, 2400,
            "invocation count required for optimizing with TurboFan")
-DEFINE_INT(invocation_count_for_osr, 500, "invocation count required for OSR")
-DEFINE_INT(osr_to_tierup, 200,
+DEFINE_INT(invocation_count_for_osr, 350, "invocation count required for OSR")
+DEFINE_INT(return_weight, 3,
+           "ratio of weights of invocations to loop iterations")
+DEFINE_INT(osr_weight, 200,
            "number to decrease the invocation budget by when we follow OSR")
-DEFINE_INT(minimum_invocations_after_ic_update, 500,
+DEFINE_INT(minimum_invocations_after_ic_update, 750,
            "How long to minimally wait after IC update before tier up")
 DEFINE_INT(minimum_invocations_before_optimization, 2,
            "Minimum number of invocations we need before non-OSR optimization")
 
-DEFINE_WEAK_VALUE_IMPLICATION(maglev, minimum_invocations_after_ic_update, 400)
+DEFINE_WEAK_VALUE_IMPLICATION(maglev, minimum_invocations_after_ic_update, 750)
 
 // Tiering: JIT fuzzing.
 //
