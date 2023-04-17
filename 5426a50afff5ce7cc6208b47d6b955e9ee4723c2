@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08007268_c278f52d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-04-17T21:37:52Z",
+      "side": 1,
+      "message": "Hi Shu. This CL is ready for review. Thanks!",
+      "revId": "5426a50afff5ce7cc6208b47d6b955e9ee4723c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
