@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2015b077_d545e166",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-04-17T12:54:37Z",
+      "side": 1,
+      "message": "Since there is no use in this CL (except the test) maybe add one sentence what this callback is used for.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "97e4530d7691734b59d4a79013483cd960bb4456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4e9d6222_ae83dc37",
@@ -14,6 +37,29 @@
       "writtenOn": "2023-04-17T12:18:25Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "97e4530d7691734b59d4a79013483cd960bb4456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93f66986_8b7b740e",
+        "filename": "test/unittests/compiler/turboshaft/snapshot-table-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-04-17T12:54:37Z",
+      "side": 1,
+      "message": "Is this always like this? The function gets invoked exactly twice? First for the rollback from current to the common ancestor and then from there to the merged state? There is no way for the function to know which is which (without having a global state). Can this be an issue? Would it make sense to either\n1.) Call it only once for current -\u003e merged (without the rollback change)\n2.) Have an additional argument indicating what kind of change this is?\n\nIn either case some comment that explains this somewhere would be helpful.",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 28
+      },
       "revId": "97e4530d7691734b59d4a79013483cd960bb4456",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
