@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "241304c6_2a200119",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-18T12:33:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cddcc78d_3fca81c6",
+      "revId": "774d9f9b7f6b0a3f52d61c26bb6c9c11e128983d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ecfa457_2ca2ef70",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-04-18T09:28:27Z",
       "side": 1,
       "message": "You are copying known_objects with each recursion. Is it intended?\nI suspect that it is not (basing on the logic of its use below). Use reference instead?",
+      "revId": "774d9f9b7f6b0a3f52d61c26bb6c9c11e128983d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c81575_3ca93fee",
+        "filename": "src/inspector/v8-webdriver-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-18T12:33:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ecfa457_2ca2ef70",
       "revId": "774d9f9b7f6b0a3f52d61c26bb6c9c11e128983d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
