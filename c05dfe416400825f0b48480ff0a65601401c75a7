@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b38abeb_107f7177",
+        "filename": "notify.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-04-18T11:02:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08557811_640fde17",
+      "range": {
+        "startLine": 181,
+        "startChar": 9,
+        "endLine": 181,
+        "endChar": 41
+      },
+      "revId": "c05dfe416400825f0b48480ff0a65601401c75a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1523bf3_f1a2bcff",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-18T10:05:47Z",
       "side": 1,
       "message": "Maybe add a template link here as well to file a P0 ticket in the Infra\u003eV8 component?",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 16
+      },
+      "revId": "c05dfe416400825f0b48480ff0a65601401c75a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d798428_0348cf48",
+        "filename": "notify.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-04-18T11:02:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1523bf3_f1a2bcff",
       "range": {
         "startLine": 190,
         "startChar": 0,
