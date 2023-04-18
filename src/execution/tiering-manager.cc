@@ -155,15 +155,15 @@ bool TiersUpToMaglev(base::Optional<CodeKind> code_kind) {
   return code_kind.has_value() && TiersUpToMaglev(code_kind.value());
 }
 
-int InterruptBudgetFor(base::Optional<CodeKind> code_kind,
-                       TieringState tiering_state, int bytecode_length) {
+int InvocationCountFor(base::Optional<CodeKind> code_kind,
+                       TieringState tiering_state) {
   if (IsRequestTurbofan(tiering_state) ||
       (code_kind.has_value() && code_kind.value() == CodeKind::TURBOFAN)) {
-    return v8_flags.invocation_count_for_osr * bytecode_length;
+    return v8_flags.invocation_count_for_osr;
   }
   return TiersUpToMaglev(code_kind) && tiering_state == TieringState::kNone
-             ? v8_flags.invocation_count_for_maglev * bytecode_length
-             : v8_flags.invocation_count_for_turbofan * bytecode_length;
+             ? v8_flags.invocation_count_for_maglev
+             : v8_flags.invocation_count_for_turbofan;
 }
 
 }  // namespace
@@ -171,21 +171,22 @@ int InterruptBudgetFor(base::Optional<CodeKind> code_kind,
 // static
 int TieringManager::InterruptBudgetFor(Isolate* isolate, JSFunction function) {
   DCHECK(function.shared().is_compiled());
-  const int bytecode_length =
-      function.shared().GetBytecodeArray(isolate).length();
   if (function.has_feedback_vector()) {
-    if (bytecode_length > v8_flags.max_optimized_bytecode_size) {
+    if (function.shared().GetBytecodeArray(isolate).length() >
+        v8_flags.max_optimized_bytecode_size) {
       // Decrease times of interrupt budget underflow, the reason of not setting
       // to INT_MAX is the interrupt budget may overflow when doing add
       // operation for forward jump.
       return INT_MAX / 2;
     }
-    return ::i::InterruptBudgetFor(function.GetActiveTier(),
-                                   function.tiering_state(), bytecode_length);
+    return ::i::InvocationCountFor(function.GetActiveTier(),
+                                   function.tiering_state()) *
+           v8_flags.return_weight;
   }
 
   DCHECK(!function.has_feedback_vector());
-  return bytecode_length * v8_flags.invocation_count_for_feedback_allocation;
+  return v8_flags.invocation_count_for_feedback_allocation *
+         v8_flags.return_weight;
 }
 
 namespace {
@@ -325,15 +326,13 @@ void TieringManager::NotifyICChanged(FeedbackVector vector) {
                            : CodeKind::INTERPRETED_FUNCTION;
   OptimizationDecision decision = ShouldOptimize(vector, code_kind);
   if (decision.should_optimize()) {
-    SharedFunctionInfo shared = vector.shared_function_info();
-    int bytecode_length = shared.GetBytecodeArray(isolate_).length();
     FeedbackCell cell = vector.parent_feedback_cell();
     int invocations = v8_flags.minimum_invocations_after_ic_update;
-    int bytecodes = std::min(bytecode_length, (kMaxInt >> 1) / invocations);
-    int new_budget = invocations * bytecodes;
+    int new_budget = invocations * v8_flags.return_weight;
     int current_budget = cell.interrupt_budget();
     if (new_budget > current_budget) {
       if (v8_flags.trace_opt_verbose) {
+        SharedFunctionInfo shared = vector.shared_function_info();
         PrintF("[delaying optimization of %s, IC changed]\n",
                shared.DebugNameCStr().get());
       }
