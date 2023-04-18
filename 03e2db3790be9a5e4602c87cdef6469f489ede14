@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6542a8_e06c82a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-18T10:31:12Z",
+      "side": 1,
+      "message": "thanks for the review.\n\n+jakob to stamp snapshot/read-only-serializer.cc\n\ndinfuehr : Note that I removed the `old_allow_create_smaller_space_` option after your review. I noticed it is no longer necessary, after I changed the CL to only apply on non-debug builds. The reason for that change was that debug builds come with a variety of different r/o space sizes depending on the actual build configuration.",
+      "revId": "03e2db3790be9a5e4602c87cdef6469f489ede14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

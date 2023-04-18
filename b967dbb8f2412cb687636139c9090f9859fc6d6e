@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b39edf87_ad672342",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-18T10:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5631edd_90be4b59",
+      "revId": "b967dbb8f2412cb687636139c9090f9859fc6d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f35ca1dc_3bc00504",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 19
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8453a178_3299278d",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-18T10:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe665c77_989452b1",
+      "revId": "b967dbb8f2412cb687636139c9090f9859fc6d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f664a770_a51fe9ea",
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3231e7fd_8d645ecc",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-18T10:31:12Z",
+      "side": 1,
+      "message": "Thanks for the reminder.\n\nActually, it seems I already did this on an earlier CL by accident, since the new ReadOnlyHeapImageDeserializer always allocates full pages. But I made it now explicit by also not shrinking the pages upon serialization.",
+      "parentUuid": "f664a770_a51fe9ea",
+      "revId": "b967dbb8f2412cb687636139c9090f9859fc6d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b41e6bd_f31d6e10",
@@ -99,6 +153,24 @@
       "writtenOn": "2023-04-18T06:39:04Z",
       "side": 1,
       "message": "Nit: contiguous",
+      "revId": "b967dbb8f2412cb687636139c9090f9859fc6d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cdfd22d_c02f1e6e",
+        "filename": "src/heap/read-only-spaces.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-18T10:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b41e6bd_f31d6e10",
       "revId": "b967dbb8f2412cb687636139c9090f9859fc6d6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
