@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b4f187_dda383ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-18T15:50:33Z",
+      "side": 1,
+      "message": "ptal.\n\nTo me it wasn\u0027t immediately obvious that available sizes are inaccurate so I think it\u0027s worth documenting in the output.",
+      "revId": "e25782d7a658ca74b261788bc259edb38c5bbf28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
