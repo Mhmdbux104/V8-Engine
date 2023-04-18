@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5631edd_90be4b59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-04-18T06:39:04Z",
+      "side": 1,
+      "message": "Please mention here that `IsReadOnlySpace` is just `object \u003c kConstant` and we don\u0027t need to load from the page header.",
+      "revId": "b967dbb8f2412cb687636139c9090f9859fc6d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f35ca1dc_3bc00504",
@@ -14,6 +31,74 @@
       "writtenOn": "2023-04-17T09:37:40Z",
       "side": 1,
       "message": "ptal",
+      "revId": "b967dbb8f2412cb687636139c9090f9859fc6d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed7683a1_cdf6c549",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-04-18T06:39:04Z",
+      "side": 1,
+      "message": "Cool, thanks a lot for implementing! LGTM",
+      "revId": "b967dbb8f2412cb687636139c9090f9859fc6d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe665c77_989452b1",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-04-18T06:39:04Z",
+      "side": 1,
+      "message": "Does it make sense to check something like `CHECK_EQ(page-\u003eaddress(), cage_base + i * BasicMemoryChunk::kPageSize)` holds? Just to guarantee that pages are always allocated contiguously and as documentation?",
+      "revId": "b967dbb8f2412cb687636139c9090f9859fc6d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f664a770_a51fe9ea",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-04-18T06:39:04Z",
+      "side": 1,
+      "message": "I believe we briefly talked about this. Should we update `ShrinkToHighWaterMark()` such that it does not release partial pages?",
+      "revId": "b967dbb8f2412cb687636139c9090f9859fc6d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b41e6bd_f31d6e10",
+        "filename": "src/heap/read-only-spaces.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-04-18T06:39:04Z",
+      "side": 1,
+      "message": "Nit: contiguous",
       "revId": "b967dbb8f2412cb687636139c9090f9859fc6d6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
