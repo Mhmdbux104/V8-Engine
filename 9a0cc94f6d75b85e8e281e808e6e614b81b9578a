@@ -86,6 +86,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d46c14d_5313e35a",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-18T11:42:49Z",
+      "side": 1,
+      "message": "Never mind, this comment doesn\u0027t make sense :) all good.",
+      "parentUuid": "7898959e_84906ac8",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67d6cb33_5a56aa43",
