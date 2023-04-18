@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e29b09dc_6eb342f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-04-18T11:58:40Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "0e894de52a5d4783f1b5005c00142a34368780d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3f34597_0f8eeef8",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-04-18T11:58:40Z",
+      "side": 1,
+      "message": "Please drop this (it\u0027s likely an editing leftover anyway, considering that line 1857 achieves the same). It\u0027s better style not to touch outparams when the return value is `false`.",
+      "range": {
+        "startLine": 1848,
+        "startChar": 24,
+        "endLine": 1848,
+        "endChar": 36
+      },
+      "revId": "0e894de52a5d4783f1b5005c00142a34368780d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
