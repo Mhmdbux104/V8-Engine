@@ -70,6 +70,7 @@
 #include "src/compiler/node-observer.h"
 #include "src/compiler/node-origin-table.h"
 #include "src/compiler/osr.h"
+#include "src/compiler/pair-load-store-reducer.h"
 #include "src/compiler/phase.h"
 #include "src/compiler/pipeline-statistics.h"
 #include "src/compiler/redundancy-elimination.h"
@@ -2100,7 +2101,6 @@ struct MachineOperatorOptimizationPhase {
     ValueNumberingReducer value_numbering(temp_zone, data->graph()->zone());
     MachineOperatorReducer machine_reducer(&graph_reducer, data->jsgraph(),
                                            signalling_nan_propagation);
-
     AddReducer(data, &graph_reducer, &machine_reducer);
     AddReducer(data, &graph_reducer, &value_numbering);
     graph_reducer.ReduceGraph();
@@ -2124,10 +2124,22 @@ struct DecompressionOptimizationPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(DecompressionOptimization)
 
   void Run(PipelineData* data, Zone* temp_zone) {
-    if (!COMPRESS_POINTERS_BOOL) return;
-    DecompressionOptimizer decompression_optimizer(
-        temp_zone, data->graph(), data->common(), data->machine());
-    decompression_optimizer.Reduce();
+    if (COMPRESS_POINTERS_BOOL) {
+      DecompressionOptimizer decompression_optimizer(
+          temp_zone, data->graph(), data->common(), data->machine());
+      decompression_optimizer.Reduce();
+    }
+
+    if (data->machine()->SupportsLoadStorePairs()) {
+      GraphReducer graph_reducer(temp_zone, data->graph(),
+                                 &data->info()->tick_counter(), data->broker(),
+                                 data->jsgraph()->Dead(),
+                                 data->observe_node_manager());
+      PairLoadStoreReducer pair_load_store_reducer(
+          &graph_reducer, data->jsgraph(), data->isolate());
+      AddReducer(data, &graph_reducer, &pair_load_store_reducer);
+      graph_reducer.ReduceGraph();
+    }
   }
 };
 

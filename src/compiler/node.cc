@@ -293,6 +293,12 @@ int Node::UseCount() const {
   return use_count;
 }
 
+bool Node::HasSingleUse() const {
+  const Use* use = first_use_;
+  if (!use) return false;
+  return !use->next;
+}
+
 int Node::BranchUseCount() const {
   int use_count = 0;
   for (Use* use = first_use_; use; use = use->next) {
