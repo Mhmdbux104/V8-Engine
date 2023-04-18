@@ -10,15 +10,34 @@
 #include "include/v8-exception.h"
 #include "include/v8-regexp.h"
 #include "src/inspector/protocol/Runtime.h"
+#include "src/inspector/string-16.h"
 #include "src/inspector/v8-value-utils.h"
 
 namespace v8_inspector {
-class V8WebDriverSerializer {
+
+class V8InternalIdTracker {
+ public:
+  V8_EXPORT bool Get(v8::Isolate* isolate, v8::Local<v8::Value> v8_value,
+                     v8_inspector::String16* internal_id);
+
+  V8_EXPORT void Set(v8::Isolate* isolate, v8::Local<v8::Value> v8_value,
+                     protocol::Runtime::WebDriverValue* protocol_value);
+
+  V8_EXPORT explicit V8InternalIdTracker(v8::Isolate* isolate);
+
+ private:
+  v8::Isolate* isolate_;
+};
+
+class V8DeepSerializer {
  public:
   static std::unique_ptr<protocol::Runtime::WebDriverValue> serializeV8Value(
       v8::Local<v8::Object> value, v8::Local<v8::Context> context,
-      int max_depth);
+      int max_depth, V8InternalIdTracker* internal_id_tracker);
+
+  V8_EXPORT explicit V8DeepSerializer(v8::Isolate* isolate);
 };
+
 }  // namespace v8_inspector
 
 #endif  // V8_INSPECTOR_V8_WEBDRIVER_SERIALIZER_H_
