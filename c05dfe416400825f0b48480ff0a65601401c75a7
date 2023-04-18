@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08557811_640fde17",
+        "filename": "notify.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-04-18T10:05:47Z",
+      "side": 1,
+      "message": "Do we want to notify all potential sheriffs?\n\nMaybe notify the active sheriffs only, which\u0027d be\n\nEMEA: v8-waterfall-sheriff@grotations.appspotmail.com\nMTV: mtv-sf-v8-sheriff@grotations.appspotmail.com",
+      "range": {
+        "startLine": 181,
+        "startChar": 9,
+        "endLine": 181,
+        "endChar": 41
+      },
+      "revId": "c05dfe416400825f0b48480ff0a65601401c75a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1523bf3_f1a2bcff",
+        "filename": "notify.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-04-18T10:05:47Z",
+      "side": 1,
+      "message": "Maybe add a template link here as well to file a P0 ticket in the Infra\u003eV8 component?",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 16
+      },
+      "revId": "c05dfe416400825f0b48480ff0a65601401c75a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
