@@ -82,6 +82,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e60763ce_648051e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-04-18T19:35:28Z",
+      "side": 1,
+      "message": "I\u0027ll send a new patchset addressing all the comments and suggestions, thanks for taking the time here explaining things \u003c3",
+      "revId": "cd085e6593236f1ac942c01c6dcef7881c28ef19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2087e158_b3e61760",
@@ -155,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f727e847_fc5f54f6",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-04-18T19:35:28Z",
+      "side": 1,
+      "message": "It makes total sense! Thanks for the information; I\u0027ll update this one",
+      "parentUuid": "5ce2117e_13814ecd",
+      "range": {
+        "startLine": 1918,
+        "startChar": 40,
+        "endLine": 1918,
+        "endChar": 57
+      },
+      "revId": "cd085e6593236f1ac942c01c6dcef7881c28ef19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5778d527_cd964bae",
         "filename": "src/runtime/runtime-internal.cc",
         "patchSetId": 9
@@ -214,6 +255,30 @@
       "side": 1,
       "message": "Sorry, I might not understand it properly. Why can\u0027t we do it the same way the other exceptions work in `ReduceJSGetIterator`? I mean using the `Runtime_ThrowIteratorError` (with undefined) and then have a `IfException` projection to handle it?",
       "parentUuid": "462f9064_ac56f8f2",
+      "range": {
+        "startLine": 552,
+        "startChar": 17,
+        "endLine": 552,
+        "endChar": 56
+      },
+      "revId": "cd085e6593236f1ac942c01c6dcef7881c28ef19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2948ac20_7e5ce287",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-04-18T19:35:28Z",
+      "side": 1,
+      "message": "Totally. I\u0027ll give it a try! Thanks for the review again!",
+      "parentUuid": "8e30ba1c_98cd2b51",
       "range": {
         "startLine": 552,
         "startChar": 17,
