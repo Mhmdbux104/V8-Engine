@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f15d238_6a0bfce2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-18T08:33:20Z",
+      "side": 1,
+      "message": "Going by line count, this is the real CL, not a drive-by :D",
+      "revId": "c8051fc0522f7ab5c49fcb943721d91355c014f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b418792_060cd25c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-18T08:33:20Z",
+      "side": 1,
+      "message": "imo it\u0027d be nice to refactor these to be arg_reg_0/1/2/3 at some point since we use 0-based indexing pretty much everywhere.",
+      "revId": "c8051fc0522f7ab5c49fcb943721d91355c014f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e64accb0_369fc985",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-18T08:33:20Z",
+      "side": 1,
+      "message": "Would you mind splitting out the simple IsolateData change from the builtin refactor? I think it\u0027s worth reviewing them separately.",
+      "revId": "c8051fc0522f7ab5c49fcb943721d91355c014f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da51b207_4d1846a8",
+        "filename": "src/execution/thread-local-top.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-18T08:33:20Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "c8051fc0522f7ab5c49fcb943721d91355c014f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
