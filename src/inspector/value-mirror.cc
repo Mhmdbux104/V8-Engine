@@ -469,7 +469,8 @@ class PrimitiveValueMirror final : public ValueMirror {
   }
 
   std::unique_ptr<protocol::Runtime::WebDriverValue> buildWebDriverValue(
-      v8::Local<v8::Context> context, int max_depth) const override {
+      v8::Local<v8::Context> context, int max_depth,
+      V8InternalIdTracker* internal_id_tracker) const override {
     // https://w3c.github.io/webdriver-bidi/#data-types-protocolValue-primitiveProtocolValue-serialization
 
     if (m_value->IsUndefined()) {
@@ -555,7 +556,8 @@ class NumberMirror final : public ValueMirror {
   }
 
   std::unique_ptr<protocol::Runtime::WebDriverValue> buildWebDriverValue(
-      v8::Local<v8::Context> context, int max_depth) const override {
+      v8::Local<v8::Context> context, int max_depth,
+      V8InternalIdTracker* internal_id_tracker) const override {
     // https://w3c.github.io/webdriver-bidi/#data-types-protocolValue-primitiveProtocolValue-serialization
     std::unique_ptr<protocol::Runtime::WebDriverValue> result =
         protocol::Runtime::WebDriverValue::create()
@@ -632,7 +634,8 @@ class BigIntMirror final : public ValueMirror {
   v8::Local<v8::Value> v8Value() const override { return m_value; }
 
   std::unique_ptr<protocol::Runtime::WebDriverValue> buildWebDriverValue(
-      v8::Local<v8::Context> context, int max_depth) const override {
+      v8::Local<v8::Context> context, int max_depth,
+      V8InternalIdTracker* internal_id_tracker) const override {
     // https://w3c.github.io/webdriver-bidi/#data-types-protocolValue-primitiveProtocolValue-serialization
 
     v8::Local<v8::String> string_value =
@@ -694,7 +697,8 @@ class SymbolMirror final : public ValueMirror {
   v8::Local<v8::Value> v8Value() const override { return m_symbol; }
 
   std::unique_ptr<protocol::Runtime::WebDriverValue> buildWebDriverValue(
-      v8::Local<v8::Context> context, int max_depth) const override {
+      v8::Local<v8::Context> context, int max_depth,
+      V8InternalIdTracker* internal_id_tracker) const override {
     // https://w3c.github.io/webdriver-bidi/#data-types-protocolValue-RemoteValue-serialization
     return protocol::Runtime::WebDriverValue::create()
         .setType(protocol::Runtime::WebDriverValue::TypeEnum::Symbol)
@@ -746,7 +750,8 @@ class LocationMirror final : public ValueMirror {
   v8::Local<v8::Value> v8Value() const override { return m_value; }
 
   std::unique_ptr<protocol::Runtime::WebDriverValue> buildWebDriverValue(
-      v8::Local<v8::Context> context, int max_depth) const override {
+      v8::Local<v8::Context> context, int max_depth,
+      V8InternalIdTracker* internal_id_tracker) const override {
     return protocol::Runtime::WebDriverValue::create()
         .setType(protocol::Runtime::WebDriverValue::TypeEnum::Object)
         .build();
@@ -830,7 +835,8 @@ class FunctionMirror final : public ValueMirror {
   }
 
   std::unique_ptr<protocol::Runtime::WebDriverValue> buildWebDriverValue(
-      v8::Local<v8::Context> context, int max_depth) const override {
+      v8::Local<v8::Context> context, int max_depth,
+      V8InternalIdTracker* internal_id_tracker) const override {
     // https://w3c.github.io/webdriver-bidi/#data-types-protocolValue-RemoteValue-serialization
     return protocol::Runtime::WebDriverValue::create()
         .setType(protocol::Runtime::WebDriverValue::TypeEnum::Function)
@@ -1125,7 +1131,8 @@ class ObjectMirror final : public ValueMirror {
   }
 
   std::unique_ptr<protocol::Runtime::WebDriverValue> buildWebDriverValue(
-      v8::Local<v8::Context> context, int max_depth) const override {
+      v8::Local<v8::Context> context, int max_depth,
+      V8InternalIdTracker* internal_id_tracker) const override {
     // https://w3c.github.io/webdriver-bidi/#data-types-protocolValue-RemoteValue-serialization
 
     // Check if embedder implemented custom serialization.
@@ -1151,7 +1158,8 @@ class ObjectMirror final : public ValueMirror {
     }
 
     // No embedder-implemented serialization. Serialize as V8 Object.
-    return V8WebDriverSerializer::serializeV8Value(m_value, context, max_depth);
+    return V8DeepSerializer::serializeV8Value(m_value, context, max_depth,
+                                              std::move(internal_id_tracker));
   }
 
  private:
