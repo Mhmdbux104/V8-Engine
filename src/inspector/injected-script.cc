@@ -31,6 +31,7 @@
 #include "src/inspector/injected-script.h"
 
 #include <cmath>
+#include <memory>
 #include <unordered_set>
 
 #include "../../third_party/inspector_protocol/crdtp/json.h"
@@ -50,6 +51,7 @@
 #include "src/inspector/v8-inspector-session-impl.h"
 #include "src/inspector/v8-stack-trace-impl.h"
 #include "src/inspector/v8-value-utils.h"
+#include "src/inspector/v8-webdriver-serializer.h"
 #include "src/inspector/value-mirror.h"
 
 namespace v8_inspector {
@@ -622,9 +624,13 @@ Response InjectedScript::wrapObjectMirror(
     if (customPreview) (*result)->setCustomPreview(std::move(customPreview));
   }
   if (wrapMode == WrapMode::kGenerateWebDriverValue) {
-    int maxDepth = 1;
+    int maxDepth = 99;
+
+    V8InternalIdTracker internalIdTracker{context->GetIsolate()};
+
     std::unique_ptr<protocol::Runtime::WebDriverValue> webDriverValue =
-        mirror.buildWebDriverValue(context, maxDepth);
+        mirror.buildWebDriverValue(context, maxDepth, &internalIdTracker);
+    // TODO dispose `internalIdTracker`.
     if (!response.IsSuccess()) return response;
     (*result)->setWebDriverValue(std::move(webDriverValue));
   }
