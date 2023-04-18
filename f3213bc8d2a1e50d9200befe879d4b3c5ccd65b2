@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3b21109_7dc8222f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-04-18T12:17:38Z",
+      "side": 1,
+      "message": "Nit: This can return std::optional\u003csize_t\u003e\n\nand below would look like\n\nwhile (auto index \u003d GetNextUnitIndex()) {\n  ...\n}\n\nand\n\nif ((index \u003d GetNextUnitIndex()) !\u003d std::nullopt) return;",
+      "range": {
+        "startLine": 1847,
+        "startChar": 2,
+        "endLine": 1847,
+        "endChar": 44
+      },
+      "revId": "f3213bc8d2a1e50d9200befe879d4b3c5ccd65b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a91120a_3a0a5020",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-04-18T12:17:38Z",
+      "side": 1,
+      "message": "I can see this causing a race (probably benign):\n- Thread A already runs a unit\n- Thread B calls FlushRemainingUnits and gets undone_units\n- Thread A finishes its unit and calls CompleteUnit() which decrements outstanding_units_\n- Thread B subtract outstanding_units_, which ends up being -1\n\nMaybe we could outstanding_units_.store(0), (we can still compare that the previous_outstanding_units is \u003c\u003d undone_units)",
+      "range": {
+        "startLine": 1877,
+        "startChar": 4,
+        "endLine": 1883,
+        "endChar": 78
+      },
+      "revId": "f3213bc8d2a1e50d9200befe879d4b3c5ccd65b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
