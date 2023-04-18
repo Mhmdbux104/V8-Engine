@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e1b7006_25264012",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-18T11:42:59Z",
+      "side": 1,
+      "message": "Good catch re `InstructionStartOf(static_cast\u003cBuiltin\u003e(0))`! We should have used `RawCode()` here instead - the same value we use as a base for `EmbeddedData::InstructionStartOf()` computations.\n\nThe same issue applies to line 18. Actually given that `RawCodeOffset()` is always zero, maybe we can drop the first check completely.",
+      "parentUuid": "bcba12c3_49e57551",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7898959e_84906ac8",
         "filename": "src/snapshot/embedded/embedded-data.cc",
         "patchSetId": 11
@@ -99,6 +117,24 @@
       "writtenOn": "2023-04-18T11:42:49Z",
       "side": 1,
       "message": "Never mind, this comment doesn\u0027t make sense :) all good.",
+      "parentUuid": "7898959e_84906ac8",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b87b9ec0_c4e91566",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-18T11:42:59Z",
+      "side": 1,
+      "message": "See similar explanation here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/base/region-allocator.cc;l\u003d57?q\u003dfile:region-allo\u0026ss\u003dchromium",
       "parentUuid": "7898959e_84906ac8",
       "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -204,6 +240,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7367e4aa_417997af",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-18T11:42:59Z",
+      "side": 1,
+      "message": "There\u0027s a similar use case here with a comment: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/base/region-allocator.cc;l\u003d57?q\u003dfile:region-allo\u0026ss\u003dchromium",
+      "parentUuid": "7484ae9d_276c0136",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a77eb85_d56c87a5",
         "filename": "src/snapshot/embedded/embedded-data.h",
         "patchSetId": 11
@@ -215,6 +269,24 @@
       "writtenOn": "2023-04-18T10:53:46Z",
       "side": 1,
       "message": "Let\u0027s please pick a better name. BuiltinMapping? ReorderedBuiltinMapping?",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80f9b1b_e0a34af6",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-18T11:42:59Z",
+      "side": 1,
+      "message": "BuiltinLookupTable?",
+      "parentUuid": "3a77eb85_d56c87a5",
       "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
