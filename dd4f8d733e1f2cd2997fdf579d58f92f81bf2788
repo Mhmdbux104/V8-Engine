@@ -46,6 +46,30 @@
       },
       "revId": "dd4f8d733e1f2cd2997fdf579d58f92f81bf2788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76aa366f_876dde4b",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-04-18T09:29:00Z",
+      "side": 0,
+      "message": "So what about that? Do we not need this anymore? I think we do, no? Are you going to add it again?",
+      "parentUuid": "cd5e5e7c_011343d5",
+      "range": {
+        "startLine": 1917,
+        "startChar": 4,
+        "endLine": 1918,
+        "endChar": 67
+      },
+      "revId": "dd4f8d733e1f2cd2997fdf579d58f92f81bf2788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
