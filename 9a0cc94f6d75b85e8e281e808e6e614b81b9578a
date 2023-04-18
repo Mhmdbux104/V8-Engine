@@ -35,6 +35,74 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc59be7_d5c5c22d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-18T10:53:46Z",
+      "side": 1,
+      "message": "A few comments below. In general I\u0027d like to settle on clear terms and descriptions for concepts related to reordered builtins.",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcba12c3_49e57551",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-18T10:53:46Z",
+      "side": 1,
+      "message": "Not sure I understand.. does InstructionStartOf(x) now relate to the actual builtin `x`, or the x\u0027th builtin after reordering? If the latter, all the names no longer fit and we\u0027d have to update them. Also we wouldn\u0027t pass in a Builtin id, but just an int index.",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7898959e_84906ac8",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-18T10:53:46Z",
+      "side": 1,
+      "message": "Why upper_bound/instruction_end vs. lower_bound/instruction_start?",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d6cb33_5a56aa43",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-18T10:53:46Z",
+      "side": 1,
+      "message": ".._embedded_data",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e37df5c6_b684ca69",
@@ -54,6 +122,132 @@
         "endLine": 144,
         "endChar": 16
       },
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c122a996_0e674f5d",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-18T10:53:46Z",
+      "side": 1,
+      "message": "Also a consistent name.. see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/snapshot/embedded/embedded-data.h;l\u003d239;drc\u003d42a199904a885372ab46a15d124cda8c0b619cc1.",
+      "parentUuid": "e37df5c6_b684ca69",
+      "range": {
+        "startLine": 144,
+        "startChar": 9,
+        "endLine": 144,
+        "endChar": 16
+      },
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb63636b_b805b23a",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-18T10:53:46Z",
+      "side": 1,
+      "message": "const",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7484ae9d_276c0136",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-18T10:53:46Z",
+      "side": 1,
+      "message": "Please explain in more detail what this is and how it\u0027s used. Why store the \u0027end offset\u0027 (and not start)? How does the builtin_id mapping work?",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a77eb85_d56c87a5",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-18T10:53:46Z",
+      "side": 1,
+      "message": "Let\u0027s please pick a better name. BuiltinMapping? ReorderedBuiltinMapping?",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b2eb1d_3c059597",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-18T10:53:46Z",
+      "side": 1,
+      "message": "field",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce725bb_36d6d753",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-18T10:53:46Z",
+      "side": 1,
+      "message": "Assuming we keep this, please explain that it\u0027s a copy of `LayoutDescription[builtin_id].instruction_offset + length`.",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c98811_9932822b",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-18T10:53:46Z",
+      "side": 1,
+      "message": "Let\u0027s define what \u0027builtin id order\u0027 and \u0027embedded snapshot order\u0027 mean, in a paragraph above this layout description.",
       "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
