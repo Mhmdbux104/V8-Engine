@@ -198,6 +198,30 @@
       },
       "revId": "cd085e6593236f1ac942c01c6dcef7881c28ef19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e30ba1c_98cd2b51",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-04-18T10:25:03Z",
+      "side": 1,
+      "message": "Sorry, I might not understand it properly. Why can\u0027t we do it the same way the other exceptions work in `ReduceJSGetIterator`? I mean using the `Runtime_ThrowIteratorError` (with undefined) and then have a `IfException` projection to handle it?",
+      "parentUuid": "462f9064_ac56f8f2",
+      "range": {
+        "startLine": 552,
+        "startChar": 17,
+        "endLine": 552,
+        "endChar": 56
+      },
+      "revId": "cd085e6593236f1ac942c01c6dcef7881c28ef19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
