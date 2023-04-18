@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cddcc78d_3fca81c6",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1524704
+      },
+      "writtenOn": "2023-04-18T09:28:27Z",
+      "side": 1,
+      "message": "DeepSerializationInternalIdTracker knownObjects{context-\u003eGetIsolate()};",
+      "revId": "774d9f9b7f6b0a3f52d61c26bb6c9c11e128983d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ecfa457_2ca2ef70",
+        "filename": "src/inspector/v8-webdriver-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1524704
+      },
+      "writtenOn": "2023-04-18T09:28:27Z",
+      "side": 1,
+      "message": "You are copying known_objects with each recursion. Is it intended?\nI suspect that it is not (basing on the logic of its use below). Use reference instead?",
+      "revId": "774d9f9b7f6b0a3f52d61c26bb6c9c11e128983d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
