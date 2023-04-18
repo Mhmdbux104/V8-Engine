@@ -377,11 +377,29 @@ Runtime.evaluate
             [0] : keyString1
             [1] : {
                 type : object
+                value : [
+                    [0] : [
+                        [0] : valueObject1
+                        [1] : {
+                            type : number
+                            value : 1
+                        }
+                    ]
+                ]
             }
         ]
         [1] : [
             [0] : {
                 type : object
+                value : [
+                    [0] : [
+                        [0] : keyObject2
+                        [1] : {
+                            type : number
+                            value : 2
+                        }
+                    ]
+                ]
             }
             [1] : {
                 type : string
@@ -392,6 +410,8 @@ Runtime.evaluate
             [0] : keyString3
             [1] : {
                 type : array
+                value : [
+                ]
             }
         ]
     ]
@@ -404,11 +424,29 @@ Runtime.callFunctionOn
             [0] : keyString1
             [1] : {
                 type : object
+                value : [
+                    [0] : [
+                        [0] : valueObject1
+                        [1] : {
+                            type : number
+                            value : 1
+                        }
+                    ]
+                ]
             }
         ]
         [1] : [
             [0] : {
                 type : object
+                value : [
+                    [0] : [
+                        [0] : keyObject2
+                        [1] : {
+                            type : number
+                            value : 2
+                        }
+                    ]
+                ]
             }
             [1] : {
                 type : string
@@ -419,6 +457,8 @@ Runtime.callFunctionOn
             [0] : keyString3
             [1] : {
                 type : array
+                value : [
+                ]
             }
         ]
     ]
@@ -443,6 +483,15 @@ Runtime.evaluate
     value : [
         [0] : {
             type : object
+            value : [
+                [0] : [
+                    [0] : valueObject1
+                    [1] : {
+                        type : number
+                        value : 1
+                    }
+                ]
+            ]
         }
         [1] : {
             type : string
@@ -450,6 +499,8 @@ Runtime.evaluate
         }
         [2] : {
             type : array
+            value : [
+            ]
         }
         [3] : {
             type : undefined
@@ -462,6 +513,15 @@ Runtime.callFunctionOn
     value : [
         [0] : {
             type : object
+            value : [
+                [0] : [
+                    [0] : valueObject1
+                    [1] : {
+                        type : number
+                        value : 1
+                    }
+                ]
+            ]
         }
         [1] : {
             type : string
@@ -469,6 +529,8 @@ Runtime.callFunctionOn
         }
         [2] : {
             type : array
+            value : [
+            ]
         }
         [3] : {
             type : undefined
@@ -531,6 +593,77 @@ Runtime.callFunctionOn
     type : arraybuffer
 }
 
+Running test: Duplicate
+testing expression: (()=>{const foo={bar:'baz'}; return {1: foo, 2: foo}})()
+Runtime.evaluate
+{
+    type : object
+    value : [
+        [0] : [
+            [0] : {
+                type : number
+                value : 1
+            }
+            [1] : {
+                type : object
+                value : [
+                    [0] : [
+                        [0] : bar
+                        [1] : {
+                            type : string
+                            value : baz
+                        }
+                    ]
+                ]
+            }
+        ]
+        [1] : [
+            [0] : {
+                type : number
+                value : 2
+            }
+            [1] : {
+                internalId : SOME_INTERNAL_ID
+                type : object
+            }
+        ]
+    ]
+}
+Runtime.callFunctionOn
+{
+    type : object
+    value : [
+        [0] : [
+            [0] : {
+                type : number
+                value : 1
+            }
+            [1] : {
+                type : object
+                value : [
+                    [0] : [
+                        [0] : bar
+                        [1] : {
+                            type : string
+                            value : baz
+                        }
+                    ]
+                ]
+            }
+        ]
+        [1] : [
+            [0] : {
+                type : number
+                value : 2
+            }
+            [1] : {
+                internalId : SOME_INTERNAL_ID
+                type : object
+            }
+        ]
+    ]
+}
+
 Running test: Object
 testing expression: {nullKey: null, stringKey: 'foo',boolKey: true,numberKey: 123,bigintKey: 123n,symbolKey: Symbol('foo'),functionKey: () => {},arrayKey:[1],undefinedKey:undefined}
 Runtime.evaluate
@@ -587,6 +720,12 @@ Runtime.evaluate
             [0] : arrayKey
             [1] : {
                 type : array
+                value : [
+                    [0] : {
+                        type : number
+                        value : 1
+                    }
+                ]
             }
         ]
         [8] : [
@@ -651,6 +790,12 @@ Runtime.callFunctionOn
             [0] : arrayKey
             [1] : {
                 type : array
+                value : [
+                    [0] : {
+                        type : number
+                        value : 1
+                    }
+                ]
             }
         ]
         [8] : [
@@ -670,6 +815,23 @@ Runtime.evaluate
             [0] : key_level_1
             [1] : {
                 type : object
+                value : [
+                    [0] : [
+                        [0] : key_level_2
+                        [1] : {
+                            type : object
+                            value : [
+                                [0] : [
+                                    [0] : key_level_3
+                                    [1] : {
+                                        type : string
+                                        value : value_level_3
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
             }
         ]
     ]
@@ -682,6 +844,23 @@ Runtime.callFunctionOn
             [0] : key_level_1
             [1] : {
                 type : object
+                value : [
+                    [0] : [
+                        [0] : key_level_2
+                        [1] : {
+                            type : object
+                            value : [
+                                [0] : [
+                                    [0] : key_level_3
+                                    [1] : {
+                                        type : string
+                                        value : value_level_3
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
             }
         ]
     ]
