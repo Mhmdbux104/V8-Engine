@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64bd8a63_4f0c73fc",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-18T12:28:32Z",
+      "side": 1,
+      "message": "I actually had this as the first version locally, but it ended up being more verbose at call sites.",
+      "parentUuid": "b3b21109_7dc8222f",
+      "range": {
+        "startLine": 1847,
+        "startChar": 2,
+        "endLine": 1847,
+        "endChar": 44
+      },
+      "revId": "f3213bc8d2a1e50d9200befe879d4b3c5ccd65b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a91120a_3a0a5020",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-18T12:17:38Z",
       "side": 1,
       "message": "I can see this causing a race (probably benign):\n- Thread A already runs a unit\n- Thread B calls FlushRemainingUnits and gets undone_units\n- Thread A finishes its unit and calls CompleteUnit() which decrements outstanding_units_\n- Thread B subtract outstanding_units_, which ends up being -1\n\nMaybe we could outstanding_units_.store(0), (we can still compare that the previous_outstanding_units is \u003c\u003d undone_units)",
+      "range": {
+        "startLine": 1877,
+        "startChar": 4,
+        "endLine": 1883,
+        "endChar": 78
+      },
+      "revId": "f3213bc8d2a1e50d9200befe879d4b3c5ccd65b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc31ffb_0a27a39b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-18T12:28:32Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be a problem because thread B will leave `outstanding_units_` at `1` in this case. The interleaving you point out is precisely the reason to *not* just drop `outstanding_units_` to `0` but only decrement by the number of units that have not been taken by another thread yet.",
+      "parentUuid": "0a91120a_3a0a5020",
       "range": {
         "startLine": 1877,
         "startChar": 4,
