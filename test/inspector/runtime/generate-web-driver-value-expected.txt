@@ -376,12 +376,32 @@ Runtime.evaluate
         [0] : [
             [0] : keyString1
             [1] : {
+                internalId : SOME_INTERNAL_ID
                 type : object
+                value : [
+                    [0] : [
+                        [0] : valueObject1
+                        [1] : {
+                            type : number
+                            value : 1
+                        }
+                    ]
+                ]
             }
         ]
         [1] : [
             [0] : {
+                internalId : SOME_INTERNAL_ID
                 type : object
+                value : [
+                    [0] : [
+                        [0] : keyObject2
+                        [1] : {
+                            type : number
+                            value : 2
+                        }
+                    ]
+                ]
             }
             [1] : {
                 type : string
@@ -392,6 +412,8 @@ Runtime.evaluate
             [0] : keyString3
             [1] : {
                 type : array
+                value : [
+                ]
             }
         ]
     ]
@@ -403,12 +425,32 @@ Runtime.callFunctionOn
         [0] : [
             [0] : keyString1
             [1] : {
+                internalId : SOME_INTERNAL_ID
                 type : object
+                value : [
+                    [0] : [
+                        [0] : valueObject1
+                        [1] : {
+                            type : number
+                            value : 1
+                        }
+                    ]
+                ]
             }
         ]
         [1] : [
             [0] : {
+                internalId : SOME_INTERNAL_ID
                 type : object
+                value : [
+                    [0] : [
+                        [0] : keyObject2
+                        [1] : {
+                            type : number
+                            value : 2
+                        }
+                    ]
+                ]
             }
             [1] : {
                 type : string
@@ -419,6 +461,8 @@ Runtime.callFunctionOn
             [0] : keyString3
             [1] : {
                 type : array
+                value : [
+                ]
             }
         ]
     ]
@@ -442,7 +486,17 @@ Runtime.evaluate
     type : set
     value : [
         [0] : {
+            internalId : SOME_INTERNAL_ID
             type : object
+            value : [
+                [0] : [
+                    [0] : valueObject1
+                    [1] : {
+                        type : number
+                        value : 1
+                    }
+                ]
+            ]
         }
         [1] : {
             type : string
@@ -450,6 +504,8 @@ Runtime.evaluate
         }
         [2] : {
             type : array
+            value : [
+            ]
         }
         [3] : {
             type : undefined
@@ -461,7 +517,17 @@ Runtime.callFunctionOn
     type : set
     value : [
         [0] : {
+            internalId : SOME_INTERNAL_ID
             type : object
+            value : [
+                [0] : [
+                    [0] : valueObject1
+                    [1] : {
+                        type : number
+                        value : 1
+                    }
+                ]
+            ]
         }
         [1] : {
             type : string
@@ -469,6 +535,8 @@ Runtime.callFunctionOn
         }
         [2] : {
             type : array
+            value : [
+            ]
         }
         [3] : {
             type : undefined
@@ -531,10 +599,104 @@ Runtime.callFunctionOn
     type : arraybuffer
 }
 
+Running test: Duplicate
+testing expression: (()=>{const foo={bar:'baz'}; return {1: foo, 2: foo}})()
+Runtime.evaluate
+{
+    internalId : SOME_INTERNAL_ID
+    type : object
+    value : [
+        [0] : [
+            [0] : {
+                type : number
+                value : 1
+            }
+            [1] : {
+                internalId : SOME_INTERNAL_ID
+                type : object
+                value : [
+                    [0] : [
+                        [0] : bar
+                        [1] : {
+                            type : string
+                            value : baz
+                        }
+                    ]
+                ]
+            }
+        ]
+        [1] : [
+            [0] : {
+                type : number
+                value : 2
+            }
+            [1] : {
+                internalId : SOME_INTERNAL_ID
+                type : object
+                value : [
+                    [0] : [
+                        [0] : bar
+                        [1] : {
+                            type : string
+                            value : baz
+                        }
+                    ]
+                ]
+            }
+        ]
+    ]
+}
+Runtime.callFunctionOn
+{
+    internalId : SOME_INTERNAL_ID
+    type : object
+    value : [
+        [0] : [
+            [0] : {
+                type : number
+                value : 1
+            }
+            [1] : {
+                internalId : SOME_INTERNAL_ID
+                type : object
+                value : [
+                    [0] : [
+                        [0] : bar
+                        [1] : {
+                            type : string
+                            value : baz
+                        }
+                    ]
+                ]
+            }
+        ]
+        [1] : [
+            [0] : {
+                type : number
+                value : 2
+            }
+            [1] : {
+                internalId : SOME_INTERNAL_ID
+                type : object
+                value : [
+                    [0] : [
+                        [0] : bar
+                        [1] : {
+                            type : string
+                            value : baz
+                        }
+                    ]
+                ]
+            }
+        ]
+    ]
+}
+
 Running test: Object
 testing expression: {nullKey: null, stringKey: 'foo',boolKey: true,numberKey: 123,bigintKey: 123n,symbolKey: Symbol('foo'),functionKey: () => {},arrayKey:[1],undefinedKey:undefined}
 Runtime.evaluate
 {
+    internalId : SOME_INTERNAL_ID
     type : object
     value : [
         [0] : [
@@ -587,6 +749,12 @@ Runtime.evaluate
             [0] : arrayKey
             [1] : {
                 type : array
+                value : [
+                    [0] : {
+                        type : number
+                        value : 1
+                    }
+                ]
             }
         ]
         [8] : [
@@ -599,6 +767,7 @@ Runtime.evaluate
 }
 Runtime.callFunctionOn
 {
+    internalId : SOME_INTERNAL_ID
     type : object
     value : [
         [0] : [
@@ -651,6 +820,12 @@ Runtime.callFunctionOn
             [0] : arrayKey
             [1] : {
                 type : array
+                value : [
+                    [0] : {
+                        type : number
+                        value : 1
+                    }
+                ]
             }
         ]
         [8] : [
@@ -664,24 +839,64 @@ Runtime.callFunctionOn
 testing expression: {key_level_1: {key_level_2: {key_level_3: 'value_level_3'}}}
 Runtime.evaluate
 {
+    internalId : SOME_INTERNAL_ID
     type : object
     value : [
         [0] : [
             [0] : key_level_1
             [1] : {
+                internalId : SOME_INTERNAL_ID
                 type : object
+                value : [
+                    [0] : [
+                        [0] : key_level_2
+                        [1] : {
+                            internalId : SOME_INTERNAL_ID
+                            type : object
+                            value : [
+                                [0] : [
+                                    [0] : key_level_3
+                                    [1] : {
+                                        type : string
+                                        value : value_level_3
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
             }
         ]
     ]
 }
 Runtime.callFunctionOn
 {
+    internalId : SOME_INTERNAL_ID
     type : object
     value : [
         [0] : [
             [0] : key_level_1
             [1] : {
+                internalId : SOME_INTERNAL_ID
                 type : object
+                value : [
+                    [0] : [
+                        [0] : key_level_2
+                        [1] : {
+                            internalId : SOME_INTERNAL_ID
+                            type : object
+                            value : [
+                                [0] : [
+                                    [0] : key_level_3
+                                    [1] : {
+                                        type : string
+                                        value : value_level_3
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
             }
         ]
     ]
