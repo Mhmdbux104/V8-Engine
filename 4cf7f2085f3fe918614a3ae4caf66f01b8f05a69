@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "4cf7f2085f3fe918614a3ae4caf66f01b8f05a69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb55b90_05ec16db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-18T11:24:50Z",
+      "side": 1,
+      "message": "LGTM with two minor comments.",
+      "revId": "4cf7f2085f3fe918614a3ae4caf66f01b8f05a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd2ca2dd_b4b533f9",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-18T11:24:50Z",
+      "side": 1,
+      "message": "Unless I\u0027m missing it, I think the mode is explicit in all invocations, so the default value is probably redundant.",
+      "revId": "4cf7f2085f3fe918614a3ae4caf66f01b8f05a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

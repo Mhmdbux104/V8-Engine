@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6958f8d9_a2d1cdc8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5648,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-18T11:24:50Z",
+      "side": 0,
+      "message": "This `DCHECK` was removed. Was this intentional?\nNotice that it was present from lines 5640-5642.",
+      "revId": "8e3a14d53c9d386a5f226145b852116e2f763693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
