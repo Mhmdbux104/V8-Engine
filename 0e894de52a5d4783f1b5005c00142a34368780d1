@@ -39,6 +39,30 @@
       },
       "revId": "0e894de52a5d4783f1b5005c00142a34368780d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "415a4a90_99ed1366",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-18T12:02:30Z",
+      "side": 1,
+      "message": "Ack, this line was the first version, then I moved it down, primarily to avoid assigning two variables in one line.\nFixed.",
+      "parentUuid": "b3f34597_0f8eeef8",
+      "range": {
+        "startLine": 1848,
+        "startChar": 24,
+        "endLine": 1848,
+        "endChar": 36
+      },
+      "revId": "0e894de52a5d4783f1b5005c00142a34368780d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
