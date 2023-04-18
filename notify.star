@@ -172,3 +172,24 @@ v8_notifier(
     ],
     notified_by = ["ci/V8 Linux - vtunejit"],
 )
+
+v8_notifier(
+    name = "branch monitor",
+    on_occurrence = ["FAILURE"],
+    notify_emails = [
+        "v8-infra-alerts@google.com",
+        "v8-waterfall-sheriffs@google.com",
+        "vahl@google.com",
+    ],
+    template = luci.notifier_template(
+        name = "rollwatcher_email",
+        body = """Branch monitor found revision lagging behind
+
+The builder {{.Build.Builder.Builder}} has detected an active V8 branch where a
+revision has remained unrolled into the corresponding Chromium branch for an
+extended period.
+<a href=\"https://ci.chromium.org/b/{{.Build.Id}}\">Build {{.Build.Number}}</a>
+on `{{.Build.EndTime | time}}`
+""",
+    ),
+)
