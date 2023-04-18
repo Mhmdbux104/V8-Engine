@@ -66,6 +66,9 @@ InspectorTest.runAsyncTestSuite([
   async function ArrayBuffer() {
     await testExpression("new ArrayBuffer()");
   },
+  async function Duplicate() {
+    await testExpression("(()=>{const foo={bar:'baz'}; return {1: foo, 2: foo}})()");
+  },
   async function Object() {
     // Object.
     await testExpression("{nullKey: null, stringKey: 'foo',boolKey: true,numberKey: 123,bigintKey: 123n,symbolKey: Symbol('foo'),functionKey: () => {},arrayKey:[1],undefinedKey:undefined}");
