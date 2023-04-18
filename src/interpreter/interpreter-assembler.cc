@@ -1021,8 +1021,7 @@ InterpreterAssembler::CallRuntimeN(TNode<Uint32T> function_id,
                                    const RegListNodePair& args,
                                    int return_count);
 
-TNode<Int32T> InterpreterAssembler::UpdateInterruptBudget(
-    TNode<Int32T> weight) {
+TNode<Int32T> InterpreterAssembler::UpdateInterruptBudget(int weight) {
   TNode<JSFunction> function = CAST(LoadRegister(Register::function_closure()));
   TNode<FeedbackCell> feedback_cell =
       LoadObjectField<FeedbackCell>(function, JSFunction::kFeedbackCellOffset);
@@ -1030,24 +1029,21 @@ TNode<Int32T> InterpreterAssembler::UpdateInterruptBudget(
       feedback_cell, FeedbackCell::kInterruptBudgetOffset);
 
   // Update budget by |weight| and check if it reaches zero.
-  TNode<Int32T> new_budget = Int32Sub(old_budget, weight);
+  TNode<Int32T> new_budget = Int32Sub(old_budget, Int32Constant(weight));
   // Update budget.
   StoreObjectFieldNoWriteBarrier(
       feedback_cell, FeedbackCell::kInterruptBudgetOffset, new_budget);
   return new_budget;
 }
 
-void InterpreterAssembler::DecreaseInterruptBudget(TNode<Int32T> weight) {
+void InterpreterAssembler::DecreaseInterruptBudget(int weight) {
   Comment("[ DecreaseInterruptBudget");
   Label done(this), interrupt_check(this);
 
-  // Assert that the weight is positive.
-  CSA_DCHECK(this, Int32GreaterThanOrEqual(weight, Int32Constant(0)));
+  DCHECK_LE(0, weight);
 
   // Make sure we include the current bytecode in the budget calculation.
-  TNode<Int32T> weight_after_bytecode =
-      Int32Add(weight, Int32Constant(CurrentBytecodeSize()));
-  TNode<Int32T> new_budget = UpdateInterruptBudget(weight_after_bytecode);
+  TNode<Int32T> new_budget = UpdateInterruptBudget(weight);
   Branch(Int32GreaterThanOrEqual(new_budget, Int32Constant(0)), &done,
          &interrupt_check);
 
@@ -1095,7 +1091,7 @@ void InterpreterAssembler::Jump(TNode<IntPtrT> jump_offset) {
 }
 
 void InterpreterAssembler::JumpBackward(TNode<IntPtrT> jump_offset) {
-  DecreaseInterruptBudget(TruncateIntPtrToInt32(jump_offset));
+  DecreaseInterruptBudget(1);
   JumpToOffset(IntPtrSub(BytecodeOffset(), jump_offset));
 }
 
@@ -1320,10 +1316,7 @@ void InterpreterAssembler::UpdateInterruptBudgetOnReturn() {
   // length of the back-edge, so we just have to correct for the non-zero offset
   // of the first bytecode.
 
-  TNode<Int32T> profiling_weight =
-      Int32Sub(TruncateIntPtrToInt32(BytecodeOffset()),
-               Int32Constant(kFirstBytecodeOffset));
-  DecreaseInterruptBudget(profiling_weight);
+  DecreaseInterruptBudget(v8_flags.return_weight);
 }
 
 TNode<Int8T> InterpreterAssembler::LoadOsrState(
@@ -1410,15 +1403,11 @@ void InterpreterAssembler::OnStackReplacement(
 
   BIND(&osr_to_turbofan);
   {
-    TNode<IntPtrT> length =
-        LoadAndUntagFixedArrayBaseLength(BytecodeArrayTaggedPointer());
-    TNode<IntPtrT> weight =
-        IntPtrMul(length, IntPtrConstant(v8_flags.osr_to_tierup));
-    DecreaseInterruptBudget(TruncateWordToInt32(weight));
+    int weight = v8_flags.return_weight * v8_flags.osr_weight;
+    DecreaseInterruptBudget(weight);
     Callable callable = CodeFactory::InterpreterOnStackReplacement(isolate());
     CallStub(callable, context, maybe_target_code.value());
-    UpdateInterruptBudget(
-        Int32Mul(TruncateWordToInt32(weight), Int32Constant(-1)));
+    UpdateInterruptBudget(-weight);
     JumpBackward(relative_jump);
   }
 
