@@ -73,6 +73,30 @@
       },
       "revId": "c137a6686d472869ec8d458041aa2ba7909d8290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a198d0a_d21f2764",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-04-19T08:45:46Z",
+      "side": 1,
+      "message": "edit:\n\n    CHECK_EQ(output[i], (v1[i] \u0026 output[i] | v2[i] \u0026 ~output[i]));",
+      "parentUuid": "2173aef8_5fa2e22e",
+      "range": {
+        "startLine": 1168,
+        "startChar": 0,
+        "endLine": 1175,
+        "endChar": 0
+      },
+      "revId": "c137a6686d472869ec8d458041aa2ba7909d8290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
