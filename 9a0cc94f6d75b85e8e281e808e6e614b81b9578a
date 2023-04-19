@@ -266,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "666f311d_3ec40ed8",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-19T08:43:34Z",
+      "side": 1,
+      "message": "I meant the name (and Igor the return type). Because `ArrayStartOfBuiltinOffset` is a totally different name than was chosen for the struct, and other related methods. They should all match, and stay consistent with existing code, in this case the `LayoutDescription(Builtin builtin)` method. Suggestion:\n\n inline const BuiltinOffsetDescription* BuiltinOffset(int i) const;\n \n.. and at the use site fetch BuiltinOffset(0).",
+      "parentUuid": "b6645c7e_57cfa2a7",
+      "range": {
+        "startLine": 144,
+        "startChar": 9,
+        "endLine": 144,
+        "endChar": 16
+      },
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb63636b_b805b23a",
         "filename": "src/snapshot/embedded/embedded-data.h",
         "patchSetId": 11
@@ -336,6 +360,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "022699e1_b4fffe53",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-19T08:43:34Z",
+      "side": 1,
+      "message": "Ack but I don\u0027t mean to explain the upper_bound use - here, it should be clear to readers what the struct is for.",
+      "parentUuid": "7367e4aa_417997af",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a77eb85_d56c87a5",
         "filename": "src/snapshot/embedded/embedded-data.h",
         "patchSetId": 11
@@ -383,6 +425,24 @@
       "side": 1,
       "message": "Shall we keep consistent with `LayoutDescription`? for example `ReorderedBuiltinDescription`.",
       "parentUuid": "c80f9b1b_e0a34af6",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75cc7258_8e59a3b9",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-19T08:43:34Z",
+      "side": 1,
+      "message": "I don\u0027t think the \u0027Description\u0027 part applies here. We\u0027re not really describing the builtin, rather we are defining the mapping from \u0027reordered_builtin_id\u0027 to \u0027builtin_id\u0027. Hence my naming suggestions above.\n\nActually I think it\u0027d be nice to define a type alias for whenever function signatures refer to reordered indices. `using ReorderedBuiltinIndex \u003d uint32_t;`?",
+      "parentUuid": "5d922039_5778ab54",
       "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -488,6 +548,24 @@
       "side": 1,
       "message": "I added a explanation below this, and I think we should using `uint_32` or `int` as the index for builtins traversal loop which was dependecnt with embedded snapshot order.\n\nI searched for code with `for (Builtin builtin` prefix, I found there may two cases were related to the embedded snapshot order, I add `TODO` at them, I will address them in later CL for enabling reordering builtins, PTAL, if I missed any potential cases please let me know, thanks!",
       "parentUuid": "88c98811_9932822b",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1ccb91d_abbe8276",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-19T08:43:34Z",
+      "side": 1,
+      "message": "Overall I\u0027m concerned we\u0027re adding a lot of confusion between the Builtin enum order and the reordered indices. We should 1) avoid exposing the reordering to the rest of the system, i.e. completely hide reordered indices in embedded-data.cc; and 2) all (private) methods that take reordered indices should clearly say so in their function signatures (see also another comment).",
+      "parentUuid": "461243b0_6101824b",
       "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

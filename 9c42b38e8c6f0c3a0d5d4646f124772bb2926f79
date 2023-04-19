@@ -16,6 +16,57 @@
       "message": "I updated CL, and addressed some comments, PTAL, thanks!",
       "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6f6594b_c40dc52e",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-19T08:43:34Z",
+      "side": 1,
+      "message": "Let\u0027s clarify more:\n\n```\n// The embedded code section stores builtins in the so-called\n// \u0027embedded snapshot order\u0027 which is usually different from the order\n// as defined by the Builtins enum, and determined through an algorithm\n// based on collected execution profiles. The BuiltinOffsetDescription\n// struct maps from the \u0027embedded snapshot order\u0027 to the \u0027builtin id order\u0027\n// and additionally keeps a copy of instruction_end for each builtin\n// since it is convenient for binary search.\n```",
+      "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd4aae3b_dea965fe",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-19T08:43:34Z",
+      "side": 1,
+      "message": "In which order?",
+      "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51e700fd_07b9576f",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-19T08:43:34Z",
+      "side": 1,
+      "message": ".. which is determined according to collected profiles.",
+      "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
