@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8fd95b2_3d9ba61b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-19T10:46:02Z",
+      "side": 1,
+      "message": "TF does it a bit earlier, as part of `JSNativeContextSpecialization::ReduceJSLoadNamed` -- in our case this would be equivalent to doing it directly in `VisitLoadNamedProperty`. Then we should never get to here with constant.prototype, for the `FinalizePropertyAccessInfos` to fail.",
+      "parentUuid": "42252365_d9f498cf",
+      "range": {
+        "startLine": 3097,
+        "startChar": 6,
+        "endLine": 3097,
+        "endChar": 8
+      },
+      "revId": "06d0931c142616a533c5774a2774a0239bd560ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b66cd39_e3d7b74a",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 3
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "It\u0027s just setting it so `ReduceCall` can properly set up a `CallSpeculationScope` again. `CallSpeculationScope` currently checks it\u0027s not nested; and we don\u0027t need the initial info anymore anyway. It seems that (from TF code) the .call feedback is actually used to store whether we need to disable speculation for the called function. This is why I\u0027m passing the speculation mode through; after a test failed (see diff with earlier patch).",
       "parentUuid": "8b66cd39_e3d7b74a",
+      "range": {
+        "startLine": 4810,
+        "startChar": 0,
+        "endLine": 4811,
+        "endChar": 70
+      },
+      "revId": "06d0931c142616a533c5774a2774a0239bd560ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b14fc9_c1469bac",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4811,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-19T10:46:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "489032e3_6c1bd5c8",
       "range": {
         "startLine": 4810,
         "startChar": 0,
@@ -132,6 +180,30 @@
       "side": 1,
       "message": "No, see previously failed test.",
       "parentUuid": "98a98e9f_0ac5ac89",
+      "range": {
+        "startLine": 4817,
+        "startChar": 46,
+        "endLine": 4817,
+        "endChar": 78
+      },
+      "revId": "06d0931c142616a533c5774a2774a0239bd560ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0af357ca_f901bfc8",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4817,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-19T10:46:02Z",
+      "side": 1,
+      "message": "The previously failed test was when you had this unconditionally as Disallow, not Allow -- it might pass with Allow? If not, this LGTM.",
+      "parentUuid": "ac3c9f73_41ea6673",
       "range": {
         "startLine": 4817,
         "startChar": 46,
