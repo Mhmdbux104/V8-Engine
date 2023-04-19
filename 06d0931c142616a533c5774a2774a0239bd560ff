@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42252365_d9f498cf",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-04-19T10:19:33Z",
+      "side": 1,
+      "message": "Added a check for load.\n\nThis matches what TF does, the reason being that FinalizePropertyAccessInfos actually fails for the prototype property. It\u0027s unfortunately quite orthogonal to other properties. We don\u0027t _actually_ look at feedback for constants already here: we load the map from the constant and compute access info based on that. The access info computation is still necessary because it also handles all dependencies for us automatically.\n\nA cleaner solution may be to change PropertyAccessInfo to do the right thing for .prototype as well, but that may be good follow-up cleanup where I\u0027m not 100% certain how this will work. I presume TF didn\u0027t do it for a reason...",
+      "parentUuid": "e1f71313_a6bfaf6f",
+      "range": {
+        "startLine": 3097,
+        "startChar": 6,
+        "endLine": 3097,
+        "endChar": 8
+      },
+      "revId": "06d0931c142616a533c5774a2774a0239bd560ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b66cd39_e3d7b74a",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 3
