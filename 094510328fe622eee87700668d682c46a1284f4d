@@ -16,6 +16,75 @@
       "message": "ptal",
       "revId": "094510328fe622eee87700668d682c46a1284f4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c32769e_12e211e8",
+        "filename": "src/maglev/maglev-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-19T15:15:53Z",
+      "side": 1,
+      "message": "nit: assert smi on the else path",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 4
+      },
+      "revId": "094510328fe622eee87700668d682c46a1284f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a075a09_3b7f5c48",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1965,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-19T15:15:53Z",
+      "side": 1,
+      "message": "note that these won\u0027t elide the branch, maybe we should add a `TryElideBranchForKnownTrue/False` helper?",
+      "range": {
+        "startLine": 1965,
+        "startChar": 6,
+        "endLine": 1965,
+        "endChar": 61
+      },
+      "revId": "094510328fe622eee87700668d682c46a1284f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b237a73_7e132300",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3348,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-19T15:15:53Z",
+      "side": 1,
+      "message": "nit: use the existing `CheckType` enum",
+      "range": {
+        "startLine": 3348,
+        "startChar": 2,
+        "endLine": 3348,
+        "endChar": 6
+      },
+      "revId": "094510328fe622eee87700668d682c46a1284f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
