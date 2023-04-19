@@ -1960,8 +1960,23 @@ void MaglevGraphBuilder::VisitTestReferenceEqual() {
 
 void MaglevGraphBuilder::VisitTestUndetectable() {
   ValueNode* value = GetAccumulatorTagged();
-  if (TryBuildBranchFor<BranchIfUndetectable>({value})) return;
-  SetAccumulator(AddNewNode<TestUndetectable>({value}));
+  if (Constant* constant = value->TryCast<Constant>()) {
+    if (constant->object().map(broker()).is_undetectable()) {
+      SetAccumulator(GetRootConstant(RootIndex::kTrueValue));
+    } else {
+      SetAccumulator(GetRootConstant(RootIndex::kFalseValue));
+    }
+    return;
+  }
+
+  if (CheckType(value, NodeType::kSmi)) {
+    SetAccumulator(GetRootConstant(RootIndex::kFalseValue));
+    return;
+  }
+
+  bool smi_check = !CheckType(value, NodeType::kAnyHeapObject);
+  if (TryBuildBranchFor<BranchIfUndetectable>({value}, smi_check)) return;
+  SetAccumulator(AddNewNode<TestUndetectable>({value}, smi_check));
 }
 
 void MaglevGraphBuilder::VisitTestNull() {

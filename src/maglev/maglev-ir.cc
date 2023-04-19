@@ -4182,12 +4182,12 @@ void BranchIfUndetectable::GenerateCode(MaglevAssembler* masm,
 
   auto* next_block = state.next_block();
   if (next_block == if_true() || next_block != if_false()) {
-    __ JumpIfNotUndetectable(value, scratch, if_false()->label());
+    __ JumpIfNotUndetectable(value, scratch, check_smi(), if_false()->label());
     if (next_block != if_true()) {
       __ Jump(if_true()->label());
     }
   } else {
-    __ JumpIfUndetectable(value, scratch, if_true()->label());
+    __ JumpIfUndetectable(value, scratch, check_smi(), if_true()->label());
   }
 }
 
@@ -4204,7 +4204,8 @@ void TestUndetectable::GenerateCode(MaglevAssembler* masm,
   Register scratch = temps.Acquire();
 
   Label return_false, done;
-  __ JumpIfNotUndetectable(object, scratch, &return_false, Label::kNear);
+  __ JumpIfNotUndetectable(object, scratch, check_smi(), &return_false,
+                           Label::kNear);
 
   __ LoadRoot(return_value, RootIndex::kTrueValue);
   __ Jump(&done, Label::kNear);

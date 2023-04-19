@@ -3338,16 +3338,21 @@ class TestUndetectable : public FixedInputValueNodeT<1, TestUndetectable> {
   using Base = FixedInputValueNodeT<1, TestUndetectable>;
 
  public:
-  explicit TestUndetectable(uint64_t bitfield) : Base(bitfield) {}
+  explicit TestUndetectable(uint64_t bitfield, bool smi_check)
+      : Base(SmiCheckBitField::update(bitfield, smi_check)) {}
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
   Input& value() { return Node::input(0); }
+  bool check_smi() const { return SmiCheckBitField::decode(bitfield()); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  using SmiCheckBitField = NextBitField<bool, 1>;
 };
 
 class TestTypeOf : public FixedInputValueNodeT<1, TestTypeOf> {
@@ -7338,18 +7343,24 @@ class BranchIfUndetectable
   using Base = BranchControlNodeT<1, BranchIfUndetectable>;
 
  public:
-  explicit BranchIfUndetectable(uint64_t bitfield, BasicBlockRef* if_true_refs,
+  explicit BranchIfUndetectable(uint64_t bitfield, bool smi_check,
+                                BasicBlockRef* if_true_refs,
                                 BasicBlockRef* if_false_refs)
-      : Base(bitfield, if_true_refs, if_false_refs) {}
+      : Base(SmiCheckBitField::update(bitfield, smi_check), if_true_refs,
+             if_false_refs) {}
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
   Input& condition_input() { return input(0); }
+  bool check_smi() const { return SmiCheckBitField::decode(bitfield()); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  using SmiCheckBitField = NextBitField<bool, 1>;
 };
 
 class BranchIfJSReceiver : public BranchControlNodeT<1, BranchIfJSReceiver> {

@@ -64,9 +64,11 @@ void MaglevAssembler::LoadDataField(const PolymorphicAccessInfo& access_info,
 }
 
 void MaglevAssembler::JumpIfNotUndetectable(Register object, Register scratch,
-                                            Label* target,
+                                            bool check_smi, Label* target,
                                             Label::Distance distance) {
-  JumpIfSmi(object, target, distance);
+  if (check_smi) {
+    JumpIfSmi(object, target, distance);
+  }
   // For heap objects, check the map's undetectable bit.
   LoadMap(scratch, object);
   LoadByte(scratch, FieldMemOperand(scratch, Map::kBitFieldOffset));
@@ -75,10 +77,12 @@ void MaglevAssembler::JumpIfNotUndetectable(Register object, Register scratch,
 }
 
 void MaglevAssembler::JumpIfUndetectable(Register object, Register scratch,
-                                         Label* target,
+                                         bool check_smi, Label* target,
                                          Label::Distance distance) {
   Label detectable;
-  JumpIfSmi(object, &detectable, Label::kNear);
+  if (check_smi) {
+    JumpIfSmi(object, &detectable, Label::kNear);
+  }
   // For heap objects, check the map's undetectable bit.
   LoadMap(scratch, object);
   LoadByte(scratch, FieldMemOperand(scratch, Map::kBitFieldOffset));
