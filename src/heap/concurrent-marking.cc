@@ -74,7 +74,7 @@ class YoungGenerationConcurrentMarkingVisitor final
       MemoryChunkDataMap* memory_chunk_data)
       : YoungGenerationMarkingVisitorBase<
             YoungGenerationConcurrentMarkingVisitor, ConcurrentMarkingState>(
-            heap->isolate(), worklists_local),
+            heap->isolate(), worklists_local, nullptr),
         marking_state_(heap->isolate(), memory_chunk_data) {}
 
   using YoungGenerationMarkingVisitorBase<
