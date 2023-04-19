@@ -331,8 +331,12 @@ void Isolate::SetEmbeddedBlob(const uint8_t* code, uint32_t code_size,
 
 void Isolate::ClearEmbeddedBlob() {
   CHECK(enable_embedded_blob_refcounting_);
-  CHECK_EQ(embedded_blob_code_, CurrentEmbeddedBlobCode());
-  CHECK_EQ(embedded_blob_code_, StickyEmbeddedBlobCode());
+  // When short builtin calls feature is enabled embedded_blob_code_ might
+  // point to remapped code blob.
+  if (!is_short_builtin_calls_enabled()) {
+    CHECK_EQ(embedded_blob_code_, CurrentEmbeddedBlobCode());
+    CHECK_EQ(embedded_blob_code_, StickyEmbeddedBlobCode());
+  }
   CHECK_EQ(embedded_blob_data_, CurrentEmbeddedBlobData());
   CHECK_EQ(embedded_blob_data_, StickyEmbeddedBlobData());
 
@@ -3964,19 +3968,12 @@ void Isolate::InitializeIsShortBuiltinCallsEnabled() {
     // builtins don't have a memory cost.
     is_short_builtin_calls_enabled_ = true;
 #else
-    // Check if the system has more than 4GB of physical memory by comparing the
-    // old space size with respective threshold value.
-    is_short_builtin_calls_enabled_ = (heap_.MaxOldGenerationSize() >=
-                                       kShortBuiltinCallsOldSpaceSizeThreshold);
-#endif  // defined(V8_OS_ANDROID)
-    // Additionally, enable if there is already a process-wide CodeRange that
-    // has re-embedded builtins.
-    if (COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL) {
-      CodeRange* code_range = CodeRange::GetProcessWideCodeRange();
-      if (code_range && code_range->embedded_blob_code_copy() != nullptr) {
-        is_short_builtin_calls_enabled_ = true;
-      }
-    }
+    // Enable short builtin calls if the system is beefy enough to accept
+    // additional memory overhead caused by remapping.
+    const int64_t threshold = int64_t{kShortBuiltinCallsThresholdInGB} * GB;
+    int64_t physical_memory = base::SysInfo::AmountOfPhysicalMemory();
+    is_short_builtin_calls_enabled_ = physical_memory >= threshold;
+
     if (V8_ENABLE_NEAR_CODE_RANGE_BOOL) {
       // The short builtin calls could still be enabled if allocated code range
       // is close enough to embedded builtins so that the latter could be
@@ -3984,6 +3981,7 @@ void Isolate::InitializeIsShortBuiltinCallsEnabled() {
       is_short_builtin_calls_enabled_ |=
           GetShortBuiltinsCallRegion().contains(heap_.code_region());
     }
+#endif  // defined(V8_OS_ANDROID)
   }
 }
 
@@ -4013,10 +4011,12 @@ void Isolate::TearDownEmbeddedBlob() {
   // Nothing to do in case the blob is embedded into the binary or unset.
   if (StickyEmbeddedBlobCode() == nullptr) return;
 
+  // When short builtin calls feature is enabled embedded_blob_code_ might
+  // point to remapped code blob.
   if (!is_short_builtin_calls_enabled()) {
-    CHECK_EQ(embedded_blob_code(), StickyEmbeddedBlobCode());
-    CHECK_EQ(embedded_blob_data(), StickyEmbeddedBlobData());
+    CHECK_EQ(embedded_blob_code_, StickyEmbeddedBlobCode());
   }
+  CHECK_EQ(embedded_blob_data_, StickyEmbeddedBlobData());
   CHECK_EQ(CurrentEmbeddedBlobCode(), StickyEmbeddedBlobCode());
   CHECK_EQ(CurrentEmbeddedBlobData(), StickyEmbeddedBlobData());
 
