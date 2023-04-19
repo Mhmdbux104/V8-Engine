@@ -24,6 +24,10 @@ struct EphemeronMarking {
   size_t newly_discovered_limit;
 };
 
+static constexpr int kEphemeronTableListSegmentSize = 128;
+using EphemeronTableList =
+    ::heap::base::Worklist<EphemeronHashTable, kEphemeronTableListSegmentSize>;
+
 // The base class for all marking visitors. It implements marking logic with
 // support of bytecode flushing, embedder tracing, weak and references.
 //
@@ -202,8 +206,9 @@ template <typename ConcreteVisitor, typename MarkingState>
 class YoungGenerationMarkingVisitorBase
     : public NewSpaceVisitor<ConcreteVisitor> {
  public:
-  YoungGenerationMarkingVisitorBase(Isolate* isolate,
-                                    MarkingWorklists::Local* worklists_local);
+  YoungGenerationMarkingVisitorBase(
+      Isolate* isolate, MarkingWorklists::Local* worklists_local,
+      EphemeronTableList::Local* ephemeron_tables_local);
 
   ~YoungGenerationMarkingVisitorBase() override {
     DCHECK(local_pretenuring_feedback_.empty());
@@ -228,11 +233,12 @@ class YoungGenerationMarkingVisitorBase
   V8_INLINE int VisitJSArrayBuffer(Map map, JSArrayBuffer object);
   V8_INLINE int VisitJSDataViewOrRabGsabDataView(
       Map map, JSDataViewOrRabGsabDataView object);
-  V8_INLINE int VisitJSTypedArray(Map map, JSTypedArray object);
+  V8_INLINE int VisitEphemeronHashTable(Map map, EphemeronHashTable table);
   V8_INLINE int VisitJSObject(Map map, JSObject object);
   V8_INLINE int VisitJSObjectFast(Map map, JSObject object);
   template <typename T, typename TBodyDescriptor = typename T::BodyDescriptor>
   V8_INLINE int VisitJSObjectSubclass(Map map, T object);
+  V8_INLINE int VisitJSTypedArray(Map map, JSTypedArray object);
 
   V8_INLINE void Finalize();
 
@@ -246,6 +252,7 @@ class YoungGenerationMarkingVisitorBase
 
  private:
   MarkingWorklists::Local* worklists_local_;
+  EphemeronTableList::Local* ephemeron_tables_local_;
   PretenuringHandler* const pretenuring_handler_;
   PretenuringHandler::PretenuringFeedbackMap local_pretenuring_feedback_;
 };
