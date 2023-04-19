@@ -18,6 +18,10 @@
 #include <sys/sysctl.h>
 #endif
 
+#if V8_OS_LINUX
+#include <sys/sysinfo.h>
+#endif
+
 #include <limits>
 
 #include "src/base/logging.h"
@@ -98,6 +102,12 @@ int64_t SysInfo::AmountOfPhysicalMemory() {
 #elif V8_OS_AIX
   int64_t result = sysconf(_SC_AIX_REALMEM);
   return static_cast<int64_t>(result) * 1024L;
+#elif V8_OS_LINUX
+  struct sysinfo sys_info;
+  if (sysinfo(&sys_info) != 0) {
+    return 0;
+  }
+  return static_cast<int64_t>(sys_info.totalram) * sys_info.mem_unit;
 #elif V8_OS_POSIX
   long pages = sysconf(_SC_PHYS_PAGES);    // NOLINT(runtime/int)
   long page_size = sysconf(_SC_PAGESIZE);  // NOLINT(runtime/int)
