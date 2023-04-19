@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba8c81b9_51b02e91",
+        "filename": "src/compiler/pair-load-store-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-19T10:47:47Z",
+      "side": 1,
+      "message": "This is a bit dubious as it converts kCompressed intro kWord32. Relies on the fact that these two have the same implementation (only if there is no write barrier?). I have seen other passes do the same but I wonder why we don\u0027t do this in general and if you have an idea for a check that I could add?",
+      "revId": "7601018a6a69c8a7039ca782085454dcd463cd39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
