@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6881d3b9_1d72081d",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-19T11:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00e649cd_50ad6167",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50ed1077_c7460c77",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-19T08:52:22Z",
       "side": 1,
       "message": "Here and below: `TODO(v8:xxx)`, please create a tracking bug for builtins reordering project: https://bugs.chromium.org/p/v8/issues/entry.",
+      "range": {
+        "startLine": 249,
+        "startChar": 7,
+        "endLine": 249,
+        "endChar": 11
+      },
+      "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c3ef0dd_5fab529a",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-19T11:29:11Z",
+      "side": 1,
+      "message": "I meet `Internal Server Error` when I creat new issue, I suppose there may be some problem inside the server, I will try it latter.",
+      "parentUuid": "50ed1077_c7460c77",
       "range": {
         "startLine": 249,
         "startChar": 7,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a246339_4df4486a",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-19T11:29:11Z",
+      "side": 1,
+      "message": "Thanks for the example! I added it, and I think we could remove the clarification in the line 220 below.",
+      "parentUuid": "a6f6594b_c40dc52e",
+      "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dfd5e8f_32f321ba",
@@ -94,6 +160,30 @@
       "writtenOn": "2023-04-19T08:52:22Z",
       "side": 1,
       "message": "`PadAndAlignCode(length)` to be precise, so that the gap belongs to the previous builtin.",
+      "range": {
+        "startLine": 194,
+        "startChar": 58,
+        "endLine": 194,
+        "endChar": 64
+      },
+      "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78ce126e_70d74896",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-19T11:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dfd5e8f_32f321ba",
       "range": {
         "startLine": 194,
         "startChar": 58,
@@ -123,6 +213,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d5b0365_7334a4d3",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-19T11:29:11Z",
+      "side": 1,
+      "message": "I updated these comment with `layout description of builtin 0` and `instruction stream 0 in snapshot` for the `builtin id order` and `embedded snapshot order`, is it better?",
+      "parentUuid": "aac08457_aa5dbbcf",
+      "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd4aae3b_dea965fe",
         "filename": "src/snapshot/embedded/embedded-data.h",
         "patchSetId": 12
@@ -134,6 +242,24 @@
       "writtenOn": "2023-04-19T08:43:34Z",
       "side": 1,
       "message": "In which order?",
+      "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8664d745_def3f051",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-19T11:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd4aae3b_dea965fe",
       "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -151,6 +277,24 @@
       "writtenOn": "2023-04-19T08:43:34Z",
       "side": 1,
       "message": ".. which is determined according to collected profiles.",
+      "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0806ca_d4e68513",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-19T11:29:11Z",
+      "side": 1,
+      "message": "Removed due to add the clarification above `struct BuiltinOffsetDescription`",
+      "parentUuid": "51e700fd_07b9576f",
       "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

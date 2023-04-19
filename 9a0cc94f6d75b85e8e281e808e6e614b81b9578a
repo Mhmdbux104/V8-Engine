@@ -290,6 +290,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71c5b74d_d4978fc9",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-19T11:29:11Z",
+      "side": 1,
+      "message": "Got it, I will rename it latter after we make a decision for the name of `struct BuiltinOffsetDescription`.",
+      "parentUuid": "666f311d_3ec40ed8",
+      "range": {
+        "startLine": 144,
+        "startChar": 9,
+        "endLine": 144,
+        "endChar": 16
+      },
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb63636b_b805b23a",
         "filename": "src/snapshot/embedded/embedded-data.h",
         "patchSetId": 11
@@ -372,6 +396,24 @@
       "side": 1,
       "message": "Ack but I don\u0027t mean to explain the upper_bound use - here, it should be clear to readers what the struct is for.",
       "parentUuid": "7367e4aa_417997af",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6992ff1_6ad1e671",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-19T11:29:11Z",
+      "side": 1,
+      "message": "Did you mean that we should add some comments here to explain why we use `end offset` instead of `start offset`?",
+      "parentUuid": "022699e1_b4fffe53",
       "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -461,6 +503,24 @@
       "side": 1,
       "message": "In this case Description suffix doesn\u0027t sound right to me.\n`BuiltinLookupEntry` might be another option for the struct name. Jakob, WDYT?",
       "parentUuid": "5d922039_5778ab54",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70ee1fda_0affe57b",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-19T11:29:11Z",
+      "side": 1,
+      "message": "I introduced `ReorderedBuiltinIndex` for code with the semantics of embedded snapshot order.\n\nAs the name, may be `BuiltinLookupMapping`?",
+      "parentUuid": "83f15e78_834b4dd5",
       "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -584,6 +644,24 @@
       "side": 1,
       "message": "Overall I\u0027m concerned we\u0027re adding a lot of confusion between the Builtin enum order and the reordered indices. We should 1) avoid exposing the reordering to the rest of the system, i.e. completely hide reordered indices in embedded-data.cc; and 2) all (private) methods that take reordered indices should clearly say so in their function signatures (see also another comment).",
       "parentUuid": "461243b0_6101824b",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a58d1c2_9e133a6c",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-19T11:29:11Z",
+      "side": 1,
+      "message": "1) I\u0027m not very clear about you just mentioned \u0027embedded-data.cc\u0027, but I think we may have to keep it also in `embedded-data.h`? If it does, please ingore this point.\n2) Will introduce `using ReorderedBuiltinIndex \u003d uint32_t`.",
+      "parentUuid": "c1ccb91d_abbe8276",
       "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
