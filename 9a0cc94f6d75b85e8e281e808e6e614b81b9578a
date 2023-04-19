@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d60f9a7_8c49b698",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-19T06:30:32Z",
+      "side": 1,
+      "message": "I suppose the semantics of the `InstructionStartOf()` should be return an address which point to instruction start of a `Builtin` in the arguments, which is not the order of builtin in the embedded snapshot.\n\nI updated it as `RawCode()` here, it would be better for reducing ambiguity, and make the semantics more clear, Jakob, does it make sense?",
+      "parentUuid": "5e1b7006_25264012",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7898959e_84906ac8",
         "filename": "src/snapshot/embedded/embedded-data.cc",
         "patchSetId": 11
@@ -157,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "111370e8_2332ba46",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-19T06:30:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67d6cb33_5a56aa43",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e37df5c6_b684ca69",
@@ -206,6 +242,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6645c7e_57cfa2a7",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-19T06:30:32Z",
+      "side": 1,
+      "message": "Hi Jakob, I\u0027m not very clear about this comment, did you mean we should modify the method name or return value type name? if the latter one, we could discuss it in another comment.",
+      "parentUuid": "c122a996_0e674f5d",
+      "range": {
+        "startLine": 144,
+        "startChar": 9,
+        "endLine": 144,
+        "endChar": 16
+      },
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb63636b_b805b23a",
         "filename": "src/snapshot/embedded/embedded-data.h",
         "patchSetId": 11
@@ -217,6 +277,24 @@
       "writtenOn": "2023-04-18T10:53:46Z",
       "side": 1,
       "message": "const",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b47d72_c2d74719",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-19T06:30:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb63636b_b805b23a",
       "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -293,6 +371,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d922039_5778ab54",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-19T06:30:32Z",
+      "side": 1,
+      "message": "Shall we keep consistent with `LayoutDescription`? for example `ReorderedBuiltinDescription`.",
+      "parentUuid": "c80f9b1b_e0a34af6",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7b2eb1d_3c059597",
         "filename": "src/snapshot/embedded/embedded-data.h",
         "patchSetId": 11
@@ -304,6 +400,24 @@
       "writtenOn": "2023-04-18T10:53:46Z",
       "side": 1,
       "message": "field",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "923879da_bbf4bc9e",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-19T06:30:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7b2eb1d_3c059597",
       "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -325,6 +439,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e776f99c_41ddd643",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-19T06:30:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dce725bb_36d6d753",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88c98811_9932822b",
@@ -338,6 +470,24 @@
       "writtenOn": "2023-04-18T10:53:46Z",
       "side": 1,
       "message": "Let\u0027s define what \u0027builtin id order\u0027 and \u0027embedded snapshot order\u0027 mean, in a paragraph above this layout description.",
+      "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "461243b0_6101824b",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-19T06:30:32Z",
+      "side": 1,
+      "message": "I added a explanation below this, and I think we should using `uint_32` or `int` as the index for builtins traversal loop which was dependecnt with embedded snapshot order.\n\nI searched for code with `for (Builtin builtin` prefix, I found there may two cases were related to the embedded snapshot order, I add `TODO` at them, I will address them in later CL for enabling reordering builtins, PTAL, if I missed any potential cases please let me know, thanks!",
+      "parentUuid": "88c98811_9932822b",
       "revId": "9a0cc94f6d75b85e8e281e808e6e614b81b9578a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
