@@ -1321,14 +1321,15 @@ void FastReturnValueCallback<void>(
   }
 }
 
-template<>
+template <>
 void FastReturnValueCallback<Object>(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
-  v8::Local<v8::Object> object;
   if (!fast_return_value_object_is_empty) {
-    object = Object::New(info.GetIsolate());
+    v8::Local<v8::Object> object = Object::New(info.GetIsolate());
+    info.GetReturnValue().Set(object);
+  } else {
+    info.GetReturnValue().SetUndefined();
   }
-  info.GetReturnValue().Set(object);
 }
 
 template <typename T>
@@ -5877,9 +5878,8 @@ void CThrowCountDown(const v8::FunctionCallbackInfo<v8::Value>& args) {
       args.GetReturnValue().Set(result);
       return;
     } else {
-      args.GetReturnValue().Set(fun.As<Function>()
-                                    ->Call(context, global, 4, argv)
-                                    .FromMaybe(v8::Local<v8::Value>()));
+      args.GetReturnValue().Set(
+          fun.As<Function>()->Call(context, global, 4, argv));
       return;
     }
   }
@@ -8890,9 +8890,9 @@ static void TroubleCallback(const v8::FunctionCallbackInfo<v8::Value>& args) {
           ? arg_this->Get(context, v8_str("trouble_callee")).ToLocalChecked()
           : arg_this->Get(context, v8_str("trouble_caller")).ToLocalChecked();
   CHECK(trouble_callee->IsFunction());
-  args.GetReturnValue().Set(Function::Cast(*trouble_callee)
-                                ->Call(context, arg_this, 0, nullptr)
-                                .FromMaybe(v8::Local<v8::Value>()));
+  v8::MaybeLocal<v8::Value> result =
+      Function::Cast(*trouble_callee)->Call(context, arg_this, 0, nullptr);
+  args.GetReturnValue().Set(result);
 }
 
 

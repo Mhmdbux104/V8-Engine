@@ -2258,7 +2258,7 @@ void Shell::InstallConditionalFeatures(
 // lifetime events of each async operation.
 void Shell::AsyncHooksCreateHook(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
-  Local<Object> wrap =
+  MaybeLocal<Object> wrap =
       PerIsolateData::Get(info.GetIsolate())->GetAsyncHooks()->CreateHook(info);
   info.GetReturnValue().Set(wrap);
 }
@@ -2269,18 +2269,16 @@ void Shell::AsyncHooksExecutionAsyncId(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
   Isolate* isolate = info.GetIsolate();
   HandleScope handle_scope(isolate);
-  info.GetReturnValue().Set(v8::Number::New(
-      isolate,
-      PerIsolateData::Get(isolate)->GetAsyncHooks()->GetExecutionAsyncId()));
+  info.GetReturnValue().Set(
+      PerIsolateData::Get(isolate)->GetAsyncHooks()->GetExecutionAsyncId());
 }
 
 void Shell::AsyncHooksTriggerAsyncId(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
   Isolate* isolate = info.GetIsolate();
   HandleScope handle_scope(isolate);
-  info.GetReturnValue().Set(v8::Number::New(
-      isolate,
-      PerIsolateData::Get(isolate)->GetAsyncHooks()->GetTriggerAsyncId()));
+  info.GetReturnValue().Set(
+      PerIsolateData::Get(isolate)->GetAsyncHooks()->GetTriggerAsyncId());
 }
 
 static v8::debug::DebugDelegate dummy_delegate;
