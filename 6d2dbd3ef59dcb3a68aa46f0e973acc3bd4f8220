@@ -16,6 +16,159 @@
       "message": "PTAL",
       "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afb26bce_d600c190",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-19T06:00:38Z",
+      "side": 1,
+      "message": "lgtm with comments, thanks!",
+      "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98dd0cf3_674c3549",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3027,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-19T06:00:38Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dd57673_22abb78f",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3349,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-19T06:00:38Z",
+      "side": 1,
+      "message": "same here and below.",
+      "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ede9ef2_a6ce77f2",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5062,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-19T06:00:38Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f45aeb26_f45d5fad",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5415,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-19T06:00:38Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d19c29af_411471df",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5427,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-19T06:00:38Z",
+      "side": 1,
+      "message": "nit: while you\u0027re here, \"Initialize the args_ field.\", or \"Initialize its args_ field.\"",
+      "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50e1c7c8_f2cf1186",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4619,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-19T06:00:38Z",
+      "side": 1,
+      "message": "nit: the `//` seem leftovers. Also it\u0027s not clear to me what the 2nd DCHECK applies to - it must be the call, perhaps move it closer or add a comment?",
+      "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f08b56a0_ee529040",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4871,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-19T06:00:38Z",
+      "side": 1,
+      "message": "👍 these really help.",
+      "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bb6a864_76368ba0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4938,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-19T06:00:38Z",
+      "side": 1,
+      "message": "nit: this could be clearer. We\u0027re not loading a handle, are we? Perhaps `name_arg \u003d callback.name`",
+      "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
