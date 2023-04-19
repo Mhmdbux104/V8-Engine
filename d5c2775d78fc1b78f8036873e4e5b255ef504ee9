@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36d7ff81_304f4c82",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-19T15:24:30Z",
+      "side": 1,
+      "message": "nit: Just call VisitMov",
+      "range": {
+        "startLine": 1539,
+        "startChar": 0,
+        "endLine": 1542,
+        "endChar": 77
+      },
+      "revId": "d5c2775d78fc1b78f8036873e4e5b255ef504ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
