@@ -16,6 +16,63 @@
       "message": "PTAL, Thanks!",
       "revId": "c137a6686d472869ec8d458041aa2ba7909d8290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0690905b_02a4d7b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-04-19T08:44:35Z",
+      "side": 1,
+      "message": "LGTM with two minor comments",
+      "revId": "c137a6686d472869ec8d458041aa2ba7909d8290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c1bb430_cd533381",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4380,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-04-19T08:44:35Z",
+      "side": 1,
+      "message": "Please add a `DCHECK_EQ(vec_len, kV256)` here and in similar places below.",
+      "revId": "c137a6686d472869ec8d458041aa2ba7909d8290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2173aef8_5fa2e22e",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-04-19T08:44:35Z",
+      "side": 1,
+      "message": "Can we simplify this with bitwise operations, like:\n\n    CHECK_EQ(output[i], (v1 \u0026 output | v2 \u0026 ~output));\n\n?",
+      "range": {
+        "startLine": 1168,
+        "startChar": 0,
+        "endLine": 1175,
+        "endChar": 0
+      },
+      "revId": "c137a6686d472869ec8d458041aa2ba7909d8290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
