@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00e649cd_50ad6167",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-19T08:52:22Z",
+      "side": 1,
+      "message": "If you name them just `start, end` the code might look nicer.",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50ed1077_c7460c77",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-19T08:52:22Z",
+      "side": 1,
+      "message": "Here and below: `TODO(v8:xxx)`, please create a tracking bug for builtins reordering project: https://bugs.chromium.org/p/v8/issues/entry.",
+      "range": {
+        "startLine": 249,
+        "startChar": 7,
+        "endLine": 249,
+        "endChar": 11
+      },
+      "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6f6594b_c40dc52e",
         "filename": "src/snapshot/embedded/embedded-data.h",
         "patchSetId": 12
@@ -31,6 +77,46 @@
       "writtenOn": "2023-04-19T08:43:34Z",
       "side": 1,
       "message": "Let\u0027s clarify more:\n\n```\n// The embedded code section stores builtins in the so-called\n// \u0027embedded snapshot order\u0027 which is usually different from the order\n// as defined by the Builtins enum, and determined through an algorithm\n// based on collected execution profiles. The BuiltinOffsetDescription\n// struct maps from the \u0027embedded snapshot order\u0027 to the \u0027builtin id order\u0027\n// and additionally keeps a copy of instruction_end for each builtin\n// since it is convenient for binary search.\n```",
+      "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dfd5e8f_32f321ba",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-19T08:52:22Z",
+      "side": 1,
+      "message": "`PadAndAlignCode(length)` to be precise, so that the gap belongs to the previous builtin.",
+      "range": {
+        "startLine": 194,
+        "startChar": 58,
+        "endLine": 194,
+        "endChar": 64
+      },
+      "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac08457_aa5dbbcf",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-19T08:52:22Z",
+      "side": 1,
+      "message": "+1 for keeping \"reordering\" details under the hood. In this sense it\u0027s just a builtin lookup table: `offset in code blob` -\u003e `builtin` mapping.",
       "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
