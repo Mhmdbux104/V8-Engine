@@ -22,6 +22,30 @@
       },
       "revId": "e4076e4cd7599494c65ba74f1949a9e7dfcd1f12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f67e20fc_5e4a0a18",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-04-19T09:11:41Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "52ae8db1_bb23c715",
+      "range": {
+        "startLine": 522,
+        "startChar": 23,
+        "endLine": 524,
+        "endChar": 24
+      },
+      "revId": "e4076e4cd7599494c65ba74f1949a9e7dfcd1f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

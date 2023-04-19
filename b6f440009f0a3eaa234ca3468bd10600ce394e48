@@ -39,6 +39,30 @@
       },
       "revId": "b6f440009f0a3eaa234ca3468bd10600ce394e48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "923b810b_e630d764",
+        "filename": "test/mjsunit/wasm/gc-null-traps.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-04-19T09:11:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "708b6d6d_6ef9d8f3",
+      "range": {
+        "startLine": 181,
+        "startChar": 56,
+        "endLine": 181,
+        "endChar": 60
+      },
+      "revId": "b6f440009f0a3eaa234ca3468bd10600ce394e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
