@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d90f54c_420ba115",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-04-19T11:24:15Z",
+      "side": 1,
+      "message": "That would require another Is\u003cConstant\u003e check a little earlier. I\u0027m not really convinced it\u0027s a net win; loading .prototype is pretty uncommon I guess. Overall longer-term I\u0027d prefer to merge it into PropertyAccessInfo if possible...",
+      "parentUuid": "d8fd95b2_3d9ba61b",
+      "range": {
+        "startLine": 3097,
+        "startChar": 6,
+        "endLine": 3097,
+        "endChar": 8
+      },
+      "revId": "06d0931c142616a533c5774a2774a0239bd560ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b66cd39_e3d7b74a",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 3
@@ -204,6 +228,30 @@
       "side": 1,
       "message": "The previously failed test was when you had this unconditionally as Disallow, not Allow -- it might pass with Allow? If not, this LGTM.",
       "parentUuid": "ac3c9f73_41ea6673",
+      "range": {
+        "startLine": 4817,
+        "startChar": 46,
+        "endLine": 4817,
+        "endChar": 78
+      },
+      "revId": "06d0931c142616a533c5774a2774a0239bd560ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d54e4ae2_efda0dd9",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4817,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-04-19T11:24:15Z",
+      "side": 1,
+      "message": "The feedback is shared with the Call, which is already blocked from inlining if the flag is flipped; hence the test won\u0027t fail since we don\u0027t even get here. I think soon enough we\u0027ll probably want to unconditionally inline call; but there\u0027s a TODO(leszeks) to consider this :) For this reason I\u0027d prefer to leave the code as is, even if it currently doesn\u0027t change anything.",
+      "parentUuid": "0af357ca_f901bfc8",
       "range": {
         "startLine": 4817,
         "startChar": 46,
