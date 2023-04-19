@@ -50,6 +50,24 @@
       "message": "How about keeping the comment?\n```\n   # Replace this with --warn-about-builtin-profile-data to see the full\n   # list of builtins with incompatible profiles.\n```",
       "revId": "cb8bb9181a0c1841d43f74d408282454def4a425",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f210ef_c0a59a1d",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 2248,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-04-19T09:36:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77cf16fa_accd9ce5",
+      "revId": "cb8bb9181a0c1841d43f74d408282454def4a425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
