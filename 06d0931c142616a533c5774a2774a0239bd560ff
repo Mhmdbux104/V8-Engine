@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f71313_a6bfaf6f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-19T08:16:36Z",
+      "side": 1,
+      "message": "you also need to check if this is a load.\n\nCould we generalise named access for known constants in general, and do it earlier in the pipeline? This location, in the middle of inferred map collection, doesn\u0027t seem like the right place for it. Maybe a `TryBuildNamedAccessFromConstant` earlier in `TryBuildNamedAccess`, possibly before the megamorphic load check? Doesn\u0027t seem like we should be looking at feedback at all if we have a known constant.",
+      "range": {
+        "startLine": 3097,
+        "startChar": 6,
+        "endLine": 3097,
+        "endChar": 8
+      },
+      "revId": "06d0931c142616a533c5774a2774a0239bd560ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b66cd39_e3d7b74a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4811,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-19T08:16:36Z",
+      "side": 1,
+      "message": "why reset this? Because we\u0027re relying on a statically known value? It may be preferable to reset with a `CallSpeculationScope` just to make sure that any deopts after `TryReduceFunctionPrototypeCall` still disable speculation (unlikely but possible).",
+      "range": {
+        "startLine": 4810,
+        "startChar": 0,
+        "endLine": 4811,
+        "endChar": 70
+      },
+      "revId": "06d0931c142616a533c5774a2774a0239bd560ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98a98e9f_0ac5ac89",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4817,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-19T08:16:36Z",
+      "side": 1,
+      "message": "isn\u0027t this guaranteed to be `AllowSpeculation`, given that we\u0027re reducing it?",
+      "range": {
+        "startLine": 4817,
+        "startChar": 46,
+        "endLine": 4817,
+        "endChar": 78
+      },
+      "revId": "06d0931c142616a533c5774a2774a0239bd560ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
