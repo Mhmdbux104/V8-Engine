@@ -780,7 +780,7 @@
     },
 
     'debug': {
-      'gn_args': 'is_debug=true v8_enable_backtrace=true',
+      'gn_args': 'is_debug=true v8_enable_backtrace=true exclude_unwind_tables = false is_official_build = true chrome_pgo_phase = 0',
     },
 
     'debug_bot_no_slow_dchecks': {
@@ -903,7 +903,7 @@
     },
 
     'release': {
-      'gn_args': 'is_debug=false dcheck_always_on=false',
+      'gn_args': 'is_debug=false dcheck_always_on=false exclude_unwind_tables = false is_official_build = true chrome_pgo_phase = 0',
     },
 
     'release_bot': {
