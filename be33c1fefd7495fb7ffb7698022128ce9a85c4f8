@@ -22,6 +22,30 @@
       },
       "revId": "be33c1fefd7495fb7ffb7698022128ce9a85c4f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ac34624_2a056d26",
+        "filename": "src/logging/counters.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-04-19T15:46:02Z",
+      "side": 1,
+      "message": "ups, this is wrong. fix coming, thanks for checking.",
+      "parentUuid": "e23cf308_db4567e3",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 9
+      },
+      "revId": "be33c1fefd7495fb7ffb7698022128ce9a85c4f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
