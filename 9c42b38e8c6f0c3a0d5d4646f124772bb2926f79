@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f6b12f3_c7343b3d",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-19T14:41:06Z",
+      "side": 1,
+      "message": "If that wouldn\u0027t work later you can put my name there: `TODO(ishell)`.",
+      "parentUuid": "4c3ef0dd_5fab529a",
+      "range": {
+        "startLine": 249,
+        "startChar": 7,
+        "endLine": 249,
+        "endChar": 11
+      },
+      "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6f6594b_c40dc52e",
         "filename": "src/snapshot/embedded/embedded-data.h",
         "patchSetId": 12
@@ -225,6 +249,24 @@
       "side": 1,
       "message": "I updated these comment with `layout description of builtin 0` and `instruction stream 0 in snapshot` for the `builtin id order` and `embedded snapshot order`, is it better?",
       "parentUuid": "aac08457_aa5dbbcf",
+      "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f113767_a006f81e",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-19T14:41:06Z",
+      "side": 1,
+      "message": "It might be less confusing to mention the whole lookup table at once:\n```\n// [n] builtin lookup table where entries are sorted by offset_end in\n//     ascending order.\n```",
+      "parentUuid": "1d5b0365_7334a4d3",
       "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
