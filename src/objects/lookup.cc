@@ -336,6 +336,11 @@ void LookupIterator::InternalUpdateProtector(Isolate* isolate,
         (receiver->IsJSPrimitiveWrapper() || receiver->IsJSObjectPrototype())) {
       Protectors::InvalidateNumberStringPrototypeNoReplace(isolate);
     }
+  } else if (*name == roots.to_primitive_symbol()) {
+    if (!Protectors::IsToPrimitiveIntact(isolate)) return;
+    if (!receiver->IsJSSpecialApiObject()) {
+      Protectors::InvalidateToPrimitive(isolate);
+    }
   }
 }
 
