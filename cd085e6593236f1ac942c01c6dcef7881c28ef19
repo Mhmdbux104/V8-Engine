@@ -194,6 +194,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6de702fd_7a9ff6c3",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-04-19T09:51:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f727e847_fc5f54f6",
+      "range": {
+        "startLine": 1918,
+        "startChar": 40,
+        "endLine": 1918,
+        "endChar": 57
+      },
+      "revId": "cd085e6593236f1ac942c01c6dcef7881c28ef19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5778d527_cd964bae",
@@ -279,6 +303,30 @@
       "side": 1,
       "message": "Totally. I\u0027ll give it a try! Thanks for the review again!",
       "parentUuid": "8e30ba1c_98cd2b51",
+      "range": {
+        "startLine": 552,
+        "startChar": 17,
+        "endLine": 552,
+        "endChar": 56
+      },
+      "revId": "cd085e6593236f1ac942c01c6dcef7881c28ef19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a762b6b_efa9223c",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-04-19T09:51:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2948ac20_7e5ce287",
       "range": {
         "startLine": 552,
         "startChar": 17,
