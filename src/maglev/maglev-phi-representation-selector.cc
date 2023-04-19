@@ -89,7 +89,14 @@ ProcessResult MaglevPhiRepresentationSelector::Process(Phi* node,
     }
   }
 
-  UseRepresentationSet use_reprs = node->get_uses_repr_hints();
+  UseRepresentationSet use_reprs;
+  if (node->is_loop_phi() && !node->get_same_loop_uses_repr_hints().empty()) {
+    // {node} is a loop phi that has uses inside the loop; we will tag/untag
+    // based on those uses, ignoring uses after the loop.
+    use_reprs = node->get_same_loop_uses_repr_hints();
+  } else {
+    use_reprs = node->get_uses_repr_hints();
+  }
 
   TRACE_UNTAGGING("  + use_reprs  : " << use_reprs);
   TRACE_UNTAGGING("  + input_reprs: " << input_reprs);

@@ -912,6 +912,15 @@ class MaglevGraphBuilder {
     return GetTaggedValue(value, record_use_repr_hint);
   }
 
+  void RecordUseReprHint(Phi* phi, UseRepresentation repr) {
+    phi->RecordUseReprHint(repr, iterator_.current_offset());
+  }
+  void RecordUseReprHintIfPhi(ValueNode* node, UseRepresentation repr) {
+    if (Phi* phi = node->TryCast<Phi>()) {
+      RecordUseReprHint(phi, repr);
+    }
+  }
+
   void SetKnownType(ValueNode* node, NodeType type) {
     NodeInfo* known_info = known_node_aspects().GetOrCreateInfoFor(node);
     known_info->type = type;
