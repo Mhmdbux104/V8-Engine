@@ -16,6 +16,52 @@
       "message": "ptal",
       "revId": "b3cdf05ee805e7cd109d14bf9211f2e55efdd562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f542a76_922e3f75",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-19T08:22:21Z",
+      "side": 1,
+      "message": "this could be implemented arch-independent with `LoadUnsignedField` and `TestInt32AndJumpIfAnySet`.",
+      "range": {
+        "startLine": 159,
+        "startChar": 22,
+        "endLine": 159,
+        "endChar": 43
+      },
+      "revId": "b3cdf05ee805e7cd109d14bf9211f2e55efdd562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659a834b_723bb690",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4183,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-19T08:22:21Z",
+      "side": 1,
+      "message": "if we had a `JumpIfUndetectable` too, this could choose whether to fallthrough for true or false (see `MaglevAssembler::Branch`)",
+      "range": {
+        "startLine": 4183,
+        "startChar": 5,
+        "endLine": 4183,
+        "endChar": 26
+      },
+      "revId": "b3cdf05ee805e7cd109d14bf9211f2e55efdd562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
