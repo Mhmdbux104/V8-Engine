@@ -53,7 +53,6 @@ class MaglevCompilationUnit : public ZoneObject {
   compiler::SharedFunctionInfoRef shared_function_info() const {
     return shared_function_info_;
   }
-  compiler::JSFunctionRef function() const { return function_; }
   compiler::BytecodeArrayRef bytecode() const { return bytecode_; }
   compiler::FeedbackVectorRef feedback() const { return feedback_; }
 
@@ -62,7 +61,6 @@ class MaglevCompilationUnit : public ZoneObject {
  private:
   MaglevCompilationInfo* const info_;
   const MaglevCompilationUnit* const caller_;
-  const compiler::JSFunctionRef function_;
   const compiler::SharedFunctionInfoRef shared_function_info_;
   const compiler::BytecodeArrayRef bytecode_;
   const compiler::FeedbackVectorRef feedback_;
