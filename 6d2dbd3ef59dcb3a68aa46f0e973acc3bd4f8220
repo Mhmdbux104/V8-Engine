@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0efb7631_8df8eed8",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3027,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-19T14:41:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98dd0cf3_674c3549",
+      "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dd57673_22abb78f",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-04-19T06:00:38Z",
       "side": 1,
       "message": "same here and below.",
+      "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d013d87_2dff6800",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3349,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-19T14:41:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dd57673_22abb78f",
       "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c5d3edd_d16098a1",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5062,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-19T14:41:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ede9ef2_a6ce77f2",
+      "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f45aeb26_f45d5fad",
@@ -99,6 +153,24 @@
       "writtenOn": "2023-04-19T06:00:38Z",
       "side": 1,
       "message": "same here",
+      "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb987fc6_c7a1cfc5",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5415,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-19T14:41:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f45aeb26_f45d5fad",
       "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c91368_f0def04c",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5427,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-19T14:41:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d19c29af_411471df",
+      "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50e1c7c8_f2cf1186",
@@ -133,6 +223,24 @@
       "writtenOn": "2023-04-19T06:00:38Z",
       "side": 1,
       "message": "nit: the `//` seem leftovers. Also it\u0027s not clear to me what the 2nd DCHECK applies to - it must be the call, perhaps move it closer or add a comment?",
+      "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d6c7250_b251f5a9",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4619,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-19T14:41:26Z",
+      "side": 1,
+      "message": "I rephrased the comment above.",
+      "parentUuid": "50e1c7c8_f2cf1186",
       "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -167,6 +275,24 @@
       "writtenOn": "2023-04-19T06:00:38Z",
       "side": 1,
       "message": "nit: this could be clearer. We\u0027re not loading a handle, are we? Perhaps `name_arg \u003d callback.name`",
+      "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8d6d955_5d8543db",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4938,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-19T14:41:26Z",
+      "side": 1,
+      "message": "We are loading a handle here. The value has been pushed at line 4918 right in front of the PropertyAccessorInfo::args_ array.",
+      "parentUuid": "5bb6a864_76368ba0",
       "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
