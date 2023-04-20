@@ -307,7 +307,7 @@ void SharedReadOnlySpace::TearDown(MemoryAllocator* memory_allocator) {
   // pointer compression, they are freed when the SharedMemoryMappings are
   // freed.
   pages_.resize(0);
-  accounting_stats_.Clear();
+  accounting_stats_.Reset();
 }
 
 void ReadOnlySpace::TearDown(MemoryAllocator* memory_allocator) {
@@ -315,7 +315,7 @@ void ReadOnlySpace::TearDown(MemoryAllocator* memory_allocator) {
     memory_allocator->FreeReadOnlyPage(chunk);
   }
   pages_.resize(0);
-  accounting_stats_.Clear();
+  accounting_stats_.Reset();
 }
 
 void ReadOnlySpace::DetachPagesAndAddToArtifacts(

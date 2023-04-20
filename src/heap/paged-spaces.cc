@@ -129,7 +129,7 @@ PagedSpaceBase::PagedSpaceBase(
       executable_(executable),
       compaction_space_kind_(compaction_space_kind) {
   area_size_ = MemoryChunkLayout::AllocatableMemoryInMemoryChunk(space);
-  accounting_stats_.Clear();
+  accounting_stats_.Reset();
 }
 
 void PagedSpaceBase::TearDown() {
@@ -139,7 +139,7 @@ void PagedSpaceBase::TearDown() {
     heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kImmediately,
                                      chunk);
   }
-  accounting_stats_.Clear();
+  accounting_stats_.Reset();
 }
 
 void PagedSpaceBase::MergeCompactionSpace(CompactionSpace* other) {
@@ -541,7 +541,6 @@ void PagedSpaceBase::ReleasePageImpl(Page* page,
   DCHECK(page->SweepingDone());
   DCHECK_EQ(0, heap()->non_atomic_marking_state()->live_bytes(page));
   DCHECK_EQ(page->owner(), this);
-
   DCHECK_IMPLIES(identity() == NEW_SPACE, page->IsFlagSet(Page::TO_PAGE));
 
   memory_chunk_list().Remove(page);

@@ -80,7 +80,7 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
   // discovered during the sweeping they are subtracted from the size and added
   // to the available and wasted totals. The free list is cleared as well.
   void ClearAllocatorState() {
-    accounting_stats_.ClearSize();
+    accounting_stats_.ResetSize();
     free_list_->Reset();
   }
 

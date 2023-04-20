@@ -20,38 +20,34 @@ namespace internal {
 // functions increase or decrease one of the non-capacity stats in conjunction
 // with capacity, or else they always balance increases and decreases to the
 // non-capacity stats.
-class AllocationStats {
+class AllocationStats final {
  public:
-  AllocationStats() { Clear(); }
+  AllocationStats() = default;
 
-  AllocationStats& operator=(const AllocationStats& stats) V8_NOEXCEPT {
-    capacity_ = stats.capacity_.load();
-    max_capacity_ = stats.max_capacity_;
-    size_.store(stats.size_);
+  AllocationStats(const AllocationStats&) = delete;  // Unused.
+  AllocationStats& operator=(const AllocationStats& other) V8_NOEXCEPT {
+    capacity_ = other.capacity_.load();
+    size_.store(other.size_);
 #ifdef DEBUG
-    allocated_on_page_ = stats.allocated_on_page_;
+    allocated_on_page_ = other.allocated_on_page_;
 #endif
     return *this;
   }
 
-  // Zero out all the allocation statistics (i.e., no capacity).
-  void Clear() {
+  void Reset() {
     capacity_ = 0;
-    max_capacity_ = 0;
-    ClearSize();
+    ResetSize();
   }
 
-  void ClearSize() {
+  void ResetSize() {
     size_ = 0;
 #ifdef DEBUG
     allocated_on_page_.clear();
 #endif
   }
 
-  // Accessors for the allocation statistics.
-  size_t Capacity() const { return capacity_; }
-  size_t MaxCapacity() const { return max_capacity_; }
-  size_t Size() const { return size_; }
+  size_t Capacity() const { return capacity_.load(std::memory_order_relaxed); }
+  size_t Size() const { return size_.load(std::memory_order_relaxed); }
 #ifdef DEBUG
   size_t AllocatedOnPage(const BasicMemoryChunk* page) const {
     return allocated_on_page_.at(page);
@@ -65,7 +61,7 @@ class AllocationStats {
     size_t size = size_;
     DCHECK_GE(size + bytes, size);
 #endif
-    size_.fetch_add(bytes);
+    size_.fetch_add(bytes, std::memory_order_relaxed);
 #ifdef DEBUG
     allocated_on_page_[page] += bytes;
 #endif
@@ -73,7 +69,7 @@ class AllocationStats {
 
   void DecreaseAllocatedBytes(size_t bytes, const BasicMemoryChunk* page) {
     DCHECK_GE(size_, bytes);
-    size_.fetch_sub(bytes);
+    size_.fetch_sub(bytes, std::memory_order_relaxed);
 #ifdef DEBUG
     DCHECK_GE(allocated_on_page_[page], bytes);
     allocated_on_page_[page] -= bytes;
@@ -83,29 +79,24 @@ class AllocationStats {
   void DecreaseCapacity(size_t bytes) {
     DCHECK_GE(capacity_, bytes);
     DCHECK_GE(capacity_ - bytes, size_);
-    capacity_ -= bytes;
+    capacity_.fetch_sub(bytes, std::memory_order_relaxed);
   }
 
   void IncreaseCapacity(size_t bytes) {
     DCHECK_GE(capacity_ + bytes, capacity_);
-    capacity_ += bytes;
-    if (capacity_ > max_capacity_) {
-      max_capacity_ = capacity_;
-    }
+    capacity_.fetch_add(bytes, std::memory_order_relaxed);
   }
 
  private:
-  // |capacity_|: The number of object-area bytes (i.e., not including page
-  // bookkeeping structures) currently in the space.
-  // During evacuation capacity of the main spaces is accessed from multiple
-  // threads to check the old generation hard limit.
-  std::atomic<size_t> capacity_;
+  // The number of payload bytes (i.e., not including page bookkeeping
+  // structures) currently in the space.
+  //
+  // May be accessed from multiple threads (during evacuation or for checking
+  // capacity against incremental marking starting limits).
+  std::atomic<size_t> capacity_{0};
 
-  // |max_capacity_|: The maximum capacity ever observed.
-  size_t max_capacity_;
-
-  // |size_|: The number of allocated bytes.
-  std::atomic<size_t> size_;
+  // The number of allocated bytes.
+  std::atomic<size_t> size_{0};
 
 #ifdef DEBUG
   std::unordered_map<const BasicMemoryChunk*, size_t, BasicMemoryChunk::Hasher>

@@ -896,9 +896,9 @@ PagedSpaceForNewSpace::PagedSpaceForNewSpace(
       target_capacity_(initial_capacity_) {
   DCHECK_LE(initial_capacity_, max_capacity_);
 
-  if (!PreallocatePages()) {
-    V8::FatalProcessOutOfMemory(heap->isolate(), "New space setup");
-  }
+  // if (!PreallocatePages()) {
+  //   V8::FatalProcessOutOfMemory(heap->isolate(), "New space setup");
+  // }
 }
 
 Page* PagedSpaceForNewSpace::InitializePage(MemoryChunk* chunk) {
@@ -999,7 +999,8 @@ bool PagedSpaceForNewSpace::EnsureCurrentCapacity() {
   // list entries will be invalid.
   DCHECK_NE(kNullAddress,
             heap()->isolate()->root(RootIndex::kFreeSpaceMap).ptr());
-  return PreallocatePages();
+  // return PreallocatePages();
+  return true;
 }
 
 void PagedSpaceForNewSpace::FreeLinearAllocationArea() {
@@ -1014,6 +1015,7 @@ void PagedSpaceForNewSpace::FreeLinearAllocationArea() {
 
 bool PagedSpaceForNewSpace::ShouldReleaseEmptyPage() const {
   return current_capacity_ > target_capacity_;
+  // return true;
 }
 
 void PagedSpaceForNewSpace::RefillFreeList() {
