@@ -254,6 +254,10 @@ class V8_EXPORT_PRIVATE SamplingEventsProcessor
   base::TimeDelta period_;           // Samples & code events processing period.
   const bool use_precise_sampling_;  // Whether or not busy-waiting is used for
                                      // low sampling intervals on Windows.
+#if V8_OS_WIN
+  bool supports_precise_sleep_ = false;
+  base::PreciseSleepTimer precise_sleep_timer_;
+#endif  // V8_OS_WIN
 };
 
 // Builds and maintains a InstructionStreamMap tracking code objects on the VM
