@@ -22,6 +22,30 @@
       },
       "revId": "d5c2775d78fc1b78f8036873e4e5b255ef504ee9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc26421_b38200d4",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-04-20T07:54:06Z",
+      "side": 1,
+      "message": "Unfortunately I can\u0027t because there\u0027s a DCHECK that we\u0027re not moving nodes we\u0027ve created. Here we do want to allow moving such nodes because we\u0027re going across bytecodes.",
+      "parentUuid": "36d7ff81_304f4c82",
+      "range": {
+        "startLine": 1539,
+        "startChar": 0,
+        "endLine": 1542,
+        "endChar": 77
+      },
+      "revId": "d5c2775d78fc1b78f8036873e4e5b255ef504ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
