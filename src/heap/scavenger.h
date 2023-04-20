@@ -33,14 +33,15 @@ using SurvivingNewLargeObjectsMap =
     std::unordered_map<HeapObject, Map, Object::Hasher>;
 using SurvivingNewLargeObjectMapEntry = std::pair<HeapObject, Map>;
 
-constexpr int kEphemeronTableListSegmentSize = 128;
-using EphemeronTableList =
-    ::heap::base::Worklist<EphemeronHashTable, kEphemeronTableListSegmentSize>;
-
 class ScavengerCollector;
 
 class Scavenger {
  public:
+  static constexpr int kEphemeronTableListSegmentSize = 128;
+  using EphemeronTableList =
+      ::heap::base::Worklist<EphemeronHashTable,
+                             kEphemeronTableListSegmentSize>;
+
   struct PromotionListEntry {
     HeapObject heap_object;
     Map map;
@@ -282,8 +283,10 @@ class ScavengerCollector {
 
   int NumberOfScavengeTasks();
 
-  void ProcessWeakReferences(EphemeronTableList* ephemeron_table_list);
-  void ClearYoungEphemerons(EphemeronTableList* ephemeron_table_list);
+  void ProcessWeakReferences(
+      Scavenger::EphemeronTableList* ephemeron_table_list);
+  void ClearYoungEphemerons(
+      Scavenger::EphemeronTableList* ephemeron_table_list);
   void ClearOldEphemerons();
   void HandleSurvivingNewLargeObjects();
 
