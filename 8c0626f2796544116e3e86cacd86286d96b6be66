@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bafee9cb_61e05b4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-20T07:39:36Z",
+      "side": 1,
+      "message": "ptal\n\nA broken version of this CL worked on pinpoint Octane/Speedometer2, so there\u0027s likely few to no uses in those benchmarks. JetStream2 crashed, so there\u0027s at least \u003e0 usage.",
+      "revId": "8c0626f2796544116e3e86cacd86286d96b6be66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06400345_cd9344fb",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-20T07:39:36Z",
+      "side": 1,
+      "message": "I can move the refactors out if you want. What I did is only have a unique_ptr at the very top (task) and avoid it inside.",
+      "range": {
+        "startLine": 728,
+        "startChar": 2,
+        "endLine": 728,
+        "endChar": 28
+      },
+      "revId": "8c0626f2796544116e3e86cacd86286d96b6be66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
