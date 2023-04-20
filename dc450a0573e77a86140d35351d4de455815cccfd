@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6166f52_167993c9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6368,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-20T13:25:46Z",
+      "side": 1,
+      "message": "Exactly.",
+      "parentUuid": "ec3a72d9_a3579c46",
+      "range": {
+        "startLine": 6368,
+        "startChar": 39,
+        "endLine": 6368,
+        "endChar": 63
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b25f28a3_a6714c0f",
         "filename": "src/interpreter/bytecode-generator.h",
         "patchSetId": 6
@@ -172,6 +196,30 @@
       "side": 1,
       "message": "Since the TypeHint is a private member and I can\u0027t access it from other classes, so I defined the RegisterTypeHint. I will try to use TypeHint directly.",
       "parentUuid": "b25f28a3_a6714c0f",
+      "range": {
+        "startLine": 91,
+        "startChar": 9,
+        "endLine": 91,
+        "endChar": 25
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3feb94d_2a03b5c0",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-20T13:25:46Z",
+      "side": 1,
+      "message": "Alternatively use `RegisterTypeHint` instead of `TypeHint` -- either way.",
+      "parentUuid": "224080ba_1d71e033",
       "range": {
         "startLine": 91,
         "startChar": 9,
