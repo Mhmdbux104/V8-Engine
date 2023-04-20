@@ -24,7 +24,14 @@ namespace maglev {
 
 ProcessResult MaglevPhiRepresentationSelector::Process(Phi* node,
                                                        const ProcessingState&) {
-  DCHECK_EQ(node->value_representation(), ValueRepresentation::kTagged);
+  if (node->value_representation() == ValueRepresentation::kTagged) {
+    // We've already determined during graph building that this Phi should be
+    // tagged.
+    EnsurePhiTagged(node);
+    return ProcessResult::kContinue;
+  }
+
+  DCHECK_EQ(node->value_representation(), ValueRepresentation::kUnknown);
 
   if (node->is_exception_phi()) {
     // Exception phis have no inputs (or, at least, none accessible through
@@ -89,7 +96,14 @@ ProcessResult MaglevPhiRepresentationSelector::Process(Phi* node,
     }
   }
 
-  UseRepresentationSet use_reprs = node->get_uses_repr_hints();
+  UseRepresentationSet use_reprs;
+  if (node->is_loop_phi() && !node->get_same_loop_uses_repr_hints().empty()) {
+    // {node} is a loop phi that has uses inside the loop; we will tag/untag
+    // based on those uses, ignoring uses after the loop.
+    use_reprs = node->get_same_loop_uses_repr_hints();
+  } else {
+    use_reprs = node->get_uses_repr_hints();
+  }
 
   TRACE_UNTAGGING("  + use_reprs  : " << use_reprs);
   TRACE_UNTAGGING("  + input_reprs: " << input_reprs);
@@ -104,7 +118,7 @@ ProcessResult MaglevPhiRepresentationSelector::Process(Phi* node,
     // are: Tagged uses outside of a loop or for a Return could probably be
     // ignored.
     TRACE_UNTAGGING("  => Leaving tagged [incompatible uses]");
-    EnsurePhiInputsTagged(node);
+    EnsurePhiTagged(node);
     return ProcessResult::kContinue;
   }
 
@@ -112,7 +126,7 @@ ProcessResult MaglevPhiRepresentationSelector::Process(Phi* node,
       input_reprs.contains(ValueRepresentation::kUint32) ||
       input_reprs.empty()) {
     TRACE_UNTAGGING("  => Leaving tagged [tagged or uint32 inputs]");
-    EnsurePhiInputsTagged(node);
+    EnsurePhiTagged(node);
     return ProcessResult::kContinue;
   }
 
@@ -194,16 +208,21 @@ ProcessResult MaglevPhiRepresentationSelector::Process(Phi* node,
   DCHECK(intersection.empty());
   // We don't untag the Phi.
   TRACE_UNTAGGING("  => Leaving tagged [incompatible inputs/uses]");
-  EnsurePhiInputsTagged(node);
+  EnsurePhiTagged(node);
   return ProcessResult::kContinue;
 }
 
-void MaglevPhiRepresentationSelector::EnsurePhiInputsTagged(Phi* phi) {
+void MaglevPhiRepresentationSelector::EnsurePhiTagged(Phi* phi) {
   // Since we are untagging some Phis, it's possible that one of the inputs of
   // {phi} is an untagged Phi. However, if this function is called, then we've
   // decided that {phi} is going to stay tagged, and thus, all of its inputs
   // should be tagged. We'll thus insert tagging operation on the untagged phi
   // inputs of {phi}.
+  // Moreover, the graph builder could have selected kUnknown as representation
+  // for {phi}, in which case we now switch it to kTagged.
+  DCHECK(phi->value_representation() == ValueRepresentation::kTagged ||
+         phi->value_representation() == ValueRepresentation::kUnknown);
+  phi->change_representation(ValueRepresentation::kTagged);
 
   for (int i = 0; i < phi->input_count(); i++) {
     ValueNode* input = phi->input(i).node();
@@ -222,21 +241,22 @@ namespace {
 
 Opcode GetOpcodeForConversion(ValueRepresentation from, ValueRepresentation to,
                               bool truncating) {
-  DCHECK_NE(from, ValueRepresentation::kTagged);
-  DCHECK_NE(to, ValueRepresentation::kTagged);
-
   switch (from) {
     case ValueRepresentation::kInt32:
       switch (to) {
         case ValueRepresentation::kUint32:
           return Opcode::kCheckedInt32ToUint32;
+
         case ValueRepresentation::kFloat64:
         case ValueRepresentation::kHoleyFloat64:
           return Opcode::kChangeInt32ToFloat64;
 
-        case ValueRepresentation::kInt32:
         case ValueRepresentation::kTagged:
+          return Opcode::kInt32ToNumber;
+
+        case ValueRepresentation::kInt32:
         case ValueRepresentation::kWord64:
+        case ValueRepresentation::kUnknown:
           UNREACHABLE();
       }
     case ValueRepresentation::kUint32:
@@ -248,9 +268,12 @@ Opcode GetOpcodeForConversion(ValueRepresentation from, ValueRepresentation to,
         case ValueRepresentation::kHoleyFloat64:
           return Opcode::kChangeUint32ToFloat64;
 
-        case ValueRepresentation::kUint32:
         case ValueRepresentation::kTagged:
+          return Opcode::kUint32ToNumber;
+
+        case ValueRepresentation::kUint32:
         case ValueRepresentation::kWord64:
+        case ValueRepresentation::kUnknown:
           UNREACHABLE();
       }
     case ValueRepresentation::kFloat64:
@@ -267,9 +290,12 @@ Opcode GetOpcodeForConversion(ValueRepresentation from, ValueRepresentation to,
         case ValueRepresentation::kHoleyFloat64:
           return Opcode::kIdentity;
 
-        case ValueRepresentation::kFloat64:
         case ValueRepresentation::kTagged:
+          return Opcode::kFloat64ToTagged;
+
+        case ValueRepresentation::kFloat64:
         case ValueRepresentation::kWord64:
+        case ValueRepresentation::kUnknown:
           UNREACHABLE();
       }
     case ValueRepresentation::kHoleyFloat64:
@@ -287,13 +313,30 @@ Opcode GetOpcodeForConversion(ValueRepresentation from, ValueRepresentation to,
         case ValueRepresentation::kFloat64:
           return Opcode::kHoleyFloat64ToMaybeNanFloat64;
 
-        case ValueRepresentation::kHoleyFloat64:
         case ValueRepresentation::kTagged:
+          return Opcode::kHoleyFloat64ToTagged;
+
+        case ValueRepresentation::kHoleyFloat64:
         case ValueRepresentation::kWord64:
+        case ValueRepresentation::kUnknown:
           UNREACHABLE();
       }
 
     case ValueRepresentation::kTagged:
+      switch (to) {
+        case ValueRepresentation::kInt32:
+          return Opcode::kCheckedObjectToIndex;
+
+        case ValueRepresentation::kUint32:
+        case ValueRepresentation::kFloat64:
+        case ValueRepresentation::kHoleyFloat64:
+        case ValueRepresentation::kTagged:
+        case ValueRepresentation::kWord64:
+        case ValueRepresentation::kUnknown:
+          UNREACHABLE();
+      }
+
+    case ValueRepresentation::kUnknown:
     case ValueRepresentation::kWord64:
       UNREACHABLE();
   }
@@ -484,6 +527,231 @@ void MaglevPhiRepresentationSelector::UpdateUntaggingOfPhi(
   }
 }
 
+#define PROCESS_SIMPLE_UNKNOWN_CONV(Name)                                   \
+  ProcessResult MaglevPhiRepresentationSelector::Process(                   \
+      Name* node, const ProcessingState&) {                                 \
+    DCHECK(node->input(0).node()->Is<Phi>());                               \
+    Phi* phi = node->input(0).node()->Cast<Phi>();                          \
+                                                                            \
+    ValueRepresentation from = phi->value_representation();                 \
+    ValueRepresentation to = node->value_representation();                  \
+                                                                            \
+    if (from == to) {                                                       \
+      node->OverwriteWith<Identity>();                                      \
+    } else {                                                                \
+      Opcode op = GetOpcodeForConversion(from, to, /* truncating */ false); \
+      node->OverwriteWith(op);                                              \
+    }                                                                       \
+                                                                            \
+    return ProcessResult::kContinue;                                        \
+  }
+
+PROCESS_SIMPLE_UNKNOWN_CONV(CheckedUnknownToInt32)
+PROCESS_SIMPLE_UNKNOWN_CONV(UnknownToTagged)
+PROCESS_SIMPLE_UNKNOWN_CONV(CheckedUnknownToIndex)
+
+ProcessResult MaglevPhiRepresentationSelector::Process(
+    CheckedUnknownToUint32* node, const ProcessingState& state) {
+  DCHECK(node->input(0).node()->Is<Phi>());
+  Phi* phi = node->input(0).node()->Cast<Phi>();
+  switch (phi->value_representation()) {
+    case ValueRepresentation::kInt32:
+      node->OverwriteWith<CheckedInt32ToUint32>();
+      break;
+    case ValueRepresentation::kFloat64:
+    case ValueRepresentation::kHoleyFloat64:
+      node->OverwriteWith<CheckedTruncateFloat64ToUint32>();
+      break;
+    case ValueRepresentation::kTagged: {
+      node->OverwriteWith<CheckedInt32ToUint32>();
+      ValueNode* tagged_to_int32 =
+          NodeBase::New<CheckedObjectToIndex>(builder_->zone(), {phi});
+      state.node_it()->InsertBefore(tagged_to_int32);
+      node->set_input(0, tagged_to_int32);
+      RegisterNewNode(tagged_to_int32);
+      break;
+    }
+
+    case ValueRepresentation::kUint32:
+      // This shouldn't happen because we don't support Uint32 phis
+    case ValueRepresentation::kWord64:
+    case ValueRepresentation::kUnknown:
+      UNREACHABLE();
+  }
+  return ProcessResult::kContinue;
+}
+
+ProcessResult MaglevPhiRepresentationSelector::Process(
+    UnknownToUint8Clamped* node, const ProcessingState& state) {
+  DCHECK(node->input(0).node()->Is<Phi>());
+  Phi* phi = node->input(0).node()->Cast<Phi>();
+  switch (phi->value_representation()) {
+    case ValueRepresentation::kInt32:
+      node->OverwriteWith<Int32ToUint8Clamped>();
+      break;
+    case ValueRepresentation::kFloat64:
+    case ValueRepresentation::kHoleyFloat64:
+      node->OverwriteWith<Float64ToUint8Clamped>();
+      break;
+    case ValueRepresentation::kTagged:
+      node->OverwriteWith<CheckedNumberToUint8Clamped>();
+      break;
+
+    case ValueRepresentation::kUint32:
+      // This shouldn't happen because we don't support Uint32 phis
+    case ValueRepresentation::kWord64:
+    case ValueRepresentation::kUnknown:
+      UNREACHABLE();
+  }
+  return ProcessResult::kContinue;
+}
+
+ProcessResult MaglevPhiRepresentationSelector::Process(
+    CheckedUnknownRound* node, const ProcessingState& state) {
+  DCHECK(node->input(0).node()->Is<Phi>());
+  Phi* phi = node->input(0).node()->Cast<Phi>();
+  switch (phi->value_representation()) {
+    case ValueRepresentation::kInt32:
+      node->OverwriteWith<ChangeInt32ToFloat64>();
+      break;
+    case ValueRepresentation::kFloat64:
+    case ValueRepresentation::kHoleyFloat64: {
+      DCHECK(IsSupported(CpuOperation::kFloat64Round));
+      static_assert(offsetof(Float64Round, kind_) ==
+                    offsetof(CheckedUnknownRound, kind_));
+      node->OverwriteWith<Float64Round>();
+      break;
+    }
+    case ValueRepresentation::kTagged: {
+      DCHECK(IsSupported(CpuOperation::kFloat64Round));
+      static_assert(offsetof(Float64Round, kind_) ==
+                    offsetof(CheckedUnknownRound, kind_));
+      node->OverwriteWith<Float64Round>();
+      ValueNode* tagged_to_float64 =
+          NodeBase::New<CheckedNumberOrOddballToFloat64>(
+              builder_->zone(), {phi},
+              TaggedToFloat64ConversionType::kNumberOrOddball);
+      state.node_it()->InsertBefore(tagged_to_float64);
+      node->set_input(0, tagged_to_float64);
+      RegisterNewNode(tagged_to_float64);
+
+      break;
+    }
+
+    case ValueRepresentation::kUint32:
+      // This shouldn't happen because we don't support Uint32 phis
+    case ValueRepresentation::kWord64:
+    case ValueRepresentation::kUnknown:
+      UNREACHABLE();
+  }
+  return ProcessResult::kContinue;
+}
+
+ProcessResult MaglevPhiRepresentationSelector::Process(
+    TruncateUnknownToInt32* node, const ProcessingState& state) {
+  DCHECK(node->input(0).node()->Is<Phi>());
+  Phi* phi = node->input(0).node()->Cast<Phi>();
+  switch (phi->value_representation()) {
+    case ValueRepresentation::kInt32:
+      node->OverwriteWith<Identity>();
+      break;
+    case ValueRepresentation::kFloat64:
+    case ValueRepresentation::kHoleyFloat64:
+      node->OverwriteWith<TruncateFloat64ToInt32>();
+      break;
+    case ValueRepresentation::kTagged: {
+      ToNumberHint hint = node->hint();
+      switch (hint) {
+        case ToNumberHint::kAssumeSmi:
+          node->OverwriteWith<CheckedSmiUntag>();
+          break;
+        case ToNumberHint::kDisallowToNumber:
+        case ToNumberHint::kAssumeNumber:
+        case ToNumberHint::kAssumeNumberOrOddball:
+          TaggedToFloat64ConversionType conversion_type =
+              ToNumberHintToConversionType(hint);
+          node->OverwriteWith<CheckedTruncateNumberOrOddballToInt32>();
+          node->Cast<CheckedTruncateNumberOrOddballToInt32>()
+              ->set_conversion_type(conversion_type);
+          break;
+      }
+      break;
+    }
+
+    case ValueRepresentation::kUint32:
+      // This shouldn't happen because we don't support Uint32 phis
+    case ValueRepresentation::kWord64:
+    case ValueRepresentation::kUnknown:
+      UNREACHABLE();
+  }
+  return ProcessResult::kContinue;
+}
+
+ProcessResult MaglevPhiRepresentationSelector::Process(
+    ChangeUnknownToFloat64* node, const ProcessingState& state) {
+  DCHECK(node->input(0).node()->Is<Phi>());
+  Phi* phi = node->input(0).node()->Cast<Phi>();
+  switch (phi->value_representation()) {
+    case ValueRepresentation::kInt32:
+      node->OverwriteWith<ChangeInt32ToFloat64>();
+      break;
+    case ValueRepresentation::kFloat64:
+      node->OverwriteWith<Identity>();
+      break;
+    case ValueRepresentation::kHoleyFloat64:
+      switch (node->hint()) {
+        case ToNumberHint::kAssumeSmi:
+        case ToNumberHint::kDisallowToNumber:
+        case ToNumberHint::kAssumeNumber:
+          // Number->Float64 conversions are exact alternatives, so they can
+          // also become the canonical float64_alternative.
+          node->OverwriteWith<CheckedHoleyFloat64ToFloat64>();
+          break;
+        case ToNumberHint::kAssumeNumberOrOddball:
+          // NumberOrOddball->Float64 conversions are not exact alternatives,
+          // since they lose the information that this is an oddball, so they
+          // cannot become the canonical float64_alternative.
+          node->OverwriteWith<HoleyFloat64ToMaybeNanFloat64>();
+          break;
+      }
+      break;
+    case ValueRepresentation::kTagged: {
+      ToNumberHint hint = node->hint();
+      switch (hint) {
+        case ToNumberHint::kAssumeSmi: {
+          node->OverwriteWith<ChangeInt32ToFloat64>();
+          ValueNode* tagged_to_int32 =
+              NodeBase::New<CheckedSmiUntag>(builder_->zone(), {phi});
+          state.node_it()->InsertBefore(tagged_to_int32);
+          node->set_input(0, tagged_to_int32);
+          RegisterNewNode(tagged_to_int32);
+          break;
+        }
+        case ToNumberHint::kDisallowToNumber:
+        case ToNumberHint::kAssumeNumber:
+          node->OverwriteWith<CheckedNumberOrOddballToFloat64>();
+          node->Cast<CheckedNumberOrOddballToFloat64>()->set_conversion_type(
+              TaggedToFloat64ConversionType::kOnlyNumber);
+          break;
+        case ToNumberHint::kAssumeNumberOrOddball: {
+          node->OverwriteWith<CheckedNumberOrOddballToFloat64>();
+          node->Cast<CheckedNumberOrOddballToFloat64>()->set_conversion_type(
+              TaggedToFloat64ConversionType::kNumberOrOddball);
+          break;
+        }
+      }
+      break;
+    }
+
+    case ValueRepresentation::kUint32:
+      // This shouldn't happen because we don't support Uint32 phis
+    case ValueRepresentation::kWord64:
+    case ValueRepresentation::kUnknown:
+      UNREACHABLE();
+  }
+  return ProcessResult::kContinue;
+}
+
 ProcessResult MaglevPhiRepresentationSelector::UpdateNodePhiInput(
     CheckSmi* node, Phi* phi, int input_index, const ProcessingState& state) {
   DCHECK_EQ(input_index, 0);
@@ -501,6 +769,7 @@ ProcessResult MaglevPhiRepresentationSelector::UpdateNodePhiInput(
       node->OverwriteWith<CheckHoleyFloat64IsSmi>();
       return ProcessResult::kContinue;
 
+    case ValueRepresentation::kUnknown:
     case ValueRepresentation::kUint32:
     case ValueRepresentation::kWord64:
       UNREACHABLE();
@@ -603,6 +872,7 @@ ProcessResult MaglevPhiRepresentationSelector::UpdateNodePhiInput(
     case ValueRepresentation::kTagged:
       return ProcessResult::kContinue;
 
+    case ValueRepresentation::kUnknown:
     case ValueRepresentation::kUint32:
     case ValueRepresentation::kWord64:
       UNREACHABLE();
@@ -657,6 +927,7 @@ ValueNode* MaglevPhiRepresentationSelector::EnsurePhiTagged(
                      block, pos);
     case ValueRepresentation::kTagged:
       return phi;
+    case ValueRepresentation::kUnknown:
     case ValueRepresentation::kWord64:
       UNREACHABLE();
   }
@@ -734,13 +1005,17 @@ ValueNode* MaglevPhiRepresentationSelector::AddNode(ValueNode* node,
     DCHECK_EQ(pos, NewNodePosition::kEnd);
     block->nodes().Add(node);
   }
+  RegisterNewNode(node);
+  return node;
+}
+
+void MaglevPhiRepresentationSelector::RegisterNewNode(ValueNode* node) {
   if (builder_->has_graph_labeller()) {
     builder_->graph_labeller()->RegisterNode(node);
   }
 #ifdef DEBUG
   new_nodes_.insert(node);
 #endif
-  return node;
 }
 
 void MaglevPhiRepresentationSelector::MergeNewNodesInBlock(BasicBlock* block) {

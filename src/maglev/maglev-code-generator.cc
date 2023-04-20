@@ -609,6 +609,7 @@ class ExceptionHandlerTrampolineBuilder {
       DCHECK(!source->allocation().IsRegister());
 
       switch (source->properties().value_representation()) {
+        case ValueRepresentation::kUnknown:
         case ValueRepresentation::kWord64:
           UNREACHABLE();
         case ValueRepresentation::kTagged:
@@ -626,7 +627,6 @@ class ExceptionHandlerTrampolineBuilder {
         case ValueRepresentation::kHoleyFloat64:
           materialising_moves->emplace_back(target, source);
           break;
-          UNREACHABLE();
       }
     }
   }
@@ -1222,6 +1222,7 @@ class MaglevTranslationArrayBuilder {
   void BuildDeoptStoreRegister(const compiler::AllocatedOperand& operand,
                                ValueRepresentation repr) {
     switch (repr) {
+      case ValueRepresentation::kUnknown:
       case ValueRepresentation::kWord64:
         UNREACHABLE();
       case ValueRepresentation::kTagged:
@@ -1248,6 +1249,7 @@ class MaglevTranslationArrayBuilder {
                                 ValueRepresentation repr) {
     int stack_slot = DeoptStackSlotFromStackSlot(operand);
     switch (repr) {
+      case ValueRepresentation::kUnknown:
       case ValueRepresentation::kWord64:
         UNREACHABLE();
       case ValueRepresentation::kTagged:

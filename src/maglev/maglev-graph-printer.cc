@@ -621,6 +621,9 @@ ProcessResult MaglevPrintingVisitor::Process(Phi* phi,
     case ValueRepresentation::kHoleyFloat64:
       os_ << "ʰᶠ";
       break;
+    case ValueRepresentation::kUnknown:
+      os_ << "ˀ";
+      break;
     case ValueRepresentation::kWord64:
       UNREACHABLE();
   }
@@ -775,6 +778,9 @@ ProcessResult MaglevPrintingVisitor::Process(ControlNode* control_node,
             break;
           case ValueRepresentation::kHoleyFloat64:
             os_ << "ʰᶠ";
+            break;
+          case ValueRepresentation::kUnknown:
+            os_ << "ˀ";
             break;
           case ValueRepresentation::kWord64:
             UNREACHABLE();

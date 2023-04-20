@@ -134,6 +134,16 @@ class MergePointInterpreterFrameState;
   V(BuiltinStringFromCharCode)      \
   V(BuiltinStringPrototypeCharCodeOrCodePointAt)
 
+#define CONVERSIONS_FROM_UNKNOWN_LIST(V) \
+  V(CheckedUnknownToIndex)               \
+  V(CheckedUnknownToInt32)               \
+  V(CheckedUnknownToUint32)              \
+  V(ChangeUnknownToFloat64)              \
+  V(TruncateUnknownToInt32)              \
+  V(UnknownToUint8Clamped)               \
+  V(UnknownToTagged)                     \
+  V(CheckedUnknownRound)
+
 #define VALUE_NODE_LIST(V)                   \
   V(Identity)                                \
   V(AllocateRaw)                             \
@@ -245,6 +255,7 @@ class MergePointInterpreterFrameState;
   V(ToNumberOrNumeric)                       \
   V(ToObject)                                \
   V(ToString)                                \
+  CONVERSIONS_FROM_UNKNOWN_LIST(V)           \
   CONSTANT_VALUE_NODE_LIST(V)                \
   INT32_OPERATIONS_NODE_LIST(V)              \
   FLOAT64_OPERATIONS_NODE_LIST(V)            \
@@ -446,7 +457,8 @@ enum class ValueRepresentation : uint8_t {
   kUint32,
   kFloat64,
   kHoleyFloat64,
-  kWord64
+  kWord64,
+  kUnknown  // Used for (some) Phis during graph building.
 };
 
 inline constexpr bool IsDoubleRepresentation(ValueRepresentation repr) {
@@ -457,6 +469,13 @@ inline constexpr bool IsDoubleRepresentation(ValueRepresentation repr) {
 enum class TaggedToFloat64ConversionType : uint8_t {
   kOnlyNumber,
   kNumberOrOddball,
+};
+
+enum class ToNumberHint {
+  kDisallowToNumber,
+  kAssumeSmi,
+  kAssumeNumber,
+  kAssumeNumberOrOddball
 };
 
 constexpr Condition ConditionFor(Operation cond);
@@ -506,6 +525,8 @@ inline std::ostream& operator<<(std::ostream& os,
       return os << "HoleyFloat64";
     case ValueRepresentation::kWord64:
       return os << "Word64";
+    case ValueRepresentation::kUnknown:
+      return os << "Unknown";
   }
 }
 
@@ -758,6 +779,10 @@ class OpProperties {
   static constexpr OpProperties HoleyFloat64() {
     return OpProperties(
         kValueRepresentationBits::encode(ValueRepresentation::kHoleyFloat64));
+  }
+  static constexpr OpProperties Unknown() {
+    return OpProperties(
+        kValueRepresentationBits::encode(ValueRepresentation::kUnknown));
   }
   static constexpr OpProperties ConversionNode() {
     return OpProperties(kIsConversionBit::encode(true));
@@ -1607,6 +1632,12 @@ class NodeBase : public ZoneObject {
   NodeBase(NodeBase&&) = delete;
   NodeBase& operator=(const NodeBase&) = delete;
   NodeBase& operator=(NodeBase&&) = delete;
+
+  // CheckedNumberOrOddballToFloat64 and CheckedTruncateNumberOrOddballToInt32
+  // use {bitfield_} to store some data, and are thus declared as friend classes
+  // to be able to update it.
+  friend class CheckedNumberOrOddballToFloat64;
+  friend class CheckedTruncateNumberOrOddballToInt32;
 };
 
 template <class T>
@@ -1813,6 +1844,8 @@ class ValueNode : public Node {
         return MachineRepresentation::kFloat64;
       case ValueRepresentation::kHoleyFloat64:
         return MachineRepresentation::kFloat64;
+      case ValueRepresentation::kUnknown:
+        UNREACHABLE();
     }
   }
 
@@ -2988,8 +3021,12 @@ class Float64Round : public FixedInputValueNodeT<1, Float64Round> {
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
+  void set_kind(Kind kind) { kind_ = kind; }
+
  private:
   Kind kind_;
+
+  friend class MaglevPhiRepresentationSelector;
 };
 
 class CheckedTruncateFloat64ToUint32
@@ -3063,6 +3100,11 @@ class CheckedNumberOrOddballToFloat64
 
   TaggedToFloat64ConversionType conversion_type() const {
     return TaggedToFloat64ConversionTypeOffset::decode(bitfield());
+  }
+
+  void set_conversion_type(TaggedToFloat64ConversionType conversion_type) {
+    bitfield_ = TaggedToFloat64ConversionTypeOffset::update(bitfield(),
+                                                            conversion_type);
   }
 
  private:
@@ -3192,6 +3234,11 @@ class CheckedTruncateNumberOrOddballToInt32
 
   TaggedToFloat64ConversionType conversion_type() const {
     return TaggedToFloat64ConversionTypeOffset::decode(bitfield());
+  }
+
+  void set_conversion_type(TaggedToFloat64ConversionType conversion_type) {
+    bitfield_ = TaggedToFloat64ConversionTypeOffset::update(bitfield(),
+                                                            conversion_type);
   }
 
  private:
@@ -6218,6 +6265,128 @@ inline std::ostream& operator<<(std::ostream& os,
   }
 }
 
+#define DEF_UNKNOWN_NODE(Name, Type)                                          \
+  class Name : public FixedInputValueNodeT<1, Name> {                         \
+    using Base = FixedInputValueNodeT<1, Name>;                               \
+                                                                              \
+   public:                                                                    \
+    using Node::set_input;                                                    \
+                                                                              \
+    static constexpr OpProperties kProperties =                               \
+        OpProperties::EagerDeopt() | OpProperties::Type();                    \
+    explicit Name(uint64_t bitfield) : Base(bitfield) {}                      \
+                                                                              \
+    static constexpr                                                          \
+        typename Base::InputTypes kInputTypes{ValueRepresentation::kUnknown}; \
+    void SetValueLocationConstraints() { UNREACHABLE(); }                     \
+    void GenerateCode(MaglevAssembler*, const ProcessingState&) {             \
+      UNREACHABLE();                                                          \
+    }                                                                         \
+    void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}            \
+  };
+
+// TODO: should some of these be Conversions?
+DEF_UNKNOWN_NODE(CheckedUnknownToInt32, Int32)
+DEF_UNKNOWN_NODE(CheckedUnknownToUint32, Uint32)
+DEF_UNKNOWN_NODE(UnknownToTagged, TaggedValue)
+DEF_UNKNOWN_NODE(UnknownToUint8Clamped, Int32)
+
+#undef DEF_UNKNOWN_NODE
+
+class CheckedUnknownToIndex
+    : public FixedInputValueNodeT<1, CheckedUnknownToIndex> {
+  using Base = FixedInputValueNodeT<1, CheckedUnknownToIndex>;
+
+ public:
+  using Node::set_input;
+
+  static constexpr OpProperties kProperties = OpProperties::EagerDeopt() |
+                                              OpProperties::Uint32() |
+                                              OpProperties::DeferredCall();
+  explicit CheckedUnknownToIndex(uint64_t bitfield) : Base(bitfield) {}
+
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kUnknown};
+  int MaxCallStackArgs() const { UNREACHABLE(); }
+  void SetValueLocationConstraints() { UNREACHABLE(); }
+  void GenerateCode(MaglevAssembler*, const ProcessingState&) { UNREACHABLE(); }
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class CheckedUnknownRound
+    : public FixedInputValueNodeT<1, CheckedUnknownRound> {
+  using Base = FixedInputValueNodeT<1, CheckedUnknownRound>;
+
+ public:
+  using Node::set_input;
+
+  static constexpr OpProperties kProperties =
+      OpProperties::EagerDeopt() | OpProperties::Float64();
+  explicit CheckedUnknownRound(uint64_t bitfield, Float64Round::Kind kind)
+      : Base(bitfield), kind_(kind) {}
+
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kUnknown};
+  void SetValueLocationConstraints() { UNREACHABLE(); }
+  void GenerateCode(MaglevAssembler*, const ProcessingState&) { UNREACHABLE(); }
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+  Float64Round::Kind kind() { return kind_; }
+
+ private:
+  Float64Round::Kind kind_;
+
+  friend class MaglevPhiRepresentationSelector;
+};
+
+class ChangeUnknownToFloat64
+    : public FixedInputValueNodeT<1, ChangeUnknownToFloat64> {
+  using Base = FixedInputValueNodeT<1, ChangeUnknownToFloat64>;
+
+ public:
+  using Node::set_input;
+
+  static constexpr OpProperties kProperties = OpProperties::EagerDeopt();
+  explicit ChangeUnknownToFloat64(uint64_t bitfield, ToNumberHint hint)
+      : Base(bitfield), hint_(hint) {}
+
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kUnknown};
+
+  void SetValueLocationConstraints() { UNREACHABLE(); }
+  void GenerateCode(MaglevAssembler*, const ProcessingState&) { UNREACHABLE(); }
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+  ToNumberHint hint() { return hint_; }
+
+ private:
+  ToNumberHint hint_;
+};
+
+class TruncateUnknownToInt32
+    : public FixedInputValueNodeT<1, TruncateUnknownToInt32> {
+  using Base = FixedInputValueNodeT<1, TruncateUnknownToInt32>;
+
+ public:
+  using Node::set_input;
+
+  static constexpr OpProperties kProperties =
+      OpProperties::EagerDeopt() | OpProperties::Float64();
+  explicit TruncateUnknownToInt32(uint64_t bitfield, ToNumberHint hint)
+      : Base(bitfield), hint_(hint) {}
+
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kUnknown};
+  void SetValueLocationConstraints() { UNREACHABLE(); }
+  void GenerateCode(MaglevAssembler*, const ProcessingState&) { UNREACHABLE(); }
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+  ToNumberHint hint() { return hint_; }
+
+ private:
+  ToNumberHint hint_;
+};
+
 typedef base::EnumSet<ValueRepresentation> ValueRepresentationSet;
 typedef base::EnumSet<UseRepresentation> UseRepresentationSet;
 
@@ -6236,6 +6405,9 @@ class Phi : public ValueNodeT<Phi> {
       : Base(bitfield), owner_(owner), merge_state_(merge_state) {
     DCHECK_NOT_NULL(merge_state);
   }
+  // Phis start with Unkown ValueRepresentation, and get assigned a proper
+  // ValueRepresentation during graph building or Phi representation selection.
+  static constexpr OpProperties kProperties = OpProperties::Unknown();
 
   interpreter::Register owner() const { return owner_; }
   const MergePointInterpreterFrameState* merge_state() const {
@@ -6264,13 +6436,16 @@ class Phi : public ValueNodeT<Phi> {
 
   BasicBlock* predecessor_at(int i);
 
-  void RecordUseReprHint(UseRepresentation repr) {
-    RecordUseReprHint(UseRepresentationSet{repr});
+  void RecordUseReprHint(UseRepresentation repr, int current_offset) {
+    RecordUseReprHint(UseRepresentationSet{repr}, current_offset);
   }
 
-  void RecordUseReprHint(UseRepresentationSet repr_mask);
+  void RecordUseReprHint(UseRepresentationSet repr_mask, int current_offset);
 
   UseRepresentationSet get_uses_repr_hints() { return uses_repr_hint_; }
+  UseRepresentationSet get_same_loop_uses_repr_hints() {
+    return same_loop_uses_repr_hint_;
+  }
 
  private:
   Phi** next() { return &next_; }
@@ -6280,6 +6455,7 @@ class Phi : public ValueNodeT<Phi> {
   MergePointInterpreterFrameState* const merge_state_;
 
   UseRepresentationSet uses_repr_hint_;
+  UseRepresentationSet same_loop_uses_repr_hint_;
 
   friend base::ThreadedListTraits<Phi>;
 };

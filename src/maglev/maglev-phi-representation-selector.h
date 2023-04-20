@@ -46,6 +46,11 @@ class MaglevPhiRepresentationSelector {
     return ProcessResult::kContinue;
   }
 
+#define DECL_PROCESS_UNKNOWN_CONV(Name) \
+  ProcessResult Process(Name* node, const ProcessingState& state);
+  CONVERSIONS_FROM_UNKNOWN_LIST(DECL_PROCESS_UNKNOWN_CONV)
+#undef DECL_PROCESS_UNKNOWN_CONV
+
   template <class NodeT>
   ProcessResult Process(NodeT* node, const ProcessingState& state) {
     return UpdateNodeInputs(node, state);
@@ -139,7 +144,7 @@ class MaglevPhiRepresentationSelector {
   ProcessResult UpdateNodePhiInput(NodeBase* node, Phi* phi, int input_index,
                                    const ProcessingState& state);
 
-  void EnsurePhiInputsTagged(Phi* phi);
+  void EnsurePhiTagged(Phi* phi);
 
   // Returns true if {op} is an untagging node.
   bool IsUntagging(Opcode op);
@@ -156,6 +161,7 @@ class MaglevPhiRepresentationSelector {
   ValueNode* EnsurePhiTagged(Phi* phi, BasicBlock* block, NewNodePosition pos);
 
   ValueNode* AddNode(ValueNode* node, BasicBlock* block, NewNodePosition pos);
+  void RegisterNewNode(ValueNode* node);
 
   // Merges the nodes from {new_nodes_current_block_start_} and
   // {new_nodes_current_block_end_} into their destinations.

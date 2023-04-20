@@ -91,6 +91,7 @@ MergePointInterpreterFrameState* MergePointInterpreterFrameState::NewForLoop(
           info, merge_offset, predecessor_count, 0,
           info.zone()->NewArray<BasicBlock*>(predecessor_count),
           BasicBlockType::kLoopHeader, liveness);
+  state->loop_info_ = loop_info;
   if (loop_info->resumable()) {
     state->known_node_aspects_ =
         info.zone()->New<KnownNodeAspects>(info.zone());
@@ -360,6 +361,22 @@ ValueNode* FromHoleyFloat64ToTagged(MaglevCompilationUnit& compilation_unit,
   return tagged;
 }
 
+ValueNode* FromUnknownToTagged(MaglevCompilationUnit& compilation_unit,
+                               NodeType node_type, ValueNode* value,
+                               BasicBlock* predecessor) {
+  DCHECK_EQ(value->properties().value_representation(),
+            ValueRepresentation::kUnknown);
+  DCHECK(!value->properties().is_conversion());
+
+  // Create a tagged version, and insert it at the end of the predecessor.
+  ValueNode* tagged =
+      Node::New<UnknownToTagged>(compilation_unit.zone(), {value});
+
+  predecessor->nodes().Add(tagged);
+  compilation_unit.RegisterNodeInGraphLabeller(tagged);
+  return tagged;
+}
+
 ValueNode* NonTaggedToTagged(MaglevCompilationUnit& compilation_unit,
                              ZoneMap<int, SmiConstant*>& smi_constants,
                              NodeType node_type, ValueNode* value,
@@ -380,6 +397,9 @@ ValueNode* NonTaggedToTagged(MaglevCompilationUnit& compilation_unit,
     case ValueRepresentation::kHoleyFloat64:
       return FromHoleyFloat64ToTagged(compilation_unit, node_type, value,
                                       predecessor);
+    case ValueRepresentation::kUnknown:
+      return FromUnknownToTagged(compilation_unit, node_type, value,
+                                 predecessor);
   }
 }
 ValueNode* EnsureTagged(MaglevCompilationUnit& compilation_unit,
@@ -400,6 +420,27 @@ ValueNode* EnsureTagged(MaglevCompilationUnit& compilation_unit,
   return NonTaggedToTagged(compilation_unit, smi_constants,
                            info ? info->type : NodeType::kUnknown, value,
                            predecessor);
+}
+
+bool IsTriviallyUntaggable(ValueNode* node, const NodeInfo* node_info) {
+  switch (node->opcode()) {
+    case Opcode::kSmiConstant:
+      return true;
+    case Opcode::kConstant: {
+      return node->Cast<Constant>()->object().IsHeapNumber();
+      default:
+        break;
+    }
+  }
+  if (node->value_representation() != ValueRepresentation::kTagged) {
+    // Node is already untagged.
+    return true;
+  }
+  if (node_info != nullptr) {
+    // Node has an untagged alternative.
+    return true;
+  }
+  return false;
 }
 
 }  // namespace
@@ -427,6 +468,11 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
     // It's possible that merged == unmerged at this point since loop-phis are
     // not dropped if they are only assigned to themselves in the loop.
     DCHECK_EQ(result->owner(), owner);
+    if (!IsTriviallyUntaggable(unmerged,
+                               unmerged_aspects.TryGetInfoFor(unmerged))) {
+      // No alternatives, the Phi will have to be tagged.
+      result->change_representation(ValueRepresentation::kTagged);
+    }
     unmerged = EnsureTagged(compilation_unit, smi_constants, unmerged_aspects,
                             unmerged, predecessors_[predecessors_so_far_]);
     result->set_input(predecessors_so_far_, unmerged);
@@ -481,6 +527,11 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
     DCHECK_EQ(i, predecessors_so_far_);
   }
 
+  if (!IsTriviallyUntaggable(unmerged,
+                             unmerged_aspects.TryGetInfoFor(unmerged))) {
+    // No alternatives, the Phi will have to be tagged.
+    result->change_representation(ValueRepresentation::kTagged);
+  }
   unmerged = EnsureTagged(compilation_unit, smi_constants, unmerged_aspects,
                           unmerged, predecessors_[predecessors_so_far_]);
   result->set_input(predecessors_so_far_, unmerged);

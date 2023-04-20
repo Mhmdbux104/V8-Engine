@@ -756,6 +756,7 @@ inline void MaglevAssembler::MaterialiseValueNode(Register dst,
     }
     case ValueRepresentation::kWord64:
     case ValueRepresentation::kTagged:
+    case ValueRepresentation::kUnknown:
       UNREACHABLE();
   }
 }

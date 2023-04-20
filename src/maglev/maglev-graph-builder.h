@@ -12,6 +12,7 @@
 
 #include "src/base/logging.h"
 #include "src/base/optional.h"
+#include "src/codegen/cpu-features.h"
 #include "src/codegen/source-position-table.h"
 #include "src/common/globals.h"
 #include "src/compiler/bytecode-analysis.h"
@@ -41,6 +42,38 @@ namespace internal {
 namespace maglev {
 
 class CallArguments;
+
+enum class CpuOperation {
+  kFloat64Round,
+};
+
+// TODO(leszeks): Add a generic mechanism for marking nodes as optionally
+// supported.
+inline bool IsSupported(CpuOperation op) {
+#ifdef V8_TARGET_ARCH_X64
+  switch (op) {
+    case CpuOperation::kFloat64Round:
+      return CpuFeatures::IsSupported(SSE4_1) || CpuFeatures::IsSupported(AVX);
+  }
+#elif V8_TARGET_ARCH_ARM64
+  return true;
+#else
+#error "Maglev does not support this architecture."
+#endif
+}
+
+inline TaggedToFloat64ConversionType ToNumberHintToConversionType(
+    ToNumberHint conversion_type) {
+  switch (conversion_type) {
+    case ToNumberHint::kAssumeSmi:
+      UNREACHABLE();
+    case ToNumberHint::kDisallowToNumber:
+    case ToNumberHint::kAssumeNumber:
+      return TaggedToFloat64ConversionType::kOnlyNumber;
+    case ToNumberHint::kAssumeNumberOrOddball:
+      return TaggedToFloat64ConversionType::kNumberOrOddball;
+  }
+}
 
 class V8_NODISCARD ReduceResult {
  public:
@@ -195,13 +228,6 @@ struct FastLiteralField {
   if (result.IsDoneWithAbort()) {         \
     return ReduceResult::DoneWithAbort(); \
   }
-
-enum class ToNumberHint {
-  kDisallowToNumber,
-  kAssumeSmi,
-  kAssumeNumber,
-  kAssumeNumberOrOddball
-};
 
 enum class UseReprHintRecording { kRecord, kDoNotRecord };
 
@@ -910,6 +936,15 @@ class MaglevGraphBuilder {
                                 UseReprHintRecording::kRecord) {
     ValueNode* value = current_interpreter_frame_.get(reg);
     return GetTaggedValue(value, record_use_repr_hint);
+  }
+
+  void RecordUseReprHint(Phi* phi, UseRepresentation repr) {
+    phi->RecordUseReprHint(repr, iterator_.current_offset());
+  }
+  void RecordUseReprHintIfPhi(ValueNode* node, UseRepresentation repr) {
+    if (Phi* phi = node->TryCast<Phi>()) {
+      RecordUseReprHint(phi, repr);
+    }
   }
 
   void SetKnownType(ValueNode* node, NodeType type) {

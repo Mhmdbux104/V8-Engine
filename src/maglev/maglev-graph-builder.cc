@@ -12,7 +12,6 @@
 #include "src/base/vector.h"
 #include "src/builtins/builtins-constructor.h"
 #include "src/builtins/builtins.h"
-#include "src/codegen/cpu-features.h"
 #include "src/codegen/interface-descriptors-inl.h"
 #include "src/common/globals.h"
 #include "src/compiler/access-info.h"
@@ -49,25 +48,6 @@
 namespace v8::internal::maglev {
 
 namespace {
-
-enum class CpuOperation {
-  kFloat64Round,
-};
-
-// TODO(leszeks): Add a generic mechanism for marking nodes as optionally
-// supported.
-bool IsSupported(CpuOperation op) {
-#ifdef V8_TARGET_ARCH_X64
-  switch (op) {
-    case CpuOperation::kFloat64Round:
-      return CpuFeatures::IsSupported(SSE4_1) || CpuFeatures::IsSupported(AVX);
-  }
-#elif V8_TARGET_ARCH_ARM64
-  return true;
-#else
-#error "Maglev does not support this architecture."
-#endif
-}
 
 ValueNode* TryGetParentContext(ValueNode* node) {
   if (CreateFunctionContext* n = node->TryCast<CreateFunctionContext>()) {
@@ -634,9 +614,8 @@ InterpretedDeoptFrame MaglevGraphBuilder::GetDeoptFrameForEntryStackCheck() {
 
 ValueNode* MaglevGraphBuilder::GetTaggedValue(
     ValueNode* value, UseReprHintRecording record_use_repr_hint) {
-  if (V8_LIKELY(record_use_repr_hint == UseReprHintRecording::kRecord) &&
-      value->Is<Phi>()) {
-    value->Cast<Phi>()->RecordUseReprHint(UseRepresentation::kTagged);
+  if (V8_LIKELY(record_use_repr_hint == UseReprHintRecording::kRecord)) {
+    RecordUseReprHintIfPhi(value, UseRepresentation::kTagged);
   }
 
   ValueRepresentation representation =
@@ -671,6 +650,11 @@ ValueNode* MaglevGraphBuilder::GetTaggedValue(
     case ValueRepresentation::kHoleyFloat64: {
       return node_info->tagged_alternative =
                  AddNewNode<HoleyFloat64ToTagged>({value});
+    }
+
+    case ValueRepresentation::kUnknown: {
+      return node_info->tagged_alternative =
+                 AddNewNode<UnknownToTagged>({value});
     }
 
     case ValueRepresentation::kTagged:
@@ -710,25 +694,11 @@ NodeType ToNumberHintToNodeType(ToNumberHint conversion_type) {
       return NodeType::kNumberOrOddball;
   }
 }
-TaggedToFloat64ConversionType ToNumberHintToConversionType(
-    ToNumberHint conversion_type) {
-  switch (conversion_type) {
-    case ToNumberHint::kAssumeSmi:
-      UNREACHABLE();
-    case ToNumberHint::kDisallowToNumber:
-    case ToNumberHint::kAssumeNumber:
-      return TaggedToFloat64ConversionType::kOnlyNumber;
-    case ToNumberHint::kAssumeNumberOrOddball:
-      return TaggedToFloat64ConversionType::kNumberOrOddball;
-  }
-}
 }  // namespace
 
 ValueNode* MaglevGraphBuilder::GetTruncatedInt32ForToNumber(ValueNode* value,
                                                             ToNumberHint hint) {
-  if (Phi* phi = value->TryCast<Phi>()) {
-    phi->RecordUseReprHint(UseRepresentation::kTruncatedInt32);
-  }
+  RecordUseReprHintIfPhi(value, UseRepresentation::kTruncatedInt32);
 
   ValueRepresentation representation =
       value->properties().value_representation();
@@ -818,6 +788,10 @@ ValueNode* MaglevGraphBuilder::GetTruncatedInt32ForToNumber(ValueNode* value,
                  AddNewNode<TruncateFloat64ToInt32>({value});
     }
 
+    case ValueRepresentation::kUnknown:
+      return node_info->truncated_int32_to_number =
+                 AddNewNode<TruncateUnknownToInt32>({value}, hint);
+
     case ValueRepresentation::kInt32:
     case ValueRepresentation::kUint32:
     case ValueRepresentation::kWord64:
@@ -827,9 +801,8 @@ ValueNode* MaglevGraphBuilder::GetTruncatedInt32ForToNumber(ValueNode* value,
 }
 
 ValueNode* MaglevGraphBuilder::GetInt32(ValueNode* value) {
-  if (Phi* phi = value->TryCast<Phi>()) {
-    phi->RecordUseReprHint(UseRepresentation::kInt32);
-  }
+  RecordUseReprHintIfPhi(value, UseRepresentation::kInt32);
+
   ValueRepresentation representation =
       value->properties().value_representation();
   if (representation == ValueRepresentation::kInt32) return value;
@@ -877,6 +850,10 @@ ValueNode* MaglevGraphBuilder::GetInt32(ValueNode* value) {
       return node_info->int32_alternative =
                  AddNewNode<CheckedTruncateFloat64ToInt32>({value});
     }
+    case ValueRepresentation::kUnknown: {
+      return node_info->int32_alternative =
+                 AddNewNode<CheckedUnknownToInt32>({value});
+    }
 
     case ValueRepresentation::kInt32:
     case ValueRepresentation::kWord64:
@@ -886,9 +863,7 @@ ValueNode* MaglevGraphBuilder::GetInt32(ValueNode* value) {
 }
 
 ValueNode* MaglevGraphBuilder::GetFloat64(ValueNode* value) {
-  if (Phi* phi = value->TryCast<Phi>()) {
-    phi->RecordUseReprHint(UseRepresentation::kFloat64);
-  }
+  RecordUseReprHintIfPhi(value, UseRepresentation::kFloat64);
 
   return GetFloat64ForToNumber(value, ToNumberHint::kDisallowToNumber);
 }
@@ -985,6 +960,10 @@ ValueNode* MaglevGraphBuilder::GetFloat64ForToNumber(ValueNode* value,
           return AddNewNode<HoleyFloat64ToMaybeNanFloat64>({value});
       }
     }
+    case ValueRepresentation::kUnknown: {
+      return node_info->float64_alternative =
+                 AddNewNode<ChangeUnknownToFloat64>({value}, hint);
+    }
     case ValueRepresentation::kFloat64:
     case ValueRepresentation::kWord64:
       UNREACHABLE();
@@ -994,9 +973,7 @@ ValueNode* MaglevGraphBuilder::GetFloat64ForToNumber(ValueNode* value,
 
 ValueNode* MaglevGraphBuilder::GetHoleyFloat64ForToNumber(ValueNode* value,
                                                           ToNumberHint hint) {
-  if (Phi* phi = value->TryCast<Phi>()) {
-    phi->RecordUseReprHint(UseRepresentation::kHoleyFloat64);
-  }
+  RecordUseReprHintIfPhi(value, UseRepresentation::kHoleyFloat64);
 
   ValueRepresentation representation =
       value->properties().value_representation();
@@ -1044,6 +1021,8 @@ ValueNode* MaglevGraphBuilder::GetUint8ClampedForToNumber(ValueNode* value,
       return AddNewNode<Int32ToUint8Clamped>({value});
     case ValueRepresentation::kUint32:
       return AddNewNode<Uint32ToUint8Clamped>({value});
+    case ValueRepresentation::kUnknown:
+      return AddNewNode<UnknownToUint8Clamped>({value});
   }
   UNREACHABLE();
 }
@@ -2332,6 +2311,7 @@ NodeType StaticTypeForNode(ValueNode* node) {
     case ValueRepresentation::kWord64:
       UNREACHABLE();
     case ValueRepresentation::kTagged:
+    case ValueRepresentation::kUnknown:
       break;
   }
   switch (node->opcode()) {
@@ -3248,9 +3228,7 @@ ReduceResult MaglevGraphBuilder::TryBuildNamedAccess(
 }
 
 ValueNode* MaglevGraphBuilder::GetInt32ElementIndex(ValueNode* object) {
-  if (Phi* phi = object->TryCast<Phi>()) {
-    phi->RecordUseReprHint(UseRepresentation::kInt32);
-  }
+  RecordUseReprHintIfPhi(object, UseRepresentation::kInt32);
 
   switch (object->properties().value_representation()) {
     case ValueRepresentation::kWord64:
@@ -3272,6 +3250,8 @@ ValueNode* MaglevGraphBuilder::GetInt32ElementIndex(ValueNode* object) {
     case ValueRepresentation::kInt32:
       // Already good.
       return object;
+    case ValueRepresentation::kUnknown:
+      return AddNewNode<CheckedUnknownToIndex>({object});
     case ValueRepresentation::kUint32:
     case ValueRepresentation::kFloat64:
     case ValueRepresentation::kHoleyFloat64:
@@ -3282,9 +3262,7 @@ ValueNode* MaglevGraphBuilder::GetInt32ElementIndex(ValueNode* object) {
 // TODO(victorgomes): Consider caching the values and adding an
 // uint32_alternative in node_info.
 ValueNode* MaglevGraphBuilder::GetUint32ElementIndex(ValueNode* object) {
-  if (Phi* phi = object->TryCast<Phi>()) {
-    phi->RecordUseReprHint(UseRepresentation::kUint32);
-  }
+  RecordUseReprHintIfPhi(object, UseRepresentation::kUint32);
 
   switch (object->properties().value_representation()) {
     case ValueRepresentation::kWord64:
@@ -3301,6 +3279,9 @@ ValueNode* MaglevGraphBuilder::GetUint32ElementIndex(ValueNode* object) {
       // CheckedTruncateFloat64ToUint32 will gracefully deopt on holes.
     case ValueRepresentation::kHoleyFloat64: {
       return AddNewNode<CheckedTruncateFloat64ToUint32>({object});
+    }
+    case ValueRepresentation::kUnknown: {
+      return AddNewNode<CheckedUnknownToUint32>({object});
     }
   }
 }
@@ -4850,6 +4831,13 @@ ReduceResult MaglevGraphBuilder::DoTryReduceMathRound(
             {conversion}, TaggedToFloat64ConversionType::kOnlyNumber);
       }
       break;
+    case ValueRepresentation::kUnknown: {
+      if (IsSupported(CpuOperation::kFloat64Round)) {
+        return AddNewNode<CheckedUnknownRound>({arg}, kind);
+      } else {
+        return ReduceResult::Fail();
+      }
+    }
     case ValueRepresentation::kWord64:
       UNREACHABLE();
     case ValueRepresentation::kFloat64:
@@ -5950,6 +5938,7 @@ void MaglevGraphBuilder::BuildToNumberOrToNumeric(Object::Conversion mode) {
     }
 
     case ValueRepresentation::kTagged:
+    case ValueRepresentation::kUnknown:
       // We'll insert the required checks depending on the feedback.
       break;
 
@@ -7188,6 +7177,7 @@ void MaglevGraphBuilder::VisitThrowReferenceErrorIfHole() {
       return;
 
     case ValueRepresentation::kTagged:
+    case ValueRepresentation::kUnknown:
       // Could be the hole.
       break;
 

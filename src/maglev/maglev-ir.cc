@@ -103,7 +103,11 @@ void NodeBase::CheckCanOverwriteWith(Opcode new_opcode,
 
 bool Phi::is_loop_phi() const { return merge_state()->is_loop(); }
 
-void Phi::RecordUseReprHint(UseRepresentationSet repr_mask) {
+void Phi::RecordUseReprHint(UseRepresentationSet repr_mask,
+                            int current_offset) {
+  if (is_loop_phi() && merge_state()->loop_info()->Contains(current_offset)) {
+    same_loop_uses_repr_hint_.Add(repr_mask);
+  }
   uses_repr_hint_.Add(repr_mask);
 }
 
@@ -469,6 +473,7 @@ void Phi::VerifyInputs(MaglevGraphLabeller* graph_labeller) const {
     CASE_REPR(HoleyFloat64)
 #undef CASE_REPR
     case ValueRepresentation::kWord64:
+    case ValueRepresentation::kUnknown:
       UNREACHABLE();
   }
 }
