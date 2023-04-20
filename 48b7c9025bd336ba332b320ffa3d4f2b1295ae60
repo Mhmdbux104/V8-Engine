@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2f47e45_4b2341d2",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-20T12:56:12Z",
+      "side": 1,
+      "message": "We don\u0027t, good point :)",
+      "parentUuid": "b4feb50a_2d34039d",
+      "range": {
+        "startLine": 233,
+        "startChar": 4,
+        "endLine": 233,
+        "endChar": 46
+      },
+      "revId": "48b7c9025bd336ba332b320ffa3d4f2b1295ae60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de4b630e_2b42fd95",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-20T09:04:01Z",
       "side": 1,
       "message": "can we put these in a bitfield with BasicBlockType?",
+      "range": {
+        "startLine": 677,
+        "startChar": 0,
+        "endLine": 678,
+        "endChar": 46
+      },
+      "revId": "48b7c9025bd336ba332b320ffa3d4f2b1295ae60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe256e46_9fce8506",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-20T12:56:12Z",
+      "side": 1,
+      "message": "Good idea, done :)",
+      "parentUuid": "de4b630e_2b42fd95",
       "range": {
         "startLine": 677,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ae897d_9dca6f6b",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-20T12:56:12Z",
+      "side": 1,
+      "message": "True, done :)",
+      "parentUuid": "5d9f3624_820a2695",
+      "range": {
+        "startLine": 689,
+        "startChar": 14,
+        "endLine": 689,
+        "endChar": 35
+      },
+      "revId": "48b7c9025bd336ba332b320ffa3d4f2b1295ae60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75643178_75dc9746",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-04-20T09:04:01Z",
       "side": 1,
       "message": "are we at risk of deopt loops here? If yes, and this is intentional, can you add a comment about it?",
+      "range": {
+        "startLine": 390,
+        "startChar": 0,
+        "endLine": 391,
+        "endChar": 39
+      },
+      "revId": "48b7c9025bd336ba332b320ffa3d4f2b1295ae60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b17384c_b03d8c70",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-20T12:56:12Z",
+      "side": 1,
+      "message": "Yes it can lead to deopt loops and is intentional. I\u0027ve added a comment.",
+      "parentUuid": "75643178_75dc9746",
       "range": {
         "startLine": 390,
         "startChar": 0,
