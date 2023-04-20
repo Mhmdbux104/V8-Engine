@@ -127,6 +127,24 @@ class TimezoneCache;
 class VirtualAddressSpace;
 class VirtualAddressSubspace;
 
+#if V8_OS_WIN
+class V8_BASE_EXPORT PreciseSleepTimer {
+ public:
+  PreciseSleepTimer();
+  explicit PreciseSleepTimer(HANDLE timer);
+  ~PreciseSleepTimer();
+  PreciseSleepTimer(const PreciseSleepTimer& other) = delete;
+  PreciseSleepTimer& operator=(const PreciseSleepTimer& other) = delete;
+  PreciseSleepTimer(PreciseSleepTimer&& other) V8_NOEXCEPT;
+  PreciseSleepTimer& operator=(PreciseSleepTimer&& other) V8_NOEXCEPT;
+  HANDLE PlatformHandle() const;
+
+ private:
+  void Close();
+  HANDLE timer_;
+};
+#endif  // V8_OS_WIN
+
 // ----------------------------------------------------------------------------
 // OS
 //
@@ -218,6 +236,19 @@ class V8_BASE_EXPORT OS {
 
   // Sleep for a specified time interval.
   static void Sleep(TimeDelta interval);
+
+#if V8_OS_WIN
+  // Attempts to create a precise sleep timer for use with PreciseSleep, and
+  // returns whether it was successful. This function only works on Windows 10
+  // version 1803 and later.
+  static bool TryCreatePreciseSleepTimer(PreciseSleepTimer* result);
+
+  // Sleep for a specified time interval. Sleeping on Windows is generally
+  // limited by the granularity of the system timer (64 Hz by default), but on
+  // systems where TryCreatePreciseSleepTimer succeeded, this function allows
+  // much shorter sleeps including sub-millisecond intervals.
+  static void PreciseSleep(const PreciseSleepTimer& timer, TimeDelta interval);
+#endif  // V8_OS_WIN
 
   // Abort the current process.
   [[noreturn]] static void Abort();
