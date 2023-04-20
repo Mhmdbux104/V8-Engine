@@ -33,6 +33,40 @@
       "message": "Nikos: Please approve src/heap.",
       "revId": "024422eb899c4acf603024b6c6c93ed762eea590",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e56206b_6865ce96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-20T05:06:47Z",
+      "side": 1,
+      "message": "LGTM for src/heap, with one minor comment.",
+      "revId": "024422eb899c4acf603024b6c6c93ed762eea590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "977f4308_de3ff4ed",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-20T05:06:47Z",
+      "side": 1,
+      "message": "Was a `CHECK` indeed required here?\nI think this is a compile-time expression, so maybe a `static_assert`.\nOtherwise a `DCHECK`?",
+      "revId": "024422eb899c4acf603024b6c6c93ed762eea590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
