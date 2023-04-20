@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d715134_b87fe824",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5893,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-20T14:46:31Z",
+      "side": 1,
+      "message": "Please add comment somewhere that this remembered set doesn\u0027t need to be iterated as part of roots marking because the table is anyway pushed to the worklist (if found through tracing) and values have the regular write barrier (right?)",
+      "range": {
+        "startLine": 5893,
+        "startChar": 24,
+        "endLine": 5893,
+        "endChar": 49
+      },
+      "revId": "8c0626f2796544116e3e86cacd86286d96b6be66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06400345_cd9344fb",
         "filename": "src/heap/mark-compact.h",
         "patchSetId": 7
@@ -36,6 +59,76 @@
         "startChar": 2,
         "endLine": 728,
         "endChar": 28
+      },
+      "revId": "8c0626f2796544116e3e86cacd86286d96b6be66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c2d4cf8_2a0ef3f6",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-20T14:46:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "06400345_cd9344fb",
+      "range": {
+        "startLine": 728,
+        "startChar": 2,
+        "endLine": 728,
+        "endChar": 28
+      },
+      "revId": "8c0626f2796544116e3e86cacd86286d96b6be66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b25475_2c3add51",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-20T14:46:31Z",
+      "side": 1,
+      "message": "MinorMC?",
+      "range": {
+        "startLine": 639,
+        "startChar": 29,
+        "endLine": 639,
+        "endChar": 38
+      },
+      "revId": "8c0626f2796544116e3e86cacd86286d96b6be66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63b5158c_bfaf0dd5",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-20T14:46:31Z",
+      "side": 1,
+      "message": "Why do we need to publish this Local but we don\u0027t publish the other one (for the marking worklists)? Is it that the marking worklist local is guaranteed to be empty since we join the tasks? Can we add a DCHECK to document that?",
+      "range": {
+        "startLine": 690,
+        "startChar": 27,
+        "endLine": 690,
+        "endChar": 34
       },
       "revId": "8c0626f2796544116e3e86cacd86286d96b6be66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
