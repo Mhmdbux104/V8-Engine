@@ -313,6 +313,24 @@
       "parentUuid": "f8d6d955_5d8543db",
       "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "728076ae_f44a5d91",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4938,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-20T10:37:08Z",
+      "side": 1,
+      "message": "`holder` is unrelated here, it has already been pushed to a PropertyCallbackInfo object being constructed on the stack (see line 4912).\nHere the `kScratchRegister` contains a pointer to the `args_` array created on the stack (see line 4916), the name was pushed right below it (see line 4918).\nNow, we are setting `name_arg` to the address of the stack slot containing the name value, which is exactly a name handle or `Handle\u003cName\u003e`.\n\nI added/updated some comments.",
+      "parentUuid": "1f0ca5ce_e9096f7e",
+      "revId": "6d2dbd3ef59dcb3a68aa46f0e973acc3bd4f8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
