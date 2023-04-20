@@ -4826,9 +4826,29 @@ ReduceResult MaglevGraphBuilder::TryReduceFunctionPrototypeCall(
   return BuildGenericCall(receiver, Call::TargetType::kAny, args);
 }
 
+ReduceResult MaglevGraphBuilder::TryReduceFunctionPrototypeHasInstance(
+    ValueNode* context, CallArguments& args) {
+  // We can't reduce Function#hasInstance when there is no receiver function.
+  if (args.receiver_mode() == ConvertReceiverMode::kNullOrUndefined) {
+    return ReduceResult::Fail();
+  }
+  if (args.count() != 1) {
+    return ReduceResult::Fail();
+  }
+  Constant* receiver_constant = args.receiver()->TryCast<Constant>();
+  if (!receiver_constant) {
+    return ReduceResult::Fail();
+  }
+  compiler::HeapObjectRef receiver_object = receiver_constant->object();
+  if (!receiver_object.IsJSObject()) {
+    return ReduceResult::Fail();
+  }
+  return BuildOrdinaryHasInstance(args[0], receiver_object.AsJSObject(),
+                                  nullptr);
+}
+
 ReduceResult MaglevGraphBuilder::TryReduceObjectPrototypeHasOwnProperty(
     ValueNode* context, CallArguments& args) {
-  // We can't reduce Function#call when there is no receiver function.
   if (args.receiver_mode() == ConvertReceiverMode::kNullOrUndefined) {
     return ReduceResult::Fail();
   }
