@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e2a1b83_cfb96d95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-20T11:18:28Z",
+      "side": 1,
+      "message": "fixed the tests (just a bad rebase)",
+      "revId": "709624bca44955adfae2c229f96fe2e0236186a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2309e2d_eabdff6b",
@@ -14,6 +31,24 @@
       "writtenOn": "2023-04-20T09:49:46Z",
       "side": 1,
       "message": "I guess this is missing some code :)",
+      "revId": "709624bca44955adfae2c229f96fe2e0236186a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78b8e403_28c6db11",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5274,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-20T11:18:28Z",
+      "side": 1,
+      "message": "Oops, spoilers.",
+      "parentUuid": "b2309e2d_eabdff6b",
       "revId": "709624bca44955adfae2c229f96fe2e0236186a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
