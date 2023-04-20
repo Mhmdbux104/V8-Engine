@@ -39,6 +39,30 @@
       },
       "revId": "5e9a2bce6f9655ecb14ae1523baed95840b02dd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b65a16_eb83674b",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-04-20T13:37:07Z",
+      "side": 1,
+      "message": "This DCHECK is (should always be? ^^) always true, because this function (ConvertTaggedPhiTo) is always called from `Process(Phi* node..)`, and if this DCHECK doesn\u0027t hold, it means that a non-backedge input (or a backedge of a non-peeled loop) is tagged, except that in that case, we wouldn\u0027t have untagged the Phi, and thus wouldn\u0027t have ended up here. I\u0027ve added a comment explaining that.",
+      "parentUuid": "9746cfb7_6c8ea5dd",
+      "range": {
+        "startLine": 395,
+        "startChar": 8,
+        "endLine": 395,
+        "endChar": 68
+      },
+      "revId": "5e9a2bce6f9655ecb14ae1523baed95840b02dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
