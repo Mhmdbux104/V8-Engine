@@ -16,6 +16,8 @@ namespace v8 {
 namespace internal {
 namespace interpreter {
 
+enum class RegisterTypeHint : uint8_t { kAny, kBoolean, kString, kTypeof };
+
 // An optimization stage for eliminating unnecessary transfers between
 // registers. The bytecode generator uses temporary registers
 // liberally for correctness and convenience and this stage removes
@@ -120,6 +122,9 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
 
   // Return true if the var is in the reg.
   bool IsVariableInRegister(Variable* var, Register reg);
+
+  RegisterTypeHint GetRegisterTypeHint(Register reg);
+  void SetRegisterTypeHint(Register reg, RegisterTypeHint hint);
 
   int maxiumum_register_index() const { return max_register_index_; }
 
