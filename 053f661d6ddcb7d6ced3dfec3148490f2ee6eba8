@@ -16,6 +16,40 @@
       "message": "followup which actually does the inlining",
       "revId": "053f661d6ddcb7d6ced3dfec3148490f2ee6eba8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da7f2601_51ef5f7b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5224,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-04-20T13:58:01Z",
+      "side": 1,
+      "message": "After this point, except for my comment below about builtins, I suppose you could reuse ReduceCallForNewClosure? You can load the SharedFunctionInfoRef from the object pass in the target_node?",
+      "revId": "053f661d6ddcb7d6ced3dfec3148490f2ee6eba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "606d8dc0_2fb7d686",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5271,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-04-20T13:58:01Z",
+      "side": 1,
+      "message": "My guess is that this will always fail, making all the changes to builtin inlining a bit unnecessary. I\u0027m ok with keeping those though; but running this code first is unnecessarily slower if it can\u0027t succeed?",
+      "revId": "053f661d6ddcb7d6ced3dfec3148490f2ee6eba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
