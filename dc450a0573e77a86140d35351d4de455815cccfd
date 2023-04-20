@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "079ccbc8_af1b2549",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-04-20T11:21:25Z",
+      "side": 1,
+      "message": "Hi @Leszek, this is an optimization for the type hint mechanism in the bytecode generator. Please take a look, thanks! You can get the detailed information from this design doc: https://docs.google.com/document/d/1LFQ1sCgwZNHGWoGoXQoAJuT9iHIs0SwB3G18YORTBAQ/edit?usp\u003dsharing",
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
