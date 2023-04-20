@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5705d742_a0f998aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-04-20T19:19:06Z",
+      "side": 1,
+      "message": "Unblocking the builder is tracked as part of bug https://crbug.com/v8/13941.",
+      "revId": "1ea73b5618c1f6486ba974267ca281bd6da47efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
