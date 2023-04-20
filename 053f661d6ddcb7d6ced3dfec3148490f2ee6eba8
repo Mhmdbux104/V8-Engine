@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a692dd1_66a7a12c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5224,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-20T15:23:27Z",
+      "side": 1,
+      "message": "TryBuildCallKnownJSFunction is also different here (in particular, it checks `function.native_context(broker()) !\u003d broker()-\u003etarget_native_context()` and has the CallSelf optimisation).",
+      "parentUuid": "da7f2601_51ef5f7b",
+      "revId": "053f661d6ddcb7d6ced3dfec3148490f2ee6eba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "606d8dc0_2fb7d686",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2023-04-20T13:58:01Z",
       "side": 1,
       "message": "My guess is that this will always fail, making all the changes to builtin inlining a bit unnecessary. I\u0027m ok with keeping those though; but running this code first is unnecessarily slower if it can\u0027t succeed?",
+      "revId": "053f661d6ddcb7d6ced3dfec3148490f2ee6eba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c84bd4d_88beb136",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5271,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-20T15:23:27Z",
+      "side": 1,
+      "message": "Good point, removed.",
+      "parentUuid": "606d8dc0_2fb7d686",
       "revId": "053f661d6ddcb7d6ced3dfec3148490f2ee6eba8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
