@@ -16,6 +16,144 @@
       "message": "Hi @Leszek, this is an optimization for the type hint mechanism in the bytecode generator. Please take a look, thanks! You can get the detailed information from this design doc: https://docs.google.com/document/d/1LFQ1sCgwZNHGWoGoXQoAJuT9iHIs0SwB3G18YORTBAQ/edit?usp\u003dsharing",
       "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2ffc037_fb199a5b",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-20T12:30:56Z",
+      "side": 1,
+      "message": "nit: include \"Equal\" in the name, so that we know this isn\u0027t greater/less-than",
+      "range": {
+        "startLine": 870,
+        "startChar": 24,
+        "endLine": 870,
+        "endChar": 31
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1756e76_03843b56",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4541,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-20T12:30:56Z",
+      "side": 1,
+      "message": "rather than manually setting type hints for local variables, could we register the type hint on the RegisterInfo when setting the accumulator value, and rely on equivalence sets to maintain this type hint across assignments to local vars?",
+      "range": {
+        "startLine": 4541,
+        "startChar": 12,
+        "endLine": 4541,
+        "endChar": 47
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b19bb2_6b35b53a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6368,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-20T12:30:56Z",
+      "side": 1,
+      "message": "looking at this, you\u0027re actually getting a wider guarantee than just `typeof` -- the hint that you have is that the sub_expr is an internalized string, and that you can emit a reference compare for internalized strings vs. literal strings. The fact that this internalized string is coming from `typeof` is semi-irrelevant.",
+      "range": {
+        "startLine": 6368,
+        "startChar": 39,
+        "endLine": 6368,
+        "endChar": 63
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b25f28a3_a6714c0f",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-20T12:30:56Z",
+      "side": 1,
+      "message": "is it worth having a different type for `RegisterTypeHint`? Could it use `TypeHint` directly instead?",
+      "range": {
+        "startLine": 91,
+        "startChar": 9,
+        "endLine": 91,
+        "endChar": 25
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16a55143_2514fd0d",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-20T12:30:56Z",
+      "side": 1,
+      "message": "nit: move this field next to the bools so that it fits inside that padding.",
+      "range": {
+        "startLine": 94,
+        "startChar": 19,
+        "endLine": 94,
+        "endChar": 29
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5176a6b_e8f25ef9",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-20T12:30:56Z",
+      "side": 1,
+      "message": "DCHECK that the hint is a subset of the existing hint.",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 160,
+        "endChar": 21
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
