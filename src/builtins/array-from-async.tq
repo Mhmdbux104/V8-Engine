@@ -1,0 +1,319 @@
+// Copyright 2023 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace array {
+
+type ArrayFromAsyncResolveContext extends FunctionContext;
+extern enum ArrayFromAsyncResolveContextSlots extends intptr
+constexpr 'ArrayBuiltins::ArrayFromAsyncResolveContextSlots' {
+  kArrayFromAsyncResolvePromiseSlot:
+      Slot<ArrayFromAsyncResolveContext, JSPromise>,
+  kArrayFromAsyncResolveValuesSlot:
+      Slot<ArrayFromAsyncResolveContext, JSReceiver>,
+  kArrayFromAsyncResolveCounterSlot: Slot<ArrayFromAsyncResolveContext, Smi>,
+  kArrayFromAsyncResolveIteratorSlot:
+      Slot<ArrayFromAsyncResolveContext, JSReceiver>,
+  kArrayFromAsyncResolveNextMethodSlot:
+      Slot<ArrayFromAsyncResolveContext, JSAny>,
+  kArrayFromAsyncResolveMappingSlot:
+      Slot<ArrayFromAsyncResolveContext, Boolean>,
+  kArrayFromAsyncResolveMapfnSlot: Slot<ArrayFromAsyncResolveContext, JSAny>,
+  kArrayFromAsyncResolveThisArgSlot: Slot<ArrayFromAsyncResolveContext, JSAny>,
+  kArrayFromAsyncResolveLength
+}
+
+macro CreateArrayFromAsyncResolveContext(implicit context: Context)(
+    promise: JSPromise, iterator: JSReceiver, next: JSAny, arr: JSReceiver,
+    mapping: Boolean, mapfn: JSAny, thisArg: JSAny,
+    nativeContext: NativeContext): ArrayFromAsyncResolveContext {
+  const resolveContext = %RawDownCast<ArrayFromAsyncResolveContext>(
+      AllocateSyntheticFunctionContext(
+          nativeContext,
+          ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveLength));
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolvePromiseSlot,
+      promise);
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveValuesSlot, arr);
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveCounterSlot, 0);
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveIteratorSlot,
+      iterator);
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveNextMethodSlot,
+      next);
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveMappingSlot,
+      mapping);
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveMapfnSlot,
+      mapfn);
+  InitContextSlot(
+      resolveContext,
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveThisArgSlot,
+      thisArg);
+  return resolveContext;
+}
+
+transitioning javascript builtin  // regular builtin and remove receiver
+ArrayFromAsyncFulfilled(
+    js-implicit context: Context, receiver: JSAny,
+    target: JSFunction)(...arguments): JSAny {
+  const context = %RawDownCast<ArrayFromAsyncResolveContext>(context);
+
+  let k = *ContextSlot(
+      context,  // resolveContext
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveCounterSlot);
+
+  const arr = *ContextSlot(
+      context,  // resolveContext
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveValuesSlot);
+
+  const iterator = *ContextSlot(
+      context,  // resolveContext
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveIteratorSlot);
+
+  const nextMethod = *ContextSlot(
+      context,  // resolveContext
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveNextMethodSlot);
+
+  const promise = *ContextSlot(
+      context,  // resolveContext
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolvePromiseSlot);
+
+  const mapping = *ContextSlot(
+      context,  // resolveContext
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveMappingSlot);
+
+  const mapfn = *ContextSlot(
+      context,  // resolveContext
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveMapfnSlot);
+
+  const thisArg = *ContextSlot(
+      context,  // resolveContext
+      ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveThisArgSlot);
+
+  const next = arguments[0];
+  //    5. Let nextValue be ? IteratorValue(next).
+  const nextValue = iterator::IteratorValue(UnsafeCast<JSReceiver>(next));
+
+  ////////// IfAbruptCloseAsyncIterator,
+  let mappedValue: JSAny;
+  //    6. If mapping is true, then
+  if (mapping == True) {
+    //      a. Let mappedValue be Call(mapfn, thisArg, « nextValue, 𝔽(k) »).
+    //      b. IfAbruptCloseAsyncIterator(mappedValue, iteratorRecord).
+    try {
+      mappedValue =
+          Call(context, UnsafeCast<Callable>(mapfn), thisArg, nextValue, k);
+    } catch (_e, _message) {
+      AsyncIteratorCloseOnException(iteratorRecord);
+      ReThrowWithMessage(context, e, message);
+    }
+    //      c. Set mappedValue to Await(mappedValue).
+    //      d. IfAbruptCloseAsyncIterator(mappedValue, iteratorRecord).
+
+  } else {
+    //    7. Else, let mappedValue be nextValue.
+    mappedValue = nextValue;
+  }
+
+  FastCreateDataProperty(arr, k, nextValue);
+
+  const iteratorRecord = iterator::
+  IteratorRecord{object: iterator, next: nextMethod};
+
+  try {
+    //    3. Let next be ? Await(IteratorStep(iteratorRecord)).
+    const next = iterator::IteratorStep(iteratorRecord)
+        otherwise Done;
+
+    const nativeContext = LoadNativeContext(context);
+    const promiseFun = *NativeContextSlot(
+        nativeContext, ContextSlot::PROMISE_FUNCTION_INDEX);
+
+    const nextPromise = promise::PromiseResolve(promiseFun, next);
+    promise::PerformPromiseThenImpl(
+        UnsafeCast<JSPromise>(nextPromise), target, target, Undefined);
+
+    k += 1;
+    *ContextSlot(
+        context,  // resolveContext
+        ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveCounterSlot) =
+        k;
+
+    return Undefined;
+  } label Done {
+    promise::FulfillPromise(promise, arr);
+    // ResolvePromise(promise, arr);
+    // capability.resolve(arr);
+    // promise::FulfillPromise(capability, arr); //
+    // https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/promise-abstract-operations.tq;l=194?q=FulfillPromise&ss=chromium%2Fchromium%2Fsrc
+    // capability.resolve = arr; // Not find any other candidates.
+    // PromiseCapability is an struct:
+    // https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/promise.tq;l=5?q=lang:torque%20resolve%20Promisecapability&ss=chromium%2Fchromium%2Fsrc
+    // Seems that it is correct to just assign resolve.
+    // https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/promise-abstract-operations.tq;drc=48340c1e35efad5fb0253025dcc36b3a9573e258;l=537
+    return Undefined;
+  }
+}
+
+transitioning javascript builtin
+ArrayFromAsyncRejected(
+    js-implicit context: Context, receiver: JSAny,
+    target: JSFunction)(_value: JSAny): JSAny {
+  ///// This should be reject function.
+  return Undefined;
+}
+
+// Array.fromAsync ( asyncItems [ , mapfn [ , thisArg ] ] )
+transitioning javascript builtin
+ArrayFromAsync(
+    js-implicit context: NativeContext, receiver: JSAny)(...arguments): JSAny {
+  // 1. Let C be the this value.
+  const c = HasBuiltinSubclassingFlag() ? receiver : GetArrayFunction();
+
+  const items = arguments[0];
+  const mapfn = arguments[1];
+  const thisArg = arguments[2];
+
+  // 2. Let promiseCapability be ? NewPromiseCapability(C).
+  const promise = promise::NewJSPromise();
+
+  // 3. Let fromAsyncClosure be a new Abstract Closure with no parameters that
+  // captures C, mapfn, and thisArg and performs the following steps when
+  // called:
+
+  let mapping: Boolean;
+  //  a. If mapfn is undefined, let mapping be false.
+  if (mapfn == Undefined) {
+    mapping = False;
+  } else {
+    //  b. Else,
+    //    i. If IsCallable(mapfn) is false, throw a TypeError exception.
+    if (!Is<Callable>(mapfn)) deferred {
+        ThrowTypeError(
+            MessageTemplate::kCalledNonCallable, mapfn);  // what to do here?
+      }
+    //    ii. Let mapping be true.
+    mapping = True;
+  }
+
+  let usingAsyncIterator: JSAny = Undefined;
+  let usingSyncIterator: JSAny = Undefined;
+  try {
+    //  c. Let usingAsyncIterator be ? GetMethod(asyncItems, @@asyncIterator).
+    usingAsyncIterator = GetMethod(items, AsyncIteratorSymbolConstant())
+        otherwise IteratorIsUndefined, IteratorNotCallable;
+  } label IteratorIsUndefined {
+    //  d. If usingAsyncIterator is undefined, then
+    //    i. Let usingSyncIterator be ? GetMethod(asyncItems, @@iterator).
+    try {
+      usingSyncIterator = GetMethod(items, IteratorSymbolConstant())
+          otherwise SynIteratorIsUndefined, SynIteratorNotCallable;
+    } label SynIteratorIsUndefined deferred {  /// Handeled okay?
+      ThrowTypeError(MessageTemplate::kSymbolIteratorInvalid);
+    } label SynIteratorNotCallable(_value: JSAny)
+    deferred {  /// Handeled okay? if yes, define a method name and use in
+                /// both.
+      ThrowTypeError(
+          MessageTemplate::kFirstArgumentIteratorSymbolNonCallable,
+          '%Array%.fromAsync');
+    }
+  } label IteratorNotCallable(_value: JSAny) deferred {  /// Handeled okay?
+    ThrowTypeError(
+        MessageTemplate::kFirstArgumentIteratorSymbolNonCallable,
+        '%Array%.fromAsync');
+  }
+
+  let arr: JSReceiver;
+  typeswitch (c) {
+    case (c: Constructor): {
+      //  e. If IsConstructor(C) is true, then
+      //    i. Let A be ? Construct(C).
+      arr = Construct(c);
+    }
+    case (JSAny): {
+      //  f. Else,
+      //    i. Let A be ! ArrayCreate(0).
+      arr = ArrayCreate(0);
+    }
+  }
+
+  //  g. Let iteratorRecord be undefined.
+  //  h. If usingAsyncIterator is not undefined, then
+  //     i. Set iteratorRecord to ? GetIterator(asyncItems, async,
+  // usingAsyncIterator).
+  //  i. Else if usingSyncIterator is not undefined, then
+  //     i. Set iteratorRecord to ?
+  // CreateAsyncFromSyncIterator(GetIterator(asyncItems, sync,
+  // usingSyncIterator)).
+
+  let iteratorRecord = (usingAsyncIterator != Undefined) ?
+      iterator::GetIterator(items, usingAsyncIterator) :
+      iterator::GetIterator(items, usingSyncIterator);
+
+  //  j. If iteratorRecord is not undefined, then
+  // The GetIterator either returns a valid IteratorRecord or throw an
+  // exception, so no need to check this.
+
+  const resolveContext = CreateArrayFromAsyncResolveContext(
+      promise, iteratorRecord.object, iteratorRecord.next, arr, mapping, mapfn,
+      thisArg, context);
+
+  const map = *ContextSlot(
+      context, ContextSlot::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX);
+  const resolve = promise::AllocateFunctionWithMapAndContext(
+      map, ArrayFromAsyncResolveSharedFunConstant(), resolveContext);
+  const reject = promise::AllocateFunctionWithMapAndContext(
+      map, ArrayFromAsyncRejectSharedFunConstant(), resolveContext);
+
+  //    i. Let k be 0.
+  // Done above, when create the resolveContext.
+
+  // First iteration
+
+  try {
+    //    3. Let next be ? Await(IteratorStep(iteratorRecord)).
+    const next = iterator::IteratorStep(iteratorRecord)
+        otherwise Done;
+
+    const promiseFun = *NativeContextSlot(
+        context, ContextSlot::PROMISE_FUNCTION_INDEX);
+    const nextPromise = promise::PromiseResolve(promiseFun, next);
+
+    let k = *ContextSlot(
+        resolveContext,
+        ArrayFromAsyncResolveContextSlots::kArrayFromAsyncResolveCounterSlot);
+
+    k += 1;
+
+    // Move k back to context. // Do we really need k?
+
+    promise::PerformPromiseThenImpl(
+        UnsafeCast<JSPromise>(nextPromise), resolve, reject, Undefined);
+  } label Done {
+    //   4. If next is false, then
+    //      a. Perform ? Set(A, "length", 𝔽(k), true).
+    //      b. Return Completion Record { [[Type]]: return, [[Value]]: A,
+    //      [[Target]]: empty }.
+    //   5. Let nextValue be ? IteratorValue(next).
+    return promise;  // We may need something else here. Should we fullfil the
+                     // promise before returning?
+  }
+
+  return promise;
+}
+
+extern macro ArrayFromAsyncResolveSharedFunConstant(): SharedFunctionInfo;
+extern macro ArrayFromAsyncRejectSharedFunConstant(): SharedFunctionInfo;
+}
