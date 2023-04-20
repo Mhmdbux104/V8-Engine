@@ -1713,14 +1713,42 @@ void MaglevGraphBuilder::VisitCompareOperation() {
       SetAccumulator(AddNewNode<TaggedEqual>({left, right}));
       return;
     }
-    case CompareOperationHint::kNumberOrOddball:
-    case CompareOperationHint::kNumberOrBoolean:
-    case CompareOperationHint::kString:
-    case CompareOperationHint::kBigInt:
-    case CompareOperationHint::kBigInt64:
     case CompareOperationHint::kReceiver:
     case CompareOperationHint::kReceiverOrNullOrUndefined:
     case CompareOperationHint::kAny:
+      if (kOperation == Operation::kStrictEqual) {
+        ValueNode* left = LoadRegisterTagged(0);
+        ValueNode* right = GetAccumulatorTagged();
+
+        Constant* constant = nullptr;
+        ValueNode* other = nullptr;
+        if ((constant = left->TryCast<Constant>())) {
+          other = right;
+        } else if ((constant = right->TryCast<Constant>())) {
+          other = left;
+        }
+        if (constant) {
+          InstanceType type = constant->object().map(broker()).instance_type();
+          if (!InstanceTypeChecker::IsString(type) &&
+              !InstanceTypeChecker::IsBigInt(type) &&
+              type != HEAP_NUMBER_TYPE) {
+            if (TryBuildBranchFor<BranchIfReferenceCompare>({constant, other},
+                                                            kOperation)) {
+              return;
+            }
+            SetAccumulator(AddNewNode<TaggedEqual>({constant, other}));
+            return;
+          }
+        }
+      }
+      // Fallback to generic node.
+      break;
+
+    case CompareOperationHint::kNumberOrOddball:
+    case CompareOperationHint::kNumberOrBoolean:
+    case CompareOperationHint::kBigInt:
+    case CompareOperationHint::kBigInt64:
+    case CompareOperationHint::kString:
       // Fallback to generic node.
       break;
   }
