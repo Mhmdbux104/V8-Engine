@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12a68971_9f3dfe2b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4541,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-04-20T13:21:08Z",
+      "side": 1,
+      "message": "Thanks! That seems to be a better way to pass the type hint to local variables. I will have a try.",
+      "parentUuid": "c1756e76_03843b56",
+      "range": {
+        "startLine": 4541,
+        "startChar": 12,
+        "endLine": 4541,
+        "endChar": 47
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00b19bb2_6b35b53a",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
@@ -89,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec3a72d9_a3579c46",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6368,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-04-20T13:21:08Z",
+      "side": 1,
+      "message": "Do you mean I can change the \"kTypeof\" hint into the \"kInternalizedString\" hint, and use the \"kInternalizedString\" hint at more scenarios rather than just for the typeof scenario?",
+      "parentUuid": "00b19bb2_6b35b53a",
+      "range": {
+        "startLine": 6368,
+        "startChar": 39,
+        "endLine": 6368,
+        "endChar": 63
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b25f28a3_a6714c0f",
         "filename": "src/interpreter/bytecode-generator.h",
         "patchSetId": 6
@@ -100,6 +148,30 @@
       "writtenOn": "2023-04-20T12:30:56Z",
       "side": 1,
       "message": "is it worth having a different type for `RegisterTypeHint`? Could it use `TypeHint` directly instead?",
+      "range": {
+        "startLine": 91,
+        "startChar": 9,
+        "endLine": 91,
+        "endChar": 25
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "224080ba_1d71e033",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-04-20T13:21:08Z",
+      "side": 1,
+      "message": "Since the TypeHint is a private member and I can\u0027t access it from other classes, so I defined the RegisterTypeHint. I will try to use TypeHint directly.",
+      "parentUuid": "b25f28a3_a6714c0f",
       "range": {
         "startLine": 91,
         "startChar": 9,
