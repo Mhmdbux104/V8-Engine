@@ -307,6 +307,8 @@ class MaglevGraphBuilder {
     return compilation_unit_->graph_labeller();
   }
 
+  DeoptFrame GetLatestCheckpointedFrame();
+
  private:
   class CallSpeculationScope;
   class LazyDeoptContinuationScope;
@@ -1177,7 +1179,6 @@ class MaglevGraphBuilder {
 #endif
 
   DeoptFrame* GetParentDeoptFrame();
-  DeoptFrame GetLatestCheckpointedFrame();
   DeoptFrame GetDeoptFrameForLazyDeopt();
   DeoptFrame GetDeoptFrameForLazyDeoptHelper(
       LazyDeoptContinuationScope* continuation_scope,

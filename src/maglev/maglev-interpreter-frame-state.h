@@ -22,6 +22,7 @@ namespace maglev {
 
 class BasicBlock;
 class Graph;
+class MaglevGraphBuilder;
 class MergePointInterpreterFrameState;
 
 // Destructively intersects the right map into the left map, such that the
@@ -506,7 +507,7 @@ class MergePointInterpreterFrameState {
       const InterpreterFrameState& start_state,
       const MaglevCompilationUnit& info, int merge_offset,
       int predecessor_count, const compiler::BytecodeLivenessState* liveness,
-      const compiler::LoopInfo* loop_info);
+      const compiler::LoopInfo* loop_info, bool has_been_peeled = false);
 
   static MergePointInterpreterFrameState* NewForCatchBlock(
       const MaglevCompilationUnit& unit,
@@ -522,6 +523,7 @@ class MergePointInterpreterFrameState {
   // Merges an unmerged framestate with a possibly merged framestate into |this|
   // framestate.
   void MergeLoop(MaglevCompilationUnit& compilation_unit,
+                 MaglevGraphBuilder* graph_builder,
                  ZoneMap<int, SmiConstant*>& smi_constants,
                  InterpreterFrameState& loop_end_state,
                  BasicBlock* loop_end_block);
@@ -596,8 +598,13 @@ class MergePointInterpreterFrameState {
   }
 
   bool is_resumable_loop() const { return is_resumable_loop_; }
+  bool is_loop_with_peeled_iteration() const {
+    return is_loop_with_peeled_iteration_;
+  }
 
   int merge_offset() const { return merge_offset_; }
+
+  DeoptFrame* backedge_deopt_frame() const { return backedge_deopt_frame_; }
 
  private:
   // For each non-Phi value in the frame state, store its alternative
@@ -668,6 +675,7 @@ class MergePointInterpreterFrameState {
   int predecessor_count_;
   int predecessors_so_far_;
   bool is_resumable_loop_ = false;
+  bool is_loop_with_peeled_iteration_ = false;
   BasicBlock** predecessors_;
 
   BasicBlockType basic_block_type_;
@@ -677,6 +685,8 @@ class MergePointInterpreterFrameState {
   MergePointRegisterState register_state_;
   KnownNodeAspects* known_node_aspects_ = nullptr;
   Alternatives::List* per_predecessor_alternatives_;
+
+  DeoptFrame* backedge_deopt_frame_;
 };
 
 void InterpreterFrameState::CopyFrom(
