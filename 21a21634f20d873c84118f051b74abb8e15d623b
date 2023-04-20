@@ -16,6 +16,144 @@
       "message": "ptal",
       "revId": "21a21634f20d873c84118f051b74abb8e15d623b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "810ec773_88aa2ac1",
+        "filename": "src/heap/allocation-stats.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-20T14:54:50Z",
+      "side": 1,
+      "message": "Use relaxed loads and stores in this method as well?",
+      "range": {
+        "startLine": 28,
+        "startChar": 19,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "21a21634f20d873c84118f051b74abb8e15d623b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c2523b9_8b461680",
+        "filename": "src/heap/allocation-stats.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-20T14:54:50Z",
+      "side": 1,
+      "message": "Relaxed store?",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 13
+      },
+      "revId": "21a21634f20d873c84118f051b74abb8e15d623b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eeadd9f_dcfb39e9",
+        "filename": "src/heap/allocation-stats.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-20T14:54:50Z",
+      "side": 1,
+      "message": "Relaxed store?",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 9
+      },
+      "revId": "21a21634f20d873c84118f051b74abb8e15d623b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43806215_5df1b6a1",
+        "filename": "src/heap/allocation-stats.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-20T14:54:50Z",
+      "side": 1,
+      "message": "Are capacity_/size_ not accessed during concurrent allocations as well?",
+      "range": {
+        "startLine": 94,
+        "startChar": 43,
+        "endLine": 94,
+        "endChar": 44
+      },
+      "revId": "21a21634f20d873c84118f051b74abb8e15d623b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d18a76c_3ff983a2",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-20T14:54:50Z",
+      "side": 1,
+      "message": "Stale change?",
+      "range": {
+        "startLine": 505,
+        "startChar": 3,
+        "endLine": 505,
+        "endChar": 4
+      },
+      "revId": "21a21634f20d873c84118f051b74abb8e15d623b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ac18ecc_0bb17e31",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-20T14:54:50Z",
+      "side": 1,
+      "message": "Everything in this file looks like stale changes",
+      "range": {
+        "startLine": 899,
+        "startChar": 2,
+        "endLine": 899,
+        "endChar": 4
+      },
+      "revId": "21a21634f20d873c84118f051b74abb8e15d623b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
