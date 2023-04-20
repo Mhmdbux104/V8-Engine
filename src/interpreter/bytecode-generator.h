@@ -9,6 +9,7 @@
 #include "src/execution/isolate.h"
 #include "src/interpreter/bytecode-array-builder.h"
 #include "src/interpreter/bytecode-label.h"
+#include "src/interpreter/bytecode-register-optimizer.h"
 #include "src/interpreter/bytecode-register.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/function-kind.h"
@@ -84,8 +85,24 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   using ToBooleanMode = BytecodeArrayBuilder::ToBooleanMode;
 
   enum class TestFallthrough { kThen, kElse, kNone };
-  enum class TypeHint { kAny, kBoolean, kString };
+  enum class TypeHint { kAny, kBoolean, kString, kTypeof };
   enum class AccumulatorPreservingMode { kNone, kPreserve };
+
+  static RegisterTypeHint ToRegisterTypeHint(TypeHint type_hint) {
+    switch (type_hint) {
+      case TypeHint::kAny:
+        return RegisterTypeHint::kAny;
+      case TypeHint::kBoolean:
+        return RegisterTypeHint::kBoolean;
+      case TypeHint::kString:
+        return RegisterTypeHint::kString;
+      case TypeHint::kTypeof:
+        return RegisterTypeHint::kTypeof;
+      default:
+        UNREACHABLE();
+    }
+    UNREACHABLE();
+  }
 
   // An assignment has to evaluate its LHS before its RHS, but has to assign to
   // the LHS after both evaluations are done. This class stores the data
@@ -235,7 +252,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
       Expression* lhs, AccumulatorPreservingMode accumulator_preserving_mode =
                            AccumulatorPreservingMode::kNone);
   void BuildAssignment(const AssignmentLhsData& data, Token::Value op,
-                       LookupHoistingMode lookup_hoisting_mode);
+                       LookupHoistingMode lookup_hoisting_mode,
+                       TypeHint type_hint = TypeHint::kAny);
 
   void BuildThisVariableLoad();
 
@@ -433,6 +451,13 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void VisitInSameTestExecutionScope(Expression* expr);
 
   Register GetRegisterForLocalVariable(Variable* variable);
+
+  bool IsVariableWithTypeofHint(Expression* expr);
+  bool IsTypeofExpression(Expression* expr);
+
+  RegisterTypeHint GetRegisterTypeHintForLocalVariable(Variable* variable);
+  void SetRegisterTypeHintForLocalVariable(Variable* variable,
+                                           RegisterTypeHint hint);
 
   // Returns the runtime function id for a store to super for the function's
   // language mode.
