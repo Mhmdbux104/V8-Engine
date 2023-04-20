@@ -269,6 +269,11 @@ class EffectControlLinearizer {
   Maybe<Node*> LowerFloat64RoundTiesEven(Node* node);
   Maybe<Node*> LowerFloat64RoundTruncate(Node* node);
 
+  // Lowering of Wasm-specific operators.
+#if V8_ENABLE_WEBASSEMBLY
+  void LowerWasmTrap(Node* node, Node* frame_state);
+#endif
+
   Node* AllocateHeapNumberWithValue(Node* node);
   Node* BuildCheckedFloat64ToInt32(CheckForMinusZeroMode mode,
                                    const FeedbackSource& feedback, Node* value,
@@ -1923,6 +1928,16 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       if (v8_flags.turboshaft) return false;
       result = LowerDoubleArrayMinMax(node);
       break;
+#if V8_ENABLE_WEBASSEMBLY
+    case IrOpcode::kTrapIf:
+    case IrOpcode::kTrapUnless:
+      // FIXME(mliedtke): update frame state.
+      LowerWasmTrap(node, frame_state);
+      return false;
+    case IrOpcode::kLoadTrapOnNull:
+    case IrOpcode::kStoreTrapOnNull:
+      FATAL("Inlined wasm code may not use trap handler instructions");
+#endif
     default:
       return false;
   }
@@ -8543,6 +8558,12 @@ Node* EffectControlLinearizer::BuildAllocateJSExternalObject(Node* pointer) {
   __ Bind(&done);
   return done.PhiAt(0);
 }
+
+#if V8_ENABLE_WEBASSEMBLY
+void EffectControlLinearizer::LowerWasmTrap(Node* node, Node* frame_state) {
+  node->ReplaceInput(1, frame_state);
+}
+#endif
 
 #undef __
 

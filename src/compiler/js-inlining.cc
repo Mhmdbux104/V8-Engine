@@ -396,6 +396,7 @@ Reduction JSInliner::ReduceJSWasmCall(Node* node) {
   bool can_inline_body = false;
   Node* inlinee_body_start = nullptr;
   Node* inlinee_body_end = nullptr;
+  base::Optional<SharedFunctionInfoRef> shared_fct_info;
   // TODO(7748): It would be useful to also support inlining of wasm functions
   // if they are surrounded by a try block which requires further work, so that
   // the wasm trap gets forwarded to the corresponding catch block.
@@ -410,7 +411,13 @@ Reduction JSInliner::ReduceJSWasmCall(Node* node) {
     WasmGraphBuilder builder(nullptr, zone(), jsgraph(), sig, source_positions_,
                              WasmGraphBuilder::kNoSpecialParameterMode,
                              isolate(), native_module->enabled_features());
-    can_inline_body = builder.TryWasmInlining(fct_index, native_module);
+    shared_fct_info = wasm_call_params.shared_fct_info();
+    SourcePosition call_pos = source_positions_->GetSourcePosition(node);
+    // FIXME(mliedtke): Only add inlined function if inlining successful!
+    int inlining_id = info_->AddInlinedFunction(
+        shared_fct_info->object(), Handle<BytecodeArray>(), call_pos);
+    can_inline_body =
+        builder.TryWasmInlining(fct_index, native_module, inlining_id);
     inlinee_body_start = graph()->start();
     inlinee_body_end = graph()->end();
   }
@@ -503,18 +510,31 @@ Reduction JSInliner::ReduceJSWasmCall(Node* node) {
                        wrapper_end_node, exception_target, uncaught_subcalls);
   // Inline the wrapped wasm body if supported.
   if (can_inline_body) {
-    InlineWasmFunction(wasm_fct_call, inlinee_body_start, inlinee_body_end);
+    InlineWasmFunction(wasm_fct_call, inlinee_body_start, inlinee_body_end,
+                       n.frame_state(), *shared_fct_info, n.ArgumentCount(),
+                       context);
   }
   return r;
 }
 
 void JSInliner::InlineWasmFunction(Node* call, Node* inlinee_start,
-                                   Node* inlinee_end) {
+                                   Node* inlinee_end, Node* frame_state,
+                                   SharedFunctionInfoRef shared_fct_info,
+                                   int argument_count, Node* context) {
   // TODO(7748): This is very similar to what is done for wasm inlining inside
   // another wasm function. Can we reuse some of its code?
   // 1) Rewire function entry.
   Node* control = NodeProperties::GetControlInput(call);
   Node* effect = NodeProperties::GetEffectInput(call);
+
+  // Add checkpoint with dummy Framestate for inlined wasm function.
+  // argument_count = 0; // FIXME(mliedtke): Can we simply skip all args?
+  Node* frame_state_inside = CreateArtificialFrameState(
+      call, FrameState{frame_state}, argument_count, BytecodeOffset::None(),
+      FrameStateType::kWasmInlinedIntoJS, shared_fct_info, context);
+  Node* check_point = graph()->NewNode(common()->Checkpoint(),
+                                       frame_state_inside, effect, control);
+  effect = check_point;
 
   for (Edge edge : inlinee_start->use_edges()) {
     Node* use = edge.from();

@@ -256,7 +256,12 @@ void CodeGenerator::AssembleCode() {
   }
   for (OptimizedCompilationInfo::InlinedFunctionHolder& inlined :
        info->inlined_functions()) {
-    DefineDeoptimizationLiteral(DeoptimizationLiteral(inlined.bytecode_array));
+    if (!inlined.bytecode_array.is_null()) {
+      DefineDeoptimizationLiteral(
+          DeoptimizationLiteral(inlined.bytecode_array));
+    } else {
+      // FIXME(mliedtke): Check that it's wasm!
+    }
   }
 
   unwinding_info_writer_.SetNumberOfInstructionBlocks(
@@ -353,6 +358,15 @@ void CodeGenerator::AssembleCode() {
   PrepareForDeoptimizationExits(&deoptimization_exits_);
 
   deopt_exit_start_offset_ = masm()->pc_offset();
+
+  // FIXME(mliedtke): Temporary code to see the order of deopts
+  // printf("deoptimization exits: [\n");
+  // for (auto iter = deoptimization_exits_.begin(); iter !=
+  // deoptimization_exits_.end(); ++iter) {
+  //   printf((*iter)->kind() == DeoptimizeKind::kLazy ? "lazy" : "eager");
+  //   printf(": %d\n", (*iter)->pc_offset());
+  // }
+  // printf("]\n");
 
   // Assemble deoptimization exits.
   offsets_info_.deoptimization_exits = masm()->pc_offset();
@@ -1110,6 +1124,10 @@ void CodeGenerator::BuildTranslationForFrameStateDescriptor(
       break;
     }
 #if V8_ENABLE_WEBASSEMBLY
+    case FrameStateType::kWasmInlinedIntoJS:
+      translations_.BeginWasmInlinedIntoJSFrame(bailout_id, shared_info_id,
+                                                height);
+      break;
     case FrameStateType::kJSToWasmBuiltinContinuation: {
       const JSToWasmFrameStateDescriptor* js_to_wasm_descriptor =
           static_cast<const JSToWasmFrameStateDescriptor*>(descriptor);
@@ -1137,6 +1155,7 @@ void CodeGenerator::BuildTranslationForFrameStateDescriptor(
 DeoptimizationExit* CodeGenerator::BuildTranslation(
     Instruction* instr, int pc_offset, size_t frame_state_offset,
     size_t immediate_args_count, OutputFrameStateCombine state_combine) {
+  // printf("DeoptimizationExit for pc = %d\n", pc_offset);
   DeoptimizationEntry const& entry =
       GetDeoptimizationEntry(instr, frame_state_offset);
   FrameStateDescriptor* const descriptor = entry.descriptor();
@@ -1337,6 +1356,7 @@ void CodeGenerator::AddTranslationForOperand(Instruction* instr,
   }
 }
 
+// FIXME(mliedtke): Can this be removed?
 void CodeGenerator::MarkLazyDeoptSite() {
   last_lazy_deopt_pc_ = masm()->pc_offset();
 }

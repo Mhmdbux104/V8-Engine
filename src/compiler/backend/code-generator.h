@@ -415,10 +415,14 @@ class V8_EXPORT_PRIVATE CodeGenerator final : public GapResolver::Assembler {
   int DefineDeoptimizationLiteral(DeoptimizationLiteral literal);
   DeoptimizationEntry const& GetDeoptimizationEntry(Instruction* instr,
                                                     size_t frame_state_offset);
+
+ public:
   DeoptimizationExit* BuildTranslation(Instruction* instr, int pc_offset,
                                        size_t frame_state_offset,
                                        size_t immediate_args_count,
                                        OutputFrameStateCombine state_combine);
+
+ private:
   void BuildTranslationForFrameStateDescriptor(
       FrameStateDescriptor* descriptor, InstructionOperandIterator* iter,
       OutputFrameStateCombine state_combine);
