@@ -41,6 +41,12 @@ Address EmbeddedData::MetadataStartOf(Builtin builtin) const {
   return reinterpret_cast<Address>(result);
 }
 
+const EmbeddedData::BuiltinOffsetDescription*
+EmbeddedData::ArrayStartOfBuiltinOffset() const {
+  return reinterpret_cast<const BuiltinOffsetDescription*>(
+      data_ + BuiltinOffsetDescriptionTableOffset());
+}
+
 Address EmbeddedData::InstructionStartOfBytecodeHandlers() const {
   return InstructionStartOf(Builtin::kFirstBytecodeHandler);
 }
