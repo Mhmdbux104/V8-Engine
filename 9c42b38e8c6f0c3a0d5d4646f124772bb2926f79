@@ -136,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "592589fe_c73a8ac9",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-20T08:46:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f6b12f3_c7343b3d",
+      "range": {
+        "startLine": 249,
+        "startChar": 7,
+        "endLine": 249,
+        "endChar": 11
+      },
+      "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6f6594b_c40dc52e",
@@ -267,6 +291,24 @@
       "side": 1,
       "message": "It might be less confusing to mention the whole lookup table at once:\n```\n// [n] builtin lookup table where entries are sorted by offset_end in\n//     ascending order.\n```",
       "parentUuid": "1d5b0365_7334a4d3",
+      "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03d51801_9a47880d",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-20T08:46:42Z",
+      "side": 1,
+      "message": "Updated, thanks!",
+      "parentUuid": "0f113767_a006f81e",
       "revId": "9c42b38e8c6f0c3a0d5d4646f124772bb2926f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
