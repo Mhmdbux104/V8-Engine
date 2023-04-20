@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "971a64a7_a64cfe25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2023-04-20T08:57:42Z",
+      "side": 1,
+      "message": "Informal review: LGTM. (This is actually something I wanted to do myself but I thought it was not possible. I did not know there were these APIs for requesting interrupting the isolate).\n\nI am curious about how those interrupts protect when we are generating line ends, that should modify the heap.\n\nIn any case, thanks!",
+      "revId": "34c3cab9eb0cb91cb70e5fb2625e96696e3e1426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22878590_04fbe3a2",
