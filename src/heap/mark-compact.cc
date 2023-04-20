@@ -5593,10 +5593,13 @@ bool IsUnmarkedObjectForYoungGeneration(Heap* heap, FullObjectSlot p) {
 
 YoungGenerationMainMarkingVisitor::YoungGenerationMainMarkingVisitor(
     Isolate* isolate, PtrComprCageBase cage_base,
-    MarkingWorklists::Local* worklists_local)
+    MarkingWorklists::Local* worklists_local,
+    EphemeronTableList* ephemeron_table_list)
     : YoungGenerationMarkingVisitorBase<YoungGenerationMainMarkingVisitor,
-                                        MarkingState>(isolate, worklists_local),
+                                        MarkingState>(
+          isolate, worklists_local, &local_ephemeron_table_list_),
       marking_state_(cage_base),
+      local_ephemeron_table_list_(*ephemeron_table_list),
       shortcut_strings_(isolate->heap()->CanShortcutStringsDuringGC(
           GarbageCollector::MINOR_MARK_COMPACTOR)) {}
 
@@ -5715,9 +5718,10 @@ void MinorMarkCompactCollector::StartMarking() {
       marking_worklists(),
       cpp_heap ? cpp_heap->CreateCppMarkingStateForMutatorThread()
                : MarkingWorklists::Local::kNoCppMarkingState);
+  ephemeron_table_list_ = std::make_unique<EphemeronTableList>();
   main_marking_visitor_ = std::make_unique<YoungGenerationMainMarkingVisitor>(
       heap()->isolate(), marking_state()->cage_base(),
-      local_marking_worklists());
+      local_marking_worklists(), ephemeron_table_list_.get());
   if (cpp_heap && cpp_heap->generational_gc_supported()) {
     TRACE_GC(heap()->tracer(),
              GCTracer::Scope::MINOR_MC_MARK_EMBEDDER_PROLOGUE);
@@ -5867,24 +5871,71 @@ void MinorMarkCompactCollector::ClearNonLiveReferences() {
           nullptr, &IsUnmarkedObjectForYoungGeneration);
     }
   }
+
+  // Clear ephemeron entries from EphemeronHashTables in the young generation
+  // whenever the entry has a dead young generation key.
+  ephemeron_table_list_->Iterate([this](EphemeronHashTable table) {
+    for (InternalIndex i : table.IterateEntries()) {
+      // Keys in EphemeronHashTables must be heap objects.
+      HeapObjectSlot key_slot(
+          table.RawFieldOfElementAt(EphemeronHashTable::EntryToIndex(i)));
+      HeapObject key = key_slot.ToHeapObject();
+      if (non_atomic_marking_state()->IsUnmarked(key)) {
+        table.RemoveEntry(i);
+      }
+    }
+  });
+  ephemeron_table_list_->Clear();
+  ephemeron_table_list_.reset();
+
+  // Clear ephemeron entries from EphemeronHashTables in the old generation
+  // whenever the entry has a dead young generation key.
+  for (auto it = heap_->ephemeron_remembered_set_.begin();
+       it != heap_->ephemeron_remembered_set_.end();) {
+    EphemeronHashTable table = it->first;
+    auto& indices = it->second;
+    for (auto iti = indices.begin(); iti != indices.end();) {
+      // Keys in EphemeronHashTables must be heap objects.
+      HeapObjectSlot key_slot(table.RawFieldOfElementAt(
+          EphemeronHashTable::EntryToIndex(InternalIndex(*iti))));
+      HeapObject key = key_slot.ToHeapObject();
+      // There may be old generation entries left in the remembered set as minor
+      // MC only promotes pages after clearing non-live references.
+      if (!Heap::InYoungGeneration(key)) {
+        iti = indices.erase(iti);
+      } else if (non_atomic_marking_state()->IsUnmarked(key)) {
+        table.RemoveEntry(InternalIndex(*iti));
+        iti = indices.erase(iti);
+      } else {
+        ++iti;
+      }
+    }
+
+    if (indices.size() == 0) {
+      it = heap_->ephemeron_remembered_set_.erase(it);
+    } else {
+      ++it;
+    }
+  }
 }
 
 class PageMarkingItem;
 
 YoungGenerationMarkingTask::YoungGenerationMarkingTask(
-    Isolate* isolate, Heap* heap, MarkingWorklists* global_worklists)
-    : marking_worklists_local_(std::make_unique<MarkingWorklists::Local>(
+    Isolate* isolate, Heap* heap, MarkingWorklists* global_worklists,
+    EphemeronTableList* ephemeron_table_list)
+    : marking_worklists_local_(
           global_worklists,
           heap->cpp_heap()
               ? CppHeap::From(heap->cpp_heap())->CreateCppMarkingState()
-              : MarkingWorklists::Local::kNoCppMarkingState)),
+              : MarkingWorklists::Local::kNoCppMarkingState),
       visitor_(isolate, heap->marking_state()->cage_base(),
-               marking_worklists_local()) {}
+               marking_worklists_local(), ephemeron_table_list) {}
 
 void YoungGenerationMarkingTask::DrainMarkingWorklist() {
   HeapObject heap_object;
-  while (marking_worklists_local_->Pop(&heap_object) ||
-         marking_worklists_local_->PopOnHold(&heap_object)) {
+  while (marking_worklists_local_.Pop(&heap_object) ||
+         marking_worklists_local_.PopOnHold(&heap_object)) {
     // Maps won't change in the atomic pause, so the map can be read without
     // atomics.
     Map map = Map::cast(*heap_object.map_slot());
@@ -5899,11 +5950,11 @@ void YoungGenerationMarkingTask::DrainMarkingWorklist() {
     }
   }
   // Publish wrapper objects to the cppgc marking state, if registered.
-  marking_worklists_local_->PublishWrapper();
+  marking_worklists_local_.PublishWrapper();
 }
 
 void YoungGenerationMarkingTask::PublishMarkingWorklist() {
-  marking_worklists_local_->Publish();
+  marking_worklists_local_.Publish();
 }
 
 void YoungGenerationMarkingTask::Finalize() { visitor_.Finalize(); }
@@ -6050,12 +6101,12 @@ void YoungGenerationMarkingJob::ProcessItems(JobDelegate* delegate) {
     TimedScope scope(&marking_time);
     const int task_id = delegate->GetTaskId();
     DCHECK_LT(task_id, tasks_.size());
-    YoungGenerationMarkingTask& task = tasks_[task_id];
-    ProcessMarkingItems(&task);
+    YoungGenerationMarkingTask* task = tasks_[task_id].get();
+    ProcessMarkingItems(task);
     if (ShouldDrainMarkingWorklist()) {
-      task.DrainMarkingWorklist();
+      task->DrainMarkingWorklist();
     } else {
-      task.PublishMarkingWorklist();
+      task->PublishMarkingWorklist();
     }
   }
   if (v8_flags.trace_minor_mc_parallel_marking) {
@@ -6157,10 +6208,11 @@ void MinorMarkCompactCollector::MarkLiveObjectsInParallel(
     // by the job.
     local_marking_worklists_->Publish();
 
-    std::vector<YoungGenerationMarkingTask> tasks;
+    std::vector<std::unique_ptr<YoungGenerationMarkingTask>> tasks;
     for (size_t i = 0; i < (v8_flags.parallel_marking ? kMaxParallelTasks : 1);
          ++i) {
-      tasks.emplace_back(isolate(), heap(), marking_worklists());
+      tasks.emplace_back(std::make_unique<YoungGenerationMarkingTask>(
+          isolate(), heap(), marking_worklists(), ephemeron_table_list_.get()));
     }
     V8::GetCurrentPlatform()
         ->CreateJob(
@@ -6169,8 +6221,8 @@ void MinorMarkCompactCollector::MarkLiveObjectsInParallel(
                 isolate(), heap(), marking_worklists(),
                 std::move(marking_items), YoungMarkingJobType::kAtomic, tasks))
         ->Join();
-    for (YoungGenerationMarkingTask& task : tasks) {
-      task.Finalize();
+    for (auto& task : tasks) {
+      task->Finalize();
     }
     // If unified young generation is in progress, the parallel marker may add
     // more entries into local_marking_worklists_.

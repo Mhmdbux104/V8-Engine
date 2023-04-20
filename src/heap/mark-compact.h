@@ -131,7 +131,13 @@ class YoungGenerationMainMarkingVisitor final
  public:
   YoungGenerationMainMarkingVisitor(Isolate* isolate,
                                     PtrComprCageBase cage_base,
-                                    MarkingWorklists::Local* worklists_local);
+                                    MarkingWorklists::Local* worklists_local,
+                                    EphemeronTableList* ephemeron_table_list);
+
+  YoungGenerationMainMarkingVisitor(const YoungGenerationMainMarkingVisitor&) =
+      delete;
+  YoungGenerationMainMarkingVisitor& operator=(
+      const YoungGenerationMainMarkingVisitor&) = delete;
 
   template <typename TSlot>
   V8_INLINE void VisitPointersImpl(HeapObject host, TSlot start, TSlot end);
@@ -157,6 +163,7 @@ class YoungGenerationMainMarkingVisitor final
   V8_INLINE bool ShortCutStrings(HeapObjectSlot slot, HeapObject* heap_object);
 
   YoungGenerationMarkingState marking_state_;
+  EphemeronTableList::Local local_ephemeron_table_list_;
   const bool shortcut_strings_;
 
   friend class YoungGenerationMarkingVisitorBase<
@@ -613,6 +620,10 @@ class MinorMarkCompactCollector final : public CollectorBase {
   // Perform Wrapper Tracing if in use.
   void PerformWrapperTracing();
 
+  EphemeronTableList* ephemeron_table_list() const {
+    return ephemeron_table_list_.get();
+  }
+
  private:
   class RootMarkingVisitor;
 
@@ -637,8 +648,8 @@ class MinorMarkCompactCollector final : public CollectorBase {
   bool StartSweepNewSpace();
   bool SweepNewLargeSpace();
 
+  std::unique_ptr<EphemeronTableList> ephemeron_table_list_;
   std::unique_ptr<YoungGenerationMainMarkingVisitor> main_marking_visitor_;
-
   Sweeper* const sweeper_;
 
   friend class YoungGenerationMarkingTask;
@@ -673,11 +684,11 @@ enum class YoungMarkingJobType { kAtomic, kIncremental };
 
 class YoungGenerationMarkingJob : public v8::JobTask {
  public:
-  YoungGenerationMarkingJob(Isolate* isolate, Heap* heap,
-                            MarkingWorklists* global_worklists,
-                            std::vector<PageMarkingItem> marking_items,
-                            YoungMarkingJobType young_marking_job_type,
-                            std::vector<YoungGenerationMarkingTask>& tasks)
+  YoungGenerationMarkingJob(
+      Isolate* isolate, Heap* heap, MarkingWorklists* global_worklists,
+      std::vector<PageMarkingItem> marking_items,
+      YoungMarkingJobType young_marking_job_type,
+      const std::vector<std::unique_ptr<YoungGenerationMarkingTask>>& tasks)
       : isolate_(isolate),
         heap_(heap),
         global_worklists_(global_worklists),
@@ -705,30 +716,32 @@ class YoungGenerationMarkingJob : public v8::JobTask {
   std::atomic_size_t remaining_marking_items_{0};
   IndexGenerator generator_;
   YoungMarkingJobType young_marking_job_type_;
-  std::vector<YoungGenerationMarkingTask>& tasks_;
+  const std::vector<std::unique_ptr<YoungGenerationMarkingTask>>& tasks_;
 };
 
 class YoungGenerationMarkingTask final {
  public:
   YoungGenerationMarkingTask(Isolate* isolate, Heap* heap,
-                             MarkingWorklists* global_worklists);
+                             MarkingWorklists* global_worklists,
+                             EphemeronTableList* ephemeron_table_list);
+
+  YoungGenerationMarkingTask(const YoungGenerationMarkingTask&) = delete;
+  YoungGenerationMarkingTask& operator=(const YoungGenerationMarkingTask&) =
+      delete;
 
   void DrainMarkingWorklist();
-
   void PublishMarkingWorklist();
-
-  MarkingWorklists::Local* marking_worklists_local() {
-    return marking_worklists_local_.get();
-  }
 
   void Finalize();
 
+  MarkingWorklists::Local* marking_worklists_local() {
+    return &marking_worklists_local_;
+  }
   YoungGenerationMainMarkingVisitor* visitor() { return &visitor_; }
 
  private:
-  std::unique_ptr<MarkingWorklists::Local> marking_worklists_local_;
+  MarkingWorklists::Local marking_worklists_local_;
   YoungGenerationMainMarkingVisitor visitor_;
-  std::unordered_map<MemoryChunk*, size_t, MemoryChunk::Hasher> live_bytes_;
 };
 
 }  // namespace internal
