@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee788a71_230862de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-21T11:46:29Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "2205b8522f6b5a30216ec49e0f1214eeb556cfa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63130ce8_626ba683",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-21T11:46:29Z",
+      "side": 1,
+      "message": "I tested a few values and this one performed the best on pinpoint.\nI think it\u0027s interesting that it\u0027s the same threshold as for page promotion in minormc. Essentially what this means is that these are pages that would have been promoted unless they had a lot of LABs on them, so we let objects a chance to die young and then promote the remaining objects.",
+      "range": {
+        "startLine": 651,
+        "startChar": 49,
+        "endLine": 651,
+        "endChar": 51
+      },
+      "revId": "2205b8522f6b5a30216ec49e0f1214eeb556cfa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
