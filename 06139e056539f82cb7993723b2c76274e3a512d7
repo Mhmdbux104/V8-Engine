@@ -33,6 +33,24 @@
       "message": "Thanks for the fix!",
       "revId": "06139e056539f82cb7993723b2c76274e3a512d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f7cbc59_f12bd631",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-04-21T16:33:04Z",
+      "side": 1,
+      "message": "BTW, the reproducer in the issue only reproduces with the reference-for-fuzzing variant of Liftoff due to different register allocation, so I can\u0027t use it as a regression test.",
+      "parentUuid": "58b54986_ec0027e7",
+      "revId": "06139e056539f82cb7993723b2c76274e3a512d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
