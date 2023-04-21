@@ -2442,7 +2442,7 @@ class LiftoffCompiler {
       state.dec_used(slot_reg);
       dst_slot->MakeStack();
     }
-    DCHECK(CompatibleStackSlotTypes(kind, __ local_kind(local_index)));
+    CheckCompatibleStackSlotTypes(kind, __ local_kind(local_index));
     RegClass rc = reg_class_for(kind);
     LiftoffRegister dst_reg = __ GetUnusedRegister(rc, {});
     __ Fill(dst_reg, src_slot.offset(), kind);
@@ -2723,8 +2723,8 @@ class LiftoffCompiler {
     LiftoffRegList pinned;
     Register condition = pinned.set(__ PopToRegister()).gp();
     ValueKind kind = __ cache_state()->stack_state.end()[-1].kind();
-    DCHECK(CompatibleStackSlotTypes(
-        kind, __ cache_state()->stack_state.end()[-2].kind()));
+    CheckCompatibleStackSlotTypes(
+        kind, __ cache_state()->stack_state.end()[-2].kind());
     LiftoffRegister false_value = pinned.set(__ PopToRegister(pinned));
     LiftoffRegister true_value = __ PopToRegister(pinned);
     LiftoffRegister dst = __ GetUnusedRegister(true_value.reg_class(),
@@ -3537,7 +3537,7 @@ class LiftoffCompiler {
                 ? decoder->local_type(index)
             : exception ? ValueType::Ref(HeapType::kAny)
                         : decoder->stack_value(decoder_stack_index--)->type;
-        DCHECK(CompatibleStackSlotTypes(slot.kind(), type.kind()));
+        CheckCompatibleStackSlotTypes(slot.kind(), type.kind());
         value.type = type;
         switch (slot.loc()) {
           case kIntConst:
@@ -4981,6 +4981,7 @@ class LiftoffCompiler {
 
   void AtomicWait(FullDecoder* decoder, ValueKind kind,
                   const MemoryAccessImmediate& imm) {
+    ValueKind index_kind;
     {
       LiftoffRegList pinned;
       LiftoffRegister full_index = __ PeekToRegister(2, pinned);
@@ -5012,8 +5013,11 @@ class LiftoffCompiler {
       __ cache_state()->inc_used(LiftoffRegister(index_plus_offset));
       if (index.is_reg()) __ cache_state()->dec_used(index.reg());
 
+      index_kind = index.kind();
+      // Use the same kind as the original VarState, to make sure that the new
+      // VarState fits into the stack space of the original VarState.
       index = LiftoffAssembler::VarState{
-          kIntPtrKind, LiftoffRegister{index_plus_offset}, index.offset()};
+          index_kind, LiftoffRegister{index_plus_offset}, index.offset()};
     }
     {
       // Convert the top value of the stack (the timeout) from I64 to a BigInt,
@@ -5053,7 +5057,10 @@ class LiftoffCompiler {
     auto target = kind == kI32 ? WasmCode::kWasmI32AtomicWait
                                : WasmCode::kWasmI64AtomicWait;
 
-    CallRuntimeStub(target, MakeSig::Params(kIntPtrKind, expected_kind, kRef),
+    // The type of {index} can either by i32 or intptr, depending on whether
+    // memory32 or memory64 is used. This is okay because both values get passed
+    // by register.
+    CallRuntimeStub(target, MakeSig::Params(index_kind, expected_kind, kRef),
                     {index, expected_value, timeout}, decoder->position());
     // Pop parameters from the value stack.
     __ DropValues(3);

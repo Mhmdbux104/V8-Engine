@@ -1863,9 +1863,7 @@ class LiftoffStackSlots {
   LiftoffAssembler* const asm_;
 };
 
-#if DEBUG
-bool CompatibleStackSlotTypes(ValueKind a, ValueKind b);
-#endif
+void CheckCompatibleStackSlotTypes(ValueKind a, ValueKind b);
 
 }  // namespace wasm
 }  // namespace internal
