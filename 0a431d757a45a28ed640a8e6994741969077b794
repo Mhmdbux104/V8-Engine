@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "baab4d9e_1b820ca8",
+        "filename": "src/compiler/backend/bitcast-elider.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-21T15:37:31Z",
+      "side": 1,
+      "message": "How about we run `MachineGraphVerifier` twice, once at the beginning of the pipeline in a more strict mode to protect against CSA mistakes and once at the current place where we are less strict and allow implicit 64 to 32 bit conversions.",
+      "parentUuid": "e86717d1_444a6f73",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 9
+      },
+      "revId": "0a431d757a45a28ed640a8e6994741969077b794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "60632084_519a80f8",
