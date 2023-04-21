@@ -16,6 +16,52 @@
       "message": "PTAL. Thanks!",
       "revId": "d71ff6bf337e6bb49e993e60e8be784ec0dc048d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d834cf_aad20931",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-21T15:15:39Z",
+      "side": 1,
+      "message": "Instead of checking this after the fact, could we make sure that we only merge adjacent stores into one node group in the first place?",
+      "range": {
+        "startLine": 443,
+        "startChar": 5,
+        "endLine": 443,
+        "endChar": 73
+      },
+      "revId": "d71ff6bf337e6bb49e993e60e8be784ec0dc048d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7db0049_2c510ea6",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-21T15:15:39Z",
+      "side": 1,
+      "message": "This is a quadratic algorithm. How big can `node_group` be?",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 456,
+        "endChar": 29
+      },
+      "revId": "d71ff6bf337e6bb49e993e60e8be784ec0dc048d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
