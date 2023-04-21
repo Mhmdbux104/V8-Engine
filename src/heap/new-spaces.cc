@@ -1031,7 +1031,10 @@ void PagedSpaceForNewSpace::RefillFreeList() {
 
   base::MutexGuard guard(mutex());
   for (Page* p : swept_pages) {
-    DCHECK(!p->IsFlagSet(Page::NEVER_ALLOCATE_ON_PAGE));
+    if (p->IsFlagSet(Page::NEVER_ALLOCATE_ON_PAGE)) {
+      p->ForAllFreeListCategories(
+          [this](FreeListCategory* category) { category->Reset(free_list()); });
+    }
     RefineAllocatedBytesAfterSweeping(p);
     RelinkFreeListCategories(p);
   }
