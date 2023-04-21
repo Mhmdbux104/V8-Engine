@@ -19,6 +19,7 @@
 #include "src/heap/free-list-inl.h"
 #include "src/heap/gc-tracer-inl.h"
 #include "src/heap/gc-tracer.h"
+#include "src/heap/heap.h"
 #include "src/heap/invalidated-slots-inl.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/mark-compact.h"
@@ -33,6 +34,7 @@
 #include "src/heap/pretenuring-handler.h"
 #include "src/heap/remembered-set.h"
 #include "src/heap/slot-set.h"
+#include "src/objects/hash-table.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/map.h"
@@ -816,6 +818,27 @@ class PromotedPageRecordMigratedSlotVisitor final
         PromotedPageRecordMigratedSlotVisitor>::VisitJSArrayBuffer(map, object);
   }
 
+  V8_INLINE int VisitEphemeronHashTable(Map map, EphemeronHashTable table) {
+    NewSpaceVisitor<PromotedPageRecordMigratedSlotVisitor>::
+        VisitMapPointerIfNeeded<VisitorId::kVisitEphemeronHashTable>(table);
+    std::unordered_set<int> indices;
+    for (InternalIndex i : table.IterateEntries()) {
+      ObjectSlot value_slot =
+          table.RawFieldOfElementAt(EphemeronHashTable::EntryToValueIndex(i));
+      VisitPointer(table, value_slot);
+      ObjectSlot key_slot =
+          table.RawFieldOfElementAt(EphemeronHashTable::EntryToIndex(i));
+      Object key = key_slot.Acquire_Load();
+      if (Heap::InYoungGeneration(key)) {
+        indices.insert(i.as_int());
+      }
+    }
+    if (!indices.empty()) {
+      ephemeron_remembered_set_.insert({table, std::move(indices)});
+    }
+    return EphemeronHashTable::BodyDescriptor::SizeOf(map, table);
+  }
+
   // Entries that are skipped for recording.
   void VisitExternalReference(InstructionStream host, RelocInfo* rinfo) final {}
   void VisitInternalReference(InstructionStream host, RelocInfo* rinfo) final {}
@@ -829,6 +852,9 @@ class PromotedPageRecordMigratedSlotVisitor final
   }
 
   SlotSet* cached_old_to_new() { return cached_old_to_new_; }
+  EphemeronRememberedSet& ephemeron_remembered_set() {
+    return ephemeron_remembered_set_;
+  }
 
  private:
   V8_INLINE void VerifyHost(HeapObject host) {
@@ -873,6 +899,7 @@ class PromotedPageRecordMigratedSlotVisitor final
 
   MemoryChunk* const host_chunk_;
   SlotSet* cached_old_to_new_ = nullptr;
+  EphemeronRememberedSet ephemeron_remembered_set_;
 };
 
 inline void HandleFreeSpace(Address free_start, Address free_end, Heap* heap) {
@@ -918,6 +945,9 @@ void Sweeper::RawIteratePromotedPageForRememberedSets(
   if (record_visitor.cached_old_to_new()) {
     old_to_new_remembered_sets->emplace(chunk,
                                         record_visitor.cached_old_to_new());
+  }
+  for (auto& it : record_visitor.ephemeron_remembered_set()) {
+    heap_->RecordEphemeronKeyWrites(it.first, &it.second);
   }
   marking_state_->ClearLiveness(chunk);
   chunk->set_concurrent_sweeping_state(Page::ConcurrentSweepingState::kDone);
