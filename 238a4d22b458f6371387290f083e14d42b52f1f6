@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8773fb56_b9026971",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-21T05:14:11Z",
+      "side": 1,
+      "message": "I renamed loop indicator `i` as `embedded_index` which may be more clear?",
+      "parentUuid": "6dba0c5f_d2a67ec1",
+      "revId": "238a4d22b458f6371387290f083e14d42b52f1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e7c43fb_98c3bdae",
         "filename": "src/snapshot/embedded/embedded-data.h",
         "patchSetId": 15
@@ -65,6 +83,24 @@
       "writtenOn": "2023-04-20T11:13:41Z",
       "side": 1,
       "message": "Just a reminder to update the name, the suggestion was: `const BuiltinLookupEntry* BuiltinLookupEntry(ReorderedBuiltinIndex index) const`. Also move it to just below the `LayoutDescription(Builtin builtin)` and feel free to implement it here in the header if possible.",
+      "revId": "238a4d22b458f6371387290f083e14d42b52f1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e188339_5e7a35e2",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-04-21T05:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e7c43fb_98c3bdae",
       "revId": "238a4d22b458f6371387290f083e14d42b52f1f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
