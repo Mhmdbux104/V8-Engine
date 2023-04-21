@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "00f024f8e20578bfa307f67a65c14827cf983c60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61969702_435260b1",
+        "filename": "src/compiler/turboshaft/snapshot-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-04-21T10:04:41Z",
+      "side": 1,
+      "message": "Is there a reason we call `OnValueChanged` before we actually change the value? If it needs to be like this, we should maybe change the name (e.g. `OnValueAboutToChange`, ...) to make it clear that the new value is not yet set in the table.",
+      "range": {
+        "startLine": 514,
+        "startChar": 4,
+        "endLine": 515,
+        "endChar": 59
+      },
+      "revId": "00f024f8e20578bfa307f67a65c14827cf983c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
