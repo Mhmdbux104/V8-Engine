@@ -4721,6 +4721,11 @@ MaybeHandle<Object> JSObject::DefineAccessor(LookupIterator* it,
                                              PropertyAttributes attributes) {
   Isolate* isolate = it->isolate();
 
+  // if (!it->IsElement() &&
+  //     *it->name() == ReadOnlyRoots(isolate).stack_string()) {
+  //   PrintF("calling JSObject::DefineAccessor for 'stack' property\n");
+  // }
+
   it->UpdateProtector();
 
   if (it->state() == LookupIterator::ACCESS_CHECK) {
@@ -4737,6 +4742,12 @@ MaybeHandle<Object> JSObject::DefineAccessor(LookupIterator* it,
   if (it->IsElement() && object->HasTypedArrayOrRabGsabTypedArrayElements()) {
     return it->factory()->undefined_value();
   }
+  // This failure most likely means that JSObject::DefineAccessor was used for
+  // installing callbacks in a hacky way while one should have used
+  // JSReceiver::OrdinaryDefineOwnProperty or even JSReceiver::DefineProperty
+  // which do all the necessary checks according to the spec.
+  CHECK_IMPLIES(it->IsFound() && it->state() != LookupIterator::INTERCEPTOR,
+                it->IsConfigurable());
 
   DCHECK(getter->IsCallable() || getter->IsUndefined(isolate) ||
          getter->IsNull(isolate) || getter->IsFunctionTemplateInfo());
