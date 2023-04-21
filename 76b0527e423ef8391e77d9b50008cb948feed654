@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c7079bd_12344729",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-04-21T12:06:28Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "76b0527e423ef8391e77d9b50008cb948feed654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8044daa_f4958a0e",
+        "filename": "src/compiler/types.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-04-21T12:06:28Z",
+      "side": 1,
+      "message": "nit: Might want to extract that into a `AsWasm()` function similar to the other types.",
+      "range": {
+        "startLine": 138,
+        "startChar": 23,
+        "endLine": 138,
+        "endChar": 65
+      },
+      "revId": "76b0527e423ef8391e77d9b50008cb948feed654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
