@@ -85,6 +85,24 @@
       "message": "Couldn\u0027t you say `Simd128Register scratch \u003d dst \u003d\u003d src3 ? temps.AcquireX() : dst;` and skip the surrounding if/else?\n(similar below)",
       "revId": "06139e056539f82cb7993723b2c76274e3a512d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71a30ec8_219874dc",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4234,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-04-21T17:09:01Z",
+      "side": 1,
+      "message": "I wanted to avoid creating the \"temps\" scope if it isn\u0027t used. Maybe that gets optimized away though...",
+      "parentUuid": "69a3c399_00b2465f",
+      "revId": "06139e056539f82cb7993723b2c76274e3a512d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
