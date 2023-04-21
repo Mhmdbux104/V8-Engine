@@ -1455,8 +1455,8 @@ static void EnsureNotPublished(i::Handle<i::FunctionTemplateInfo> info,
 
 Local<FunctionTemplate> FunctionTemplateNew(
     i::Isolate* i_isolate, FunctionCallback callback, v8::Local<Value> data,
-    v8::Local<Signature> signature, int length, ConstructorBehavior behavior,
-    bool do_not_cache,
+    i::AllocationType allocation_type, v8::Local<Signature> signature,
+    int length, ConstructorBehavior behavior, bool do_not_cache,
     v8::Local<Private> cached_property_name = v8::Local<Private>(),
     SideEffectType side_effect_type = SideEffectType::kHasSideEffect,
     const MemorySpan<const CFunction>& c_function_overloads = {},
@@ -1464,7 +1464,7 @@ Local<FunctionTemplate> FunctionTemplateNew(
     uint8_t allowed_receiver_instance_type_range_start = 0,
     uint8_t allowed_receiver_instance_type_range_end = 0) {
   i::Handle<i::Struct> struct_obj = i_isolate->factory()->NewStruct(
-      i::FUNCTION_TEMPLATE_INFO_TYPE, i::AllocationType::kOld);
+      i::FUNCTION_TEMPLATE_INFO_TYPE, allocation_type);
   i::Handle<i::FunctionTemplateInfo> obj =
       i::Handle<i::FunctionTemplateInfo>::cast(struct_obj);
   {
@@ -1497,6 +1497,17 @@ Local<FunctionTemplate> FunctionTemplateNew(
   return Utils::ToLocal(obj);
 }
 }  // namespace
+
+i::Handle<i::FunctionTemplateInfo> i::CreateAccessorFunctionTemplateInfo(
+    i::Isolate* isolate, FunctionCallback callback, int length,
+    i::AllocationType allocation_type) {
+  const bool do_not_cache = true;
+  Local<FunctionTemplate> func_template =
+      FunctionTemplateNew(isolate, callback, v8::Local<Value>{},
+                          allocation_type, v8::Local<v8::Signature>{}, length,
+                          v8::ConstructorBehavior::kThrow, do_not_cache);
+  return Utils::OpenHandle(*func_template);
+}
 
 void FunctionTemplate::Inherit(v8::Local<FunctionTemplate> value) {
   auto info = Utils::OpenHandle(this);
@@ -1540,8 +1551,8 @@ Local<FunctionTemplate> FunctionTemplate::New(
 
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   return FunctionTemplateNew(
-      i_isolate, callback, data, signature, length, behavior, false,
-      Local<Private>(), side_effect_type,
+      i_isolate, callback, data, i::AllocationType::kOld, signature, length,
+      behavior, false, Local<Private>(), side_effect_type,
       c_function ? MemorySpan<const CFunction>{c_function, 1}
                  : MemorySpan<const CFunction>{},
       instance_type, allowed_receiver_instance_type_range_start,
@@ -1565,9 +1576,10 @@ Local<FunctionTemplate> FunctionTemplate::NewWithCFunctionOverloads(
   }
 
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
-  return FunctionTemplateNew(i_isolate, callback, data, signature, length,
-                             behavior, false, Local<Private>(),
-                             side_effect_type, c_function_overloads);
+  return FunctionTemplateNew(i_isolate, callback, data, i::AllocationType::kOld,
+                             signature, length, behavior, false,
+                             Local<Private>(), side_effect_type,
+                             c_function_overloads);
 }
 
 Local<FunctionTemplate> FunctionTemplate::NewWithCache(
@@ -1577,9 +1589,9 @@ Local<FunctionTemplate> FunctionTemplate::NewWithCache(
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   API_RCS_SCOPE(i_isolate, FunctionTemplate, NewWithCache);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
-  return FunctionTemplateNew(i_isolate, callback, data, signature, length,
-                             ConstructorBehavior::kAllow, false, cache_property,
-                             side_effect_type);
+  return FunctionTemplateNew(i_isolate, callback, data, i::AllocationType::kOld,
+                             signature, length, ConstructorBehavior::kAllow,
+                             false, cache_property, side_effect_type);
 }
 
 Local<Signature> Signature::New(Isolate* v8_isolate,
@@ -5476,9 +5488,9 @@ MaybeLocal<Function> Function::New(Local<Context> context,
   i::Isolate* i_isolate = Utils::OpenHandle(*context)->GetIsolate();
   API_RCS_SCOPE(i_isolate, Function, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
-  auto templ =
-      FunctionTemplateNew(i_isolate, callback, data, Local<Signature>(), length,
-                          behavior, true, Local<Private>(), side_effect_type);
+  auto templ = FunctionTemplateNew(
+      i_isolate, callback, data, i::AllocationType::kOld, Local<Signature>(),
+      length, behavior, true, Local<Private>(), side_effect_type);
   return templ->GetFunction(context);
 }
 
@@ -6928,6 +6940,9 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
 
   bool DeepFreeze(i::Handle<i::Context> context) {
     bool success = VisitObject(i::HeapObject::cast(*context));
+    if (success) {
+      success = InstantiateAndVisitLazyAccessorPairs();
+    }
     DCHECK_EQ(success, !error_.has_value());
     if (!success) {
       THROW_NEW_ERROR_RETURN_VALUE(
@@ -7015,15 +7030,13 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
     if (i::InstanceTypeChecker::IsAccessorPair(obj_type)) {
       // For AccessorPairs we need to ensure that the functions they point to
       // have been instantiated into actual JavaScript objects that can be
-      // frozen. TODO(behamilton): If they haven't then we need to save them to
-      // instantiate (and recurse) before freezing.
+      // frozen. If they haven't then we need to save them to instantiate
+      // (and recurse) before freezing.
       i::AccessorPair accessor_pair = i::AccessorPair::cast(obj);
       if (accessor_pair.getter().IsFunctionTemplateInfo() ||
           accessor_pair.setter().IsFunctionTemplateInfo()) {
-        // TODO(behamilton): Handle this more gracefully.
-        error_ = ErrorInfo{i::MessageTemplate::kCannotDeepFreezeObject,
-                           isolate_->factory()->empty_string()};
-        return false;
+        i::Handle<i::AccessorPair> lazy_accessor_pair(accessor_pair, isolate_);
+        lazy_accessor_pairs_to_freeze_.push_back(lazy_accessor_pair);
       }
     } else if (i::InstanceTypeChecker::IsContext(obj_type)) {
       // For contexts we need to ensure that all accessible locals are const.
@@ -7092,10 +7105,29 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
     return !error_.has_value();
   }
 
+  bool InstantiateAndVisitLazyAccessorPairs() {
+    i::Handle<i::NativeContext> native_context = isolate_->native_context();
+
+    std::vector<i::Handle<i::AccessorPair>> lazy_accessor_pairs_to_freeze;
+    std::swap(lazy_accessor_pairs_to_freeze, lazy_accessor_pairs_to_freeze_);
+
+    for (const auto& accessor_pair : lazy_accessor_pairs_to_freeze) {
+      i::AccessorPair::GetComponent(isolate_, native_context, accessor_pair,
+                                    i::ACCESSOR_GETTER);
+      i::AccessorPair::GetComponent(isolate_, native_context, accessor_pair,
+                                    i::ACCESSOR_SETTER);
+      VisitObject(*accessor_pair);
+    }
+    // Ensure no new lazy accessor pairs were discovered.
+    CHECK_EQ(lazy_accessor_pairs_to_freeze_.size(), 0);
+    return true;
+  }
+
   i::Isolate* isolate_;
   Context::DeepFreezeDelegate* delegate_;
   std::unordered_set<i::Object, i::Object::Hasher> done_list_;
   std::vector<i::Handle<i::JSReceiver>> objects_to_freeze_;
+  std::vector<i::Handle<i::AccessorPair>> lazy_accessor_pairs_to_freeze_;
   base::Optional<ErrorInfo> error_;
 };
 
