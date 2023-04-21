@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e46275ba_8212491f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-21T14:13:11Z",
+      "side": 1,
+      "message": "lgtm to unblock the bot.\nPlease see comment for what I think makes sense right now for the long term.",
+      "revId": "bd061f4f760b77920a36f4065d4e0574d3ea1a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6b1318f_aa9629f7",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-21T14:13:11Z",
+      "side": 1,
+      "message": "I think the underlying problem here is NormalPageSet is a set of Pages, so we need to convert to page to check whether or not it\u0027s a page. I think it would make sense for NormalPageSet to hold BasicMemoryChunks and then you could check if something is in the set without casting it or assuming what type it is.",
+      "range": {
+        "startLine": 792,
+        "startChar": 10,
+        "endLine": 792,
+        "endChar": 24
+      },
+      "revId": "bd061f4f760b77920a36f4065d4e0574d3ea1a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
