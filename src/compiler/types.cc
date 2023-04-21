@@ -135,6 +135,7 @@ Type::bitset Type::BitsetLub() const {
   }
   if (IsRange()) return AsRange()->Lub();
   if (IsTuple()) return BitsetType::kOtherInternal;
+  if (IsWasm()) return static_cast<const WasmType*>(ToTypeBase())->Lub();
   UNREACHABLE();
 }
 
