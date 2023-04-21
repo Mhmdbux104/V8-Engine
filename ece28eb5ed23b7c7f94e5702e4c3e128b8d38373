@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "75177fe6_f90c3d14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-21T13:56:55Z",
+      "side": 1,
+      "message": "As noted below, we should skip this drive-by (and implement it slightly differently), to make this CL smaller.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 74
+      },
+      "revId": "ece28eb5ed23b7c7f94e5702e4c3e128b8d38373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8a7eef9c_ec16365e",
@@ -14,6 +37,63 @@
       "writtenOn": "2023-04-21T12:49:20Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "ece28eb5ed23b7c7f94e5702e4c3e128b8d38373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "103ab55a_f15fae63",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-21T13:56:55Z",
+      "side": 1,
+      "message": "Can we #ifdef this here and make it a no-op in release builds? Otherwise we would rely on LTO to eliminate the calls in liftoff-compiler.cc which cannot be inlined.\n\nOr even better, split this change from this CL, since we probably want to back-merge it, so we should keep it as minimal as possible.",
+      "revId": "ece28eb5ed23b7c7f94e5702e4c3e128b8d38373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e395a600_3ee2ed12",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5020,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-21T13:56:55Z",
+      "side": 1,
+      "message": "Since we want to keep the kind and the offset, we could just call `index.MakeRegister(index_plus_offset);`.",
+      "range": {
+        "startLine": 5019,
+        "startChar": 0,
+        "endLine": 5020,
+        "endChar": 74
+      },
+      "revId": "ece28eb5ed23b7c7f94e5702e4c3e128b8d38373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a90d521_956f7d0c",
+        "filename": "test/mjsunit/regress/wasm/regress-1432453.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-21T13:56:55Z",
+      "side": 1,
+      "message": "Is this needed?",
       "revId": "ece28eb5ed23b7c7f94e5702e4c3e128b8d38373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
