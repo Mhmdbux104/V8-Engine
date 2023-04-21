@@ -78,14 +78,20 @@ function* randomInputGen(engine) {
   const spiderMonkeyCorpus = new corpus.Corpus(inputDir, 'spidermonkey');
   const jscCorpus = new corpus.Corpus(inputDir, 'WebKit/JSTests');
   const crashTestsCorpus = new corpus.Corpus(inputDir, 'CrashTests');
+  const fuzzilliCorpus = new corpus.Corpus(inputDir, 'fuzzdir/corpus');
 
   for (let i = 0; i < program.no_of_files; i++) {
     let inputs;
-    if (engine === 'V8') {
+    if(false) {
+      inputs = getRandomInputs(
+          fuzzilliCorpus,
+          random.shuffle([fuzzilliCorpus]),
+          MAX_TEST_INPUTS_PER_TEST);
+    } else if (engine === 'V8') {
       inputs = getRandomInputs(
           v8Corpus,
-          random.shuffle([chakraCorpus, spiderMonkeyCorpus, jscCorpus,
-                          crashTestsCorpus, v8Corpus]),
+          random.shuffle([fuzzilliCorpus, chakraCorpus, spiderMonkeyCorpus, jscCorpus,
+                          fuzzilliCorpus, fuzzilliCorpus]),
           MAX_TEST_INPUTS_PER_TEST);
     } else if (engine == 'chakra') {
       inputs = getRandomInputs(

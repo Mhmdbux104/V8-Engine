@@ -130,3 +130,8 @@ function caller() {
   callee();
 }
 caller();
+
+// Neutered serializer API.
+let object = {'foo': 42}
+assertEquals(d8.serializer.serialize(object), object)
+assertEquals(d8.serializer.deserialize(object), object)
