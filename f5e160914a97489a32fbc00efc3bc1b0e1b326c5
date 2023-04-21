@@ -22,6 +22,30 @@
       },
       "revId": "f5e160914a97489a32fbc00efc3bc1b0e1b326c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e1096b_56582685",
+        "filename": "src/compiler/turboshaft/snapshot-table.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-21T15:28:37Z",
+      "side": 1,
+      "message": "Right, thanks!",
+      "parentUuid": "df884628_21a63c68",
+      "range": {
+        "startLine": 519,
+        "startChar": 47,
+        "endLine": 519,
+        "endChar": 60
+      },
+      "revId": "f5e160914a97489a32fbc00efc3bc1b0e1b326c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
