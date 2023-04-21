@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8fcc834_149ae7b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-21T09:47:04Z",
+      "side": 1,
+      "message": "PTAL. Rarely the fuzzer stumbles over files leading to output with this encoding. Just did in a recent experiment.",
+      "revId": "2dd8d4afe520010003328811b9a9afe8ccefb1c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
