@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9e33686_e6240371",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-21T15:51:35Z",
+      "side": 1,
+      "message": "Shu, PTAL too, does this new approach sound right to you?",
+      "revId": "9d3853ade65f123c8ee4e16a0c5a91db03f7f609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
