@@ -85,6 +85,7 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(NumberStringPrototypeNoReplaceProtector,                                   \
     number_string_prototype_no_replace_protector,                              \
     NumberStringPrototypeNoReplaceProtector)                                   \
+  V(ToPrimitiveProtector, to_primitive_protector, ToPrimitiveProtector)        \
   V(PromiseAllResolveElementSharedFun, promise_all_resolve_element_shared_fun, \
     PromiseAllResolveElementSharedFun)                                         \
   V(PromiseAllSettledRejectElementSharedFun,                                   \
@@ -2603,11 +2604,17 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsJSApiObjectInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsJSApiObjectMap(TNode<Map> map);
   TNode<BoolT> IsJSApiObject(TNode<HeapObject> object);
+  TNode<BoolT> IsJSDateInstanceType(TNode<Int32T> instance_type);
+  TNode<BoolT> IsJSDateMap(TNode<Map> map);
+  TNode<BoolT> IsJSDate(TNode<HeapObject> object);
   TNode<BoolT> IsJSFinalizationRegistryMap(TNode<Map> map);
   TNode<BoolT> IsJSFinalizationRegistry(TNode<HeapObject> object);
   TNode<BoolT> IsJSPromiseMap(TNode<Map> map);
   TNode<BoolT> IsJSPromise(TNode<HeapObject> object);
   TNode<BoolT> IsJSProxy(TNode<HeapObject> object);
+  TNode<BoolT> IsJSSpecialApiObjectInstanceType(TNode<Int32T> instance_type);
+  TNode<BoolT> IsJSSpecialApiObjectMap(TNode<Map> map);
+  TNode<BoolT> IsJSSpecialApiObject(TNode<HeapObject> object);
   TNode<BoolT> IsJSStringIterator(TNode<HeapObject> object);
   TNode<BoolT> IsJSShadowRealm(TNode<HeapObject> object);
   TNode<BoolT> IsJSRegExpStringIterator(TNode<HeapObject> object);
@@ -2691,6 +2698,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsRegExpSpeciesProtectorCellInvalid();
   TNode<BoolT> IsPromiseSpeciesProtectorCellInvalid();
   TNode<BoolT> IsNumberStringPrototypeNoReplaceProtectorCellInvalid();
+  TNode<BoolT> IsToPrimitiveProtectorCellInvalid();
 
   TNode<IntPtrT> LoadBasicMemoryChunkFlags(TNode<HeapObject> object);
 
@@ -2858,6 +2866,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // ES6 7.1.15 ToLength, but with inlined fast path.
   TNode<Number> ToLength_Inline(TNode<Context> context, TNode<Object> input);
 
+  TNode<BoolT> MayHaveToPrimitive(TNode<Context> context, TNode<Object> object);
   TNode<Object> OrdinaryToPrimitive(TNode<Context> context, TNode<Object> input,
                                     OrdinaryToPrimitiveHint hint);
 

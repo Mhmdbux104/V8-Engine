@@ -6562,6 +6562,13 @@ CodeStubAssembler::IsNumberStringPrototypeNoReplaceProtectorCellInvalid() {
   return TaggedEqual(cell_value, invalid);
 }
 
+TNode<BoolT> CodeStubAssembler::IsToPrimitiveProtectorCellInvalid() {
+  TNode<Smi> invalid = SmiConstant(Protectors::kProtectorInvalid);
+  TNode<PropertyCell> cell = ToPrimitiveProtectorConstant();
+  TNode<Object> cell_value = LoadObjectField(cell, PropertyCell::kValueOffset);
+  return TaggedEqual(cell_value, invalid);
+}
+
 TNode<BoolT> CodeStubAssembler::IsPrototypeInitialArrayPrototype(
     TNode<Context> context, TNode<Map> map) {
   const TNode<NativeContext> native_context = LoadNativeContext(context);
@@ -6811,6 +6818,19 @@ TNode<BoolT> CodeStubAssembler::IsJSApiObject(TNode<HeapObject> object) {
   return IsJSApiObjectMap(LoadMap(object));
 }
 
+TNode<BoolT> CodeStubAssembler::IsJSDateInstanceType(
+    TNode<Int32T> instance_type) {
+  return InstanceTypeEqual(instance_type, JS_DATE_TYPE);
+}
+
+TNode<BoolT> CodeStubAssembler::IsJSDateMap(TNode<Map> map) {
+  return IsJSDateInstanceType(LoadMapInstanceType(map));
+}
+
+TNode<BoolT> CodeStubAssembler::IsJSDate(TNode<HeapObject> object) {
+  return IsJSDateMap(LoadMap(object));
+}
+
 TNode<BoolT> CodeStubAssembler::IsJSFinalizationRegistryMap(TNode<Map> map) {
   return InstanceTypeEqual(LoadMapInstanceType(map),
                            JS_FINALIZATION_REGISTRY_TYPE);
@@ -6831,6 +6851,19 @@ TNode<BoolT> CodeStubAssembler::IsJSPromise(TNode<HeapObject> object) {
 
 TNode<BoolT> CodeStubAssembler::IsJSProxy(TNode<HeapObject> object) {
   return HasInstanceType(object, JS_PROXY_TYPE);
+}
+
+TNode<BoolT> CodeStubAssembler::IsJSSpecialApiObjectInstanceType(
+    TNode<Int32T> instance_type) {
+  return InstanceTypeEqual(instance_type, JS_SPECIAL_API_OBJECT_TYPE);
+}
+
+TNode<BoolT> CodeStubAssembler::IsJSSpecialApiObjectMap(TNode<Map> map) {
+  return IsJSSpecialApiObjectInstanceType(LoadMapInstanceType(map));
+}
+
+TNode<BoolT> CodeStubAssembler::IsJSSpecialApiObject(TNode<HeapObject> object) {
+  return IsJSSpecialApiObjectMap(LoadMap(object));
 }
 
 TNode<BoolT> CodeStubAssembler::IsJSStringIterator(TNode<HeapObject> object) {
@@ -8287,6 +8320,29 @@ TNode<Number> CodeStubAssembler::ToLength_Inline(TNode<Context> context,
   return Select<Number>(
       TaggedIsSmi(input), [=] { return SmiMax(CAST(input), smi_zero); },
       [=] { return CAST(CallBuiltin(Builtin::kToLength, context, input)); });
+}
+
+TNode<BoolT> CodeStubAssembler::MayHaveToPrimitive(TNode<Context> context,
+                                                   TNode<Object> value) {
+  Label out(this);
+  TVARIABLE(BoolT, var_result, Int32TrueConstant());
+  GotoIf(IsJSFunction(CAST(value)), &out);
+  GotoIf(IsJSProxy(CAST(value)), &out);
+  GotoIf(IsJSDate(CAST(value)), &out);
+  GotoIf(IsJSSpecialApiObject(CAST(value)), &out);
+  GotoIf(IsToPrimitiveProtectorCellInvalid(), &out);
+  TNode<Object> constructor =
+      GetConstructor(LoadMap(UncheckedCast<HeapObject>(value)));
+  TNode<NativeContext> native_context = LoadNativeContext(context);
+  GotoIf(TaggedEqual(constructor,
+                     LoadContextElement(native_context,
+                                        Context::SYMBOL_FUNCTION_INDEX)),
+         &out);
+  var_result = Int32FalseConstant();
+  Goto(&out);
+
+  BIND(&out);
+  return var_result.value();
 }
 
 TNode<Object> CodeStubAssembler::OrdinaryToPrimitive(
