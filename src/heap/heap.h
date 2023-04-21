@@ -221,11 +221,6 @@ using UnorderedHeapObjectMap =
 
 class Heap {
  public:
-  // Stores ephemeron entries where the EphemeronHashTable is in old-space,
-  // and the key of the entry is in new-space. Such keys do not appear in the
-  // usual OLD_TO_NEW remembered set.
-  EphemeronRememberedSet ephemeron_remembered_set_;
-
   enum class HeapGrowingMode { kSlow, kConservative, kMinimal, kDefault };
 
   enum HeapState {
@@ -511,6 +506,8 @@ class Heap {
                                                       Address slot);
   V8_EXPORT_PRIVATE inline void RecordEphemeronKeyWrite(
       EphemeronHashTable table, Address key_slot);
+  void RecordEphemeronKeyWrites(EphemeronHashTable table,
+                                std::unordered_set<int>* indices);
   V8_EXPORT_PRIVATE static void EphemeronKeyWriteBarrierFromCode(
       Address raw_object, Address address, Isolate* isolate);
   V8_EXPORT_PRIVATE static void GenerationalBarrierForCodeSlow(
@@ -2433,6 +2430,12 @@ class Heap {
   // This field is used only when not running with MinorMC.
   ResizeNewSpaceMode resize_new_space_mode_ = ResizeNewSpaceMode::kNone;
 
+  // Stores ephemeron entries where the EphemeronHashTable is in old-space,
+  // and the key of the entry is in new-space. Such keys do not appear in the
+  // usual OLD_TO_NEW remembered set.
+  EphemeronRememberedSet ephemeron_remembered_set_;
+  base::Mutex ephemeron_remembered_set_mutex_;
+
   // Classes in "heap" can be friends.
   friend class AlwaysAllocateScope;
   friend class ArrayBufferCollector;
@@ -2442,7 +2445,10 @@ class Heap {
   friend class ConcurrentMarking;
   friend class ConservativeTracedHandlesMarkingVisitor;
   friend class EmbedderStackStateScope;
+  friend class EphemeronTableUpdatingItem;
+  friend class EvacuateRecordOnlyVisitor;
   friend class EvacuateVisitorBase;
+  friend class Evacuator;
   friend class GCCallbacksScope;
   friend class GCTracer;
   friend class HeapAllocator;

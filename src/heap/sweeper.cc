@@ -19,6 +19,7 @@
 #include "src/heap/free-list-inl.h"
 #include "src/heap/gc-tracer-inl.h"
 #include "src/heap/gc-tracer.h"
+#include "src/heap/heap.h"
 #include "src/heap/invalidated-slots-inl.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/mark-compact.h"
@@ -33,6 +34,7 @@
 #include "src/heap/pretenuring-handler.h"
 #include "src/heap/remembered-set.h"
 #include "src/heap/slot-set.h"
+#include "src/objects/hash-table.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/map.h"
@@ -772,6 +774,14 @@ class PromotedPageRecordMigratedSlotVisitor final
       : NewSpaceVisitor<PromotedPageRecordMigratedSlotVisitor>(isolate),
         host_chunk_(host_chunk) {}
 
+  void Process(HeapObject object) {
+    Map map = object.map(cage_base());
+    if (Map::ObjectFieldsFrom(map.visitor_id()) == ObjectFields::kDataOnly) {
+      return;
+    }
+    object.IterateFast(map, this);
+  }
+
   // TODO(v8:13883): MakeExternal() right now allows to externalize a string in
   // the young generation (for testing) and on a promoted page that is currently
   // being swept. If we solve the testing cases and prohobit MakeExternal() on
@@ -799,6 +809,33 @@ class PromotedPageRecordMigratedSlotVisitor final
     VisitPointersImpl(host, start, end);
   }
 
+  V8_INLINE int VisitJSArrayBuffer(Map map, JSArrayBuffer object) {
+    object.YoungMarkExtensionPromoted();
+    return NewSpaceVisitor<
+        PromotedPageRecordMigratedSlotVisitor>::VisitJSArrayBuffer(map, object);
+  }
+
+  V8_INLINE int VisitEphemeronHashTable(Map map, EphemeronHashTable table) {
+    NewSpaceVisitor<PromotedPageRecordMigratedSlotVisitor>::
+        VisitMapPointerIfNeeded<VisitorId::kVisitEphemeronHashTable>(table);
+    std::unordered_set<int> indices;
+    for (InternalIndex i : table.IterateEntries()) {
+      ObjectSlot value_slot =
+          table.RawFieldOfElementAt(EphemeronHashTable::EntryToValueIndex(i));
+      VisitPointer(table, value_slot);
+      ObjectSlot key_slot =
+          table.RawFieldOfElementAt(EphemeronHashTable::EntryToIndex(i));
+      Object key = key_slot.Acquire_Load();
+      if (Heap::InYoungGeneration(key)) {
+        indices.insert(i.as_int());
+      }
+    }
+    if (!indices.empty()) {
+      ephemeron_remembered_set_.insert({table, std::move(indices)});
+    }
+    return EphemeronHashTable::BodyDescriptor::SizeOf(map, table);
+  }
+
   // Entries that are skipped for recording.
   void VisitExternalReference(InstructionStream host, RelocInfo* rinfo) final {}
   void VisitInternalReference(InstructionStream host, RelocInfo* rinfo) final {}
@@ -812,6 +849,9 @@ class PromotedPageRecordMigratedSlotVisitor final
   }
 
   SlotSet* cached_old_to_new() { return cached_old_to_new_; }
+  EphemeronRememberedSet& ephemeron_remembered_set() {
+    return ephemeron_remembered_set_;
+  }
 
  private:
   V8_INLINE void VerifyHost(HeapObject host) {
@@ -856,25 +896,8 @@ class PromotedPageRecordMigratedSlotVisitor final
 
   MemoryChunk* const host_chunk_;
   SlotSet* cached_old_to_new_ = nullptr;
+  EphemeronRememberedSet ephemeron_remembered_set_;
 };
-
-inline void HandlePromotedObject(
-    HeapObject object, NonAtomicMarkingState* marking_state,
-    PtrComprCageBase cage_base,
-    PromotedPageRecordMigratedSlotVisitor* record_visitor) {
-  DCHECK(marking_state->IsMarked(object));
-  DCHECK(!IsCodeSpaceObject(object));
-  Map map = object.map(cage_base);
-  if (InstanceTypeChecker::IsJSArrayBuffer(map.instance_type())) {
-    JSArrayBuffer::cast(object).YoungMarkExtensionPromoted();
-    DCHECK_EQ(ObjectFields::kMaybePointers,
-              Map::ObjectFieldsFrom(map.visitor_id()));
-  } else if (Map::ObjectFieldsFrom(map.visitor_id()) ==
-             ObjectFields::kDataOnly) {
-    return;
-  }
-  object.IterateFast(map, record_visitor);
-}
 
 inline void HandleFreeSpace(Address free_start, Address free_end, Heap* heap) {
   if (!heap->ShouldZapGarbage()) return;
@@ -906,13 +929,11 @@ void Sweeper::RawIteratePromotedPageForRememberedSets(
   PromotedPageRecordMigratedSlotVisitor record_visitor(heap_->isolate(), chunk);
   DCHECK(!heap_->incremental_marking()->IsMarking());
   if (chunk->IsLargePage()) {
-    HandlePromotedObject(static_cast<LargePage*>(chunk)->GetObject(),
-                         marking_state_, cage_base, &record_visitor);
+    record_visitor.Process(LargePage::cast(chunk)->GetObject());
   } else {
-    PtrComprCageBase cage_base(chunk->heap()->isolate());
     Address free_start = chunk->area_start();
     for (auto [object, size] : LiveObjectRange(Page::cast(chunk))) {
-      HandlePromotedObject(object, marking_state_, cage_base, &record_visitor);
+      record_visitor.Process(object);
       Address free_end = object.address();
       HandleFreeSpace(free_start, free_end, heap_);
       free_start = free_end + size;
@@ -922,6 +943,9 @@ void Sweeper::RawIteratePromotedPageForRememberedSets(
   if (record_visitor.cached_old_to_new()) {
     old_to_new_remembered_sets->emplace(chunk,
                                         record_visitor.cached_old_to_new());
+  }
+  for (auto& it : record_visitor.ephemeron_remembered_set()) {
+    heap_->RecordEphemeronKeyWrites(it.first, &it.second);
   }
   marking_state_->ClearLiveness(chunk);
   chunk->set_concurrent_sweeping_state(Page::ConcurrentSweepingState::kDone);

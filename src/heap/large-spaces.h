@@ -32,6 +32,11 @@ class LargePage : public MemoryChunk {
   // already imposes on x64 and ia32 architectures.
   static const int kMaxCodePageSize = 512 * MB;
 
+  static LargePage* cast(MemoryChunk* chunk) {
+    DCHECK(chunk->IsLargePage());
+    return static_cast<LargePage*>(chunk);
+  }
+
   LargePage(Heap* heap, BaseSpace* space, size_t chunk_size, Address area_start,
             Address area_end, VirtualMemory reservation,
             Executability executable);
