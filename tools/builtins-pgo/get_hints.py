@@ -34,10 +34,11 @@ where:
 
 import argparse
 import sys
+from sort_builtins import sort_builtins
 
 PARSER = argparse.ArgumentParser(
     description="A script that generates the branch hints for profile-guided \
-                optimization"                             ,
+                optimization",
     epilog="Example:\n\tget_hints.py --min n1 --ratio n2 branches_file log_file output_file\""
 )
 PARSER.add_argument(
@@ -45,19 +46,25 @@ PARSER.add_argument(
     type=int,
     default=1000,
     help="The minimum count at which a basic block will be taken as a valid \
-          destination of a hinted branch decision"                                                  )
+          destination of a hinted branch decision")
 PARSER.add_argument(
     '--ratio',
     type=int,
     default=40,
     help="The ratio at which, when compared to the alternative destination's \
           count,a branch destination's count is considered sufficient to \
-          require a branch hint to be produced"                                               )
+          require a branch hint to be produced")
+PARSER.add_argument(
+    '--target_cpu',
+    type=str,
+    default="",
+    help="The ratio at which, when compared to the alternative destination's \
+          count,a branch destination's count is considered sufficient to \
+          require a branch hint to be produced")
 PARSER.add_argument(
     'log_file',
-    help="The v8.log file produced after running v8 with the \
-          --turbo-profiling-output=log_file flag after building with \
-          v8_enable_builtins_profiling = true")
+    help="The v8.log file produced after running v8 with the --turbo-profiling-output=log_file flag after building with v8_enable_builtins_profiling = true"
+)
 PARSER.add_argument(
     'output_file',
     help="The file which the hints and builtin hashes are written to")
@@ -149,3 +156,5 @@ branch_hints = get_branch_hints(block_counts, branches, ARGS['min'],
                                 ARGS['ratio'])
 
 write_hints_to_output(ARGS['output_file'], branch_hints, builtin_hashes)
+
+sort_builtins(ARGS['log_file'], ARGS['output_file'], ARGS['target_cpu'])

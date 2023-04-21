@@ -253,19 +253,45 @@ EmbeddedData EmbeddedData::NewFromIsolate(Isolate* isolate) {
   static_assert(Builtins::kAllBuiltinsAreIsolateIndependent);
   for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
        ++builtin) {
+<<<<<<< HEAD
     Code code = builtins->code(builtin);
+=======
+    Builtin ordered_builtin;
+#ifdef BUILTIN_ORDER
+    Builtin last_order =
+        static_cast<Builtin>(sizeof(kIndexMap) / sizeof(int32_t) - 1);
+    if (last_order == Builtins::kLast) {
+      ordered_builtin = static_cast<Builtin>(
+          MapEmbeddedIndexToBuiltinIndex(static_cast<int32_t>(builtin)));
+    } else {
+      ordered_builtin = builtin;
+    }
+#else
+    ordered_builtin = builtin;
+#endif  // BUILTIN_ORDER
+
+    InstructionStream code = FromCode(builtins->code(ordered_builtin));
+>>>>>>> Add sorting builtins based builtin PGO
 
     // Sanity-check that the given builtin is isolate-independent.
     if (!code.IsIsolateIndependent(isolate)) {
       saw_unsafe_builtin = true;
       fprintf(stderr, "%s is not isolate-independent.\n",
-              Builtins::name(builtin));
+              Builtins::name(ordered_builtin));
     }
+<<<<<<< HEAD
+=======
+    if (BuiltinAliasesOffHeapTrampolineRegister(isolate, code)) {
+      saw_unsafe_builtin = true;
+      fprintf(stderr, "%s aliases the off-heap trampoline register.\n",
+              Builtins::name(ordered_builtin));
+    }
+>>>>>>> Add sorting builtins based builtin PGO
 
     uint32_t instruction_size = static_cast<uint32_t>(code.instruction_size());
     DCHECK_EQ(0, raw_code_size % kCodeAlignment);
     {
-      const int builtin_index = static_cast<int>(builtin);
+      const int builtin_index = static_cast<int>(ordered_builtin);
       struct LayoutDescription& layout_desc =
           layout_descriptions[builtin_index];
       layout_desc.instruction_offset = raw_code_size;
@@ -364,6 +390,16 @@ EmbeddedData EmbeddedData::NewFromIsolate(Isolate* isolate) {
     DCHECK_EQ(data_hash, d.EmbeddedBlobDataHash());
     DCHECK_EQ(code_hash, d.CreateEmbeddedBlobCodeHash());
     DCHECK_EQ(code_hash, d.EmbeddedBlobCodeHash());
+  }
+
+  if (v8_flags.turbo_log_builtins_static_data) {
+    for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
+         ++builtin) {
+      BuiltinsStaticDataProfiler* bcc_profiler =
+          BuiltinsStaticDataProfiler::Get();
+      bcc_profiler->AddBuiltinSize(builtin,
+                                   d.InstructionSizeOfBuiltin(builtin));
+    }
   }
 
   if (DEBUG_BOOL) {

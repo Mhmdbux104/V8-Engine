@@ -2187,6 +2187,10 @@ action("generate_bytecode_builtins_list") {
     rebase_path("$target_gen_dir/builtins-generated/bytecodes-builtins-list.h",
                 root_build_dir),
   ]
+  sources = []
+  if (v8_builtins_profiling_log_file != "") {
+    sources += [ v8_builtins_profiling_log_file ]
+  }
 }
 
 # Template to generate different V8 snapshots based on different runtime flags.
@@ -2249,7 +2253,7 @@ template("run_mksnapshot") {
         # Replace this with --warn-about-builtin-profile-data to see the full
         # list of builtins with incompatible profiles.
         "--abort-on-bad-builtin-profile-data",
-     ]
+      ]
     }
 
     # This is needed to distinguish between generating code for the simulator
@@ -5536,6 +5540,12 @@ v8_source_set("v8_base_without_compiler") {
       "src/tracing/trace-categories.h",
     ]
   }
+
+  defines = []
+  if (v8_builtins_profiling_log_file != "") {
+    file_path = rebase_path(v8_builtins_profiling_log_file, root_build_dir)
+    defines += [ "BUILTIN_ORDER=\"$file_path\"" ]
+  }
 }
 
 group("v8_base") {
@@ -6437,6 +6447,13 @@ if (current_toolchain == v8_generator_toolchain) {
 
     configs = [ ":internal_config" ]
 
+    defines = []
+
+    if (v8_builtins_profiling_log_file != "") {
+      file_path = rebase_path(v8_builtins_profiling_log_file, root_build_dir)
+      defines += [ "BUILTIN_ORDER=\"$file_path\"" ]
+    }
+
     deps = [
       ":v8_libbase",
       ":v8_shared_internal_headers",
@@ -6474,6 +6491,12 @@ if (current_toolchain == v8_snapshot_toolchain) {
     }
 
     configs = [ ":internal_config" ]
+
+    defines = []
+    if (v8_builtins_profiling_log_file != "") {
+      file_path = rebase_path(v8_builtins_profiling_log_file, root_build_dir)
+      defines += [ "BUILTIN_ORDER=\"$file_path\"" ]
+    }
 
     deps = [
       ":v8_base_without_compiler",
