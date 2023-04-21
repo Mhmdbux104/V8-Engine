@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b082b4ea_c41e1c82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-21T21:28:19Z",
+      "side": 1,
+      "message": "The JS getter approach lgtm, but I\u0027m not sure about the wasm part at all.",
+      "revId": "7ffacda5d42780a7fa9272c36d5477c47ec4e9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a52ee7e9_779a9e30",
+        "filename": "src/codegen/external-reference-table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-21T21:28:19Z",
+      "side": 1,
+      "message": "Nice cleanup, easier to read.",
+      "revId": "7ffacda5d42780a7fa9272c36d5477c47ec4e9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f0e8cd3_87a61ad3",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-21T21:28:19Z",
+      "side": 1,
+      "message": "I find this comment kind of misleading.\n\nIs the point that private symbols normally bypass non-extensibility, but in the case of `error_stack_symbol` the caller of this function ensures that `error_object` is in fact extensible?\n\nRight now it sounds like an object being non-extensible would prevent it from having a property with the `error_stack_symbol` name installed on it, which isn\u0027t the case since private symbols bypass non-extensibility.",
+      "revId": "7ffacda5d42780a7fa9272c36d5477c47ec4e9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3560b5e2_6502ec00",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-21T21:28:19Z",
+      "side": 1,
+      "message": "Optional followup: the existing behavior redefines `.stack` as an own data property on the argument to `Error.captureStackTrace`, but now that we\u0027re making these \"real\" accessors, if the `.stack` accessor already exists on the prototype chain, we don\u0027t need to redefine the same accessor as an own accessor.\n\nThat changes more behavior than is necessary, so we shouldn\u0027t make the change in this CL. Maybe a followup if we care about saving some space on `Error.captureStackTrace` being called on user objects with `Error` objects on their prototype chain.",
+      "revId": "7ffacda5d42780a7fa9272c36d5477c47ec4e9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3eebb4b_30ca8af7",
+        "filename": "src/execution/messages.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-21T21:28:19Z",
+      "side": 1,
+      "message": "Perhaps name it `HasErrorStackSymbolOwnProperty` directly?",
+      "revId": "7ffacda5d42780a7fa9272c36d5477c47ec4e9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2406d5e_ec6d8e5f",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4592,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-04-21T21:28:19Z",
+      "side": 1,
+      "message": "Drive-by: it\u0027d be nice if this passed the right name (e.g. \"get stack\") into `InstantiateFunction`.",
+      "revId": "7ffacda5d42780a7fa9272c36d5477c47ec4e9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
