@@ -553,6 +553,7 @@ void SharedFunctionInfo::InitFromFunctionLiteral(
     }
 
     raw_sfi.set_length(lit->function_length());
+    raw_sfi.set_had_lazy_compile_hint(!lit->ShouldEagerCompile());
 
     // For lazy parsed functions, the following flags will be inaccurate since
     // we don't have the information yet. They're set later in

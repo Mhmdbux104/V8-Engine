@@ -299,6 +299,21 @@ class CompilerTracer : public AllStatic {
   }
 };
 
+void LogLazyFunctionCompilation(Isolate* isolate, Handle<Script> script, int position) {
+    // Log lazy funtion compilation.
+    Handle<ArrayList> list;
+    if (script->compiled_lazy_function_positions().IsUndefined()) {
+      constexpr int kInitialLazyFunctionPositionListSize = 100;
+      list = ArrayList::New(isolate, kInitialLazyFunctionPositionListSize);
+    } else {
+      list = handle(ArrayList::cast(script->compiled_lazy_function_positions()),
+                    isolate);
+    }
+    list = ArrayList::Add(isolate, list, Smi::FromInt(position));
+    script->set_compiled_lazy_function_positions(*list);
+}
+
+
 }  // namespace
 
 // static
@@ -2538,18 +2553,7 @@ bool Compiler::Compile(Isolate* isolate, Handle<SharedFunctionInfo> shared_info,
   }
 
   if (script->produce_compile_hints()) {
-    // Log lazy funtion compilation.
-    Handle<ArrayList> list;
-    if (script->compiled_lazy_function_positions().IsUndefined()) {
-      constexpr int kInitialLazyFunctionPositionListSize = 100;
-      list = ArrayList::New(isolate, kInitialLazyFunctionPositionListSize);
-    } else {
-      list = handle(ArrayList::cast(script->compiled_lazy_function_positions()),
-                    isolate);
-    }
-    list = ArrayList::Add(isolate, list,
-                          Smi::FromInt(shared_info->StartPosition()));
-    script->set_compiled_lazy_function_positions(*list);
+    LogLazyFunctionCompilation(isolate, script, shared_info->StartPosition());
   }
 
   DCHECK(!isolate->has_pending_exception());
@@ -3441,7 +3445,7 @@ MaybeHandle<SharedFunctionInfo> GetSharedFunctionInfoForScriptImpl(
     ScriptCompiler::NoCacheReason no_cache_reason, NativesFlag natives) {
   ScriptCompileTimerScope compile_timer(isolate, no_cache_reason);
 
-  if (compile_options == ScriptCompiler::kConsumeCodeCache) {
+  if (compile_options & ScriptCompiler::kConsumeCodeCache) {
     // Have to have exactly one of cached_data or deserialize_task.
     DCHECK(cached_data || deserialize_task);
     DCHECK(!(cached_data && deserialize_task));
@@ -3451,7 +3455,7 @@ MaybeHandle<SharedFunctionInfo> GetSharedFunctionInfoForScriptImpl(
     DCHECK_NULL(deserialize_task);
   }
 
-  if (compile_options == ScriptCompiler::kConsumeCompileHints) {
+  if (compile_options & ScriptCompiler::kConsumeCompileHints) {
     DCHECK_NOT_NULL(compile_hint_callback);
     DCHECK_NOT_NULL(compile_hint_callback_data);
   }
@@ -3468,7 +3472,7 @@ MaybeHandle<SharedFunctionInfo> GetSharedFunctionInfoForScriptImpl(
   IsCompiledScope is_compiled_scope;
   if (use_compilation_cache) {
     bool can_consume_code_cache =
-        compile_options == ScriptCompiler::kConsumeCodeCache;
+        compile_options & ScriptCompiler::kConsumeCodeCache;
     if (can_consume_code_cache) {
       compile_timer.set_consuming_code_cache();
     }
@@ -3525,6 +3529,30 @@ MaybeHandle<SharedFunctionInfo> GetSharedFunctionInfoForScriptImpl(
           consuming_code_cache_succeeded = true;
           // Promote to per-isolate compilation cache.
           compilation_cache->PutScript(source, language_mode, result);
+
+          // If we also need to produce compile hints for this script, iterate over the functions and produce compile hints for the non-lazy functions. This will overshoot because some of the non-lazy functions might've been PIFEs or IIFEs and we don't need compile hints for them.
+          if (compile_options & v8::ScriptCompiler::kProduceCompileHints) {
+            // If there are more lazy function calls after this point, log them too.
+            Handle<Script> script = handle(Script::cast(result->script()), isolate);
+            script->set_produce_compile_hints(true);
+
+          printf("Iterating a script from code cache\n");
+
+          SharedFunctionInfo::ScriptIterator infos(isolate, *script);
+          for (SharedFunctionInfo info = infos.Next(); !info.is_null();
+              info = infos.Next()) {
+                if (info.had_lazy_compile_hint()) {
+                  printf("saw sfi with lazy compile hint from code cache\n");
+                }
+            if (info.had_lazy_compile_hint() && info.GetCode(isolate).builtin_id() != i::Builtin::kCompileLazy) {
+            //if (info.GetCode(isolate).builtin_id() != i::Builtin::kCompileLazy) {
+              int position = info.StartPosition();
+              // This can allocate but we're not using the raw SharedFunctionInfo pointer any more.
+                  printf("logging it\n");
+              LogLazyFunctionCompilation(isolate, script, position);
+            }
+          }
+          }
         }
       }
       if (!consuming_code_cache_succeeded) {
@@ -3651,11 +3679,14 @@ MaybeHandle<JSFunction> Compiler::GetWrappedFunction(
   Isolate* isolate = context->GetIsolate();
   ScriptCompileTimerScope compile_timer(isolate, no_cache_reason);
 
+  DCHECK_IMPLIES(compile_options & ScriptCompiler::kConsumeCodeCache, compile_options == ScriptCompiler::kConsumeCodeCache);
   if (compile_options == ScriptCompiler::kConsumeCodeCache) {
     DCHECK(cached_data);
   } else {
     DCHECK_NULL(cached_data);
   }
+  DCHECK(!(compile_options & ScriptCompiler::kProduceCompileHints));
+  DCHECK(!(compile_options & ScriptCompiler::kConsumeCompileHints));
 
   LanguageMode language_mode = construct_language_mode(v8_flags.use_strict);
 
