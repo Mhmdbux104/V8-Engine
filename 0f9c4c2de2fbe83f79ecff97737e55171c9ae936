@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5c88af2_421c2053",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2023-04-21T16:44:08Z",
+      "side": 1,
+      "message": "Hi Samuel,\n\nWould you please review this change? Sorry to bother you for a review on a file you\u0027ve barely touched, but I think that you\u0027re probably as much an expert on this file as anybody else I could ask. I generally don\u0027t assume anybody is familiar with debug_helper, so I\u0027ve included some background info in this comment in case it\u0027s useful for understanding the context.\n\nThe debug_helper library is intended for use by debugger extensions. Currently its only consumer is v8windbg, an extension for WinDbg, but I dream of someday implementing gdb and lldb extensions too. The primary entry point to debug_helper is GetObjectProperties, defined at debug-helper.h:232, which returns a list of fields that should be displayed for a V8 heap object and a one-line string description of that object.\n\nFor most object types, debug_helper simply lists the fields as defined in Torque, using the generated code in gen/torque-generated/class-debug-readers.(h,cc). However, some types need custom handling for more usable output, which is implemented by AddInfoVisitor in tools/debug_helper/get-object-properties.cc.",
+      "revId": "0f9c4c2de2fbe83f79ecff97737e55171c9ae936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
