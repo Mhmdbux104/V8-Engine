@@ -262,6 +262,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "138b5f99_efac2b80",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-21T15:12:38Z",
+      "side": 1,
+      "message": "I don\u0027t understand, I thought the whole point of this optimization is to find adjacent stores so that they can be vectorized later. But if we analyze things as adjacent even though they are not really adjacent but rather differ in the upper 32 bits, then the whole optimization becomes unsound, no?",
+      "parentUuid": "1f53d87f_8cb3f329",
+      "range": {
+        "startLine": 1043,
+        "startChar": 34,
+        "endLine": 1043,
+        "endChar": 55
+      },
+      "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "015cbcac_31599ccc",
         "filename": "src/compiler/revectorizer.cc",
         "patchSetId": 6
