@@ -104,6 +104,24 @@
       "message": "Why not pass the initial value here as well?",
       "revId": "00f024f8e20578bfa307f67a65c14827cf983c60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e47a6149_9fafc46d",
+        "filename": "test/unittests/compiler/turboshaft/snapshot-table-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-21T12:35:49Z",
+      "side": 1,
+      "message": "Yeah, I guess one would essentially always want it. I\u0027ll add it 😊",
+      "parentUuid": "6d00156e_36c856e6",
+      "revId": "00f024f8e20578bfa307f67a65c14827cf983c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
