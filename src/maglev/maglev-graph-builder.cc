@@ -1562,9 +1562,11 @@ bool MaglevGraphBuilder::TryBuildBranchFor(
     case interpreter::Bytecode::kJumpIfToBooleanFalseConstant:
       // This jump must kill the accumulator, otherwise we need to
       // materialize the actual boolean value.
-      if (GetOutLivenessFor(next_offset())->AccumulatorIsLive()) return false;
+      if (GetOutLivenessFor(it.next_offset())->AccumulatorIsLive())
+        return false;
       // Run Movs between test and jump.
-      while (iterator_.next_bytecode() == interpreter::Bytecode::kMov) {
+      for (; iterator_.next_bytecode() == interpreter::Bytecode::kMov;
+           iterator_.Advance()) {
         interpreter::Register src = iterator_.GetRegisterOperand(0);
         interpreter::Register dst = iterator_.GetRegisterOperand(1);
         DCHECK_NOT_NULL(current_interpreter_frame_.get(src));
@@ -1584,9 +1586,11 @@ bool MaglevGraphBuilder::TryBuildBranchFor(
     case interpreter::Bytecode::kJumpIfToBooleanTrueConstant:
       // This jump must kill the accumulator, otherwise we need to
       // materialize the actual boolean value.
-      if (GetOutLivenessFor(next_offset())->AccumulatorIsLive()) return false;
+      if (GetOutLivenessFor(it.next_offset())->AccumulatorIsLive())
+        return false;
       // Run Movs between test and jump.
-      while (iterator_.next_bytecode() == interpreter::Bytecode::kMov) {
+      for (; iterator_.next_bytecode() == interpreter::Bytecode::kMov;
+           iterator_.Advance()) {
         interpreter::Register src = iterator_.GetRegisterOperand(0);
         interpreter::Register dst = iterator_.GetRegisterOperand(1);
         DCHECK_NOT_NULL(current_interpreter_frame_.get(src));
