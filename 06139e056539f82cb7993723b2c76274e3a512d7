@@ -51,6 +51,40 @@
       "parentUuid": "58b54986_ec0027e7",
       "revId": "06139e056539f82cb7993723b2c76274e3a512d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d1a6f4_238bca09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-21T17:01:47Z",
+      "side": 1,
+      "message": "Thanks, the fixes make a lot of sense. Minor proposal, feel free to ignore.",
+      "revId": "06139e056539f82cb7993723b2c76274e3a512d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a3c399_00b2465f",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4234,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-21T17:01:47Z",
+      "side": 1,
+      "message": "Couldn\u0027t you say `Simd128Register scratch \u003d dst \u003d\u003d src3 ? temps.AcquireX() : dst;` and skip the surrounding if/else?\n(similar below)",
+      "revId": "06139e056539f82cb7993723b2c76274e3a512d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
