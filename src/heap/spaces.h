@@ -245,6 +245,10 @@ class Page : public MemoryChunk {
     return reinterpret_cast<Page*>(o.ptr() & ~kAlignmentMask);
   }
 
+  static Page* cast(BasicMemoryChunk* chunk) {
+    return cast(MemoryChunk::cast(chunk));
+  }
+
   static Page* cast(MemoryChunk* chunk) {
     DCHECK(!chunk->IsLargePage());
     return static_cast<Page*>(chunk);
