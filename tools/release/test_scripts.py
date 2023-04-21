@@ -449,37 +449,41 @@ test_tag
           re.search(r"#define V8_IS_CANDIDATE_VERSION\s+0", version))
 
     expectations = [
-      Cmd("git fetch origin +refs/heads/*:refs/heads/*", ""),
-      Cmd("git checkout -f origin/main", "", cb=self.WriteFakeWatchlistsFile),
-      Cmd("git branch", ""),
-      Cmd("git fetch origin +refs/tags/*:refs/tags/*", ""),
-      Cmd("git tag", self.TAGS),
-      Cmd("git checkout -f origin/main -- include/v8-version.h",
-          "", cb=self.WriteFakeVersionFile),
-      Cmd("git log -1 --format=%H 3.22.4", "release_hash\n"),
-      Cmd("git log -1 --format=%s release_hash", "Version 3.22.4\n"),
-      Cmd("git log -1 --format=%H release_hash^", "abc3\n"),
-      Cmd("git log --format=%H abc3..push_hash", "rev1\n"),
-      Cmd("git push origin push_hash:refs/heads/3.22.5", ""),
-      Cmd("git reset --hard origin/main", ""),
-      Cmd("git new-branch work-branch --upstream origin/3.22.5", ""),
-      Cmd("git checkout -f 3.22.4 -- include/v8-version.h", "",
-          cb=self.WriteFakeVersionFile),
-      Cmd("git commit -aF \"%s\"" % TEST_CONFIG["COMMITMSG_FILE"], "",
-          cb=CheckVersionCommit),
-      Cmd("git cl upload --send-mail --no-python2-post-upload-hooks "
-          "-f --set-bot-commit --bypass-hooks --no-autocc --message-file "
-          "\"%s\"" % TEST_CONFIG["COMMITMSG_FILE"], ""),
-      Cmd("git cl land --bypass-hooks -f", ""),
-      Cmd("git fetch", ""),
-      Cmd("git log -1 --format=%H --grep="
-          "\"Version 3.22.5\" origin/3.22.5", "hsh_to_tag"),
-      Cmd("git tag 3.22.5 hsh_to_tag", ""),
-      Cmd("git push origin refs/tags/3.22.5:refs/tags/3.22.5", ""),
-      Cmd("git checkout -f origin/main", ""),
-      Cmd("git branch", "* main\n  work-branch\n"),
-      Cmd("git branch -D work-branch", ""),
-      Cmd("git gc", ""),
+        Cmd("git fetch origin +refs/heads/*:refs/heads/*", ""),
+        Cmd("git checkout -f origin/main", "", cb=self.WriteFakeWatchlistsFile),
+        Cmd("git branch", ""),
+        Cmd("git fetch origin +refs/tags/*:refs/tags/*", ""),
+        Cmd("git tag", self.TAGS),
+        Cmd("git checkout -f origin/main -- include/v8-version.h",
+            "",
+            cb=self.WriteFakeVersionFile),
+        Cmd("git log -1 --format=%H 3.22.4", "release_hash\n"),
+        Cmd("git log -1 --format=%s release_hash", "Version 3.22.4\n"),
+        Cmd("git log -1 --format=%H release_hash^", "abc3\n"),
+        Cmd("git log --format=%H abc3..push_hash", "rev1\n"),
+        Cmd("git push origin push_hash:refs/heads/3.22.5", ""),
+        Cmd("git reset --hard origin/main", ""),
+        Cmd("git new-branch work-branch --upstream origin/3.22.5", ""),
+        Cmd("git checkout -f 3.22.4 -- include/v8-version.h",
+            "",
+            cb=self.WriteFakeVersionFile),
+        Cmd("git commit -aF \"%s\"" % TEST_CONFIG["COMMITMSG_FILE"],
+            "",
+            cb=CheckVersionCommit),
+        Cmd(
+            "git cl upload --send-mail --no-python2-post-upload-hooks "
+            "-f --set-bot-commit --bypass-hooks --no-autocc --message-file "
+            "\"%s\"" % TEST_CONFIG["COMMITMSG_FILE"], ""),
+        Cmd("git cl land --bypass-hooks -f", ""),
+        Cmd("git fetch", ""),
+        Cmd("git log -1 --format=%H --grep="
+            "\"Version 3.22.5\" origin/3.22.5", "hsh_to_tag"),
+        Cmd("git tag 3.22.5 hsh_to_tag", ""),
+        Cmd("git push origin refs/tags/3.22.5:refs/tags/3.22.5", ""),
+        Cmd("git checkout -f origin/main", ""),
+        Cmd("git branch", "* main\n  work-branch\n"),
+        Cmd("git branch -D work-branch", ""),
+        Cmd("git gc", ""),
     ]
     self.Expect(expectations)
 
@@ -595,37 +599,40 @@ deps = {
                  os.path.join(chrome_dir, "DEPS"))
 
     expectations = [
-      Cmd("git fetch origin", ""),
-      Cmd("git fetch origin +refs/tags/*:refs/tags/*", ""),
-      Cmd("gclient getdep -r src/v8", "last_roll_hsh", cwd=chrome_dir),
-      Cmd("git tag --points-at last_roll_hsh", "3.22.3.1\n22.3.1-pgo"),
-      Cmd((
-          "git for-each-ref --count=80 --sort=-committerdate --format "
-          "'%(refname) %(objectname)' 'refs/tags/*-pgo'"
-      ), "\n".join([
-          f"refs/tags/3.22.4-pgo {self.ROLL_HASH}",
-          f"refs/tags/3.22.3-pgo {self.HASH_ALT_1}",
-      ])),
-      Cmd(f"git log -1 --format=%s {self.ROLL_HASH}", "Version 3.22.4\n"),
-      Cmd(f"git tag --points-at {self.ROLL_HASH}", "3.22.4\n3.22.4-pgo"),
-      Cmd("git tag --points-at last_roll_hsh", "3.22.2.1\n22.2.1-pgo"),
-      Cmd("git status -s -uno", "", cwd=chrome_dir),
-      Cmd("git checkout -f main", "", cwd=chrome_dir),
-      Cmd("git branch", "", cwd=chrome_dir),
-      Cmd("git pull", "", cwd=chrome_dir),
-      Cmd("git fetch origin", ""),
-      Cmd("git new-branch work-branch", "", cwd=chrome_dir),
-      Cmd(f"gclient setdep -r src/v8@{self.ROLL_HASH}", "", cb=WriteDeps,
-          cwd=chrome_dir),
-      Cmd(("git commit -am \"%s\" "
-           "--author \"author@chromium.org <author@chromium.org>\"" %
-           self.ROLL_COMMIT_MSG),
-          "", cwd=chrome_dir),
-      Cmd("git cl upload --send-mail --no-python2-post-upload-hooks -f "
-          "--cq-dry-run --set-bot-commit --bypass-hooks", "",
-          cwd=chrome_dir),
-      Cmd("git checkout -f main", "", cwd=chrome_dir),
-      Cmd("git branch -D work-branch", "", cwd=chrome_dir),
+        Cmd("git fetch origin", ""),
+        Cmd("git fetch origin +refs/tags/*:refs/tags/*", ""),
+        Cmd("gclient getdep -r src/v8", "last_roll_hsh", cwd=chrome_dir),
+        Cmd("git tag --points-at last_roll_hsh", "3.22.3.1\n22.3.1-pgo"),
+        Cmd(("git for-each-ref --count=80 --sort=-committerdate --format "
+             "'%(refname) %(objectname)' 'refs/tags/*-pgo'"), "\n".join([
+                 f"refs/tags/3.22.4-pgo {self.ROLL_HASH}",
+                 f"refs/tags/3.22.3-pgo {self.HASH_ALT_1}",
+             ])),
+        Cmd(f"git log -1 --format=%s {self.ROLL_HASH}", "Version 3.22.4\n"),
+        Cmd(f"git tag --points-at {self.ROLL_HASH}", "3.22.4\n3.22.4-pgo"),
+        Cmd("git tag --points-at last_roll_hsh", "3.22.2.1\n22.2.1-pgo"),
+        Cmd("git status -s -uno", "", cwd=chrome_dir),
+        Cmd("git checkout -f main", "", cwd=chrome_dir),
+        Cmd("git branch", "", cwd=chrome_dir),
+        Cmd("git pull", "", cwd=chrome_dir),
+        Cmd("git fetch origin", ""),
+        Cmd("git new-branch work-branch", "", cwd=chrome_dir),
+        Cmd(f"gclient setdep -r src/v8@{self.ROLL_HASH}",
+            "",
+            cb=WriteDeps,
+            cwd=chrome_dir),
+        Cmd(("git commit -am \"%s\" "
+             "--author \"author@chromium.org <author@chromium.org>\"" %
+             self.ROLL_COMMIT_MSG),
+            "",
+            cwd=chrome_dir),
+        Cmd(
+            "git cl upload --send-mail --no-python2-post-upload-hooks -f "
+            "--cq-dry-run --set-bot-commit --bypass-hooks",
+            "",
+            cwd=chrome_dir),
+        Cmd("git checkout -f main", "", cwd=chrome_dir),
+        Cmd("git branch -D work-branch", "", cwd=chrome_dir),
     ]
     self.Expect(expectations)
 
@@ -714,83 +721,86 @@ BUG=123,234,345,456,567,v8:123
           re.search(r"#define V8_IS_CANDIDATE_VERSION\s+0", version))
 
     self.Expect([
-      Cmd("git status -s -uno", ""),
-      Cmd("git checkout -f origin/main", ""),
-      Cmd("git fetch", ""),
-      Cmd("git branch", "  branch1\n* branch2\n"),
-      Cmd("git new-branch %s --upstream refs/remotes/origin/candidates" %
-          TEST_CONFIG["BRANCHNAME"], ""),
-      Cmd(("git log --format=%H --grep=\"Port ab12345\" "
-           "--reverse origin/main"),
-          "ab45678\nab23456"),
-      Cmd("git log -1 --format=%s ab45678", "Title1"),
-      Cmd("git log -1 --format=%s ab23456", "Title2"),
-      Cmd(("git log --format=%H --grep=\"Port ab23456\" "
-           "--reverse origin/main"),
-          ""),
-      Cmd(("git log --format=%H --grep=\"Port ab34567\" "
-           "--reverse origin/main"),
-          "ab56789"),
-      Cmd("git log -1 --format=%s ab56789", "Title3"),
-      RL("Y"),  # Automatically add corresponding ports (ab34567, ab56789)?
-      # Simulate git being down which stops the script.
-      Cmd("git log -1 --format=%s ab12345", None),
-      # Restart script in the failing step.
-      Cmd("git log -1 --format=%s ab12345", "Title4"),
-      Cmd("git log -1 --format=%s ab23456", "Title2"),
-      Cmd("git log -1 --format=%s ab34567", "Title3"),
-      Cmd("git log -1 --format=%s ab45678", "Title1"),
-      Cmd("git log -1 --format=%s ab56789", "Revert \"Something\""),
-      Cmd("git log -1 ab12345", "Title4\nBUG=123\nBUG=234"),
-      Cmd("git log -1 ab23456", "Title2\n BUG = v8:123,345"),
-      Cmd("git log -1 ab34567", "Title3\nBUG=567, 456"),
-      Cmd("git log -1 ab45678", "Title1\nBUG="),
-      Cmd("git log -1 ab56789", "Revert \"Something\"\nBUG=none"),
-      Cmd("git log -1 -p ab12345", "patch4"),
-      Cmd(("git apply --index --reject \"%s\"" %
-           TEST_CONFIG["TEMPORARY_PATCH_FILE"]),
-          "", cb=VerifyPatch("patch4")),
-      Cmd("git log -1 -p ab23456", "patch2"),
-      Cmd(("git apply --index --reject \"%s\"" %
-           TEST_CONFIG["TEMPORARY_PATCH_FILE"]),
-          "", cb=VerifyPatch("patch2")),
-      Cmd("git log -1 -p ab34567", "patch3"),
-      Cmd(("git apply --index --reject \"%s\"" %
-           TEST_CONFIG["TEMPORARY_PATCH_FILE"]),
-          "", cb=VerifyPatch("patch3")),
-      Cmd("git log -1 -p ab45678", "patch1"),
-      Cmd(("git apply --index --reject \"%s\"" %
-           TEST_CONFIG["TEMPORARY_PATCH_FILE"]),
-          "", cb=VerifyPatch("patch1")),
-      Cmd("git log -1 -p ab56789", "patch5\n"),
-      Cmd(("git apply --index --reject \"%s\"" %
-           TEST_CONFIG["TEMPORARY_PATCH_FILE"]),
-          "", cb=VerifyPatch("patch5\n")),
-      Cmd("git apply --index --reject \"%s\"" % extra_patch, ""),
-      RL("Y"),  # Automatically increment patch level?
-      Cmd("git commit -aF \"%s\"" % TEST_CONFIG["COMMITMSG_FILE"], ""),
-      RL("reviewer@chromium.org"),  # V8 reviewer.
-      Cmd("git cl upload --send-mail --no-python2-post-upload-hooks "
-          "-r \"reviewer@chromium.org\" --bypass-hooks", ""),
-      Cmd("git checkout -f %s" % TEST_CONFIG["BRANCHNAME"], ""),
-      RL("LGTM"),  # Enter LGTM for V8 CL.
-      Cmd("git cl presubmit", "Presubmit successfull\n"),
-      Cmd("git cl land -f --bypass-hooks", "Closing issue\n",
-          cb=VerifyLand),
-      Cmd("git fetch", ""),
-      Cmd("git log -1 --format=%H --grep=\""
-          "Version 3.22.5.1 (cherry-pick)"
-          "\" refs/remotes/origin/candidates",
-          ""),
-      Cmd("git fetch", ""),
-      Cmd("git log -1 --format=%H --grep=\""
-          "Version 3.22.5.1 (cherry-pick)"
-          "\" refs/remotes/origin/candidates",
-          "hsh_to_tag"),
-      Cmd("git tag 3.22.5.1 hsh_to_tag", ""),
-      Cmd("git push origin refs/tags/3.22.5.1:refs/tags/3.22.5.1", ""),
-      Cmd("git checkout -f origin/main", ""),
-      Cmd("git branch -D %s" % TEST_CONFIG["BRANCHNAME"], ""),
+        Cmd("git status -s -uno", ""),
+        Cmd("git checkout -f origin/main", ""),
+        Cmd("git fetch", ""),
+        Cmd("git branch", "  branch1\n* branch2\n"),
+        Cmd(
+            "git new-branch %s --upstream refs/remotes/origin/candidates" %
+            TEST_CONFIG["BRANCHNAME"], ""),
+        Cmd(("git log --format=%H --grep=\"Port ab12345\" "
+             "--reverse origin/main"), "ab45678\nab23456"),
+        Cmd("git log -1 --format=%s ab45678", "Title1"),
+        Cmd("git log -1 --format=%s ab23456", "Title2"),
+        Cmd(("git log --format=%H --grep=\"Port ab23456\" "
+             "--reverse origin/main"), ""),
+        Cmd(("git log --format=%H --grep=\"Port ab34567\" "
+             "--reverse origin/main"), "ab56789"),
+        Cmd("git log -1 --format=%s ab56789", "Title3"),
+        RL("Y"),  # Automatically add corresponding ports (ab34567, ab56789)?
+        # Simulate git being down which stops the script.
+        Cmd("git log -1 --format=%s ab12345", None),
+        # Restart script in the failing step.
+        Cmd("git log -1 --format=%s ab12345", "Title4"),
+        Cmd("git log -1 --format=%s ab23456", "Title2"),
+        Cmd("git log -1 --format=%s ab34567", "Title3"),
+        Cmd("git log -1 --format=%s ab45678", "Title1"),
+        Cmd("git log -1 --format=%s ab56789", "Revert \"Something\""),
+        Cmd("git log -1 ab12345", "Title4\nBUG=123\nBUG=234"),
+        Cmd("git log -1 ab23456", "Title2\n BUG = v8:123,345"),
+        Cmd("git log -1 ab34567", "Title3\nBUG=567, 456"),
+        Cmd("git log -1 ab45678", "Title1\nBUG="),
+        Cmd("git log -1 ab56789", "Revert \"Something\"\nBUG=none"),
+        Cmd("git log -1 -p ab12345", "patch4"),
+        Cmd(("git apply --index --reject \"%s\"" %
+             TEST_CONFIG["TEMPORARY_PATCH_FILE"]),
+            "",
+            cb=VerifyPatch("patch4")),
+        Cmd("git log -1 -p ab23456", "patch2"),
+        Cmd(("git apply --index --reject \"%s\"" %
+             TEST_CONFIG["TEMPORARY_PATCH_FILE"]),
+            "",
+            cb=VerifyPatch("patch2")),
+        Cmd("git log -1 -p ab34567", "patch3"),
+        Cmd(("git apply --index --reject \"%s\"" %
+             TEST_CONFIG["TEMPORARY_PATCH_FILE"]),
+            "",
+            cb=VerifyPatch("patch3")),
+        Cmd("git log -1 -p ab45678", "patch1"),
+        Cmd(("git apply --index --reject \"%s\"" %
+             TEST_CONFIG["TEMPORARY_PATCH_FILE"]),
+            "",
+            cb=VerifyPatch("patch1")),
+        Cmd("git log -1 -p ab56789", "patch5\n"),
+        Cmd(("git apply --index --reject \"%s\"" %
+             TEST_CONFIG["TEMPORARY_PATCH_FILE"]),
+            "",
+            cb=VerifyPatch("patch5\n")),
+        Cmd("git apply --index --reject \"%s\"" % extra_patch, ""),
+        RL("Y"),  # Automatically increment patch level?
+        Cmd("git commit -aF \"%s\"" % TEST_CONFIG["COMMITMSG_FILE"], ""),
+        RL("reviewer@chromium.org"),  # V8 reviewer.
+        Cmd(
+            "git cl upload --send-mail --no-python2-post-upload-hooks "
+            "-r \"reviewer@chromium.org\" --bypass-hooks", ""),
+        Cmd("git checkout -f %s" % TEST_CONFIG["BRANCHNAME"], ""),
+        RL("LGTM"),  # Enter LGTM for V8 CL.
+        Cmd("git cl presubmit", "Presubmit successfull\n"),
+        Cmd("git cl land -f --bypass-hooks", "Closing issue\n", cb=VerifyLand),
+        Cmd("git fetch", ""),
+        Cmd(
+            "git log -1 --format=%H --grep=\""
+            "Version 3.22.5.1 (cherry-pick)"
+            "\" refs/remotes/origin/candidates", ""),
+        Cmd("git fetch", ""),
+        Cmd(
+            "git log -1 --format=%H --grep=\""
+            "Version 3.22.5.1 (cherry-pick)"
+            "\" refs/remotes/origin/candidates", "hsh_to_tag"),
+        Cmd("git tag 3.22.5.1 hsh_to_tag", ""),
+        Cmd("git push origin refs/tags/3.22.5.1:refs/tags/3.22.5.1", ""),
+        Cmd("git checkout -f origin/main", ""),
+        Cmd("git branch -D %s" % TEST_CONFIG["BRANCHNAME"], ""),
     ])
 
     # ab12345 and ab34567 are patches. ab23456 (included) and ab45678 are the
@@ -851,70 +861,73 @@ NOTREECHECKS=true
       self.assertEquals(msg, commit)
 
     self.Expect([
-      Cmd("git status -s -uno", ""),
-      Cmd("git checkout -f origin/main", ""),
-      Cmd("git fetch", ""),
-      Cmd("git branch", "  branch1\n* branch2\n"),
-      Cmd("git new-branch %s --upstream refs/remotes/origin/candidates" %
-          TEST_CONFIG["BRANCHNAME"], ""),
-      Cmd(("git log --format=%H --grep=\"^[Pp]ort ab12345\" "
-           "--reverse origin/main"),
-          "ab45678\nab23456"),
-      Cmd("git log -1 --format=%s ab45678", "Title1"),
-      Cmd("git log -1 --format=%s ab23456", "Title2"),
-      Cmd(("git log --format=%H --grep=\"^[Pp]ort ab23456\" "
-           "--reverse origin/main"),
-          ""),
-      Cmd(("git log --format=%H --grep=\"^[Pp]ort ab34567\" "
-           "--reverse origin/main"),
-          "ab56789"),
-      Cmd("git log -1 --format=%s ab56789", "Title3"),
-      RL("Y"),  # Automatically add corresponding ports (ab34567, ab56789)?
-      # Simulate git being down which stops the script.
-      Cmd("git log -1 --format=%s ab12345", None),
-      # Restart script in the failing step.
-      Cmd("git log -1 --format=%s ab12345", "Title4"),
-      Cmd("git log -1 --format=%s ab23456", "Title2"),
-      Cmd("git log -1 --format=%s ab34567", "Title3"),
-      Cmd("git log -1 --format=%s ab45678", "Title1"),
-      Cmd("git log -1 --format=%s ab56789", "Revert \"Something\""),
-      Cmd("git log -1 ab12345", "Title4\nBUG=123\nBUG=234"),
-      Cmd("git log -1 ab23456", "Title2\n BUG = v8:123,345"),
-      Cmd("git log -1 ab34567", "Title3\nBug: 567, 456,345"),
-      Cmd("git log -1 ab45678", "Title1\nBug:"),
-      Cmd("git log -1 ab56789", "Revert \"Something\"\nBUG=none"),
-      Cmd("git log -1 -p ab12345", "patch4"),
-      Cmd(("git apply --index --reject \"%s\"" %
-           TEST_CONFIG["TEMPORARY_PATCH_FILE"]),
-          "", cb=VerifyPatch("patch4")),
-      Cmd("git log -1 -p ab23456", "patch2"),
-      Cmd(("git apply --index --reject \"%s\"" %
-           TEST_CONFIG["TEMPORARY_PATCH_FILE"]),
-          "", cb=VerifyPatch("patch2")),
-      Cmd("git log -1 -p ab34567", "patch3"),
-      Cmd(("git apply --index --reject \"%s\"" %
-           TEST_CONFIG["TEMPORARY_PATCH_FILE"]),
-          "", cb=VerifyPatch("patch3")),
-      Cmd("git log -1 -p ab45678", "patch1"),
-      Cmd(("git apply --index --reject \"%s\"" %
-           TEST_CONFIG["TEMPORARY_PATCH_FILE"]),
-          "", cb=VerifyPatch("patch1")),
-      Cmd("git log -1 -p ab56789", "patch5\n"),
-      Cmd(("git apply --index --reject \"%s\"" %
-           TEST_CONFIG["TEMPORARY_PATCH_FILE"]),
-          "", cb=VerifyPatch("patch5\n")),
-      Cmd("git apply --index --reject \"%s\"" % extra_patch, ""),
-      Cmd("git commit -aF \"%s\"" % TEST_CONFIG["COMMITMSG_FILE"], ""),
-      RL("reviewer@chromium.org"),  # V8 reviewer.
-      Cmd("git cl upload --send-mail --no-python2-post-upload-hooks "
-          "-r \"reviewer@chromium.org\" --bypass-hooks", ""),
-      Cmd("git checkout -f %s" % TEST_CONFIG["BRANCHNAME"], ""),
-      RL("LGTM"),  # Enter LGTM for V8 CL.
-      Cmd("git cl presubmit", "Presubmit successfull\n"),
-      Cmd("git cl land -f --bypass-hooks", "Closing issue\n",
-          cb=VerifyLand),
-      Cmd("git checkout -f origin/main", ""),
-      Cmd("git branch -D %s" % TEST_CONFIG["BRANCHNAME"], ""),
+        Cmd("git status -s -uno", ""),
+        Cmd("git checkout -f origin/main", ""),
+        Cmd("git fetch", ""),
+        Cmd("git branch", "  branch1\n* branch2\n"),
+        Cmd(
+            "git new-branch %s --upstream refs/remotes/origin/candidates" %
+            TEST_CONFIG["BRANCHNAME"], ""),
+        Cmd(("git log --format=%H --grep=\"^[Pp]ort ab12345\" "
+             "--reverse origin/main"), "ab45678\nab23456"),
+        Cmd("git log -1 --format=%s ab45678", "Title1"),
+        Cmd("git log -1 --format=%s ab23456", "Title2"),
+        Cmd(("git log --format=%H --grep=\"^[Pp]ort ab23456\" "
+             "--reverse origin/main"), ""),
+        Cmd(("git log --format=%H --grep=\"^[Pp]ort ab34567\" "
+             "--reverse origin/main"), "ab56789"),
+        Cmd("git log -1 --format=%s ab56789", "Title3"),
+        RL("Y"),  # Automatically add corresponding ports (ab34567, ab56789)?
+        # Simulate git being down which stops the script.
+        Cmd("git log -1 --format=%s ab12345", None),
+        # Restart script in the failing step.
+        Cmd("git log -1 --format=%s ab12345", "Title4"),
+        Cmd("git log -1 --format=%s ab23456", "Title2"),
+        Cmd("git log -1 --format=%s ab34567", "Title3"),
+        Cmd("git log -1 --format=%s ab45678", "Title1"),
+        Cmd("git log -1 --format=%s ab56789", "Revert \"Something\""),
+        Cmd("git log -1 ab12345", "Title4\nBUG=123\nBUG=234"),
+        Cmd("git log -1 ab23456", "Title2\n BUG = v8:123,345"),
+        Cmd("git log -1 ab34567", "Title3\nBug: 567, 456,345"),
+        Cmd("git log -1 ab45678", "Title1\nBug:"),
+        Cmd("git log -1 ab56789", "Revert \"Something\"\nBUG=none"),
+        Cmd("git log -1 -p ab12345", "patch4"),
+        Cmd(("git apply --index --reject \"%s\"" %
+             TEST_CONFIG["TEMPORARY_PATCH_FILE"]),
+            "",
+            cb=VerifyPatch("patch4")),
+        Cmd("git log -1 -p ab23456", "patch2"),
+        Cmd(("git apply --index --reject \"%s\"" %
+             TEST_CONFIG["TEMPORARY_PATCH_FILE"]),
+            "",
+            cb=VerifyPatch("patch2")),
+        Cmd("git log -1 -p ab34567", "patch3"),
+        Cmd(("git apply --index --reject \"%s\"" %
+             TEST_CONFIG["TEMPORARY_PATCH_FILE"]),
+            "",
+            cb=VerifyPatch("patch3")),
+        Cmd("git log -1 -p ab45678", "patch1"),
+        Cmd(("git apply --index --reject \"%s\"" %
+             TEST_CONFIG["TEMPORARY_PATCH_FILE"]),
+            "",
+            cb=VerifyPatch("patch1")),
+        Cmd("git log -1 -p ab56789", "patch5\n"),
+        Cmd(("git apply --index --reject \"%s\"" %
+             TEST_CONFIG["TEMPORARY_PATCH_FILE"]),
+            "",
+            cb=VerifyPatch("patch5\n")),
+        Cmd("git apply --index --reject \"%s\"" % extra_patch, ""),
+        Cmd("git commit -aF \"%s\"" % TEST_CONFIG["COMMITMSG_FILE"], ""),
+        RL("reviewer@chromium.org"),  # V8 reviewer.
+        Cmd(
+            "git cl upload --send-mail --no-python2-post-upload-hooks "
+            "-r \"reviewer@chromium.org\" --bypass-hooks", ""),
+        Cmd("git checkout -f %s" % TEST_CONFIG["BRANCHNAME"], ""),
+        RL("LGTM"),  # Enter LGTM for V8 CL.
+        Cmd("git cl presubmit", "Presubmit successfull\n"),
+        Cmd("git cl land -f --bypass-hooks", "Closing issue\n", cb=VerifyLand),
+        Cmd("git checkout -f origin/main", ""),
+        Cmd("git branch -D %s" % TEST_CONFIG["BRANCHNAME"], ""),
     ])
 
     # ab12345 and ab34567 are patches. ab23456 (included) and ab45678 are the

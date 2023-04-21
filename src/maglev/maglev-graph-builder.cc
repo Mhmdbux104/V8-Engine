@@ -1540,6 +1540,17 @@ void MaglevGraphBuilder::VisitBinarySmiOperation() {
 template <typename BranchControlNodeT, typename... Args>
 bool MaglevGraphBuilder::TryBuildBranchFor(
     std::initializer_list<ValueNode*> control_inputs, Args&&... args) {
+  while (iterator_.next_bytecode() == interpreter::Bytecode::kMov) {
+    // Don't emit the shortcut branch if the next bytecode is a merge target.
+    if (IsOffsetAMergePoint(next_offset())) return false;
+
+    iterator_.Advance();
+    interpreter::Register src = iterator_.GetRegisterOperand(0);
+    interpreter::Register dst = iterator_.GetRegisterOperand(1);
+    DCHECK_NOT_NULL(current_interpreter_frame_.get(src));
+    current_interpreter_frame_.set(dst, current_interpreter_frame_.get(src));
+  }
+
   // Don't emit the shortcut branch if the next bytecode is a merge target.
   if (IsOffsetAMergePoint(next_offset())) return false;
 
@@ -1713,14 +1724,44 @@ void MaglevGraphBuilder::VisitCompareOperation() {
       SetAccumulator(AddNewNode<TaggedEqual>({left, right}));
       return;
     }
-    case CompareOperationHint::kNumberOrOddball:
-    case CompareOperationHint::kNumberOrBoolean:
-    case CompareOperationHint::kString:
-    case CompareOperationHint::kBigInt:
+    case CompareOperationHint::kAny:
     case CompareOperationHint::kBigInt64:
+    case CompareOperationHint::kBigInt:
+    case CompareOperationHint::kNumberOrBoolean:
+    case CompareOperationHint::kNumberOrOddball:
     case CompareOperationHint::kReceiver:
     case CompareOperationHint::kReceiverOrNullOrUndefined:
-    case CompareOperationHint::kAny:
+    case CompareOperationHint::kString:
+      if (kOperation == Operation::kStrictEqual) {
+        ValueNode* left = LoadRegisterTagged(0);
+        ValueNode* right = GetAccumulatorTagged();
+
+        InstanceType type;
+        if (Constant* constant = left->Is<Constant>()
+                                     ? left->Cast<Constant>()
+                                     : right->TryCast<Constant>()) {
+          type = constant->object().map(broker()).instance_type();
+        } else if (RootConstant* constant =
+                       left->Is<RootConstant>()
+                           ? left->Cast<RootConstant>()
+                           : right->TryCast<RootConstant>()) {
+          compiler::ObjectRef ref = MakeRef(
+              broker(), local_isolate()->root_handle(constant->index()));
+          if (ref.IsSmi()) break;
+          type = ref.AsHeapObject().map(broker()).instance_type();
+        } else {
+          break;
+        }
+        if (!InstanceTypeChecker::IsString(type) &&
+            !InstanceTypeChecker::IsBigInt(type) && type != HEAP_NUMBER_TYPE) {
+          if (TryBuildBranchFor<BranchIfReferenceCompare>({left, right},
+                                                          kOperation)) {
+            return;
+          }
+          SetAccumulator(AddNewNode<TaggedEqual>({left, right}));
+          return;
+        }
+      }
       // Fallback to generic node.
       break;
   }
@@ -6030,6 +6071,10 @@ ReduceResult MaglevGraphBuilder::TryBuildFastInstanceOf(
     // TODO(v8:7700): Do we need to call ToBoolean here? If we have reduce the
     // call further, we might already have a boolean constant as result.
     // TODO(leszeks): Avoid forcing a conversion to tagged here.
+    if (TryBuildBranchFor<BranchIfToBooleanTrue>(
+            {GetTaggedValue(call_result)})) {
+      return ReduceResult::Done();
+    }
     return AddNewNode<ToBoolean>({GetTaggedValue(call_result)});
   }
 
