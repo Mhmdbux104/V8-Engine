@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae381a2c_1b6d084e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1736,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-04-21T10:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ba86866_797dc0b3",
+      "range": {
+        "startLine": 1736,
+        "startChar": 38,
+        "endLine": 1736,
+        "endChar": 46
+      },
+      "revId": "e04f378ad7a11e9ffca4be163298c03ca9013d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75e77712_804106ca",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-21T08:53:33Z",
       "side": 1,
       "message": "I guess we could do this for these other cases too, though it won\u0027t update feedback.",
+      "range": {
+        "startLine": 1758,
+        "startChar": 4,
+        "endLine": 1758,
+        "endChar": 8
+      },
+      "revId": "e04f378ad7a11e9ffca4be163298c03ca9013d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7823ff17_382a2e43",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1758,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-04-21T10:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75e77712_804106ca",
       "range": {
         "startLine": 1758,
         "startChar": 4,
