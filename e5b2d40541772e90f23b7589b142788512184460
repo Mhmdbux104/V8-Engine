@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba97458_f0c8f14c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-21T15:30:44Z",
+      "side": 1,
+      "message": "Thanks a lot! I\u0027m sorry for the slow review.",
+      "revId": "e5b2d40541772e90f23b7589b142788512184460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e88c963a_89fad390",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-21T15:30:44Z",
+      "side": 1,
+      "message": "Can we add a DCHECK here that `symbol` is one of `matchAll`, `replace` and `split`? To ensure that we update the protector when adding more callsites.",
+      "revId": "e5b2d40541772e90f23b7589b142788512184460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0d89443_fcd3bc67",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-21T15:30:44Z",
+      "side": 1,
+      "message": "Can we call this `no_protector`?",
+      "range": {
+        "startLine": 1046,
+        "startChar": 8,
+        "endLine": 1046,
+        "endChar": 12
+      },
+      "revId": "e5b2d40541772e90f23b7589b142788512184460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
