@@ -3208,18 +3208,20 @@ void GenericJSToWasmWrapperHelper(MacroAssembler* masm, bool stack_switch) {
     // -------------------------------------------
     // Decrement the budget of the generic wrapper in function data.
     // -------------------------------------------
-    __ SmiAddConstant(
-        MemOperand(
-            function_data,
-            WasmExportedFunctionData::kWrapperBudgetOffset - kHeapObjectTag),
-        Smi::FromInt(-1));
-
-    // -------------------------------------------
-    // Check if the budget of the generic wrapper reached 0 (zero).
-    // -------------------------------------------
-    // Instead of a specific comparison, we can directly use the flags set
-    // from the previous addition.
-    __ j(less_equal, &compile_wrapper);
+    //     __ SmiAddConstant(
+    //         MemOperand(
+    //             function_data,
+    //             WasmExportedFunctionData::kWrapperBudgetOffset -
+    //             kHeapObjectTag),
+    //         Smi::FromInt(-1));
+    //
+    //     // -------------------------------------------
+    //     // Check if the budget of the generic wrapper reached 0 (zero).
+    //     // -------------------------------------------
+    //     // Instead of a specific comparison, we can directly use the flags
+    //     set
+    //     // from the previous addition.
+    //     __ j(less_equal, &compile_wrapper);
     __ bind(&compile_wrapper_done);
   }
 
@@ -4060,6 +4062,95 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
 
 void Builtins::Generate_WasmReturnPromiseOnSuspend(MacroAssembler* masm) {
   GenericJSToWasmWrapperHelper(masm, true);
+}
+
+void Builtins::Generate_NewGenericJSToWasmWrapper(MacroAssembler* masm) {
+  __ EnterFrame(StackFrame::C_WASM_ENTRY);
+  // Incoming parameter
+  Register params_start = rax;
+  // Incoming parameter
+  Register params_end = rbx;
+  // Incoming parameter
+  Register param_buffer = rdi;
+  // Put the start of the buffer to the stack, we need it later for the result.
+  __ pushq(param_buffer);
+  Register result_size = rax;
+  __ movq(result_size, MemOperand(param_buffer, 16));
+  __ shlq(result_size, Immediate(3));
+  __ subq(rsp, result_size);
+  __ movq(MemOperand(param_buffer, 16), rsp);
+  Register function_entry = rdi;
+  __ movq(params_start, MemOperand(param_buffer, 32));
+  __ movq(params_end, MemOperand(param_buffer, 48));
+  __ movq(function_entry, MemOperand(param_buffer, 24));
+
+  Register last_stack_param = rcx;
+
+  __ movq(last_stack_param, params_start);
+  __ addq(last_stack_param, Immediate(11 * kSystemPointerSize));
+
+  Label loop_start;
+  __ bind(&loop_start);
+
+  Label finish_stack_params;
+  __ cmpq(last_stack_param, params_end);
+  __ j(greater_equal, &finish_stack_params);
+
+  // Push parameter
+  __ subq(params_end, Immediate(kSystemPointerSize));
+  __ pushq(MemOperand(params_end, 0));
+  __ jmp(&loop_start);
+
+  __ bind(&finish_stack_params);
+
+  __ Movsd(xmm6, MemOperand(params_start, 10 * kSystemPointerSize));
+  __ Movsd(xmm5, MemOperand(params_start, 9 * kSystemPointerSize));
+  __ Movsd(xmm4, MemOperand(params_start, 8 * kSystemPointerSize));
+  __ Movsd(xmm3, MemOperand(params_start, 7 * kSystemPointerSize));
+  __ Movsd(xmm2, MemOperand(params_start, 6 * kSystemPointerSize));
+  __ Movsd(xmm1, MemOperand(params_start, 5 * kSystemPointerSize));
+
+  __ movq(r9, MemOperand(params_start, 4 * kSystemPointerSize));
+  __ movq(rbx, MemOperand(params_start, 3 * kSystemPointerSize));
+  __ movq(rcx, MemOperand(params_start, 2 * kSystemPointerSize));
+  __ movq(rdx, MemOperand(params_start, kSystemPointerSize));
+  __ movq(rax, MemOperand(params_start, 0));
+
+  Register thread_in_wasm_flag_addr = r12;
+
+  __ movq(
+      thread_in_wasm_flag_addr,
+      MemOperand(kRootRegister, Isolate::thread_in_wasm_flag_address_offset()));
+  __ movl(MemOperand(thread_in_wasm_flag_addr, 0), Immediate(1));
+
+  __ call(function_entry);
+
+  __ movq(
+      thread_in_wasm_flag_addr,
+      MemOperand(kRootRegister, Isolate::thread_in_wasm_flag_address_offset()));
+  __ movl(MemOperand(thread_in_wasm_flag_addr, 0), Immediate(0));
+  thread_in_wasm_flag_addr = no_reg;
+
+  Register result_buffer = rbx;
+  XMMRegister fp_result1 = xmm1;
+  XMMRegister fp_result2 = xmm2;
+  Register gp_result1 = rax;
+  Register gp_result2 = rdx;
+  __ movq(result_buffer, MemOperand(rbp, -2 * kSystemPointerSize));
+
+  __ Movsd(MemOperand(result_buffer, 24), fp_result1);
+  __ Movsd(MemOperand(result_buffer, 32), fp_result2);
+  __ Movss(MemOperand(result_buffer, 40), fp_result1);
+  __ Movss(MemOperand(result_buffer, 48), fp_result2);
+  __ movq(MemOperand(result_buffer, 56), gp_result1);
+  __ movq(MemOperand(result_buffer, 64), gp_result2);
+
+  // Access the first stack parameter.
+  __ movq(rax, MemOperand(rbp, 0x10));
+  __ Call(BUILTIN_CODE(masm->isolate(), AHReturnValue), RelocInfo::CODE_TARGET);
+
+  __ LeaveFrame(StackFrame::C_WASM_ENTRY);
+  __ ret(0);
 }
 
 void Builtins::Generate_WasmSuspend(MacroAssembler* masm) {

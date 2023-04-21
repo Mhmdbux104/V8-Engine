@@ -67,7 +67,10 @@ bool CallInterfaceDescriptorData::AllStackParametersAreTagged() const {
   const int types_length = return_count_ + param_count_;
   const int first_stack_param = return_count_ + register_param_count_;
   for (int i = first_stack_param; i < types_length; i++) {
-    if (!machine_types_[i].IsTagged()) return false;
+    if (!machine_types_[i].IsTagged()) {
+      base::OS::DebugBreak();
+      return false;
+    }
   }
   return true;
 }

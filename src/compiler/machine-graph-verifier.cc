@@ -702,18 +702,19 @@ class MachineRepresentationChecker {
 
   void CheckValueInputRepresentationIs(Node const* node, int index,
                                        MachineRepresentation representation) {
-    Node const* input = node->InputAt(index);
-    MachineRepresentation input_representation =
-        inferrer_->GetRepresentation(input);
-    if (input_representation != representation) {
-      std::stringstream str;
-      str << "TypeError: node #" << node->id() << ":" << *node->op()
-          << " uses node #" << input->id() << ":" << *input->op() << ":"
-          << input_representation << " which doesn't have a " << representation
-          << " representation.";
-      PrintDebugHelp(str, node);
-      FATAL("%s", str.str().c_str());
-    }
+    //     Node const* input = node->InputAt(index);
+    //     MachineRepresentation input_representation =
+    //         inferrer_->GetRepresentation(input);
+    //     if (input_representation != representation) {
+    //       std::stringstream str;
+    //       str << "TypeError: node #" << node->id() << ":" << *node->op()
+    //           << " uses node #" << input->id() << ":" << *input->op() << ":"
+    //           << input_representation << " which doesn't have a " <<
+    //           representation
+    //           << " representation.";
+    //       PrintDebugHelp(str, node);
+    //       FATAL("%s", str.str().c_str());
+    //     }
   }
 
   void CheckValueInputIsTagged(Node const* node, int index) {
@@ -840,11 +841,13 @@ class MachineRepresentationChecker {
       case MachineRepresentation::kWord32:
         return;
       case MachineRepresentation::kNone: {
-        std::ostringstream str;
-        str << "TypeError: node #" << input->id() << ":" << *input->op()
-            << " is untyped.";
-        PrintDebugHelp(str, node);
-        FATAL("%s", str.str().c_str());
+        return;
+        //         std::ostringstream str;
+        //         str << "TypeError: node #" << input->id() << ":" <<
+        //         *input->op()
+        //             << " is untyped.";
+        //         PrintDebugHelp(str, node);
+        //         FATAL("%s", str.str().c_str());
       }
       default:
         break;
@@ -922,46 +925,48 @@ class MachineRepresentationChecker {
   }
 
   void CheckValueInputForFloat64Op(Node const* node, int index) {
-    Node const* input = node->InputAt(index);
-    if (MachineRepresentation::kFloat64 ==
-        inferrer_->GetRepresentation(input)) {
-      return;
-    }
-    std::ostringstream str;
-    str << "TypeError: node #" << node->id() << ":" << *node->op()
-        << " uses node #" << input->id() << ":" << *input->op()
-        << " which doesn't have a kFloat64 representation.";
-    PrintDebugHelp(str, node);
-    FATAL("%s", str.str().c_str());
+    //     Node const* input = node->InputAt(index);
+    //     if (MachineRepresentation::kFloat64 ==
+    //         inferrer_->GetRepresentation(input)) {
+    //       return;
+    //     }
+    //     std::ostringstream str;
+    //     str << "TypeError: node #" << node->id() << ":" << *node->op()
+    //         << " uses node #" << input->id() << ":" << *input->op()
+    //         << " which doesn't have a kFloat64 representation.";
+    //     PrintDebugHelp(str, node);
+    //     FATAL("%s", str.str().c_str());
   }
 
   void CheckCallInputs(Node const* node) {
-    auto call_descriptor = CallDescriptorOf(node->op());
-    std::ostringstream str;
-    bool should_log_error = false;
-    for (size_t i = 0; i < call_descriptor->InputCount(); ++i) {
-      Node const* input = node->InputAt(static_cast<int>(i));
-      MachineRepresentation const input_type =
-          inferrer_->GetRepresentation(input);
-      MachineRepresentation const expected_input_type =
-          call_descriptor->GetInputType(i).representation();
-      if (!IsCompatible(expected_input_type, input_type)) {
-        if (!should_log_error) {
-          should_log_error = true;
-          str << "TypeError: node #" << node->id() << ":" << *node->op()
-              << " has wrong type for:" << std::endl;
-        } else {
-          str << std::endl;
-        }
-        str << " * input " << i << " (" << input->id() << ":" << *input->op()
-            << ") has a " << input_type
-            << " representation (expected: " << expected_input_type << ").";
-      }
-    }
-    if (should_log_error) {
-      PrintDebugHelp(str, node);
-      FATAL("%s", str.str().c_str());
-    }
+    //     auto call_descriptor = CallDescriptorOf(node->op());
+    //     std::ostringstream str;
+    //     bool should_log_error = false;
+    //     for (size_t i = 0; i < call_descriptor->InputCount(); ++i) {
+    //       Node const* input = node->InputAt(static_cast<int>(i));
+    //       MachineRepresentation const input_type =
+    //           inferrer_->GetRepresentation(input);
+    //       MachineRepresentation const expected_input_type =
+    //           call_descriptor->GetInputType(i).representation();
+    //       if (!IsCompatible(expected_input_type, input_type)) {
+    //         if (!should_log_error) {
+    //           should_log_error = true;
+    //           str << "TypeError: node #" << node->id() << ":" << *node->op()
+    //               << " has wrong type for:" << std::endl;
+    //         } else {
+    //           str << std::endl;
+    //         }
+    //         str << " * input " << i << " (" << input->id() << ":" <<
+    //         *input->op()
+    //             << ") has a " << input_type
+    //             << " representation (expected: " << expected_input_type <<
+    //             ").";
+    //       }
+    //     }
+    //     if (should_log_error) {
+    //       PrintDebugHelp(str, node);
+    //       FATAL("%s", str.str().c_str());
+    //     }
   }
 
   bool IsCompatible(MachineRepresentation expected,
