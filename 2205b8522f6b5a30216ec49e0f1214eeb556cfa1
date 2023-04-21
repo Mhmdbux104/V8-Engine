@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "578cd732_afc11262",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-21T12:00:44Z",
+      "side": 1,
+      "message": "This is not what the CL implements?",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "2205b8522f6b5a30216ec49e0f1214eeb556cfa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3421ba0_f7ae745a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-21T12:00:44Z",
+      "side": 1,
+      "message": "Same here: All the CL does is that it avoids allocation on relatively full pages.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 5
+      },
+      "revId": "2205b8522f6b5a30216ec49e0f1214eeb556cfa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ee788a71_230862de",
@@ -36,6 +82,76 @@
         "startChar": 49,
         "endLine": 651,
         "endChar": 51
+      },
+      "revId": "2205b8522f6b5a30216ec49e0f1214eeb556cfa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e854521d_a055d8d0",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-21T12:00:44Z",
+      "side": 1,
+      "message": "I think it makes sense that this should be the same threshold. How about just a boolean flag?",
+      "parentUuid": "63130ce8_626ba683",
+      "range": {
+        "startLine": 651,
+        "startChar": 49,
+        "endLine": 651,
+        "endChar": 51
+      },
+      "revId": "2205b8522f6b5a30216ec49e0f1214eeb556cfa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16791b88_b027f3a8",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-21T12:00:44Z",
+      "side": 1,
+      "message": "nit: Move above the `trace_` flag.",
+      "range": {
+        "startLine": 651,
+        "startChar": 0,
+        "endLine": 651,
+        "endChar": 10
+      },
+      "revId": "2205b8522f6b5a30216ec49e0f1214eeb556cfa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c09b501_8e2f6716",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6344,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-21T12:00:44Z",
+      "side": 1,
+      "message": "I am a bit skeptical here and now wonder if we should only do this for pages where have also seen LABs.\n\nOtherwise, this just flat out wastes 50% of memory?",
+      "range": {
+        "startLine": 6344,
+        "startChar": 10,
+        "endLine": 6344,
+        "endChar": 28
       },
       "revId": "2205b8522f6b5a30216ec49e0f1214eeb556cfa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
