@@ -103,6 +103,24 @@
       "parentUuid": "69a3c399_00b2465f",
       "revId": "06139e056539f82cb7993723b2c76274e3a512d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c194db5_5d23886b",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4234,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-21T17:12:07Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s not totally clear how costly that is.\nThe constructor and destructor is pretty trivially, just copying two fields: https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/codegen/arm/assembler-arm.cc;l\u003d5483;drc\u003da61b95c63b0b75c1cfe872d9c8cdf927c226046e\n\nOTOH, it\u0027s in the CC file thus can\u0027t easily be inlined. We could move it to the header, then it should be pretty cheap to allocate and deallocate an unused `UseScratchRegisterScope`.\nBut that could easily be a follow-up :)",
+      "parentUuid": "71a30ec8_219874dc",
+      "revId": "06139e056539f82cb7993723b2c76274e3a512d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
