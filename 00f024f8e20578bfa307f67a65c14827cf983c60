@@ -63,6 +63,47 @@
       },
       "revId": "00f024f8e20578bfa307f67a65c14827cf983c60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d4d5fa0_ce48bdbb",
+        "filename": "src/compiler/turboshaft/snapshot-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-04-21T10:31:19Z",
+      "side": 1,
+      "message": "Yeah okay.",
+      "parentUuid": "0c6b5704_5a983179",
+      "range": {
+        "startLine": 514,
+        "startChar": 4,
+        "endLine": 515,
+        "endChar": 59
+      },
+      "revId": "00f024f8e20578bfa307f67a65c14827cf983c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d00156e_36c856e6",
+        "filename": "test/unittests/compiler/turboshaft/snapshot-table-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-04-21T10:31:19Z",
+      "side": 1,
+      "message": "Why not pass the initial value here as well?",
+      "revId": "00f024f8e20578bfa307f67a65c14827cf983c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
