@@ -16,6 +16,24 @@
       "message": "This is a bit dubious as it converts kCompressed intro kWord32. Relies on the fact that these two have the same implementation (only if there is no write barrier?). I have seen other passes do the same but I wonder why we don\u0027t do this in general and if you have an idea for a check that I could add?",
       "revId": "7601018a6a69c8a7039ca782085454dcd463cd39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3c4cb23_f6aa4491",
+        "filename": "src/compiler/pair-load-store-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-21T15:08:32Z",
+      "side": 1,
+      "message": "Yeah, this is kind of OK, but also very confusing. And it wouldn\u0027t work for loads, since there tagged or untagged matters. But given the chance for confusion, I\u0027d suggest to give the pair operations two representations, so that we can keep the original ones. Of course, we can still only pair them when they can be lowered as one instruction. But having two representations means that it also works for loads, even when mixing tagged with untagged. And it just seems generally cleaner. wdyt?",
+      "parentUuid": "ba8c81b9_51b02e91",
+      "revId": "7601018a6a69c8a7039ca782085454dcd463cd39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
