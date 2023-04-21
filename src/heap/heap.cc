@@ -3818,13 +3818,29 @@ Heap::ResizeNewSpaceMode Heap::ShouldResizeNewSpace() {
                              (allocation_throughput != 0) &&
                              (allocation_throughput < kLowAllocationThroughput);
 
-  const bool should_grow =
-      (new_space_->TotalCapacity() < new_space_->MaximumCapacity()) &&
-      (survived_since_last_expansion_ > new_space_->TotalCapacity());
+  bool should_grow =
+      new_space_->TotalCapacity() < new_space_->MaximumCapacity();
 
-  if (should_grow) survived_since_last_expansion_ = 0;
+  if (!v8_flags.minor_mc) {
+    should_grow &= survived_since_last_expansion_ > new_space_->TotalCapacity();
+    // Scavenger keeps a rolling counter of survives objects across multiple GC
+    // invocations that is only reset upon growing.
+    if (should_grow) {
+      survived_since_last_expansion_ = 0;
+    }
+  } else {
+    const double current_survival_rate =
+        static_cast<double>(survived_since_last_expansion_) * 100 /
+        new_space_->TotalCapacity();
+    should_grow &=
+        current_survival_rate > v8_flags.minor_mc_target_survival_rate;
+    // Minor MC decides generation growth based on single GC invocations.
+    survived_since_last_expansion_ = 0;
+  }
 
-  if (should_grow == should_shrink) return ResizeNewSpaceMode::kNone;
+  if (should_grow == should_shrink) {
+    return ResizeNewSpaceMode::kNone;
+  }
   return should_grow ? ResizeNewSpaceMode::kGrow : ResizeNewSpaceMode::kShrink;
 }
 

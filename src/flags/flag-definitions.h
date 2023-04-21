@@ -647,6 +647,10 @@ DEFINE_INT(minor_mc_page_promotion_threshold, 50,
 DEFINE_INT(minor_mc_page_promotion_max_lab_threshold, 30,
            "max percentage of labs out of a page to still be considered for "
            "page promotion")
+DEFINE_INT(minor_mc_target_survival_rate, 20,
+           "Target percentage of objects surviving in the young generation. A "
+           "higher survival rate may result in growing the generation. A lower "
+           "survival rate may result in shrinking the generation.")
 DEFINE_BOOL(trace_page_promotions, false, "trace page promotion decisions")
 DEFINE_BOOL(trace_pretenuring, false,
             "trace pretenuring decisions of HAllocate instructions")
