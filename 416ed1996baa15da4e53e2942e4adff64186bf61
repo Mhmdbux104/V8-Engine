@@ -56,6 +56,30 @@
       },
       "revId": "416ed1996baa15da4e53e2942e4adff64186bf61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a130f047_b03d5c09",
+        "filename": "test/mjsunit/tools/foozzie.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-21T09:27:56Z",
+      "side": 1,
+      "message": "Going with neutralized now... done.",
+      "parentUuid": "6503d7f1_757a3fd0",
+      "range": {
+        "startLine": 134,
+        "startChar": 3,
+        "endLine": 134,
+        "endChar": 11
+      },
+      "revId": "416ed1996baa15da4e53e2942e4adff64186bf61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
