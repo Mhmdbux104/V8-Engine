@@ -1044,6 +1044,7 @@ domain Runtime
         window
       optional any value
       optional string objectId
+      optional integer internalId
 
   # Unique object identifier.
   type RemoteObjectId extends string
