@@ -531,6 +531,117 @@ Runtime.callFunctionOn
     type : arraybuffer
 }
 
+Running test: Duplicate
+testing expression: (()=>{const foo={a: []}; const bar=[1,2]; const result={1: foo, 2: foo, 3: bar, 4: bar}; result.self=result; return result; })()
+Runtime.evaluate
+{
+    internalId : 3
+    type : object
+    value : [
+        [0] : [
+            [0] : {
+                type : number
+                value : 1
+            }
+            [1] : {
+                internalId : 1
+                type : object
+            }
+        ]
+        [1] : [
+            [0] : {
+                type : number
+                value : 2
+            }
+            [1] : {
+                internalId : 1
+                type : object
+            }
+        ]
+        [2] : [
+            [0] : {
+                type : number
+                value : 3
+            }
+            [1] : {
+                internalId : 2
+                type : array
+            }
+        ]
+        [3] : [
+            [0] : {
+                type : number
+                value : 4
+            }
+            [1] : {
+                internalId : 2
+                type : array
+            }
+        ]
+        [4] : [
+            [0] : self
+            [1] : {
+                internalId : 3
+                type : object
+            }
+        ]
+    ]
+}
+Runtime.callFunctionOn
+{
+    internalId : 3
+    type : object
+    value : [
+        [0] : [
+            [0] : {
+                type : number
+                value : 1
+            }
+            [1] : {
+                internalId : 1
+                type : object
+            }
+        ]
+        [1] : [
+            [0] : {
+                type : number
+                value : 2
+            }
+            [1] : {
+                internalId : 1
+                type : object
+            }
+        ]
+        [2] : [
+            [0] : {
+                type : number
+                value : 3
+            }
+            [1] : {
+                internalId : 2
+                type : array
+            }
+        ]
+        [3] : [
+            [0] : {
+                type : number
+                value : 4
+            }
+            [1] : {
+                internalId : 2
+                type : array
+            }
+        ]
+        [4] : [
+            [0] : self
+            [1] : {
+                internalId : 3
+                type : object
+            }
+        ]
+    ]
+}
+
 Running test: Object
 testing expression: {nullKey: null, stringKey: 'foo',boolKey: true,numberKey: 123,bigintKey: 123n,symbolKey: Symbol('foo'),functionKey: () => {},arrayKey:[1],undefinedKey:undefined}
 Runtime.evaluate
