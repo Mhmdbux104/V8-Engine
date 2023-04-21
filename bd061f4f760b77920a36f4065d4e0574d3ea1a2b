@@ -39,6 +39,30 @@
       },
       "revId": "bd061f4f760b77920a36f4065d4e0574d3ea1a2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8914241_5b3d1831",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-21T14:29:25Z",
+      "side": 1,
+      "message": "Ack. Although practically 100% safe, this downcasting is technically undefined behaviour. Changing the two sets to contain `BasicMemoryChunks` is probably the right thing to do.",
+      "parentUuid": "e6b1318f_aa9629f7",
+      "range": {
+        "startLine": 792,
+        "startChar": 10,
+        "endLine": 792,
+        "endChar": 24
+      },
+      "revId": "bd061f4f760b77920a36f4065d4e0574d3ea1a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
