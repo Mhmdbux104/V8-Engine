@@ -499,6 +499,13 @@ template <typename T>
 EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
 bool ValidateCallbackInfo(const PropertyCallbackInfo<T>& info);
 
+// A convenient internal wrapper around FunctionTemplate::New() for creating
+// getter/setter callback function templates.
+V8_EXPORT_PRIVATE Handle<FunctionTemplateInfo>
+CreateAccessorFunctionTemplateInfo(Isolate* isolate, FunctionCallback callback,
+                                   int length,
+                                   i::AllocationType allocation_type);
+
 }  // namespace internal
 }  // namespace v8
 
