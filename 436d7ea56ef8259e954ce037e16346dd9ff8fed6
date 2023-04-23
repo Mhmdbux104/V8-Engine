@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c856b7b9_faba2bd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-04-23T05:25:19Z",
+      "side": 1,
+      "message": "Hi Toon,\n\nCould you please review this patch?",
+      "revId": "436d7ea56ef8259e954ce037e16346dd9ff8fed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
