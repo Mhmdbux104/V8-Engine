@@ -6562,6 +6562,13 @@ CodeStubAssembler::IsNumberStringPrototypeNoReplaceProtectorCellInvalid() {
   return TaggedEqual(cell_value, invalid);
 }
 
+TNode<BoolT> CodeStubAssembler::IsToPrimitiveProtectorCellInvalid() {
+  TNode<Smi> invalid = SmiConstant(Protectors::kProtectorInvalid);
+  TNode<PropertyCell> cell = ToPrimitiveProtectorConstant();
+  TNode<Object> cell_value = LoadObjectField(cell, PropertyCell::kValueOffset);
+  return TaggedEqual(cell_value, invalid);
+}
+
 TNode<BoolT> CodeStubAssembler::IsPrototypeInitialArrayPrototype(
     TNode<Context> context, TNode<Map> map) {
   const TNode<NativeContext> native_context = LoadNativeContext(context);
@@ -8287,6 +8294,28 @@ TNode<Number> CodeStubAssembler::ToLength_Inline(TNode<Context> context,
   return Select<Number>(
       TaggedIsSmi(input), [=] { return SmiMax(CAST(input), smi_zero); },
       [=] { return CAST(CallBuiltin(Builtin::kToLength, context, input)); });
+}
+
+TNode<BoolT> CodeStubAssembler::MayHaveToPrimitive(TNode<Context> context,
+                                                   TNode<Object> value) {
+  Label out(this);
+  TVARIABLE(BoolT, var_result, Int32TrueConstant());
+  TNode<Map> map = LoadMap(CAST(value));
+  TNode<Int32T> instance_type = LoadMapInstanceType(map);
+  GotoIf(InstanceTypeEqual(instance_type, JS_FUNCTION_TYPE), &out);
+  GotoIf(InstanceTypeEqual(instance_type, JS_PROXY_TYPE), &out);
+  GotoIf(InstanceTypeEqual(instance_type, JS_DATE_TYPE), &out);
+  GotoIf(InstanceTypeEqual(instance_type, JS_SPECIAL_API_OBJECT_TYPE), &out);
+  GotoIf(IsToPrimitiveProtectorCellInvalid(), &out);
+  GotoIf(TaggedEqual(GetConstructor(map),
+                     LoadContextElement(LoadNativeContext(context),
+                                        Context::SYMBOL_FUNCTION_INDEX)),
+         &out);
+  var_result = Int32FalseConstant();
+  Goto(&out);
+
+  BIND(&out);
+  return var_result.value();
 }
 
 TNode<Object> CodeStubAssembler::OrdinaryToPrimitive(
