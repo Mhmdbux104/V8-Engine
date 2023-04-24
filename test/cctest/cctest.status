@@ -49,7 +49,7 @@
 
   # This test always fails.  It tests that DisallowJavascriptExecutionScope
   # works as intended.
-  'test-api/DisallowJavascriptExecutionScope': [FAIL],
+  'test-api/DisallowJavascriptExecutionScope': [FAIL, ['mode == release', CRASH]],
 
   # Boot up memory use is bloated in debug mode.
   'test-mark-compact/BootUpMemoryUse': [PASS, ['mode == debug', FAIL]],

@@ -3945,7 +3945,7 @@ V8_NOINLINE void FuzzerMonitor::DCheck() {
 
 V8_NOINLINE void FuzzerMonitor::Fatal() {
   // Caught in all build types.
-  FATAL("Fake error.");
+  FATAL_FOR_TESTING("Fake error.");
 }
 
 V8_NOINLINE void FuzzerMonitor::ObservableDifference() {
@@ -5644,7 +5644,7 @@ void d8_sigterm_handler(int signal, siginfo_t* info, void* context) {
   if (signal == SIGTERM) {
     FATAL("d8: Received SIGTERM signal (likely due to a TIMEOUT)\n");
   } else {
-    UNREACHABLE();
+    UNREACHABLE_REACHED_IN_TESTS();
   }
 }
 #endif  // V8_OS_POSIX

@@ -128,7 +128,8 @@ TEST_F(WeakSetsTest, WeakSet_Shrinking) {
   Handle<JSWeakSet> weakset = AllocateJSWeakSet();
 
   // Check initial capacity.
-  CHECK_EQ(32, EphemeronHashTable::cast(weakset->table()).Capacity());
+  CHECK_FOR_TESTING(32 ==
+                    EphemeronHashTable::cast(weakset->table()).Capacity());
 
   // Fill up weak set to trigger capacity change.
   {
