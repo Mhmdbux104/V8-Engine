@@ -16,6 +16,24 @@
       "message": "Thanks! Can we get more tests that deterministically catch issues like this on the normal bots already, not fuzzers?",
       "revId": "ab013630c7efaaaa6d029abdaa68010320a6c95b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a067da81_3ee25ae6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-24T14:52:22Z",
+      "side": 1,
+      "message": "As discussed offline, this wasn\u0027t caught on bots because it requires maglev as the top tier (i.e. --no-turbofan), which stress_maglev doesn\u0027t use. We\u0027ll need to consider whether we want to spend the compute resources on stress_maglev_no_turbofan.",
+      "parentUuid": "457691d5_554306cb",
+      "revId": "ab013630c7efaaaa6d029abdaa68010320a6c95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
