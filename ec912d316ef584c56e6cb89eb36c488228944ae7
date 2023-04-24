@@ -50,6 +50,24 @@
       "message": "It seems the behavior of `WebAssembly.validate` has changed independently of this CL, is that correct?",
       "revId": "ec912d316ef584c56e6cb89eb36c488228944ae7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d15db5_d72d1522",
+        "filename": "test/mjsunit/regress/wasm/regress-694433.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-04-24T09:45:40Z",
+      "side": 1,
+      "message": "No, by turning a RangeError into a CompileError we change the behavior of validation here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wasm-js.cc;l\u003d658;drc\u003d7f52b60798e0648a641dd02a308f6c43530eaa85\n\nThe CompileError is a wasm error, and therefore validation should just ignore it. The original RangeError was not a wasm error.",
+      "parentUuid": "8ef835e2_31f75e41",
+      "revId": "ec912d316ef584c56e6cb89eb36c488228944ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
