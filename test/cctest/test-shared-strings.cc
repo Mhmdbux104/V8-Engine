@@ -2405,12 +2405,16 @@ UNINITIALIZED_TEST(SharedObjectRetainedByClientRememberedSet) {
   CHECK(!live_weak_ref.IsEmpty());
   CHECK(dead_weak_ref.IsEmpty());
 
-  // Inform client that shared GC is finished.
+  // Inform client that shared GC is finished. It is possible that the thread
+  // has already finished, after setting done to false and before we post the
+  // task; we cache the thread's task runner and we construct the wake up task
+  // beforehand, to prevent a crash in that case.
+  auto thread_task_runner =
+      V8::GetCurrentPlatform()->GetForegroundTaskRunner(thread.isolate());
+  auto thread_wakeup_task = std::make_unique<WakeupTask>(
+      reinterpret_cast<Isolate*>(thread.isolate()));
   done = false;
-  V8::GetCurrentPlatform()
-      ->GetForegroundTaskRunner(thread.isolate())
-      ->PostTask(std::make_unique<WakeupTask>(
-          reinterpret_cast<Isolate*>(thread.isolate())));
+  thread_task_runner->PostTask(std::move(thread_wakeup_task));
 
   while (!done) {
     v8::platform::PumpMessageLoop(
