@@ -396,6 +396,7 @@ Type::bitset BitsetType::Lub(MapRefLike map, JSHeapBroker* broker) {
     case COVERAGE_INFO_TYPE:
 #if V8_ENABLE_WEBASSEMBLY
     case WASM_TYPE_INFO_TYPE:
+    case WASM_NULL_TYPE:
 #endif  // V8_ENABLE_WEBASSEMBLY
       return kOtherInternal;
 
@@ -406,6 +407,26 @@ Type::bitset BitsetType::Lub(MapRefLike map, JSHeapBroker* broker) {
   }
   UNREACHABLE();
 }
+
+#if V8_ENABLE_WEBASSEMBLY
+BitsetType::bitset WasmType::Lub() const {
+  if (value_type() == wasm::kWasmS128) return BitsetType::kAny;
+  if (value_type().is_numeric()) return BitsetType::kNumber;
+  if (wasm::IsSubtypeOf(value_type(), wasm::kWasmExternRef, module(),
+                        module())) {
+    return BitsetType::kAny;
+  }
+  BitsetType::bitset reference =
+      wasm::IsSubtypeOf(value_type(), wasm::kWasmFuncRef, module(), module())
+          ? BitsetType::kOtherInternal
+          : BitsetType::kWasmObject;
+  if (value_type().is_nullable()) {
+    // It might also be wasm_null.
+    reference |= BitsetType::kOtherInternal;
+  }
+  return reference;
+}
+#endif  // V8_ENABLE_WEBASSEMBLY
 
 // Explicit instantiation.
 template Type::bitset BitsetType::Lub<MapRef>(MapRef map, JSHeapBroker* broker);
