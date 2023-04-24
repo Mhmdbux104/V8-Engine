@@ -553,6 +553,12 @@ void SharedFunctionInfo::InitFromFunctionLiteral(
     }
 
     raw_sfi.set_length(lit->function_length());
+    static int lazyfuncs = 0;
+    if (!lit->ShouldEagerCompile()) {
+      ++lazyfuncs;
+      printf("lazy functions seen: %d\n", lazyfuncs);
+    }
+    raw_sfi.set_had_lazy_compile_hint(!lit->ShouldEagerCompile());
 
     // For lazy parsed functions, the following flags will be inaccurate since
     // we don't have the information yet. They're set later in

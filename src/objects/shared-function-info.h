@@ -596,6 +596,9 @@ class SharedFunctionInfo
   // TODO(caitp): make this a flag set during parsing
   inline bool has_simple_parameters();
 
+  // Indicates if this function was originally lazy compiled.
+  DECL_BOOLEAN_ACCESSORS(had_lazy_compile_hint)
+
   // Initialize a SharedFunctionInfo from a parsed or preparsed function
   // literal.
   template <typename IsolateT>

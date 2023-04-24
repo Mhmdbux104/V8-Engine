@@ -2695,6 +2695,7 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   if (eager_compile_hint == FunctionLiteral::kShouldLazyCompile) {
     // Apply compile hints from the embedder.
     int compile_hint_position = peek_position();
+    //printf("compile hint position would be %d\n", peek_position());
     v8::CompileHintCallback callback = info()->compile_hint_callback();
     if (callback != nullptr &&
         callback(compile_hint_position, info()->compile_hint_callback_data())) {

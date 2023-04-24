@@ -19,6 +19,8 @@ ObjectDeserializer::ObjectDeserializer(Isolate* isolate,
     : Deserializer(isolate, data->Payload(), data->GetMagicNumber(), true,
                    false) {}
 
+// THE problem is: the had_lazy_compile_hint flag is not preserved during
+// bg deserialization.
 MaybeHandle<SharedFunctionInfo>
 ObjectDeserializer::DeserializeSharedFunctionInfo(
     Isolate* isolate, const SerializedCodeData* data, Handle<String> source) {
