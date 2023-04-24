@@ -207,12 +207,21 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
   //   https://cs.chromium.org/chromium/src/components/crash/content/
   //     app/crashpad_win.cc?rcl=fd680447881449fba2edcf0589320e7253719212&l=204
   // for details.
-  const size_t reserved_area = GetWritableReservedAreaSize();
+  size_t reserved_area = GetWritableReservedAreaSize();
+
+#if V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL && V8_EXTERNAL_CODE_SPACE_BOOL
+  // The read only heap limit allows us to identify compressed addresses of read
+  // only objects. To prevent objects in code space (which has a different base)
+  // to be misidentified we reserve the part with conflicting addresses.
+  if (BasicMemoryChunk::kReadOnlyHeapLimit > reserved_area) {
+    reserved_area = BasicMemoryChunk::kReadOnlyHeapLimit;
+  }
+#endif
+
   if (reserved_area > 0) {
-    CHECK_LE(reserved_area, kPageSize);
     // Exclude the reserved area from further allocations.
-    CHECK(page_allocator_->AllocatePagesAt(base(), kPageSize,
-                                           PageAllocator::kNoAccess));
+    CHECK(page_allocator_->AllocatePagesAt(
+        base(), RoundUp(reserved_area, kPageSize), PageAllocator::kNoAccess));
     // Commit required amount of writable memory.
     if (!reservation()->SetPermissions(base(), reserved_area,
                                        PageAllocator::kReadWrite)) {
