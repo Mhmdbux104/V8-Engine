@@ -16,6 +16,23 @@
       "message": "ptal, the larger --minor-mc CL is unhappy so I am splitting off the refactor",
       "revId": "dd30c5f95814fa64c8311f35633914346630dc60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17072ca6_a412762d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-24T16:01:39Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "dd30c5f95814fa64c8311f35633914346630dc60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
