@@ -4506,7 +4506,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 
   // If we are deserializing, read the state into the now-empty heap.
   {
-    CodePageCollectionMemoryModificationScope modification_scope(heap());
+    CodePageHeaderModificationScope header_modification_scope("TODO");
 
     if (create_heap_objects) {
       read_only_heap_->OnCreateHeapObjectsComplete(this);

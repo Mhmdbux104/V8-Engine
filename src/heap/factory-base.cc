@@ -108,6 +108,8 @@ Handle<Code> FactoryBase<Impl>::NewCode(const NewCodeOptions& options) {
 
   Handle<InstructionStream> istream;
   if (options.instruction_stream.ToHandle(&istream)) {
+    CodePageHeaderModificationScope header_modification_scope(
+        "write barrier needs header access");
     DCHECK_EQ(options.instruction_start, kNullAddress);
     code.SetInstructionStreamAndInstructionStart(isolate_for_sandbox, *istream);
   } else {
