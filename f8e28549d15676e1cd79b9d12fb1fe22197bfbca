@@ -448,6 +448,30 @@
       },
       "revId": "f8e28549d15676e1cd79b9d12fb1fe22197bfbca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87aa2755_ed8d20f0",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-24T12:56:20Z",
+      "side": 1,
+      "message": "Done. I was mislead by \"drop ... `RecordEphemeronKeyWrites`\". We wouldn\u0027t remove that method from the remebered set but merely avoid stashing data in here :)",
+      "parentUuid": "00dcb3d9_270e23a7",
+      "range": {
+        "startLine": 837,
+        "startChar": 6,
+        "endLine": 837,
+        "endChar": 31
+      },
+      "revId": "f8e28549d15676e1cd79b9d12fb1fe22197bfbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
