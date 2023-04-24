@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad47a61e_d3601c38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-24T15:46:49Z",
+      "side": 1,
+      "message": "ptal, the larger --minor-mc CL is unhappy so I am splitting off the refactor",
+      "revId": "dd30c5f95814fa64c8311f35633914346630dc60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
