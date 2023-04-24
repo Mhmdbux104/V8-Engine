@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55e994d5_b3ba622c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 7000,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-24T11:03:53Z",
+      "side": 1,
+      "message": "Scavenger processed promoted objects in the atomic pause. With minor MC that happens during iterating promoted pages which is concurrent. (Also application may add more keys)",
+      "parentUuid": "a226be88_95eeaf0b",
+      "range": {
+        "startLine": 7000,
+        "startChar": 21,
+        "endLine": 7000,
+        "endChar": 26
+      },
+      "revId": "f8e28549d15676e1cd79b9d12fb1fe22197bfbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1f3fba9_e874449f",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 10
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-24T08:55:58Z",
       "side": 1,
       "message": "iterating",
+      "range": {
+        "startLine": 5899,
+        "startChar": 5,
+        "endLine": 5899,
+        "endChar": 13
+      },
+      "revId": "f8e28549d15676e1cd79b9d12fb1fe22197bfbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b1e7a0_e3eb2944",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5899,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-24T11:03:53Z",
+      "side": 1,
+      "message": "\"treating\" is the right word here.",
+      "parentUuid": "c1f3fba9_e874449f",
       "range": {
         "startLine": 5899,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c97b18c0_f3236320",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5900,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-24T11:03:53Z",
+      "side": 1,
+      "message": "Rephrased.",
+      "parentUuid": "0b7a219b_5c4cfe21",
+      "range": {
+        "startLine": 5900,
+        "startChar": 5,
+        "endLine": 5900,
+        "endChar": 14
+      },
+      "revId": "f8e28549d15676e1cd79b9d12fb1fe22197bfbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1d68ffd_d5640e4d",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-04-24T08:55:58Z",
       "side": 1,
       "message": "MinorMC",
+      "range": {
+        "startLine": 5910,
+        "startChar": 75,
+        "endLine": 5911,
+        "endChar": 11
+      },
+      "revId": "f8e28549d15676e1cd79b9d12fb1fe22197bfbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8713c96b_1aa46f1e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5911,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-24T11:03:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1d68ffd_d5640e4d",
       "range": {
         "startLine": 5910,
         "startChar": 75,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef724b75_76c9e808",
+        "filename": "src/heap/scavenger.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-24T11:03:53Z",
+      "side": 1,
+      "message": "Similar to pretenuring handling, I split off the remembered set completely. This allows sharing the types and some methods.",
+      "parentUuid": "c23cc7e1_4d87316f",
+      "range": {
+        "startLine": 40,
+        "startChar": 23,
+        "endLine": 40,
+        "endChar": 53
+      },
+      "revId": "f8e28549d15676e1cd79b9d12fb1fe22197bfbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a9bebb4_8ccae5e6",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb45df6_b1d635a4",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-24T11:03:53Z",
+      "side": 1,
+      "message": "There were tests breaking when I got it wrong. There\u0027s no explicit tests though afaik.",
+      "parentUuid": "2a9bebb4_8ccae5e6",
+      "range": {
+        "startLine": 821,
+        "startChar": 16,
+        "endLine": 821,
+        "endChar": 39
+      },
+      "revId": "f8e28549d15676e1cd79b9d12fb1fe22197bfbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b35e9515_16869e37",
@@ -152,6 +296,30 @@
       "writtenOn": "2023-04-24T08:55:58Z",
       "side": 1,
       "message": "If we call `heap_-\u003eRecordEphemeronKeyWrites` here instead of adding to the remembered set, we could drop `heap_-\u003eRecordEphemeronKeyWrites` entirely.",
+      "range": {
+        "startLine": 837,
+        "startChar": 6,
+        "endLine": 837,
+        "endChar": 31
+      },
+      "revId": "f8e28549d15676e1cd79b9d12fb1fe22197bfbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a07db9a_32544f28",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-24T11:03:53Z",
+      "side": 1,
+      "message": "I would like to maintain the fast path here which is building up the set for a table in here and only moving over the table afterwards.",
+      "parentUuid": "b35e9515_16869e37",
       "range": {
         "startLine": 837,
         "startChar": 6,
