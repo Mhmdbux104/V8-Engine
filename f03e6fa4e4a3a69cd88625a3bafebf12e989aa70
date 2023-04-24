@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e93d3c_da5dece0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-04-24T02:43:33Z",
+      "side": 1,
+      "message": "Hi Jakob,\n\n`kInstructionStreamOffset` is defined to be 8 bytes on 64-bit platforms without pntr compression enabled: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/code.h;l\u003d312\n\nReading 32 bits would load undefined values on big endian platforms. Please take a look when you have a chance, thanks.",
+      "revId": "f03e6fa4e4a3a69cd88625a3bafebf12e989aa70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
