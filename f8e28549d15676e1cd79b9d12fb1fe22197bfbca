@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7459eff0_ed87bb36",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 7000,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-24T12:17:20Z",
+      "side": 1,
+      "message": "My understanding is that only the method below is called concurrently (for promoted pages), meaning this one doesn\u0027t require a lock.",
+      "parentUuid": "55e994d5_b3ba622c",
+      "range": {
+        "startLine": 7000,
+        "startChar": 21,
+        "endLine": 7000,
+        "endChar": 26
+      },
+      "revId": "f8e28549d15676e1cd79b9d12fb1fe22197bfbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1f3fba9_e874449f",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 10
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "\"treating\" is the right word here.",
       "parentUuid": "c1f3fba9_e874449f",
+      "range": {
+        "startLine": 5899,
+        "startChar": 5,
+        "endLine": 5899,
+        "endChar": 13
+      },
+      "revId": "f8e28549d15676e1cd79b9d12fb1fe22197bfbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be6f2e3d_d988aed4",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5899,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-24T12:17:20Z",
+      "side": 1,
+      "message": "My bad 😂",
+      "parentUuid": "96b1e7a0_e3eb2944",
       "range": {
         "startLine": 5899,
         "startChar": 5,
@@ -320,6 +368,30 @@
       "side": 1,
       "message": "I would like to maintain the fast path here which is building up the set for a table in here and only moving over the table afterwards.",
       "parentUuid": "b35e9515_16869e37",
+      "range": {
+        "startLine": 837,
+        "startChar": 6,
+        "endLine": 837,
+        "endChar": 31
+      },
+      "revId": "f8e28549d15676e1cd79b9d12fb1fe22197bfbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00dcb3d9_270e23a7",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-24T12:17:20Z",
+      "side": 1,
+      "message": "My suggestion was to build up the set here and then immediately move it over. I\u0027m not suggesting to pass each slot one by one to the heap. I don\u0027t understand why my suggestion would be slower (I\u0027m mereley.",
+      "parentUuid": "6a07db9a_32544f28",
       "range": {
         "startLine": 837,
         "startChar": 6,
