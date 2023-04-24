@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4beb032f_2b7f38d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-24T16:23:26Z",
+      "side": 1,
+      "message": "See https://crbug.com/1435615#c41 - I don\u0027t think this revert is needed.",
+      "revId": "c24395da6fa5393225b07275e785378079ed6b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
