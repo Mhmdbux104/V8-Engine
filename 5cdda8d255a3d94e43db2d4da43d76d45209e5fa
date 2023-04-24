@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bea7fc0_fa01ab92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-24T12:58:40Z",
+      "side": 1,
+      "message": "LGTM as a quick fix, but we now again (as before) break an invariant which is being checked in `ValidateCacheState` (continuous stack offsets): https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/baseline/liftoff-assembler.cc;l\u003d1372;drc\u003db185665c7ebc7f7fa21a2d3689b1f3260acbb165\n\nFixing this is probably more involved, but we might want to place a TODO there.",
+      "revId": "5cdda8d255a3d94e43db2d4da43d76d45209e5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2394fb3f_b89ce554",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5025,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-24T12:58:40Z",
+      "side": 1,
+      "message": "This comment is outdated now.",
+      "revId": "5cdda8d255a3d94e43db2d4da43d76d45209e5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
