@@ -34,6 +34,24 @@
       "parentUuid": "ba8c81b9_51b02e91",
       "revId": "7601018a6a69c8a7039ca782085454dcd463cd39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a9f0a1d_8048891b",
+        "filename": "src/compiler/pair-load-store-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-24T07:53:22Z",
+      "side": 1,
+      "message": "Ok, I will look into it. Conceptually I agree.",
+      "parentUuid": "a3c4cb23_f6aa4491",
+      "revId": "7601018a6a69c8a7039ca782085454dcd463cd39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
