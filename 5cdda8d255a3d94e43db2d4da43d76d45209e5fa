@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f53890b_c8fa3ee6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-04-24T13:34:17Z",
+      "side": 1,
+      "message": "The problem is that the `index_plus_offset`, the converted timeout and the converted expected value have to be put into a `VarState`, but all three are not values on the value stack, so it is acutally not possible to create `VarState`s for them.\nOur solution of re-purposing existing `VarStates` is not perfect, naturally, as we have to change the `kind` of the `VarState`. I guess `ValidateCacheState` works so far, because we only do the validation after each instruction, and by then all modified `VarState`s have already been popped.\n\nOne alternative solution would be to allow to create temporary `VarState`s. Would that be better, in the long run?",
+      "parentUuid": "9bea7fc0_fa01ab92",
+      "revId": "5cdda8d255a3d94e43db2d4da43d76d45209e5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2394fb3f_b89ce554",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-04-24T12:58:40Z",
       "side": 1,
       "message": "This comment is outdated now.",
+      "revId": "5cdda8d255a3d94e43db2d4da43d76d45209e5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "159f3cfc_bd333362",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5025,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-04-24T13:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2394fb3f_b89ce554",
       "revId": "5cdda8d255a3d94e43db2d4da43d76d45209e5fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
