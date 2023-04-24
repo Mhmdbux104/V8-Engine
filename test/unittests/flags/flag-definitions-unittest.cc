@@ -211,9 +211,11 @@ TEST_F(FlagDefinitionsTest, FreezeFlags) {
   // Now freeze flags. Accesses via the API and via the direct pointer should
   // both crash.
   FlagList::FreezeFlags();
+#if !defined(OFFICIAL_BUILD)
   // Accessing via the API fails with a CHECK.
   ASSERT_DEATH_IF_SUPPORTED(v8_flags.testing_int_flag = 41,
                             "Check failed: !IsFrozen\\(\\)");
+#endif
   // Writing to the memory directly results in a segfault.
   ASSERT_DEATH_IF_SUPPORTED(*direct_testing_int_ptr = 41, "");
   // We can still read the old value.
