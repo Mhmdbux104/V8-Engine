@@ -51,6 +51,24 @@
       "parentUuid": "9b36ae82_f273412b",
       "revId": "b73daa2261efd58fcc73ceeb4c9fd5b7b3938e4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad2a8e1_b1cb4ef7",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2412,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-24T16:09:48Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "7139df13_81b3ab50",
+      "revId": "b73daa2261efd58fcc73ceeb4c9fd5b7b3938e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
