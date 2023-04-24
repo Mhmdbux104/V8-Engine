@@ -682,7 +682,6 @@ void OS::Sleep(TimeDelta interval) {
   usleep(static_cast<useconds_t>(interval.InMicroseconds()));
 }
 
-
 void OS::Abort() {
   if (g_hard_abort) {
     IMMEDIATE_CRASH();
@@ -690,7 +689,6 @@ void OS::Abort() {
   // Redirect to std abort to signal abnormal program termination.
   abort();
 }
-
 
 void OS::DebugBreak() {
 #if V8_HOST_ARCH_ARM

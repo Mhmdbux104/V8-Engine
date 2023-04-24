@@ -631,9 +631,16 @@ Handle<HeapObject> Deserializer<IsolateT>::ReadObject(SnapshotSpace space) {
   //       previously allocated object has a valid size (see `Allocate`).
   HeapObject raw_obj =
       Allocate(allocation, size_in_bytes, HeapObject::RequiredAlignment(*map));
-  raw_obj.set_map_after_allocation(*map);
-  MemsetTagged(raw_obj.RawField(kTaggedSize),
-               Smi::uninitialized_deserialization_value(), size_in_tagged - 1);
+  {
+    base::Optional<CodePageMemoryModificationScope> memory_modification_scope;
+    if (allocation == AllocationType::kCode) {
+      memory_modification_scope.emplace(MemoryChunk::FromHeapObject(raw_obj));
+    }
+    raw_obj.set_map_after_allocation(*map);
+    MemsetTagged(raw_obj.RawField(kTaggedSize),
+                 Smi::uninitialized_deserialization_value(),
+                 size_in_tagged - 1);
+  }
   DCHECK(raw_obj.CheckRequiredAlignment(isolate()));
 
   // Make sure BytecodeArrays have a valid age, so that the marker doesn't
@@ -1197,15 +1204,23 @@ int Deserializer<IsolateT>::ReadCodeBody(byte data,
     InstructionStream istream =
         InstructionStream::cast(*slot_accessor.object());
 
+    CodePageMemoryModificationScope memory_modification_scope(istream);
+
     // First deserialize the untagged region of the InstructionStream object.
     source_.CopyRaw(reinterpret_cast<void*>(istream.address() +
                                             InstructionStream::kDataStart),
                     size_in_bytes);
   }
 
-  // Then deserialize the InstructionStream header
-  ReadData(slot_accessor.object(), HeapObject::kHeaderSize / kTaggedSize,
-           InstructionStream::kDataStart / kTaggedSize);
+  {
+    // TODO scope must be closer to the memory write.
+    CodePageMemoryModificationScope memory_modification_scope(
+        MemoryChunk::FromHeapObject(*slot_accessor.object()));
+    AllowGarbageCollection todo_fixme;
+    // Then deserialize the InstructionStream header
+    ReadData(slot_accessor.object(), HeapObject::kHeaderSize / kTaggedSize,
+             InstructionStream::kDataStart / kTaggedSize);
+  }
 
   // Then deserialize the pre-serialized RelocInfo objects.
   std::vector<Handle<HeapObject>> preserialized_objects;
@@ -1228,6 +1243,8 @@ int Deserializer<IsolateT>::ReadCodeBody(byte data,
         InstructionStream::cast(*slot_accessor.object());
     Code code = istream.code(kAcquireLoad);
     DeserializerRelocInfoVisitor visitor(this, &preserialized_objects);
+
+    CodePageMemoryModificationScope memory_modification_scope(istream);
     for (RelocIterator it(code, istream, istream.relocation_info(),
                           InstructionStream::BodyDescriptor::kRelocModeMask);
          !it.done(); it.next()) {
