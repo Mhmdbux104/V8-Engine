@@ -288,13 +288,20 @@ class WasmGraphAssembler : public GraphAssembler {
   Node* HasInstanceType(Node* heap_object, InstanceType type);
 
   void TrapIf(Node* condition, TrapId reason) {
-    AddNode(graph()->NewNode(mcgraph()->common()->TrapIf(reason), condition,
-                             effect(), control()));
+    AddNode(graph()->NewNode(
+        mcgraph()->common()->TrapIf(reason), condition,
+        // Insert condition as a dummy value for the Frame state. We'd need a
+        // placeholder but Dead() causes issues with dead code eliminiation. :)
+        condition, effect(), control()));
   }
 
   void TrapUnless(Node* condition, TrapId reason) {
-    AddNode(graph()->NewNode(mcgraph()->common()->TrapUnless(reason), condition,
-                             effect(), control()));
+    AddNode(graph()->NewNode(
+        mcgraph()->common()->TrapUnless(reason), condition,
+        // Insert condition as a dummy value for the Frame state. We'd need a
+        // placeholder but Dead() causes issues with dead code eliminiation. :)
+        graph()->NewNode(mcgraph()->common()->Int32Constant(-1)), effect(),
+        control()));
   }
 
   Node* LoadRootRegister() {
