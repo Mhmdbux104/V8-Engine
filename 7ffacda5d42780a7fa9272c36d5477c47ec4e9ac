@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "076e57d1_2b89ade9",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-24T09:37:30Z",
+      "side": 1,
+      "message": "I missed the fact that private symbols are allowed to be added to non-extensible objects. I removed the comment.",
+      "parentUuid": "6f0e8cd3_87a61ad3",
+      "revId": "7ffacda5d42780a7fa9272c36d5477c47ec4e9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3560b5e2_6502ec00",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-04-21T21:28:19Z",
       "side": 1,
       "message": "Optional followup: the existing behavior redefines `.stack` as an own data property on the argument to `Error.captureStackTrace`, but now that we\u0027re making these \"real\" accessors, if the `.stack` accessor already exists on the prototype chain, we don\u0027t need to redefine the same accessor as an own accessor.\n\nThat changes more behavior than is necessary, so we shouldn\u0027t make the change in this CL. Maybe a followup if we care about saving some space on `Error.captureStackTrace` being called on user objects with `Error` objects on their prototype chain.",
+      "revId": "7ffacda5d42780a7fa9272c36d5477c47ec4e9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e6c7fb3_575d41bf",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-24T09:37:30Z",
+      "side": 1,
+      "message": "Good idea!\nAnother slightly more radical option is to define `stack` on the `Error.prototype` and make `Error.captureStackTrace` do nothing if given object does not have `Error.prototype` in its prototype chain.",
+      "parentUuid": "3560b5e2_6502ec00",
       "revId": "7ffacda5d42780a7fa9272c36d5477c47ec4e9ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90e751f0_796504ff",
+        "filename": "src/execution/messages.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-24T09:37:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3eebb4b_30ca8af7",
+      "revId": "7ffacda5d42780a7fa9272c36d5477c47ec4e9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2406d5e_ec6d8e5f",
@@ -99,6 +153,24 @@
       "writtenOn": "2023-04-21T21:28:19Z",
       "side": 1,
       "message": "Drive-by: it\u0027d be nice if this passed the right name (e.g. \"get stack\") into `InstantiateFunction`.",
+      "revId": "7ffacda5d42780a7fa9272c36d5477c47ec4e9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45565d72_67f6bffc",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4592,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-24T09:37:30Z",
+      "side": 1,
+      "message": "Added this as a TODO for follow-up CL.",
+      "parentUuid": "a2406d5e_ec6d8e5f",
       "revId": "7ffacda5d42780a7fa9272c36d5477c47ec4e9ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
