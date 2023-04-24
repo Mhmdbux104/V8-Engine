@@ -39,6 +39,30 @@
       },
       "revId": "76b0527e423ef8391e77d9b50008cb948feed654",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "760a3f88_6f44f199",
+        "filename": "src/compiler/types.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-04-24T10:22:47Z",
+      "side": 1,
+      "message": "`AsWasm()` exists but it unpacks the resulting pointer into a `TypeWithModule`. I understand it\u0027s a bit counterintuitive but it\u0027s more convenient for wasm reducers.",
+      "parentUuid": "c8044daa_f4958a0e",
+      "range": {
+        "startLine": 138,
+        "startChar": 23,
+        "endLine": 138,
+        "endChar": 65
+      },
+      "revId": "76b0527e423ef8391e77d9b50008cb948feed654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
