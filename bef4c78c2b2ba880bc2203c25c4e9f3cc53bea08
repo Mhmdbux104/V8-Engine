@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "194e0c5b_f83a6e83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-24T15:30:29Z",
+      "side": 1,
+      "message": "PTAL. I take it back that it can\u0027t be salvaged...\n\nSorry for the messy reland. At patchset 4 you have the rebased unchanged version. The actual fix is in the diff between patchset 4 and 7.",
+      "revId": "bef4c78c2b2ba880bc2203c25c4e9f3cc53bea08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
