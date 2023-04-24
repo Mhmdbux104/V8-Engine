@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25a0a0a3_29d45b44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-04-24T13:52:35Z",
+      "side": 1,
+      "message": "Great catch! Thanks for fixing.",
+      "revId": "b73daa2261efd58fcc73ceeb4c9fd5b7b3938e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b36ae82_f273412b",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2412,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-04-24T13:52:35Z",
+      "side": 1,
+      "message": "Can we acquire the task runner in ClientIsolateThreadForRetainingByRememberedSet and make it accessible e.g. as a field from here? I understand we now do that before setting `done \u003d false` but it may be safer/easier to reason about doing it there.",
+      "revId": "b73daa2261efd58fcc73ceeb4c9fd5b7b3938e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
