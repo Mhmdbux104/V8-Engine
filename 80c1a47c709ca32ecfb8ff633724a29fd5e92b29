@@ -33,6 +33,24 @@
       "message": "Thanks for looking at this. Before I start to refactor everything, wdyt about the general approach, ie. implementing it as a reducer and using very narrow peephole like matching?",
       "revId": "80c1a47c709ca32ecfb8ff633724a29fd5e92b29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eac7eb0_0e9024cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-24T14:29:29Z",
+      "side": 1,
+      "message": "This should work, I\u0027d think that we often have neighboring stores to neighboring adresses just because we lower this way. Of course, one could also make it more sophisticated, which I think would look a bit like StoreStoreElimination. But why make it complicated when simple might also work, and we can always make it more complex later :)",
+      "parentUuid": "92b702eb_cf403e7f",
+      "revId": "80c1a47c709ca32ecfb8ff633724a29fd5e92b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
