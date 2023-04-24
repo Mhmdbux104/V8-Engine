@@ -68,6 +68,24 @@
       "parentUuid": "8ef835e2_31f75e41",
       "revId": "ec912d316ef584c56e6cb89eb36c488228944ae7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c259487a_5edc9e1a",
+        "filename": "test/mjsunit/regress/wasm/regress-694433.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-04-24T10:17:51Z",
+      "side": 1,
+      "message": "Perfect, thanks for the explanation!",
+      "parentUuid": "d1d15db5_d72d1522",
+      "revId": "ec912d316ef584c56e6cb89eb36c488228944ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
