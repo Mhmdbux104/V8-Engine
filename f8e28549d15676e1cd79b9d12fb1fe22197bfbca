@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee4f77dd_32069e88",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 7000,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-24T12:54:43Z",
+      "side": 1,
+      "message": "Good point. Thanks.",
+      "parentUuid": "2380659e_4cc4eceb",
+      "range": {
+        "startLine": 7000,
+        "startChar": 21,
+        "endLine": 7000,
+        "endChar": 26
+      },
+      "revId": "f8e28549d15676e1cd79b9d12fb1fe22197bfbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1f3fba9_e874449f",
