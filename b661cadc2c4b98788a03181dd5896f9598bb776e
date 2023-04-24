@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73ab9410_7c0eabce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-24T11:56:52Z",
+      "side": 1,
+      "message": "Tobias, PTAL src/compiler",
+      "revId": "b661cadc2c4b98788a03181dd5896f9598bb776e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7eb22b17_67708581",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-04-24T11:44:30Z",
       "side": 1,
       "message": "Drive-by fix?",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 3
+      },
+      "revId": "b661cadc2c4b98788a03181dd5896f9598bb776e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95c3c165_897ad637",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-24T11:56:52Z",
+      "side": 1,
+      "message": "Oh actually this is wrong, from trying to fix other issues by adding a continuation to HasInPrototypeChain. Removed.",
+      "parentUuid": "7eb22b17_67708581",
       "range": {
         "startLine": 308,
         "startChar": 0,
