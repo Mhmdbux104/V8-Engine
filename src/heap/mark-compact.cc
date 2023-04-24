@@ -4447,7 +4447,8 @@ bool ShouldMovePage(GarbageCollector collector, Page* p, intptr_t live_bytes,
       ((live_bytes + wasted_bytes >
         NewSpacePageEvacuationThreshold(collector)) ||
        (promote_unusable_pages == PromoteUnusablePages::kYes &&
-        (p->AllocatedLabSize() == 0))) &&
+        (p->AllocatedLabSize() == 0) &&
+        !p->IsFlagSet(Page::NEVER_ALLOCATE_ON_PAGE))) &&
       (collector == GarbageCollector::MARK_COMPACTOR ||
        heap->new_space()->IsPromotionCandidate(p)) &&
       heap->CanExpandOldGeneration(live_bytes);
@@ -4456,11 +4457,13 @@ bool ShouldMovePage(GarbageCollector collector, Page* p, intptr_t live_bytes,
         p->owner()->heap()->isolate(),
         "[Page Promotion] %p: collector=%s, live bytes = %zu, "
         "wasted bytes = %zu, promotion threshold = %zu, promote unusable page "
-        "= %s, allocated labs size = %zu\n",
+        "= %s, allocated labs size = %zu, never allocate on page = "
+        "%s\n",
         p, collector == GarbageCollector::MARK_COMPACTOR ? "mc" : "mmc",
         live_bytes, wasted_bytes, NewSpacePageEvacuationThreshold(collector),
         promote_unusable_pages == PromoteUnusablePages::kYes ? "yes" : "no",
-        p->AllocatedLabSize());
+        p->AllocatedLabSize(),
+        p->IsFlagSet(Page::NEVER_ALLOCATE_ON_PAGE) ? "yes" : "no");
   }
   return should_move_page;
 }
@@ -6329,6 +6332,12 @@ bool MinorMarkCompactCollector::StartSweepNewSpace() {
       continue;
     }
 
+    if (p->IsFlagSet(Page::NEVER_ALLOCATE_ON_PAGE) &&
+        (live_bytes_on_page >
+         Page::kPageSize * v8_flags.minor_mc_page_promotion_threshold / 100)) {
+      p->ClearFlag(Page::NEVER_ALLOCATE_ON_PAGE);
+    }
+
     if (ShouldMovePage(GarbageCollector::MINOR_MARK_COMPACTOR, p,
                        live_bytes_on_page, p->wasted_memory(),
                        MemoryReductionMode::kNone,
@@ -6345,6 +6354,8 @@ bool MinorMarkCompactCollector::StartSweepNewSpace() {
         // promoted on the next GC.
         DCHECK_GT(p->AllocatedLabSize(), 0);
         p->SetFlag(Page::NEVER_ALLOCATE_ON_PAGE);
+      } else {
+        p->ClearFlag(Page::NEVER_ALLOCATE_ON_PAGE);
       }
       // Page is not promoted. Sweep it instead.
       sweeper()->AddNewSpacePage(p);
