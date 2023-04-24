@@ -36,40 +36,60 @@ namespace {
 class IsolateLoadScriptData {
  public:
   explicit IsolateLoadScriptData(Isolate* isolate) : isolate_(isolate) {}
-  explicit IsolateLoadScriptData(IsolateLoadScriptData&& rhs) V8_NOEXCEPT {
-    isolate_ = rhs.isolate_;
-    loaded_scripts_ids_ = std::move(rhs.loaded_scripts_ids_);
-    event_id_ = rhs.event_id_.load();
+  virtual ~IsolateLoadScriptData() {
+    // When this is destroyed, it is because Isolate is being destroyed
+    // also in Isolate::Deinit, that while already cancel all cancellable
+    // tasks.
+    if (HasPendingLog()) {
+      pending_log_task_id_ = CancelableTaskManager::kInvalidTaskId;
+    }
   }
 
   static void AddIsolate(Isolate* isolate);
   static void RemoveIsolate(Isolate* isolate);
+  static void LogIsolatePendingLogs(Isolate* isolate);
   static void UpdateAllIsolates(bool etw_enabled);
   static bool MaybeAddLoadedScript(Isolate* isolate, int script_id);
-  static void EnableLog(Isolate* isolate, size_t event_id);
-  static void DisableLog(Isolate* isolate, size_t event_id);
+  static void EnableLog(Isolate* isolate);
+  static void DisableLog(Isolate* isolate);
 
  private:
   static IsolateLoadScriptData& GetData(Isolate* isolate);
+  bool HasPendingLog() const {
+    return pending_log_task_id_ != CancelableTaskManager::kInvalidTaskId;
+  }
+  void RemovePendingLog() {
+    pending_log_task_id_ = CancelableTaskManager::kInvalidTaskId;
+  }
+  void CancelPendingLog() {
+    DCHECK(HasPendingLog());
+    isolate_->cancelable_task_manager()->TryAbort(pending_log_task_id_);
+    RemovePendingLog();
+  }
   void EnqueueEnableLog() {
-    size_t event_id = event_id_.fetch_add(1);
-    isolate_->RequestInterrupt(
-        // Executed in the isolate thread.
-        [](v8::Isolate* v8_isolate, void* data) {
-          EnableLog(reinterpret_cast<Isolate*>(v8_isolate),
-                    reinterpret_cast<size_t>(data));
-        },
-        reinterpret_cast<void*>(event_id + 1));
+    if (HasPendingLog()) {
+      CancelPendingLog();
+    }
+    auto v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
+    Isolate* isolate = isolate_;
+    auto task = MakeCancelableTask(isolate_, [isolate] { EnableLog(isolate); });
+    pending_log_task_id_ = task->id();
+    auto taskrunner =
+        V8::GetCurrentPlatform()->GetForegroundTaskRunner(v8_isolate);
+    taskrunner->PostTask(std::move(task));
   }
   void EnqueueDisableLog() {
-    size_t event_id = event_id_.fetch_add(1);
-    isolate_->RequestInterrupt(
-        // Executed in the isolate thread.
-        [](v8::Isolate* v8_isolate, void* data) {
-          DisableLog(reinterpret_cast<Isolate*>(v8_isolate),
-                     reinterpret_cast<size_t>(data));
-        },
-        reinterpret_cast<void*>(event_id + 1));
+    if (HasPendingLog()) {
+      CancelPendingLog();
+    }
+    auto v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
+    Isolate* isolate = isolate_;
+    auto task =
+        MakeCancelableTask(isolate_, [isolate] { DisableLog(isolate); });
+    pending_log_task_id_ = task->id();
+    auto taskrunner =
+        V8::GetCurrentPlatform()->GetForegroundTaskRunner(v8_isolate);
+    taskrunner->PostTask(std::move(task));
   }
 
   bool IsScriptLoaded(int script_id) const {
@@ -78,11 +98,10 @@ class IsolateLoadScriptData {
   void AddLoadedScript(int script_id) { loaded_scripts_ids_.insert(script_id); }
   void RemoveAllLoadedScripts() { loaded_scripts_ids_.clear(); }
 
-  size_t CurrentEventId() const { return event_id_.load(); }
-
   Isolate* isolate_ = nullptr;
   std::unordered_set<int> loaded_scripts_ids_;
-  std::atomic<size_t> event_id_ = 0;
+  CancelableTaskManager::Id pending_log_task_id_ =
+      CancelableTaskManager::kInvalidTaskId;
 };
 
 static base::LazyMutex isolates_mutex = LAZY_MUTEX_INITIALIZER;
@@ -91,54 +110,49 @@ using IsolateMapType =
 static base::LazyInstance<IsolateMapType>::type isolate_map =
     LAZY_INSTANCE_INITIALIZER;
 
-// static
 IsolateLoadScriptData& IsolateLoadScriptData::GetData(Isolate* isolate) {
   return isolate_map.Pointer()->at(isolate);
 }
 
-// static
 void IsolateLoadScriptData::AddIsolate(Isolate* isolate) {
   base::MutexGuard guard(isolates_mutex.Pointer());
   isolate_map.Pointer()->emplace(isolate, IsolateLoadScriptData(isolate));
 }
 
-// static
 void IsolateLoadScriptData::RemoveIsolate(Isolate* isolate) {
   base::MutexGuard guard(isolates_mutex.Pointer());
   isolate_map.Pointer()->erase(isolate);
 }
 
-// static
-void IsolateLoadScriptData::EnableLog(Isolate* isolate, size_t event_id) {
+void IsolateLoadScriptData::EnableLog(Isolate* isolate) {
+  bool has_pending_log = false;
   {
     base::MutexGuard guard(isolates_mutex.Pointer());
     auto& data = GetData(isolate);
-    if (event_id > 0 && data.CurrentEventId() != event_id) {
-      // This interrupt was canceled by a newer interrupt.
-      return;
+    if (data.HasPendingLog()) {
+      has_pending_log = true;
+      data.CancelPendingLog();
     }
   }
 
   // This cannot be done while isolate_mutex is locked, as it can call
   // EventHandler while in the call for all the existing code.
-  isolate->v8_file_logger()->SetEtwCodeEventHandler(kJitCodeEventDefault);
+  isolate->v8_file_logger()->SetEtwCodeEventHandler(
+      has_pending_log ? kJitCodeEventEnumExisting : kJitCodeEventDefault);
 }
 
-// static
-void IsolateLoadScriptData::DisableLog(Isolate* isolate, size_t event_id) {
+void IsolateLoadScriptData::DisableLog(Isolate* isolate) {
   {
     base::MutexGuard guard(isolates_mutex.Pointer());
     auto& data = GetData(isolate);
-    if (event_id > 0 && data.CurrentEventId() != event_id) {
-      // This interrupt was canceled by a newer interrupt.
-      return;
+    if (data.HasPendingLog()) {
+      data.CancelPendingLog();
     }
     data.RemoveAllLoadedScripts();
   }
   isolate->v8_file_logger()->ResetEtwCodeEventHandler();
 }
 
-// static
 void IsolateLoadScriptData::UpdateAllIsolates(bool etw_enabled) {
   base::MutexGuard guard(isolates_mutex.Pointer());
   std::for_each(isolate_map.Pointer()->begin(), isolate_map.Pointer()->end(),
@@ -152,7 +166,6 @@ void IsolateLoadScriptData::UpdateAllIsolates(bool etw_enabled) {
                 });
 }
 
-// static
 bool IsolateLoadScriptData::MaybeAddLoadedScript(Isolate* isolate,
                                                  int script_id) {
   base::MutexGuard guard(isolates_mutex.Pointer());
@@ -167,7 +180,7 @@ bool IsolateLoadScriptData::MaybeAddLoadedScript(Isolate* isolate,
 }  // namespace
 
 void EnableETWLog(Isolate* isolate) {
-  IsolateLoadScriptData::EnableLog(isolate, 0);
+  IsolateLoadScriptData::EnableLog(isolate);
 }
 
 // TODO(v8/11911): UnboundScript::GetLineNumber should be replaced
