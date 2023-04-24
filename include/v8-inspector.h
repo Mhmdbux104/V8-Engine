@@ -243,10 +243,16 @@ class V8_EXPORT V8InspectorClient {
   virtual void beginUserGesture() {}
   virtual void endUserGesture() {}
 
+  // Deprecated. Implement `deepSerialize` instead.
   virtual std::unique_ptr<WebDriverValue> serializeToWebDriverValue(
       v8::Local<v8::Value> v8_value, int max_depth) {
     return nullptr;
   }
+  // virtual v8::MaybeLocal<v8::Value> deepSerialize(v8::Local<v8::Value>
+  // v8_value,
+  //                                                 int max_depth) {
+  //   return v8::Local<v8::Value>();
+  // }
   virtual std::unique_ptr<StringBuffer> valueSubtype(v8::Local<v8::Value>) {
     return nullptr;
   }
