@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a226be88_95eeaf0b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 7000,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-24T08:55:58Z",
+      "side": 1,
+      "message": "Why is a lock needed now if it wasn\u0027t needed for scavenger?",
+      "range": {
+        "startLine": 7000,
+        "startChar": 21,
+        "endLine": 7000,
+        "endChar": 26
+      },
+      "revId": "f8e28549d15676e1cd79b9d12fb1fe22197bfbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1f3fba9_e874449f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5899,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-24T08:55:58Z",
+      "side": 1,
+      "message": "iterating",
+      "range": {
+        "startLine": 5899,
+        "startChar": 5,
+        "endLine": 5899,
+        "endChar": 13
+      },
+      "revId": "f8e28549d15676e1cd79b9d12fb1fe22197bfbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b7a219b_5c4cfe21",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5900,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-24T08:55:58Z",
+      "side": 1,
+      "message": "iterates",
+      "range": {
+        "startLine": 5900,
+        "startChar": 5,
+        "endLine": 5900,
+        "endChar": 14
+      },
+      "revId": "f8e28549d15676e1cd79b9d12fb1fe22197bfbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1d68ffd_d5640e4d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5911,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-24T08:55:58Z",
+      "side": 1,
+      "message": "MinorMC",
+      "range": {
+        "startLine": 5910,
+        "startChar": 75,
+        "endLine": 5911,
+        "endChar": 11
+      },
+      "revId": "f8e28549d15676e1cd79b9d12fb1fe22197bfbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23cc7e1_4d87316f",
+        "filename": "src/heap/scavenger.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-24T08:55:58Z",
+      "side": 1,
+      "message": "Can we move these definitions to some shared header so that Scavenger and MinorMC use the same definitions?",
+      "range": {
+        "startLine": 40,
+        "startChar": 23,
+        "endLine": 40,
+        "endChar": 53
+      },
+      "revId": "f8e28549d15676e1cd79b9d12fb1fe22197bfbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a9bebb4_8ccae5e6",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-24T08:55:58Z",
+      "side": 1,
+      "message": "I don\u0027t think we currently have any tests for ephemeron handling in minor GCs (neither with MinorMC or scavenger) but could we test it somehow? Specifically I\u0027d like to test that case that should reach this method actually do (since it feels easy to miss).\nThat can be a followup as well.",
+      "range": {
+        "startLine": 821,
+        "startChar": 16,
+        "endLine": 821,
+        "endChar": 39
+      },
+      "revId": "f8e28549d15676e1cd79b9d12fb1fe22197bfbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b35e9515_16869e37",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-24T08:55:58Z",
+      "side": 1,
+      "message": "If we call `heap_-\u003eRecordEphemeronKeyWrites` here instead of adding to the remembered set, we could drop `heap_-\u003eRecordEphemeronKeyWrites` entirely.",
+      "range": {
+        "startLine": 837,
+        "startChar": 6,
+        "endLine": 837,
+        "endChar": 31
+      },
+      "revId": "f8e28549d15676e1cd79b9d12fb1fe22197bfbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
