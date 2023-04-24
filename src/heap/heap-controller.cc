@@ -118,10 +118,11 @@ size_t MemoryController<Trait>::MinimumAllocationLimitGrowingStep(
     Heap::HeapGrowingMode growing_mode) {
   const size_t kRegularAllocationLimitGrowingStep = 8;
   const size_t kLowMemoryAllocationLimitGrowingStep = 2;
+  const size_t multiplier = v8_flags.minor_mc ? 2 : 1;
   size_t limit = (Page::kPageSize > MB ? Page::kPageSize : MB);
   return limit * (growing_mode == Heap::HeapGrowingMode::kConservative
                       ? kLowMemoryAllocationLimitGrowingStep
-                      : kRegularAllocationLimitGrowingStep);
+                      : multiplier * kRegularAllocationLimitGrowingStep);
 }
 
 template <typename Trait>
