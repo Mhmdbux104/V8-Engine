@@ -646,31 +646,31 @@ class V8_EXPORT_PRIVATE Bytecodes final : public AllStatic {
   }
 
   // Returns true if |bytecode| reads the accumulator.
-  static bool ReadsAccumulator(Bytecode bytecode) {
+  static constexpr bool ReadsAccumulator(Bytecode bytecode) {
     return BytecodeOperands::ReadsAccumulator(GetImplicitRegisterUse(bytecode));
   }
 
   // Returns true if |bytecode| writes the accumulator.
-  static bool WritesAccumulator(Bytecode bytecode) {
+  static constexpr bool WritesAccumulator(Bytecode bytecode) {
     return BytecodeOperands::WritesAccumulator(
         GetImplicitRegisterUse(bytecode));
   }
 
   // Returns true if |bytecode| writes the accumulator.
-  static bool ClobbersAccumulator(Bytecode bytecode) {
+  static constexpr bool ClobbersAccumulator(Bytecode bytecode) {
     return BytecodeOperands::ClobbersAccumulator(
         GetImplicitRegisterUse(bytecode));
   }
 
   // Returns true if |bytecode| writes the accumulator.
-  static bool WritesOrClobbersAccumulator(Bytecode bytecode) {
+  static constexpr bool WritesOrClobbersAccumulator(Bytecode bytecode) {
     return BytecodeOperands::WritesOrClobbersAccumulator(
         GetImplicitRegisterUse(bytecode));
   }
 
   // Returns true if |bytecode| writes to a register not specified by an
   // operand.
-  static bool WritesImplicitRegister(Bytecode bytecode) {
+  static constexpr bool WritesImplicitRegister(Bytecode bytecode) {
     return BytecodeOperands::WritesImplicitRegister(
         GetImplicitRegisterUse(bytecode));
   }
