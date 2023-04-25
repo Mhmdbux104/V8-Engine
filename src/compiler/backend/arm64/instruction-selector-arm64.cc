@@ -907,7 +907,11 @@ void InstructionSelector::VisitLoad(Node* node) {
 
 void InstructionSelector::VisitProtectedLoad(Node* node) { VisitLoad(node); }
 
+void InstructionSelector::VisitStorePair(Node* node) { VisitStore(node); }
+
 void InstructionSelector::VisitStore(Node* node) {
+  const bool kStorePair = node->opcode() == IrOpcode::kStorePair;
+
   Arm64OperandGenerator g(this);
   Node* base = node->InputAt(0);
   Node* index = node->InputAt(1);
@@ -925,6 +929,7 @@ void InstructionSelector::VisitStore(Node* node) {
   // TODO(arm64): I guess this could be done in a better way.
   if (write_barrier_kind != kNoWriteBarrier &&
       !v8_flags.disable_write_barriers) {
+    CHECK(!kStorePair);
     DCHECK(CanBeTaggedOrCompressedPointer(rep));
     AddressingMode addressing_mode;
     InstructionOperand inputs[3];
@@ -1011,10 +1016,24 @@ void InstructionSelector::VisitStore(Node* node) {
       case MachineRepresentation::kNone:
         UNREACHABLE();
     }
+    // Currently only a subset of stores can be paired;
+    if (kStorePair) {
+      switch (opcode) {
+        case kArm64Str:
+          opcode = kArm64StrPair;
+          break;
+        case kArm64StrW:
+          opcode = kArm64StrWPair;
+          break;
+        default:
+          UNREACHABLE();
+      }
+    }
 
     ExternalReferenceMatcher m(base);
     if (m.HasResolvedValue() && g.IsIntegerConstant(index) &&
         CanAddressRelativeToRootsRegister(m.ResolvedValue())) {
+      CHECK(!kStorePair);
       ptrdiff_t const delta =
           g.GetIntegerConstantValue(index) +
           MacroAssemblerBase::RootRegisterOffsetForExternalReference(
@@ -1030,30 +1049,32 @@ void InstructionSelector::VisitStore(Node* node) {
       }
     }
 
-    inputs[0] = g.UseRegisterOrImmediateZero(value);
+    inputs[input_count++] = g.UseRegisterOrImmediateZero(value);
+
+    if (kStorePair) {
+      inputs[input_count++] = g.UseRegisterOrImmediateZero(node->InputAt(3));
+    }
 
     if (base != nullptr && base->opcode() == IrOpcode::kLoadRootRegister) {
-      input_count = 2;
       // This will only work if {index} is a constant.
-      inputs[1] = g.UseImmediate(index);
+      inputs[input_count++] = g.UseImmediate(index);
       opcode |= AddressingModeField::encode(kMode_Root);
       Emit(opcode, 0, nullptr, input_count, inputs);
       return;
     }
 
-    inputs[1] = g.UseRegister(base);
+    inputs[input_count++] = g.UseRegister(base);
 
     if (g.CanBeImmediate(index, immediate_mode)) {
-      input_count = 3;
-      inputs[2] = g.UseImmediate(index);
+      inputs[input_count++] = g.UseImmediate(index);
       opcode |= AddressingModeField::encode(kMode_MRI);
-    } else if (TryMatchLoadStoreShift(&g, this, rep, node, index, &inputs[2],
-                                      &inputs[3])) {
-      input_count = 4;
+    } else if (TryMatchLoadStoreShift(&g, this, rep, node, index,
+                                      &inputs[input_count],
+                                      &inputs[input_count + 1])) {
+      input_count += 2;
       opcode |= AddressingModeField::encode(kMode_Operand2_R_LSL_I);
     } else {
-      input_count = 3;
-      inputs[2] = g.UseRegister(index);
+      inputs[input_count++] = g.UseRegister(index);
       opcode |= AddressingModeField::encode(kMode_MRR);
     }
 
@@ -4710,7 +4731,8 @@ InstructionSelector::SupportedMachineOperatorFlags() {
          MachineOperatorBuilder::kFloat32Select |
          MachineOperatorBuilder::kFloat64Select |
          MachineOperatorBuilder::kWord32Select |
-         MachineOperatorBuilder::kWord64Select;
+         MachineOperatorBuilder::kWord64Select |
+         MachineOperatorBuilder::kLoadStorePairs;
 }
 
 // static

@@ -99,6 +99,7 @@ class V8_EXPORT_PRIVATE Node final {
 
   int UseCount() const;
   int BranchUseCount() const;
+  bool HasSingleUse() const;
   void ReplaceUses(Node* replace_to);
 
   class InputEdges;
