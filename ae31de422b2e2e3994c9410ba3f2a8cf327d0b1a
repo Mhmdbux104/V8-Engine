@@ -286,6 +286,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cef9cf51_e7106c40",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-04-25T03:32:44Z",
+      "side": 1,
+      "message": "\u003e  But if we analyze things as adjacent even though they are not really adjacent but rather differ in the upper 32 bits, then the whole optimization becomes unsound\n\nI think this will not happen.\nIf an uint32 value is casted to uint64, the upper 32 bits will always be 0, and the value won\u0027t be changed. \n\nAssume that we have two uint32 value `a` and `b`.\nIf `a-b\u003d16`, the equation `(uint64)a-(uint64)b\u003d16` also holds.",
+      "parentUuid": "138b5f99_efac2b80",
+      "range": {
+        "startLine": 1043,
+        "startChar": 34,
+        "endLine": 1043,
+        "endChar": 55
+      },
+      "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "015cbcac_31599ccc",
         "filename": "src/compiler/revectorizer.cc",
         "patchSetId": 6
