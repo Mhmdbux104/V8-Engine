@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf33a8d_fba873c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-25T07:30:06Z",
+      "side": 1,
+      "message": "Thank you, only nits",
+      "revId": "47bc62de8e6b13534faf7248106d43074e03a83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51237931_8a30ac32",
+        "filename": "src/heap/concurrent-marking.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-25T07:30:06Z",
+      "side": 1,
+      "message": "Can we move this as nested type into `MemoryChunkDataMap`?",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "47bc62de8e6b13534faf7248106d43074e03a83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c0c1843_6e0a23f0",
+        "filename": "src/heap/concurrent-marking.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-25T07:30:06Z",
+      "side": 1,
+      "message": "tried",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 9
+      },
+      "revId": "47bc62de8e6b13534faf7248106d43074e03a83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec9fe6ef_d01f4332",
+        "filename": "src/heap/concurrent-marking.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-25T07:30:06Z",
+      "side": 1,
+      "message": "nit: `final`",
+      "range": {
+        "startLine": 46,
+        "startChar": 25,
+        "endLine": 46,
+        "endChar": 26
+      },
+      "revId": "47bc62de8e6b13534faf7248106d43074e03a83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f18adf_6fb0f1ed",
+        "filename": "src/heap/concurrent-marking.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-25T07:30:06Z",
+      "side": 1,
+      "message": "`DCHECK_NOT_NULL()` should be enough here.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 9
+      },
+      "revId": "47bc62de8e6b13534faf7248106d43074e03a83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca2e196_f342536a",
+        "filename": "src/heap/concurrent-marking.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-25T07:30:06Z",
+      "side": 1,
+      "message": "`DCHECK()`",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 11
+      },
+      "revId": "47bc62de8e6b13534faf7248106d43074e03a83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
