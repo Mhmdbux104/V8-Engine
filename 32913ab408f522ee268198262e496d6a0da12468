@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54678ac3_06348203",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-25T10:05:30Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "32913ab408f522ee268198262e496d6a0da12468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7629b05_1fa06f2e",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-04-25T09:34:40Z",
       "side": 1,
       "message": "Why can large pages still be in young gen? Why do we need ephemeron_remembered_set for table in large new pages?",
+      "range": {
+        "startLine": 823,
+        "startChar": 60,
+        "endLine": 823,
+        "endChar": 71
+      },
+      "revId": "32913ab408f522ee268198262e496d6a0da12468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eccdc94_a56e469f",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-25T10:05:30Z",
+      "side": 1,
+      "message": "Sorry, didn\u0027t see your comment on it. Resolving.",
+      "parentUuid": "c7629b05_1fa06f2e",
       "range": {
         "startLine": 823,
         "startChar": 60,
