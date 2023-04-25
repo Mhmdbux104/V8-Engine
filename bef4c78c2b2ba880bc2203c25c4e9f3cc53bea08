@@ -33,6 +33,24 @@
       "message": "Offline comments by ishell (so I don\u0027t forget):\n\n1) we shouldn\u0027t make the the first two pages RW, reserved_size is required for windows for different purposes. \n2) the code cage start is not guaranteed to be 4GB aligned (currently it\u0027s only guaranteed that it\u0027s kPageSize-aligned and that it doesn\u0027t cross the 4GB boundary). you should first find whether the RO offsets overlap with the code range at all and only if so then exclude the respective part from the code range\n3) on M1 we shouldn\u0027t set permissions of those excluded pages to RWX",
       "revId": "bef4c78c2b2ba880bc2203c25c4e9f3cc53bea08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ff9f66_f60445d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-25T06:58:12Z",
+      "side": 1,
+      "message": "I take it you still want to address these in this CL? I\u0027ll wait with the review.",
+      "parentUuid": "7ce1eb4b_a8b15b84",
+      "revId": "bef4c78c2b2ba880bc2203c25c4e9f3cc53bea08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
