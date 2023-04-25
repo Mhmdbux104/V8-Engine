@@ -11978,8 +11978,8 @@ void CodeStubAssembler::EmitElementStore(
   if (IsGrowStoreMode(store_mode) &&
       !(IsSealedElementsKind(elements_kind) ||
         IsNonextensibleElementsKind(elements_kind))) {
-    elements = CheckForCapacityGrow(object, elements, elements_kind, length,
-                                    intptr_key, bailout);
+    elements = CheckForCapacityGrow(object, elements, elements_kind, context,
+                                    length, intptr_key, bailout);
   } else {
     GotoIfNot(UintPtrLessThan(Unsigned(intptr_key), length), bailout);
   }
@@ -12019,7 +12019,8 @@ void CodeStubAssembler::EmitElementStore(
 
 TNode<FixedArrayBase> CodeStubAssembler::CheckForCapacityGrow(
     TNode<JSObject> object, TNode<FixedArrayBase> elements, ElementsKind kind,
-    TNode<UintPtrT> length, TNode<IntPtrT> key, Label* bailout) {
+    TNode<Context> context, TNode<UintPtrT> length, TNode<IntPtrT> key,
+    Label* bailout) {
   DCHECK(IsFastElementsKind(kind));
   TVARIABLE(FixedArrayBase, checked_elements);
   Label grow_case(this), no_grow_case(this), done(this),
@@ -12054,8 +12055,8 @@ TNode<FixedArrayBase> CodeStubAssembler::CheckForCapacityGrow(
     {
       GotoIf(IntPtrLessThan(key, IntPtrConstant(0)), bailout);
       TNode<Number> tagged_key = ChangeUintPtrToTagged(Unsigned(key));
-      TNode<Object> maybe_elements = CallRuntime(
-          Runtime::kGrowArrayElements, NoContextConstant(), object, tagged_key);
+      TNode<Object> maybe_elements =
+          CallRuntime(Runtime::kGrowArrayElements, context, object, tagged_key);
       GotoIf(TaggedIsSmi(maybe_elements), bailout);
       TNode<FixedArrayBase> new_elements = CAST(maybe_elements);
       CSA_DCHECK(this, IsFixedArrayWithKind(new_elements, kind));
