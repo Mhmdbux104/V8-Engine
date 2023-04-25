@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8006db85_3d7b96c4",
+        "filename": "src/heap/ephemeron-remembered-set.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-25T14:04:46Z",
+      "side": 1,
+      "message": "nit: these parenthesis are not necessary",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 3
+      },
+      "revId": "54b31abf1ebae4bbc2780e684c22a56e0e383bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
