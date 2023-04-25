@@ -568,6 +568,8 @@ class V8_EXPORT_PRIVATE PagedSpaceForNewSpace final : public PagedSpaceBase {
     size_at_last_gc_ = Size();
     force_allocation_success_ = false;
     last_lab_page_ = nullptr;
+    static_cast<FreeListManyCachedFastPathForNewSpace*>(free_list())
+        ->ResetLastPageUsed();
   }
 
   // When inline allocation stepping is active, either because of incremental
