@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "284d6d4a_c834db4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-04-25T19:50:20Z",
+      "side": 1,
+      "message": "PTAL:\n- Matthias as overall reviewer\n- Tobias for src/compiler/globals.h (trivial change, just moving that snippet)\n- Clemens for src/d8/ (same trivial change), and as general FYI: this CL illustrates why I\u0027ve been saying offline that this approach isn\u0027t easily subsumed by a more general mechanism (which doesn\u0027t mean that we shouldn\u0027t *also* explore a more general mechanism, to cover cases that aren\u0027t worth hand-optimizing).",
+      "revId": "ae5d1218ebc8697c72cd5a26af7282b2c403747a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4cad5d_07b882be",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-04-25T19:50:20Z",
+      "side": 1,
+      "message": "This macro parameter is the name of the interface descriptor to use. It was renamed to reflect the generality that it already has.",
+      "range": {
+        "startLine": 997,
+        "startChar": 36,
+        "endLine": 997,
+        "endChar": 55
+      },
+      "revId": "ae5d1218ebc8697c72cd5a26af7282b2c403747a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f1b650a_6fbff761",
+        "filename": "src/common/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-04-25T19:50:20Z",
+      "side": 1,
+      "message": "This entire block was moved unmodified from `src/compiler/globals.h`.",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 2
+      },
+      "revId": "ae5d1218ebc8697c72cd5a26af7282b2c403747a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

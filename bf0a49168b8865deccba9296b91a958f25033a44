@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc7affee_3045c332",
+        "filename": "src/compiler/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-04-25T19:50:20Z",
+      "side": 0,
+      "message": "This was moved to `src/common/globals.h`.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 2
+      },
+      "revId": "bf0a49168b8865deccba9296b91a958f25033a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c623173c_6b202ea8",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-04-25T19:50:20Z",
+      "side": 0,
+      "message": "This duplicate definition is no longer needed, thanks to moving the other bit to `src/common/globals.h`.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 2
+      },
+      "revId": "bf0a49168b8865deccba9296b91a958f25033a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
