@@ -35,7 +35,32 @@ enum class WrapMode {
   kForceValue,
   kNoPreview,
   kWithPreview,
-  kGenerateWebDriverValue
+  kGenerateWebDriverValue,
+  kDeepSerialized
+};
+
+struct WrapSerializationOptinons {
+  // enum class IncludeShadowTree { kNone, kOpen, kAll };
+
+  int maxObjectDepth = 1;
+  // int maxDomDepth;
+  // IncludeShadowTree includeShadowTree;
+};
+
+struct WrapOptions {
+  WrapMode mode;
+  WrapSerializationOptinons serializationOptinons;
+
+  static WrapOptions create(WrapMode mode) {
+    return {mode, WrapSerializationOptinons()};
+  }
+
+  static WrapOptions ForceValue() { return create(WrapMode::kForceValue); }
+  static WrapOptions NoPreview() { return create(WrapMode::kNoPreview); }
+  static WrapOptions WithPreview() { return create(WrapMode::kWithPreview); }
+  static WrapOptions GenerateWebDriverValue() {
+    return create(WrapMode::kGenerateWebDriverValue);
+  }
 };
 
 using protocol::Response;
