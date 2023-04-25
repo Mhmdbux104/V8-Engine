@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "17fa5c51_22daf0cd",
+        "filename": "src/compiler/backend/bitcast-elider.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-04-25T09:01:19Z",
+      "side": 1,
+      "message": "The verifier works based on the result of Schedule, at the beginning of the pipeline we might not be able to get this. Do you think we should write another verifier based on the graph?",
+      "parentUuid": "baab4d9e_1b820ca8",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 9
+      },
+      "revId": "0a431d757a45a28ed640a8e6994741969077b794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "60632084_519a80f8",
