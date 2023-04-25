@@ -2465,10 +2465,9 @@ void Heap::CompleteSweepingYoung() {
 void Heap::EnsureSweepingCompletedForObject(HeapObject object) {
   if (!sweeping_in_progress()) return;
 
-  BasicMemoryChunk* basic_chunk = BasicMemoryChunk::FromHeapObject(object);
-  if (basic_chunk->InReadOnlySpace()) return;
+  if (object.InReadOnlySpace()) return;
 
-  MemoryChunk* chunk = MemoryChunk::cast(basic_chunk);
+  MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
   if (chunk->SweepingDone()) return;
 
   // SweepingDone() is always true for large pages.
@@ -3199,7 +3198,7 @@ void CreateFillerObjectAtImpl(Heap* heap, Address addr, int size,
     DCHECK_GT(size, 2 * kTaggedSize);
     filler.set_map_after_allocation(roots.unchecked_free_space_map(),
                                     SKIP_WRITE_BARRIER);
-    FreeSpace::cast(filler).set_size(size, kRelaxedStore);
+    FreeSpace::unchecked_cast(filler).set_size(size, kRelaxedStore);
     if (clear_memory_mode == ClearFreedMemoryMode::kClearFreedMemory) {
       MemsetTagged(ObjectSlot(addr) + 2, Object(kClearedFreeMemoryValue),
                    (size / kTaggedSize) - 2);
@@ -3216,7 +3215,10 @@ void CreateFillerObjectAtImpl(Heap* heap, Address addr, int size,
 #ifdef DEBUG
 void VerifyNoNeedToClearSlots(Address start, Address end) {
   BasicMemoryChunk* basic_chunk = BasicMemoryChunk::FromAddress(start);
-  if (basic_chunk->InReadOnlySpace()) return;
+  // Cannot use InReadOnlySpace since this is used in tests on artificial r/o
+  // spaces allocated in the wrong location (i.e. outsied of
+  // kReadOnlyHeapLimit).
+  if (basic_chunk->IsFlagSet(BasicMemoryChunk::READ_ONLY_HEAP)) return;
   MemoryChunk* chunk = static_cast<MemoryChunk*>(basic_chunk);
   if (chunk->InYoungGeneration()) return;
   BaseSpace* space = chunk->owner();

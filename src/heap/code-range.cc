@@ -208,10 +208,10 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
   //     app/crashpad_win.cc?rcl=fd680447881449fba2edcf0589320e7253719212&l=204
   // for details.
   const size_t reserved_area = GetWritableReservedAreaSize();
+  const size_t reserved_pages = RoundUp(reserved_area, kPageSize);
   if (reserved_area > 0) {
-    CHECK_LE(reserved_area, kPageSize);
     // Exclude the reserved area from further allocations.
-    CHECK(page_allocator_->AllocatePagesAt(base(), kPageSize,
+    CHECK(page_allocator_->AllocatePagesAt(base(), reserved_pages,
                                            PageAllocator::kNoAccess));
     // Commit required amount of writable memory.
     if (!reservation()->SetPermissions(base(), reserved_area,
@@ -237,6 +237,53 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
         base, size, PageAllocator::kReadWriteExecute));
     CHECK(params.page_allocator->DiscardSystemPages(base, size));
   }
+
+#if V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL && V8_EXTERNAL_CODE_SPACE_BOOL
+  // The read only heap limit allows us to identify compressed addresses of read
+  // only objects. However, with external code space we can end up with code
+  // space pointers, whose projection according to the heap compression scheme
+  // lands us in the r/o space. In other words there can be collisions between
+  // compressed heap pointers and code space objects (which are technically not
+  // in range of the heap compression scheme) compressed with the heap
+  // compression scheme.
+  // To prevent this we forbid the range with conflicting addresses.
+  Address start = page_allocator_->begin() + reserved_pages;
+  CHECK(IsAligned(start, kPageSize));
+  size_t size = page_allocator_->size() - reserved_pages;
+  Tagged_t start_offset = V8HeapCompressionScheme::CompressAny(start);
+  Tagged_t end_offset = V8HeapCompressionScheme::CompressAny(start + size);
+
+  // Check that the code region does not cross a heap-alignment boundary.
+  //
+  // The current compression scheme for instruction stream pointers guarantees
+  // that the code range does not cross the 4GB boundary. In case this changes
+  // we must find and exclude all pages that are projected into the r/o section
+  // of the compressed pointer space, taking into account that some of them
+  // might still be necessary for embedded builtins remapping.
+  //
+  // Crossing the boundary is identified by the end having a lower compressed
+  // address than the start. Let 'proj-range' be the code range projected into
+  // in the cyclic group modulo the v8 heap cage base alignment, then the
+  // following diagram shows a collision:
+  //
+  // V8Heap::base   r/o limit     ......                 CageBaseAlignment-1
+  //       |           |                                       |
+  //  ---------------------------------------------------------------------
+  //
+  // start_offset                 end_offset
+  //     |--------- proj-range -------|
+
+  CHECK(start_offset < end_offset || end_offset == 0);
+
+  if (start_offset < BasicMemoryChunk::kReadOnlyHeapLimit) {
+    // Code range start address is such that it collides with r/o space.
+    size_t interference_region_size =
+        BasicMemoryChunk::kReadOnlyHeapLimit - start_offset;
+    CHECK(page_allocator_->AllocatePagesAt(start, interference_region_size,
+                                           PageAllocator::kNoAccess));
+  }
+#endif
+
   return true;
 }
 

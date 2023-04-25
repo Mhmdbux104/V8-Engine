@@ -1011,8 +1011,7 @@ HeapEntry::Type V8HeapExplorer::GetSystemEntryType(HeapObject object) {
 
   // Maps in read-only space are for internal V8 data, not user-defined object
   // shapes.
-  if ((InstanceTypeChecker::IsMap(type) &&
-       !BasicMemoryChunk::FromHeapObject(object)->InReadOnlySpace()) ||
+  if ((InstanceTypeChecker::IsMap(type) && !object.InReadOnlySpace()) ||
       InstanceTypeChecker::IsDescriptorArray(type) ||
       InstanceTypeChecker::IsTransitionArray(type) ||
       InstanceTypeChecker::IsPrototypeInfo(type) ||

@@ -372,8 +372,8 @@ bool Heap::IsPendingAllocationInternal(HeapObject object) {
     return tp_heap_->IsPendingAllocation(object);
   }
 
+  if (object.InReadOnlySpace()) return false;
   BasicMemoryChunk* chunk = BasicMemoryChunk::FromHeapObject(object);
-  if (chunk->InReadOnlySpace()) return false;
 
   BaseSpace* base_space = chunk->owner();
   Address addr = object.address();

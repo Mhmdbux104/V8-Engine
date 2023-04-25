@@ -27,6 +27,16 @@
 namespace v8 {
 namespace internal {
 
+#if V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL
+namespace {
+// Only used during mksnapshot and tests to ensure r/o pages are allocated
+// up-front and at the start of the cage.
+static std::vector<ReadOnlyPage*>* pre_allocated_pages = nullptr;
+}  // namespace
+
+bool ReadOnlySpace::ForTesting::allow_create_pages_above_limit_ = false;
+#endif
+
 void CopyAndRebaseRoots(Address* src, Address* dst, Address new_base) {
   Address src_base =
       V8HeapCompressionScheme::GetPtrComprCageBaseAddress(src[0]);
@@ -299,7 +309,18 @@ ReadOnlySpace::ReadOnlySpace(Heap* heap)
 
 // Needs to be defined in the cc file to force the vtable to be emitted in
 // component builds.
-ReadOnlySpace::~ReadOnlySpace() = default;
+ReadOnlySpace::~ReadOnlySpace()
+#if V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL
+{
+  if (pre_allocated_pages) {
+    CHECK(pre_allocated_pages->empty());
+    delete pre_allocated_pages;
+    pre_allocated_pages = nullptr;
+  }
+}
+#else
+    = default;
+#endif
 
 void SharedReadOnlySpace::TearDown(MemoryAllocator* memory_allocator) {
   // SharedReadOnlySpaces do not tear down their own pages since they are either
@@ -314,6 +335,14 @@ void ReadOnlySpace::TearDown(MemoryAllocator* memory_allocator) {
   for (ReadOnlyPage* chunk : pages_) {
     memory_allocator->FreeReadOnlyPage(chunk);
   }
+#if V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL
+  if (pre_allocated_pages) {
+    CHECK_WITH_MSG(
+        pre_allocated_pages->empty(),
+        "This build created a smaller than normal read only space. If this is "
+        "expected decrease BasicMemoryChunk::kNumberOfReadOnlyPages.");
+  }
+#endif
   pages_.resize(0);
   accounting_stats_.Clear();
 }
@@ -321,6 +350,18 @@ void ReadOnlySpace::TearDown(MemoryAllocator* memory_allocator) {
 void ReadOnlySpace::DetachPagesAndAddToArtifacts(
     std::shared_ptr<ReadOnlyArtifacts> artifacts) {
   DCHECK(ReadOnlyHeap::IsReadOnlySpaceShared());
+
+#if V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL && DEBUG_BOOL
+  // Since different debug builds need differently sized r/o space we add some
+  // padding to the the total size. These padding pages must be added and
+  // preserved as part of the r/o space of debug builds.
+  if (pre_allocated_pages) {
+    while (!pre_allocated_pages->empty()) {
+      EnsureSpaceForAllocation(BasicMemoryChunk::kPageSize);
+      accounting_stats_.IncreaseAllocatedBytes(0, pages_.back());
+    }
+  }
+#endif  // V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL && DEBUG_BOOL
 
   Heap* heap = ReadOnlySpace::heap();
   // Without pointer compression in a per-Isolate cage, ReadOnlySpace pages are
@@ -548,12 +589,27 @@ void ReadOnlySpace::FreeLinearAllocationArea() {
   limit_ = kNullAddress;
 }
 
-void ReadOnlySpace::EnsurePage() {
-  if (pages_.empty()) EnsureSpaceForAllocation(1);
+ReadOnlyPage* ReadOnlySpace::AllocatePage() {
+  return heap()->memory_allocator()->AllocateReadOnlyPage(this);
+}
+
+void ReadOnlySpace::Initialize() {
+#if V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL
+  CHECK(!pre_allocated_pages);
+  pre_allocated_pages = new std::vector<ReadOnlyPage*>;
+  for (size_t i = 0; i < BasicMemoryChunk::kNumberOfReadOnlyPages; ++i) {
+    ReadOnlyPage* page = AllocatePage();
+    CHECK_EQ(page->address(),
+             V8HeapCompressionScheme::base() + i * BasicMemoryChunk::kPageSize);
+    pre_allocated_pages->push_back(page);
+  }
+#endif
+  CHECK(pages_.empty());
+  EnsureSpaceForAllocation(1);
   CHECK(!pages_.empty());
   // For all configurations where static roots are supported the read only roots
   // are currently allocated in the first page of the cage.
-  CHECK_IMPLIES(V8_STATIC_ROOTS_BOOL,
+  CHECK_IMPLIES(V8_STATIC_ROOTS_BOOL || V8_STATIC_ROOTS_GENERATION_BOOL,
                 heap_->isolate()->cage_base() == pages_.back()->address());
 }
 
@@ -566,8 +622,23 @@ void ReadOnlySpace::EnsureSpaceForAllocation(int size_in_bytes) {
 
   FreeLinearAllocationArea();
 
-  BasicMemoryChunk* chunk =
-      heap()->memory_allocator()->AllocateReadOnlyPage(this);
+  BasicMemoryChunk* chunk;
+#if V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL
+  if (!ForTesting::allow_create_pages_above_limit_) {
+    CHECK_WITH_MSG(
+        pre_allocated_pages && !pre_allocated_pages->empty(),
+        "This build created a bigger than normal read only space. If this is "
+        "expected increase BasicMemoryChunk::kNumberOfReadOnlyPages.");
+  }
+  if (pre_allocated_pages && !pre_allocated_pages->empty()) {
+    chunk = pre_allocated_pages->front();
+    pre_allocated_pages->erase(pre_allocated_pages->begin());
+  } else {
+    chunk = AllocatePage();
+  }
+#else
+  chunk = AllocatePage();
+#endif
   capacity_ += AreaSize();
 
   accounting_stats_.IncreaseCapacity(chunk->area_size());
@@ -657,12 +728,12 @@ AllocationResult ReadOnlySpace::AllocateRaw(int size_in_bytes,
              : AllocateRawUnaligned(size_in_bytes);
 }
 
-size_t ReadOnlyPage::ShrinkToHighWaterMark() {
+size_t ReadOnlyPage::ShrinkToHighWaterMark(Isolate* isolate) {
   // Shrink pages to high water mark. The water mark points either to a filler
   // or the area_end.
   HeapObject filler = HeapObject::FromAddress(HighWaterMark());
   if (filler.address() == area_end()) return 0;
-  CHECK(filler.IsFreeSpaceOrFiller());
+  CHECK(filler.IsFreeSpaceOrFiller(isolate));
   DCHECK_EQ(filler.address() + filler.Size(), area_end());
 
   size_t unused = RoundDown(static_cast<size_t>(area_end() - filler.address()),
@@ -681,7 +752,7 @@ size_t ReadOnlyPage::ShrinkToHighWaterMark() {
     heap()->memory_allocator()->PartialFreeMemory(
         this, address() + size() - unused, unused, area_end() - unused);
     if (filler.address() != area_end()) {
-      CHECK(filler.IsFreeSpaceOrFiller());
+      CHECK(filler.IsFreeSpaceOrFiller(isolate));
       CHECK_EQ(filler.address() + filler.Size(), area_end());
     }
   }
@@ -690,12 +761,13 @@ size_t ReadOnlyPage::ShrinkToHighWaterMark() {
 
 void ReadOnlySpace::ShrinkPages() {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return;
+
   BasicMemoryChunk::UpdateHighWaterMark(top_);
   heap()->CreateFillerObjectAt(top_, static_cast<int>(limit_ - top_));
 
   for (ReadOnlyPage* chunk : pages_) {
     DCHECK(chunk->IsFlagSet(Page::NEVER_EVACUATE));
-    size_t unused = chunk->ShrinkToHighWaterMark();
+    size_t unused = chunk->ShrinkToHighWaterMark(heap()->isolate());
     capacity_ -= unused;
     accounting_stats_.DecreaseCapacity(static_cast<intptr_t>(unused));
     AccountUncommitted(unused);
