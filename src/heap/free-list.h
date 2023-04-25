@@ -57,7 +57,7 @@ class FreeListCategory {
 
   // Relinks the category into the currently owning free list. Requires that the
   // category is currently unlinked.
-  void Relink(FreeList* owner);
+  void Relink(Page* page, FreeList* owner);
 
   void Free(Address address, size_t size_in_bytes, FreeMode mode,
             FreeList* owner);
@@ -131,6 +131,8 @@ class FreeListCategory {
 // categories would scatter allocation more.
 class FreeList {
  public:
+  using FreeListCategoryCallback = std::function<void(FreeListCategory*)>;
+
   // Creates a Freelist of the default class.
   V8_EXPORT_PRIVATE static FreeList* CreateFreeList();
   // Creates a Freelist for new space.
@@ -164,7 +166,7 @@ class FreeList {
   virtual void Reset();
 
   // Return the number of bytes available on the free list.
-  size_t Available() {
+  virtual size_t Available() {
     VerifyAvailable();
     return available_;
   }
@@ -189,12 +191,12 @@ class FreeList {
   int number_of_categories() { return number_of_categories_; }
   FreeListCategoryType last_category() { return last_category_; }
 
-  size_t wasted_bytes() { return wasted_bytes_; }
+  virtual size_t wasted_bytes() { return wasted_bytes_; }
 
   size_t min_block_size() const { return min_block_size_; }
 
-  template <typename Callback>
-  void ForAllFreeListCategories(FreeListCategoryType type, Callback callback) {
+  virtual void ForAllFreeListCategories(FreeListCategoryType type,
+                                        FreeListCategoryCallback callback) {
     FreeListCategory* current = categories_[type];
     while (current != nullptr) {
       FreeListCategory* next = current->next();
@@ -203,16 +205,15 @@ class FreeList {
     }
   }
 
-  template <typename Callback>
-  void ForAllFreeListCategories(Callback callback) {
+  virtual void ForAllFreeListCategories(FreeListCategoryCallback callback) {
     for (int i = kFirstCategory; i < number_of_categories(); i++) {
       ForAllFreeListCategories(static_cast<FreeListCategoryType>(i), callback);
     }
   }
 
-  virtual bool AddCategory(FreeListCategory* category);
-  virtual V8_EXPORT_PRIVATE void RemoveCategory(FreeListCategory* category);
-  void PrintCategories(FreeListCategoryType type);
+  virtual bool AddCategory(Page* page, FreeListCategory* category);
+  virtual V8_EXPORT_PRIVATE void RemoveCategory(Page* page,
+                                                FreeListCategory* category);
 
  protected:
   class FreeListCategoryIterator final {
@@ -384,8 +385,8 @@ class V8_EXPORT_PRIVATE FreeListManyCached : public FreeListMany {
 
   void Reset() override;
 
-  bool AddCategory(FreeListCategory* category) override;
-  void RemoveCategory(FreeListCategory* category) override;
+  bool AddCategory(Page* page, FreeListCategory* category) override;
+  void RemoveCategory(Page* page, FreeListCategory* category) override;
 
  protected:
   // Updates the cache after adding something in the category |cat|.
@@ -509,11 +510,89 @@ class FreeListManyCachedFastPath : public FreeListManyCachedFastPathBase {
       : FreeListManyCachedFastPathBase(SmallBlocksMode::kAllow) {}
 };
 
-class FreeListManyCachedFastPathForNewSpace
+class FreeListManyCachedFastPathForNewSpace final
     : public FreeListManyCachedFastPathBase {
  public:
   FreeListManyCachedFastPathForNewSpace()
       : FreeListManyCachedFastPathBase(SmallBlocksMode::kProhibit) {}
+
+  friend class FreeListManyCachedFastPathPrioritizeLocalityForNewSpace;
+};
+
+class FreeListManyCachedFastPathPrioritizeLocalityForNewSpace final
+    : public FreeListMany {
+ public:
+  FreeListManyCachedFastPathPrioritizeLocalityForNewSpace() {
+    DCHECK_EQ(most_recent_page_free_list_.min_block_size(),
+              other_used_pages_free_list_.min_block_size());
+    DCHECK_EQ(most_recent_page_free_list_.min_block_size(),
+              other_unused_pages_free_list_.min_block_size());
+    min_block_size_ = most_recent_page_free_list_.min_block_size();
+  }
+
+  size_t GuaranteedAllocatable(size_t maximum_freed) final {
+    DCHECK_EQ(most_recent_page_free_list_.GuaranteedAllocatable(maximum_freed),
+              other_used_pages_free_list_.GuaranteedAllocatable(maximum_freed));
+    DCHECK_EQ(
+        most_recent_page_free_list_.GuaranteedAllocatable(maximum_freed),
+        other_unused_pages_free_list_.GuaranteedAllocatable(maximum_freed));
+    return most_recent_page_free_list_.GuaranteedAllocatable(maximum_freed);
+  }
+
+  size_t Free(Address start, size_t size_in_bytes, FreeMode mode) final;
+
+  V8_WARN_UNUSED_RESULT FreeSpace Allocate(size_t size_in_bytes,
+                                           size_t* node_size,
+                                           AllocationOrigin origin) final;
+  void Reset() final {
+    most_recent_page_free_list_.Reset();
+    other_used_pages_free_list_.Reset();
+    other_unused_pages_free_list_.Reset();
+    most_recent_page_ = nullptr;
+  }
+
+  // Return the number of bytes available on the free list.
+  size_t Available() final {
+    most_recent_page_free_list_.VerifyAvailable();
+    other_used_pages_free_list_.VerifyAvailable();
+    other_unused_pages_free_list_.VerifyAvailable();
+    return most_recent_page_free_list_.Available() +
+           other_used_pages_free_list_.Available() +
+           other_unused_pages_free_list_.Available();
+  }
+
+  size_t wasted_bytes() final {
+    return most_recent_page_free_list_.wasted_bytes() +
+           other_used_pages_free_list_.wasted_bytes() +
+           other_unused_pages_free_list_.wasted_bytes();
+  }
+
+  void ForAllFreeListCategories(FreeListCategoryType type,
+                                FreeListCategoryCallback callback) final {
+    most_recent_page_free_list_.ForAllFreeListCategories(type, callback);
+    other_used_pages_free_list_.ForAllFreeListCategories(type, callback);
+    other_unused_pages_free_list_.ForAllFreeListCategories(type, callback);
+  }
+
+  void ForAllFreeListCategories(FreeListCategoryCallback callback) final {
+    most_recent_page_free_list_.ForAllFreeListCategories(callback);
+    other_used_pages_free_list_.ForAllFreeListCategories(callback);
+    other_unused_pages_free_list_.ForAllFreeListCategories(callback);
+  }
+
+  bool AddCategory(Page* page, FreeListCategory* category) final;
+  void RemoveCategory(Page* page, FreeListCategory* category) final;
+
+ private:
+  FreeListCategoryType SelectFreeListCategoryType(size_t size_in_bytes) final {
+    UNREACHABLE();
+  }
+  Page* GetPageForSize(size_t size_in_bytes) final { UNREACHABLE(); }
+
+  Page* most_recent_page_ = nullptr;
+  FreeListManyCachedFastPathForNewSpace most_recent_page_free_list_;
+  FreeListManyCachedFastPathForNewSpace other_used_pages_free_list_;
+  FreeListManyCachedFastPathForNewSpace other_unused_pages_free_list_;
 };
 
 // Uses FreeListManyCached if in the GC; FreeListManyCachedFastPath otherwise.
