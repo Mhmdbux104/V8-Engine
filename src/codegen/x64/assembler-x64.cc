@@ -3584,6 +3584,17 @@ BROADCASTSS(XMMRegister, L128)
 BROADCASTSS(YMMRegister, L256)
 #undef BROADCASTSS
 
+void Assembler::vperm2f128(YMMRegister dst, YMMRegister src1, YMMRegister src2,
+                           byte imm8) {
+  DCHECK(IsEnabled(AVX));
+  DCHECK(is_uint8(imm8));
+  EnsureSpace ensure_space(this);
+  emit_vex_prefix(dst, src1, src2, kL256, k66, k0F3A, kW0);
+  emit(0x06);
+  emit_sse_operand(dst, src2);
+  emit(imm8);
+}
+
 void Assembler::fma_instr(byte op, XMMRegister dst, XMMRegister src1,
                           XMMRegister src2, VectorLength l, SIMDPrefix pp,
                           LeadingOpcode m, VexW w) {

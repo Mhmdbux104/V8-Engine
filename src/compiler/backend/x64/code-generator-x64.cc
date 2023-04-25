@@ -4868,6 +4868,13 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ Andnps(dst, i.InputSimd128Register(1));
       break;
     }
+    case kX64Perm2F128: {
+      CpuFeatureScope avx_scope(masm(), AVX);
+      byte lane = i.InputInt8(2);
+      __ vperm2f128(i.OutputSimd256Register(), i.InputSimd256Register(0),
+                    i.InputSimd256Register(1), lane);
+      break;
+    }
     case kX64I8x16Swizzle: {
       __ I8x16Swizzle(i.OutputSimd128Register(), i.InputSimd128Register(0),
                       i.InputSimd128Register(1), kScratchDoubleReg,

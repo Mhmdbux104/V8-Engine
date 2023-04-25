@@ -1114,6 +1114,7 @@
   V(F32x8Lt)                       \
   V(F32x8Le)                       \
   V(S256Select)                    \
+  V(Perm2F128)                     \
   V(ExtractF128)
 
 #define VALUE_OP_LIST(V)     \
