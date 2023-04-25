@@ -1855,6 +1855,7 @@ Handle<WasmSuspenderObject> WasmSuspenderObject::New(Isolate* isolate) {
       isolate->factory()->NewSharedFunctionInfoForWasmResume(reject_data);
   Handle<JSObject> reject =
       Factory::JSFunctionBuilder{isolate, reject_sfi, context}.Build();
+  suspender->set_promise(*isolate->factory()->NewJSPromise());
   suspender->set_resume(*resume);
   suspender->set_reject(*reject);
   suspender->set_wasm_to_js_counter(0);
