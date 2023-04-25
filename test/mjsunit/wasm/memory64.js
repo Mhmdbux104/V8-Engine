@@ -194,8 +194,42 @@ function allowOOM(fn) {
   assertEquals(-1n, instance.exports.grow(1n << 32n));
   assertEquals(-1n, instance.exports.grow(1n << 33n));
   assertEquals(-1n, instance.exports.grow(1n << 63n));
-  assertEquals(-1n, instance.exports.grow(7n));  // Above the of 10.
+  assertEquals(-1n, instance.exports.grow(7n));  // Above the maximum of 10.
   assertEquals(4n, instance.exports.grow(6n));   // Just at the maximum of 10.
+})();
+
+(function TestGrow64_ToMemory() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  builder.addMemory64(1, 10, true);
+
+  // Grow memory and store the result in memory for inspection from JS.
+  builder.addFunction('grow', makeSig([kWasmI64], []))
+      .addBody([
+        kExprI64Const, 0,       // i64.const (offset for result)
+        kExprLocalGet, 0,       // local.get 0
+        kExprMemoryGrow, 0,     // memory.grow 0
+        kExprI64StoreMem, 3, 0  // store result to memory
+      ])
+      .exportFunc();
+
+  let instance = builder.instantiate();
+  function test_grow(arg, result_low, result_high) {
+    instance.exports.grow(arg);
+    let mem_u32_arr = new Uint32Array(instance.exports.memory.buffer);
+    assertEquals([result_high, result_low], [...mem_u32_arr.slice(0, 2)]);
+  }
+  let max_u32 = 0xffffffff;
+
+  test_grow(2n, 0, 1);
+  test_grow(1n, 0, 3);
+  test_grow(-1n, max_u32, max_u32);
+  test_grow(1n << 31n, max_u32, max_u32);
+  test_grow(1n << 32n, max_u32, max_u32);
+  test_grow(1n << 33n, max_u32, max_u32);
+  test_grow(1n << 63n, max_u32, max_u32);
+  test_grow(7n, max_u32, max_u32);  // Above the maximum of 10.
+  test_grow(6n, 0, 4);              // Just at the maximum of 10.
 })();
 
 (function TestBulkMemoryOperations() {
