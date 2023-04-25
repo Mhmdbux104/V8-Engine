@@ -435,6 +435,13 @@ namespace internal {
   CPP(ArrayBufferPrototypeTransfer)                                            \
   CPP(ArrayBufferPrototypeTransferToFixedLength)                               \
                                                                                \
+  /* AsyncContext */                                                           \
+  TFJ(AsyncContextConstructor, kJSArgcReceiverSlots, kReceiver)                \
+  TFJ(AsyncContextWrap, kJSArgcReceiverSlots + 1, kReceiver, kTarget)          \
+  TFJ(AsyncContextWrapped, kDontAdaptArgumentsSentinel)                        \
+  CPP(AsyncContextPrototypeRun)                                                \
+  CPP(AsyncContextPrototypeGetValue)                                           \
+                                                                               \
   /* AsyncFunction */                                                          \
   TFS(AsyncFunctionEnter, kClosure, kReceiver)                                 \
   TFS(AsyncFunctionReject, kAsyncFunctionObject, kReason)                      \

@@ -42,6 +42,7 @@
 #endif  // V8_INTL_SUPPORT
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
+#include "src/objects/js-async-context-inl.h"
 #include "src/objects/js-atomics-synchronization.h"
 #include "src/objects/js-iterator-helpers.h"
 #ifdef V8_INTL_SUPPORT
@@ -4998,6 +4999,34 @@ void Genesis::InitializeGlobal_harmony_rab_gsab() {
                       Builtin::kSharedArrayBufferPrototypeGetGrowable, false);
   SimpleInstallFunction(isolate(), shared_array_buffer_prototype, "grow",
                         Builtin::kSharedArrayBufferPrototypeGrow, 1, true);
+}
+
+void Genesis::InitializeGlobal_harmony_async_context() {
+  if (!v8_flags.harmony_async_context) return;
+  Factory* factory = isolate()->factory();
+  // -- A s y n c C o n t e x t
+  // #sec-asynccontext-objects
+  Handle<JSGlobalObject> global(native_context()->global_object(), isolate());
+  Handle<JSFunction> async_context_fun =
+      InstallFunction(isolate_, global, "AsyncContext", JS_ASYNC_CONTEXT_TYPE,
+                      JSAsyncContext::kHeaderSize, 0, factory->the_hole_value(),
+                      Builtin::kAsyncContextConstructor);
+  async_context_fun->shared().set_length(0);
+  async_context_fun->shared().DontAdaptArguments();
+
+  SimpleInstallFunction(isolate_, async_context_fun, "wrap",
+                        Builtin::kAsyncContextWrap, 1, true);
+
+  // Setup %AsyncContextPrototype%.
+  Handle<JSObject> prototype(
+      JSObject::cast(async_context_fun->instance_prototype()), isolate());
+
+  InstallToStringTag(isolate_, prototype, factory->AsyncContext_string());
+
+  SimpleInstallFunction(isolate_, prototype, "run",
+                        Builtin::kAsyncContextPrototypeRun, 0, false);
+  SimpleInstallFunction(isolate_, prototype, "getValue",
+                        Builtin::kAsyncContextPrototypeGetValue, 0, true);
 }
 
 void Genesis::InitializeGlobal_harmony_string_is_well_formed() {
