@@ -1588,7 +1588,7 @@ TEST(TestThatAlwaysSucceeds) {}
 
 TEST(TestThatAlwaysFails) {
   bool ArtificialFailure = false;
-  CHECK(ArtificialFailure);
+  CHECK_FOR_TESTING(ArtificialFailure);
 }
 
 int CountBuiltins() {
@@ -3859,6 +3859,8 @@ UNINITIALIZED_TEST(SnapshotCreatorAddData) {
   FreeCurrentEmbeddedBlob();
 }
 
+// TODO(v8:13945, olivf) Traps on official builds instead of failing.
+#if !defined(OFFICIAL_BUILD)
 TEST(SnapshotCreatorUnknownHandles) {
   DisableAlwaysOpt();
   v8::StartupData blob;
@@ -3883,6 +3885,7 @@ TEST(SnapshotCreatorUnknownHandles) {
   }
   delete[] blob.data;
 }
+#endif  // !defined(OFFICIAL_BUILD)
 
 UNINITIALIZED_TEST(SnapshotAccessorDescriptors) {
   const char* source1 =
