@@ -208,10 +208,11 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
   //     app/crashpad_win.cc?rcl=fd680447881449fba2edcf0589320e7253719212&l=204
   // for details.
   const size_t reserved_area = GetWritableReservedAreaSize();
+  const size_t reserved_pages = RoundUp(reserved_area, kPageSize);
   if (reserved_area > 0) {
-    CHECK_LE(reserved_area, kPageSize);
+    CHECK_LE(reserved_area, reserved_pages);
     // Exclude the reserved area from further allocations.
-    CHECK(page_allocator_->AllocatePagesAt(base(), kPageSize,
+    CHECK(page_allocator_->AllocatePagesAt(base(), reserved_pages,
                                            PageAllocator::kNoAccess));
     // Commit required amount of writable memory.
     if (!reservation()->SetPermissions(base(), reserved_area,
@@ -237,6 +238,56 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
         base, size, PageAllocator::kReadWriteExecute));
     CHECK(params.page_allocator->DiscardSystemPages(base, size));
   }
+
+#if V8_STATIC_READ_ONLY_HEAP_LIMIT_BOOL && V8_EXTERNAL_CODE_SPACE_BOOL
+  // The read only heap limit allows us to identify compressed addresses of read
+  // only objects. To prevent objects in code space (which has a different base)
+  // to be misidentified we reserve the part with conflicting addresses.
+
+  // Note, the following must use the heap compression scheme and not external
+  // code compression. We are interested in the interference when objects in
+  // code space are confused with heap pointers.
+  Address base = page_allocator_->begin() + reserved_pages;
+  CHECK(IsAligned(base, kPageSize));
+  size_t size = page_allocator_->size() - reserved_pages;
+  Tagged_t start_offset = V8HeapCompressionScheme::CompressAny(base);
+  Tagged_t end_offset = V8HeapCompressionScheme::CompressAny(base + size);
+  Address interference = 0;
+  size_t interference_size = 0;
+  if (start_offset < BasicMemoryChunk::kReadOnlyHeapLimit) {
+    // Code range start address is such that it collides with r/o space.
+    interference = base;
+    interference_size = BasicMemoryChunk::kReadOnlyHeapLimit - start_offset;
+  } else {
+    // Check that code range addresses do not colide with r/o space when they
+    // cross a heap-alignment boundary.
+    //
+    // Let 'proj-range' be the code range in the cyclic group modulo
+    // v8 heap cage base alignment, then the following diagram shows a
+    // collision:
+    //
+    // V8Heap::base   r/o limit     ......                 CageBaseAlignment-1
+    //       |           |                                       |
+    //  ---------------------------------------------------------------------
+    //
+    // start_offset                 end_offset
+    //     |--------- proj-range -------|
+    //
+    // This could happen in the future if code space compression is modified. In
+    // this case the interference must be set to the address `X` in code space,
+    // such that `V8HeapCompressionScheme::CompressAny(X) == 0` and
+    // `interference_size = end_offset < BasicMemoryChunk::kReadOnlyHeapLimit ?
+    //                        end_offset : BasicMemoryChunk::kReadOnlyHeapLimit`
+    CHECK(start_offset < end_offset);
+  }
+  if (interference) {
+    CHECK(IsAligned(interference, kPageSize));
+    CHECK(IsAligned(interference_size, kPageSize));
+    CHECK(page_allocator_->AllocatePagesAt(interference, interference_size,
+                                           PageAllocator::kNoAccess));
+  }
+#endif
+
   return true;
 }
 
