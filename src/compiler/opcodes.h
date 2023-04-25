@@ -1113,8 +1113,14 @@
   V(F32x8Ne)                       \
   V(F32x8Lt)                       \
   V(F32x8Le)                       \
+  V(ExtractF128)                   \
+  V(S256Zero)                      \
+  V(S256Not)                       \
+  V(S256And)                       \
+  V(S256Or)                        \
+  V(S256Xor)                       \
   V(S256Select)                    \
-  V(ExtractF128)
+  V(S256AndNot)
 
 #define VALUE_OP_LIST(V)     \
   COMMON_OP_LIST(V)          \
