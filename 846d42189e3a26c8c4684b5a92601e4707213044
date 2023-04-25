@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69b4e4fe_cf4a0316",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3084,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-04-25T14:59:01Z",
+      "side": 0,
+      "message": "Drive-by cleanup: the instance is not used after this, so we don\u0027t need to spill it. In fact the instance register could have been clobbered by the wasm function call already, so this wouldn\u0027t be correct anyway.",
+      "revId": "846d42189e3a26c8c4684b5a92601e4707213044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41eef621_88557cbf",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4286,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-04-25T14:59:01Z",
+      "side": 0,
+      "message": "Drive-by cleanup: the context register already holds the context, so we don\u0027t need to clear it.",
+      "revId": "846d42189e3a26c8c4684b5a92601e4707213044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
