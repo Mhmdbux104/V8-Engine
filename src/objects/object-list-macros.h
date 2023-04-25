@@ -130,6 +130,7 @@ class ZoneForwardList;
   V(JSArrayBuffer)                              \
   V(JSArrayBufferView)                          \
   V(JSArrayIterator)                            \
+  V(JSAsyncContext)                             \
   V(JSAsyncFromSyncIterator)                    \
   V(JSAsyncFunctionObject)                      \
   V(JSAsyncGeneratorObject)                     \

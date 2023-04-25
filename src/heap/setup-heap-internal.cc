@@ -1235,6 +1235,13 @@ void Heap::CreateInitialMutableObjects() {
 
   // Create internal SharedFunctionInfos.
 
+  // AsyncContext:
+  {
+    Handle<SharedFunctionInfo> info =
+        CreateSharedFunctionInfo(isolate_, Builtin::kAsyncContextWrapped, 0);
+    set_async_context_wrapped_function_shared_sfi(*info);
+  }
+
   // Async functions:
   {
     Handle<SharedFunctionInfo> info = CreateSharedFunctionInfo(
