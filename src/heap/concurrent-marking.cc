@@ -150,7 +150,7 @@ class ConcurrentMarkingVisitor final
 
   template <typename T>
   static V8_INLINE T Cast(HeapObject object) {
-    return T::cast(object);
+    return ConcurrentVisitorCastHelper<T>::Cast(object);
   }
 
   // Implements ephemeron semantics: Marks value if key is already reachable.
