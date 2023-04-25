@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bdb6599_eae12f1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-25T09:43:37Z",
+      "side": 1,
+      "message": "Thanks for bearing with me 😊\n\nActually, since the new stuff is in code-range.cc it makes more sense for Igor to review that part. So, Igor PTAL at the diff Patchset4...HEAD.\n\nAfter that is sorted I\u0027ll ping the others again to stamp the rest.",
+      "revId": "4be9ce454423252c0cd37c35699e36f93d79eac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
