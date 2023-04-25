@@ -6562,6 +6562,13 @@ CodeStubAssembler::IsNumberStringPrototypeNoReplaceProtectorCellInvalid() {
   return TaggedEqual(cell_value, invalid);
 }
 
+TNode<BoolT> CodeStubAssembler::IsToPrimitiveProtectorCellInvalid() {
+  TNode<Smi> invalid = SmiConstant(Protectors::kProtectorInvalid);
+  TNode<PropertyCell> cell = ToPrimitiveProtectorConstant();
+  TNode<Object> cell_value = LoadObjectField(cell, PropertyCell::kValueOffset);
+  return TaggedEqual(cell_value, invalid);
+}
+
 TNode<BoolT> CodeStubAssembler::IsPrototypeInitialArrayPrototype(
     TNode<Context> context, TNode<Map> map) {
   const TNode<NativeContext> native_context = LoadNativeContext(context);
@@ -8287,6 +8294,42 @@ TNode<Number> CodeStubAssembler::ToLength_Inline(TNode<Context> context,
   return Select<Number>(
       TaggedIsSmi(input), [=] { return SmiMax(CAST(input), smi_zero); },
       [=] { return CAST(CallBuiltin(Builtin::kToLength, context, input)); });
+}
+
+TNode<BoolT> CodeStubAssembler::NeedToLookupToPrimitive(
+    TNode<Context> context, TNode<HeapObject> object) {
+  Label out(this);
+  TVARIABLE(BoolT, var_result, Int32TrueConstant());
+  TNode<Map> map = LoadMap(object);
+  TNode<Int32T> instance_type = LoadMapInstanceType(map);
+  GotoIf(InstanceTypeEqual(instance_type, JS_DATE_TYPE), &out);
+  GotoIf(InstanceTypeEqual(instance_type, JS_SPECIAL_API_OBJECT_TYPE), &out);
+  GotoIf(IsToPrimitiveProtectorCellInvalid(), &out);
+  GotoIf(TaggedEqual(GetConstructor(map),
+                     LoadContextElement(LoadNativeContext(context),
+                                        Context::SYMBOL_FUNCTION_INDEX)),
+         &out);
+
+  TVARIABLE(Map, var_object_map, LoadMap(object));
+  Label loop(this, &var_object_map), if_false(this);
+  Goto(&loop);
+  BIND(&loop);
+  {
+    TNode<Map> object_map = var_object_map.value();
+    GotoIf(InstanceTypeEqual(LoadMapInstanceType(object_map), JS_PROXY_TYPE),
+           &out);
+    TNode<HeapObject> object_prototype = LoadMapPrototype(object_map);
+    GotoIf(IsNull(object_prototype), &if_false);
+    var_object_map = LoadMap(object_prototype);
+    Goto(&loop);
+  }
+
+  BIND(&if_false);
+  var_result = Int32FalseConstant();
+  Goto(&out);
+
+  BIND(&out);
+  return var_result.value();
 }
 
 TNode<Object> CodeStubAssembler::OrdinaryToPrimitive(
