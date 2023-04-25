@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec0ff57_15560ec4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-25T13:14:21Z",
+      "side": 1,
+      "message": "PTAL,\n\nafter some offline discussion with Igor the static heap limit is now also enabled in debug builds. This caused some ripple effects and I had to fix 1-2 things. Additionally, as a drive-by, I changed some places where we get the memory chunk from the object for performance reason back to checking the object directly.",
+      "revId": "4be9ce454423252c0cd37c35699e36f93d79eac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d6adfb4_2efbe5ff",
@@ -31,6 +48,24 @@
       "writtenOn": "2023-04-25T10:54:53Z",
       "side": 1,
       "message": "This implementation doesn\u0027t seem to require heap synchronization and can be moved above `#ifdef THREAD_SANITIZER`.",
+      "revId": "4be9ce454423252c0cd37c35699e36f93d79eac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db8ffa36_37870d35",
+        "filename": "src/heap/basic-memory-chunk.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-25T13:14:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4d6adfb4_2efbe5ff",
       "revId": "4be9ce454423252c0cd37c35699e36f93d79eac5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f79da1c_1fe28876",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-25T13:14:21Z",
+      "side": 1,
+      "message": "ah, yeah, that was an accidental addition.",
+      "parentUuid": "c52aa6b2_07e7e889",
+      "revId": "4be9ce454423252c0cd37c35699e36f93d79eac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1a41d60_a19625a2",
@@ -69,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee9c3aa_59903874",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-25T13:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1a41d60_a19625a2",
+      "revId": "4be9ce454423252c0cd37c35699e36f93d79eac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0533e16f_ed6e2fd0",
@@ -82,6 +153,30 @@
       "writtenOn": "2023-04-25T10:54:53Z",
       "side": 1,
       "message": "Maybe `ro_space_projection_start`/`_size` ?",
+      "range": {
+        "startLine": 257,
+        "startChar": 10,
+        "endLine": 257,
+        "endChar": 22
+      },
+      "revId": "4be9ce454423252c0cd37c35699e36f93d79eac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb78e08f_9e406c67",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-25T13:14:21Z",
+      "side": 1,
+      "message": "it\u0027s not the projection. it\u0027s the original point in code space. but removed anyway due to other comments.",
+      "parentUuid": "0533e16f_ed6e2fd0",
       "range": {
         "startLine": 257,
         "startChar": 10,
@@ -115,6 +210,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f174eca8_a4c4b2e2",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-25T13:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "673c3f65_5a07d24f",
+      "range": {
+        "startLine": 264,
+        "startChar": 46,
+        "endLine": 264,
+        "endChar": 52
+      },
+      "revId": "4be9ce454423252c0cd37c35699e36f93d79eac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61d89bb1_9b61c98e",
@@ -128,6 +247,30 @@
       "writtenOn": "2023-04-25T10:54:53Z",
       "side": 1,
       "message": "It\u0027s going to be slightly more complex than this. We should also ensure that we don\u0027t exclude the region that might be necessary for remapped builtins...\n\nHow about simplifying the whole comment for now:\n```\n// Current compression scheme for instruction stream pointers guarantees that\n// the code range does not cross the 4GB boundary. Ensure that it\u0027s still the\n// case. Otherwise we must exclude the those pages taking into account that\n// some of them might still be necessary for embedded builtins remapping.\n```\nI think the most generic solution would be to add functionality to BoundedPageAllocator to exclude given region taking into account that some parts of it might already be allocated. Then we could call it after the builtins remapping is done. See BoundedPageAllocator::ReserveForSharedMemoryMapping().",
+      "range": {
+        "startLine": 278,
+        "startChar": 78,
+        "endLine": 283,
+        "endChar": 78
+      },
+      "revId": "4be9ce454423252c0cd37c35699e36f93d79eac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "280b7f26_38bb4ed4",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-25T13:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61d89bb1_9b61c98e",
       "range": {
         "startLine": 278,
         "startChar": 78,
@@ -155,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ced8d7_7ab6467d",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-25T13:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "989f7621_6debcdb2",
+      "revId": "4be9ce454423252c0cd37c35699e36f93d79eac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8687f4d_ae4f35d4",
@@ -174,6 +335,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c9b25af_310a10f1",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-25T13:14:21Z",
+      "side": 1,
+      "message": "I find the check at page allocation more robust. and as long as we keep that one I see no reason to not also rely on it for checking the page. it might be not as hot now. but this whole CL is a marginal improvement. so if we start not fully relying on it, then maybe better not do it at all...",
+      "parentUuid": "c8687f4d_ae4f35d4",
+      "revId": "4be9ce454423252c0cd37c35699e36f93d79eac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2843010e_f034cd25",
         "filename": "src/heap/memory-allocator.cc",
         "patchSetId": 11
@@ -185,6 +364,24 @@
       "writtenOn": "2023-04-25T10:54:53Z",
       "side": 1,
       "message": "This machinery might not be necessary if we keep `InReadOnlySpace()` implementations unmodified.",
+      "revId": "4be9ce454423252c0cd37c35699e36f93d79eac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d08d8591_dad7df66",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-25T13:14:21Z",
+      "side": 1,
+      "message": "I would like to keep this check in place because it is the only one not too hot to keep enabled in release. actually it is the one that caught the issue with the conflicting addresses. And as long as we somehow rely on the heap limit (be it in InReadOnlySpace or in IsReadOnlyObject) we better ensure that no non read only page is allocated here.",
+      "parentUuid": "2843010e_f034cd25",
       "revId": "4be9ce454423252c0cd37c35699e36f93d79eac5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
