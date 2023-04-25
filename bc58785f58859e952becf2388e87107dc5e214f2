@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "293b95d6_4ce3e4b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-04-25T14:31:28Z",
+      "side": 1,
+      "message": "Thibaud: PTAL.\nAndreas, Clemens, Emanuel: FYI after offline discussion.",
+      "revId": "bc58785f58859e952becf2388e87107dc5e214f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d4ee10_caf9a921",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3918,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-04-25T14:31:28Z",
+      "side": 1,
+      "message": "I simply chose the next power of two.\n\nAdditional data: I locally compiled all binaries from our benchmarks and from prior bug reports on regalloc performance with this change. Only about 50 functions switch from mid-tier to top-tier due to this, and for most of them, compile time is still \u003c100ms, or at least within 2x of the mid-tier allocator. There is only a single function where we go from ~64ms to ~500ms compile time, so I think this should be fine.",
+      "revId": "bc58785f58859e952becf2388e87107dc5e214f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
