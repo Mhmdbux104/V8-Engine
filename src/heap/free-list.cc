@@ -82,7 +82,7 @@ void FreeListCategory::Free(Address start, size_t size_in_bytes, FreeMode mode,
     if (is_linked(owner)) {
       owner->IncreaseAvailableBytes(size_in_bytes);
     } else {
-      owner->AddCategory(this);
+      owner->AddCategory(Page::FromHeapObject(free_space), this);
     }
   }
 }
@@ -101,9 +101,9 @@ void FreeListCategory::RepairFreeList(Heap* heap) {
   }
 }
 
-void FreeListCategory::Relink(FreeList* owner) {
+void FreeListCategory::Relink(Page* page, FreeList* owner) {
   DCHECK(!is_linked(owner));
-  owner->AddCategory(this);
+  owner->AddCategory(page, this);
 }
 
 // ------------------------------------------------
@@ -112,7 +112,7 @@ void FreeListCategory::Relink(FreeList* owner) {
 FreeList* FreeList::CreateFreeList() { return new FreeListManyCachedOrigin(); }
 
 FreeList* FreeList::CreateFreeListForNewSpace() {
-  return new FreeListManyCachedFastPathForNewSpace();
+  return new FreeListManyCachedFastPathPrioritizeLocalityForNewSpace();
 }
 
 FreeSpace FreeList::TryFindNodeIn(FreeListCategoryType type,
@@ -125,7 +125,7 @@ FreeSpace FreeList::TryFindNodeIn(FreeListCategoryType type,
     VerifyAvailable();
   }
   if (category->is_empty()) {
-    RemoveCategory(category);
+    RemoveCategory(Page::FromHeapObject(node), category);
   }
   return node;
 }
@@ -142,7 +142,7 @@ FreeSpace FreeList::SearchForNodeInList(FreeListCategoryType type,
       DecreaseAvailableBytes(*node_size);
       VerifyAvailable();
       if (current->is_empty()) {
-        RemoveCategory(current);
+        RemoveCategory(Page::FromHeapObject(node), current);
       }
       return node;
     }
@@ -246,8 +246,8 @@ void FreeListManyCached::Reset() {
   FreeListMany::Reset();
 }
 
-bool FreeListManyCached::AddCategory(FreeListCategory* category) {
-  bool was_added = FreeList::AddCategory(category);
+bool FreeListManyCached::AddCategory(Page* page, FreeListCategory* category) {
+  bool was_added = FreeList::AddCategory(page, category);
 
   // Updating cache
   if (was_added) {
@@ -261,8 +261,9 @@ bool FreeListManyCached::AddCategory(FreeListCategory* category) {
   return was_added;
 }
 
-void FreeListManyCached::RemoveCategory(FreeListCategory* category) {
-  FreeList::RemoveCategory(category);
+void FreeListManyCached::RemoveCategory(Page* page,
+                                        FreeListCategory* category) {
+  FreeList::RemoveCategory(page, category);
 
   // Updating cache
   int type = category->type_;
@@ -422,6 +423,53 @@ FreeSpace FreeListManyCachedOrigin::Allocate(size_t size_in_bytes,
   }
 }
 
+// ----------------------------------------------------------------------------
+// FreeListManyCachedFastPathPrioritizeLocalityForNewSpace implementation
+
+FreeSpace FreeListManyCachedFastPathPrioritizeLocalityForNewSpace::Allocate(
+    size_t size_in_bytes, size_t* node_size, AllocationOrigin origin) {
+  if (most_recent_page_) {
+    FreeSpace node =
+        most_recent_page_free_list_.Allocate(size_in_bytes, node_size, origin);
+    if (!node.is_null()) {
+      DCHECK_EQ(most_recent_page_, Page::FromHeapObject(node));
+      return node;
+    }
+  }
+  FreeSpace node =
+      other_pages_free_list_.Allocate(size_in_bytes, node_size, origin);
+  Page* current_page = Page::FromHeapObject(node);
+  if (most_recent_page_) {
+    DCHECK_NE(most_recent_page_, current_page);
+    most_recent_page_->ForAllFreeListCategories(
+        [this](FreeListCategory* category) {
+          if (category->is_empty()) return;
+          most_recent_page_free_list_.RemoveCategory(most_recent_page_,
+                                                     category);
+          other_pages_free_list_.AddCategory(most_recent_page_, category);
+        });
+  }
+  if (current_page) {
+    current_page->ForAllFreeListCategories(
+        [this, current_page](FreeListCategory* category) {
+          if (category->is_empty()) return;
+          other_pages_free_list_.RemoveCategory(current_page, category);
+          most_recent_page_free_list_.AddCategory(current_page, category);
+        });
+  }
+  most_recent_page_ = current_page;
+  return node;
+}
+
+size_t FreeListManyCachedFastPathPrioritizeLocalityForNewSpace::Free(
+    Address start, size_t size_in_bytes, FreeMode mode) {
+  if (Page::FromAddress(start) == most_recent_page_) {
+    return most_recent_page_free_list_.Free(start, size_in_bytes, mode);
+  } else {
+    return other_pages_free_list_.Free(start, size_in_bytes, mode);
+  }
+}
+
 // ------------------------------------------------
 // Generic FreeList methods (non alloc/free related)
 
@@ -437,11 +485,12 @@ void FreeList::Reset() {
 
 size_t FreeList::EvictFreeListItems(Page* page) {
   size_t sum = 0;
-  page->ForAllFreeListCategories([this, &sum](FreeListCategory* category) {
-    sum += category->available();
-    RemoveCategory(category);
-    category->Reset(this);
-  });
+  page->ForAllFreeListCategories(
+      [this, page, &sum](FreeListCategory* category) {
+        sum += category->available();
+        RemoveCategory(page, category);
+        category->Reset(this);
+      });
   return sum;
 }
 
@@ -450,7 +499,7 @@ void FreeList::RepairLists(Heap* heap) {
       [heap](FreeListCategory* category) { category->RepairFreeList(heap); });
 }
 
-bool FreeList::AddCategory(FreeListCategory* category) {
+bool FreeList::AddCategory(Page* page, FreeListCategory* category) {
   FreeListCategoryType type = category->type_;
   DCHECK_LT(type, number_of_categories_);
   FreeListCategory* top = categories_[type];
@@ -469,7 +518,7 @@ bool FreeList::AddCategory(FreeListCategory* category) {
   return true;
 }
 
-void FreeList::RemoveCategory(FreeListCategory* category) {
+void FreeList::RemoveCategory(Page* page, FreeListCategory* category) {
   FreeListCategoryType type = category->type_;
   DCHECK_LT(type, number_of_categories_);
   FreeListCategory* top = categories_[type];
@@ -490,17 +539,6 @@ void FreeList::RemoveCategory(FreeListCategory* category) {
   }
   category->set_next(nullptr);
   category->set_prev(nullptr);
-}
-
-void FreeList::PrintCategories(FreeListCategoryType type) {
-  FreeListCategoryIterator it(this, type);
-  PrintF("FreeList[%p, top=%p, %d] ", static_cast<void*>(this),
-         static_cast<void*>(categories_[type]), type);
-  while (it.HasNext()) {
-    FreeListCategory* current = it.Next();
-    PrintF("%p -> ", static_cast<void*>(current));
-  }
-  PrintF("null\n");
 }
 
 size_t FreeListCategory::SumFreeList() {
