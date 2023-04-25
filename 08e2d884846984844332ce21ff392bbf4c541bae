@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0369d9_c8b05f60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-04-25T10:59:00Z",
+      "side": 1,
+      "message": "Ptal, the diff is in PS2.\n\nThe CL is still dependent on the V8 roll + the Blink CL.",
+      "revId": "08e2d884846984844332ce21ff392bbf4c541bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
