@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7e77507_1ab4e536",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-25T09:29:50Z",
+      "side": 1,
+      "message": "ptal, I moved the DCHECK. Young LO objects are promoted after we record the ephemerons. Reordering would introduce more overhead here I think.",
+      "revId": "32913ab408f522ee268198262e496d6a0da12468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
