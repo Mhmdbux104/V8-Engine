@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "474ad8c3_49baeeb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2023-04-25T03:52:42Z",
+      "side": 1,
+      "message": "Hi Deepti, the CL is rebased, PTAL, Thanks!",
+      "revId": "cbdb68722402053b13795d42cb4fc5eb9c1959b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

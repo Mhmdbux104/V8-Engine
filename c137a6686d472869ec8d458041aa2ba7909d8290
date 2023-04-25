@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25c29faf_c96fdaa7",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4380,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2023-04-25T03:52:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c1bb430_cd533381",
+      "revId": "c137a6686d472869ec8d458041aa2ba7909d8290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2173aef8_5fa2e22e",
@@ -89,6 +107,30 @@
       "side": 1,
       "message": "edit:\n\n    CHECK_EQ(output[i], (v1[i] \u0026 output[i] | v2[i] \u0026 ~output[i]));",
       "parentUuid": "2173aef8_5fa2e22e",
+      "range": {
+        "startLine": 1168,
+        "startChar": 0,
+        "endLine": 1175,
+        "endChar": 0
+      },
+      "revId": "c137a6686d472869ec8d458041aa2ba7909d8290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bccdd46_2c0b640f",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2023-04-25T03:52:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a198d0a_d21f2764",
       "range": {
         "startLine": 1168,
         "startChar": 0,
