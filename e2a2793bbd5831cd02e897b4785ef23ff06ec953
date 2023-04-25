@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cd8373a_747a9ba4",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5888,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-25T13:36:11Z",
+      "side": 1,
+      "message": "We missed a check for young gen here which meant that we would remove wrong entries from the map.",
+      "range": {
+        "startLine": 5888,
+        "startChar": 10,
+        "endLine": 5888,
+        "endChar": 38
+      },
+      "revId": "e2a2793bbd5831cd02e897b4785ef23ff06ec953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
