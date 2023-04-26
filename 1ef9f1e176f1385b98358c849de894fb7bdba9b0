@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ed5e85c_ffe463d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-26T10:44:41Z",
+      "side": 1,
+      "message": "Could you please check this is compatible with the extended RO lifetime at crrev.com/c/4440686? As mentioned in the comment below, I\u0027m hoping to make RO space extensible in custom snapshots as well.",
+      "revId": "1ef9f1e176f1385b98358c849de894fb7bdba9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24fd076a_01446c9c",
+        "filename": "src/heap/basic-memory-chunk.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-26T10:44:41Z",
+      "side": 1,
+      "message": "Could we put this in a generated file? With obj size differences between platforms and configs, and RO heap contents likewise differing, I\u0027d like to avoid having to update manually here.\n\nAlso note I\u0027d like to have custom snapshots like v8_context_snapshot extend RO space in the near future - a fixed limit doesn\u0027t work at all then.\n\nSuggestion: could we conservatively reserve, say 10 or 20 RO pages, enough that custom snapshots won\u0027t exceed this limit?",
+      "revId": "1ef9f1e176f1385b98358c849de894fb7bdba9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e6f2b0_e0ec168a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3219,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-26T10:44:41Z",
+      "side": 1,
+      "message": "outside",
+      "revId": "1ef9f1e176f1385b98358c849de894fb7bdba9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
