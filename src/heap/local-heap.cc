@@ -372,6 +372,7 @@ void LocalHeap::SleepInSafepoint() {
   CHECK(old_state.IsSafepointRequested());
   CHECK_IMPLIES(old_state.IsCollectionRequested(), is_main_thread());
 
+  if (is_main_thread()) heap()->stack().SetMarkerToCurrentStackPosition();
   heap_->safepoint()->WaitInSafepoint();
 
   base::Optional<IgnoreLocalGCRequests> ignore_gc_requests;
