@@ -21,7 +21,7 @@ CompressedObjectSlot::CompressedObjectSlot(Object* object)
     : SlotBase(reinterpret_cast<Address>(&object->ptr_)) {}
 
 bool CompressedObjectSlot::contains_value(Address raw_value) const {
-  AtomicTagged_t value = AsAtomicTagged::Relaxed_Load(location());
+  Tagged_t value = *location();
   return static_cast<uint32_t>(value) ==
          static_cast<uint32_t>(static_cast<Tagged_t>(raw_value));
 }
