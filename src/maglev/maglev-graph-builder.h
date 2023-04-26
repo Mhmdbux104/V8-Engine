@@ -195,6 +195,10 @@ struct FastLiteralField {
   if (result.IsDoneWithAbort()) {         \
     return ReduceResult::DoneWithAbort(); \
   }
+#define RETURN_VOID_IF_ABORT(result) \
+  if (result.IsDoneWithAbort()) {    \
+    return;                          \
+  }
 
 enum class ToNumberHint {
   kDisallowToNumber,
@@ -1479,6 +1483,18 @@ class MaglevGraphBuilder {
   void BuildCallFromRegisterList(ConvertReceiverMode receiver_mode);
   void BuildCallFromRegisters(int argc_count,
                               ConvertReceiverMode receiver_mode);
+
+  ValueNode* BuildGenericConstruct(
+      ValueNode* target, ValueNode* new_target, ValueNode* context,
+      const CallArguments& args,
+      const compiler::FeedbackSource& feedback_source =
+          compiler::FeedbackSource());
+  ReduceResult ReduceConstruct(compiler::HeapObjectRef feedback_target,
+                               ValueNode* target, ValueNode* new_target,
+                               CallArguments& args);
+  void BuildConstruct(ValueNode* target, ValueNode* new_target,
+                      CallArguments& args,
+                      compiler::FeedbackSource& feedback_source);
 
   ReduceResult TryBuildScriptContextStore(
       const compiler::GlobalAccessFeedback& global_access_feedback);

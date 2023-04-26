@@ -132,6 +132,11 @@ class MaxCallDepthProcessor {
             deopt_frame->as_interpreted().unit().register_count());
         return info.frame_size_in_bytes();
       }
+      case DeoptFrame::FrameType::kConstructStubFrame: {
+        auto info = ConstructStubFrameInfo::Conservative(
+            deopt_frame->as_construct_stub().arguments().length());
+        return info.frame_size_in_bytes();
+      }
       case DeoptFrame::FrameType::kInlinedArgumentsFrame: {
         return static_cast<int>(
             deopt_frame->as_inlined_arguments().arguments().size() -
