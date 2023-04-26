@@ -457,7 +457,7 @@ class FastCApiObject {
                                           bool should_fallback, int32_t arg_i32,
                                           FastApiCallbackOptions& options) {
     // This should never be called
-    UNREACHABLE();
+    UNREACHABLE_REACHED_IN_TESTS();
   }
 
 #ifdef V8_USE_SIMULATOR_WITH_GENERIC_C_CALLS

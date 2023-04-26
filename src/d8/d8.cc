@@ -5644,7 +5644,7 @@ void d8_sigterm_handler(int signal, siginfo_t* info, void* context) {
   if (signal == SIGTERM) {
     FATAL("d8: Received SIGTERM signal (likely due to a TIMEOUT)\n");
   } else {
-    UNREACHABLE();
+    UNREACHABLE_REACHED_IN_TESTS();
   }
 }
 #endif  // V8_OS_POSIX

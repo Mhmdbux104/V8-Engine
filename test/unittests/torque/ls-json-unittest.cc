@@ -102,7 +102,9 @@ TEST(LanguageServerJson, TestJsonObjects) {
 // TODO(almuthanna): These tests were skipped because they cause a crash when
 // they are ran on Fuchsia. This issue should be solved later on
 // Ticket: https://crbug.com/1028617
-#if !defined(V8_OS_WIN) && !defined(V8_TARGET_OS_FUCHSIA)
+// Official builds never support exceptions (see v8:13945).
+#if !defined(V8_OS_WIN) && !defined(V8_TARGET_OS_FUCHSIA) && \
+    !defined(OFFICIAL_BUILD)
 using ::testing::HasSubstr;
 TEST(LanguageServerJson, ParserError) {
   JsonParserResult result = ParseJson("{]");

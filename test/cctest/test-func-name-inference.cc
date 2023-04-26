@@ -86,7 +86,7 @@ static void CheckFunctionName(v8::Local<v8::Script> script,
       shared_func_info->inferred_name().ToCString();
   i::PrintF("expected: %s, found: %s\n", ref_inferred_name,
             inferred_name.get());
-  CHECK_EQ(0, strcmp(ref_inferred_name, inferred_name.get()));
+  CHECK_FOR_TESTING(strcmp(ref_inferred_name, inferred_name.get()) == 0);
 }
 
 

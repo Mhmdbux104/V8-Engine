@@ -335,7 +335,8 @@ TEST(Torque, TypeDeclarationOrder) {
 // TODO(almuthanna): These tests were skipped because they cause a crash when
 // they are ran on Fuchsia. This issue should be solved later on
 // Ticket: https://crbug.com/1028617
-#if !defined(V8_TARGET_OS_FUCHSIA)
+// Official builds never support exceptions (see v8:13945).
+#if !defined(V8_TARGET_OS_FUCHSIA) && !defined(OFFICIAL_BUILD)
 TEST(Torque, ConditionalFields) {
   // This class should throw alignment errors if @if decorators aren't
   // working.
@@ -418,7 +419,8 @@ TEST(Torque, UnderscorePrefixSilencesUnusedWarning) {
 // TODO(almuthanna): This test was skipped because it causes a crash when it is
 // ran on Fuchsia. This issue should be solved later on
 // Ticket: https://crbug.com/1028617
-#if !defined(V8_TARGET_OS_FUCHSIA)
+// Official builds never support exceptions (see v8:13945).
+#if !defined(V8_TARGET_OS_FUCHSIA) && !defined(OFFICIAL_BUILD)
 TEST(Torque, UsingUnderscorePrefixedIdentifierError) {
   ExpectFailingCompilation(R"(
     @export macro Foo(y: Smi): void {
@@ -473,7 +475,8 @@ TEST(Torque, NoUnusedWarningForVariablesOnlyUsedInDchecks) {
 // TODO(almuthanna): This test was skipped because it causes a crash when it is
 // ran on Fuchsia. This issue should be solved later on
 // Ticket: https://crbug.com/1028617
-#if !defined(V8_TARGET_OS_FUCHSIA)
+// Official builds never support exceptions (see v8:13945).
+#if !defined(V8_TARGET_OS_FUCHSIA) && !defined(OFFICIAL_BUILD)
 TEST(Torque, ImportNonExistentFile) {
   ExpectFailingCompilation(R"(import "foo/bar.tq")",
                            HasSubstr("File 'foo/bar.tq' not found."));
@@ -618,6 +621,8 @@ TEST(Torque, SpecializationRequesters) {
 }
 #endif
 
+// Official builds never support exceptions (see v8:13945).
+#if !defined(OFFICIAL_BUILD)
 TEST(Torque, Enums) {
   ExpectSuccessfulCompilation(R"(
     extern enum MyEnum {
@@ -634,6 +639,7 @@ TEST(Torque, Enums) {
   )",
                            HasSubstr("unexpected token \"}\""));
 }
+#endif
 
 TEST(Torque, EnumInTypeswitch) {
   ExpectSuccessfulCompilation(R"(

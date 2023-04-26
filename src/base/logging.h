@@ -25,10 +25,17 @@ V8_BASE_EXPORT V8_NOINLINE void V8_Dcheck(const char* file, int line,
 [[noreturn]] PRINTF_FORMAT(3, 4) V8_BASE_EXPORT V8_NOINLINE
     void V8_Fatal(const char* file, int line, const char* format, ...);
 #define FATAL(...) V8_Fatal(__FILE__, __LINE__, __VA_ARGS__)
+#define FATAL_FOR_TESTING(...) FATAL(__VA_ARGS__)
 
 #else
 [[noreturn]] PRINTF_FORMAT(1, 2) V8_BASE_EXPORT V8_NOINLINE
     void V8_Fatal(const char* format, ...);
+
+// The following can be used instead of FATAL() to preserve the error message
+// even in official builds. Please only use this within test code.
+// See v8:13945.
+#define FATAL_FOR_TESTING(...) V8_Fatal(__VA_ARGS__)
+
 #if !defined(OFFICIAL_BUILD)
 // In non-official release, include full error message, but drop file & line
 // numbers. It saves binary size to drop the |file| & |line| as opposed to just
@@ -54,6 +61,8 @@ constexpr const char* kUnreachableCodeMessage = "unreachable code";
 
 #define UNIMPLEMENTED() FATAL(::v8::base::kUnimplementedCodeMessage)
 #define UNREACHABLE() FATAL(::v8::base::kUnreachableCodeMessage)
+#define UNREACHABLE_REACHED_IN_TESTS() \
+  FATAL_FOR_TESTING(::v8::base::kUnreachableCodeMessage)
 // g++ versions <= 8 cannot use UNREACHABLE() in a constexpr function.
 // TODO(miladfarca): Remove once all compilers handle this properly.
 #if defined(__GNUC__) && !defined(__clang__) && (__GNUC__ <= 8)
@@ -81,6 +90,8 @@ V8_BASE_EXPORT void SetDcheckFunction(void (*dcheck_Function)(const char*, int,
 #else
 #define CHECK_FAILED_HANDLER(message) FATAL("Check failed: %s.", message)
 #endif
+#define CHECK_FAILED_HANDLER_FOR_TESTING(message) \
+  FATAL_FOR_TESTING("Check failed: %s.", message)
 
 // CHECK dies with a fatal error if condition is not true.  It is *not*
 // controlled by DEBUG, so the check will be executed regardless of
@@ -95,6 +106,14 @@ V8_BASE_EXPORT void SetDcheckFunction(void (*dcheck_Function)(const char*, int,
     }                                      \
   } while (false)
 #define CHECK(condition) CHECK_WITH_MSG(condition, #condition)
+#define CHECK_WITH_MSG_FOR_TESTING(condition, message) \
+  do {                                                 \
+    if (V8_UNLIKELY(!(condition))) {                   \
+      CHECK_FAILED_HANDLER_FOR_TESTING(message);       \
+    }                                                  \
+  } while (false)
+#define CHECK_FOR_TESTING(condition) \
+  CHECK_WITH_MSG_FOR_TESTING(condition, #condition)
 
 #ifdef DEBUG
 

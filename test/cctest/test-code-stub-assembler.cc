@@ -2055,6 +2055,8 @@ TEST(AllocateOrderedHashMap) {
   TestDictionaryAllocation<OrderedHashMap>(csa_alloc, alloc, 1);
 }
 
+// TODO(v8:13945, olivf) Traps on official builds instead of failing.
+#if !defined(OFFICIAL_BUILD)
 TEST(PopAndReturnFromJSBuiltinWithStackParameters) {
   Isolate* isolate(CcTest::InitIsolateOnce());
 
@@ -2094,6 +2096,7 @@ TEST(PopAndReturnFromTFCBuiltinWithStackParameters) {
   // parameters.
   asm_tester.GenerateCode();
 }
+#endif  // !defined(OFFICIAL_BUILD)
 
 namespace {
 

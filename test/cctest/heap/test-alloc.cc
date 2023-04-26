@@ -117,7 +117,7 @@ void TestGetter(
 
 void TestSetter(v8::Local<v8::Name> name, v8::Local<v8::Value> value,
                 const v8::PropertyCallbackInfo<v8::Boolean>& info) {
-  UNREACHABLE();
+  UNREACHABLE_REACHED_IN_TESTS();
 }
 
 
