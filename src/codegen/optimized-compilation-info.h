@@ -17,6 +17,7 @@
 #include "src/handles/handles.h"
 #include "src/handles/persistent-handles.h"
 #include "src/objects/objects.h"
+#include "src/objects/tagged-ptr.h"
 #include "src/utils/identity-map.h"
 #include "src/utils/utils.h"
 
@@ -172,6 +173,12 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
 
   template <typename T>
   Handle<T> CanonicalHandle(T object, Isolate* isolate) {
+    static_assert(kTaggedPtrCanConvertToRawObjects);
+    return CanonicalHandle(TaggedPtr<T>(object), isolate);
+  }
+
+  template <typename T>
+  Handle<T> CanonicalHandle(TaggedPtr<T> object, Isolate* isolate) {
     DCHECK_NOT_NULL(canonical_handles_);
     DCHECK(PersistentHandlesScope::IsActive(isolate));
     auto find_result = canonical_handles_->FindOrInsert(object);

@@ -12,6 +12,7 @@
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/base/platform/mutex.h"
+#include "src/codegen/tnode.h"
 #include "src/common/globals.h"
 #include "src/heap/allocation-observer.h"
 #include "src/heap/heap-verifier.h"
@@ -54,6 +55,8 @@ class SemiSpace final : public Space {
 
   inline bool Contains(HeapObject o) const;
   inline bool Contains(Object o) const;
+  template <typename T>
+  inline bool Contains(TaggedPtr<T> o) const;
   inline bool ContainsSlow(Address a) const;
 
   void SetUp(size_t initial_capacity, size_t maximum_capacity);
@@ -241,6 +244,8 @@ class NewSpace : NON_EXPORTED_BASE(public SpaceWithLinearArea) {
 
   inline bool Contains(Object o) const;
   inline bool Contains(HeapObject o) const;
+  template <typename T>
+  inline bool Contains(TaggedPtr<T> o) const;
   virtual bool ContainsSlow(Address a) const = 0;
 
 #if DEBUG

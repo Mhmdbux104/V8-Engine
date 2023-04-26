@@ -133,6 +133,7 @@ class V8_NODISCARD ScopedLoggerInitializer {
     for (size_t i = start; i < log_.size(); ++i) {
       const std::string& line = log_.at(i);
       bool all_terms_found = true;
+      std::cout << line << std::endl;
       for (const std::string& term : search_terms) {
         all_terms_found &= line.find(term) != std::string::npos;
       }

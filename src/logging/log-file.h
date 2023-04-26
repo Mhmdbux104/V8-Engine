@@ -154,6 +154,17 @@ LogFile::MessageBuilder& LogFile::MessageBuilder::operator<<<Symbol>(
     Symbol symbol);
 template <>
 LogFile::MessageBuilder& LogFile::MessageBuilder::operator<<<Name>(Name name);
+template <>
+LogFile::MessageBuilder&
+    LogFile::MessageBuilder::operator<< <TaggedPtr<String>>(
+        TaggedPtr<String> string);
+template <>
+LogFile::MessageBuilder&
+    LogFile::MessageBuilder::operator<< <TaggedPtr<Symbol>>(
+        TaggedPtr<Symbol> symbol);
+template <>
+LogFile::MessageBuilder& LogFile::MessageBuilder::operator<< <TaggedPtr<Name>>(
+    TaggedPtr<Name> name);
 
 }  // namespace internal
 }  // namespace v8

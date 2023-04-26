@@ -17,13 +17,19 @@ class CanonicalHandles {
             isolate->heap(), ZoneAllocationPolicy(zone))) {}
 
   template <typename T>
-  Handle<T> Create(T object) {
+  Handle<T> Create(TaggedPtr<T> object) {
     CHECK_NOT_NULL(canonical_handles_);
     auto find_result = canonical_handles_->FindOrInsert(object);
     if (!find_result.already_exists) {
       *find_result.entry = Handle<T>(object, isolate_).location();
     }
     return Handle<T>(*find_result.entry);
+  }
+
+  template <typename T>
+  Handle<T> Create(T object) {
+    static_assert(kTaggedPtrCanConvertToRawObjects);
+    return Create(TaggedPtr<T>(object));
   }
 
   template <typename T>
@@ -84,8 +90,13 @@ class JSHeapBrokerTestBase {
   JSHeapBroker* broker() { return &broker_; }
 
   template <typename T>
-  Handle<T> CanonicalHandle(T object) {
+  Handle<T> CanonicalHandle(TaggedPtr<T> object) {
     return broker()->CanonicalPersistentHandle(object);
+  }
+  template <typename T>
+  Handle<T> CanonicalHandle(T object) {
+    static_assert(kTaggedPtrCanConvertToRawObjects);
+    return CanonicalHandle(TaggedPtr<T>(object));
   }
   template <typename T>
   Handle<T> CanonicalHandle(Handle<T> handle) {
