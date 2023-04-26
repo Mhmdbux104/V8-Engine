@@ -16,6 +16,24 @@
       "message": "Is this going to confuse resultdb?",
       "revId": "b5f98cba60c726050a9a82159a248a9de8ea25c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a09d98bf_3cfdbdfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2023-04-26T08:21:16Z",
+      "side": 1,
+      "message": "This will change the scale for the `duration` field on the result record. We will use the duration field from the `tags` structure on the same record for now. In 2 months we can switch to using the `duration` field directly again.",
+      "parentUuid": "b9626222_96193efb",
+      "revId": "b5f98cba60c726050a9a82159a248a9de8ea25c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
