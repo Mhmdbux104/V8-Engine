@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a5f525c_2c8c356c",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 24
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1366833
+      },
+      "writtenOn": "2023-04-26T14:23:27Z",
+      "side": 1,
+      "message": "My understanding is it is needed to disambiguate cycles.\n\nc.f. https://github.com/w3c/webdriver-bidi/issues/90\n\nThat said, also do note https://github.com/w3c/webdriver-bidi/issues/231 (Not all RemoteValue variants need an internalId):\n\n\u003e internalId is used when the object is involved in a cycle.",
+      "parentUuid": "e18f140a_5bf0cafe",
+      "range": {
+        "startLine": 1047,
+        "startChar": 6,
+        "endLine": 1047,
+        "endChar": 33
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "263d72f0_9fbdcb35",
         "filename": "src/inspector/injected-script.cc",
         "patchSetId": 24
