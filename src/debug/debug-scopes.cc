@@ -355,6 +355,13 @@ Handle<JSObject> ScopeIterator::MaterializeScopeDetails() {
   return isolate_->factory()->NewJSArrayWithElements(details);
 }
 
+FunctionKind ScopeIterator::FunctionKind() const {
+  if (current_scope_->is_function_scope()) {
+    return current_scope_->AsDeclarationScope()->function_kind();
+  }
+  return FunctionKind::kNormalFunction;
+}
+
 bool ScopeIterator::HasPositionInfo() {
   return InInnerScope() || !context_->IsNativeContext();
 }

@@ -164,7 +164,7 @@ MaybeHandle<Object> DebugEvaluate::WithTopmostArguments(Isolate* isolate,
   // Use extension object in a debug-evaluate scope.
   Handle<ScopeInfo> scope_info =
       ScopeInfo::CreateForWithScope(isolate, Handle<ScopeInfo>::null());
-  scope_info->SetIsDebugEvaluateScope();
+  scope_info->SetIsDebugEvaluateScope(FunctionKind::kNormalFunction);
   Handle<Context> evaluation_context = factory->NewDebugEvaluateContext(
       native_context, scope_info, materialized, Handle<Context>());
   Handle<SharedFunctionInfo> outer_info(
@@ -249,6 +249,10 @@ DebugEvaluate::ContextBuilder::ContextBuilder(Isolate* isolate,
     if (scope_iterator_.HasContext()) {
       context_chain_element.wrapped_context = scope_iterator_.CurrentContext();
     }
+    if (scope_type == ScopeIterator::ScopeTypeLocal ||
+        scope_type == ScopeIterator::ScopeTypeClosure) {
+      context_chain_element.function_kind = scope_iterator_.FunctionKind();
+    }
     context_chain_.push_back(context_chain_element);
   }
 
@@ -260,8 +264,7 @@ DebugEvaluate::ContextBuilder::ContextBuilder(Isolate* isolate,
        rit++) {
     ContextChainElement element = *rit;
     scope_info = ScopeInfo::CreateForWithScope(isolate, scope_info);
-    scope_info->SetIsDebugEvaluateScope();
-
+    scope_info->SetIsDebugEvaluateScope(element.function_kind);
     // In the case where the "paused function scope" is the script scope
     // itself, we don't need (and don't have) a blocklist.
     const bool paused_scope_is_script_scope =

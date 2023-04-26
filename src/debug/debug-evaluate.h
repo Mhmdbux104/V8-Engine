@@ -95,6 +95,7 @@ class DebugEvaluate : public AllStatic {
       Handle<Context> wrapped_context;
       Handle<JSObject> materialized_object;
       Handle<StringSet> blocklist;
+      FunctionKind function_kind = FunctionKind::kNormalFunction;
     };
 
     Handle<Context> evaluation_context_;

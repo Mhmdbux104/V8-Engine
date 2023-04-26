@@ -1,0 +1,64 @@
+Evaluate super() in derived class constructor
+
+Running test: testScopesPaused
+Testing ChildWithContext
+Setting breakpoint and invoke constructor
+  constructor() {
+    #testString = 'ChildWithContext breakpoint';
+    function forceContext() {
+
+Evaluate super()
+Result of super()
+{
+    className : ChildWithContext
+    description : ChildWithContext
+    objectId : 1.1.8
+    type : object
+}
+
+Testing ChildWithoutContext
+Setting breakpoint and invoke constructor
+  constructor() {
+    #testString = 'ChildWithoutContext breakpoint';
+  }
+
+Evaluate super()
+Result of super()
+{
+    className : ReferenceError
+    description : ReferenceError: super is not available for this function in the debugger     at eval (eval at ChildWithoutContext (test.js:1:1), <anonymous>:1:1)     at new ChildWithoutContext (test.js:20:5)     at <anonymous>:1:1
+    objectId : 1.1.16
+    subtype : error
+    type : object
+}
+
+Testing ChildWithArrow
+Setting breakpoint and invoke constructor
+    new RunFunction(() => {
+      #testString = 'ChildWithArrow breakpoint';
+    });
+
+Evaluate super()
+Result of super()
+{
+    className : SyntaxError
+    description : SyntaxError: 'super' keyword unexpected here     at test.js:33:7     at new RunFunction (test.js:26:5)     at new ChildWithArrow (test.js:32:5)     at <anonymous>:1:1
+    objectId : 1.1.33
+    subtype : error
+    type : object
+}
+
+Testing ChildWithArrowAndContext
+Setting breakpoint and invoke constructor
+    new RunFunction(() => {
+      #testString = 'ChildWithArrowAndContext breakpoint';
+    });
+
+Evaluate super()
+Result of super()
+{
+    className : ChildWithArrowAndContext
+    description : ChildWithArrowAndContext
+    objectId : 1.1.53
+    type : object
+}

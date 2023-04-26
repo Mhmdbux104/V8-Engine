@@ -69,6 +69,10 @@ class V8_EXPORT_PRIVATE ScopeIterator {
   // Return the type of the current scope.
   ScopeType Type() const;
 
+  // Return function kind for function scopes. kNormalFunction is returned for
+  // non-function scopes.
+  FunctionKind FunctionKind() const;
+
   // Indicates which variables should be visited. Either only variables from the
   // scope that are available on the stack, or all variables.
   enum class Mode { STACK, ALL };
