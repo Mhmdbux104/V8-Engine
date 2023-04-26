@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "653ea916_71521126",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-04-26T06:08:05Z",
+      "side": 1,
+      "message": "Thanks for the CL! I\u0027m probably missing some context so I\u0027ll have a chat with Danil and maybe reach out separately to have a VC. Left some comments, some of them are also to just firm up my understanding :)",
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e18f140a_5bf0cafe",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 24
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-04-26T06:08:05Z",
+      "side": 1,
+      "message": "Could you point me to a doc/discussion why internal IDs are needed in the public interface? I looked at the spec but the link only lists the steps when/how it\u0027s calculated, not why it\u0027s needed. Sorry if this is obvious :)\n\nIIUC then internal IDs are local to one serialization (m_counter gets reset every time). If we guarantee that the same objects have the same objectId w.r.t to one serialization call, wouldn\u0027t that have the exact same result?",
+      "range": {
+        "startLine": 1047,
+        "startChar": 6,
+        "endLine": 1047,
+        "endChar": 33
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "263d72f0_9fbdcb35",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-04-26T06:08:05Z",
+      "side": 1,
+      "message": "Left-over comment?",
+      "range": {
+        "startLine": 649,
+        "startChar": 4,
+        "endLine": 649,
+        "endChar": 48
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "631b22e7_b1c8df4e",
+        "filename": "src/inspector/v8-internal-id-tracker.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-04-26T06:08:05Z",
+      "side": 1,
+      "message": "nit: Please remove `this-\u003e` everywhere.",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 12
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cff83be2_d95bd3b9",
+        "filename": "src/inspector/v8-internal-id-tracker.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-04-26T06:08:05Z",
+      "side": 1,
+      "message": "`internalId \u003d m_counter++;`",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "588a7e14_e742ff76",
+        "filename": "src/inspector/v8-internal-id-tracker.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-04-26T06:08:05Z",
+      "side": 1,
+      "message": "Kindly use standard C++ constructor syntax:\n\n```\nV8InternalIdTracker::V8InternalIdTracker(v8::Local\u003cv8::Context\u003e context)\n  : m_context(context),\n    m_counter(1),\n    m_hashTable(v8::debug::EphermonTable::New(context-\u003eGetIsolate()) {}\n```\n\nNo need to overwrite the std::vector with a new instance.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 1
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00d8fc58_c3019b67",
+        "filename": "src/inspector/v8-internal-id-tracker.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-04-26T06:08:05Z",
+      "side": 1,
+      "message": "2023 and in the cc",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cfec889_961bedbd",
+        "filename": "src/inspector/v8-internal-id-tracker.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-04-26T06:08:05Z",
+      "side": 1,
+      "message": "this doesn\u0027t need to be an ephemeron table, it\u0027s local to one serialization. It\u0027s even potentionally dangerous: If you transition into user JS while serializing and triggering a GC, entries in this table could vanish.\n\nAs long as `V8InternalIdTracker` is stack allocated and local to one CDP call, you can simply use a `std::map\u003cv8::Local\u003cv8::Value\u003e\u003e, int\u003e` to track the offset into m_known_values.\n\nCouldn\u0027t we get rid of m_known_values alltogether and use `std::map\u003cv8::Local\u003cv8::Value\u003e, protocol::DictionaryValue*\u003e`?",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b49d0f_3e5d4487",
+        "filename": "src/inspector/v8-internal-id-tracker.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-04-26T06:08:05Z",
+      "side": 1,
+      "message": "nit: Inspector uses old WebKit naming scheme different to V8: For variables we use camelCase and for members its m_camelCase. Here and everywhere else :)",
+      "range": {
+        "startLine": 33,
+        "startChar": 42,
+        "endLine": 33,
+        "endChar": 56
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e73f7d30_f2f3856e",
+        "filename": "src/inspector/value-mirror.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-04-26T06:08:05Z",
+      "side": 1,
+      "message": "If this can never be `nullptr` better to pass it as a const ref.",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 46
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
