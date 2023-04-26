@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "afc92180_a38994cd",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-04-26T15:21:52Z",
+      "side": 1,
+      "message": "Why make it conditional? Someone could always `Error.prototype.__lookupGetter__(\"stack\").call(some_object)`\n\nAlthough that does transition the object... Maybe we should instead store captured stack traces in a weakmap? That would also make it easy to create the stack string to release the data it holds on to...",
+      "parentUuid": "1e6c7fb3_575d41bf",
+      "revId": "7ffacda5d42780a7fa9272c36d5477c47ec4e9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3eebb4b_30ca8af7",
         "filename": "src/execution/messages.h",
         "patchSetId": 10
