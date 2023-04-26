@@ -6562,6 +6562,13 @@ CodeStubAssembler::IsNumberStringPrototypeNoReplaceProtectorCellInvalid() {
   return TaggedEqual(cell_value, invalid);
 }
 
+TNode<BoolT> CodeStubAssembler::IsToPrimitiveProtectorCellInvalid() {
+  TNode<Smi> invalid = SmiConstant(Protectors::kProtectorInvalid);
+  TNode<PropertyCell> cell = ToPrimitiveProtectorConstant();
+  TNode<Object> cell_value = LoadObjectField(cell, PropertyCell::kValueOffset);
+  return TaggedEqual(cell_value, invalid);
+}
+
 TNode<BoolT> CodeStubAssembler::IsPrototypeInitialArrayPrototype(
     TNode<Context> context, TNode<Map> map) {
   const TNode<NativeContext> native_context = LoadNativeContext(context);
@@ -8287,6 +8294,49 @@ TNode<Number> CodeStubAssembler::ToLength_Inline(TNode<Context> context,
   return Select<Number>(
       TaggedIsSmi(input), [=] { return SmiMax(CAST(input), smi_zero); },
       [=] { return CAST(CallBuiltin(Builtin::kToLength, context, input)); });
+}
+
+TNode<BoolT> CodeStubAssembler::NeedToLookupToPrimitive(
+    TNode<Context> context, TNode<HeapObject> object) {
+  Label out(this);
+  TVARIABLE(BoolT, var_result, Int32TrueConstant());
+  GotoIf(IsToPrimitiveProtectorCellInvalid(), &out);
+  TNode<NativeContext> native_context = LoadNativeContext(context);
+  TNode<JSFunction> symbol_func =
+      CAST(LoadContextElement(native_context, Context::SYMBOL_FUNCTION_INDEX));
+  TNode<Map> symbol_func_initial_map = LoadObjectField<Map>(
+      symbol_func, JSFunction::kPrototypeOrInitialMapOffset);
+  TNode<JSObject> symbol_func_prototype =
+      LoadObjectField<JSObject>(symbol_func_initial_map, Map::kPrototypeOffset);
+  TNode<JSFunction> date_func =
+      CAST(LoadContextElement(native_context, Context::DATE_FUNCTION_INDEX));
+  TNode<Map> date_func_initial_map =
+      LoadObjectField<Map>(date_func, JSFunction::kPrototypeOrInitialMapOffset);
+  TNode<JSObject> date_func_prototype =
+      LoadObjectField<JSObject>(date_func_initial_map, Map::kPrototypeOffset);
+  TVARIABLE(Map, var_object_map, LoadMap(object));
+  Label loop(this, &var_object_map), if_false(this);
+  Goto(&loop);
+  BIND(&loop);
+  {
+    TNode<Map> object_map = var_object_map.value();
+    TNode<Int32T> instance_type = LoadMapInstanceType(object_map);
+    GotoIf(InstanceTypeEqual(instance_type, JS_PROXY_TYPE), &out);
+    GotoIf(InstanceTypeEqual(instance_type, JS_SPECIAL_API_OBJECT_TYPE), &out);
+    TNode<HeapObject> object_prototype = LoadMapPrototype(object_map);
+    GotoIf(IsNull(object_prototype), &if_false);
+    GotoIf(TaggedEqual(object_prototype, symbol_func_prototype), &out);
+    GotoIf(TaggedEqual(object_prototype, date_func_prototype), &out);
+    var_object_map = LoadMap(object_prototype);
+    Goto(&loop);
+  }
+
+  BIND(&if_false);
+  var_result = Int32FalseConstant();
+  Goto(&out);
+
+  BIND(&out);
+  return var_result.value();
 }
 
 TNode<Object> CodeStubAssembler::OrdinaryToPrimitive(
