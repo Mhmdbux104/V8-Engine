@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65877e2a_e4bdf9b4",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-26T11:53:12Z",
+      "side": 1,
+      "message": "Is there a reason why this is fully backend-specific? It\u0027s a bit unfortunate as that means that the instruction decoding below has to be ported for every backend but doesn\u0027t contain any backend-specific code.",
+      "range": {
+        "startLine": 441,
+        "startChar": 6,
+        "endLine": 441,
+        "endChar": 23
+      },
+      "revId": "7a6e9fdb21017c6f56881876acc81c66e1efb583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3611c6d_61c07ea3",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3624,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-26T11:53:12Z",
+      "side": 1,
+      "message": "This is something where I\u0027m really unsure what\u0027s going on there and what would be the right strategy how to handle this.",
+      "range": {
+        "startLine": 3621,
+        "startChar": 0,
+        "endLine": 3624,
+        "endChar": 34
+      },
+      "revId": "7a6e9fdb21017c6f56881876acc81c66e1efb583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e50a541_8a559079",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-26T11:53:12Z",
+      "side": 1,
+      "message": "The question here is: Any ref type would be a tagged outgoing param, right? So just treating wasm functions as \"doesn\u0027t have a tagged outgoing param\" sounds wrong?",
+      "range": {
+        "startLine": 1557,
+        "startChar": 5,
+        "endLine": 1557,
+        "endChar": 60
+      },
+      "revId": "7a6e9fdb21017c6f56881876acc81c66e1efb583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7097649_74d1d156",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2341,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-26T11:53:12Z",
+      "side": 1,
+      "message": "This requires to keep the `SourcePosition` data alive which could have memory concerns.\nTypically, one would get this information from the `bytecode_offset`, however that would require to insert a CheckPoint with its own FrameState in front of every trapping location to encode the source position info inside the FrameState.\nI\u0027m not really convinced that that would be a memory-efficient solution either.",
+      "range": {
+        "startLine": 2341,
+        "startChar": 6,
+        "endLine": 2341,
+        "endChar": 68
+      },
+      "revId": "7a6e9fdb21017c6f56881876acc81c66e1efb583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
