@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1139927c_95f42504",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-26T15:51:46Z",
+      "side": 1,
+      "message": "Well, at least now it\u0027s not going to transition for properly subclassed Error objects.",
+      "parentUuid": "afc92180_a38994cd",
+      "revId": "7ffacda5d42780a7fa9272c36d5477c47ec4e9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3eebb4b_30ca8af7",
         "filename": "src/execution/messages.h",
         "patchSetId": 10
