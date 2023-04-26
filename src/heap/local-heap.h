@@ -60,7 +60,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
   LocalHandles* handles() { return handles_.get(); }
 
   template <typename T>
-  Handle<T> NewPersistentHandle(T object) {
+  Handle<T> NewPersistentHandle(TaggedPtr<T> object) {
     if (!persistent_handles_) {
       EnsurePersistentHandles();
     }
@@ -70,6 +70,11 @@ class V8_EXPORT_PRIVATE LocalHeap {
   template <typename T>
   Handle<T> NewPersistentHandle(Handle<T> object) {
     return NewPersistentHandle(*object);
+  }
+
+  template <typename T>
+  Handle<T> NewPersistentHandle(T object) {
+    return NewPersistentHandle(TaggedPtr<T>(object));
   }
 
   template <typename T>

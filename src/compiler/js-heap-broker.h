@@ -280,7 +280,7 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   // that happens, we should be inside a persistent handle scope. Then, we would
   // just use the regular handle creation.
   template <typename T>
-  Handle<T> CanonicalPersistentHandle(T object) {
+  Handle<T> CanonicalPersistentHandle(TaggedPtr<T> object) {
     DCHECK_NOT_NULL(canonical_handles_);
     Address address = object.ptr();
     if (Internals::HasHeapObjectTag(address)) {
@@ -303,6 +303,11 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
       *find_result.entry = Handle<T>(object, isolate()).location();
     }
     return Handle<T>(*find_result.entry);
+  }
+
+  template <typename T>
+  Handle<T> CanonicalPersistentHandle(T object) {
+    return CanonicalPersistentHandle<T>(TaggedPtr<T>(object));
   }
 
   template <typename T>
@@ -606,12 +611,20 @@ OptionalRef<typename ref_traits<T>::ref_type> TryMakeRef(JSHeapBroker* broker,
 template <class T,
           typename = std::enable_if_t<std::is_convertible<T*, Object*>::value>>
 OptionalRef<typename ref_traits<T>::ref_type> TryMakeRef(
-    JSHeapBroker* broker, T object, GetOrCreateDataFlags flags = {}) {
+    JSHeapBroker* broker, TaggedPtr<T> object,
+    GetOrCreateDataFlags flags = {}) {
   ObjectData* data = broker->TryGetOrCreateData(object, flags);
   if (data == nullptr) {
     TRACE_BROKER_MISSING(broker, "ObjectData for " << Brief(object));
   }
   return TryMakeRef<T>(broker, data);
+}
+
+template <class T,
+          typename = std::enable_if_t<std::is_convertible<T*, Object*>::value>>
+OptionalRef<typename ref_traits<T>::ref_type> TryMakeRef(
+    JSHeapBroker* broker, T object, GetOrCreateDataFlags flags = {}) {
+  return TryMakeRef<T>(broker, TaggedPtr<T>(object), flags);
 }
 
 template <class T,
@@ -628,8 +641,15 @@ OptionalRef<typename ref_traits<T>::ref_type> TryMakeRef(
 
 template <class T,
           typename = std::enable_if_t<std::is_convertible<T*, Object*>::value>>
-typename ref_traits<T>::ref_type MakeRef(JSHeapBroker* broker, T object) {
+typename ref_traits<T>::ref_type MakeRef(JSHeapBroker* broker,
+                                         TaggedPtr<T> object) {
   return TryMakeRef(broker, object, kCrashOnError).value();
+}
+
+template <class T,
+          typename = std::enable_if_t<std::is_convertible<T*, Object*>::value>>
+typename ref_traits<T>::ref_type MakeRef(JSHeapBroker* broker, T object) {
+  return TryMakeRef(broker, TaggedPtr<T>(object), kCrashOnError).value();
 }
 
 template <class T,
@@ -637,6 +657,13 @@ template <class T,
 typename ref_traits<T>::ref_type MakeRef(JSHeapBroker* broker,
                                          Handle<T> object) {
   return TryMakeRef(broker, object, kCrashOnError).value();
+}
+
+template <class T,
+          typename = std::enable_if_t<std::is_convertible<T*, Object*>::value>>
+typename ref_traits<T>::ref_type MakeRefAssumeMemoryFence(JSHeapBroker* broker,
+                                                          TaggedPtr<T> object) {
+  return TryMakeRef(broker, object, kAssumeMemoryFence | kCrashOnError).value();
 }
 
 template <class T,

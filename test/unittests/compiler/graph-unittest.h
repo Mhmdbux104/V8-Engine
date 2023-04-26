@@ -69,6 +69,10 @@ class GraphTest : public TestWithNativeContextAndZone {
   JSHeapBroker* broker() { return &broker_; }
   template <typename T>
   Handle<T> CanonicalHandle(T object) {
+    return CanonicalHandle(TaggedPtr<T>(object));
+  }
+  template <typename T>
+  Handle<T> CanonicalHandle(TaggedPtr<T> object) {
     return broker()->CanonicalPersistentHandle(object);
   }
   template <typename T>

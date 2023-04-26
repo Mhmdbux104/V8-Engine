@@ -950,6 +950,8 @@ class String;
 class StringStream;
 class Struct;
 class Symbol;
+template <typename T>
+class TaggedPtr;
 class Variable;
 
 // Slots are either full-pointer slots or compressed slots depending on whether

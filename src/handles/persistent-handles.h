@@ -33,7 +33,7 @@ class PersistentHandles {
   V8_EXPORT_PRIVATE void Iterate(RootVisitor* visitor);
 
   template <typename T>
-  Handle<T> NewHandle(T obj) {
+  Handle<T> NewHandle(TaggedPtr<T> obj) {
 #ifdef DEBUG
     CheckOwnerIsNotParked();
 #endif
@@ -43,6 +43,11 @@ class PersistentHandles {
   template <typename T>
   Handle<T> NewHandle(Handle<T> obj) {
     return NewHandle(*obj);
+  }
+
+  template <typename T>
+  Handle<T> NewHandle(T obj) {
+    return NewHandle(TaggedPtr<T>(obj));
   }
 
   Isolate* isolate() const { return isolate_; }

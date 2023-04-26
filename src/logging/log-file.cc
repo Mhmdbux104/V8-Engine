@@ -17,6 +17,7 @@
 #include "src/logging/log.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/string-inl.h"
+#include "src/objects/tagged-ptr.h"
 #include "src/strings/string-stream.h"
 #include "src/utils/version.h"
 
@@ -277,19 +278,42 @@ LogFile::MessageBuilder& LogFile::MessageBuilder::operator<<<char>(char c) {
 template <>
 LogFile::MessageBuilder& LogFile::MessageBuilder::operator<<<String>(
     String string) {
+  static_assert(kTaggedPtrCanConvertToRawObjects);
+  return operator<<(TaggedPtr(string));
+}
+
+template <>
+LogFile::MessageBuilder& LogFile::MessageBuilder::operator<< <Symbol>(
+    Symbol symbol) {
+  static_assert(kTaggedPtrCanConvertToRawObjects);
+  return operator<<(TaggedPtr(symbol));
+}
+
+template <>
+LogFile::MessageBuilder& LogFile::MessageBuilder::operator<< <Name>(Name name) {
+  static_assert(kTaggedPtrCanConvertToRawObjects);
+  return operator<<(TaggedPtr(name));
+}
+
+template <>
+LogFile::MessageBuilder&
+    LogFile::MessageBuilder::operator<< <TaggedPtr<String>>(
+        TaggedPtr<String> string) {
   this->AppendString(string);
   return *this;
 }
 
 template <>
-LogFile::MessageBuilder& LogFile::MessageBuilder::operator<<<Symbol>(
-    Symbol symbol) {
+LogFile::MessageBuilder&
+    LogFile::MessageBuilder::operator<< <TaggedPtr<Symbol>>(
+        TaggedPtr<Symbol> symbol) {
   this->AppendSymbolName(symbol);
   return *this;
 }
 
 template <>
-LogFile::MessageBuilder& LogFile::MessageBuilder::operator<<<Name>(Name name) {
+LogFile::MessageBuilder& LogFile::MessageBuilder::operator<< <TaggedPtr<Name>>(
+    TaggedPtr<Name> name) {
   if (name.IsString()) {
     this->AppendString(String::cast(name));
   } else {
