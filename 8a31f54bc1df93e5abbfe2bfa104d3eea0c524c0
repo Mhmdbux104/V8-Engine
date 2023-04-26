@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5948ed0_71a6e435",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-04-26T09:53:31Z",
+      "side": 1,
+      "message": "src/codegen and src/execution LGTM. I haven\u0027t reviewed the rest in detail.",
+      "revId": "8a31f54bc1df93e5abbfe2bfa104d3eea0c524c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cafd97fe_fe684309",
+        "filename": "test/mjsunit/wasm/stack-switching-export.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-04-26T09:53:31Z",
+      "side": 1,
+      "message": "Please either re-enable this, or drop it entirely.",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 12
+      },
+      "revId": "8a31f54bc1df93e5abbfe2bfa104d3eea0c524c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
