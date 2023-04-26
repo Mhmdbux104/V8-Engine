@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82184531_51a3f256",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-26T19:57:43Z",
+      "side": 1,
+      "message": "These two lines are all what this CL is about. Everything else is just there to make this work...",
+      "range": {
+        "startLine": 716,
+        "startChar": 0,
+        "endLine": 717,
+        "endChar": 35
+      },
+      "revId": "c2c5a46af6fa6c7d16172e494a7bb71ff3059de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
