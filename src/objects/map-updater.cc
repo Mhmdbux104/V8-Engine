@@ -1224,7 +1224,7 @@ void MapUpdater::GeneralizeField(Isolate* isolate, Handle<Map> map,
     dep_groups |= DependentCode::kFieldRepresentationGroup;
   }
 
-  DependentCode::DeoptimizeDependencyGroups(isolate, *field_owner, dep_groups);
+  DependentCode::DeoptimizeDependencyGroups(isolate, **field_owner, dep_groups);
 
   if (v8_flags.trace_generalization) {
     PrintGeneralization(

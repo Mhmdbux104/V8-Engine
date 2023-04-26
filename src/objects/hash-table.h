@@ -253,7 +253,8 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) HashTable
   inline void set_key(int index, Object value, WriteBarrierMode mode);
 
  private:
-  // Ensure that kMaxRegularCapacity yields a non-large object dictionary.
+  // Ensure that kMaxRegularCapacity yields a non-large TaggedPtr<object>
+  // dictionary.
   static_assert(EntryToIndex(InternalIndex(kMaxRegularCapacity)) <
                 kMaxRegularLength);
   static_assert(v8::base::bits::IsPowerOfTwo(kMaxRegularCapacity));
@@ -300,7 +301,7 @@ class HashTableKey {
  public:
   explicit HashTableKey(uint32_t hash) : hash_(hash) {}
 
-  // Returns whether the other object matches this key.
+  // Returns whether the other TaggedPtr<object> matches this key.
   virtual bool IsMatch(Object other) = 0;
   // Returns the hash value for this key.
   // Required.
@@ -380,8 +381,8 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) ObjectHashTableBase
 
 EXTERN_DECLARE_OBJECT_BASE_HASH_TABLE(ObjectHashTable, ObjectHashTableShape)
 
-// ObjectHashTable maps keys that are arbitrary objects to object values by
-// using the identity hash of the key for hashing purposes.
+// ObjectHashTable maps keys that are arbitrary objects to TaggedPtr<object>
+// values by using the identity hash of the key for hashing purposes.
 class V8_EXPORT_PRIVATE ObjectHashTable
     : public ObjectHashTableBase<ObjectHashTable, ObjectHashTableShape> {
  public:
@@ -422,8 +423,9 @@ class V8_EXPORT_PRIVATE EphemeronHashTable
       ObjectHashTableBase<EphemeronHashTable, ObjectHashTableShape>);
 };
 
-// ObjectMultihashTable is a hash table that maps Object keys to N Object
-// values. The Object values are stored inline in the underlying FixedArray.
+// ObjectMultihashTable is a hash table that maps Object keys to N
+// Object values. The Object values are stored inline in the
+// underlying FixedArray.
 //
 // This is not a generic multimap where each key can map to a variable number of
 // values. Each key always maps to exactly N values.
