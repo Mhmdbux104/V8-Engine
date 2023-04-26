@@ -1000,7 +1000,13 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
         } else {
           __ incq(rdi);
         }
-        if (global_unicode()) CheckNotInSurrogatePair(0, &advance);
+        if (global_unicode()) {
+          CheckNotInSurrogatePair(0, &advance);
+
+          // Reload rax to initialize registers with its value in the next run,
+          // which was clobbered above in CheckNotInSurrogatePair.
+          __ movq(rax, Operand(rbp, kStringStartMinusOneOffset));
+        }
       }
 
       __ jmp(&load_char_start_regexp);

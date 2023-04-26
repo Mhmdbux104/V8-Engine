@@ -961,7 +961,13 @@ Handle<HeapObject> RegExpMacroAssemblerIA32::GetCode(Handle<String> source) {
         } else {
           __ inc(edi);
         }
-        if (global_unicode()) CheckNotInSurrogatePair(0, &advance);
+        if (global_unicode()) {
+          CheckNotInSurrogatePair(0, &advance);
+
+          // Reload eax to initialize registers with its value in the next run,
+          // which was clobbered above in CheckNotInSurrogatePair.
+          __ mov(eax, Operand(ebp, kStringStartMinusOneOffset));
+        }
       }
       __ jmp(&load_char_start_regexp);
     } else {

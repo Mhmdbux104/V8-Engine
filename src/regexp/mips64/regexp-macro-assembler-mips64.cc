@@ -932,7 +932,13 @@ Handle<HeapObject> RegExpMacroAssemblerMIPS::GetCode(Handle<String> source) {
           __ bind(&advance);
           __ Daddu(current_input_offset(), current_input_offset(),
                    Operand((mode_ == UC16) ? 2 : 1));
-          if (global_unicode()) CheckNotInSurrogatePair(0, &advance);
+          if (global_unicode()) {
+            CheckNotInSurrogatePair(0, &advance);
+
+            // Reload a0 to initialize registers with its value in the next run,
+            // which was clobbered above in CheckNotInSurrogatePair.
+            __ Ld(a0, MemOperand(frame_pointer(), kStringStartMinusOneOffset));
+          }
         }
 
         __ Branch(&load_char_start_regexp);
