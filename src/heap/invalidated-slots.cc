@@ -58,6 +58,7 @@ InvalidatedSlotsFilter::InvalidatedSlotsFilter(
 #endif
 }
 
+// TODO: OldToNewBackground?
 InvalidatedSlotsCleanup InvalidatedSlotsCleanup::OldToNew(MemoryChunk* chunk) {
   return InvalidatedSlotsCleanup(chunk, chunk->invalidated_slots<OLD_TO_NEW>());
 }
