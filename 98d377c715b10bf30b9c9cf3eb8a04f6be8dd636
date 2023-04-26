@@ -16,6 +16,24 @@
       "message": "I think now we can remove this.",
       "revId": "98d377c715b10bf30b9c9cf3eb8a04f6be8dd636",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c712bb2c_6aeb2663",
+        "filename": "src/builtins/builtins-error.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-26T16:04:44Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "d2bc10b4_f7de5959",
+      "revId": "98d377c715b10bf30b9c9cf3eb8a04f6be8dd636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
