@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14fee07e_043b8b6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-26T15:51:41Z",
+      "side": 1,
+      "message": "As we discussed in our brainstorming session some time ago, we will have to rewrite the way threads park and to use the trampoline for setting the stack marker. This is almost orthogonal to this CL and will come as a sequel.",
+      "revId": "9783203cd80d9e83ba9adc0dff60e68bf6079c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
