@@ -232,7 +232,7 @@ void OptimizingCompileDispatcher::QueueForOptimization(
     input_queue_[InputQueueIndex(input_queue_length_)] = job;
     input_queue_length_++;
   }
-  V8::GetCurrentPlatform()->CallOnWorkerThread(
+  V8::GetCurrentPlatform()->CallBlockingTaskOnWorkerThread(
       std::make_unique<CompileTask>(isolate_, this));
 }
 
