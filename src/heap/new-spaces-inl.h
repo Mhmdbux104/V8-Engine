@@ -31,6 +31,11 @@ bool SemiSpace::Contains(Object o) const {
   return o.IsHeapObject() && Contains(HeapObject::cast(o));
 }
 
+template <typename T>
+inline bool SemiSpace::Contains(TaggedPtr<T> o) const {
+  return Contains(*o);
+}
+
 bool SemiSpace::ContainsSlow(Address a) const {
   for (const Page* p : *this) {
     if (p == BasicMemoryChunk::FromAddress(a)) return true;
@@ -47,6 +52,11 @@ bool NewSpace::Contains(Object o) const {
 
 bool NewSpace::Contains(HeapObject o) const {
   return BasicMemoryChunk::FromHeapObject(o)->InNewSpace();
+}
+
+template <typename T>
+inline bool NewSpace::Contains(TaggedPtr<T> o) const {
+  return Contains(*o);
 }
 
 V8_WARN_UNUSED_RESULT inline AllocationResult NewSpace::AllocateRawSynchronized(

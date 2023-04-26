@@ -21,9 +21,17 @@ CAST_ACCESSOR(DependentCode)
 template <typename ObjectT>
 void DependentCode::DeoptimizeDependencyGroups(Isolate* isolate, ObjectT object,
                                                DependencyGroups groups) {
+  DeoptimizeDependencyGroups(isolate, TaggedPtr<ObjectT>(object), groups);
+}
+
+// static
+template <typename ObjectT>
+void DependentCode::DeoptimizeDependencyGroups(Isolate* isolate,
+                                               TaggedPtr<ObjectT> object,
+                                               DependencyGroups groups) {
   // Shared objects are designed to never invalidate code.
-  DCHECK(!object.InSharedHeap());
-  object.dependent_code().DeoptimizeDependencyGroups(isolate, groups);
+  DCHECK(!object->InSharedHeap());
+  object->dependent_code().DeoptimizeDependencyGroups(isolate, groups);
 }
 
 // static
