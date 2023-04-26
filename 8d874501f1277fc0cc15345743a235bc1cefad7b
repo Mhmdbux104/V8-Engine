@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dfba47d_22ae46c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-26T12:52:08Z",
+      "side": 1,
+      "message": "I made a tiny change to suppress a warning in MSVC.\nThanks!",
+      "revId": "8d874501f1277fc0cc15345743a235bc1cefad7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
