@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "200a91a2_e3ab336b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-04-26T08:47:20Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "208b47c7c5f7509fff9d33e11a81d3c737e84552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "802519e7_416875d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-04-26T08:47:20Z",
+      "side": 1,
+      "message": "PTAL, I tried lots of variants of this CL, this is the cleanest I could come up with. Let me know if you also have some suggestions, or if we should go over the CL offline :)",
+      "revId": "208b47c7c5f7509fff9d33e11a81d3c737e84552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
