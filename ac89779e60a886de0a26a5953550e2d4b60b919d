@@ -16,6 +16,40 @@
       "message": "Note that arm64 doesn\u0027t need this fix because it keeps the start-minus-one offset in a register instead of spilled onto the frame.",
       "revId": "ac89779e60a886de0a26a5953550e2d4b60b919d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39693dfd_8c4eda60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-26T07:04:36Z",
+      "side": 1,
+      "message": "LGTM with a suggestion",
+      "revId": "ac89779e60a886de0a26a5953550e2d4b60b919d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4be7b4e3_be88d920",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-26T07:04:36Z",
+      "side": 1,
+      "message": "Good catch, that was well hidden.. Thanks for the debugging session!\n\nSince rax could legally be clobbered by any irregexp masm methods IMO the best fix is to set it immediately before the jump back to load_char_start_regexp (on all paths). Basically this:\n\n```\nif (global_with_zero_length_check()) {\n  ...\n  j(not_equal, \u0026reload_string_start_minus_one);\n  ...\n}\n\nbind(\u0026reload_string_start_minus_one);\n// Must be immediately before the jump to avoid clobbering.\nmovq(rax, Operand(rbp, kStringStartMinusOneOffset));\njmp(\u0026load_char_start_regexp);\n```\n\nWdyt?",
+      "revId": "ac89779e60a886de0a26a5953550e2d4b60b919d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
