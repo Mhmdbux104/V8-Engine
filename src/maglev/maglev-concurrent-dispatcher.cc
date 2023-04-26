@@ -191,7 +191,7 @@ MaglevConcurrentDispatcher::MaglevConcurrentDispatcher(Isolate* isolate)
     : isolate_(isolate) {
   if (v8_flags.concurrent_recompilation && v8_flags.maglev) {
     job_handle_ = V8::GetCurrentPlatform()->PostJob(
-        TaskPriority::kUserVisible, std::make_unique<JobTask>(this));
+        TaskPriority::kUserBlocking, std::make_unique<JobTask>(this));
     DCHECK(is_enabled());
   } else {
     DCHECK(!is_enabled());
@@ -232,7 +232,7 @@ void MaglevConcurrentDispatcher::AwaitCompileJobs() {
   job_handle_->Join();
   // Join kills the job handle, so drop it and post a new one.
   job_handle_ = V8::GetCurrentPlatform()->PostJob(
-      TaskPriority::kUserVisible, std::make_unique<JobTask>(this));
+      TaskPriority::kUserBlocking, std::make_unique<JobTask>(this));
   DCHECK(incoming_queue_.IsEmpty());
 }
 
