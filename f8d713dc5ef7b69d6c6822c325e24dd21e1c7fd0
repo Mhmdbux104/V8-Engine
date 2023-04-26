@@ -16,6 +16,23 @@
       "message": "The main purpose of this CL is the one test that is disabled (with the TODO), that is failing with CSS until we fix scanning the stacks of the client isolates.",
       "revId": "f8d713dc5ef7b69d6c6822c325e24dd21e1c7fd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df66a968_96c1d900",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-04-26T11:01:39Z",
+      "side": 1,
+      "message": "Cool! LGTM",
+      "revId": "f8d713dc5ef7b69d6c6822c325e24dd21e1c7fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
