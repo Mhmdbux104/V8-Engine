@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe441fa_2b0b8c6a",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-26T13:37:10Z",
+      "side": 1,
+      "message": "So I assume you want this bot? The bot here would need to be called:\n\u0027V8 Linux64 - official - builder\u0027\n(I think) That should be the current naming convention.\n\nI\u0027d also be great to add a trybot in the respective section here called:\nv8_linux64_official_compile_rel for building and v8_linux64_official_rel for testing in the builders.pyl file.\n\nWe could test even this CL on it.",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 44
+      },
+      "revId": "1efd80efafb56af38a0f743caeb9fd0af53937de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "233422e5_894123a7",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3948,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-26T13:37:10Z",
+      "side": 1,
+      "message": "Is this caught in any test? This is only made for fuzzers that run on production d8, not tests...",
+      "range": {
+        "startLine": 3948,
+        "startChar": 2,
+        "endLine": 3948,
+        "endChar": 35
+      },
+      "revId": "1efd80efafb56af38a0f743caeb9fd0af53937de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfc2c035_db0dfb94",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-26T13:37:10Z",
+      "side": 1,
+      "message": "What is this doing in release mode right now? Which part of this CL makes this change? Does this pass on the bots like this now?",
+      "range": {
+        "startLine": 109,
+        "startChar": 45,
+        "endLine": 109,
+        "endChar": 69
+      },
+      "revId": "1efd80efafb56af38a0f743caeb9fd0af53937de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
