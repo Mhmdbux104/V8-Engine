@@ -26,6 +26,13 @@ InvalidatedSlotsFilter InvalidatedSlotsFilter::OldToNew(
                                 OLD_TO_NEW, liveness_check);
 }
 
+InvalidatedSlotsFilter InvalidatedSlotsFilter::OldToNewBackground(
+    MemoryChunk* chunk, LivenessCheck liveness_check) {
+  return InvalidatedSlotsFilter(
+      chunk, chunk->invalidated_slots<OLD_TO_NEW_BACKGROUND>(),
+      OLD_TO_NEW_BACKGROUND, liveness_check);
+}
+
 InvalidatedSlotsFilter InvalidatedSlotsFilter::OldToShared(
     MemoryChunk* chunk, LivenessCheck liveness_check) {
   return InvalidatedSlotsFilter(chunk,
@@ -60,6 +67,12 @@ InvalidatedSlotsFilter::InvalidatedSlotsFilter(
 
 InvalidatedSlotsCleanup InvalidatedSlotsCleanup::OldToNew(MemoryChunk* chunk) {
   return InvalidatedSlotsCleanup(chunk, chunk->invalidated_slots<OLD_TO_NEW>());
+}
+
+InvalidatedSlotsCleanup InvalidatedSlotsCleanup::OldToNewBackground(
+    MemoryChunk* chunk) {
+  return InvalidatedSlotsCleanup(
+      chunk, chunk->invalidated_slots<OLD_TO_NEW_BACKGROUND>());
 }
 
 InvalidatedSlotsCleanup InvalidatedSlotsCleanup::OldToOld(MemoryChunk* chunk) {

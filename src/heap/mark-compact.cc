@@ -3151,6 +3151,9 @@ void MarkCompactCollector::FlushBytecodeFromSFI(
   RememberedSet<OLD_TO_NEW>::RemoveRange(
       chunk, compiled_data_start, compiled_data_start + compiled_data_size,
       SlotSet::FREE_EMPTY_BUCKETS);
+  RememberedSet<OLD_TO_NEW_BACKGROUND>::RemoveRange(
+      chunk, compiled_data_start, compiled_data_start + compiled_data_size,
+      SlotSet::FREE_EMPTY_BUCKETS);
   RememberedSet<OLD_TO_SHARED>::RemoveRange(
       chunk, compiled_data_start, compiled_data_start + compiled_data_size,
       SlotSet::FREE_EMPTY_BUCKETS);
@@ -3438,6 +3441,8 @@ void MarkCompactCollector::RightTrimDescriptorArray(DescriptorArray array,
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(array);
   RememberedSet<OLD_TO_NEW>::RemoveRange(chunk, start, end,
                                          SlotSet::FREE_EMPTY_BUCKETS);
+  RememberedSet<OLD_TO_NEW_BACKGROUND>::RemoveRange(
+      chunk, start, end, SlotSet::FREE_EMPTY_BUCKETS);
   RememberedSet<OLD_TO_SHARED>::RemoveRange(chunk, start, end,
                                             SlotSet::FREE_EMPTY_BUCKETS);
   RememberedSet<OLD_TO_OLD>::RemoveRange(chunk, start, end,
@@ -4060,6 +4065,10 @@ void VerifyRememberedSetsAfterEvacuation(Heap* heap,
       // Old-to-new slot sets must be empty after evacuation.
       DCHECK_NULL((chunk->slot_set<OLD_TO_NEW, AccessMode::ATOMIC>()));
       DCHECK_NULL((chunk->typed_slot_set<OLD_TO_NEW, AccessMode::ATOMIC>()));
+      DCHECK_NULL(
+          (chunk->slot_set<OLD_TO_NEW_BACKGROUND, AccessMode::ATOMIC>()));
+      DCHECK_NULL(
+          (chunk->typed_slot_set<OLD_TO_NEW_BACKGROUND, AccessMode::ATOMIC>()));
     }
 
     // Old-to-shared slots may survive GC but there should never be any slots in
@@ -4074,6 +4083,7 @@ void VerifyRememberedSetsAfterEvacuation(Heap* heap,
     // GCs need to filter invalidated slots.
     DCHECK_NULL(chunk->invalidated_slots<OLD_TO_OLD>());
     DCHECK_NULL(chunk->invalidated_slots<OLD_TO_NEW>());
+    DCHECK_NULL(chunk->invalidated_slots<OLD_TO_NEW_BACKGROUND>());
     if (collector == GarbageCollector::MARK_COMPACTOR) {
       DCHECK_NULL(chunk->invalidated_slots<OLD_TO_SHARED>());
     }
@@ -4923,6 +4933,7 @@ class RememberedSetUpdatingItem : public UpdatingItem {
 
   void UpdateUntypedPointers() {
     UpdateUntypedOldToNewPointers();
+    UpdateUntypedOldToNewBackgroundPointers();
     UpdateUntypedOldToOldPointers();
     UpdateUntypedOldToCodePointers();
     UpdateUntypedOldToSharedPointers();
@@ -4961,6 +4972,41 @@ class RememberedSetUpdatingItem : public UpdatingItem {
     chunk_->ReleaseInvalidatedSlots<OLD_TO_NEW>();
     // Full GCs will empty new space, so OLD_TO_NEW is empty.
     chunk_->ReleaseSlotSet<OLD_TO_NEW>();
+  }
+
+  void UpdateUntypedOldToNewBackgroundPointers() {
+    if (chunk_->slot_set<OLD_TO_NEW_BACKGROUND, AccessMode::NON_ATOMIC>()) {
+      const PtrComprCageBase cage_base = heap_->isolate();
+      // Marking bits are cleared already when the page is already swept. This
+      // is fine since in that case the sweeper has already removed dead invalid
+      // objects as well.
+      InvalidatedSlotsFilter::LivenessCheck liveness_check =
+          !chunk_->SweepingDone() ? InvalidatedSlotsFilter::LivenessCheck::kYes
+                                  : InvalidatedSlotsFilter::LivenessCheck::kNo;
+      InvalidatedSlotsFilter filter =
+          InvalidatedSlotsFilter::OldToNewBackground(chunk_, liveness_check);
+      RememberedSet<OLD_TO_NEW_BACKGROUND>::Iterate(
+          chunk_,
+          [this, &filter, cage_base](MaybeObjectSlot slot) {
+            if (!filter.IsValid(slot.address())) return REMOVE_SLOT;
+            CheckAndUpdateOldToNewSlot(slot);
+            // A new space string might have been promoted into the shared heap
+            // during GC.
+            if (record_old_to_shared_slots_) {
+              CheckSlotForOldToSharedUntyped(cage_base, chunk_, slot);
+            }
+            // Always keep slot since all slots are dropped at once after
+            // iteration.
+            return KEEP_SLOT;
+          },
+          SlotSet::KEEP_EMPTY_BUCKETS);
+    }
+
+    // The invalidated slots are not needed after old-to-new slots were
+    // processed.
+    chunk_->ReleaseInvalidatedSlots<OLD_TO_NEW_BACKGROUND>();
+    // Full GCs will empty new space, so OLD_TO_NEW_BACKGROUND is empty.
+    chunk_->ReleaseSlotSet<OLD_TO_NEW_BACKGROUND>();
   }
 
   void UpdateUntypedOldToOldPointers() {
@@ -5068,7 +5114,7 @@ class RememberedSetUpdatingItem : public UpdatingItem {
           // iteration.
           return KEEP_SLOT;
         });
-    // Full GCs will empty new space, so OLD_TO_NEW is empty.
+    // Full GCs will empty new space, so OLD_TO_NEW[_BACKGROUND] is empty.
     chunk_->ReleaseTypedSlotSet<OLD_TO_NEW>();
   }
 
@@ -5323,6 +5369,11 @@ void ReRecordPage(Heap* heap, Address failed_start, Page* page) {
   RememberedSet<OLD_TO_NEW>::RemoveRangeTyped(page, page->address(),
                                               failed_start);
 
+  RememberedSet<OLD_TO_NEW_BACKGROUND>::RemoveRange(
+      page, page->address(), failed_start, SlotSet::FREE_EMPTY_BUCKETS);
+  RememberedSet<OLD_TO_NEW_BACKGROUND>::RemoveRangeTyped(page, page->address(),
+                                                         failed_start);
+
   RememberedSet<OLD_TO_SHARED>::RemoveRange(page, page->address(), failed_start,
                                             SlotSet::FREE_EMPTY_BUCKETS);
   RememberedSet<OLD_TO_SHARED>::RemoveRangeTyped(page, page->address(),
@@ -5333,6 +5384,10 @@ void ReRecordPage(Heap* heap, Address failed_start, Page* page) {
     InvalidatedSlotsCleanup old_to_new_cleanup =
         InvalidatedSlotsCleanup::OldToNew(page);
     old_to_new_cleanup.Free(page->area_start(), failed_start);
+
+    InvalidatedSlotsCleanup old_to_new_background_cleanup =
+        InvalidatedSlotsCleanup::OldToNewBackground(page);
+    old_to_new_background_cleanup.Free(page->area_start(), failed_start);
 
     InvalidatedSlotsCleanup old_to_shared_cleanup =
         InvalidatedSlotsCleanup::OldToShared(page);
@@ -5967,6 +6022,24 @@ void PageMarkingItem::MarkUntypedPointers(YoungGenerationMarkingTask* task) {
   // The invalidated slots are not needed after old-to-new slots were
   // processed.
   chunk_->ReleaseInvalidatedSlots<OLD_TO_NEW>();
+  // Background set.
+  InvalidatedSlotsFilter filter_bg = InvalidatedSlotsFilter::OldToNewBackground(
+      chunk_, InvalidatedSlotsFilter::LivenessCheck::kNo);
+  RememberedSet<OLD_TO_NEW_BACKGROUND>::Iterate(
+      chunk_,
+      [this, task, &filter_bg,
+       record_old_to_shared_slots](MaybeObjectSlot slot) {
+        if (!filter_bg.IsValid(slot.address())) return REMOVE_SLOT;
+        SlotCallbackResult result = CheckAndMarkObject(task, slot);
+        if (result == REMOVE_SLOT && record_old_to_shared_slots) {
+          CheckOldToNewSlotForSharedUntyped(chunk_, slot);
+        }
+        return result;
+      },
+      SlotSet::FREE_EMPTY_BUCKETS);
+  // The invalidated slots are not needed after old-to-new slots were
+  // processed.
+  chunk_->ReleaseInvalidatedSlots<OLD_TO_NEW_BACKGROUND>();
 }
 
 void PageMarkingItem::MarkTypedPointers(YoungGenerationMarkingTask* task) {
@@ -6136,6 +6209,15 @@ void MinorMarkCompactCollector::MarkLiveObjectsInParallel(
             if (chunk->typed_slot_set<OLD_TO_NEW>()) {
               marking_items.emplace_back(
                   chunk, PageMarkingItem::SlotsType::kTypedSlots);
+            }
+          });
+      RememberedSet<OLD_TO_NEW_BACKGROUND>::IterateMemoryChunks(
+          heap(), [&marking_items](MemoryChunk* chunk) {
+            if (chunk->slot_set<OLD_TO_NEW_BACKGROUND>()) {
+              marking_items.emplace_back(
+                  chunk, PageMarkingItem::SlotsType::kRegularSlots);
+            } else {
+              chunk->ReleaseInvalidatedSlots<OLD_TO_NEW_BACKGROUND>();
             }
           });
     }

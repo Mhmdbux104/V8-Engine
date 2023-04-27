@@ -17,6 +17,7 @@
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/mark-compact.h"
 #include "src/heap/memory-chunk-inl.h"
+#include "src/heap/memory-chunk-layout.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/objects-visiting-inl.h"
 #include "src/heap/pretenuring-handler.h"
@@ -328,8 +329,10 @@ void ScavengerCollector::CollectGarbage() {
     // access to the slots of a page and can completely avoid any locks on
     // the page itself.
     Sweeper::FilterSweepingPagesScope filter_scope(sweeper, pause_scope);
-    filter_scope.FilterOldSpaceSweepingPages(
-        [](Page* page) { return !page->ContainsSlots<OLD_TO_NEW>(); });
+    filter_scope.FilterOldSpaceSweepingPages([](Page* page) {
+      return !page->ContainsSlots<OLD_TO_NEW>() &&
+             !page->ContainsSlots<OLD_TO_NEW_BACKGROUND>();
+    });
 
     const bool is_logging = isolate_->log_object_relocation();
     for (int i = 0; i < num_scavenge_tasks; ++i) {
@@ -340,6 +343,10 @@ void ScavengerCollector::CollectGarbage() {
 
     std::vector<std::pair<ParallelWorkItem, MemoryChunk*>> memory_chunks;
     RememberedSet<OLD_TO_NEW>::IterateMemoryChunks(
+        heap_, [&memory_chunks](MemoryChunk* chunk) {
+          memory_chunks.emplace_back(ParallelWorkItem{}, chunk);
+        });
+    RememberedSet<OLD_TO_NEW_BACKGROUND>::IterateMemoryChunks(
         heap_, [&memory_chunks](MemoryChunk* chunk) {
           memory_chunks.emplace_back(ParallelWorkItem{}, chunk);
         });
@@ -467,6 +474,7 @@ void ScavengerCollector::CollectGarbage() {
       // swept.
       if (chunk->SweepingDone()) {
         RememberedSet<OLD_TO_NEW>::CheckPossiblyEmptyBuckets(chunk);
+        RememberedSet<OLD_TO_NEW_BACKGROUND>::CheckPossiblyEmptyBuckets(chunk);
       } else {
         chunk->possibly_empty_buckets()->Release();
       }
@@ -474,6 +482,10 @@ void ScavengerCollector::CollectGarbage() {
 
 #ifdef DEBUG
     RememberedSet<OLD_TO_NEW>::IterateMemoryChunks(
+        heap_, [](MemoryChunk* chunk) {
+          DCHECK(chunk->possibly_empty_buckets()->IsEmpty());
+        });
+    RememberedSet<OLD_TO_NEW_BACKGROUND>::IterateMemoryChunks(
         heap_, [](MemoryChunk* chunk) {
           DCHECK(chunk->possibly_empty_buckets()->IsEmpty());
         });
@@ -710,6 +722,31 @@ void Scavenger::ScavengePage(MemoryChunk* page) {
               return result;
             });
       });
+
+  if (page->slot_set<OLD_TO_NEW_BACKGROUND, AccessMode::ATOMIC>() != nullptr) {
+    InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToNewBackground(
+        page, InvalidatedSlotsFilter::LivenessCheck::kNo);
+    RememberedSet<OLD_TO_NEW_BACKGROUND>::IterateAndTrackEmptyBuckets(
+        page,
+        [this, page, record_old_to_shared_slots,
+         &filter](MaybeObjectSlot slot) {
+          if (!filter.IsValid(slot.address())) return REMOVE_SLOT;
+          SlotCallbackResult result = CheckAndScavengeObject(heap_, slot);
+          // A new space string might have been promoted into the shared heap
+          // during GC.
+          if (result == REMOVE_SLOT && record_old_to_shared_slots) {
+            CheckOldToNewSlotForSharedUntyped(page, slot);
+          }
+          return result;
+        },
+        &empty_chunks_local_);
+  }
+
+  if (page->invalidated_slots<OLD_TO_NEW_BACKGROUND>() != nullptr) {
+    // The invalidated slots are not needed after old-to-new slots were
+    // processed.
+    page->ReleaseInvalidatedSlots<OLD_TO_NEW_BACKGROUND>();
+  }
 
   AddPageToSweeperIfNecessary(page);
 }

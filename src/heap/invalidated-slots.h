@@ -42,6 +42,8 @@ class V8_EXPORT_PRIVATE InvalidatedSlotsFilter {
                                          LivenessCheck liveness_check);
   static InvalidatedSlotsFilter OldToNew(MemoryChunk* chunk,
                                          LivenessCheck liveness_check);
+  static InvalidatedSlotsFilter OldToNewBackground(
+      MemoryChunk* chunk, LivenessCheck liveness_check);
   static InvalidatedSlotsFilter OldToShared(MemoryChunk* chunk,
                                             LivenessCheck liveness_check);
 
@@ -78,6 +80,7 @@ class V8_EXPORT_PRIVATE InvalidatedSlotsFilter {
 class V8_EXPORT_PRIVATE InvalidatedSlotsCleanup {
  public:
   static InvalidatedSlotsCleanup OldToNew(MemoryChunk* chunk);
+  static InvalidatedSlotsCleanup OldToNewBackground(MemoryChunk* chunk);
   static InvalidatedSlotsCleanup OldToOld(MemoryChunk* chunk);
   static InvalidatedSlotsCleanup OldToShared(MemoryChunk* chunk);
   static InvalidatedSlotsCleanup NoCleanup(MemoryChunk* chunk);

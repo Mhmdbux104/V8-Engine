@@ -1395,8 +1395,10 @@ void Heap::GarbageCollectionEpilogueInSafepoint(GarbageCollector collector) {
     Space* space = it.Next();
 
     for (MemoryChunk* chunk = space->first_page(); chunk != nullptr;
-         chunk = chunk->list_node().next())
+         chunk = chunk->list_node().next()) {
       DCHECK_NULL(chunk->invalidated_slots<OLD_TO_NEW>());
+      DCHECK_NULL(chunk->invalidated_slots<OLD_TO_NEW_BACKGROUND>());
+    }
   }
 
   if (v8_flags.print_global_handles) isolate_->global_handles()->Print();
@@ -3424,6 +3426,8 @@ FixedArrayBase Heap::LeftTrimFixedArray(FixedArrayBase object,
   if (MayContainRecordedSlots(object)) {
     MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
     DCHECK(!chunk->RegisteredObjectWithInvalidatedSlots<OLD_TO_NEW>(object));
+    DCHECK(!chunk->RegisteredObjectWithInvalidatedSlots<OLD_TO_NEW_BACKGROUND>(
+        object));
     DCHECK(!chunk->RegisteredObjectWithInvalidatedSlots<OLD_TO_OLD>(object));
     DCHECK(!chunk->RegisteredObjectWithInvalidatedSlots<OLD_TO_SHARED>(object));
   }
@@ -3533,6 +3537,8 @@ void Heap::CreateFillerForArray(T object, int elements_to_trim,
   if (MayContainRecordedSlots(object)) {
     MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
     DCHECK(!chunk->RegisteredObjectWithInvalidatedSlots<OLD_TO_NEW>(object));
+    DCHECK(!chunk->RegisteredObjectWithInvalidatedSlots<OLD_TO_NEW_BACKGROUND>(
+        object));
     DCHECK(!chunk->RegisteredObjectWithInvalidatedSlots<OLD_TO_SHARED>(object));
     DCHECK(!chunk->RegisteredObjectWithInvalidatedSlots<OLD_TO_OLD>(object));
   }
@@ -3917,6 +3923,9 @@ void Heap::NotifyObjectLayoutChange(
       RememberedSet<OLD_TO_NEW>::RemoveRange(
           chunk, clear_range_start, clear_range_end,
           SlotSet::EmptyBucketMode::KEEP_EMPTY_BUCKETS);
+      RememberedSet<OLD_TO_NEW_BACKGROUND>::RemoveRange(
+          chunk, clear_range_start, clear_range_end,
+          SlotSet::EmptyBucketMode::KEEP_EMPTY_BUCKETS);
       RememberedSet<OLD_TO_SHARED>::RemoveRange(
           chunk, clear_range_start, clear_range_end,
           SlotSet::EmptyBucketMode::KEEP_EMPTY_BUCKETS);
@@ -3967,6 +3976,9 @@ void Heap::NotifyObjectSizeChange(
       MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
       DCHECK(!chunk->RegisteredObjectWithInvalidatedSlots<OLD_TO_NEW>(object));
       DCHECK(
+          !chunk->RegisteredObjectWithInvalidatedSlots<OLD_TO_NEW_BACKGROUND>(
+              object));
+      DCHECK(
           !chunk->RegisteredObjectWithInvalidatedSlots<OLD_TO_SHARED>(object));
       DCHECK_IMPLIES(
           incremental_marking()->IsCompacting(),
@@ -4001,6 +4013,8 @@ void Heap::UpdateInvalidatedObjectSize(HeapObject object, int new_size) {
 
   MemoryChunk::FromHeapObject(object)->UpdateInvalidatedObjectSize<OLD_TO_NEW>(
       object, new_size);
+  MemoryChunk::FromHeapObject(object)
+      ->UpdateInvalidatedObjectSize<OLD_TO_NEW_BACKGROUND>(object, new_size);
   MemoryChunk::FromHeapObject(object)
       ->UpdateInvalidatedObjectSize<OLD_TO_SHARED>(object, new_size);
 }
@@ -6218,6 +6232,7 @@ void Heap::ClearRecordedSlot(HeapObject object, ObjectSlot slot) {
       // No need to update old-to-old here since that remembered set is gone
       // after a full GC and not re-recorded until sweeping is finished.
       RememberedSet<OLD_TO_NEW>::Remove(page, slot.address());
+      RememberedSet<OLD_TO_NEW_BACKGROUND>::Remove(page, slot.address());
       RememberedSet<OLD_TO_SHARED>::Remove(page, slot.address());
     }
   }
@@ -6226,6 +6241,9 @@ void Heap::ClearRecordedSlot(HeapObject object, ObjectSlot slot) {
 
 // static
 int Heap::InsertIntoRememberedSetFromCode(MemoryChunk* chunk, Address slot) {
+  // This is called during runtime by a builtin, therefore it is run in the main
+  // thread.
+  DCHECK_NULL(LocalHeap::Current());
   RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(chunk, slot);
   return 0;
 }
@@ -6240,6 +6258,10 @@ void Heap::VerifyClearedSlot(HeapObject object, ObjectSlot slot) {
   // Slots are filtered with invalidated slots.
   CHECK_IMPLIES(RememberedSet<OLD_TO_NEW>::Contains(page, slot.address()),
                 page->RegisteredObjectWithInvalidatedSlots<OLD_TO_NEW>(object));
+  CHECK_IMPLIES(
+      RememberedSet<OLD_TO_NEW_BACKGROUND>::Contains(page, slot.address()),
+      page->RegisteredObjectWithInvalidatedSlots<OLD_TO_NEW_BACKGROUND>(
+          object));
   CHECK_IMPLIES(RememberedSet<OLD_TO_OLD>::Contains(page, slot.address()),
                 page->RegisteredObjectWithInvalidatedSlots<OLD_TO_OLD>(object));
 #endif
@@ -6249,6 +6271,7 @@ void Heap::VerifySlotRangeHasNoRecordedSlots(Address start, Address end) {
 #ifndef V8_DISABLE_WRITE_BARRIERS
   Page* page = Page::FromAddress(start);
   RememberedSet<OLD_TO_NEW>::CheckNoneInRange(page, start, end);
+  RememberedSet<OLD_TO_NEW_BACKGROUND>::CheckNoneInRange(page, start, end);
   RememberedSet<OLD_TO_SHARED>::CheckNoneInRange(page, start, end);
 #endif
 }
@@ -6267,6 +6290,8 @@ void Heap::ClearRecordedSlotRange(Address start, Address end) {
     if (!page->SweepingDone()) {
       RememberedSet<OLD_TO_NEW>::RemoveRange(page, start, end,
                                              SlotSet::KEEP_EMPTY_BUCKETS);
+      RememberedSet<OLD_TO_NEW_BACKGROUND>::RemoveRange(
+          page, start, end, SlotSet::KEEP_EMPTY_BUCKETS);
       RememberedSet<OLD_TO_SHARED>::RemoveRange(page, start, end,
                                                 SlotSet::KEEP_EMPTY_BUCKETS);
     }
@@ -6970,7 +6995,6 @@ void Heap::CombinedGenerationalAndSharedBarrierSlow(HeapObject object,
   MemoryChunk* value_chunk = MemoryChunk::FromHeapObject(value);
 
   if (value_chunk->InYoungGeneration()) {
-    DCHECK_NULL(LocalHeap::Current());
     Heap::GenerationalBarrierSlow(object, slot, value);
 
   } else {
@@ -6998,7 +7022,12 @@ void Heap::CombinedGenerationalAndSharedEphemeronBarrierSlow(
 void Heap::GenerationalBarrierSlow(HeapObject object, Address slot,
                                    HeapObject value) {
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
-  RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(chunk, slot);
+  if (LocalHeap::Current() == nullptr) {
+    RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(chunk, slot);
+  } else {
+    RememberedSet<OLD_TO_NEW_BACKGROUND>::Insert<AccessMode::ATOMIC>(chunk,
+                                                                     slot);
+  }
 }
 
 void Heap::SharedHeapBarrierSlow(HeapObject object, Address slot) {
@@ -7134,6 +7163,7 @@ void Heap::GenerationalBarrierForCodeSlow(InstructionStream host,
   const MarkCompactCollector::RecordRelocSlotInfo info =
       MarkCompactCollector::ProcessRelocInfo(host, rinfo, object);
 
+  base::MutexGuard write_scope(info.memory_chunk->mutex());
   RememberedSet<OLD_TO_NEW>::InsertTyped(info.memory_chunk, info.slot_type,
                                          info.offset);
 }
