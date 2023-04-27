@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20913156_1dcaa898",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4828,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-27T13:14:40Z",
+      "side": 0,
+      "message": "Duplicate code, the line 4833 does exactly the same.",
+      "revId": "1264d248ebf80e0a612e9a789e0f3bf4614c3ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97bb275c_fba2c509",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-27T13:14:40Z",
+      "side": 0,
+      "message": "This test should just work as everywhere else.",
+      "revId": "1264d248ebf80e0a612e9a789e0f3bf4614c3ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
