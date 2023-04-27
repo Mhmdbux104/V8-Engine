@@ -57,6 +57,30 @@
       },
       "revId": "ec96385320f40eebd0a55f7598915d1baae4a34d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfcd39cb_7f670288",
+        "filename": "test/mjsunit/wasm/memory64.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-27T10:57:34Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t know about this type. Thanks, done.",
+      "parentUuid": "2879908a_e7a45c39",
+      "range": {
+        "startLine": 219,
+        "startChar": 26,
+        "endLine": 219,
+        "endChar": 37
+      },
+      "revId": "ec96385320f40eebd0a55f7598915d1baae4a34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
