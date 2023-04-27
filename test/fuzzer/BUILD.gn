@@ -18,8 +18,6 @@ group("v8_fuzzer") {
     "./inspector/",
     "./json/",
     "./parser/",
-    "./regexp/",
-    "./regexp_builtins/",
   ]
 
   if (v8_enable_webassembly) {
