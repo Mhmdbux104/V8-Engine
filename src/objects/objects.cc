@@ -3901,9 +3901,9 @@ Handle<DescriptorArray> DescriptorArray::CopyUpToAddAttributes(
 
   if (attributes != NONE) {
     for (InternalIndex i : InternalIndex::Range(size)) {
-      MaybeObject value_or_field_type = source.GetValue(i);
-      Name key = source.GetKey(i);
-      PropertyDetails details = source.GetDetails(i);
+      MaybeObject value_or_field_type = source->GetValue(i);
+      Name key = source->GetKey(i);
+      PropertyDetails details = source->GetDetails(i);
       // Bulk attribute changes never affect private properties.
       if (!key.IsPrivate()) {
         int mask = DONT_DELETE | DONT_ENUM;
@@ -3917,15 +3917,15 @@ Handle<DescriptorArray> DescriptorArray::CopyUpToAddAttributes(
         details = details.CopyAddAttributes(
             static_cast<PropertyAttributes>(attributes & mask));
       }
-      copy.Set(i, key, value_or_field_type, details);
+      copy->Set(i, key, value_or_field_type, details);
     }
   } else {
     for (InternalIndex i : InternalIndex::Range(size)) {
-      copy.CopyFrom(i, source);
+      copy->CopyFrom(i, source);
     }
   }
 
-  if (source.number_of_descriptors() != enumeration_index) copy.Sort();
+  if (source->number_of_descriptors() != enumeration_index) copy->Sort();
 
   return copy_handle;
 }
@@ -3948,8 +3948,8 @@ Handle<DescriptorArray> DescriptorArray::CopyForFastObjectClone(
   auto descriptors = *descriptors_handle;
 
   for (InternalIndex i : InternalIndex::Range(size)) {
-    Name key = src.GetKey(i);
-    PropertyDetails details = src.GetDetails(i);
+    Name key = src->GetKey(i);
+    PropertyDetails details = src->GetDetails(i);
     Representation new_representation = details.representation();
 
     DCHECK(!key.IsPrivateName());
@@ -3958,7 +3958,7 @@ Handle<DescriptorArray> DescriptorArray::CopyForFastObjectClone(
     // If the new representation is an in-place changeable field, make it
     // generic as possible (under in-place changes) to avoid type confusion if
     // the source representation changes after this feedback has been collected.
-    MaybeObject type = src.GetValue(i);
+    MaybeObject type = src->GetValue(i);
     if (details.location() == PropertyLocation::kField) {
       type = MaybeObject::FromObject(FieldType::Any());
       // TODO(bmeurer,ishell): Igor suggested to use some kind of dynamic
@@ -3975,10 +3975,10 @@ Handle<DescriptorArray> DescriptorArray::CopyForFastObjectClone(
                                 details.constness(), new_representation,
                                 details.field_index());
 
-    descriptors.Set(i, key, type, new_details);
+    descriptors->Set(i, key, type, new_details);
   }
 
-  descriptors.Sort();
+  descriptors->Sort();
 
   return descriptors_handle;
 }
@@ -4016,10 +4016,10 @@ Handle<FixedArray> FixedArray::SetAndGrow(Isolate* isolate,
   DisallowGarbageCollection no_gc;
   auto raw_src = *array;
   auto raw_dst = *new_array;
-  raw_src.CopyTo(0, raw_dst, 0, src_length);
-  DCHECK_EQ(raw_dst.length(), capacity);
-  raw_dst.FillWithHoles(src_length, capacity);
-  raw_dst.set(index, *value);
+  raw_src->CopyTo(0, raw_dst, 0, src_length);
+  DCHECK_EQ(raw_dst->length(), capacity);
+  raw_dst->FillWithHoles(src_length, capacity);
+  raw_dst->set(index, *value);
 
   return new_array;
 }
@@ -4063,9 +4063,9 @@ Handle<ArrayList> ArrayList::Add(Isolate* isolate, Handle<ArrayList> array,
   DCHECK_EQ(array->Length(), length);
   {
     DisallowGarbageCollection no_gc;
-    ArrayList raw_array = *array;
-    raw_array.Set(length, *obj);
-    raw_array.SetLength(length + 1);
+    auto raw_array = *array;
+    raw_array->Set(length, *obj);
+    raw_array->SetLength(length + 1);
   }
   return array;
 }
@@ -4078,9 +4078,9 @@ Handle<ArrayList> ArrayList::Add(Isolate* isolate, Handle<ArrayList> array,
   DCHECK_EQ(array->Length(), length);
   {
     DisallowGarbageCollection no_gc;
-    ArrayList raw_array = *array;
-    raw_array.Set(length, obj1);
-    raw_array.SetLength(length + 1);
+    auto raw_array = *array;
+    raw_array->Set(length, obj1);
+    raw_array->SetLength(length + 1);
   }
   return array;
 }
@@ -4094,10 +4094,10 @@ Handle<ArrayList> ArrayList::Add(Isolate* isolate, Handle<ArrayList> array,
   DCHECK_EQ(array->Length(), length);
   {
     DisallowGarbageCollection no_gc;
-    ArrayList raw_array = *array;
-    raw_array.Set(length, *obj1);
-    raw_array.Set(length + 1, *obj2);
-    raw_array.SetLength(length + 2);
+    auto raw_array = *array;
+    raw_array->Set(length, *obj1);
+    raw_array->Set(length + 1, *obj2);
+    raw_array->SetLength(length + 2);
   }
   return array;
 }
@@ -4111,12 +4111,12 @@ Handle<ArrayList> ArrayList::Add(Isolate* isolate, Handle<ArrayList> array,
   DCHECK_EQ(array->Length(), length);
   {
     DisallowGarbageCollection no_gc;
-    ArrayList raw_array = *array;
-    raw_array.Set(length, *obj1);
-    raw_array.Set(length + 1, obj2);
-    raw_array.Set(length + 2, obj3);
-    raw_array.Set(length + 3, obj4);
-    raw_array.SetLength(length + 4);
+    auto raw_array = *array;
+    raw_array->Set(length, *obj1);
+    raw_array->Set(length + 1, obj2);
+    raw_array->Set(length + 2, obj3);
+    raw_array->Set(length + 3, obj4);
+    raw_array->SetLength(length + 4);
   }
   return array;
 }
@@ -4585,8 +4585,8 @@ Handle<AccessorPair> AccessorPair::Copy(Isolate* isolate,
   DisallowGarbageCollection no_gc;
   auto raw_src = *pair;
   auto raw_copy = *copy;
-  raw_copy.set_getter(raw_src.getter());
-  raw_copy.set_setter(raw_src.setter());
+  raw_copy->set_getter(raw_src->getter());
+  raw_copy->set_setter(raw_src->setter());
   return copy;
 }
 
@@ -5800,9 +5800,9 @@ Handle<Derived> HashTable<Derived, Shape>::NewInternal(
   Handle<Derived> table = Handle<Derived>::cast(array);
   DisallowGarbageCollection no_gc;
   auto raw_table = *table;
-  raw_table.SetNumberOfElements(0);
-  raw_table.SetNumberOfDeletedElements(0);
-  raw_table.SetCapacity(capacity);
+  raw_table->SetNumberOfElements(0);
+  raw_table->SetNumberOfDeletedElements(0);
+  raw_table->SetCapacity(capacity);
   return table;
 }
 
@@ -6354,10 +6354,10 @@ Handle<FixedArray> BaseNameDictionary<Derived, Shape>::IterationIndices(
   int array_size = 0;
   {
     DisallowGarbageCollection no_gc;
-    Derived raw_dictionary = *dictionary;
+    auto raw_dictionary = *dictionary;
     for (InternalIndex i : dictionary->IterateEntries()) {
       Object k;
-      if (!raw_dictionary.ToKey(roots, i, &k)) continue;
+      if (!raw_dictionary->ToKey(roots, i, &k)) continue;
       array->set(array_size++, Smi::FromInt(i.as_int()));
     }
 
@@ -6889,7 +6889,7 @@ Handle<PropertyCell> PropertyCell::PrepareForAndSetValue(
     if (original_details.cell_type() != new_type ||
         (!original_details.IsReadOnly() && details.IsReadOnly())) {
       DependentCode::DeoptimizeDependencyGroups(
-          isolate, *cell, DependentCode::kPropertyCellChangedGroup);
+          isolate, **cell, DependentCode::kPropertyCellChangedGroup);
     }
   }
   return cell;

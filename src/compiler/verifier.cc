@@ -1440,19 +1440,19 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
     case IrOpcode::kChangeFloat64ToTaggedPointer:
       break;
     case IrOpcode::kChangeTaggedToBit: {
-      // Boolean /\ TaggedPtr -> Boolean /\ UntaggedInt1
+      // Boolean /\ Tagged -> Boolean / UntaggedInt1
       // TODO(neis): Activate once ChangeRepresentation works in typer.
-      // Type from = Type::Intersect(Type::Boolean(), Type::TaggedPtr());
+      // Type from = Type::Intersect(Type::Boolean(), Type::Tagged());
       // Type to = Type::Intersect(Type::Boolean(), Type::UntaggedInt1());
       // CheckValueInputIs(node, 0, from));
       // CheckTypeIs(node, to));
       break;
     }
     case IrOpcode::kChangeBitToTagged: {
-      // Boolean /\ UntaggedInt1 -> Boolean /\ TaggedPtr
+      // Boolean /\ UntaggedInt1 -> Boolean / Tagged
       // TODO(neis): Activate once ChangeRepresentation works in typer.
       // Type from = Type::Intersect(Type::Boolean(), Type::UntaggedInt1());
-      // Type to = Type::Intersect(Type::Boolean(), Type::TaggedPtr());
+      // Type to = Type::Intersect(Type::Boolean(), Type::Tagged());
       // CheckValueInputIs(node, 0, from));
       // CheckTypeIs(node, to));
       break;
