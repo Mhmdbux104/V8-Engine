@@ -132,6 +132,48 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22eb72cf_3de2b8e4",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 24
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-04-27T08:37:57Z",
+      "side": 1,
+      "message": "So `weakObjectId`/ `weakLocalObjectId` / `weakTemporaryObjectId` would be more accureates names then `internalId`?",
+      "parentUuid": "d2c7ebcd_044e47aa",
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c9ec356_daac40c7",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 24
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-04-27T08:37:57Z",
+      "side": 1,
+      "message": "Thanks for the link, I\u0027ll take a look!",
+      "parentUuid": "aa8190b8_c008d65b",
+      "range": {
+        "startLine": 1047,
+        "startChar": 6,
+        "endLine": 1047,
+        "endChar": 33
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "263d72f0_9fbdcb35",
         "filename": "src/inspector/injected-script.cc",
         "patchSetId": 24
@@ -414,6 +456,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91da015c_cf3a9ac9",
+        "filename": "src/inspector/v8-internal-id-tracker.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-04-27T08:37:57Z",
+      "side": 1,
+      "message": "For JS Objects, the underlying pointer to the v8::Value is equal if it\u0027s the same JS object (`\u003d\u003d\u003d`). The handles might be different though. For primitive values this does not hold, but we don\u0027t care about primitive values IIUC.\n\nRegardless, I just tried locally and std::less is not implemented for Handles, which means we can\u0027t use it in std::map. I\u0027d prefer if we don\u0027t use EphemeronTable though since the keys are weak and that comes with some GC administrative overhead.\n\nWe can use a v8::Map (exposed by v8-containers.h), which is our standard ES6 JavaScript map. Or we expose one of the internal HashTables via debug-interface.",
+      "parentUuid": "664182c9_f51e82ef",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2b49d0f_3e5d4487",
         "filename": "src/inspector/v8-internal-id-tracker.h",
         "patchSetId": 24
@@ -496,6 +562,30 @@
       "side": 1,
       "message": "Switched to reference. But if I make it const reference, I have to make the methods const as well, but they change the state (increasing `internalId` counter), so I kept it reference. Please advice me if I missed something.",
       "parentUuid": "e73f7d30_f2f3856e",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 46
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e247c186_808df696",
+        "filename": "src/inspector/value-mirror.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-04-27T08:37:57Z",
+      "side": 1,
+      "message": "Mutable references as parameters are fine as well. It\u0027s better than a pointer since it can\u0027t be null.",
+      "parentUuid": "d2356835_42f45ff4",
       "range": {
         "startLine": 72,
         "startChar": 6,
