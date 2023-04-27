@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "e0471cc87af6b272120f161cc1a9fcd242db02e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d3b3a5e_f0f700d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-04-27T16:49:33Z",
+      "side": 1,
+      "message": "Maybe I am missing some context here, but I\u0027m not sure what \"gathering\" is, and it doesn\u0027t seem to be used yet.\nThe permutation instruction LGTM, so I think we could already land that. Could you split the gathering logic in a separate CL and add a test for it?",
+      "revId": "e0471cc87af6b272120f161cc1a9fcd242db02e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df3c78f_15052193",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-04-27T16:49:33Z",
+      "side": 1,
+      "message": "Please add a comment to explain where this value comes from, or assign it to a symbol with a descriptive name.\nDo I understand correctly that this will pick the low 128 bits of each input and pack them in the destination operand?",
+      "range": {
+        "startLine": 718,
+        "startChar": 41,
+        "endLine": 718,
+        "endChar": 43
+      },
+      "revId": "e0471cc87af6b272120f161cc1a9fcd242db02e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
