@@ -69,6 +69,24 @@
       "parentUuid": "f0265110_ec2c6901",
       "revId": "640c9a6a2b00dfe3e15623ba15fe08a4aa222773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17648ee0_08c80687",
+        "filename": "test/fuzzer/regexp-builtins.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-27T10:59:27Z",
+      "side": 0,
+      "message": "Ack that already exists, see --force-slow-path. Sg.",
+      "parentUuid": "db33d406_8b45fafd",
+      "revId": "640c9a6a2b00dfe3e15623ba15fe08a4aa222773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
