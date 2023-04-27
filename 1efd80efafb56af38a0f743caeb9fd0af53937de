@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d1599e1_f3f705b4",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-27T07:08:40Z",
+      "side": 1,
+      "message": "ah :) then I\u0027ll wait for that.",
+      "parentUuid": "0a042425_6a132c26",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 44
+      },
+      "revId": "1efd80efafb56af38a0f743caeb9fd0af53937de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "233422e5_894123a7",
         "filename": "src/d8/d8.cc",
         "patchSetId": 3
@@ -204,6 +228,30 @@
       "side": 1,
       "message": "I wonder why this doesn\u0027t break current release-mode bots if actual is FAIL but now we always expect CRASH? Unless CRASH is a superclass of FAIL (I thought it\u0027s the other way around if at all).\n\nI suggest we make the is_official bit go into the status file so that it can be used here. I can prep a separate CL for that, which might be useful anyways.",
       "parentUuid": "10703baa_70fd8092",
+      "range": {
+        "startLine": 109,
+        "startChar": 45,
+        "endLine": 109,
+        "endChar": 69
+      },
+      "revId": "1efd80efafb56af38a0f743caeb9fd0af53937de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e205bfb3_bfc8a787",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-27T07:08:40Z",
+      "side": 1,
+      "message": "I thought FAIL \u003c: CRASH , where the crash happens by means of `V8_Fatal`? anyway, having a \"official\" mode would be even better. Because then I could just remove all the \"FOR_TESTING\" stuff in this CL and instead just set the status of all affected tests to crashing in official mode. I think I would prefer this.",
+      "parentUuid": "c3f4d3e7_147e663a",
       "range": {
         "startLine": 109,
         "startChar": 45,
