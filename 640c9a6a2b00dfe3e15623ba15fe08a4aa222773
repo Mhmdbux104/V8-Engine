@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "447ccfd1_fd7b1082",
+        "filename": "test/fuzzer/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-27T10:35:37Z",
+      "side": 0,
+      "message": "regexp/ is a separate fuzzer, don\u0027t we still need that?",
+      "revId": "640c9a6a2b00dfe3e15623ba15fe08a4aa222773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0265110_ec2c6901",
+        "filename": "test/fuzzer/regexp-builtins.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-04-27T10:35:37Z",
+      "side": 0,
+      "message": "From a skim over the fuzzilli-based fuzzer, I didn\u0027t see us verifying slow-path vs. normal-path results there. Should we still add that?",
+      "revId": "640c9a6a2b00dfe3e15623ba15fe08a4aa222773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
