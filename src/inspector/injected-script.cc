@@ -48,6 +48,7 @@
 #include "src/inspector/v8-console.h"
 #include "src/inspector/v8-inspector-impl.h"
 #include "src/inspector/v8-inspector-session-impl.h"
+#include "src/inspector/v8-internal-id-tracker.h"
 #include "src/inspector/v8-stack-trace-impl.h"
 #include "src/inspector/v8-value-utils.h"
 #include "src/inspector/value-mirror.h"
@@ -623,8 +624,28 @@ Response InjectedScript::wrapObjectMirror(
   }
   if (wrapMode == WrapMode::kGenerateWebDriverValue) {
     int maxDepth = 1;
+
+    V8InternalIdTracker internalIdTracker{context};
+
+    std::unique_ptr<protocol::DictionaryValue> webDriverValueDict =
+        mirror.buildWebDriverValue(context, maxDepth, internalIdTracker);
+
+    String16 type;
+    webDriverValueDict->getString("type", &type);
+
     std::unique_ptr<protocol::Runtime::WebDriverValue> webDriverValue =
-        mirror.buildWebDriverValue(context, maxDepth);
+        protocol::Runtime::WebDriverValue::create().setType(type).build();
+
+    protocol::Value* maybeValue = webDriverValueDict->get("value");
+    if (maybeValue != nullptr) {
+      webDriverValue->setValue(maybeValue->clone());
+    }
+
+    int internalId;
+    if (webDriverValueDict->getInteger("internalId", &internalId)) {
+      webDriverValue->setInternalId(internalId);
+    }
+
     if (!response.IsSuccess()) return response;
     (*result)->setWebDriverValue(std::move(webDriverValue));
   }

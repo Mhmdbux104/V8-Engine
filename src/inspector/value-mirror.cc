@@ -20,6 +20,7 @@
 #include "src/debug/debug-interface.h"
 #include "src/inspector/v8-debugger.h"
 #include "src/inspector/v8-inspector-impl.h"
+#include "src/inspector/v8-internal-id-tracker.h"
 #include "src/inspector/v8-value-utils.h"
 #include "src/inspector/v8-webdriver-serializer.h"
 
@@ -468,40 +469,54 @@ class PrimitiveValueMirror final : public ValueMirror {
       (*preview)->setSubtype(RemoteObject::SubtypeEnum::Null);
   }
 
-  std::unique_ptr<protocol::Runtime::WebDriverValue> buildWebDriverValue(
-      v8::Local<v8::Context> context, int max_depth) const override {
+  std::unique_ptr<protocol::DictionaryValue> buildWebDriverValue(
+      v8::Local<v8::Context> context, int max_depth,
+      V8InternalIdTracker& internal_id_tracker) const override {
     // https://w3c.github.io/webdriver-bidi/#data-types-protocolValue-primitiveProtocolValue-serialization
 
     if (m_value->IsUndefined()) {
-      return protocol::Runtime::WebDriverValue::create()
-          .setType(protocol::Runtime::WebDriverValue::TypeEnum::Undefined)
-          .build();
+      std::unique_ptr<protocol::DictionaryValue> result =
+          protocol::DictionaryValue::create();
+      result->setString("type",
+                        protocol::Runtime::WebDriverValue::TypeEnum::Undefined);
+      return result;
     }
     if (m_value->IsNull()) {
-      return protocol::Runtime::WebDriverValue::create()
-          .setType(protocol::Runtime::WebDriverValue::TypeEnum::Null)
-          .build();
+      std::unique_ptr<protocol::DictionaryValue> result =
+          protocol::DictionaryValue::create();
+      result->setString("type",
+                        protocol::Runtime::WebDriverValue::TypeEnum::Null);
+      return result;
     }
     if (m_value->IsString()) {
-      return protocol::Runtime::WebDriverValue::create()
-          .setType(protocol::Runtime::WebDriverValue::TypeEnum::String)
-          .setValue(protocol::StringValue::create(toProtocolString(
-              context->GetIsolate(), m_value.As<v8::String>())))
-          .build();
+      std::unique_ptr<protocol::DictionaryValue> result =
+          protocol::DictionaryValue::create();
+      result->setString("type",
+                        protocol::Runtime::WebDriverValue::TypeEnum::String);
+      result->setString("value", toProtocolString(context->GetIsolate(),
+                                                  m_value.As<v8::String>()));
+      return result;
     }
     if (m_value->IsBoolean()) {
-      return protocol::Runtime::WebDriverValue::create()
-          .setType(protocol::Runtime::WebDriverValue::TypeEnum::Boolean)
-          .setValue(protocol::FundamentalValue::create(
-              m_value.As<v8::Boolean>()->Value()))
-          .build();
+      std::unique_ptr<protocol::DictionaryValue> result =
+          protocol::DictionaryValue::create();
+      result->setString("type",
+                        protocol::Runtime::WebDriverValue::TypeEnum::Boolean);
+      result->setBoolean("value", m_value.As<v8::Boolean>()->Value());
+      return result;
     }
 
     DCHECK(false);
     // Fallback.
-    return protocol::Runtime::WebDriverValue::create()
-        .setType(protocol::Runtime::WebDriverValue::TypeEnum::Object)
-        .build();
+
+    bool isKnown;
+    std::unique_ptr<protocol::DictionaryValue> result =
+        internal_id_tracker.LinkExistingOrCreate(m_value, &isKnown);
+    if (isKnown) return result;
+
+    result->setString("type",
+                      protocol::Runtime::WebDriverValue::TypeEnum::Object);
+    return result;
   }
 
  private:
@@ -554,19 +569,24 @@ class NumberMirror final : public ValueMirror {
             .build();
   }
 
-  std::unique_ptr<protocol::Runtime::WebDriverValue> buildWebDriverValue(
-      v8::Local<v8::Context> context, int max_depth) const override {
+  std::unique_ptr<protocol::DictionaryValue> buildWebDriverValue(
+      v8::Local<v8::Context> context, int max_depth,
+      V8InternalIdTracker& internal_id_tracker) const override {
     // https://w3c.github.io/webdriver-bidi/#data-types-protocolValue-primitiveProtocolValue-serialization
-    std::unique_ptr<protocol::Runtime::WebDriverValue> result =
-        protocol::Runtime::WebDriverValue::create()
-            .setType(protocol::Runtime::WebDriverValue::TypeEnum::Number)
-            .build();
+
+    std::unique_ptr<protocol::DictionaryValue> result =
+        protocol::DictionaryValue::create();
+    result->setString("type",
+                      protocol::Runtime::WebDriverValue::TypeEnum::Number);
+
     bool unserializable = false;
     String16 descriptionValue = description(&unserializable);
     if (unserializable) {
-      result->setValue(protocol::StringValue::create(descriptionValue));
+      result->setValue("value",
+                       protocol::StringValue::create(descriptionValue));
     } else {
-      result->setValue(toProtocolValue(m_value.As<v8::Number>()->Value()));
+      result->setValue("value",
+                       toProtocolValue(m_value.As<v8::Number>()->Value()));
     }
     return result;
   }
@@ -631,18 +651,22 @@ class BigIntMirror final : public ValueMirror {
 
   v8::Local<v8::Value> v8Value() const override { return m_value; }
 
-  std::unique_ptr<protocol::Runtime::WebDriverValue> buildWebDriverValue(
-      v8::Local<v8::Context> context, int max_depth) const override {
+  std::unique_ptr<protocol::DictionaryValue> buildWebDriverValue(
+      v8::Local<v8::Context> context, int max_depth,
+      V8InternalIdTracker& internal_id_tracker) const override {
     // https://w3c.github.io/webdriver-bidi/#data-types-protocolValue-primitiveProtocolValue-serialization
 
     v8::Local<v8::String> string_value =
         v8::debug::GetBigIntStringValue(context->GetIsolate(), m_value);
 
-    return protocol::Runtime::WebDriverValue::create()
-        .setType(protocol::Runtime::WebDriverValue::TypeEnum::Bigint)
-        .setValue(protocol::StringValue::create(
-            toProtocolString(context->GetIsolate(), string_value)))
-        .build();
+    std::unique_ptr<protocol::DictionaryValue> result =
+        protocol::DictionaryValue::create();
+    result->setString("type",
+                      protocol::Runtime::WebDriverValue::TypeEnum::Bigint);
+
+    result->setValue("value", protocol::StringValue::create(toProtocolString(
+                                  context->GetIsolate(), string_value)));
+    return result;
   }
 
  private:
@@ -693,12 +717,18 @@ class SymbolMirror final : public ValueMirror {
 
   v8::Local<v8::Value> v8Value() const override { return m_symbol; }
 
-  std::unique_ptr<protocol::Runtime::WebDriverValue> buildWebDriverValue(
-      v8::Local<v8::Context> context, int max_depth) const override {
+  std::unique_ptr<protocol::DictionaryValue> buildWebDriverValue(
+      v8::Local<v8::Context> context, int max_depth,
+      V8InternalIdTracker& internal_id_tracker) const override {
     // https://w3c.github.io/webdriver-bidi/#data-types-protocolValue-RemoteValue-serialization
-    return protocol::Runtime::WebDriverValue::create()
-        .setType(protocol::Runtime::WebDriverValue::TypeEnum::Symbol)
-        .build();
+    bool isKnown;
+    std::unique_ptr<protocol::DictionaryValue> result =
+        internal_id_tracker.LinkExistingOrCreate(m_symbol, &isKnown);
+    if (isKnown) return result;
+
+    result->setString("type",
+                      protocol::Runtime::WebDriverValue::TypeEnum::Symbol);
+    return result;
   }
 
  private:
@@ -745,11 +775,17 @@ class LocationMirror final : public ValueMirror {
   }
   v8::Local<v8::Value> v8Value() const override { return m_value; }
 
-  std::unique_ptr<protocol::Runtime::WebDriverValue> buildWebDriverValue(
-      v8::Local<v8::Context> context, int max_depth) const override {
-    return protocol::Runtime::WebDriverValue::create()
-        .setType(protocol::Runtime::WebDriverValue::TypeEnum::Object)
-        .build();
+  std::unique_ptr<protocol::DictionaryValue> buildWebDriverValue(
+      v8::Local<v8::Context> context, int max_depth,
+      V8InternalIdTracker& internal_id_tracker) const override {
+    bool isKnown;
+    std::unique_ptr<protocol::DictionaryValue> result =
+        internal_id_tracker.LinkExistingOrCreate(m_value, &isKnown);
+    if (isKnown) return result;
+
+    result->setString("type",
+                      protocol::Runtime::WebDriverValue::TypeEnum::Object);
+    return result;
   }
 
  private:
@@ -829,12 +865,17 @@ class FunctionMirror final : public ValueMirror {
             .build();
   }
 
-  std::unique_ptr<protocol::Runtime::WebDriverValue> buildWebDriverValue(
-      v8::Local<v8::Context> context, int max_depth) const override {
-    // https://w3c.github.io/webdriver-bidi/#data-types-protocolValue-RemoteValue-serialization
-    return protocol::Runtime::WebDriverValue::create()
-        .setType(protocol::Runtime::WebDriverValue::TypeEnum::Function)
-        .build();
+  std::unique_ptr<protocol::DictionaryValue> buildWebDriverValue(
+      v8::Local<v8::Context> context, int max_depth,
+      V8InternalIdTracker& internal_id_tracker) const override {
+    bool isKnown;
+    std::unique_ptr<protocol::DictionaryValue> result =
+        internal_id_tracker.LinkExistingOrCreate(m_value, &isKnown);
+    if (isKnown) return result;
+
+    result->setString("type",
+                      protocol::Runtime::WebDriverValue::TypeEnum::Function);
+    return result;
   }
 
  private:
@@ -1124,34 +1165,39 @@ class ObjectMirror final : public ValueMirror {
     if (m_hasSubtype) (*result)->setSubtype(m_subtype);
   }
 
-  std::unique_ptr<protocol::Runtime::WebDriverValue> buildWebDriverValue(
-      v8::Local<v8::Context> context, int max_depth) const override {
+  std::unique_ptr<protocol::DictionaryValue> buildWebDriverValue(
+      v8::Local<v8::Context> context, int max_depth,
+      V8InternalIdTracker& internal_id_tracker) const override {
     // https://w3c.github.io/webdriver-bidi/#data-types-protocolValue-RemoteValue-serialization
 
+    bool isKnown;
+    std::unique_ptr<protocol::DictionaryValue> result =
+        internal_id_tracker.LinkExistingOrCreate(m_value, &isKnown);
+    if (isKnown) return result;
+
     // Check if embedder implemented custom serialization.
+    // TODO(sadym): pass `internal_id_tracker`.
     std::unique_ptr<v8_inspector::WebDriverValue> embedder_serialized_result =
         clientFor(context)->serializeToWebDriverValue(m_value, max_depth);
 
     if (embedder_serialized_result) {
       // Embedder-implemented serialization.
-      std::unique_ptr<protocol::Runtime::WebDriverValue> result =
-          protocol::Runtime::WebDriverValue::create()
-              .setType(toString16(embedder_serialized_result->type->string()))
-              .build();
-
+      result->setString("type",
+                        toString16(embedder_serialized_result->type->string()));
       v8::Local<v8::Value> v8_value;
       if (embedder_serialized_result->value.ToLocal(&v8_value)) {
         // Embedder-implemented serialization has value.
         std::unique_ptr<protocol::Value> protocol_value;
         Response response = toProtocolValue(context, v8_value, &protocol_value);
         DCHECK(response.IsSuccess());
-        result->setValue(std::move(protocol_value));
+        result->setValue("value", std::move(protocol_value));
       }
       return result;
     }
 
     // No embedder-implemented serialization. Serialize as V8 Object.
-    return V8WebDriverSerializer::serializeV8Value(m_value, context, max_depth);
+    return V8WebDriverSerializer::serializeV8Value(
+        m_value, context, max_depth, internal_id_tracker, std::move(result));
   }
 
  private:
