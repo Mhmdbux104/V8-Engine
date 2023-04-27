@@ -34,6 +34,24 @@
       "parentUuid": "032df682_6a0f926c",
       "revId": "2a96bcfe8861c8149c8e93bb8bca6cbd366e40c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aff75554_5f952513",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-27T13:42:25Z",
+      "side": 1,
+      "message": "When `LocalHeap::SleepInSafepoint` is called, the thread is still running, so the only delay that matters is inside this method, between lines 370 and 375. Having a `sleep()` before calling `SleepInSafepoint()` should not be a problem, as the GC will wait until we actually `WaitInSafepoint()` (line 376).\n\nI agree that we could/should move line 375 before line 370.\n\n---\n\nRegarding the second comment, the marker has to be set when a thread switches from \"unparked state\" to \"parked state\". This happens in two places: the `Park()` method, and the `SleepInSafepoint()` method --- which does not officially park but should still set the marker. This CL, thus, sets the marker in these two places.\n\nIn our brainstorming session some time ago, we had discussed a more elaborate state diagram for parking/unparking threads, which will be necessary for correctly resolving the issue with callee-saved registers. I\u0027m not including its implementation in this CL, as it\u0027s relatively orthogonal, but will soon have to revise the park/unpark scopes and implement this state diagram, including the checks that you mention.\n\nHowever, IUIC, `LocalHeap::SleepInSafepoint` (which is called from `LocalHeap::Safepoint`) is called when we are in the \"unparked state\", so there should always be something here to set the marker.",
+      "parentUuid": "2a746697_155210c2",
+      "revId": "2a96bcfe8861c8149c8e93bb8bca6cbd366e40c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
