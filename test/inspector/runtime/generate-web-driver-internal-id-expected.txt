@@ -1,0 +1,1163 @@
+RemoteObject.webDriverValue
+
+Running test: PrimitiveValue
+testing expression: undefined
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            type : undefined
+        }
+        [1] : {
+            type : undefined
+        }
+        [2] : {
+            type : undefined
+        }
+        [3] : {
+            type : undefined
+        }
+        [4] : {
+            type : undefined
+        }
+        [5] : {
+            type : undefined
+        }
+    ]
+}
+testing expression: null
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            type : null
+        }
+        [1] : {
+            type : null
+        }
+        [2] : {
+            type : null
+        }
+        [3] : {
+            type : null
+        }
+        [4] : {
+            type : null
+        }
+        [5] : {
+            type : null
+        }
+    ]
+}
+testing expression: 'foo'
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            type : string
+            value : foo
+        }
+        [1] : {
+            type : string
+            value : foo
+        }
+        [2] : {
+            type : string
+            value : foo
+        }
+        [3] : {
+            type : string
+            value : foo
+        }
+        [4] : {
+            type : string
+            value : foo
+        }
+        [5] : {
+            type : string
+            value : foo
+        }
+    ]
+}
+testing expression: true
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            type : boolean
+            value : true
+        }
+        [1] : {
+            type : boolean
+            value : true
+        }
+        [2] : {
+            type : boolean
+            value : true
+        }
+        [3] : {
+            type : boolean
+            value : true
+        }
+        [4] : {
+            type : boolean
+            value : true
+        }
+        [5] : {
+            type : boolean
+            value : true
+        }
+    ]
+}
+testing expression: false
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            type : boolean
+            value : false
+        }
+        [1] : {
+            type : boolean
+            value : false
+        }
+        [2] : {
+            type : boolean
+            value : false
+        }
+        [3] : {
+            type : boolean
+            value : false
+        }
+        [4] : {
+            type : boolean
+            value : false
+        }
+        [5] : {
+            type : boolean
+            value : false
+        }
+    ]
+}
+
+Running test: Number
+testing expression: 123
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : 123
+        }
+        [1] : {
+            type : number
+            value : 123
+        }
+        [2] : {
+            type : number
+            value : 123
+        }
+        [3] : {
+            type : number
+            value : 123
+        }
+        [4] : {
+            type : number
+            value : 123
+        }
+        [5] : {
+            type : number
+            value : 123
+        }
+    ]
+}
+testing expression: 0.56
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : 0.56
+        }
+        [1] : {
+            type : number
+            value : 0.56
+        }
+        [2] : {
+            type : number
+            value : 0.56
+        }
+        [3] : {
+            type : number
+            value : 0.56
+        }
+        [4] : {
+            type : number
+            value : 0.56
+        }
+        [5] : {
+            type : number
+            value : 0.56
+        }
+    ]
+}
+testing expression: -0
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : -0
+        }
+        [1] : {
+            type : number
+            value : -0
+        }
+        [2] : {
+            type : number
+            value : -0
+        }
+        [3] : {
+            type : number
+            value : -0
+        }
+        [4] : {
+            type : number
+            value : -0
+        }
+        [5] : {
+            type : number
+            value : -0
+        }
+    ]
+}
+testing expression: +Infinity
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : Infinity
+        }
+        [1] : {
+            type : number
+            value : Infinity
+        }
+        [2] : {
+            type : number
+            value : Infinity
+        }
+        [3] : {
+            type : number
+            value : Infinity
+        }
+        [4] : {
+            type : number
+            value : Infinity
+        }
+        [5] : {
+            type : number
+            value : Infinity
+        }
+    ]
+}
+testing expression: -Infinity
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : -Infinity
+        }
+        [1] : {
+            type : number
+            value : -Infinity
+        }
+        [2] : {
+            type : number
+            value : -Infinity
+        }
+        [3] : {
+            type : number
+            value : -Infinity
+        }
+        [4] : {
+            type : number
+            value : -Infinity
+        }
+        [5] : {
+            type : number
+            value : -Infinity
+        }
+    ]
+}
+testing expression: NaN
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : NaN
+        }
+        [1] : {
+            type : number
+            value : NaN
+        }
+        [2] : {
+            type : number
+            value : NaN
+        }
+        [3] : {
+            type : number
+            value : NaN
+        }
+        [4] : {
+            type : number
+            value : NaN
+        }
+        [5] : {
+            type : number
+            value : NaN
+        }
+    ]
+}
+
+Running test: BigInt
+testing expression: 123n
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            type : bigint
+            value : 123
+        }
+        [1] : {
+            type : bigint
+            value : 123
+        }
+        [2] : {
+            type : bigint
+            value : 123
+        }
+        [3] : {
+            type : bigint
+            value : 123
+        }
+        [4] : {
+            type : bigint
+            value : 123
+        }
+        [5] : {
+            type : bigint
+            value : 123
+        }
+    ]
+}
+testing expression: 1234567890n
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            type : bigint
+            value : 1234567890
+        }
+        [1] : {
+            type : bigint
+            value : 1234567890
+        }
+        [2] : {
+            type : bigint
+            value : 1234567890
+        }
+        [3] : {
+            type : bigint
+            value : 1234567890
+        }
+        [4] : {
+            type : bigint
+            value : 1234567890
+        }
+        [5] : {
+            type : bigint
+            value : 1234567890
+        }
+    ]
+}
+
+Running test: Symbol
+testing expression: Symbol('foo')
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : symbol
+        }
+        [1] : {
+            internalId : 2
+            type : symbol
+        }
+        [2] : {
+            internalId : 1
+            type : symbol
+        }
+        [3] : {
+            internalId : 2
+            type : symbol
+        }
+        [4] : {
+            internalId : 1
+            type : symbol
+        }
+        [5] : {
+            internalId : 2
+            type : symbol
+        }
+    ]
+}
+
+Running test: Function
+testing expression: function qwe(){}
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : function
+        }
+        [1] : {
+            internalId : 2
+            type : function
+        }
+        [2] : {
+            internalId : 1
+            type : function
+        }
+        [3] : {
+            internalId : 2
+            type : function
+        }
+        [4] : {
+            internalId : 1
+            type : function
+        }
+        [5] : {
+            internalId : 2
+            type : function
+        }
+    ]
+}
+testing expression: ()=>{}
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : function
+        }
+        [1] : {
+            internalId : 2
+            type : function
+        }
+        [2] : {
+            internalId : 1
+            type : function
+        }
+        [3] : {
+            internalId : 2
+            type : function
+        }
+        [4] : {
+            internalId : 1
+            type : function
+        }
+        [5] : {
+            internalId : 2
+            type : function
+        }
+    ]
+}
+
+Running test: Array
+testing expression: [1,2,undefined]
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : array
+        }
+        [1] : {
+            internalId : 2
+            type : array
+        }
+        [2] : {
+            internalId : 1
+            type : array
+        }
+        [3] : {
+            internalId : 2
+            type : array
+        }
+        [4] : {
+            internalId : 1
+            type : array
+        }
+        [5] : {
+            internalId : 2
+            type : array
+        }
+    ]
+}
+testing expression: new Array(1,2,undefined)
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : array
+        }
+        [1] : {
+            internalId : 2
+            type : array
+        }
+        [2] : {
+            internalId : 1
+            type : array
+        }
+        [3] : {
+            internalId : 2
+            type : array
+        }
+        [4] : {
+            internalId : 1
+            type : array
+        }
+        [5] : {
+            internalId : 2
+            type : array
+        }
+    ]
+}
+
+Running test: RegExp
+testing expression: new RegExp('ab+c')
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : regexp
+            value : {
+                pattern : ab+c
+            }
+        }
+        [1] : {
+            internalId : 2
+            type : regexp
+            value : {
+                pattern : ab+c
+            }
+        }
+        [2] : {
+            internalId : 1
+            type : regexp
+        }
+        [3] : {
+            internalId : 2
+            type : regexp
+        }
+        [4] : {
+            internalId : 1
+            type : regexp
+        }
+        [5] : {
+            internalId : 2
+            type : regexp
+        }
+    ]
+}
+testing expression: new RegExp('ab+c', 'ig')
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : regexp
+            value : {
+                flags : gi
+                pattern : ab+c
+            }
+        }
+        [1] : {
+            internalId : 2
+            type : regexp
+            value : {
+                flags : gi
+                pattern : ab+c
+            }
+        }
+        [2] : {
+            internalId : 1
+            type : regexp
+        }
+        [3] : {
+            internalId : 2
+            type : regexp
+        }
+        [4] : {
+            internalId : 1
+            type : regexp
+        }
+        [5] : {
+            internalId : 2
+            type : regexp
+        }
+    ]
+}
+
+Running test: Date
+testing expression: new Date('Thu Apr 07 2022 16:17:18 GMT')
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : date
+            value : 2022-04-07T16:17:18.000Z
+        }
+        [1] : {
+            internalId : 2
+            type : date
+            value : 2022-04-07T16:17:18.000Z
+        }
+        [2] : {
+            internalId : 1
+            type : date
+        }
+        [3] : {
+            internalId : 2
+            type : date
+        }
+        [4] : {
+            internalId : 1
+            type : date
+        }
+        [5] : {
+            internalId : 2
+            type : date
+        }
+    ]
+}
+testing expression: new Date('Thu Apr 07 2022 16:17:18 GMT+1100')
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : date
+            value : 2022-04-07T05:17:18.000Z
+        }
+        [1] : {
+            internalId : 2
+            type : date
+            value : 2022-04-07T05:17:18.000Z
+        }
+        [2] : {
+            internalId : 1
+            type : date
+        }
+        [3] : {
+            internalId : 2
+            type : date
+        }
+        [4] : {
+            internalId : 1
+            type : date
+        }
+        [5] : {
+            internalId : 2
+            type : date
+        }
+    ]
+}
+testing expression: new Date('Thu Apr 07 2022 16:17:18 GMT-1100')
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : date
+            value : 2022-04-08T03:17:18.000Z
+        }
+        [1] : {
+            internalId : 2
+            type : date
+            value : 2022-04-08T03:17:18.000Z
+        }
+        [2] : {
+            internalId : 1
+            type : date
+        }
+        [3] : {
+            internalId : 2
+            type : date
+        }
+        [4] : {
+            internalId : 1
+            type : date
+        }
+        [5] : {
+            internalId : 2
+            type : date
+        }
+    ]
+}
+
+Running test: Error
+testing expression: new Error()
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : error
+        }
+        [1] : {
+            internalId : 2
+            type : error
+        }
+        [2] : {
+            internalId : 1
+            type : error
+        }
+        [3] : {
+            internalId : 2
+            type : error
+        }
+        [4] : {
+            internalId : 1
+            type : error
+        }
+        [5] : {
+            internalId : 2
+            type : error
+        }
+    ]
+}
+testing expression: new Error('qwe')
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : error
+        }
+        [1] : {
+            internalId : 2
+            type : error
+        }
+        [2] : {
+            internalId : 1
+            type : error
+        }
+        [3] : {
+            internalId : 2
+            type : error
+        }
+        [4] : {
+            internalId : 1
+            type : error
+        }
+        [5] : {
+            internalId : 2
+            type : error
+        }
+    ]
+}
+
+Running test: Map
+testing expression: new Map([['keyString1', {valueObject1: 1}], [{keyObject2: 2}, 'valueString2'], ['keyString3', new Array()]])
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : map
+        }
+        [1] : {
+            internalId : 2
+            type : map
+        }
+        [2] : {
+            internalId : 1
+            type : map
+        }
+        [3] : {
+            internalId : 2
+            type : map
+        }
+        [4] : {
+            internalId : 1
+            type : map
+        }
+        [5] : {
+            internalId : 2
+            type : map
+        }
+    ]
+}
+
+Running test: WeakMap
+testing expression: new WeakMap([[{valueObject1: 1}, 'keyString1'],[{valueObject2: 2}, 'keyString2']])
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : weakmap
+        }
+        [1] : {
+            internalId : 2
+            type : weakmap
+        }
+        [2] : {
+            internalId : 1
+            type : weakmap
+        }
+        [3] : {
+            internalId : 2
+            type : weakmap
+        }
+        [4] : {
+            internalId : 1
+            type : weakmap
+        }
+        [5] : {
+            internalId : 2
+            type : weakmap
+        }
+    ]
+}
+
+Running test: Set
+testing expression: new Set([{valueObject1: 1}, 'valueString2', new Array(), undefined])
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : set
+        }
+        [1] : {
+            internalId : 2
+            type : set
+        }
+        [2] : {
+            internalId : 1
+            type : set
+        }
+        [3] : {
+            internalId : 2
+            type : set
+        }
+        [4] : {
+            internalId : 1
+            type : set
+        }
+        [5] : {
+            internalId : 2
+            type : set
+        }
+    ]
+}
+
+Running test: Weakset
+testing expression: new WeakSet([{valueObject1: 1}, {valueObject2: 2}])
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : weakset
+        }
+        [1] : {
+            internalId : 2
+            type : weakset
+        }
+        [2] : {
+            internalId : 1
+            type : weakset
+        }
+        [3] : {
+            internalId : 2
+            type : weakset
+        }
+        [4] : {
+            internalId : 1
+            type : weakset
+        }
+        [5] : {
+            internalId : 2
+            type : weakset
+        }
+    ]
+}
+
+Running test: Proxy
+testing expression: new Proxy({}, ()=>{})
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : proxy
+        }
+        [1] : {
+            internalId : 2
+            type : proxy
+        }
+        [2] : {
+            internalId : 1
+            type : proxy
+        }
+        [3] : {
+            internalId : 2
+            type : proxy
+        }
+        [4] : {
+            internalId : 1
+            type : proxy
+        }
+        [5] : {
+            internalId : 2
+            type : proxy
+        }
+    ]
+}
+
+Running test: Promise
+testing expression: new Promise(()=>{})
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : promise
+        }
+        [1] : {
+            internalId : 2
+            type : promise
+        }
+        [2] : {
+            internalId : 1
+            type : promise
+        }
+        [3] : {
+            internalId : 2
+            type : promise
+        }
+        [4] : {
+            internalId : 1
+            type : promise
+        }
+        [5] : {
+            internalId : 2
+            type : promise
+        }
+    ]
+}
+
+Running test: Typedarray
+testing expression: new Uint16Array()
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : typedarray
+        }
+        [1] : {
+            internalId : 2
+            type : typedarray
+        }
+        [2] : {
+            internalId : 1
+            type : typedarray
+        }
+        [3] : {
+            internalId : 2
+            type : typedarray
+        }
+        [4] : {
+            internalId : 1
+            type : typedarray
+        }
+        [5] : {
+            internalId : 2
+            type : typedarray
+        }
+    ]
+}
+
+Running test: ArrayBuffer
+testing expression: new ArrayBuffer()
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : arraybuffer
+        }
+        [1] : {
+            internalId : 2
+            type : arraybuffer
+        }
+        [2] : {
+            internalId : 1
+            type : arraybuffer
+        }
+        [3] : {
+            internalId : 2
+            type : arraybuffer
+        }
+        [4] : {
+            internalId : 1
+            type : arraybuffer
+        }
+        [5] : {
+            internalId : 2
+            type : arraybuffer
+        }
+    ]
+}
+
+Running test: Duplicate
+testing expression: (()=>{const foo={a: []}; const bar=[1,2]; const result={1: foo, 2: foo, 3: bar, 4: bar}; result.self=result; return result; })()
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : object
+        }
+        [1] : {
+            internalId : 2
+            type : object
+        }
+        [2] : {
+            internalId : 1
+            type : object
+        }
+        [3] : {
+            internalId : 2
+            type : object
+        }
+        [4] : {
+            internalId : 1
+            type : object
+        }
+        [5] : {
+            internalId : 2
+            type : object
+        }
+    ]
+}
+
+Running test: Object
+testing expression: {nullKey: null, stringKey: 'foo',boolKey: true,numberKey: 123,bigintKey: 123n,symbolKey: Symbol('foo'),functionKey: () => {},arrayKey:[1],undefinedKey:undefined}
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : object
+        }
+        [1] : {
+            internalId : 2
+            type : object
+        }
+        [2] : {
+            internalId : 1
+            type : object
+        }
+        [3] : {
+            internalId : 2
+            type : object
+        }
+        [4] : {
+            internalId : 1
+            type : object
+        }
+        [5] : {
+            internalId : 2
+            type : object
+        }
+    ]
+}
+testing expression: {key_level_1: {key_level_2: {key_level_3: 'value_level_3'}}}
+Runtime.evaluate
+{
+    type : array
+    value : [
+        [0] : {
+            internalId : 1
+            type : object
+        }
+        [1] : {
+            internalId : 2
+            type : object
+        }
+        [2] : {
+            internalId : 1
+            type : object
+        }
+        [3] : {
+            internalId : 2
+            type : object
+        }
+        [4] : {
+            internalId : 1
+            type : object
+        }
+        [5] : {
+            internalId : 2
+            type : object
+        }
+    ]
+}
