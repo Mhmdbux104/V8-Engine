@@ -172,6 +172,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2efbe27f_a64e4017",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 24
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-27T13:55:52Z",
+      "side": 1,
+      "message": "`weakLocalObjectId` SGTM",
+      "parentUuid": "22eb72cf_3de2b8e4",
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9175143f_d2d9cc7a",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 24
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-27T13:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c9ec356_daac40c7",
+      "range": {
+        "startLine": 1047,
+        "startChar": 6,
+        "endLine": 1047,
+        "endChar": 33
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "263d72f0_9fbdcb35",
@@ -634,6 +676,30 @@
       "side": 1,
       "message": "Mutable references as parameters are fine as well. It\u0027s better than a pointer since it can\u0027t be null.",
       "parentUuid": "d2356835_42f45ff4",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 46
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea347c4c_d8e853e3",
+        "filename": "src/inspector/value-mirror.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-27T13:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e247c186_808df696",
       "range": {
         "startLine": 72,
         "startChar": 6,
