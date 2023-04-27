@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcbc36e0_96eabdaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-04-27T09:25:40Z",
+      "side": 1,
+      "message": "Very nice!",
+      "revId": "13e1908aa850bd552ce98bb92ef3a72889a4dc6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e641825_29e9c445",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1608,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-04-27T09:25:40Z",
+      "side": 1,
+      "message": "If you put this in a helper function you can drop the `found_jump` flag and check on every iteration, and just return when you see a jump. You could return a boolean whether you want to continue or not.",
+      "revId": "13e1908aa850bd552ce98bb92ef3a72889a4dc6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d269cd33_c8926cba",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-04-27T09:25:40Z",
+      "side": 1,
+      "message": "I\u0027m ok with the CL as is, but ideally I guess we should wait with checking the required registers until we see the jump? I\u0027m not sure if the target of a star could be the source of a subsequent mov?",
+      "revId": "13e1908aa850bd552ce98bb92ef3a72889a4dc6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
