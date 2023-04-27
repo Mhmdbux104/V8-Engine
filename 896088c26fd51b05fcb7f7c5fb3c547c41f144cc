@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e2bbcce_f69704f6",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-27T10:51:25Z",
+      "side": 1,
+      "message": "I agree that there isn\u0027t really a concern with the struct. Your suggestion feels a bit \"over-engineered\", so I\u0027d just keep it as is. 😊",
+      "parentUuid": "d1d34fa7_b9febaee",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "896088c26fd51b05fcb7f7c5fb3c547c41f144cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46a0622b_9249ce16",
