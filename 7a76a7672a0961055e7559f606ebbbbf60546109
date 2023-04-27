@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ed9102_8151eaa9",
+        "filename": "src/heap/concurrent-allocator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-04-27T12:18:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c18424c_77ce520d",
+      "range": {
+        "startLine": 95,
+        "startChar": 29,
+        "endLine": 95,
+        "endChar": 32
+      },
+      "revId": "7a76a7672a0961055e7559f606ebbbbf60546109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae174ad9_a20819fd",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-04-27T11:36:12Z",
       "side": 1,
       "message": "I think it makes sense to move this scope up to Factory::CodeBuilder::BuildInternal because right after allocation we are going to write other fields.",
+      "revId": "7a76a7672a0961055e7559f606ebbbbf60546109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66af80d8_6f0e3014",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-04-27T12:18:00Z",
+      "side": 1,
+      "message": "I\u0027d like to keep the CodePageMemoryModificationScope objects at the write locations since that is where we need to add CFI checks eventually, with the plan to refactor the code later to avoid the multiple spread out writes.\nThat\u0027s why I added the RwxMemoryWriteScope in the beginning of CodeBuilder::BuildInternal to turn these scopes into nops in release builds.",
+      "parentUuid": "ae174ad9_a20819fd",
       "revId": "7a76a7672a0961055e7559f606ebbbbf60546109",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +130,30 @@
       "writtenOn": "2023-04-27T11:36:12Z",
       "side": 1,
       "message": "... access marking bitmap in the ...",
+      "range": {
+        "startLine": 2573,
+        "startChar": 28,
+        "endLine": 2573,
+        "endChar": 38
+      },
+      "revId": "7a76a7672a0961055e7559f606ebbbbf60546109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b00185_7fec6cb1",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2573,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-04-27T12:18:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7751177b_f11a34bf",
       "range": {
         "startLine": 2573,
         "startChar": 28,
