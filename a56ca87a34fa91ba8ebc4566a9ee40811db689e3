@@ -16,6 +16,24 @@
       "message": "lgtm\n\nShould we also disable for Scavenger or do you want to do that after implementing shortcuting in full GCs?",
       "revId": "a56ca87a34fa91ba8ebc4566a9ee40811db689e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de31dd5c_df139485",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-27T14:26:03Z",
+      "side": 1,
+      "message": "I want to deal with that later :) Probably trying to disable in scavenger as well.",
+      "parentUuid": "61315515_976c6e01",
+      "revId": "a56ca87a34fa91ba8ebc4566a9ee40811db689e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
