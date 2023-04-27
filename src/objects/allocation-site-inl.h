@@ -262,7 +262,8 @@ bool AllocationSite::DigestTransitionFeedback(Handle<AllocationSite> site,
       }
       site->SetElementsKind(to_kind);
       DependentCode::DeoptimizeDependencyGroups(
-          isolate, *site, DependentCode::kAllocationSiteTransitionChangedGroup);
+          isolate, **site,
+          DependentCode::kAllocationSiteTransitionChangedGroup);
       result = true;
     }
   }
