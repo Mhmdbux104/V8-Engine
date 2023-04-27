@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d34fa7_b9febaee",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-27T10:46:33Z",
+      "side": 1,
+      "message": "I found this to be a nice pattern to combine a bunch of data with a bunch of functions with minimal boilerplate. Note that this struct is not used anywhere as it is not exposed from the `.cc` file, it essentially doesn\u0027t have an interface, public or not. Therefore, there is not much point in carefully designating private and public members.\n\nMaybe one could package it differently, something like this, as there is a bit more precedent to use inner private structs without further access protection. But then again, I think the style guide says one shouldn\u0027t have classes with static members only?\n```\ngraph-builder.h:\n\nclass GraphBuilder {\n public:\n  static base::Optional\u003cBailoutReason\u003e BuildGraph(...);\n private:\n  struct Impl;\n};\n```\n```\ngraph-builder.cc:\n\nstruct GraphBuilder::Impl {\n  ... exactly the same code as before with public members ...\n};\nbase::Optional\u003cBailoutReason\u003e GraphBuilder::BuildGraph(...) {\n  ... exactly the same code as before ...\n}\n```",
+      "parentUuid": "be767036_7fdb6bf3",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "896088c26fd51b05fcb7f7c5fb3c547c41f144cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46a0622b_9249ce16",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-04-27T10:30:07Z",
       "side": 1,
       "message": "Can this be specified as `const`? It\u0027d be nice if once can see that the printing below doesn\u0027t modify the `PipelineData`. Just if it\u0027s easy though.",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "revId": "896088c26fd51b05fcb7f7c5fb3c547c41f144cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b1209a8_291e7506",
+        "filename": "src/compiler/turboshaft/phase.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-27T10:46:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46a0622b_9249ce16",
       "range": {
         "startLine": 17,
         "startChar": 2,
