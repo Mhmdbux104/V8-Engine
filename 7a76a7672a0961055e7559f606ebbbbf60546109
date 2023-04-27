@@ -181,6 +181,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0afd05a_bea86a5c",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-04-27T12:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3abf4611_025bd236",
+      "revId": "7a76a7672a0961055e7559f606ebbbbf60546109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bdbc449_cb65fe63",
@@ -194,6 +212,24 @@
       "writtenOn": "2023-04-27T11:36:12Z",
       "side": 1,
       "message": "Please add a comment about what to do with this guard and consider adding `V8_WARN_UNUSED_RESULT`.",
+      "revId": "7a76a7672a0961055e7559f606ebbbbf60546109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b10d0c13_7e231a4d",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-04-27T12:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bdbc449_cb65fe63",
       "revId": "7a76a7672a0961055e7559f606ebbbbf60546109",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
