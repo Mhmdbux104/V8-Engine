@@ -13,6 +13,7 @@
 #include "src/compiler/access-builder.h"
 #include "src/compiler/feedback-source.h"
 #include "src/compiler/globals.h"
+#include "src/compiler/js-heap-broker.h"
 #include "src/compiler/linkage.h"
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/simplified-operator.h"
@@ -2692,15 +2693,17 @@ class MachineLoweringReducer : public Next {
     // Check if we need to grow the {elements} backing store.
     GOTO_IF(LIKELY(__ Uint32LessThan(index, elements_length)), done, elements);
     // We need to grow the {elements} for {object}.
+    V<Context> context =
+        __ HeapConstant(broker_->target_native_context().object());
     V<Object> new_elements;
     switch (mode) {
       case GrowFastElementsMode::kDoubleElements:
         new_elements = __ CallBuiltin_GrowFastDoubleElements(
-            isolate_, __ NoContextConstant(), object, __ SmiTag(index));
+            isolate_, context, object, __ SmiTag(index));
         break;
       case GrowFastElementsMode::kSmiOrObjectElements:
         new_elements = __ CallBuiltin_GrowFastSmiOrObjectElements(
-            isolate_, __ NoContextConstant(), object, __ SmiTag(index));
+            isolate_, context, object, __ SmiTag(index));
         break;
     }
 
@@ -2730,8 +2733,10 @@ class MachineLoweringReducer : public Next {
           break;
         case ElementsTransition::kSlowTransition:
           // Instance migration, call out to the runtime for {object}.
-          __ CallRuntime_TransitionElementsKind(
-              isolate_, __ NoContextConstant(), object, target_map);
+          V<Context> context =
+              __ HeapConstant(broker_->target_native_context().object());
+          __ CallRuntime_TransitionElementsKind(isolate_, context, object,
+                                                target_map);
           break;
       }
     }
@@ -3083,11 +3088,14 @@ class MachineLoweringReducer : public Next {
                     __ HeapConstant(target_map));
     } else {
       // Instance migration, call out to the runtime for {array}.
-      __ CallRuntime_TransitionElementsKind(isolate_, __ NoContextConstant(),
-                                            array, __ HeapConstant(target_map));
+      V<Context> context =
+          __ HeapConstant(broker_->target_native_context().object());
+      __ CallRuntime_TransitionElementsKind(isolate_, context, array,
+                                            __ HeapConstant(target_map));
     }
   }
 
+  JSHeapBroker* broker_ = PipelineData::Get().broker();
   Isolate* isolate_ = PipelineData::Get().isolate();
   Factory* factory_ = isolate_->factory();
 };

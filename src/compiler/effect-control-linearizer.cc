@@ -6485,13 +6485,14 @@ Node* EffectControlLinearizer::LowerMaybeGrowFastElements(Node* node,
           ? Builtins::CallableFor(isolate(), Builtin::kGrowFastDoubleElements)
           : Builtins::CallableFor(isolate(),
                                   Builtin::kGrowFastSmiOrObjectElements);
-  CallDescriptor::Flags call_flags = CallDescriptor::kNoFlags;
+  CallDescriptor::Flags call_flags = CallDescriptor::kNeedsFrameState;
   auto call_descriptor = Linkage::GetStubCallDescriptor(
       graph()->zone(), callable.descriptor(),
       callable.descriptor().GetStackParameterCount(), call_flags, properties);
-  Node* new_elements =
-      __ Call(call_descriptor, __ HeapConstant(callable.code()), object,
-              ChangeInt32ToSmi(index), __ NoContextConstant());
+  Node* new_elements = __ Call(
+      call_descriptor, __ HeapConstant(callable.code()), object,
+      ChangeInt32ToSmi(index),
+      __ HeapConstant(broker()->target_native_context().object()), frame_state);
 
   // Ensure that we were able to grow the {elements}.
   __ DeoptimizeIf(DeoptimizeReason::kCouldNotGrowElements, params.feedback(),
@@ -6535,7 +6536,8 @@ void EffectControlLinearizer::LowerTransitionElementsKind(Node* node) {
           graph()->zone(), id, 2, properties, CallDescriptor::kNoFlags);
       __ Call(call_descriptor, __ CEntryStubConstant(1), object, target_map,
               __ ExternalConstant(ExternalReference::Create(id)),
-              __ Int32Constant(2), __ NoContextConstant());
+              __ Int32Constant(2),
+              __ HeapConstant(broker()->target_native_context().object()));
       break;
     }
   }
@@ -7440,7 +7442,8 @@ void EffectControlLinearizer::TransitionElementsTo(Node* node, Node* array,
         graph()->zone(), id, 2, properties, CallDescriptor::kNoFlags);
     __ Call(call_descriptor, __ CEntryStubConstant(1), array, target_map,
             __ ExternalConstant(ExternalReference::Create(id)),
-            __ Int32Constant(2), __ NoContextConstant());
+            __ Int32Constant(2),
+            __ HeapConstant(broker()->target_native_context().object()));
   }
 }
 
