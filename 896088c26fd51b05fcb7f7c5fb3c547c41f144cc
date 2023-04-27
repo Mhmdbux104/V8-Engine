@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "896088c26fd51b05fcb7f7c5fb3c547c41f144cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc720903_33622d87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-27T10:30:07Z",
+      "side": 1,
+      "message": "LGTM, see comment about potential `const`.",
+      "revId": "896088c26fd51b05fcb7f7c5fb3c547c41f144cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be767036_7fdb6bf3",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-27T10:30:07Z",
+      "side": 1,
+      "message": "It\u0027s a bit surprising that this is a `struct` which doesn\u0027t seem to align with the code style. But I guess, not worthwhile to adapt all member names etc...",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "896088c26fd51b05fcb7f7c5fb3c547c41f144cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46a0622b_9249ce16",
+        "filename": "src/compiler/turboshaft/phase.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-27T10:30:07Z",
+      "side": 1,
+      "message": "Can this be specified as `const`? It\u0027d be nice if once can see that the printing below doesn\u0027t modify the `PipelineData`. Just if it\u0027s easy though.",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "revId": "896088c26fd51b05fcb7f7c5fb3c547c41f144cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
