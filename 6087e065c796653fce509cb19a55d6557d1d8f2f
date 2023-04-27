@@ -63,6 +63,30 @@
       },
       "revId": "6087e065c796653fce509cb19a55d6557d1d8f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "077349c0_bad65de6",
+        "filename": "lib/lib.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-04-27T10:33:19Z",
+      "side": 1,
+      "message": "That tools defaults to PHP. Python does not need the extra \\ .",
+      "parentUuid": "2c43a33c_4751d257",
+      "range": {
+        "startLine": 451,
+        "startChar": 38,
+        "endLine": 451,
+        "endChar": 40
+      },
+      "revId": "6087e065c796653fce509cb19a55d6557d1d8f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
