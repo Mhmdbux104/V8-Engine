@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bbc3654_2b1ad791",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3178,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-04-27T09:40:37Z",
+      "side": 1,
+      "message": "I inserted those before every place where we terminate early due to exploiting the ordering of the inactive live ranges. Is that OK, or too expensive?",
+      "revId": "8f611743d59235e0ba572d6b186816e7b64bf6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb16169_6cdd556b",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3905,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-04-27T09:40:37Z",
+      "side": 1,
+      "message": "I am not sure there is away around this ordered insertion (which is O(n) for the memcpy), since there are several callers of `AddToInactive` that don\u0027t seem to be in a loop where one could easily sort the whole vector.",
+      "revId": "8f611743d59235e0ba572d6b186816e7b64bf6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1f3d436_2b9fe354",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3922,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-04-27T09:40:37Z",
+      "side": 1,
+      "message": "Similar to line 3970 below, we could also here remove the element from the `active_live_ranges` by swapping with `back()` and then `pop_back()`. However, since the vector is going to be very short (at most the number of physical registers), I think this isn\u0027t necessary. WDYT?",
+      "revId": "8f611743d59235e0ba572d6b186816e7b64bf6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85adeee_6779d045",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4008,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-04-27T09:40:37Z",
+      "side": 1,
+      "message": "Added a comment, because it initially wasn\u0027t clear to me that `NextStartAfter` is mutating the range.",
+      "revId": "8f611743d59235e0ba572d6b186816e7b64bf6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eedb3b68_5079aa6d",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4013,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-04-27T09:40:37Z",
+      "side": 1,
+      "message": "Is there a smarter way to sort only the modified elements, without requiring temporary memory? In any case, it didn\u0027t seem to regress time for very large functions (which are likely the ones with may inactive live ranges), so it seems not critical for now.",
+      "revId": "8f611743d59235e0ba572d6b186816e7b64bf6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18887a1a_981b3ef8",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-04-27T09:40:37Z",
+      "side": 1,
+      "message": "I am unsure whether to change this to a sorted vector as well. Con: additional complexity and (somewhat) hidden invariants, pro: consistency, maybe performance improvement. WDYT?",
+      "revId": "8f611743d59235e0ba572d6b186816e7b64bf6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
