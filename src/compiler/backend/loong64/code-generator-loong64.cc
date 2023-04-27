@@ -85,8 +85,16 @@ class Loong64OperandConverter final : public InstructionOperandConverter {
         return Operand::EmbeddedNumber(constant.ToFloat32());
       case Constant::kFloat64:
         return Operand::EmbeddedNumber(constant.ToFloat64().value());
+      case Constant::kCompressedHeapObject: {
+        CHECK(COMPRESS_POINTERS_BOOL);
+        CHECK(V8_STATIC_ROOTS_BOOL || !gen_->isolate()->bootstrapper());
+        RootIndex root_index;
+        CHECK(gen_->isolate()->roots_table().IsRootHandle(
+            constant.ToHeapObject(), &root_index));
+        return Operand(
+            MacroAssemblerBase::ReadOnlyRootPtr(root_index, gen_->isolate()));
+      }
       case Constant::kExternalReference:
-      case Constant::kCompressedHeapObject:
       case Constant::kHeapObject:
         break;
       case Constant::kRpoNumber:
@@ -1929,12 +1937,12 @@ void SignExtend(MacroAssembler* masm, Instruction* instr, Register* left,
     *left = *temp0;
   }
 
-  if (instr->InputAt(1)->IsAnyLocationOperand()) {
+  if (instr->InputAt(1)->IsAnyLocationOperand() && right->is_reg()) {
     MachineRepresentation rep_right =
         LocationOperand::cast(instr->InputAt(1))->representation();
     need_signed = IsAnyTagged(rep_right) || IsAnyCompressed(rep_right) ||
                   rep_right == MachineRepresentation::kWord64;
-    if (need_signed && right->is_reg()) {
+    if (need_signed) {
       masm->slli_w(*temp1, right->rm(), 0);
       *right = Operand(*temp1);
     }

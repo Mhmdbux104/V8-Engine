@@ -1114,8 +1114,11 @@ void MacroAssembler::li(Register dst, Handle<HeapObject> value,
   if (root_array_available_ && options().isolate_independent_code) {
     IndirectLoadConstant(dst, value);
     return;
+  } else if (RelocInfo::IsCompressedEmbeddedObject(rmode)) {
+    li(dst, Operand(value, rmode), mode);
+  } else {
+    li(dst, Operand(value), mode);
   }
-  li(dst, Operand(value), mode);
 }
 
 void MacroAssembler::li(Register dst, ExternalReference value, LiFlags mode) {

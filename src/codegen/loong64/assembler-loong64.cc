@@ -115,9 +115,10 @@ uint32_t RelocInfo::wasm_call_tag() const {
 // Implementation of Operand and MemOperand.
 // See assembler-loong64-inl.h for inlined constructors.
 
-Operand::Operand(Handle<HeapObject> handle)
-    : rm_(no_reg), rmode_(RelocInfo::FULL_EMBEDDED_OBJECT) {
+Operand::Operand(Handle<HeapObject> handle, RelocInfo::Mode rmode)
+    : rm_(no_reg) {
   value_.immediate = static_cast<intptr_t>(handle.address());
+  rmode_ = rmode;
 }
 
 Operand Operand::EmbeddedNumber(double value) {
