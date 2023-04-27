@@ -5,6 +5,7 @@
 #ifndef V8_COMPILER_TURBOSHAFT_PHASE_H_
 #define V8_COMPILER_TURBOSHAFT_PHASE_H_
 
+#include "src/base/contextual.h"
 #include "src/compiler/compiler-source-position-table.h"
 #include "src/compiler/node-origin-table.h"
 #include "src/compiler/phase.h"
@@ -21,7 +22,7 @@ class Schedule;
 
 namespace v8::internal::compiler::turboshaft {
 
-class PipelineData {
+class PipelineData : public base::ContextualClass<PipelineData> {
  public:
   explicit PipelineData(OptimizedCompilationInfo* const& info,
                         Schedule*& schedule, Zone*& graph_zone,
@@ -57,6 +58,9 @@ class PipelineData {
 
   void DeleteGraphZone() { graph_ = nullptr; }
 
+  PipelineData(const PipelineData&) = delete;
+  PipelineData& operator=(const PipelineData&) = delete;
+
  private:
   // Turbofan's PipelineData owns most of these objects. We only hold references
   // to them.
@@ -73,8 +77,8 @@ class PipelineData {
   std::unique_ptr<turboshaft::Graph> graph_ = nullptr;
 };
 
-void PrintTurboshaftGraph(PipelineData* data, Zone* temp_zone,
-                          CodeTracer* code_tracer, const char* phase_name);
+void PrintTurboshaftGraph(Zone* temp_zone, CodeTracer* code_tracer,
+                          const char* phase_name);
 
 }  // namespace v8::internal::compiler::turboshaft
 
