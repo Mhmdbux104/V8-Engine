@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "51a90318abc75fd3ff5aec2ab6c5798b5a7bc028",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbca8e89_12d3a3c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-27T20:15:24Z",
+      "side": 1,
+      "message": "LGTM. Thanks for also fixing the inconsistent parameter naming!",
+      "revId": "51a90318abc75fd3ff5aec2ab6c5798b5a7bc028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
