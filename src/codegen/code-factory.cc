@@ -14,31 +14,32 @@ namespace v8 {
 namespace internal {
 
 // static
-Handle<Code> CodeFactory::RuntimeCEntry(Isolate* isolate, int result_size) {
-  return CodeFactory::CEntry(isolate, result_size);
+Handle<Code> CodeFactory::RuntimeCEntry(Isolate* isolate, int result_size,
+                                        bool switch_to_central_stack) {
+  return CodeFactory::CEntry(isolate, result_size, ArgvMode::kStack,
+                             false, switch_to_central_stack);
 }
 
 // static
 Handle<Code> CodeFactory::CEntry(Isolate* isolate, int result_size,
-                                 ArgvMode argv_mode, bool builtin_exit_frame) {
+                                 ArgvMode argv_mode, bool builtin_exit_frame,
+                                 bool switch_to_central_stack) {
   // Aliases for readability below.
   const int rs = result_size;
   const ArgvMode am = argv_mode;
   const bool be = builtin_exit_frame;
 
-  if (rs == 1 && am == ArgvMode::kStack && !be) {
-    return BUILTIN_CODE(isolate, CEntry_Return1_ArgvOnStack_NoBuiltinExit);
-  } else if (rs == 1 && am == ArgvMode::kStack && be) {
-    return BUILTIN_CODE(isolate, CEntry_Return1_ArgvOnStack_BuiltinExit);
-  } else if (rs == 1 && am == ArgvMode::kRegister && !be) {
-    return BUILTIN_CODE(isolate, CEntry_Return1_ArgvInRegister_NoBuiltinExit);
-  } else if (rs == 2 && am == ArgvMode::kStack && !be) {
-    return BUILTIN_CODE(isolate, CEntry_Return2_ArgvOnStack_NoBuiltinExit);
-  } else if (rs == 2 && am == ArgvMode::kStack && be) {
-    return BUILTIN_CODE(isolate, CEntry_Return2_ArgvOnStack_BuiltinExit);
-  } else if (rs == 2 && am == ArgvMode::kRegister && !be) {
-    return BUILTIN_CODE(isolate, CEntry_Return2_ArgvInRegister_NoBuiltinExit);
+#define F(RS, RS_arg, AM, AM_arg, BE, BE_arg, SS, SS_arg)           \
+  if (rs == RS_arg && am == AM_arg && be == BE_arg &&               \
+      switch_to_central_stack == SS_arg) {                          \
+    return BUILTIN_CODE(isolate, CEntry_##RS##_##AM##_##BE##_##SS); \
   }
+#define ELSE_SEP else
+
+BUILTIN_CENTRY_WITH_SEP(F, ELSE_SEP)
+
+#undef F
+#undef ELSE_SEP
 
   UNREACHABLE();
 }
