@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a042425_6a132c26",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-27T06:21:47Z",
+      "side": 1,
+      "message": "I\u0027ll land a CL that makes the bots exist. In the abstractions on the infra side we have certain conventions requiring name pairs like:\n\nFor CI:\nV8 Linux64 - official - builder\nV8 Linux64 - official\n\nFor try:\nv8_linux64_official_compile_rel\nv8_linux64_official_rel\n\nThe first bot compiles, the second tests, respectively. Hence we use the first bot\u0027s name in mb_config.pyl here to tell it the GN args, and the second in builders.pyl to tell it what to test.",
+      "parentUuid": "b058a231_018b558a",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 44
+      },
+      "revId": "1efd80efafb56af38a0f743caeb9fd0af53937de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "233422e5_894123a7",
         "filename": "src/d8/d8.cc",
         "patchSetId": 3
@@ -156,6 +180,30 @@
       "side": 1,
       "message": "an by \"crash\" I mean, it runs into the same check, but in \"official\" mode we can\u0027t distinguish this from crashing.",
       "parentUuid": "202eb8ce_9fc3d586",
+      "range": {
+        "startLine": 109,
+        "startChar": 45,
+        "endLine": 109,
+        "endChar": 69
+      },
+      "revId": "1efd80efafb56af38a0f743caeb9fd0af53937de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3f4d3e7_147e663a",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-27T06:21:47Z",
+      "side": 1,
+      "message": "I wonder why this doesn\u0027t break current release-mode bots if actual is FAIL but now we always expect CRASH? Unless CRASH is a superclass of FAIL (I thought it\u0027s the other way around if at all).\n\nI suggest we make the is_official bit go into the status file so that it can be used here. I can prep a separate CL for that, which might be useful anyways.",
+      "parentUuid": "10703baa_70fd8092",
       "range": {
         "startLine": 109,
         "startChar": 45,
