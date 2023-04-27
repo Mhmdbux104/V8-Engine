@@ -160,7 +160,6 @@ class Sweeper {
 
   GCTracer::Scope::ScopeId GetTracingScope(AllocationSpace space,
                                            bool is_joining_thread);
-  GCTracer::Scope::ScopeId GetTracingScopeForCompleteYoungSweep();
 
   bool IsIteratingPromotedPages() const;
   void ContributeAndWaitForPromotedPagesIteration();
@@ -187,9 +186,13 @@ class Sweeper {
   class ConcurrentSweeper;
   class SweeperJob;
 
-  static const int kNumberOfSweepingSpaces =
+  static constexpr int kNumberOfSweepingSpaces =
       LAST_SWEEPABLE_SPACE - FIRST_SWEEPABLE_SPACE + 1;
-  static constexpr int kMaxSweeperTasks = kNumberOfSweepingSpaces;
+  static constexpr int kNumberOfNonNewSweepingSpaces =
+      kNumberOfSweepingSpaces - 1;
+  static constexpr int kMaxNewSpaceSweeperTasks = 1;
+  static constexpr int kMaxNonNewSpaceSweeperTasks =
+      kNumberOfNonNewSweepingSpaces;
 
   template <typename Callback>
   void ForAllSweepingSpaces(Callback callback) const {
@@ -239,7 +242,8 @@ class Sweeper {
     return is_done;
   }
 
-  size_t ConcurrentSweepingPageCount();
+  size_t ConcurrentNewSpaceSweepingPageCount();
+  size_t ConcurrentNonNewSpaceSweepingPageCount();
 
   Page* GetSweepingPageSafe(AllocationSpace space);
   MemoryChunk* GetPromotedPageForIterationSafe();
@@ -280,8 +284,8 @@ class Sweeper {
   // path checks this flag to see whether it could support concurrent sweeping.
   std::atomic<bool> sweeping_in_progress_;
   bool should_reduce_memory_;
+  bool should_sweep_new_space_ = false;
   bool should_sweep_non_new_spaces_ = false;
-  base::Optional<GarbageCollector> current_new_space_collector_;
   LocalSweeper main_thread_local_sweeper_;
 
   // The following fields are used for maintaining an order between iterating
