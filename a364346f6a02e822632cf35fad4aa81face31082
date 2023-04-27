@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d84d845_b0b16a25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-04-27T16:14:08Z",
+      "side": 1,
+      "message": "PTAL; I plan to use `FixedAddressArray` for storing the starts of all wasm memories for the multi-memory proposal.\n\nOr do you envision cases where we would want to store sandboxed pointers unaligned within ByteArrays that also store other data? In that case we could just drop this CL :)",
+      "revId": "a364346f6a02e822632cf35fad4aa81face31082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
