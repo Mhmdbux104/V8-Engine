@@ -24,7 +24,8 @@ bool MarkingBitmap::AllBitsSetInRange(MarkBitIndex start_index,
       return false;
     }
     for (unsigned int i = start_cell_index + 1; i < end_cell_index; i++) {
-      if (cells()[i] != ~0u) return false;
+      if (cells()[i] != std::numeric_limits<MarkBit::CellType>::max())
+        return false;
     }
     matching_mask = end_index_mask | (end_index_mask - 1);
     return ((cells()[end_cell_index] & matching_mask) == matching_mask);
@@ -48,7 +49,7 @@ bool MarkingBitmap::AllBitsClearInRange(MarkBitIndex start_index,
   if (start_cell_index != end_cell_index) {
     matching_mask = ~(start_index_mask - 1);
     if ((cells()[start_cell_index] & matching_mask)) return false;
-    for (unsigned int i = start_cell_index + 1; i < end_cell_index; i++) {
+    for (size_t i = start_cell_index + 1; i < end_cell_index; i++) {
       if (cells()[i]) return false;
     }
     matching_mask = end_index_mask | (end_index_mask - 1);
@@ -61,8 +62,8 @@ bool MarkingBitmap::AllBitsClearInRange(MarkBitIndex start_index,
 
 namespace {
 
-void PrintWord(uint32_t word, uint32_t himask = 0) {
-  for (uint32_t mask = 1; mask != 0; mask <<= 1) {
+void PrintWord(uintptr_t word, uintptr_t himask = 0) {
+  for (uintptr_t mask = 1; mask != 0; mask <<= 1) {
     if ((mask & himask) != 0) PrintF("[");
     PrintF((mask & word) ? "1" : "0");
     if ((mask & himask) != 0) PrintF("]");
@@ -73,7 +74,7 @@ class CellPrinter final {
  public:
   CellPrinter() = default;
 
-  void Print(size_t pos, uint32_t cell) {
+  void Print(size_t pos, uintptr_t cell) {
     if (cell == seq_type) {
       seq_length++;
       return;
@@ -101,11 +102,13 @@ class CellPrinter final {
     }
   }
 
-  static bool IsSeq(uint32_t cell) { return cell == 0 || cell == 0xFFFFFFFF; }
+  static bool IsSeq(uintptr_t cell) {
+    return cell == 0 || cell == std::numeric_limits<MarkBit::CellType>::max();
+  }
 
  private:
   size_t seq_start = 0;
-  uint32_t seq_type = 0;
+  uintptr_t seq_type = 0;
   size_t seq_length = 0;
 };
 
