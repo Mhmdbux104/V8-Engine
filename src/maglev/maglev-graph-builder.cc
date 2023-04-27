@@ -14,6 +14,7 @@
 #include "src/builtins/builtins.h"
 #include "src/codegen/cpu-features.h"
 #include "src/codegen/interface-descriptors-inl.h"
+#include "src/common/assert-scope.h"
 #include "src/common/globals.h"
 #include "src/compiler/access-info.h"
 #include "src/compiler/bytecode-liveness-map.h"
@@ -1596,72 +1597,153 @@ void MaglevGraphBuilder::VisitBinarySmiOperation() {
 template <typename BranchControlNodeT, typename... Args>
 bool MaglevGraphBuilder::TryBuildBranchFor(
     std::initializer_list<ValueNode*> control_inputs, Args&&... args) {
+  DisallowGarbageCollection no_gc;
   // Copy the iterator so we can first check whether we can build a branch while
   // skipping bytecodes.
   interpreter::BytecodeArrayIterator it(iterator_.bytecode_array(),
-                                        iterator_.current_offset());
-  for (; it.next_bytecode() == interpreter::Bytecode::kMov; it.Advance()) {
+                                        iterator_.current_offset(), no_gc);
+  bool flip = false;
+  JumpType jump_type;
+  bool found_jump = false;
+  while (!found_jump) {
+    it.Advance();
+    if (it.done()) return false;
     // Don't emit the shortcut branch if the next bytecode is a merge target.
-    if (IsOffsetAMergePoint(it.next_offset())) return false;
-  }
-
-  // Don't emit the shortcut branch if the next bytecode is a merge target.
-  if (IsOffsetAMergePoint(next_offset())) return false;
-
-  interpreter::Bytecode next_bytecode = it.next_bytecode();
-  int true_offset, false_offset;
-  switch (next_bytecode) {
-    case interpreter::Bytecode::kJumpIfFalse:
-    case interpreter::Bytecode::kJumpIfFalseConstant:
-    case interpreter::Bytecode::kJumpIfToBooleanFalse:
-    case interpreter::Bytecode::kJumpIfToBooleanFalseConstant:
-      // This jump must kill the accumulator, otherwise we need to
-      // materialize the actual boolean value.
-      if (GetOutLivenessFor(it.next_offset())->AccumulatorIsLive()) {
-        return false;
+    if (IsOffsetAMergePoint(it.current_offset())) {
+      if (v8_flags.trace_maglev_graph_building) {
+        std::cout
+            << "  ! Bailing out of test->branch fusion because merge point"
+            << std::endl;
       }
-      // Advance past the test.
-      iterator_.Advance();
-      // Evaluate Movs between test and jump.
-      for (; iterator_.current_bytecode() == interpreter::Bytecode::kMov;
-           iterator_.Advance()) {
-        interpreter::Register src = iterator_.GetRegisterOperand(0);
-        interpreter::Register dst = iterator_.GetRegisterOperand(1);
-        DCHECK_NOT_NULL(current_interpreter_frame_.get(src));
-        current_interpreter_frame_.set(dst,
-                                       current_interpreter_frame_.get(src));
-      }
-      true_offset = next_offset();
-      false_offset = iterator_.GetJumpTargetOffset();
-      UpdateSourceAndBytecodePosition(iterator_.current_offset());
-      break;
-    case interpreter::Bytecode::kJumpIfTrue:
-    case interpreter::Bytecode::kJumpIfTrueConstant:
-    case interpreter::Bytecode::kJumpIfToBooleanTrue:
-    case interpreter::Bytecode::kJumpIfToBooleanTrueConstant:
-      // This jump must kill the accumulator, otherwise we need to
-      // materialize the actual boolean value.
-      if (GetOutLivenessFor(it.next_offset())->AccumulatorIsLive()) {
-        return false;
-      }
-      // Advance past the test.
-      iterator_.Advance();
-      // Evaluate Movs between test and jump.
-      for (; iterator_.current_bytecode() == interpreter::Bytecode::kMov;
-           iterator_.Advance()) {
-        interpreter::Register src = iterator_.GetRegisterOperand(0);
-        interpreter::Register dst = iterator_.GetRegisterOperand(1);
-        DCHECK_NOT_NULL(current_interpreter_frame_.get(src));
-        current_interpreter_frame_.set(dst,
-                                       current_interpreter_frame_.get(src));
-      }
-      true_offset = iterator_.GetJumpTargetOffset();
-      false_offset = next_offset();
-      UpdateSourceAndBytecodePosition(iterator_.current_offset());
-      break;
-    default:
       return false;
+    }
+    switch (it.current_bytecode()) {
+      case interpreter::Bytecode::kMov:
+      case interpreter::Bytecode::kToBoolean:
+        break;
+      case interpreter::Bytecode::kLogicalNot:
+      case interpreter::Bytecode::kToBooleanLogicalNot:
+        flip = !flip;
+        break;
+
+      case interpreter::Bytecode::kStar: {
+        interpreter::Register store_reg = it.GetRegisterOperand(0);
+        if (GetOutLivenessFor(it.current_offset())
+                ->RegisterIsLive(store_reg.index())) {
+          return false;
+        }
+        break;
+      }
+
+#define STAR_CASE(name, ...) case interpreter::Bytecode::k##name:
+        SHORT_STAR_BYTECODE_LIST(STAR_CASE)
+#undef STAR_CASE
+        {
+          interpreter::Register store_reg =
+              interpreter::Register::FromShortStar(it.current_bytecode());
+          if (GetOutLivenessFor(it.current_offset())
+                  ->RegisterIsLive(store_reg.index())) {
+            return false;
+          }
+          break;
+        }
+
+      case interpreter::Bytecode::kJumpIfFalse:
+      case interpreter::Bytecode::kJumpIfFalseConstant:
+      case interpreter::Bytecode::kJumpIfToBooleanFalse:
+      case interpreter::Bytecode::kJumpIfToBooleanFalseConstant:
+        jump_type = flip ? JumpType::kJumpIfTrue : JumpType::kJumpIfFalse;
+        found_jump = true;
+        break;
+      case interpreter::Bytecode::kJumpIfTrue:
+      case interpreter::Bytecode::kJumpIfTrueConstant:
+      case interpreter::Bytecode::kJumpIfToBooleanTrue:
+      case interpreter::Bytecode::kJumpIfToBooleanTrueConstant:
+        jump_type = flip ? JumpType::kJumpIfFalse : JumpType::kJumpIfTrue;
+        found_jump = true;
+        break;
+      default:
+        if (v8_flags.trace_maglev_graph_building) {
+          std::cout << "  ! Bailing out of test->branch fusion because "
+                       "incompatible bytecode between test and branch"
+                    << std::endl;
+        }
+        return false;
+    }
   }
+
+  // We should have found a jump, else we would have returned when the iterator
+  // finished.
+  DCHECK(found_jump);
+
+  // The cloned iterator should be on a conditional jump now.
+  DCHECK(interpreter::Bytecodes::IsConditionalJump(it.current_bytecode()));
+
+  // We should not be at a merge offset, the loop above should ensure it.
+  DCHECK(!IsOffsetAMergePoint(it.current_offset()));
+
+  // This jump must kill the accumulator, otherwise we need to materialize the
+  // actual boolean value.
+  if (GetOutLivenessFor(it.current_offset())->AccumulatorIsLive()) {
+    if (v8_flags.trace_maglev_graph_building) {
+      std::cout << "  ! Bailing out of test->branch fusion because accumulator "
+                   "is live"
+                << std::endl;
+    }
+    return false;
+  }
+
+  if (v8_flags.trace_maglev_graph_building) {
+    std::cout << "  * Fusing test @" << iterator_.current_offset()
+              << " and branch @" << it.current_offset() << std::endl;
+  }
+  // Advance past the test.
+  iterator_.Advance();
+
+  // Evaluate Movs between test and jump.
+  for (; iterator_ != it; iterator_.Advance()) {
+    switch (iterator_.current_bytecode()) {
+      case interpreter::Bytecode::kMov: {
+        interpreter::Register src = iterator_.GetRegisterOperand(0);
+        interpreter::Register dst = iterator_.GetRegisterOperand(1);
+        DCHECK_NOT_NULL(current_interpreter_frame_.get(src));
+        current_interpreter_frame_.set(dst,
+                                       current_interpreter_frame_.get(src));
+        break;
+      }
+      case interpreter::Bytecode::kToBoolean:
+      case interpreter::Bytecode::kLogicalNot:
+      case interpreter::Bytecode::kToBooleanLogicalNot:
+        // No register moves, and only affecting the accumulator. The logical
+        // nots are already implemented as flipping the jump type, so don't need
+        // to be executed.
+        break;
+
+      case interpreter::Bytecode::kStar:
+#define STAR_CASE(name, ...) case interpreter::Bytecode::k##name:
+        SHORT_STAR_BYTECODE_LIST(STAR_CASE)
+#undef STAR_CASE
+        // We don't need to perform the Star, since the target register is
+        // already known to be dead.
+        break;
+      default:
+        UNREACHABLE();
+    }
+  }
+
+  // We should be on a conditional jump now.
+  DCHECK(
+      interpreter::Bytecodes::IsConditionalJump(iterator_.current_bytecode()));
+
+  int true_offset, false_offset;
+  if (jump_type == kJumpIfFalse) {
+    true_offset = next_offset();
+    false_offset = iterator_.GetJumpTargetOffset();
+  } else {
+    true_offset = iterator_.GetJumpTargetOffset();
+    false_offset = next_offset();
+  }
+  UpdateSourceAndBytecodePosition(iterator_.current_offset());
 
   BasicBlock* block = FinishBlock<BranchControlNodeT>(
       control_inputs, std::forward<Args>(args)..., &jump_targets_[true_offset],
