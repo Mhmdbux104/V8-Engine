@@ -50,6 +50,46 @@
       "message": "lgtm wasm",
       "revId": "f633a04cccac24beff88b95a096ba3da0a28b252",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f97b407e_31748aae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-27T18:58:35Z",
+      "side": 1,
+      "message": "lgtm heap % comment",
+      "revId": "f633a04cccac24beff88b95a096ba3da0a28b252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26acfa17_196fc3e0",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-27T18:58:35Z",
+      "side": 1,
+      "message": "code-memory-access.h states that RwxMemoryWriteScope should not be used directly. Should we use some other scope here?",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 21
+      },
+      "revId": "f633a04cccac24beff88b95a096ba3da0a28b252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
