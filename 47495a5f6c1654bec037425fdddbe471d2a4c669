@@ -91,6 +91,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2c7ebcd_044e47aa",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 24
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-27T08:04:22Z",
+      "side": 1,
+      "message": "1. `objectId` is a strong reference, while the `internalId` is a weak one. So user doesn\u0027t need to release it.\n2. `internalId` has a scope of one serialization, and cannot be used as a reference in the next calls.",
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa8190b8_c008d65b",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 24
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-27T08:04:22Z",
+      "side": 1,
+      "message": "Here is the motivation of adding `internalId`: https://github.com/w3c/webdriver-bidi/issues/90#issuecomment-1110876405\n\nThe original idea was to provide a weak stable reference to every returned object, but we didn\u0027t find a way to implement such an approach in V8. So now every reference is a unique strong reference, and provided only for the top-level object. So to indicate circles, the `internalId` was introduced.",
+      "parentUuid": "66ecf24d_1239e664",
+      "range": {
+        "startLine": 1047,
+        "startChar": 6,
+        "endLine": 1047,
+        "endChar": 33
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "263d72f0_9fbdcb35",
         "filename": "src/inspector/injected-script.cc",
         "patchSetId": 24
@@ -102,6 +143,30 @@
       "writtenOn": "2023-04-26T06:08:05Z",
       "side": 1,
       "message": "Left-over comment?",
+      "range": {
+        "startLine": 649,
+        "startChar": 4,
+        "endLine": 649,
+        "endChar": 48
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "772ed273_86fe5ad3",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-27T08:04:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "263d72f0_9fbdcb35",
       "range": {
         "startLine": 649,
         "startChar": 4,
@@ -135,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdac36e3_bb176e3f",
+        "filename": "src/inspector/v8-internal-id-tracker.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-27T08:04:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "631b22e7_b1c8df4e",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 12
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cff83be2_d95bd3b9",
@@ -148,6 +237,30 @@
       "writtenOn": "2023-04-26T06:08:05Z",
       "side": 1,
       "message": "`internalId \u003d m_counter++;`",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75116c91_f395a33e",
+        "filename": "src/inspector/v8-internal-id-tracker.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-27T08:04:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cff83be2_d95bd3b9",
       "range": {
         "startLine": 34,
         "startChar": 6,
@@ -181,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb0b94da_e26e111d",
+        "filename": "src/inspector/v8-internal-id-tracker.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-27T08:04:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "588a7e14_e742ff76",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 1
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00d8fc58_c3019b67",
@@ -194,6 +331,30 @@
       "writtenOn": "2023-04-26T06:08:05Z",
       "side": 1,
       "message": "2023 and in the cc",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52c91d0c_df3cc7d9",
+        "filename": "src/inspector/v8-internal-id-tracker.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-27T08:04:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00d8fc58_c3019b67",
       "range": {
         "startLine": 1,
         "startChar": 13,
@@ -229,6 +390,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "664182c9_f51e82ef",
+        "filename": "src/inspector/v8-internal-id-tracker.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-27T08:04:22Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure if the same v8 reference is always represented by the same `v8::Local\u003cv8::Value\u003e`. If it\u0027s a case, it would be great to replace it with the `std::map`.",
+      "parentUuid": "1cfec889_961bedbd",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2b49d0f_3e5d4487",
         "filename": "src/inspector/v8-internal-id-tracker.h",
         "patchSetId": 24
@@ -240,6 +425,30 @@
       "writtenOn": "2023-04-26T06:08:05Z",
       "side": 1,
       "message": "nit: Inspector uses old WebKit naming scheme different to V8: For variables we use camelCase and for members its m_camelCase. Here and everywhere else :)",
+      "range": {
+        "startLine": 33,
+        "startChar": 42,
+        "endLine": 33,
+        "endChar": 56
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e1cb3d_235d9e0a",
+        "filename": "src/inspector/v8-internal-id-tracker.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-27T08:04:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2b49d0f_3e5d4487",
       "range": {
         "startLine": 33,
         "startChar": 42,
@@ -263,6 +472,30 @@
       "writtenOn": "2023-04-26T06:08:05Z",
       "side": 1,
       "message": "If this can never be `nullptr` better to pass it as a const ref.",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 46
+      },
+      "revId": "47495a5f6c1654bec037425fdddbe471d2a4c669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2356835_42f45ff4",
+        "filename": "src/inspector/value-mirror.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-27T08:04:22Z",
+      "side": 1,
+      "message": "Switched to reference. But if I make it const reference, I have to make the methods const as well, but they change the state (increasing `internalId` counter), so I kept it reference. Please advice me if I missed something.",
+      "parentUuid": "e73f7d30_f2f3856e",
       "range": {
         "startLine": 72,
         "startChar": 6,
