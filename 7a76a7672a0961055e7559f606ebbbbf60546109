@@ -232,6 +232,24 @@
       "parentUuid": "9bdbc449_cb65fe63",
       "revId": "7a76a7672a0961055e7559f606ebbbbf60546109",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1715008f_69e41e19",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-04-27T12:22:40Z",
+      "side": 1,
+      "message": "the MutexGuard is already marked as nodiscard, which should have the same effect as warn_unused_result",
+      "parentUuid": "b10d0c13_7e231a4d",
+      "revId": "7a76a7672a0961055e7559f606ebbbbf60546109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
