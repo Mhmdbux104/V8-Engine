@@ -50,6 +50,24 @@
       "message": "I\u0027m ok with the CL as is, but ideally I guess we should wait with checking the required registers until we see the jump? I\u0027m not sure if the target of a star could be the source of a subsequent mov?",
       "revId": "13e1908aa850bd552ce98bb92ef3a72889a4dc6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3e1b056_eb604573",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-27T09:40:36Z",
+      "side": 1,
+      "message": "it can\u0027t be if the target is dead, because being the source of a Mov would make it live.",
+      "parentUuid": "d269cd33_c8926cba",
+      "revId": "13e1908aa850bd552ce98bb92ef3a72889a4dc6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
