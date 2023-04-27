@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "922e81ba_22b47806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-27T08:50:44Z",
+      "side": 1,
+      "message": "LGTM, thanks a lot!",
+      "revId": "3b87029cf5ddaad114b552e4836fa860c178302b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5d7777c_15795672",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-04-26T10:32:45Z",
       "side": 1,
       "message": "Unfortunately this doesn\u0027t seem to find the issue of me passing in a Word64 as a callee argument in the `FrameState`.",
+      "range": {
+        "startLine": 589,
+        "startChar": 5,
+        "endLine": 589,
+        "endChar": 27
+      },
+      "revId": "3b87029cf5ddaad114b552e4836fa860c178302b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12cb73de_7ba0019e",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-04-27T08:50:44Z",
+      "side": 1,
+      "message": "Resolving, still nice to have additional verification!",
+      "parentUuid": "c5d7777c_15795672",
       "range": {
         "startLine": 589,
         "startChar": 5,
