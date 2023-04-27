@@ -275,7 +275,8 @@ bool Heap::InYoungGeneration(Object object) {
 // static
 bool Heap::InYoungGeneration(MaybeObject object) {
   HeapObject heap_object;
-  return object->GetHeapObject(&heap_object) && InYoungGeneration(heap_object);
+  return object->GetHeapObject(&heap_object) &&
+         InYoungGeneration(HeapObject(heap_object));
 }
 
 // static
@@ -297,6 +298,13 @@ bool Heap::InYoungGeneration(HeapObject heap_object) {
 }
 
 // static
+template <typename T>
+inline bool Heap::InYoungGeneration(Tagged<T> object) {
+  static_assert(kTaggedCanConvertToRawObjects);
+  return InYoungGeneration(*object);
+}
+
+// static
 bool Heap::InWritableSharedSpace(MaybeObject object) {
   HeapObject heap_object;
   return object->GetHeapObject(&heap_object) &&
@@ -312,12 +320,20 @@ bool Heap::InFromPage(Object object) {
 // static
 bool Heap::InFromPage(MaybeObject object) {
   HeapObject heap_object;
-  return object->GetHeapObject(&heap_object) && InFromPage(heap_object);
+  return object->GetHeapObject(&heap_object) &&
+         InFromPage(HeapObject(heap_object));
 }
 
 // static
 bool Heap::InFromPage(HeapObject heap_object) {
   return BasicMemoryChunk::FromHeapObject(heap_object)->IsFromPage();
+}
+
+// static
+template <typename T>
+inline bool Heap::InFromPage(Tagged<T> object) {
+  static_assert(kTaggedCanConvertToRawObjects);
+  return InYoungGeneration(*object);
 }
 
 // static
@@ -329,12 +345,20 @@ bool Heap::InToPage(Object object) {
 // static
 bool Heap::InToPage(MaybeObject object) {
   HeapObject heap_object;
-  return object->GetHeapObject(&heap_object) && InToPage(heap_object);
+  return object->GetHeapObject(&heap_object) &&
+         InToPage(HeapObject(heap_object));
 }
 
 // static
 bool Heap::InToPage(HeapObject heap_object) {
   return BasicMemoryChunk::FromHeapObject(heap_object)->IsToPage();
+}
+
+// static
+template <typename T>
+inline bool Heap::InToPage(Tagged<T> object) {
+  static_assert(kTaggedCanConvertToRawObjects);
+  return InYoungGeneration(*object);
 }
 
 bool Heap::InOldSpace(Object object) {
@@ -439,7 +463,7 @@ void Heap::ExternalStringTable::AddString(String string) {
   DCHECK(string.IsExternalString());
   DCHECK(!Contains(string));
 
-  if (InYoungGeneration(string)) {
+  if (InYoungGeneration(HeapObject(string))) {
     young_strings_.push_back(string);
   } else {
     old_strings_.push_back(string);
