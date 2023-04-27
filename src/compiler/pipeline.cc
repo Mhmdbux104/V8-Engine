@@ -375,14 +375,10 @@ class PipelineData {
   Zone* graph_zone() const { return graph_zone_; }
   Graph* graph() const { return graph_; }
   void set_graph(Graph* graph) { graph_ = graph; }
-  turboshaft::PipelineData* InitializeTurboshaftPipeline() {
+  void InitializeTurboshaftPipeline() {
     DCHECK_EQ(turboshaft_data_, base::nullopt);
     turboshaft_data_.emplace(info_, schedule_, graph_zone_, broker_, isolate_,
                              source_positions_, node_origins_);
-    return &turboshaft_data_.value();
-  }
-  turboshaft::PipelineData* turboshaft_data() {
-    return turboshaft_data_.has_value() ? &turboshaft_data_.value() : nullptr;
   }
   SourcePositionTable* source_positions() const { return source_positions_; }
   NodeOriginTable* node_origins() const { return node_origins_; }
@@ -513,7 +509,9 @@ class PipelineData {
     jsgraph_ = nullptr;
     mcgraph_ = nullptr;
     schedule_ = nullptr;
-    if (turboshaft_data_) turboshaft_data_->DeleteGraphZone();
+    if (turboshaft::PipelineData::HasScope()) {
+      turboshaft::PipelineData::Get().DeleteGraphZone();
+    }
     graph_zone_scope_.Destroy();
   }
 
@@ -735,7 +733,8 @@ class PipelineData {
 
   bool has_js_wasm_calls_ = false;
 
-  base::Optional<turboshaft::PipelineData> turboshaft_data_ = base::nullopt;
+  base::Optional<turboshaft::PipelineData::Scope> turboshaft_data_ =
+      base::nullopt;
 };
 
 class PipelineImpl final {
@@ -1368,24 +1367,23 @@ auto PipelineImpl::Run(Args&&... args) {
   if constexpr (Phase::kKind == PhaseKind::kTurbofan) {
     return phase.Run(this->data_, scope.zone(), std::forward<Args>(args)...);
   } else if constexpr (Phase::kKind == PhaseKind::kTurboshaft) {
-    turboshaft::PipelineData* data = this->data_->turboshaft_data();
     using result_t =
-        decltype(phase.Run(data, scope.zone(), std::forward<Args>(args)...));
+        decltype(phase.Run(scope.zone(), std::forward<Args>(args)...));
     CodeTracer* code_tracer = nullptr;
-    if (data->info()->trace_turbo_graph()) {
+    if (turboshaft::PipelineData::Get().info()->trace_turbo_graph()) {
       // NOTE: We must not call `GetCodeTracer` if tracing is not enabled,
       // because it may not yet be initialized then and doing so from the
       // background thread is not threadsafe.
       code_tracer = this->data_->GetCodeTracer();
     }
     if constexpr (std::is_same_v<result_t, void>) {
-      phase.Run(data, scope.zone(), std::forward<Args>(args)...);
-      turboshaft::PrintTurboshaftGraph(data, scope.zone(), code_tracer,
+      phase.Run(scope.zone(), std::forward<Args>(args)...);
+      turboshaft::PrintTurboshaftGraph(scope.zone(), code_tracer,
                                        Phase::phase_name());
       return;
     } else {
-      auto result = phase.Run(data, scope.zone(), std::forward<Args>(args)...);
-      turboshaft::PrintTurboshaftGraph(data, scope.zone(), code_tracer,
+      auto result = phase.Run(scope.zone(), std::forward<Args>(args)...);
+      turboshaft::PrintTurboshaftGraph(scope.zone(), code_tracer,
                                        Phase::phase_name());
       return result;
     }
