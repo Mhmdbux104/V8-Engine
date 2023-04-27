@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "117803a9_ccaad93f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-27T11:36:12Z",
+      "side": 1,
+      "message": "looks good, mostly nits",
+      "revId": "7a76a7672a0961055e7559f606ebbbbf60546109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c18424c_77ce520d",
+        "filename": "src/heap/concurrent-allocator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-27T11:36:12Z",
+      "side": 1,
+      "message": "Clears marking bitmap in the page header.",
+      "range": {
+        "startLine": 95,
+        "startChar": 29,
+        "endLine": 95,
+        "endChar": 32
+      },
+      "revId": "7a76a7672a0961055e7559f606ebbbbf60546109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae174ad9_a20819fd",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-27T11:36:12Z",
+      "side": 1,
+      "message": "I think it makes sense to move this scope up to Factory::CodeBuilder::BuildInternal because right after allocation we are going to write other fields.",
+      "revId": "7a76a7672a0961055e7559f606ebbbbf60546109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a3eda5c_e6fd67c5",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-27T11:36:12Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "7a76a7672a0961055e7559f606ebbbbf60546109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7751177b_f11a34bf",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2573,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-27T11:36:12Z",
+      "side": 1,
+      "message": "... access marking bitmap in the ...",
+      "range": {
+        "startLine": 2573,
+        "startChar": 28,
+        "endLine": 2573,
+        "endChar": 38
+      },
+      "revId": "7a76a7672a0961055e7559f606ebbbbf60546109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3abf4611_025bd236",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-27T11:36:12Z",
+      "side": 1,
+      "message": "Empty block looks weird. Please add a comment here or restructure the code.",
+      "revId": "7a76a7672a0961055e7559f606ebbbbf60546109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bdbc449_cb65fe63",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-04-27T11:36:12Z",
+      "side": 1,
+      "message": "Please add a comment about what to do with this guard and consider adding `V8_WARN_UNUSED_RESULT`.",
+      "revId": "7a76a7672a0961055e7559f606ebbbbf60546109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
