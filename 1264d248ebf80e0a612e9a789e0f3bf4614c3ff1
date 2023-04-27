@@ -16,6 +16,24 @@
       "message": "Note this also broke the coverage builder in a somewhat flaky way:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20coverage/5013/overview\n\nIn some builds it looked for the exe and in others not... not sure why.",
       "revId": "1264d248ebf80e0a612e9a789e0f3bf4614c3ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77d02cdc_40d399b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-27T17:37:06Z",
+      "side": 1,
+      "message": "Ah, right, we hard-code this:\nhttps://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipe_modules/v8/api.py;l\u003d48?q\u003dv8_simple_regexp_builtins_fuzzer\n\nWe should drop the entry about that fuzzer. The coverage builder is only experimental, I can do that afterwards as well...",
+      "parentUuid": "20804e71_eb965bc2",
+      "revId": "1264d248ebf80e0a612e9a789e0f3bf4614c3ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
