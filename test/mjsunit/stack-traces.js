@@ -360,6 +360,11 @@ my_error = {};
 Object.preventExtensions(my_error);
 assertThrows(function() { Error.captureStackTrace(my_error); });
 
+var error = new Error();
+var proxy = new Proxy(error, {});
+Error.captureStackTrace(error);
+assertEquals(undefined, error.__lookupGetter__("stack").call(proxy));
+
 var fake_error = {};
 my_error = new Error();
 var stolen_getter = Object.getOwnPropertyDescriptor(my_error, 'stack').get;
