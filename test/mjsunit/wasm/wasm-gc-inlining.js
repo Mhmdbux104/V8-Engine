@@ -11,7 +11,7 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
 function testOptimized(run, fctToOptimize) {
   fctToOptimize = fctToOptimize ?? run;
   %PrepareFunctionForOptimization(fctToOptimize);
-  for (let i = 0; i < 10; ++i) {
+  for (let i = 0; i < 100; ++i) {
     run();
   }
   %OptimizeFunctionOnNextCall(fctToOptimize);
@@ -639,4 +639,85 @@ function testOptimized(run, fctToOptimize) {
   testOptimized(
     () => assertTraps(kTrapNullDereference, () => writeAndRead(null, 0n),
     writeAndRead));
+})();
+
+function testStackTrace(error, expected) {
+  try {
+    let stack = error.stack.split("\n");
+    assertTrue(stack.length >= expected.length);
+    for (let i = 0; i < expected.length; ++i) {
+      assertMatches(expected[i], stack[i]);
+    }
+  } catch(failure) {
+    print("Actual stack trace: ", error.stack);
+    throw failure;
+  }
+}
+
+(function TestInliningTrapStackTrace() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  let struct = builder.addStruct([makeField(kWasmI32, true)]);
+
+  builder.addFunction('createStruct', makeSig([kWasmI32], [kWasmExternRef]))
+    .addBody([
+      kExprLocalGet, 0,
+      kGCPrefix, kExprStructNew, struct,
+      kGCPrefix, kExprExternExternalize,
+    ])
+    .exportFunc();
+
+  builder.addFunction('getElement', makeSig([kWasmExternRef], [kWasmI32]))
+    .addBody([
+      kExprLocalGet, 0,
+      kGCPrefix, kExprExternInternalize,
+      kGCPrefix, kExprRefCast, struct,
+      kGCPrefix, kExprStructGet, struct, 0])
+    .exportFunc();
+
+  let instance = builder.instantiate({});
+  let wasm = instance.exports;
+
+  { // Test simple case.
+    const getTrap = () => {
+      return wasm.getElement(null);
+    };
+
+    const testTrap = () => {
+      try {
+        getTrap();
+        assertUnreachable();
+      } catch(e) {
+        testStackTrace(e, [
+          /RuntimeError: illegal cast/,
+          /at getElement \(wasm:\/\/wasm\/[0-9a-f]+:wasm-function\[1\]:0x52/,
+          /at getTrap .*\.js:683:19/,
+        ]);
+      }
+    };
+    testOptimized(testTrap, getTrap);
+  }
+
+  { // Test wasm inlined into JS inlined into JS.
+    const getTrapNested = (obj) => {
+      return function inlined() { return wasm.getElement(obj); }();
+    };
+
+    let wasmStruct = wasm.createStruct(42);
+    // Warmup without exception. This seems to help inlining the JS function.
+    testOptimized(() => assertEquals(42, getTrapNested(wasmStruct)),
+                  getTrapNested);
+    try {
+      getTrapNested(null);
+      assertUnreachable();
+    } catch(e) {
+      testStackTrace(e, [
+        /RuntimeError: illegal cast/,
+        /at getElement \(wasm:\/\/wasm\/[0-9a-f]+:wasm-function\[1\]:0x52/,
+        /at inlined .*\.js:703:47/,
+        /at getTrapNested .*\.js:703:65/,
+      ]);
+      assertOptimized(getTrapNested);
+    }
+  }
 })();
