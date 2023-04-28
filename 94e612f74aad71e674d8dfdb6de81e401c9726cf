@@ -22,6 +22,30 @@
       },
       "revId": "94e612f74aad71e674d8dfdb6de81e401c9726cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0afd6082_1e1ed1ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1572367
+      },
+      "writtenOn": "2023-04-28T19:01:26Z",
+      "side": 1,
+      "message": "I am ok removing the changes on this CL that relate to limiting the GC threads. However, there is one single change that I still think we need to keep from this CL which is the one that defaults the worker number to 0 this is what allows v8 to grab the default value from the platform (see https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/heap/concurrent-marking.cc;drc\u003d15d2e059bf8cb5cd56e9571697fb75f00954642f;l\u003d294) I will update the CL accordingly",
+      "parentUuid": "ddcb850b_f0e66be0",
+      "range": {
+        "startLine": 9,
+        "startChar": 32,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "94e612f74aad71e674d8dfdb6de81e401c9726cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
