@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abf43b62_44e48958",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002897
+      },
+      "writtenOn": "2023-04-28T16:05:34Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "8958119d1e783fff590ad8c001e72accd753dad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccc3e410_40b4f893",
+        "filename": "src/heap/concurrent-marking.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002897
+      },
+      "writtenOn": "2023-04-28T16:05:34Z",
+      "side": 1,
+      "message": "`last_mapped_ \u003d nullptr;`\n\nDon\u0027t leave it uninitialized.",
+      "range": {
+        "startLine": 87,
+        "startChar": 36,
+        "endLine": 87,
+        "endChar": 48
+      },
+      "revId": "8958119d1e783fff590ad8c001e72accd753dad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
