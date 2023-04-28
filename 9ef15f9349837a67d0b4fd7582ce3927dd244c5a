@@ -33,6 +33,29 @@
       "message": "Works now.",
       "revId": "9ef15f9349837a67d0b4fd7582ce3927dd244c5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4eb1491_0d70cea8",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-04-28T09:13:18Z",
+      "side": 1,
+      "message": "Maybe use `not bug.startswith(\u0027b/\u0027)` instead to avoid accidental errors like `Bug: v8/12345`?",
+      "range": {
+        "startLine": 443,
+        "startChar": 26,
+        "endLine": 443,
+        "endChar": 40
+      },
+      "revId": "9ef15f9349837a67d0b4fd7582ce3927dd244c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
