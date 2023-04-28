@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd6bc594_922057bf",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 29
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-28T08:23:30Z",
+      "side": 1,
+      "message": "Renamed to `weakLocalObjectReference`",
+      "parentUuid": "c265abb9_4100f0ed",
+      "range": {
+        "startLine": 1047,
+        "startChar": 6,
+        "endLine": 1047,
+        "endChar": 188
+      },
+      "revId": "81a7f72740ef064e1860dda766a20f9a70bb48c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07e184c0_b5865188",
@@ -112,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b755f8c5_7707d865",
+        "filename": "src/inspector/v8-serialization-duplicate-tracker.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-28T08:23:30Z",
+      "side": 1,
+      "message": "Switched to `ToLocalChecked`, as it\u0027s `MaybeLocal`, not `Maybe`.",
+      "parentUuid": "b9e1b22a_08791c80",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 55
+      },
+      "revId": "81a7f72740ef064e1860dda766a20f9a70bb48c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb4aeb5f_662b7520",
@@ -125,6 +173,30 @@
       "writtenOn": "2023-04-28T06:10:40Z",
       "side": 1,
       "message": "```suggestion\n  v8::Local\u003cv8::Value\u003e knownValue;\n  if (!m_hashTable-\u003eGet(m_context, v8_value).ToLocal(\u0026knownValue) ||\n      knownValue-\u003eIsUndefined()) {\n    return nullptr;\n  }\n\n  return static_cast\u003cprotocol::DictionaryValue*\u003e(\n      knownValue.As\u003cv8::External\u003e()-\u003eValue());\n```",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 68
+      },
+      "revId": "81a7f72740ef064e1860dda766a20f9a70bb48c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b92945_a55fc23b",
+        "filename": "src/inspector/v8-serialization-duplicate-tracker.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-28T08:23:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb4aeb5f_662b7520",
       "range": {
         "startLine": 60,
         "startChar": 0,
@@ -158,6 +230,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1826776a_bd574dca",
+        "filename": "src/inspector/v8-serialization-duplicate-tracker.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-28T08:23:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "668a9884_55f0b811",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 78
+      },
+      "revId": "81a7f72740ef064e1860dda766a20f9a70bb48c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5668ea0_d3985fff",
@@ -171,6 +267,30 @@
       "writtenOn": "2023-04-28T07:08:55Z",
       "side": 1,
       "message": "Let\u0027s use consistent naming please. We seem to be using predominantly old V8 style with camelCase variable names. In that case it would be `v8Value` and `serializedValue`. Alternatively we could use Google style, which would make this `is_known`. Bot we definitely should not use both styles in one file in the same CL.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "81a7f72740ef064e1860dda766a20f9a70bb48c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a8968b8_dc8ed730",
+        "filename": "src/inspector/v8-serialization-duplicate-tracker.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-28T08:23:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5668ea0_d3985fff",
       "range": {
         "startLine": 21,
         "startChar": 0,
@@ -228,6 +348,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bede18a7_b66d7ffb",
+        "filename": "src/inspector/v8-serialization-duplicate-tracker.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-28T08:23:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ffbcef0_59327922",
+      "range": {
+        "startLine": 30,
+        "startChar": 21,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "81a7f72740ef064e1860dda766a20f9a70bb48c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac31c2e4_90995959",
@@ -241,6 +385,30 @@
       "writtenOn": "2023-04-28T07:08:55Z",
       "side": 1,
       "message": "`duplicate_tracker`",
+      "range": {
+        "startLine": 17,
+        "startChar": 54,
+        "endLine": 17,
+        "endChar": 73
+      },
+      "revId": "81a7f72740ef064e1860dda766a20f9a70bb48c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec8d4c4_97c9820c",
+        "filename": "src/inspector/v8-webdriver-serializer.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-28T08:23:30Z",
+      "side": 1,
+      "message": "Missed that one. Done.",
+      "parentUuid": "ac31c2e4_90995959",
       "range": {
         "startLine": 17,
         "startChar": 54,
@@ -268,6 +436,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5f0ba9_40eed917",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-28T08:23:30Z",
+      "side": 1,
+      "message": "Removed `DCHECK` and kept the fallback.",
+      "parentUuid": "2c81356a_b82a7676",
+      "revId": "81a7f72740ef064e1860dda766a20f9a70bb48c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2d5f624_62c4435b",
@@ -281,6 +467,30 @@
       "writtenOn": "2023-04-28T07:08:55Z",
       "side": 1,
       "message": "`maxDepth` and  `duplicateTracker`. Please be consistent with the existing style",
+      "range": {
+        "startLine": 72,
+        "startChar": 39,
+        "endLine": 72,
+        "endChar": 58
+      },
+      "revId": "81a7f72740ef064e1860dda766a20f9a70bb48c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f9b8555_6da81b8a",
+        "filename": "src/inspector/value-mirror.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-04-28T08:23:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2d5f624_62c4435b",
       "range": {
         "startLine": 72,
         "startChar": 39,
