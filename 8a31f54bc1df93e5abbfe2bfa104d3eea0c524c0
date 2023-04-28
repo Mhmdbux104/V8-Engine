@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ecc7a63_32dca4cd",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4326,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-04-28T09:52:57Z",
+      "side": 1,
+      "message": "Done. Note that we are already a bit inconsistent about this, there are a few other places where we define it first.",
+      "parentUuid": "7b195296_93b84b8f",
+      "range": {
+        "startLine": 4325,
+        "startChar": 4,
+        "endLine": 4326,
+        "endChar": 76
+      },
+      "revId": "8a31f54bc1df93e5abbfe2bfa104d3eea0c524c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cafd97fe_fe684309",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-26T09:53:31Z",
       "side": 1,
       "message": "Please either re-enable this, or drop it entirely.",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 12
+      },
+      "revId": "8a31f54bc1df93e5abbfe2bfa104d3eea0c524c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e65fc231_3ecc40a4",
+        "filename": "test/mjsunit/wasm/stack-switching-export.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-04-28T09:52:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cafd97fe_fe684309",
       "range": {
         "startLine": 98,
         "startChar": 4,
