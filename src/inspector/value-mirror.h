@@ -13,6 +13,7 @@
 #include "src/inspector/protocol/Protocol.h"
 #include "src/inspector/protocol/Runtime.h"
 #include "src/inspector/string-16.h"
+#include "src/inspector/v8-debugger.h"
 #include "src/inspector/v8-webdriver-serializer.h"
 
 namespace v8_inspector {
@@ -54,7 +55,7 @@ class ValueMirror {
   static std::unique_ptr<ValueMirror> create(v8::Local<v8::Context> context,
                                              v8::Local<v8::Value> value);
   virtual protocol::Response buildRemoteObject(
-      v8::Local<v8::Context> context, WrapMode mode,
+      v8::Local<v8::Context> context, WrapOptions wrapOptions,
       std::unique_ptr<protocol::Runtime::RemoteObject>* result) const = 0;
   virtual void buildPropertyPreview(
       v8::Local<v8::Context> context, const String16& name,
@@ -67,7 +68,7 @@ class ValueMirror {
       v8::Local<v8::Context> context, int* nameLimit, int* indexLimit,
       std::unique_ptr<protocol::Runtime::ObjectPreview>*) const {}
   virtual v8::Local<v8::Value> v8Value() const = 0;
-  virtual std::unique_ptr<protocol::DictionaryValue> buildWebDriverValue(
+  virtual std::unique_ptr<protocol::DictionaryValue> buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
       V8SerializationDuplicateTracker& duplicateTracker) const = 0;
 
