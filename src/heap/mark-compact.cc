@@ -5976,13 +5976,9 @@ void YoungGenerationMarkingTask::PublishMarkingWorklist() {
 void YoungGenerationMarkingTask::Finalize() { visitor_.Finalize(); }
 
 void PageMarkingItem::Process(YoungGenerationMarkingTask* task) {
-  base::MutexGuard guard(chunk_->mutex());
   CodePageMemoryModificationScope memory_modification_scope(chunk_);
-  if (slots_type_ == SlotsType::kRegularSlots) {
-    MarkUntypedPointers(task);
-  } else {
-    MarkTypedPointers(task);
-  }
+  MarkUntypedPointers(task);
+  MarkTypedPointers(task);
 }
 
 namespace {
@@ -6194,17 +6190,7 @@ void MinorMarkCompactCollector::MarkLiveObjectsInParallel(
       // Create items for each page.
       RememberedSet<OLD_TO_NEW>::IterateMemoryChunks(
           heap(), [&marking_items](MemoryChunk* chunk) {
-            if (chunk->slot_set<OLD_TO_NEW>()) {
-              marking_items.emplace_back(
-                  chunk, PageMarkingItem::SlotsType::kRegularSlots);
-            } else {
-              chunk->ReleaseInvalidatedSlots<OLD_TO_NEW>();
-            }
-
-            if (chunk->typed_slot_set<OLD_TO_NEW>()) {
-              marking_items.emplace_back(
-                  chunk, PageMarkingItem::SlotsType::kTypedSlots);
-            }
+            marking_items.emplace_back(chunk);
           });
     }
   }

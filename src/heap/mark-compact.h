@@ -660,10 +660,7 @@ class MinorMarkCompactCollector final : public CollectorBase {
 
 class PageMarkingItem : public ParallelWorkItem {
  public:
-  enum class SlotsType { kRegularSlots, kTypedSlots };
-
-  PageMarkingItem(MemoryChunk* chunk, SlotsType slots_type)
-      : chunk_(chunk), slots_type_(slots_type) {}
+  explicit PageMarkingItem(MemoryChunk* chunk) : chunk_(chunk) {}
   ~PageMarkingItem() = default;
 
   void Process(YoungGenerationMarkingTask* task);
@@ -678,7 +675,6 @@ class PageMarkingItem : public ParallelWorkItem {
   CheckAndMarkObject(YoungGenerationMarkingTask* task, TSlot slot);
 
   MemoryChunk* chunk_;
-  const SlotsType slots_type_;
 };
 
 enum class YoungMarkingJobType { kAtomic, kIncremental };
