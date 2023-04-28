@@ -39,6 +39,30 @@
       },
       "revId": "681c8e5866348157e12df3235ba4a3b40399fda3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f166e5fa_96a640ef",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-04-28T18:45:22Z",
+      "side": 1,
+      "message": "GCC complains about it being unused for the instantiation that calls `ProcessNodeFromMainThread` :\\",
+      "parentUuid": "18ec2131_9fcff3cc",
+      "range": {
+        "startLine": 577,
+        "startChar": 6,
+        "endLine": 577,
+        "endChar": 9
+      },
+      "revId": "681c8e5866348157e12df3235ba4a3b40399fda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
