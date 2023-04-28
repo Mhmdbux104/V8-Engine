@@ -46,6 +46,30 @@
       },
       "revId": "94e612f74aad71e674d8dfdb6de81e401c9726cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af7a5682_d0f3290e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1572367
+      },
+      "writtenOn": "2023-04-28T21:37:31Z",
+      "side": 1,
+      "message": "Ok, so after the change that we did to https://chromium-review.googlesource.com/c/chromium/src/+/4434190 where we apply the cap at the jobs/thread pool level, this CL is no longer necessary as we are now applying the logical thread cap on the thread pool at the jobs level, so it will properly cap the max concurrency independent of how many jobs the GC sends. I will go ahead and abandon this CL.",
+      "parentUuid": "0afd6082_1e1ed1ef",
+      "range": {
+        "startLine": 9,
+        "startChar": 32,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "94e612f74aad71e674d8dfdb6de81e401c9726cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
