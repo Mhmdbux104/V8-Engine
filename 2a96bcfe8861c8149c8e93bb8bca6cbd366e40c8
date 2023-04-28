@@ -70,6 +70,24 @@
       "parentUuid": "aff75554_5f952513",
       "revId": "2a96bcfe8861c8149c8e93bb8bca6cbd366e40c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da973306_0047733c",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-28T13:22:46Z",
+      "side": 1,
+      "message": "Agreed. As we discussed offline, when we will use the trampoline for setting the marker, we\u0027ll make sure to do that only if require shared-heap + client isolate + is_main_thread(), as this will make parking much more expensive.",
+      "parentUuid": "c178b0e7_c9f34c7e",
+      "revId": "2a96bcfe8861c8149c8e93bb8bca6cbd366e40c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

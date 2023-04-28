@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0a6c87_722b3294",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4893,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-28T13:22:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53b09927_df9fb9a1",
+      "revId": "b1f04bffe0c7fa02d2cbbf5f1f4ccdd083c44bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99247131_0b9d6fda",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-04-28T07:49:11Z",
       "side": 1,
       "message": "I wasn\u0027t so happy with my `IterateRootsIncludingClients` method in Heap here. I believe `IterateConservativeStackRootsIncludingClients` is only used from mark-compact.cc, so can we maybe move this method to `MarkCompactCollector::MarkRootsFromConservativeStack`?",
+      "revId": "b1f04bffe0c7fa02d2cbbf5f1f4ccdd083c44bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b5c3ecc_5113c17f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4899,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-28T13:22:46Z",
+      "side": 1,
+      "message": "This would require moving the `ClientRootVisitor` to `src/objects/visitors.h` and possibly clean up `ClientRootMarkingVisitor` in `mark-compact.cc`. It is a bigger change than this CL itself and I\u0027m leaving it for a subsequent one, as we discussed offline.",
+      "parentUuid": "99247131_0b9d6fda",
       "revId": "b1f04bffe0c7fa02d2cbbf5f1f4ccdd083c44bd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "942bbb73_ca736ba6",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4909,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-28T13:22:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa1a4826_785cfb12",
+      "revId": "b1f04bffe0c7fa02d2cbbf5f1f4ccdd083c44bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab3f268d_f13935fc",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-04-28T07:49:11Z",
       "side": 1,
       "message": "I believe `IsGCWithStack()` is probably already not correct for shared GCs. It only checks the shared space isolate\u0027s stack state but in a shared GC it should probably check all clients as well. That\u0027s something for me to fix though.\n\nAssuming it works: Should we check this flag for each client isolate or can we do that in IterateConservativeStackRootsIncludingClients and skip all clients right away?",
+      "revId": "b1f04bffe0c7fa02d2cbbf5f1f4ccdd083c44bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "719065f3_ae30ad85",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4951,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-28T13:22:46Z",
+      "side": 1,
+      "message": "I\u0027m removing this line, it was a left over from before shared space.\n\nI think each isolate (main/shared or client) should only consult its own `IsGCWithStack` for determining whether to CSS or not, so I think we\u0027re good now.\n\nThere is just one cctest failing after this line is removed, because the `DisableConservativeStackScanningScopeForTesting` should be in the client isolate, not the main. I\u0027m fixing that too.",
+      "parentUuid": "ab3f268d_f13935fc",
       "revId": "b1f04bffe0c7fa02d2cbbf5f1f4ccdd083c44bd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
