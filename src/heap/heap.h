@@ -1106,8 +1106,6 @@ class Heap {
   void IterateConservativeStackRoots(
       RootVisitor* v, ScanStackMode stack_mode,
       IterateRootsMode roots_mode = IterateRootsMode::kLocal);
-  void IterateConservativeStackRootsIncludingClients(RootVisitor* v,
-                                                     ScanStackMode stack_mode);
 
   // ===========================================================================
   // Remembered set API. =======================================================
