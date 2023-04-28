@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8662df56_aa225af8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-28T07:31:35Z",
+      "side": 1,
+      "message": "PTAL. Most of this code will probably go away soon, hence I didn\u0027t spend time now on clean-ups. Patch 3 and 4 show how this fails on wrong bug entries.",
+      "revId": "559183b87252e9df239c4408ca17a64a85b01a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
