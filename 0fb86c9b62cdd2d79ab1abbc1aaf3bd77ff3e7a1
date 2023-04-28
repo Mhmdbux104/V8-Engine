@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b532d70_3640d73e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-04-28T10:10:50Z",
+      "side": 1,
+      "message": "PTAL\ncbruni at d8.cc\njkummerow at isolate.cc\nThanks!",
+      "revId": "0fb86c9b62cdd2d79ab1abbc1aaf3bd77ff3e7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
