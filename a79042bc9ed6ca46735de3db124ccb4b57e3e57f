@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "007cc5e0_a555ac15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-28T11:28:44Z",
+      "side": 1,
+      "message": "lgtm, the trade off here is with marking possibly having more collisions on cells. I think the iteration is currently the larger problem though",
+      "revId": "a79042bc9ed6ca46735de3db124ccb4b57e3e57f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbdb9824_eb3092fe",
+        "filename": "src/heap/marking-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-28T11:28:44Z",
+      "side": 1,
+      "message": "Here and below: Let\u0027s use CellType for the mask.",
+      "range": {
+        "startLine": 20,
+        "startChar": 25,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "a79042bc9ed6ca46735de3db124ccb4b57e3e57f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb8ec7b1_d32d87c1",
+        "filename": "src/heap/marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-28T11:28:44Z",
+      "side": 1,
+      "message": "Can you introduce a constant here, e.g. `kAllBitsSetInCellValue`?",
+      "range": {
+        "startLine": 27,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "a79042bc9ed6ca46735de3db124ccb4b57e3e57f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d476b1c5_91deffa0",
+        "filename": "src/heap/marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-28T11:28:44Z",
+      "side": 1,
+      "message": "Here and below: `MarkingBit::CellType`",
+      "range": {
+        "startLine": 65,
+        "startChar": 15,
+        "endLine": 65,
+        "endChar": 24
+      },
+      "revId": "a79042bc9ed6ca46735de3db124ccb4b57e3e57f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
