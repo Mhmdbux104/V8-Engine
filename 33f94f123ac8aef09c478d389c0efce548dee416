@@ -214,6 +214,47 @@
       "parentUuid": "b6cbbc36_c597a76e",
       "revId": "33f94f123ac8aef09c478d389c0efce548dee416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f400fd48_83a0a1b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-04-28T23:03:10Z",
+      "side": 1,
+      "message": "Note that that test failure is tracked by https://crbug.com/1432526.  Can one of you (Sam or Clemens) make sure that gets fixed, please?",
+      "parentUuid": "7018cc04_a26adf77",
+      "revId": "33f94f123ac8aef09c478d389c0efce548dee416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db08eec_10917bb8",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-04-28T23:03:10Z",
+      "side": 1,
+      "message": "When I was looking through this change to try to figure out why it caused https://crbug.com/1432526, I noticed that the \"true\" and \"false\" cases for kPartialOOBWritesAreNoops seem to be the wrong way around (but the use sites compensate for that, so the overall behaviour is correct).\n\nThe flag is set to true on non-ARM64 systems, but those are where partial OOB writes are *not* nops (because they reliably cause traps).\n\nMaybe this should be renamed to something like kPartialOOBWritesAlwaysTrap (without changing how true and false are assigned)?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 48
+      },
+      "revId": "33f94f123ac8aef09c478d389c0efce548dee416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
