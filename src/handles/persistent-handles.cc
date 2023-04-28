@@ -28,7 +28,7 @@ PersistentHandles::~PersistentHandles() {
 #if ENABLE_HANDLE_ZAPPING
     HandleScope::ZapRange(block_start, block_start + kHandleBlockSize);
 #endif
-    DeleteArray(block_start);
+    HandleScopeUtils::FreeBlock(block_start);
   }
 }
 
@@ -64,7 +64,7 @@ bool PersistentHandles::Contains(Address* location) {
 void PersistentHandles::AddBlock() {
   DCHECK_EQ(block_next_, block_limit_);
 
-  Address* block_start = NewArray<Address>(kHandleBlockSize);
+  Address* block_start = HandleScopeUtils::AllocateBlock();
   blocks_.push_back(block_start);
 
   block_next_ = block_start;
