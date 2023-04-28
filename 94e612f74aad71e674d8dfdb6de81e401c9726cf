@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddcb850b_f0e66be0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-04-28T18:39:59Z",
+      "side": 1,
+      "message": "How do we ensure that other components in v8 do not use more threads?\n\nAgain: This seems the wrong layer. The jobs API can limit us to 1 worker thread.",
+      "range": {
+        "startLine": 9,
+        "startChar": 32,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "94e612f74aad71e674d8dfdb6de81e401c9726cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
