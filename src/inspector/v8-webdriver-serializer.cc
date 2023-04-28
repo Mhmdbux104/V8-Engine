@@ -21,8 +21,8 @@ std::unique_ptr<protocol::Value> SerializeRecursively(
     v8::Local<v8::Value> value, v8::Local<v8::Context> context, int max_depth,
     V8SerializationDuplicateTracker& internal_id_tracker) {
   std::unique_ptr<ValueMirror> mirror = ValueMirror::create(context, value);
-  return mirror->buildWebDriverValue(context, max_depth - 1,
-                                     internal_id_tracker);
+  return mirror->buildDeepSerializedValue(context, max_depth - 1,
+                                          internal_id_tracker);
 }
 
 std::unique_ptr<protocol::Value> DescriptionForDate(
@@ -57,7 +57,7 @@ std::unique_ptr<protocol::DictionaryValue> SerializeRegexp(
     V8SerializationDuplicateTracker& internal_id_tracker,
     std::unique_ptr<protocol::DictionaryValue> result) {
   result->setString("type",
-                    protocol::Runtime::WebDriverValue::TypeEnum::Regexp);
+                    protocol::Runtime::DeepSerializedValue::TypeEnum::Regexp);
 
   std::unique_ptr<protocol::DictionaryValue> result_value =
       protocol::DictionaryValue::create();
@@ -80,7 +80,8 @@ std::unique_ptr<protocol::DictionaryValue> SerializeDate(
     v8::Local<v8::Date> value, v8::Local<v8::Context> context,
     V8SerializationDuplicateTracker& internal_id_tracker,
     std::unique_ptr<protocol::DictionaryValue> result) {
-  result->setString("type", protocol::Runtime::WebDriverValue::TypeEnum::Date);
+  result->setString("type",
+                    protocol::Runtime::DeepSerializedValue::TypeEnum::Date);
   std::unique_ptr<protocol::Value> date_description =
       DescriptionForDate(context, value.As<v8::Date>());
 
@@ -113,7 +114,8 @@ std::unique_ptr<protocol::DictionaryValue> SerializeArray(
     v8::Local<v8::Array> value, v8::Local<v8::Context> context, int max_depth,
     V8SerializationDuplicateTracker& internal_id_tracker,
     std::unique_ptr<protocol::DictionaryValue> result) {
-  result->setString("type", protocol::Runtime::WebDriverValue::TypeEnum::Array);
+  result->setString("type",
+                    protocol::Runtime::DeepSerializedValue::TypeEnum::Array);
 
   if (max_depth > 0) {
     result->setValue("value", SerializeArrayValue(value, context, max_depth,
@@ -127,7 +129,8 @@ std::unique_ptr<protocol::DictionaryValue> SerializeMap(
     v8::Local<v8::Map> value, v8::Local<v8::Context> context, int max_depth,
     V8SerializationDuplicateTracker& internal_id_tracker,
     std::unique_ptr<protocol::DictionaryValue> result) {
-  result->setString("type", protocol::Runtime::WebDriverValue::TypeEnum::Map);
+  result->setString("type",
+                    protocol::Runtime::DeepSerializedValue::TypeEnum::Map);
 
   if (max_depth > 0) {
     std::unique_ptr<protocol::ListValue> result_value =
@@ -178,7 +181,8 @@ std::unique_ptr<protocol::DictionaryValue> SerializeSet(
     v8::Local<v8::Set> value, v8::Local<v8::Context> context, int max_depth,
     V8SerializationDuplicateTracker& internal_id_tracker,
     std::unique_ptr<protocol::DictionaryValue> result) {
-  result->setString("type", protocol::Runtime::WebDriverValue::TypeEnum::Set);
+  result->setString("type",
+                    protocol::Runtime::DeepSerializedValue::TypeEnum::Set);
 
   if (max_depth > 0) {
     result->setValue("value",
@@ -246,7 +250,7 @@ std::unique_ptr<protocol::DictionaryValue> SerializeObject(
     V8SerializationDuplicateTracker& internal_id_tracker,
     std::unique_ptr<protocol::DictionaryValue> result) {
   result->setString("type",
-                    protocol::Runtime::WebDriverValue::TypeEnum::Object);
+                    protocol::Runtime::DeepSerializedValue::TypeEnum::Object);
 
   if (max_depth > 0) {
     result->setValue("value",
@@ -283,43 +287,43 @@ V8WebDriverSerializer::serializeV8Value(
                         internal_id_tracker, std::move(result));
   }
   if (value->IsWeakMap()) {
-    result->setString("type",
-                      protocol::Runtime::WebDriverValue::TypeEnum::Weakmap);
+    result->setString(
+        "type", protocol::Runtime::DeepSerializedValue::TypeEnum::Weakmap);
     return result;
   }
   if (value->IsWeakSet()) {
-    result->setString("type",
-                      protocol::Runtime::WebDriverValue::TypeEnum::Weakset);
+    result->setString(
+        "type", protocol::Runtime::DeepSerializedValue::TypeEnum::Weakset);
     return result;
   }
   if (value->IsNativeError()) {
     result->setString("type",
-                      protocol::Runtime::WebDriverValue::TypeEnum::Error);
+                      protocol::Runtime::DeepSerializedValue::TypeEnum::Error);
     return result;
   }
   if (value->IsProxy()) {
     result->setString("type",
-                      protocol::Runtime::WebDriverValue::TypeEnum::Proxy);
+                      protocol::Runtime::DeepSerializedValue::TypeEnum::Proxy);
     return result;
   }
   if (value->IsPromise()) {
-    result->setString("type",
-                      protocol::Runtime::WebDriverValue::TypeEnum::Promise);
+    result->setString(
+        "type", protocol::Runtime::DeepSerializedValue::TypeEnum::Promise);
     return result;
   }
   if (value->IsTypedArray()) {
-    result->setString("type",
-                      protocol::Runtime::WebDriverValue::TypeEnum::Typedarray);
+    result->setString(
+        "type", protocol::Runtime::DeepSerializedValue::TypeEnum::Typedarray);
     return result;
   }
   if (value->IsArrayBuffer()) {
-    result->setString("type",
-                      protocol::Runtime::WebDriverValue::TypeEnum::Arraybuffer);
+    result->setString(
+        "type", protocol::Runtime::DeepSerializedValue::TypeEnum::Arraybuffer);
     return result;
   }
   if (value->IsFunction()) {
-    result->setString("type",
-                      protocol::Runtime::WebDriverValue::TypeEnum::Function);
+    result->setString(
+        "type", protocol::Runtime::DeepSerializedValue::TypeEnum::Function);
     return result;
   }
 

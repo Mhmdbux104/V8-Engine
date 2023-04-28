@@ -1014,9 +1014,25 @@ domain Runtime
   # Unique script identifier.
   type ScriptId extends string
 
-  # Represents the value serialiazed by the WebDriver BiDi specification
-  # https://w3c.github.io/webdriver-bidi.
-  type WebDriverValue extends object
+  # Represents options for serialization.
+  type SerializationOptions extends object
+    properties
+      enum serialization
+        # Whether the result should be deep-serialized. If so, result is put into `deepSerializedValue`.
+        deep
+        # Generates either `value` or `unserializableValue`. Overrides `returnByValue`.
+        json
+        # No result serialization needed.
+        none
+
+      # Serialization depth. Defaults to `900`. Analog of `JSON.stringify()`.
+      optional integer maxDepth
+
+      # Can include additional embedder-specific options, like `maxNodeDepth`, `includeShadowTree` etc.
+      optional any deepOptions
+
+  # Represents deep serialized value. The result can be converted into https://w3c.github.io/webdriver-bidi.
+  type DeepSerializedValue extends object
     properties
       enum type
         undefined
@@ -1100,7 +1116,9 @@ domain Runtime
       # String representation of the object.
       optional string description
       # WebDriver BiDi representation of the value.
-      experimental optional WebDriverValue webDriverValue
+      deprecated optional DeepSerializedValue webDriverValue
+      # Deep serialized value.
+      experimental optional DeepSerializedValue deepSerializedValue
       # Unique object identifier (for non-primitive values).
       optional RemoteObjectId objectId
       # Preview containing abbreviated property values. Specified for `object` type values only.
@@ -1413,10 +1431,14 @@ domain Runtime
       # boundaries).
       # This is mutually exclusive with `executionContextId`.
       experimental optional string uniqueContextId
+      # Deprecated. Use `serializationOptions->serialization->deep` instead.
       # Whether the result should contain `webDriverValue`, serialized according to
       # https://w3c.github.io/webdriver-bidi. This is mutually exclusive with `returnByValue`, but
       # resulting `objectId` is still provided.
       experimental optional boolean generateWebDriverValue
+      # Specifies the result serialization.
+      experimental optional SerializationOptions serializationOptions
+
     returns
       # Call result.
       RemoteObject result
@@ -1502,8 +1524,13 @@ domain Runtime
       # boundaries).
       # This is mutually exclusive with `contextId`.
       experimental optional string uniqueContextId
-      # Whether the result should be serialized according to https://w3c.github.io/webdriver-bidi.
+      # Deprecated. Use `serializationOptions->serialization->deep` instead.
+      # Whether the result should contain `webDriverValue`, serialized according to
+      # https://w3c.github.io/webdriver-bidi. This is mutually exclusive with `returnByValue`, but
+      # resulting `objectId` is still provided.
       experimental optional boolean generateWebDriverValue
+      # Specifies the result serialization. If set, overrides `returnByValue`.
+      experimental optional SerializationOptions serializationOptions
     returns
       # Evaluation result.
       RemoteObject result
