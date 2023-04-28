@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2b39b47_5ef835a9",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-28T11:18:23Z",
+      "side": 0,
+      "message": "These DCHECKs were only needed for the conservative handling of promoted pages (which is already gone).",
+      "range": {
+        "startLine": 834,
+        "startChar": 2,
+        "endLine": 834,
+        "endChar": 16
+      },
+      "revId": "713b1bfec4b8f6676a2c4d8fb1866a7d4a4eef6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

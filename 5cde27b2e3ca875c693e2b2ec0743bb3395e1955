@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2518f87_fedc5ba3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-28T11:18:23Z",
+      "side": 1,
+      "message": "ptal.\n\nPinpoint shows +0.4% jetstream, +0.4% octane, +0.4% speedometer (linux) and +0.2% speedometer (M1).",
+      "revId": "5cde27b2e3ca875c693e2b2ec0743bb3395e1955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e87cf1e_27cba02c",
+        "filename": "src/heap/sweeper.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-28T11:18:23Z",
+      "side": 1,
+      "message": "separating the `sweeping_in_progress` flag like this is not strictly required, but I think it makes sense once sweeping itself is split.",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 6
+      },
+      "revId": "5cde27b2e3ca875c693e2b2ec0743bb3395e1955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f25377_214dfcac",
+        "filename": "src/heap/sweeper.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-04-28T11:18:23Z",
+      "side": 1,
+      "message": "I considered splitting `Sweeper` to `MajorSweeper` and `MinorSweeper` since many of the fields/methods are \"duplicated\" now. I decided to keep them under a single `Sweeper` class because I want majoe sweeping to be aware of minor sweeping.",
+      "range": {
+        "startLine": 161,
+        "startChar": 7,
+        "endLine": 161,
+        "endChar": 25
+      },
+      "revId": "5cde27b2e3ca875c693e2b2ec0743bb3395e1955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
