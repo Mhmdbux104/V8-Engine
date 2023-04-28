@@ -78,7 +78,7 @@ bool LocalHandles::Contains(Address* location) {
 
 Address* LocalHandles::AddBlock() {
   DCHECK_EQ(scope_.next, scope_.limit);
-  Address* block = NewArray<Address>(kHandleBlockSize);
+  Address* block = HandleScopeUtils::AllocateBlock();
   blocks_.push_back(block);
   scope_.next = block;
   scope_.limit = block + kHandleBlockSize;
@@ -100,7 +100,7 @@ void LocalHandles::RemoveUnusedBlocks() {
     ZapRange(block_start, block_limit);
 #endif
 
-    DeleteArray(block_start);
+    HandleScopeUtils::FreeBlock(block_start);
   }
 }
 
