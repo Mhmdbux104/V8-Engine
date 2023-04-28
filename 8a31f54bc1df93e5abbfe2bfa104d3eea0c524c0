@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b195296_93b84b8f",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4326,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-04-28T09:20:01Z",
+      "side": 1,
+      "message": "Defining this MemOperand explicitly seems confusing to me. Why did you not define it in the call to `Str` below, as we normally do it with MemOperands?\n\nBy that I mean `__ Str(tmp, MemOperand(fp, BuiltinWasmWrapperConstants::kGCScanSlotCountOffset);`\n\nIn line 4316 it\u0027s also done this way.",
+      "range": {
+        "startLine": 4325,
+        "startChar": 4,
+        "endLine": 4326,
+        "endChar": 76
+      },
+      "revId": "8a31f54bc1df93e5abbfe2bfa104d3eea0c524c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cafd97fe_fe684309",
         "filename": "test/mjsunit/wasm/stack-switching-export.js",
         "patchSetId": 3
