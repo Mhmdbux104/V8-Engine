@@ -6021,7 +6021,7 @@ void PageMarkingItem::MarkUntypedPointers(YoungGenerationMarkingTask* task) {
       chunk_->heap()->isolate()->has_shared_space();
   InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToNew(
       chunk_, InvalidatedSlotsFilter::LivenessCheck::kNo);
-  RememberedSet<OLD_TO_NEW>::Iterate(
+  const auto slot_count = RememberedSet<OLD_TO_NEW>::Iterate(
       chunk_,
       [this, task, &filter, record_old_to_shared_slots](MaybeObjectSlot slot) {
         if (!filter.IsValid(slot.address())) return REMOVE_SLOT;
@@ -6032,6 +6032,9 @@ void PageMarkingItem::MarkUntypedPointers(YoungGenerationMarkingTask* task) {
         return result;
       },
       SlotSet::FREE_EMPTY_BUCKETS);
+  if (slot_count == 0) {
+    chunk_->ReleaseSlotSet<OLD_TO_NEW>();
+  }
   // The invalidated slots are not needed after old-to-new slots were
   // processed.
   chunk_->ReleaseInvalidatedSlots<OLD_TO_NEW>();
