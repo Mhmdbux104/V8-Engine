@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b12d13e4_a21ee49d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-04-28T20:47:49Z",
+      "side": 1,
+      "message": "These are a few leftovers from the comments in https://crrev.com/c/4480189 and what we discussed with Dominik offline.",
+      "revId": "bafcc7c2a490e7b68fdd657f254d77aaf2706eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
