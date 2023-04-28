@@ -65,7 +65,7 @@ class Sweeper {
 
     template <typename Callback>
     void FilterOldSpaceSweepingPages(Callback callback) {
-      if (!sweeping_in_progress_) return;
+      if (!major_sweeping_in_progress_) return;
 
       SweepingList* sweeper_list =
           &sweeper_->sweeping_list_[GetSweepSpaceIndex(OLD_SPACE)];
@@ -81,7 +81,7 @@ class Sweeper {
    private:
     Sweeper* const sweeper_;
     SweepingList old_space_sweeping_list_;
-    bool sweeping_in_progress_;
+    bool major_sweeping_in_progress_;
   };
 
   // LocalSweeper holds local data structures required for sweeping and is used
@@ -127,7 +127,19 @@ class Sweeper {
   explicit Sweeper(Heap* heap);
   ~Sweeper();
 
-  bool sweeping_in_progress() const { return sweeping_in_progress_; }
+  bool major_sweeping_in_progress() const {
+    return major_sweeping_in_progress_;
+  }
+  bool minor_sweeping_in_progress() const {
+    return minor_sweeping_in_progress_;
+  }
+  bool sweeping_in_progress() const {
+    return minor_sweeping_in_progress_ || major_sweeping_in_progress_;
+  }
+  bool sweeping_in_progress_for_space(AllocationSpace space) const {
+    if (space == NEW_SPACE) return minor_sweeping_in_progress_;
+    return major_sweeping_in_progress_;
+  }
 
   void TearDown();
 
@@ -146,12 +158,16 @@ class Sweeper {
   // After calling this function sweeping is considered to be in progress
   // and the main thread can sweep lazily, but the background sweeper tasks
   // are not running yet.
-  void StartSweeping(GarbageCollector collector);
-  V8_EXPORT_PRIVATE void StartSweeperTasks();
-  void EnsureCompleted();
-  void PauseAndEnsureNewSpaceCompleted();
+  void StartMajorSweeping();
+  void StartMinorSweeping();
+  V8_EXPORT_PRIVATE void StartMajorSweeperTasks();
+  V8_EXPORT_PRIVATE void StartMinorSweeperTasks();
+  void EnsureMajorCompleted();
+  void EnsureMinorCompleted();
   void DrainSweepingWorklistForSpace(AllocationSpace space);
-  bool AreSweeperTasksRunning();
+
+  bool AreMinorSweeperTasksRunning();
+  bool AreMajorSweeperTasksRunning();
 
   Page* GetSweptPageSafe(PagedSpaceBase* space);
   SweptList GetAllSweptPagesSafe(PagedSpaceBase* space);
@@ -160,7 +176,6 @@ class Sweeper {
 
   GCTracer::Scope::ScopeId GetTracingScope(AllocationSpace space,
                                            bool is_joining_thread);
-  GCTracer::Scope::ScopeId GetTracingScopeForCompleteYoungSweep();
 
   bool IsIteratingPromotedPages() const;
   void ContributeAndWaitForPromotedPagesIteration();
@@ -173,7 +188,7 @@ class Sweeper {
   NonAtomicMarkingState* marking_state() const { return marking_state_; }
 
   int RawSweep(Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
-               SweepingMode sweeping_mode);
+               SweepingMode sweeping_mode, bool should_reduce_memory);
 
   void RawIteratePromotedPageForRememberedSets(
       MemoryChunk* chunk,
@@ -184,12 +199,14 @@ class Sweeper {
 
   void FinalizeLocalSweepers();
 
-  class ConcurrentSweeper;
-  class SweeperJob;
+  class ConcurrentMajorSweeper;
+  class ConcurrentMinorSweeper;
 
-  static const int kNumberOfSweepingSpaces =
+  class MajorSweeperJob;
+  class MinorSweeperJob;
+
+  static constexpr int kNumberOfSweepingSpaces =
       LAST_SWEEPABLE_SPACE - FIRST_SWEEPABLE_SPACE + 1;
-  static constexpr int kMaxSweeperTasks = kNumberOfSweepingSpaces;
 
   template <typename Callback>
   void ForAllSweepingSpaces(Callback callback) const {
@@ -207,7 +224,8 @@ class Sweeper {
   // the operating system.
   size_t FreeAndProcessFreedMemory(
       Address free_start, Address free_end, Page* page, Space* space,
-      FreeSpaceTreatmentMode free_space_treatment_mode);
+      FreeSpaceTreatmentMode free_space_treatment_mode,
+      bool should_reduce_memory);
 
   // Helper function for RawSweep. Handle remembered set entries in the freed
   // memory which require clearing.
@@ -239,7 +257,8 @@ class Sweeper {
     return is_done;
   }
 
-  size_t ConcurrentSweepingPageCount();
+  size_t ConcurrentMinorSweepingPageCount();
+  size_t ConcurrentMajorSweepingPageCount();
 
   Page* GetSweepingPageSafe(AllocationSpace space);
   MemoryChunk* GetPromotedPageForIterationSafe();
@@ -257,7 +276,8 @@ class Sweeper {
     return space - FIRST_SWEEPABLE_SPACE;
   }
 
-  int NumberOfConcurrentSweepers() const;
+  int NumberOfConcurrentMajorSweepers() const;
+  int NumberOfConcurrentMinorSweepers() const;
 
   void IncrementAndNotifyPromotedPagesIterationFinishedIfNeeded();
   void NotifyPromotedPagesIterationFinished();
@@ -266,22 +286,23 @@ class Sweeper {
 
   Heap* const heap_;
   NonAtomicMarkingState* const marking_state_;
-  std::unique_ptr<JobHandle> job_handle_;
+  std::unique_ptr<JobHandle> major_job_handle_;
+  std::unique_ptr<JobHandle> minor_job_handle_;
   base::Mutex mutex_;
-  base::Mutex promoted_pages_iteration_mutex_;
   base::ConditionVariable cv_page_swept_;
   SweptList swept_list_[kNumberOfSweepingSpaces];
   SweepingList sweeping_list_[kNumberOfSweepingSpaces];
   std::atomic<bool> has_sweeping_work_[kNumberOfSweepingSpaces]{false};
   std::atomic<bool> has_swept_pages_[kNumberOfSweepingSpaces]{false};
   std::vector<MemoryChunk*> sweeping_list_for_promoted_page_iteration_;
-  std::vector<ConcurrentSweeper> concurrent_sweepers_;
+  std::vector<ConcurrentMajorSweeper> concurrent_major_sweepers_;
+  std::vector<ConcurrentMinorSweeper> concurrent_minor_sweepers_;
   // Main thread can finalize sweeping, while background threads allocation slow
   // path checks this flag to see whether it could support concurrent sweeping.
-  std::atomic<bool> sweeping_in_progress_;
-  bool should_reduce_memory_;
-  bool should_sweep_non_new_spaces_ = false;
-  base::Optional<GarbageCollector> current_new_space_collector_;
+  std::atomic<bool> major_sweeping_in_progress_{false};
+  bool minor_sweeping_in_progress_ = false;
+  bool should_reduce_memory_major_ = false;
+  bool should_reduce_memory_minor_ = false;
   LocalSweeper main_thread_local_sweeper_;
 
   // The following fields are used for maintaining an order between iterating
