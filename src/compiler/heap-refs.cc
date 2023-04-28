@@ -4,6 +4,7 @@
 
 #include "src/compiler/heap-refs.h"
 
+#include "src/objects/casting.h"
 #include "src/objects/elements-kind.h"
 
 #ifdef ENABLE_SLOW_DCHECKS
@@ -107,6 +108,9 @@ class ObjectData : public ZoneObject {
     DCHECK_IMPLIES(kind == kUnserializedReadOnlyHeapObject,
                    object->IsHeapObject() &&
                        ReadOnlyHeap::Contains(HeapObject::cast(*object)));
+    DCHECK_IMPLIES(kind == kUnserializedReadOnlyHeapObject,
+                   IsA<HeapObject>(object) &&
+                       ReadOnlyHeap::Contains(To<HeapObject>(*object)));
   }
 
 #define DECLARE_IS(Name) bool Is##Name() const;

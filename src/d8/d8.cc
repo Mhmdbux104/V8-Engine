@@ -59,6 +59,7 @@
 #include "src/interpreter/interpreter.h"
 #include "src/logging/counters.h"
 #include "src/logging/log-file.h"
+#include "src/objects/casting.h"
 #include "src/objects/managed-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/objects.h"
@@ -2168,12 +2169,16 @@ void Shell::TestVerifySourcePositions(
     return;
   }
   auto arg_handle = Utils::OpenHandle(*info[0]);
-  if (!arg_handle->IsHeapObject() ||
-      !i::Handle<i::HeapObject>::cast(arg_handle)
-           ->IsJSFunctionOrBoundFunctionOrWrappedFunction()) {
-    ThrowError(isolate, "Expected function as single argument.");
-    return;
+  i::Handle<i::HeapObject> heap_object;
+  if (DynamicTo(arg_handle, &heap_object) &&
+      !heap_object->IsJSFunctionOrBoundFunctionOrWrappedFunction()) {
   }
+  // if (!IsA<i::HeapObject>(arg_handle) ||
+  //     !To<i::HeapObject>(arg_handle)
+  //          ->IsJSFunctionOrBoundFunctionOrWrappedFunction()) {
+  //   ThrowError(isolate, "Expected function as single argument.");
+  //   return;
+  // }
 
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   HandleScope handle_scope(isolate);
