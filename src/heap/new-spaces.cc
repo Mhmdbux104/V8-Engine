@@ -1014,10 +1014,7 @@ void PagedSpaceForNewSpace::RefillFreeList() {
   if (swept_pages.empty()) return;
 
   for (Page* p : swept_pages) {
-    if (p->IsFlagSet(Page::NEVER_ALLOCATE_ON_PAGE)) {
-      p->ForAllFreeListCategories(
-          [this](FreeListCategory* category) { category->Reset(free_list()); });
-    }
+    DCHECK(!p->IsFlagSet(Page::NEVER_ALLOCATE_ON_PAGE));
     RefineAllocatedBytesAfterSweeping(p);
     RelinkFreeListCategories(p);
   }
