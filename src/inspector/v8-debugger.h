@@ -31,11 +31,28 @@ class V8RuntimeAgentImpl;
 class V8StackTraceImpl;
 struct V8StackTraceId;
 
-enum class WrapMode {
-  kForceValue,
-  kNoPreview,
-  kWithPreview,
-  kGenerateWebDriverValue
+enum class WrapMode { kJSON, kIdOnly, kPreview, kWebDriver, kDeep };
+
+struct WrapSerializationOptinons {
+  int maxDepth = 1;
+};
+
+struct WrapOptions {
+  WrapMode mode;
+  WrapSerializationOptinons serializationOptinons;
+
+  static WrapOptions create(WrapMode mode) {
+    return {mode, WrapSerializationOptinons()};
+  }
+
+  static WrapOptions JSON() { return create(WrapMode::kJSON); }
+  static WrapOptions IdOnly() { return create(WrapMode::kIdOnly); }
+  static WrapOptions Preview() { return create(WrapMode::kPreview); }
+  static WrapOptions WebDriver() { return create(WrapMode::kWebDriver); }
+  static WrapOptions Deep() { return Deep(900); }
+  static WrapOptions Deep(int maxDepth) {
+    return {WrapMode::kDeep, {maxDepth}};
+  }
 };
 
 using protocol::Response;
