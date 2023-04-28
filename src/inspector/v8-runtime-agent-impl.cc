@@ -42,6 +42,7 @@
 #include "src/inspector/injected-script.h"
 #include "src/inspector/inspected-context.h"
 #include "src/inspector/protocol/Protocol.h"
+#include "src/inspector/protocol/Runtime.h"
 #include "src/inspector/remote-object-id.h"
 #include "src/inspector/v8-console-message.h"
 #include "src/inspector/v8-debugger-agent-impl.h"
@@ -96,14 +97,14 @@ template <typename ProtocolCallback>
 bool wrapEvaluateResultAsync(InjectedScript* injectedScript,
                              v8::MaybeLocal<v8::Value> maybeResultValue,
                              const v8::TryCatch& tryCatch,
-                             const String16& objectGroup, WrapMode wrapMode,
-                             bool throwOnSideEffect,
+                             const String16& objectGroup,
+                             WrapOptions wrapOptions, bool throwOnSideEffect,
                              ProtocolCallback* callback) {
   std::unique_ptr<RemoteObject> result;
   Maybe<protocol::Runtime::ExceptionDetails> exceptionDetails;
 
   Response response = injectedScript->wrapEvaluateResult(
-      maybeResultValue, tryCatch, objectGroup, wrapMode, throwOnSideEffect,
+      maybeResultValue, tryCatch, objectGroup, wrapOptions, throwOnSideEffect,
       &result, &exceptionDetails);
   if (response.IsSuccess()) {
     callback->sendSuccess(std::move(result), std::move(exceptionDetails));
@@ -117,7 +118,7 @@ void innerCallFunctionOn(
     V8InspectorSessionImpl* session, InjectedScript::Scope& scope,
     v8::Local<v8::Value> recv, const String16& expression,
     Maybe<protocol::Array<protocol::Runtime::CallArgument>> optionalArguments,
-    bool silent, WrapMode wrapMode, bool userGesture, bool awaitPromise,
+    bool silent, WrapOptions wrapOptions, bool userGesture, bool awaitPromise,
     const String16& objectGroup, bool throwOnSideEffect,
     std::unique_ptr<V8RuntimeAgentImpl::CallFunctionOnCallback> callback) {
   V8InspectorImpl* inspector = session->inspector();
@@ -165,9 +166,9 @@ void innerCallFunctionOn(
   }
 
   if (scope.tryCatch().HasCaught()) {
-    wrapEvaluateResultAsync(scope.injectedScript(), maybeFunctionValue,
-                            scope.tryCatch(), objectGroup, WrapMode::kNoPreview,
-                            throwOnSideEffect, callback.get());
+    wrapEvaluateResultAsync(
+        scope.injectedScript(), maybeFunctionValue, scope.tryCatch(),
+        objectGroup, WrapOptions::idOnly(), throwOnSideEffect, callback.get());
     return;
   }
 
@@ -197,13 +198,13 @@ void innerCallFunctionOn(
 
   if (!awaitPromise || scope.tryCatch().HasCaught()) {
     wrapEvaluateResultAsync(scope.injectedScript(), maybeResultValue,
-                            scope.tryCatch(), objectGroup, wrapMode,
+                            scope.tryCatch(), objectGroup, wrapOptions,
                             throwOnSideEffect, callback.get());
     return;
   }
 
   scope.injectedScript()->addPromiseCallback(
-      session, maybeResultValue, objectGroup, wrapMode, false /* replMode */,
+      session, maybeResultValue, objectGroup, wrapOptions, false /* replMode */,
       throwOnSideEffect,
       EvaluateCallbackWrapper<V8RuntimeAgentImpl::CallFunctionOnCallback>::wrap(
           std::move(callback)));
@@ -237,6 +238,33 @@ Response ensureContext(V8InspectorImpl* inspector, int contextGroupId,
   return Response::Success();
 }
 
+WrapOptions getWrapOptions(
+    Maybe<bool> returnByValue, Maybe<bool> generatePreview,
+    Maybe<bool> generateWebDriverValue,
+    Maybe<protocol::Runtime::SerializationOptions> maybeSerializationOptions) {
+  if (maybeSerializationOptions.isJust()) {
+    auto serializationOptions = maybeSerializationOptions.fromJust();
+    if (serializationOptions->getSerialization() ==
+        protocol::Runtime::SerializationOptions::SerializationEnum::Deep) {
+      // Cannot be more then 900.
+      return WrapOptions::deep(
+          std::min(900, serializationOptions->getMaxDepth(900)));
+    }
+    if (serializationOptions->getSerialization() ==
+        protocol::Runtime::SerializationOptions::SerializationEnum::Json) {
+      return WrapOptions::json();
+    }
+    return WrapOptions::idOnly();
+  }
+
+  if (generateWebDriverValue.fromMaybe(false)) return WrapOptions::webDriver();
+
+  if (returnByValue.fromMaybe(false)) return WrapOptions::json();
+
+  if (generatePreview.fromMaybe(false)) return WrapOptions::preview();
+  return WrapOptions::idOnly();
+}
+
 }  // namespace
 
 V8RuntimeAgentImpl::V8RuntimeAgentImpl(
@@ -261,6 +289,7 @@ void V8RuntimeAgentImpl::evaluate(
     Maybe<double> timeout, Maybe<bool> disableBreaks, Maybe<bool> maybeReplMode,
     Maybe<bool> allowUnsafeEvalBlockedByCSP, Maybe<String16> uniqueContextId,
     Maybe<bool> generateWebDriverValue,
+    Maybe<protocol::Runtime::SerializationOptions> serializationOptions,
     std::unique_ptr<EvaluateCallback> callback) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
                "EvaluateScript");
@@ -324,23 +353,21 @@ void V8RuntimeAgentImpl::evaluate(
     return;
   }
 
-  WrapMode wrap_mode = generatePreview.fromMaybe(false) ? WrapMode::kWithPreview
-                                                        : WrapMode::kNoPreview;
-  if (returnByValue.fromMaybe(false)) wrap_mode = WrapMode::kForceValue;
-  if (generateWebDriverValue.fromMaybe(false))
-    wrap_mode = WrapMode::kGenerateWebDriverValue;
+  WrapOptions wrapOptions = getWrapOptions(
+      std::move(returnByValue), std::move(generatePreview),
+      std::move(generateWebDriverValue), std::move(serializationOptions));
 
   // REPL mode always returns a promise that must be awaited.
   const bool await = replMode || maybeAwaitPromise.fromMaybe(false);
   if (!await || scope.tryCatch().HasCaught()) {
     wrapEvaluateResultAsync(scope.injectedScript(), maybeResultValue,
                             scope.tryCatch(), objectGroup.fromMaybe(""),
-                            wrap_mode, throwOnSideEffect.fromMaybe(false),
+                            wrapOptions, throwOnSideEffect.fromMaybe(false),
                             callback.get());
     return;
   }
   scope.injectedScript()->addPromiseCallback(
-      m_session, maybeResultValue, objectGroup.fromMaybe(""), wrap_mode,
+      m_session, maybeResultValue, objectGroup.fromMaybe(""), wrapOptions,
       replMode, throwOnSideEffect.fromMaybe(false),
       EvaluateCallbackWrapper<EvaluateCallback>::wrap(std::move(callback)));
 }
@@ -360,9 +387,9 @@ void V8RuntimeAgentImpl::awaitPromise(
         Response::ServerError("Could not find promise with given id"));
     return;
   }
-  WrapMode mode = generatePreview.fromMaybe(false) ? WrapMode::kWithPreview
-                                                   : WrapMode::kNoPreview;
-  if (returnByValue.fromMaybe(false)) mode = WrapMode::kForceValue;
+  WrapOptions mode = generatePreview.fromMaybe(false) ? WrapOptions::preview()
+                                                      : WrapOptions::idOnly();
+  if (returnByValue.fromMaybe(false)) mode = WrapOptions::json();
   scope.injectedScript()->addPromiseCallback(
       m_session, scope.object(), scope.objectGroupName(), mode,
       false /* replMode */, false /* throwOnSideEffect */,
@@ -377,6 +404,7 @@ void V8RuntimeAgentImpl::callFunctionOn(
     Maybe<int> executionContextId, Maybe<String16> objectGroup,
     Maybe<bool> throwOnSideEffect, Maybe<String16> uniqueContextId,
     Maybe<bool> generateWebDriverValue,
+    Maybe<protocol::Runtime::SerializationOptions> serializationOptions,
     std::unique_ptr<CallFunctionOnCallback> callback) {
   int justCount = (objectId.isJust() ? 1 : 0) +
                   (executionContextId.isJust() ? 1 : 0) +
@@ -393,11 +421,11 @@ void V8RuntimeAgentImpl::callFunctionOn(
                                 "uniqueContextId must be specified"));
     return;
   }
-  WrapMode wrap_mode = generatePreview.fromMaybe(false) ? WrapMode::kWithPreview
-                                                        : WrapMode::kNoPreview;
-  if (returnByValue.fromMaybe(false)) wrap_mode = WrapMode::kForceValue;
-  if (generateWebDriverValue.fromMaybe(false))
-    wrap_mode = WrapMode::kGenerateWebDriverValue;
+
+  WrapOptions wrapOptions = getWrapOptions(
+      std::move(returnByValue), std::move(generatePreview),
+      std::move(generateWebDriverValue), std::move(serializationOptions));
+
   if (objectId.isJust()) {
     InjectedScript::ObjectScope scope(m_session, objectId.fromJust());
     Response response = scope.initialize();
@@ -407,7 +435,7 @@ void V8RuntimeAgentImpl::callFunctionOn(
     }
     innerCallFunctionOn(
         m_session, scope, scope.object(), expression,
-        std::move(optionalArguments), silent.fromMaybe(false), wrap_mode,
+        std::move(optionalArguments), silent.fromMaybe(false), wrapOptions,
         userGesture.fromMaybe(false), awaitPromise.fromMaybe(false),
         objectGroup.isJust() ? objectGroup.fromMaybe(String16())
                              : scope.objectGroupName(),
@@ -429,7 +457,7 @@ void V8RuntimeAgentImpl::callFunctionOn(
     }
     innerCallFunctionOn(
         m_session, scope, scope.context()->Global(), expression,
-        std::move(optionalArguments), silent.fromMaybe(false), wrap_mode,
+        std::move(optionalArguments), silent.fromMaybe(false), wrapOptions,
         userGesture.fromMaybe(false), awaitPromise.fromMaybe(false),
         objectGroup.fromMaybe(""), throwOnSideEffect.fromMaybe(false),
         std::move(callback));
@@ -465,8 +493,8 @@ Response V8RuntimeAgentImpl::getProperties(
       object, scope.objectGroupName(), ownProperties.fromMaybe(false),
       accessorPropertiesOnly.fromMaybe(false),
       nonIndexedPropertiesOnly.fromMaybe(false),
-      generatePreview.fromMaybe(false) ? WrapMode::kWithPreview
-                                       : WrapMode::kNoPreview,
+      generatePreview.fromMaybe(false) ? WrapOptions::preview()
+                                       : WrapOptions::idOnly(),
       result, exceptionDetails);
   if (!response.IsSuccess()) return response;
   if (exceptionDetails->isJust()) return Response::Success();
@@ -643,18 +671,20 @@ void V8RuntimeAgentImpl::runScript(
     return;
   }
 
-  WrapMode mode = generatePreview.fromMaybe(false) ? WrapMode::kWithPreview
-                                                   : WrapMode::kNoPreview;
-  if (returnByValue.fromMaybe(false)) mode = WrapMode::kForceValue;
+  WrapOptions wrapOptions = generatePreview.fromMaybe(false)
+                                ? WrapOptions::preview()
+                                : WrapOptions::idOnly();
+  if (returnByValue.fromMaybe(false)) wrapOptions = WrapOptions::json();
   if (!awaitPromise.fromMaybe(false) || scope.tryCatch().HasCaught()) {
     wrapEvaluateResultAsync(scope.injectedScript(), maybeResultValue,
-                            scope.tryCatch(), objectGroup.fromMaybe(""), mode,
-                            false /* throwOnSideEffect */, callback.get());
+                            scope.tryCatch(), objectGroup.fromMaybe(""),
+                            wrapOptions, false /* throwOnSideEffect */,
+                            callback.get());
     return;
   }
   scope.injectedScript()->addPromiseCallback(
       m_session, maybeResultValue.ToLocalChecked(), objectGroup.fromMaybe(""),
-      mode, false /* replMode */, false /* throwOnSideEffect */,
+      wrapOptions, false /* replMode */, false /* throwOnSideEffect */,
       EvaluateCallbackWrapper<RunScriptCallback>::wrap(std::move(callback)));
 }
 
@@ -671,7 +701,7 @@ Response V8RuntimeAgentImpl::queryObjects(
       scope.context(), scope.object().As<v8::Object>());
   return scope.injectedScript()->wrapObject(
       resultArray, objectGroup.fromMaybe(scope.objectGroupName()),
-      WrapMode::kNoPreview, objects);
+      WrapOptions::idOnly(), objects);
 }
 
 Response V8RuntimeAgentImpl::globalLexicalScopeNames(
