@@ -85,6 +85,7 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(NumberStringPrototypeNoReplaceProtector,                                   \
     number_string_prototype_no_replace_protector,                              \
     NumberStringPrototypeNoReplaceProtector)                                   \
+  V(ToPrimitiveProtector, to_primitive_protector, ToPrimitiveProtector)        \
   V(PromiseAllResolveElementSharedFun, promise_all_resolve_element_shared_fun, \
     PromiseAllResolveElementSharedFun)                                         \
   V(PromiseAllSettledRejectElementSharedFun,                                   \
@@ -2691,6 +2692,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsRegExpSpeciesProtectorCellInvalid();
   TNode<BoolT> IsPromiseSpeciesProtectorCellInvalid();
   TNode<BoolT> IsNumberStringPrototypeNoReplaceProtectorCellInvalid();
+  TNode<BoolT> IsToPrimitiveProtectorCellInvalid();
 
   TNode<IntPtrT> LoadBasicMemoryChunkFlags(TNode<HeapObject> object);
 
@@ -2852,6 +2854,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // ES6 7.1.15 ToLength, but with inlined fast path.
   TNode<Number> ToLength_Inline(TNode<Context> context, TNode<Object> input);
 
+  TNode<Object> GetToPrimitiveProperty(TNode<Context> context,
+                                       TNode<HeapObject> object);
   TNode<Object> OrdinaryToPrimitive(TNode<Context> context, TNode<Object> input,
                                     OrdinaryToPrimitiveHint hint);
 
