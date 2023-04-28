@@ -1,0 +1,406 @@
+RemoteObject.webDriverValue
+
+Running test: Object
+testing expression: {key_level_1: {key_level_2: {key_level_3: 'value_level_3'}}}
+Runtime.evaluate {"expression":"({key_level_1: {key_level_2: {key_level_3: 'value_level_3'}}})","serializationOptions":{"serialization":"deep"}}
+{
+    id : <messageId>
+    result : {
+        result : {
+            className : Object
+            deepSerializedValue : {
+                type : object
+                value : [
+                    [0] : [
+                        [0] : key_level_1
+                        [1] : {
+                            type : object
+                            value : [
+                                [0] : [
+                                    [0] : key_level_2
+                                    [1] : {
+                                        type : object
+                                        value : [
+                                            [0] : [
+                                                [0] : key_level_3
+                                                [1] : {
+                                                    type : string
+                                                    value : value_level_3
+                                                }
+                                            ]
+                                        ]
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+            description : Object
+            objectId : <objectId>
+            type : object
+        }
+    }
+}
+Runtime.callFunctionOn( {"functionDeclaration":"()=>{return {key_level_1: {key_level_2: {key_level_3: 'value_level_3'}}}}","objectId":"1.1.2","serializationOptions":{"serialization":"deep"}}) 
+{
+    id : <messageId>
+    result : {
+        result : {
+            className : Object
+            deepSerializedValue : {
+                type : object
+                value : [
+                    [0] : [
+                        [0] : key_level_1
+                        [1] : {
+                            type : object
+                            value : [
+                                [0] : [
+                                    [0] : key_level_2
+                                    [1] : {
+                                        type : object
+                                        value : [
+                                            [0] : [
+                                                [0] : key_level_3
+                                                [1] : {
+                                                    type : string
+                                                    value : value_level_3
+                                                }
+                                            ]
+                                        ]
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+            description : Object
+            objectId : <objectId>
+            type : object
+        }
+    }
+}
+Runtime.evaluate {"expression":"({key_level_1: {key_level_2: {key_level_3: 'value_level_3'}}})","serializationOptions":{"serialization":"deep","maxDepth":0}}
+{
+    id : <messageId>
+    result : {
+        result : {
+            className : Object
+            deepSerializedValue : {
+                type : object
+            }
+            description : Object
+            objectId : <objectId>
+            type : object
+        }
+    }
+}
+Runtime.callFunctionOn( {"functionDeclaration":"()=>{return {key_level_1: {key_level_2: {key_level_3: 'value_level_3'}}}}","objectId":"1.1.5","serializationOptions":{"serialization":"deep","maxDepth":0}}) 
+{
+    id : <messageId>
+    result : {
+        result : {
+            className : Object
+            deepSerializedValue : {
+                type : object
+            }
+            description : Object
+            objectId : <objectId>
+            type : object
+        }
+    }
+}
+Runtime.evaluate {"expression":"({key_level_1: {key_level_2: {key_level_3: 'value_level_3'}}})","serializationOptions":{"serialization":"deep","maxDepth":1}}
+{
+    id : <messageId>
+    result : {
+        result : {
+            className : Object
+            deepSerializedValue : {
+                type : object
+                value : [
+                    [0] : [
+                        [0] : key_level_1
+                        [1] : {
+                            type : object
+                        }
+                    ]
+                ]
+            }
+            description : Object
+            objectId : <objectId>
+            type : object
+        }
+    }
+}
+Runtime.callFunctionOn( {"functionDeclaration":"()=>{return {key_level_1: {key_level_2: {key_level_3: 'value_level_3'}}}}","objectId":"1.1.8","serializationOptions":{"serialization":"deep","maxDepth":1}}) 
+{
+    id : <messageId>
+    result : {
+        result : {
+            className : Object
+            deepSerializedValue : {
+                type : object
+                value : [
+                    [0] : [
+                        [0] : key_level_1
+                        [1] : {
+                            type : object
+                        }
+                    ]
+                ]
+            }
+            description : Object
+            objectId : <objectId>
+            type : object
+        }
+    }
+}
+Runtime.evaluate {"expression":"({key_level_1: {key_level_2: {key_level_3: 'value_level_3'}}})","serializationOptions":{"serialization":"deep","maxDepth":2}}
+{
+    id : <messageId>
+    result : {
+        result : {
+            className : Object
+            deepSerializedValue : {
+                type : object
+                value : [
+                    [0] : [
+                        [0] : key_level_1
+                        [1] : {
+                            type : object
+                            value : [
+                                [0] : [
+                                    [0] : key_level_2
+                                    [1] : {
+                                        type : object
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+            description : Object
+            objectId : <objectId>
+            type : object
+        }
+    }
+}
+Runtime.callFunctionOn( {"functionDeclaration":"()=>{return {key_level_1: {key_level_2: {key_level_3: 'value_level_3'}}}}","objectId":"1.1.11","serializationOptions":{"serialization":"deep","maxDepth":2}}) 
+{
+    id : <messageId>
+    result : {
+        result : {
+            className : Object
+            deepSerializedValue : {
+                type : object
+                value : [
+                    [0] : [
+                        [0] : key_level_1
+                        [1] : {
+                            type : object
+                            value : [
+                                [0] : [
+                                    [0] : key_level_2
+                                    [1] : {
+                                        type : object
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+            description : Object
+            objectId : <objectId>
+            type : object
+        }
+    }
+}
+Runtime.evaluate {"expression":"({key_level_1: {key_level_2: {key_level_3: 'value_level_3'}}})","serializationOptions":{"serialization":"deep","maxDepth":999}}
+{
+    id : <messageId>
+    result : {
+        result : {
+            className : Object
+            deepSerializedValue : {
+                type : object
+                value : [
+                    [0] : [
+                        [0] : key_level_1
+                        [1] : {
+                            type : object
+                            value : [
+                                [0] : [
+                                    [0] : key_level_2
+                                    [1] : {
+                                        type : object
+                                        value : [
+                                            [0] : [
+                                                [0] : key_level_3
+                                                [1] : {
+                                                    type : string
+                                                    value : value_level_3
+                                                }
+                                            ]
+                                        ]
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+            description : Object
+            objectId : <objectId>
+            type : object
+        }
+    }
+}
+Runtime.callFunctionOn( {"functionDeclaration":"()=>{return {key_level_1: {key_level_2: {key_level_3: 'value_level_3'}}}}","objectId":"1.1.14","serializationOptions":{"serialization":"deep","maxDepth":999}}) 
+{
+    id : <messageId>
+    result : {
+        result : {
+            className : Object
+            deepSerializedValue : {
+                type : object
+                value : [
+                    [0] : [
+                        [0] : key_level_1
+                        [1] : {
+                            type : object
+                            value : [
+                                [0] : [
+                                    [0] : key_level_2
+                                    [1] : {
+                                        type : object
+                                        value : [
+                                            [0] : [
+                                                [0] : key_level_3
+                                                [1] : {
+                                                    type : string
+                                                    value : value_level_3
+                                                }
+                                            ]
+                                        ]
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+            description : Object
+            objectId : <objectId>
+            type : object
+        }
+    }
+}
+Runtime.evaluate {"expression":"({key_level_1: {key_level_2: {key_level_3: 'value_level_3'}}})","serializationOptions":{"serialization":"json"}}
+{
+    id : <messageId>
+    result : {
+        result : {
+            type : object
+            value : {
+                key_level_1 : {
+                    key_level_2 : {
+                        key_level_3 : value_level_3
+                    }
+                }
+            }
+        }
+    }
+}
+Runtime.callFunctionOn( {"functionDeclaration":"()=>{return {key_level_1: {key_level_2: {key_level_3: 'value_level_3'}}}}","objectId":"1.1.16","serializationOptions":{"serialization":"json"}}) 
+{
+    id : <messageId>
+    result : {
+        result : {
+            type : object
+            value : {
+                key_level_1 : {
+                    key_level_2 : {
+                        key_level_3 : value_level_3
+                    }
+                }
+            }
+        }
+    }
+}
+Runtime.evaluate {"expression":"({key_level_1: {key_level_2: {key_level_3: 'value_level_3'}}})","serializationOptions":{"serialization":"preview"}}
+{
+    id : <messageId>
+    result : {
+        result : {
+            className : Object
+            description : Object
+            objectId : <objectId>
+            preview : {
+                description : Object
+                overflow : false
+                properties : [
+                    [0] : {
+                        name : key_level_1
+                        type : object
+                        value : Object
+                    }
+                ]
+                type : object
+            }
+            type : object
+        }
+    }
+}
+Runtime.callFunctionOn( {"functionDeclaration":"()=>{return {key_level_1: {key_level_2: {key_level_3: 'value_level_3'}}}}","objectId":"1.1.18","serializationOptions":{"serialization":"preview"}}) 
+{
+    id : <messageId>
+    result : {
+        result : {
+            className : Object
+            description : Object
+            objectId : <objectId>
+            preview : {
+                description : Object
+                overflow : false
+                properties : [
+                    [0] : {
+                        name : key_level_1
+                        type : object
+                        value : Object
+                    }
+                ]
+                type : object
+            }
+            type : object
+        }
+    }
+}
+Runtime.evaluate {"expression":"({key_level_1: {key_level_2: {key_level_3: 'value_level_3'}}})","serializationOptions":{"serialization":"idOnly"}}
+{
+    id : <messageId>
+    result : {
+        result : {
+            className : Object
+            description : Object
+            objectId : <objectId>
+            type : object
+        }
+    }
+}
+Runtime.callFunctionOn( {"functionDeclaration":"()=>{return {key_level_1: {key_level_2: {key_level_3: 'value_level_3'}}}}","objectId":"1.1.21","serializationOptions":{"serialization":"idOnly"}}) 
+{
+    id : <messageId>
+    result : {
+        result : {
+            className : Object
+            description : Object
+            objectId : <objectId>
+            type : object
+        }
+    }
+}
