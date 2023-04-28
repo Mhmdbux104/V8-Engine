@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "937ceaedf6cc27580d5686fa75b958a9ec0bbcca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33b5b06b_0ca74ea8",
+        "filename": "src/compiler/node.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-28T15:29:32Z",
+      "side": 1,
+      "message": "There is `Node::OwnedBy`, which is almost the same.",
+      "range": {
+        "startLine": 296,
+        "startChar": 5,
+        "endLine": 296,
+        "endChar": 23
+      },
+      "revId": "937ceaedf6cc27580d5686fa75b958a9ec0bbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d4d77ef_b4546068",
+        "filename": "src/compiler/pair-load-store-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-28T15:29:32Z",
+      "side": 1,
+      "message": "There is `NodeProperties::GetEffectInput`.",
+      "range": {
+        "startLine": 66,
+        "startChar": 15,
+        "endLine": 66,
+        "endChar": 30
+      },
+      "revId": "937ceaedf6cc27580d5686fa75b958a9ec0bbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660e5e37_184c3a1e",
+        "filename": "src/compiler/pair-load-store-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-04-28T15:29:32Z",
+      "side": 1,
+      "message": "This is not necessary.",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 23
+      },
+      "revId": "937ceaedf6cc27580d5686fa75b958a9ec0bbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
