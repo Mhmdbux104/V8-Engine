@@ -34,7 +34,14 @@
 
   # These tests always fail.  They are here to test test.py.  If
   # they don't fail then test.py has failed.
-  'test-serialize/TestThatAlwaysFails': [FAIL],
+  #
+  # With the is_official_build flag CHECK failures and UNREACHABLE do not pass
+  # through the normal V8_Fatal and we can't distinguish FAIL from CRASH. For
+  # now we allow them to CRASH if needed.
+  # TODO(v8:13945, olivf) Make FAILs in official buils be distinguishable from
+  #                       crashes.
+  'test-serialize/TestCheckThatAlwaysFails': [FAIL, ['is_official_build == True', CRASH]],
+  'test-serialize/TestFatal': [FAIL],
   'test-api/SealHandleScope': [FAIL],
 
   # These tests are expected to hit a CHECK (i.e. a FAIL result actually means
@@ -49,7 +56,7 @@
 
   # This test always fails.  It tests that DisallowJavascriptExecutionScope
   # works as intended.
-  'test-api/DisallowJavascriptExecutionScope': [FAIL],
+  'test-api/DisallowJavascriptExecutionScope': [FAIL, ['is_official_build == True', CRASH]],
 
   # Boot up memory use is bloated in debug mode.
   'test-mark-compact/BootUpMemoryUse': [PASS, ['mode == debug', FAIL]],
@@ -76,18 +83,18 @@
   'test-heap/PreprocessStackTrace': [FAIL],
 
   # BUG(4333). Function name inferrer does not work for ES6 clases.
-  'test-func-name-inference/UpperCaseClass': [FAIL],
-  'test-func-name-inference/LowerCaseClass': [FAIL],
+  'test-func-name-inference/UpperCaseClass': [FAIL, ['is_official_build == True', CRASH]],
+  'test-func-name-inference/LowerCaseClass': [FAIL, ['is_official_build == True', CRASH]],
 
   # Test that serialization with unknown external reference fails.
   'test-serialize/SnapshotCreatorUnknownExternalReferences': [FAIL],
-  'test-serialize/SnapshotCreatorUnknownHandles': [FAIL],
+  'test-serialize/SnapshotCreatorUnknownHandles': [FAIL, ['is_official_build == True', CRASH]],
   'test-serialize/SnapshotCreatorNoExternalReferencesCustomFail1': [FAIL],
   'test-serialize/SnapshotCreatorNoExternalReferencesCustomFail2': [FAIL],
 
   # Test that misuse of PopAndReturn does not compile.
-  'test-code-stub-assembler/PopAndReturnFromJSBuiltinWithStackParameters' : [FAIL],
-  'test-code-stub-assembler/PopAndReturnFromTFCBuiltinWithStackParameters' : [FAIL],
+  'test-code-stub-assembler/PopAndReturnFromJSBuiltinWithStackParameters' : [FAIL, ['is_official_build == True', CRASH]],
+  'test-code-stub-assembler/PopAndReturnFromTFCBuiltinWithStackParameters' : [FAIL, ['is_official_build == True', CRASH]],
 
   # Slow tests.
   'test-api/InternalFieldsSubclassing': [PASS, SLOW],

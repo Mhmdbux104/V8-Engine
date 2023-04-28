@@ -354,6 +354,20 @@
 
 ['tsan and mode == debug', {
   'LazyCompileDispatcherTest.CompileLazy2FinishesDispatcherJob': [SKIP],
-}]
+}],
+
+# With the is_official_build flag CHECK failures can't be distinguished from
+# FAILs. For now we allow them to CRASH if needed. Also, exceptions are
+# disabled. Therefore torqe tests fail that rely on catching then.
+['is_official_build == True', {
+  'LanguageServerJson.ParserError': [FAIL],
+  'FlagDefinitionsTest.FreezeFlags': [FAIL],
+  'LanguageServerJson.LexerError': [FAIL],
+  'Torque.DoubleUnderScorePrefixIllegalForIdentifiers': [FAIL],
+  'Torque.ImportNonExistentFile': [FAIL],
+  'Torque.Enums': [FAIL],
+  'WeakMapsTest.Shrinking': [CRASH],
+  'WeakSetsTest.WeakSet_Shrinking': [CRASH],
+}],  # 'is_official_build == True'
 
 ]
