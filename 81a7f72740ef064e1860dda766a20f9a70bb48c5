@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c265abb9_4100f0ed",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 29
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1511722
+      },
+      "writtenOn": "2023-04-28T07:08:55Z",
+      "side": 1,
+      "message": "As I said I prefer `reference` to `Id` as IDs usually have longer lifespan. You may want to even drop `local` in this case. IMO both `weakLocalObjectReference` and `weakObjectReference` are fine.",
+      "parentUuid": "c1e74c5a_2512cd67",
+      "range": {
+        "startLine": 1047,
+        "startChar": 6,
+        "endLine": 1047,
+        "endChar": 188
+      },
+      "revId": "81a7f72740ef064e1860dda766a20f9a70bb48c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07e184c0_b5865188",
         "filename": "src/inspector/v8-serialization-duplicate-tracker.cc",
         "patchSetId": 29
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-28T06:10:40Z",
       "side": 1,
       "message": "@dsv@chromium.org: Do you think we should fail stronger here? If we can\u0027t set the value successfully here, either an exception was thrown (unlikely since it\u0027s a builtin), or we run into something like an OOM.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 55
+      },
+      "revId": "81a7f72740ef064e1860dda766a20f9a70bb48c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9e1b22a_08791c80",
+        "filename": "src/inspector/v8-serialization-duplicate-tracker.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1511722
+      },
+      "writtenOn": "2023-04-28T07:08:55Z",
+      "side": 1,
+      "message": "Yeah, `FromJust` seems more appropriate here.",
+      "parentUuid": "07e184c0_b5865188",
       "range": {
         "startLine": 54,
         "startChar": 2,
@@ -89,6 +137,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "668a9884_55f0b811",
+        "filename": "src/inspector/v8-serialization-duplicate-tracker.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1511722
+      },
+      "writtenOn": "2023-04-28T07:08:55Z",
+      "side": 1,
+      "message": "`empty` and `V8`",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 78
+      },
+      "revId": "81a7f72740ef064e1860dda766a20f9a70bb48c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5668ea0_d3985fff",
+        "filename": "src/inspector/v8-serialization-duplicate-tracker.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1511722
+      },
+      "writtenOn": "2023-04-28T07:08:55Z",
+      "side": 1,
+      "message": "Let\u0027s use consistent naming please. We seem to be using predominantly old V8 style with camelCase variable names. In that case it would be `v8Value` and `serializedValue`. Alternatively we could use Google style, which would make this `is_known`. Bot we definitely should not use both styles in one file in the same CL.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "81a7f72740ef064e1860dda766a20f9a70bb48c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ffbcef0_59327922",
         "filename": "src/inspector/v8-serialization-duplicate-tracker.h",
         "patchSetId": 29
@@ -112,6 +206,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29d3eb27_bbffbaba",
+        "filename": "src/inspector/v8-serialization-duplicate-tracker.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1511722
+      },
+      "writtenOn": "2023-04-28T07:08:55Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "0ffbcef0_59327922",
+      "range": {
+        "startLine": 30,
+        "startChar": 21,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "81a7f72740ef064e1860dda766a20f9a70bb48c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac31c2e4_90995959",
+        "filename": "src/inspector/v8-webdriver-serializer.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1511722
+      },
+      "writtenOn": "2023-04-28T07:08:55Z",
+      "side": 1,
+      "message": "`duplicate_tracker`",
+      "range": {
+        "startLine": 17,
+        "startChar": 54,
+        "endLine": 17,
+        "endChar": 73
+      },
+      "revId": "81a7f72740ef064e1860dda766a20f9a70bb48c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c81356a_b82a7676",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 29
@@ -123,6 +264,29 @@
       "writtenOn": "2023-04-28T06:10:40Z",
       "side": 1,
       "message": "I\u0027m confused, is this a code path we really can\u0027t hit? The non-trivial logic below suggests otherwise. If the code below is truly unreachable, then we should change the code above: Turn the `if (m_value-\u003eIsBoolean())` into a `CHECK` and have the boolean serialization as the last step.",
+      "revId": "81a7f72740ef064e1860dda766a20f9a70bb48c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d5f624_62c4435b",
+        "filename": "src/inspector/value-mirror.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1511722
+      },
+      "writtenOn": "2023-04-28T07:08:55Z",
+      "side": 1,
+      "message": "`maxDepth` and  `duplicateTracker`. Please be consistent with the existing style",
+      "range": {
+        "startLine": 72,
+        "startChar": 39,
+        "endLine": 72,
+        "endChar": 58
+      },
       "revId": "81a7f72740ef064e1860dda766a20f9a70bb48c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
