@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc21999_62242baa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-28T08:24:37Z",
+      "side": 1,
+      "message": "PTAL, thanks for the help with the bots. After some iterations I think we finally have a minimally invasive solution.",
+      "revId": "d0baebb24aec04fc2d5b4be17e778793336c2a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

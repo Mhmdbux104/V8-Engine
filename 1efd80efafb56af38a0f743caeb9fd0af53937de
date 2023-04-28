@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "614236f2_277b45a1",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-28T08:24:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "938eabbd_c1cc4343",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 44
+      },
+      "revId": "1efd80efafb56af38a0f743caeb9fd0af53937de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "233422e5_894123a7",
@@ -324,6 +348,30 @@
       "side": 1,
       "message": "Here is the CL: https://crrev.com/c/4483740\n\nYou can wait until it lands, or base your CL on top already.",
       "parentUuid": "e205bfb3_bfc8a787",
+      "range": {
+        "startLine": 109,
+        "startChar": 45,
+        "endLine": 109,
+        "endChar": 69
+      },
+      "revId": "1efd80efafb56af38a0f743caeb9fd0af53937de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7c58b53_f1c9df3a",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-04-28T08:24:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "154ea993_0f8b64ec",
       "range": {
         "startLine": 109,
         "startChar": 45,
