@@ -126,6 +126,18 @@ bool DirectHandle<T>::IsDereferenceAllowed() const {
 
 #endif  // DEBUG
 
+// static
+Address* HandleScopeUtils::AllocateBlock() {
+  return static_cast<Address*>(
+      AllocatePages(GetPlatformPageAllocator(), nullptr, kHandleBlockByteSize,
+                    kHandleBlockAlignment, PageAllocator::kReadWrite));
+}
+
+// static
+void HandleScopeUtils::FreeBlock(Address* block) {
+  FreePages(GetPlatformPageAllocator(), block, kHandleBlockByteSize);
+}
+
 int HandleScope::NumberOfHandles(Isolate* isolate) {
   HandleScopeImplementer* impl = isolate->handle_scope_implementer();
   int n = static_cast<int>(impl->blocks()->size());
