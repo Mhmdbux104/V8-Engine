@@ -4438,7 +4438,6 @@ intptr_t NewSpacePageEvacuationThreshold(GarbageCollector collector) {
 }
 
 bool ShouldMovePage(GarbageCollector collector, Page* p, intptr_t live_bytes,
-                    intptr_t wasted_bytes,
                     MemoryReductionMode memory_reduction_mode,
                     PromoteUnusablePages promote_unusable_pages) {
   Heap* heap = p->heap();
@@ -4446,8 +4445,7 @@ bool ShouldMovePage(GarbageCollector collector, Page* p, intptr_t live_bytes,
   bool should_move_page =
       v8_flags.page_promotion &&
       (memory_reduction_mode == MemoryReductionMode::kNone) &&
-      ((live_bytes + wasted_bytes >
-        NewSpacePageEvacuationThreshold(collector)) ||
+      ((live_bytes > NewSpacePageEvacuationThreshold(collector)) ||
        (promote_unusable_pages == PromoteUnusablePages::kYes &&
         (p->AllocatedLabSize() == 0))) &&
       (collector == GarbageCollector::MARK_COMPACTOR ||
@@ -4502,7 +4500,7 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
         heap()->ShouldReduceMemory() ? MemoryReductionMode::kShouldReduceMemory
                                      : MemoryReductionMode::kNone;
     if (ShouldMovePage(GarbageCollector::MARK_COMPACTOR, page,
-                       live_bytes_on_page, 0, memory_reduction_mode,
+                       live_bytes_on_page, memory_reduction_mode,
                        PromoteUnusablePages::kNo) ||
         force_page_promotion) {
       EvacuateNewSpacePageVisitor<NEW_TO_OLD>::Move(page);
@@ -6400,8 +6398,7 @@ bool MinorMarkCompactCollector::StartSweepNewSpace() {
     }
 
     if (ShouldMovePage(GarbageCollector::MINOR_MARK_COMPACTOR, p,
-                       live_bytes_on_page, p->wasted_memory(),
-                       MemoryReductionMode::kNone,
+                       live_bytes_on_page, MemoryReductionMode::kNone,
                        heap()->tracer()->IsCurrentGCDueToAllocationFailure()
                            ? PromoteUnusablePages::kYes
                            : PromoteUnusablePages::kNo)) {
