@@ -52,6 +52,24 @@
       "parentUuid": "2a746697_155210c2",
       "revId": "2a96bcfe8861c8149c8e93bb8bca6cbd366e40c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c178b0e7_c9f34c7e",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-04-28T07:49:11Z",
+      "side": 1,
+      "message": "Right, I meant that we need to set this stack position before `state_.SetParked()` which is now the case, thanks!\n\nAh sorry, I thought we could ignore this stack scanning issue completely. I agree it makes sense then to set this flag in these two locations.\n\nSince we should only need this with shared heap: Can we make this conditional more strict and e.q. require shared-heap + client isolate + is_main_thread()? Not sure it\u0027s worth it right now but we\u0027ve talked about parking/unparking in v8::Context::Scope which would make this operation quite a bit more frequent on the main thread I believe.",
+      "parentUuid": "aff75554_5f952513",
+      "revId": "2a96bcfe8861c8149c8e93bb8bca6cbd366e40c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
