@@ -16,6 +16,98 @@
       "message": "PTAL, thanks for the help with the bots. After some iterations I think we finally have a minimally invasive solution.",
       "revId": "d0baebb24aec04fc2d5b4be17e778793336c2a5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95b99dc5_43619125",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-28T08:31:07Z",
+      "side": 1,
+      "message": "nit: The\n\u003d\u003d True\nis superfluous. Also in some other places. However, I might tidy up all these at some point (there are more like this for other variables).",
+      "range": {
+        "startLine": 43,
+        "startChar": 71,
+        "endLine": 43,
+        "endChar": 79
+      },
+      "revId": "d0baebb24aec04fc2d5b4be17e778793336c2a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "416522b0_0f3cefc0",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-28T08:31:07Z",
+      "side": 1,
+      "message": "nit: be distinguished",
+      "range": {
+        "startLine": 110,
+        "startChar": 57,
+        "endLine": 110,
+        "endChar": 70
+      },
+      "revId": "d0baebb24aec04fc2d5b4be17e778793336c2a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "431e5ea0_9cc3217d",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 8
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-28T08:31:07Z",
+      "side": 1,
+      "message": "nit: torque",
+      "range": {
+        "startLine": 358,
+        "startChar": 69,
+        "endLine": 358,
+        "endChar": 74
+      },
+      "revId": "d0baebb24aec04fc2d5b4be17e778793336c2a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "646ca9d8_51e5540c",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 8
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-04-28T08:31:07Z",
+      "side": 1,
+      "message": "nit: them",
+      "range": {
+        "startLine": 359,
+        "startChar": 35,
+        "endLine": 359,
+        "endChar": 39
+      },
+      "revId": "d0baebb24aec04fc2d5b4be17e778793336c2a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
