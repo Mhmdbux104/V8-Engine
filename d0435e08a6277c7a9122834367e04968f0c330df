@@ -33,6 +33,29 @@
       "message": "lgrm",
       "revId": "d0435e08a6277c7a9122834367e04968f0c330df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ff3c9c6_1ec22242",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-04-28T09:04:16Z",
+      "side": 1,
+      "message": "given that our builtins are always embedded, and contexts/code caches don\u0027t store machine code, I\u0027m thinking we could get rid of InstructionStream processing from the de/serializer entirely.\n\njgruber@, WDYT?",
+      "range": {
+        "startLine": 66,
+        "startChar": 54,
+        "endLine": 66,
+        "endChar": 79
+      },
+      "revId": "d0435e08a6277c7a9122834367e04968f0c330df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
