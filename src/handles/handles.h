@@ -188,6 +188,19 @@ class Handle final : public HandleBase {
 template <typename T>
 std::ostream& operator<<(std::ostream& os, Handle<T> handle);
 
+// Helper class for logic that is shared across different HandleScope
+// implementations.
+class HandleScopeUtils : public AllStatic {
+ public:
+  static constexpr int kHandleBlockSize = v8::internal::KB * 4;
+  static constexpr int kHandleBlockByteSize =
+      kHandleBlockSize * sizeof(Address);
+  static constexpr int kHandleBlockAlignment = kHandleBlockByteSize;
+
+  static Address* AllocateBlock();
+  static void FreeBlock(Address* block);
+};
+
 // ----------------------------------------------------------------------------
 // A stack-allocated class that governs a number of local handles.
 // After a handle scope has been created, all local handles will be
