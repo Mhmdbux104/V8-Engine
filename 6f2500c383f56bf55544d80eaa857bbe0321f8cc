@@ -16,6 +16,46 @@
       "message": "PTAL :)\n(this would remove a CharCodeAt call from a loop in base64-SP)",
       "revId": "6f2500c383f56bf55544d80eaa857bbe0321f8cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff3f99a_a507d90c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-02T13:48:31Z",
+      "side": 1,
+      "message": "Nice! Thanks! LGTM % nit.",
+      "revId": "6f2500c383f56bf55544d80eaa857bbe0321f8cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1e7d951_a89dca8d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4864,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-02T13:48:31Z",
+      "side": 1,
+      "message": "Nit: Maybe use the new TryGetConstant?",
+      "range": {
+        "startLine": 4864,
+        "startChar": 22,
+        "endLine": 4864,
+        "endChar": 50
+      },
+      "revId": "6f2500c383f56bf55544d80eaa857bbe0321f8cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
