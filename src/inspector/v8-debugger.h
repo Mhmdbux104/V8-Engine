@@ -31,16 +31,38 @@ class V8RuntimeAgentImpl;
 class V8StackTraceImpl;
 struct V8StackTraceId;
 
-enum class WrapMode { kJson, kIdOnly, kPreview, kWebDriver };
+enum class WrapMode { kJson, kIdOnly, kPreview, kWebDriver, kDeep };
 
-struct WrapSerializationOptinons {};
+struct WrapSerializationOptinons {
+  int maxDepth = 1;
+};
+
+namespace {
+// TODO(sadym): check out the proper way to limit the serialization depth.
+int normalizeMaxDepth(int maxDepth) {
+#if defined(V8_USE_ADDRESS_SANITIZER) && V8_OS_DARWIN
+  // For whatever reason, ASan on MacOS has bigger stack frames.
+  static const int kMaxDepth = 900;
+#else
+  static const int kMaxDepth = 1000;
+#endif
+  if (maxDepth < 0)
+    return kMaxDepth;
+  else
+    return std::min(kMaxDepth, maxDepth);
+}
+}  // namespace
 
 struct WrapOptions {
   WrapMode mode;
-  static WrapOptions json() { return {WrapMode::kJson}; }
-  static WrapOptions idOnly() { return {WrapMode::kIdOnly}; }
-  static WrapOptions preview() { return {WrapMode::kPreview}; }
-  static WrapOptions webDriver() { return {WrapMode::kWebDriver}; }
+  WrapSerializationOptinons serializationOptinons;
+  static WrapOptions json() { return {WrapMode::kJson, {}}; }
+  static WrapOptions idOnly() { return {WrapMode::kIdOnly, {}}; }
+  static WrapOptions preview() { return {WrapMode::kPreview, {}}; }
+  static WrapOptions webDriver() { return {WrapMode::kWebDriver, {}}; }
+  static WrapOptions deep(int maxDepth) {
+    return {WrapMode::kDeep, {normalizeMaxDepth(maxDepth)}};
+  }
 };
 
 using protocol::Response;
