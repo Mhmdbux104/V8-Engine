@@ -80,6 +80,30 @@
       },
       "revId": "d0435e08a6277c7a9122834367e04968f0c330df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f014ee_31ed5454",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-02T10:27:08Z",
+      "side": 1,
+      "message": "Is `FunctionCodeHandling::kKeep` actually used? I only see one use outside of tests, in snapshot creation (which won\u0027t have any regexp code anyway): https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/snapshot/snapshot.cc;l\u003d815;drc\u003d6c4243b0ebc9ec0adde35dfe0cbaafe078c67076",
+      "parentUuid": "57f95532_717e1442",
+      "range": {
+        "startLine": 66,
+        "startChar": 54,
+        "endLine": 66,
+        "endChar": 79
+      },
+      "revId": "d0435e08a6277c7a9122834367e04968f0c330df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
