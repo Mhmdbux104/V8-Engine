@@ -16,6 +16,46 @@
       "message": "Fixed frame issue in Turboshaft.\n@Tobia: PTAL again.",
       "revId": "493caf8db40b36c4ca297375b4939954ea5a27c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bbda4fa_7f50f912",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-02T12:00:26Z",
+      "side": 1,
+      "message": "Turboshaft changes LGTM, just one question.",
+      "revId": "493caf8db40b36c4ca297375b4939954ea5a27c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "788dd0bf_232d8133",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6540,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-02T12:00:26Z",
+      "side": 1,
+      "message": "Why pass the native context here even though this cannot deopt or throw (according to operator properties)? Also below.",
+      "range": {
+        "startLine": 6540,
+        "startChar": 14,
+        "endLine": 6540,
+        "endChar": 72
+      },
+      "revId": "493caf8db40b36c4ca297375b4939954ea5a27c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
