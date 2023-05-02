@@ -1614,7 +1614,20 @@ class Heap {
   // ===========================================================================
 
   bool sweeping_in_progress() const {
-    return sweeper_ && sweeper_->sweeping_in_progress();
+    DCHECK_NOT_NULL(sweeper_);
+    return sweeper_->sweeping_in_progress();
+  }
+  bool sweeping_in_progress_for_space(AllocationSpace space) const {
+    DCHECK_NOT_NULL(sweeper_);
+    return sweeper_->sweeping_in_progress_for_space(space);
+  }
+  bool minor_sweeping_in_progress() const {
+    DCHECK_NOT_NULL(sweeper_);
+    return sweeper_->minor_sweeping_in_progress();
+  }
+  bool major_sweeping_in_progress() const {
+    DCHECK_NOT_NULL(sweeper_);
+    return sweeper_->major_sweeping_in_progress();
   }
 
   void FinishSweepingIfOutOfWork();
@@ -1626,7 +1639,7 @@ class Heap {
   // Note: Can only be called safely from main thread.
   V8_EXPORT_PRIVATE void EnsureSweepingCompleted(
       SweepingForcedFinalizationMode mode);
-  void PauseSweepingAndEnsureYoungSweepingCompleted();
+  void EnsureYoungSweepingCompleted();
 
   void DrainSweepingWorklistForSpace(AllocationSpace space);
 
@@ -2476,6 +2489,8 @@ class Heap {
   friend class Space;
   friend class SpaceWithLinearArea;
   friend class Sweeper;
+  template <Sweeper::SweepingScope scope>
+  friend class Sweeper::SweepingState;
   friend class UnifiedHeapMarkingState;
   friend class heap::TestMemoryAllocatorScope;
   friend class third_party_heap::Heap;
