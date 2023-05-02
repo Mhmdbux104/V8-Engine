@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed0aaec_cfb456c0",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3905,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-02T16:19:17Z",
+      "side": 1,
+      "message": "\u003e for questionable performance gain, since deferred, fixed live ranges are probably not the majority of live ranges\n\nGood point. Actually they are bounded by the number of allocatable hardware registers, so we are doing a constant number of inserts in both cases. That sounds fine then.",
+      "parentUuid": "321f42a8_a168fe6c",
+      "revId": "8f611743d59235e0ba572d6b186816e7b64bf6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1f3d436_2b9fe354",
@@ -261,6 +279,24 @@
       "side": 1,
       "message": "Good point, I changed the TODO to mention a priority queue backed by a vector as an alternative. I\u0027ll evaluate and potentially implement that in a separate CL later.",
       "parentUuid": "a9ec4547_e8972c12",
+      "revId": "8f611743d59235e0ba572d6b186816e7b64bf6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fba5324_26cfa024",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-02T16:19:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "26a4dd26_7a89ed4a",
       "revId": "8f611743d59235e0ba572d6b186816e7b64bf6a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

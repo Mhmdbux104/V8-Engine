@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "49210acd_3ba7fd8a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-02T16:19:17Z",
+      "side": 1,
+      "message": "Ack, thanks!",
+      "parentUuid": "12e2ff67_4554b2c5",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "4d918b0d8c13e43454a26d18c351681df8db421a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a1fda555_a8936a2f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
@@ -125,6 +149,30 @@
       "side": 1,
       "message": "I also thought at first that we can rely on the sort in `ForwardStateTo`, but actually it is only performed if `position \u003e\u003d next_inactive_ranges_change_`. So the alternative would be to `push_back` here, but always sort all `inactive_live_ranges` at the end of `ForwardStateTo`. I quickly measured this alternative on the Photoshop Web binary, but it is significantly slower (~34s total compilation time vs. ~32s with the ordered insert).\n\nNow that I measured it, I will remove the TODO here. (Should have done that earlier, sorry about that.)",
       "parentUuid": "ff5d8815_8e5f42db",
+      "range": {
+        "startLine": 3935,
+        "startChar": 0,
+        "endLine": 3937,
+        "endChar": 0
+      },
+      "revId": "4d918b0d8c13e43454a26d18c351681df8db421a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7866f714_599943ac",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3937,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-02T16:19:17Z",
+      "side": 1,
+      "message": "I see, thanks for the explanation. In the end we are relying on sorted inserts more than I thought we would, but if this is still an improvement over std::multiset even for functions with many inactive ranges, then good!",
+      "parentUuid": "00fc209e_f8a19174",
       "range": {
         "startLine": 3935,
         "startChar": 0,
