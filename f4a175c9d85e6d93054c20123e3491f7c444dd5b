@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f3aeb2_af507ee8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-02T10:27:53Z",
+      "side": 1,
+      "message": "Tobias, PTAL. I\u0027m about to introduce more sandboxed pointers, so I thought I clean up a little before doing so.\nPlease double-check that `Pointer` is indeed the correct type here instead of `UintPtr`.",
+      "revId": "f4a175c9d85e6d93054c20123e3491f7c444dd5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
