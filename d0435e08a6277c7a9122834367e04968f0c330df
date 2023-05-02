@@ -128,6 +128,30 @@
       },
       "revId": "d0435e08a6277c7a9122834367e04968f0c330df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2902cc4a_3e59a01e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-02T10:35:48Z",
+      "side": 1,
+      "message": "Do we know that these node snapshots include regexp? And will there be observable breakage from nevertheless clearing compiled code unconditionally?",
+      "parentUuid": "1cf91479_8e27eb22",
+      "range": {
+        "startLine": 66,
+        "startChar": 54,
+        "endLine": 66,
+        "endChar": 79
+      },
+      "revId": "d0435e08a6277c7a9122834367e04968f0c330df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
