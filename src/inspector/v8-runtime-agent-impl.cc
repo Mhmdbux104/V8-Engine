@@ -238,11 +238,27 @@ Response ensureContext(V8InspectorImpl* inspector, int contextGroupId,
   return Response::Success();
 }
 
-WrapOptions getWrapOptions(Maybe<bool> returnByValue,
-                           Maybe<bool> generatePreview,
-                           Maybe<bool> generateWebDriverValue) {
+WrapOptions getWrapOptions(
+    Maybe<bool> returnByValue, Maybe<bool> generatePreview,
+    Maybe<bool> generateWebDriverValue,
+    Maybe<protocol::Runtime::SerializationOptions> maybeSerializationOptions) {
+  if (maybeSerializationOptions.isJust()) {
+    auto serializationOptions = maybeSerializationOptions.fromJust();
+    if (serializationOptions->getSerialization() ==
+        protocol::Runtime::SerializationOptions::SerializationEnum::Deep) {
+      return WrapOptions::deep(serializationOptions->getMaxDepth(-1));
+    }
+    if (serializationOptions->getSerialization() ==
+        protocol::Runtime::SerializationOptions::SerializationEnum::Json) {
+      return WrapOptions::json();
+    }
+    return WrapOptions::idOnly();
+  }
+
   if (generateWebDriverValue.fromMaybe(false)) return WrapOptions::webDriver();
+
   if (returnByValue.fromMaybe(false)) return WrapOptions::json();
+
   if (generatePreview.fromMaybe(false)) return WrapOptions::preview();
   return WrapOptions::idOnly();
 }
@@ -271,6 +287,7 @@ void V8RuntimeAgentImpl::evaluate(
     Maybe<double> timeout, Maybe<bool> disableBreaks, Maybe<bool> maybeReplMode,
     Maybe<bool> allowUnsafeEvalBlockedByCSP, Maybe<String16> uniqueContextId,
     Maybe<bool> generateWebDriverValue,
+    Maybe<protocol::Runtime::SerializationOptions> serializationOptions,
     std::unique_ptr<EvaluateCallback> callback) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
                "EvaluateScript");
@@ -334,9 +351,9 @@ void V8RuntimeAgentImpl::evaluate(
     return;
   }
 
-  WrapOptions wrapOptions =
-      getWrapOptions(std::move(returnByValue), std::move(generatePreview),
-                     std::move(generateWebDriverValue));
+  WrapOptions wrapOptions = getWrapOptions(
+      std::move(returnByValue), std::move(generatePreview),
+      std::move(generateWebDriverValue), std::move(serializationOptions));
 
   // REPL mode always returns a promise that must be awaited.
   const bool await = replMode || maybeAwaitPromise.fromMaybe(false);
@@ -385,6 +402,7 @@ void V8RuntimeAgentImpl::callFunctionOn(
     Maybe<int> executionContextId, Maybe<String16> objectGroup,
     Maybe<bool> throwOnSideEffect, Maybe<String16> uniqueContextId,
     Maybe<bool> generateWebDriverValue,
+    Maybe<protocol::Runtime::SerializationOptions> serializationOptions,
     std::unique_ptr<CallFunctionOnCallback> callback) {
   int justCount = (objectId.isJust() ? 1 : 0) +
                   (executionContextId.isJust() ? 1 : 0) +
@@ -402,9 +420,9 @@ void V8RuntimeAgentImpl::callFunctionOn(
     return;
   }
 
-  WrapOptions wrapOptions =
-      getWrapOptions(std::move(returnByValue), std::move(generatePreview),
-                     std::move(generateWebDriverValue));
+  WrapOptions wrapOptions = getWrapOptions(
+      std::move(returnByValue), std::move(generatePreview),
+      std::move(generateWebDriverValue), std::move(serializationOptions));
 
   if (objectId.isJust()) {
     InjectedScript::ObjectScope scope(m_session, objectId.fromJust());

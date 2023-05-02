@@ -472,8 +472,6 @@ class PrimitiveValueMirror final : public ValueMirror {
   std::unique_ptr<protocol::DictionaryValue> buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
       V8SerializationDuplicateTracker& duplicateTracker) const override {
-    // https://goo.gle/browser-automation-deepserialization
-
     if (m_value->IsUndefined()) {
       std::unique_ptr<protocol::DictionaryValue> result =
           protocol::DictionaryValue::create();
@@ -570,8 +568,6 @@ class NumberMirror final : public ValueMirror {
   std::unique_ptr<protocol::DictionaryValue> buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
       V8SerializationDuplicateTracker& duplicateTracker) const override {
-    // https://goo.gle/browser-automation-deepserialization
-
     std::unique_ptr<protocol::DictionaryValue> result =
         protocol::DictionaryValue::create();
     result->setString("type",
@@ -652,8 +648,6 @@ class BigIntMirror final : public ValueMirror {
   std::unique_ptr<protocol::DictionaryValue> buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
       V8SerializationDuplicateTracker& duplicateTracker) const override {
-    // https://goo.gle/browser-automation-deepserialization
-
     v8::Local<v8::String> stringValue =
         v8::debug::GetBigIntStringValue(context->GetIsolate(), m_value);
 
@@ -718,7 +712,6 @@ class SymbolMirror final : public ValueMirror {
   std::unique_ptr<protocol::DictionaryValue> buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
       V8SerializationDuplicateTracker& duplicateTracker) const override {
-    // https://goo.gle/browser-automation-deepserialization
     bool isKnown;
     std::unique_ptr<protocol::DictionaryValue> result =
         duplicateTracker.LinkExistingOrCreate(m_symbol, &isKnown);
@@ -1166,7 +1159,6 @@ class ObjectMirror final : public ValueMirror {
   std::unique_ptr<protocol::DictionaryValue> buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
       V8SerializationDuplicateTracker& duplicateTracker) const override {
-    // https://goo.gle/browser-automation-deepserialization
     bool isKnown;
     std::unique_ptr<protocol::DictionaryValue> result =
         duplicateTracker.LinkExistingOrCreate(m_value, &isKnown);
