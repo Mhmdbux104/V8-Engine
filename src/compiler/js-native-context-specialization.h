@@ -190,6 +190,7 @@ class V8_EXPORT_PRIVATE JSNativeContextSpecialization final
   ValueEffectControl BuildElementAccess(Node* receiver, Node* index,
                                         Node* value, Node* effect,
                                         Node* control, Node* context,
+                                        ZoneVector<Node*>* if_exceptions,
                                         ElementAccessInfo const& access_info,
                                         KeyedAccessMode const& keyed_mode);
   ValueEffectControl BuildElementAccessForTypedArrayOrRabGsabTypedArray(

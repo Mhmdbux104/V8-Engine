@@ -1221,8 +1221,8 @@ struct SimplifiedOperatorGlobalCache final {
   struct GrowFastElementsOperator final
       : public Operator1<GrowFastElementsParameters> {
     GrowFastElementsOperator()
-        : Operator1(IrOpcode::kMaybeGrowFastElements, Operator::kNoThrow,
-                    "MaybeGrowFastElements", 4, 1, 1, 1, 1, 0,
+        : Operator1(IrOpcode::kMaybeGrowFastElements, Operator::kNoProperties,
+                    "MaybeGrowFastElements", 4, 1, 1, 1, 1, 2,
                     GrowFastElementsParameters(kMode, FeedbackSource())) {}
   };
 
@@ -1901,9 +1901,9 @@ const Operator* SimplifiedOperatorBuilder::MaybeGrowFastElements(
   }
   return zone()->New<Operator1<GrowFastElementsParameters>>(  // --
       IrOpcode::kMaybeGrowFastElements,                       // opcode
-      Operator::kNoThrow,                                     // flags
+      Operator::kNoProperties,                                // flags
       "MaybeGrowFastElements",                                // name
-      4, 1, 1, 1, 1, 0,                                       // counts
+      4, 1, 1, 1, 1, 2,                                       // counts
       GrowFastElementsParameters(mode, feedback));            // parameter
 }
 

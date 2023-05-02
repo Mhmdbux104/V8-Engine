@@ -1884,18 +1884,20 @@ class AssemblerOpInterface {
         isolate, context, {set, key});
   }
   V<Object> CallBuiltin_GrowFastDoubleElements(Isolate* isolate,
+                                               OpIndex frame_state,
                                                V<Context> context,
                                                V<Object> object, V<Smi> size) {
     return CallBuiltin<typename BuiltinCallDescriptor::GrowFastDoubleElements>(
-        isolate, context, {object, size});
+        isolate, frame_state, context, {object, size});
   }
   V<Object> CallBuiltin_GrowFastSmiOrObjectElements(Isolate* isolate,
+                                                    OpIndex frame_state,
                                                     V<Context> context,
                                                     V<Object> object,
                                                     V<Smi> size) {
     return CallBuiltin<
         typename BuiltinCallDescriptor::GrowFastSmiOrObjectElements>(
-        isolate, context, {object, size});
+        isolate, frame_state, context, {object, size});
   }
   V<FixedArray> CallBuiltin_NewSloppyArgumentsElements(
       Isolate* isolate, V<WordPtr> frame, V<WordPtr> formal_parameter_count,
