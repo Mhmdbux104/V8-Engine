@@ -255,6 +255,30 @@
       },
       "revId": "33f94f123ac8aef09c478d389c0efce548dee416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54c5cc2c_ae1a91a9",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-02T09:44:19Z",
+      "side": 1,
+      "message": "For the failing test, there is already https://crrev.com/c/4477072 under review. Hopefully we will have this fixed in a few days.\n\nI agree that the name of the flag is not ideal. Andreas had the same impression. The \"no-op\" part actually refers to the memory effect (whether partial data is written to memory or not), not to the trapping behavior. IIUC we are guaranteed to get a trap for partial OOB writes. The difference is whether the in-bounds part of the store is visible after the trap or not.",
+      "parentUuid": "5db08eec_10917bb8",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 48
+      },
+      "revId": "33f94f123ac8aef09c478d389c0efce548dee416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
