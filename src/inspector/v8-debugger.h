@@ -31,12 +31,15 @@ class V8RuntimeAgentImpl;
 class V8StackTraceImpl;
 struct V8StackTraceId;
 
-enum class WrapMode { kJson, kIdOnly, kPreview, kWebDriver };
+enum class WrapMode { kJson, kIdOnly, kPreview, kWebDriver, kDeep };
 
-struct WrapSerializationOptinons {};
+struct WrapSerializationOptinons {
+  int maxDepth = 1;
+};
 
 struct WrapOptions {
   WrapMode mode;
+  WrapSerializationOptinons serializationOptinons;
 };
 
 using protocol::Response;
