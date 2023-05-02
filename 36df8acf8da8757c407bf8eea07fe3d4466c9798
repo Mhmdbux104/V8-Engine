@@ -16,6 +16,63 @@
       "message": "Hi bikineev@, this is the 2nd CL for the larger Oilpan cage project, could you PTAL?",
       "revId": "36df8acf8da8757c407bf8eea07fe3d4466c9798",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f05af921_30dfe6e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-05-02T09:54:45Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "36df8acf8da8757c407bf8eea07fe3d4466c9798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6f6888_6087d1c7",
+        "filename": "include/cppgc/sentinel-pointer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-05-02T09:54:45Z",
+      "side": 1,
+      "message": "nit: It\u0027d be safer to `1 \u003c\u003c kPointerCompressionShift`",
+      "range": {
+        "startLine": 17,
+        "startChar": 45,
+        "endLine": 17,
+        "endChar": 51
+      },
+      "revId": "36df8acf8da8757c407bf8eea07fe3d4466c9798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca1ccde_9333927e",
+        "filename": "src/heap/cppgc/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-05-02T09:54:45Z",
+      "side": 1,
+      "message": "nit: same as above",
+      "revId": "36df8acf8da8757c407bf8eea07fe3d4466c9798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
