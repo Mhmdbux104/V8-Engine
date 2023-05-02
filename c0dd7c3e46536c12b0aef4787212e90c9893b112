@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e19f6d8_74d20b82",
+        "filename": "src/inspector/v8-debugger.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-05-02T12:26:33Z",
+      "side": 1,
+      "message": "Could we change the serialization implementation to use the heap (std::stack or another container) instead of relying on the actual native execution stack size?\n\nSpecial-casing ASAN/Mac here doesn\u0027t bode well for the future, since we\u0027ll have to adjust then every now and again if we potentially run into new limits.\n\nWhat is the motivation for ceiling maxDepth? Do we want to prevent clients to trigger OOM? Since that can also happen with very broad data structures that aren\u0027t necessarily deep.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 74
+      },
+      "revId": "c0dd7c3e46536c12b0aef4787212e90c9893b112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
