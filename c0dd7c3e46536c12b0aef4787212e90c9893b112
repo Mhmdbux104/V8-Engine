@@ -22,6 +22,30 @@
       },
       "revId": "c0dd7c3e46536c12b0aef4787212e90c9893b112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cedb51f_c8c87dac",
+        "filename": "src/inspector/v8-debugger.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-05-02T14:58:19Z",
+      "side": 1,
+      "message": "I moved the normalization in a static method in `NormalizeMaxDepth::WrapSerializationOptinons`. Not sure if it\u0027s the proper place, but at least the same const is reused both in JSON and deep serialization. WDYT?",
+      "parentUuid": "4e19f6d8_74d20b82",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 74
+      },
+      "revId": "c0dd7c3e46536c12b0aef4787212e90c9893b112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
