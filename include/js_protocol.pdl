@@ -1016,7 +1016,7 @@ domain Runtime
 
   # Represents the value serialiazed by the WebDriver BiDi specification
   # https://w3c.github.io/webdriver-bidi.
-  type WebDriverValue extends object
+  type DeepSerializedValue extends object
     properties
       enum type
         undefined
@@ -1102,7 +1102,7 @@ domain Runtime
       # String representation of the object.
       optional string description
       # WebDriver BiDi representation of the value.
-      experimental optional WebDriverValue webDriverValue
+      experimental optional DeepSerializedValue webDriverValue
       # Unique object identifier (for non-primitive values).
       optional RemoteObjectId objectId
       # Preview containing abbreviated property values. Specified for `object` type values only.
