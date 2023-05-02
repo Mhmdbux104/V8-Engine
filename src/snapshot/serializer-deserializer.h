@@ -156,10 +156,6 @@ class SerializerDeserializer : public RootVisitor {
     // register as the pending field. We could either hack around this, or
     // simply introduce this new bytecode.
     kNewMetaMap,
-    // Special construction bytecode for InstructionStream object bodies, which
-    // have a more
-    // complex deserialization ordering and RelocInfo processing.
-    kCodeBody,
 
     //
     // ---------- byte code range 0x40..0x7f ----------

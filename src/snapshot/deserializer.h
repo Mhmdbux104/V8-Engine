@@ -198,8 +198,6 @@ class Deserializer : public SerializerDeserializer {
   template <typename SlotAccessor>
   int ReadVariableRawData(byte data, SlotAccessor slot_accessor);
   template <typename SlotAccessor>
-  int ReadCodeBody(byte data, SlotAccessor slot_accessor);
-  template <typename SlotAccessor>
   int ReadVariableRepeat(byte data, SlotAccessor slot_accessor);
   template <typename SlotAccessor>
   int ReadOffHeapBackingStore(byte data, SlotAccessor slot_accessor);
