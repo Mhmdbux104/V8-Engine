@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "895f8220_9155f569",
+        "filename": "src/inspector/v8-debugger.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-05-02T10:50:23Z",
+      "side": 1,
+      "message": "The struct is needed to keep serialization options like `maxDepth` in case of deep serialization.",
+      "revId": "5ea19c256d321c5615c2137b8ba7109a36c8b99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
