@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "804d603d_aa90c9fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-02T11:56:51Z",
+      "side": 1,
+      "message": "lg with comments, thanks!",
+      "revId": "34c06f2c5d201d90957318930b2fc335f166f914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aa5799a_aa991108",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 11371,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-02T11:56:51Z",
+      "side": 1,
+      "message": "nit: Isn\u0027t this part of AccessorInfo::cast?",
+      "revId": "34c06f2c5d201d90957318930b2fc335f166f914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b67ede8_f07240ea",
+        "filename": "src/api/api.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-02T11:56:51Z",
+      "side": 1,
+      "message": "Please document the calling convention (including the IsolateData slot).",
+      "revId": "34c06f2c5d201d90957318930b2fc335f166f914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "503980ea_637fe5d0",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3621,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-02T11:56:51Z",
+      "side": 1,
+      "message": "Since this no longer holds the holder, let\u0027s rename the reg? Just like api_function_address below.",
+      "revId": "34c06f2c5d201d90957318930b2fc335f166f914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "102d5898_5d6d0f77",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3635,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-02T11:56:51Z",
+      "side": 1,
+      "message": "Perhaps mention this uses \u0027argc\u0027 as a trick to alloc stack space for v8::PropertyCallbackInfo. Or better yet, separate the real argc from the obj space like we do above.",
+      "revId": "34c06f2c5d201d90957318930b2fc335f166f914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74849f4e_b0f4fcef",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-02T11:56:51Z",
+      "side": 1,
+      "message": "These can all be removed afaik.",
+      "revId": "34c06f2c5d201d90957318930b2fc335f166f914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
