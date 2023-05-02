@@ -16,6 +16,24 @@
       "message": "I still have some questions on the design doc about the different serialization options and how they compare to the existing ones.\n\nThe answers to those questions should then be carried over into the js_protocol.pdl as clients may have similar questions.\n\nIn general I\u0027d like to split this up in a bunch of smaller CLs for easier review. (go/small-cls). The design doc already provides enough context for the overall change. In particular we could do the renaming separately and also land the rest piece meal.\n\nAs for the hard-coded stack numbers: Did you run into actual C++ stack overflows? I don\u0027t like that we limit maxDepth to actual physical stack size. Hard-coding stack limits may work out now for bots and dev machines, but will vary widely out in the wild.",
       "revId": "e577c75669b1e8ae2a7ad2e221652d840a3feb3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a76c3366_72ac17fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-05-02T10:08:57Z",
+      "side": 1,
+      "message": "I shrank this CL to only renaming",
+      "parentUuid": "b6166a8b_09529f80",
+      "revId": "e577c75669b1e8ae2a7ad2e221652d840a3feb3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
