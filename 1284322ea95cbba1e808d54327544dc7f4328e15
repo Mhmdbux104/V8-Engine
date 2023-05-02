@@ -34,6 +34,24 @@
       "parentUuid": "1715cdf0_a9848d83",
       "revId": "1284322ea95cbba1e808d54327544dc7f4328e15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80bfca31_298bcbca",
+        "filename": "src/inspector/value-mirror.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-05-02T12:51:11Z",
+      "side": 0,
+      "message": "So I assume we are good to remove it, as long as the `WrapOptions` is included from `src/inspector/v8-debugger.h`.",
+      "parentUuid": "bd4f23a4_ee6e0fa4",
+      "revId": "1284322ea95cbba1e808d54327544dc7f4328e15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
