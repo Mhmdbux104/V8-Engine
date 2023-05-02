@@ -16,6 +16,24 @@
       "message": "Not sure why this class was here. @szuend@chromium.org do you know?",
       "revId": "1284322ea95cbba1e808d54327544dc7f4328e15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd4f23a4_ee6e0fa4",
+        "filename": "src/inspector/value-mirror.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-05-02T12:07:52Z",
+      "side": 0,
+      "message": "Forward declaration for below I imagine.",
+      "parentUuid": "1715cdf0_a9848d83",
+      "revId": "1284322ea95cbba1e808d54327544dc7f4328e15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
