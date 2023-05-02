@@ -16,6 +16,23 @@
       "message": "Thanks! +mlippautz@ for gni/v8.gni",
       "revId": "6c4e1fc453a074408a5d62b221df1ed5cb0fde12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "179e2cc9_486f8179",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-05-02T19:07:37Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "6c4e1fc453a074408a5d62b221df1ed5cb0fde12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
