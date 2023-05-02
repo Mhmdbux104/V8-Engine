@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e7fa76_3c88baa1",
+        "filename": "include/cppgc/sentinel-pointer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1317674
+      },
+      "writtenOn": "2023-05-02T17:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e6f6888_6087d1c7",
+      "range": {
+        "startLine": 17,
+        "startChar": 45,
+        "endLine": 17,
+        "endChar": 51
+      },
+      "revId": "36df8acf8da8757c407bf8eea07fe3d4466c9798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ca1ccde_9333927e",
@@ -71,6 +95,24 @@
       "writtenOn": "2023-05-02T09:54:45Z",
       "side": 1,
       "message": "nit: same as above",
+      "revId": "36df8acf8da8757c407bf8eea07fe3d4466c9798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59eae778_99d9c2e4",
+        "filename": "src/heap/cppgc/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1317674
+      },
+      "writtenOn": "2023-05-02T17:48:55Z",
+      "side": 1,
+      "message": "Not 100% sure I understood this comment; I took it to mean \"reuse the definition of kPointerCompressionShift from api_constants.h here\" so I took that one step further and got rid of the extra definition completely. Please let me know if I misunderstood.",
+      "parentUuid": "9ca1ccde_9333927e",
       "revId": "36df8acf8da8757c407bf8eea07fe3d4466c9798",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
