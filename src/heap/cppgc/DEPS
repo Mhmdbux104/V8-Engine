@@ -1,5 +1,6 @@
 include_rules = [
   "+include/cppgc",
+  "+include/cppgc/internal",
   "-src",
   "+src/base",
   "+src/heap/base",
