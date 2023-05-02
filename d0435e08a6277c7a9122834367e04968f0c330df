@@ -296,6 +296,30 @@
       },
       "revId": "d0435e08a6277c7a9122834367e04968f0c330df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feaee41b_a1c20366",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-05-02T13:29:28Z",
+      "side": 1,
+      "message": "Thanks for the ping. There are a bunch of RegExps in Node.js\u0027s snapshot, but I think the impact of clearing their code would be trivial. Most of the benefit of using kKeep comes from keeping the SFIs.",
+      "parentUuid": "8b1d7287_9596b4d7",
+      "range": {
+        "startLine": 66,
+        "startChar": 54,
+        "endLine": 66,
+        "endChar": 79
+      },
+      "revId": "d0435e08a6277c7a9122834367e04968f0c330df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
