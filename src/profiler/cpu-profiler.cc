@@ -315,7 +315,16 @@ void SamplingEventsProcessor::Run() {
     }
 
     // Schedule next sample.
-    sampler_->DoSample();
+    {
+      // The thread we are going to suspend can have already acquired the
+      // InterpretedFunctionsRegistry's mutex, possibly used by the sampling
+      // code, and this might cause a deadlock. See the comments of class
+      // InterpretedFunctionsRegistry for more details.
+      base::LockGuard<base::RecursiveMutex, base::NullBehavior::kIgnoreIfNull>
+          lock_guard(reinterpret_cast<i::Isolate*>(sampler_->isolate())
+                         ->GetInterpreterEntryTrampolinesMapMutex());
+      sampler_->DoSample();
+    }
   }
 
   // Process remaining tick events.

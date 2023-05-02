@@ -301,6 +301,8 @@ bool TickSample::GetStackSample(Isolate* v8_isolate, RegisterState* regs,
     }
   }
 
+  base::LockGuard<base::RecursiveMutex, base::NullBehavior::kIgnoreIfNull>
+      lock_guard(isolate->GetInterpreterEntryTrampolinesMapMutex());
   i::StackFrameIteratorForProfiler it(
       isolate, reinterpret_cast<i::Address>(regs->pc),
       reinterpret_cast<i::Address>(regs->fp),
