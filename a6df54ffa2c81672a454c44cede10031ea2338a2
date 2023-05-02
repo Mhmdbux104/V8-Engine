@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "539fd1ee_27fa7cb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-05-02T10:51:03Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "a6df54ffa2c81672a454c44cede10031ea2338a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9d750f2_be9720e8",
+        "filename": "test/mjsunit/harmony/regexp-unicode-sets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-05-02T10:51:03Z",
+      "side": 1,
+      "message": "This line was added. All others are just added semicolons + format (The diff highlights too much for some reason).",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 11
+      },
+      "revId": "a6df54ffa2c81672a454c44cede10031ea2338a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
