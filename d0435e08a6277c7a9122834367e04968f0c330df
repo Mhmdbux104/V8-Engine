@@ -248,6 +248,30 @@
       },
       "revId": "d0435e08a6277c7a9122834367e04968f0c330df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e35bc04_fecb2c1d",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-02T12:44:47Z",
+      "side": 1,
+      "message": "\u003e Stephen, fancy doing that as a separate CL?\nYeah, happy to do this.\nHow do you feel about submitting this cl with the serializer changes while I work on removing it?",
+      "parentUuid": "5279dadd_0d400b46",
+      "range": {
+        "startLine": 66,
+        "startChar": 54,
+        "endLine": 66,
+        "endChar": 79
+      },
+      "revId": "d0435e08a6277c7a9122834367e04968f0c330df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
