@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0baf40e_4fb0c416",
+        "filename": "src/inspector/v8-debugger.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1511722
+      },
+      "writtenOn": "2023-05-02T12:24:46Z",
+      "side": 1,
+      "message": "I think it would be easier to reason about the behavior if we will make this a simple struct that could be initialized with a simple initializer list, even in the followup. Normalization should happen on the reading side, not on the writing side. Otherwise you can\u0027t trust the data in the struct, as it is not guaranteed that it was created with the appropriate constructor. Even if we manager to guarantee that, it still adds unnecessary mental load to connect the logic on the reading side with the logic on the reading side.",
+      "parentUuid": "0ea40d9b_4e86373c",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 67
+      },
+      "revId": "af8a0b803390bf784db996edbaec9dd003d135d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "211f5eb1_ae13fc0a",
