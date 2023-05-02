@@ -86,10 +86,7 @@ StartupSerializer::~StartupSerializer() {
 namespace {
 
 bool IsUnexpectedInstructionStreamObject(Isolate* isolate, HeapObject obj) {
-  if (!obj.IsInstructionStream()) return false;
-  // TODO(jgruber): Is REGEXP code still fully supported?
-  return InstructionStream::cast(obj).code(kAcquireLoad).kind() !=
-         CodeKind::REGEXP;
+  return obj.IsInstructionStream();
 }
 
 }  // namespace

@@ -62,13 +62,7 @@ class SlotAccessorForHeapObject {
   // repeat writes). Returns the number of slots written (which is one).
   int Write(MaybeObject value, int slot_offset = 0) {
     MaybeObjectSlot current_slot = slot() + slot_offset;
-    {
-      base::Optional<CodePageMemoryModificationScope> memory_modification_scope;
-      if (is_istream_) {
-        memory_modification_scope.emplace(InstructionStream::cast(*object_));
-      }
-      current_slot.Relaxed_Store(value);
-    }
+    current_slot.Relaxed_Store(value);
     CombinedWriteBarrier(*object_, current_slot, value, UPDATE_WRITE_BARRIER);
     return 1;
   }
@@ -83,13 +77,10 @@ class SlotAccessorForHeapObject {
 
  private:
   SlotAccessorForHeapObject(Handle<HeapObject> object, int offset)
-      : object_(object),
-        offset_(offset),
-        is_istream_(object->IsInstructionStream()) {}
+      : object_(object), offset_(offset) {}
 
   const Handle<HeapObject> object_;
   const int offset_;
-  bool is_istream_;
 };
 
 // A SlotAccessor for absolute full slot addresses.
@@ -944,8 +935,6 @@ int Deserializer<IsolateT>::ReadSingleBytecodeData(byte data,
       UNREACHABLE();
     case kVariableRawData:
       return ReadVariableRawData(data, slot_accessor);
-    case kCodeBody:
-      return ReadCodeBody(data, slot_accessor);
     case kVariableRepeat:
       return ReadVariableRepeat(data, slot_accessor);
     case kOffHeapBackingStore:
@@ -1185,74 +1174,6 @@ int Deserializer<IsolateT>::ReadVariableRawData(byte data,
   // data.
   source_.CopySlots(slot_accessor.slot().location(), size_in_tagged);
   return size_in_tagged;
-}
-
-// Custom deserialization for a Code object and its associated InstructionStream
-// object.
-template <typename IsolateT>
-template <typename SlotAccessor>
-int Deserializer<IsolateT>::ReadCodeBody(byte data,
-                                         SlotAccessor slot_accessor) {
-  // This operation is only supported for tagged-size slots, else we might
-  // become misaligned.
-  DCHECK_EQ(decltype(slot_accessor.slot())::kSlotDataSize, kTaggedSize);
-  // CodeBody can only occur right after the heap object header.
-  DCHECK_EQ(slot_accessor.offset(), HeapObject::kHeaderSize);
-
-  int size_in_tagged = source_.GetInt();
-  int size_in_bytes = size_in_tagged * kTaggedSize;
-
-  {
-    DisallowGarbageCollection no_gc;
-    InstructionStream istream =
-        InstructionStream::cast(*slot_accessor.object());
-
-    CodePageMemoryModificationScope memory_modification_scope(istream);
-
-    // First deserialize the untagged region of the InstructionStream object.
-    source_.CopyRaw(reinterpret_cast<void*>(istream.address() +
-                                            InstructionStream::kDataStart),
-                    size_in_bytes);
-  }
-
-  // Then deserialize the InstructionStream header
-  ReadData(slot_accessor.object(), HeapObject::kHeaderSize / kTaggedSize,
-           InstructionStream::kDataStart / kTaggedSize);
-
-  // Then deserialize the pre-serialized RelocInfo objects.
-  std::vector<Handle<HeapObject>> preserialized_objects;
-  while (source_.Peek() != kSynchronize) {
-    Handle<HeapObject> obj = ReadObject();
-    preserialized_objects.push_back(obj);
-  }
-  // Skip the synchronize bytecode.
-  source_.Advance(1);
-
-  // Finally iterate RelocInfos (the same way it was done by the serializer)
-  // and deserialize respective data into RelocInfos. The RelocIterator
-  // holds a raw pointer to the code, so we have to disable garbage
-  // collection here. It's ok though, any objects it would have needed are
-  // in the preserialized_objects vector.
-  {
-    DisallowGarbageCollection no_gc;
-
-    InstructionStream istream =
-        InstructionStream::cast(*slot_accessor.object());
-    Code code = istream.code(kAcquireLoad);
-    DeserializerRelocInfoVisitor visitor(this, &preserialized_objects);
-
-    CodePageMemoryModificationScope memory_modification_scope(istream);
-    for (RelocIterator it(code, istream, istream.relocation_info(),
-                          InstructionStream::BodyDescriptor::kRelocModeMask);
-         !it.done(); it.next()) {
-      it.rinfo()->Visit(istream, &visitor);
-    }
-  }
-
-  // Advance to the end of the code object.
-  return (int{InstructionStream::kDataStart} - HeapObject::kHeaderSize) /
-             kTaggedSize +
-         size_in_tagged;
 }
 
 template <typename IsolateT>
