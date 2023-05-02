@@ -152,6 +152,30 @@
       },
       "revId": "d0435e08a6277c7a9122834367e04968f0c330df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096ac52b_f7592c8c",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-02T10:50:12Z",
+      "side": 1,
+      "message": "I haven\u0027t looked into node snapshot contents at all. Unconditionally clearing regexps wouldn\u0027t break anything, but recompilation costs could be observable at startup.\n\nAgain, I think it\u0027s reasonable to remove support for this.",
+      "parentUuid": "2902cc4a_3e59a01e",
+      "range": {
+        "startLine": 66,
+        "startChar": 54,
+        "endLine": 66,
+        "endChar": 79
+      },
+      "revId": "d0435e08a6277c7a9122834367e04968f0c330df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
