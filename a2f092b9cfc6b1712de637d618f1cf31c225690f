@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f33d95_cda82257",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-02T13:35:08Z",
+      "side": 1,
+      "message": "I\u0027m not sure I fully understand Snapshot::ClearReconstructableDataForSerialization.\n\nJakob, is this change what you had in mind?",
+      "revId": "a2f092b9cfc6b1712de637d618f1cf31c225690f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
