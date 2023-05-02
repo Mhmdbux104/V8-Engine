@@ -180,6 +180,7 @@ class StatsCounter;
   V(relaxed_memcpy_function, "relaxed_memcpy")                                 \
   V(relaxed_memmove_function, "relaxed_memmove")                               \
   V(mod_two_doubles_operation, "mod_two_doubles")                              \
+  V(mutable_big_int_canonicalize_function, "MutableBigInt_Canonicalize")       \
   V(mutable_big_int_absolute_add_and_canonicalize_function,                    \
     "MutableBigInt_AbsoluteAddAndCanonicalize")                                \
   V(mutable_big_int_absolute_compare_function,                                 \

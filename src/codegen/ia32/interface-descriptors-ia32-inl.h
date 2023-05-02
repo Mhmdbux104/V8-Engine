@@ -334,6 +334,9 @@ constexpr auto CheckTurboshaftFloat64TypeDescriptor::registers() {
   return RegisterArray(ecx);
 }
 
+constexpr auto WasmNewJSToWasmWrapperDescriptor::registers() {
+  return RegisterArray(esi, edi);
+}
 }  // namespace internal
 }  // namespace v8
 

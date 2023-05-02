@@ -1642,6 +1642,11 @@ void BigIntBase::BigIntBasePrint(std::ostream& os) {
 }
 #endif  // OBJECT_PRINT
 
+void MutableBigInt_Canonicalize(Address bigint_addr) {
+  MutableBigInt bigint = MutableBigInt::cast(Object(bigint_addr));
+  MutableBigInt::Canonicalize(bigint);
+}
+
 void MutableBigInt_AbsoluteAddAndCanonicalize(Address result_addr,
                                               Address x_addr, Address y_addr) {
   BigInt x = BigInt::cast(Object(x_addr));

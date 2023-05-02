@@ -68,6 +68,7 @@ extern runtime WasmJSToWasmObject(Context, JSAny, Smi): JSAny;
 namespace unsafe {
 extern macro TimesTaggedSize(intptr): intptr;
 extern macro Allocate(intptr, constexpr AllocationFlag): HeapObject;
+extern macro StackSlotArray(constexpr int32): MutableSlice<float64>;
 }
 
 namespace wasm {
@@ -111,13 +112,17 @@ builtin WasmFuncRefToJS(val: WasmInternalFunction|WasmNull): JSFunction|Null|
   }
 }
 
-builtin WasmTaggedNonSmiToInt32(implicit context: Context)(val: JSAnyNotSmi):
+builtin WasmTaggedNonSmiToInt32(implicit context: Context)(val: HeapObject):
     int32 {
   return ChangeTaggedNonSmiToInt32(val);
 }
 
 builtin WasmTaggedToFloat64(implicit context: Context)(val: JSAny): float64 {
   return ChangeTaggedToFloat64(val);
+}
+
+builtin WasmTaggedToFloat32(implicit context: Context)(val: JSAny): float32 {
+  return TruncateFloat64ToFloat32(ChangeTaggedToFloat64(val));
 }
 
 builtin WasmMemoryGrow(numPages: int32): int32 {
@@ -1291,4 +1296,644 @@ builtin WasmExternInternalize(externObject: JSAny): JSAny {
   tail runtime::WasmJSToWasmObject(
       context, externObject, SmiConstant(kAnyType));
 }
+
+extern builtin NewGenericJSToWasmWrapper(
+    WasmInstanceObject, RawPtr<intptr>, JSAny): JSAny;
+
+// extern macro StackSlotPtr(constexpr int32, constexpr int32): RawPtr;
+
+extern enum ExternalPointerTag extends uint64 {
+  kWasmExportedFunctionDataSignatureTag,
+  kWasmInternalFunctionCallTargetTag,
+  ...
 }
+
+const kWasmExportedFunctionDataSignatureOffset:
+    constexpr int32 generates 'WasmExportedFunctionData::kSigOffset';
+
+const kWasmCallTargetOffset:
+    constexpr int32 generates 'WasmInternalFunction::kCallTargetOffset';
+
+extern macro LoadExternalPointerFromObject(
+    HeapObject, constexpr int32, constexpr ExternalPointerTag): RawPtr;
+
+const kWasmReturnCountOffset:
+    constexpr intptr generates 'wasm::FunctionSig::kReturnCountOffset';
+
+const kWasmParameterCountOffset: constexpr intptr
+    generates 'wasm::FunctionSig::kParameterCountOffset';
+
+const kWasmSigTypesOffset:
+    constexpr intptr generates 'wasm::FunctionSig::kRepsOffset';
+
+const kNumGPRegisterParameters:
+    constexpr intptr generates 'wasm::FunctionSig::kAHNumRegParams';
+
+const kWasmI32Type:
+    constexpr int32 generates 'wasm::kWasmI32.raw_bit_field()';
+const kWasmI64Type:
+    constexpr int32 generates 'wasm::kWasmI64.raw_bit_field()';
+const kWasmF32Type:
+    constexpr int32 generates 'wasm::kWasmF32.raw_bit_field()';
+const kWasmF64Type:
+    constexpr int32 generates 'wasm::kWasmF64.raw_bit_field()';
+const kWasmRefNullKind:
+    constexpr int32 generates 'wasm::ValueKind::kRefNull';
+
+macro Bitcast<To: type, From: type>(i: From): To {
+  return i;
+}
+
+extern macro BitcastFloat64ToInt64(float64): intptr;
+extern macro BitcastFloat32ToInt32(float32): uint32;
+
+Bitcast<intptr, float64>(v: float64): intptr {
+  return BitcastFloat64ToInt64(v);
+}
+
+Bitcast<uint32, float32>(v: float32): uint32 {
+  return BitcastFloat32ToInt32(v);
+}
+
+macro ReinterpretCastToFloat32(i: RawPtr): RawPtr<float32> {
+  return %RawDownCast<RawPtr<float32>>(i);
+}
+
+macro ReinterpretCastToFloat64(i: RawPtr): RawPtr<float64> {
+  const tmp: RawPtr = i;
+  return %RawDownCast<RawPtr<float64>>(tmp);
+}
+
+macro ReinterpretCast<To: type, From: type>(i: RawPtr<From>): RawPtr<To> {
+  const tmp: RawPtr = i;
+  return %RawDownCast<RawPtr<To>>(tmp);
+}
+
+macro RefCast<To: type>(i: const &intptr):
+  &To {
+  return torque_internal::unsafe::NewReference<To>(i.object, i.offset);
+}
+
+macro BigIntToI64(context: Context, input: JSAny): intptr {
+  const bigint = ToBigInt(context, input);
+
+  if (bigint::ReadBigIntLength(bigint) == 0) {
+    return 0;
+  }
+
+  const digit = bigint::LoadBigIntDigit(bigint, 0);
+  if (bigint::ReadBigIntSign(bigint) == bigint::kPositiveSign) {
+    return Signed(digit);
+  }
+  return 0 - Signed(digit);
+}
+
+extern macro Float64ExtractLowWord32(float64): uint32;
+extern macro Float64ExtractHighWord32(float64): uint32;
+
+extern macro Float64ExtractLowWord32(float32): uint32;
+extern macro Float64ExtractHighWord32(float32): uint32;
+
+@export
+struct Int64AsInt32Pair {
+  low: uintptr;
+  high: uintptr;
+}
+
+extern macro BigIntToRawBytes(BigInt): Int64AsInt32Pair;
+
+extern macro BigIntFromInt32Pair(intptr, intptr): BigInt;
+
+extern macro TryFloat32ToSmi(float32): Smi labels NotSmi;
+
+extern macro TryFloat64ToSmi(float64): Smi labels NotSmi;
+
+transitioning javascript builtin
+AHJSToWasmWrapper(
+    js-implicit context: NativeContext, receiver: JSAny,
+    target: JSFunction)(...arguments): JSAny {
+  const wefd = UnsafeCast<WasmExportedFunctionData>(
+      target.shared_function_info.function_data);
+  const sig = LoadExternalPointerFromObject(
+      wefd, kWasmExportedFunctionDataSignatureOffset,
+      ExternalPointerTag::kWasmExportedFunctionDataSignatureTag);
+
+  const paramCount = *torque_internal::unsafe::NewOffHeapReference(
+      %RawDownCast<RawPtr<int32>>(sig + kWasmParameterCountOffset));
+
+  const returnCount = *torque_internal::unsafe::NewOffHeapReference(
+      %RawDownCast<RawPtr<int32>>(sig + kWasmReturnCountOffset));
+
+  const reps = *torque_internal::unsafe::NewOffHeapReference(
+      %RawDownCast<RawPtr<RawPtr>>(sig + kWasmSigTypesOffset));
+
+  const sigTypes = torque_internal::unsafe::NewOffHeapConstSlice(
+      %RawDownCast<RawPtr<int32>>(reps),
+      Convert<intptr>(paramCount + returnCount));
+
+  let resultArray: JSAny = Undefined;
+  let returnSize: intptr = 0;
+  let refReturnCount: int32 = 0;
+  if (returnCount > 1) {
+    const jsArray = WasmAllocateJSArray(Convert<Smi>(returnCount));
+    resultArray = jsArray;
+    const fixedArray: FixedArray = UnsafeCast<FixedArray>(jsArray.elements);
+
+    const returnTypes =
+        Subslice(sigTypes, Convert<intptr>(0), Convert<intptr>(returnCount))
+        otherwise unreachable;
+    let retIt = returnTypes.Iterator();
+    let k: intptr = 0;
+    let remainingGPRegs: int32 = 2;
+    let remainingFPRegs: int32 = 2;
+    let i32Slots: intptr = 0;
+    let i64Slots: intptr = 0;
+    let f32Slots: intptr = 0;
+    let f64Slots: intptr = 0;
+
+    while (!retIt.Empty()) {
+      const retType = retIt.NextNotEmpty();
+      if (retType == kWasmI32Type) {
+        if (remainingGPRegs > 0) {
+          remainingGPRegs = remainingGPRegs - 1;
+        } else {
+          i32Slots = i32Slots + 1;
+        }
+      } else if (retType == kWasmI64Type) {
+        if (remainingGPRegs > 0) {
+          remainingGPRegs = remainingGPRegs - 1;
+        } else {
+          i64Slots = i64Slots + 1;
+        }
+      } else if (retType == kWasmF32Type) {
+        if (remainingFPRegs > 0) {
+          remainingFPRegs = remainingFPRegs - 1;
+        } else {
+          f32Slots = f32Slots + 1;
+        }
+      } else if (retType == kWasmF64Type) {
+        if (remainingFPRegs > 0) {
+          remainingFPRegs = remainingFPRegs - 1;
+        } else {
+          f64Slots = f64Slots + 1;
+        }
+      } else {
+        refReturnCount = refReturnCount + 1;
+        if (remainingGPRegs > 0) {
+          remainingGPRegs = remainingGPRegs - 1;
+        } else {
+          i32Slots = i32Slots + 1;
+        }
+      }
+      k = k + 1;
+    }
+    returnSize = i32Slots + i64Slots + f32Slots + f64Slots;
+  }
+
+  const paramTypes = Subslice(
+      sigTypes, Convert<intptr>(returnCount), Convert<intptr>(paramCount))
+      otherwise unreachable;
+
+  let stackParamBuffer: MutableSlice<intptr>;
+  let bufferSize: intptr;
+  let slotsPerFloat: intptr;
+  if constexpr (Is64()) {
+    slotsPerFloat = 1;
+  } else {
+    slotsPerFloat = 2;
+  }
+
+  if (paramCount > 10) {
+    // + 6 slots to make sure there are enough slots for all 11 parameter
+    // registers and the stack parameters.
+    const slice = &AllocateByteArray(
+                      Convert<uintptr>(Unsigned((paramCount + 8) * 8)))
+                      .bytes;
+    stackParamBuffer = torque_internal::unsafe::NewMutableSlice<intptr>(
+        slice.object, slice.offset, slice.length);
+    bufferSize = Convert<intptr>(paramCount + 6) * slotsPerFloat;
+  } else {
+    // 16 slots
+    const stackSlots = %RawDownCast<RawPtr<intptr>>(StackSlotPtr(128, 8));
+    stackParamBuffer =
+        torque_internal::unsafe::NewOffHeapMutableSlice(stackSlots, 32);
+    bufferSize = 32;
+  }
+
+  const kNumFPRegisterParameters = 6;
+  const intParamsSlice = Subslice(stackParamBuffer, 0, kNumGPRegisterParameters)
+      otherwise unreachable;
+  const floatParamsSlice = Subslice(
+      stackParamBuffer, kNumGPRegisterParameters,
+      kNumFPRegisterParameters * slotsPerFloat)
+      otherwise unreachable;
+
+  let numRegisterParameters =
+      kNumGPRegisterParameters + kNumFPRegisterParameters;
+  if constexpr (!Is64()) {
+    numRegisterParameters = numRegisterParameters + kNumFPRegisterParameters;
+  }
+
+  const stackParamsSlice = Subslice(
+      stackParamBuffer, numRegisterParameters,
+      bufferSize - numRegisterParameters) otherwise unreachable;
+
+  let smallStackSlice = torque_internal::unsafe::NewMutableSlice<intptr>(
+      stackParamBuffer.object, 0, 0);
+
+  let toIntIt = intParamsSlice.Iterator();
+  let toFloatIt = floatParamsSlice.Iterator();
+  let toStackIt = stackParamsSlice.Iterator();
+  let toSmallStackIt = smallStackSlice.Iterator();
+  let refParamCount: int32 = 0;
+
+  const items: Arguments = arguments;
+  let k: int32 = 0;
+  while (k < paramCount) {
+    const param = items[Convert<intptr>(k)];
+    const paramType = *paramTypes.UncheckedAtIndex(Convert<intptr>(k));
+    if (paramType == kWasmI32Type) {
+      let toRef: &intptr;
+      try {
+        toRef = toIntIt.NextReference() otherwise Stack;
+      } label Stack {
+        if constexpr (Is64()) {
+          toRef = toStackIt.NextReferenceNotEmpty();
+        } else {
+          try {
+            toRef = toSmallStackIt.NextReference() otherwise BigStack;
+          } label BigStack {
+            const tempRef = toStackIt.NextReferenceNotEmpty();
+            toStackIt.NextReferenceNotEmpty();
+            smallStackSlice = torque_internal::unsafe::NewMutableSlice<intptr>(
+                tempRef.object, tempRef.offset, 2);
+            toSmallStackIt = smallStackSlice.Iterator();
+            toRef = toSmallStackIt.NextReferenceNotEmpty();
+          }
+        }
+      }
+      typeswitch (param) {
+        case (smiParam: Smi): {
+          *toRef = Convert<intptr>(Unsigned(SmiToInt32(smiParam)));
+        }
+        case (heapParam: JSAnyNotSmi): {
+          *toRef =
+              Convert<intptr>(Unsigned(WasmTaggedNonSmiToInt32(heapParam)));
+        }
+      }
+    } else if (paramType == kWasmF32Type) {
+      const float32Val = WasmTaggedToFloat32(param);
+      let toRef: &intptr;
+      try {
+        const toRef = toFloatIt.NextReference() otherwise Stack;
+        if constexpr (Is64()) {
+          *toRef = Convert<intptr>(Bitcast<uint32>(float32Val));
+        } else {
+          const highWordRef = toFloatIt.NextReferenceNotEmpty();
+          *highWordRef = Convert<intptr>(Float64ExtractHighWord32(float32Val));
+          *toRef = Convert<intptr>(Float64ExtractLowWord32(float32Val));
+        }
+      } label Stack {
+        let toRef: &intptr;
+        if constexpr (Is64()) {
+          toRef = toStackIt.NextReferenceNotEmpty();
+        } else {
+          try {
+            toRef = toSmallStackIt.NextReference() otherwise BigStack;
+          } label BigStack {
+            const tempRef = toStackIt.NextReferenceNotEmpty();
+            toStackIt.NextReferenceNotEmpty();
+            smallStackSlice = torque_internal::unsafe::NewMutableSlice<intptr>(
+                tempRef.object, tempRef.offset, 2);
+            toSmallStackIt = smallStackSlice.Iterator();
+            toRef = toSmallStackIt.NextReferenceNotEmpty();
+          }
+        }
+        *toRef = Convert<intptr>(Bitcast<uint32>(float32Val));
+      }
+    } else if (paramType == kWasmF64Type) {
+      const float64Val = ChangeTaggedToFloat64(param);
+      try {
+        const toRef = toFloatIt.NextReference() otherwise Stack;
+        const floatRef = torque_internal::unsafe::NewReference<float64>(
+            toRef.object, toRef.offset);
+        *floatRef = float64Val;
+        if constexpr (!Is64()) {
+          toFloatIt.NextReferenceNotEmpty();
+        }
+      } label Stack {
+        if constexpr (Is64()) {
+          const toRef = toStackIt.NextReferenceNotEmpty();
+          *toRef = BitcastFloat64ToInt64(float64Val);
+        } else {
+          const lowWordRef = toStackIt.NextReferenceNotEmpty();
+          const highWordRef = toStackIt.NextReferenceNotEmpty();
+          *lowWordRef = Convert<intptr>(Float64ExtractLowWord32(float64Val));
+          *highWordRef = Convert<intptr>(Float64ExtractHighWord32(float64Val));
+        }
+      }
+    } else if (paramType == kWasmI64Type) {
+      let toRef: &intptr;
+      try {
+        toRef = toIntIt.NextReference() otherwise Stack;
+      } label Stack {
+        toRef = toStackIt.NextReferenceNotEmpty();
+      }
+      if constexpr (Is64()) {
+        *toRef = BigIntToI64(context, param);
+      } else {
+        const toLowRef = toRef;
+        let toHighRef: &intptr;
+        try {
+          toHighRef = toIntIt.NextReference() otherwise Stack;
+        } label Stack {
+          toHighRef = toStackIt.NextReferenceNotEmpty();
+        }
+        const bigIntVal = ToBigInt(context, param);
+        const pair = BigIntToRawBytes(bigIntVal);
+        *toLowRef = Signed(pair.low);
+        *toHighRef = Signed(pair.high);
+      }
+    } else {
+      refParamCount = refParamCount + 1;
+    }
+    k = k + 1;
+  }
+  if (refParamCount > 0) {
+    const items: Arguments = arguments;
+    let k: int32 = 0;
+    const len: Smi = Convert<Smi>(arguments.length);
+    while (k < paramCount) {
+      const param = items[Convert<intptr>(k)];
+      const paramType = *paramTypes.UncheckedAtIndex(Convert<intptr>(k));
+      const paramKind = paramType & 0x1F;
+      if (paramKind == kWasmRefNullKind) {
+        let toRef: &intptr;
+        try {
+          toRef = toIntIt.NextReference() otherwise Stack;
+        } label Stack {
+          if constexpr (Is64()) {
+            toRef = toStackIt.NextReferenceNotEmpty();
+          } else {
+            try {
+              toRef = toSmallStackIt.NextReference() otherwise BigStack;
+            } label BigStack {
+              const tempRef = toStackIt.NextReferenceNotEmpty();
+              toStackIt.NextReferenceNotEmpty();
+              smallStackSlice =
+                  torque_internal::unsafe::NewMutableSlice<intptr>(
+                      tempRef.object, tempRef.offset, 2);
+              toSmallStackIt = smallStackSlice.Iterator();
+              toRef = toSmallStackIt.NextReferenceNotEmpty();
+            }
+          }
+        }
+        *toRef = BitcastTaggedToWord(UnsafeCast<Object>(param));
+      }
+      k = k + 1;
+    }
+  }
+  const paramStart = stackParamBuffer.GCUnsafeStartPointer();
+  let paramEnd = toStackIt.CurrentGCUnsafeRawPtr();
+
+  if constexpr (!Is64()) {
+    if (!toSmallStackIt.Empty() &&
+        ((Convert<uintptr>(paramEnd) - 4) ==
+         Convert<uintptr>(toSmallStackIt.CurrentGCUnsafeRawPtr()))) {
+      paramEnd = toSmallStackIt.CurrentGCUnsafeRawPtr();
+    }
+  }
+
+  const internal: WasmInternalFunction = wefd.internal;
+  const target = LoadExternalPointerFromObject(
+      internal, kWasmCallTargetOffset,
+      ExternalPointerTag::kWasmInternalFunctionCallTargetTag);
+  const instance: WasmInstanceObject = wefd.instance;
+
+  const assemblyParams = %RawDownCast<RawPtr<intptr>>(StackSlotPtr(72, 8));
+
+  *torque_internal::unsafe::NewOffHeapReference<int32>(
+      %RawDownCast<RawPtr<int32>>(assemblyParams + 0)) = returnCount;
+  *torque_internal::unsafe::NewOffHeapReference<int32>(
+      %RawDownCast<RawPtr<int32>>(assemblyParams + 4)) = refReturnCount;
+  *torque_internal::unsafe::NewOffHeapReference<RawPtr>(
+      %RawDownCast<RawPtr<RawPtr>>(assemblyParams + 8)) = reps;
+  *torque_internal::unsafe::NewOffHeapReference<intptr>(
+      %RawDownCast<RawPtr<intptr>>(assemblyParams + 16)) = returnSize;
+  *torque_internal::unsafe::NewOffHeapReference<RawPtr>(
+      %RawDownCast<RawPtr<RawPtr>>(assemblyParams + 24)) = target;
+  *torque_internal::unsafe::NewOffHeapReference<RawPtr<intptr>>(
+      %RawDownCast<RawPtr<RawPtr<intptr>>>(assemblyParams + 32)) = paramStart;
+  *torque_internal::unsafe::NewOffHeapReference<RawPtr>(
+      %RawDownCast<RawPtr<RawPtr>>(assemblyParams + 48)) = paramEnd;
+
+  return NewGenericJSToWasmWrapper(instance, assemblyParams, resultArray);
+}
+
+builtin AHReturnValue(
+    resultArray: JSArray, resultBuffer: RawPtr<intptr>): JSAny {
+  const returnCount = *torque_internal::unsafe::NewOffHeapReference<int32>(
+      %RawDownCast<RawPtr<int32>>(resultBuffer + 0));
+  if (returnCount == 0) {
+    return Undefined;
+  } else if (returnCount == 1) {
+    const reps = *torque_internal::unsafe::NewOffHeapReference<RawPtr>(
+        %RawDownCast<RawPtr<RawPtr>>(resultBuffer + 8));
+    const retType = *torque_internal::unsafe::NewOffHeapReference<int32>(
+        %RawDownCast<RawPtr<int32>>(reps));
+    if (retType == kWasmI32Type) {
+      const ret = *torque_internal::unsafe::NewOffHeapReference<int32>(
+          %RawDownCast<RawPtr<int32>>(resultBuffer + 56));
+      return Convert<Number>(ret);
+    } else if (retType == kWasmF32Type) {
+      const resultRef = torque_internal::unsafe::NewOffHeapReference<float32>(
+          ReinterpretCastToFloat32(resultBuffer + 40));
+      return Convert<Number>(*resultRef);
+    } else if (retType == kWasmF64Type) {
+      const resultRef = torque_internal::unsafe::NewOffHeapReference<float64>(
+          ReinterpretCastToFloat64(resultBuffer + 24));
+      return Convert<Number>(*resultRef);
+    } else if (retType == kWasmI64Type) {
+      if constexpr (Is64()) {
+        const ret = *torque_internal::unsafe::NewOffHeapReference<intptr>(
+            %RawDownCast<RawPtr<intptr>>(resultBuffer + 56));
+        return I64ToBigInt(ret);
+      } else {
+        unreachable;
+        //         const highWordRef =
+        //         torque_internal::unsafe::NewOffHeapReference<intptr>(
+        //           %RawDownCast<RawPtr<intptr>>(resultBuffer + 12));
+        //         return BigIntFromInt32Pair(ret, *highWordRef);
+      }
+    } else {
+      const ptr = %RawDownCast<RawPtr<uintptr>>(resultBuffer + 56);
+      const rawRef = *torque_internal::unsafe::NewOffHeapReference<uintptr>(
+          ptr);
+      return UnsafeCast<JSAny>(BitcastWordToTagged(rawRef));
+    }
+  }
+  const fixedArray: FixedArray = UnsafeCast<FixedArray>(resultArray.elements);
+  // Multi return;
+  const gpRegs = torque_internal::unsafe::NewOffHeapConstSlice(
+      %RawDownCast<RawPtr<intptr>>(resultBuffer + 56), 2);
+  const fp32Regs = torque_internal::unsafe::NewOffHeapConstSlice(
+      %RawDownCast<RawPtr<intptr>>(resultBuffer + 40), 2);
+  const fp64Regs = torque_internal::unsafe::NewOffHeapConstSlice(
+      %RawDownCast<RawPtr<intptr>>(resultBuffer + 24), 2);
+  const returnBuffer = *torque_internal::unsafe::NewOffHeapReference<RawPtr>(
+      %RawDownCast<RawPtr<RawPtr>>(resultBuffer + 16));
+  const stackReturns = torque_internal::unsafe::NewOffHeapConstSlice(
+      %RawDownCast<RawPtr<intptr>>(returnBuffer), Convert<intptr>(returnCount));
+
+  let gpRegsIt = gpRegs.Iterator();
+  let fp32RegsIt = fp32Regs.Iterator();
+  let fp64RegsIt = fp64Regs.Iterator();
+  let stackIt = stackReturns.Iterator();
+
+  const reps = *torque_internal::unsafe::NewOffHeapReference<RawPtr>(
+      %RawDownCast<RawPtr<RawPtr>>(resultBuffer + 8));
+
+  const retTypes = torque_internal::unsafe::NewOffHeapConstSlice(
+      %RawDownCast<RawPtr<int32>>(reps), Convert<intptr>(returnCount));
+
+  const refReturnCount = *torque_internal::unsafe::NewOffHeapReference<int32>(
+      %RawDownCast<RawPtr<int32>>(resultBuffer + 4));
+
+  if (refReturnCount > 0) {
+    let gpRegsIt = gpRegs.Iterator();
+    let fp32RegsIt = fp32Regs.Iterator();
+    let fp64RegsIt = fp64Regs.Iterator();
+    let stackIt = stackReturns.Iterator();
+
+    let k: intptr = 0;
+    while (k < Convert<intptr>(returnCount)) {
+      const retType = *retTypes.UncheckedAtIndex(Convert<intptr>(k));
+      if (retType == kWasmI32Type) {
+        try {
+          gpRegsIt.NextReference() otherwise Stack;
+        } label Stack {
+          stackIt.NextReferenceNotEmpty();
+        }
+      } else if (retType == kWasmF32Type) {
+        try {
+          fp32RegsIt.NextReference() otherwise Stack;
+          fp64RegsIt.NextReferenceNotEmpty();
+        } label Stack {
+          stackIt.NextReferenceNotEmpty();
+        }
+      } else if (retType == kWasmI64Type) {
+        try {
+          gpRegsIt.NextReference() otherwise Stack;
+        } label Stack {
+          stackIt.NextReferenceNotEmpty();
+        }
+      } else if (retType == kWasmF64Type) {
+        try {
+          fp64RegsIt.NextReference() otherwise Stack;
+          fp32RegsIt.NextReferenceNotEmpty();
+        } label Stack {
+          stackIt.NextReferenceNotEmpty();
+        }
+      } else {
+        let val: JSAny;
+        try {
+          const valRef = gpRegsIt.NextReference() otherwise Stack;
+          const rawRef = *valRef;
+          val = UnsafeCast<JSAny>(BitcastWordToTagged(rawRef));
+        } label Stack {
+          if constexpr (Is64()) {
+            const valRef = stackIt.NextReferenceNotEmpty();
+            const rawRef = *valRef;
+            val = UnsafeCast<JSAny>(BitcastWordToTagged(rawRef));
+          } else {
+            val = Undefined;
+          }
+        }
+        fixedArray.objects[k] = val;
+      }
+      k = k + 1;
+    }
+  }
+
+  if (refReturnCount < returnCount) {
+    let gpRegsIt = gpRegs.Iterator();
+    let fp32RegsIt = fp32Regs.Iterator();
+    let fp64RegsIt = fp64Regs.Iterator();
+    let stackIt = stackReturns.Iterator();
+
+    let k: intptr = 0;
+    while (k < Convert<intptr>(returnCount)) {
+      const retType = *retTypes.UncheckedAtIndex(Convert<intptr>(k));
+      if (retType == kWasmI32Type) {
+        let val: int32;
+        try {
+          const valRef = gpRegsIt.NextReference() otherwise Stack;
+          val = *RefCast<int32>(valRef);
+        } label Stack {
+          if constexpr (Is64()) {
+            const valRef = stackIt.NextReferenceNotEmpty();
+            val = *RefCast<int32>(valRef);
+          } else {
+            val = 0;
+            //           try {
+            //             toRef = toSmallStackIt.NextReference() otherwise
+            //             BigStack;
+            //           } label BigStack {
+            //             const tempRef = toStackIt.NextReferenceNotEmpty();
+            //             toStackIt.NextReferenceNotEmpty();
+            //             smallStackSlice =
+            //             torque_internal::unsafe::NewMutableSlice<intptr>(
+            //                 tempRef.object, tempRef.offset, 2);
+            //             toSmallStackIt = smallStackSlice.Iterator();
+            //             toRef = toSmallStackIt.NextReferenceNotEmpty();
+            //           }
+          }
+        }
+        fixedArray.objects[k] = Convert<Number>(val);
+      } else if (retType == kWasmF32Type) {
+        let val: float32;
+        try {
+          const valRef = fp32RegsIt.NextReference() otherwise Stack;
+          fp64RegsIt.NextReferenceNotEmpty();
+          val = *RefCast<float32>(valRef);
+        } label Stack {
+          const valRef = stackIt.NextReferenceNotEmpty();
+          val = *RefCast<float32>(valRef);
+        }
+        fixedArray.objects[k] = Convert<Number>(val);
+      } else if (retType == kWasmI64Type) {
+        let val: intptr;
+        try {
+          const valRef = gpRegsIt.NextReference() otherwise Stack;
+          val = *valRef;
+        } label Stack {
+          const valRef = stackIt.NextReferenceNotEmpty();
+          val = *valRef;
+        }
+        fixedArray.objects[k] = I64ToBigInt(val);
+      } else if (retType == kWasmF64Type) {
+        let val: float64;
+        try {
+          const valRef = fp64RegsIt.NextReference() otherwise Stack;
+          fp32RegsIt.NextReferenceNotEmpty();
+          val = *RefCast<float64>(valRef);
+        } label Stack {
+          const valRef = stackIt.NextReferenceNotEmpty();
+          val = *RefCast<float64>(valRef);
+        }
+        fixedArray.objects[k] = Convert<Number>(val);
+      } else {
+        try {
+          gpRegsIt.NextReference() otherwise Stack;
+        } label Stack {
+          stackIt.NextReferenceNotEmpty();
+        }
+      }
+      k = k + 1;
+    }
+  }
+
+  return resultArray;
+}
+
+}  // namespace wasm

@@ -1188,6 +1188,9 @@ void ReplaceUnpairedSurrogates(const uint16_t* source_code_units,
 
 FUNCTION_REFERENCE(replace_unpaired_surrogates, ReplaceUnpairedSurrogates)
 
+FUNCTION_REFERENCE(mutable_big_int_canonicalize_function,
+                   MutableBigInt_Canonicalize)
+
 FUNCTION_REFERENCE(mutable_big_int_absolute_add_and_canonicalize_function,
                    MutableBigInt_AbsoluteAddAndCanonicalize)
 

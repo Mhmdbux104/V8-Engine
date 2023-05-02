@@ -2993,6 +2993,82 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   __ Trap();
 }
 
+void Builtins::Generate_NewGenericJSToWasmWrapper(MacroAssembler* masm) {
+  __ EnterFrame(StackFrame::C_WASM_ENTRY);
+  // Incoming parameter
+  Register params_start = eax;
+  // Incoming parameter
+  Register params_end = edx;
+
+  // Incoming parameter
+  Register param_buffer = edi;
+
+  // Put the start of the buffer to the stack, we need it later for the result.
+  __ push(param_buffer);
+
+  __ mov(params_start, MemOperand(param_buffer, 8));
+  __ mov(params_end, MemOperand(param_buffer, 16));
+  Register function_entry = edi;
+  __ mov(function_entry, MemOperand(param_buffer, 0));
+
+  Register last_stack_param = ecx;
+
+  __ mov(last_stack_param, params_start);
+  __ add(last_stack_param, Immediate(15 * kSystemPointerSize));
+
+  Label loop_start;
+  __ bind(&loop_start);
+
+  Label finish_stack_params;
+  __ cmp(last_stack_param, params_end);
+  __ j(greater_equal, &finish_stack_params);
+
+  // Push parameter
+  __ sub(params_end, Immediate(kSystemPointerSize));
+  __ push(MemOperand(params_end, 0));
+  __ jmp(&loop_start);
+
+  __ bind(&finish_stack_params);
+
+  __ Movsd(xmm6, MemOperand(params_start, 13 * kSystemPointerSize));
+  __ Movsd(xmm5, MemOperand(params_start, 11 * kSystemPointerSize));
+  __ Movsd(xmm4, MemOperand(params_start, 9 * kSystemPointerSize));
+  __ Movsd(xmm3, MemOperand(params_start, 7 * kSystemPointerSize));
+  __ Movsd(xmm2, MemOperand(params_start, 5 * kSystemPointerSize));
+  __ Movsd(xmm1, MemOperand(params_start, 3 * kSystemPointerSize));
+
+  Register thread_in_wasm_flag_addr = ecx;
+
+  __ mov(
+      thread_in_wasm_flag_addr,
+      MemOperand(kRootRegister, Isolate::thread_in_wasm_flag_address_offset()));
+  __ mov(MemOperand(thread_in_wasm_flag_addr, 0), Immediate(1));
+
+  __ mov(ecx, MemOperand(params_start, 2 * kSystemPointerSize));
+  __ mov(edx, MemOperand(params_start, kSystemPointerSize));
+  __ mov(eax, MemOperand(params_start, 0));
+
+  __ call(function_entry);
+
+  __ mov(
+      thread_in_wasm_flag_addr,
+      MemOperand(kRootRegister, Isolate::thread_in_wasm_flag_address_offset()));
+  __ mov(MemOperand(thread_in_wasm_flag_addr, 0), Immediate(0));
+  thread_in_wasm_flag_addr = no_reg;
+
+  // Register gp_result = eax;
+  XMMRegister fp_result = xmm1;
+  Register second_result = edx;
+  Register result_buffer = edi;
+  __ pop(result_buffer);
+  __ Movsd(MemOperand(result_buffer, 0), fp_result);
+  __ Movss(MemOperand(result_buffer, 8), fp_result);
+  __ mov(MemOperand(result_buffer, 12), second_result);
+
+  __ LeaveFrame(StackFrame::C_WASM_ENTRY);
+  __ ret(0);
+}
+
 void Builtins::Generate_WasmReturnPromiseOnSuspend(MacroAssembler* masm) {
   // TODO(v8:12191): Implement for this platform.
   __ Trap();
