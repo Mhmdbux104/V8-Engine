@@ -320,6 +320,30 @@
       },
       "revId": "d0435e08a6277c7a9122834367e04968f0c330df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec725285_f14e1b15",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-02T13:36:44Z",
+      "side": 1,
+      "message": "Just sent out https://chromium-review.googlesource.com/c/v8/v8/+/4498688",
+      "parentUuid": "feaee41b_a1c20366",
+      "range": {
+        "startLine": 66,
+        "startChar": 54,
+        "endLine": 66,
+        "endChar": 79
+      },
+      "revId": "d0435e08a6277c7a9122834367e04968f0c330df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
