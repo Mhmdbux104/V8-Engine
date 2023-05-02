@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a657955_c161f243",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-02T12:33:12Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "7f21d7aae834eda03b6193ace148683fb4a3965b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289c7535_895242e3",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2639,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-02T12:33:12Z",
+      "side": 1,
+      "message": "I wonder if we should have this as a property of the node. Like value representation.",
+      "range": {
+        "startLine": 2612,
+        "startChar": 0,
+        "endLine": 2639,
+        "endChar": 32
+      },
+      "revId": "7f21d7aae834eda03b6193ace148683fb4a3965b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
