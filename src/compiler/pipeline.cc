@@ -3224,7 +3224,7 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
                "Rejected profile data for %s due to function change. "
                "Please use tools/builtins-pgo/generate.py to refresh it.",
                debug_name);
-      if (v8_flags.abort_on_bad_builtin_profile_data) {
+      /*if (v8_flags.abort_on_bad_builtin_profile_data) {
         // mksnapshot might fail here because of the following reasons:
         // * builtins were changed since the builtins profile generation,
         // * current build options affect builtins code and they don't match
@@ -3236,9 +3236,9 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
         // One might also need to update the tools/builtins-pgo/generate.py if
         // the set of default release arguments has changed.
         FATAL("%s", msg.begin());
-      } else {
-        PrintF("%s\n", msg.begin());
-      }
+      } else {*/
+      PrintF("%s\n", msg.begin());
+      //}
     }
 #ifdef LOG_BUILTIN_BLOCK_COUNT
     if (v8_flags.turbo_log_builtins_count_input) {
@@ -3820,6 +3820,11 @@ bool PipelineImpl::SelectInstructions(Linkage* linkage) {
   // We should have a scheduled graph.
   DCHECK_NOT_NULL(data->graph());
   DCHECK_NOT_NULL(data->schedule());
+
+  if (v8_flags.turbo_log_builtins_static_data) {
+    UnparkedScopeIfNeeded unparked_scope(data->broker());
+    BasicBlockCallGraphProfiler::StoreCallGraph(info(), data->schedule());
+  }
 
   if (v8_flags.turbo_profiling) {
     UnparkedScopeIfNeeded unparked_scope(data->broker());

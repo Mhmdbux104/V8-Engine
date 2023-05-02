@@ -2195,6 +2195,10 @@ action("generate_bytecode_builtins_list") {
     rebase_path("$target_gen_dir/builtins-generated/bytecodes-builtins-list.h",
                 root_build_dir),
   ]
+  sources = []
+  if (v8_builtins_profiling_log_file != "") {
+    sources += [ v8_builtins_profiling_log_file ]
+  }
 }
 
 # Template to generate different V8 snapshots based on different runtime flags.
@@ -2252,7 +2256,11 @@ template("run_mksnapshot") {
     }
 
     if (v8_enable_builtins_profiling) {
-      args += [ "--turbo-profiling" ]
+      args += [
+        "--turbo-profiling",
+        "--turbo-log-builtins-static-data",
+        rebase_path("tools/builtins-pgo/static.data", root_build_dir),
+      ]
     }
     if (v8_enable_builtins_profiling_verbose) {
       args += [ "--turbo-profiling-verbose" ]
@@ -3712,6 +3720,7 @@ v8_header_set("v8_internal_headers") {
     "src/snapshot/snapshot-source-sink.h",
     "src/snapshot/snapshot-utils.h",
     "src/snapshot/snapshot.h",
+    "src/snapshot/sort-builtins.h",
     "src/snapshot/startup-deserializer.h",
     "src/snapshot/startup-serializer.h",
     "src/strings/char-predicates-inl.h",
@@ -5067,6 +5076,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/snapshot/snapshot-source-sink.cc",
     "src/snapshot/snapshot-utils.cc",
     "src/snapshot/snapshot.cc",
+    "src/snapshot/sort-builtins.cc",
     "src/snapshot/startup-deserializer.cc",
     "src/snapshot/startup-serializer.cc",
     "src/strings/char-predicates.cc",
@@ -5553,6 +5563,12 @@ v8_source_set("v8_base_without_compiler") {
       "src/tracing/trace-categories.cc",
       "src/tracing/trace-categories.h",
     ]
+  }
+
+  defines = []
+  if (v8_builtins_profiling_log_file != "") {
+    file_path = rebase_path(v8_builtins_profiling_log_file, root_build_dir)
+    defines += [ "BUILTIN_ORDER=\"$file_path\"" ]
   }
 }
 
@@ -6455,6 +6471,13 @@ if (current_toolchain == v8_generator_toolchain) {
 
     configs = [ ":internal_config" ]
 
+    defines = []
+
+    if (v8_builtins_profiling_log_file != "") {
+      file_path = rebase_path(v8_builtins_profiling_log_file, root_build_dir)
+      defines += [ "BUILTIN_ORDER=\"$file_path\"" ]
+    }
+
     deps = [
       ":v8_libbase",
       ":v8_shared_internal_headers",
@@ -6492,6 +6515,12 @@ if (current_toolchain == v8_snapshot_toolchain) {
     }
 
     configs = [ ":internal_config" ]
+
+    defines = []
+    if (v8_builtins_profiling_log_file != "") {
+      file_path = rebase_path(v8_builtins_profiling_log_file, root_build_dir)
+      defines += [ "BUILTIN_ORDER=\"$file_path\"" ]
+    }
 
     deps = [
       ":v8_base_without_compiler",

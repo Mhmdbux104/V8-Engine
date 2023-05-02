@@ -51,6 +51,34 @@ static const Operator* PointerConstant(CommonOperatorBuilder* common,
   return IntPtrConstant(common, ptr_as_int);
 }
 
+static bool StoreBuiltinCallForNode(Node* n, Builtin builtin, int block_id) {
+  if (n == nullptr) return false;
+  IrOpcode::Value op = n->opcode();
+  if (op == IrOpcode::kCall || op == IrOpcode::kTailCall) {
+    const CallDescriptor* des = CallDescriptorOf(n->op());
+    if (des->kind() == CallDescriptor::kCallCodeObject) {
+      Node* callee = n->InputAt(0);
+      Operator* op = const_cast<Operator*>(callee->op());
+      if (op->opcode() == IrOpcode::kHeapConstant) {
+        Handle<HeapObject> para = OpParameter<Handle<HeapObject>>(op);
+        if (para->IsCode()) {
+          Handle<Code> code = Handle<Code>::cast(para);
+          BuiltinsStaticDataProfiler* bcc_profiler =
+              BuiltinsStaticDataProfiler::Get();
+          if (code->is_builtin()) {
+            if (des->kind() == CallDescriptor::kCallCodeObject) {
+              bcc_profiler->AddBuiltinCall(builtin, code->builtin_id(),
+                                           block_id);
+              return true;
+            }
+          }
+        }
+      }
+    }
+  }
+  return false;
+}
+
 BasicBlockProfilerData* BasicBlockInstrumentor::Instrument(
     OptimizedCompilationInfo* info, Graph* graph, Schedule* schedule,
     Isolate* isolate) {
@@ -154,6 +182,31 @@ BasicBlockProfilerData* BasicBlockInstrumentor::Instrument(
     }
   }
   return data;
+}
+
+void BasicBlockCallGraphProfiler::StoreCallGraph(OptimizedCompilationInfo* info,
+                                                 Schedule* schedule) {
+  BasicBlockVector* blocks = schedule->rpo_order();
+  size_t block_number = 0;
+  size_t n_blocks = schedule->RpoBlockCount();
+  for (BasicBlockVector::iterator it = blocks->begin(); block_number < n_blocks;
+       ++it, ++block_number) {
+    BasicBlock* block = (*it);
+    if (block == schedule->end()) continue;
+    // Iteration is already in reverse post-order.
+    DCHECK_EQ(block->rpo_number(), block_number);
+    int block_id = block->id().ToInt();
+
+    for (Node* node : *block) {
+      StoreBuiltinCallForNode(node, info->builtin(), block_id);
+    }
+
+    BasicBlock::Control control = block->control();
+    if (control != BasicBlock::kNone) {
+      Node* cnt_node = block->control_input();
+      StoreBuiltinCallForNode(cnt_node, info->builtin(), block_id);
+    }
+  }
 }
 
 }  // namespace compiler
