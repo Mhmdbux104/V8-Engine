@@ -3534,7 +3534,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   TNode<FixedArrayBase> CheckForCapacityGrow(
       TNode<JSObject> object, TNode<FixedArrayBase> elements, ElementsKind kind,
-      TNode<UintPtrT> length, TNode<IntPtrT> key, Label* bailout);
+      TNode<Context> context, TNode<UintPtrT> length, TNode<IntPtrT> key,
+      Label* bailout);
 
   TNode<FixedArrayBase> CopyElementsOnWrite(TNode<HeapObject> object,
                                             TNode<FixedArrayBase> elements,

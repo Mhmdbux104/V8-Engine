@@ -2661,6 +2661,7 @@ void MaybeGrowAndEnsureWritableFastElements::GenerateCode(
           }
           __ Move(D::GetRegisterParameter(D::kObject), object);
           __ Move(D::GetRegisterParameter(D::kKey), index);
+          __ Move(kContextRegister, masm->native_context().object());
           if (IsDoubleElementsKind(node->elements_kind())) {
             __ CallBuiltin(Builtin::kGrowFastDoubleElements);
           } else {

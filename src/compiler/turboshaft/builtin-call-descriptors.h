@@ -116,7 +116,7 @@ struct BuiltinCallDescriptor {
     using arguments_t = std::tuple<V<Object>, V<Smi>>;
     using result_t = V<Object>;
 
-    static constexpr bool NeedsFrameState = false;
+    static constexpr bool NeedsFrameState = true;
     static constexpr bool NeedsContext = true;
     static constexpr Operator::Properties Properties = Operator::kEliminatable;
   };
