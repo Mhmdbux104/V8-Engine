@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b24c049c_0f7ba0b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2023-05-02T22:49:20Z",
+      "side": 1,
+      "message": "Restoring, as we still need the revert to land in V8 so the next roll can pick it up and avoid closing the Chromium tree.",
+      "revId": "82faa2038f68d24dee8bec7a9cb17ea50fabd37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
