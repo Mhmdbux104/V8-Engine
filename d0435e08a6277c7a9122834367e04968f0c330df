@@ -56,6 +56,30 @@
       },
       "revId": "d0435e08a6277c7a9122834367e04968f0c330df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f95532_717e1442",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-02T06:00:08Z",
+      "side": 1,
+      "message": "There is one remaining use case, see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/snapshot/startup-serializer.cc;l\u003d90;drc\u003dc8226deaa4c05faaab6537ff3dacaa1bad9f7f83 (\u003d JSRegExp objects serialized with FunctionCodeHandling::kKeep). \n\nI ask myself this every time I come across IStream support in the serializer as well.. IMO we could remove this and clear JSRegExp compiled code unconditionally, and remove IStream serialization support.",
+      "parentUuid": "3ff3c9c6_1ec22242",
+      "range": {
+        "startLine": 66,
+        "startChar": 54,
+        "endLine": 66,
+        "endChar": 79
+      },
+      "revId": "d0435e08a6277c7a9122834367e04968f0c330df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
