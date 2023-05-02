@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae0e399f_7ae12c56",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 11371,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-02T15:49:52Z",
+      "side": 1,
+      "message": "Yes but only as a SLOW_DCHECK, but I wanted this DCHECK to be available even of with disabled slow checks.\nI\u0027ve put the DCHECK before the cast to look less confusing.",
+      "parentUuid": "2aa5799a_aa991108",
+      "revId": "34c06f2c5d201d90957318930b2fc335f166f914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b67ede8_f07240ea",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-05-02T11:56:51Z",
       "side": 1,
       "message": "Please document the calling convention (including the IsolateData slot).",
+      "revId": "34c06f2c5d201d90957318930b2fc335f166f914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83de7716_fb6db67d",
+        "filename": "src/api/api.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-02T15:49:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b67ede8_f07240ea",
       "revId": "34c06f2c5d201d90957318930b2fc335f166f914",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a3883c_ef6b8f32",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3621,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-02T15:49:52Z",
+      "side": 1,
+      "message": "Done. \nI also introduced `Register ReassignRegister(Register\u0026 source)` which invalidates the `source` register after the assignment so that it can\u0027t be accidentally used later.",
+      "parentUuid": "503980ea_637fe5d0",
+      "revId": "34c06f2c5d201d90957318930b2fc335f166f914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "102d5898_5d6d0f77",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "396fd457_9da36a93",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3635,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-02T15:49:52Z",
+      "side": 1,
+      "message": "I unified this code with other archs where `EnterExitFrame` gets just a stack slots count.",
+      "parentUuid": "102d5898_5d6d0f77",
+      "revId": "34c06f2c5d201d90957318930b2fc335f166f914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74849f4e_b0f4fcef",
@@ -99,6 +171,24 @@
       "writtenOn": "2023-05-02T11:56:51Z",
       "side": 1,
       "message": "These can all be removed afaik.",
+      "revId": "34c06f2c5d201d90957318930b2fc335f166f914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b603d64_a568c5ce",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-02T15:49:52Z",
+      "side": 1,
+      "message": "I\u0027m not sure, I\u0027d prefer to keep it as is in this CL.",
+      "parentUuid": "74849f4e_b0f4fcef",
       "revId": "34c06f2c5d201d90957318930b2fc335f166f914",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
