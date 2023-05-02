@@ -22,6 +22,30 @@
       },
       "revId": "5c6a0683643874df496f6aa82429bc479389c009",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38d42ae5_6d37a131",
+        "filename": "src/inspector/v8-debugger.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-05-02T19:33:45Z",
+      "side": 1,
+      "message": "It was an artefact after splitting the CL into several. Removed.",
+      "parentUuid": "9a1f7043_5f64183e",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 36
+      },
+      "revId": "5c6a0683643874df496f6aa82429bc479389c009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
