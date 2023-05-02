@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea2d2d4_f6064852",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-05-02T19:16:01Z",
+      "side": 1,
+      "message": "Not sure if this is always true in test code...",
+      "range": {
+        "startLine": 317,
+        "startChar": 8,
+        "endLine": 317,
+        "endChar": 62
+      },
+      "revId": "a362e5b83485b22d18133c8c1f8e91640a0a1fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b107a0_590c9f80",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-05-02T19:16:01Z",
+      "side": 1,
+      "message": "Ideally this should go in Sampler::DoSample() before the call to SuspendThread(). But how to access methods from internal::Isolate from v8::sampler::.... code?",
+      "range": {
+        "startLine": 1003,
+        "startChar": 0,
+        "endLine": 1005,
+        "endChar": 71
+      },
+      "revId": "a362e5b83485b22d18133c8c1f8e91640a0a1fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
