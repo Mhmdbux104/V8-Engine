@@ -50,6 +50,24 @@
       "message": "I was going to ask about the chromium side of this but it seems this use counter isn\u0027t hooked up at all (see e.g. https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:third_party/blink/renderer/bindings/core/v8/use_counter_callback.cc;l\u003d308;drc\u003d6c4243b0ebc9ec0adde35dfe0cbaafe078c67076 for what needs to be done on the chromium side). \n\nTobias could you please hook this up?",
       "revId": "436d7ea56ef8259e954ce037e16346dd9ff8fed6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07c2bde5_68cd702b",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-02T08:54:11Z",
+      "side": 1,
+      "message": "Sure, I will take care of this.",
+      "parentUuid": "110ef02c_8fbb0a13",
+      "revId": "436d7ea56ef8259e954ce037e16346dd9ff8fed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
