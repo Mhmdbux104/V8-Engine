@@ -224,6 +224,30 @@
       },
       "revId": "d0435e08a6277c7a9122834367e04968f0c330df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5279dadd_0d400b46",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-02T11:02:12Z",
+      "side": 1,
+      "message": "Re FunctionCodeHandling: that covers more than just clearing regexp Code, see https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/api/api.cc;l\u003d747;drc\u003d6c4243b0ebc9ec0adde35dfe0cbaafe078c67076. I meant to remove only the JSRegExp-specific handling.",
+      "parentUuid": "f54547e3_13ecb014",
+      "range": {
+        "startLine": 66,
+        "startChar": 54,
+        "endLine": 66,
+        "endChar": 79
+      },
+      "revId": "d0435e08a6277c7a9122834367e04968f0c330df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
