@@ -658,6 +658,38 @@ Response InjectedScript::wrapObjectMirror(
     if (!response.IsSuccess()) return response;
     (*result)->setWebDriverValue(std::move(deepSerializedValue));
   }
+  if (wrapOptions.mode == WrapMode::kDeep) {
+    int maxDepth = wrapOptions.serializationOptinons.maxDepth;
+
+    V8SerializationDuplicateTracker duplicateTracker{context};
+
+    std::unique_ptr<protocol::DictionaryValue> deepSerializedValueDict =
+        mirror.buildDeepSerializedValue(context, maxDepth, duplicateTracker);
+
+    String16 type;
+    deepSerializedValueDict->getString("type", &type);
+
+    std::unique_ptr<protocol::Runtime::DeepSerializedValue>
+        deepSerializedValue = protocol::Runtime::DeepSerializedValue::create()
+                                  .setType(type)
+                                  .build();
+
+    protocol::Value* maybeValue = deepSerializedValueDict->get("value");
+    if (maybeValue != nullptr) {
+      deepSerializedValue->setValue(maybeValue->clone());
+    }
+
+    int weakLocalObjectReference;
+    if (deepSerializedValueDict->getInteger("weakLocalObjectReference",
+                                            &weakLocalObjectReference)) {
+      deepSerializedValue->setWeakLocalObjectReference(
+          weakLocalObjectReference);
+    }
+
+    if (!response.IsSuccess()) return response;
+    (*result)->setDeepSerializedValue(std::move(deepSerializedValue));
+  }
+
   return Response::Success();
 }
 
