@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "12e2ff67_4554b2c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-05-02T15:16:55Z",
+      "side": 1,
+      "message": "The +9% number was for a single compilation of function #63322 in the Photoshop module in our benchmarks.\n\nI tried to reproduce this just now, but averaged over 10 compilations, there seems to be no statistically significant difference in the compile time for this function (before: 63.7±2.8ms, after: 62.2±2.2ms). If anything it improves slightly.\n\nThe total time spent in `V8.TFRegisterAllocation` for the whole module also slightly improved with this change, again averaged over 10 runs (before: 33491±637ms, after: 32096±501ms).\n\nI also diffed the profiles before vs. after: http://pprof/user-profile?id\u003dadba449b82153a00dbbc5ba8d45716bc\u0026id0\u003d0444422eb6e0e88cad47dd3102b22d20\u0026tab\u003dflame\u0026path\u003d18l9q740lw8dwg1jwjyeq1c3xq9s0q67mc81c0ks8w14murz51cssfkq0mkbwym1xn6ci01amf8qw117ha610cufy0o1u5wa8w1burb3416rktqw0ygi7i8\u0026metric\u003dcycles%3Au_event (Googlers only, sorry!) and that seems to be improving as well (i.e., a larger portion of stack samples related to `std::set` [blue] is replaced with a smaller portion of stack samples related to sorting [yellow]).\n\nSo this particular regressions seems to not actually be reproducible, hence marking this as resolved. Let\u0027s still look out for performance alerts by the bots.",
+      "parentUuid": "722a4959_4a69c27d",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "4d918b0d8c13e43454a26d18c351681df8db421a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a1fda555_a8936a2f",
@@ -77,6 +101,30 @@
       "writtenOn": "2023-04-27T13:55:41Z",
       "side": 1,
       "message": "Isn\u0027t this only used in ForwardStateTo?\nI think here we can definitely add the ranges at the end of the vector, since we sort it already after the loop.",
+      "range": {
+        "startLine": 3935,
+        "startChar": 0,
+        "endLine": 3937,
+        "endChar": 0
+      },
+      "revId": "4d918b0d8c13e43454a26d18c351681df8db421a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00fc209e_f8a19174",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3937,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-05-02T15:16:55Z",
+      "side": 1,
+      "message": "I also thought at first that we can rely on the sort in `ForwardStateTo`, but actually it is only performed if `position \u003e\u003d next_inactive_ranges_change_`. So the alternative would be to `push_back` here, but always sort all `inactive_live_ranges` at the end of `ForwardStateTo`. I quickly measured this alternative on the Photoshop Web binary, but it is significantly slower (~34s total compilation time vs. ~32s with the ordered insert).\n\nNow that I measured it, I will remove the TODO here. (Should have done that earlier, sorry about that.)",
+      "parentUuid": "ff5d8815_8e5f42db",
       "range": {
         "startLine": 3935,
         "startChar": 0,

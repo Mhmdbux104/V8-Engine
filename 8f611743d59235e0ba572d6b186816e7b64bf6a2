@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "321f42a8_a168fe6c",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3905,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-05-02T15:16:55Z",
+      "side": 1,
+      "message": "Thanks, good points. I looked at the use sites again:\n- in `AllocateRegisters` we DCHECK that all `inactive_live_ranges` are empty beforehand, so the `AddToInactive` with `upper_bound` is optimal already, nothing to be gained by using `push_back` and a later `sort`.\n- in `UpdateDeferredFixedLiveRanges` the call to `AddToInactive` is already quite deeply nested in two closures, so temporarily breaking the sorted invariant (for questionable performance gain, since deferred, fixed live ranges are probably not the majority of live ranges) seems like a recipe for trouble if this code evolves (or needs to be understood by others) in the future.\n\nLet\u0027s thus keep the sorted insert here and remove the TODO. WDYT?",
+      "parentUuid": "d63f21da_7c28a545",
+      "revId": "8f611743d59235e0ba572d6b186816e7b64bf6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1f3d436_2b9fe354",
         "filename": "src/compiler/backend/register-allocator.cc",
         "patchSetId": 5
@@ -176,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6d73467_d1734a89",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4013,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-05-02T15:16:55Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "f2b40e3f_f0a26536",
+      "revId": "8f611743d59235e0ba572d6b186816e7b64bf6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18887a1a_981b3ef8",
@@ -207,6 +243,24 @@
       "side": 1,
       "message": "Sounds good in principle. But we repeatedly remove the first element of this set in the main regalloc loop, which is a worst case scenario for a vector. How about a heap? The memory savings would be the same as a sorted vector, but we could pop the next range in O(log n) vs O(n) for the sorted vector. Both could be done as separate follow-ups, if they individually improve things.",
       "parentUuid": "18887a1a_981b3ef8",
+      "revId": "8f611743d59235e0ba572d6b186816e7b64bf6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26a4dd26_7a89ed4a",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-05-02T15:16:55Z",
+      "side": 1,
+      "message": "Good point, I changed the TODO to mention a priority queue backed by a vector as an alternative. I\u0027ll evaluate and potentially implement that in a separate CL later.",
+      "parentUuid": "a9ec4547_e8972c12",
       "revId": "8f611743d59235e0ba572d6b186816e7b64bf6a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
