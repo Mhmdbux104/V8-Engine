@@ -19,6 +19,7 @@
 #include "src/flags/flags.h"
 #include "src/snapshot/embedded/embedded-file-writer.h"
 #include "src/snapshot/snapshot.h"
+#include "src/snapshot/sort-builtins.h"
 #include "src/snapshot/static-roots-gen.h"
 
 namespace {
@@ -287,6 +288,18 @@ int main(int argc, char** argv) {
       blob = CreateSnapshotDataBlob(isolate, embed_script.get());
 
       WriteEmbeddedFile(&embedded_writer);
+
+      /*std::vector<uint32_t> size;
+      i::EmbeddedData embedded_blob = i::EmbeddedData::FromBlob();
+      for(i::Builtin i = i::Builtins::kFirst; i <= i::Builtins::kLast; ++i){
+        size.push_back(embedded_blob.PaddedInstructionSizeOf(i));
+      }
+      i::BuiltinsSorter sorter;
+      std::vector<i::Builtin> order =
+      sorter.SortBuiltins(i::v8_flags.turbo_profiling_input.value(), i_isolate);
+      for(uint64_t i = 0; i < order.size(); i ++){
+        printf("%s i:%lu\n", i::Builtins::name(order[i]), i);
+      }*/
 
 #if V8_STATIC_ROOTS_GENERATION_BOOL
       if (i::v8_flags.static_roots_src) {

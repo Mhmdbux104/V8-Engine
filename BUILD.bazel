@@ -3359,6 +3359,8 @@ filegroup(
         "src/snapshot/snapshot-empty.cc",
         "src/snapshot/static-roots-gen.cc",
         "src/snapshot/static-roots-gen.h",
+        "src/snapshot/sort-builtins.cc",
+        "src/snapshot/sort-builtins.h",
     ],
 )
 

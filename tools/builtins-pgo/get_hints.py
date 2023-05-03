@@ -34,10 +34,11 @@ where:
 
 import argparse
 import sys
+from sort_builtins import sort_builtins
 
 PARSER = argparse.ArgumentParser(
     description="A script that generates the branch hints for profile-guided \
-                optimization"                             ,
+                optimization",
     epilog="Example:\n\tget_hints.py --min n1 --ratio n2 branches_file log_file output_file\""
 )
 PARSER.add_argument(
@@ -45,19 +46,30 @@ PARSER.add_argument(
     type=int,
     default=1000,
     help="The minimum count at which a basic block will be taken as a valid \
-          destination of a hinted branch decision"                                                  )
+          destination of a hinted branch decision")
 PARSER.add_argument(
     '--ratio',
     type=int,
     default=40,
     help="The ratio at which, when compared to the alternative destination's \
           count,a branch destination's count is considered sufficient to \
-          require a branch hint to be produced"                                               )
+          require a branch hint to be produced")
+PARSER.add_argument(
+    '--target_cpu',
+    type=str,
+    default="",
+    help="The ratio at which, when compared to the alternative destination's \
+          count,a branch destination's count is considered sufficient to \
+          require a branch hint to be produced")
+PARSER.add_argument(
+    '--static_data_file',
+    type=str,
+    default="/home/wenqin/workdir/new_v8/v8/tools/builtins-pgo/static.data",
+    help="The static file contain the call graph")
 PARSER.add_argument(
     'log_file',
-    help="The v8.log file produced after running v8 with the \
-          --turbo-profiling-output=log_file flag after building with \
-          v8_enable_builtins_profiling = true")
+    help="The v8.log file produced after running v8 with the --turbo-profiling-output=log_file flag after building with v8_enable_builtins_profiling = true"
+)
 PARSER.add_argument(
     'output_file',
     help="The file which the hints and builtin hashes are written to")
@@ -67,12 +79,19 @@ ARGS = vars(PARSER.parse_args())
 BLOCK_COUNT_MARKER = "block"
 BRANCH_HINT_MARKER = "block_hint"
 BUILTIN_HASH_MARKER = "builtin_hash"
+BUILTIN_CALL_MARKER = "builtin_call"
+BUILTIN_DENSITY_MARKER = "builtin_density"
+
+MAX_NORMALIZED_COUNT = 10000
+
+max_count = 0
 
 
 def parse_log_file(log_file):
   block_counts = {}
   branches = []
   builtin_hashes = {}
+  global max_count
   try:
     with open(log_file, "r") as f:
       for line in f.readlines():
@@ -81,6 +100,8 @@ def parse_log_file(log_file):
           builtin_name = fields[1]
           block_id = int(fields[2])
           count = float(fields[3])
+          if block_id == 0 and count > max_count:
+            max_count = count
           if builtin_name not in block_counts:
             block_counts[builtin_name] = []
           while len(block_counts[builtin_name]) <= block_id:
@@ -129,12 +150,78 @@ def get_branch_hints(block_counts, branches, min_count, threshold_ratio):
   return branch_hints
 
 
-def write_hints_to_output(output_file, branch_hints, builtin_hashes):
+def get_call_graph(static_file, block_counts):
+  call_freq = {}
+  builtin_density = {}
+  global max_count
+  print(max_count)
+  try:
+    with open(static_file, "r") as f:
+      for line in f.readlines():
+        fields = line.split('\t')
+        if fields[0] == BUILTIN_CALL_MARKER:
+          caller_name = fields[1]
+          block_id = fields[2]
+          callee_name = fields[3]
+
+          freq = [0, 0]
+          if caller_name in block_counts and int(block_id) < len(
+              block_counts[caller_name]):
+            #print(block_counts[caller_name][int(block_id)])
+            call_count = block_counts[caller_name][int(block_id)]
+            caller_count = block_counts[caller_name][0]
+            callee_count = 0
+            if callee_name in block_counts:
+              callee_count = block_counts[callee_name][0]
+
+            if caller_count != 0:
+              freq[0] = int(call_count * 100 / caller_count)
+            if callee_count != 0:
+              freq[1] = int(call_count * 100 / callee_count)
+            else:
+              # -1 means we could get the execution count of callee
+              freq[1] = -1
+
+          if freq == [0, 0] or freq == [0, -1]:
+            continue
+
+          if caller_name not in call_freq:
+            call_freq[caller_name] = {}
+          if callee_name not in call_freq[caller_name]:
+            call_freq[caller_name][callee_name] = [0, 0]
+
+          call_freq[caller_name][callee_name] = freq
+  except IOError as e:
+    print(f"Cannot read from {static_file_path}. {e.strerror}.")
+    sys.exit(1)
+
+  for builtin in block_counts:
+    density_normalized = int(block_counts[builtin][0] * MAX_NORMALIZED_COUNT /
+                             max_count)
+    if density_normalized > 0:
+      builtin_density[builtin] = density_normalized
+
+  return [call_freq, builtin_density]
+
+
+def write_hints_to_output(output_file, branch_hints, builtin_hashes, call_freq,
+                          builtin_density):
   try:
     with open(output_file, "w") as f:
       for key in branch_hints:
         f.write("{},{},{},{},{}\n".format(BRANCH_HINT_MARKER, key[0], key[1],
                                           key[2], branch_hints[key]))
+
+      for caller_name in call_freq:
+        for callee_name in call_freq[caller_name]:
+          f.write("{},{},{},{},{}\n".format(
+              BUILTIN_CALL_MARKER, caller_name, callee_name,
+              call_freq[caller_name][callee_name][0],
+              call_freq[caller_name][callee_name][1]))
+
+      for builtin_name in builtin_density:
+        f.write("{},{},{}\n".format(BUILTIN_DENSITY_MARKER, builtin_name,
+                                    builtin_density[builtin_name]))
 
       for builtin_name in builtin_hashes:
         f.write("{},{},{}\n".format(BUILTIN_HASH_MARKER, builtin_name,
@@ -148,4 +235,14 @@ def write_hints_to_output(output_file, branch_hints, builtin_hashes):
 branch_hints = get_branch_hints(block_counts, branches, ARGS['min'],
                                 ARGS['ratio'])
 
-write_hints_to_output(ARGS['output_file'], branch_hints, builtin_hashes)
+#print(ARGS['static_data_file'])
+#print(block_counts)
+[call_freq, builtin_density] = get_call_graph(ARGS['static_data_file'],
+                                              block_counts)
+#print(call_freq)
+#print(builtin_density)
+
+write_hints_to_output(ARGS['output_file'], branch_hints, builtin_hashes,
+                      call_freq, builtin_density)
+
+#sort_builtins(ARGS['log_file'], ARGS['output_file'], ARGS['target_cpu'])

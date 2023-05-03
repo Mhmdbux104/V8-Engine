@@ -163,12 +163,20 @@ void EmbeddedFileWriter::WriteCodeSection(PlatformEmbeddedFileWriterBase* w,
   static_assert(Builtins::kAllBuiltinsAreIsolateIndependent);
   // We will traversal builtins in embedded snapshot order instead of builtin id
   // order.
+  std::vector<Builtin>* order_pointer = EmbeddedData::reorder_builtins();
   for (ReorderedBuiltinIndex embedded_index = 0;
        embedded_index < Builtins::kBuiltinCount; embedded_index++) {
     // TODO(v8:13938): Update the static_cast later when we introduce reordering
     // builtins. At current stage builtin id equals to i in the loop, if we
     // introduce reordering builtin, we may have to map them in another method.
-    Builtin builtin = static_cast<Builtin>(embedded_index);
+    // Builtin builtin = static_cast<Builtin>(embedded_index);
+    Builtin builtin;
+    if (order_pointer->size() != Builtins::kBuiltinCount) {
+      builtin = static_cast<Builtin>(embedded_index);
+    } else {
+      builtin = order_pointer->at(embedded_index);
+    }
+    // PrintF("Write builtin: %s\n", Builtins::name(builtin));
     WriteBuiltin(w, blob, builtin);
   }
   w->AlignToPageSizeIfNeeded();
