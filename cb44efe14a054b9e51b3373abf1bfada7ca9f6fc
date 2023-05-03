@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af5379d_182d8c60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-05-03T14:24:11Z",
+      "side": 1,
+      "message": "Hi Igor and Jakob, I\u0027m trying to updating this CL for reordering builtins. This CL is not ready for review now, I just would like to discuss about the format for the profiling file in this comment.\n\nI tried to normalize the call frequency into 0 ~ 100, which means how frenquently a builtin call another, and also normalize execution density into 0 ~ 10000, you could refer them in `tools/builtins-pgo/profiles/x64-reordered-rl.profile` for the rows with `builtin_call` or `builtin_density` prefix. \n\nWith this way we could solve the problem about arch dependency and combine mulitiple benchmark profiling together. WDYT? (I attached these files in `tools/builtins-pgo/profiles`, `static.data` for builtin call graph, `v8.builtin.pgo` is raw profiling data), If it is OK, I will using this format also for `combine_hint.py`.\n\nBTW, I\u0027m wondering about how to test the performance for builtin PGO in pinpoint, because I don\u0027t know whether the baseline (without any change from a chrome commit) used the profiling files, because it seems to be downloaded now instead of uploaded in the sorce code. I tried to compare the baseline with this CL, which I disable builtin PGO by uploading a empty profiling file, but it looks like there is no perf gap, so I suppose the baseline in pinpoint may not enable builtin PGO, is it correcte?",
+      "revId": "cb44efe14a054b9e51b3373abf1bfada7ca9f6fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
