@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f09f19f5_3cfb7dda",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-03T12:30:35Z",
+      "side": 1,
+      "message": "That didn\u0027t work at src/wasm/wasm-code-manager.cc:978 :p I still suggest TODOs for tooling support - e.g. if you use `// TODO: Foo` presubmit will complain about a missing username/bug id.",
+      "parentUuid": "64e9a337_bc60f200",
+      "revId": "a35c8fa43384cf7b5b7f09498d21bfe16c1b71a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be64021a_839b5296",
@@ -154,6 +172,24 @@
       "side": 1,
       "message": "I\u0027m unsure, however, this gets called in many other `Summarize` methods, too, e.g. `CommonFrameWithJSLinkage::Summarize`: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/frames.cc;l\u003d1748\nAlso, `LookupCode` does the same (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/frames.cc;l\u003d578)\nSo, I don\u0027t fully understand what could potentially be unsafe here that wouldn\u0027t be unsafe in the other locations.",
       "parentUuid": "f77872d1_fa1500a0",
+      "revId": "a35c8fa43384cf7b5b7f09498d21bfe16c1b71a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3ad5569_cc1a86a8",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-03T12:30:35Z",
+      "side": 1,
+      "message": "LookupCode checks it\u0027s not in Heap::MARK_COMPACT. Perhaps we can do the same here?",
+      "parentUuid": "e0a7b769_18729345",
       "revId": "a35c8fa43384cf7b5b7f09498d21bfe16c1b71a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
