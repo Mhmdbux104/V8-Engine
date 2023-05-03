@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0c29592_c6aecffb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-03T07:14:31Z",
+      "side": 1,
+      "message": "nit: remaining",
+      "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdb90f2e_02b808ed",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-03T07:14:31Z",
+      "side": 1,
+      "message": "Same comments here as in serializer.cc.",
+      "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc4fff4_ceff944c",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-03T07:14:31Z",
+      "side": 1,
+      "message": "Please add 0x1e and 0x1f here, and other bytecodes as you remove them.",
+      "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce150071_c95ff2b9",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-03T07:14:31Z",
+      "side": 1,
+      "message": "AFAIK this is now unreachable.",
+      "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af3392ee_41361b8a",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-03T07:14:31Z",
+      "side": 1,
+      "message": "Can be removed.",
+      "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba2b7e56_94fde5f7",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-03T07:14:31Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e713c7_588234dc",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-03T07:14:31Z",
+      "side": 1,
+      "message": "Note these dead bytecodes should be removed as well, same in other similar functions.",
+      "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa47d0c6_672b5f16",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-03T07:14:31Z",
+      "side": 1,
+      "message": "Everything up to here is unreachable.",
+      "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e72b674_ceeac8d2",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-03T07:14:31Z",
+      "side": 1,
+      "message": "Let\u0027s replace this method with DCHECK(!IsIStream) at callsites.",
+      "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
