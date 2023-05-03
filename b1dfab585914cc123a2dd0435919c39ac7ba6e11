@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0118b7cb_1451d0e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525144
+      },
+      "writtenOn": "2023-05-03T10:42:24Z",
+      "side": 1,
+      "message": "Merging to 11.4.",
+      "revId": "b1dfab585914cc123a2dd0435919c39ac7ba6e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
