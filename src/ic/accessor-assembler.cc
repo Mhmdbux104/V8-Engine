@@ -2842,7 +2842,7 @@ void AccessorAssembler::GenericPropertyLoad(
       Label next_proto(this), return_value(this, &var_value), goto_slow(this);
       TryGetOwnProperty(p->context(), p->receiver(), CAST(proto), proto_map,
                         proto_instance_type, name, &return_value, &var_value,
-                        &next_proto, &goto_slow);
+                        &next_proto, &goto_slow, kExpectingJSReceiver);
 
       // This trampoline and the next are required to appease Turbofan's
       // variable merging.

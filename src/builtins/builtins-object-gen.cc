@@ -1346,7 +1346,7 @@ TF_BUILTIN(OrdinaryGetOwnPropertyDescriptor, ObjectBuiltinsAssembler) {
     TryGetOwnProperty(context, object, object, map, instance_type,
                       var_name.value(), &if_found_value, &var_value,
                       &var_details, &var_raw_value, &done, &call_runtime,
-                      kReturnAccessorPair);
+                      kReturnAccessorPair, kExpectingJSReceiver);
 
     BIND(&if_found_value);
 
