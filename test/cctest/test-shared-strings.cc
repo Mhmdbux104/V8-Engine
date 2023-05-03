@@ -916,8 +916,8 @@ UNINITIALIZED_TEST(PromotionScavengeOldToShared) {
 
     old_object->set(0, *one_byte_seq);
     ObjectSlot slot = old_object->GetFirstElementAddress();
-    CHECK(
-        RememberedSet<OLD_TO_NEW>::Contains(old_object_chunk, slot.address()));
+    CHECK(RememberedSet<OLD_TO_NEW_BACKGROUND>::Contains(old_object_chunk,
+                                                         slot.address()));
 
     for (int i = 0; i < 2; i++) {
       CcTest::CollectGarbage(NEW_SPACE, i_isolate);
@@ -966,8 +966,8 @@ UNINITIALIZED_TEST(PromotionMarkCompactNewToShared) {
 
     old_object->set(0, *one_byte_seq);
     ObjectSlot slot = old_object->GetFirstElementAddress();
-    CHECK(
-        RememberedSet<OLD_TO_NEW>::Contains(old_object_chunk, slot.address()));
+    CHECK(RememberedSet<OLD_TO_NEW_BACKGROUND>::Contains(old_object_chunk,
+                                                         slot.address()));
 
     // We need to invoke GC without stack, otherwise no compaction is performed.
     DisableConservativeStackScanningScopeForTesting no_stack_scanning(heap);
@@ -1028,8 +1028,8 @@ UNINITIALIZED_TEST(PromotionMarkCompactOldToShared) {
 
     old_object->set(0, *one_byte_seq);
     ObjectSlot slot = old_object->GetFirstElementAddress();
-    CHECK(
-        !RememberedSet<OLD_TO_NEW>::Contains(old_object_chunk, slot.address()));
+    CHECK(!RememberedSet<OLD_TO_NEW_BACKGROUND>::Contains(old_object_chunk,
+                                                          slot.address()));
 
     heap::ForceEvacuationCandidate(Page::FromHeapObject(*one_byte_seq));
     // We need to invoke GC without stack, otherwise no compaction is performed.
