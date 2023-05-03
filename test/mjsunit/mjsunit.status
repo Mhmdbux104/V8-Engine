@@ -1915,7 +1915,7 @@
 ##############################################################################
 # Behavioural differences between Maglev and Turbofan when the former is used
 # for OptimizeFunctionOnNextCall.
-['variant == stress_maglev', {
+['variant == stress_maglev or variant == stress_maglev_future', {
   # Maglev doesn't inline Array constructors, so it won't bake in allocation
   # site feedback.
   'array-constructor-feedback': [FAIL],
@@ -1976,7 +1976,7 @@
   # the deprecated map. Wiring this through in Maglev would be too messy to be
   # worth it.
   'regress/regress-map-invalidation-2': [FAIL],
-}], # variant == stress_maglev
+}], # variant == stress_maglev or variant == stress_maglev_future
 
 ##############################################################################
 ['is_clang_coverage and mode == debug', {
