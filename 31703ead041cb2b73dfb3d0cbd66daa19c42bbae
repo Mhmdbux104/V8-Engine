@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40dec76_40031e92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-03T15:22:54Z",
+      "side": 1,
+      "message": "LGTM! I have a nit, but more like preference!",
+      "revId": "31703ead041cb2b73dfb3d0cbd66daa19c42bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "101c114a_0c338290",
+        "filename": "src/maglev/arm64/maglev-ir-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-03T15:22:54Z",
+      "side": 1,
+      "message": "Nit: I find confusing to have a scratch W(). I find more readable to add the W in each of the operations:\n```\n__ TryTruncateDoubleToInt32(scratch.W(), value, \u0026not_a_smi);\n__ Adds(wzr, scratch.W(), scratch.W());\n```",
+      "range": {
+        "startLine": 993,
+        "startChar": 11,
+        "endLine": 993,
+        "endChar": 18
+      },
+      "revId": "31703ead041cb2b73dfb3d0cbd66daa19c42bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
