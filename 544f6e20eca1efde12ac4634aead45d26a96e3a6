@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52558ab_24dcbb19",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-03T08:40:39Z",
+      "side": 1,
+      "message": "If it works everywhere then we can remove `RwxMemoryWriteScopeForTesting`.",
+      "revId": "544f6e20eca1efde12ac4634aead45d26a96e3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
