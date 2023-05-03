@@ -16,6 +16,161 @@
       "message": "@Jakob: Feel free to take a look. I propose we go through this CL together and also clarify some of my comments and TODOs / FIXMEs before doing the regular review cycle including all the component reviewers etc..",
       "revId": "7a716f9e2a611be16465758c0ad09cf96154212a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd5ad0a_35f6d43c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-03T08:52:49Z",
+      "side": 1,
+      "message": "Nice work!",
+      "revId": "7a716f9e2a611be16465758c0ad09cf96154212a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "709d9716_7709d559",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-03T08:52:49Z",
+      "side": 1,
+      "message": "The flag selects the dispatch behavior in call-site-info.{h,cc}. `kIsWasm` should be okay, and it looks like a code handle isn\u0027t needed in that case; however that\u0027s making me wonder why `AppendWasmFrame` right above is going to some trouble to create a code handle... those lines currently git-blame to the revert of an attempt to remove them!",
+      "range": {
+        "startLine": 828,
+        "startChar": 4,
+        "endLine": 829,
+        "endChar": 25
+      },
+      "revId": "7a716f9e2a611be16465758c0ad09cf96154212a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b529e670_e97e37ed",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4858,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-03T08:52:49Z",
+      "side": 1,
+      "message": "Just to avoid misunderstandings: we\u0027ll have to address that TODO somehow before turning this flag on by default, so we won\u0027t always require source positions.",
+      "range": {
+        "startLine": 4858,
+        "startChar": 6,
+        "endLine": 4858,
+        "endChar": 47
+      },
+      "revId": "7a716f9e2a611be16465758c0ad09cf96154212a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fac74c4_a44d1f46",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining-stacktrace-api.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-03T08:52:49Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 35,
+        "startChar": 23,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "7a716f9e2a611be16465758c0ad09cf96154212a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc143bdb_7b46b6f0",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-03T08:52:49Z",
+      "side": 1,
+      "message": "Why so many iterations?",
+      "range": {
+        "startLine": 14,
+        "startChar": 22,
+        "endLine": 14,
+        "endChar": 25
+      },
+      "revId": "7a716f9e2a611be16465758c0ad09cf96154212a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "455fc964_18b5a3d6",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-03T08:52:49Z",
+      "side": 1,
+      "message": "naming nit: when I read \"Element\", I think \"Array\". Since this is dealing with a struct, please call it `getField` (or `getStructField`, or `getProperty`, or similar).",
+      "range": {
+        "startLine": 670,
+        "startChar": 23,
+        "endLine": 670,
+        "endChar": 33
+      },
+      "revId": "7a716f9e2a611be16465758c0ad09cf96154212a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c7aba7b_c9d37ac7",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-03T08:52:49Z",
+      "side": 1,
+      "message": "```\n  function inlined() { return wasm.getElement(obj); };\n  %Prepare...(inlined);\n  return inlined();\n```",
+      "range": {
+        "startLine": 703,
+        "startChar": 6,
+        "endLine": 703,
+        "endChar": 67
+      },
+      "revId": "7a716f9e2a611be16465758c0ad09cf96154212a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
