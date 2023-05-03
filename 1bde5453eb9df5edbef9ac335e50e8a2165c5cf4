@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9906e115_514e2650",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1568,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-03T15:36:48Z",
+      "side": 1,
+      "message": "Because StringConcat can\u0027t call user code.",
+      "parentUuid": "23e0636a_0aed7264",
+      "range": {
+        "startLine": 1568,
+        "startChar": 23,
+        "endLine": 1568,
+        "endChar": 64
+      },
+      "revId": "1bde5453eb9df5edbef9ac335e50e8a2165c5cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee0e45c0_a308256c",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-02T15:41:23Z",
       "side": 1,
       "message": "#ifdef DEBUG",
+      "range": {
+        "startLine": 3043,
+        "startChar": 0,
+        "endLine": 3045,
+        "endChar": 67
+      },
+      "revId": "1bde5453eb9df5edbef9ac335e50e8a2165c5cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5465169e_19e82ae3",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3045,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-03T15:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee0e45c0_a308256c",
       "range": {
         "startLine": 3043,
         "startChar": 0,
