@@ -1463,6 +1463,7 @@ MaglevCodeGenerator::MaglevCodeGenerator(
 void MaglevCodeGenerator::Assemble() {
   EmitCode();
   EmitMetadata();
+  GenerateDeoptimizationData();
 }
 
 MaybeHandle<Code> MaglevCodeGenerator::Generate(Isolate* isolate) {
@@ -1620,31 +1621,33 @@ MaybeHandle<Code> MaglevCodeGenerator::BuildCodeObject(Isolate* isolate) {
                   handler_table_offset_);
   return Factory::CodeBuilder{isolate, desc, CodeKind::MAGLEV}
       .set_stack_slots(stack_slot_count_with_fixed_frame())
-      .set_deoptimization_data(GenerateDeoptimizationData(isolate))
+      .set_deoptimization_data(deopt_data_)
       .TryBuild();
 }
 
-Handle<DeoptimizationData> MaglevCodeGenerator::GenerateDeoptimizationData(
-    Isolate* isolate) {
+void MaglevCodeGenerator::GenerateDeoptimizationData() {
   int eager_deopt_count =
       static_cast<int>(code_gen_state_.eager_deopts().size());
   int lazy_deopt_count = static_cast<int>(code_gen_state_.lazy_deopts().size());
   int deopt_count = lazy_deopt_count + eager_deopt_count;
   if (deopt_count == 0) {
-    return DeoptimizationData::Empty(isolate);
+    deopt_data_ = local_isolate_->heap()->NewPersistentHandle(
+        DeoptimizationData::Empty(local_isolate_));
+    return;
   }
-  Handle<DeoptimizationData> data =
-      DeoptimizationData::New(isolate, deopt_count, AllocationType::kOld);
+  Handle<DeoptimizationData> data = DeoptimizationData::New(
+      local_isolate_, deopt_count, AllocationType::kOld);
 
   Handle<TranslationArray> translation_array =
-      translation_array_builder_.ToTranslationArray(isolate->factory());
+      translation_array_builder_.ToTranslationArray(local_isolate_->factory());
   {
     DisallowGarbageCollection no_gc;
     auto raw_data = *data;
 
     raw_data.SetTranslationByteArray(*translation_array);
     raw_data.SetInlinedFunctionCount(Smi::FromInt(inlined_function_count_));
-    raw_data.SetOptimizationId(Smi::FromInt(isolate->NextOptimizationId()));
+    raw_data.SetOptimizationId(
+        Smi::FromInt(local_isolate_->NextOptimizationId()));
 
     DCHECK_NE(deopt_exit_start_offset_, -1);
     raw_data.SetDeoptExitStart(Smi::FromInt(deopt_exit_start_offset_));
@@ -1660,10 +1663,10 @@ Handle<DeoptimizationData> MaglevCodeGenerator::GenerateDeoptimizationData(
   int inlined_functions_size =
       static_cast<int>(graph_->inlined_functions().size());
   Handle<DeoptimizationLiteralArray> literals =
-      isolate->factory()->NewDeoptimizationLiteralArray(
+      local_isolate_->factory()->NewDeoptimizationLiteralArray(
           deopt_literals_.size() + inlined_functions_size + 1);
   Handle<PodArray<InliningPosition>> inlining_positions =
-      PodArray<InliningPosition>::New(isolate, inlined_functions_size);
+      PodArray<InliningPosition>::New(local_isolate_, inlined_functions_size);
 
   DisallowGarbageCollection no_gc;
 
@@ -1718,7 +1721,7 @@ Handle<DeoptimizationData> MaglevCodeGenerator::GenerateDeoptimizationData(
     i++;
   }
 
-  return data;
+  deopt_data_ = local_isolate_->heap()->NewPersistentHandle(data);
 }
 
 }  // namespace maglev
