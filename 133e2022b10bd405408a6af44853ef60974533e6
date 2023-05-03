@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c23efb4_ee50e82d",
+        "filename": "src/heap/heap-verifier.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-03T15:19:22Z",
+      "side": 1,
+      "message": "We can, but we also need `template void MemoryChunk::ReleaseTypedSlotSet\u003cOLD_TO_NEW_BACKGROUND\u003e();`\nDone now!",
+      "parentUuid": "1d2d0266_47d4e57b",
+      "revId": "133e2022b10bd405408a6af44853ef60974533e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "031b8f12_885861b4",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-03T15:04:42Z",
       "side": 1,
       "message": "Can we avoid iterating memory chunks twice here and merge this with the iteration above? Like you do in other places with RememberedSetOperations::IterateOldMemoryChunks?",
+      "revId": "133e2022b10bd405408a6af44853ef60974533e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a973fd31_074a3a5f",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-03T15:19:22Z",
+      "side": 1,
+      "message": "Yes! Done!",
+      "parentUuid": "031b8f12_885861b4",
       "revId": "133e2022b10bd405408a6af44853ef60974533e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
