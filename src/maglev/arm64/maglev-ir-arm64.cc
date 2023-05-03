@@ -990,7 +990,7 @@ void CheckHoleyFloat64IsSmi::GenerateCode(MaglevAssembler* masm,
                                           const ProcessingState& state) {
   DoubleRegister value = ToDoubleRegister(input());
   MaglevAssembler::ScratchRegisterScope temps(masm);
-  Register scratch = temps.Acquire();
+  Register scratch = temps.Acquire().W();
   Label not_a_smi, done;
   __ TryTruncateDoubleToInt32(scratch, value, &not_a_smi);
   __ Adds(wzr, scratch, scratch);
