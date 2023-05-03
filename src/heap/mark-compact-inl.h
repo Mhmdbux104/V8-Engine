@@ -7,6 +7,7 @@
 
 #include "src/base/bits.h"
 #include "src/base/build_config.h"
+#include "src/base/platform/mutex.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/common/globals.h"
 #include "src/heap/heap-inl.h"
@@ -177,6 +178,11 @@ V8_INLINE bool YoungGenerationMainMarkingVisitor::VisitObjectViaSlot(
 
   if (!concrete_visitor()->marking_state()->TryMark(heap_object)) return true;
 
+  if constexpr (visitation_mode == ObjectVisitationMode::kVisitDirectly) {
+    concrete_visitor()->marking_state()->IncrementIncomingRootCount(
+        MemoryChunk::cast(BasicMemoryChunk::FromHeapObject(heap_object)));
+  }
+
   // Maps won't change in the atomic pause, so the map can be read without
   // atomics.
   Map map = Map::cast(*heap_object.map_slot());
@@ -211,23 +217,46 @@ V8_INLINE void YoungGenerationMarkingState::IncrementLiveBytes(
                  IsAligned(by, kObjectAlignment8GbHeap));
   const size_t hash =
       (reinterpret_cast<size_t>(chunk) >> kPageSizeBits) & kEntriesMask;
-  auto& entry = live_bytes_data_[hash];
+  auto& entry = live_data_[hash];
+  CheckAndFlushEntry(chunk, entry);
+  entry.second.live_bytes += by;
+}
+
+void YoungGenerationMarkingState::IncrementIncomingRootCount(
+    MemoryChunk* chunk) {
+  const size_t hash =
+      (reinterpret_cast<size_t>(chunk) >> kPageSizeBits) & kEntriesMask;
+  auto& entry = live_data_[hash];
+  CheckAndFlushEntry(chunk, entry);
+  entry.second.incoming_root_refs++;
+}
+
+void YoungGenerationMarkingState::CheckAndFlushEntry(
+    MemoryChunk* chunk, std::pair<MemoryChunk*, LiveDataEntry>& entry) {
   if (entry.first && entry.first != chunk) {
-    entry.first->live_byte_count_.fetch_add(entry.second,
-                                            std::memory_order_relaxed);
+    FlushEntry(entry);
     entry.first = chunk;
-    entry.second = 0;
+    entry.second = {0, 0};
   } else {
     entry.first = chunk;
   }
-  entry.second += by;
+}
+
+void YoungGenerationMarkingState::FlushEntry(
+    std::pair<MemoryChunk*, LiveDataEntry>& entry) {
+  entry.first->live_byte_count_.fetch_add(entry.second.live_bytes,
+                                          std::memory_order_relaxed);
+  if (!entry.first->IsLargePage()) {
+    base::MutexGuard guard(&collector_->mutex_);
+    collector_->incoming_roots_[Page::cast(entry.first)] +=
+        entry.second.incoming_root_refs;
+  }
 }
 
 YoungGenerationMarkingState::~YoungGenerationMarkingState() {
-  for (auto& pair : live_bytes_data_) {
-    if (pair.first) {
-      pair.first->live_byte_count_.fetch_add(pair.second,
-                                             std::memory_order_relaxed);
+  for (auto& entry : live_data_) {
+    if (entry.first) {
+      FlushEntry(entry);
     }
   }
 }
