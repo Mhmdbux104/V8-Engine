@@ -6618,6 +6618,9 @@ ValueNode* MaglevGraphBuilder::BuildToString(ValueNode* value,
                                              ToString::ConversionMode mode) {
   if (CheckType(value, NodeType::kString)) return value;
   // TODO(victorgomes): Add fast path for constant primitives.
+  if (CheckType(value, NodeType::kNumber)) {
+    return BuildCallBuiltin<Builtin::kNumberToString>({GetTaggedValue(value)});
+  }
   return AddNewNode<ToString>({GetContext(), GetTaggedValue(value)}, mode);
 }
 
