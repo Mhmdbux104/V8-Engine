@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e059f27d_2565c928",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-03T10:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0c29592_c6aecffb",
+      "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdb90f2e_02b808ed",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-03T07:14:31Z",
       "side": 1,
       "message": "Same comments here as in serializer.cc.",
+      "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f413ef5_cc63644c",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-03T10:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdb90f2e_02b808ed",
       "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e2e0928_bea4b5b5",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-03T10:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adc4fff4_ceff944c",
+      "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce150071_c95ff2b9",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-05-03T07:14:31Z",
       "side": 1,
       "message": "AFAIK this is now unreachable.",
+      "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1428e985_f160cb55",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-03T10:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce150071_c95ff2b9",
       "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e78e647_207196a9",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-03T10:38:06Z",
+      "side": 1,
+      "message": "VisitExternalPointer below (which calls this) is still used, at least when processing AccessorInfo: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/api-callbacks.h;l\u003d36;drc\u003dcfb9d0f6505a8668ce8afc05b0522bff598b1add",
+      "parentUuid": "af3392ee_41361b8a",
+      "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba2b7e56_94fde5f7",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 2
@@ -99,6 +189,24 @@
       "writtenOn": "2023-05-03T07:14:31Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f107d1f_523b6e7d",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-03T10:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba2b7e56_94fde5f7",
       "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77ac35a6_3e11ad70",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-03T10:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75e713c7_588234dc",
+      "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa47d0c6_672b5f16",
@@ -137,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b613ce_3755d401",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-03T10:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa47d0c6_672b5f16",
+      "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e72b674_ceeac8d2",
@@ -150,6 +294,24 @@
       "writtenOn": "2023-05-03T07:14:31Z",
       "side": 1,
       "message": "Let\u0027s replace this method with DCHECK(!IsIStream) at callsites.",
+      "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a170e13_4234c039",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-03T10:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e72b674_ceeac8d2",
       "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
