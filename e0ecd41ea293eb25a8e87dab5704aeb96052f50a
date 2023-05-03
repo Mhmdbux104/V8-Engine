@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "e0ecd41ea293eb25a8e87dab5704aeb96052f50a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55a3e8f7_625a3f9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-05-03T13:53:39Z",
+      "side": 1,
+      "message": "Would it be possible to remove `byte` completely from V8?",
+      "revId": "e0ecd41ea293eb25a8e87dab5704aeb96052f50a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
