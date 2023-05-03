@@ -16,6 +16,40 @@
       "message": "Probably not 100% bullet proved! But PTAL!",
       "revId": "ddb354bdd8ad48a90c22bebb80a7e4f8e2c7c732",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b7ca8d3_0ab09977",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6169,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-05-03T12:04:51Z",
+      "side": 1,
+      "message": "I guess here we insert a page into the vector twice if a page has both OLD_TO_NEW and OLD_TO_NEW_BACKGROUND slots? We would also iterate memory chunks twice.\n\nMaybe we can replace `RememberedSet\u003cOLD_TO_NEW\u003e::IterateMemoryChunks` with something else.",
+      "revId": "ddb354bdd8ad48a90c22bebb80a7e4f8e2c7c732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b6fbb5_139c3aa9",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-05-03T12:04:51Z",
+      "side": 1,
+      "message": "That one might not be correct here.",
+      "revId": "ddb354bdd8ad48a90c22bebb80a7e4f8e2c7c732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
