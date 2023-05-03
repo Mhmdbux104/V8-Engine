@@ -4271,12 +4271,22 @@ void BranchIfToBooleanTrue::SetValueLocationConstraints() {
 }
 void BranchIfToBooleanTrue::GenerateCode(MaglevAssembler* masm,
                                          const ProcessingState& state) {
+  bool fallthrough_when_true = (if_true() == state.next_block());
+
+  if (InputKindField::decode(bitfield()) == InputKind::kBoolean) {
+    __ CompareRoot(ToRegister(condition_input()), RootIndex::kFalseValue);
+    __ JumpIf(kEqual, if_false()->label());
+    if (!fallthrough_when_true) {
+      __ Jump(if_true()->label());
+    }
+    return;
+  }
+
   // BasicBlocks are zone allocated and so safe to be casted to ZoneLabelRef.
   ZoneLabelRef true_label =
       ZoneLabelRef::UnsafeFromLabelPointer(if_true()->label());
   ZoneLabelRef false_label =
       ZoneLabelRef::UnsafeFromLabelPointer(if_false()->label());
-  bool fallthrough_when_true = (if_true() == state.next_block());
   __ ToBoolean(ToRegister(condition_input()), true_label, false_label,
                fallthrough_when_true);
 }

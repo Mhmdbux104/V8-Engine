@@ -7559,9 +7559,15 @@ class BranchIfToBooleanTrue
   using Base = BranchControlNodeT<1, BranchIfToBooleanTrue>;
 
  public:
+  // If the condition input is a known Boolean, we can simplify the generate
+  // code quite a bit.
+  enum class InputKind { kBoolean, kAny };
+
   explicit BranchIfToBooleanTrue(uint64_t bitfield, BasicBlockRef* if_true_refs,
-                                 BasicBlockRef* if_false_refs)
-      : Base(bitfield, if_true_refs, if_false_refs) {}
+                                 BasicBlockRef* if_false_refs,
+                                 InputKind input_kind = InputKind::kAny)
+      : Base(InputKindField::update(bitfield, input_kind), if_true_refs,
+             if_false_refs) {}
 
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
@@ -7571,6 +7577,9 @@ class BranchIfToBooleanTrue
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  using InputKindField = NextBitField<InputKind, 1>;
 };
 
 class BranchIfInt32ToBooleanTrue
