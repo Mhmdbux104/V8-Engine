@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f57580_d74835e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-03T07:19:21Z",
+      "side": 1,
+      "message": "PTAL again!\nIf we only had proper tagged-unions... 😊",
+      "revId": "c5d58e05efeaba5b7b0d87d2c40381b45e8ee811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
