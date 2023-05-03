@@ -130,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74f6e44f_26af96d9",
+        "filename": "src/heap/sweeper.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-03T12:22:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6e87cf1e_27cba02c",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 6
+      },
+      "revId": "5cde27b2e3ca875c693e2b2ec0743bb3395e1955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24f25377_214dfcac",
@@ -143,6 +167,30 @@
       "writtenOn": "2023-04-28T11:18:23Z",
       "side": 1,
       "message": "I considered splitting `Sweeper` to `MajorSweeper` and `MinorSweeper` since many of the fields/methods are \"duplicated\" now. I decided to keep them under a single `Sweeper` class because I want majoe sweeping to be aware of minor sweeping.",
+      "range": {
+        "startLine": 161,
+        "startChar": 7,
+        "endLine": 161,
+        "endChar": 25
+      },
+      "revId": "5cde27b2e3ca875c693e2b2ec0743bb3395e1955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e747fb01_bb18abce",
+        "filename": "src/heap/sweeper.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-03T12:22:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "24f25377_214dfcac",
       "range": {
         "startLine": 161,
         "startChar": 7,

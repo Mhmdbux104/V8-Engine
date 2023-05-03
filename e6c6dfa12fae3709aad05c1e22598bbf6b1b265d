@@ -16,6 +16,75 @@
       "message": "The",
       "revId": "e6c6dfa12fae3709aad05c1e22598bbf6b1b265d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "085f55a2_07d4c59b",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1617,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-03T12:22:51Z",
+      "side": 1,
+      "message": "Here and below: I don\u0027t think we need the DCHECKs as that\u0027s a unique_ptr held for the time the Heap is set up.",
+      "range": {
+        "startLine": 1617,
+        "startChar": 4,
+        "endLine": 1617,
+        "endChar": 19
+      },
+      "revId": "e6c6dfa12fae3709aad05c1e22598bbf6b1b265d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8796911_add45feb",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-03T12:22:51Z",
+      "side": 1,
+      "message": "I guess this should cap against # workers for sanity?",
+      "range": {
+        "startLine": 267,
+        "startChar": 38,
+        "endLine": 267,
+        "endChar": 47
+      },
+      "revId": "e6c6dfa12fae3709aad05c1e22598bbf6b1b265d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4deac821_5d7c8f84",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-03T12:22:51Z",
+      "side": 1,
+      "message": "This and the method below are not needed anymore?",
+      "range": {
+        "startLine": 503,
+        "startChar": 13,
+        "endLine": 503,
+        "endChar": 44
+      },
+      "revId": "e6c6dfa12fae3709aad05c1e22598bbf6b1b265d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
