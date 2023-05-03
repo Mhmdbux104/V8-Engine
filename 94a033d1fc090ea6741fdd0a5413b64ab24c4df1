@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5c6cb85_059b2330",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10250,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-05-03T14:52:19Z",
+      "side": 1,
+      "message": "If we don\u0027t have a compatible receiver we should throw an illegal invocation. If we don\u0027t have a JSReceiver receiver already, we\u0027ll always get illegal invocation.",
+      "revId": "94a033d1fc090ea6741fdd0a5413b64ab24c4df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
