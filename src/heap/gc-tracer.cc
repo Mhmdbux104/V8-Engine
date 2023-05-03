@@ -324,6 +324,8 @@ void GCTracer::StartCycle(GarbageCollector collector,
   if (Heap::IsYoungGenerationCollector(collector)) {
     epoch_young_ = next_epoch();
   } else {
+    marking_start_time_ = start_of_observable_pause_;
+    UpdateCodeFlushingTime();
     epoch_full_ = next_epoch();
   }
 }
@@ -407,6 +409,7 @@ void GCTracer::UpdateStatistics(GarbageCollector collector) {
     RecordGCSumCounters();
     combined_mark_compact_speed_cache_ = 0.0;
     long_task_stats->gc_full_atomic_wall_clock_duration_us += duration_us;
+    last_major_gc_time_ = current_.start_time;
   }
 
   heap_->UpdateTotalGCTime(duration);
@@ -658,6 +661,32 @@ void GCTracer::SampleAllocation(double current_ms,
       old_generation_allocated_bytes;
   embedder_allocation_in_bytes_since_gc_ += embedder_allocated_bytes;
 }
+
+void GCTracer::UpdateCodeFlushingTime() {
+  if (last_major_gc_time_ == 0) {
+    code_flushing_time_ = 1;
+    return;
+  }
+
+  const double diff_in_seconds =
+      std::round((marking_start_time_ - last_major_gc_time_) /
+                 base::Time::kMillisecondsPerSecond);
+  uint16_t result;
+
+  if (diff_in_seconds > UINT16_MAX) {
+    result = UINT16_MAX;
+  } else if (diff_in_seconds < 1) {
+    result = 1;
+  } else {
+    result = static_cast<uint16_t>(diff_in_seconds);
+  }
+
+  DCHECK_GT(result, 0);
+  DCHECK_LE(result, UINT16_MAX);
+  code_flushing_time_ = result;
+}
+
+uint16_t GCTracer::CodeFlushingTime() { return code_flushing_time_; }
 
 void GCTracer::AddAllocation(double current_ms) {
   allocation_time_ms_ = current_ms;

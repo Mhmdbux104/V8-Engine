@@ -381,6 +381,9 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   void NotifyIncrementalMarkingStart();
 
+  void UpdateCodeFlushingTime();
+  uint16_t CodeFlushingTime();
+
   // Returns average mutator utilization with respect to mark-compact
   // garbage collections. This ignores scavenger.
   double AverageMarkCompactMutatorUtilization() const;
@@ -518,6 +521,10 @@ class V8_EXPORT_PRIVATE GCTracer {
   double average_time_to_incremental_marking_task_ = 0.0;
 
   double recorded_embedder_speed_ = 0.0;
+
+  double last_major_gc_time_ = 0.0;
+  double marking_start_time_ = 0.0;
+  uint16_t code_flushing_time_ = 0;
 
   // Incremental scopes carry more information than just the duration. The infos
   // here are merged back upon starting/stopping the GC tracer.

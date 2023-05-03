@@ -165,23 +165,36 @@ void BytecodeArray::CopyBytecodesTo(BytecodeArray to) {
             from.length());
 }
 
-void BytecodeArray::MakeOlder() {
-  // BytecodeArray is aged in concurrent marker.
-  // The word must be completely within the byte code array.
-  Address age_addr = address() + kBytecodeAgeOffset;
-  DCHECK_LE(RoundDown(age_addr, kTaggedSize) + kTaggedSize, address() + Size());
-  uint16_t age = bytecode_age();
-  if (age < v8_flags.bytecode_old_age) {
-    static_assert(kBytecodeAgeSize == kUInt16Size);
-    base::AsAtomic16::Relaxed_CompareAndSwap(
-        reinterpret_cast<base::Atomic16*>(age_addr), age, age + 1);
-  }
+void BytecodeArray::MakeOlder(uint16_t increment) {
+  if (v8_flags.time_based_flushing) {
+    DCHECK_NE(increment, 0);
+    uint16_t age = bytecode_age();
+    uint16_t updated_age;
 
-  DCHECK_LE(bytecode_age(), v8_flags.bytecode_old_age);
+    do {
+      updated_age = age == 0 ? 1 : SaturateAdd(age, increment);
+    } while (CompareExchangeBytecodeAge(age, updated_age) != age);
+  } else {
+    uint16_t age = bytecode_age();
+    if (age < v8_flags.bytecode_old_age) {
+      CompareExchangeBytecodeAge(age, age + 1);
+    }
+    DCHECK_LE(bytecode_age(), v8_flags.bytecode_old_age);
+  }
+}
+
+void BytecodeArray::EnsureOldForTesting() {
+  uint16_t old_age = v8_flags.time_based_flushing ? v8_flags.bytecode_old_time
+                                                  : v8_flags.bytecode_old_age;
+  set_bytecode_age(old_age);
 }
 
 bool BytecodeArray::IsOld() const {
-  return bytecode_age() >= v8_flags.bytecode_old_age;
+  if (v8_flags.time_based_flushing) {
+    return bytecode_age() >= v8_flags.bytecode_old_time;
+  } else {
+    return bytecode_age() >= v8_flags.bytecode_old_age;
+  }
 }
 
 }  // namespace internal
