@@ -631,7 +631,6 @@ class DeserializeCodeTask : public JobTask {
       : deserializer_(deserializer), reloc_queue_(reloc_queue) {}
 
   void Run(JobDelegate* delegate) override {
-    CodeSpaceWriteScope code_space_write_scope(deserializer_->native_module_);
     bool finished = false;
     while (!finished) {
       // Repeatedly publish everything that was copied already.
@@ -722,7 +721,6 @@ bool NativeModuleDeserializer::Read(Reader* reader) {
 
   std::vector<DeserializationUnit> batch;
   size_t batch_size = 0;
-  CodeSpaceWriteScope code_space_write_scope(native_module_);
   for (uint32_t i = first_wasm_fn; i < total_fns; ++i) {
     DeserializationUnit unit = ReadCode(i, reader);
     if (!unit.code) continue;
@@ -833,51 +831,55 @@ DeserializationUnit NativeModuleDeserializer::ReadCode(int fn_index,
 
 void NativeModuleDeserializer::CopyAndRelocate(
     const DeserializationUnit& unit) {
-  memcpy(unit.code->instructions().begin(), unit.src_code_buffer.begin(),
-         unit.src_code_buffer.size());
+  {
+    CodeSpaceWriteScope write_scope;
+    memcpy(unit.code->instructions().begin(), unit.src_code_buffer.begin(),
+           unit.src_code_buffer.size());
 
-  // Relocate the code.
-  int mask = RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
-             RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL) |
-             RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE) |
-             RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE) |
-             RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE_ENCODED);
-  for (RelocIterator iter(unit.code->instructions(), unit.code->reloc_info(),
-                          unit.code->constant_pool(), mask);
-       !iter.done(); iter.next()) {
-    RelocInfo::Mode mode = iter.rinfo()->rmode();
-    switch (mode) {
-      case RelocInfo::WASM_CALL: {
-        uint32_t tag = GetWasmCalleeTag(iter.rinfo());
-        Address target =
-            native_module_->GetNearCallTargetForFunction(tag, unit.jump_tables);
-        iter.rinfo()->set_wasm_call_address(target, SKIP_ICACHE_FLUSH);
-        break;
+    // Relocate the code.
+    int mask = RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
+               RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL) |
+               RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE) |
+               RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE) |
+               RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE_ENCODED);
+    for (RelocIterator iter(unit.code->instructions(), unit.code->reloc_info(),
+                            unit.code->constant_pool(), mask);
+         !iter.done(); iter.next()) {
+      RelocInfo::Mode mode = iter.rinfo()->rmode();
+      switch (mode) {
+        case RelocInfo::WASM_CALL: {
+          uint32_t tag = GetWasmCalleeTag(iter.rinfo());
+          Address target = native_module_->GetNearCallTargetForFunction(
+              tag, unit.jump_tables);
+          iter.rinfo()->set_wasm_call_address(target, SKIP_ICACHE_FLUSH);
+          break;
+        }
+        case RelocInfo::WASM_STUB_CALL: {
+          uint32_t tag = GetWasmCalleeTag(iter.rinfo());
+          DCHECK_LT(tag, WasmCode::kRuntimeStubCount);
+          Address target = native_module_->GetNearRuntimeStubEntry(
+              static_cast<WasmCode::RuntimeStubId>(tag), unit.jump_tables);
+          iter.rinfo()->set_wasm_stub_call_address(target, SKIP_ICACHE_FLUSH);
+          break;
+        }
+        case RelocInfo::EXTERNAL_REFERENCE: {
+          uint32_t tag = GetWasmCalleeTag(iter.rinfo());
+          Address address = ExternalReferenceList::Get().address_from_tag(tag);
+          iter.rinfo()->set_target_external_reference(address,
+                                                      SKIP_ICACHE_FLUSH);
+          break;
+        }
+        case RelocInfo::INTERNAL_REFERENCE:
+        case RelocInfo::INTERNAL_REFERENCE_ENCODED: {
+          Address offset = iter.rinfo()->target_internal_reference();
+          Address target = unit.code->instruction_start() + offset;
+          Assembler::deserialization_set_target_internal_reference_at(
+              iter.rinfo()->pc(), target, mode);
+          break;
+        }
+        default:
+          UNREACHABLE();
       }
-      case RelocInfo::WASM_STUB_CALL: {
-        uint32_t tag = GetWasmCalleeTag(iter.rinfo());
-        DCHECK_LT(tag, WasmCode::kRuntimeStubCount);
-        Address target = native_module_->GetNearRuntimeStubEntry(
-            static_cast<WasmCode::RuntimeStubId>(tag), unit.jump_tables);
-        iter.rinfo()->set_wasm_stub_call_address(target, SKIP_ICACHE_FLUSH);
-        break;
-      }
-      case RelocInfo::EXTERNAL_REFERENCE: {
-        uint32_t tag = GetWasmCalleeTag(iter.rinfo());
-        Address address = ExternalReferenceList::Get().address_from_tag(tag);
-        iter.rinfo()->set_target_external_reference(address, SKIP_ICACHE_FLUSH);
-        break;
-      }
-      case RelocInfo::INTERNAL_REFERENCE:
-      case RelocInfo::INTERNAL_REFERENCE_ENCODED: {
-        Address offset = iter.rinfo()->target_internal_reference();
-        Address target = unit.code->instruction_start() + offset;
-        Assembler::deserialization_set_target_internal_reference_at(
-            iter.rinfo()->pc(), target, mode);
-        break;
-      }
-      default:
-        UNREACHABLE();
     }
   }
 
