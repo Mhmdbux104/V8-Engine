@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34cea0aa_f1da7193",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-03T13:38:04Z",
+      "side": 1,
+      "message": "PTAL.\nPatch set 1 is the original patch. Patch set 2 updates the test for noi18n.",
+      "revId": "3fe68d5e274693526691fb7dee8d333b524fcf51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
