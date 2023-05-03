@@ -69,6 +69,23 @@
       "parentUuid": "fd9f66c4_d4768941",
       "revId": "b1dfab585914cc123a2dd0435919c39ac7ba6e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c07daa_de1048b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-03T12:29:44Z",
+      "side": 1,
+      "message": "I suggest to add a `Bug: chromium:1441887` line to the last paragraph of the commit description, if only to get the automatic comment on the bug.",
+      "revId": "b1dfab585914cc123a2dd0435919c39ac7ba6e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
