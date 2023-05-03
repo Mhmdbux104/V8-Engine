@@ -22,6 +22,29 @@
       },
       "revId": "0b56cf3850a866597aa7f623717b7cf30bef368a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0542479f_3124c11a",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 5
+      },
+      "lineNbr": 1996,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-03T16:13:02Z",
+      "side": 1,
+      "message": "Fixed in https://chromium-review.googlesource.com/c/v8/v8/+/4502590",
+      "range": {
+        "startLine": 1996,
+        "startChar": 38,
+        "endLine": 1996,
+        "endChar": 47
+      },
+      "revId": "0b56cf3850a866597aa7f623717b7cf30bef368a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
