@@ -33,6 +33,24 @@
       "message": "What\u0027s the background here? Per https://v8.dev/docs/merge-patch, backmerges need prior approval. Why is a d8 patch important enough to backmerge?",
       "revId": "b1dfab585914cc123a2dd0435919c39ac7ba6e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd9f66c4_d4768941",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-05-03T11:16:01Z",
+      "side": 1,
+      "message": "The d8 change does not matter here, what matters is the change to the default implementation of the callback, and this default implementation is used in Chrome\u0027s android_webview implementation.\n\nI proposed a backmerge, as for Chrome it\u0027s indeed not an issue because none of this code is used there, but I don\u0027t know if a TPM approved it.",
+      "parentUuid": "99e0df07_efb61bb6",
+      "revId": "b1dfab585914cc123a2dd0435919c39ac7ba6e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
