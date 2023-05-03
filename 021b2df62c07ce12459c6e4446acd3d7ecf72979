@@ -16,6 +16,57 @@
       "message": "Thanks for the quick review. PTAL again!",
       "revId": "021b2df62c07ce12459c6e4446acd3d7ecf72979",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a9f418_9aba3ed1",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6143,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-05-03T18:59:02Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this still be NON_ATOMIC?",
+      "revId": "021b2df62c07ce12459c6e4446acd3d7ecf72979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e65c4e80_860f73ba",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6904,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-05-03T18:59:02Z",
+      "side": 1,
+      "message": "I think this one can be NON_ATOMIC as well.",
+      "revId": "021b2df62c07ce12459c6e4446acd3d7ecf72979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df1986ff_0e3a45e6",
+        "filename": "src/heap/remembered-set.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-05-03T18:59:02Z",
+      "side": 1,
+      "message": "Nit: Iterates over all old generation memory chunks",
+      "revId": "021b2df62c07ce12459c6e4446acd3d7ecf72979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
