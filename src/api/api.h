@@ -301,7 +301,7 @@ class HandleScopeImplementer {
         spare_(nullptr),
         last_handle_before_deferred_block_(nullptr) {}
 
-  ~HandleScopeImplementer() { DeleteArray(spare_); }
+  ~HandleScopeImplementer() { i::HandleScopeUtils::FreeBlock(spare_); }
 
   HandleScopeImplementer(const HandleScopeImplementer&) = delete;
   HandleScopeImplementer& operator=(const HandleScopeImplementer&) = delete;
@@ -341,7 +341,7 @@ class HandleScopeImplementer {
 
   void ReturnBlock(Address* block) {
     DCHECK_NOT_NULL(block);
-    if (spare_ != nullptr) DeleteArray(spare_);
+    if (spare_ != nullptr) i::HandleScopeUtils::FreeBlock(spare_);
     spare_ = block;
   }
 
@@ -369,7 +369,7 @@ class HandleScopeImplementer {
     is_microtask_context_.free();
     saved_contexts_.free();
     if (spare_ != nullptr) {
-      DeleteArray(spare_);
+      i::HandleScopeUtils::FreeBlock(spare_);
       spare_ = nullptr;
     }
     DCHECK(isolate_->thread_local_top()->CallDepthIsZero());
@@ -404,7 +404,7 @@ class HandleScopeImplementer {
   friend class PersistentHandlesScope;
 };
 
-const int kHandleBlockSize = v8::internal::KB - 2;  // fit in one page
+const int kHandleBlockSize = i::HandleScopeUtils::kHandleBlockSize;
 
 void HandleScopeImplementer::SaveContext(Context context) {
   saved_contexts_.push_back(context);
@@ -435,8 +435,7 @@ bool HandleScopeImplementer::LastEnteredContextWas(Context context) {
 // If there's a spare block, use it for growing the current scope.
 internal::Address* HandleScopeImplementer::GetSpareOrNewBlock() {
   internal::Address* block =
-      (spare_ != nullptr) ? spare_
-                          : NewArray<internal::Address>(kHandleBlockSize);
+      (spare_ != nullptr) ? spare_ : i::HandleScopeUtils::AllocateBlock();
   spare_ = nullptr;
   return block;
 }
@@ -464,7 +463,7 @@ void HandleScopeImplementer::DeleteExtensions(internal::Address* prev_limit) {
     internal::HandleScope::ZapRange(block_start, block_limit);
 #endif
     if (spare_ != nullptr) {
-      DeleteArray(spare_);
+      i::HandleScopeUtils::FreeBlock(spare_);
     }
     spare_ = block_start;
   }
