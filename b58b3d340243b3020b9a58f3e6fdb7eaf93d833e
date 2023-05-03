@@ -46,6 +46,30 @@
       },
       "revId": "b58b3d340243b3020b9a58f3e6fdb7eaf93d833e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d420ee63_03a37aa2",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-03T10:42:10Z",
+      "side": 1,
+      "message": "resolved (moved to the newer patchset)",
+      "parentUuid": "150008f6_980c8eda",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 25
+      },
+      "revId": "b58b3d340243b3020b9a58f3e6fdb7eaf93d833e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
