@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c6624c2_d97b4d84",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest-gc.wat.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-03T13:18:10Z",
+      "side": 0,
+      "message": "Both null bits are now tested by the two casts above. That should be good enough.",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 13
+      },
+      "revId": "6e5f8f10dd6a88e5276d5fcd9796d834f663692f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

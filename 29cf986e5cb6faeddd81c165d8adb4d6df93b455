@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffde1483_3ac8aad5",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2312,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-03T13:18:10Z",
+      "side": 1,
+      "message": "Obviously there was a bug in my untested code. 😊",
+      "range": {
+        "startLine": 2312,
+        "startChar": 61,
+        "endLine": 2312,
+        "endChar": 78
+      },
+      "revId": "29cf986e5cb6faeddd81c165d8adb4d6df93b455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b85318_cf725c5b",
+        "filename": "test/unittests/wasm/wasm-disassembler-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-03T13:18:10Z",
+      "side": 1,
+      "message": "Just to have some better output in case of decoding failures as I\u0027m not smart enough to modify the binary input without mistakes. 😊",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 40
+      },
+      "revId": "29cf986e5cb6faeddd81c165d8adb4d6df93b455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
