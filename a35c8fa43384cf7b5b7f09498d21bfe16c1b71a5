@@ -16,6 +16,74 @@
       "message": "@jgruber@chromium.org: Please component-review `src/deoptimizer`.\n@tebbi@chromium.org: Please component-review `src/compiler` (I realize that Jakob L is an owner, too, but I guess, it makes sense to ask you due to the turboshaft changes. 😊)",
       "revId": "a35c8fa43384cf7b5b7f09498d21bfe16c1b71a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7447ed9_155b223f",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-03T10:31:14Z",
+      "side": 1,
+      "message": "Can we ever reach this during a deopt? If not, just put an explanatory comment and UNREACHABLE() here.",
+      "revId": "a35c8fa43384cf7b5b7f09498d21bfe16c1b71a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "874da3d1_2d048228",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-03T10:31:14Z",
+      "side": 1,
+      "message": "q: Do v8/chromium tools recognize FIXME the same as \u0027TODO\u0027? I\u0027ve never seen FIXME\u0027s in V8 so I\u0027d guess not. If so, please use TODO annotations instead (in general, not just this CL).",
+      "revId": "a35c8fa43384cf7b5b7f09498d21bfe16c1b71a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be64021a_839b5296",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-03T10:31:14Z",
+      "side": 1,
+      "message": "Is this reachable?",
+      "revId": "a35c8fa43384cf7b5b7f09498d21bfe16c1b71a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f77872d1_fa1500a0",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-03T10:31:14Z",
+      "side": 1,
+      "message": "Are you certain this is safe? I probably picked GcSafeCode (instead of Code) because this method might be called during GC. The UnsafeCastToCode discards all protection.",
+      "revId": "a35c8fa43384cf7b5b7f09498d21bfe16c1b71a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
