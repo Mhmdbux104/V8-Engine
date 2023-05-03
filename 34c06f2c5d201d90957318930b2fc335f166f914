@@ -123,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc7665f_78a8015c",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3621,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-03T05:28:06Z",
+      "side": 1,
+      "message": "Nice!",
+      "parentUuid": "c5a3883c_ef6b8f32",
+      "revId": "34c06f2c5d201d90957318930b2fc335f166f914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "102d5898_5d6d0f77",
@@ -189,6 +207,24 @@
       "side": 1,
       "message": "I\u0027m not sure, I\u0027d prefer to keep it as is in this CL.",
       "parentUuid": "74849f4e_b0f4fcef",
+      "revId": "34c06f2c5d201d90957318930b2fc335f166f914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ca8dc65_c03c4fac",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-03T05:28:06Z",
+      "side": 1,
+      "message": "They appear unused besides in switch/conditions. Anyways, perfectly fine in another CL ofc, just noticed.",
+      "parentUuid": "5b603d64_a568c5ce",
       "revId": "34c06f2c5d201d90957318930b2fc335f166f914",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
