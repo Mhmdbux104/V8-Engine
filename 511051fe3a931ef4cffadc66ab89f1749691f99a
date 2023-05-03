@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54bb6e7a_35062099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-03T16:39:54Z",
+      "side": 1,
+      "message": "I cannot review the C++ magic! But definitely, LGTM!",
+      "revId": "511051fe3a931ef4cffadc66ab89f1749691f99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
