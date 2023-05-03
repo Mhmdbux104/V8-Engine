@@ -91,6 +91,7 @@ MergePointInterpreterFrameState* MergePointInterpreterFrameState::NewForLoop(
           info, merge_offset, predecessor_count, 0,
           info.zone()->NewArray<BasicBlock*>(predecessor_count),
           BasicBlockType::kLoopHeader, liveness);
+  state->loop_info_ = loop_info;
   if (loop_info->resumable()) {
     state->known_node_aspects_ =
         info.zone()->New<KnownNodeAspects>(info.zone());

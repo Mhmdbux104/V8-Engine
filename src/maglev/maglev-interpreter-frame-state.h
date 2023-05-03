@@ -599,6 +599,11 @@ class MergePointInterpreterFrameState {
 
   int merge_offset() const { return merge_offset_; }
 
+  const compiler::LoopInfo* loop_info() const {
+    DCHECK(loop_info_.has_value());
+    return loop_info_.value();
+  }
+
  private:
   // For each non-Phi value in the frame state, store its alternative
   // representations to avoid re-converting on Phi creation.
@@ -677,6 +682,8 @@ class MergePointInterpreterFrameState {
   MergePointRegisterState register_state_;
   KnownNodeAspects* known_node_aspects_ = nullptr;
   Alternatives::List* per_predecessor_alternatives_;
+
+  base::Optional<const compiler::LoopInfo*> loop_info_ = base::nullopt;
 };
 
 void InterpreterFrameState::CopyFrom(
