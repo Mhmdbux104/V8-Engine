@@ -54,6 +54,9 @@ class BytecodeArray
   inline uint16_t bytecode_age() const;
   inline void set_bytecode_age(uint16_t age);
 
+  inline uint16_t CompareExchangeBytecodeAge(uint16_t expected_age,
+                                             uint16_t new_age);
+
   inline bool HasSourcePositionTable() const;
   inline bool DidSourcePositionGenerationFail() const;
 
@@ -91,7 +94,7 @@ class BytecodeArray
 
   // Bytecode aging
   V8_EXPORT_PRIVATE bool IsOld() const;
-  V8_EXPORT_PRIVATE void MakeOlder();
+  V8_EXPORT_PRIVATE void MakeOlder(uint16_t increment = 0);
 
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic.

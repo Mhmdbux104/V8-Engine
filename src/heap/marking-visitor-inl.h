@@ -173,7 +173,7 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitBytecodeArray(
   this->VisitMapPointer(object);
   BytecodeArray::BodyDescriptor::IterateBody(map, object, size, this);
   if (!should_keep_ages_unchanged_) {
-    object.MakeOlder();
+    object.MakeOlder(time_since_last_gc_);
   }
   return size;
 }
