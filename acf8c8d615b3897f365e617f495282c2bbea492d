@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01dbecf0_30e73c49",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-03T10:53:56Z",
+      "side": 1,
+      "message": "Ah sorry this is still reachable (since it\u0027s actually about Code::instruction_stream). Let\u0027s just DCHECK that !host.has_instruction_stream.",
+      "revId": "acf8c8d615b3897f365e617f495282c2bbea492d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

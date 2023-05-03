@@ -176,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22832e8_0d667ee6",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-03T10:53:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8e78e647_207196a9",
+      "revId": "6a2bb49af8300e0a897fb384ac4c6b9cfa03dc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba2b7e56_94fde5f7",

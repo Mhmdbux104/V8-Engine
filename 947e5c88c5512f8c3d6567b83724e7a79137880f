@@ -22,6 +22,30 @@
       },
       "revId": "947e5c88c5512f8c3d6567b83724e7a79137880f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "934c4cda_1ce70599",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-03T10:53:56Z",
+      "side": 0,
+      "message": "Removal sgtm although I don\u0027t know whether there are plans to use this again soonish. Anyways, it\u0027s easy to add back if needed.",
+      "parentUuid": "1f487f93_7d1500b6",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 25
+      },
+      "revId": "947e5c88c5512f8c3d6567b83724e7a79137880f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
