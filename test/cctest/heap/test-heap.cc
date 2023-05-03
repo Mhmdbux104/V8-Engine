@@ -6215,7 +6215,7 @@ TEST(RememberedSet_InsertOnWriteBarrier) {
   }
   // Remembered sets track *slots* pages with cross-generational pointers, so
   // must have recorded three of them each exactly once.
-  CHECK_EQ(3, GetRememberedSetSize<OLD_TO_NEW>(*arr));
+  CHECK_EQ(3, GetRememberedSetSize<OLD_TO_NEW_BACKGROUND>(*arr));
 }
 
 TEST(RememberedSet_InsertInLargePage) {
@@ -6232,9 +6232,9 @@ TEST(RememberedSet_InsertInLargePage) {
   const int count = std::max(FixedArray::kMaxRegularLength + 1, 128 * KB);
   Handle<FixedArray> arr = factory->NewFixedArray(count, AllocationType::kOld);
   CHECK(heap->lo_space()->Contains(*arr));
-  CHECK_EQ(0, GetRememberedSetSize<OLD_TO_NEW>(*arr));
+  CHECK_EQ(0, GetRememberedSetSize<OLD_TO_NEW_BACKGROUND>(*arr));
 
-  // Create OLD_TO_NEW references from the large object so that the
+  // Create OLD_TO_NEW_BACKGROUND references from the large object so that the
   // corresponding slots end up in different SlotSets.
   {
     HandleScope short_lived(isolate);
@@ -6242,7 +6242,7 @@ TEST(RememberedSet_InsertInLargePage) {
     arr->set(0, *number);
     arr->set(count - 1, *number);
   }
-  CHECK_EQ(2, GetRememberedSetSize<OLD_TO_NEW>(*arr));
+  CHECK_EQ(2, GetRememberedSetSize<OLD_TO_NEW_BACKGROUND>(*arr));
 }
 
 TEST(RememberedSet_RemoveStaleOnScavenge) {
@@ -6264,7 +6264,7 @@ TEST(RememberedSet_RemoveStaleOnScavenge) {
     arr->set(1, *number);  // will be replaced with #undefined
     arr->set(2, *number);  // will be promoted into old
   }
-  CHECK_EQ(3, GetRememberedSetSize<OLD_TO_NEW>(*arr));
+  CHECK_EQ(3, GetRememberedSetSize<OLD_TO_NEW_BACKGROUND>(*arr));
 
   // Run scavenger once so the young object becomes ready for promotion on the
   // next pass.
@@ -6274,12 +6274,12 @@ TEST(RememberedSet_RemoveStaleOnScavenge) {
       Handle<FixedArrayBase>(heap->LeftTrimFixedArray(*arr, 1), isolate);
 
   // None of the actions above should have updated the remembered set.
-  CHECK_EQ(3, GetRememberedSetSize<OLD_TO_NEW>(*tail));
+  CHECK_EQ(3, GetRememberedSetSize<OLD_TO_NEW_BACKGROUND>(*tail));
 
   // Run GC to promote the remaining young object and fixup the stale entries in
   // the remembered set.
   CcTest::CollectGarbage(i::OLD_SPACE);
-  CHECK_EQ(0, GetRememberedSetSize<OLD_TO_NEW>(*tail));
+  CHECK_EQ(0, GetRememberedSetSize<OLD_TO_NEW_BACKGROUND>(*tail));
 }
 
 // The OLD_TO_OLD remembered set is created temporary by GC and is cleared at
@@ -6346,10 +6346,11 @@ TEST(RememberedSetRemoveRange) {
   slots[chunk->area_end() - kTaggedSize] = true;
 
   for (auto x : slots) {
-    RememberedSet<OLD_TO_NEW>::Insert<AccessMode::ATOMIC>(chunk, x.first);
+    RememberedSet<OLD_TO_NEW_BACKGROUND>::Insert<AccessMode::ATOMIC>(chunk,
+                                                                     x.first);
   }
 
-  RememberedSet<OLD_TO_NEW>::Iterate(
+  RememberedSet<OLD_TO_NEW_BACKGROUND>::Iterate(
       chunk,
       [&slots](MaybeObjectSlot slot) {
         CHECK(slots[slot.address()]);
@@ -6357,10 +6358,10 @@ TEST(RememberedSetRemoveRange) {
       },
       SlotSet::FREE_EMPTY_BUCKETS);
 
-  RememberedSet<OLD_TO_NEW>::RemoveRange(chunk, start, start + kTaggedSize,
-                                         SlotSet::FREE_EMPTY_BUCKETS);
+  RememberedSet<OLD_TO_NEW_BACKGROUND>::RemoveRange(
+      chunk, start, start + kTaggedSize, SlotSet::FREE_EMPTY_BUCKETS);
   slots[start] = false;
-  RememberedSet<OLD_TO_NEW>::Iterate(
+  RememberedSet<OLD_TO_NEW_BACKGROUND>::Iterate(
       chunk,
       [&slots](MaybeObjectSlot slot) {
         CHECK(slots[slot.address()]);
@@ -6368,12 +6369,12 @@ TEST(RememberedSetRemoveRange) {
       },
       SlotSet::FREE_EMPTY_BUCKETS);
 
-  RememberedSet<OLD_TO_NEW>::RemoveRange(chunk, start + kTaggedSize,
-                                         start + Page::kPageSize,
-                                         SlotSet::FREE_EMPTY_BUCKETS);
+  RememberedSet<OLD_TO_NEW_BACKGROUND>::RemoveRange(
+      chunk, start + kTaggedSize, start + Page::kPageSize,
+      SlotSet::FREE_EMPTY_BUCKETS);
   slots[start + kTaggedSize] = false;
   slots[start + Page::kPageSize - kTaggedSize] = false;
-  RememberedSet<OLD_TO_NEW>::Iterate(
+  RememberedSet<OLD_TO_NEW_BACKGROUND>::Iterate(
       chunk,
       [&slots](MaybeObjectSlot slot) {
         CHECK(slots[slot.address()]);
@@ -6381,11 +6382,11 @@ TEST(RememberedSetRemoveRange) {
       },
       SlotSet::FREE_EMPTY_BUCKETS);
 
-  RememberedSet<OLD_TO_NEW>::RemoveRange(chunk, start,
-                                         start + Page::kPageSize + kTaggedSize,
-                                         SlotSet::FREE_EMPTY_BUCKETS);
+  RememberedSet<OLD_TO_NEW_BACKGROUND>::RemoveRange(
+      chunk, start, start + Page::kPageSize + kTaggedSize,
+      SlotSet::FREE_EMPTY_BUCKETS);
   slots[start + Page::kPageSize] = false;
-  RememberedSet<OLD_TO_NEW>::Iterate(
+  RememberedSet<OLD_TO_NEW_BACKGROUND>::Iterate(
       chunk,
       [&slots](MaybeObjectSlot slot) {
         CHECK(slots[slot.address()]);
@@ -6393,11 +6394,11 @@ TEST(RememberedSetRemoveRange) {
       },
       SlotSet::FREE_EMPTY_BUCKETS);
 
-  RememberedSet<OLD_TO_NEW>::RemoveRange(chunk, chunk->area_end() - kTaggedSize,
-                                         chunk->area_end(),
-                                         SlotSet::FREE_EMPTY_BUCKETS);
+  RememberedSet<OLD_TO_NEW_BACKGROUND>::RemoveRange(
+      chunk, chunk->area_end() - kTaggedSize, chunk->area_end(),
+      SlotSet::FREE_EMPTY_BUCKETS);
   slots[chunk->area_end() - kTaggedSize] = false;
-  RememberedSet<OLD_TO_NEW>::Iterate(
+  RememberedSet<OLD_TO_NEW_BACKGROUND>::Iterate(
       chunk,
       [&slots](MaybeObjectSlot slot) {
         CHECK(slots[slot.address()]);
