@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75295f51_0fd6390f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-03T12:13:58Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "a362e5b83485b22d18133c8c1f8e91640a0a1fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aea2d2d4_f6064852",
@@ -14,6 +31,30 @@
       "writtenOn": "2023-05-02T19:16:01Z",
       "side": 1,
       "message": "Not sure if this is always true in test code...",
+      "range": {
+        "startLine": 317,
+        "startChar": 8,
+        "endLine": 317,
+        "endChar": 62
+      },
+      "revId": "a362e5b83485b22d18133c8c1f8e91640a0a1fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ae8d58c_a991fcca",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-03T12:13:58Z",
+      "side": 1,
+      "message": "We\u0027ll see what the try bots say...",
+      "parentUuid": "aea2d2d4_f6064852",
       "range": {
         "startLine": 317,
         "startChar": 8,
@@ -42,6 +83,76 @@
         "startChar": 0,
         "endLine": 1005,
         "endChar": 71
+      },
+      "revId": "a362e5b83485b22d18133c8c1f8e91640a0a1fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac259781_7e9e8bac",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-03T12:13:58Z",
+      "side": 1,
+      "message": "You\u0027d have to expose it on the public API... better to keep that snippet here, I guess.",
+      "parentUuid": "74b107a0_590c9f80",
+      "range": {
+        "startLine": 1003,
+        "startChar": 0,
+        "endLine": 1005,
+        "endChar": 71
+      },
+      "revId": "a362e5b83485b22d18133c8c1f8e91640a0a1fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e4a368_2bd1e747",
+        "filename": "src/profiler/interpreted-functions-registry.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-03T12:13:58Z",
+      "side": 1,
+      "message": "nit: I don\u0027t feel strongly about it, but fwiw, I wouldn\u0027t have handlified this. I would have put a `DisallowHeapAllocation no_gc;` at the top of the function, and then just used `Code code \u003d abstract_code-\u003eGetCode();` here.\n(One might argue that it\u0027s good practice to write handlified code by default, and only skip handlification when the performance difference matters. OTOH one might also make a \"thousand papercuts\" argument and conclude that all code that can be unhandlified should be unhandlified. The existence of arguments in both directions is why I don\u0027t feel strongly about it.)",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "a362e5b83485b22d18133c8c1f8e91640a0a1fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fafcbd21_f9c61081",
+        "filename": "src/profiler/interpreted-functions-registry.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-03T12:13:58Z",
+      "side": 1,
+      "message": "nit: `UNREACHABLE()`",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 15
       },
       "revId": "a362e5b83485b22d18133c8c1f8e91640a0a1fef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
