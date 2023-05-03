@@ -2398,6 +2398,7 @@ DEFINE_BOOL(win64_unwinding_info, true, "Enable unwinding info for Windows/x64")
 DEFINE_BOOL(interpreted_frames_native_stack, false,
             "Show interpreted frames on the native stack (useful for external "
             "profilers).")
+DEFINE_NEG_IMPLICATION(interpreted_frames_native_stack, compact_code_space)
 
 #if defined(V8_OS_WIN) && defined(V8_ENABLE_ETW_STACK_WALKING)
 DEFINE_BOOL(enable_etw_stack_walking, false,
