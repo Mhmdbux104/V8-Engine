@@ -51,6 +51,24 @@
       "parentUuid": "99e0df07_efb61bb6",
       "revId": "b1dfab585914cc123a2dd0435919c39ac7ba6e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52640bec_ad77267a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525144
+      },
+      "writtenOn": "2023-05-03T11:52:54Z",
+      "side": 1,
+      "message": "Sorry forgot to link the approval bug, https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1441887#c5.",
+      "parentUuid": "fd9f66c4_d4768941",
+      "revId": "b1dfab585914cc123a2dd0435919c39ac7ba6e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
