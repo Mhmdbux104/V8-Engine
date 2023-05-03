@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48d9b8a_f98ed0c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2023-05-03T09:14:25Z",
+      "side": 1,
+      "message": "Camillo would be a better reviewer imo.",
+      "revId": "52f38174546c12aaae75d1cee6aef9f826bd7308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
