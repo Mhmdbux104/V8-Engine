@@ -22,6 +22,30 @@
       },
       "revId": "c2c5a46af6fa6c7d16172e494a7bb71ff3059de3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e18a31_61c4eb31",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-03T12:24:11Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "82184531_51a3f256",
+      "range": {
+        "startLine": 716,
+        "startChar": 0,
+        "endLine": 717,
+        "endChar": 35
+      },
+      "revId": "c2c5a46af6fa6c7d16172e494a7bb71ff3059de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

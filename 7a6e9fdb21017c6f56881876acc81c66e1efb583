@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf5fc26_0cb7b035",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-03T12:24:11Z",
+      "side": 1,
+      "message": "Resolving now as the `Generate()` decoding part is now shared. `GenerateCallToTrap` is target-specific though, so it can\u0027t be fully shared.",
+      "parentUuid": "65877e2a_e4bdf9b4",
+      "range": {
+        "startLine": 441,
+        "startChar": 6,
+        "endLine": 441,
+        "endChar": 23
+      },
+      "revId": "7a6e9fdb21017c6f56881876acc81c66e1efb583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3611c6d_61c07ea3",

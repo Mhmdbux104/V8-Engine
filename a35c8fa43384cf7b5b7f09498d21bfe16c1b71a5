@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3d9612d_6df47628",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-03T12:24:11Z",
+      "side": 1,
+      "message": "It\u0027s only reachable from `Builtins::Generate_DeoptimizationEntry_Eager` and `Builtins::Generate_DeoptimizationEntry_Lazy`, so I\u0027d claim it\u0027s unreachable as we won\u0027t have inlined wasm on the call stack at any real deopt point.\nCalling `FATAL` now as it allows to put an error message.",
+      "parentUuid": "d7447ed9_155b223f",
+      "revId": "a35c8fa43384cf7b5b7f09498d21bfe16c1b71a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "874da3d1_2d048228",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-05-03T10:31:14Z",
       "side": 1,
       "message": "q: Do v8/chromium tools recognize FIXME the same as \u0027TODO\u0027? I\u0027ve never seen FIXME\u0027s in V8 so I\u0027d guess not. If so, please use TODO annotations instead (in general, not just this CL).",
+      "revId": "a35c8fa43384cf7b5b7f09498d21bfe16c1b71a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e9a337_bc60f200",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-03T12:24:11Z",
+      "side": 1,
+      "message": "Not sure, the idea is that `FIXME`s should be addressed before merging.",
+      "parentUuid": "874da3d1_2d048228",
       "revId": "a35c8fa43384cf7b5b7f09498d21bfe16c1b71a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89a85538_f1fb0176",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-03T12:24:11Z",
+      "side": 1,
+      "message": "Yes, it\u0027s used during stack trace (frame summary) creation. Actually, when I wrote this `FIXME`, the issue was that I didn\u0027t know how to test, however now I realize that if I set it to any other value, I\u0027ll hit `DCHECK`s later on when creating the frame summary. So this seems to be correct.",
+      "parentUuid": "be64021a_839b5296",
+      "revId": "a35c8fa43384cf7b5b7f09498d21bfe16c1b71a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f77872d1_fa1500a0",
@@ -82,6 +136,47 @@
       "writtenOn": "2023-05-03T10:31:14Z",
       "side": 1,
       "message": "Are you certain this is safe? I probably picked GcSafeCode (instead of Code) because this method might be called during GC. The UnsafeCastToCode discards all protection.",
+      "revId": "a35c8fa43384cf7b5b7f09498d21bfe16c1b71a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0a7b769_18729345",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-03T12:24:11Z",
+      "side": 1,
+      "message": "I\u0027m unsure, however, this gets called in many other `Summarize` methods, too, e.g. `CommonFrameWithJSLinkage::Summarize`: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/frames.cc;l\u003d1748\nAlso, `LookupCode` does the same (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/frames.cc;l\u003d578)\nSo, I don\u0027t fully understand what could potentially be unsafe here that wouldn\u0027t be unsafe in the other locations.",
+      "parentUuid": "f77872d1_fa1500a0",
+      "revId": "a35c8fa43384cf7b5b7f09498d21bfe16c1b71a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "667bbb73_0751682e",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining-stacktrace-api.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-03T12:24:11Z",
+      "side": 1,
+      "message": "Removing the `FIXME`s here as the behavior is unrelated to the change. This test only ensures that the behavior for the new feature is the same as for existing code (liftoff / turbofan without cross-language inlining).\nIf it makes sense or not (e.g. that `getTypeName` returns `null`), is outside of my expertise. 😊",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 14
+      },
       "revId": "a35c8fa43384cf7b5b7f09498d21bfe16c1b71a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
