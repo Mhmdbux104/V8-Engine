@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97975d17_8a49c7d6",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-04T09:22:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dceec6a_6f819c40",
+      "range": {
+        "startLine": 311,
+        "startChar": 9,
+        "endLine": 311,
+        "endChar": 18
+      },
+      "revId": "ee9fe521bc6fc40bc264469d1b6a76c3fed04b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "453998bf_1fd18e4f",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-05-04T07:49:42Z",
       "side": 1,
       "message": "nit: This method in practice has nothing to do with the remembered sets. I think it will be a better fit under `Heap` for example.",
+      "range": {
+        "startLine": 90,
+        "startChar": 14,
+        "endLine": 90,
+        "endChar": 36
+      },
+      "revId": "ee9fe521bc6fc40bc264469d1b6a76c3fed04b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28731970_1380e50d",
+        "filename": "src/heap/remembered-set.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-04T09:22:08Z",
+      "side": 1,
+      "message": "Yeah, I don\u0027t know the best place for this. I\u0027ll let there for now. Please feel free to move to whatever fits best later. (Maybe OldSpace, maybe heap...)",
+      "parentUuid": "453998bf_1fd18e4f",
       "range": {
         "startLine": 90,
         "startChar": 14,

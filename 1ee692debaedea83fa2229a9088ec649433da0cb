@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e0b53e7_37ca5667",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4960,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-04T09:22:08Z",
+      "side": 1,
+      "message": "Fair, I think I only did this because of ATOMIC. But Since you suggested we can run NON_ATOMIC here. I can merge them.",
+      "parentUuid": "62736a0c_d1df75c3",
+      "range": {
+        "startLine": 4960,
+        "startChar": 7,
+        "endLine": 4960,
+        "endChar": 46
+      },
+      "revId": "1ee692debaedea83fa2229a9088ec649433da0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92d75869_190daffa",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-05-04T07:49:42Z",
       "side": 1,
       "message": "This method is only called during the atomic pause of the GC when (my understanding is) there should be no concurrent access from the compiler. It should be safe to use NON_ATOMIC here.",
+      "range": {
+        "startLine": 4961,
+        "startChar": 60,
+        "endLine": 4961,
+        "endChar": 66
+      },
+      "revId": "1ee692debaedea83fa2229a9088ec649433da0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58778d4a_d19add45",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4961,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-04T09:22:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92d75869_190daffa",
       "range": {
         "startLine": 4961,
         "startChar": 60,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "927c161d_bbe9941b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4982,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-04T09:22:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c32bf634_6e2c170d",
+      "range": {
+        "startLine": 4982,
+        "startChar": 41,
+        "endLine": 4982,
+        "endChar": 51
+      },
+      "revId": "1ee692debaedea83fa2229a9088ec649433da0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d0b6043_1adc8c85",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fddd2f26_247d982b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5060,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-04T09:22:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d0b6043_1adc8c85",
+      "range": {
+        "startLine": 5060,
+        "startChar": 52,
+        "endLine": 5060,
+        "endChar": 63
+      },
+      "revId": "1ee692debaedea83fa2229a9088ec649433da0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "156d4dca_cd102537",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-05-04T07:49:42Z",
       "side": 1,
       "message": "Isn\u0027t this one redundant since the typed set is always empty/null?",
+      "range": {
+        "startLine": 5316,
+        "startChar": 40,
+        "endLine": 5316,
+        "endChar": 56
+      },
+      "revId": "1ee692debaedea83fa2229a9088ec649433da0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b61186_d0505ff1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5316,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-04T09:22:08Z",
+      "side": 1,
+      "message": "Fair. Done.",
+      "parentUuid": "156d4dca_cd102537",
       "range": {
         "startLine": 5316,
         "startChar": 40,
