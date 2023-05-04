@@ -16,6 +16,52 @@
       "message": "PTAL! Wip for arity\u003d1.",
       "revId": "b14b4ed12fd201d5ed010270d53d5e944c3a164d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "262b6979_b68bedc9",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6162,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-04T13:59:41Z",
+      "side": 1,
+      "message": "what if elements_kind is DOUBLE?",
+      "range": {
+        "startLine": 6162,
+        "startChar": 39,
+        "endLine": 6162,
+        "endChar": 48
+      },
+      "revId": "b14b4ed12fd201d5ed010270d53d5e944c3a164d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fbfe978_e912e487",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6166,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-04T13:59:41Z",
+      "side": 1,
+      "message": "also here, and also for elements_kind SMI we need smi checks",
+      "range": {
+        "startLine": 6166,
+        "startChar": 38,
+        "endLine": 6166,
+        "endChar": 39
+      },
+      "revId": "b14b4ed12fd201d5ed010270d53d5e944c3a164d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
