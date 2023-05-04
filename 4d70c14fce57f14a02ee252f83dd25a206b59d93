@@ -51,6 +51,24 @@
       "parentUuid": "9889124f_87f5d812",
       "revId": "4d70c14fce57f14a02ee252f83dd25a206b59d93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed6e9a6b_c63f7b8f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7673,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-05-04T11:56:59Z",
+      "side": 1,
+      "message": "The new `PositiveSmiToWord32` need to do `Word32Shr`, but given that Turbofan can do special optimization to [`Word32SarShiftOutZeros`](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/machine-operator-reducer.cc;l\u003d1650), we might need to implement it by `Word32ShrShiftOutZeros`. Is this correct?",
+      "parentUuid": "d06feaf1_7665baa2",
+      "revId": "4d70c14fce57f14a02ee252f83dd25a206b59d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
