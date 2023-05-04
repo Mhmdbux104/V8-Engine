@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a00e0ecf_894bb822",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-04T15:05:18Z",
+      "side": 0,
+      "message": "done.\n\n\u003e Do we have any other mechanism in place that ensure that we don\u0027t accidentally have PKU write permissions when executing JS code?\n\nIsn\u0027t the DCHECK below checking this too?\n\nEventually though we want to disable the support for nested scopes and have all scopes fine-grained right where the write is happening. It would be hard to accidentally keep the write permissions at that point",
+      "parentUuid": "22905589_5404eb4f",
+      "revId": "9fb114888030388d3b7b1a1a14a04bf83de1f03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ad93188_ca31b41f",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 5

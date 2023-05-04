@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0cf2cfa2_bd988910",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-04T15:05:18Z",
+      "side": 1,
+      "message": "Yes, this will be replaced with validation before the writes.\nThe reason we want to remove this is that we need to keep the code that runs with pkey write access to a minimum. The more data we tag, the more often we need to switch into pkey mode and every write to pkey memory and every pointer use (where the pointer doesn’t live in pkey memory) needs to be validated too.\nFor code creation, we want to perform the validation together in a single step when the code gets copied into executable memory.",
+      "parentUuid": "de8ee758_6e0fb952",
+      "revId": "0d097c551cea449eb8a5a2c7d19811a56fc61759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6d751a1_9bb2f3e2",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-04T11:02:46Z",
       "side": 1,
       "message": "Please wrap lines at 72 characters (see http://go/chromium-commit-messages).",
+      "revId": "0d097c551cea449eb8a5a2c7d19811a56fc61759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d132e2e_6910964c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-04T15:05:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6d751a1_9bb2f3e2",
       "revId": "0d097c551cea449eb8a5a2c7d19811a56fc61759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,30 @@
       "writtenOn": "2023-05-04T11:02:46Z",
       "side": 1,
       "message": "Another left-over comment.",
+      "range": {
+        "startLine": 1505,
+        "startChar": 0,
+        "endLine": 1506,
+        "endChar": 27
+      },
+      "revId": "0d097c551cea449eb8a5a2c7d19811a56fc61759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0fbf77_ece2039a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1506,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-04T15:05:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c8aeec6_d3a1996d",
       "range": {
         "startLine": 1505,
         "startChar": 0,
@@ -94,6 +154,24 @@
       "writtenOn": "2023-05-04T11:02:46Z",
       "side": 1,
       "message": "Is this block needed? All that\u0027s outside the block is the `FlushInstructionCache`. How dangerous would it be to have that inside the `CodeSpaceWriteScope`?",
+      "revId": "0d097c551cea449eb8a5a2c7d19811a56fc61759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86e84fdb_de34dfdf",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-04T15:05:18Z",
+      "side": 1,
+      "message": "yeah, that seems fine. Removed the block",
+      "parentUuid": "d2d13525_ca1d4bbf",
       "revId": "0d097c551cea449eb8a5a2c7d19811a56fc61759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
