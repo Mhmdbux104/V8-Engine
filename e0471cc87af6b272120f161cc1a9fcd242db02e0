@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a570b27_a7e6e587",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-05-04T05:27:47Z",
+      "side": 1,
+      "message": "\u003e Maybe I am missing some context here, but I\u0027m not sure what \"gathering\" is\n\n\"Gather\" means pack two nodes forcibly, base on instruction `vperm2f128` on x64, it can merge 2 128 vectors into a new 256 one.\n\nFor example, if we have two trees, most of nodes can be packed, but a few nodes can not be naturally packed, like incontiguous 128 loads. With out the support of \"gather\", we have to give up the re-vectorization of these trees. However, if we force those incontiguous 128 loads merge their corresponding xmm registers into a new ymm register, we can revec these trees. \n\nHowever, gather will introduce extra overheads (from the extra vperm2f128 instructions). We can roughly estimate if the benefit from revec is larger than the cost of `gather` in `Revectorizer::DecideVectorize`. If so, we should gather those nodes and go on the revec phase.\n\n\u003e and it doesn\u0027t seem to be used yet.\n\nYes, we don\u0027t use it yet because the patch [1] to judge if two stores/loads are contiguous is not landed yet. \n\n\u003e The permutation instruction LGTM, so I think we could already land that. Could you split the gathering logic in a separate CL and add a test for it?\n\nSure, I will do that.\n\n\n[1] https://chromium-review.googlesource.com/c/v8/v8/+/4290927",
+      "parentUuid": "6d3b3a5e_f0f700d7",
+      "revId": "e0471cc87af6b272120f161cc1a9fcd242db02e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7df3c78f_15052193",
