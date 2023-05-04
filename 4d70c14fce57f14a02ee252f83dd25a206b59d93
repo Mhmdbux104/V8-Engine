@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d46fa215_238ec73e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-05-04T09:24:05Z",
+      "side": 1,
+      "message": "PTAL, thanks!",
+      "revId": "4d70c14fce57f14a02ee252f83dd25a206b59d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9889124f_87f5d812",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7673,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-05-04T09:24:05Z",
+      "side": 1,
+      "message": "Current `LoadAndUntagFixedArrayBaseLengthAsUint32` will use `Word32SarShiftOutZeros` to untag smi so there will be suboptimal code like: `Word32Shr(Word32Sar(length, 1), 1)`\n\nTo fully optimize this, we might need a new opcode `Word32ShrShiftOutZeros`, do you think it worth the complexity?",
+      "revId": "4d70c14fce57f14a02ee252f83dd25a206b59d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
