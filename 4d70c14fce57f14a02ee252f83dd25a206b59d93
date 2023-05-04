@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71120896_a6e6c0ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-04T14:38:11Z",
+      "side": 1,
+      "message": "Tobias, WDYT about introducing `Word32ShrShiftOutZeros` ? see discussion in the comment",
+      "revId": "4d70c14fce57f14a02ee252f83dd25a206b59d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9889124f_87f5d812",
@@ -67,6 +84,24 @@
       "side": 1,
       "message": "The new `PositiveSmiToWord32` need to do `Word32Shr`, but given that Turbofan can do special optimization to [`Word32SarShiftOutZeros`](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/machine-operator-reducer.cc;l\u003d1650), we might need to implement it by `Word32ShrShiftOutZeros`. Is this correct?",
       "parentUuid": "d06feaf1_7665baa2",
+      "revId": "4d70c14fce57f14a02ee252f83dd25a206b59d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba55093_4ac0c5f5",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7673,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-04T14:38:11Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I misread the original question.\n\nGiven that `number_string_cache_length` is a positive even value \u003c\u003d `MaxNumberToStringCacheSize()` we could have used `Word32SarShiftOutZeros` here too instead of `Word32Shr` and check if TurboFan is able to combine two `Word32SarShiftOutZeros` into one.\n\nBTW, I\u0027ve just realized that `Word32SarShiftOutZeros` was introduced specifically for making `LoadAndUntagFixedArrayBaseLength` better.\nI\u0027m not sure whether it\u0027s worth introducing `Word32ShrShiftOutZeros` or maybe replacing the existing `Word32SarShiftOutZeros` with the Shr version. \n\nTobias, WDYT?",
+      "parentUuid": "ed6e9a6b_c63f7b8f",
       "revId": "4d70c14fce57f14a02ee252f83dd25a206b59d93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
