@@ -39,8 +39,8 @@ function test() {
   charat_str[1] = "0123456789ABCDEF";
   for (var i = 0; i < 6; i++) charat_str[1] += charat_str[1];
   try {  // String can only be externalized once
-    externalizeString(charat_str[0], false);
-    externalizeString(charat_str[1], true);
+    externalizeString(charat_str[0]);
+    externalizeString(charat_str[1]);
   } catch (ex) { }
   charat_str[2] = charat_str[0].slice(0, -1);
   charat_str[3] = charat_str[1].slice(0, -1);
