@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feff8b36_a24a0053",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 5
+      },
+      "lineNbr": 1990,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-04T06:45:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f2f3870_f0545bba",
+      "range": {
+        "startLine": 1990,
+        "startChar": 37,
+        "endLine": 1990,
+        "endChar": 47
+      },
+      "revId": "0b56cf3850a866597aa7f623717b7cf30bef368a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0542479f_3124c11a",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-03T16:13:02Z",
       "side": 1,
       "message": "Fixed in https://chromium-review.googlesource.com/c/v8/v8/+/4502590",
+      "range": {
+        "startLine": 1996,
+        "startChar": 38,
+        "endLine": 1996,
+        "endChar": 47
+      },
+      "revId": "0b56cf3850a866597aa7f623717b7cf30bef368a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1a08453_03cea0b4",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 5
+      },
+      "lineNbr": 1996,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-04T06:45:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0542479f_3124c11a",
       "range": {
         "startLine": 1996,
         "startChar": 38,
