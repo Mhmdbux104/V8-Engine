@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95282202_75935845",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-05-04T09:20:06Z",
+      "side": 1,
+      "message": "Thanks! :)",
+      "revId": "7600c956208e9e9e14e8546f68c9269f9649cac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f551bb53_25860e14",
@@ -65,6 +82,24 @@
       "writtenOn": "2023-05-04T08:47:11Z",
       "side": 1,
       "message": "nit: We *could* use `std::logical_not` here instead of this lambda. It is a little bit more cryptic, but also kind of reads nice here.",
+      "revId": "7600c956208e9e9e14e8546f68c9269f9649cac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cefa0c0_12d37309",
+        "filename": "src/utils/sparse-bit-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-05-04T09:20:06Z",
+      "side": 1,
+      "message": "Ha, I considered it as well, but then decided against it, since I felt the lambda is a bit more explicit. Since it\u0027s just a nit, I would leave it as-is.",
+      "parentUuid": "f551bb53_25860e14",
       "revId": "7600c956208e9e9e14e8546f68c9269f9649cac8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
