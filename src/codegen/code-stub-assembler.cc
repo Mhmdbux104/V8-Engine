@@ -901,6 +901,25 @@ TNode<IntPtrT> CodeStubAssembler::SmiUntag(TNode<Smi> value) {
   return Signed(WordSarShiftOutZeros(raw_bits, SmiShiftBitsConstant()));
 }
 
+TNode<UintPtrT> CodeStubAssembler::SmiUntagAssumeUnsigned(TNode<Smi> value) {
+  intptr_t constant_value;
+  if (TryToIntPtrConstant(value, &constant_value)) {
+    DCHECK_GE(constant_value, 0);
+    return ChangeUint32ToWord(Uint32Constant(static_cast<uint32_t>(
+        constant_value >> (kSmiShiftSize + kSmiTagSize))));
+  }
+  TNode<IntPtrT> raw_bits = BitcastTaggedToWordForTagAndSmiBits(value);
+  if (COMPRESS_POINTERS_BOOL) {
+    // Clear the upper half using zero-extension.
+    TNode<Int32T> tagged_value = TruncateIntPtrToInt32(raw_bits);
+    CSA_DCHECK(this, Int32GreaterThanOrEqual(tagged_value, Int32Constant(0)));
+    return ChangeUint32ToWord(
+        Word32SarShiftOutZeros(tagged_value, SmiShiftBitsConstant32()));
+  }
+  CSA_DCHECK(this, IntPtrGreaterThanOrEqual(raw_bits, IntPtrConstant(0)));
+  return Unsigned(WordSarShiftOutZeros(raw_bits, SmiShiftBitsConstant()));
+}
+
 TNode<Int32T> CodeStubAssembler::SmiToInt32(TNode<Smi> value) {
   if (COMPRESS_POINTERS_BOOL) {
     return Signed(Word32SarShiftOutZeros(
@@ -2006,7 +2025,13 @@ TNode<Smi> CodeStubAssembler::LoadWeakFixedArrayLength(
 
 TNode<IntPtrT> CodeStubAssembler::LoadAndUntagWeakFixedArrayLength(
     TNode<WeakFixedArray> array) {
-  return LoadAndUntagObjectField(array, WeakFixedArray::kLengthOffset);
+  return ChangeUint32ToIntPtr(LoadAndUntagWeakFixedArrayLengthAsUint32(array));
+}
+
+TNode<Uint32T> CodeStubAssembler::LoadAndUntagWeakFixedArrayLengthAsUint32(
+    TNode<WeakFixedArray> array) {
+  return ToUint32(
+      LoadAndUntagToWord32ObjectField(array, WeakFixedArray::kLengthOffset));
 }
 
 TNode<Int32T> CodeStubAssembler::LoadNumberOfDescriptors(
@@ -9371,9 +9396,9 @@ TNode<Uint32T> CodeStubAssembler::NumberOfEntries<DescriptorArray>(
 template <>
 TNode<Uint32T> CodeStubAssembler::NumberOfEntries<TransitionArray>(
     TNode<TransitionArray> transitions) {
-  TNode<IntPtrT> length = LoadAndUntagWeakFixedArrayLength(transitions);
+  TNode<Uint32T> length = LoadAndUntagWeakFixedArrayLengthAsUint32(transitions);
   return Select<Uint32T>(
-      UintPtrLessThan(length, IntPtrConstant(TransitionArray::kFirstIndex)),
+      Uint32LessThan(length, Uint32Constant(TransitionArray::kFirstIndex)),
       [=] { return Unsigned(Int32Constant(0)); },
       [=] {
         return Unsigned(LoadAndUntagToWord32ArrayElement(

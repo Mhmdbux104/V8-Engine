@@ -598,6 +598,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Smi> SmiTag(TNode<IntPtrT> value);
   // Untag a Smi value as an IntPtr.
   TNode<IntPtrT> SmiUntag(TNode<Smi> value);
+  // Untag a Smi value as an UintPtr.
+  TNode<UintPtrT> SmiUntagAssumeUnsigned(TNode<Smi> value);
 
   // Smi conversions.
   TNode<Float64T> SmiToFloat64(TNode<Smi> value);
@@ -605,6 +607,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Smi> SmiFromInt32(TNode<Int32T> value);
   TNode<Smi> SmiFromUint32(TNode<Uint32T> value);
   TNode<IntPtrT> SmiToIntPtr(TNode<Smi> value) { return SmiUntag(value); }
+  TNode<UintPtrT> SmiToUintPtr(TNode<Smi> value) {
+    return SmiUntagAssumeUnsigned(value);
+  }
   TNode<Int32T> SmiToInt32(TNode<Smi> value);
 
   // Smi operations.
@@ -1386,9 +1391,13 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Smi> LoadFixedArrayBaseLength(TNode<FixedArrayBase> array);
   // Load the length of a fixed array base instance.
   TNode<IntPtrT> LoadAndUntagFixedArrayBaseLength(TNode<FixedArrayBase> array);
+  TNode<Uint32T> LoadAndUntagFixedArrayBaseLengthAsUint32(
+      TNode<FixedArrayBase> array);
   // Load the length of a WeakFixedArray.
   TNode<Smi> LoadWeakFixedArrayLength(TNode<WeakFixedArray> array);
   TNode<IntPtrT> LoadAndUntagWeakFixedArrayLength(TNode<WeakFixedArray> array);
+  TNode<Uint32T> LoadAndUntagWeakFixedArrayLengthAsUint32(
+      TNode<WeakFixedArray> array);
   // Load the number of descriptors in DescriptorArray.
   TNode<Int32T> LoadNumberOfDescriptors(TNode<DescriptorArray> array);
   // Load the number of own descriptors of a map.
@@ -2844,6 +2853,18 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // 2^32-1, inclusive.
   // ES#sec-touint32
   TNode<Number> ToUint32(TNode<Context> context, TNode<Object> input);
+
+  // Bitcast positive |input| to uint32 value.
+  TNode<Uint32T> ToUint32(TNode<Int32T> input) {
+    CSA_DCHECK(this, Int32GreaterThanOrEqual(input, Int32Constant(0)));
+    return UncheckedCast<Uint32T>(input);
+  }
+
+  // No-op on 32-bit, otherwise zero extend.
+  TNode<IntPtrT> ChangeUint32ToIntPtr(TNode<Word32T> input) {
+    CSA_DCHECK(this, Int32GreaterThanOrEqual(Signed(input), Int32Constant(0)));
+    return Signed(ChangeUint32ToWord(input));
+  }
 
   // Convert any object to a String.
   TNode<String> ToString_Inline(TNode<Context> context, TNode<Object> input);
