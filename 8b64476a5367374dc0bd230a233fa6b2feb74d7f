@@ -50,6 +50,24 @@
       "message": "I guess we could use Page everywhere in LiveObjectVisitor if we would branch here for large pages already and have `VisitMarkedObjects....` only operate on regular pages.",
       "revId": "8b64476a5367374dc0bd230a233fa6b2feb74d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3cc774d_a2598a68",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4327,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-04T12:09:52Z",
+      "side": 1,
+      "message": "Done: I only added the branch now where we need it on the caller side.",
+      "parentUuid": "21dc1180_80290d2f",
+      "revId": "8b64476a5367374dc0bd230a233fa6b2feb74d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
