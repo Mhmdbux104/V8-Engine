@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08348205_6938efb6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5953,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-04T07:49:42Z",
+      "side": 0,
+      "message": "Should be fine to keep this iteration NON_ATOMIC imo since the compiler should never touch it when this code is executed.",
+      "range": {
+        "startLine": 5953,
+        "startChar": 53,
+        "endLine": 5953,
+        "endChar": 63
+      },
+      "revId": "981aa47fb870e9c532ad331bcafff938b977a77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

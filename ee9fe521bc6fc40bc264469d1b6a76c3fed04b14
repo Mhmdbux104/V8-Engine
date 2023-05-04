@@ -37,6 +37,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4dceec6a_6f819c40",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-04T07:49:42Z",
+      "side": 1,
+      "message": "nit: DCHECK that `typed_slot_set_[OLD_TO_NEW_BACKGROUND]` is empty.",
+      "range": {
+        "startLine": 311,
+        "startChar": 9,
+        "endLine": 311,
+        "endChar": 18
+      },
+      "revId": "ee9fe521bc6fc40bc264469d1b6a76c3fed04b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "453998bf_1fd18e4f",
+        "filename": "src/heap/remembered-set.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-04T07:49:42Z",
+      "side": 1,
+      "message": "nit: This method in practice has nothing to do with the remembered sets. I think it will be a better fit under `Heap` for example.",
+      "range": {
+        "startLine": 90,
+        "startChar": 14,
+        "endLine": 90,
+        "endChar": 36
+      },
+      "revId": "ee9fe521bc6fc40bc264469d1b6a76c3fed04b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "321255ae_ffad5751",
         "filename": "src/heap/scavenger.cc",
         "patchSetId": 12

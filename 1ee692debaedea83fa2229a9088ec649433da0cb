@@ -16,6 +16,121 @@
       "message": "Thanks!",
       "revId": "1ee692debaedea83fa2229a9088ec649433da0cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62736a0c_d1df75c3",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4960,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-04T07:49:42Z",
+      "side": 1,
+      "message": "nit: Other than the slot set type and access mode, this method is identical to `UpdateUntypedOldToNewPointers` above. I think we can merge them by e.g. templatizing the method and avoid code duplication.",
+      "range": {
+        "startLine": 4960,
+        "startChar": 7,
+        "endLine": 4960,
+        "endChar": 46
+      },
+      "revId": "1ee692debaedea83fa2229a9088ec649433da0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92d75869_190daffa",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4961,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-04T07:49:42Z",
+      "side": 1,
+      "message": "This method is only called during the atomic pause of the GC when (my understanding is) there should be no concurrent access from the compiler. It should be safe to use NON_ATOMIC here.",
+      "range": {
+        "startLine": 4961,
+        "startChar": 60,
+        "endLine": 4961,
+        "endChar": 66
+      },
+      "revId": "1ee692debaedea83fa2229a9088ec649433da0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c32bf634_6e2c170d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4982,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-04T07:49:42Z",
+      "side": 1,
+      "message": "OLD_TO_NEW_BACKGROUND",
+      "range": {
+        "startLine": 4982,
+        "startChar": 41,
+        "endLine": 4982,
+        "endChar": 51
+      },
+      "revId": "1ee692debaedea83fa2229a9088ec649433da0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d0b6043_1adc8c85",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5060,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-04T07:49:42Z",
+      "side": 1,
+      "message": "DCHECK that the background set is null?",
+      "range": {
+        "startLine": 5060,
+        "startChar": 52,
+        "endLine": 5060,
+        "endChar": 63
+      },
+      "revId": "1ee692debaedea83fa2229a9088ec649433da0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "156d4dca_cd102537",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5316,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-04T07:49:42Z",
+      "side": 1,
+      "message": "Isn\u0027t this one redundant since the typed set is always empty/null?",
+      "range": {
+        "startLine": 5316,
+        "startChar": 40,
+        "endLine": 5316,
+        "endChar": 56
+      },
+      "revId": "1ee692debaedea83fa2229a9088ec649433da0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
