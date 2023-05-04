@@ -31,10 +31,24 @@ class V8RuntimeAgentImpl;
 class V8StackTraceImpl;
 struct V8StackTraceId;
 
-enum class WrapMode { kJson, kIdOnly, kPreview, kWebDriver };
+enum class WrapMode { kJson, kIdOnly, kPreview, kWebDriver, kDeep };
+
+struct WrapSerializationOptinons {
+  int maxDepth = v8::internal::kMaxInt;
+  static int NormalizeMaxDepth(int maxDepth) {
+#if defined(V8_USE_ADDRESS_SANITIZER) && V8_OS_DARWIN
+    // For whatever reason, ASan on MacOS has bigger stack frames.
+    static const int kMaxDepth = 900;
+#else
+    static const int kMaxDepth = 1000;
+#endif
+    return std::min(kMaxDepth, maxDepth);
+  }
+};
 
 struct WrapOptions {
   WrapMode mode;
+  WrapSerializationOptinons serializationOptinons;
 };
 
 using protocol::Response;
