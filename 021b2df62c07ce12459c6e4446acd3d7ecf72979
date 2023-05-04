@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e726c61b_194c31d4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6143,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-04T07:19:03Z",
+      "side": 1,
+      "message": "You\u0027re right. I changed to ATOMIC to do the experiment, and forgot to change it back. Thanks for pointing it out.",
+      "parentUuid": "47a9f418_9aba3ed1",
+      "revId": "021b2df62c07ce12459c6e4446acd3d7ecf72979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e65c4e80_860f73ba",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdde315b_d8122ab9",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6904,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-04T07:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e65c4e80_860f73ba",
+      "revId": "021b2df62c07ce12459c6e4446acd3d7ecf72979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df1986ff_0e3a45e6",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-05-03T18:59:02Z",
       "side": 1,
       "message": "Nit: Iterates over all old generation memory chunks",
+      "revId": "021b2df62c07ce12459c6e4446acd3d7ecf72979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e902f8_03de96e5",
+        "filename": "src/heap/remembered-set.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-04T07:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df1986ff_0e3a45e6",
       "revId": "021b2df62c07ce12459c6e4446acd3d7ecf72979",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
