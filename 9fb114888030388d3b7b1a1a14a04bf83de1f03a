@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22905589_5404eb4f",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-04T11:02:46Z",
+      "side": 0,
+      "message": "If you remove this `DCHECK` you should also remove the commend above.\nDo we have any other mechanism in place that ensure that we don\u0027t accidentally have PKU write permissions when executing JS code?",
+      "revId": "9fb114888030388d3b7b1a1a14a04bf83de1f03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad93188_ca31b41f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1511,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-04T11:02:46Z",
+      "side": 0,
+      "message": "Removing this block completely disables the assembler buffer cache, no?\nWhen I introduced it (before lazy compilation) this had significant impact, because it saved a lot of `mmap` and `pkey_mprotect` calls for creating new buffers. Now that we don\u0027t protect buffers any more the cache is most probably not needed any more, so disabling it here might be fine, but we should clean up even more then and fully remove it.",
+      "revId": "9fb114888030388d3b7b1a1a14a04bf83de1f03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
