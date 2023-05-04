@@ -96,6 +96,30 @@
       },
       "revId": "b81ed44e8a30cf57c0c6440615fc70adf668f67d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd47dc2_afd23a2c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 5971,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-04T09:36:14Z",
+      "side": 1,
+      "message": "Sorry, missed the comment about it in your previous reply.",
+      "parentUuid": "4a951342_3d77ff74",
+      "range": {
+        "startLine": 5971,
+        "startChar": 6,
+        "endLine": 5971,
+        "endChar": 29
+      },
+      "revId": "b81ed44e8a30cf57c0c6440615fc70adf668f67d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
