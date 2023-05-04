@@ -123,6 +123,7 @@ class HandleScopeImplementer;
 class HeapObjectToIndexHashMap;
 class HeapProfiler;
 class InnerPointerToCodeCache;
+class InterpretedFunctionsRegistry;
 class LazyCompileDispatcher;
 class LocalIsolate;
 class V8FileLogger;
@@ -2052,6 +2053,12 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   void VerifyStaticRoots();
 
+  // Handles logging of interpreted functions.
+  void StartInterpretedFunctionsTracking();
+  void StopInterpretedFunctionsTracking();
+  base::RecursiveMutex* GetInterpreterEntryTrampolinesMapMutex();
+  bool IsInAnInterpreterEntryTrampolineForProfiling(Address addr);
+
  private:
   explicit Isolate(std::unique_ptr<IsolateAllocator> isolate_allocator);
   ~Isolate();
@@ -2500,6 +2507,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // predefined set of data as crash keys to be used in postmortem debugging
   // in case of a crash.
   AddCrashKeyCallback add_crash_key_callback_ = nullptr;
+
+  // Keeps track of the copies of the InterpretedEntryTrampoline used to profile
+  // interpreted functions.
+  std::unique_ptr<InterpretedFunctionsRegistry> interpreted_functions_registry_;
 
   // Delete new/delete operators to ensure that Isolate::New() and
   // Isolate::Delete() are used for Isolate creation and deletion.

@@ -995,7 +995,17 @@ class SamplingThread : public base::Thread {
         interval_microseconds_(interval_microseconds) {}
   void Run() override {
     while (sampler_->IsActive()) {
-      sampler_->DoSample();
+      {
+        // The thread we are going to suspend can have already acquired the
+        // InterpretedFunctionsRegistry's mutex, possibly used by the sampling
+        // code, and this might cause a deadlock. See the comments of class
+        // InterpretedFunctionsRegistry for more details.
+        base::LockGuard<base::RecursiveMutex, base::NullBehavior::kIgnoreIfNull>
+            lock_guard(reinterpret_cast<i::Isolate*>(sampler_->isolate())
+                           ->GetInterpreterEntryTrampolinesMapMutex());
+
+        sampler_->DoSample();
+      }
       base::OS::Sleep(
           base::TimeDelta::FromMicroseconds(interval_microseconds_));
     }
