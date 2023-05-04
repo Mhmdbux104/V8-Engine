@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c1597fb_2fbdd3af",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 5292,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-04T10:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdf6c7ec_abc16c59",
+      "revId": "b81ed44e8a30cf57c0c6440615fc70adf668f67d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a951342_3d77ff74",
@@ -112,6 +130,54 @@
       "side": 1,
       "message": "Sorry, missed the comment about it in your previous reply.",
       "parentUuid": "4a951342_3d77ff74",
+      "range": {
+        "startLine": 5971,
+        "startChar": 6,
+        "endLine": 5971,
+        "endChar": 29
+      },
+      "revId": "b81ed44e8a30cf57c0c6440615fc70adf668f67d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed6b8868_238034c2",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 5971,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-04T10:02:19Z",
+      "side": 1,
+      "message": "Yeah, we need a `template` before the invocation of the function now.\nI changed that.",
+      "parentUuid": "cdd47dc2_afd23a2c",
+      "range": {
+        "startLine": 5971,
+        "startChar": 6,
+        "endLine": 5971,
+        "endChar": 29
+      },
+      "revId": "b81ed44e8a30cf57c0c6440615fc70adf668f67d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36710d8e_4468319e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 5971,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-04T10:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9ba6a8a_a8931fec",
       "range": {
         "startLine": 5971,
         "startChar": 6,
