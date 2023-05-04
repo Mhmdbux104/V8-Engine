@@ -33,6 +33,24 @@
       "message": "Current `LoadAndUntagFixedArrayBaseLengthAsUint32` will use `Word32SarShiftOutZeros` to untag smi so there will be suboptimal code like: `Word32Shr(Word32Sar(length, 1), 1)`\n\nTo fully optimize this, we might need a new opcode `Word32ShrShiftOutZeros`, do you think it worth the complexity?",
       "revId": "4d70c14fce57f14a02ee252f83dd25a206b59d93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d06feaf1_7665baa2",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7673,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-04T11:31:22Z",
+      "side": 1,
+      "message": "Given that all the existing usages of `LoadAndUntagToWord32ObjectField` expect only positive Smis I think the right way of fixing this would be to rename `LoadAndUntagToWord32ObjectField` to `LoadAndUntagPositiveSmiToWord32ObjectField` and use a new `PositiveSmiToWord32` DCHECKing `TaggedIsPositiveSmi()` instead of doing `SmiToInt32`.",
+      "parentUuid": "9889124f_87f5d812",
+      "revId": "4d70c14fce57f14a02ee252f83dd25a206b59d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
