@@ -112,6 +112,15 @@ struct FastFixedArray {
       : type(kDouble),
         length(length),
         double_values(zone->NewArray<Float64>(length)) {}
+  explicit FastFixedArray(int length, Zone* zone, ElementsKind elements_kind)
+      : type(IsDoubleElementsKind(elements_kind) ? kDouble : kTagged),
+        length(length) {
+    if (IsDoubleElementsKind(elements_kind)) {
+      double_values = zone->NewArray<Float64>(length);
+    } else {
+      values = zone->NewArray<FastField>(length);
+    }
+  }
 
   enum { kUninitialized, kCoW, kTagged, kDouble } type;
 
@@ -162,14 +171,27 @@ struct FastField {
       : type(kMutableDouble), mutable_double_value(mutable_double_value) {}
   explicit FastField(compiler::ObjectRef constant_value)
       : type(kConstant), constant_value(constant_value) {}
+  explicit FastField(RootIndex root_index)
+      : type(kRootConstant), root_index(root_index) {}
+  explicit FastField(ValueNode* value_node)
+      : type(kValueNode), value_node(value_node) {}
 
-  enum { kUninitialized, kObject, kMutableDouble, kConstant } type;
+  enum {
+    kUninitialized,
+    kObject,
+    kMutableDouble,
+    kConstant,
+    kRootConstant,
+    kValueNode,
+  } type;
 
   union {
     char uninitialized_marker;
     FastObject object;
     Float64 mutable_double_value;
     compiler::ObjectRef constant_value;
+    RootIndex root_index;
+    ValueNode* value_node;
   };
 };
 
