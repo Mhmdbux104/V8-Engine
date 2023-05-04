@@ -491,10 +491,7 @@ void IncrementalMarking::UpdateMarkingWorklistAfterYoungGenGC() {
     } else if (Heap::InToPage(obj)) {
       // The object may be on a large page or on a page that was moved in
       // new space.
-      DCHECK(Heap::IsLargeObject(obj) || Page::FromHeapObject(obj)->IsFlagSet(
-                                             Page::PAGE_NEW_NEW_PROMOTION));
-      DCHECK_IMPLIES(v8_flags.minor_mc, !Page::FromHeapObject(obj)->IsFlagSet(
-                                            Page::PAGE_NEW_NEW_PROMOTION));
+      DCHECK(Heap::IsLargeObject(obj));
       DCHECK_IMPLIES(
           v8_flags.minor_mc,
           !obj.map_word(cage_base, kRelaxedLoad).IsForwardingAddress());
