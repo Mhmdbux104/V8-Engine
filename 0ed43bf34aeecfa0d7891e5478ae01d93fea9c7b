@@ -41,6 +41,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87486476_8b58c1db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-04T12:19:07Z",
+      "side": 1,
+      "message": "LGTM with one suggestions.",
+      "revId": "0ed43bf34aeecfa0d7891e5478ae01d93fea9c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4db42f24_eb817b2d",
@@ -84,6 +101,40 @@
         "endLine": 393,
         "endChar": 52
       },
+      "revId": "0ed43bf34aeecfa0d7891e5478ae01d93fea9c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e06341e_ec771486",
+        "filename": "test/mjsunit/regress/asm/regress-13967.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-04T12:19:07Z",
+      "side": 1,
+      "message": "I would propose to give this function a name, and then *after instantiation* check `assertTrue(%IsAsmWasmCode(ThisFunction))` to ensure that we go through the asm-\u003ewasm translation.",
+      "revId": "0ed43bf34aeecfa0d7891e5478ae01d93fea9c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e54340c_a67cd9c2",
+        "filename": "test/mjsunit/regress/asm/regress-1410962.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-04T12:19:07Z",
+      "side": 1,
+      "message": "Same here.",
       "revId": "0ed43bf34aeecfa0d7891e5478ae01d93fea9c7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
