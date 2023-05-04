@@ -113,34 +113,33 @@ void AccessorAssembler::HandlePolymorphicCase(
   const int kEntrySize = 2;
 
   // Load the {feedback} array length.
-  TNode<IntPtrT> length = LoadAndUntagWeakFixedArrayLength(feedback);
-  CSA_DCHECK(this, IntPtrLessThanOrEqual(IntPtrConstant(kEntrySize), length));
+  TNode<Uint32T> length = LoadAndUntagWeakFixedArrayLengthAsUint32(feedback);
+  CSA_DCHECK(this, Uint32LessThanOrEqual(Uint32Constant(kEntrySize), length));
 
   // This is a hand-crafted loop that iterates backwards and only compares
   // against zero at the end, since we already know that we will have at least a
   // single entry in the {feedback} array anyways.
-  TVARIABLE(IntPtrT, var_index, IntPtrSub(length, IntPtrConstant(kEntrySize)));
+  TVARIABLE(Uint32T, var_index, Uint32Sub(length, Uint32Constant(kEntrySize)));
   Label loop(this, &var_index), loop_next(this);
   Goto(&loop);
   BIND(&loop);
   {
-    TNode<MaybeObject> maybe_cached_map =
-        LoadWeakFixedArrayElement(feedback, var_index.value());
+    TNode<MaybeObject> maybe_cached_map = LoadWeakFixedArrayElement(
+        feedback, ChangeUint32ToIntPtr(var_index.value()));
     CSA_DCHECK(this,
                IsMap(GetHeapObjectAssumeWeak(weak_lookup_start_object_map)));
     GotoIfNot(TaggedEqual(maybe_cached_map, weak_lookup_start_object_map),
               &loop_next);
 
     // Found, now call handler.
-    TNode<MaybeObject> handler =
-        LoadWeakFixedArrayElement(feedback, var_index.value(), kTaggedSize);
+    TNode<MaybeObject> handler = LoadWeakFixedArrayElement(
+        feedback, ChangeUint32ToIntPtr(var_index.value()), kTaggedSize);
     *var_handler = handler;
     Goto(if_handler);
 
     BIND(&loop_next);
-    var_index =
-        Signed(IntPtrSub(var_index.value(), IntPtrConstant(kEntrySize)));
-    Branch(IntPtrGreaterThanOrEqual(var_index.value(), IntPtrConstant(0)),
+    var_index = Uint32Sub(var_index.value(), Uint32Constant(kEntrySize));
+    Branch(Int32GreaterThanOrEqual(Signed(var_index.value()), Int32Constant(0)),
            &loop, if_miss);
   }
 }
