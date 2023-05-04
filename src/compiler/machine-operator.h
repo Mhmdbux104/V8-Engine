@@ -1022,6 +1022,12 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* F32x8Ne();
   const Operator* F32x8Lt();
   const Operator* F32x8Le();
+  const Operator* I64x4ExtMulI32x4S();
+  const Operator* I64x4ExtMulI32x4U();
+  const Operator* I32x8ExtMulI16x8S();
+  const Operator* I32x8ExtMulI16x8U();
+  const Operator* I16x16ExtMulI8x16S();
+  const Operator* I16x16ExtMulI8x16U();
   const Operator* S256Select();
   const Operator* ExtractF128(int32_t lane_index);
 

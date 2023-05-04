@@ -1114,6 +1114,12 @@
   V(F32x8Ne)                       \
   V(F32x8Lt)                       \
   V(F32x8Le)                       \
+  V(I64x4ExtMulI32x4S)             \
+  V(I64x4ExtMulI32x4U)             \
+  V(I32x8ExtMulI16x8S)             \
+  V(I32x8ExtMulI16x8U)             \
+  V(I16x16ExtMulI8x16S)            \
+  V(I16x16ExtMulI8x16U)            \
   V(S256Select)                    \
   V(ExtractF128)
 
