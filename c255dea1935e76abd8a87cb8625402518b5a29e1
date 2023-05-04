@@ -117,6 +117,30 @@
       },
       "revId": "c255dea1935e76abd8a87cb8625402518b5a29e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef1c02f1_a28ea501",
+        "filename": "src/inspector/v8-debugger.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1511722
+      },
+      "writtenOn": "2023-05-04T13:09:12Z",
+      "side": 1,
+      "message": "Yup, that\u0027s what I meant. Thanks!",
+      "parentUuid": "d5d0d3a4_c70b5e2c",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "c255dea1935e76abd8a87cb8625402518b5a29e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
