@@ -1123,6 +1123,12 @@
   V(I32x8UConvertI16x8)            \
   V(I16x16SConvertI8x16)           \
   V(I16x16UConvertI8x16)           \
+  V(I64x4ExtMulI32x4S)             \
+  V(I64x4ExtMulI32x4U)             \
+  V(I32x8ExtMulI16x8S)             \
+  V(I32x8ExtMulI16x8U)             \
+  V(I16x16ExtMulI8x16S)            \
+  V(I16x16ExtMulI8x16U)            \
   V(S256Select)                    \
   V(ExtractF128)
 
