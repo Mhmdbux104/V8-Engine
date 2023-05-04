@@ -73,6 +73,29 @@
       },
       "revId": "b81ed44e8a30cf57c0c6440615fc70adf668f67d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9ba6a8a_a8931fec",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 5971,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-04T09:33:05Z",
+      "side": 1,
+      "message": "Please figure out why clang doesn\u0027t let you call the other abstraction. It\u0027s really hard to follow code when we bypass bottlenecks.",
+      "range": {
+        "startLine": 5971,
+        "startChar": 6,
+        "endLine": 5971,
+        "endChar": 29
+      },
+      "revId": "b81ed44e8a30cf57c0c6440615fc70adf668f67d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
