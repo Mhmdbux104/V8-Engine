@@ -40,6 +40,7 @@
 #include "src/objects/feedback-vector.h"
 #include "src/objects/fixed-array.h"
 #include "src/objects/heap-number-inl.h"
+#include "src/objects/js-array.h"
 #include "src/objects/literal-objects-inl.h"
 #include "src/objects/name-inl.h"
 #include "src/objects/property-cell.h"
@@ -6100,13 +6101,69 @@ ValueNode* MaglevGraphBuilder::BuildGenericConstruct(
       feedback_source, target, new_target, context);
 }
 
+namespace {
+compiler::OptionalJSFunctionRef GetOriginalArrayConstructor(
+    compiler::JSHeapBroker* broker, compiler::JSFunctionRef array_function,
+    ValueNode* new_target) {
+  if (!new_target->Is<Constant>()) return {};
+  auto constant = new_target->Cast<Constant>()->object();
+  if (!constant.IsJSFunction()) return {};
+  compiler::JSFunctionRef constructor = constant.AsJSFunction();
+  compiler::MapRef initial_map = constructor.initial_map(broker);
+
+  if (!initial_map.GetConstructor(broker).equals(array_function)) return {};
+  return constructor;
+}
+}  // namespace
+
 ReduceResult MaglevGraphBuilder::ReduceConstruct(
     compiler::HeapObjectRef feedback_target, ValueNode* target,
     ValueNode* new_target, CallArguments& args,
     compiler::FeedbackSource& feedback_source) {
   if (feedback_target.IsAllocationSite()) {
-    // TODO(victorgomes): Inline array constructors.
-    return ReduceResult::Fail();
+    compiler::NativeContextRef native_context =
+        broker()->target_native_context();
+    compiler::JSFunctionRef array_function =
+        native_context.array_function(broker());
+    compiler::OptionalJSFunctionRef constructor =
+        GetOriginalArrayConstructor(broker(), array_function, new_target);
+    if (!constructor.has_value()) {
+      return ReduceResult::Fail();
+    }
+
+    int arity = static_cast<int>(args.count());
+    if (arity > JSArray::kInitialMaxFastElementArray) {
+      return ReduceResult::Fail();
+    }
+
+    // TODO(victorgomes): Do the case of arity == 1.
+    if (arity == 1) {
+      return ReduceResult::Fail();
+    }
+
+    compiler::AllocationSiteRef allocation_site =
+        feedback_target.AsAllocationSite();
+    if (!allocation_site.CanInlineCall()) {
+      return ReduceResult::Fail();
+    }
+
+    AllocationType allocation_type =
+        broker()->dependencies()->DependOnPretenureMode(allocation_site);
+    broker()->dependencies()->DependOnElementsKind(allocation_site);
+    ElementsKind elements_kind = allocation_site.GetElementsKind();
+    compiler::MapRef map =
+        native_context.GetInitialJSArrayMap(broker(), elements_kind);
+
+    FastFixedArray elements(
+        arity == 0 ? JSArray::kPreallocatedArrayElements : arity, zone());
+    for (int i = 0; i < arity; i++) {
+      elements.values[i] = FastField(args[i]);
+    }
+    FastObject js_array(map, zone(), {});
+    DCHECK_EQ(js_array.inobject_properties, 0);
+    js_array.js_array_length =
+        MakeRef(broker(), Object::cast(Smi::FromInt(arity)));
+    return BuildAllocateFastObject(js_array, allocation_type);
   } else if (feedback_target.map(broker()).is_constructor()) {
     if (target != new_target) return ReduceResult::Fail();
     if (feedback_target.IsJSFunction()) {
@@ -7080,11 +7137,12 @@ ValueNode* MaglevGraphBuilder::BuildAllocateFastObject(
       EnsureType(new_alloc, NodeType::kNumber);
       return new_alloc;
     }
-
     case FastField::kConstant:
       return GetConstant(value.constant_value);
     case FastField::kUninitialized:
       return GetRootConstant(RootIndex::kOnePointerFillerMap);
+    case FastField::kValueNode:
+      return value.value_node;
   }
 }
 

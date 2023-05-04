@@ -162,14 +162,23 @@ struct FastField {
       : type(kMutableDouble), mutable_double_value(mutable_double_value) {}
   explicit FastField(compiler::ObjectRef constant_value)
       : type(kConstant), constant_value(constant_value) {}
+  explicit FastField(ValueNode* value_node)
+      : type(kValueNode), value_node(value_node) {}
 
-  enum { kUninitialized, kObject, kMutableDouble, kConstant } type;
+  enum {
+    kUninitialized,
+    kObject,
+    kMutableDouble,
+    kConstant,
+    kValueNode,
+  } type;
 
   union {
     char uninitialized_marker;
     FastObject object;
     Float64 mutable_double_value;
     compiler::ObjectRef constant_value;
+    ValueNode* value_node;
   };
 };
 
