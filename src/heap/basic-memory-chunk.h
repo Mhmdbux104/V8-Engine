@@ -288,8 +288,14 @@ class BasicMemoryChunk {
     return addr >= area_start() && addr <= area_end();
   }
 
-  size_t wasted_memory() const { return wasted_memory_; }
-  void add_wasted_memory(size_t waste) { wasted_memory_ += waste; }
+  size_t wasted_memory() const {
+    return wasted_memory_ + wasted_memory_due_to_never_allocate_;
+  }
+  size_t wasted_memory_due_to_fragmentation() const { return wasted_memory_; }
+  void add_wasted_memory(uint32_t waste) { wasted_memory_ += waste; }
+  void add_wasted_memory_due_to_never_allocate(uint32_t waste) {
+    wasted_memory_due_to_never_allocate_ += waste;
+  }
   size_t allocated_bytes() const { return allocated_bytes_; }
 
   Address HighWaterMark() const { return address() + high_water_mark_; }
@@ -299,6 +305,7 @@ class BasicMemoryChunk {
   void ResetAllocationStatistics() {
     allocated_bytes_ = area_size();
     wasted_memory_ = 0;
+    wasted_memory_due_to_never_allocate_ = 0;
   }
 
   void IncreaseAllocatedBytes(size_t bytes) {
@@ -341,7 +348,8 @@ class BasicMemoryChunk {
   // linear allocation area.
   size_t allocated_bytes_;
   // Freed memory that was not added to the free list.
-  size_t wasted_memory_ = 0;
+  uint32_t wasted_memory_ = 0;
+  uint32_t wasted_memory_due_to_never_allocate_ = 0;
 
   // Assuming the initial allocation on a page is sequential, count highest
   // number of bytes ever allocated on the page.
