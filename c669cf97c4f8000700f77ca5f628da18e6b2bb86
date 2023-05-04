@@ -39,6 +39,30 @@
       },
       "revId": "c669cf97c4f8000700f77ca5f628da18e6b2bb86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a52a6d8_bfbb356a",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3190,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-05-04T07:19:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ab5f723_4f1228bc",
+      "range": {
+        "startLine": 3190,
+        "startChar": 21,
+        "endLine": 3190,
+        "endChar": 31
+      },
+      "revId": "c669cf97c4f8000700f77ca5f628da18e6b2bb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
