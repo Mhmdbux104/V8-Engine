@@ -7570,6 +7570,33 @@ MaglevGraphBuilder::JumpType MaglevGraphBuilder::NegateJumpType(
   }
 }
 
+namespace {
+
+// Returns true if {node} returns a Boolean. When false is returned, you
+// shouldn't assume that the {node} doesn't return a Boolean, since the list of
+// opcode returning Booleans might not be exhaustive.
+bool ReturnsBoolean(ValueNode* node) {
+  switch (node->opcode()) {
+    case Opcode::kInt32Equal:
+    case Opcode::kInt32StrictEqual:
+    case Opcode::kInt32LessThan:
+    case Opcode::kInt32LessThanOrEqual:
+    case Opcode::kInt32GreaterThan:
+    case Opcode::kInt32GreaterThanOrEqual:
+    case Opcode::kFloat64Equal:
+    case Opcode::kFloat64StrictEqual:
+    case Opcode::kFloat64LessThan:
+    case Opcode::kFloat64LessThanOrEqual:
+    case Opcode::kFloat64GreaterThan:
+    case Opcode::kFloat64GreaterThanOrEqual:
+      return true;
+    default:
+      return false;
+  }
+}
+
+}  // namespace
+
 void MaglevGraphBuilder::BuildBranchIfRootConstant(ValueNode* node,
                                                    JumpType jump_type,
                                                    RootIndex root_index) {
@@ -7684,6 +7711,10 @@ BasicBlock* MaglevGraphBuilder::BuildSpecializedBranchIfCompareNode(
       // convert the node to BranchIfFloat64ToBooleanTrue or
       // BranchIfInt32ToBooleanTrue.
       node = GetTaggedValue(node, UseReprHintRecording::kDoNotRecord);
+      if (ReturnsBoolean(node)) {
+        return FinishBlock<BranchIfRootConstant>({node}, RootIndex::kTrueValue,
+                                                 true_target, false_target);
+      }
       return FinishBlock<BranchIfToBooleanTrue>({node}, true_target,
                                                 false_target);
     }
@@ -7727,21 +7758,6 @@ void MaglevGraphBuilder::BuildBranchIfToBooleanTrue(ValueNode* node,
 
   BasicBlock* block;
   switch (node->opcode()) {
-    case Opcode::kInt32Equal: {
-      Int32Equal* int32_equal = node->Cast<Int32Equal>();
-      block = FinishBlock<BranchIfInt32Compare>(
-          {int32_equal->left_input().node(), int32_equal->right_input().node()},
-          Operation::kEqual, true_target, false_target);
-      break;
-    }
-    case Opcode::kFloat64Equal: {
-      Float64Equal* float64_equal = node->Cast<Float64Equal>();
-      block = FinishBlock<BranchIfFloat64Compare>(
-          {float64_equal->left_input().node(),
-           float64_equal->right_input().node()},
-          Operation::kEqual, true_target, false_target);
-      break;
-    }
     // Known boolean-valued codes, we don't need to call ToBoolean on them.
     case Opcode::kToBoolean:
     case Opcode::kToBooleanLogicalNot: {
