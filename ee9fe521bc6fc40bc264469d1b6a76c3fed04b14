@@ -50,6 +50,24 @@
       "message": "I understand that this is only in DEBUG code, but can you use IterateOldMemoryChunks here please as well? It might be a good idea to make this configuration not slower than required, especially since minor GCs are quite frequent.",
       "revId": "ee9fe521bc6fc40bc264469d1b6a76c3fed04b14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d483ca2_0c577e0e",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-04T07:38:17Z",
+      "side": 1,
+      "message": "No problem. Done!",
+      "parentUuid": "321255ae_ffad5751",
+      "revId": "ee9fe521bc6fc40bc264469d1b6a76c3fed04b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
