@@ -651,6 +651,8 @@ std::ostream& operator<<(std::ostream& os, TruncateKind kind) {
   V(I16x8RelaxedQ15MulRS, Operator::kCommutative, 2, 0, 1)                 \
   V(I16x8DotI8x16I7x16S, Operator::kCommutative, 2, 0, 1)                  \
   V(I32x4DotI8x16I7x16AddS, Operator::kNoProperties, 3, 0, 1)              \
+  V(F64x4Min, Operator::kCommutative, 2, 0, 1)                             \
+  V(F64x4Max, Operator::kCommutative, 2, 0, 1)                             \
   V(F64x4Add, Operator::kCommutative, 2, 0, 1)                             \
   V(F32x8Add, Operator::kCommutative, 2, 0, 1)                             \
   V(I64x4Add, Operator::kCommutative, 2, 0, 1)                             \
@@ -678,12 +680,27 @@ std::ostream& operator<<(std::ostream& os, TruncateKind kind) {
   V(I8x32SubSatS, Operator::kNoProperties, 2, 0, 1)                        \
   V(I16x16SubSatU, Operator::kNoProperties, 2, 0, 1)                       \
   V(I8x32SubSatU, Operator::kNoProperties, 2, 0, 1)                        \
+  V(F32x8Min, Operator::kCommutative, 2, 0, 1)                             \
+  V(F32x8Max, Operator::kCommutative, 2, 0, 1)                             \
   V(F32x8Pmin, Operator::kNoProperties, 2, 0, 1)                           \
   V(F32x8Pmax, Operator::kNoProperties, 2, 0, 1)                           \
   V(F32x8Eq, Operator::kCommutative, 2, 0, 1)                              \
   V(F32x8Ne, Operator::kCommutative, 2, 0, 1)                              \
   V(F32x8Lt, Operator::kNoProperties, 2, 0, 1)                             \
   V(F32x8Le, Operator::kNoProperties, 2, 0, 1)                             \
+  V(I64x4Ne, Operator::kNoProperties, 2, 0, 1)                             \
+  V(I32x8Ne, Operator::kNoProperties, 2, 0, 1)                             \
+  V(I32x8GtU, Operator::kNoProperties, 2, 0, 1)                            \
+  V(I32x8GeS, Operator::kNoProperties, 2, 0, 1)                            \
+  V(I32x8GeU, Operator::kNoProperties, 2, 0, 1)                            \
+  V(I16x16Ne, Operator::kNoProperties, 2, 0, 1)                            \
+  V(I16x16GtU, Operator::kNoProperties, 2, 0, 1)                           \
+  V(I16x16GeS, Operator::kNoProperties, 2, 0, 1)                           \
+  V(I16x16GeU, Operator::kNoProperties, 2, 0, 1)                           \
+  V(I8x32Ne, Operator::kNoProperties, 2, 0, 1)                             \
+  V(I8x32GtU, Operator::kNoProperties, 2, 0, 1)                            \
+  V(I8x32GeS, Operator::kNoProperties, 2, 0, 1)                            \
+  V(I8x32GeU, Operator::kNoProperties, 2, 0, 1)                            \
   V(F64x4ConvertI32x4S, Operator::kNoProperties, 1, 0, 1)                  \
   V(F32x8SConvertI32x8, Operator::kNoProperties, 1, 0, 1)                  \
   V(F32x4DemoteF64x4, Operator::kNoProperties, 1, 0, 1)                    \
