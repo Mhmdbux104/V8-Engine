@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "607750c2_4b3905af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-04T09:08:34Z",
+      "side": 1,
+      "message": "This was factored out in the other CL.",
+      "range": {
+        "startLine": 10,
+        "startChar": 15,
+        "endLine": 10,
+        "endChar": 41
+      },
+      "revId": "c69ad6aae012adc34859deb5469600b7b55878a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "eca9a760_ae026bb5",
@@ -14,6 +37,46 @@
       "writtenOn": "2023-05-04T09:04:29Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "c69ad6aae012adc34859deb5469600b7b55878a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ebc3bea_21afc942",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-04T09:08:34Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c69ad6aae012adc34859deb5469600b7b55878a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69bac4ae_1cde323d",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-04T09:08:34Z",
+      "side": 1,
+      "message": "nit: How about adding a `DCHECK(IsOld())` to `EnsureOldForTesting()` to make sure we are in sync and removing this `CHECK` here.",
+      "range": {
+        "startLine": 694,
+        "startChar": 2,
+        "endLine": 694,
+        "endChar": 7
+      },
       "revId": "c69ad6aae012adc34859deb5469600b7b55878a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
