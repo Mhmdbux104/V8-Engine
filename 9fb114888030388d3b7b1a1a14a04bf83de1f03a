@@ -51,6 +51,24 @@
       "message": "Removing this block completely disables the assembler buffer cache, no?\nWhen I introduced it (before lazy compilation) this had significant impact, because it saved a lot of `mmap` and `pkey_mprotect` calls for creating new buffers. Now that we don\u0027t protect buffers any more the cache is most probably not needed any more, so disabling it here might be fine, but we should clean up even more then and fully remove it.",
       "revId": "9fb114888030388d3b7b1a1a14a04bf83de1f03a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de4ca85d_b49fd123",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1511,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-04T15:21:48Z",
+      "side": 0,
+      "message": "removed the AssemblerBufferCache now since the comment above says it\u0027s just useful when pkey-tagging the buffers.",
+      "parentUuid": "7ad93188_ca31b41f",
+      "revId": "9fb114888030388d3b7b1a1a14a04bf83de1f03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
