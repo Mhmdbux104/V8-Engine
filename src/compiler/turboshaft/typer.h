@@ -903,12 +903,14 @@ struct FloatOperationTyper {
     // a ** b produces NaN if a < 0 && b is fraction.
     if (l.min() < 0.0 && !IsIntegerSet(r)) maybe_nan = true;
 
-    // a ** b produces -0 iff a == -0 and b is odd. Checking for all the cases
-    // where b does only contain odd integer values seems not worth the
+    // a ** b may produce -0 if -1 < a <= -0 and b is odd. Checking for all the
+    // cases where b does only contain odd integer values seems not worth the
     // additional information we get here. We accept this over-approximation for
     // now. We could refine this whenever we see a benefit.
-    uint32_t special_values =
-        (maybe_nan ? type_t::kNaN : 0) | l.special_values();
+    bool maybe_minus_zero = l.min() < 0.0 && l.max() > -1.0;
+    uint32_t special_values = (maybe_nan ? type_t::kNaN : 0) |
+                              (maybe_minus_zero ? type_t::kMinusZero : 0) |
+                              l.special_values();
 
     // If both sides are decently small sets, we produce the product set.
     auto combine = [](float_t a, float_t b) { return std::pow(a, b); };
