@@ -2491,6 +2491,24 @@ const Operator* MachineOperatorBuilder::ExtractF128(int32_t lane_index) {
   return zone_->New<ExtractF128Operator>(lane_index);
 }
 
+const Operator* MachineOperatorBuilder::Perm2F128(int32_t lane_index) {
+  class Perm2F128Operator final : public Operator1<int32_t> {
+   public:
+    explicit Perm2F128Operator(int32_t lane_index)
+        : Operator1<int32_t>(IrOpcode::kPerm2F128, Operator::kPure, "Perm2F128",
+                             2, 0, 0, 1, 0, 0, lane_index) {
+      lane_index_ = lane_index;
+    }
+
+    void PrintParameter(std::ostream& os,
+                        PrintVerbosity verbose) const override {
+      os << "[" << lane_index_ << "]";
+    }
+    int32_t lane_index_;
+  };
+  return zone_->New<Perm2F128Operator>(lane_index);
+}
+
 #undef PURE_BINARY_OP_LIST_32
 #undef PURE_BINARY_OP_LIST_64
 #undef MACHINE_PURE_OP_LIST
