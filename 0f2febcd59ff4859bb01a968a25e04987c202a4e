@@ -39,6 +39,30 @@
       },
       "revId": "0f2febcd59ff4859bb01a968a25e04987c202a4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acee0474_5f781cf2",
+        "filename": "test/mjsunit/regress/regress-1441346.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-05-05T14:26:03Z",
+      "side": 1,
+      "message": "Not sure how reliable the `-0` is here. The issue was caught be the `--turboshaft-assert-types` that\u0027s why I put it into the flags explicitly. I was hoping that this was enough.",
+      "parentUuid": "2cea8391_21c63edd",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 8
+      },
+      "revId": "0f2febcd59ff4859bb01a968a25e04987c202a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
