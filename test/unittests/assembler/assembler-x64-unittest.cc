@@ -63,6 +63,11 @@ using F2 = int(int64_t x, int64_t y);
 using F3 = unsigned(double x);
 using F4 = uint64_t(uint64_t* x, uint64_t* y);
 using F5 = uint64_t(uint64_t x);
+using F6 = int(float x, float y);
+using F7 = int(double x, double y, double z);
+using F8 = int(float x, float y, float z);
+using F9 = float(float x, float y);
+using F10 = int(uint64_t* x, uint64_t* y, uint64_t* z, byte m);
 
 #ifdef _WIN64
 static const Register arg1 = rcx;
@@ -848,7 +853,6 @@ TEST_F(AssemblerX64Test, AssemblerX64Extractps) {
   CHECK_EQ(0x87654321u, f.Call(base::uint64_to_double(value2)));
 }
 
-using F6 = int(float x, float y);
 TEST_F(AssemblerX64Test, AssemblerX64SSE) {
   Isolate* isolate = i_isolate();
   HandleScope scope(isolate);
@@ -910,7 +914,6 @@ TEST_F(AssemblerX64Test, AssemblerX64SSE3) {
   CHECK_EQ(4, f.Call(1.0, 2.0));
 }
 
-using F7 = int(double x, double y, double z);
 TEST_F(AssemblerX64Test, AssemblerX64FMA_sd) {
   if (!CpuFeatures::IsSupported(FMA3)) return;
 
@@ -1132,7 +1135,6 @@ TEST_F(AssemblerX64Test, AssemblerX64FMA_sd) {
       0, f.Call(0.000092662107262076, -2.460774966188315, -1.0958787393627414));
 }
 
-using F8 = int(float x, float y, float z);
 TEST_F(AssemblerX64Test, AssemblerX64FMA_ss) {
   if (!CpuFeatures::IsSupported(FMA3)) return;
 
@@ -2425,7 +2427,6 @@ TEST_F(AssemblerX64Test, AssemblerX64PslldWithXmm15) {
   CHECK_EQ(uint64_t{0x22446688AACCEF10}, result);
 }
 
-using F9 = float(float x, float y);
 TEST_F(AssemblerX64Test, AssemblerX64vmovups) {
   if (!CpuFeatures::IsSupported(AVX)) return;
 
@@ -3044,6 +3045,98 @@ TEST_F(AssemblerX64Test, AssemblerX64BinOp256bit) {
                        0xc4, 0x62, 0x75, 0x40, 0xfa};
     CHECK_EQ(0, memcmp(expected, desc.buffer, sizeof(expected)));
   }
+}
+
+TEST_F(AssemblerX64Test, AssemblerX64Perm2F128) {
+  if (!CpuFeatures::IsSupported(AVX)) return;
+  auto buffer = AllocateAssemblerBuffer();
+  Isolate* isolate = i_isolate();
+  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  CpuFeatureScope fscope(&masm, AVX);
+
+  const YMMRegister dst = ymm0;
+  const YMMRegister lhs = ymm1;
+  const YMMRegister rhs = ymm2;
+
+  // Labels with different imm.
+  // high <-------> low
+  Label rhs_low_lhs_low;
+  const byte imm_rhs_low_lhs_low = 0b0010'0000;
+
+  Label rhs_high_lhs_low;
+  const byte imm_rhs_high_lhs_low = 0b0011'0000;
+
+  Label zero_rhs_high;
+  const byte imm_zero_rhs_high = 0b1000'0011;
+
+  Label exit;
+
+  // Load input array
+  __ vmovdqu(lhs, Operand(arg_reg_1, 0));
+  __ vmovdqu(rhs, Operand(arg_reg_2, 0));
+  // Operating
+  __ cmpb(arg_reg_4, Immediate(imm_rhs_low_lhs_low));
+  __ j(equal, &rhs_low_lhs_low);
+
+  __ cmpb(arg_reg_4, Immediate(imm_rhs_high_lhs_low));
+  __ j(equal, &rhs_high_lhs_low);
+
+  __ cmpb(arg_reg_4, Immediate(imm_zero_rhs_high));
+  __ j(equal, &zero_rhs_high);
+  __ jmp(&exit);
+
+  // | rhs_low | lhs_low |
+  __ bind(&rhs_low_lhs_low);
+  __ vperm2f128(dst, lhs, rhs, imm_rhs_low_lhs_low);
+  __ jmp(&exit);
+
+  // | rhs_high | lhs_low |
+  __ bind(&rhs_high_lhs_low);
+  __ vperm2f128(dst, lhs, rhs, imm_rhs_high_lhs_low);
+  __ jmp(&exit);
+
+  // | 0 | lhs_high |
+  __ bind(&zero_rhs_high);
+  __ vperm2f128(dst, lhs, rhs, imm_zero_rhs_high);
+
+  // Store result array
+  __ bind(&exit);
+  __ vmovdqu(Operand(arg_reg_3, 0), dst);
+  __ ret(0);
+
+  CodeDesc desc;
+  masm.GetCode(isolate, &desc);
+  Handle<Code> code =
+      Factory::CodeBuilder(isolate, desc, CodeKind::FOR_TESTING).Build();
+#ifdef OBJECT_PRINT
+  StdoutStream os;
+  code->Print(os);
+#endif
+
+  auto f = GeneratedCode<F10>::FromCode(isolate, *code);
+
+  uint64_t input0[4] = {1, 2, 3, 4};
+  uint64_t input1[4] = {5, 6, 7, 8};
+  uint64_t output[4];
+
+#define CHECK_OUTPUT_ARRAY(a, b, c, d) \
+  do {                                 \
+    CHECK_EQ(output[0], a);            \
+    CHECK_EQ(output[1], b);            \
+    CHECK_EQ(output[2], c);            \
+    CHECK_EQ(output[3], d);            \
+  } while (0);
+
+  f.Call(input0, input1, output, imm_rhs_low_lhs_low);
+  CHECK_OUTPUT_ARRAY(1, 2, 5, 6);
+
+  f.Call(input0, input1, output, imm_rhs_high_lhs_low);
+  CHECK_OUTPUT_ARRAY(1, 2, 7, 8);
+
+  f.Call(input0, input1, output, imm_zero_rhs_high);
+  CHECK_OUTPUT_ARRAY(7, 8, 0, 0);
+
+#undef CHECK_OUTPUT_ARRAY
 }
 
 TEST_F(AssemblerX64Test, CpuFeatures_ProbeImpl) {
