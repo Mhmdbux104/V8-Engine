@@ -659,6 +659,41 @@ void GCTracer::SampleAllocation(double current_ms,
   embedder_allocation_in_bytes_since_gc_ += embedder_allocated_bytes;
 }
 
+void GCTracer::NotifyMarkingStart() {
+  const double marking_start = MonotonicallyIncreasingTimeInMs();
+  double diff_in_seconds = 0;
+
+  if (last_marking_start_time_) {
+    diff_in_seconds = std::round((marking_start - last_marking_start_time_) /
+                                 base::Time::kMillisecondsPerSecond);
+  }
+
+  uint16_t result;
+
+  if (diff_in_seconds > UINT16_MAX) {
+    result = UINT16_MAX;
+  } else if (diff_in_seconds < 1) {
+    result = 1;
+  } else {
+    result = static_cast<uint16_t>(diff_in_seconds);
+  }
+
+  DCHECK_GT(result, 0);
+  DCHECK_LE(result, UINT16_MAX);
+
+  if (v8_flags.trace_flush_code) {
+    PrintIsolate(heap_->isolate(),
+                 "code flushing time: %d (marking_start=%lf "
+                 "last_marking_start_time_=%lf)\n",
+                 result, marking_start, last_marking_start_time_);
+  }
+
+  code_flushing_increase_ = result;
+  last_marking_start_time_ = marking_start;
+}
+
+uint16_t GCTracer::CodeFlushingIncrease() { return code_flushing_increase_; }
+
 void GCTracer::AddAllocation(double current_ms) {
   allocation_time_ms_ = current_ms;
   if (allocation_duration_since_gc_ > 0) {
