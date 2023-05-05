@@ -526,7 +526,6 @@
   V(_, intl_fallback_symbol, IntlLegacyConstructedSymbol) \
   V(_, match_symbol, Symbol.match)                        \
   V(_, search_symbol, Symbol.search)                      \
-  V(_, to_primitive_symbol, Symbol.toPrimitive)           \
   V(_, unscopables_symbol, Symbol.unscopables)
 
 // Well-Known Symbols are "Public" symbols, which have a bit set which causes
@@ -535,6 +534,7 @@
 // applies to a subset of spec-defined Well-Known Symbols.
 #define WELL_KNOWN_SYMBOL_LIST_GENERATOR(V, _)  \
   V(_, has_instance_symbol, Symbol.hasInstance) \
+  V(_, to_primitive_symbol, Symbol.toPrimitive) \
   V(_, to_string_tag_symbol, Symbol.toStringTag)
 
 // Custom list of Names that can cause protector invalidations.

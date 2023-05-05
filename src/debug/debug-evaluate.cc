@@ -1160,6 +1160,7 @@ static bool TransitivelyCalledBuiltinHasNoSideEffect(Builtin caller,
     case Builtin::kParseInt:
     case Builtin::kProxyHasProperty:
     case Builtin::kProxyIsExtensible:
+    case Builtin::kProxyGetProperty:
     case Builtin::kProxyGetPrototypeOf:
     case Builtin::kRecordWriteSaveFP:
     case Builtin::kRecordWriteIgnoreFP:

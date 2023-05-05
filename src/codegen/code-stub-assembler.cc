@@ -8289,6 +8289,46 @@ TNode<Number> CodeStubAssembler::ToLength_Inline(TNode<Context> context,
       [=] { return CAST(CallBuiltin(Builtin::kToLength, context, input)); });
 }
 
+TNode<Object> CodeStubAssembler::GetToPrimitiveProperty(
+    TNode<Context> context, TNode<HeapObject> object) {
+  TVARIABLE(Object, var_result, UndefinedConstant());
+  TVARIABLE(HeapObject, var_holder, object);
+  TVARIABLE(Map, var_holder_map, LoadMap(object));
+  Label lookup(this, &var_holder), if_proxy(this, &var_holder),
+      loop(this, {&var_holder, &var_holder_map}), exit(this);
+  Goto(&loop);
+  BIND(&loop);
+  {
+    TNode<Map> holder_map = var_holder_map.value();
+    TNode<Int32T> instance_type = LoadMapInstanceType(holder_map);
+    GotoIf(InstanceTypeEqual(instance_type, JS_PROXY_TYPE), &if_proxy);
+    TNode<Uint32T> holder_bit_field3 = LoadMapBitField3(holder_map);
+    GotoIf(IsSetWord32<Map::Bits3::MayHaveInterestingSymbolsBit>(
+               holder_bit_field3),
+           &lookup);
+    var_holder = LoadMapPrototype(holder_map);
+    TNode<HeapObject> holder = var_holder.value();
+    GotoIf(IsNull(holder), &exit);
+    var_holder_map = LoadMap(holder);
+    Goto(&loop);
+  }
+
+  BIND(&if_proxy);
+  var_result =
+      CallBuiltin(Builtin::kProxyGetProperty, context, var_holder.value(),
+                  ToPrimitiveSymbolConstant(), var_holder.value(),
+                  SmiConstant(OnNonExistent::kReturnUndefined));
+  Goto(&exit);
+
+  BIND(&lookup);
+  var_result = CallBuiltin(Builtin::kGetProperty, context, var_holder.value(),
+                           ToPrimitiveSymbolConstant());
+  Goto(&exit);
+
+  BIND(&exit);
+  return var_result.value();
+}
+
 TNode<Object> CodeStubAssembler::OrdinaryToPrimitive(
     TNode<Context> context, TNode<Object> input, OrdinaryToPrimitiveHint hint) {
   Callable callable = CodeFactory::OrdinaryToPrimitive(isolate(), hint);
