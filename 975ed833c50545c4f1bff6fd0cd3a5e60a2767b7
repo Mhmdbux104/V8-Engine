@@ -70,6 +70,30 @@
       },
       "revId": "975ed833c50545c4f1bff6fd0cd3a5e60a2767b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35304551_01a19223",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7699,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-05T08:46:29Z",
+      "side": 1,
+      "message": "CheckType doesn\u0027t look at alternatives, it looks at dynamically calculated node info (e.g., if we had a \"CheckBoolean\" it would have set the boolean flag). In particular, we\u0027re considering propagating NodeType into Phis on merge, which would work with CheckType but not with NodeTypeIs.",
+      "parentUuid": "8a1992dd_e25727a6",
+      "range": {
+        "startLine": 7699,
+        "startChar": 5,
+        "endLine": 7699,
+        "endChar": 19
+      },
+      "revId": "975ed833c50545c4f1bff6fd0cd3a5e60a2767b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
