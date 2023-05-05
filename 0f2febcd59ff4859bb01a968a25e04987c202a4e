@@ -63,6 +63,30 @@
       },
       "revId": "0f2febcd59ff4859bb01a968a25e04987c202a4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c55cf4fa_06b10eb4",
+        "filename": "test/mjsunit/regress/regress-1441346.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-05-05T14:27:01Z",
+      "side": 1,
+      "message": "Ah right, I forgot about --turboshaft-assert-types. LGTM then :)",
+      "parentUuid": "acee0474_5f781cf2",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 8
+      },
+      "revId": "0f2febcd59ff4859bb01a968a25e04987c202a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
