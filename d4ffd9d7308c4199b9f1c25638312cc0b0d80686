@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b680f744_62ab6e72",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-05T09:33:31Z",
+      "side": 1,
+      "message": "Still while you are here... you could have fixed this issue globally.\n\nSuggestion for this CL:\n1) All the usages of `LoadAndUntagObjectField` and `LoadAndUntagToWord32ObjectField` don\u0027t actually need sign extension. In most of the cases we load a length-like value (positive Smi) and in some other rare cases we load a Smi-encoded bit field which might be represented as a negative Smi but the bit fields are always decoded as unsigned values, so sign-extension of a Smi is not necessary too. We could have split `LoadAndUntagObjectField` to `LoadAndUntagPositiveSmiObjectField`/`LoadAndUntagSmiBitfieldObjectField` and same for `ToWord32` versions. The difference between the PositiveSmi and SmiBitfield versions is that the former could have DCHECKed that the value is a positive Smi, while the latter could just return a zero-extended value.\n\nSuggestion for follow-up CL:\n2) Given that we already have a dedicated `VisitorID` for FixedArray-like types and WeakFixedArray-like types, we can always encode the length field as uint32_t and avoid shifting altogether everywhere but not just in CSA.",
+      "revId": "d4ffd9d7308c4199b9f1c25638312cc0b0d80686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c100d1_36285742",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7672,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-05T09:33:31Z",
+      "side": 1,
+      "message": "Given my suggestions to shift this CL\u0027s focus I think it\u0027s worth moving the NumberStringCache-related changes to a follow-up CL.\n\nIt would be nice to introduce a `kNumberStringCacheEntrySize` constant, use it in respective NumberStringCache-related places and `static_assert(kNumberStringCacheEntrySize \u003d\u003d 2)` here and add a comment:\n```\n// The |number_string_cache_length| value is even and positive, so we use\n// Word32SarShiftOutZeros instead of Word32Shr to give the compiler a bit more\n// context.\n```",
+      "revId": "d4ffd9d7308c4199b9f1c25638312cc0b0d80686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
