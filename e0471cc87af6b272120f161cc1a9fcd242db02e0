@@ -74,6 +74,30 @@
       },
       "revId": "e0471cc87af6b272120f161cc1a9fcd242db02e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab2dae7_71c0d839",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-05-05T06:52:25Z",
+      "side": 1,
+      "message": "Your understanding is correct, comment was added here:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/4508382/3/src/compiler/revectorizer.cc#740",
+      "parentUuid": "7df3c78f_15052193",
+      "range": {
+        "startLine": 718,
+        "startChar": 41,
+        "endLine": 718,
+        "endChar": 43
+      },
+      "revId": "e0471cc87af6b272120f161cc1a9fcd242db02e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
