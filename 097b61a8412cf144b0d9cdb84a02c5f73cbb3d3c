@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "097b61a8412cf144b0d9cdb84a02c5f73cbb3d3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8411759_466d5d8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-05-05T09:30:34Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "097b61a8412cf144b0d9cdb84a02c5f73cbb3d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d7df135_c9623def",
+        "filename": "src/extensions/externalize-string-extension.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-05-05T09:30:34Z",
+      "side": 1,
+      "message": "Before all return values: `DCHECK(result-\u003eSupportsExternalization(encoding))`",
+      "range": {
+        "startLine": 167,
+        "startChar": 68,
+        "endLine": 167,
+        "endChar": 74
+      },
+      "revId": "097b61a8412cf144b0d9cdb84a02c5f73cbb3d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f118ca_de2a6b57",
+        "filename": "src/extensions/externalize-string-extension.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-05-05T09:30:34Z",
+      "side": 1,
+      "message": "I guess we can\u0027t easily use String::Flatten for this due to not enforcing old-space?",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 5
+      },
+      "revId": "097b61a8412cf144b0d9cdb84a02c5f73cbb3d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb890360_68c5c2e7",
+        "filename": "test/mjsunit/string-external-cached.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-05-05T09:30:34Z",
+      "side": 1,
+      "message": "mega important nit: did you switch to single quotes on purpose? :P",
+      "range": {
+        "startLine": 92,
+        "startChar": 46,
+        "endLine": 92,
+        "endChar": 47
+      },
+      "revId": "097b61a8412cf144b0d9cdb84a02c5f73cbb3d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
