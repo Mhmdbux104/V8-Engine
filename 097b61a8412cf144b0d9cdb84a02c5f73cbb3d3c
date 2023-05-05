@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e09f53d3_80afd9a2",
+        "filename": "src/extensions/externalize-string-extension.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-05-05T09:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d7df135_c9623def",
+      "range": {
+        "startLine": 167,
+        "startChar": 68,
+        "endLine": 167,
+        "endChar": 74
+      },
+      "revId": "097b61a8412cf144b0d9cdb84a02c5f73cbb3d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9f118ca_de2a6b57",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "507acbbe_3a8b9e89",
+        "filename": "src/extensions/externalize-string-extension.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-05-05T09:47:20Z",
+      "side": 1,
+      "message": "`String::Flatten` does support flattening into old space, but it is a no-op for non-cons strings.\nThis code should be the most compact/efficient that handles all the cases.",
+      "parentUuid": "d9f118ca_de2a6b57",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 5
+      },
+      "revId": "097b61a8412cf144b0d9cdb84a02c5f73cbb3d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bb890360_68c5c2e7",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-05-05T09:30:34Z",
       "side": 1,
       "message": "mega important nit: did you switch to single quotes on purpose? :P",
+      "range": {
+        "startLine": 92,
+        "startChar": 46,
+        "endLine": 92,
+        "endChar": 47
+      },
+      "revId": "097b61a8412cf144b0d9cdb84a02c5f73cbb3d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe930577_74e8d456",
+        "filename": "test/mjsunit/string-external-cached.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-05-05T09:47:20Z",
+      "side": 1,
+      "message": "I didn\u0027t.. `git cl format --js` did..",
+      "parentUuid": "bb890360_68c5c2e7",
       "range": {
         "startLine": 92,
         "startChar": 46,
