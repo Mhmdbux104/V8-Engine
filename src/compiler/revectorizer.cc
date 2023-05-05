@@ -254,10 +254,11 @@ bool SLPTree::CanBePacked(const ZoneVector<Node*>& node_group) {
   return false;
 }
 
-PackNode* SLPTree::NewPackNode(const ZoneVector<Node*>& node_group) {
+PackNode* SLPTree::NewPackNode(const ZoneVector<Node*>& node_group,
+                               bool must_gather) {
   TRACE("PackNode %s(#%d:, #%d)\n", node_group[0]->op()->mnemonic(),
         node_group[0]->id(), node_group[1]->id());
-  PackNode* pnode = zone_->New<PackNode>(zone_, node_group);
+  PackNode* pnode = zone_->New<PackNode>(zone_, node_group, must_gather);
   for (Node* node : node_group) {
     node_to_packnode_[node] = pnode;
   }
@@ -653,9 +654,15 @@ bool Revectorizer::DecideVectorize() {
     if (op == IrOpcode::kLoopExitValue || op == IrOpcode::kExtractF128) {
       return;
     }
-    // Splat nodes will not cause a saving as it simply extends itself.
+
     if (!IsSplat(nodes)) {
+      // Splat nodes will not cause a saving as it simply extends itself.
       save++;
+    }
+
+    if (pnode->MustGather()) {
+      cost += 2;
+      return;
     }
 
     for (size_t i = 0; i < nodes.size(); i++) {
@@ -695,7 +702,7 @@ void Revectorizer::SetEffectInput(PackNode* pnode, int index, Node*& input) {
     Node* node128 = nodes[i];
     PackNode* effect = GetPackNode(node128->InputAt(index));
     if (effect == pnode) continue;
-    if (effect)
+    if (effect && !effect->MustGather())
       pnode->SetOperand(index, effect);
     else
       input = node128->InputAt(index);
@@ -722,6 +729,28 @@ Node* Revectorizer::VectorizeTree(PackNode* pnode) {
   if (pnode->RevectorizedNode()) {
     TRACE("Diamond merged for #%d:%s\n", node0->id(), node0->op()->mnemonic());
     return pnode->RevectorizedNode();
+  }
+
+  if (pnode->MustGather()) {
+    Node* node1 = pnode->Nodes()[1];
+    TRACE("Permute nodes #%d:%s, #%d:%s\n", node0->id(),
+          node0->op()->mnemonic(), node1->id(), node1->op()->mnemonic());
+    int lane = 0;
+    if (!IsSplat(pnode->Nodes())) {
+      // For x64, the corresponding instruction is:
+      // vperm2f128 dst, src1, src2, imm8
+      // When the imm8 is 32 (0010'0000), it will perform like this:
+      // dst[127:0]   :=  src1[127:0]
+      // dst[255:128] :=  src2[127:0]
+      lane = 32;
+    }
+    base::SmallVector<Node*, 2> inputs(2);
+    inputs[0] = node0;
+    inputs[1] = node1;
+    Node* NewNode = graph()->NewNode(mcgraph_->machine()->Perm2F128(lane), 2,
+                                     inputs.begin(), true);
+    pnode->SetRevectorizedNode(NewNode);
+    return NewNode;
   }
 
   int input_count = node0->InputCount();

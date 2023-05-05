@@ -40,10 +40,12 @@ using StoreNodeSet = ZoneSet<Node*, MemoryOffsetComparer>;
 // are mutually independent.
 class PackNode final : public NON_EXPORTED_BASE(ZoneObject) {
  public:
-  explicit PackNode(Zone* zone, const ZoneVector<Node*>& node_group)
+  explicit PackNode(Zone* zone, const ZoneVector<Node*>& node_group,
+                    bool must_gather = false)
       : nodes_(node_group.cbegin(), node_group.cend(), zone),
         operands_(zone),
-        revectorized_node_(nullptr) {}
+        revectorized_node_(nullptr),
+        must_gather_(must_gather) {}
   const ZoneVector<Node*>& Nodes() const { return nodes_; }
   bool IsSame(const ZoneVector<Node*>& node_group) const {
     return nodes_ == node_group;
@@ -65,12 +67,15 @@ class PackNode final : public NON_EXPORTED_BASE(ZoneObject) {
     operands_[index] = pnode;
   }
 
+  bool MustGather() const { return must_gather_; }
+
   void Print() const;
 
  private:
   ZoneVector<Node*> nodes_;
   ZoneVector<PackNode*> operands_;
   Node* revectorized_node_;
+  bool must_gather_;
 };
 
 // An auxillary tree structure with a set of PackNodes based on the Superword
@@ -118,7 +123,8 @@ class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
   PackNode* BuildTreeRec(const ZoneVector<Node*>& node_group, unsigned depth);
 
   // Baseline: create a new PackNode, and return.
-  PackNode* NewPackNode(const ZoneVector<Node*>& node_group);
+  PackNode* NewPackNode(const ZoneVector<Node*>& node_group,
+                        bool must_gather = false);
 
   // Recursion: create a new PackNode and call BuildTreeRec recursively
   PackNode* NewPackNodeAndRecurs(const ZoneVector<Node*>& node_group,
