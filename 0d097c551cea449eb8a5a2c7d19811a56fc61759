@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "526036be_3d521b73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-05T11:28:39Z",
+      "side": 1,
+      "message": "Ack, makes sense. Just be aware that this means a regression in security until the validation is in place.",
+      "parentUuid": "0cf2cfa2_bd988910",
+      "revId": "0d097c551cea449eb8a5a2c7d19811a56fc61759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6d751a1_9bb2f3e2",

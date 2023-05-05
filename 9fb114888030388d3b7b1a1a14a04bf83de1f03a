@@ -36,6 +36,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25556313_bd118fb5",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-05T11:28:39Z",
+      "side": 0,
+      "message": "Oh, right, for now the DCHECK below checks exactly what I was thinking about :)",
+      "parentUuid": "a00e0ecf_894bb822",
+      "revId": "9fb114888030388d3b7b1a1a14a04bf83de1f03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccee4efd_51f979e7",
+        "filename": "src/wasm/code-space-access.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-05T11:28:39Z",
+      "side": 0,
+      "message": "Should we keep a thread-local variable in debug mode to DCHECK that we don\u0027t accidentally nest scopes?",
+      "revId": "9fb114888030388d3b7b1a1a14a04bf83de1f03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ad93188_ca31b41f",

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80172543_6014a668",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-05T11:28:39Z",
+      "side": 1,
+      "message": "This line still overflows.",
+      "revId": "03b56c0624a054e7baf53a1112899f65a0a14021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cb81cef_a95e6ea4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-05T11:28:39Z",
+      "side": 1,
+      "message": "Nice, LGTM with some final remarks.",
+      "revId": "03b56c0624a054e7baf53a1112899f65a0a14021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4525b6e5_0be804cf",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-05T11:28:39Z",
+      "side": 1,
+      "message": "Please also remove this TODO.",
+      "revId": "03b56c0624a054e7baf53a1112899f65a0a14021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
