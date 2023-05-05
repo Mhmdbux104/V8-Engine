@@ -2852,6 +2852,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // ES6 7.1.15 ToLength, but with inlined fast path.
   TNode<Number> ToLength_Inline(TNode<Context> context, TNode<Object> input);
 
+  TNode<Object> GetToPrimitiveProperty(TNode<Context> context,
+                                       TNode<HeapObject> object);
   TNode<Object> OrdinaryToPrimitive(TNode<Context> context, TNode<Object> input,
                                     OrdinaryToPrimitiveHint hint);
 
