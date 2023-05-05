@@ -46,6 +46,30 @@
       },
       "revId": "975ed833c50545c4f1bff6fd0cd3a5e60a2767b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a1992dd_e25727a6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7699,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-05-05T08:42:02Z",
+      "side": 1,
+      "message": "Actually I used NodeTypeIs rather than CheckType, because I don\u0027t think that Int32 / Float64 nodes should have Boolean alternatives, so it shouldn\u0027t be needed to look into the alternatives.",
+      "parentUuid": "9ea8a095_acdaea48",
+      "range": {
+        "startLine": 7699,
+        "startChar": 5,
+        "endLine": 7699,
+        "endChar": 19
+      },
+      "revId": "975ed833c50545c4f1bff6fd0cd3a5e60a2767b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
