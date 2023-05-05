@@ -122,6 +122,24 @@
       "parentUuid": "5ba55093_4ac0c5f5",
       "revId": "4d70c14fce57f14a02ee252f83dd25a206b59d93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89731780_348decc3",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7673,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-05-05T07:55:49Z",
+      "side": 1,
+      "message": "Thanks for these suggestions! I\u0027ve changed the CSA code to use `Word32SarShiftOutZeros`. And given that Turbofan doesn\u0027t deal with this pattern, I also added new reduction in `MachineOperatorReducer`.",
+      "parentUuid": "545e5189_bfb4bea0",
+      "revId": "4d70c14fce57f14a02ee252f83dd25a206b59d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
