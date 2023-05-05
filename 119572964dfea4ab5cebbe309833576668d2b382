@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf10733_e846d677",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-05T14:03:57Z",
+      "side": 1,
+      "message": "Some minor comments, otherwise LGTM.",
+      "revId": "119572964dfea4ab5cebbe309833576668d2b382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d10fb621_c1c8c414",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-05T14:03:57Z",
+      "side": 1,
+      "message": "In a pointer-compressed build, we should be able to just compare the lower 32 bit against the known offset of the undefined value. Maybe place a TODO and/or open a tracking bug? There are probably more locations where we could do that. I think Mathias introduced this for TurboFan, but never for Liftoff.",
+      "range": {
+        "startLine": 1361,
+        "startChar": 0,
+        "endLine": 1363,
+        "endChar": 69
+      },
+      "revId": "119572964dfea4ab5cebbe309833576668d2b382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecdf91e1_57466480",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-05T14:03:57Z",
+      "side": 1,
+      "message": "unused?",
+      "revId": "119572964dfea4ab5cebbe309833576668d2b382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2079aa11_e631836e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1379,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-05T14:03:57Z",
+      "side": 1,
+      "message": "Phew, all this state splitting, stealing and merging gets a bit out of hand. It\u0027s difficult to see how this can be done otherwise; maybe that would need additional infrastructure in Liftoff, like a Label with an associated expected state. Or a helper to implement a diamond pattern.\nIf you have any idea, happy to brainstorm about this!",
+      "revId": "119572964dfea4ab5cebbe309833576668d2b382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d807192_a08cf929",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-05T14:03:57Z",
+      "side": 1,
+      "message": "Maybe give this a more descriptive name, like `state_merged_explicitly` (also below).",
+      "revId": "119572964dfea4ab5cebbe309833576668d2b382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d52c39f_9a956e80",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-05T14:03:57Z",
+      "side": 1,
+      "message": "Maybe add a little comment explaining that `GetExceptionValues` modified the cache state, and we remember the end state for all other cases.",
+      "revId": "119572964dfea4ab5cebbe309833576668d2b382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141d7b85_77d5ccad",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-05T14:03:57Z",
+      "side": 1,
+      "message": "Since this is the only call that modifies the cache state in case 2, we could make sure to always have a free register in the initial state and skip one `Split` operation (we would `Steal` above instead of the `Split`, and skip the `Steal` below because the state is unmodified at that point).\n\nHow often do we expect this case to be hit? I.e., is this performance relevant?\n\nYou can also leave a TODO for now to document this idea, and leave it for later.",
+      "revId": "119572964dfea4ab5cebbe309833576668d2b382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a73f155f_7cdada2d",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-05T14:03:57Z",
+      "side": 1,
+      "message": "Can we move those two down where they are used?",
+      "range": {
+        "startLine": 1074,
+        "startChar": 0,
+        "endLine": 1075,
+        "endChar": 34
+      },
+      "revId": "119572964dfea4ab5cebbe309833576668d2b382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a4b4315_9c436796",
+        "filename": "test/mjsunit/wasm/exceptions-api.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-05T14:03:57Z",
+      "side": 1,
+      "message": "Doesn\u0027t this belong to the `// Don\u0027t catch with explicit wrapping.` below?",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 15
+      },
+      "revId": "119572964dfea4ab5cebbe309833576668d2b382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
