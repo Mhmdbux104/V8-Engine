@@ -45,6 +45,7 @@ void WeakCodeRegistry::Sweep(WeakCodeRegistry::Listener* listener) {
       if (listener) {
         listener->OnHeapObjectDeletion(entry);
       }
+      // Untrack(entry);
     } else {
       alive_entries.push_back(entry);
     }

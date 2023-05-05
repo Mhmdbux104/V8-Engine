@@ -311,9 +311,22 @@ bool IsInterpreterFramePc(Isolate* isolate, Address pc,
     } else if (!isolate->heap()->InSpaceSlow(pc, CODE_SPACE)) {
       return false;
     }
-    Code interpreter_entry_trampoline =
-        isolate->heap()->FindCodeForInnerPointer(pc);
-    return interpreter_entry_trampoline.is_interpreter_trampoline_builtin();
+
+    // If we are in a profiler thread the mutex should have already been
+    // acquired by TickSample::GetStackSample() before creating a
+    // StackFrameIteratorForProfiler.
+    if (ThreadId::Current() != isolate->thread_id()) {
+      // This mutex is used to avoid a possible deadlock caused by a call to
+      // Heap::FindCodeForInnerPointer(pc), which might block on several mutexes
+      // that could potentially have been acquired by the profiled thread. See
+      // the comments of class InterpretedFunctionsRegistry for more details.
+      base::RecursiveMutex* interpreter_entry_trampolines_map_mutex =
+          isolate->GetInterpreterEntryTrampolinesMapMutex();
+      if (interpreter_entry_trampolines_map_mutex) {
+        interpreter_entry_trampolines_map_mutex->AssertHeld();
+      }
+    }
+    return isolate->IsInAnInterpreterEntryTrampolineForProfiling(pc);
   } else {
     return false;
   }
