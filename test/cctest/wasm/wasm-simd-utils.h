@@ -40,6 +40,8 @@ using DoubleCompareOp = int64_t (*)(double, double);
 
 void RunI8x16UnOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
                       Int8UnOp expected_op);
+void RunI8x32UnOpRevecTest(TestExecutionTier execution_tier, WasmOpcode opcode,
+                           Int8UnOp expected_op);
 
 template <typename T = int8_t, typename OpType = T (*)(T, T)>
 void RunI8x16BinOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
@@ -52,6 +54,8 @@ void RunI8x16MixedRelationalOpTest(TestExecutionTier execution_tier,
 
 void RunI16x8UnOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
                       Int16UnOp expected_op);
+void RunI16x16UnOpRevecTest(TestExecutionTier execution_tier, WasmOpcode opcode,
+                            Int16UnOp expected_op);
 template <typename T = int16_t, typename OpType = T (*)(T, T)>
 void RunI16x8BinOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
                        OpType expected_op);
@@ -62,6 +66,8 @@ void RunI16x8MixedRelationalOpTest(TestExecutionTier execution_tier,
 
 void RunI32x4UnOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
                       Int32UnOp expected_op);
+void RunI32x8UnOpRevecTest(TestExecutionTier execution_tier, WasmOpcode opcode,
+                           Int32UnOp expected_op);
 void RunI32x4BinOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
                        Int32BinOp expected_op);
 void RunI32x4ShiftOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
@@ -161,6 +167,9 @@ void CheckDoubleResult(double x, double y, double expected, double actual,
 void RunF32x4UnOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
                       FloatUnOp expected_op, bool exact = true);
 
+void RunF32x8UnOpRevecTest(TestExecutionTier execution_tier, WasmOpcode opcode,
+                           FloatUnOp expected_op, bool exact = true);
+
 void RunF32x4BinOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
                        FloatBinOp expected_op);
 
@@ -169,6 +178,8 @@ void RunF32x4CompareOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
 
 void RunF64x2UnOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
                       DoubleUnOp expected_op, bool exact = true);
+void RunF64x4UnOpRevecTest(TestExecutionTier execution_tier, WasmOpcode opcode,
+                           DoubleUnOp expected_op, bool exact = true);
 void RunF64x2BinOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
                        DoubleBinOp expected_op);
 void RunF64x2CompareOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
