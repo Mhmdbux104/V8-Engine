@@ -380,6 +380,18 @@ WASM_EXEC_TEST(F32x4Sqrt) {
   RunF32x4UnOpTest(execution_tier, kExprF32x4Sqrt, std::sqrt);
 }
 
+WASM_EXEC_TEST(F32x8Abs) {
+  RunF32x8UnOpRevecTest(execution_tier, kExprF32x4Abs, std::abs);
+}
+
+WASM_EXEC_TEST(F32x8Neg) {
+  RunF32x8UnOpRevecTest(execution_tier, kExprF32x4Neg, Negate);
+}
+
+WASM_EXEC_TEST(F32x8Sqrt) {
+  RunF32x8UnOpRevecTest(execution_tier, kExprF32x4Sqrt, std::sqrt);
+}
+
 WASM_EXEC_TEST(F32x4Ceil) {
   RunF32x4UnOpTest(execution_tier, kExprF32x4Ceil, ceilf, true);
 }
@@ -800,6 +812,10 @@ WASM_EXEC_TEST(F64x2Neg) {
 
 WASM_EXEC_TEST(F64x2Sqrt) {
   RunF64x2UnOpTest(execution_tier, kExprF64x2Sqrt, std::sqrt);
+}
+
+WASM_EXEC_TEST(F64x4Sqrt) {
+  RunF64x4UnOpRevecTest(execution_tier, kExprF64x2Sqrt, std::sqrt);
 }
 
 WASM_EXEC_TEST(F64x2Ceil) {
@@ -1432,6 +1448,15 @@ WASM_EXEC_TEST(I32x4Abs) {
   RunI32x4UnOpTest(execution_tier, kExprI32x4Abs, std::abs);
 }
 
+WASM_EXEC_TEST(I32x8Neg) {
+  RunI32x8UnOpRevecTest(execution_tier, kExprI32x4Neg,
+                        base::NegateWithWraparound);
+}
+
+WASM_EXEC_TEST(I32x8Abs) {
+  RunI32x8UnOpRevecTest(execution_tier, kExprI32x4Abs, std::abs);
+}
+
 WASM_EXEC_TEST(S128Not) {
   RunI32x4UnOpTest(execution_tier, kExprS128Not, [](int32_t x) { return ~x; });
 }
@@ -1785,6 +1810,15 @@ WASM_EXEC_TEST(I16x8Neg) {
 
 WASM_EXEC_TEST(I16x8Abs) {
   RunI16x8UnOpTest(execution_tier, kExprI16x8Abs, Abs);
+}
+
+WASM_EXEC_TEST(I16x16Neg) {
+  RunI16x16UnOpRevecTest(execution_tier, kExprI16x8Neg,
+                         base::NegateWithWraparound);
+}
+
+WASM_EXEC_TEST(I16x16Abs) {
+  RunI16x16UnOpRevecTest(execution_tier, kExprI16x8Abs, Abs);
 }
 
 WASM_EXEC_TEST(I16x8Add) {
@@ -2142,6 +2176,15 @@ WASM_EXEC_TEST(I8x16Neg) {
 
 WASM_EXEC_TEST(I8x16Abs) {
   RunI8x16UnOpTest(execution_tier, kExprI8x16Abs, Abs);
+}
+
+WASM_EXEC_TEST(I8x32Neg) {
+  RunI8x32UnOpRevecTest(execution_tier, kExprI8x16Neg,
+                        base::NegateWithWraparound);
+}
+
+WASM_EXEC_TEST(I8x32Abs) {
+  RunI8x32UnOpRevecTest(execution_tier, kExprI8x16Abs, Abs);
 }
 
 WASM_EXEC_TEST(I8x16Popcnt) {
