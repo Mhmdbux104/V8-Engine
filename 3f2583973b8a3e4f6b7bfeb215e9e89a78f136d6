@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "192ce6ad_89381128",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-05T15:53:14Z",
+      "side": 1,
+      "message": "PTAL -- feel free to submit if you\u0027re happy with it, if there\u0027s comments then I\u0027ll come back to this after holiday.",
+      "revId": "3f2583973b8a3e4f6b7bfeb215e9e89a78f136d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
