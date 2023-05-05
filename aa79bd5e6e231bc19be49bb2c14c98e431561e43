@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "789db543_0dab8571",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-05-05T06:26:06Z",
+      "side": 1,
+      "message": "lgtm % some last nits.\n\nThanks for the extensive tests as well!",
+      "revId": "aa79bd5e6e231bc19be49bb2c14c98e431561e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3ba6e1f_832ff80a",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-05-05T06:26:06Z",
+      "side": 1,
+      "message": "This should either be removed or probably be \"include/v8-maybe.h\".",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "aa79bd5e6e231bc19be49bb2c14c98e431561e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "882f5d20_28a2eee5",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-05-05T06:26:06Z",
+      "side": 1,
+      "message": "I suggest we either turn this into a `switch` to be exhaustive or add \n\n```\nCHECK_EQ(serializationOptions-\u003egetSerialization(),\n         protocol::Runtime::SerializationOptions::SerializationEnum::IdOnly);\n```\n\nBefore the last return. This is to future proof for new additions. (I slightly prefer the switch since its compile time instead of runtime).",
+      "range": {
+        "startLine": 249,
+        "startChar": 4,
+        "endLine": 259,
+        "endChar": 48
+      },
+      "revId": "aa79bd5e6e231bc19be49bb2c14c98e431561e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "667ef2e1_e0d1a4fd",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-05-05T06:26:06Z",
+      "side": 1,
+      "message": "nit: Add a comment `false /* generateWebDriverValue */` here and below in other calls to `getWrapOptions` where appropriate.",
+      "range": {
+        "startLine": 395,
+        "startChar": 21,
+        "endLine": 395,
+        "endChar": 26
+      },
+      "revId": "aa79bd5e6e231bc19be49bb2c14c98e431561e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb2824b_137fdb1d",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-05-05T06:26:06Z",
+      "side": 1,
+      "message": "It\u0027s usually preferred to use `Nothing\u003cprotocol::Runtime::SerializationOptions\u003e()` or `Just\u003cT\u003e(value)` instead (here and below). Otherwise you have to parse whether you pass a parameter to the Maybe constructor or not.",
+      "range": {
+        "startLine": 500,
+        "startChar": 21,
+        "endLine": 500,
+        "endChar": 69
+      },
+      "revId": "aa79bd5e6e231bc19be49bb2c14c98e431561e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caf82eb3_585d3751",
+        "filename": "test/inspector/runtime/deep-serialization-local-references.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-05-05T06:26:06Z",
+      "side": 1,
+      "message": "2023 (and for other tests)",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "aa79bd5e6e231bc19be49bb2c14c98e431561e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8815fc9a_342652ec",
+        "filename": "test/inspector/runtime/deep-serialization-local-references.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-05-05T06:26:06Z",
+      "side": 1,
+      "message": "nit: `result?.result?.result?.deepSerializedValue` (and in other tests)",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 97
+      },
+      "revId": "aa79bd5e6e231bc19be49bb2c14c98e431561e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80e04cb_9c7bd55e",
+        "filename": "test/inspector/runtime/serialization-options.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-05-05T06:26:06Z",
+      "side": 1,
+      "message": "nit: No need for a separate function.",
+      "range": {
+        "startLine": 62,
+        "startChar": 9,
+        "endLine": 62,
+        "endChar": 19
+      },
+      "revId": "aa79bd5e6e231bc19be49bb2c14c98e431561e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
