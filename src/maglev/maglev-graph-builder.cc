@@ -3936,14 +3936,11 @@ ReduceResult MaglevGraphBuilder::TryBuildElementLoadOnJSArrayOrJSObject(
 }
 
 ReduceResult MaglevGraphBuilder::TryBuildElementStoreOnJSArrayOrJSObject(
-    ValueNode* object, ValueNode* index_object,
-    const compiler::ElementAccessInfo& access_info,
-    KeyedAccessStoreMode store_mode) {
-  ElementsKind elements_kind = access_info.elements_kind();
+    ValueNode* object, ValueNode* index, ValueNode* value,
+    const base::Vector<const compiler::MapRef>& maps,
+    ElementsKind elements_kind, KeyedAccessStoreMode store_mode) {
   DCHECK(IsFastElementsKind(elements_kind));
 
-  base::Vector<const compiler::MapRef> maps =
-      base::VectorOf(access_info.lookup_start_object_maps());
   const bool is_jsarray = HasOnlyJSArrayMaps(maps);
   DCHECK(is_jsarray || HasOnlyJSObjectMaps(maps));
 
@@ -3952,22 +3949,20 @@ ReduceResult MaglevGraphBuilder::TryBuildElementStoreOnJSArrayOrJSObject(
       AddNewNode<LoadTaggedField>({object}, JSObject::kElementsOffset);
 
   // Get value.
-  ValueNode* value;
   if (IsDoubleElementsKind(elements_kind)) {
     // Make sure we do not store signalling NaNs into double arrays.
     // TODO(leszeks): Consider making this a bit on StoreFixedDoubleArrayElement
     // rather than a separate node.
-    value = GetSilencedNaN(GetAccumulatorFloat64());
+    value = GetSilencedNaN(GetFloat64(value));
   } else {
     if (IsSmiElementsKind(elements_kind)) {
-      value = GetAccumulatorSmi();
+      value = GetSmiValue(value);
     } else {
-      value = GetAccumulatorTagged();
+      value = GetTaggedValue(value);
     }
   }
 
   // Check boundaries.
-  ValueNode* index = GetInt32ElementIndex(index_object);
   ValueNode* elements_array_length = nullptr;
   ValueNode* length;
   if (is_jsarray) {
@@ -4047,9 +4042,15 @@ ReduceResult MaglevGraphBuilder::TryBuildElementAccessOnJSArrayOrJSObject(
     case compiler::AccessMode::kLoad:
       return TryBuildElementLoadOnJSArrayOrJSObject(
           object, index_object, access_info, keyed_mode.load_mode());
-    case compiler::AccessMode::kStore:
+    case compiler::AccessMode::kStore: {
+      base::Vector<const compiler::MapRef> maps =
+          base::VectorOf(access_info.lookup_start_object_maps());
+      ElementsKind elements_kind = access_info.elements_kind();
+      ValueNode* index = GetInt32ElementIndex(index_object);
       return TryBuildElementStoreOnJSArrayOrJSObject(
-          object, index_object, access_info, keyed_mode.store_mode());
+          object, index, GetRawAccumulator(), maps, elements_kind,
+          keyed_mode.store_mode());
+    }
     default:
       // TODO(victorgomes): Implement more access types.
       return ReduceResult::Fail();
@@ -5280,6 +5281,52 @@ ReduceResult MaglevGraphBuilder::TryReduceFunctionPrototypeCall(
     }
   }
   return BuildGenericCall(receiver, Call::TargetType::kAny, args);
+}
+
+ReduceResult MaglevGraphBuilder::TryReduceArrayPrototypePush(
+    CallArguments& args) {
+  // We can't reduce Function#call when there is no receiver function.
+  if (args.receiver_mode() == ConvertReceiverMode::kNullOrUndefined) {
+    return ReduceResult::Fail();
+  }
+  if (args.count() != 1) return ReduceResult::Fail();
+  ValueNode* receiver = GetTaggedOrUndefined(args.receiver());
+
+  auto stable_it = known_node_aspects().stable_maps.find(receiver);
+  auto unstable_it = known_node_aspects().unstable_maps.find(receiver);
+  auto stable_end = known_node_aspects().stable_maps.end();
+  auto unstable_end = known_node_aspects().unstable_maps.end();
+
+  // If either of the map sets is not found, then we don't know anything about
+  // the map of the receiver, so bail.
+  if (stable_it == stable_end || unstable_it == unstable_end) {
+    return ReduceResult::Fail();
+  }
+
+  ElementsKind kind;
+  ZoneVector<compiler::MapRef> receiver_map_refs(zone());
+  // Check that all receiver maps are JSArray maps with compatible elements
+  // kinds.
+  for (const compiler::ZoneRefSet<Map>& map_set :
+       {stable_it->second, unstable_it->second}) {
+    for (compiler::MapRef map : map_set) {
+      if (!map.IsJSArrayMap()) return ReduceResult::Fail();
+      ElementsKind packed = GetPackedElementsKind(map.elements_kind());
+      if (!IsFastElementsKind(packed)) return ReduceResult::Fail();
+      if (receiver_map_refs.empty()) {
+        kind = packed;
+      } else if (kind != packed) {
+        return ReduceResult::Fail();
+      }
+      receiver_map_refs.push_back(map);
+    }
+  }
+  ValueNode* array_length_smi =
+      AddNewNode<LoadTaggedField>({receiver}, JSArray::kLengthOffset);
+  ValueNode* array_length = AddNewNode<UnsafeSmiUntag>({array_length_smi});
+  return TryBuildElementStoreOnJSArrayOrJSObject(
+      receiver, array_length, args[0], base::VectorOf(receiver_map_refs), kind,
+      STORE_AND_GROW_HANDLE_COW);
 }
 
 ReduceResult MaglevGraphBuilder::TryReduceFunctionPrototypeHasInstance(

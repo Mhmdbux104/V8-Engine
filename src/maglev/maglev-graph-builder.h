@@ -1426,6 +1426,7 @@ class MaglevGraphBuilder {
   V(MathCeil)                      \
   V(MathFloor)                     \
   V(MathPow)                       \
+  V(ArrayPrototypePush)            \
   V(MathRound)                     \
   V(StringConstructor)             \
   V(StringFromCharCode)            \
@@ -1618,8 +1619,8 @@ class MaglevGraphBuilder {
       const compiler::ElementAccessInfo& access_info,
       KeyedAccessLoadMode load_mode);
   ReduceResult TryBuildElementStoreOnJSArrayOrJSObject(
-      ValueNode* object, ValueNode* index,
-      const compiler::ElementAccessInfo& access_info,
+      ValueNode* object, ValueNode* index, ValueNode* value,
+      const base::Vector<const compiler::MapRef>& maps, ElementsKind kind,
       KeyedAccessStoreMode store_mode);
   ReduceResult TryBuildElementAccessOnJSArrayOrJSObject(
       ValueNode* object, ValueNode* index,
