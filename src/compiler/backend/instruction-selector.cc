@@ -2440,6 +2440,8 @@ void InstructionSelector::VisitNode(Node* node) {
       return MarkAsSimd256(node), VisitI16x16SubSatU(node);
     case IrOpcode::kI8x32SubSatU:
       return MarkAsSimd256(node), VisitI8x32SubSatU(node);
+    case IrOpcode::kPerm2F128:
+      return MarkAsSimd256(node), VisitPerm2F128(node);
 #endif  //  V8_TARGET_ARCH_X64
     default:
       FATAL("Unexpected operator #%d:%s @ node #%d", node->opcode(),
