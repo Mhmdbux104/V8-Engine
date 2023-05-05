@@ -68,23 +68,31 @@ void DestructivelyIntersect(ZoneMap<Key, Value>& lhs_map,
 // (possibly "kUnknown").
 // All heap object types include the heap object bit, so that they can be
 // checked for AnyHeapObject with a single bit check.
-#define NODE_TYPE_LIST(V)                                         \
-  V(Unknown, 0)                                                   \
-  V(NumberOrOddball, (1 << 1))                                    \
-  V(Number, (1 << 2) | kNumberOrOddball)                          \
-  V(ObjectWithKnownMap, (1 << 3))                                 \
-  V(Smi, (1 << 4) | kObjectWithKnownMap | kNumber)                \
-  V(AnyHeapObject, (1 << 5))                                      \
-  V(Oddball, (1 << 6) | kAnyHeapObject | kNumberOrOddball)        \
-  V(Boolean, (1 << 7) | kOddball)                                 \
-  V(Name, (1 << 8) | kAnyHeapObject)                              \
-  V(String, (1 << 9) | kName)                                     \
-  V(InternalizedString, (1 << 10) | kString)                      \
-  V(Symbol, (1 << 11) | kName)                                    \
-  V(JSReceiver, (1 << 12) | kAnyHeapObject)                       \
-  V(HeapObjectWithKnownMap, kObjectWithKnownMap | kAnyHeapObject) \
-  V(HeapNumber, kHeapObjectWithKnownMap | kNumber)                \
-  V(JSReceiverWithKnownMap, kJSReceiver | kHeapObjectWithKnownMap)
+#define NODE_TYPE_LIST(V)                                          \
+  V(Unknown, 0)                                                    \
+  V(Constant, (1 << 0))                                            \
+  V(NumberOrOddball, (1 << 1))                                     \
+  V(Number, (1 << 2) | kNumberOrOddball)                           \
+  V(ObjectWithKnownMap, (1 << 3))                                  \
+  V(Smi, (1 << 4) | kObjectWithKnownMap | kNumber)                 \
+  V(SmiConstant, kSmi | kConstant)                                 \
+  V(AnyHeapObject, (1 << 5))                                       \
+  V(HeapObjectConstant, kAnyHeapObject | kConstant)                \
+  V(Oddball, (1 << 6) | kAnyHeapObject | kNumberOrOddball)         \
+  V(Boolean, (1 << 7) | kOddball)                                  \
+  V(Name, (1 << 8) | kAnyHeapObject)                               \
+  V(String, (1 << 9) | kName)                                      \
+  V(StringConstant, kString | kConstant)                           \
+  V(InternalizedString, (1 << 10) | kString)                       \
+  V(InternalizedStringConstant, kInternalizedString | kConstant)   \
+  V(Symbol, (1 << 11) | kName)                                     \
+  V(SymbolConstant, kSymbol | kConstant)                           \
+  V(JSReceiver, (1 << 12) | kAnyHeapObject)                        \
+  V(HeapObjectWithKnownMap, kObjectWithKnownMap | kAnyHeapObject)  \
+  V(HeapNumber, kHeapObjectWithKnownMap | kNumber)                 \
+  V(HeapNumberConstant, kHeapNumber | kConstant)                   \
+  V(JSReceiverWithKnownMap, kJSReceiver | kHeapObjectWithKnownMap) \
+  V(JSReceiverConstant, kJSReceiverWithKnownMap | kConstant)
 
 enum class NodeType {
 #define DEFINE_NODE_TYPE(Name, Value) k##Name = Value,
@@ -122,13 +130,15 @@ struct NodeInfo {
   ValueNode* tagged_alternative = nullptr;
   ValueNode* int32_alternative = nullptr;
   ValueNode* float64_alternative = nullptr;
+  ValueNode* constant_alternative = nullptr;
   // Alternative nodes with a value equivalent to the ToNumber of this node.
   ValueNode* truncated_int32_to_number = nullptr;
 
   bool is_empty() {
     return type == NodeType::kUnknown && tagged_alternative == nullptr &&
            int32_alternative == nullptr && float64_alternative == nullptr &&
-           truncated_int32_to_number == nullptr;
+           truncated_int32_to_number == nullptr &&
+           constant_alternative == nullptr;
   }
 
   bool is_smi() const { return NodeTypeIsSmi(type); }
@@ -138,6 +148,7 @@ struct NodeInfo {
     return NodeTypeIsInternalizedString(type);
   }
   bool is_symbol() const { return NodeTypeIsSymbol(type); }
+  bool is_constant() const { return constant_alternative != nullptr; }
 
   // Mutate this node info by merging in another node info, with the result
   // being a node info that is the subset of information valid in both inputs.
@@ -152,6 +163,9 @@ struct NodeInfo {
     float64_alternative = float64_alternative == other.float64_alternative
                               ? float64_alternative
                               : nullptr;
+    constant_alternative = constant_alternative == other.constant_alternative
+                               ? constant_alternative
+                               : nullptr;
     truncated_int32_to_number =
         truncated_int32_to_number == other.truncated_int32_to_number
             ? truncated_int32_to_number
