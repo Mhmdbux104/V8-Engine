@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "4474aa23b54f0d4b58452d6cd11518d305ad0049",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3efe8741_eb760312",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-05T11:37:06Z",
+      "side": 1,
+      "message": "is it worth having an extra node type bit for \"constant\", if `is_constant() ` just checks `constant_alternative !\u003d nullptr` anyway?",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 12
+      },
+      "revId": "4474aa23b54f0d4b58452d6cd11518d305ad0049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
