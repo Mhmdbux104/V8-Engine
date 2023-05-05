@@ -16,6 +16,29 @@
       "message": "ptal, thanks",
       "revId": "0f2febcd59ff4859bb01a968a25e04987c202a4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cea8391_21c63edd",
+        "filename": "test/mjsunit/regress/regress-1441346.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-05-05T14:19:07Z",
+      "side": 1,
+      "message": "Would it make sense to assertEquals that the result is correct? From the commit message, it looks like the issue was an incorrect compilation rather than a crash during compilation.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 8
+      },
+      "revId": "0f2febcd59ff4859bb01a968a25e04987c202a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
