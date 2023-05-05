@@ -161,7 +161,8 @@ transitioning macro TryGetExoticToPrimitive(implicit context: Context)(
     input: JSAny): JSAny labels OrdinaryToPrimitive {
   // Look up the @@toPrimitive property.
   const exoticToPrimitive: JSAny =
-      GetProperty(input, ToPrimitiveSymbolConstant());
+      GetToPrimitiveProperty(context, UnsafeCast<HeapObject>(input));
+
   if (IsNullOrUndefined(exoticToPrimitive)) goto OrdinaryToPrimitive;
   return exoticToPrimitive;
 }
