@@ -94,6 +94,30 @@
       },
       "revId": "975ed833c50545c4f1bff6fd0cd3a5e60a2767b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "755e9231_7b97cce7",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7699,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-05-05T09:08:29Z",
+      "side": 1,
+      "message": "I meant \"node aspects\" rather than \"alternatives\": CheckType does a map lookup. But good point about info from previous checks and about Phis. I\u0027ve now used CheckType.",
+      "parentUuid": "35304551_01a19223",
+      "range": {
+        "startLine": 7699,
+        "startChar": 5,
+        "endLine": 7699,
+        "endChar": 19
+      },
+      "revId": "975ed833c50545c4f1bff6fd0cd3a5e60a2767b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
