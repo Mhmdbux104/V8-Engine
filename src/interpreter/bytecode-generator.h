@@ -31,6 +31,8 @@ class BytecodeJumpTable;
 
 class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
  public:
+  enum class TypeHint { kNone, kBoolean, kInternalizedString, kString, kAny };
+
   explicit BytecodeGenerator(
       LocalIsolate* local_isolate, Zone* zone, UnoptimizedCompilationInfo* info,
       const AstStringConstants* ast_string_constants,
@@ -43,6 +45,52 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
                                          Handle<Script> script);
   template <typename IsolateT>
   Handle<ByteArray> FinalizeSourcePositionTable(IsolateT* isolate);
+
+  static bool IsStringTypeHint(TypeHint hint) {
+    return hint == TypeHint::kString || hint == TypeHint::kInternalizedString;
+  }
+
+  // Check if hint1 is same or less general than hint2.
+  static bool IsSameOrLessGeneralTypeHint(TypeHint hint1, TypeHint hint2) {
+    switch (hint1) {
+      case TypeHint::kNone:
+        return true;
+      case TypeHint::kBoolean:
+        return hint2 == TypeHint::kBoolean || hint2 == TypeHint::kAny;
+      case TypeHint::kInternalizedString:
+        return hint2 == TypeHint::kInternalizedString ||
+               hint2 == TypeHint::kString || hint2 == TypeHint::kAny;
+      case TypeHint::kString:
+        return hint2 == TypeHint::kString || hint2 == TypeHint::kAny;
+      case TypeHint::kAny:
+        return hint2 == TypeHint::kAny;
+    }
+    UNREACHABLE();
+  }
+
+  // Type hint generalization order:
+  //
+  //               kNone -------+
+  //                 |          |
+  //                 v          |
+  //    kInternalizedString     |
+  //              |             |
+  //              v             v
+  //           kString     kBoolean
+  //                 \      /
+  //                  \    /
+  //                   kAny
+  //
+  static TypeHint GetGeneralTypeHint(TypeHint hint1, TypeHint hint2) {
+    if (IsSameOrLessGeneralTypeHint(hint1, hint2)) return hint2;
+    if (IsSameOrLessGeneralTypeHint(hint2, hint1)) return hint1;
+    if (IsSameOrLessGeneralTypeHint(hint1, TypeHint::kAny) &&
+        IsSameOrLessGeneralTypeHint(hint2, TypeHint::kAny)) {
+      return TypeHint::kAny;
+    }
+    // All other combinations are illegal.
+    FATAL("Bytecode generator tried to combine incompatible type hints.");
+  }
 
 #ifdef DEBUG
   int CheckBytecodeMatches(BytecodeArray bytecode);
@@ -84,7 +132,6 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   using ToBooleanMode = BytecodeArrayBuilder::ToBooleanMode;
 
   enum class TestFallthrough { kThen, kElse, kNone };
-  enum class TypeHint { kAny, kBoolean, kString };
   enum class AccumulatorPreservingMode { kNone, kPreserve };
 
   // An assignment has to evaluate its LHS before its RHS, but has to assign to
@@ -433,6 +480,10 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void VisitInSameTestExecutionScope(Expression* expr);
 
   Register GetRegisterForLocalVariable(Variable* variable);
+
+  bool IsLocalVariableWithInternalizedStringHint(Expression* expr);
+
+  TypeHint GetTypeHintForLocalVariable(Variable* variable);
 
   // Returns the runtime function id for a store to super for the function's
   // language mode.
