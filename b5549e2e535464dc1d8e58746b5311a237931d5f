@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "861bc3d7_6abbd269",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-07T19:46:03Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "b5549e2e535464dc1d8e58746b5311a237931d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "485765aa_41d5f1c7",
+        "filename": "test/inspector/inspector.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-07T19:46:03Z",
+      "side": 1,
+      "message": "So far I\u0027ve only ever seen this test timeout on either debug or tsan builds. If it starts timing out on more bots, we should just always skip it. For now I prefer to only skip for the known problematic cases.",
+      "range": {
+        "startLine": 199,
+        "startChar": 17,
+        "endLine": 199,
+        "endChar": 45
+      },
+      "revId": "b5549e2e535464dc1d8e58746b5311a237931d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
