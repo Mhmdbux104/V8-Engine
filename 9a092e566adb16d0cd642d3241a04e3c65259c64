@@ -33,6 +33,24 @@
       "message": "`DCHECK(IsLargeObject)`?",
       "revId": "9a092e566adb16d0cd642d3241a04e3c65259c64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffa613bf_44f5b0c3",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-05-07T20:05:55Z",
+      "side": 1,
+      "message": "I need to check but not sure this holds because this is now the code path for all old gen objects and there I believe we could see regular sized object as well.",
+      "parentUuid": "772171f1_fac48717",
+      "revId": "9a092e566adb16d0cd642d3241a04e3c65259c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
