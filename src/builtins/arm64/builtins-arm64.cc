@@ -1961,12 +1961,12 @@ enum class OsrSourceTier {
 
 void OnStackReplacement(MacroAssembler* masm, OsrSourceTier source,
                         Register maybe_target_code) {
-  Label jump_to_optimized_code;
+  Label check_deoptimized;
   {
     // If maybe_target_code is not null, no need to call into runtime. A
     // precondition here is: if maybe_target_code is a InstructionStream object,
     // it must NOT be marked_for_deoptimization (callers must ensure this).
-    __ CompareTaggedAndBranch(x0, Smi::zero(), ne, &jump_to_optimized_code);
+    __ CompareTaggedAndBranch(x0, Smi::zero(), ne, &check_deoptimized);
   }
 
   ASM_CODE_COMMENT(masm);
@@ -1976,11 +1976,20 @@ void OnStackReplacement(MacroAssembler* masm, OsrSourceTier source,
   }
 
   // If the code object is null, just return to the caller.
-  __ CompareTaggedAndBranch(x0, Smi::zero(), ne, &jump_to_optimized_code);
+  __ CompareTaggedAndBranch(x0, Smi::zero(), ne, &check_deoptimized);
   __ Ret();
 
-  __ Bind(&jump_to_optimized_code);
+  __ Bind(&check_deoptimized);
   DCHECK_EQ(maybe_target_code, x0);  // Already in the right spot.
+
+  {
+    Label jump_to_code;
+    UseScratchRegisterScope temps(masm);
+    __ TestCodeIsMarkedForDeoptimization(r0, temps.Acquire());
+    __ b(eq, &jump_to_code);
+    __ Ret();
+    __ bind(&jump_to_code);
+  }
 
   // OSR entry tracing.
   {

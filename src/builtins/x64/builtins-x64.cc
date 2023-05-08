@@ -2632,13 +2632,13 @@ enum class OsrSourceTier {
 
 void OnStackReplacement(MacroAssembler* masm, OsrSourceTier source,
                         Register maybe_target_code) {
-  Label jump_to_optimized_code;
+  Label check_deoptimized;
   {
     // If maybe_target_code is not null, no need to call into runtime. A
     // precondition here is: if maybe_target_code is a InstructionStream object,
     // it must NOT be marked_for_deoptimization (callers must ensure this).
     __ testq(maybe_target_code, maybe_target_code);
-    __ j(not_equal, &jump_to_optimized_code, Label::kNear);
+    __ j(not_equal, &check_deoptimized, Label::kNear);
   }
 
   {
@@ -2648,10 +2648,10 @@ void OnStackReplacement(MacroAssembler* masm, OsrSourceTier source,
 
   // If the code object is null, just return to the caller.
   __ testq(rax, rax);
-  __ j(not_equal, &jump_to_optimized_code, Label::kNear);
+  __ j(not_equal, &check_deoptimized, Label::kNear);
   __ ret(0);
 
-  __ bind(&jump_to_optimized_code);
+  __ bind(&check_deoptimized);
   DCHECK_EQ(maybe_target_code, rax);  // Already in the right spot.
 
   if (source == OsrSourceTier::kMaglev) {
@@ -2660,6 +2660,14 @@ void OnStackReplacement(MacroAssembler* masm, OsrSourceTier source,
     // code and let it deoptimize.
     __ ret(0);
     return;
+  }
+
+  {
+    Label jump_to_code;
+    __ TestCodeIsMarkedForDeoptimization(rax);
+    __ j(zero, &jump_to_code);
+    __ ret(0);
+    __ bind(&jump_to_code);
   }
 
   // OSR entry tracing.
