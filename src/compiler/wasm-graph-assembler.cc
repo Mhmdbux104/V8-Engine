@@ -180,6 +180,7 @@ Node* WasmGraphAssembler::BuildLoadExternalPointerFromObject(
   Node* external_pointer = LoadFromObject(MachineType::Uint32(), object,
                                           wasm::ObjectAccess::ToTagged(offset));
   static_assert(kExternalPointerIndexShift > kSystemPointerSizeLog2);
+  // TODO(saelo): this is unsafe as it allows accessing an entry at an offset.
   Node* shift_amount =
       Int32Constant(kExternalPointerIndexShift - kSystemPointerSizeLog2);
   Node* scaled_index =

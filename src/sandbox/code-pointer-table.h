@@ -1,0 +1,149 @@
+// Copyright 2023 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef V8_SANDBOX_CODE_POINTER_TABLE_H_
+#define V8_SANDBOX_CODE_POINTER_TABLE_H_
+
+#include "include/v8config.h"
+#include "src/base/atomicops.h"
+#include "src/base/memory.h"
+#include "src/base/platform/mutex.h"
+#include "src/common/globals.h"
+#include "src/sandbox/external-entity-table.h"
+
+#ifdef V8_COMPRESS_POINTERS
+
+namespace v8 {
+namespace internal {
+
+class Isolate;
+
+/**
+ * The entries of an CodePointerTable.
+ *
+ * Each entry consists of a single pointer-sized word containing the external
+ * pointer, the marking bit, and a type tag. An entry can either be:
+ *  - A "regular" entry, containing the external pointer together with a type
+ *    tag and the marking bit in the unused upper bits, or
+ *  - A freelist entry, tagged with the kCodePointerFreeEntryTag and
+ *    containing the index of the next free entry in the lower 32 bits, or
+ */
+struct CodePointerTableEntry {
+  // Make this entry an external pointer entry containing the given pointer
+  // tagged with the given tag.
+  inline void MakeCodePointerEntry(Address value);
+
+  // Load and untag the external pointer stored in this entry.
+  // This entry must be an external pointer entry.
+  // If the specified tag doesn't match the actual tag of this entry, the
+  // resulting pointer will be invalid and cannot be dereferenced.
+  inline Address GetCodePointer() const;
+
+  // Tag and store the given external pointer in this entry.
+  // This entry must be an external pointer entry.
+  inline void SetCodePointer(Address value);
+
+  // Make this entry a freelist entry, containing the index of the next entry
+  // on the freelist.
+  inline void MakeFreelistEntry(uint32_t next_entry_index);
+
+  // Get the index of the next entry on the freelist. This method may be
+  // called even when the entry is not a freelist entry. However, the result
+  // is only valid if this is a freelist entry. This behaviour is required
+  // for efficient entry allocation, see TryAllocateEntryFromFreelist.
+  inline uint32_t GetNextFreelistEntryIndex() const;
+
+  inline void Mark();
+  inline void Unmark();
+  inline bool IsMarked();
+
+ private:
+  friend class CodePointerTable;
+
+  /*
+  // Freelist entries contain the index of the next free entry in their lower 32
+  bits and this tag in the upper 32 bits. This tag should have the marking bit
+  cleared so that freelist entries are treated like unmarked entries during
+  sweeping. static constexpr Address kFreeEntryTag = 0x7fffffffULL << 32;
+  */
+  static constexpr Address kFreeEntryMarker = 0xffffffffffffffffULL;
+
+  std::atomic<Address> pointer_;
+  std::atomic<uint32_t> marking_state_;
+  std::atomic<uint32_t> freelist_link_;
+};
+
+static_assert(sizeof(CodePointerTableEntry) == 16);
+
+/**
+ * A table storing pointers to code.
+ *
+ * TODO
+ */
+class V8_EXPORT_PRIVATE CodePointerTable
+    : public ExternalEntityTable<CodePointerTableEntry,
+                                 kCodePointerTableReservationSize> {
+ public:
+  // Size of a CodePointerTable, for layout computation in IsolateData.
+  static int constexpr kSize = 4 * kSystemPointerSize;
+  static_assert(kMaxCodePointers == kMaxCapacity);
+
+  CodePointerTable() = default;
+  CodePointerTable(const CodePointerTable&) = delete;
+  CodePointerTable& operator=(const CodePointerTable&) = delete;
+
+  // Initializes this external pointer table by reserving the backing memory
+  // and initializing the freelist.
+  void EnsureInitialized();
+
+  // Resets this external pointer table and deletes all associated memory.
+  void TearDown();
+
+  // Retrieves the entry referenced by the given handle.
+  //
+  // This method is atomic and can be called from background threads.
+  inline Address Get(CodePointerHandle handle) const;
+
+  // Sets the entry referenced by the given handle.
+  //
+  // This method is atomic and can be called from background threads.
+  inline void Set(CodePointerHandle handle, Address value);
+
+  // Allocates a new entry in the external pointer table. The caller must
+  // provide the initial value and tag.
+  //
+  // This method is atomic and can be called from background threads.
+  inline CodePointerHandle AllocateAndInitializeEntry(Address initial_value);
+
+  // Marks the specified entry as alive.
+  //
+  // This method is atomic and can be called from background threads.
+  inline void Mark(CodePointerHandle handle);
+
+  // Frees unmarked entries.
+  //
+  // This method must only be called while mutator threads are stopped as it is
+  // not safe to allocate table entries while the table is being swept.
+  //
+  // Returns the number of live entries after sweeping.
+  uint32_t Sweep(Isolate* isolate);
+
+  // The address of the backing buffer, for use in JIT compilers.
+  Address buffer_address() const { return reinterpret_cast<Address>(buffer_); }
+
+ private:
+  inline uint32_t HandleToIndex(CodePointerHandle handle) const;
+  inline CodePointerHandle IndexToHandle(uint32_t index) const;
+};
+
+static_assert(sizeof(CodePointerTable) == CodePointerTable::kSize);
+
+V8_EXPORT_PRIVATE CodePointerTable* GetProcessWideCodePointerTable();
+
+}  // namespace internal
+}  // namespace v8
+
+#endif  // V8_COMPRESS_POINTERS
+
+#endif  // V8_SANDBOX_CODE_POINTER_TABLE_H_

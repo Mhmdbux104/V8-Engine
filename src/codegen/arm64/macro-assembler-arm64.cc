@@ -3439,6 +3439,22 @@ void MacroAssembler::LoadExternalPointerField(Register destination,
 #endif  // V8_ENABLE_SANDBOX
 }
 
+void TurboAssembler::LoadCodePointerField(Register destination,
+                                          MemOperand field_operand) {
+    DCHECK(!AreAliased(destination, isolate_root));
+    ASM_CODE_COMMENT(this);
+#ifdef V8_ENABLE_SANDBOX
+    UseScratchRegisterScope temps(this);
+    Register table = temps.AcquireX();
+    Mov(table, ExternalReference::code_pointer_table_address());
+    Ldr(destination.W(), field_operand);
+    Mov(destination, Operand(destination, LSR, kCodePointerIndexShift));
+    Ldr(destination, MemOperand(table, destination, LSL, 4));
+#else
+  Ldr(destination, field_operand);
+#endif  // V8_ENABLE_SANDBOX
+}
+
 void MacroAssembler::MaybeSaveRegisters(RegList registers) {
     if (registers.is_empty()) return;
     ASM_CODE_COMMENT(this);

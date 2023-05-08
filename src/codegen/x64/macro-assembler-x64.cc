@@ -456,11 +456,27 @@ void MacroAssembler::LoadExternalPointerField(
          Operand(scratch, IsolateData::external_pointer_table_offset() +
                               Internals::kExternalPointerTableBufferOffset));
   }
-    movl(destination, field_operand);
-    shrq(destination, Immediate(kExternalPointerIndexShift));
-    movq(destination, Operand(scratch, destination, times_8, 0));
-    movq(scratch, Immediate64(~tag));
-    andq(destination, scratch);
+  movl(destination, field_operand);
+  shrq(destination, Immediate(kExternalPointerIndexShift));
+  movq(destination, Operand(scratch, destination, times_8, 0));
+  movq(scratch, Immediate64(~tag));
+  andq(destination, scratch);
+#else
+  movq(destination, field_operand);
+#endif  // V8_ENABLE_SANDBOX
+}
+
+void MacroAssembler::LoadCodePointerField(Register destination,
+                                          Operand field_operand,
+                                          Register scratch) {
+  DCHECK(!AreAliased(destination, scratch));
+#ifdef V8_ENABLE_SANDBOX
+  DCHECK(!field_operand.AddressUsesRegister(scratch));
+  LoadAddress(scratch, ExternalReference::code_pointer_table_address());
+  movl(destination, field_operand);
+  shrq(destination, Immediate(kCodePointerIndexShift));
+  shlq(destination, Immediate(4));
+  movq(destination, Operand(scratch, destination, times_1, 0));
 #else
   movq(destination, field_operand);
 #endif  // V8_ENABLE_SANDBOX
@@ -2287,7 +2303,9 @@ void MacroAssembler::TailCallBuiltin(Builtin builtin, Condition cc) {
 void MacroAssembler::LoadCodeInstructionStart(Register destination,
                                               Register code_object) {
   ASM_CODE_COMMENT(this);
-  movq(destination, FieldOperand(code_object, Code::kInstructionStartOffset));
+  LoadCodePointerField(destination,
+                       FieldOperand(code_object, Code::kInstructionStartOffset),
+                       kScratchRegister);
 }
 
 void MacroAssembler::CallCodeObject(Register code_object) {

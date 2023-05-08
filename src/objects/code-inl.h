@@ -588,15 +588,15 @@ Object Code::raw_instruction_stream(PtrComprCageBase cage_base,
 }
 
 DEF_GETTER(Code, instruction_start, Address) {
-  return ReadField<Address>(kInstructionStartOffset);
+  return ReadCodePointerField(kInstructionStartOffset);
 }
 
 void Code::init_instruction_start(Isolate* isolate, Address value) {
-  set_instruction_start(isolate, value);
+  InitCodePointerField(kInstructionStartOffset, isolate, value);
 }
 
 void Code::set_instruction_start(Isolate* isolate, Address value) {
-  WriteField<Address>(kInstructionStartOffset, value);
+  WriteCodePointerField(kInstructionStartOffset, value);
 }
 
 void Code::SetInstructionStreamAndInstructionStart(Isolate* isolate_for_sandbox,

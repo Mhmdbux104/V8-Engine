@@ -1746,8 +1746,6 @@ TNode<RawPtrT> CodeStubAssembler::LoadExternalPointerFromObject(
   // constant value (Uint32Constant uses cached nodes).
   TNode<Uint32T> index =
       Word32Shr(handle, UniqueUint32Constant(kExternalPointerIndexShift));
-  // TODO(v8:10391): consider updating ElementOffsetFromIndex to generate code
-  // that does one shift right instead of two shifts (right and then left).
   TNode<IntPtrT> table_offset = ElementOffsetFromIndex(
       ChangeUint32ToWord(index), SYSTEM_POINTER_ELEMENTS, 0);
 
@@ -1779,8 +1777,6 @@ void CodeStubAssembler::StoreExternalPointerToObject(TNode<HeapObject> object,
   // constant value (Uint32Constant uses cached nodes).
   TNode<Uint32T> index =
       Word32Shr(handle, UniqueUint32Constant(kExternalPointerIndexShift));
-  // TODO(v8:10391): consider updating ElementOffsetFromIndex to generate code
-  // that does one shift right instead of two shifts (right and then left).
   TNode<IntPtrT> table_offset = ElementOffsetFromIndex(
       ChangeUint32ToWord(index), SYSTEM_POINTER_ELEMENTS, 0);
 
@@ -1790,6 +1786,27 @@ void CodeStubAssembler::StoreExternalPointerToObject(TNode<HeapObject> object,
                       value);
 #else
   StoreObjectFieldNoWriteBarrier<RawPtrT>(object, offset, pointer);
+#endif  // V8_ENABLE_SANDBOX
+}
+
+TNode<RawPtrT> CodeStubAssembler::LoadCodePointerFromObject(
+    TNode<HeapObject> object, TNode<IntPtrT> offset) {
+#ifdef V8_ENABLE_SANDBOX
+  TNode<RawPtrT> table =
+      ExternalConstant(ExternalReference::code_pointer_table_address());
+  TNode<CodePointerHandleT> handle =
+      LoadObjectField<CodePointerHandleT>(object, offset);
+  // Use UniqueUint32Constant instead of Uint32Constant here in order to ensure
+  // that the graph structure does not depend on the configuration-specific
+  // constant value (Uint32Constant uses cached nodes).
+  TNode<Uint32T> index =
+      Word32Shr(handle, UniqueUint32Constant(kCodePointerIndexShift));
+  TNode<UintPtrT> table_offset =
+      WordShl(ChangeUint32ToWord(index), IntPtrConstant(4));
+
+  return Load<RawPtrT>(table, table_offset);
+#else
+  return LoadObjectField<RawPtrT>(object, offset);
 #endif  // V8_ENABLE_SANDBOX
 }
 
@@ -15702,8 +15719,7 @@ TNode<Code> CodeStubAssembler::GetSharedFunctionInfoCode(
 }
 
 TNode<RawPtrT> CodeStubAssembler::LoadCodeInstructionStart(TNode<Code> code) {
-  return LoadObjectField<RawPtrT>(
-      code, IntPtrConstant(Code::kInstructionStartOffset));
+  return LoadCodePointerFromObject(code, Code::kInstructionStartOffset);
 }
 
 TNode<BoolT> CodeStubAssembler::IsMarkedForDeoptimization(TNode<Code> code) {
