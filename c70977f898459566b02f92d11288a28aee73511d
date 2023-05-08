@@ -33,6 +33,47 @@
       "message": "Curses, foiled again. I think this is probably related to the tests being run with `--optimize-on-next-call-optimizes-to-maglev` in some cases. Not sure how to disable that though.",
       "revId": "c70977f898459566b02f92d11288a28aee73511d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b325162_db106f6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-08T09:05:37Z",
+      "side": 1,
+      "message": "I don\u0027t think this test makes sense in Maglev anyways. Since we don\u0027t do fastcalls there. So you can just skipped in the status file.",
+      "parentUuid": "774fedb2_833bbdf0",
+      "revId": "c70977f898459566b02f92d11288a28aee73511d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "795bbcd4_fc3c7d78",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 28
+      },
+      "lineNbr": 1931,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-08T09:05:37Z",
+      "side": 1,
+      "message": "Add your test here with a comment that we don\u0027t support fastcalls.",
+      "range": {
+        "startLine": 1931,
+        "startChar": 1,
+        "endLine": 1931,
+        "endChar": 18
+      },
+      "revId": "c70977f898459566b02f92d11288a28aee73511d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
