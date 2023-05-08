@@ -22,6 +22,30 @@
       },
       "revId": "8858c84502053d9b50916ade91acd517d65331fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adbbcb92_7147ff8c",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-08T16:30:19Z",
+      "side": 1,
+      "message": "Hm, what would be required to get some coverage for it? I can\u0027t seem to be able to use it anyways, not even on main branch as it\u0027s already broken:\n`unsupported node type: StoreTrapOnNull[kRepWord32, NoWriteBarrier]`\nThat would be due to the trapping null support but I don\u0027t feel eager to fix that as part of this CL...\n\nFor this CL the right solution seems to be to remove the DCHECK. Then if it exists, we annotate it (JS) and if it doesn\u0027t exist, passing it passes OpIndex::Invalid() which is what we want to pass in that case.",
+      "parentUuid": "de8f5cb9_772b5527",
+      "range": {
+        "startLine": 1271,
+        "startChar": 6,
+        "endLine": 1272,
+        "endChar": 77
+      },
+      "revId": "8858c84502053d9b50916ade91acd517d65331fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
