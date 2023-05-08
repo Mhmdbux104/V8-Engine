@@ -134,6 +134,30 @@
       },
       "revId": "254e3fa0f1e4e06f3e4f4aa7f82de78e2e41c040",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c5e201c_a3899f77",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-08T16:23:45Z",
+      "side": 1,
+      "message": "That looks like a bug to me. cpplint failures like that should require an explicit `Errors found, continue? [y/N]` prompt.",
+      "parentUuid": "73e5e2af_f9fcda61",
+      "range": {
+        "startLine": 1069,
+        "startChar": 11,
+        "endLine": 1069,
+        "endChar": 15
+      },
+      "revId": "254e3fa0f1e4e06f3e4f4aa7f82de78e2e41c040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
