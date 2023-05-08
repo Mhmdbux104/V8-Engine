@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0c8a987_d340aac1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-05-08T22:57:17Z",
+      "side": 1,
+      "message": "Since the new tests aren\u0027t merged yet, it feels odd to reference them in the commit message. I think we should directly list the bugs that were fixed (e.g. not tracking completed iterators etc).",
+      "revId": "ed14a005586efce1297fbeaa0eaccb12a5df5d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c8746a2e_be16040c",
@@ -14,6 +31,195 @@
       "writtenOn": "2023-05-08T16:52:31Z",
       "side": 1,
       "message": "Hi Shu,\n\nThis CL contains changes we discussed to resolve test262 test fails and new tests to cover new test paths. Thank you for reviewing this CL.\n\nRegards,\nRezvan",
+      "revId": "ed14a005586efce1297fbeaa0eaccb12a5df5d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76637258_e6d2c148",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-05-08T22:57:17Z",
+      "side": 1,
+      "message": "I would make macro take a `JSIteratorHelper` and rename it `IsIteratorHelperExhausted`. We\u0027re abusing the `IteratorRecord` `next` field only for iterator helpers, not all iterators, so we should be specific about that.",
+      "range": {
+        "startLine": 9,
+        "startChar": 20,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "ed14a005586efce1297fbeaa0eaccb12a5df5d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c36e589_0a935cd1",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-05-08T22:57:17Z",
+      "side": 1,
+      "message": "This doesn\u0027t need to be transitioning.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "ed14a005586efce1297fbeaa0eaccb12a5df5d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2596f422_16271610",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-05-08T22:57:17Z",
+      "side": 1,
+      "message": "Can this return `bool` instead? `Boolean` is the JavaScript-exposed value, and this should be an internal macro.",
+      "range": {
+        "startLine": 10,
+        "startChar": 33,
+        "endLine": 10,
+        "endChar": 40
+      },
+      "revId": "ed14a005586efce1297fbeaa0eaccb12a5df5d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82dbf724_19aa4523",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-05-08T22:57:17Z",
+      "side": 1,
+      "message": "Naming nit: `MarkIteratorHelperAsExhausted` maybe? The current name sounds like it\u0027s doing more additional work to actually exhaust the iterator.",
+      "range": {
+        "startLine": 17,
+        "startChar": 20,
+        "endLine": 17,
+        "endChar": 35
+      },
+      "revId": "ed14a005586efce1297fbeaa0eaccb12a5df5d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bf27261_af106c9e",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-05-08T22:57:17Z",
+      "side": 1,
+      "message": "This doesn\u0027t need to be transitioning.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "ed14a005586efce1297fbeaa0eaccb12a5df5d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c402710_d7ab0188",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-05-08T22:57:17Z",
+      "side": 1,
+      "message": "I don\u0027t think I understand this try/catch change, what was the bug here?",
+      "revId": "ed14a005586efce1297fbeaa0eaccb12a5df5d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72d7234_a871da20",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-05-08T22:57:17Z",
+      "side": 1,
+      "message": "Same as above. I also don\u0027t understand the try/catch change here. Using `IteratorClose` is the right fix IIRC, but I don\u0027t understand why we need to catch exceptions and retry with `IteratorCloseOnException`.",
+      "revId": "ed14a005586efce1297fbeaa0eaccb12a5df5d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "039b0313_af16124e",
+        "filename": "test/mjsunit/harmony/iterator-helpers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-05-08T22:57:17Z",
+      "side": 1,
+      "message": "Here and below, you should be able to just use `Iterator.prototype`.",
+      "revId": "ed14a005586efce1297fbeaa0eaccb12a5df5d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a044a7_74d489d1",
+        "filename": "test/mjsunit/harmony/iterator-helpers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-05-08T22:57:17Z",
+      "side": 1,
+      "message": "Nit: here and below, capitalize After in PascalCase (even though we wouldn\u0027t in English prose).",
+      "range": {
+        "startLine": 144,
+        "startChar": 10,
+        "endLine": 144,
+        "endChar": 47
+      },
       "revId": "ed14a005586efce1297fbeaa0eaccb12a5df5d1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
