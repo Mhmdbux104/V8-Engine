@@ -1111,7 +1111,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::Bind(
     BytecodeLoopHeader* loop_header) {
   // Flush the register optimizer when starting a loop to ensure all expected
   // registers are valid when jumping to the loop header.
-  if (register_optimizer_) register_optimizer_->Flush();
+  if (register_optimizer_) register_optimizer_->Flush(true);
   bytecode_array_writer_.BindLoopHeader(loop_header);
   return *this;
 }
