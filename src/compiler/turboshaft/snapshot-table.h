@@ -66,14 +66,29 @@ class SnapshotTable {
   // A `Snapshot` captures the state of the `SnapshotTable`.
   // A `Snapshot` is implemented as a pointer to internal data and is therefore
   // cheap to copy.
+  class MaybeSnapshot;
   class Snapshot {
    public:
     bool operator==(Snapshot other) const { return data_ == other.data_; }
 
    private:
     friend SnapshotTable;
+    friend MaybeSnapshot;
+
     SnapshotData* data_;
     explicit Snapshot(SnapshotData& data) : data_(&data) {}
+    explicit Snapshot(SnapshotData* data) : data_(data) {}
+  };
+
+  class MaybeSnapshot {
+   public:
+    bool has_value() const { return data_ != nullptr; }
+    Snapshot value() const { return Snapshot{data_}; }
+
+    void Set(Snapshot snapshot) { data_ = snapshot.data_; }
+
+   private:
+    SnapshotData* data_ = nullptr;
   };
 
   // A new Snapshot is based on a list of predecessor Snapshots. If no
@@ -120,7 +135,7 @@ class SnapshotTable {
   template <
       class MergeFun, class ChangeCallback = NoChangeCallback,
       std::enable_if_t<
-          std::is_invocable_v<MergeFun, Key, base::Vector<const Value>> &&
+          std::is_invocable_v<MergeFun, Key, base::Vector<Value>> &&
           std::is_invocable_v<ChangeCallback, Key, Value, Value>>* = nullptr>
   void StartNewSnapshot(base::Vector<const Snapshot> predecessors,
                         const MergeFun& merge_fun,
@@ -134,7 +149,7 @@ class SnapshotTable {
   template <
       class MergeFun, class ChangeCallback = NoChangeCallback,
       std::enable_if_t<
-          std::is_invocable_v<MergeFun, Key, base::Vector<const Value>> &&
+          std::is_invocable_v<MergeFun, Key, base::Vector<Value>> &&
           std::is_invocable_v<ChangeCallback, Key, Value, Value>>* = nullptr>
   void StartNewSnapshot(std::initializer_list<Snapshot> predecessors,
                         const MergeFun& merge_fun,
@@ -457,8 +472,8 @@ void SnapshotTable<Value, KeyData>::MergePredecessors(
   for (TableEntry* entry : merging_entries_) {
     Key key{*entry};
     Value value = merge_fun(
-        key, base::VectorOf<const Value>(&merge_values_[entry->merge_offset],
-                                         predecessor_count));
+        key, base::VectorOf<Value>(&merge_values_[entry->merge_offset],
+                                   predecessor_count));
     change_callback(key, entry->value, value);
     Set(key, std::move(value));
   }
