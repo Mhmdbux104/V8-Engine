@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de8f5cb9_772b5527",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-08T15:43:59Z",
+      "side": 1,
+      "message": "The graph builder is also used for translating Wasm to Turboshaft (using `--turboshaft-wasm`, which might not be working/tested at the moment), so I think we should check if the `TrapIf` node has a frame state or not.",
+      "range": {
+        "startLine": 1271,
+        "startChar": 6,
+        "endLine": 1272,
+        "endChar": 77
+      },
+      "revId": "8858c84502053d9b50916ade91acd517d65331fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
