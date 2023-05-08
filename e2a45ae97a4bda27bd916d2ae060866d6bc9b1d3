@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa440193_37d4bce0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580807
+      },
+      "writtenOn": "2023-05-08T18:58:37Z",
+      "side": 1,
+      "message": "Hi Igor, sending this to you since you reviewed the original CL: https://chromium-review.googlesource.com/c/v8/v8/+/3570426\n\nThis is my first commit to V8. I have signed the Individual CLA.",
+      "revId": "e2a45ae97a4bda27bd916d2ae060866d6bc9b1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
