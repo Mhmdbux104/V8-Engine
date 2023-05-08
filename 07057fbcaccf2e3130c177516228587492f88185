@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7de1b17f_d9ad3ee7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-05-08T18:16:56Z",
+      "side": 1,
+      "message": "Tests are now passing.",
+      "revId": "07057fbcaccf2e3130c177516228587492f88185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf3b3d77_bc89e83a",
+        "filename": "src/profiler/weak-code-registry.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-05-08T18:16:56Z",
+      "side": 1,
+      "message": "Not sure about this... Shouldn\u0027t we untrack CodeEntries here?",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "07057fbcaccf2e3130c177516228587492f88185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
