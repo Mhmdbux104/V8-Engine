@@ -16,6 +16,64 @@
       "message": "I\u0027ll try to work on some of these TODOs in follow-up CLs. Unfortunately, most of these seem to be not easy to add to the existing infrastructure.",
       "revId": "254e3fa0f1e4e06f3e4f4aa7f82de78e2e41c040",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb4d489e_83c1a547",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-08T15:45:15Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "254e3fa0f1e4e06f3e4f4aa7f82de78e2e41c040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4256eaa1_e2803f29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-08T15:45:15Z",
+      "side": 1,
+      "message": "Feel free to make significant changes to the existing infrastructure :-)",
+      "parentUuid": "46ee83b6_b54d2b99",
+      "revId": "254e3fa0f1e4e06f3e4f4aa7f82de78e2e41c040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "876d0f30_2a27d544",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-08T15:45:15Z",
+      "side": 1,
+      "message": "`(mliedtke)` or `(7748)` please. (Didn\u0027t you get a presubmit warning on upload?)",
+      "range": {
+        "startLine": 1069,
+        "startChar": 11,
+        "endLine": 1069,
+        "endChar": 15
+      },
+      "revId": "254e3fa0f1e4e06f3e4f4aa7f82de78e2e41c040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
