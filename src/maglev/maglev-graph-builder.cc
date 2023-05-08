@@ -6175,6 +6175,8 @@ ReduceResult MaglevGraphBuilder::ReduceConstruct(
     compiler::HeapObjectRef feedback_target, ValueNode* target,
     ValueNode* new_target, CallArguments& args,
     compiler::FeedbackSource& feedback_source) {
+  return ReduceResult::Fail();
+  /*
   if (feedback_target.IsAllocationSite()) {
     // TODO(victorgomes): Inline array constructors.
     return ReduceResult::Fail();
@@ -6272,6 +6274,7 @@ ReduceResult MaglevGraphBuilder::ReduceConstruct(
     // TODO(victorgomes): Deal the case where target is not a constructor.
     return ReduceResult::Fail();
   }
+  */
 }
 
 void MaglevGraphBuilder::BuildConstruct(
