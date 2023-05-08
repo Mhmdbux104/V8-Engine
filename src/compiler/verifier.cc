@@ -816,7 +816,9 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       CheckValueInputIs(node, 0, Type::Any());
       CheckTypeIs(node, Type::NonInternal());
       break;
-    case IrOpcode::kJSFindNonDefaultConstructorOrConstruct:
+    case IrOpcode::kJSFindNonDefaultConstructorAndConstruct:
+    case IrOpcode::kJSFindNonDefaultConstructorAndConstructWithSpread:
+      // FIXME: change this
       CheckValueInputIs(node, 0, Type::Any());
       CheckValueInputIs(node, 1, Type::Any());
       break;

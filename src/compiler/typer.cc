@@ -1645,8 +1645,13 @@ Type Typer::Visitor::TypeJSGetSuperConstructor(Node* node) {
   return Type::NonInternal();
 }
 
-Type Typer::Visitor::TypeJSFindNonDefaultConstructorOrConstruct(Node* node) {
-  return Type::Tuple(Type::Boolean(), Type::ReceiverOrNull(), zone());
+Type Typer::Visitor::TypeJSFindNonDefaultConstructorAndConstruct(Node* node) {
+  return Type::ReceiverOrNull();
+}
+
+Type Typer::Visitor::TypeJSFindNonDefaultConstructorAndConstructWithSpread(
+    Node* node) {
+  return Type::ReceiverOrNull();
 }
 
 // JS context operators.

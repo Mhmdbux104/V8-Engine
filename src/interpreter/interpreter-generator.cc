@@ -2795,6 +2795,7 @@ IGNITION_HANDLER(ThrowSuperAlreadyCalledIfNotHole, InterpreterAssembler) {
 // Throws an exception if the value in |constructor| is not in fact a
 // constructor.
 IGNITION_HANDLER(ThrowIfNotSuperConstructor, InterpreterAssembler) {
+  // FIXME: maybe refactor this out
   TNode<HeapObject> constructor = CAST(LoadRegisterAtOperandIndex(0));
   TNode<Context> context = GetContext();
 
@@ -2815,42 +2816,77 @@ IGNITION_HANDLER(ThrowIfNotSuperConstructor, InterpreterAssembler) {
   }
 }
 
-// FindNonDefaultConstructorOrConstruct <this_function> <new_target> <output>
+class InterpreterFindNonDefaultConstructorAndConstructAssembler
+    : public InterpreterAssembler {
+ public:
+  InterpreterFindNonDefaultConstructorAndConstructAssembler(
+      CodeAssemblerState* state, Bytecode bytecode, OperandScale operand_scale)
+      : InterpreterAssembler(state, bytecode, operand_scale) {}
+
+ protected:
+  void GenerateFindNonDefaultConstructorAndConstruct(bool has_spread) {
+    TNode<Context> context = GetContext();
+    TVARIABLE(Object, constructor);
+    Label found_default_base_ctor(this, &constructor),
+        found_something_else(this, &constructor);
+
+    TNode<JSFunction> this_function = CAST(LoadRegisterAtOperandIndex(0));
+    TNode<Object> new_target = LoadRegisterAtOperandIndex(1);
+
+    FindNonDefaultConstructor(context, this_function, constructor,
+                              &found_default_base_ctor, &found_something_else);
+
+    BIND(&found_default_base_ctor);
+    {
+      // Create an object directly, without calling the default base ctor.
+      TNode<Object> instance = CallBuiltin(Builtin::kFastNewObject, context,
+                                           constructor.value(), new_target);
+      SetAccumulator(instance);
+      Dispatch();
+    }
+
+    BIND(&found_something_else);
+    {
+      // Not a base ctor (or bailed out).
+      // FIXME: check if it's a ctor
+
+      // CheckIfConstructor(constructor.value())
+      // Also throw in that case??
+
+      RegListNodePair args = GetRegisterListAtOperandIndex(2);
+      TNode<UintPtrT> slot_id = BytecodeOperandIdx(4);
+
+      TNode<Object> instance;
+      if (has_spread) {
+        instance = ConstructWithSpread(constructor.value(), context, new_target,
+                                       args, slot_id);
+      } else {
+        TNode<HeapObject> maybe_feedback_vector = LoadFeedbackVector();
+        instance = Construct(constructor.value(), context, new_target, args,
+                             slot_id, maybe_feedback_vector);
+      }
+      SetAccumulator(instance);
+      Dispatch();
+    }
+  }
+};
+
+// FindNonDefaultConstructorAndConstruct <this_function> <new_target>
+// <first_arg> <arg_count> <slot>
 //
 // Walks the prototype chain from <this_function>'s super ctor until we see a
-// non-default ctor. If the walk ends at a default base ctor, creates an
-// instance and stores it in <output[1]> and stores true into output[0].
-// Otherwise, stores the first non-default ctor into <output[1]> and false into
-// <output[0]>.
-IGNITION_HANDLER(FindNonDefaultConstructorOrConstruct, InterpreterAssembler) {
-  TNode<Context> context = GetContext();
-  TVARIABLE(Object, constructor);
-  Label found_default_base_ctor(this, &constructor),
-      found_something_else(this, &constructor);
+// non-default ctor. Creates an instance using that ctor and stores it into
+// accumulator.
+IGNITION_HANDLER(FindNonDefaultConstructorAndConstruct,
+                 InterpreterFindNonDefaultConstructorAndConstructAssembler) {
+  GenerateFindNonDefaultConstructorAndConstruct(false);
+}
 
-  TNode<JSFunction> this_function = CAST(LoadRegisterAtOperandIndex(0));
-
-  FindNonDefaultConstructorOrConstruct(context, this_function, constructor,
-                                       &found_default_base_ctor,
-                                       &found_something_else);
-
-  BIND(&found_default_base_ctor);
-  {
-    // Create an object directly, without calling the default base ctor.
-    TNode<Object> new_target = LoadRegisterAtOperandIndex(1);
-    TNode<Object> instance = CallBuiltin(Builtin::kFastNewObject, context,
-                                         constructor.value(), new_target);
-
-    StoreRegisterPairAtOperandIndex(TrueConstant(), instance, 2);
-    Dispatch();
-  }
-
-  BIND(&found_something_else);
-  {
-    // Not a base ctor (or bailed out).
-    StoreRegisterPairAtOperandIndex(FalseConstant(), constructor.value(), 2);
-    Dispatch();
-  }
+// Like FindNonDefaultConstructorAndConstruct, but for the case where the ctor
+// call has a final spread.
+IGNITION_HANDLER(FindNonDefaultConstructorAndConstructWithSpread,
+                 InterpreterFindNonDefaultConstructorAndConstructAssembler) {
+  GenerateFindNonDefaultConstructorAndConstruct(true);
 }
 
 // Debugger

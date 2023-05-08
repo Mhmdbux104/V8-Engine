@@ -86,8 +86,8 @@ Reduction JSNativeContextSpecialization::Reduce(Node* node) {
       return ReduceJSAsyncFunctionResolve(node);
     case IrOpcode::kJSGetSuperConstructor:
       return ReduceJSGetSuperConstructor(node);
-    case IrOpcode::kJSFindNonDefaultConstructorOrConstruct:
-      return ReduceJSFindNonDefaultConstructorOrConstruct(node);
+    case IrOpcode::kJSFindNonDefaultConstructorAndConstruct:
+      return ReduceJSFindNonDefaultConstructorAndConstruct(node);
     case IrOpcode::kJSInstanceOf:
       return ReduceJSInstanceOf(node);
     case IrOpcode::kJSHasInPrototypeChain:
@@ -549,14 +549,17 @@ Reduction JSNativeContextSpecialization::ReduceJSGetSuperConstructor(
 }
 
 Reduction
-JSNativeContextSpecialization::ReduceJSFindNonDefaultConstructorOrConstruct(
+JSNativeContextSpecialization::ReduceJSFindNonDefaultConstructorAndConstruct(
     Node* node) {
-  JSFindNonDefaultConstructorOrConstructNode n(node);
-  Node* this_function = n.this_function();
+  return NoChange();
+  /*JSFindNonDefaultConstructorAndConstructNode n(node);
+  Node* this_function = n.target();
   Node* new_target = n.new_target();
+  // FIXME: get more
   Node* effect = n.effect();
   Control control = n.control();
 
+  // FIXME: this complexity should also go away!
   // If the JSFindNonDefaultConstructorOrConstruct operation is inside a try
   // catch, wiring up the graph is complex (reason: if
   // JSFindNonDefaultConstructorOrConstruct reduces to a constant which is
@@ -653,6 +656,7 @@ JSNativeContextSpecialization::ReduceJSFindNonDefaultConstructorOrConstruct(
             jsgraph()->javascript()->Create(), constructor, new_target,
             n.context(), new_frame_state, effect, control);
       } else {
+        // FIXME: construct here
         return_value = jsgraph()->BooleanConstant(false);
         ctor_or_instance = jsgraph()->Constant(current_function, broker());
       }
@@ -675,7 +679,7 @@ JSNativeContextSpecialization::ReduceJSFindNonDefaultConstructorOrConstruct(
       edge.UpdateTo(control);
     } else {
       DCHECK(NodeProperties::IsValueEdge(edge));
-      switch (ProjectionIndexOf(user->op())) {
+      switch (ProjectionIndexOf(user->op())) { // FIXME: change this
         case 0:
           Replace(user, return_value);
           break;
@@ -688,7 +692,7 @@ JSNativeContextSpecialization::ReduceJSFindNonDefaultConstructorOrConstruct(
     }
   }
   node->Kill();
-  return Replace(return_value);
+  return Replace(return_value);*/
 }
 
 Reduction JSNativeContextSpecialization::ReduceJSInstanceOf(Node* node) {
