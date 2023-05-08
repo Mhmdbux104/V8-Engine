@@ -47,14 +47,7 @@ class InspectorIsolateData : public v8_inspector::V8InspectorClient {
                        WithInspector with_inspector);
   static InspectorIsolateData* FromContext(v8::Local<v8::Context> context);
 
-  ~InspectorIsolateData() override {
-    // Enter the isolate before destructing this InspectorIsolateData, so that
-    // destructors that run before the Isolate's destructor still see it as
-    // entered. Use a v8::Locker, in case the thread destroying the isolate is
-    // not the last one that entered it.
-    locker_.emplace(isolate());
-    isolate()->Enter();
-  }
+  ~InspectorIsolateData() override;
 
   v8::Isolate* isolate() const { return isolate_.get(); }
   TaskRunner* task_runner() const { return task_runner_; }
@@ -200,7 +193,6 @@ class ChannelHolder {
                          std::unique_ptr<FrontendChannelImpl> channel);
   static FrontendChannelImpl* GetChannel(int session_id);
   static void RemoveChannel(int session_id);
-  static void ClearAllChannels();
 
  private:
   static std::map<int, std::unique_ptr<FrontendChannelImpl>> channels_;
