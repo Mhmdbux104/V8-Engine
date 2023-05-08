@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3777e7fb_80352b5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-08T16:05:40Z",
+      "side": 1,
+      "message": "Yeah, I also feel that it isn\u0027t just about Wasm GC. Thinking about \"Where would I even put non-expresssion statements like `struct.set` and I tried to figure out \"What do we do for `local.set`\" and the answer seems to be: We just don\u0027t generate it ever.",
+      "parentUuid": "4256eaa1_e2803f29",
+      "revId": "254e3fa0f1e4e06f3e4f4aa7f82de78e2e41c040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "876d0f30_2a27d544",
@@ -66,6 +84,30 @@
       "writtenOn": "2023-05-08T15:45:15Z",
       "side": 1,
       "message": "`(mliedtke)` or `(7748)` please. (Didn\u0027t you get a presubmit warning on upload?)",
+      "range": {
+        "startLine": 1069,
+        "startChar": 11,
+        "endLine": 1069,
+        "endChar": 15
+      },
+      "revId": "254e3fa0f1e4e06f3e4f4aa7f82de78e2e41c040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73e5e2af_f9fcda61",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-08T16:05:40Z",
+      "side": 1,
+      "message": "Oh, it seems to be a message only and differently to formatting not an error...\n\nFor reference, this is the full output where apparently I should read every line carefully? 😞\n\n```\n$ git cl upload\nThis repo has been enrolled in the stacked changes dogfood.\n`git cl upload` now uploads the current branch and all upstream branches that have un-uploaded updates.\nPatches can now be reapplied with --force:\n`git cl patch --reapply --force`.\nGooglers may visit go/stacked-changes-dogfood for more information.\nTo opt-out use `export DOGFOOD_STACKED_CHANGES\u003d0`. File bugs at https://bit.ly/3Y6opoI\n\nDepot Tools no longer sets new uploads to \"WIP\". Please update the\n\"Set new changes to \"work in progress\" by default\" checkbox at\nhttps://\u003chost\u003e-review.googlesource.com/settings/\n\nRunning Python 3 presubmit upload checks ...\n/usr/local/google/home/mliedtke/v8/v8/test/fuzzer/wasm-compile.cc:1069:  (cpplint) Missing username in TODO; it should look like \"// TODO(my_username): Stuff.\"  [readability/todo] [2]\nTotal C/C++ files found that require formatting: 0\nNo changes in Torque files detected. Skipping check\nNo changes in JavaScript files detected. Skipping check\nTotal violating files: 0\nPresubmit checks took 4.2s to calculate.\nPython 3 presubmit checks passed.\n\nNo more presubmits to run - skipping Python 2 presubmits.\nWaiting for editor...\n\nsaving CL description to /usr/local/google/home/mliedtke/v8/depot_tools/.git_cl_description_backup\n\nEnumerating objects: 9, done.\nCounting objects: 100% (9/9), done.\nDelta compression using up to 128 threads\nCompressing objects: 100% (5/5), done.\nWriting objects: 100% (5/5), 994 bytes | 124.00 KiB/s, done.\nTotal 5 (delta 4), reused 0 (delta 0), pack-reused 0\nremote: Resolving deltas: 100% (4/4)\nremote: Counting objects: 40035, done\nremote: Processing changes: refs: 1, new: 1, done\nremote:\nremote: SUCCESS\nremote:\nremote:   https://chromium-review.googlesource.com/c/v8/v8/+/4513855 [fuzzer] Allow more ref types on br_on_null [WIP] [NEW]\nremote:\nTo https://chromium.googlesource.com/v8/v8.git\n * [new reference]         254e3fa0f1e4e06f3e4f4aa7f82de78e2e41c040 -\u003e refs/for/refs/heads/main%notify\u003dNONE,m\u003dInitial_upload,hashtag\u003dfuzzer\nRunning Python 2 post upload checks ...\nRunning Python 3 post upload checks ...\n```\nAlso the `Waiting for editor...` is where vim opens, so I don\u0027t see any output, then I type in my CL message and then when closing it, it finishes. So I\u0027d have to read this retroactively after uploading, so this whole process is weird?",
+      "parentUuid": "876d0f30_2a27d544",
       "range": {
         "startLine": 1069,
         "startChar": 11,
