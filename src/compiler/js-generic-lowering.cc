@@ -566,9 +566,17 @@ void JSGenericLowering::LowerJSGetSuperConstructor(Node* node) {
                                      AccessBuilder::ForMapPrototype()));
 }
 
-void JSGenericLowering::LowerJSFindNonDefaultConstructorOrConstruct(
+void JSGenericLowering::LowerJSFindNonDefaultConstructorAndConstruct(
     Node* node) {
-  ReplaceWithBuiltinCall(node, Builtin::kFindNonDefaultConstructorOrConstruct);
+  //ReplaceWithBuiltinCall(node, Builtin::kFindNonDefaultConstructorAndConstruct);
+  CHECK(false);
+}
+
+void JSGenericLowering::LowerJSFindNonDefaultConstructorAndConstructWithSpread(
+    Node* node) {
+  /*ReplaceWithBuiltinCall(
+      node, Builtin::kFindNonDefaultConstructorAndConstructWithSpread);*/
+  CHECK(false);
 }
 
 void JSGenericLowering::LowerJSHasInPrototypeChain(Node* node) {

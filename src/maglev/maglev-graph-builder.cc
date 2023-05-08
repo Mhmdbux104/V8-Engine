@@ -4694,15 +4694,31 @@ void MaglevGraphBuilder::VisitGetSuperConstructor() {
   StoreRegister(iterator_.GetRegisterOperand(0), map_proto);
 }
 
-void MaglevGraphBuilder::VisitFindNonDefaultConstructorOrConstruct() {
-  ValueNode* this_function = LoadRegisterTagged(0);
+void MaglevGraphBuilder::VisitFindNonDefaultConstructorAndConstruct() {
+  CHECK(false);
+  /*ValueNode* this_function = LoadRegisterTagged(0);
   ValueNode* new_target = LoadRegisterTagged(1);
-
+  // FIXME: change this
   CallBuiltin* call_builtin =
-      BuildCallBuiltin<Builtin::kFindNonDefaultConstructorOrConstruct>(
+      BuildCallBuiltin<Builtin::kFindNonDefaultConstructorAndConstruct>(
           {this_function, new_target});
   auto result = iterator_.GetRegisterPairOperand(2);
-  StoreRegisterPair(result, call_builtin);
+  // FIXME: change this too
+  StoreRegisterPair(result, call_builtin);*/
+}
+
+void MaglevGraphBuilder::
+    VisitFindNonDefaultConstructorAndConstructWithSpread() {
+  CHECK(false);
+  /*ValueNode* this_function = LoadRegisterTagged(0);
+  ValueNode* new_target = LoadRegisterTagged(1);
+  // FIXME: change this
+  CallBuiltin* call_builtin =
+      BuildCallBuiltin<Builtin::kFindNonDefaultConstructorAndConstruct>(
+          {this_function, new_target});
+  auto result = iterator_.GetRegisterPairOperand(2);
+  // FIXME: change this too
+  StoreRegisterPair(result, call_builtin);*/
 }
 
 ReduceResult MaglevGraphBuilder::BuildInlined(ValueNode* context,

@@ -776,10 +776,10 @@ Type JSWasmCallNode::TypeForWasmReturnType(const wasm::ValueType& type) {
   V(RejectPromise, Operator::kNoDeopt | Operator::kNoThrow, 3, 1)        \
   V(ResolvePromise, Operator::kNoDeopt | Operator::kNoThrow, 2, 1)       \
   V(GetSuperConstructor, Operator::kNoWrite | Operator::kNoThrow, 1, 1)  \
-  V(FindNonDefaultConstructorOrConstruct, Operator::kNoProperties, 2, 2) \
   V(ParseInt, Operator::kNoProperties, 2, 1)                             \
   V(RegExpTest, Operator::kNoProperties, 2, 1)
 
+// FIXME: fix return value count & parameter count
 struct JSOperatorGlobalCache final {
 #define CACHED_OP(Name, properties, value_input_count, value_output_count) \
   struct Name##Operator final : public Operator {                          \
@@ -1001,6 +1001,35 @@ const Operator* JSOperatorBuilder::ConstructWithSpread(
       parameters.arity(), 1, 1, 1, 1, 2,                          // counts
       parameters);                                                // parameter
 }
+
+// FIXME: is this now wrong
+const Operator* JSOperatorBuilder::FindNonDefaultConstructorAndConstruct(
+    uint32_t arity, CallFrequency const& frequency,
+    FeedbackSource const& feedback) {
+  ConstructParameters parameters(arity, frequency, feedback);
+  printf("parameer areity is %d\n", parameters.arity());
+  return zone()->New<Operator1<ConstructParameters>>(  // --
+      IrOpcode::kJSFindNonDefaultConstructorAndConstruct,
+      Operator::kNoProperties,                    // opcode
+      "JSFindNonDefaultConstructorAndConstruct",  // name
+      parameters.arity(), 1, 1, 1, 1, 2,          // counts
+      parameters);                                // parameter
+}
+
+const Operator*
+JSOperatorBuilder::FindNonDefaultConstructorAndConstructWithSpread(
+    uint32_t arity, CallFrequency const& frequency,
+    FeedbackSource const& feedback) {
+  ConstructParameters parameters(arity, frequency, feedback);
+  return zone()->New<Operator1<ConstructParameters>>(  // --
+      IrOpcode::kJSFindNonDefaultConstructorAndConstructWithSpread,
+      Operator::kNoProperties,                    // opcode
+      "JSFindNonDefaultConstructorAndConstruct",  // name
+      parameters.arity(), 1, 1, 1, 1, 2,          // counts
+      parameters);                                // parameter
+}
+
+// FIXME: these are probably wrong above??? what are those numbers again...
 
 const Operator* JSOperatorBuilder::LoadNamed(NameRef name,
                                              const FeedbackSource& feedback) {

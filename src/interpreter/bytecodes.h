@@ -227,8 +227,14 @@ namespace interpreter {
   /* GetSuperConstructor operator */                                           \
   V(GetSuperConstructor, ImplicitRegisterUse::kReadAccumulator,                \
     OperandType::kRegOut)                                                      \
-  V(FindNonDefaultConstructorOrConstruct, ImplicitRegisterUse::kNone,          \
-    OperandType::kReg, OperandType::kReg, OperandType::kRegOutPair)            \
+  V(FindNonDefaultConstructorAndConstruct,                                     \
+    ImplicitRegisterUse::kWriteAccumulator, OperandType::kReg,                 \
+    OperandType::kReg, OperandType::kRegList, OperandType::kRegCount,          \
+    OperandType::kIdx)                                                         \
+  V(FindNonDefaultConstructorAndConstructWithSpread,                           \
+    ImplicitRegisterUse::kWriteAccumulator, OperandType::kReg,                 \
+    OperandType::kReg, OperandType::kRegList, OperandType::kRegCount,          \
+    OperandType::kIdx)                                                         \
                                                                                \
   /* Call operations */                                                        \
   V(CallAnyReceiver, ImplicitRegisterUse::kWriteAccumulator,                   \
@@ -812,7 +818,10 @@ class V8_EXPORT_PRIVATE Bytecodes final : public AllStatic {
            bytecode == Bytecode::kConstruct ||
            bytecode == Bytecode::kCallWithSpread ||
            bytecode == Bytecode::kConstructWithSpread ||
-           bytecode == Bytecode::kCallJSRuntime;
+           bytecode == Bytecode::kCallJSRuntime ||
+           bytecode == Bytecode::kFindNonDefaultConstructorAndConstruct ||
+           bytecode ==
+               Bytecode::kFindNonDefaultConstructorAndConstructWithSpread;
   }
 
   // Returns true if the bytecode is a call to the runtime.

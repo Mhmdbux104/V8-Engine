@@ -527,9 +527,20 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::GetSuperConstructor(Register out) {
 }
 
 BytecodeArrayBuilder&
-BytecodeArrayBuilder::FindNonDefaultConstructorOrConstruct(
-    Register this_function, Register new_target, RegisterList output) {
-  OutputFindNonDefaultConstructorOrConstruct(this_function, new_target, output);
+BytecodeArrayBuilder::FindNonDefaultConstructorAndConstruct(
+    Register this_function, Register new_target, RegisterList args,
+    int feedback_slot) {
+  OutputFindNonDefaultConstructorAndConstruct(
+      this_function, new_target, args, args.register_count(), feedback_slot);
+  return *this;
+}
+
+BytecodeArrayBuilder&
+BytecodeArrayBuilder::FindNonDefaultConstructorAndConstructWithSpread(
+    Register this_function, Register new_target, RegisterList args,
+    int feedback_slot) {
+  OutputFindNonDefaultConstructorAndConstructWithSpread(
+      this_function, new_target, args, args.register_count(), feedback_slot);
   return *this;
 }
 
