@@ -16,6 +16,24 @@
       "message": "Hi~\nI want to test trace_wasm_compilation_times on riscv64, can you give me the right to BUG:  chromium:1302310?",
       "revId": "4e983705e55d7d148b4edab3fcdce071632db995",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9185a646_66e8efdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-08T09:49:44Z",
+      "side": 1,
+      "message": "That bug contains a bunch of internal links. It doesn\u0027t contain any instructions for testing anything, so I don\u0027t think seeing it would actually help you.\n\nYou can simply run `d8 --trace-wasm-compilation-times` to enable that flag.",
+      "parentUuid": "17d65ab0_78349d74",
+      "revId": "4e983705e55d7d148b4edab3fcdce071632db995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
