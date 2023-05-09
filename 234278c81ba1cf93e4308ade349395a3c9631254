@@ -33,6 +33,24 @@
       "message": "This change will break the blink test: https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/web_tests/http/tests/inspector-protocol/runtime/generate_webdriver_value.js;drc\u003def00e9fc1779efc961b24ceba0cff672f031b27e;l\u003d43",
       "revId": "234278c81ba1cf93e4308ade349395a3c9631254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a3ade63_46521b41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-05-09T20:35:50Z",
+      "side": 1,
+      "message": "Temporary disabling tests in blink: crrev.com/c/4519260\n\nIf this approach is considered to be too risky, we can add a temp flag `isLegacySerialization` to the `buildDeepSerializedValue` [1], and pass either 0 or `maxDepth` depending on it. This would allow keeping the old API for those using `generateWebDriverValue: true`.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/inspector/value-mirror.cc;drc\u003dfdf2c2ba68ad2dd18a6483a8d5a759d293fc18f0;l\u003d1160",
+      "parentUuid": "d4e709af_7543a1ba",
+      "revId": "234278c81ba1cf93e4308ade349395a3c9631254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
