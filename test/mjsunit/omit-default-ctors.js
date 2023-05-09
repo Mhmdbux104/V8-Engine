@@ -8,6 +8,7 @@
   class A {}  // default base ctor -> will be omitted
   class B extends A {}
   const o = new B();
+  %DebugPrint(o);
   assertSame(B.prototype, o.__proto__);
 })();
 

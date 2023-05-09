@@ -474,6 +474,10 @@ void BaselineCompiler::PreVisitSingleBytecode() {
     case interpreter::Bytecode::kConstructWithSpread:
       return UpdateMaxCallArgs(
           iterator().GetRegisterListOperand(1).register_count());
+    case interpreter::Bytecode::kFindNonDefaultConstructorAndConstruct:
+    case interpreter::Bytecode::kFindNonDefaultConstructorAndConstructWithSpread:
+      return UpdateMaxCallArgs(
+          iterator().GetRegisterListOperand(2).register_count()); // FIXME: ???
     case interpreter::Bytecode::kCallUndefinedReceiver:
       return UpdateMaxCallArgs(
           iterator().GetRegisterListOperand(1).register_count() + 1);
@@ -1141,11 +1145,38 @@ void BaselineCompiler::VisitGetSuperConstructor() {
   StoreRegister(0, prototype);
 }
 
-void BaselineCompiler::VisitFindNonDefaultConstructorOrConstruct() {
+void BaselineCompiler::VisitFindNonDefaultConstructorAndConstruct() {
   SaveAccumulatorScope accumulator_scope(&basm_);
-  CallBuiltin<Builtin::kFindNonDefaultConstructorOrConstruct>(
-      RegisterOperand(0), RegisterOperand(1));
-  StoreRegisterPair(2, kReturnRegister0, kReturnRegister1);
+  interpreter::RegisterList args = iterator().GetRegisterListOperand(2);
+  uint32_t arg_count = args.register_count();
+  CallBuiltin<Builtin::kFindNonDefaultConstructorAndConstruct_Baseline>(
+      RegisterOperand(0),  // kFunction
+      RegisterOperand(1), // kNewTarget
+      arg_count, // kActualArgumentsCount
+      RegisterOperand(4),  // kSlot
+      RootIndex::kUndefinedValue,       // kReceiver
+      args);
+}
+
+void BaselineCompiler::VisitFindNonDefaultConstructorAndConstructWithSpread() {
+  SaveAccumulatorScope accumulator_scope(&basm_);
+
+  interpreter::RegisterList args = iterator().GetRegisterListOperand(2);
+
+  // Do not push the spread argument
+  interpreter::Register spread_register = args.last_register();
+  args = args.Truncate(args.register_count() - 1);
+
+  uint32_t arg_count = JSParameterCount(args.register_count());
+
+  CallBuiltin<Builtin::kFindNonDefaultConstructorAndConstructWithSpread_Baseline>(
+      RegisterOperand(0),          // kFunction
+      RegisterOperand(1),          // kNewTarget
+      arg_count,                   // kActualArgumentsCount
+      Index(4),                    // kSlot
+      spread_register,             // kSpread
+      RootIndex::kUndefinedValue,       // kReceiver
+      args);
 }
 
 namespace {
