@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fee73ce_677565cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-05-09T01:16:23Z",
+      "side": 1,
+      "message": "I\u0027m sorry for delay with response. It took longer to reply then I expected 😊\nThank you for such thorough and detailed review. I implemented most of suggestions and tried to elaborate some questionable design choices.",
+      "revId": "fbf092de41dc84449d213cfbc508c5635c9967a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
