@@ -4118,15 +4118,11 @@ void Assembler::LoadStore(const CPURegister& rt, const MemOperand& addr,
 
   if (addr.IsImmediateOffset()) {
     unsigned size = CalcLSDataSize(op);
+    int offset = static_cast<int>(addr.offset());
     if (IsImmLSScaled(addr.offset(), size)) {
-      int offset = static_cast<int>(addr.offset());
-      // Use the scaled addressing mode.
-      Emit(LoadStoreUnsignedOffsetFixed | memop |
-           ImmLSUnsigned(offset >> size));
+      LoadStoreScaledImmOffset(memop, offset, size);
     } else if (IsImmLSUnscaled(addr.offset())) {
-      int offset = static_cast<int>(addr.offset());
-      // Use the unscaled addressing mode.
-      Emit(LoadStoreUnscaledOffsetFixed | memop | ImmLS(offset));
+      LoadStoreUnscaledImmOffset(memop, offset);
     } else {
       // This case is handled in the macro assembler.
       UNREACHABLE();
@@ -4163,15 +4159,6 @@ void Assembler::LoadStore(const CPURegister& rt, const MemOperand& addr,
       UNREACHABLE();
     }
   }
-}
-
-bool Assembler::IsImmLSUnscaled(int64_t offset) { return is_int9(offset); }
-
-bool Assembler::IsImmLSScaled(int64_t offset, unsigned size) {
-  bool offset_is_size_multiple =
-      (static_cast<int64_t>(static_cast<uint64_t>(offset >> size) << size) ==
-       offset);
-  return offset_is_size_multiple && is_uint12(offset >> size);
 }
 
 bool Assembler::IsImmLSPair(int64_t offset, unsigned size) {
