@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4af9e11_f10b9086",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-05-09T18:55:32Z",
+      "side": 1,
+      "message": "@syg This would return false if the shared object @@hasInstance is called from a function inheriting a shared constructor (like in the added test). Are we ok with this behavior?",
+      "revId": "bcb201dacb04f9ea57242de2e64f5949897348e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
