@@ -6,6 +6,19 @@
 
 namespace iterator {
 
+macro IsIteratorHelperExhausted(implicit context: Context)(
+    helper: JSIteratorHelper): bool {
+  if (helper.underlying.next == Null) {
+    return true;
+  }
+  return false;
+}
+
+macro MarkIteratorHelperAsExhausted(implicit context: Context)(
+    helper: JSIteratorHelper): void {
+  helper.underlying.next = Null;
+}
+
 // https://tc39.es/proposal-iterator-helpers/#sec-getiteratordirect
 transitioning macro GetIteratorDirect(implicit context: Context)(
     obj: JSReceiver): IteratorRecord {
@@ -73,21 +86,33 @@ transitioning javascript builtin IteratorHelperPrototypeReturn(
   // Return for flatMap helper is not the same as other helpers.
   typeswitch (receiver) {
     case (helper: JSIteratorFlatMapHelper): {
-      try {
-        // d. If completion is an abrupt completion, then
-        // i. Let backupCompletion be Completion(IteratorClose(innerIterator,
-        // completion)).
-        IteratorClose(helper.innerIterator);
+      if (IsIteratorHelperExhausted(helper) == true) {
+        return AllocateJSIteratorResult(Undefined, True);
+      }
+      MarkIteratorHelperAsExhausted(helper);
 
-      } catch (e, message) {
-        // ii. IfAbruptCloseIterator(backupCompletion, iterated).
-        IteratorCloseOnException(helper.underlying);
-        ReThrowWithMessage(context, e, message);
+      if (helper.innerAlive == True) {
+        try {
+          // d. If completion is an abrupt completion, then
+          // i. Let backupCompletion be Completion(IteratorClose(innerIterator,
+          // completion)).
+          IteratorClose(helper.innerIterator);
+
+        } catch (e, message) {
+          // ii. IfAbruptCloseIterator(backupCompletion, iterated).
+          IteratorCloseOnException(helper.underlying);
+          ReThrowWithMessage(context, e, message);
+        }
       }
 
       // iii. Return ? IteratorClose(completion, iterated).
-      IteratorClose(helper.underlying);
-      return AllocateJSIteratorResult(Undefined, True);
+      try {
+        IteratorClose(helper.underlying);
+        return AllocateJSIteratorResult(Undefined, True);
+      } catch (e, message) {
+        IteratorCloseOnException(helper.underlying);
+        ReThrowWithMessage(context, e, message);
+      }
     }
     case (Object): {
       // Iterator helpers are specified as generators. The net effect of this
@@ -96,9 +121,18 @@ transitioning javascript builtin IteratorHelperPrototypeReturn(
       const helper = Cast<JSIteratorHelper>(receiver) otherwise ThrowTypeError(
           MessageTemplate::kIncompatibleMethodReceiver,
           'Iterator Helper.prototype.return', receiver);
+      if (IsIteratorHelperExhausted(helper) == true) {
+        return AllocateJSIteratorResult(Undefined, True);
+      }
+      MarkIteratorHelperAsExhausted(helper);
 
-      IteratorCloseOnException(helper.underlying);
-      return AllocateJSIteratorResult(Undefined, True);
+      try {
+        IteratorClose(helper.underlying);
+        return AllocateJSIteratorResult(Undefined, True);
+      } catch (e, message) {
+        IteratorCloseOnException(helper.underlying);
+        ReThrowWithMessage(context, e, message);
+      }
     }
   }
 }
@@ -153,6 +187,10 @@ transitioning builtin IteratorMapHelperNext(implicit context: Context)(
   const underlying = helper.underlying;
   const counter = helper.counter;
 
+  if (IsIteratorHelperExhausted(helper) == true) {
+    return AllocateJSIteratorResult(Undefined, True);
+  }
+
   // b. Repeat,
   let next: JSReceiver;
   try {
@@ -161,6 +199,7 @@ transitioning builtin IteratorMapHelperNext(implicit context: Context)(
         otherwise Done;
   } label Done {
     // ii. If next is false, return undefined.
+    MarkIteratorHelperAsExhausted(helper);
     return AllocateJSIteratorResult(Undefined, True);
   }
 
@@ -238,6 +277,10 @@ transitioning builtin IteratorFilterHelperNext(implicit context: Context)(
   const fastIteratorResultMap = GetIteratorResultMap();
   const underlying = helper.underlying;
 
+  if (IsIteratorHelperExhausted(helper) == true) {
+    return AllocateJSIteratorResult(Undefined, True);
+  }
+
   while (true) {
     const counter = helper.counter;
 
@@ -249,6 +292,7 @@ transitioning builtin IteratorFilterHelperNext(implicit context: Context)(
           otherwise Done;
     } label Done {
       // ii. If next is false, return undefined.
+      MarkIteratorHelperAsExhausted(helper);
       return AllocateJSIteratorResult(Undefined, True);
     }
 
@@ -343,12 +387,17 @@ transitioning builtin IteratorTakeHelperNext(implicit context: Context)(
   const underlying = helper.underlying;
   const remaining = helper.remaining;
 
+  if (IsIteratorHelperExhausted(helper) == true) {
+    return AllocateJSIteratorResult(Undefined, True);
+  }
+
   // b. Repeat,
   let next: JSReceiver;
 
   // i. If remaining is 0, then
   if (remaining == 0) {
     // 1. Return ? IteratorClose(iterated, NormalCompletion(undefined)).
+    MarkIteratorHelperAsExhausted(helper);
     IteratorClose(underlying);
     return AllocateJSIteratorResult(Undefined, True);
   }
@@ -365,6 +414,7 @@ transitioning builtin IteratorTakeHelperNext(implicit context: Context)(
         otherwise Done;
   } label Done {
     // iv. If next is false, return undefined.
+    MarkIteratorHelperAsExhausted(helper);
     return AllocateJSIteratorResult(Undefined, True);
   }
 
@@ -438,6 +488,10 @@ transitioning builtin IteratorDropHelperNext(implicit context: Context)(
   let remaining = helper.remaining;
   let next: JSReceiver;
 
+  if (IsIteratorHelperExhausted(helper) == true) {
+    return AllocateJSIteratorResult(Undefined, True);
+  }
+
   // b. Repeat, while remaining > 0,
   try {
     while (remaining > 0) {
@@ -459,6 +513,7 @@ transitioning builtin IteratorDropHelperNext(implicit context: Context)(
         otherwise Done;
   } label Done {
     // ii. If next is false, return undefined.
+    MarkIteratorHelperAsExhausted(helper);
     return AllocateJSIteratorResult(Undefined, True);
   }
 
@@ -523,6 +578,10 @@ transitioning builtin IteratorFlatMapHelperNext(implicit context: Context)(
   const fastIteratorResultMap = GetIteratorResultMap();
   const underlying = helper.underlying;
 
+  if (IsIteratorHelperExhausted(helper) == true) {
+    return AllocateJSIteratorResult(Undefined, True);
+  }
+
   while (true) {
     const counter = helper.counter;
     let innerIterator = helper.innerIterator;
@@ -535,6 +594,7 @@ transitioning builtin IteratorFlatMapHelperNext(implicit context: Context)(
             otherwise Done;
       } label Done {
         // ii. If next is false, return undefined.
+        MarkIteratorHelperAsExhausted(helper);
         return AllocateJSIteratorResult(Undefined, True);
       }
 
