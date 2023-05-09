@@ -3302,6 +3302,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     return CallBuiltin(Builtin::kGetProperty, context, receiver, name);
   }
 
+  TNode<Object> GetInterestingSymbolProperty(TNode<Context> context,
+                                             TNode<JSReceiver> object,
+                                             TNode<Symbol> symbol);
+  TNode<Object> GetInterestingSymbolProperty(TNode<Context> context,
+                                             TNode<JSReceiver> object,
+                                             TNode<Symbol> symbol,
+                                             Label* if_proxy,
+                                             TVariable<HeapObject>* var_holder,
+                                             TVariable<Map>* var_holder_map);
+
   TNode<Object> SetPropertyStrict(TNode<Context> context,
                                   TNode<Object> receiver, TNode<Object> key,
                                   TNode<Object> value) {
