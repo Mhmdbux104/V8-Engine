@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11dd4cca_ebcf4518",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-09T14:43:09Z",
+      "side": 1,
+      "message": "Sorry, forgot to reply to this: This is the TF code where we embed a compressed pointer directly as constant into the code: https://chromium-review.googlesource.com/c/v8/v8/+/4016816/4/src/compiler/wasm-gc-lowering.cc#81\n\nWe could do the same in Liftoff. But since we do not do this anywhere yet, this would be another follow-up.",
+      "parentUuid": "809cb28b_a48db4c6",
+      "range": {
+        "startLine": 1361,
+        "startChar": 0,
+        "endLine": 1363,
+        "endChar": 69
+      },
+      "revId": "119572964dfea4ab5cebbe309833576668d2b382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecdf91e1_57466480",
