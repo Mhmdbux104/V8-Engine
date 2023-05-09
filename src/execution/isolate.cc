@@ -96,6 +96,7 @@
 #include "src/objects/string-set-inl.h"
 #include "src/objects/visitors.h"
 #include "src/profiler/heap-profiler.h"
+#include "src/profiler/interpreted-functions-registry.h"
 #include "src/profiler/tracing-cpu-profiler.h"
 #include "src/regexp/regexp-stack.h"
 #include "src/roots/static-roots.h"
@@ -3583,6 +3584,11 @@ void Isolate::Deinit() {
   FreeThreadResources();
   v8_file_logger_->StopProfilerThread();
 
+  if (interpreted_functions_registry_) {
+    DCHECK(v8_flags.interpreted_frames_native_stack);
+    StopInterpretedFunctionsTracking();
+  }
+
   // We start with the heap tear down so that releasing managed objects does
   // not cause a GC.
   heap_.StartTearDown();
@@ -4336,6 +4342,10 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   simulator_data_ = new SimulatorData;
 #endif
 
+  if (v8_flags.interpreted_frames_native_stack) {
+    StartInterpretedFunctionsTracking();
+  }
+
   // Enable logging before setting up the heap
   v8_file_logger_->SetUp(this);
 
@@ -4463,7 +4473,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   if (v8_flags.enable_etw_stack_walking) {
     ETWJITInterface::AddIsolate(this);
   }
-#endif  // defined(V8_OS_WIN)
+#endif  // V8_OS_WIN && V8_ENABLE_ETW_STACK_WALKING
 
   if (setup_delegate_ == nullptr) {
     setup_delegate_ = new SetupIsolateDelegate;
@@ -6169,6 +6179,36 @@ Object Isolate::LocalsBlockListCacheGet(Handle<ScopeInfo> scope_info) {
 
   CHECK(maybe_value.IsStringSet() || maybe_value.IsTheHole());
   return maybe_value;
+}
+
+void Isolate::StartInterpretedFunctionsTracking() {
+  DCHECK(v8_flags.interpreted_frames_native_stack);
+  DCHECK_NULL(interpreted_functions_registry_.get());
+  interpreted_functions_registry_ =
+      std::make_unique<InterpretedFunctionsRegistry>(this);
+  logger()->AddListener(interpreted_functions_registry_.get());
+}
+
+void Isolate::StopInterpretedFunctionsTracking() {
+  DCHECK(v8_flags.interpreted_frames_native_stack);
+  DCHECK_NOT_NULL(interpreted_functions_registry_.get());
+  logger()->RemoveListener(interpreted_functions_registry_.get());
+  interpreted_functions_registry_->Clear();
+  interpreted_functions_registry_.reset();
+}
+
+base::RecursiveMutex* Isolate::GetInterpreterEntryTrampolinesMapMutex() {
+  if (v8_flags.interpreted_frames_native_stack &&
+      interpreted_functions_registry_.get()) {
+    return &interpreted_functions_registry_->GetMutex();
+  }
+  return nullptr;
+}
+
+bool Isolate::IsInAnInterpreterEntryTrampolineForProfiling(Address addr) {
+  return interpreted_functions_registry_
+             ? interpreted_functions_registry_->ContainsAddress(addr)
+             : false;
 }
 
 void DefaultWasmAsyncResolvePromiseCallback(
