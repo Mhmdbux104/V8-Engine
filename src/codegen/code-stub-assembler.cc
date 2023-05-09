@@ -10550,6 +10550,75 @@ CodeStubAssembler::AllocatePropertyDescriptorObject(TNode<Context> context) {
   return CAST(result);
 }
 
+TNode<Object> CodeStubAssembler::GetInterestingSymbolProperty(
+    TNode<Context> context, TNode<JSReceiver> object, TNode<Symbol> symbol) {
+  TVARIABLE(HeapObject, var_holder, object);
+  TVARIABLE(Map, var_holder_map, LoadMap(object));
+
+  return GetInterestingSymbolProperty(context, object, symbol, nullptr,
+                                      &var_holder, &var_holder_map);
+}
+
+TNode<Object> CodeStubAssembler::GetInterestingSymbolProperty(
+    TNode<Context> context, TNode<JSReceiver> object, TNode<Symbol> symbol,
+    Label* if_proxy, TVariable<HeapObject>* var_holder,
+    TVariable<Map>* var_holder_map) {
+  TVARIABLE(Object, var_result, UndefinedConstant());
+
+  // Check if all relevant maps (including the prototype maps) don't
+  // have any interesting symbols (i.e. that none of them have the
+  // @@toStringTag or @@toPrimitive property).
+  Label loop(this, {var_holder, var_holder_map}), exit(this),
+      lookup(this, Label::kDeferred);
+  Goto(&loop);
+  BIND(&loop);
+  {
+    Label interesting_symbols(this);
+    TNode<HeapObject> holder = (*var_holder).value();
+    TNode<Map> holder_map = (*var_holder_map).value();
+    GotoIf(IsNull(holder), &exit);
+    TNode<Uint32T> holder_bit_field3 = LoadMapBitField3(holder_map);
+    GotoIf(IsSetWord32<Map::Bits3::MayHaveInterestingSymbolsBit>(
+               holder_bit_field3),
+           &interesting_symbols);
+    *var_holder = LoadMapPrototype(holder_map);
+    *var_holder_map = LoadMap((*var_holder).value());
+    Goto(&loop);
+    BIND(&interesting_symbols);
+    {
+      // Check flags for dictionary objects.
+      GotoIf(IsClearWord32<Map::Bits3::IsDictionaryMapBit>(holder_bit_field3),
+             &lookup);
+      GotoIf(InstanceTypeEqual(LoadMapInstanceType(holder_map), JS_PROXY_TYPE),
+             if_proxy ? if_proxy : &lookup);
+      TNode<Object> properties =
+          LoadObjectField(holder, JSObject::kPropertiesOrHashOffset);
+      CSA_DCHECK(this, TaggedIsNotSmi(properties));
+      // TODO(pthier): Support swiss dictionaries.
+      if constexpr (!V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+        CSA_DCHECK(this, IsNameDictionary(CAST(properties)));
+        TNode<Smi> flags =
+            GetNameDictionaryFlags<NameDictionary>(CAST(properties));
+        GotoIf(IsSetSmi(flags,
+                        NameDictionary::MayHaveInterestingSymbolsBit::kMask),
+               &lookup);
+        *var_holder = LoadMapPrototype(holder_map);
+        *var_holder_map = LoadMap((*var_holder).value());
+      }
+      Goto(&loop);
+    }
+  }
+
+  BIND(&lookup);
+  var_result = CallBuiltin(Builtin::kGetPropertyWithReceiver, context,
+                           (*var_holder).value(), symbol, object,
+                           SmiConstant(OnNonExistent::kReturnUndefined));
+  Goto(&exit);
+
+  BIND(&exit);
+  return var_result.value();
+}
+
 void CodeStubAssembler::TryLookupElement(
     TNode<HeapObject> object, TNode<Map> map, TNode<Int32T> instance_type,
     TNode<IntPtrT> intptr_index, Label* if_found, Label* if_absent,
