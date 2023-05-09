@@ -29,7 +29,7 @@ class ThreadLocalTop {
   // TODO(all): This is not particularly beautiful. We should probably
   // refactor this to really consist of just Addresses and 32-bit
   // integer fields.
-  static constexpr uint32_t kSizeInBytes = 25 * kSystemPointerSize;
+  static constexpr uint32_t kSizeInBytes = 28 * kSystemPointerSize;
 
   // Does early low-level initialization that does not depend on the
   // isolate being present.
@@ -146,6 +146,15 @@ class ThreadLocalTop {
 
   // Address of the thread-local "thread in wasm" flag.
   Address thread_in_wasm_flag_address_;
+
+  // The central stack.
+  // Flag set then code is executed on the central stack.
+  bool is_on_central_stack_flag_;
+  // On switching from the central stack these fields are set
+  // to the central stack's SP and stack limit accordingly,
+  // to use for switching from secondary stacks.
+  Address central_stack_sp_;
+  Address central_stack_limit_;
 };
 
 static_assert(ThreadLocalTop::kSizeInBytes == sizeof(ThreadLocalTop));
