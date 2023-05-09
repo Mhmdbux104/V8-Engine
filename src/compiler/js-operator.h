@@ -1040,7 +1040,12 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
 
   const Operator* GetSuperConstructor();
 
-  const Operator* FindNonDefaultConstructorOrConstruct();
+  const Operator* FindNonDefaultConstructorAndConstruct(
+      uint32_t arity, CallFrequency const& frequency = CallFrequency(),
+      FeedbackSource const& feedback = FeedbackSource());
+  const Operator* FindNonDefaultConstructorAndConstructWithSpread(
+      uint32_t arity, CallFrequency const& frequency = CallFrequency(),
+      FeedbackSource const& feedback = FeedbackSource());
 
   const Operator* CreateGeneratorObject();
 
@@ -1430,7 +1435,11 @@ class JSCallOrConstructNode : public JSNodeWrapperBase {
            node->opcode() == IrOpcode::kJSCallWithSpread ||
            node->opcode() == IrOpcode::kJSConstruct ||
            node->opcode() == IrOpcode::kJSConstructWithArrayLike ||
-           node->opcode() == IrOpcode::kJSConstructWithSpread
+           node->opcode() == IrOpcode::kJSConstructWithSpread ||
+           node->opcode() ==
+               IrOpcode::kJSFindNonDefaultConstructorAndConstruct ||
+           node->opcode() ==
+               IrOpcode::kJSFindNonDefaultConstructorAndConstructWithSpread
 #if V8_ENABLE_WEBASSEMBLY
            || node->opcode() == IrOpcode::kJSWasmCall
 #endif     // V8_ENABLE_WEBASSEMBLY
@@ -1547,6 +1556,11 @@ using JSConstructWithSpreadNode =
     JSConstructNodeBase<IrOpcode::kJSConstructWithSpread>;
 using JSConstructWithArrayLikeNode =
     JSConstructNodeBase<IrOpcode::kJSConstructWithArrayLike>;
+using JSFindNonDefaultConstructorAndConstructNode =
+    JSConstructNodeBase<IrOpcode::kJSFindNonDefaultConstructorAndConstruct>;
+using JSFindNonDefaultConstructorAndConstructWithSpreadNode =
+    JSConstructNodeBase<
+        IrOpcode::kJSFindNonDefaultConstructorAndConstructWithSpread>;
 
 class JSLoadNamedNode final : public JSNodeWrapperBase {
  public:
@@ -1755,22 +1769,6 @@ class JSForInNextNode final : public JSNodeWrapperBase {
   V(CacheType, cache_type, 2, Object)   \
   V(Index, index, 3, Smi)               \
   V(FeedbackVector, feedback_vector, 4, HeapObject)
-  INPUTS(DEFINE_INPUT_ACCESSORS)
-#undef INPUTS
-};
-
-class JSFindNonDefaultConstructorOrConstructNode final
-    : public JSNodeWrapperBase {
- public:
-  explicit constexpr JSFindNonDefaultConstructorOrConstructNode(Node* node)
-      : JSNodeWrapperBase(node) {
-    DCHECK_EQ(IrOpcode::kJSFindNonDefaultConstructorOrConstruct,
-              node->opcode());
-  }
-
-#define INPUTS(V)                           \
-  V(ThisFunction, this_function, 0, Object) \
-  V(NewTarget, new_target, 1, Object)
   INPUTS(DEFINE_INPUT_ACCESSORS)
 #undef INPUTS
 };

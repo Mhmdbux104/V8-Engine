@@ -1564,34 +1564,6 @@ TF_BUILTIN(InstantiateAsmJs, CodeStubAssembler) {
   TailCallJSCode(code, context, function, new_target, arg_count);
 }
 
-TF_BUILTIN(FindNonDefaultConstructorOrConstruct, CodeStubAssembler) {
-  auto this_function = Parameter<JSFunction>(Descriptor::kThisFunction);
-  auto new_target = Parameter<Object>(Descriptor::kNewTarget);
-  auto context = Parameter<Context>(Descriptor::kContext);
-
-  TVARIABLE(Object, constructor);
-  Label found_default_base_ctor(this, &constructor),
-      found_something_else(this, &constructor);
-
-  FindNonDefaultConstructorOrConstruct(context, this_function, constructor,
-                                       &found_default_base_ctor,
-                                       &found_something_else);
-
-  BIND(&found_default_base_ctor);
-  {
-    // Create an object directly, without calling the default base ctor.
-    TNode<Object> instance = CallBuiltin(Builtin::kFastNewObject, context,
-                                         constructor.value(), new_target);
-    Return(TrueConstant(), instance);
-  }
-
-  BIND(&found_something_else);
-  {
-    // Not a base ctor (or bailed out).
-    Return(FalseConstant(), constructor.value());
-  }
-}
-
 // Dispatcher for different implementations of the [[GetOwnProperty]] internal
 // method, returning a PropertyDescriptorObject (a Struct representation of the
 // spec PropertyDescriptor concept)

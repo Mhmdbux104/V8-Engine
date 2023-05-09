@@ -77,7 +77,6 @@ namespace internal {
   V(DefineKeyedOwnBaseline)                          \
   V(DefineKeyedOwnWithVector)                        \
   V(FastNewObject)                                   \
-  V(FindNonDefaultConstructorOrConstruct)            \
   V(ForInPrepare)                                    \
   V(GetIteratorStackParameter)                       \
   V(GetProperty)                                     \
@@ -1489,7 +1488,7 @@ class ConstructWithSpread_BaselineDescriptor
  public:
   // Note: kSlot comes before kSpread since as an untagged value it must be
   // passed in a register.
-  DEFINE_JS_PARAMETERS_NO_CONTEXT(kSlot, kSpread)
+  DEFINE_JS_PARAMETERS(kSlot, kSpread)
   DEFINE_JS_PARAMETER_TYPES(MachineType::UintPtr(),    // kSlot
                             MachineType::AnyTagged())  // kSpread
   DECLARE_DESCRIPTOR(ConstructWithSpread_BaselineDescriptor)
@@ -1900,18 +1899,36 @@ class InterpreterCEntry2Descriptor
   static constexpr auto registers();
 };
 
-class FindNonDefaultConstructorOrConstructDescriptor
-    : public StaticCallInterfaceDescriptor<
-          FindNonDefaultConstructorOrConstructDescriptor> {
+/*
+// This must use the same registers as Construct_BaselineDescriptor.
+class FindNonDefaultConstructorAndConstruct_BaselineDescriptor
+    : public StaticJSCallInterfaceDescriptor<
+          FindNonDefaultConstructorAndConstruct_BaselineDescriptor> {
  public:
-  DEFINE_RESULT_AND_PARAMETERS(2, kThisFunction, kNewTarget)
-  DEFINE_RESULT_AND_PARAMETER_TYPES(
-      MachineType::AnyTagged(),  // result 1 (true / false)
-      MachineType::AnyTagged(),  // result 2 (constructor_or_instance)
-      MachineType::AnyTagged(),  // kThisFunction
-      MachineType::AnyTagged())  // kNewTarget
-  DECLARE_DESCRIPTOR(FindNonDefaultConstructorOrConstructDescriptor)
+  DEFINE_JS_PARAMETERS(kSlot)
+  DEFINE_JS_PARAMETER_TYPES(MachineType::UintPtr())  // kSlot
+
+  DECLARE_JS_COMPATIBLE_DESCRIPTOR(FindNonDefaultConstructorAndConstruct_BaselineDescriptor)
 };
+
+// FIXME: should this be StaticJSCall
+// FIXME: declare return value?
+class FindNonDefaultConstructorAndConstructWithSpread_BaselineDescriptor
+    : public StaticCallInterfaceDescriptor<
+          FindNonDefaultConstructorAndConstructWithSpread_BaselineDescriptor> {
+ public:
+  // Note: kSlot comes before kSpread since as an untagged value it must be
+  // passed in a register.
+  //DEFINE_JS_PARAMETERS(kSlot, kSpread)
+  //DEFINE_JS_PARAMETER_TYPES(MachineType::UintPtr(),    // kSlot
+  //                          MachineType::AnyTagged())  // kSpread
+  DEFINE_RESULT_AND_PARAMETERS(1, kSlot, kSpread)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::AnyTagged(),
+                        MachineType::UintPtr(),    // kSlot
+                            MachineType::AnyTagged())  // kSpread
+  DECLARE_DESCRIPTOR(FindNonDefaultConstructorAndConstructWithSpread_BaselineDescriptor)
+};
+*/
 
 class ForInPrepareDescriptor
     : public StaticCallInterfaceDescriptor<ForInPrepareDescriptor> {
