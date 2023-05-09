@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8981f3e_18842593",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-09T12:52:59Z",
+      "side": 1,
+      "message": "`SmiValuesAre32Bits` means that Smis values are encoded as 32 bits in the upper part of a 64 bit value (kSmiShiftSize is 32).\n`SmiValuesAre31Bits` means that Smi values are encoded as 31 bits in the lower part of the 64 or 32 bit value.\n\n`COMPRESS_POINTER_BOOL` means that pointer compression is enabled which in turn implies that `kSystemPointerSize \u003d\u003d 8` and `SmiValuesAre31Bits`.\n\nRe changing the order of sarl/movsx instructions, +1!",
+      "parentUuid": "1192c28e_f71f0993",
+      "revId": "497c80ee1662107dd49b0357f5101fc640a896fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5d58b35_d458484c",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 6
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-09T11:38:38Z",
       "side": 1,
       "message": "This can also be [optimized](https://chromium-review.googlesource.com/c/v8/v8/+/4504641/6/src/compiler/machine-operator-reducer.cc#1871) by Turbofan, do we still need this CSA change?",
+      "revId": "497c80ee1662107dd49b0357f5101fc640a896fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed74b9f_a8ee18e6",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 9394,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-09T12:52:59Z",
+      "side": 1,
+      "message": "I\u0027d say yes because the main idea behind CSA existence was that it\u0027s an assembler and that it does exactly what\u0027s written in the code and thus it\u0027s easier to predict how the resulting code would look like.",
+      "parentUuid": "e5d58b35_d458484c",
       "revId": "497c80ee1662107dd49b0357f5101fc640a896fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

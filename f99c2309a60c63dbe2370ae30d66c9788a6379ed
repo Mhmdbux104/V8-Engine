@@ -16,6 +16,24 @@
       "message": "It seems that a positive Smi can encode a flag in its negative value, so we have to use the ToWord32 version in this case. How do we ensure other use of `LoadAndUntagPositiveSmiObjectField` don\u0027t do the same thing?",
       "revId": "f99c2309a60c63dbe2370ae30d66c9788a6379ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d62250c_20ac6c91",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-09T12:52:59Z",
+      "side": 1,
+      "message": "Good catch. Given that `kClearedTableSentinel` is -1 we have to go full Smi way. Please add a TODO here to consider making this a raw field too.\n\nRe bitfields, the decoding is always done in an unsigned manner (see CSA::DecodeWord and CSA::DecodeWord32), otherwise we\u0027d have to Shl-Sra the value in order to recover the sign.\n\nSo, I\u0027d suggest to be careful and rely on PositiveSmi DCHECKs in the Load function to catch the unexpected cases like this one.",
+      "parentUuid": "edff649e_2f6fee7f",
+      "revId": "f99c2309a60c63dbe2370ae30d66c9788a6379ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
