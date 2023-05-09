@@ -6679,16 +6679,16 @@ ReduceResult MaglevGraphBuilder::TryBuildFastInstanceOf(
     // TODO(v8:7700): Do we need to call ToBoolean here? If we have reduce the
     // call further, we might already have a boolean constant as result.
     // TODO(leszeks): Avoid forcing a conversion to tagged here.
+<<<<<<< HEAD
+    return AddNewNode<ToBoolean>({GetTaggedValue(call_result)});
+=======
     if (TryBuildBranchFor<BranchIfToBooleanTrue>(
             {GetTaggedValue(call_result)})) {
-      return ReduceResult::Done();
-    }
-    return BuildToBoolean(GetTaggedValue(call_result));
+>>>>>>> 5587e84472f65cda5cefcc21226353d681b0b455
   }
 
   return ReduceResult::Fail();
 }
-
 ValueNode* MaglevGraphBuilder::BuildToBoolean(ValueNode* value) {
   if (CheckType(value, NodeType::kBoolean)) {
     return value;
