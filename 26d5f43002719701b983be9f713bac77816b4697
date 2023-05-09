@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98bf8f5f_3c61cf63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-09T13:47:02Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "26d5f43002719701b983be9f713bac77816b4697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d7a7374_a8137a34",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3178,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-09T13:47:02Z",
+      "side": 1,
+      "message": "nit: remove newline",
+      "revId": "26d5f43002719701b983be9f713bac77816b4697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5431de2_81e471c3",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3200,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-09T13:47:02Z",
+      "side": 1,
+      "message": "Could those be free functions just taking the marking state?",
+      "range": {
+        "startLine": 3200,
+        "startChar": 27,
+        "endLine": 3200,
+        "endChar": 48
+      },
+      "revId": "26d5f43002719701b983be9f713bac77816b4697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
