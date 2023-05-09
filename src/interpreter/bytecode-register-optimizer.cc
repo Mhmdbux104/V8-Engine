@@ -4,11 +4,15 @@
 
 #include "src/interpreter/bytecode-register-optimizer.h"
 
+#include "src/interpreter/bytecode-generator.h"
+
 namespace v8 {
 namespace internal {
 namespace interpreter {
 
 const uint32_t BytecodeRegisterOptimizer::kInvalidEquivalenceId = kMaxUInt32;
+
+using TypeHint = BytecodeRegisterOptimizer::TypeHint;
 
 // A class for tracking the state of a register. This class tracks
 // which equivalence set a register is a member of and also whether a
@@ -22,6 +26,8 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
         materialized_(materialized),
         allocated_(allocated),
         needs_flush_(false),
+        needs_flush_type_hint_(false),
+        type_hint_(TypeHint::kNone),
         var_in_reg_(nullptr),
         next_(this),
         prev_(this) {}
@@ -78,6 +84,13 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
   // Indicates if a register should be processed when calling Flush().
   bool needs_flush() const { return needs_flush_; }
   void set_needs_flush(bool needs_flush) { needs_flush_ = needs_flush; }
+  TypeHint type_hint() const { return type_hint_; }
+  void set_type_hint(TypeHint hint) { type_hint_ = hint; }
+  bool needs_flush_type_hint() const { return needs_flush_type_hint_; }
+  void set_needs_flush_type_hint(bool needs_flush) {
+    needs_flush_type_hint_ = needs_flush;
+  }
+
   Variable* var_in_reg() const { return var_in_reg_; }
   void set_var_in_reg(Variable* var) { var_in_reg_ = var; }
 
@@ -87,6 +100,8 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
   bool materialized_;
   bool allocated_;
   bool needs_flush_;
+  bool needs_flush_type_hint_;
+  TypeHint type_hint_;
   Variable* var_in_reg_;
 
   // Equivalence set pointers.
@@ -142,6 +157,26 @@ bool BytecodeRegisterOptimizer::IsVariableInRegister(Variable* var,
   DCHECK_NOT_NULL(var);
   RegisterInfo* info = GetRegisterInfo(reg);
   return info->var_in_reg() == var;
+}
+
+TypeHint BytecodeRegisterOptimizer::GetTypeHint(Register reg) {
+  RegisterInfo* info = GetRegisterInfo(reg);
+  return info->type_hint();
+}
+
+TypeHint BytecodeRegisterOptimizer::SetTypeHint(Register reg, TypeHint hint) {
+  RegisterInfo* info = GetRegisterInfo(reg);
+  if (info->type_hint() != hint) {
+    // Combine the history and the new type hints.
+    TypeHint general_hint =
+        BytecodeGenerator::GetGeneralTypeHint(info->type_hint(), hint);
+    info->set_type_hint(general_hint);
+    if (!info->needs_flush_type_hint()) {
+      info->set_needs_flush_type_hint(true);
+      registers_needing_flush_type_hint_.push_back(info);
+    }
+  }
+  return info->type_hint();
 }
 
 bool BytecodeRegisterOptimizer::RegisterInfo::
@@ -249,6 +284,7 @@ BytecodeRegisterOptimizer::BytecodeRegisterOptimizer(
       max_register_index_(fixed_registers_count - 1),
       register_info_table_(zone),
       registers_needing_flushed_(zone),
+      registers_needing_flush_type_hint_(zone),
       equivalence_id_(0),
       bytecode_writer_(bytecode_writer),
       flush_required_(false),
@@ -301,7 +337,17 @@ bool BytecodeRegisterOptimizer::EnsureAllRegistersAreFlushed() const {
   return true;
 }
 
-void BytecodeRegisterOptimizer::Flush() {
+void BytecodeRegisterOptimizer::Flush(bool is_loop_header) {
+  if (is_loop_header) {
+    for (RegisterInfo* reg_info : registers_needing_flush_type_hint_) {
+      // Set the type hint as Any when loop start,
+      // to avoid using the wrong hint at loop body.
+      reg_info->set_type_hint(TypeHint::kAny);
+      reg_info->set_needs_flush_type_hint(false);
+    }
+    registers_needing_flush_type_hint_.clear();
+  }
+
   if (!flush_required_) {
     return;
   }

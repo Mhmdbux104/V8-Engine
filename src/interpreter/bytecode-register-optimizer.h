@@ -8,6 +8,7 @@
 #include "src/ast/variables.h"
 #include "src/base/compiler-specific.h"
 #include "src/common/globals.h"
+#include "src/interpreter/bytecode-generator.h"
 #include "src/interpreter/bytecode-register-allocator.h"
 #include "src/zone/zone-containers.h"
 #include "src/zone/zone.h"
@@ -24,6 +25,8 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
     : public NON_EXPORTED_BASE(BytecodeRegisterAllocator::Observer),
       public NON_EXPORTED_BASE(ZoneObject) {
  public:
+  using TypeHint = BytecodeGenerator::TypeHint;
+
   class BytecodeWriter {
    public:
     BytecodeWriter() = default;
@@ -64,7 +67,7 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   }
 
   // Materialize all live registers and flush equivalence sets.
-  void Flush();
+  void Flush(bool is_loop_header = false);
   bool EnsureAllRegistersAreFlushed() const;
 
   // Prepares for |bytecode|.
@@ -120,6 +123,9 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
 
   // Return true if the var is in the reg.
   bool IsVariableInRegister(Variable* var, Register reg);
+
+  TypeHint GetTypeHint(Register reg);
+  TypeHint SetTypeHint(Register reg, TypeHint hint);
 
   int maxiumum_register_index() const { return max_register_index_; }
 
@@ -208,6 +214,7 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   int register_info_table_offset_;
 
   ZoneDeque<RegisterInfo*> registers_needing_flushed_;
+  ZoneDeque<RegisterInfo*> registers_needing_flush_type_hint_;
 
   // Counter for equivalence sets identifiers.
   uint32_t equivalence_id_;
