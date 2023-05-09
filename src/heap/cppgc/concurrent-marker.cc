@@ -183,9 +183,11 @@ ConcurrentMarkerBase::ConcurrentMarkerBase(
 
 void ConcurrentMarkerBase::Start() {
   DCHECK(platform_);
-  concurrent_marking_handle_ =
-      platform_->PostJob(v8::TaskPriority::kUserVisible,
-                         std::make_unique<ConcurrentMarkingTask>(*this));
+  TaskPriority priority = v8_flags.concurrent_marking_high_priority_threads
+                              ? TaskPriority::kUserBlocking
+                              : TaskPriority::kUserVisible;
+  concurrent_marking_handle_ = platform_->PostJob(
+      priority, std::make_unique<ConcurrentMarkingTask>(*this));
 }
 
 bool ConcurrentMarkerBase::Join() {
