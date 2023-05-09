@@ -609,7 +609,7 @@ KNOWN_OBJECTS = {
 
 # Lower 32 bits of first page addresses for various heap spaces.
 HEAP_FIRST_PAGES = {
-  0x00140000: "old_space",
+  0x00040000: "old_space",
   0x00000000: "read_only_space",
 }
 
@@ -644,4 +644,4 @@ FRAME_MARKERS = (
   "IRREGEXP",
 )
 
-# This set of constants is generated from a shipping build.
+# This set of constants is generated from a non-shipping build.
