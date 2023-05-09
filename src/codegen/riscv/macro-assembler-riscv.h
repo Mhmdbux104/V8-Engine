@@ -1164,6 +1164,18 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
     vmv_xs(dst, Vsrc);
   }
 
+  // #define WASM_RVV_CMP(func)                    \
+// void func(VRegister dst, VRegister lhs, VRegister rhs, VSew sew,\
+//                  Vlmul lmul);
+
+  // WASM_RVV_CMP(WasmRvvEq);
+  // WASM_RVV_CMP(WasmRvvNe);
+  // WASM_RVV_CMP(WasmRvvGeS);
+  // WASM_RVV_CMP(WasmRvvGeU);
+  // WASM_RVV_CMP(WasmRvvGtS);
+  // WASM_RVV_CMP(WasmRvvGtU);
+  // #undef WASM_RVV_CMP
+
   void WasmRvvEq(VRegister dst, VRegister lhs, VRegister rhs, VSew sew,
                  Vlmul lmul);
 
