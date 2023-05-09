@@ -240,6 +240,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f1c1261_7c657d1b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-09T14:41:17Z",
+      "side": 1,
+      "message": "Yes, follow-up is totally fine. I am not 100% sure how it would look like, but if the only modification to the state is pushing a register (without spilling anything) then the merge would be pretty straight-forward and could probably be done cheaper than calling the general `MergeFullStackWith`.\n\nI think the TODO captures this well.",
+      "parentUuid": "c47a0419_8481f589",
+      "revId": "119572964dfea4ab5cebbe309833576668d2b382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a73f155f_7cdada2d",
