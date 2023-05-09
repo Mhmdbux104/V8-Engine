@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe1df59_39d44b36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-05-09T05:31:50Z",
+      "side": 1,
+      "message": "@cbruni I know that you are not the owner of the file, but could you help me with these questions?\n\n1. Is it correct to assume that if `script_or_debug_info` is not a Smi, then it has finished its deserialization? or could it still have slots that are not initialized?\n\n2. Is this solution good enough? or should we go one step further and somehow mark SFIs that are still being deserialized? maybe something similar to what @leszeks suggested in the bug discussion.",
+      "revId": "0f9aed61d98b286459b4156f94f656eade4c800e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d44888_814d5e18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-05-09T05:31:50Z",
+      "side": 1,
+      "message": "@cbruni, I\u0027m tagging you because you are the owner of the related bug and you reviewed https://crrev.com/c/4497406. We saw a spike on this bug and we are proposing this as a mitigation. However, while this should reduce the impact I don\u0027t think it gets rid of the race.",
+      "revId": "0f9aed61d98b286459b4156f94f656eade4c800e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
