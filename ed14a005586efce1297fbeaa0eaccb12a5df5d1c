@@ -360,6 +360,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "291fd89d_1231c94d",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-05-09T20:37:35Z",
+      "side": 1,
+      "message": "No, because in step 5, `completion` is the completion value that\u0027s passed into `IteratorClose`. In the spec, when `IteratorClose` is called by `IfAbruptCloseIterator`, an abrupt completion (like a throw completion) is passed in as the parameter named `completion`. In other words, the `completion` parameter means something like \"the completion value that is causing us to close this iterator\". So the comment of \"It is handled in `IteratorCloseOnException`\" means \"if we\u0027re closing the iterator due to a thrown exception, you should call `IteratorCloseOnException`\". Step 5 says in the case when `IteratorClose` is called because of a throw completion, the original exception is re-thrown, _even if_ step 3 or 4 throw.\n\nIf `IteratorClose` throws inside itself, that\u0027s step 6 with `innerResult`, which we should re-throw _if_ `IteratorClose` wasn\u0027t passed a throw completion as the second parameter. In this case, where we\u0027re closing the iterator with a return completion, we _should_ re-throw any exceptions thrown by `IteratorClose`, so I don\u0027t think we need the try/catch block here.",
+      "parentUuid": "7c9218fb_d6d1b098",
+      "revId": "ed14a005586efce1297fbeaa0eaccb12a5df5d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "039b0313_af16124e",
         "filename": "test/mjsunit/harmony/iterator-helpers.js",
         "patchSetId": 1
