@@ -248,6 +248,8 @@ void V8::Initialize() {
   // If enabled, the sandbox must be initialized first.
   GetProcessWideSandbox()->Initialize(GetPlatformVirtualAddressSpace());
   CHECK_EQ(kSandboxSize, GetProcessWideSandbox()->size());
+
+  GetProcessWideCodePointerTable()->EnsureInitialized();
 #endif
 
 #if defined(V8_USE_PERFETTO)
