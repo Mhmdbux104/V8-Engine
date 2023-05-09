@@ -158,15 +158,15 @@ union u32_f32 {
   uint32_t u;
   float f;
 };
-inline float fsgnj32(float rs1, float rs2, bool n, bool x) {
-  u32_f32 a = {.f = rs1}, b = {.f = rs2};
+inline uint32_t fsgnj32(uint32_t rs1, uint32_t rs2, bool n, bool x) {
+  u32_f32 a = {.u = rs1}, b = {.u = rs2};
   u32_f32 res;
   res.u = (a.u & ~F32_SIGN) | ((((x)   ? a.u
                                  : (n) ? F32_SIGN
                                        : 0) ^
                                 b.u) &
                                F32_SIGN);
-  return res.f;
+  return res.u;
 }
 
 inline Float32 fsgnj32(Float32 rs1, Float32 rs2, bool n, bool x) {
@@ -188,15 +188,15 @@ union u64_f64 {
   uint64_t u;
   double d;
 };
-inline double fsgnj64(double rs1, double rs2, bool n, bool x) {
-  u64_f64 a = {.d = rs1}, b = {.d = rs2};
+inline uint64_t fsgnj64(uint64_t rs1, uint64_t rs2, bool n, bool x) {
+  u64_f64 a = {.u = rs1}, b = {.u = rs2};
   u64_f64 res;
   res.u = (a.u & ~F64_SIGN) | ((((x)   ? a.u
                                  : (n) ? F64_SIGN
                                        : 0) ^
                                 b.u) &
                                F64_SIGN);
-  return res.d;
+  return res.u;
 }
 
 inline Float64 fsgnj64(Float64 rs1, Float64 rs2, bool n, bool x) {
