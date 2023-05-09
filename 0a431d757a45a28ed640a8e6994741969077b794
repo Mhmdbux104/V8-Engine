@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "86ac4573_18acecca",
+        "filename": "src/compiler/backend/bitcast-elider.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-05-09T13:09:10Z",
+      "side": 1,
+      "message": "What about adding a `TruncateInt64ToInt32` node between the Word32Op and its input? Considering the example above, we might have:\n\n    1: Word64Shl\n    6: TruncateInt64ToInt32(1)\n    3: Word32Or(6, 2)",
+      "parentUuid": "17fa5c51_22daf0cd",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 9
+      },
+      "revId": "0a431d757a45a28ed640a8e6994741969077b794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "60632084_519a80f8",
