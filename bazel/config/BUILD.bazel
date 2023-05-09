@@ -37,6 +37,17 @@ config_setting(
 )
 
 selects.config_setting_group(
+    name = "condition_always",
+    match_any = [
+        # All possible compilation modes.
+        ":is_fastbuild",
+        ":is_opt",
+        ":is_debug",
+    ],
+    visibility = ["//visibility:private"],
+)
+
+selects.config_setting_group(
     name = "is_opt_android",
     match_all = [
         ":is_opt",
@@ -161,6 +172,11 @@ config_setting(
 config_setting(
     name = "is_windows",
     constraint_values = ["@platforms//os:windows"],
+)
+
+config_setting(
+    name = "is_ios",
+    constraint_values = ["@platforms//os:ios"],
 )
 
 selects.config_setting_group(
@@ -311,6 +327,14 @@ selects.config_setting_group(
         ":is_macos",
         ":is_arm64",
     ],
+)
+
+alias(
+    name = "is_not_ios",
+    actual = select({
+        ":platform_ios": ":is_windows",  # Platforms that will never both match.
+        "//conditions:default": ":condition_always",
+    }),
 )
 
 config_setting(

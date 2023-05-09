@@ -199,6 +199,7 @@ selects.config_setting_group(
     match_all = [
         ":v8_enable_pointer_compression_is_none",
         "@v8//bazel/config:v8_target_x64",
+        "@v8//bazel/config:is_not_ios",  # Not supported: https://v8.dev/docs/cross-compile-ios#manual-build.
     ],
 )
 
@@ -208,6 +209,7 @@ selects.config_setting_group(
     match_all = [
         ":v8_enable_pointer_compression_is_none",
         "@v8//bazel/config:v8_target_arm64",
+        "@v8//bazel/config:is_not_ios",  # Not supported: https://v8.dev/docs/cross-compile-ios#manual-build.
     ],
 )
 
