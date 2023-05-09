@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4281a275_81043bb2",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-05-09T23:19:27Z",
+      "side": 1,
+      "message": "Good point.",
+      "parentUuid": "b8baa61f_b2644d32",
+      "revId": "22d44077363e8f931468c6135b90ed7229cc59b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35fc0f68_03ba8e9d",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9ac4873_343d984d",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-05-09T23:19:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35fc0f68_03ba8e9d",
+      "revId": "22d44077363e8f931468c6135b90ed7229cc59b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb8fd0a4_fcb877e2",
@@ -65,6 +101,30 @@
       "writtenOn": "2023-05-09T23:06:51Z",
       "side": 1,
       "message": "Slightly smaller codegen with\n\n```\nif (!IsIteratorHelperExhausted(helper)) {\n  MarkIteratorHelperAsExhausted(helper);\n  IteratorClose(helper.underlying);\n}\nreturn AllocateJSIteratorResult(Undefined, True);\n```",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 55
+      },
+      "revId": "22d44077363e8f931468c6135b90ed7229cc59b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "935e8e33_6052c794",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-05-09T23:19:27Z",
+      "side": 1,
+      "message": "That is much better. Thanks for the suggestion.",
+      "parentUuid": "bb8fd0a4_fcb877e2",
       "range": {
         "startLine": 117,
         "startChar": 0,
