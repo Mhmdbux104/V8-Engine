@@ -33,6 +33,8 @@ class V8_EXPORT_PRIVATE WeakCodeRegistry {
   // Removes all heap object tracking from stored CodeEntries.
   void Clear();
 
+  const std::vector<CodeEntry*>& GetCodeEntries() const { return entries_; }
+
  private:
   Isolate* const isolate_;
   // Invariant: Entries will always be removed here before the
