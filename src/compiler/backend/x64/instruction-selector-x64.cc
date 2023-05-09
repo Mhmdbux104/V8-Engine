@@ -3892,6 +3892,13 @@ void InstructionSelector::VisitInt64AbsWithOverflow(Node* node) {
   UNREACHABLE();
 }
 
+void InstructionSelector::VisitPerm2F128(Node* node) {
+  X64OperandGenerator g(this);
+  int32_t lane = OpParameter<int32_t>(node->op());
+  Emit(kX64Perm2F128, g.DefineAsRegister(node), g.UseRegister(node->InputAt(0)),
+       g.UseRegister(node->InputAt(1)), g.UseImmediate(lane));
+}
+
 #if V8_ENABLE_WEBASSEMBLY
 namespace {
 

@@ -5552,6 +5552,13 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       }
       break;
     }
+    case kX64Perm2F128: {
+      CpuFeatureScope avx_scope(masm(), AVX);
+      byte lane = i.InputInt8(2);
+      __ vperm2f128(i.OutputSimd256Register(), i.InputSimd256Register(0),
+                    i.InputSimd256Register(1), lane);
+      break;
+    }
   }
   return kSuccess;
 }  // NOLadability/fn_size)

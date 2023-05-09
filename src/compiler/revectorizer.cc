@@ -264,6 +264,38 @@ PackNode* SLPTree::NewPackNode(const ZoneVector<Node*>& node_group) {
   return pnode;
 }
 
+IntersectPackNode* SLPTree::NewIntersectPackNode(
+    const ZoneVector<Node*>& node_group, const std::vector<size_t>& indices) {
+  TRACE("PackNode %s(#%d:, #%d)\n", node_group[0]->op()->mnemonic(),
+        node_group[0]->id(), node_group[1]->id());
+  IntersectPackNode* intersect_pnode =
+      zone_->New<IntersectPackNode>(zone_, node_group);
+
+  for (auto ind : indices) {
+    intersect_pnode->SetOverlap(ind);
+  }
+
+  for (size_t i = 0; i < node_group.size(); i++) {
+    if (intersect_pnode->IsOverlap(i)) {
+      TRACE("Add node %s(#%d) to intersect packnode map\n",
+            node_group[i]->op()->mnemonic(), node_group[i]->id());
+      auto it = node_to_intersectpnodes_.find(node_group[i]);
+      if (it == node_to_intersectpnodes_.end()) {
+        bool result;
+        std::tie(it, result) = node_to_intersectpnodes_.emplace(
+            node_group[i], ZoneVector<IntersectPackNode*>(0, zone_));
+        if (!result) return nullptr;
+      }
+      it->second.push_back(intersect_pnode);
+    } else {
+      node_to_packnode_[node_group[i]] = intersect_pnode;
+    }
+  }
+
+  intersect_pnode->SetIntersect();
+  return intersect_pnode;
+}
+
 PackNode* SLPTree::NewPackNodeAndRecurs(const ZoneVector<Node*>& node_group,
                                         int start_index, int count,
                                         unsigned recursion_depth) {
@@ -290,6 +322,14 @@ PackNode* SLPTree::GetPackNode(Node* node) {
   auto I = node_to_packnode_.find(node);
   if (I != node_to_packnode_.end()) {
     return I->second;
+  }
+  return nullptr;
+}
+
+ZoneVector<IntersectPackNode*>* SLPTree::GetIntersectPackNodes(Node* node) {
+  auto I = node_to_intersectpnodes_.find(node);
+  if (I != node_to_intersectpnodes_.end()) {
+    return &(I->second);
   }
   return nullptr;
 }
@@ -338,6 +378,13 @@ void SLPTree::ClearStack() {
   on_stack_.clear();
 }
 
+bool IsLeaf(const ZoneVector<Node*>& node_group) {
+  for (auto node : node_group) {
+    if (!IsSupportedLoad(node)) return false;
+  }
+  return true;
+}
+
 // Try to connect the nodes in |loads| by effect edges. This allows us to build
 // |PackNode| without breaking effect dependency:
 // Before: [Load1]->...->[Load2]->...->[Load3]->...->[Load4]
@@ -370,7 +417,9 @@ bool SLPTree::IsSideEffectFreeLoad(const ZoneVector<Node*>& node_group) {
         node_group[0]->op()->mnemonic(), node_group[1]->id(),
         node_group[1]->op()->mnemonic());
 
-  TryReduceLoadChain(node_group);
+  if (IsLeaf(node_group)) {
+    TryReduceLoadChain(node_group);
+  }
 
   std::stack<Node*> to_visit;
   std::unordered_set<Node*> visited;
@@ -379,8 +428,9 @@ bool SLPTree::IsSideEffectFreeLoad(const ZoneVector<Node*>& node_group) {
     Node* load = node_group[i];
     for (int j = 0; j < NodeProperties::FirstControlIndex(load); ++j) {
       Node* input = load->InputAt(j);
-      if (std::find(node_group.begin(), node_group.end(), input) ==
-          node_group.end()) {
+      if (!IsSupportedLoad(load) ||
+          std::find(node_group.begin(), node_group.end(), input) ==
+              node_group.end()) {
         to_visit.push(input);
       }
     }
@@ -454,20 +504,46 @@ PackNode* SLPTree::BuildTreeRec(const ZoneVector<Node*>& node_group,
   DCHECK(AllConstant(node_group) || AllSameOperator(node_group));
 
   // Check if this is a duplicate of another entry.
-  for (Node* node : node_group) {
-    if (PackNode* p = GetPackNode(node)) {
-      if (!p->IsSame(node_group)) {
-        // TODO(jiepan): Gathering due to partial overlap
-        TRACE("Failed due to partial overlap at #%d,%s!\n", node->id(),
-              node->op()->mnemonic());
-        return nullptr;
-      }
-
+  std::vector<size_t> overlap_indices;
+  if (PackNode* p = GetPackNode(node0)) {
+    if (p->IsSame(node_group)) {
+      TRACE("Perfect diamond merge at #%d,%s\n", node0->id(),
+            node0->op()->mnemonic());
       PopStack();
-      TRACE("Perfect diamond merge at #%d,%s\n", node->id(),
-            node->op()->mnemonic());
       return p;
     }
+
+    if (auto intersect_pnodes = GetIntersectPackNodes(node0)) {
+      for (auto intersect_p : *intersect_pnodes) {
+        if (intersect_p->IsSame(node_group)) {
+          TRACE("Perfect diamond merge at intersect pack node #%d,%s, #%d\n",
+                node0->id(), node0->op()->mnemonic(), node1->id());
+          PopStack();
+          return intersect_p;
+        }
+      }
+    }
+    TRACE("Partial overlap at #%d,%s!\n", node0->id(), node0->op()->mnemonic());
+    overlap_indices.push_back(0);
+  }
+
+  for (size_t i = 1; i < node_group.size(); i++) {
+    Node* node = node_group[i];
+    if (GetPackNode(node) || GetIntersectPackNodes(node)) {
+      overlap_indices.push_back(i);
+      TRACE("Partial overlap at #%d,%s!\n", node->id(), node->op()->mnemonic());
+    }
+  }
+
+  if (!overlap_indices.empty()) {
+    if (!IsSideEffectFreeLoad(node_group)) {
+      TRACE("Failed due to dependency check\n");
+      return nullptr;
+    }
+    TRACE("Gather due to partial overlap!\n");
+    IntersectPackNode* p = NewIntersectPackNode(node_group, overlap_indices);
+    PopStack();
+    return p;
   }
 
   if (node0->opcode() == IrOpcode::kExtractF128) {
@@ -653,9 +729,14 @@ bool Revectorizer::DecideVectorize() {
     if (op == IrOpcode::kLoopExitValue || op == IrOpcode::kExtractF128) {
       return;
     }
-    // Splat nodes will not cause a saving as it simply extends itself.
-    if (!IsSplat(nodes)) {
+    // Splat and Intersect nodes will not induce a saving.
+    if (!IsSplat(nodes) && !pnode->IsIntersect()) {
       save++;
+    }
+    // The intersect pack needs to permute from the existing pack, which is
+    // expensive comparing to a general pack.
+    if (pnode->IsIntersect()) {
+      cost++;
     }
 
     for (size_t i = 0; i < nodes.size(); i++) {
@@ -695,7 +776,8 @@ void Revectorizer::SetEffectInput(PackNode* pnode, int index, Node*& input) {
     Node* node128 = nodes[i];
     PackNode* effect = GetPackNode(node128->InputAt(index));
     if (effect == pnode) continue;
-    if (effect)
+    // Intersected PackNode does not have an effect output.
+    if (effect && !effect->IsIntersect())
       pnode->SetOperand(index, effect);
     else
       input = node128->InputAt(index);
@@ -722,6 +804,41 @@ Node* Revectorizer::VectorizeTree(PackNode* pnode) {
   if (pnode->RevectorizedNode()) {
     TRACE("Diamond merged for #%d:%s\n", node0->id(), node0->op()->mnemonic());
     return pnode->RevectorizedNode();
+  }
+
+  if (pnode->IsIntersect()) {
+    // Must gather
+    Node* node1 = pnode->Nodes()[1];
+    TRACE("Permute nodes #%d:%s, #%d:%s\n", node0->id(),
+          node0->op()->mnemonic(), node1->id(), node1->op()->mnemonic());
+
+    int lane = 0;
+    base::SmallVector<Node*, 2> inputs(2);
+    inputs[0] = node0;
+    inputs[1] = node1;
+    IntersectPackNode* intersect_p = static_cast<IntersectPackNode*>(pnode);
+    for (size_t i = 0; i < pnode->Nodes().size(); i++) {
+      Node* node = pnode->Nodes()[i];
+      lane |= i << (1 + i * 4);
+      if (intersect_p->IsOverlap(i)) {
+        PackNode* p = GetPackNode(node);
+        // If p is revectorized, we will use the revectorized node as input.
+        // If p is not revectorized yet, the input will be updated when we visit
+        // the PackNode later.
+        for (size_t j = 0; j < p->Nodes().size(); j++) {
+          if (p->Nodes()[j] == node) {
+            if (Node* new_node = p->RevectorizedNode()) inputs[i] = new_node;
+            lane |= j << (i * 4);
+            break;
+          }
+        }
+      }
+    }
+
+    Node* NewNode = graph()->NewNode(mcgraph_->machine()->Perm2F128(lane), 2,
+                                     inputs.begin(), true);
+    pnode->SetRevectorizedNode(NewNode);
+    return NewNode;
   }
 
   int input_count = node0->InputCount();
@@ -854,8 +971,16 @@ Node* Revectorizer::VectorizeTree(PackNode* pnode) {
       Node* input_128 = nullptr;
       for (auto edge : nodes[i]->use_edges()) {
         Node* useNode = edge.from();
-        if (!GetPackNode(useNode)) {
+        auto use_pnode = GetPackNode(useNode);
+        // Nodes in IntersectPackNode may still exist after packing.
+        if (!use_pnode || use_pnode->IsIntersect()) {
           if (NodeProperties::IsValueEdge(edge)) {
+            if (useNode->opcode() == IrOpcode::kPerm2F128) {
+              DCHECK(GetIntersectPackNodes(useNode));
+              edge.UpdateTo(new_node);
+              continue;
+            }
+
             // Extract use
             TRACE("Replace Value Edge from %d:%s, to %d:%s\n", useNode->id(),
                   useNode->op()->mnemonic(), edge.to()->id(),

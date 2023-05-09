@@ -1124,7 +1124,8 @@
   V(I16x16SConvertI8x16)           \
   V(I16x16UConvertI8x16)           \
   V(S256Select)                    \
-  V(ExtractF128)
+  V(ExtractF128)                   \
+  V(Perm2F128)
 
 #define VALUE_OP_LIST(V)     \
   COMMON_OP_LIST(V)          \

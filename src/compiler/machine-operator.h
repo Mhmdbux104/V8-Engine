@@ -1033,6 +1033,7 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* I16x16UConvertI8x16();
   const Operator* S256Select();
   const Operator* ExtractF128(int32_t lane_index);
+  const Operator* Perm2F128(int32_t lane_index);
 
   // load [base + index]
   const Operator* Load(LoadRepresentation rep);
