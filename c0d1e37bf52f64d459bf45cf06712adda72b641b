@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56a746e7_5e9965c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-09T12:46:30Z",
+      "side": 1,
+      "message": "nit: [heap]",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "c0d1e37bf52f64d459bf45cf06712adda72b641b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "608d018c_efda0b59",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-09T12:46:30Z",
+      "side": 1,
+      "message": "Just to double check: That\u0027s enough for you to experiment? We can also think of a way to start with `kUserVisible` and upgrade to `kUserBlocking` when we are behind our schedule.",
+      "range": {
+        "startLine": 539,
+        "startChar": 29,
+        "endLine": 539,
+        "endChar": 42
+      },
+      "revId": "c0d1e37bf52f64d459bf45cf06712adda72b641b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
