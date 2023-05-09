@@ -3174,32 +3174,31 @@ void MarkCompactCollector::ProcessOldCodeCandidates() {
   int number_of_flushed_sfis = 0;
   while (local_weak_objects()->code_flushing_candidates_local.Pop(
       &flushing_candidate)) {
-    Code baseline_code;
-    InstructionStream baseline_istream;
-    HeapObject baseline_bytecode_or_interpreter_data;
+    bool bytecode_already_decompiled;
+    bool is_bytecode_live;
+
     if (v8_flags.flush_baseline_code && flushing_candidate.HasBaselineCode()) {
-      baseline_code =
+      Code baseline_code =
           Code::cast(flushing_candidate.function_data(kAcquireLoad));
       // Safe to do a relaxed load here since the Code was acquire-loaded.
-      baseline_istream = baseline_code.instruction_stream(
+      InstructionStream baseline_istream = baseline_code.instruction_stream(
           baseline_code.code_cage_base(), kRelaxedLoad);
-      baseline_bytecode_or_interpreter_data =
+      HeapObject baseline_bytecode_or_interpreter_data =
           baseline_code.bytecode_or_interpreter_data();
-    }
-    // During flushing a BytecodeArray is transformed into an UncompiledData in
-    // place. Seeing an UncompiledData here implies that another
-    // SharedFunctionInfo had a reference to the same BytecodeArray and flushed
-    // it before processing this candidate. This can happen when using
-    // CloneSharedFunctionInfo().
-    bool bytecode_already_decompiled =
-        flushing_candidate.function_data(isolate(), kAcquireLoad)
-            .IsUncompiledData(isolate()) ||
-        (!baseline_istream.is_null() &&
-         baseline_bytecode_or_interpreter_data.IsUncompiledData(isolate()));
-    bool is_bytecode_live = !bytecode_already_decompiled &&
-                            non_atomic_marking_state()->IsMarked(
-                                flushing_candidate.GetBytecodeArray(isolate()));
-    if (!baseline_istream.is_null()) {
+
+      // During flushing a BytecodeArray is transformed into an UncompiledData
+      // in place. Seeing an UncompiledData here implies that another
+      // SharedFunctionInfo had a reference to the same BytecodeArray and
+      // flushed it before processing this candidate. This can happen when using
+      // CloneSharedFunctionInfo().
+      bytecode_already_decompiled =
+          flushing_candidate.function_data(isolate(), kAcquireLoad)
+              .IsUncompiledData(isolate()) ||
+          baseline_bytecode_or_interpreter_data.IsUncompiledData(isolate());
+      is_bytecode_live = !bytecode_already_decompiled &&
+                         non_atomic_marking_state()->IsMarked(
+                             flushing_candidate.GetBytecodeArray(isolate()));
+
       if (non_atomic_marking_state()->IsMarked(baseline_istream)) {
         // Currently baseline code holds bytecode array strongly and it is
         // always ensured that bytecode is live if baseline code is live. Hence
@@ -3222,6 +3221,18 @@ void MarkCompactCollector::ProcessOldCodeCandidates() {
         flushing_candidate.set_function_data(
             baseline_bytecode_or_interpreter_data, kReleaseStore);
       }
+    } else {
+      // During flushing a BytecodeArray is transformed into an UncompiledData
+      // in place. Seeing an UncompiledData here implies that another
+      // SharedFunctionInfo had a reference to the same BytecodeArray and
+      // flushed it before processing this candidate. This can happen when using
+      // CloneSharedFunctionInfo().
+      bytecode_already_decompiled =
+          flushing_candidate.function_data(isolate(), kAcquireLoad)
+              .IsUncompiledData(isolate());
+      is_bytecode_live = !bytecode_already_decompiled &&
+                         non_atomic_marking_state()->IsMarked(
+                             flushing_candidate.GetBytecodeArray(isolate()));
     }
 
     if (!is_bytecode_live) {
