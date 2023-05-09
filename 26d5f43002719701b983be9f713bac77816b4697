@@ -56,6 +56,30 @@
       },
       "revId": "26d5f43002719701b983be9f713bac77816b4697",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cd84e09_b2615b34",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3200,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-05-09T14:27:53Z",
+      "side": 1,
+      "message": "As discussed offline, FlushBytecodeFromSFI needs the MarkCompactCollector instance for a DCHECK.",
+      "parentUuid": "b5431de2_81e471c3",
+      "range": {
+        "startLine": 3200,
+        "startChar": 27,
+        "endLine": 3200,
+        "endChar": 48
+      },
+      "revId": "26d5f43002719701b983be9f713bac77816b4697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
