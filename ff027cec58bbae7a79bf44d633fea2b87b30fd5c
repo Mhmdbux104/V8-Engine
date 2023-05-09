@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bd136c5_366ceb64",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-09T09:03:11Z",
+      "side": 0,
+      "message": "Obsolete, I added this comment when it was a `std::vector` but we switched it already to a better fitting container type.",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 39
+      },
+      "revId": "ff027cec58bbae7a79bf44d633fea2b87b30fd5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a2a9792_ce5443fc",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-09T09:03:11Z",
+      "side": 0,
+      "message": "Not really relevant and test only code.",
+      "range": {
+        "startLine": 978,
+        "startChar": 5,
+        "endLine": 978,
+        "endChar": 56
+      },
+      "revId": "ff027cec58bbae7a79bf44d633fea2b87b30fd5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
