@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b187da_2daccf35",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-05-09T14:12:59Z",
+      "side": 1,
+      "message": "Ooops, thanks for catching! I enabled this for testing on the bots but apparently then forgot to disable for the review.",
+      "parentUuid": "253198ed_6b9bca8a",
+      "range": {
+        "startLine": 1577,
+        "startChar": 38,
+        "endLine": 1577,
+        "endChar": 42
+      },
+      "revId": "51b4f165a9f93b7d96cefe54af593da0dcc4322d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb85220f_b593cc65",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-09T12:54:08Z",
       "side": 1,
       "message": "Not blocking: I would have tried to put `MakeOlder()`, `EnsureOldForTesting()`, and `IsOld()` on some object GC related that merely swaps in a raw age as needed. (Similar to DescriptorArray)",
+      "range": {
+        "startLine": 168,
+        "startChar": 5,
+        "endLine": 168,
+        "endChar": 18
+      },
+      "revId": "51b4f165a9f93b7d96cefe54af593da0dcc4322d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af2440c_2a21a89a",
+        "filename": "src/objects/bytecode-array.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-05-09T14:12:59Z",
+      "side": 1,
+      "message": "I am not too happy myself with these methods either. I wanted to wait for the second approach to refactor this as we need an isolate argument there as well.",
+      "parentUuid": "eb85220f_b593cc65",
       "range": {
         "startLine": 168,
         "startChar": 5,

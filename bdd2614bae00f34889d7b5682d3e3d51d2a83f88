@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fb03bb4_1bfa16db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-05-09T14:12:59Z",
+      "side": 1,
+      "message": "I\u0027ve updated the CL. PTALA",
+      "revId": "bdd2614bae00f34889d7b5682d3e3d51d2a83f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
