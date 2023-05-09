@@ -182,6 +182,8 @@ void BytecodeArray::MakeOlder(uint16_t increment) {
       updated_age = current_age == 0 ? 1 : SaturateAdd(current_age, increment);
     } while (CompareExchangeBytecodeAge(current_age, updated_age) !=
              current_age);
+  } else if (v8_flags.flush_code_based_on_tab_visibility) {
+    // Nothing to do.
   } else {
     uint16_t age = bytecode_age();
     if (age < v8_flags.bytecode_old_age) {
@@ -191,17 +193,19 @@ void BytecodeArray::MakeOlder(uint16_t increment) {
   }
 }
 
-void BytecodeArray::EnsureOldForTesting() {
+void BytecodeArray::EnsureOldForTesting(Isolate* isolate) {
   uint16_t old_age = v8_flags.flush_code_based_on_time
                          ? UINT16_MAX
                          : v8_flags.bytecode_old_age;
   set_bytecode_age(old_age);
-  DCHECK(IsOld());
+  DCHECK(IsOld(isolate));
 }
 
-bool BytecodeArray::IsOld() const {
+bool BytecodeArray::IsOld(Isolate* isolate) const {
   if (v8_flags.flush_code_based_on_time) {
     return bytecode_age() >= v8_flags.bytecode_old_time;
+  } else if (v8_flags.flush_code_based_on_tab_visibility) {
+    return isolate->IsIsolateInBackground() || bytecode_age() > 0;
   } else {
     return bytecode_age() >= v8_flags.bytecode_old_age;
   }

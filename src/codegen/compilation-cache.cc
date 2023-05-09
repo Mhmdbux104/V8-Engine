@@ -77,7 +77,7 @@ void CompilationCacheScript::Age() {
     if (!value.IsUndefined(isolate())) {
       SharedFunctionInfo info = SharedFunctionInfo::cast(value);
       if (!info.HasBytecodeArray() ||
-          info.GetBytecodeArray(isolate()).IsOld()) {
+          info.GetBytecodeArray(isolate()).IsOld(isolate())) {
         table.SetPrimaryValueAt(entry,
                                 ReadOnlyRoots(isolate()).undefined_value(),
                                 SKIP_WRITE_BARRIER);
@@ -118,7 +118,7 @@ void CompilationCacheEval::Age() {
       SharedFunctionInfo info =
           SharedFunctionInfo::cast(table.PrimaryValueAt(entry));
       if (!info.HasBytecodeArray() ||
-          info.GetBytecodeArray(isolate()).IsOld()) {
+          info.GetBytecodeArray(isolate()).IsOld(isolate())) {
         table.RemoveEntry(entry);
       }
     }
