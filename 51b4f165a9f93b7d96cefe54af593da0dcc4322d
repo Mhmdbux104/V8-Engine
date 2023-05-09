@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "253198ed_6b9bca8a",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-09T12:54:08Z",
+      "side": 1,
+      "message": "Since this is enabled by default, how does the new age (30 secs) related to the old age (5 GCs)?\n\nI\u0027d have landed this as disabled and only enabled after the fact.",
+      "range": {
+        "startLine": 1577,
+        "startChar": 38,
+        "endLine": 1577,
+        "endChar": 42
+      },
+      "revId": "51b4f165a9f93b7d96cefe54af593da0dcc4322d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb85220f_b593cc65",
+        "filename": "src/objects/bytecode-array.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-09T12:54:08Z",
+      "side": 1,
+      "message": "Not blocking: I would have tried to put `MakeOlder()`, `EnsureOldForTesting()`, and `IsOld()` on some object GC related that merely swaps in a raw age as needed. (Similar to DescriptorArray)",
+      "range": {
+        "startLine": 168,
+        "startChar": 5,
+        "endLine": 168,
+        "endChar": 18
+      },
+      "revId": "51b4f165a9f93b7d96cefe54af593da0dcc4322d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
