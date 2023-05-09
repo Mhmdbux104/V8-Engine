@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e00e29_f79e54dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-09T13:11:30Z",
+      "side": 1,
+      "message": "Hi, you removed the reviewers, do you not want to land this anymore?\nI took a look anyway and the latest patch set looks good to me.",
+      "revId": "c61873d0d0c9e36c618281810f4f1e1c2c8a3f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
