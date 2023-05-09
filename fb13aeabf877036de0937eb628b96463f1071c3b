@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c5b8a4_0ccd3276",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-09T16:31:55Z",
+      "side": 1,
+      "message": "PTAL; I am aware that this introduces a number of `auto`s that you are not a big fan of, but I would argue that `Peek` (soon `Pop`) is such a central method that it\u0027s not difficult to memorize the return type.",
+      "revId": "fb13aeabf877036de0937eb628b96463f1071c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6edd640b_633fec71",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6547,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-09T16:31:55Z",
+      "side": 1,
+      "message": "Note: We could also decide to skip this specialization and always return an array; that would have to be unpacked at the call site then, turning `Value foo \u003d Peek(kWasmI32);` into `auto [foo] \u003d Peek(kWasmI32);`. Let me know if you prefer that for consistency.",
+      "range": {
+        "startLine": 6546,
+        "startChar": 12,
+        "endLine": 6547,
+        "endChar": 72
+      },
+      "revId": "fb13aeabf877036de0937eb628b96463f1071c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
