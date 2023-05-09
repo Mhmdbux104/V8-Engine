@@ -2184,6 +2184,15 @@ void TranslatedState::InitializeJSObjectAt(
       WRITE_BARRIER(*object_storage, offset, *field_value);
     }
   }
+
+#ifdef V8_CODE_POINTER_SANDBOXING
+  if (InstanceTypeChecker::IsJSFunction(map->instance_type())) {
+    auto function = JSFunction::cast(*object_storage);
+    function.set_code_entry_point_handle(
+        function.code().instruction_start_handle());
+  }
+#endif
+
   object_storage->set_map(*map, kReleaseStore);
 }
 
