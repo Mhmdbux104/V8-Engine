@@ -2299,9 +2299,15 @@ DEFINE_NEG_NEG_IMPLICATION(text_is_readable, partial_constant_pool)
 //
 DEFINE_BOOL(trace_minor_ms_parallel_marking, false,
             "trace parallel marking for the young generation")
+<<<<<<< PATCH SET (85b180 [DO NOT REVIEW] Enable MinorMC by default)
+DEFINE_BOOL(minor_mc, true, "perform young generation mark compact GCs")
+DEFINE_IMPLICATION(minor_mc, separate_gc_phases)
+DEFINE_IMPLICATION(minor_mc, page_promotion)
+=======
 DEFINE_BOOL(minor_ms, false, "perform young generation mark sweep GCs")
 DEFINE_IMPLICATION(minor_ms, separate_gc_phases)
 DEFINE_IMPLICATION(minor_ms, page_promotion)
+>>>>>>> BASE      (688d83 Revert "Reland "[ic] Fix clone ic creating detached maps"")
 
 DEFINE_EXPERIMENTAL_FEATURE(concurrent_minor_ms_marking,
                             "perform young generation marking concurrently")
