@@ -266,10 +266,11 @@ TF_BUILTIN(ArrayPrototypePop, CodeStubAssembler) {
 
   BIND(&fast);
   {
+    Comment("fast");
     TNode<JSArray> array_receiver = CAST(receiver);
     CSA_DCHECK(this, TaggedIsPositiveSmi(LoadJSArrayLength(array_receiver)));
-    TNode<IntPtrT> length =
-        LoadAndUntagObjectField(array_receiver, JSArray::kLengthOffset);
+    TNode<IntPtrT> length = LoadAndUntagPositiveSmiObjectField(
+        array_receiver, JSArray::kLengthOffset);
     Label return_undefined(this), fast_elements(this);
 
     // 2) Ensure that the length is writable.
@@ -1404,7 +1405,7 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
     var_done = FalseConstant();
     var_value = index;
 
-    GotoIf(Word32Equal(LoadAndUntagToWord32ObjectField(
+    GotoIf(Word32Equal(LoadAndUntagToWord32SmiBitFieldObjectField(
                            iterator, JSArrayIterator::kKindOffset),
                        Int32Constant(static_cast<int>(IterationKind::kKeys))),
            &allocate_iterator_result);
@@ -1444,7 +1445,7 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
     var_done = FalseConstant();
     var_value = index;
 
-    Branch(Word32Equal(LoadAndUntagToWord32ObjectField(
+    Branch(Word32Equal(LoadAndUntagToWord32SmiBitFieldObjectField(
                            iterator, JSArrayIterator::kKindOffset),
                        Int32Constant(static_cast<int>(IterationKind::kKeys))),
            &allocate_iterator_result, &if_generic);
@@ -1506,7 +1507,7 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
     var_done = FalseConstant();
     var_value = index;
 
-    GotoIf(Word32Equal(LoadAndUntagToWord32ObjectField(
+    GotoIf(Word32Equal(LoadAndUntagToWord32SmiBitFieldObjectField(
                            iterator, JSArrayIterator::kKindOffset),
                        Int32Constant(static_cast<int>(IterationKind::kKeys))),
            &allocate_iterator_result);
@@ -1523,7 +1524,7 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
 
   BIND(&allocate_entry_if_needed);
   {
-    GotoIf(Word32Equal(LoadAndUntagToWord32ObjectField(
+    GotoIf(Word32Equal(LoadAndUntagToWord32SmiBitFieldObjectField(
                            iterator, JSArrayIterator::kKindOffset),
                        Int32Constant(static_cast<int>(IterationKind::kValues))),
            &allocate_iterator_result);
