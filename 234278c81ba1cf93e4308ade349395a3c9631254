@@ -16,6 +16,23 @@
       "message": "There was a mistake, the default value should be `0`, so that no Node\u0027s children will be serialized by default.",
       "revId": "234278c81ba1cf93e4308ade349395a3c9631254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e709af_7543a1ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-05-09T19:15:18Z",
+      "side": 1,
+      "message": "This change will break the blink test: https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/web_tests/http/tests/inspector-protocol/runtime/generate_webdriver_value.js;drc\u003def00e9fc1779efc961b24ceba0cff672f031b27e;l\u003d43",
+      "revId": "234278c81ba1cf93e4308ade349395a3c9631254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
