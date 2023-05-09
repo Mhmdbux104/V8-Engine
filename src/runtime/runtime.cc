@@ -231,6 +231,35 @@ bool Runtime::IsAllowListedForFuzzing(FunctionId id) {
   }
 }
 
+bool Runtime::CanRunOnWasmSecondaryStack(FunctionId id) {
+  switch (id) {
+    case Runtime::kThrowStackOverflow:
+#if V8_ENABLE_WEBASSEMBLY
+    case Runtime::kThrowWasmStackOverflow:
+    case Runtime::kWasmStackGuard:
+    case Runtime::kWasmSyncStackLimit:
+    case Runtime::kWasmAllocateSuspender:
+#endif  // V8_ENABLE_WEBASSEMBLY
+      return true;
+    default:
+      return false;
+  }
+}
+
+bool Runtime::IsWasmFunction(FunctionId id) {
+  switch (id) {
+#if V8_ENABLE_WEBASSEMBLY
+#define WASM_CASE(Name, ...) \
+    case Runtime::k##Name:
+  FOR_EACH_INTRINSIC_WASM(WASM_CASE, WASM_CASE)
+#undef WASM_CASE
+      return true;
+#endif  // V8_ENABLE_WEBASSEMBLY
+    default:
+      return false;
+  }
+}
+
 const Runtime::Function* Runtime::FunctionForName(const unsigned char* name,
                                                   int length) {
   base::CallOnce(&initialize_function_name_map_once,

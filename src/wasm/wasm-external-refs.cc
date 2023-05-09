@@ -685,6 +685,12 @@ double flat_string_to_f64(Address string_address) {
                             std::numeric_limits<double>::quiet_NaN());
 }
 
+void set_stack_limit(Isolate* isolate, uintptr_t limit) {
+  CHECK(v8_flags.experimental_wasm_stack_switching);
+  isolate->stack_guard()->SetStackLimit(limit);
+  isolate->counters()->wasm_stack_limit_update_count()->Increment(1);
+}
+
 static WasmTrapCallbackForTesting wasm_trap_callback_for_testing = nullptr;
 
 void set_trap_callback_for_testing(WasmTrapCallbackForTesting callback) {
