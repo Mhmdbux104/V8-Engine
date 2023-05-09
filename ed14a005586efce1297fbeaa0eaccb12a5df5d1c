@@ -376,6 +376,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db60684e_e554cf83",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-05-09T22:31:16Z",
+      "side": 1,
+      "message": "Thanks for the explanation. It is much more clear now. I think two things resulted in confusion for me: 1) the passed `completion`, 2) re-throwing exceptions. The confusion with `completion` is resolved with your explanations, so thank you. About re-throwing, I think my confusion came from the fact that in `IteratorClose`, we do not have any re-throwing, and we do not have any `catch` points for catching the throw from calling `IteratorClose`, if there is any. I removed try/catch blocks and the code works correctly. So I guess re-throwing is handled implicitly somehow.",
+      "parentUuid": "291fd89d_1231c94d",
+      "revId": "ed14a005586efce1297fbeaa0eaccb12a5df5d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "039b0313_af16124e",

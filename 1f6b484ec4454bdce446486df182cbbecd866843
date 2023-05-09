@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "16ea2b09_4fb0add5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-05-09T22:31:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e6de7ac_d1eeb58d",
+      "revId": "1f6b484ec4454bdce446486df182cbbecd866843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "380ea1c2_c371ec75",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50bc31b9_ab3b099a",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-05-09T22:31:16Z",
+      "side": 1,
+      "message": "Interesting! I have never seen any macros in torque without context variables (I probably missed them obviously). I assumed it is mandatory and should be added to all macros. Thanks for pointing this out.",
+      "parentUuid": "8c8a9690_ea31b08f",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "1f6b484ec4454bdce446486df182cbbecd866843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c5ca868_fdc54440",
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c70d016_d01be787",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-05-09T22:31:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c5ca868_fdc54440",
+      "range": {
+        "startLine": 17,
+        "startChar": 35,
+        "endLine": 17,
+        "endChar": 62
+      },
+      "revId": "1f6b484ec4454bdce446486df182cbbecd866843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a865c78e_076b8ef0",
@@ -94,6 +160,24 @@
       "writtenOn": "2023-05-09T20:37:35Z",
       "side": 1,
       "message": "I noticed another bug in our implementation while reading the spec. Implementing generators as direct iterators is tricky! Since these are specced as generators, if a generator terminates because throwing an exception _or_ returning, its state is set to `completed`.\n\nFor example, in the generator below, calling `next()` after the generator completed due to throwing doesn\u0027t throw, and just returns done.\n\n```\nfunction* naturals() {\n  let i \u003d 0;\n  while (true) {\n    if (i \u003d\u003d 2) throw i;\n    yield i;\n    i +\u003d 1;\n  }\n}\n\nlet n \u003d naturals();\nprint(JSON.stringify(n.next())); // { value: 0, done: false }\nprint(JSON.stringify(n.next())); // { value: 1, done: false }\ntry { print(JSON.stringify(n.next())); } catch (e) { /* swallow */ }\nprint(JSON.stringify(n.next())); // { value: undefined, done: true }\n```\n\nThe current CL only fixes the completed-due-to-return case. We also need to mark the helpers are exhausted if they threw.\n\nI think the entire body of the `Next` methods need a try-catch, like:\n\n```\nbuiltin IteratorMapHelperNext(...) {\n  const fastIteratorResultMap \u003d GetIteratorResultMap();\n  ...\n  try {\n    let next;\n    try {\n      next \u003d IteratorStep(...);\n    } label Done {\n      ...\n    }\n    \n    ...\n  } catch (e, message) {\n    MarkIteratorAsExhausted(helper);\n    ReThrowWithMessage(context, e, message);\n  }\n}\n```\n\nMind also fixing this case and adding some tests?",
+      "revId": "1f6b484ec4454bdce446486df182cbbecd866843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c5b6027_dacb27e6",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-05-09T22:31:16Z",
+      "side": 1,
+      "message": "That\u0027s interesting! It seems that there is still a lot for me to learn about generators and iterators. I have fixed the bug and added test cases.",
+      "parentUuid": "a865c78e_076b8ef0",
       "revId": "1f6b484ec4454bdce446486df182cbbecd866843",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
