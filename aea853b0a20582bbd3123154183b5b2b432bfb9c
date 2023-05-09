@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85875246_cc39acc3",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-05-09T11:38:38Z",
+      "side": 1,
+      "message": "Can feedback vector\u0027s length be a negative value?",
+      "revId": "aea853b0a20582bbd3123154183b5b2b432bfb9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

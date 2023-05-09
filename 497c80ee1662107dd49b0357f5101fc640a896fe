@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1192c28e_f71f0993",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-05-09T11:38:38Z",
+      "side": 1,
+      "message": "Is there different between `SmiValuesAre32Bits` and `COMPRESS_POINTER_BOOL`? If not, maybe we can refactor the code here to use `32BitsSmiToInt32` and `31BitsSmiToInt32`?\n\nIn addition, for compress-pointers Smi, current SmiUntag will emit \"movsxlq + sarq\" instructions, we can optimized it by \"sarl + movsxlq\"? If this makes sense, we might need to optimize `MacroAssembler::SmiUntag` as well.",
+      "revId": "497c80ee1662107dd49b0357f5101fc640a896fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5d58b35_d458484c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 9394,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-05-09T11:38:38Z",
+      "side": 1,
+      "message": "This can also be [optimized](https://chromium-review.googlesource.com/c/v8/v8/+/4504641/6/src/compiler/machine-operator-reducer.cc#1871) by Turbofan, do we still need this CSA change?",
+      "revId": "497c80ee1662107dd49b0357f5101fc640a896fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
