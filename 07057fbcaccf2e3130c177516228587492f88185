@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aff0f6d7_e04d4489",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-09T11:57:08Z",
+      "side": 1,
+      "message": "Still LGTM.",
+      "revId": "07057fbcaccf2e3130c177516228587492f88185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf3b3d77_bc89e83a",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-05-08T18:16:56Z",
       "side": 1,
       "message": "Not sure about this... Shouldn\u0027t we untrack CodeEntries here?",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "07057fbcaccf2e3130c177516228587492f88185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f40e1e3f_a006ccf8",
+        "filename": "src/profiler/weak-code-registry.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-09T11:57:08Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with this code, but it looks like `Untrack` (line 20) creates the state that line 44 already expects, so presumably no explicit untracking is necessary here.\n(Either way please either enable this line or delete it entirely.)",
+      "parentUuid": "cf3b3d77_bc89e83a",
       "range": {
         "startLine": 48,
         "startChar": 6,
