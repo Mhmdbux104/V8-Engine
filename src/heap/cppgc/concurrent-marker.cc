@@ -5,6 +5,7 @@
 #include "src/heap/cppgc/concurrent-marker.h"
 
 #include "include/cppgc/platform.h"
+#include "src/flags/flags.h"
 #include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/heap.h"
 #include "src/heap/cppgc/liveness-broker.h"
@@ -183,9 +184,11 @@ ConcurrentMarkerBase::ConcurrentMarkerBase(
 
 void ConcurrentMarkerBase::Start() {
   DCHECK(platform_);
-  concurrent_marking_handle_ =
-      platform_->PostJob(v8::TaskPriority::kUserVisible,
-                         std::make_unique<ConcurrentMarkingTask>(*this));
+  TaskPriority priority = v8_flags.concurrent_marking_high_priority_threads
+                              ? TaskPriority::kUserBlocking
+                              : TaskPriority::kUserVisible;
+  concurrent_marking_handle_ = platform_->PostJob(
+      priority, std::make_unique<ConcurrentMarkingTask>(*this));
 }
 
 bool ConcurrentMarkerBase::Join() {
