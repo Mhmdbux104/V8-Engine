@@ -106,7 +106,7 @@ TNode<JSArray> TemporalBuiltinsAssembler::CalendarFieldsArrayFromIterable(
     // Notice this spec text is in the Chapter 15 of the #sup part not #sec
     // part.
     // 7. If calendar.[[Identifier]] is "iso8601", then
-    const TNode<Int32T> flags = LoadAndUntagToWord32ObjectField(
+    const TNode<Int32T> flags = LoadAndUntagToWord32SmiBitFieldObjectField(
         calendar, JSTemporalCalendar::kFlagsOffset);
     // calendar is "iso8601" while the index of calendar is 0
     const TNode<IntPtrT> index = Signed(

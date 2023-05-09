@@ -1414,7 +1414,7 @@ TNode<JSObject> ObjectBuiltinsAssembler::FromPropertyDescriptor(
     TNode<Context> context, TNode<PropertyDescriptorObject> desc) {
   TVARIABLE(JSObject, js_descriptor);
 
-  TNode<Int32T> flags = LoadAndUntagToWord32ObjectField(
+  TNode<Int32T> flags = LoadAndUntagToWord32SmiBitFieldObjectField(
       desc, PropertyDescriptorObject::kFlagsOffset);
 
   TNode<Int32T> has_flags =

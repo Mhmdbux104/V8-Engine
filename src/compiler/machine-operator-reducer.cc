@@ -2115,6 +2115,20 @@ Reduction MachineOperatorReducer::ReduceWord32Sar(Node* node) {
       }
     }
   }
+  // x >> K1 >> K2 => x >> (K1 + K2)   if only zeros shifted out
+  if (node->op() == machine()->Word32SarShiftOutZeros() &&
+      m.left().op() == machine()->Word32SarShiftOutZeros() &&
+      m.right().HasResolvedValue()) {
+    Int32BinopMatcher mleft(m.left().node());
+    if (mleft.right().HasResolvedValue()) {
+      uint32_t shift =
+          m.right().ResolvedValue() + mleft.right().ResolvedValue();
+      DCHECK_LT(shift, 32);
+      node->ReplaceInput(0, mleft.left().node());
+      node->ReplaceInput(1, Int32Constant(shift));
+      return Changed(node);
+    }
+  }
   return ReduceWord32Shifts(node);
 }
 
