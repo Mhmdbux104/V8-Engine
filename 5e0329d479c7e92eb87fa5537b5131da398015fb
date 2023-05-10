@@ -33,6 +33,24 @@
       "message": "We can do this change, but I don\u0027t think it will do much more than wasting memory. The change here would only increase `ool_spill_space_size_`, which affects the frame size reported to the GC [1], but it does not change the actual frame size [2]. \n[1] https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/wasm/baseline/liftoff-compiler.cc;l\u003d8361;drc\u003d4936d4eca88a0b7e9cdebc8a65bb860683db822d\n[2] https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/wasm/baseline/x64/liftoff-assembler-x64.h;l\u003d210;drc\u003d4936d4eca88a0b7e9cdebc8a65bb860683db822d\n\nIn other words, the frame_slot_count is the maximum frame size of the function, but the frame size is not constant because of OOL code. Any OOL code may have a different frame size. Non-OOL code has a fixed frame size, but that size is not available to the GC.",
       "revId": "5e0329d479c7e92eb87fa5537b5131da398015fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52bfc353_ae3d56cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-10T17:05:10Z",
+      "side": 1,
+      "message": "The connection [1] you point out is exactly what matters. That value is consumed by `WasmFrame::Iterate` and fixes these try job failures: https://chromium-review.googlesource.com/c/v8/v8/+/4514337/3?checksPatchset\u003d3\u0026tab\u003dchecks",
+      "parentUuid": "23894bd5_1a345af8",
+      "revId": "5e0329d479c7e92eb87fa5537b5131da398015fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
