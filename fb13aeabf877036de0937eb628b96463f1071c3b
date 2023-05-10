@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3648b881_6e946a95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-10T13:54:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f8a1da9_b32b1bae",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 21
+      },
+      "revId": "fb13aeabf877036de0937eb628b96463f1071c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f9c5b8a4_0ccd3276",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -95,6 +119,30 @@
       "side": 1,
       "message": "Nah, I prefer spelling out `Value` instead of `auto` in the few places where we can :-)",
       "parentUuid": "6edd640b_633fec71",
+      "range": {
+        "startLine": 6546,
+        "startChar": 12,
+        "endLine": 6547,
+        "endChar": 72
+      },
+      "revId": "fb13aeabf877036de0937eb628b96463f1071c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe9c2e10_ec9d10ca",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6547,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-10T13:54:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "59968d8c_1deca47e",
       "range": {
         "startLine": 6546,
         "startChar": 12,
