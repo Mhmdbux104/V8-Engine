@@ -310,6 +310,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d75bfd3_633aa2b5",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2023-05-10T05:21:56Z",
+      "side": 1,
+      "message": "Hi Tobias,\nDo you mean that when the offset is not passing through the ChangeUint32ToUint64 cast, it\u0027s possible the upper 32 bits will be used implicitly? (I think Jianxiao thought the input value should be always casted to uint64 before use. Seems that we cannot quaranteer that.) In this case, we cannot simply ignore the cast and compare with the input value only.\n\nI have another question, do you think we also need to consider port the optimization to Turboshaft?",
+      "parentUuid": "cef9cf51_e7106c40",
+      "range": {
+        "startLine": 1043,
+        "startChar": 34,
+        "endLine": 1043,
+        "endChar": 55
+      },
+      "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "015cbcac_31599ccc",
         "filename": "src/compiler/revectorizer.cc",
         "patchSetId": 6
