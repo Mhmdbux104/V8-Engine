@@ -502,24 +502,19 @@ std::shared_ptr<v8::TaskRunner> TestPlatform::GetForegroundTaskRunner(
   return CcTest::default_platform()->GetForegroundTaskRunner(isolate);
 }
 
-void TestPlatform::CallOnWorkerThread(std::unique_ptr<v8::Task> task) {
+void TestPlatform::PostTaskOnWorkerThreadImpl(std::unique_ptr<v8::Task> task, const SourceLocation& location) {
   CcTest::default_platform()->CallOnWorkerThread(std::move(task));
 }
 
-void TestPlatform::CallDelayedOnWorkerThread(std::unique_ptr<v8::Task> task,
-                                             double delay_in_seconds) {
+void TestPlatform::PostDelayedTaskOnWorkerThreadImpl(std::unique_ptr<v8::Task> task,
+                                             double delay_in_seconds, const SourceLocation& location) {
   CcTest::default_platform()->CallDelayedOnWorkerThread(std::move(task),
                                                         delay_in_seconds);
 }
 
-std::unique_ptr<v8::JobHandle> TestPlatform::PostJob(
-    v8::TaskPriority priority, std::unique_ptr<v8::JobTask> job_task) {
-  return CcTest::default_platform()->PostJob(priority, std::move(job_task));
-}
-
-std::unique_ptr<v8::JobHandle> TestPlatform::CreateJob(
-    v8::TaskPriority priority, std::unique_ptr<v8::JobTask> job_task) {
-  return CcTest::default_platform()->CreateJob(priority, std::move(job_task));
+std::unique_ptr<v8::JobHandle> TestPlatform::CreateJobImpl(
+    v8::TaskPriority priority, std::unique_ptr<v8::JobTask> job_task, const SourceLocation& location) {
+  return CcTest::default_platform()->CreateJob(priority, std::move(job_task), location);
 }
 
 double TestPlatform::MonotonicallyIncreasingTime() {

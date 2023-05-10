@@ -727,15 +727,12 @@ class TestPlatform : public v8::Platform {
   int NumberOfWorkerThreads() override;
   std::shared_ptr<v8::TaskRunner> GetForegroundTaskRunner(
       v8::Isolate* isolate) override;
-  void CallOnWorkerThread(std::unique_ptr<v8::Task> task) override;
-  void CallDelayedOnWorkerThread(std::unique_ptr<v8::Task> task,
-                                 double delay_in_seconds) override;
-  std::unique_ptr<v8::JobHandle> PostJob(
+  void PostTaskOnWorkerThreadImpl(TaskPriority priority, std::unique_ptr<v8::Task> task, const SourceLocation& location) override;
+  void PostDelayedTaskOnWorkerThreadImpl(TaskPriority priority, std::unique_ptr<v8::Task> task,
+                                 double delay_in_seconds, const SourceLocation& location) override;
+  std::unique_ptr<v8::JobHandle> CreateJobImpl(
       v8::TaskPriority priority,
-      std::unique_ptr<v8::JobTask> job_task) override;
-  std::unique_ptr<v8::JobHandle> CreateJob(
-      v8::TaskPriority priority,
-      std::unique_ptr<v8::JobTask> job_task) override;
+      std::unique_ptr<v8::JobTask> job_task, const SourceLocation& location) override;
   double MonotonicallyIncreasingTime() override;
   double CurrentClockTimeMillis() override;
   bool IdleTasksEnabled(v8::Isolate* isolate) override;
