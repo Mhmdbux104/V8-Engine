@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7a9adf0_1a8eac7e",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-10T10:10:20Z",
+      "side": 1,
+      "message": "Randomly picked value.",
+      "range": {
+        "startLine": 889,
+        "startChar": 49,
+        "endLine": 889,
+        "endChar": 51
+      },
+      "revId": "fba0834ef7a9042baff35f9c725878e87bd58d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
