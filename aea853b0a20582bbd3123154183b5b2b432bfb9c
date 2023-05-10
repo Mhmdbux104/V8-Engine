@@ -34,6 +34,24 @@
       "parentUuid": "85875246_cc39acc3",
       "revId": "aea853b0a20582bbd3123154183b5b2b432bfb9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aecde17_0f674887",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-05-10T12:04:01Z",
+      "side": 1,
+      "message": "Used ChangeUint32ToWord() instead",
+      "parentUuid": "a5f60eaf_e01d8d8a",
+      "revId": "aea853b0a20582bbd3123154183b5b2b432bfb9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39a2dc4a_3d1aaa4d",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-05-10T12:04:01Z",
+      "side": 1,
+      "message": "Thanks for all the comments!\n\nCurrently I only provide `LoadAndUntagPositiveSmiObjectField`, `LoadAndUntagToWord32PositiveSmiObjectField` and `LoadAndUntagToWord32SmiBitFieldObjectField`, please take a look.\n\nIt seems that there are also other `IntPtrT` [operations](https://chromium-review.googlesource.com/c/v8/v8/+/4504641/9/src/codegen/code-stub-assembler.cc#1403) that can be reduced to Int32T, maybe we need some follow-up CLs to fix them?",
+      "parentUuid": "827e837d_bf1fd8ad",
+      "revId": "d4ffd9d7308c4199b9f1c25638312cc0b0d80686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3c100d1_36285742",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 4

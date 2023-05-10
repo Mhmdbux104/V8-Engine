@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23c484ea_6b54b203",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-05-10T12:04:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8981f3e_18842593",
+      "revId": "497c80ee1662107dd49b0357f5101fc640a896fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5d58b35_d458484c",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "I\u0027d say yes because the main idea behind CSA existence was that it\u0027s an assembler and that it does exactly what\u0027s written in the code and thus it\u0027s easier to predict how the resulting code would look like.",
       "parentUuid": "e5d58b35_d458484c",
+      "revId": "497c80ee1662107dd49b0357f5101fc640a896fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aafeb95_70a120f1",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 9394,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-05-10T12:04:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7ed74b9f_a8ee18e6",
       "revId": "497c80ee1662107dd49b0357f5101fc640a896fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
