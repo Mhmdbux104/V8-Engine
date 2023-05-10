@@ -1367,6 +1367,17 @@ void InterpreterAssembler::OnStackReplacement(
   TVARIABLE(Object, maybe_target_code, SmiConstant(0));
   Label osr_to_turbofan(this), osr_to_sparkplug(this);
 
+  // Decrease the interrupt budget here, as if we'd already decided to OSR.
+  // Note this means accounting will be slightly off if we don't OSR after all.
+  // Ideally we'd decrease the budget only once the decision has been made, but
+  // at that point we *must* avoid handling interrupts (since that could trigger
+  // code deoptimization, invalidating assumptions).
+  TNode<IntPtrT> length =
+      LoadAndUntagFixedArrayBaseLength(BytecodeArrayTaggedPointer());
+  TNode<IntPtrT> weight =
+      IntPtrMul(length, IntPtrConstant(v8_flags.osr_to_tierup));
+  DecreaseInterruptBudget(TruncateWordToInt32(weight));
+
   // Case 1).
   {
     Label next(this);
@@ -1410,11 +1421,6 @@ void InterpreterAssembler::OnStackReplacement(
 
   BIND(&osr_to_turbofan);
   {
-    TNode<IntPtrT> length =
-        LoadAndUntagFixedArrayBaseLength(BytecodeArrayTaggedPointer());
-    TNode<IntPtrT> weight =
-        IntPtrMul(length, IntPtrConstant(v8_flags.osr_to_tierup));
-    DecreaseInterruptBudget(TruncateWordToInt32(weight));
     Callable callable = CodeFactory::InterpreterOnStackReplacement(isolate());
     CallStub(callable, context, maybe_target_code.value());
     UpdateInterruptBudget(
