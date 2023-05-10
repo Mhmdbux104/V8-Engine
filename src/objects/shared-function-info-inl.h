@@ -610,7 +610,7 @@ void SharedFunctionInfo::set_bytecode_array(BytecodeArray bytecode) {
 }
 
 bool SharedFunctionInfo::ShouldFlushCode(
-    base::EnumSet<CodeFlushMode> code_flush_mode) {
+    base::EnumSet<CodeFlushMode> code_flush_mode, Isolate* isolate) {
   if (IsFlushingDisabled(code_flush_mode)) return false;
 
   // TODO(rmcilroy): Enable bytecode flushing for resumable functions.
@@ -640,7 +640,7 @@ bool SharedFunctionInfo::ShouldFlushCode(
 
   BytecodeArray bytecode = BytecodeArray::cast(data);
 
-  return bytecode.IsOld();
+  return bytecode.IsOld(isolate);
 }
 
 DEF_GETTER(SharedFunctionInfo, InterpreterTrampoline, Code) {
