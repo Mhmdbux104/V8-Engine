@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b391b57e_f8c5ec50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-10T10:09:53Z",
+      "side": 1,
+      "message": "Sorry for the delay, trying to keep up with the revec review requests.\nSome nits below, and one question about testing: could we somehow test the operators that don\u0027t seem to have any coverage yet? Maybe by writing wasm tests with consecutive 128-bit operations, and relying on revec to get coverage for the equivalent 256-bit operation?",
+      "revId": "d6cc8918b3a53de0314ed06f26fa5af3b11c9c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ff74185_62ff3167",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3260,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-10T10:09:53Z",
+      "side": 1,
+      "message": "This comment looks copy-pasted from F64x2Min, but this doesn\u0027t apply to F64x4, right? Same for F64x4Max below.",
+      "revId": "d6cc8918b3a53de0314ed06f26fa5af3b11c9c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee0daf62_c7d9711c",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4116,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-10T10:09:53Z",
+      "side": 1,
+      "message": "Don\u0027t all the cases above also rely on this assumption? We could move this check to the outer scope. Same comment for the 128 bit cases.",
+      "revId": "d6cc8918b3a53de0314ed06f26fa5af3b11c9c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f156ac3a_8575a8fd",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4203,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-10T10:09:53Z",
+      "side": 1,
+      "message": "Should we also check that the dest and the first input are the same here?\nSame for GtU and GeU below.",
+      "revId": "d6cc8918b3a53de0314ed06f26fa5af3b11c9c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8489427a_b459bb15",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-10T10:09:53Z",
+      "side": 1,
+      "message": "Aren\u0027t `Min` and `Max` also associative?",
+      "range": {
+        "startLine": 683,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 47
+      },
+      "revId": "d6cc8918b3a53de0314ed06f26fa5af3b11c9c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5277f33d_351e483a",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-10T10:09:53Z",
+      "side": 1,
+      "message": "Are the `Ne` operators not commutative?",
+      "revId": "d6cc8918b3a53de0314ed06f26fa5af3b11c9c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
