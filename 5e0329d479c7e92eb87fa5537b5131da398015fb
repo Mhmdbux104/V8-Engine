@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ab34cc_dc4579c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-10T13:28:32Z",
+      "side": 1,
+      "message": "PTAL.\nThis isn\u0027t enough to fix the linked bug, but it\u0027s part of what\u0027s needed to fix it.\n\nReviewer\u0027s guidance: start with `liftoff-compiler.cc`.",
+      "revId": "5e0329d479c7e92eb87fa5537b5131da398015fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
