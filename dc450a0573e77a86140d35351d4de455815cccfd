@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd08c2e9_03843ddd",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-05-10T03:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2ffc037_fb199a5b",
+      "range": {
+        "startLine": 870,
+        "startChar": 24,
+        "endLine": 870,
+        "endChar": 31
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1756e76_03843b56",
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "Thanks! That seems to be a better way to pass the type hint to local variables. I will have a try.",
       "parentUuid": "c1756e76_03843b56",
+      "range": {
+        "startLine": 4541,
+        "startChar": 12,
+        "endLine": 4541,
+        "endChar": 47
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da465beb_d8e24b7c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4541,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-05-10T03:48:53Z",
+      "side": 1,
+      "message": "I tried to pass the type hint to the accumulator value first at the Patchset 8, but the pinpoint data(https://pinpoint-dot-chromeperf.appspot.com/job/1210448e260000) showed that this may cause some compile time regression. So I used the old way to store the type hint.",
+      "parentUuid": "12a68971_9f3dfe2b",
       "range": {
         "startLine": 4541,
         "startChar": 12,
@@ -161,6 +209,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f82618c6_ee547588",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6368,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-05-10T03:48:53Z",
+      "side": 1,
+      "message": "I changed the kTypeof into the kInternalizedString and marked the String literal result type as the kInternalizedString to expand the use case, because I found that all the string literals will be internalized at the parser phase. Don\u0027t know if this is the correct to handle the string literal.",
+      "parentUuid": "b6166f52_167993c9",
+      "range": {
+        "startLine": 6368,
+        "startChar": 39,
+        "endLine": 6368,
+        "endChar": 63
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b25f28a3_a6714c0f",
         "filename": "src/interpreter/bytecode-generator.h",
         "patchSetId": 6
@@ -232,6 +304,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a3d4f34_e72c166c",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-05-10T03:48:53Z",
+      "side": 1,
+      "message": "I used the original TypeHint directly and added the type hint generalization rule, you can get the detailed explanation about the generalization rule from the design doc: https://docs.google.com/document/d/1LFQ1sCgwZNHGWoGoXQoAJuT9iHIs0SwB3G18YORTBAQ/edit#heading\u003dh.w9uua0ihjdc4",
+      "parentUuid": "b3feb94d_2a03b5c0",
+      "range": {
+        "startLine": 91,
+        "startChar": 9,
+        "endLine": 91,
+        "endChar": 25
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16a55143_2514fd0d",
         "filename": "src/interpreter/bytecode-register-optimizer.cc",
         "patchSetId": 6
@@ -243,6 +339,30 @@
       "writtenOn": "2023-04-20T12:30:56Z",
       "side": 1,
       "message": "nit: move this field next to the bools so that it fits inside that padding.",
+      "range": {
+        "startLine": 94,
+        "startChar": 19,
+        "endLine": 94,
+        "endChar": 29
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec74ccb1_160797c6",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-05-10T03:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16a55143_2514fd0d",
       "range": {
         "startLine": 94,
         "startChar": 19,
@@ -266,6 +386,30 @@
       "writtenOn": "2023-04-20T12:30:56Z",
       "side": 1,
       "message": "DCHECK that the hint is a subset of the existing hint.",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 160,
+        "endChar": 21
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "798c6dbf_44254f1c",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-05-10T03:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5176a6b_e8f25ef9",
       "range": {
         "startLine": 160,
         "startChar": 8,
