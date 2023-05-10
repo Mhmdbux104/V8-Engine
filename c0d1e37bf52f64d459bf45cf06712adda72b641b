@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "364f5e2e_eddd9521",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-05-10T08:14:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56a746e7_5e9965c5",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "c0d1e37bf52f64d459bf45cf06712adda72b641b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "608d018c_efda0b59",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-09T12:46:30Z",
       "side": 1,
       "message": "Just to double check: That\u0027s enough for you to experiment? We can also think of a way to start with `kUserVisible` and upgrade to `kUserBlocking` when we are behind our schedule.",
+      "range": {
+        "startLine": 539,
+        "startChar": 29,
+        "endLine": 539,
+        "endChar": 42
+      },
+      "revId": "c0d1e37bf52f64d459bf45cf06712adda72b641b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6231bfa9_d9349a49",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-05-10T08:14:17Z",
+      "side": 1,
+      "message": "I think that\u0027s enough for the experiment; detecting if marking falls behind adds some complexity, and I\u0027d start with the simple thing.",
+      "parentUuid": "608d018c_efda0b59",
       "range": {
         "startLine": 539,
         "startChar": 29,
