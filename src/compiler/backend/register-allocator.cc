@@ -2668,6 +2668,7 @@ bool LiveRangeBuilder::NextIntervalStartsInDifferentBlocks(
 
 void BundleBuilder::BuildBundles() {
   TRACE("Build bundles\n");
+  ZoneVector<LiveRangeBundle::Range> temp(data()->allocation_zone());
   // Process the blocks in reverse order.
   for (int block_id = code()->InstructionBlockCount() - 1; block_id >= 0;
        --block_id) {
@@ -2694,7 +2695,7 @@ void BundleBuilder::BuildBundles() {
         if (input_bundle != nullptr) {
           TRACE("Merge\n");
           LiveRangeBundle* merged = LiveRangeBundle::TryMerge(
-              out, input_bundle, data()->is_trace_alloc());
+              out, input_bundle, data()->is_trace_alloc(), temp);
           if (merged != nullptr) {
             DCHECK_EQ(out_range->get_bundle(), merged);
             DCHECK_EQ(input_range->get_bundle(), merged);
@@ -2742,7 +2743,8 @@ bool LiveRangeBundle::TryAddRange(LiveRange* range) {
 
 LiveRangeBundle* LiveRangeBundle::TryMerge(LiveRangeBundle* lhs,
                                            LiveRangeBundle* rhs,
-                                           bool trace_alloc) {
+                                           bool trace_alloc,
+                                           ZoneVector<Range>& temp_uses) {
   if (rhs == lhs) return lhs;
 
   auto iter1 = lhs->uses_.begin();
@@ -2759,17 +2761,30 @@ LiveRangeBundle* LiveRangeBundle::TryMerge(LiveRangeBundle* lhs,
       return nullptr;
     }
   }
+
   // Uses are disjoint, merging is possible.
   if (lhs->uses_.size() < rhs->uses_.size()) {
     // Merge the smallest bundle into the biggest.
     std::swap(lhs, rhs);
   }
-  for (auto it = rhs->ranges_.begin(); it != rhs->ranges_.end(); ++it) {
-    (*it)->set_bundle(lhs);
-    lhs->InsertUses((*it)->first_interval());
+
+  // Merge sorted vectors of `uses_`. Avoids repeated inserts.
+  // Minimize zone allocations by reusing the temporary from earlier merges.
+  DCHECK(temp_uses.empty());
+  temp_uses.reserve(lhs->uses_.size() + rhs->uses_.size());
+  std::merge(lhs->uses_.begin(), lhs->uses_.end(), rhs->uses_.begin(),
+             rhs->uses_.end(), std::back_inserter(temp_uses),
+             LiveRangeBundle::RangeOrdering());
+  std::swap(lhs->uses_, temp_uses);
+  temp_uses.clear();
+
+  // Merge `ranges_`.
+  for (LiveRange* rhs_range : rhs->ranges_) {
+    rhs_range->set_bundle(lhs);
   }
   lhs->ranges_.insert(rhs->ranges_.begin(), rhs->ranges_.end());
   rhs->ranges_.clear();
+
   return lhs;
 }
 

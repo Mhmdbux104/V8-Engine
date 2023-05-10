@@ -800,7 +800,7 @@ class LiveRangeBundle : public ZoneObject {
   // If merging is possible, merge either {lhs} into {rhs} or {rhs} into
   // {lhs}, clear the source and return the result. Otherwise return nullptr.
   static LiveRangeBundle* TryMerge(LiveRangeBundle* lhs, LiveRangeBundle* rhs,
-                                   bool trace_alloc);
+                                   bool trace_alloc, ZoneVector<Range>& temp);
 
   ZoneSet<LiveRange*, LiveRangeOrdering> ranges_;
   ZoneVector<Range> uses_;  // Sorted by `RangeOrdering`, essentially a set.
