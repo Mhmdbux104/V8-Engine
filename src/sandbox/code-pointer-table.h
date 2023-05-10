@@ -23,16 +23,25 @@ class Isolate;
  * The entries of an CodePointerTable.
  */
 struct CodePointerTableEntry {
-  // Make this entry a code pointer entry containing the given pointer.
-  inline void MakeCodePointerEntry(Address value);
+  // Make this entry a code pointer entry for the given code object and
+  // entrypoint.
+  inline void MakeCodePointerEntry(Address entrypoint, Address code_object);
 
-  // Load code pointer stored in this entry.
+  // Load code entrypoint pointer stored in this entry.
   // This entry must be a code pointer entry.
-  inline Address GetCodePointer() const;
+  inline Address GetEntrypoint() const;
 
-  // Store the given code pointer in this entry.
+  // Store the given code entrypoint pointer in this entry.
   // This entry must be a code pointer entry.
-  inline void SetCodePointer(Address value);
+  inline void SetEntrypoint(Address value);
+
+  // Load code object pointer stored in this entry.
+  // This entry must be a code pointer entry.
+  inline Address GetCodeObject() const;
+
+  // Store the given code object pointer in this entry.
+  // This entry must be a code pointer entry.
+  inline void SetCodeObject(Address value);
 
   // Make this entry a freelist entry, containing the index of the next entry
   // on the freelist.
@@ -44,6 +53,8 @@ struct CodePointerTableEntry {
   // for efficient entry allocation, see TryAllocateEntryFromFreelist.
   inline uint32_t GetNextFreelistEntryIndex() const;
 
+  inline bool IsFreelistEntry() const;
+
  private:
   friend class CodePointerTable;
 
@@ -51,10 +62,11 @@ struct CodePointerTableEntry {
   // bits and this tag in the upper 32 bits.
   static constexpr Address kFreeEntryTag = 0xffffffffULL << 32;
 
-  std::atomic<Address> pointer_;
+  std::atomic<Address> entrypoint_;
+  std::atomic<Address> code_object_;
 };
 
-static_assert(sizeof(CodePointerTableEntry) == 8);
+static_assert(sizeof(CodePointerTableEntry) == 16);
 
 /**
  * A table containing pointers to code.
@@ -90,16 +102,24 @@ class V8_EXPORT_PRIVATE CodePointerTable
   // This method is atomic and can be called from background threads.
   inline Address Get(CodePointerHandle handle) const;
 
+  // Retrieves the code object of the entry referenced by the given handle.
+  //
+  // This method is atomic and can be called from background threads.
+  inline Address GetCodeObject(CodePointerHandle handle) const;
+
   // Sets the entry referenced by the given handle.
   //
   // This method is atomic and can be called from background threads.
   inline void Set(CodePointerHandle handle, Address value);
 
+  inline void SetCodeObject(CodePointerHandle handle, Address value);
+
   // Allocates a new entry in the table. The caller must provide the initial
   // value and tag.
   //
   // This method is atomic and can be called from background threads.
-  inline CodePointerHandle AllocateAndInitializeEntry(Address initial_value);
+  inline CodePointerHandle AllocateAndInitializeEntry(Address entrypoint,
+                                                      Address code_object);
 
   // The address of the backing buffer, for use in JIT compilers.
   Address buffer_address() const { return reinterpret_cast<Address>(buffer_); }

@@ -137,7 +137,8 @@ class ObjectVisitor {
   // slot. The values may be modified on return. Not used when
   // V8_EXTERNAL_CODE_SPACE is not enabled (the InstructionStream pointer slots
   // are visited as a part of on-heap slot visitation - via VisitPointers()).
-  virtual void VisitCodePointer(Code host, CodeObjectSlot slot) = 0;
+  virtual void VisitInstructionStreamPointer(Code host,
+                                             CodeObjectSlot slot) = 0;
 
   // Custom weak pointers must be ignored by the GC but not other
   // visitors. They're used for e.g., lists that are recreated after GC. The
@@ -179,6 +180,11 @@ class ObjectVisitor {
 
   virtual void VisitExternalPointer(HeapObject host, ExternalPointerSlot slot,
                                     ExternalPointerTag tag) {}
+
+#ifdef V8_CODE_POINTER_SANDBOXING
+  virtual void VisitCodePointerHandle(HeapObject host,
+                                      CodePointerHandle handle) {}
+#endif
 
   virtual void VisitMapPointer(HeapObject host) { UNREACHABLE(); }
 };

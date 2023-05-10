@@ -125,7 +125,7 @@ class MarkingVerifier : public ObjectVisitorWithCageBases, public RootVisitor {
     VerifyPointers(start, end);
   }
 
-  void VisitCodePointer(Code host, CodeObjectSlot slot) override {
+  void VisitInstructionStreamPointer(Code host, CodeObjectSlot slot) override {
     VerifyCodePointer(slot);
   }
 
@@ -1129,7 +1129,7 @@ class MarkCompactCollector::CustomRootBodyMarkingVisitor final
     }
   }
 
-  void VisitCodePointer(Code host, CodeObjectSlot slot) override {
+  void VisitInstructionStreamPointer(Code host, CodeObjectSlot slot) override {
     MarkObject(host, slot.load(code_cage_base()));
   }
 
@@ -1184,7 +1184,7 @@ class MarkCompactCollector::ClientCustomRootBodyMarkingVisitor final
     }
   }
 
-  void VisitCodePointer(Code host, CodeObjectSlot slot) override {
+  void VisitInstructionStreamPointer(Code host, CodeObjectSlot slot) override {
 #if DEBUG
     Object istream_object = slot.load(code_cage_base());
     InstructionStream istream;
@@ -1254,7 +1254,7 @@ class MarkCompactCollector::SharedHeapObjectVisitor final
     }
   }
 
-  void VisitCodePointer(Code host, CodeObjectSlot slot) override {
+  void VisitInstructionStreamPointer(Code host, CodeObjectSlot slot) override {
     UNREACHABLE();
   }
 
@@ -1415,7 +1415,8 @@ class MarkExternalPointerFromExternalStringTable : public RootVisitor {
                        MaybeObjectSlot end) override {
       UNREACHABLE();
     }
-    void VisitCodePointer(Code host, CodeObjectSlot slot) override {
+    void VisitInstructionStreamPointer(Code host,
+                                       CodeObjectSlot slot) override {
       UNREACHABLE();
     }
     void VisitCodeTarget(InstructionStream host, RelocInfo* rinfo) override {
@@ -1509,7 +1510,8 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
     }
   }
 
-  inline void VisitCodePointer(Code host, CodeObjectSlot slot) final {
+  inline void VisitInstructionStreamPointer(Code host,
+                                            CodeObjectSlot slot) final {
     // This code is similar to the implementation of VisitPointer() modulo
     // new kind of slot.
     DCHECK(!HasWeakHeapObjectTag(slot.load(code_cage_base())));
@@ -1570,6 +1572,13 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
                                      RelocInfo* rinfo) final {}
   inline void VisitExternalPointer(HeapObject host, ExternalPointerSlot slot,
                                    ExternalPointerTag tag) final {}
+
+#ifdef V8_CODE_POINTER_SANDBOXING
+  inline void VisitCodePointerHandle(HeapObject host,
+                                     CodePointerHandle handle) final {
+    GetProcessWideCodePointerTable()->SetCodeObject(handle, host.address());
+  }
+#endif
 
  protected:
   inline void RecordMigratedSlot(HeapObject host, MaybeObject value,
@@ -3920,7 +3929,7 @@ class PointersUpdatingVisitor final : public ObjectVisitorWithCageBases,
     }
   }
 
-  void VisitCodePointer(Code host, CodeObjectSlot slot) override {
+  void VisitInstructionStreamPointer(Code host, CodeObjectSlot slot) override {
     UpdateStrongCodeSlot<AccessMode::NON_ATOMIC>(host, cage_base(),
                                                  code_cage_base(), slot);
   }

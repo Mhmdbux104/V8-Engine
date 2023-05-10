@@ -70,11 +70,26 @@ AbstractCode JSFunction::abstract_code(IsolateT* isolate) {
 
 int JSFunction::length() { return shared().length(); }
 
-ACCESSORS_RELAXED(JSFunction, code, Code, kCodeOffset)
+// ACCESSORS_RELAXED(JSFunction, code, Code, kCodeOffset)
+Code JSFunction::code() const {
+  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
+  return JSFunction::code(cage_base);
+}
+Code JSFunction::code(PtrComprCageBase cage_base) const {
+  Code value = TaggedField<Code, kCodeOffset>::Relaxed_Load(cage_base, *this);
+  return value;
+}
+void JSFunction::set_code(Code value, WriteBarrierMode mode) {
+  TaggedField<Code, kCodeOffset>::Relaxed_Store(*this, value);
+  set_code_entry_point_handle(value.instruction_start_handle());
+  CONDITIONAL_WRITE_BARRIER(*this, kCodeOffset, value, mode);
+}
+
 RELEASE_ACQUIRE_GETTER_CHECKED(JSFunction, code, Code, kCodeOffset, true)
 void JSFunction::set_code(Code value, ReleaseStoreTag, WriteBarrierMode mode) {
   TaggedField<Code, kCodeOffset>::Release_Store(*this, value);
   CONDITIONAL_WRITE_BARRIER(*this, kCodeOffset, value, mode);
+  set_code_entry_point_handle(value.instruction_start_handle());
   if (V8_UNLIKELY(v8_flags.log_function_events && has_feedback_vector())) {
     feedback_vector().set_log_next_execution(true);
   }

@@ -34,12 +34,13 @@ void EvacuationVerifier::VisitPointers(HeapObject host, MaybeObjectSlot start,
   VerifyPointersImpl(start, end);
 }
 
-void EvacuationVerifier::VisitCodePointer(Code host, CodeObjectSlot slot) {
+void EvacuationVerifier::VisitInstructionStreamPointer(Code host,
+                                                       CodeObjectSlot slot) {
   Object maybe_code = slot.load(code_cage_base());
-  HeapObject code;
+  HeapObject istream;
   // The slot might contain smi during Code creation, so skip it.
-  if (maybe_code.GetHeapObject(&code)) {
-    VerifyHeapObjectImpl(code);
+  if (maybe_code.GetHeapObject(&istream)) {
+    VerifyHeapObjectImpl(istream);
   }
 }
 

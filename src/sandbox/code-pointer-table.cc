@@ -18,7 +18,7 @@ void CodePointerTable::Initialize() {
 
   // Set up the special null entry.
   static_assert(kNullCodePointerHandle == 0);
-  at(0).MakeCodePointerEntry(kNullAddress);
+  at(0).MakeCodePointerEntry(kNullAddress, kNullAddress);
 }
 
 void CodePointerTable::TearDown() { TearDownTable(); }
