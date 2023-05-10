@@ -353,6 +353,9 @@ class BytecodeGraphBuilder {
   // Helper for building a return (from an actual return or a suspend).
   void BuildReturn(const BytecodeLivenessState* liveness);
 
+  // Helper for FindNonDefaultConstructorAndConstruct(WithSpread) bytecodes.
+  void BuildFindNonDefaultConstructorAndConstruct(bool has_spread);
+
   // Simulates entry and exit of exception handlers.
   void ExitThenEnterExceptionHandlers(int current_offset);
 
@@ -3218,26 +3221,49 @@ void BytecodeGraphBuilder::VisitGetSuperConstructor() {
                               Environment::kAttachFrameState);
 }
 
-void BytecodeGraphBuilder::VisitFindNonDefaultConstructorOrConstruct() {
+void BytecodeGraphBuilder::BuildFindNonDefaultConstructorAndConstruct(
+    bool has_spread) {
   Node* this_function =
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
   Node* new_target =
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(1));
 
-  Node* node = NewNode(javascript()->FindNonDefaultConstructorOrConstruct(),
-                       this_function, new_target);
+  interpreter::Register first_reg = bytecode_iterator().GetRegisterOperand(2);
+  size_t reg_count = bytecode_iterator().GetRegisterCountOperand(3);
+  int const slot_id = bytecode_iterator().GetIndexOperand(4);
+  FeedbackSource feedback = CreateFeedbackSource(slot_id);
 
-  // The outputs of the JSFindNonDefaultConstructor node are [boolean_thing,
-  // object_thing]. In some cases we reduce it to JSCreate, which has only one
-  // output, [object_thing], and we also fix the poke location in that case.
-  // Here we hard-wire the FrameState for [boolean_thing] to be `true`, which is
-  // the correct value in the case where JSFindNonDefaultConstructor is reduced
-  // to JSCreate.
-  environment()->BindRegister(bytecode_iterator().GetRegisterOperand(2),
-                              jsgraph()->TrueConstant());
-  environment()->BindRegistersToProjections(
-      bytecode_iterator().GetRegisterOperand(2), node,
-      Environment::kAttachFrameState);
+  const uint32_t arg_count = static_cast<uint32_t>(reg_count);
+  const uint32_t arity = JSConstructNode::ArityForArgc(arg_count);
+
+  // Reuse ConstructArguments, since they are equivalent to what we need.
+  Node* const* args = GetConstructArgumentsFromRegister(
+      this_function, new_target, first_reg, arg_count);
+
+  CallFrequency frequency = ComputeCallFrequency(slot_id);
+
+  const Operator* op;
+  if (has_spread) {
+    op = javascript()->FindNonDefaultConstructorAndConstructWithSpread(
+        arity, frequency, feedback);
+  } else {
+    op = javascript()->FindNonDefaultConstructorAndConstruct(arity, frequency,
+                                                             feedback);
+  }
+  DCHECK(IrOpcode::IsFeedbackCollectingOpcode(op->opcode()));
+
+  Node* node = MakeNode(op, arity, args);
+
+  environment()->BindAccumulator(node, Environment::kAttachFrameState);
+}
+
+void BytecodeGraphBuilder::VisitFindNonDefaultConstructorAndConstruct() {
+  BuildFindNonDefaultConstructorAndConstruct(false);
+}
+
+void BytecodeGraphBuilder::
+    VisitFindNonDefaultConstructorAndConstructWithSpread() {
+  BuildFindNonDefaultConstructorAndConstruct(true);
 }
 
 void BytecodeGraphBuilder::BuildCompareOp(const Operator* op) {

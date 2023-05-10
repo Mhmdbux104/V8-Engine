@@ -154,6 +154,85 @@ TF_BUILTIN(ConstructWithSpread_WithFeedback, CallOrConstructBuiltinsAssembler) {
       UpdateFeedbackMode::kGuaranteedFeedback);
 }
 
+// FIXME: refactor the 2 funcs below, the only difference is the constructor call.
+TF_BUILTIN(FindNonDefaultConstructorAndConstruct_Baseline, CallOrConstructBuiltinsAssembler) {
+  Print("FND baseline");
+  auto target = Parameter<JSFunction>(Descriptor::kTarget);
+  auto new_target = Parameter<Object>(Descriptor::kNewTarget);
+  auto argc = UncheckedParameter<Int32T>(Descriptor::kActualArgumentsCount);
+  auto slot = UncheckedParameter<UintPtrT>(Descriptor::kSlot);
+
+  TVARIABLE(Object, constructor);
+  Label found_default_base_ctor(this, &constructor),
+      found_something_else(this, &constructor);
+
+  FindNonDefaultConstructor(target, constructor,
+                            &found_default_base_ctor, &found_something_else);
+
+  BIND(&found_default_base_ctor);
+  {
+    Print("Found a default base ctor");
+    // Create an object directly, without calling the default base ctor.
+    TNode<Object> instance = CallBuiltin(Builtin::kFastNewObject, LoadContextFromBaseline(),
+                                         constructor.value(), new_target);
+    CodeStubArguments args(this, argc);
+    PopAndReturn(args.GetLengthWithReceiver(), instance);
+  }
+
+  BIND(&found_something_else);
+  {
+    Print("Found something else");
+    // Not a base ctor (or bailed out).
+  BuildConstruct(
+      constructor.value(), new_target, argc, [=] { return LoadContextFromBaseline(); },
+      [=] { return LoadFeedbackVectorFromBaseline(); }, slot,
+      UpdateFeedbackMode::kGuaranteedFeedback);
+
+  }
+}
+
+TF_BUILTIN(FindNonDefaultConstructorAndConstructWithSpread_Baseline, CallOrConstructBuiltinsAssembler) {
+  Print("FNDS baseline");
+  Comment("FNDS baseline");
+  auto target = Parameter<JSFunction>(Descriptor::kTarget);
+  auto new_target = Parameter<Object>(Descriptor::kNewTarget);
+  auto argc = UncheckedParameter<Int32T>(Descriptor::kActualArgumentsCount);
+  auto slot = UncheckedParameter<UintPtrT>(Descriptor::kSlot);
+  auto spread = Parameter<Object>(Descriptor::kSpread);
+
+  TVARIABLE(Object, constructor);
+  Label found_default_base_ctor(this, &constructor),
+      found_something_else(this, &constructor);
+
+  FindNonDefaultConstructor(target, constructor,
+                            &found_default_base_ctor, &found_something_else);
+
+  BIND(&found_default_base_ctor);
+  {
+    Print("Found default base ctor");
+    // Create an object directly, without calling the default base ctor.
+    TNode<Object> instance = CallBuiltin(Builtin::kFastNewObject, LoadContextFromBaseline(),
+                                         constructor.value(), new_target);
+    Print(instance);
+    CodeStubArguments args(this, argc);
+    PopAndReturn(args.GetLengthWithReceiver(), instance);
+  }
+
+  BIND(&found_something_else);
+  {
+    Print("Found something else");
+
+    // Not a base ctor (or bailed out).
+
+
+    // FIXME: check if it's a ctor, if not then throw.
+  BuildConstructWithSpread(
+      constructor.value(), new_target, spread, argc, [=] { return LoadContextFromBaseline(); },
+      [=] { return LoadFeedbackVectorFromBaseline(); }, slot,
+      UpdateFeedbackMode::kGuaranteedFeedback);
+  }
+}
+
 void CallOrConstructBuiltinsAssembler::BuildConstructWithSpread(
     TNode<Object> target, TNode<Object> new_target, TNode<Object> spread,
     TNode<Int32T> argc, const LazyNode<Context>& context,

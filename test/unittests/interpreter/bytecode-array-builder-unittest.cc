@@ -492,7 +492,7 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
 
   // This bytecode is too inconvenient to test manually.
   scorecard[Bytecodes::ToByte(
-      Bytecode::kFindNonDefaultConstructorOrConstruct)] = 1;
+      Bytecode::kFindNonDefaultConstructorAndConstruct)] = 1;
 
   // Check return occurs at the end and only once in the BytecodeArray.
   CHECK_EQ(final_bytecode, Bytecode::kReturn);

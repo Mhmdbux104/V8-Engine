@@ -141,6 +141,10 @@ namespace internal {
   ASM(ConstructFunctionForwardVarargs, ConstructForwardVarargs)                \
   TFC(Construct_Baseline, Construct_Baseline)                                  \
   TFC(Construct_WithFeedback, Construct_WithFeedback)                          \
+  TFC(FindNonDefaultConstructorAndConstruct_Baseline,                          \
+      Construct_Baseline)                                   \
+  TFC(FindNonDefaultConstructorAndConstructWithSpread_Baseline,                \
+      ConstructWithSpread_Baseline)                                   \
   ASM(JSConstructStubGeneric, ConstructStub)                                   \
   ASM(JSBuiltinsConstructStub, ConstructStub)                                  \
   TFC(FastNewObject, FastNewObject)                                            \
@@ -1105,8 +1109,6 @@ namespace internal {
   TFS(GetOwnPropertyDescriptor, kReceiver, kKey)                               \
   ASM(MemCopyUint8Uint8, CCall)                                                \
   ASM(MemMove, CCall)                                                          \
-  TFC(FindNonDefaultConstructorOrConstruct,                                    \
-      FindNonDefaultConstructorOrConstruct)                                    \
   TFS(OrdinaryGetOwnPropertyDescriptor, kReceiver, kKey)                       \
                                                                                \
   /* Trace */                                                                  \

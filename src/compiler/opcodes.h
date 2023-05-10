@@ -177,23 +177,24 @@
   V(JSCreateTypedArray)          \
   V(JSGetTemplateObject)
 
-#define JS_OBJECT_OP_LIST(V)           \
-  JS_CREATE_OP_LIST(V)                 \
-  V(JSLoadProperty)                    \
-  V(JSLoadNamed)                       \
-  V(JSLoadNamedFromSuper)              \
-  V(JSLoadGlobal)                      \
-  V(JSSetKeyedProperty)                \
-  V(JSDefineKeyedOwnProperty)          \
-  V(JSSetNamedProperty)                \
-  V(JSDefineNamedOwnProperty)          \
-  V(JSStoreGlobal)                     \
-  V(JSDefineKeyedOwnPropertyInLiteral) \
-  V(JSStoreInArrayLiteral)             \
-  V(JSDeleteProperty)                  \
-  V(JSHasProperty)                     \
-  V(JSGetSuperConstructor)             \
-  V(JSFindNonDefaultConstructorOrConstruct)
+#define JS_OBJECT_OP_LIST(V)                 \
+  JS_CREATE_OP_LIST(V)                       \
+  V(JSLoadProperty)                          \
+  V(JSLoadNamed)                             \
+  V(JSLoadNamedFromSuper)                    \
+  V(JSLoadGlobal)                            \
+  V(JSSetKeyedProperty)                      \
+  V(JSDefineKeyedOwnProperty)                \
+  V(JSSetNamedProperty)                      \
+  V(JSDefineNamedOwnProperty)                \
+  V(JSStoreGlobal)                           \
+  V(JSDefineKeyedOwnPropertyInLiteral)       \
+  V(JSStoreInArrayLiteral)                   \
+  V(JSDeleteProperty)                        \
+  V(JSHasProperty)                           \
+  V(JSGetSuperConstructor)                   \
+  V(JSFindNonDefaultConstructorAndConstruct) \
+  V(JSFindNonDefaultConstructorAndConstructWithSpread)
 
 #define JS_CONTEXT_OP_LIST(V) \
   V(JSHasContextExtension)    \
