@@ -119,7 +119,7 @@ declare_args() {
   v8_enable_snapshot_native_code_counters = ""
 
   # Use pre-generated static root pointer values from static-roots.h.
-  v8_enable_static_roots = ""
+  v8_enable_static_roots = true
 
   # Mode used by gen-static-roots.py to have a heap layout which is identical
   # to when v8_enable_static_roots is enabled.
@@ -129,7 +129,7 @@ declare_args() {
   v8_enable_verify_csa = false
 
   # Enable pointer compression (sets -dV8_COMPRESS_POINTERS).
-  v8_enable_pointer_compression = ""
+  v8_enable_pointer_compression = true
   v8_enable_pointer_compression_shared_cage = ""
   v8_enable_31bit_smis_on_64bit_arch = false
 
@@ -207,12 +207,12 @@ declare_args() {
 
   # Enable short builtins call instruction sequences by un-embedding builtins.
   # Sets -dV8_SHORT_BUILTIN_CALLS
-  v8_enable_short_builtin_calls = ""
+  v8_enable_short_builtin_calls = true
 
   # Enable support for external code range relative to the pointer compression
   # cage.
   # Sets -dV8_EXTERNAL_CODE_SPACE
-  v8_enable_external_code_space = ""
+  v8_enable_external_code_space = true
 
   # With post mortem support enabled, metadata is embedded into libv8 that
   # describes various parameters of the VM for use by debuggers. See
@@ -317,7 +317,7 @@ declare_args() {
 
   # Enable the experimental V8 sandbox.
   # Sets -DV8_ENABLE_SANDBOX.
-  v8_enable_sandbox = ""
+  v8_enable_sandbox = false
 
   # Expose the memory corruption API to JavaScript. Useful for testing the sandbox.
   # WARNING This will expose builtins that (by design) cause memory corruption.
