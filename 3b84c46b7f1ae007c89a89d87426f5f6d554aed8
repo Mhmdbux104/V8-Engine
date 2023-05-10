@@ -16,6 +16,109 @@
       "message": "Hi Thibaud, please help take a look, thanks!",
       "revId": "3b84c46b7f1ae007c89a89d87426f5f6d554aed8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d96e731_519eaebd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-10T12:27:52Z",
+      "side": 1,
+      "message": "Hi Yolanda, looks pretty good, just a few comments.",
+      "revId": "3b84c46b7f1ae007c89a89d87426f5f6d554aed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d943a4b6_05215699",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-10T12:27:52Z",
+      "side": 1,
+      "message": "I don\u0027t think there is any point in testing Liftoff here since this is a Turbofan optimization only. You could define the test with the TEST macro directly and pass `TestExecutionTier::kTurbofan` to the wasm runner.",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 383,
+        "endChar": 14
+      },
+      "revId": "3b84c46b7f1ae007c89a89d87426f5f6d554aed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9b65537_b80de4c7",
+        "filename": "test/cctest/wasm/wasm-simd-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-10T12:27:52Z",
+      "side": 1,
+      "message": "Revectorization is not enabled yet, so this doesn\u0027t actually test the new code paths AFAICT.\nYou can add a `FlagScope\u003cbool\u003e revec(\u0026v8_flags.experimental_wasm_revectorize, true)` here and in the other test templates to enable it locally.",
+      "revId": "3b84c46b7f1ae007c89a89d87426f5f6d554aed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5141ba88_a1fe980c",
+        "filename": "test/cctest/wasm/wasm-simd-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-10T12:27:52Z",
+      "side": 1,
+      "message": "I think this can be simplified:\n\n    WASM_LOCAL_SET(temp1, WASM_SIMD_UNOP(opcode, WASM_SIMD_LOAD_MEM(WASM_LOCAL_GET(param1))));\n    WASM_LOCAL_SET(temp2, WASM_SIMD_UNOP(opcode, WASM_SIMD_LOAD_MEM_OFFSET(offset, WASM_LOCAL_GET(param1))));\n\nand then use `temp1` and `temp2` below and get rid of `temp3`.\nSame comment for the other test templates.",
+      "range": {
+        "startLine": 59,
+        "startChar": 11,
+        "endLine": 63,
+        "endChar": 80
+      },
+      "revId": "3b84c46b7f1ae007c89a89d87426f5f6d554aed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04235688_400e432e",
+        "filename": "test/cctest/wasm/wasm-simd-utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-10T12:27:52Z",
+      "side": 1,
+      "message": "We always want exact comparison, so let\u0027s just remove this param.",
+      "range": {
+        "startLine": 171,
+        "startChar": 50,
+        "endLine": 171,
+        "endChar": 67
+      },
+      "revId": "3b84c46b7f1ae007c89a89d87426f5f6d554aed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
