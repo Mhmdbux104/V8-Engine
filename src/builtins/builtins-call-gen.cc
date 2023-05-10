@@ -222,8 +222,8 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructWithArrayLike(
     TNode<JSObject> js_object = CAST(arguments_list);
     // Try to extract the elements from a JSArray object.
     var_elements = LoadElements(js_object);
-    var_length =
-        LoadAndUntagToWord32ObjectField(js_object, JSArray::kLengthOffset);
+    var_length = LoadAndUntagToWord32PositiveSmiObjectField(
+        js_object, JSArray::kLengthOffset);
 
     // Holey arrays and double backing stores need special treatment.
     static_assert(PACKED_SMI_ELEMENTS == 0);
@@ -264,8 +264,8 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructWithArrayLike(
     // Ask the runtime to create the list (actually a FixedArray).
     var_elements = CAST(CallRuntime(Runtime::kCreateListFromArrayLike, context,
                                     arguments_list));
-    var_length = LoadAndUntagToWord32ObjectField(var_elements.value(),
-                                                 FixedArray::kLengthOffset);
+    var_length = LoadAndUntagToWord32PositiveSmiObjectField(
+        var_elements.value(), FixedArray::kLengthOffset);
     Goto(&if_done);
   }
 
@@ -436,7 +436,7 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructWithSpread(
 
   BIND(&if_smiorobject);
   {
-    TNode<Int32T> length = LoadAndUntagToWord32ObjectField(
+    TNode<Int32T> length = LoadAndUntagToWord32PositiveSmiObjectField(
         var_js_array.value(), JSArray::kLengthOffset);
     TNode<FixedArrayBase> elements = var_elements.value();
     CSA_DCHECK(this, Int32LessThanOrEqual(
@@ -454,7 +454,7 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructWithSpread(
 
   BIND(&if_double);
   {
-    TNode<Int32T> length = LoadAndUntagToWord32ObjectField(
+    TNode<Int32T> length = LoadAndUntagToWord32PositiveSmiObjectField(
         var_js_array.value(), JSArray::kLengthOffset);
     GotoIf(Word32Equal(length, Int32Constant(0)), &if_smiorobject);
     CallOrConstructDoubleVarargs(target, new_target, CAST(var_elements.value()),
@@ -693,10 +693,11 @@ void CallOrConstructBuiltinsAssembler::CallFunctionTemplate(
     GotoIfNot(IsSetWord32<Map::Bits1::IsAccessCheckNeededBit>(
                   LoadMapBitField(receiver_map)),
               &receiver_done);
-    TNode<IntPtrT> function_template_info_flags = LoadAndUntagObjectField(
-        function_template_info, FunctionTemplateInfo::kFlagOffset);
-    Branch(IsSetWord(function_template_info_flags,
-                     1 << FunctionTemplateInfo::AcceptAnyReceiverBit::kShift),
+    TNode<Int32T> function_template_info_flags =
+        LoadAndUntagToWord32SmiBitFieldObjectField(
+            function_template_info, FunctionTemplateInfo::kFlagOffset);
+    Branch(IsSetWord32(function_template_info_flags,
+                       1 << FunctionTemplateInfo::AcceptAnyReceiverBit::kShift),
            &receiver_done, &receiver_needs_access_check);
 
     BIND(&receiver_needs_access_check);
