@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1279790_17b6549e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-05-10T14:34:00Z",
+      "side": 1,
+      "message": "Just measured: -78KiB d8 release binary size on my x64 build.",
+      "revId": "9b4244cb845020a6e6727c209390520cd57ffb9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
