@@ -1168,19 +1168,17 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
     vmv_xs(dst, Vsrc);
   }
 
-  void WasmRvvEq(VRegister dst, VRegister lhs, VRegister rhs, VSew sew,
-                 Vlmul lmul);
+#define WASM_RVV_CMP(func) \
+  void func(VRegister dst, VRegister lhs, VRegister rhs, VSew sew, Vlmul lmul);
 
-  void WasmRvvNe(VRegister dst, VRegister lhs, VRegister rhs, VSew sew,
-                 Vlmul lmul);
-  void WasmRvvGeS(VRegister dst, VRegister lhs, VRegister rhs, VSew sew,
-                  Vlmul lmul);
-  void WasmRvvGeU(VRegister dst, VRegister lhs, VRegister rhs, VSew sew,
-                  Vlmul lmul);
-  void WasmRvvGtS(VRegister dst, VRegister lhs, VRegister rhs, VSew sew,
-                  Vlmul lmul);
-  void WasmRvvGtU(VRegister dst, VRegister lhs, VRegister rhs, VSew sew,
-                  Vlmul lmul);
+  WASM_RVV_CMP(WasmRvvEq)
+  WASM_RVV_CMP(WasmRvvNe)
+  WASM_RVV_CMP(WasmRvvGeS)
+  WASM_RVV_CMP(WasmRvvGeU)
+  WASM_RVV_CMP(WasmRvvGtS)
+  WASM_RVV_CMP(WasmRvvGtU)
+#undef WASM_RVV_CMP
+
   void WasmRvvS128const(VRegister dst, const uint8_t imms[16]);
 
   void LoadLane(int sz, VRegister dst, uint8_t laneidx, MemOperand src);
