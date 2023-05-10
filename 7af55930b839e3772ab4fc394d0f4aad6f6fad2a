@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "926d0bdf_6c9ea6f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-10T14:15:15Z",
+      "side": 1,
+      "message": "ptal, I stopped at some point. There\u0027s definitely more to improve here. I also want to investigate moving the parameter (RememberedSetType) of the class.",
+      "revId": "7af55930b839e3772ab4fc394d0f4aad6f6fad2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
