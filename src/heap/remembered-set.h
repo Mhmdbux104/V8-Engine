@@ -65,33 +65,23 @@ class RememberedSetOperations {
     }
   }
 
-  static void CheckNoneInRange(SlotSet* slot_set, MemoryChunk* chunk,
-                               Address start, Address end) {
+  static void CheckNoneInRange(const SlotSet* slot_set,
+                               const MemoryChunk* chunk, Address start,
+                               Address end) {
     if (slot_set != nullptr) {
-      size_t start_bucket = SlotSet::BucketForSlot(start - chunk->address());
+      const size_t start_bucket =
+          SlotSet::BucketForSlot(start - chunk->address());
       // Both 'end' and 'end_bucket' are exclusive limits, so do some index
       // juggling to make sure we get the right bucket even if the end address
       // is at the start of a bucket.
-      size_t end_bucket =
+      const size_t end_bucket =
           SlotSet::BucketForSlot(end - chunk->address() - kTaggedSize) + 1;
       slot_set->Iterate(
           chunk->address(), start_bucket, end_bucket,
           [start, end](MaybeObjectSlot slot) {
             CHECK(slot.address() < start || slot.address() >= end);
             return KEEP_SLOT;
-          },
-          SlotSet::KEEP_EMPTY_BUCKETS);
-    }
-  }
-
-  // Iterates over all old generation memory chunks.
-  // The callback should take (MemoryChunk* chunk) and return void.
-  template <typename Callback>
-  static void IterateOldMemoryChunks(Heap* heap, Callback callback) {
-    OldGenerationMemoryChunkIterator it(heap);
-    MemoryChunk* chunk;
-    while ((chunk = it.next()) != nullptr) {
-      callback(chunk);
+          });
     }
   }
 };
@@ -136,8 +126,9 @@ class RememberedSet : public AllStatic {
     return slot_set->Contains(offset);
   }
 
-  static void CheckNoneInRange(MemoryChunk* chunk, Address start, Address end) {
-    SlotSet* slot_set = chunk->slot_set<type>();
+  static void CheckNoneInRange(const MemoryChunk* chunk, Address start,
+                               Address end) {
+    const SlotSet* slot_set = chunk->slot_set<type>();
     RememberedSetOperations::CheckNoneInRange(slot_set, chunk, start, end);
   }
 
@@ -204,14 +195,6 @@ class RememberedSet : public AllStatic {
     return slots;
   }
 
-  static void FreeEmptyBuckets(MemoryChunk* chunk) {
-    DCHECK(type == OLD_TO_NEW);
-    SlotSet* slot_set = chunk->slot_set<type>();
-    if (slot_set != nullptr && slot_set->FreeEmptyBuckets(chunk->buckets())) {
-      chunk->ReleaseSlotSet<type>();
-    }
-  }
-
   static bool CheckPossiblyEmptyBuckets(MemoryChunk* chunk) {
     DCHECK(type == OLD_TO_NEW || type == OLD_TO_NEW_BACKGROUND);
     SlotSet* slot_set = chunk->slot_set<type, AccessMode::NON_ATOMIC>();
@@ -260,30 +243,24 @@ class RememberedSet : public AllStatic {
     }
   }
 
-  // Iterates and filters typed pointers in the given memory chunk with the
-  // given callback. The callback should take (SlotType slot_type, Address addr)
-  // and return SlotCallbackResult.
   template <typename Callback>
-  static void IterateTyped(MemoryChunk* chunk, Callback callback) {
+  static void IterateTyped(const MemoryChunk* chunk, Callback callback) {
+    const TypedSlotSet* slot_set = chunk->typed_slot_set<type>();
+    if (slot_set) {
+      slot_set->Iterate(callback);
+    }
+  }
+
+  template <typename Callback>
+  static void IterateTypedAndReleaseEmptySlotSets(MemoryChunk* chunk,
+                                                  Callback callback) {
     TypedSlotSet* slot_set = chunk->typed_slot_set<type>();
-    if (slot_set != nullptr) {
-      int new_count =
+    if (slot_set) {
+      const auto new_count =
           slot_set->Iterate(callback, TypedSlotSet::KEEP_EMPTY_CHUNKS);
       if (new_count == 0) {
         chunk->ReleaseTypedSlotSet<type>();
       }
-    }
-  }
-
-  // Clear all old to old slots from the remembered set.
-  static void ClearAll(Heap* heap) {
-    static_assert(type == OLD_TO_OLD || type == OLD_TO_CODE);
-    OldGenerationMemoryChunkIterator it(heap);
-    MemoryChunk* chunk;
-    while ((chunk = it.next()) != nullptr) {
-      chunk->ReleaseSlotSet<OLD_TO_OLD>();
-      chunk->ReleaseSlotSet<OLD_TO_CODE>();
-      chunk->ReleaseTypedSlotSet<OLD_TO_OLD>();
     }
   }
 };
