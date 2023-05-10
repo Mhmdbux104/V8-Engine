@@ -569,7 +569,8 @@ class SharedFunctionInfo
   // Returns true if the function has old bytecode that could be flushed. This
   // function shouldn't access any flags as it is used by concurrent marker.
   // Hence it takes the mode as an argument.
-  inline bool ShouldFlushCode(base::EnumSet<CodeFlushMode> code_flush_mode);
+  inline bool ShouldFlushCode(Isolate* isolate,
+                              base::EnumSet<CodeFlushMode> code_flush_mode);
 
   enum Inlineability {
     // Different reasons for not being inlineable:

@@ -182,6 +182,8 @@ void BytecodeArray::MakeOlder(uint16_t increment) {
       updated_age = current_age == 0 ? 1 : SaturateAdd(current_age, increment);
     } while (CompareExchangeBytecodeAge(current_age, updated_age) !=
              current_age);
+  } else if (v8_flags.flush_code_based_on_tab_visibility) {
+    // Nothing to do.
   } else {
     uint16_t age = bytecode_age();
     if (age < v8_flags.bytecode_old_age) {
@@ -191,17 +193,24 @@ void BytecodeArray::MakeOlder(uint16_t increment) {
   }
 }
 
-void BytecodeArray::EnsureOldForTesting() {
-  uint16_t old_age = v8_flags.flush_code_based_on_time
-                         ? UINT16_MAX
-                         : v8_flags.bytecode_old_age;
-  set_bytecode_age(old_age);
-  DCHECK(IsOld());
+void BytecodeArray::EnsureOldForTesting(Isolate* isolate) {
+  if (v8_flags.flush_code_based_on_time) {
+    set_bytecode_age(UINT16_MAX);
+  } else if (v8_flags.flush_code_based_on_tab_visibility) {
+    set_bytecode_age(1);
+  } else {
+    set_bytecode_age(v8_flags.bytecode_old_age);
+  }
+  DCHECK(IsOld(isolate));
 }
 
-bool BytecodeArray::IsOld() const {
+bool BytecodeArray::IsOld(Isolate* isolate) const {
   if (v8_flags.flush_code_based_on_time) {
     return bytecode_age() >= v8_flags.bytecode_old_time;
+  } else if (v8_flags.flush_code_based_on_tab_visibility) {
+    // Code is considered old when the tab is in the background. However
+    // bytecode_age() is still checked to allow for testing.
+    return isolate->IsIsolateInBackground() || V8_UNLIKELY(bytecode_age() > 0);
   } else {
     return bytecode_age() >= v8_flags.bytecode_old_age;
   }
