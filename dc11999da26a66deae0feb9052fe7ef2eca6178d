@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10871789_1816fe8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-05-10T11:37:40Z",
+      "side": 1,
+      "message": "Just a few minor comments",
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deea5616_22ba76b1",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-05-10T11:37:40Z",
+      "side": 1,
+      "message": "This looks outdated",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 53
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84d45325_3d5946af",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-05-10T11:37:40Z",
+      "side": 1,
+      "message": "Is this not prevented by stores consuming `control_flow` already?",
+      "range": {
+        "startLine": 430,
+        "startChar": 4,
+        "endLine": 432,
+        "endChar": 49
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2dc212f_fbc11e73",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2156,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-05-10T11:37:40Z",
+      "side": 1,
+      "message": "nit: Maybe add a small comment here why `StackPointerGreaterThan` doesn\u0027t need `CanReadOffHeapMemory`.",
+      "range": {
+        "startLine": 2156,
+        "startChar": 39,
+        "endLine": 2156,
+        "endChar": 48
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "412b6892_4c26d70c",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2894,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-05-10T11:37:40Z",
+      "side": 1,
+      "message": "Why no `CanAllocateWithoutIdentity()` here? I think we might currently not use a combination that allocates, but in general we could add this here.",
+      "range": {
+        "startLine": 2894,
+        "startChar": 61,
+        "endLine": 2894,
+        "endChar": 62
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c113ee_136f2bcd",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 3013,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-05-10T11:37:40Z",
+      "side": 1,
+      "message": "Same here. I think we should have at least a TODO here to add `CanAllocateWithoutIdentiy()` when we add more `Kinds`.",
+      "range": {
+        "startLine": 3013,
+        "startChar": 61,
+        "endLine": 3013,
+        "endChar": 62
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5907fcaa_e276022c",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4169,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-05-10T11:37:40Z",
+      "side": 1,
+      "message": "We do load the map from the `heap_object`, so I think it must not be reordered with loads/stores?",
+      "range": {
+        "startLine": 4169,
+        "startChar": 39,
+        "endLine": 4169,
+        "endChar": 49
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64a540ce_5ce65407",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4493,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-05-10T11:37:40Z",
+      "side": 1,
+      "message": "Do you think this and the `Elements` operations below can have more precise effects?",
+      "range": {
+        "startLine": 4493,
+        "startChar": 50,
+        "endLine": 4493,
+        "endChar": 59
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
