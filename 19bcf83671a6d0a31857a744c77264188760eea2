@@ -16,6 +16,69 @@
       "message": "Hi Thibaud/Nick, PTAL, Thanks!",
       "revId": "19bcf83671a6d0a31857a744c77264188760eea2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd8fa8cf_e7f9e83c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-10T13:22:11Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "19bcf83671a6d0a31857a744c77264188760eea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "830c8aff_693a3f8b",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-10T13:22:11Z",
+      "side": 1,
+      "message": "This could also be inferred from `T` as `std::is_signed_v\u003cT\u003e`",
+      "range": {
+        "startLine": 1256,
+        "startChar": 39,
+        "endLine": 1256,
+        "endChar": 48
+      },
+      "revId": "19bcf83671a6d0a31857a744c77264188760eea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "501f7152_a1803f0e",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-10T13:22:11Z",
+      "side": 1,
+      "message": "Please remove",
+      "range": {
+        "startLine": 1317,
+        "startChar": 6,
+        "endLine": 1318,
+        "endChar": 39
+      },
+      "revId": "19bcf83671a6d0a31857a744c77264188760eea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
