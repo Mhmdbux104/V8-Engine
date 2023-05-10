@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28cbc9da_1ddf927c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-10T12:07:36Z",
+      "side": 1,
+      "message": "Ack, the name is not great. We could wait for C++20 and replace it by `std::span`.",
+      "parentUuid": "e0eea83c_1e3d68c4",
+      "revId": "8e6b147850aa14b539d38e96ca08f8e93c1aadff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe12d1eb_0dc7b432",
@@ -65,6 +83,30 @@
       "writtenOn": "2023-05-09T18:21:20Z",
       "side": 1,
       "message": "This, OTOH, should probably `const Value\u0026`, but feel free to not address that in this CL, it\u0027s big enough.",
+      "range": {
+        "startLine": 262,
+        "startChar": 7,
+        "endLine": 262,
+        "endChar": 12
+      },
+      "revId": "8e6b147850aa14b539d38e96ca08f8e93c1aadff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbba26b3_d1a2c89c",
+        "filename": "src/wasm/constant-expression-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-10T12:07:36Z",
+      "side": 1,
+      "message": "The compiler should be able to eliminate the copy, and it\u0027s unrelated to this CL, so I\u0027ll leave it as is for now.",
+      "parentUuid": "fe12d1eb_0dc7b432",
       "range": {
         "startLine": 262,
         "startChar": 7,
