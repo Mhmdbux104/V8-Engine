@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b159708_012ea892",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-10T16:12:58Z",
+      "side": 1,
+      "message": "Thanks, LGTM with some minor comments.",
+      "revId": "95ca1229554849aec5345b9357613fe176f6ec28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12ae4119_9a1b818f",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4124,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-10T16:12:58Z",
+      "side": 1,
+      "message": "You can make this more efficient by turning this into `} else { DCHECK(IsImmLSUnscaled(addr.offset)); ...`.",
+      "revId": "95ca1229554849aec5345b9357613fe176f6ec28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61c82d7d_3eec4499",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4149,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-10T16:12:58Z",
+      "side": 1,
+      "message": "Same here: If the `else` case is `UNREACHABLE`, this could just be a `DCHECK`.",
+      "revId": "95ca1229554849aec5345b9357613fe176f6ec28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "389c361a_898a3219",
+        "filename": "src/codegen/arm64/assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2976,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-10T16:12:58Z",
+      "side": 1,
+      "message": "This `inline` is redundant (it\u0027s implicit for method defined inside the class declaration).",
+      "range": {
+        "startLine": 2976,
+        "startChar": 9,
+        "endLine": 2976,
+        "endChar": 15
+      },
+      "revId": "95ca1229554849aec5345b9357613fe176f6ec28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea2cb520_7f35dc55",
+        "filename": "src/codegen/arm64/assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2979,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-10T16:12:58Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 2979,
+        "startChar": 9,
+        "endLine": 2979,
+        "endChar": 15
+      },
+      "revId": "95ca1229554849aec5345b9357613fe176f6ec28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
