@@ -180,6 +180,30 @@
       },
       "revId": "a362e5b83485b22d18133c8c1f8e91640a0a1fef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ed4f0e_2f74a939",
+        "filename": "src/profiler/interpreted-functions-registry.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-05-10T16:29:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77a474df_7e63afa3",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 15
+      },
+      "revId": "a362e5b83485b22d18133c8c1f8e91640a0a1fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
