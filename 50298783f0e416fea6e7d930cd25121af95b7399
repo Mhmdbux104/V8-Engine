@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0295f8d_2d572740",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-10T13:17:54Z",
+      "side": 1,
+      "message": "Load FixedArray\u0027s-like lengths as a positive Smi",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "50298783f0e416fea6e7d930cd25121af95b7399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29735c76_d7ca2809",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-10T13:17:54Z",
+      "side": 1,
+      "message": "looks good, a couple of more suggestions",
+      "revId": "50298783f0e416fea6e7d930cd25121af95b7399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc3c1538_24f4ed0f",
+        "filename": "src/builtins/builtins-call-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-10T13:17:54Z",
+      "side": 1,
+      "message": "While you are here, please change this to `IsSetWord32\u003cFunctionTemplateInfo::AcceptAnyReceiverBit\u003e(...)` to be uniform.",
+      "revId": "50298783f0e416fea6e7d930cd25121af95b7399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0904b1b8_d6451a5b",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-10T13:17:54Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "50298783f0e416fea6e7d930cd25121af95b7399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c962689_5e3c58e4",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-10T13:17:54Z",
+      "side": 1,
+      "message": "We are rather interested in making this field raw instead of turning it into bitfield. Please remove this comment for now.",
+      "revId": "50298783f0e416fea6e7d930cd25121af95b7399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbacba04_8866f47c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-10T13:17:54Z",
+      "side": 1,
+      "message": "Please drop this outdated comment.",
+      "revId": "50298783f0e416fea6e7d930cd25121af95b7399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f95c8759_7c708aac",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-10T13:17:54Z",
+      "side": 1,
+      "message": ".., it\u0027s slightly better than SmiUntag() because it doesn\u0027t have to do sign extension.",
+      "revId": "50298783f0e416fea6e7d930cd25121af95b7399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb6b991e_6cdc19a0",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-10T13:17:54Z",
+      "side": 1,
+      "message": "It seems that there\u0027s no benefit in having these two separate ToWord32 versions rather than for implementing a `LoadAndUntagPositiveSmiObjectField`, especially given that we have to do either Sar or Shr anyway. \nI think it would be cleaner to implement `LoadAndUntagPositiveSmiObjectField` with respective checks separately and leave `LoadAndUntagToWord32ObjectField` as is.\n\nIt\u0027s nice that we don\u0027t have to add the \"bitfield\" version for IntPtrT variant.",
+      "revId": "50298783f0e416fea6e7d930cd25121af95b7399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
