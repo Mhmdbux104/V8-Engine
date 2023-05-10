@@ -16,6 +16,23 @@
       "message": "ptal, I stopped at some point. There\u0027s definitely more to improve here. I also want to investigate moving the parameter (RememberedSetType) of the class.",
       "revId": "7af55930b839e3772ab4fc394d0f4aad6f6fad2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cde734d0_294b5198",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-05-10T15:03:57Z",
+      "side": 1,
+      "message": "Thanks, LGTM!",
+      "revId": "7af55930b839e3772ab4fc394d0f4aad6f6fad2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
