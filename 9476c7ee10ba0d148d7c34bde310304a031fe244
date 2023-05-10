@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "9476c7ee10ba0d148d7c34bde310304a031fe244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c8970a_fca0bc76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-05-10T11:30:54Z",
+      "side": 1,
+      "message": "Removed you as reviewer again for now. I need to revise the CL a bit.",
+      "revId": "9476c7ee10ba0d148d7c34bde310304a031fe244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
