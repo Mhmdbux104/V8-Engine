@@ -837,7 +837,8 @@ void DropFreeListCategories(Page* page, FreeList* free_list) {
         previously_available += category->available();
         category->Reset(free_list);
       });
-  page->add_wasted_memory(previously_available);
+  page->add_wasted_memory_due_to_never_allocate(
+      static_cast<uint32_t>(previously_available));
 }
 
 }  // namespace
@@ -1070,8 +1071,6 @@ void PagedSpaceBase::RefillFreeList() {
   for (Page* p : heap()->sweeper()->GetAllSweptPagesSafe(this)) {
     // We regularly sweep NEVER_ALLOCATE_ON_PAGE pages. We drop the freelist
     // entries here to make them unavailable for allocations.
-    DCHECK_IMPLIES(identity() == NEW_SPACE,
-                   !p->IsFlagSet(Page::NEVER_ALLOCATE_ON_PAGE));
     if (p->IsFlagSet(Page::NEVER_ALLOCATE_ON_PAGE)) {
       DropFreeListCategories(p, free_list());
     }

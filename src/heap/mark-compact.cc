@@ -3991,6 +3991,7 @@ void MarkCompactCollector::EvacuatePrologue() {
   if (new_space) {
     // Append the list of new space pages to be processed.
     for (Page* p : *new_space) {
+      p->ClearFlag(BasicMemoryChunk::NEVER_ALLOCATE_ON_PAGE);
       if (non_atomic_marking_state()->live_bytes(p) > 0) {
         new_space_evacuation_pages_.push_back(p);
       }
@@ -4434,30 +4435,97 @@ intptr_t NewSpacePageEvacuationThreshold(GarbageCollector collector) {
          MemoryChunkLayout::AllocatableMemoryInDataPage() / 100;
 }
 
-bool ShouldMovePage(GarbageCollector collector, Page* p, intptr_t live_bytes,
-                    intptr_t wasted_bytes,
-                    MemoryReductionMode memory_reduction_mode) {
-  Heap* heap = p->heap();
+// bool ShouldMovePage(GarbageCollector collector, Page* p, intptr_t live_bytes,
+//                     intptr_t wasted_bytes,
+//                     MemoryReductionMode memory_reduction_mode,
+//                     PromoteUnusablePages promote_unusable_pages) {
+//   Heap* heap = p->heap();
+//   DCHECK(!p->NeverEvacuate());
+//   bool should_move_page =
+//       v8_flags.page_promotion &&
+//       (memory_reduction_mode == MemoryReductionMode::kNone) &&
+//       ((live_bytes + wasted_bytes >
+//         NewSpacePageEvacuationThreshold(collector)) ||
+//        (promote_unusable_pages == PromoteUnusablePages::kYes &&
+//         (p->AllocatedLabSize() == 0))) &&
+//       (collector == GarbageCollector::MARK_COMPACTOR ||
+//        heap->new_space()->IsPromotionCandidate(p)) &&
+//       heap->CanExpandOldGeneration(live_bytes);
+//   if (v8_flags.trace_page_promotions && should_move_page) {
+//     PrintIsolate(
+//         p->owner()->heap()->isolate(),
+//         "[Page Promotion] %p: collector=%s, live bytes = %zu, "
+//         "wasted bytes = %zu, promotion threshold = %zu, promote unusable page
+//         "
+//         "= %s, allocated labs size = %zu\n",
+//         p, collector == GarbageCollector::MARK_COMPACTOR ? "mc" : "mmc",
+//         live_bytes, wasted_bytes, NewSpacePageEvacuationThreshold(collector),
+//         promote_unusable_pages == PromoteUnusablePages::kYes ? "yes" : "no",
+//         p->AllocatedLabSize());
+//   }
+//   return should_move_page;
+// }
+
+bool ShouldMovePageForYoungGC(Page* p, intptr_t live_bytes,
+                              size_t old_to_new_refs) {
+  DCHECK(v8_flags.page_promotion);
   DCHECK(!p->NeverEvacuate());
-  bool should_move_page =
-      v8_flags.page_promotion &&
-      (memory_reduction_mode == MemoryReductionMode::kNone) &&
-      ((live_bytes + wasted_bytes >
-        NewSpacePageEvacuationThreshold(collector)) ||
-       (collector == GarbageCollector::MINOR_MARK_COMPACTOR &&
-        (p->AllocatedLabSize() == 0))) &&
-      (collector == GarbageCollector::MARK_COMPACTOR ||
-       heap->new_space()->IsPromotionCandidate(p)) &&
-      heap->CanExpandOldGeneration(live_bytes);
-  if (v8_flags.trace_page_promotions && should_move_page) {
+  Heap* heap = p->heap();
+  const intptr_t live_bytes_threshold =
+      NewSpacePageEvacuationThreshold(GarbageCollector::MINOR_MARK_COMPACTOR);
+  const intptr_t wasted_bytes = p->wasted_memory_due_to_fragmentation();
+  const bool enough_live_bytes =
+      (live_bytes + wasted_bytes) > live_bytes_threshold;
+  const size_t live_bytes_per_old_to_new_ref =
+      old_to_new_refs ? live_bytes / old_to_new_refs
+                      : std::numeric_limits<size_t>::max();
+  const bool no_labs = p->AllocatedLabSize() == 0;
+  const bool low_live_bytes_per_old_to_new_ref =
+      live_bytes_per_old_to_new_ref < 200;
+  const bool want_move_page =
+      enough_live_bytes || low_live_bytes_per_old_to_new_ref || no_labs;
+  const bool should_move_page = want_move_page &&
+                                heap->new_space()->IsPromotionCandidate(p) &&
+                                heap->CanExpandOldGeneration(live_bytes);
+  if (want_move_page && !should_move_page) {
+    // Avoid any new allocations on this page to make it a likely candidate for
+    // moving in the next cycle.
+    p->SetFlag(BasicMemoryChunk::NEVER_ALLOCATE_ON_PAGE);
+  }
+
+  if (v8_flags.trace_page_promotions) {
     PrintIsolate(
         p->owner()->heap()->isolate(),
-        "[Page Promotion] %p: collector=%s, live bytes = %zu, "
-        "wasted bytes = %zu, promotion threshold = %zu, allocated labs size = "
-        "%zu\n",
-        p, collector == GarbageCollector::MARK_COMPACTOR ? "mc" : "mmc",
-        live_bytes, wasted_bytes, NewSpacePageEvacuationThreshold(collector),
+        "[Page Promotion] %p: collector=%s, should_move: %d, live bytes = %zu, "
+        "wasted bytes = %zu, promotion threshold = %zu, old-to-new references: "
+        "%zu, live bytes per old-to-new ref: %zu "
+        ", allocated labs size = %zu\n",
+        p, "mmc", should_move_page, live_bytes, wasted_bytes,
+        live_bytes_threshold, old_to_new_refs, live_bytes_per_old_to_new_ref,
         p->AllocatedLabSize());
+  }
+  return should_move_page;
+}
+
+bool ShouldMovePageForFullGC(Page* p, intptr_t live_bytes,
+                             intptr_t wasted_bytes,
+                             MemoryReductionMode memory_reduction_mode) {
+  DCHECK(!p->NeverEvacuate());
+  Heap* heap = p->heap();
+  const intptr_t live_bytes_threshold =
+      NewSpacePageEvacuationThreshold(GarbageCollector::MARK_COMPACTOR);
+  const bool should_move_page =
+      v8_flags.page_promotion &&
+      (memory_reduction_mode == MemoryReductionMode::kNone) &&
+      ((live_bytes + wasted_bytes) > live_bytes_threshold) &&
+      heap->CanExpandOldGeneration(live_bytes);
+  if (v8_flags.trace_page_promotions) {
+    PrintIsolate(p->owner()->heap()->isolate(),
+                 "[Page Promotion] %p: collector=%s, should_move: %d,  live "
+                 "bytes = %zu, "
+                 "wasted bytes = %zu, promotion threshold = %zu\n",
+                 p, "mc", should_move_page, live_bytes, wasted_bytes,
+                 live_bytes_threshold);
   }
   return should_move_page;
 }
@@ -4496,8 +4564,8 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
     MemoryReductionMode memory_reduction_mode =
         heap()->ShouldReduceMemory() ? MemoryReductionMode::kShouldReduceMemory
                                      : MemoryReductionMode::kNone;
-    if (ShouldMovePage(GarbageCollector::MARK_COMPACTOR, page,
-                       live_bytes_on_page, 0, memory_reduction_mode) ||
+    if (ShouldMovePageForFullGC(page, live_bytes_on_page, 0,
+                                memory_reduction_mode) ||
         force_page_promotion) {
       EvacuateNewToOldSpacePageVisitor::Move(page);
       page->SetFlag(Page::PAGE_NEW_OLD_PROMOTION);
@@ -5439,7 +5507,8 @@ YoungGenerationMainMarkingVisitor::YoungGenerationMainMarkingVisitor(
     : YoungGenerationMarkingVisitorBase<YoungGenerationMainMarkingVisitor,
                                         MarkingState>(
           isolate, worklists_local, ephemeron_table_list_local),
-      marking_state_(PtrComprCageBase(isolate)),
+      marking_state_(isolate->heap()->minor_mark_compact_collector(),
+                     PtrComprCageBase(isolate)),
       shortcut_strings_(isolate->heap()->CanShortcutStringsDuringGC(
           GarbageCollector::MINOR_MARK_COMPACTOR)) {}
 
@@ -6217,6 +6286,7 @@ bool MinorMarkCompactCollector::StartSweepNewSpace() {
   for (auto it = paged_space->begin(); it != paged_space->end();) {
     Page* p = *(it++);
     DCHECK(p->SweepingDone());
+    p->ClearFlag(BasicMemoryChunk::NEVER_ALLOCATE_ON_PAGE);
 
     intptr_t live_bytes_on_page = non_atomic_marking_state()->live_bytes(p);
     if (live_bytes_on_page == 0) {
@@ -6228,9 +6298,7 @@ bool MinorMarkCompactCollector::StartSweepNewSpace() {
       continue;
     }
 
-    if (ShouldMovePage(GarbageCollector::MINOR_MARK_COMPACTOR, p,
-                       live_bytes_on_page, p->wasted_memory(),
-                       MemoryReductionMode::kNone)) {
+    if (ShouldMovePageForYoungGC(p, live_bytes_on_page, old_to_new_refs_[p])) {
       EvacuateNewToOldSpacePageVisitor::Move(p);
       has_promoted_pages = true;
       sweeper()->AddPromotedPageForIteration(p);
@@ -6240,6 +6308,8 @@ bool MinorMarkCompactCollector::StartSweepNewSpace() {
       will_be_swept++;
     }
   }
+
+  old_to_new_refs_.clear();
 
   if (v8_flags.gc_verbose) {
     PrintIsolate(isolate(), "sweeping: space=%s initialized_for_sweeping=%d",
