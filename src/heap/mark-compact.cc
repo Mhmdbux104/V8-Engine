@@ -418,7 +418,8 @@ MarkCompactCollector::~MarkCompactCollector() = default;
 void MarkCompactCollector::SetUp() {}
 
 void MarkCompactCollector::TearDown() {
-  AbortCompaction();
+  // Clean up worklists which have DCHECKs in destructors that all entries are
+  // published and processed.
   if (heap()->incremental_marking()->IsMajorMarking()) {
     local_marking_worklists()->Publish();
     heap()->main_thread_local_heap()->marking_barrier()->PublishIfNeeded();
@@ -790,23 +791,6 @@ void MarkCompactCollector::CollectEvacuationCandidates(PagedSpace* space) {
                  space->name(), reduce_memory, candidate_count,
                  total_live_bytes / KB);
   }
-}
-
-void MarkCompactCollector::AbortCompaction() {
-  if (compacting_) {
-    CodePageHeaderModificationScope rwx_write_scope(
-        "Changing Code page flags and remembered sets require "
-        "write access "
-        "to the page header");
-    RememberedSet<OLD_TO_OLD>::ClearAll(heap());
-    RememberedSet<OLD_TO_CODE>::ClearAll(heap());
-    for (Page* p : evacuation_candidates_) {
-      p->ClearEvacuationCandidate();
-    }
-    compacting_ = false;
-    evacuation_candidates_.clear();
-  }
-  DCHECK(evacuation_candidates_.empty());
 }
 
 void MarkCompactCollector::Prepare() {
@@ -2135,7 +2119,7 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
         },
         SlotSet::FREE_EMPTY_BUCKETS);
 
-    RememberedSet<OLD_TO_SHARED>::IterateTyped(
+    RememberedSet<OLD_TO_SHARED>::IterateTypedAndReleaseEmptySlotSets(
         chunk, [collector = this, heap](SlotType slot_type, Address slot) {
           HeapObject heap_object =
               UpdateTypedSlotHelper::GetTargetObject(heap, slot_type, slot);
@@ -5124,7 +5108,7 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
 
     if (chunk->InYoungGeneration()) chunk->ReleaseSlotSet<OLD_TO_SHARED>();
 
-    RememberedSet<OLD_TO_SHARED>::IterateTyped(
+    RememberedSet<OLD_TO_SHARED>::IterateTypedAndReleaseEmptySlotSets(
         chunk, [this](SlotType slot_type, Address slot) {
           // Using UpdateStrongSlot is OK here, because there are no weak
           // typed slots.
@@ -5873,7 +5857,7 @@ void PageMarkingItem::MarkTypedPointers(YoungGenerationMarkingTask* task) {
                "PageMarkingItem::MarkTypedPointers");
   const bool record_old_to_shared_slots =
       chunk_->heap()->isolate()->has_shared_space();
-  RememberedSet<OLD_TO_NEW>::IterateTyped(
+  RememberedSet<OLD_TO_NEW>::IterateTypedAndReleaseEmptySlotSets(
       chunk_, [this, task, record_old_to_shared_slots](SlotType slot_type,
                                                        Address slot_address) {
         return UpdateTypedSlotHelper::UpdateTypedSlot(
@@ -6023,7 +6007,7 @@ void MinorMarkCompactCollector::MarkLiveObjectsInParallel(
 
     if (!was_marked_incrementally) {
       // Create items for each page.
-      RememberedSetOperations::IterateOldMemoryChunks(
+      OldGenerationMemoryChunkIterator::ForAll(
           heap(), [&marking_items](MemoryChunk* chunk) {
             if (chunk->slot_set<OLD_TO_NEW>() ||
                 chunk->slot_set<OLD_TO_NEW_BACKGROUND>()) {

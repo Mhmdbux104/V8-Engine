@@ -100,7 +100,7 @@ class MemoryChunk : public BasicMemoryChunk {
   }
 
   template <RememberedSetType type>
-  bool ContainsSlots() {
+  bool ContainsSlots() const {
     return slot_set<type>() != nullptr || typed_slot_set<type>() != nullptr;
   }
 
@@ -112,10 +112,20 @@ class MemoryChunk : public BasicMemoryChunk {
   }
 
   template <RememberedSetType type, AccessMode access_mode = AccessMode::ATOMIC>
+  const SlotSet* slot_set() const {
+    return const_cast<MemoryChunk*>(this)->slot_set<type, access_mode>();
+  }
+
+  template <RememberedSetType type, AccessMode access_mode = AccessMode::ATOMIC>
   TypedSlotSet* typed_slot_set() {
     if (access_mode == AccessMode::ATOMIC)
       return base::AsAtomicPointer::Acquire_Load(&typed_slot_set_[type]);
     return typed_slot_set_[type];
+  }
+
+  template <RememberedSetType type, AccessMode access_mode = AccessMode::ATOMIC>
+  const TypedSlotSet* typed_slot_set() const {
+    return const_cast<MemoryChunk*>(this)->typed_slot_set<type, access_mode>();
   }
 
   template <RememberedSetType type>

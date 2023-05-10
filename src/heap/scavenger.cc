@@ -341,7 +341,7 @@ void ScavengerCollector::CollectGarbage() {
     }
 
     std::vector<std::pair<ParallelWorkItem, MemoryChunk*>> memory_chunks;
-    RememberedSetOperations::IterateOldMemoryChunks(
+    OldGenerationMemoryChunkIterator::ForAll(
         heap_, [&memory_chunks](MemoryChunk* chunk) {
           if (chunk->slot_set<OLD_TO_NEW>() ||
               chunk->typed_slot_set<OLD_TO_NEW>() ||
@@ -480,7 +480,7 @@ void ScavengerCollector::CollectGarbage() {
     }
 
 #ifdef DEBUG
-    RememberedSetOperations::IterateOldMemoryChunks(
+    OldGenerationMemoryChunkIterator::ForAll(
         heap_, [](MemoryChunk* chunk) {
           if (chunk->slot_set<OLD_TO_NEW>() ||
               chunk->typed_slot_set<OLD_TO_NEW>() ||
@@ -679,7 +679,7 @@ void Scavenger::ScavengePage(MemoryChunk* page) {
   CodePageMemoryModificationScope memory_modification_scope(page);
   const bool record_old_to_shared_slots = heap_->isolate()->has_shared_space();
 
-  if (page->slot_set<OLD_TO_NEW, AccessMode::ATOMIC>() != nullptr) {
+  if (page->slot_set<OLD_TO_NEW>()) {
     RememberedSet<OLD_TO_NEW>::IterateAndTrackEmptyBuckets(
         page,
         [this, page, record_old_to_shared_slots](MaybeObjectSlot slot) {
@@ -693,24 +693,26 @@ void Scavenger::ScavengePage(MemoryChunk* page) {
         },
         &empty_chunks_local_);
   }
-
-  RememberedSet<OLD_TO_NEW>::IterateTyped(
-      page, [this, page, record_old_to_shared_slots](SlotType slot_type,
-                                                     Address slot_address) {
-        return UpdateTypedSlotHelper::UpdateTypedSlot(
-            heap_, slot_type, slot_address,
-            [this, page, slot_type, slot_address,
-             record_old_to_shared_slots](FullMaybeObjectSlot slot) {
-              SlotCallbackResult result = CheckAndScavengeObject(heap(), slot);
-              // A new space string might have been promoted into the shared
-              // heap during GC.
-              if (result == REMOVE_SLOT && record_old_to_shared_slots) {
-                CheckOldToNewSlotForSharedTyped(page, slot_type, slot_address,
-                                                *slot);
-              }
-              return result;
-            });
-      });
+  if (page->typed_slot_set<OLD_TO_NEW>()) {
+    RememberedSet<OLD_TO_NEW>::IterateTypedAndReleaseEmptySlotSets(
+        page, [this, page, record_old_to_shared_slots](SlotType slot_type,
+                                                       Address slot_address) {
+          return UpdateTypedSlotHelper::UpdateTypedSlot(
+              heap_, slot_type, slot_address,
+              [this, page, slot_type, slot_address,
+               record_old_to_shared_slots](FullMaybeObjectSlot slot) {
+                SlotCallbackResult result =
+                    CheckAndScavengeObject(heap(), slot);
+                // A new space string might have been promoted into the
+                // shared heap during GC.
+                if (result == REMOVE_SLOT && record_old_to_shared_slots) {
+                  CheckOldToNewSlotForSharedTyped(page, slot_type, slot_address,
+                                                  *slot);
+                }
+                return result;
+              });
+        });
+  }
 
   if (page->slot_set<OLD_TO_NEW_BACKGROUND, AccessMode::ATOMIC>() != nullptr) {
     RememberedSet<OLD_TO_NEW_BACKGROUND>::IterateAndTrackEmptyBuckets(
