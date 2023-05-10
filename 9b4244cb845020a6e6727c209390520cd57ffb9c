@@ -16,6 +16,24 @@
       "message": "Just measured: -78KiB d8 release binary size on my x64 build.",
       "revId": "9b4244cb845020a6e6727c209390520cd57ffb9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c2a1677_c3d4988f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-10T14:51:05Z",
+      "side": 1,
+      "message": "Ack, confirmed by http://go/v8-binary-size-recent. Nice find!",
+      "parentUuid": "a1279790_17b6549e",
+      "revId": "9b4244cb845020a6e6727c209390520cd57ffb9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
