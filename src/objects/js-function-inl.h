@@ -221,7 +221,7 @@ bool JSFunction::is_compiled() const {
 }
 
 bool JSFunction::ShouldFlushBaselineCode(
-    base::EnumSet<CodeFlushMode> code_flush_mode) {
+    base::EnumSet<CodeFlushMode> code_flush_mode, Isolate* isolate) {
   if (!IsBaselineCodeFlushingEnabled(code_flush_mode)) return false;
   // Do a raw read for shared and code fields here since this function may be
   // called on a concurrent thread. JSFunction itself should be fully
@@ -244,7 +244,7 @@ bool JSFunction::ShouldFlushBaselineCode(
   if (code.kind() != CodeKind::BASELINE) return false;
 
   SharedFunctionInfo shared = SharedFunctionInfo::cast(maybe_shared);
-  return shared.ShouldFlushCode(code_flush_mode);
+  return shared.ShouldFlushCode(code_flush_mode, isolate);
 }
 
 bool JSFunction::NeedsResetDueToFlushedBytecode() {
