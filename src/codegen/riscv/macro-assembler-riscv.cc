@@ -3098,7 +3098,10 @@ void MacroAssembler::RoundHelper(VRegister dst, VRegister src, Register scratch,
 #ifdef V8_TARGET_ARCH_RISCV64
       fmv_d_x(kScratchDoubleReg, zero_reg);
 #else
-      UNIMPLEMENTED();
+      VU.set(scratch, E32, m1);
+      vmv_vx(kSimd128ScratchReg, zero_reg);
+      VU.set(scratch, E64, m1);
+      vfmv_fs(kScratchDoubleReg, kSimd128ScratchReg);
 #endif
     }
     vfadd_vf(dst, src, kScratchDoubleReg, MaskType::Mask);
@@ -5033,60 +5036,26 @@ void MacroAssembler::GetInstanceTypeRange(Register map, Register type_reg,
 }
 //------------------------------------------------------------------------------
 // Wasm
-void MacroAssembler::WasmRvvEq(VRegister dst, VRegister lhs, VRegister rhs,
-                               VSew sew, Vlmul lmul) {
-  VU.set(kScratchReg, sew, lmul);
-  vmseq_vv(v0, lhs, rhs);
-  li(kScratchReg, -1);
-  vmv_vx(dst, zero_reg);
-  vmerge_vx(dst, kScratchReg, dst);
-}
 
-void MacroAssembler::WasmRvvNe(VRegister dst, VRegister lhs, VRegister rhs,
-                               VSew sew, Vlmul lmul) {
-  VU.set(kScratchReg, sew, lmul);
-  vmsne_vv(v0, lhs, rhs);
-  li(kScratchReg, -1);
-  vmv_vx(dst, zero_reg);
-  vmerge_vx(dst, kScratchReg, dst);
-}
+#define WASM_RVV_CMP(func, instr)                                        \
+  void MacroAssembler::func(VRegister dst, VRegister lhs, VRegister rhs, \
+                            VSew sew, Vlmul lmul) {                      \
+    VU.set(kScratchReg, sew, lmul);                                      \
+    instr(v0, lhs, rhs);                                                 \
+    li(kScratchReg, -1);                                                 \
+    vmv_vx(dst, zero_reg);                                               \
+    vmerge_vx(dst, kScratchReg, dst);                                    \
+  }
 
-void MacroAssembler::WasmRvvGeS(VRegister dst, VRegister lhs, VRegister rhs,
-                                VSew sew, Vlmul lmul) {
-  VU.set(kScratchReg, sew, lmul);
-  vmsle_vv(v0, rhs, lhs);
-  li(kScratchReg, -1);
-  vmv_vx(dst, zero_reg);
-  vmerge_vx(dst, kScratchReg, dst);
-}
+WASM_RVV_CMP(WasmRvvEq, vmseq_vv)
+WASM_RVV_CMP(WasmRvvNe, vmsne_vv)
+WASM_RVV_CMP(WasmRvvGeS, vmsle_vv)
+WASM_RVV_CMP(WasmRvvGeU, vmsleu_vv)
+WASM_RVV_CMP(WasmRvvGtS, vmslt_vv)
+WASM_RVV_CMP(WasmRvvGtU, vmsltu_vv)
+#undef WASM_RVV_CMP
 
-void MacroAssembler::WasmRvvGeU(VRegister dst, VRegister lhs, VRegister rhs,
-                                VSew sew, Vlmul lmul) {
-  VU.set(kScratchReg, sew, lmul);
-  vmsleu_vv(v0, rhs, lhs);
-  li(kScratchReg, -1);
-  vmv_vx(dst, zero_reg);
-  vmerge_vx(dst, kScratchReg, dst);
-}
-
-void MacroAssembler::WasmRvvGtS(VRegister dst, VRegister lhs, VRegister rhs,
-                                VSew sew, Vlmul lmul) {
-  VU.set(kScratchReg, sew, lmul);
-  vmslt_vv(v0, rhs, lhs);
-  li(kScratchReg, -1);
-  vmv_vx(dst, zero_reg);
-  vmerge_vx(dst, kScratchReg, dst);
-}
-
-void MacroAssembler::WasmRvvGtU(VRegister dst, VRegister lhs, VRegister rhs,
-                                VSew sew, Vlmul lmul) {
-  VU.set(kScratchReg, sew, lmul);
-  vmsltu_vv(v0, rhs, lhs);
-  li(kScratchReg, -1);
-  vmv_vx(dst, zero_reg);
-  vmerge_vx(dst, kScratchReg, dst);
-}
-
+#if V8_TARGET_ARCH_RISCV64
 void MacroAssembler::WasmRvvS128const(VRegister dst, const uint8_t imms[16]) {
   uint64_t vals[2];
   memcpy(vals, imms, sizeof(vals));
@@ -5097,12 +5066,28 @@ void MacroAssembler::WasmRvvS128const(VRegister dst, const uint8_t imms[16]) {
   li(kScratchReg, vals[0]);
   vmv_sx(dst, kScratchReg);
 }
+#elif V8_TARGET_ARCH_RISCV32
+void MacroAssembler::WasmRvvS128const(VRegister dst, const uint8_t imms[16]) {
+  uint32_t vals[4];
+  memcpy(vals, imms, sizeof(vals));
+  VU.set(kScratchReg, VSew::E32, Vlmul::m1);
+  li(kScratchReg, vals[3]);
+  vmv_vx(kSimd128ScratchReg, kScratchReg);
+  li(kScratchReg, vals[2]);
+  vmv_sx(kSimd128ScratchReg, kScratchReg);
+  li(kScratchReg, vals[1]);
+  vmv_vx(dst, kScratchReg);
+  li(kScratchReg, vals[0]);
+  vmv_sx(dst, kScratchReg);
+  vslideup_vi(dst, kSimd128ScratchReg, 2);
+}
+#endif
 
 void MacroAssembler::LoadLane(int ts, VRegister dst, uint8_t laneidx,
                               MemOperand src) {
   if (ts == 8) {
     Lbu(kScratchReg2, src);
-    VU.set(kScratchReg, E64, m1);
+    VU.set(kScratchReg, E32, m1);
     li(kScratchReg, 0x1 << laneidx);
     vmv_sx(v0, kScratchReg);
     VU.set(kScratchReg, E8, m1);
@@ -5120,11 +5105,19 @@ void MacroAssembler::LoadLane(int ts, VRegister dst, uint8_t laneidx,
     vmv_sx(v0, kScratchReg);
     vmerge_vx(dst, kScratchReg2, dst);
   } else if (ts == 64) {
+#if V8_TARGET_ARCH_RISCV64
     LoadWord(kScratchReg2, src);
     VU.set(kScratchReg, E64, m1);
     li(kScratchReg, 0x1 << laneidx);
     vmv_sx(v0, kScratchReg);
     vmerge_vx(dst, kScratchReg2, dst);
+#elif V8_TARGET_ARCH_RISCV32
+    LoadDouble(kScratchDoubleReg, src);
+    VU.set(kScratchReg, E64, m1);
+    li(kScratchReg, 0x1 << laneidx);
+    vmv_sx(v0, kScratchReg);
+    vfmerge_vf(dst, kScratchDoubleReg, dst);
+#endif
   } else {
     UNREACHABLE();
   }
@@ -5151,8 +5144,13 @@ void MacroAssembler::StoreLane(int sz, VRegister src, uint8_t laneidx,
     DCHECK_EQ(sz, 64);
     VU.set(kScratchReg, E64, m1);
     vslidedown_vi(kSimd128ScratchReg, src, laneidx);
+#if V8_TARGET_ARCH_RISCV64
     vmv_xs(kScratchReg, kSimd128ScratchReg);
     StoreWord(kScratchReg, dst);
+#elif V8_TARGET_ARCH_RISCV32
+    vfmv_fs(kScratchDoubleReg, kSimd128ScratchReg);
+    StoreDouble(kScratchDoubleReg, dst);
+#endif
   }
 }
 // -----------------------------------------------------------------------------
