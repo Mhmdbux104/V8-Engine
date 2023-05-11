@@ -51,6 +51,24 @@
       "parentUuid": "23894bd5_1a345af8",
       "revId": "5e0329d479c7e92eb87fa5537b5131da398015fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5874092_4b8b2844",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-05-11T07:19:34Z",
+      "side": 1,
+      "message": "This CL may fix the issues in the other CL, but it does not fix the problem in general.\n\nThe problem is that the stack frame iterator assumes a fixed frame size, but Liftoff functions don\u0027t have a fixed frame size. Instead Liftoff functions have a fixed base frame size, but then OOL code spills registers on top of this fixed base frame size. In other words, before a call from normal Liftoff code the frame size is the fixed base frame size, but before a call from OOL Liftoff code the frame size is (fixed base frame size + spill slots of that particular OOL code). \n\nAdditionally, each OOL code can have a different number of spill slots. So this CL makes the frame iterator work for call from the OOL code with the most spill slots.\n\nAn actual fix would probably require either recording a frame size per safepoint, which would increase the safepoint table size probably significantly, or considering spill slots of OOL code as part of the fixed base frame size. There the problem is I think that when Liftoff generates debug code, then the number of spill slots is different. I\u0027m not sure about debugging though, I was not involved there.",
+      "parentUuid": "52bfc353_ae3d56cf",
+      "revId": "5e0329d479c7e92eb87fa5537b5131da398015fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
