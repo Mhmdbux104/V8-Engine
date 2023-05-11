@@ -16,6 +16,23 @@
       "message": "The Liftoff compiler is generating incorrect code for `ref.eq` when `i31` values are involved and pointer compression is enabled. Here is a fix.",
       "revId": "4ef92f4d5e6fee13d12c6cb9c5afe3e67eb906b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a592ff7_964b4d70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-11T17:58:27Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "4ef92f4d5e6fee13d12c6cb9c5afe3e67eb906b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
