@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "606cac9a_563fd625",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-11T14:06:36Z",
+      "side": 1,
+      "message": "PTAL - I think it was about time to update the spec tests anyway.",
+      "revId": "1f9cc721274ee6f84c0a9d6733d6d3aec648d85d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
