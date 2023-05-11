@@ -22,6 +22,30 @@
       },
       "revId": "172274ffc7cd55221aa961845db03d0c77300180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57884179_e46a6447",
+        "filename": "src/heap/conservative-stack-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-05-11T17:20:28Z",
+      "side": 1,
+      "message": "Done.\n\nThanks for the suggestion, it\u0027s much better now.",
+      "parentUuid": "17ec1d5d_08efde11",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 33
+      },
+      "revId": "172274ffc7cd55221aa961845db03d0c77300180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
