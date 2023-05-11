@@ -33,6 +33,41 @@
       "message": "Thank you for the CL.\n\nI\u0027m afraid the main issue is that both Reflect.apply (see Generate_ReflectApply) and Function.prototype.apply (see Generate_FunctionPrototypeApply) end up in CallWithArrayLike builtin which was initially created for the latter case and thus the error messages it throws are related to Function.prototype.apply (see kApplyNonFunction message).\n\nThe right fix might be to either rewrite the kApplyNonFunction template in a way that works for both cases or to propagate the info about the caller to the runtime function. The latter can be done by creating a version of CallWithArrayLike that\u0027s supposed to be called from Reflect.apply which would pass a respective flag distinguishing the two cases to Runtime_ThrowApplyNonFunction.",
       "revId": "3e8ee4853edc9a81ad801004f75aa68f31a70c06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae91415_052ec58f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-05-11T16:38:34Z",
+      "side": 1,
+      "message": "I\u0027ll address the suggestion and update this CL soon",
+      "revId": "3e8ee4853edc9a81ad801004f75aa68f31a70c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b236ed88_62d68f1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-05-11T16:38:34Z",
+      "side": 1,
+      "message": "Yes yes! That makes sense,thanks for reviewing this!\n\nI\u0027ll update this CL with your revision soon; thanks again :)",
+      "parentUuid": "2fa158df_1db33b24",
+      "revId": "3e8ee4853edc9a81ad801004f75aa68f31a70c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
