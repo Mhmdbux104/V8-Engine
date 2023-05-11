@@ -719,8 +719,9 @@ void Object::WriteExternalPointerField(size_t offset, Isolate* isolate,
 }
 
 void Object::InitCodePointerField(size_t offset, Isolate* isolate,
-                                  Address value) {
-  i::InitCodePointerField(field_address(offset), isolate, value);
+                                  Address entrypoint, Code code) {
+  i::InitCodePointerField(field_address(offset), isolate, entrypoint,
+                          code.address());
 }
 
 Address Object::ReadCodePointerField(size_t offset) const {
@@ -730,6 +731,13 @@ Address Object::ReadCodePointerField(size_t offset) const {
 void Object::WriteCodePointerField(size_t offset, Address value) {
   i::WriteCodePointerField(field_address(offset), value);
 }
+
+#ifdef V8_CODE_POINTER_SANDBOXING
+Code Object::ReadCodeObjectField(size_t offset) const {
+  Address addr = i::ReadCodeObjectField(field_address(offset));
+  return Code::cast(HeapObject::FromAddress(addr));
+}
+#endif
 
 ObjectSlot HeapObject::RawField(int byte_offset) const {
   return ObjectSlot(field_address(byte_offset));

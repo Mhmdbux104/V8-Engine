@@ -1091,8 +1091,12 @@ class Code::BodyDescriptor final : public BodyDescriptorBase {
                   Code::kInstructionStreamOffset);
     static_assert(Code::kInstructionStreamOffset + kTaggedSize ==
                   Code::kEndOfStrongFieldsOffset);
-    v->VisitCodePointer(Code::cast(obj),
-                        obj.RawCodeField(kInstructionStreamOffset));
+    v->VisitInstructionStreamPointer(
+        Code::cast(obj), obj.RawCodeField(kInstructionStreamOffset));
+#ifdef V8_CODE_POINTER_SANDBOXING
+    v->VisitCodePointerHandle(Code::cast(obj), obj.ReadField<CodePointerHandle>(
+                                                   kInstructionStartOffset));
+#endif
   }
 
   static inline int SizeOf(Map map, HeapObject object) { return Code::kSize; }
