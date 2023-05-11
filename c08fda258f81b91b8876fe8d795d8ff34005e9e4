@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2f88028_0aeb51e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-11T08:19:46Z",
+      "side": 1,
+      "message": "This should be now all wasmGC instructions (excluding those with a TODO in the fuzzer).",
+      "revId": "c08fda258f81b91b8876fe8d795d8ff34005e9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ad75c1d_ba862e4d",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-11T08:19:46Z",
+      "side": 1,
+      "message": "If `br_on_cast` only had one annotation or if we didn\u0027t have the surprising spec that the target type has to be a sub type of the source type, these 80 lines weren\u0027t necessary.\nSo we can clearly see here, that having more annotations doesn\u0027t make it necessarily easier to write tools for wasm...",
+      "range": {
+        "startLine": 1214,
+        "startChar": 11,
+        "endLine": 1214,
+        "endChar": 26
+      },
+      "revId": "c08fda258f81b91b8876fe8d795d8ff34005e9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
