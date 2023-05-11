@@ -51,6 +51,24 @@
       "parentUuid": "aa4b36e9_4b29d44a",
       "revId": "a492423c192667533728126f14d9b9a648094d3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77890108_a93c94de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-11T14:00:45Z",
+      "side": 1,
+      "message": "Since we marked the function as warn on unused return, I guess we are good anyways as worst case we end up in a CHECK() instead of an OOM.",
+      "parentUuid": "11dd6f3c_c89783c2",
+      "revId": "a492423c192667533728126f14d9b9a648094d3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
