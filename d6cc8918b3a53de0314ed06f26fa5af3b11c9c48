@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6988a930_569773e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572942
+      },
+      "writtenOn": "2023-05-11T03:21:31Z",
+      "side": 1,
+      "message": "Thanks review! We will cover these untested ops in following revec enabling patch. Will add tests similar to [this patch](https://chromium-review.googlesource.com/c/v8/v8/+/4508657).",
+      "parentUuid": "b391b57e_f8c5ec50",
+      "revId": "d6cc8918b3a53de0314ed06f26fa5af3b11c9c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ff74185_62ff3167",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-10T10:09:53Z",
       "side": 1,
       "message": "This comment looks copy-pasted from F64x2Min, but this doesn\u0027t apply to F64x4, right? Same for F64x4Max below.",
+      "revId": "d6cc8918b3a53de0314ed06f26fa5af3b11c9c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e6cfda5_0822b339",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3260,
+      "author": {
+        "id": 1572942
+      },
+      "writtenOn": "2023-05-11T03:21:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ff74185_62ff3167",
       "revId": "d6cc8918b3a53de0314ed06f26fa5af3b11c9c48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01f91dad_2cb2caac",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4116,
+      "author": {
+        "id": 1572942
+      },
+      "writtenOn": "2023-05-11T03:21:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee0daf62_c7d9711c",
+      "revId": "d6cc8918b3a53de0314ed06f26fa5af3b11c9c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f156ac3a_8575a8fd",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-05-10T10:09:53Z",
       "side": 1,
       "message": "Should we also check that the dest and the first input are the same here?\nSame for GtU and GeU below.",
+      "revId": "d6cc8918b3a53de0314ed06f26fa5af3b11c9c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "264a58fe_7c5579be",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4203,
+      "author": {
+        "id": 1572942
+      },
+      "writtenOn": "2023-05-11T03:21:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f156ac3a_8575a8fd",
       "revId": "d6cc8918b3a53de0314ed06f26fa5af3b11c9c48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +164,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0730d849_306b5fe2",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1572942
+      },
+      "writtenOn": "2023-05-11T03:21:31Z",
+      "side": 1,
+      "message": "Done. Add for `F32x4Min/Max` and `F64x2Min/Max` too.",
+      "parentUuid": "8489427a_b459bb15",
+      "range": {
+        "startLine": 683,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 47
+      },
+      "revId": "d6cc8918b3a53de0314ed06f26fa5af3b11c9c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5277f33d_351e483a",
@@ -105,6 +201,24 @@
       "writtenOn": "2023-05-10T10:09:53Z",
       "side": 1,
       "message": "Are the `Ne` operators not commutative?",
+      "revId": "d6cc8918b3a53de0314ed06f26fa5af3b11c9c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef087136_7d2e2eb1",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1572942
+      },
+      "writtenOn": "2023-05-11T03:21:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5277f33d_351e483a",
       "revId": "d6cc8918b3a53de0314ed06f26fa5af3b11c9c48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
