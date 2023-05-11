@@ -4116,6 +4116,18 @@ void TransitionElementsKind::SetValueLocationConstraints() {
   UseRegister(object_input());
   set_temporaries_needed(1);
 }
+
+// FIXME: no idea...
+int TransitionElementsKindAndCheckMaps::MaxCallStackArgs() const {
+  return std::max(WriteBarrierDescriptor::GetStackParameterCount(), 2);
+}
+
+// FIXME: no idea...
+int TransitionElementsKindAndCheckMapsWithMigration::MaxCallStackArgs() const {
+  return std::max(WriteBarrierDescriptor::GetStackParameterCount(), 2);
+}
+
+// FIXME: remove this
 void TransitionElementsKind::GenerateCode(MaglevAssembler* masm,
                                           const ProcessingState& state) {
   MaglevAssembler::ScratchRegisterScope temps(masm);
@@ -4134,6 +4146,7 @@ void TransitionElementsKind::GenerateCode(MaglevAssembler* masm,
   __ LoadMap(map, object);
 
   for (compiler::MapRef transition_source : transition_sources_) {
+    // Don't do transitions whose target map is a not allowed.
     bool is_simple = IsSimpleMapChangeTransition(
         transition_source.elements_kind(), transition_target_.elements_kind());
 
@@ -4159,12 +4172,15 @@ void TransitionElementsKind::GenerateCode(MaglevAssembler* masm,
             __ CallRuntime(Runtime::kTransitionElementsKind);
             save_state.DefineSafepoint();
           }
+          // FIXME: can we avoid the checkmaps if we know the transition target is a good map?
+          // Or if it's not a good map, we should deopt.
           __ Jump(*done);
         },
         object, map, register_snapshot(), transition_target_, is_simple, done);
   }
   __ bind(*done);
 }
+
 
 // ---
 // Arch agnostic control nodes
@@ -4646,17 +4662,35 @@ void BuiltinStringPrototypeCharCodeOrCodePointAt::PrintParams(
   }
 }
 
-void CheckMaps::PrintParams(std::ostream& os,
-                            MaglevGraphLabeller* graph_labeller) const {
+namespace {
+
+void PrintMaps(std::ostream& os, const compiler::ZoneRefSet<Map>& maps) {
   os << "(";
-  size_t map_count = maps().size();
+  size_t map_count = maps.size();
   if (map_count > 0) {
     for (size_t i = 0; i < map_count - 1; ++i) {
-      os << maps().at(i) << ", ";
+      os << maps.at(i) << ", ";
     }
-    os << maps().at(map_count - 1);
+    os << maps.at(map_count - 1);
   }
   os << ")";
+}
+
+}  // namespace
+
+void CheckMaps::PrintParams(std::ostream& os,
+                            MaglevGraphLabeller* graph_labeller) const {
+  PrintMaps(os, maps());
+}
+
+void TransitionElementsKindAndCheckMaps::PrintParams(std::ostream& os,
+                            MaglevGraphLabeller* graph_labeller) const {
+  PrintMaps(os, maps());
+}
+
+void TransitionElementsKindAndCheckMapsWithMigration::PrintParams(std::ostream& os,
+                            MaglevGraphLabeller* graph_labeller) const {
+  PrintMaps(os, maps());
 }
 
 void CheckValue::PrintParams(std::ostream& os,

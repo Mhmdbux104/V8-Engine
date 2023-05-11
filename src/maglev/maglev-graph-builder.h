@@ -1558,8 +1558,21 @@ class MaglevGraphBuilder {
   void BuildCheckJSReceiver(ValueNode* object);
   void BuildCheckString(ValueNode* object);
   void BuildCheckSymbol(ValueNode* object);
+
+  struct CheckMapsResult {
+    // FIXME: can I copy these just fine?
+    compiler::ZoneRefSet<Map> intersect_set;
+    enum CheckType check_type;
+    bool migration;
+  };
+
+  base::Optional<CheckMapsResult> BuildCheckMapsHelper(
+    ValueNode* object, base::Vector<const compiler::MapRef> maps);
   void BuildCheckMaps(ValueNode* object,
                       base::Vector<const compiler::MapRef> maps);
+  void BuildTransitionElementsKindAndCheckMaps(
+    ValueNode* object, base::Vector<compiler::MapRef> transition_sources, compiler::MapRef transition_target, base::Vector<const compiler::MapRef> maps);
+
   // Emits an unconditional deopt and returns false if the node is a constant
   // that doesn't match the ref.
   ReduceResult BuildCheckValue(ValueNode* node, compiler::ObjectRef ref);
