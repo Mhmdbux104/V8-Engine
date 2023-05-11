@@ -16,6 +16,121 @@
       "message": "ptal",
       "revId": "ed17f5d2489f2c55795b4b13ff9fa85b97f18a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e06d4ae_fd6f728b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4437,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-11T08:03:37Z",
+      "side": 1,
+      "message": "Let\u0027s make these methods of the concrete collectors rather than free standing methods",
+      "range": {
+        "startLine": 4437,
+        "startChar": 5,
+        "endLine": 4437,
+        "endChar": 28
+      },
+      "revId": "ed17f5d2489f2c55795b4b13ff9fa85b97f18a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16cd2ea1_84e84766",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4445,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-11T08:03:37Z",
+      "side": 1,
+      "message": "Full GCs pass 0 for wasted bytes (it uses a different free list so wasted is wrong for full GC) so you can just drop it.",
+      "range": {
+        "startLine": 4445,
+        "startChar": 21,
+        "endLine": 4445,
+        "endChar": 33
+      },
+      "revId": "ed17f5d2489f2c55795b4b13ff9fa85b97f18a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01510a42_7f87e968",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4447,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-11T08:03:37Z",
+      "side": 1,
+      "message": "This condition was ignored before for full GCs (since all objects are promoted anyway).",
+      "range": {
+        "startLine": 4447,
+        "startChar": 6,
+        "endLine": 4447,
+        "endChar": 51
+      },
+      "revId": "ed17f5d2489f2c55795b4b13ff9fa85b97f18a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f4173b5_be810999",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4452,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-11T08:03:37Z",
+      "side": 1,
+      "message": "Thanks, I wanted to add that as well :)",
+      "range": {
+        "startLine": 4452,
+        "startChar": 44,
+        "endLine": 4452,
+        "endChar": 55
+      },
+      "revId": "ed17f5d2489f2c55795b4b13ff9fa85b97f18a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e26b18_d607418a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4452,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-11T08:03:37Z",
+      "side": 1,
+      "message": "nit: Print as `should_move_page ? \"true\" : \"false\"` to make it more readable?",
+      "range": {
+        "startLine": 4452,
+        "startChar": 57,
+        "endLine": 4452,
+        "endChar": 59
+      },
+      "revId": "ed17f5d2489f2c55795b4b13ff9fa85b97f18a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
