@@ -110,7 +110,7 @@ class CompilationCacheRegExp {
            Handle<FixedArray> data);
 
   // The number of generations for the RegExp sub cache.
-  static const int kGenerations = 2;
+  static const int kGenerations = 8;
 
   // Gets the compilation cache tables for a specific generation. Allocates the
   // table if it does not yet exist.
