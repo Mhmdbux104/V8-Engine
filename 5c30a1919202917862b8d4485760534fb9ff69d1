@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3da0c289_eaea5905",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-05-11T13:56:32Z",
+      "side": 1,
+      "message": "I finally took the time to fix this CL...\n\nSo, I fixed the null pointer access.\n\nI also added a check that the map is not a dictionary map. I\u0027m not sure this is necessary, but this check is performed in a similar situation in JSCallReducer::ReduceFunctionPrototypeBind.\n\nThanks a lot for your time!",
+      "revId": "5c30a1919202917862b8d4485760534fb9ff69d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
