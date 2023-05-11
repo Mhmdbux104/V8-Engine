@@ -1137,6 +1137,10 @@ class MaxTotalDurationReachedError(Exception):
 
 
 def Main(argv):
+  # Look around...
+  logging.warning(os.getcwd())
+  logging.warning(os.listdir('.'))
+
   parser = argparse.ArgumentParser()
   parser.add_argument('--arch',
                       help='The architecture to run tests for. Pass "auto" '
