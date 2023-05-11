@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a93e9c21_1de9cbac",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-05-11T13:13:26Z",
+      "side": 0,
+      "message": "This is weaker than the new condition, but it also sounds broken: I think that one can build an example where a cascade of If-else is converted to a Switch-Case, where an Allocate causes a GC before some fields somewhere have been initialized...\nI think that it\u0027s a good thing that you replaced that with the stronger .hoistable_before_a_branch check :)",
+      "range": {
+        "startLine": 206,
+        "startChar": 16,
+        "endLine": 206,
+        "endChar": 38
+      },
+      "revId": "6be343c34435fa4dcfca475e060a96a53cbffdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
