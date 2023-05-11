@@ -22,6 +22,30 @@
       },
       "revId": "549b86d190ac0531e7c43d8911734054a0c7717d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f91e4fe_d3ccb2a1",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-11T17:38:02Z",
+      "side": 1,
+      "message": "When all segments are active, it\u0027s simply not needed. (Wouldn\u0027t hurt though.)\nWhen there are passive segments, then the code section (which comes before the data section) needs to know how many there are, in order to validate instructions referring to data segments.",
+      "parentUuid": "33decfea_797656f3",
+      "range": {
+        "startLine": 884,
+        "startChar": 2,
+        "endLine": 885,
+        "endChar": 40
+      },
+      "revId": "549b86d190ac0531e7c43d8911734054a0c7717d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
