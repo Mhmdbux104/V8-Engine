@@ -69,6 +69,24 @@
       "parentUuid": "52bfc353_ae3d56cf",
       "revId": "5e0329d479c7e92eb87fa5537b5131da398015fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a261d51f_f271217d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-11T13:13:40Z",
+      "side": 1,
+      "message": "This CL fixes *one* problem in general, which is that `WasmFrame::Iterate` mis-classifies certain slots in Liftoff frames as outgoing parameters.\n\nThe status quo is that frames for Liftoff functions never iterate any outgoing parameters, even when they (erroneously) determine that some slots are used for outgoing parameters. With the other CL, which makes the stack iterator aware of the sequence of frames, these slots that are (erroneously) considered parameters *will* be scanned, which crashes. This CL here restores the current behavior for these situations, which is that the Liftoff frame won\u0027t look at these slots. There is no situation in which the current code would visit a given slot but with this CL it would stop doing so. There is also no situation where Liftoff code would directly call anything that takes tagged parameters on the stack, so while it\u0027s true that with this CL (just as with the status quo!) we might potentially mis-classify actual tagged outgoing parameters as not being parameters, that situation currently cannot occur, because no such outgoing parameters exist in Liftoff frames.\n\nI agree that there is more that could be done to improve our handling of various stack frames. But I don\u0027t think that the existence of potential additional work should block this step of incremental improvement.",
+      "parentUuid": "f5874092_4b8b2844",
+      "revId": "5e0329d479c7e92eb87fa5537b5131da398015fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
