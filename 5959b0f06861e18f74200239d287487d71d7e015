@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17ee4c12_d92a41b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-11T12:40:15Z",
+      "side": 1,
+      "message": "ptal, I avoid disabling page promotion in the tests that failed. with a manual GC scope there should be no allocation in old space (no stress allocation) so the test should stay predictable even with page promotion",
+      "revId": "5959b0f06861e18f74200239d287487d71d7e015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
