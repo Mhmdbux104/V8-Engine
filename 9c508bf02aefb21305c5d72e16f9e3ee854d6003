@@ -16,6 +16,46 @@
       "message": "Hello,\nI saw that the cast instructions were not handling strings. So, here is an implementation.\nRegards,\nJérôme",
       "revId": "9c508bf02aefb21305c5d72e16f9e3ee854d6003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2583a05e_7eeb7bed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-11T12:19:28Z",
+      "side": 1,
+      "message": "Thank you! This is excellent work, I only spotted one typo, otherwise LGTM.",
+      "revId": "9c508bf02aefb21305c5d72e16f9e3ee854d6003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6331ab84_611f882c",
+        "filename": "test/mjsunit/wasm/gc-casts-from-any.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-11T12:19:28Z",
+      "side": 1,
+      "message": "`refCastNullString`",
+      "range": {
+        "startLine": 471,
+        "startChar": 24,
+        "endLine": 471,
+        "endChar": 41
+      },
+      "revId": "9c508bf02aefb21305c5d72e16f9e3ee854d6003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
