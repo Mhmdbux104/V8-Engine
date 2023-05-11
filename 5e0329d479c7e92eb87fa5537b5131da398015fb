@@ -122,6 +122,59 @@
       "parentUuid": "a261d51f_f271217d",
       "revId": "5e0329d479c7e92eb87fa5537b5131da398015fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7c19839_33b8374a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-11T15:54:36Z",
+      "side": 1,
+      "message": "\u003e out-going parameters of wasm functions never get scanned as part of the caller frame, but I guess you want to change this somehow.\n\nCorrect. In order to support direct calls from (optimized) Wasm code to JS-linkage builtins, I need to teach the stack walker to visit the parameters passed along on such calls, and the current plan is to do that by making Wasm frames visit their outgoing params in case their callee has JS linkage. That, in turn, is what flushes out the misclassification of slots that so far didn\u0027t matter.\n\n\u003e I\u0027m a bit worried about the size increase of the safepoint table. [...] we will see the regression in our benchmarks if it really happens\n\nAck, agreed. It looks like this might be as simple as tracking the highest index of any tagged slot that we see in any safepoint, and simply not storing bits for any trailing always-non-tagged slots. There is already `SafepointTableBuilder::UpdateMinMaxStackIndex`, but it currently tracks the maximum only in Debug mode...",
+      "parentUuid": "cd362e28_7fa48a1e",
+      "revId": "5e0329d479c7e92eb87fa5537b5131da398015fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a16e343f_cc3ef19d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-11T15:54:36Z",
+      "side": 1,
+      "message": "It means: if there was a case where today (i.e. without this CL), the stack walker visits a tagged slot, which it would skip with this CL, then that would indeed be a strong reason not to land this, but there is no such case.",
+      "parentUuid": "aa54aa50_62cf00da",
+      "revId": "5e0329d479c7e92eb87fa5537b5131da398015fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92bfcef4_8ab19399",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-11T15:54:36Z",
+      "side": 1,
+      "message": "Thanks, landing.",
+      "revId": "5e0329d479c7e92eb87fa5537b5131da398015fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
