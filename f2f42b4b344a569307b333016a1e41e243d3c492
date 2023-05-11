@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "648294ae_d6aa3972",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-05-11T10:31:39Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s revert for now 😭",
+      "revId": "f2f42b4b344a569307b333016a1e41e243d3c492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
