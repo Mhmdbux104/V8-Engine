@@ -259,56 +259,58 @@ class MergePointInterpreterFrameState;
   V(ConstantGapMove)          \
   V(GapMove)
 
-#define NODE_LIST(V)                        \
-  V(AssertInt32)                            \
-  V(CheckDynamicValue)                      \
-  V(CheckInt32IsSmi)                        \
-  V(CheckUint32IsSmi)                       \
-  V(CheckHoleyFloat64IsSmi)                 \
-  V(CheckHeapObject)                        \
-  V(CheckInt32Condition)                    \
-  V(CheckFixedArrayNonEmpty)                \
-  V(CheckBounds)                            \
-  V(CheckJSDataViewBounds)                  \
-  V(CheckJSTypedArrayBounds)                \
-  V(CheckMaps)                              \
-  V(CheckMapsWithMigration)                 \
-  V(CheckNumber)                            \
-  V(CheckSmi)                               \
-  V(CheckString)                            \
-  V(CheckSymbol)                            \
-  V(CheckValue)                             \
-  V(CheckValueEqualsInt32)                  \
-  V(CheckValueEqualsFloat64)                \
-  V(CheckValueEqualsString)                 \
-  V(CheckInstanceType)                      \
-  V(DebugBreak)                             \
-  V(FunctionEntryStackCheck)                \
-  V(GeneratorStore)                         \
-  V(TryOnStackReplacement)                  \
-  V(StoreMap)                               \
-  V(StoreDoubleField)                       \
-  V(StoreFixedArrayElementWithWriteBarrier) \
-  V(StoreFixedArrayElementNoWriteBarrier)   \
-  V(StoreFixedDoubleArrayElement)           \
-  V(StoreFloat64)                           \
-  V(StoreIntTypedArrayElement)              \
-  V(StoreIntTypedArrayElementNoDeopt)       \
-  V(StoreDoubleTypedArrayElement)           \
-  V(StoreDoubleTypedArrayElementNoDeopt)    \
-  V(StoreSignedIntDataViewElement)          \
-  V(StoreDoubleDataViewElement)             \
-  V(StoreTaggedFieldNoWriteBarrier)         \
-  V(StoreTaggedFieldWithWriteBarrier)       \
-  V(ReduceInterruptBudgetForLoop)           \
-  V(ReduceInterruptBudgetForReturn)         \
-  V(ThrowReferenceErrorIfHole)              \
-  V(ThrowSuperNotCalledIfHole)              \
-  V(ThrowSuperAlreadyCalledIfNotHole)       \
-  V(ThrowIfNotSuperConstructor)             \
-  V(TransitionElementsKind)                 \
-  V(UpdateJSArrayLength)                    \
-  GAP_MOVE_NODE_LIST(V)                     \
+#define NODE_LIST(V)                                 \
+  V(AssertInt32)                                     \
+  V(CheckDynamicValue)                               \
+  V(CheckInt32IsSmi)                                 \
+  V(CheckUint32IsSmi)                                \
+  V(CheckHoleyFloat64IsSmi)                          \
+  V(CheckHeapObject)                                 \
+  V(CheckInt32Condition)                             \
+  V(CheckFixedArrayNonEmpty)                         \
+  V(CheckBounds)                                     \
+  V(CheckJSDataViewBounds)                           \
+  V(CheckJSTypedArrayBounds)                         \
+  V(CheckMaps)                                       \
+  V(CheckMapsWithMigration)                          \
+  V(CheckNumber)                                     \
+  V(CheckSmi)                                        \
+  V(CheckString)                                     \
+  V(CheckSymbol)                                     \
+  V(CheckValue)                                      \
+  V(CheckValueEqualsInt32)                           \
+  V(CheckValueEqualsFloat64)                         \
+  V(CheckValueEqualsString)                          \
+  V(CheckInstanceType)                               \
+  V(DebugBreak)                                      \
+  V(FunctionEntryStackCheck)                         \
+  V(GeneratorStore)                                  \
+  V(TryOnStackReplacement)                           \
+  V(TransitionElementsKindAndCheckMaps)              \
+  V(TransitionElementsKindAndCheckMapsWithMigration) \
+  V(StoreMap)                                        \
+  V(StoreDoubleField)                                \
+  V(StoreFixedArrayElementWithWriteBarrier)          \
+  V(StoreFixedArrayElementNoWriteBarrier)            \
+  V(StoreFixedDoubleArrayElement)                    \
+  V(StoreFloat64)                                    \
+  V(StoreIntTypedArrayElement)                       \
+  V(StoreIntTypedArrayElementNoDeopt)                \
+  V(StoreDoubleTypedArrayElement)                    \
+  V(StoreDoubleTypedArrayElementNoDeopt)             \
+  V(StoreSignedIntDataViewElement)                   \
+  V(StoreDoubleDataViewElement)                      \
+  V(StoreTaggedFieldNoWriteBarrier)                  \
+  V(StoreTaggedFieldWithWriteBarrier)                \
+  V(ReduceInterruptBudgetForLoop)                    \
+  V(ReduceInterruptBudgetForReturn)                  \
+  V(ThrowReferenceErrorIfHole)                       \
+  V(ThrowSuperNotCalledIfHole)                       \
+  V(ThrowSuperAlreadyCalledIfNotHole)                \
+  V(ThrowIfNotSuperConstructor)                      \
+  V(TransitionElementsKind)                          \
+  V(UpdateJSArrayLength)                             \
+  GAP_MOVE_NODE_LIST(V)                              \
   VALUE_NODE_LIST(V)
 
 #define BRANCH_CONTROL_NODE_LIST(V) \
@@ -7211,6 +7213,87 @@ class TransitionElementsKind
  private:
   const base::Vector<const compiler::MapRef> transition_sources_;
   const compiler::MapRef transition_target_;
+};
+
+class TransitionElementsKindAndCheckMaps
+    : public FixedInputNodeT<1, TransitionElementsKindAndCheckMaps> {
+  using Base = FixedInputNodeT<1, TransitionElementsKindAndCheckMaps>;
+
+ public:
+  explicit TransitionElementsKindAndCheckMaps(
+      uint64_t bitfield,
+      base::Vector<const compiler::MapRef> transition_sources,
+      compiler::MapRef transition_target, const compiler::ZoneRefSet<Map>& maps,
+      CheckType check_type)
+      : Base(CheckTypeBitField::update(bitfield, check_type)),
+        transition_sources_(transition_sources),
+        transition_target_(transition_target),
+        maps_(maps) {}
+
+  static constexpr OpProperties kProperties = OpProperties::EagerDeopt() |
+                                              OpProperties::DeferredCall() |
+                                              OpProperties::Writing();
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
+
+  const compiler::ZoneRefSet<Map>& maps() const { return maps_; }
+
+  Input& object_input() { return Node::input(0); }
+
+  CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
+
+  int MaxCallStackArgs() const;
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+ private:
+  using CheckTypeBitField = NextBitField<CheckType, 1>;
+  const base::Vector<const compiler::MapRef> transition_sources_;
+  const compiler::MapRef transition_target_;
+  const compiler::ZoneRefSet<Map> maps_;
+};
+
+// FIXME: I have no idea what I'm doing
+class TransitionElementsKindAndCheckMapsWithMigration
+    : public FixedInputNodeT<1,
+                             TransitionElementsKindAndCheckMapsWithMigration> {
+  using Base =
+      FixedInputNodeT<1, TransitionElementsKindAndCheckMapsWithMigration>;
+
+ public:
+  explicit TransitionElementsKindAndCheckMapsWithMigration(
+      uint64_t bitfield,
+      base::Vector<const compiler::MapRef> transition_sources,
+      compiler::MapRef transition_target, const compiler::ZoneRefSet<Map>& maps,
+      CheckType check_type)
+      : Base(CheckTypeBitField::update(bitfield, check_type)),
+        transition_sources_(transition_sources),
+        transition_target_(transition_target),
+        maps_(maps) {}
+
+  static constexpr OpProperties kProperties = OpProperties::EagerDeopt() |
+                                              OpProperties::DeferredCall() |
+                                              OpProperties::Writing();
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
+
+  const compiler::ZoneRefSet<Map>& maps() const { return maps_; }
+
+  Input& object_input() { return Node::input(0); }
+
+  CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
+
+  int MaxCallStackArgs() const;
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+ private:
+  using CheckTypeBitField = NextBitField<CheckType, 1>;
+  const base::Vector<const compiler::MapRef> transition_sources_;
+  const compiler::MapRef transition_target_;
+  const compiler::ZoneRefSet<Map> maps_;
 };
 
 class ControlNode : public NodeBase {
