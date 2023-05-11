@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57e35e5e_0dc26881",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4437,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-11T11:09:05Z",
+      "side": 1,
+      "message": "They don\u0027t make use of the GCs and have different signatures, so I am keeping them free.",
+      "parentUuid": "35989bc9_7dee6525",
+      "range": {
+        "startLine": 4437,
+        "startChar": 5,
+        "endLine": 4437,
+        "endChar": 28
+      },
+      "revId": "ed17f5d2489f2c55795b4b13ff9fa85b97f18a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16cd2ea1_84e84766",
@@ -78,6 +102,30 @@
       "writtenOn": "2023-05-11T08:03:37Z",
       "side": 1,
       "message": "Full GCs pass 0 for wasted bytes (it uses a different free list so wasted is wrong for full GC) so you can just drop it.",
+      "range": {
+        "startLine": 4445,
+        "startChar": 21,
+        "endLine": 4445,
+        "endChar": 33
+      },
+      "revId": "ed17f5d2489f2c55795b4b13ff9fa85b97f18a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2325805b_276a4b0f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4445,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-11T11:09:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16cd2ea1_84e84766",
       "range": {
         "startLine": 4445,
         "startChar": 21,
@@ -111,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ebda7cd_8bca9669",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4447,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-11T11:09:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01510a42_7f87e968",
+      "range": {
+        "startLine": 4447,
+        "startChar": 6,
+        "endLine": 4447,
+        "endChar": 51
+      },
+      "revId": "ed17f5d2489f2c55795b4b13ff9fa85b97f18a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b6a4f78_494fcfca",
@@ -124,6 +196,30 @@
       "writtenOn": "2023-05-11T08:35:05Z",
       "side": 1,
       "message": "nit: `heap-\u003eisolate()`",
+      "range": {
+        "startLine": 4451,
+        "startChar": 8,
+        "endLine": 4451,
+        "endChar": 37
+      },
+      "revId": "ed17f5d2489f2c55795b4b13ff9fa85b97f18a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4882519_fa1d74e6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4451,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-11T11:09:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b6a4f78_494fcfca",
       "range": {
         "startLine": 4451,
         "startChar": 8,
@@ -170,6 +266,30 @@
       "writtenOn": "2023-05-11T08:03:37Z",
       "side": 1,
       "message": "nit: Print as `should_move_page ? \"true\" : \"false\"` to make it more readable?",
+      "range": {
+        "startLine": 4452,
+        "startChar": 57,
+        "endLine": 4452,
+        "endChar": 59
+      },
+      "revId": "ed17f5d2489f2c55795b4b13ff9fa85b97f18a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b8c80e_39f87c5f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4452,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-11T11:09:05Z",
+      "side": 1,
+      "message": "I find 0/1 easier to parse (for the human) on the long log lines.",
+      "parentUuid": "71e26b18_d607418a",
       "range": {
         "startLine": 4452,
         "startChar": 57,
