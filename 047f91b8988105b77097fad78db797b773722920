@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42554524_725a5161",
+        "filename": "tools/clusterfuzz/js_fuzzer/foozzie_launcher.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-11T15:58:09Z",
+      "side": 1,
+      "message": "Meh, I should have deleted this line. This leads to weird double output sometimes and caused https://crbug.com/1444754",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 34
+      },
+      "revId": "047f91b8988105b77097fad78db797b773722920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
