@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17ec1d5d_08efde11",
+        "filename": "src/heap/conservative-stack-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-11T15:18:29Z",
+      "side": 1,
+      "message": "It\u0027s a bit weird for me that we go through the page to get to `FindPreviousObjectForConservativeMarking`, and then also pass it the page itself.\nIf the goal is to have the implementation `FindPreviousObjectForConservativeMarking` closer to the implementation of `MarkingBitmap` I think we can achieve that by making `FindPreviousObjectForConservativeMarking` a static method of `MarkingBitmap`. Then imo it makes more sense that we pass it the page since we don\u0027t go through a specific bitmap for calling it.",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 33
+      },
+      "revId": "172274ffc7cd55221aa961845db03d0c77300180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
