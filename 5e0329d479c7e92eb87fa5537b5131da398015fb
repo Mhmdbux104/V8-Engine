@@ -87,6 +87,41 @@
       "parentUuid": "f5874092_4b8b2844",
       "revId": "5e0329d479c7e92eb87fa5537b5131da398015fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd362e28_7fa48a1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-05-11T14:48:50Z",
+      "side": 1,
+      "message": "From our off-line discussion I understand that with this CL FP register spills in OOL code do not get considered as out-going parameters by the frame iterator anymore. Also with this CL, some actual out-going parameters may get considered FP register spills. I thought both does not matter, because out-going parameters of wasm functions never get scanned as part of the caller frame, but I guess you want to change this somehow.\n\nI\u0027m a bit worried about the size increase of the safepoint table. I\u0027m not sure how often FP registers get spilled in OOL code, but whenever it happens, this change will increase the size of every safepoint of that function. I guess we will see the regression in our benchmarks if it really happens, and we can then think if it\u0027s worth it.",
+      "revId": "5e0329d479c7e92eb87fa5537b5131da398015fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa54aa50_62cf00da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-05-11T14:48:50Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I don\u0027t understand. What does `There is no situation in which the current code would visit a given slot but with this CL it would stop doing so.` mean?",
+      "parentUuid": "a261d51f_f271217d",
+      "revId": "5e0329d479c7e92eb87fa5537b5131da398015fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
