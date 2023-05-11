@@ -16,6 +16,23 @@
       "message": "PTAL; I hope I caught all the locations where freeing pages could fail; if not, we can still add more handling later.",
       "revId": "a492423c192667533728126f14d9b9a648094d3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa4b36e9_4b29d44a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-11T13:31:37Z",
+      "side": 1,
+      "message": "I think `FreePages()` in `src/utils/allocation.cc` is an imporatnt bottleneck.",
+      "revId": "a492423c192667533728126f14d9b9a648094d3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
