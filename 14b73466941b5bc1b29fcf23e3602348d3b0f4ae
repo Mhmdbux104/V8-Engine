@@ -16,6 +16,24 @@
       "message": "Hi Thibaud, thanks for the suggestions! I have updated the CL accordingly. PTAL!",
       "revId": "14b73466941b5bc1b29fcf23e3602348d3b0f4ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "862f90f2_1a1c4692",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-11T10:29:15Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "d2e7cf9a_770c8474",
+      "revId": "14b73466941b5bc1b29fcf23e3602348d3b0f4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
