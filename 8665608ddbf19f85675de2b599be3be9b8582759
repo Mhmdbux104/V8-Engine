@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa12ecc6_4e3eb0d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-05-11T14:01:43Z",
+      "side": 1,
+      "message": "I have fixed the typo. Thanks for your review!",
+      "revId": "8665608ddbf19f85675de2b599be3be9b8582759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
