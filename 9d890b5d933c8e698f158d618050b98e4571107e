@@ -16,6 +16,46 @@
       "message": "PTAL, thanks",
       "revId": "9d890b5d933c8e698f158d618050b98e4571107e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5df0ba6_6e07249c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-05-11T14:19:11Z",
+      "side": 1,
+      "message": "Could you add the corresponding unit test? :)",
+      "revId": "9d890b5d933c8e698f158d618050b98e4571107e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa674ddd_a9f769bf",
+        "filename": "src/compiler/turboshaft/typer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-05-11T14:19:11Z",
+      "side": 1,
+      "message": "Damn, we discussed the fix quite in depth a few days ago, and still managed to get it wrong 😞",
+      "range": {
+        "startLine": 903,
+        "startChar": 30,
+        "endLine": 903,
+        "endChar": 33
+      },
+      "revId": "9d890b5d933c8e698f158d618050b98e4571107e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
