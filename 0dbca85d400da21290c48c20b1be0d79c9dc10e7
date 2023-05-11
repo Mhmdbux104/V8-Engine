@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0768c72_8c17f205",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1643,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-11T13:23:23Z",
+      "side": 1,
+      "message": "It\u0027s somewhat weird that `br_on_null` and `br_on_non_null` are now generated when the fuzzer tries to generate a value type or a void expression while `br_on_cast` is generated when the fuzzer tries to generate a reference type.\nHowever, none of the `br` instructions generate any type.\n\nOn the other hand, I guess, it doesn\u0027t matter much as long as these instructions get generated one way or the other.",
+      "range": {
+        "startLine": 1643,
+        "startChar": 22,
+        "endLine": 1643,
+        "endChar": 32
+      },
+      "revId": "0dbca85d400da21290c48c20b1be0d79c9dc10e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

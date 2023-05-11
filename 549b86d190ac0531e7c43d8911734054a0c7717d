@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33decfea_797656f3",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-11T13:23:23Z",
+      "side": 1,
+      "message": "This is consistent with the JS builder that\u0027s why I did it this way but it doesn\u0027t mean that I understand the reasoning behind it.",
+      "range": {
+        "startLine": 884,
+        "startChar": 2,
+        "endLine": 885,
+        "endChar": 40
+      },
+      "revId": "549b86d190ac0531e7c43d8911734054a0c7717d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
