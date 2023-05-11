@@ -16,6 +16,23 @@
       "message": "I have fixed the typo. Thanks for your review!",
       "revId": "8665608ddbf19f85675de2b599be3be9b8582759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a37d3f_983780b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-11T14:57:38Z",
+      "side": 1,
+      "message": "Thanks, landing.",
+      "revId": "8665608ddbf19f85675de2b599be3be9b8582759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
