@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f324db1_1da6dc53",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2023-05-11T05:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d943a4b6_05215699",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 383,
+        "endChar": 14
+      },
+      "revId": "3b84c46b7f1ae007c89a89d87426f5f6d554aed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9b65537_b80de4c7",
@@ -71,6 +95,24 @@
       "writtenOn": "2023-05-10T12:27:52Z",
       "side": 1,
       "message": "Revectorization is not enabled yet, so this doesn\u0027t actually test the new code paths AFAICT.\nYou can add a `FlagScope\u003cbool\u003e revec(\u0026v8_flags.experimental_wasm_revectorize, true)` here and in the other test templates to enable it locally.",
+      "revId": "3b84c46b7f1ae007c89a89d87426f5f6d554aed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d037da_9a9024ab",
+        "filename": "test/cctest/wasm/wasm-simd-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2023-05-11T05:34:50Z",
+      "side": 1,
+      "message": "Good suggestion! Currently the flag is only available for x64 platform, so I also guarded the tests under the V8_ENABLE_WASM_SIMD256_REVEC macro.",
+      "parentUuid": "f9b65537_b80de4c7",
       "revId": "3b84c46b7f1ae007c89a89d87426f5f6d554aed8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bca7ce0_ad77cd36",
+        "filename": "test/cctest/wasm/wasm-simd-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2023-05-11T05:34:50Z",
+      "side": 1,
+      "message": "Good point! Done.",
+      "parentUuid": "5141ba88_a1fe980c",
+      "range": {
+        "startLine": 59,
+        "startChar": 11,
+        "endLine": 63,
+        "endChar": 80
+      },
+      "revId": "3b84c46b7f1ae007c89a89d87426f5f6d554aed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04235688_400e432e",
@@ -111,6 +177,30 @@
       "writtenOn": "2023-05-10T12:27:52Z",
       "side": 1,
       "message": "We always want exact comparison, so let\u0027s just remove this param.",
+      "range": {
+        "startLine": 171,
+        "startChar": 50,
+        "endLine": 171,
+        "endChar": 67
+      },
+      "revId": "3b84c46b7f1ae007c89a89d87426f5f6d554aed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ab515ab_4221dd4f",
+        "filename": "test/cctest/wasm/wasm-simd-utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2023-05-11T05:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04235688_400e432e",
       "range": {
         "startLine": 171,
         "startChar": 50,
