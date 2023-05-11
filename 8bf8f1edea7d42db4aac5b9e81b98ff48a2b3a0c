@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "02cca72e_769aee24",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-11T12:04:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5edd43c2_edb84c2c",
+      "range": {
+        "startLine": 1287,
+        "startChar": 14,
+        "endLine": 1287,
+        "endChar": 70
+      },
+      "revId": "8bf8f1edea7d42db4aac5b9e81b98ff48a2b3a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ffdd2b33_eb959000",
         "filename": "test/fuzzer/wasm-compile.cc",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2023-05-11T10:48:27Z",
       "side": 1,
       "message": "This doesn\u0027t make a whole lot of sense, but I guess fuzzers gonna fuzz...",
+      "range": {
+        "startLine": 2503,
+        "startChar": 6,
+        "endLine": 2505,
+        "endChar": 7
+      },
+      "revId": "8bf8f1edea7d42db4aac5b9e81b98ff48a2b3a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1439f05f_146370f8",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2505,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-11T12:04:38Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s easier this way than to not allowing someone to call `generateRef(HeapType::kNone, data, kNonNullable)` when having randomized type and nullability choices.",
+      "parentUuid": "ffdd2b33_eb959000",
       "range": {
         "startLine": 2503,
         "startChar": 6,
@@ -77,6 +125,30 @@
       "writtenOn": "2023-05-11T10:48:27Z",
       "side": 1,
       "message": "nit: indentation\n\nAlso, `()` around the `%` expression please, for clarity.",
+      "range": {
+        "startLine": 2843,
+        "startChar": 8,
+        "endLine": 2846,
+        "endChar": 63
+      },
+      "revId": "8bf8f1edea7d42db4aac5b9e81b98ff48a2b3a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4353f1e7_c34d1646",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2846,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-11T12:04:38Z",
+      "side": 1,
+      "message": "I added the parentheses. For formatting, this is what clang-format does. I can manually format it but then I get a pre-submit warning.\nThis also happens without the `TODO` comment. I\u0027m not sure which part of the code causes any issues for the formatter to confuse the indentation level.",
+      "parentUuid": "de20f464_82f500b6",
       "range": {
         "startLine": 2843,
         "startChar": 8,
