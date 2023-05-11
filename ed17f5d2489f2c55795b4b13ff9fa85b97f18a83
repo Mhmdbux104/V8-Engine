@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35989bc9_7dee6525",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4437,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-11T08:35:05Z",
+      "side": 1,
+      "message": "Downgrading to nit",
+      "parentUuid": "4e06d4ae_fd6f728b",
+      "range": {
+        "startLine": 4437,
+        "startChar": 5,
+        "endLine": 4437,
+        "endChar": 28
+      },
+      "revId": "ed17f5d2489f2c55795b4b13ff9fa85b97f18a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16cd2ea1_84e84766",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 1
@@ -82,6 +106,29 @@
         "startChar": 6,
         "endLine": 4447,
         "endChar": 51
+      },
+      "revId": "ed17f5d2489f2c55795b4b13ff9fa85b97f18a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b6a4f78_494fcfca",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4451,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-11T08:35:05Z",
+      "side": 1,
+      "message": "nit: `heap-\u003eisolate()`",
+      "range": {
+        "startLine": 4451,
+        "startChar": 8,
+        "endLine": 4451,
+        "endChar": 37
       },
       "revId": "ed17f5d2489f2c55795b4b13ff9fa85b97f18a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
