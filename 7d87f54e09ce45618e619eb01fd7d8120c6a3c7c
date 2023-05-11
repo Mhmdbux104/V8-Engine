@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf0fbae4_6fe39ead",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-11T09:58:04Z",
+      "side": 1,
+      "message": "Also check indices 4 to 7? Same for F32x8Max.",
+      "range": {
+        "startLine": 1566,
+        "startChar": 0,
+        "endLine": 1569,
+        "endChar": 53
+      },
+      "revId": "7d87f54e09ce45618e619eb01fd7d8120c6a3c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
