@@ -13,7 +13,7 @@ namespace internal {
 // Creates and initializes an entry in the external pointer table and writes the
 // handle for that entry to the field.
 V8_INLINE void InitCodePointerField(Address field_address, Isolate* isolate,
-                                    Address value);
+                                    Address entrypoint, Address code_object);
 
 // If the sandbox is enabled: reads the CodePointerHandle from the field and
 // loads the corresponding external pointer from the external pointer table. If
@@ -25,6 +25,13 @@ V8_INLINE Address ReadCodePointerField(Address field_address);
 // pointer table. If the sandbox is disabled: stores the external pointer to the
 // field.
 V8_INLINE void WriteCodePointerField(Address field_address, Address value);
+
+#ifdef V8_CODE_POINTER_SANDBOXING
+// Reads the CodePointerHandle from the field and loads the corresponding code
+// object pointer from the code pointer table. Only available when the sandbox
+// is enabled.
+V8_INLINE Address ReadCodeObjectField(Address field_address);
+#endif
 
 }  // namespace internal
 }  // namespace v8

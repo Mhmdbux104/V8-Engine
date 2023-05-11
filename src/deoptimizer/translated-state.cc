@@ -2218,6 +2218,7 @@ void TranslatedState::InitializeJSObjectAt(
       WRITE_BARRIER(*object_storage, offset, *field_value);
     }
   }
+
   object_storage->set_map(*map, kReleaseStore);
 }
 

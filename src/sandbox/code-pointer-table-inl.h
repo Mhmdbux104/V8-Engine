@@ -13,46 +13,73 @@
 namespace v8 {
 namespace internal {
 
-void CodePointerTableEntry::MakeCodePointerEntry(Address value) {
-  pointer_.store(value, std::memory_order_relaxed);
+void CodePointerTableEntry::MakeCodePointerEntry(Address entrypoint,
+                                                 Address code_object) {
+  entrypoint_.store(entrypoint, std::memory_order_relaxed);
+  code_object_.store(code_object, std::memory_order_relaxed);
 }
 
-Address CodePointerTableEntry::GetCodePointer() const {
-  auto pointer = pointer_.load(std::memory_order_relaxed);
-  DCHECK_NE(pointer & kFreeEntryTag, kFreeEntryTag);
-  return pointer;
+Address CodePointerTableEntry::GetEntrypoint() const {
+  DCHECK(!IsFreelistEntry());
+  return entrypoint_.load(std::memory_order_relaxed);
 }
 
-void CodePointerTableEntry::SetCodePointer(Address value) {
-  DCHECK_NE(pointer_.load(std::memory_order_relaxed) & kFreeEntryTag,
-            kFreeEntryTag);
-  pointer_.store(value, std::memory_order_relaxed);
+void CodePointerTableEntry::SetEntrypoint(Address value) {
+  DCHECK(!IsFreelistEntry());
+  entrypoint_.store(value, std::memory_order_relaxed);
+}
+
+Address CodePointerTableEntry::GetCodeObject() const {
+  DCHECK(!IsFreelistEntry());
+  return code_object_.load(std::memory_order_relaxed);
+}
+
+void CodePointerTableEntry::SetCodeObject(Address value) {
+  DCHECK(!IsFreelistEntry());
+  code_object_.store(value, std::memory_order_relaxed);
 }
 
 void CodePointerTableEntry::MakeFreelistEntry(uint32_t next_entry_index) {
   Address value = kFreeEntryTag | next_entry_index;
-  pointer_.store(value, std::memory_order_relaxed);
+  entrypoint_.store(value, std::memory_order_relaxed);
+  code_object_.store(kNullAddress, std::memory_order_relaxed);
 }
 
 uint32_t CodePointerTableEntry::GetNextFreelistEntryIndex() const {
-  return static_cast<uint32_t>(pointer_.load(std::memory_order_relaxed));
+  return static_cast<uint32_t>(entrypoint_.load(std::memory_order_relaxed));
+}
+
+bool CodePointerTableEntry::IsFreelistEntry() const {
+  auto entrypoint = entrypoint_.load(std::memory_order_relaxed);
+  return (entrypoint & kFreeEntryTag) == kFreeEntryTag;
 }
 
 Address CodePointerTable::Get(CodePointerHandle handle) const {
   uint32_t index = HandleToIndex(handle);
-  return at(index).GetCodePointer();
+  return at(index).GetEntrypoint();
+}
+
+Address CodePointerTable::GetCodeObject(CodePointerHandle handle) const {
+  uint32_t index = HandleToIndex(handle);
+  return at(index).GetCodeObject();
 }
 
 void CodePointerTable::Set(CodePointerHandle handle, Address value) {
   DCHECK_NE(kNullCodePointerHandle, handle);
   uint32_t index = HandleToIndex(handle);
-  at(index).SetCodePointer(value);
+  at(index).SetEntrypoint(value);
+}
+
+void CodePointerTable::SetCodeObject(CodePointerHandle handle, Address value) {
+  DCHECK_NE(kNullCodePointerHandle, handle);
+  uint32_t index = HandleToIndex(handle);
+  at(index).SetCodeObject(value);
 }
 
 CodePointerHandle CodePointerTable::AllocateAndInitializeEntry(
-    Address initial_value) {
+    Address entrypoint, Address code_object) {
   uint32_t index = AllocateEntry();
-  at(index).MakeCodePointerEntry(initial_value);
+  at(index).MakeCodePointerEntry(entrypoint, code_object);
   return IndexToHandle(index);
 }
 

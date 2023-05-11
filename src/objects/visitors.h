@@ -181,6 +181,11 @@ class ObjectVisitor {
   virtual void VisitExternalPointer(HeapObject host, ExternalPointerSlot slot,
                                     ExternalPointerTag tag) {}
 
+#ifdef V8_CODE_POINTER_SANDBOXING
+  virtual void VisitCodePointerHandle(HeapObject host,
+                                      CodePointerHandle handle) {}
+#endif
+
   virtual void VisitMapPointer(HeapObject host) { UNREACHABLE(); }
 };
 

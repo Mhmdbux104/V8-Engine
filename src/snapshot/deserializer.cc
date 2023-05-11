@@ -482,6 +482,13 @@ void Deserializer<IsolateT>::PostProcessNewObject(Handle<Map> map,
     }
   }
 
+#ifdef V8_CODE_POINTER_SANDBOXING
+  if (InstanceTypeChecker::IsJSFunction(instance_type)) {
+    auto function = JSFunction::cast(raw_obj);
+    function.RestoreCodeAfterSerialization();
+  }
+#endif
+
   if (InstanceTypeChecker::IsInstructionStream(instance_type)) {
     // We flush all code pages after deserializing the startup snapshot.
     // Hence we only remember each individual code object when deserializing

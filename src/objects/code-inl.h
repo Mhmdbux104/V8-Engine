@@ -592,11 +592,16 @@ DEF_GETTER(Code, instruction_start, Address) {
 }
 
 void Code::init_instruction_start(Isolate* isolate, Address value) {
-  InitCodePointerField(kInstructionStartOffset, isolate, value);
+  InitCodePointerField(kInstructionStartOffset, isolate, value, *this);
 }
 
 void Code::set_instruction_start(Isolate* isolate, Address value) {
   WriteCodePointerField(kInstructionStartOffset, value);
+  DCHECK_EQ(ReadCodeObjectField(kInstructionStartOffset), *this);
+}
+
+CodePointerHandle Code::instruction_start_handle() {
+  return ReadField<CodePointerHandle>(kInstructionStartOffset);
 }
 
 void Code::SetInstructionStreamAndInstructionStart(Isolate* isolate_for_sandbox,

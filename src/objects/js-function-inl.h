@@ -70,15 +70,56 @@ AbstractCode JSFunction::abstract_code(IsolateT* isolate) {
 
 int JSFunction::length() { return shared().length(); }
 
-ACCESSORS_RELAXED(JSFunction, code, Code, kCodeOffset)
-RELEASE_ACQUIRE_GETTER_CHECKED(JSFunction, code, Code, kCodeOffset, true)
+Code JSFunction::code() const {
+  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
+  return JSFunction::code(cage_base);
+}
+Code JSFunction::code(PtrComprCageBase cage_base) const {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  Code value = ReadCodeObjectField(kCodeEntryPointOffset);
+#else
+  Code value = TaggedField<Code, kCodeOffset>::Relaxed_Load(cage_base, *this);
+#endif
+  return value;
+}
+void JSFunction::set_code(Code value, WriteBarrierMode mode) {
+  TaggedField<Code, kCodeOffset>::Relaxed_Store(*this, value);
+  set_code_entry_point_handle(value.instruction_start_handle());
+  CONDITIONAL_WRITE_BARRIER(*this, kCodeOffset, value, mode);
+}
+
+Code JSFunction::code(AcquireLoadTag tag) const {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // TODO use acquire read here
+  Code value = ReadCodeObjectField(kCodeEntryPointOffset);
+#else
+  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
+  Code value = TaggedField<Code, kCodeOffset>::Acquire_Load(cage_base, *this);
+#endif
+  return value;
+}
+
 void JSFunction::set_code(Code value, ReleaseStoreTag, WriteBarrierMode mode) {
   TaggedField<Code, kCodeOffset>::Release_Store(*this, value);
   CONDITIONAL_WRITE_BARRIER(*this, kCodeOffset, value, mode);
+  set_code_entry_point_handle(value.instruction_start_handle());
   if (V8_UNLIKELY(v8_flags.log_function_events && has_feedback_vector())) {
     feedback_vector().set_log_next_execution(true);
   }
 }
+
+void JSFunction::RestoreCodeAfterSerialization() {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // For serialization, we directly store the pointer to the Code object in the
+  // code pointer slot. So after deserialization, we need to turn it back into a
+  // CodePointerHandle.
+  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
+  Code code = TaggedField<Code, kCodeOffset>::Relaxed_Load(cage_base, *this);
+  CodePointerHandle handle = code.instruction_start_handle();
+  WriteField<CodePointerHandle>(kCodeEntryPointOffset, handle);
+#endif
+}
+
 RELEASE_ACQUIRE_ACCESSORS(JSFunction, context, Context, kContextOffset)
 
 Address JSFunction::instruction_start() const {

@@ -1473,6 +1473,13 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
   inline void VisitExternalPointer(HeapObject host, ExternalPointerSlot slot,
                                    ExternalPointerTag tag) final {}
 
+#ifdef V8_CODE_POINTER_SANDBOXING
+  inline void VisitCodePointerHandle(HeapObject host,
+                                     CodePointerHandle handle) final {
+    GetProcessWideCodePointerTable()->SetCodeObject(handle, host.address());
+  }
+#endif
+
  protected:
   inline void RecordMigratedSlot(HeapObject host, MaybeObject value,
                                  Address slot) {
