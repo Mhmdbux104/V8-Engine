@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e718bb91_9d8bf817",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-11T18:19:57Z",
+      "side": 1,
+      "message": "PTAL.\n\nAn alternative approach would be to change all frames (notably JavaScript, CEntry, and relevant builtins) to be responsible for scanning their incoming (instead of their outgoing) parameters. That\u0027s a much bigger effort though, and I\u0027m not sure it would have enough benefit to be worth the time. Also, we can always do that in the future.",
+      "revId": "d4dd22b8e0911f39364ef1c4c7afcb04fdf19f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
