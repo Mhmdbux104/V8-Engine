@@ -111,11 +111,11 @@ OUTPUT_T GenAndRunTest(INPUT_T input0, INPUT_T input1, Func test_generator) {
   using OINT_T = typename std::conditional<
       std::is_integral<OUTPUT_T>::value, OUTPUT_T,
       typename std::conditional<sizeof(OUTPUT_T) == 4, int32_t,
-                                int64_t>::type>::type;
+                                int32_t>::type>::type;
   using IINT_T = typename std::conditional<
       std::is_integral<INPUT_T>::value, INPUT_T,
       typename std::conditional<sizeof(INPUT_T) == 4, int32_t,
-                                int64_t>::type>::type;
+                                int32_t>::type>::type;
   auto f = GeneratedCode<OINT_T(IINT_T, IINT_T)>::FromCode(isolate, *code);
 
   auto res =
