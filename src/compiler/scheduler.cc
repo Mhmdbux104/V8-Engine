@@ -1530,6 +1530,48 @@ class ScheduleLateNodeVisitor {
     }
   }
 
+  // This "fix" is probably wrong because it could cause deopts to end up too
+  // early, thus causing deopt loops, or causing deopts to have the wrong frame
+  // state.
+
+  bool ShouldDelayProjection1Deopt(Node* deopt) {
+    if (deopt->opcode() != IrOpcode::kDeoptimizeIf) return false;
+    Node* input = deopt->InputAt(0);
+    if (input->opcode() != IrOpcode::kProjection) return false;
+    if (ProjectionIndexOf(input->op()) != 1) return false;
+    if (input->UseCount() != 1) return false;
+    Node* from = input->InputAt(0);
+    if (from->op()->ValueOutputCount() != 2) return false;
+    if (from->UseCount() != 2) return false;
+    for (Node* use : from->uses()) {
+      if (use->opcode() == IrOpcode::kProjection &&
+          ProjectionIndexOf(use->op()) == 0) {
+        if (!schedule_->IsScheduled(use)) {
+          return true;
+        }
+        return false;
+      }
+    }
+    return false;
+  }
+
+  void MaybeScheduleProjection0AndDeopt(Node* node) {
+    if (node->op()->ValueOutputCount() != 2) return;
+    if (node->UseCount() != 2) return;
+    for (Node* use : node->uses()) {
+      if (use->opcode() == IrOpcode::kProjection &&
+          ProjectionIndexOf(use->op()) == 1) {
+        if (use->UseCount() != 1) return;
+        Node* deopt = (*use->uses().begin());
+        if (deopt->opcode() == IrOpcode::kDeoptimizeIf &&
+            !schedule_->IsScheduled(deopt)) {
+          VisitNode(deopt);
+        }
+        return;
+      }
+    }
+  }
+
   // Visits one node from the queue of schedulable nodes and determines its
   // schedule late position. Also hoists nodes out of loops to find a more
   // optimal scheduling position.
@@ -1539,6 +1581,11 @@ class ScheduleLateNodeVisitor {
     // Don't schedule nodes that are already scheduled.
     if (schedule_->IsScheduled(node)) return;
     DCHECK_EQ(Scheduler::kSchedulable, scheduler_->GetPlacement(node));
+
+    // Don't schedule Projection[1] if Projection[0] exists and isn't already
+    // scheduled.
+    if (ShouldDelayProjection1Deopt(node)) return;
+    MaybeScheduleProjection0AndDeopt(node);
 
     // Determine the dominating block for all of the uses of this node. It is
     // the latest block that this node can be scheduled in.
