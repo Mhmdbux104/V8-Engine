@@ -4477,7 +4477,6 @@ void Genesis::InitializeConsole(Handle<JSObject> extras_binding) {
   Handle<String> name = factory->console_string();
 
   Handle<NativeContext> context(isolate_->native_context());
-  Handle<JSGlobalObject> global(context->global_object(), isolate());
   Handle<SharedFunctionInfo> info =
       factory->NewSharedFunctionInfoForBuiltin(name, Builtin::kIllegal);
   info->set_language_mode(LanguageMode::kStrict);
@@ -4491,8 +4490,6 @@ void Genesis::InitializeConsole(Handle<JSObject> extras_binding) {
   DCHECK(console->IsJSObject());
 
   JSObject::AddProperty(isolate_, extras_binding, name, console, DONT_ENUM);
-  // TODO(v8:11989): remove this in the next release
-  JSObject::AddProperty(isolate_, global, name, console, DONT_ENUM);
 
   SimpleInstallFunction(isolate_, console, "debug", Builtin::kConsoleDebug, 0,
                         false, NONE);

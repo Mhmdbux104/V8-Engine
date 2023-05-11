@@ -294,6 +294,16 @@ TEST_F(InspectorTest, ApiCreatedTasksAreCleanedUp) {
 
   {
     v8::HandleScope handle_scope(isolate);
+    v8::Local<v8::String> console_str = NewString("console");
+    v8::Local<v8::Value> console_obj = v8_context()
+                                           ->GetExtrasBindingObject()
+                                           ->Get(v8_context(), console_str)
+                                           .ToLocalChecked();
+    v8_context()
+        ->Global()
+        ->Set(v8_context(), console_str, console_obj)
+        .ToChecked();
+
     v8::MaybeLocal<v8::Value> result = TryRunJS(isolate, NewString(R"(
       globalThis['task'] = console.createTask('Task');
     )"));
