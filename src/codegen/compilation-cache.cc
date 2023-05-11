@@ -76,8 +76,7 @@ void CompilationCacheScript::Age() {
     Object value = table.PrimaryValueAt(entry);
     if (!value.IsUndefined(isolate())) {
       SharedFunctionInfo info = SharedFunctionInfo::cast(value);
-      if (!info.HasBytecodeArray() ||
-          info.GetBytecodeArray(isolate()).IsOld()) {
+      if (!info.HasBytecodeArray()) {
         table.SetPrimaryValueAt(entry,
                                 ReadOnlyRoots(isolate()).undefined_value(),
                                 SKIP_WRITE_BARRIER);
@@ -117,8 +116,7 @@ void CompilationCacheEval::Age() {
       // The ageing mechanism for eval caches.
       SharedFunctionInfo info =
           SharedFunctionInfo::cast(table.PrimaryValueAt(entry));
-      if (!info.HasBytecodeArray() ||
-          info.GetBytecodeArray(isolate()).IsOld()) {
+      if (!info.HasBytecodeArray()) {
         table.RemoveEntry(entry);
       }
     }

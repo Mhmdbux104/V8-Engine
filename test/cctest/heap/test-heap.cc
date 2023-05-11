@@ -1586,6 +1586,9 @@ void CompilationCacheCachingBehavior(bool retain_script) {
     shared->GetBytecodeArray(CcTest::i_isolate()).EnsureOldForTesting();
   }
 
+  // The first GC flushes the BytecodeArray from the SFI.
+  CcTest::CollectAllGarbage();
+  // The second GC removes the SFI from the compilation cache.
   CcTest::CollectAllGarbage();
 
   {
@@ -1713,13 +1716,10 @@ void CompilationCacheRegeneration(bool retain_root_sfi, bool flush_root_sfi,
     }
   }
 
+  // The first GC performs code flushing.
   CcTest::CollectAllGarbage();
-
-  if (v8_flags.stress_incremental_marking) {
-    // If incremental marking could have started before the bytecode was aged,
-    // then we need a second collection to evict the cache entries.
-    CcTest::CollectAllGarbage();
-  }
+  // The second GC clears the entry from the compilation cache.
+  CcTest::CollectAllGarbage();
 
   // The root SharedFunctionInfo can be retained either by a Global in this
   // function or by the compilation cache.
