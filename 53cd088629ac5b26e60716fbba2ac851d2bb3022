@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80167335_16dc87b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-11T15:47:47Z",
+      "side": 1,
+      "message": "Next big chunk (nearly half of the `byte` uses left). PTAL.",
+      "revId": "53cd088629ac5b26e60716fbba2ac851d2bb3022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
