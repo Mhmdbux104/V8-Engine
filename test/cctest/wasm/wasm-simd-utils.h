@@ -174,6 +174,8 @@ void RunF64x2BinOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
 void RunF64x2CompareOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
                            DoubleCompareOp expected_op);
 
+// TODO(yuhengwei): Add revec test for IGeU, IGeS, INe and IGtU
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
