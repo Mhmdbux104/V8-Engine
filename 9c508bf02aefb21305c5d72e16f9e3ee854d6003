@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e6aeb7_d4a0421e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-05-11T11:43:33Z",
+      "side": 1,
+      "message": "Hello,\nI saw that the cast instructions were not handling strings. So, here is an implementation.\nRegards,\nJérôme",
+      "revId": "9c508bf02aefb21305c5d72e16f9e3ee854d6003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
