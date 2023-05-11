@@ -324,7 +324,10 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
                       : compilation_unit_->zone()->New<KnownNodeAspects>(
                             compilation_unit_->zone())),
       caller_bytecode_offset_(bytecode_offset),
-      catch_block_stack_(zone()) {
+      catch_block_stack_(zone()),
+      to_boolean_values_(zone()),
+      nodes_to_keys_(zone()),
+      predecessor_snapshots_(zone()) {
   memset(merge_states_, 0,
          (bytecode().length() + 1) * sizeof(InterpreterFrameState*));
   // Default construct basic block refs.
@@ -348,6 +351,7 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
 
 void MaglevGraphBuilder::StartPrologue() {
   current_block_ = zone()->New<BasicBlock>(nullptr, zone());
+  to_boolean_values_.StartNewSnapshot();
 }
 
 BasicBlock* MaglevGraphBuilder::EndPrologue() {
@@ -436,6 +440,53 @@ void MaglevGraphBuilder::BuildMergeStates() {
       merge_states_[offset] = MergePointInterpreterFrameState::NewForCatchBlock(
           *compilation_unit_, liveness, offset, context_reg, graph_);
     }
+  }
+}
+
+void MaglevGraphBuilder::UpdateKnownBooleanValues() {
+  // Preparing current Snapshot based on predecessor snapshots
+  predecessor_snapshots_.clear();
+
+  if (!current_block_->is_merge_block()) {
+    BasicBlock* pred = current_block_->predecessor();
+    predecessor_snapshots_.push_back(pred->graph_building_snapshot());
+  } else {
+    int skip_backedge = current_block_->is_loop();
+    for (int i = 0; i < current_block_->predecessor_count() - skip_backedge;
+         i++) {
+      BasicBlock* pred = current_block_->predecessor_at(i);
+      predecessor_snapshots_.push_back(pred->graph_building_snapshot());
+    }
+  }
+
+  auto merge_values = [&](Key key,
+                          base::Vector<const base::Optional<bool>> predecessors)
+      -> base::Optional<bool> {
+    if (!predecessors[0].has_value()) return base::nullopt;
+    bool common_value = predecessors[0].value();
+    for (base::Optional<bool> value : predecessors) {
+      if (!value.has_value()) return base::nullopt;
+      if (value.value() != common_value) return base::nullopt;
+    }
+    return common_value;
+  };
+  to_boolean_values_.StartNewSnapshot(base::VectorOf(predecessor_snapshots_),
+                                      merge_values);
+
+  // Updating the current snapshot if the previous block jumped to here with a
+  // BranchIfToBooleanTrue.
+  if (predecessor_snapshots_.size() != 1) return;
+  BranchIfToBooleanTrue* branch = current_block_->predecessor_at(0)
+                                      ->control_node()
+                                      ->TryCast<BranchIfToBooleanTrue>();
+  if (!branch) return;
+  bool value = branch->if_true() == current_block_;
+  ValueNode* branch_input = branch->condition_input().node();
+  auto key = nodes_to_keys_.find(branch_input);
+  if (key != nodes_to_keys_.end()) {
+    to_boolean_values_.Set(key->second, value);
+  } else {
+    nodes_to_keys_.insert({branch_input, to_boolean_values_.NewKey(value)});
   }
 }
 
@@ -7835,7 +7886,8 @@ void MaglevGraphBuilder::BuildBranchIfUndefined(ValueNode* node,
 }
 
 BasicBlock* MaglevGraphBuilder::BuildSpecializedBranchIfCompareNode(
-    ValueNode* node, BasicBlockRef* true_target, BasicBlockRef* false_target) {
+    ValueNode* node, BasicBlockRef* true_target, BasicBlockRef* false_target,
+    JumpType jump_type) {
   auto make_specialized_branch_if_compare = [&](ValueRepresentation repr,
                                                 ValueNode* cond) {
     // Note that this function (BuildBranchIfToBooleanTrue) generates either a
@@ -7897,6 +7949,24 @@ BasicBlock* MaglevGraphBuilder::BuildSpecializedBranchIfCompareNode(
         return FinishBlock<BranchIfRootConstant>({node}, RootIndex::kTrueValue,
                                                  true_target, false_target);
       }
+      // Checking if we already know the if {node} is true or false
+      auto key = nodes_to_keys_.find(node);
+      if (key != nodes_to_keys_.end()) {
+        base::Optional<bool> val = to_boolean_values_.Get(key->second);
+        if (val.has_value()) {
+          int fallthrough_offset = next_offset();
+          int jump_offset = iterator_.GetJumpTargetOffset();
+          bool is_jump_taken = val.value() == (jump_type == kJumpIfTrue);
+          if (is_jump_taken) {
+            BasicBlock* block = FinishBlock<Jump>({}, true_target);
+            MergeDeadIntoFrameState(fallthrough_offset);
+            MergeIntoFrameState(block, jump_offset);
+          } else {
+            MergeDeadIntoFrameState(jump_offset);
+          }
+          return nullptr;
+        }
+      }
       return FinishBlock<BranchIfToBooleanTrue>({node}, true_target,
                                                 false_target);
     }
@@ -7948,8 +8018,13 @@ void MaglevGraphBuilder::BuildBranchIfToBooleanTrue(ValueNode* node,
       break;
     }
     default:
-      block =
-          BuildSpecializedBranchIfCompareNode(node, true_target, false_target);
+      block = BuildSpecializedBranchIfCompareNode(node, true_target,
+                                                  false_target, jump_type);
+  }
+  if (block == nullptr) {
+    // BuildSpecializedBranchIfCompareNode removed the branch and took care of
+    // wiring frame states & co.
+    return;
   }
 
   MergeIntoFrameState(block, jump_offset);
