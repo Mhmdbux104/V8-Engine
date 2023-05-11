@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4b9d2e_b3ff083b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-11T10:48:27Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "8bf8f1edea7d42db4aac5b9e81b98ff48a2b3a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5edd43c2_edb84c2c",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-11T10:48:27Z",
+      "side": 1,
+      "message": "Contrary to the comment in 1283, this doesn\u0027t find _all_ subtypes, only direct subtypes :-)\nMaybe just add a TODO so we can get back to it later?",
+      "range": {
+        "startLine": 1287,
+        "startChar": 14,
+        "endLine": 1287,
+        "endChar": 70
+      },
+      "revId": "8bf8f1edea7d42db4aac5b9e81b98ff48a2b3a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffdd2b33_eb959000",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2505,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-11T10:48:27Z",
+      "side": 1,
+      "message": "This doesn\u0027t make a whole lot of sense, but I guess fuzzers gonna fuzz...",
+      "range": {
+        "startLine": 2503,
+        "startChar": 6,
+        "endLine": 2505,
+        "endChar": 7
+      },
+      "revId": "8bf8f1edea7d42db4aac5b9e81b98ff48a2b3a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de20f464_82f500b6",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2846,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-11T10:48:27Z",
+      "side": 1,
+      "message": "nit: indentation\n\nAlso, `()` around the `%` expression please, for clarity.",
+      "range": {
+        "startLine": 2843,
+        "startChar": 8,
+        "endLine": 2846,
+        "endChar": 63
+      },
+      "revId": "8bf8f1edea7d42db4aac5b9e81b98ff48a2b3a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
