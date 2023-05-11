@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1c7df15_6e74d47a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-05-11T11:27:27Z",
+      "side": 1,
+      "message": "I ran x64/arm64 pinpoint jobs, but I didn\u0027t see obvious perf impact:\nhttps://pinpoint-dot-chromeperf.appspot.com/job/10ed0ac5260000\nhttps://pinpoint-dot-chromeperf.appspot.com/job/10ec1829260000\n\nBut given that we have more candidates that can do similar thing, there might be some improvement when most of them are optimized.",
+      "parentUuid": "1209f0f1_81c54abf",
+      "revId": "d4ffd9d7308c4199b9f1c25638312cc0b0d80686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3c100d1_36285742",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 4

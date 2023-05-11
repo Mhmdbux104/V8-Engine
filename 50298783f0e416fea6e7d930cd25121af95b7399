@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7f3230da_dff14ad2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-05-11T11:27:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0295f8d_2d572740",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "50298783f0e416fea6e7d930cd25121af95b7399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "29735c76_d7ca2809",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 10
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "705478d3_adae97f3",
+        "filename": "src/builtins/builtins-call-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-05-11T11:27:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc3c1538_24f4ed0f",
+      "revId": "50298783f0e416fea6e7d930cd25121af95b7399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0904b1b8_d6451a5b",
@@ -71,6 +113,24 @@
       "writtenOn": "2023-05-10T13:17:54Z",
       "side": 1,
       "message": "Nice!",
+      "revId": "50298783f0e416fea6e7d930cd25121af95b7399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b90a0b70_10e04aae",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-05-11T11:27:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0904b1b8_d6451a5b",
       "revId": "50298783f0e416fea6e7d930cd25121af95b7399",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "653c71d7_93351735",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-05-11T11:27:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c962689_5e3c58e4",
+      "revId": "50298783f0e416fea6e7d930cd25121af95b7399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbacba04_8866f47c",
@@ -105,6 +183,24 @@
       "writtenOn": "2023-05-10T13:17:54Z",
       "side": 1,
       "message": "Please drop this outdated comment.",
+      "revId": "50298783f0e416fea6e7d930cd25121af95b7399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bdf404a_9ffc5b80",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-05-11T11:27:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbacba04_8866f47c",
       "revId": "50298783f0e416fea6e7d930cd25121af95b7399",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -128,6 +224,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0de362d_5bf272bd",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-05-11T11:27:27Z",
+      "side": 1,
+      "message": "Yes, I made the number-like and length-like Smi to use `PositiveSmiUntag` in this patchset. But actually we can do more:\n1) Some of the index-like Smis are also always positive.\n2) We can use `SmiToInt32` in most of the cases to reduce 64-bit operations.\n3) We might need to re-consider introducing `Word32ShrShiftOutZero` due to the increasing use of `PositiveSmiUntag`.\n4) Implement `PositiveSmiUntag` in Turbofan\u0027s JIT compilation pipeline.",
+      "parentUuid": "f95c8759_7c708aac",
+      "revId": "50298783f0e416fea6e7d930cd25121af95b7399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb6b991e_6cdc19a0",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 10
@@ -139,6 +253,24 @@
       "writtenOn": "2023-05-10T13:17:54Z",
       "side": 1,
       "message": "It seems that there\u0027s no benefit in having these two separate ToWord32 versions rather than for implementing a `LoadAndUntagPositiveSmiObjectField`, especially given that we have to do either Sar or Shr anyway. \nI think it would be cleaner to implement `LoadAndUntagPositiveSmiObjectField` with respective checks separately and leave `LoadAndUntagToWord32ObjectField` as is.\n\nIt\u0027s nice that we don\u0027t have to add the \"bitfield\" version for IntPtrT variant.",
+      "revId": "50298783f0e416fea6e7d930cd25121af95b7399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7d7659_9e3a9764",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-05-11T11:27:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb6b991e_6cdc19a0",
       "revId": "50298783f0e416fea6e7d930cd25121af95b7399",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
