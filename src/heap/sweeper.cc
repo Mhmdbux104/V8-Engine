@@ -1133,8 +1133,9 @@ void Sweeper::AddPage(AllocationSpace space, Page* page,
 void Sweeper::AddNewSpacePage(Page* page, AccessMode mutex_mode) {
   DCHECK_EQ(NEW_SPACE, page->owner_identity());
   size_t live_bytes = marking_state_->live_bytes(page);
-  heap_->IncrementNewSpaceSurvivingObjectSize(live_bytes);
-  heap_->IncrementYoungSurvivorsCounter(live_bytes);
+  size_t wasted_bytes = page->wasted_memory();
+  heap_->IncrementNewSpaceSurvivingObjectSize(live_bytes + wasted_bytes);
+  heap_->IncrementYoungSurvivorsCounter(live_bytes + wasted_bytes);
   AddPageImpl(NEW_SPACE, page, AddPageMode::REGULAR, mutex_mode);
 }
 
@@ -1145,9 +1146,10 @@ void Sweeper::AddPromotedPageForIteration(MemoryChunk* chunk) {
   DCHECK_IMPLIES(v8_flags.concurrent_sweeping,
                  !minor_sweeping_state_.HasValidJob());
   size_t live_bytes = marking_state_->live_bytes(chunk);
+  size_t wasted_bytes = chunk->wasted_memory();
   DCHECK_GE(chunk->area_size(), live_bytes);
-  heap_->IncrementPromotedObjectsSize(live_bytes);
-  heap_->IncrementYoungSurvivorsCounter(live_bytes);
+  heap_->IncrementPromotedObjectsSize(live_bytes + wasted_bytes);
+  heap_->IncrementYoungSurvivorsCounter(live_bytes + wasted_bytes);
 #if DEBUG
   if (!chunk->IsLargePage()) {
     static_cast<Page*>(chunk)->ForAllFreeListCategories(
