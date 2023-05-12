@@ -570,6 +570,26 @@ void Map::MapVerify(Isolate* isolate) {
         CHECK(has_shared_array_elements());
       }
     }
+
+    if (!isolate->bootstrapper()->IsActive() && IsJSFunctionMap()) {
+      Object maybe_constructor = constructor_or_back_pointer();
+      // It's not a back pointer but a constructor.
+      if (!maybe_constructor.IsMap()) {
+        // Constructor field might still contain a tuple if this map used to
+        // have non-instance prototype earlier.
+        CHECK_IMPLIES(has_non_instance_prototype(),
+                      maybe_constructor.IsTuple2());
+        if (maybe_constructor.IsTuple2()) {
+          Tuple2 tuple = Tuple2::cast(maybe_constructor);
+          // Check the {constructor, non-instance_prototype} pair is there.
+          CHECK(tuple.value1().IsJSFunction());
+          CHECK(!tuple.value2().IsJSReceiver());
+        } else {
+          DCHECK(maybe_constructor.IsJSFunction() ||
+                 maybe_constructor.IsFunctionTemplateInfo());
+        }
+      }
+    }
   }
 
   if (!may_have_interesting_symbols()) {
