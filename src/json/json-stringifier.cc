@@ -521,6 +521,16 @@ Handle<String> JsonStringifier::ConstructCircularStructureErrorMessage(
   return result;
 }
 
+bool MayHaveInterestingSymbol(Isolate* isolate, JSReceiver object) {
+  for (PrototypeIterator iter(isolate, object, kStartAtReceiver);
+       !iter.IsAtEnd(); iter.Advance()) {
+    if (!iter.GetCurrent().IsHeapObject() || iter.GetCurrent().IsJSProxy() ||
+        iter.GetCurrent().map().may_have_interesting_properties())
+      return true;
+  }
+  return false;
+}
+
 template <bool deferred_string_key>
 JsonStringifier::Result JsonStringifier::Serialize_(Handle<Object> object,
                                                     bool comma,
@@ -536,7 +546,9 @@ JsonStringifier::Result JsonStringifier::Serialize_(Handle<Object> object,
   if (!object->IsSmi()) {
     InstanceType instance_type =
         HeapObject::cast(*object).map(cage_base).instance_type();
-    if (InstanceTypeChecker::IsJSReceiver(instance_type) ||
+    if ((InstanceTypeChecker::IsJSReceiver(instance_type) &&
+         (InstanceTypeChecker::IsJSProxy(instance_type) ||
+          MayHaveInterestingSymbol(isolate_, JSReceiver::cast(*object)))) ||
         InstanceTypeChecker::IsBigInt(instance_type)) {
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate_, object, ApplyToJsonFunction(object, key), EXCEPTION);
