@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a3eb99f_7a7c9dc5",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-12T09:03:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee417a8d_b7680138",
+      "range": {
+        "startLine": 883,
+        "startChar": 18,
+        "endLine": 883,
+        "endChar": 24
+      },
+      "revId": "1396996b219684d9839cbae0153bd57972bf9a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3fd9792_76c41ee3",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-05-11T17:38:02Z",
       "side": 1,
       "message": "Considering that `data` is limited, a `uint8_t` would probably be more than enough, here and in the other `br_*` instructions.",
+      "range": {
+        "startLine": 383,
+        "startChar": 44,
+        "endLine": 383,
+        "endChar": 52
+      },
+      "revId": "1396996b219684d9839cbae0153bd57972bf9a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21984fcd_4778e9ed",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-12T09:03:31Z",
+      "side": 1,
+      "message": "Yes, I realized that later on, it\u0027s already part of a branch with some follow-ups, so I\u0027ll just resolve it here and you\u0027ll see it in the next CL. 😊",
+      "parentUuid": "a3fd9792_76c41ee3",
       "range": {
         "startLine": 383,
         "startChar": 44,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbae6a9f_b241d4ed",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-12T09:03:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac1887a9_be71eb65",
+      "range": {
+        "startLine": 899,
+        "startChar": 64,
+        "endLine": 899,
+        "endChar": 75
+      },
+      "revId": "1396996b219684d9839cbae0153bd57972bf9a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9757f325_175057d7",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-05-11T17:38:02Z",
       "side": 1,
       "message": "This generates two random 32-bit integers, which will be added to determine the last used element in a segment whose random size is capped to 10 entries, so if my math is right this has an approximately 0.0000000000000000018% chance of *not* trapping when it\u0027s executed :-)\n\nIn the interest of fuzzing, it\u0027s probably a good idea to not cap generated offset/length values to guaranteed-valid values, but it\u0027s probably also a good idea to make it more likely to generate valid values than invalid values.\n\nI guess I\u0027m fine with a `TODO` and future follow-up.",
+      "range": {
+        "startLine": 916,
+        "startChar": 12,
+        "endLine": 916,
+        "endChar": 65
+      },
+      "revId": "1396996b219684d9839cbae0153bd57972bf9a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d4a9f3_27795d1b",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-12T09:03:31Z",
+      "side": 1,
+      "message": "Yes, makes sense. Anyways we might be better off to choose some predefined values in most cases as it will also be cheaper in terms of random bytes used.\nSince I realized that the maximum is 512 bytes (if the input is larger, the fuzzer just doesn\u0027t fuzz anything at all), we often spend many of these bytes for creating 64 bit integers for global initializers and similar stuff.",
+      "parentUuid": "9757f325_175057d7",
       "range": {
         "startLine": 916,
         "startChar": 12,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dff3f7b3_ae712ede",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-12T09:03:31Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "cda75bd2_051407af",
+      "range": {
+        "startLine": 923,
+        "startChar": 10,
+        "endLine": 925,
+        "endChar": 25
+      },
+      "revId": "1396996b219684d9839cbae0153bd57972bf9a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72629b6b_a9ecfbda",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-05-11T17:38:02Z",
       "side": 1,
       "message": "Why not generate a data segment on the fly, like you do for element segments above?",
+      "range": {
+        "startLine": 929,
+        "startChar": 14,
+        "endLine": 929,
+        "endChar": 57
+      },
+      "revId": "1396996b219684d9839cbae0153bd57972bf9a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63dfd809_6250543d",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-12T09:03:31Z",
+      "side": 1,
+      "message": "Done. I still kept the eager generation, so that there is also the chance of having passive data segments that are completely unused.",
+      "parentUuid": "72629b6b_a9ecfbda",
       "range": {
         "startLine": 929,
         "startChar": 14,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34b6642f_b7747efc",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-12T09:03:31Z",
+      "side": 1,
+      "message": "Yes, I have a todo for the offsets now. I\u0027ll also think about the limits, however, random bytes are precious, so generating large sets of data is expensive (my plan is to just initialize it with non-random data).",
+      "parentUuid": "4b0c808f_86ce3340",
+      "range": {
+        "startLine": 933,
+        "startChar": 12,
+        "endLine": 933,
+        "endChar": 65
+      },
+      "revId": "1396996b219684d9839cbae0153bd57972bf9a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11a8b392_7b88d7da",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-05-11T17:38:02Z",
       "side": 1,
       "message": "nit: could use the `ZoneVector(size_t size, Zone* zone)` constructor instead.",
+      "range": {
+        "startLine": 3009,
+        "startChar": 6,
+        "endLine": 3009,
+        "endChar": 26
+      },
+      "revId": "1396996b219684d9839cbae0153bd57972bf9a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "885bd9c0_5fb012e4",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3009,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-12T09:03:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11a8b392_7b88d7da",
       "range": {
         "startLine": 3009,
         "startChar": 6,
