@@ -22,6 +22,30 @@
       },
       "revId": "7d87f54e09ce45618e619eb01fd7d8120c6a3c7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3267db7_f2e4aee8",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1572942
+      },
+      "writtenOn": "2023-05-12T02:30:39Z",
+      "side": 1,
+      "message": "Done. Thanks for pointing out this mistake.",
+      "parentUuid": "bf0fbae4_6fe39ead",
+      "range": {
+        "startLine": 1566,
+        "startChar": 0,
+        "endLine": 1569,
+        "endChar": 53
+      },
+      "revId": "7d87f54e09ce45618e619eb01fd7d8120c6a3c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
