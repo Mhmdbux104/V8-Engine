@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6011b15_eee1c27e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2023-05-12T09:08:05Z",
+      "side": 1,
+      "message": "Hi Thibaud, this patch adds a check to avoid run revectorize when the avx/avx2 are explicitly disabled. PTAL. Thanks!",
+      "revId": "66efc2ac7c396f453b4f450a8ec613c4a05af040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
