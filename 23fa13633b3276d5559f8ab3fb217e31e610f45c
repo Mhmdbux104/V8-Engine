@@ -16,6 +16,23 @@
       "message": "Skipped more limits tests now; needs another review -\u003e PTAL.",
       "revId": "23fa13633b3276d5559f8ab3fb217e31e610f45c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee46385b_8ce744d4",
+        "filename": "test/wasm-js/wasm-js.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-05-12T08:57:54Z",
+      "side": 1,
+      "message": "Does wpt/limits exist now? should it also be skipped?",
+      "revId": "23fa13633b3276d5559f8ab3fb217e31e610f45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
