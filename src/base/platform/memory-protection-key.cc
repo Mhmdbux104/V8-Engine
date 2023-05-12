@@ -42,14 +42,10 @@ namespace v8 {
 namespace base {
 
 namespace {
-using pkey_alloc_t = int (*)(unsigned, unsigned);
-using pkey_free_t = int (*)(int);
 using pkey_mprotect_t = int (*)(void*, size_t, int, int);
 using pkey_get_t = int (*)(int);
 using pkey_set_t = int (*)(int, unsigned);
 
-pkey_alloc_t pkey_alloc = nullptr;
-pkey_free_t pkey_free = nullptr;
 pkey_mprotect_t pkey_mprotect = nullptr;
 pkey_get_t pkey_get = nullptr;
 pkey_set_t pkey_set = nullptr;
@@ -65,6 +61,8 @@ int GetProtectionFromMemoryPermission(PageAllocator::Permission permission) {
   switch (permission) {
     case PageAllocator::kNoAccess:
       return PROT_NONE;
+    case PageAllocator::kRead:
+      return PROT_READ;
     case PageAllocator::kReadWrite:
       return PROT_READ | PROT_WRITE;
     case PageAllocator::kReadWriteExecute:
@@ -103,18 +101,11 @@ void MemoryProtectionKey::InitializeMemoryProtectionKeySupport() {
   if (!kernel_has_pkru_fix) return;
 
   // Try to find the pkey functions in glibc.
-  void* pkey_alloc_ptr = dlsym(RTLD_DEFAULT, "pkey_alloc");
-  if (!pkey_alloc_ptr) return;
-
-  // If {pkey_alloc} is available, the others must also be available.
-  void* pkey_free_ptr = dlsym(RTLD_DEFAULT, "pkey_free");
   void* pkey_mprotect_ptr = dlsym(RTLD_DEFAULT, "pkey_mprotect");
   void* pkey_get_ptr = dlsym(RTLD_DEFAULT, "pkey_get");
   void* pkey_set_ptr = dlsym(RTLD_DEFAULT, "pkey_set");
-  CHECK(pkey_free_ptr && pkey_mprotect_ptr && pkey_get_ptr && pkey_set_ptr);
+  CHECK(pkey_mprotect_ptr && pkey_get_ptr && pkey_set_ptr);
 
-  pkey_alloc = reinterpret_cast<pkey_alloc_t>(pkey_alloc_ptr);
-  pkey_free = reinterpret_cast<pkey_free_t>(pkey_free_ptr);
   pkey_mprotect = reinterpret_cast<pkey_mprotect_t>(pkey_mprotect_ptr);
   pkey_get = reinterpret_cast<pkey_get_t>(pkey_get_ptr);
   pkey_set = reinterpret_cast<pkey_set_t>(pkey_set_ptr);
@@ -133,36 +124,6 @@ void MemoryProtectionKey::InitializeMemoryProtectionKeySupport() {
 // An alternative would be to not rely on glibc and instead implement PKEY
 // directly on top of Linux syscalls + inline asm, but that is quite some low-
 // level code (probably in the order of 100 lines).
-// static
-DISABLE_CFI_ICALL
-int MemoryProtectionKey::AllocateKey() {
-  DCHECK(pkey_api_initialized);
-  if (!pkey_alloc) return kNoMemoryProtectionKey;
-
-  // If there is support in glibc, try to allocate a new key.
-  // This might still return -1, e.g., because the kernel does not support
-  // PKU or because there is no more key available.
-  // Different reasons for why {pkey_alloc()} failed could be checked with
-  // errno, e.g., EINVAL vs ENOSPC vs ENOSYS. See manpages and glibc manual
-  // (the latter is the authorative source):
-  // https://www.gnu.org/software/libc/manual/html_mono/libc.html#Memory-Protection-Keys
-  static_assert(kNoMemoryProtectionKey == -1);
-  return pkey_alloc(/* flags, unused */ 0, kDisableAccess);
-}
-
-// static
-DISABLE_CFI_ICALL
-void MemoryProtectionKey::FreeKey(int key) {
-  DCHECK(pkey_api_initialized);
-  // Only free the key if one was allocated.
-  if (key == kNoMemoryProtectionKey) return;
-
-  // On platforms without PKU support, we should have already returned because
-  // the key must be {kNoMemoryProtectionKey}.
-  DCHECK_NOT_NULL(pkey_free);
-  CHECK_EQ(/* success */ 0, pkey_free(key));
-}
-
 // static
 DISABLE_CFI_ICALL
 bool MemoryProtectionKey::SetPermissionsAndKey(
