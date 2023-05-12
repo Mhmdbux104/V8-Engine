@@ -528,9 +528,9 @@
 }], # third_party_heap
 
 ##############################################################################
-['tsan and not concurrent_marking', {
+['tsan and not v8_enable_concurrent_marking', {
   'cpu-profiler/coverage-block': [SKIP],
-}],  # tsan and not concurrent_marking
+}],  # tsan and not v8_enable_concurrent_marking
 
 ##############################################################################
 ['no_i18n == True', {

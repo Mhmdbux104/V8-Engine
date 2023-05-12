@@ -25,21 +25,21 @@ class BuildConfig(object):
     self.cfi_vptr = build_config['is_cfi']
     self.code_comments = build_config['v8_code_comments']
     self.component_build = build_config['is_component_build']
-    self.concurrent_marking = build_config['v8_enable_concurrent_marking']
-    self.conservative_stack_scanning = build_config[
+    self.v8_enable_concurrent_marking = build_config['v8_enable_concurrent_marking']
+    self.v8_enable_conservative_stack_scanning = build_config[
         'v8_enable_conservative_stack_scanning']
-    self.control_flow_integrity = build_config['v8_control_flow_integrity']
+    self.v8_control_flow_integrity = build_config['v8_control_flow_integrity']
     self.dcheck_always_on = build_config['dcheck_always_on']
-    self.debug_code = build_config['v8_enable_debug_code']
-    self.dict_property_const_tracking = build_config[
+    self.v8_enable_debug_code = build_config['v8_enable_debug_code']
+    self.v8_dict_property_const_tracking = build_config[
         'v8_dict_property_const_tracking']
     self.direct_local = build_config['v8_enable_direct_local']
     self.disassembler = build_config['v8_enable_disassembler']
     self.gdbjit = build_config['v8_enable_gdbjit']
     self.is_android = build_config['is_android']
     self.is_clang = build_config['is_clang']
-    self.is_clang_coverage = build_config['is_clang_coverage']
-    self.is_debug = build_config['is_debug']
+    self.use_clang_coverage = build_config['use_clang_coverage']
+    self.v8_enable_debugging_features = build_config['v8_enable_debugging_features']
     self.is_DEBUG_defined = build_config['is_DEBUG_defined']
     self.is_full_debug = build_config['is_full_debug']
     self.is_ios = build_config['is_ios']
@@ -63,7 +63,7 @@ class BuildConfig(object):
     self.turbofan = build_config['v8_enable_turbofan']
     # TODO(machenbach): We only have ubsan not ubsan_vptr.
     self.ubsan_vptr = build_config['is_ubsan_vptr']
-    self.verify_csa = build_config['v8_enable_verify_csa']
+    self.v8_enable_verify_csa = build_config['v8_enable_verify_csa']
     self.verify_heap = build_config['v8_enable_verify_heap']
     self.webassembly = build_config['v8_enable_webassembly']
     self.write_barriers = not build_config['v8_disable_write_barriers']
@@ -154,11 +154,11 @@ class BuildConfig(object):
         'code_comments',
         'control_flow_integrity',
         'dcheck_always_on',
-        'debug_code',
+        'v8_enable_debug_code',
         'dict_property_const_tracking',
         'disassembler',
         'gdbjit',
-        'is_debug',
+        'v8_enable_debugging_features',
         'is_DEBUG_defined',
         'jitless_build_mode',
         'lite_mode',
@@ -174,7 +174,7 @@ class BuildConfig(object):
         'tsan',
         'turbofan',
         'ubsan_vptr',
-        'verify_csa',
+        'v8_enable_verify_csa',
         'verify_heap',
         'webassembly',
     ]

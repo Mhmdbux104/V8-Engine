@@ -1990,10 +1990,10 @@
 }], # variant == stress_maglev or variant == stress_maglev_future
 
 ##############################################################################
-['is_clang_coverage and mode == debug', {
+['use_clang_coverage and mode == debug', {
   # Too slow tests.
   'asm/poppler/poppler': [SKIP],
   'wasm/shared-memory-worker-gc': [SKIP],
-}],  # 'is_clang_coverage and mode == debug'
+}],  # 'use_clang_coverage and mode == debug'
 
 ]

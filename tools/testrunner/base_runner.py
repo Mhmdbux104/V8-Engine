@@ -398,7 +398,7 @@ class BaseTestRunner(object):
     )
 
   def _process_default_options(self):
-    if self.build_config.is_debug:
+    if self.build_config.v8_enable_debugging_features:
       self.mode_options = self._custom_debug_mode()
     elif self.build_config.dcheck_always_on:
       self.mode_options = TRY_RELEASE_MODE
@@ -557,18 +557,18 @@ class BaseTestRunner(object):
             self.build_config.code_comments,
         "component_build":
             self.build_config.component_build,
-        "conservative_stack_scanning":
-            self.build_config.conservative_stack_scanning,
-        "control_flow_integrity":
-            self.build_config.control_flow_integrity,
-        "concurrent_marking":
-            self.build_config.concurrent_marking,
+        "v8_enable_conservative_stack_scanning":
+            self.build_config.v8_enable_conservative_stack_scanning,
+        "v8_control_flow_integrity":
+            self.build_config.v8_control_flow_integrity,
+        "v8_enable_concurrent_marking":
+            self.build_config.v8_enable_concurrent_marking,
         "single_generation":
             self.build_config.single_generation,
         "dcheck_always_on":
             self.build_config.dcheck_always_on,
-        "debug_code":
-            self.build_config.debug_code,
+        "v8_enable_debug_code":
+            self.build_config.v8_enable_debug_code,
         "deopt_fuzzer":
             False,
         "direct_local":
@@ -596,10 +596,10 @@ class BaseTestRunner(object):
             self.options.isolates,
         "is_clang":
             self.build_config.is_clang,
-        "is_clang_coverage":
-            self.build_config.is_clang_coverage,
-        "is_debug":
-            self.build_config.is_debug,
+        "use_clang_coverage":
+            self.build_config.use_clang_coverage,
+        "v8_enable_debugging_features":
+            self.build_config.v8_enable_debugging_features,
         "is_DEBUG_defined":
             self.build_config.is_DEBUG_defined,
         "is_full_debug":
@@ -643,8 +643,8 @@ class BaseTestRunner(object):
             self.build_config.tsan,
         "ubsan_vptr":
             self.build_config.ubsan_vptr,
-        "verify_csa":
-            self.build_config.verify_csa,
+        "v8_enable_verify_csa":
+            self.build_config.v8_enable_verify_csa,
         "verify_heap":
             self.build_config.verify_heap,
         "lite_mode":
