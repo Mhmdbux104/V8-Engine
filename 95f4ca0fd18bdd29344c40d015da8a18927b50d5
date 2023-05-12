@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2417ca2_6357b061",
+        "filename": "src/base/platform/memory-protection-key.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-12T13:50:47Z",
+      "side": 0,
+      "message": "Don\u0027t we support glibc before 2.27 any more?\nIf so, do we still need the `dlsym` lookup, or can we just call the functions directly (and statically require glibc 2.27)?",
+      "revId": "95f4ca0fd18bdd29344c40d015da8a18927b50d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

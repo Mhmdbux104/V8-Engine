@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b14a2b2b_871ac2d1",
+        "filename": "src/base/platform/memory-protection-key.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-12T13:50:47Z",
+      "side": 1,
+      "message": "Please update this comment to also mention read access.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 44
+      },
+      "revId": "a427723a9fae04bb888fc34af85ec84710d385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61b3468c_c4d790fc",
+        "filename": "src/base/platform/memory-protection-key.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-12T13:50:47Z",
+      "side": 1,
+      "message": "I\u0027d suggest to remove this outdated and vague TODO.",
+      "revId": "a427723a9fae04bb888fc34af85ec84710d385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93b380ac_41218f8f",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-12T13:50:47Z",
+      "side": 1,
+      "message": "Should we really support this, or should we expect embedder to provide a default allocator if they don\u0027t want to override this?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 3
+      },
+      "revId": "a427723a9fae04bb888fc34af85ec84710d385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a5a8f8_4c0c9266",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-12T13:50:47Z",
+      "side": 1,
+      "message": "Can we crash in this case instead of silently returning? Or at least add a sample to some histogram?",
+      "revId": "a427723a9fae04bb888fc34af85ec84710d385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1499e823_e59e4ac3",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-12T13:50:47Z",
+      "side": 1,
+      "message": "Should we put the `alignas` specifier to the struct then, and not to the definition of the global field? It would be closer to this comment then.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 24
+      },
+      "revId": "a427723a9fae04bb888fc34af85ec84710d385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8beb6617_c7f95dcd",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-12T13:50:47Z",
+      "side": 1,
+      "message": "If we specify an alignment on the struct, doesn\u0027t it automatically get padding then?",
+      "revId": "a427723a9fae04bb888fc34af85ec84710d385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
