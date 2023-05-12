@@ -219,7 +219,7 @@ class StandardTestRunner(base_runner.BaseTestRunner):
         raise base_runner.TestRunnerError()
     CheckTestMode('slow test', self.options.slow_tests)
     CheckTestMode('pass|fail test', self.options.pass_fail_tests)
-    if self.build_config.no_i18n:
+    if not self.build_config.i18n:
       base_runner.TEST_MAP['bot_default'].remove('intl')
       base_runner.TEST_MAP['default'].remove('intl')
       # TODO(machenbach): uncomment after infra side lands.
