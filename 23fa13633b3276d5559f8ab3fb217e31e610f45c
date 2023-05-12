@@ -33,6 +33,24 @@
       "message": "Does wpt/limits exist now? should it also be skipped?",
       "revId": "23fa13633b3276d5559f8ab3fb217e31e610f45c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf9de1d_8abbb22f",
+        "filename": "test/wasm-js/wasm-js.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-12T09:10:07Z",
+      "side": 1,
+      "message": "No, does not exist.",
+      "parentUuid": "ee46385b_8ce744d4",
+      "revId": "23fa13633b3276d5559f8ab3fb217e31e610f45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
