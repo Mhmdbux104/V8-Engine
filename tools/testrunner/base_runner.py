@@ -398,7 +398,7 @@ class BaseTestRunner(object):
     )
 
   def _process_default_options(self):
-    if self.build_config.is_debug:
+    if self.build_config.v8_enable_debugging_features:
       self.mode_options = self._custom_debug_mode()
     elif self.build_config.dcheck_always_on:
       self.mode_options = TRY_RELEASE_MODE
@@ -596,10 +596,10 @@ class BaseTestRunner(object):
             self.options.isolates,
         "is_clang":
             self.build_config.is_clang,
-        "is_clang_coverage":
-            self.build_config.is_clang_coverage,
-        "is_debug":
-            self.build_config.is_debug,
+        "use_clang_coverage":
+            self.build_config.use_clang_coverage,
+        "v8_enable_debugging_features":
+            self.build_config.v8_enable_debugging_features,
         "is_DEBUG_defined":
             self.build_config.is_DEBUG_defined,
         "is_full_debug":
