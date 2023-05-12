@@ -289,6 +289,8 @@ void FinalizeGCIfRunning(Isolate* isolate) {
   auto* heap = isolate->heap();
   if (heap->incremental_marking()->IsMarking()) {
     heap->CollectGarbage(OLD_SPACE, GarbageCollectionReason::kTesting);
+  }
+  if (heap->sweeping_in_progress()) {
     heap->CompleteSweepingFull();
   }
 }
