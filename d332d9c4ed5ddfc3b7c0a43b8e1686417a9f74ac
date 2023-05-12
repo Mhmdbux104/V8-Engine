@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe62474_b5cb4dff",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7035,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-05-12T17:28:21Z",
+      "side": 1,
+      "message": "Probably just IsHoleMap(map), similar to IsHeapNumberMap?",
+      "revId": "d332d9c4ed5ddfc3b7c0a43b8e1686417a9f74ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

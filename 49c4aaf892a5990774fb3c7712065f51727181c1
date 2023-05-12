@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5577e4fe_f722eab3",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-05-12T17:28:21Z",
+      "side": 1,
+      "message": "I don\u0027t think we\u0027ll go down here if they aren\u0027t SpecialJSReceiver; but I guess once we make it so it\u0027ll work. We\u0027d need to make it compatible with actually doing access checks though... :) Possibly manually check for hole-like things on the MayAccess.. paths.",
+      "parentUuid": "428c31f4_a149a7e8",
+      "revId": "49c4aaf892a5990774fb3c7712065f51727181c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c2aa8d0_55eb7303",
         "filename": "src/objects/hole.h",
         "patchSetId": 4
