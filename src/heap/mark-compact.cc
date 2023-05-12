@@ -4,6 +4,7 @@
 
 #include "src/heap/mark-compact.h"
 
+#include <cstdint>
 #include <memory>
 #include <unordered_map>
 #include <unordered_set>
@@ -6199,6 +6200,25 @@ void MinorMarkCompactCollector::TraceFragmentation() {
                free_bytes_of_class[3]);
 }
 
+namespace {
+void CheckStableLiveBytesForPage(Page* p, intptr_t live_bytes) {
+  if ((live_bytes + p->wasted_memory()) <
+      (v8_flags.minor_mc_stable_live_bytes_min_threshold *
+       MemoryChunkLayout::AllocatableMemoryInDataPage() / 100))
+    return;
+  intptr_t previous_live_bytes = p->LiveBytesOnLastGC();
+  if (previous_live_bytes == 0) return;
+  intptr_t live_bytes_diff = std::abs(live_bytes - previous_live_bytes);
+  intptr_t live_bytes_diff_ratio = 100 * live_bytes_diff / previous_live_bytes;
+  if (live_bytes_diff_ratio >
+      v8_flags.minor_mc_stable_live_bytes_ratio_max_threshold)
+    return;
+  // If live bytes on a page across GCs is stable, stop allocating on the
+  // page so that it will be promoted on the next GC.
+  p->SetFlag(Page::NEVER_ALLOCATE_ON_PAGE);
+}
+}  // namespace
+
 bool MinorMarkCompactCollector::StartSweepNewSpace() {
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_SWEEP_NEW);
   PagedSpaceForNewSpace* paged_space = heap()->paged_new_space()->paged_space();
@@ -6234,6 +6254,7 @@ bool MinorMarkCompactCollector::StartSweepNewSpace() {
       has_promoted_pages = true;
       sweeper()->AddPromotedPageForIteration(p);
     } else {
+      CheckStableLiveBytesForPage(p, live_bytes_on_page);
       // Page is not promoted. Sweep it instead.
       sweeper()->AddNewSpacePage(p);
       will_be_swept++;

@@ -643,6 +643,11 @@ DEFINE_INT(minor_mc_page_promotion_threshold, 50,
 DEFINE_INT(minor_mc_page_promotion_max_lab_threshold, 30,
            "max percentage of labs out of a page to still be considered for "
            "page promotion")
+DEFINE_INT(minor_mc_stable_live_bytes_min_threshold, 25,
+           "minimum live bytes on a page to apply stable live bytes heuristic")
+DEFINE_INT(minor_mc_stable_live_bytes_ratio_max_threshold, 5,
+           "max diff percentage out of live bytes on a page to still consider "
+           "live bytes as stable")
 DEFINE_BOOL(minor_mc_shortcut_strings, false,
             "short cut strings during marking")
 DEFINE_BOOL(trace_page_promotions, false, "trace page promotion decisions")
