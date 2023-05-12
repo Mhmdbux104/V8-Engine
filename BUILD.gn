@@ -1943,6 +1943,7 @@ torque_files = [
   "src/objects/module.tq",
   "src/objects/name.tq",
   "src/objects/oddball.tq",
+  "src/objects/hole.tq",
   "src/objects/ordered-hash-table.tq",
   "src/objects/primitive-heap-object.tq",
   "src/objects/promise.tq",

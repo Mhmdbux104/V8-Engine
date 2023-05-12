@@ -193,6 +193,8 @@ Type::bitset BitsetType::Lub(MapRefLike map, JSHeapBroker* broker) {
           return kOtherInternal;
       }
       UNREACHABLE();
+    case HOLE_TYPE:
+      return kHole;
     case HEAP_NUMBER_TYPE:
       return kNumber;
     case JS_ARRAY_ITERATOR_PROTOTYPE_TYPE:
