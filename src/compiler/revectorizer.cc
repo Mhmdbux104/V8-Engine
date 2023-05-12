@@ -425,6 +425,55 @@ PackNode* SLPTree::BuildTree(const ZoneVector<Node*>& roots) {
   return root_;
 }
 
+#define SIMPLE_SIMD_OP(V)  \
+  V(F64x2Add, F64x4Add)    \
+  V(F32x4Add, F32x8Add)    \
+  V(I64x2Add, I64x4Add)    \
+  V(I32x4Add, I32x8Add)    \
+  V(I16x8Add, I16x16Add)   \
+  V(I8x16Add, I8x32Add)    \
+  V(F64x2Sub, F64x4Sub)    \
+  V(F32x4Sub, F32x8Sub)    \
+  V(I64x2Sub, I64x4Sub)    \
+  V(I32x4Sub, I32x8Sub)    \
+  V(I16x8Sub, I16x16Sub)   \
+  V(I8x16Sub, I8x32Sub)    \
+  V(F64x2Mul, F64x4Mul)    \
+  V(F32x4Mul, F32x8Mul)    \
+  V(I64x2Mul, I64x4Mul)    \
+  V(I32x4Mul, I32x8Mul)    \
+  V(I16x8Mul, I16x16Mul)   \
+  V(F64x2Div, F64x4Div)    \
+  V(F32x4Div, F32x8Div)    \
+  V(F64x2Eq, F64x4Eq)      \
+  V(F32x4Eq, F32x8Eq)      \
+  V(I64x2Eq, I64x4Eq)      \
+  V(I32x4Eq, I32x8Eq)      \
+  V(I16x8Eq, I16x16Eq)     \
+  V(I8x16Eq, I8x32Eq)      \
+  V(F64x2Ne, F64x4Ne)      \
+  V(F32x4Ne, F32x8Ne)      \
+  V(I64x2GtS, I64x4GtS)    \
+  V(I32x4GtS, I32x8GtS)    \
+  V(I16x8GtS, I16x16GtS)   \
+  V(I8x16GtS, I8x32GtS)    \
+  V(F64x2Lt, F64x4Lt)      \
+  V(F32x4Lt, F32x8Lt)      \
+  V(F64x2Le, F64x4Le)      \
+  V(F32x4Le, F32x8Le)      \
+  V(I32x4MinS, I32x8MinS)  \
+  V(I16x8MinS, I16x16MinS) \
+  V(I8x16MinS, I8x32MinS)  \
+  V(I32x4MinU, I32x8MinU)  \
+  V(I16x8MinU, I16x16MinU) \
+  V(I8x16MinU, I8x32MinU)  \
+  V(I32x4MaxS, I32x8MaxS)  \
+  V(I16x8MaxS, I16x16MaxS) \
+  V(I8x16MaxS, I8x32MaxS)  \
+  V(I32x4MaxU, I32x8MaxU)  \
+  V(I16x8MaxU, I16x16MaxU) \
+  V(I8x16MaxU, I8x32MaxU)
+
 PackNode* SLPTree::BuildTreeRec(const ZoneVector<Node*>& node_group,
                                 unsigned recursion_depth) {
   TRACE("Enter %s\n", __func__);
@@ -560,36 +609,15 @@ PackNode* SLPTree::BuildTreeRec(const ZoneVector<Node*>& node_group,
       PopStack();
       return pnode;
     }
-    // Add
-    case IrOpcode::kF64x2Add:
-    case IrOpcode::kF32x4Add:
-    case IrOpcode::kI64x2Add:
-    case IrOpcode::kI32x4Add:
-    case IrOpcode::kI16x8Add:
-    case IrOpcode::kI8x16Add:
-    // Sub
-    case IrOpcode::kF64x2Sub:
-    case IrOpcode::kF32x4Sub:
-    case IrOpcode::kI64x2Sub:
-    case IrOpcode::kI32x4Sub:
-    case IrOpcode::kI16x8Sub:
-    case IrOpcode::kI8x16Sub:
-    // Mul
-    case IrOpcode::kF64x2Mul:
-    case IrOpcode::kF32x4Mul:
-    case IrOpcode::kI64x2Mul:
-    case IrOpcode::kI32x4Mul:
-    case IrOpcode::kI16x8Mul:
-    // Div
-    case IrOpcode::kF64x2Div:
-    case IrOpcode::kF32x4Div: {
-      TRACE("Added a vector of un/bin/ter op.\n");
-      PackNode* pnode =
-          NewPackNodeAndRecurs(node_group, 0, value_in_count, recursion_depth);
-      PopStack();
-      return pnode;
-    }
-
+#define SIMPLE_CASE(op128, op256) case IrOpcode::k##op128:
+      SIMPLE_SIMD_OP(SIMPLE_CASE) {
+        TRACE("Added a vector of un/bin/ter op.\n");
+        PackNode* pnode = NewPackNodeAndRecurs(node_group, 0, value_in_count,
+                                               recursion_depth);
+        PopStack();
+        return pnode;
+      }
+#undef SIMPLE_CASE
     // TODO(jiepan): UnalignedStore, StoreTrapOnNull.
     case IrOpcode::kStore:
     case IrOpcode::kProtectedStore: {
@@ -755,30 +783,12 @@ Node* Revectorizer::VectorizeTree(PackNode* pnode) {
   case IrOpcode::k##from:               \
     new_op = mcgraph_->machine()->to(); \
     break;
-      // Add
-      SIMPLE_CASE(F64x2Add, F64x4Add);
-      SIMPLE_CASE(F32x4Add, F32x8Add);
-      SIMPLE_CASE(I64x2Add, I64x4Add);
-      SIMPLE_CASE(I32x4Add, I32x8Add);
-      SIMPLE_CASE(I16x8Add, I16x16Add);
-      SIMPLE_CASE(I8x16Add, I8x32Add);
-      // Sub
-      SIMPLE_CASE(F64x2Sub, F64x4Sub);
-      SIMPLE_CASE(F32x4Sub, F32x8Sub);
-      SIMPLE_CASE(I64x2Sub, I64x4Sub);
-      SIMPLE_CASE(I32x4Sub, I32x8Sub);
-      SIMPLE_CASE(I16x8Sub, I16x16Sub);
-      SIMPLE_CASE(I8x16Sub, I8x32Sub);
-      // Mul
-      SIMPLE_CASE(F64x2Mul, F64x4Mul);
-      SIMPLE_CASE(F32x4Mul, F32x8Mul);
-      SIMPLE_CASE(I64x2Mul, I64x4Mul);
-      SIMPLE_CASE(I32x4Mul, I32x8Mul);
-      SIMPLE_CASE(I16x8Mul, I16x16Mul);
-      // Div
-      SIMPLE_CASE(F64x2Div, F64x4Div);
-      SIMPLE_CASE(F32x4Div, F32x8Div);
+
+      SIMPLE_SIMD_OP(SIMPLE_CASE)
+
 #undef SIMPLE_CASE
+#undef SIMPLE_SIMD_OP
+
     case IrOpcode::kProtectedLoad: {
       DCHECK_EQ(LoadRepresentationOf(node0->op()).representation(),
                 MachineRepresentation::kSimd128);
