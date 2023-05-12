@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0c418dc_6490d02b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-05-12T12:03:19Z",
+      "side": 1,
+      "message": "Ready for a first round of review.\nI think we can land this independently of TF changes since the old and new hole are \"compatible\" so the \"load raw float64 value from hole\" optimization still works.",
+      "revId": "49c4aaf892a5990774fb3c7712065f51727181c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
