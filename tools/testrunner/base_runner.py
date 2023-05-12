@@ -327,9 +327,9 @@ class BaseTestRunner(object):
 
     # Represents the OS where tests are run on. Same as host OS except for
     # Android and iOS, which are determined by build output.
-    if self.build_config.is_android:
+    if self.build_config.android:
       self.target_os = 'android'
-    elif self.build_config.is_ios:
+    elif self.build_config.ios:
       self.target_os = 'ios'
     else:
       self.target_os = utils.GuessOS()
@@ -349,7 +349,19 @@ class BaseTestRunner(object):
               % build_config_path)
         raise TestRunnerError()
 
-    return BuildConfig(build_config_json, self.options)
+    con = BuildConfig(build_config_json, self.options)
+    con_set = vars(con)
+    del(con_set['options'])
+    con_set = set(con_set.items())
+    other = set(build_config_json.items())
+    print(con_set ^ other)
+    print(con_set & other)
+
+    print('missing')
+    print(con_set - other)
+
+    assert False
+    return con
 
   # Returns possible build paths in order:
   # gn
@@ -398,7 +410,7 @@ class BaseTestRunner(object):
     )
 
   def _process_default_options(self):
-    if self.build_config.is_debug:
+    if self.build_config.debug:
       self.mode_options = self._custom_debug_mode()
     elif self.build_config.dcheck_always_on:
       self.mode_options = TRY_RELEASE_MODE
@@ -415,7 +427,7 @@ class BaseTestRunner(object):
             'build directory (%s) instead.' % self.outdir)
 
     if self.options.j == 0:
-      if self.build_config.is_android:
+      if self.build_config.android:
         # Adb isn't happy about multi-processed file pushing.
         self.options.j = 1
       else:
@@ -559,8 +571,8 @@ class BaseTestRunner(object):
             self.build_config.component_build,
         "conservative_stack_scanning":
             self.build_config.conservative_stack_scanning,
-        "control_flow_integrity":
-            self.build_config.control_flow_integrity,
+        "v8cfi":
+            self.build_config.v8cfi,
         "concurrent_marking":
             self.build_config.concurrent_marking,
         "single_generation":
@@ -594,18 +606,18 @@ class BaseTestRunner(object):
             self.build_config.webassembly,
         "isolates":
             self.options.isolates,
-        "is_clang":
-            self.build_config.is_clang,
-        "is_clang_coverage":
-            self.build_config.is_clang_coverage,
-        "is_debug":
-            self.build_config.is_debug,
-        "is_DEBUG_defined":
-            self.build_config.is_DEBUG_defined,
-        "is_full_debug":
-            self.build_config.is_full_debug,
-        "is_official_build":
-            self.build_config.is_official_build,
+        "clang":
+            self.build_config.clang,
+        "clang_coverage":
+            self.build_config.clang_coverage,
+        "debug":
+            self.build_config.debug,
+        "DEBUG_defined":
+            self.build_config.DEBUG_defined,
+        "full_debug":
+            self.build_config.full_debug,
+        "official_build":
+            self.build_config.official_build,
         "interrupt_fuzzer":
             False,
         "jitless_build_mode":
@@ -626,8 +638,8 @@ class BaseTestRunner(object):
             False,
         "optimize_for_size":
             "--optimize-for-size" in self.options.extra_flags,
-        "predictable":
-            self.build_config.predictable,
+        "verify_predictable":
+            self.build_config.verify_predictable,
         "simd_mips":
             self.build_config.simd_mips,
         "simulator_run":
@@ -676,7 +688,7 @@ class BaseTestRunner(object):
         isolates=self.options.isolates,
         mode_flags=self.mode_options.flags + self._runner_flags(),
         no_harness=self.options.no_harness,
-        noi18n=self.build_config.no_i18n,
+        noi18n=not self.build_config.i18n,
         random_seed=self.options.random_seed,
         run_skipped=self.options.run_skipped,
         shard_count=shard_count,
