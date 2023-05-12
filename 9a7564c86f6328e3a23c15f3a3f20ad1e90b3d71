@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13df0a84_dad6fdd4",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-12T19:23:33Z",
+      "side": 1,
+      "message": "With my concurrent CL (https://chromium-review.googlesource.com/c/v8/v8/+/4526150) which reduces waste of random bytes, this gets slightly less of an issue but still, it\u0027s good to try not to be wasteful with the random bytes if not necessary.",
+      "range": {
+        "startLine": 426,
+        "startChar": 6,
+        "endLine": 427,
+        "endChar": 68
+      },
+      "revId": "9a7564c86f6328e3a23c15f3a3f20ad1e90b3d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92d9737_663c1c0d",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-12T19:23:33Z",
+      "side": 1,
+      "message": "It\u0027s very interesting to have a br_table whose blocks aren\u0027t all empty as otherwise the jump targets are always the same. Also, the `Generate` has a small chance to generate even more control flow like `throw` / `br_if` and other instructions.",
+      "range": {
+        "startLine": 446,
+        "startChar": 8,
+        "endLine": 448,
+        "endChar": 36
+      },
+      "revId": "9a7564c86f6328e3a23c15f3a3f20ad1e90b3d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

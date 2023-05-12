@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "683fbbbf_495cd0d0",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-12T19:23:33Z",
+      "side": 1,
+      "message": "I was tempted to also generate this with reference types, however we don\u0027t have many alternatives in `GenerateRef`. If I add `br_table` there, it\u0027s quite likely to generate it at least once and given the complexity of the instruction it\u0027s very likely that after generating it for the given `DataRange` split, there aren\u0027t any random bytes left afterwards.\n\nSo I didn\u0027t do this right now. It once again shows some of the pain of the difference between reference types (few instructions) and value types (many instructions).",
+      "range": {
+        "startLine": 414,
+        "startChar": 16,
+        "endLine": 414,
+        "endChar": 37
+      },
+      "revId": "94389ce3a5cabc2b1cc8f33ecab0b1be7451fa24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
