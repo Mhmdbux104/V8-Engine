@@ -16,6 +16,40 @@
       "message": "Ready for a first round of review.\nI think we can land this independently of TF changes since the old and new hole are \"compatible\" so the \"load raw float64 value from hole\" optimization still works.",
       "revId": "49c4aaf892a5990774fb3c7712065f51727181c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "428c31f4_a149a7e8",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-05-12T12:18:04Z",
+      "side": 1,
+      "message": "Do these comments make sense? Is this roughly what this achieves?",
+      "revId": "49c4aaf892a5990774fb3c7712065f51727181c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c2aa8d0_55eb7303",
+        "filename": "src/objects/hole.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-05-12T12:18:04Z",
+      "side": 1,
+      "message": "Happy to use a different name if there are preferences. Could use `Marker` or `MarkerObject` as Toon suggested. OTOH, `Hole` makes it pretty obvious what it is right now (but maybe in the future, other internal things will also be converted to this type).",
+      "revId": "49c4aaf892a5990774fb3c7712065f51727181c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

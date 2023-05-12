@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c26f51d_575de0de",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-05-12T12:18:04Z",
+      "side": 1,
+      "message": "Not sure, I think here we only ever see TheHole, but not Oddball, at least in tests... (But in general you are right, and I\u0027ve a static_assert into hole.h that Hole and HeapNumber are \"compatible\" and left the ones in TF that check for compatibility with Oddball)",
+      "parentUuid": "de766370_462e0fc5",
+      "revId": "d2b610a66f196b0e933d65d7b1b1990451d85c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "981cfce2_e914b3d5",
         "filename": "src/diagnostics/objects-debug.cc",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2023-05-12T11:44:09Z",
       "side": 1,
       "message": "CHECK_EQ",
+      "revId": "d2b610a66f196b0e933d65d7b1b1990451d85c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a20ac740_0b8a5ff7",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-05-12T12:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981cfce2_e914b3d5",
       "revId": "d2b610a66f196b0e933d65d7b1b1990451d85c80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

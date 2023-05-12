@@ -16,6 +16,24 @@
       "message": "Since there\u0027s only 1 hole map, you should be able to compare directly with the hole map.",
       "revId": "faae07f589d7bec2cc41083da30bea1401fd96d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bec87b0_ac20462c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7035,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-05-12T12:18:04Z",
+      "side": 1,
+      "message": "Good point, thanks! Is this the right way to get the expected map?",
+      "parentUuid": "ed61eb5e_ccee1e9d",
+      "revId": "faae07f589d7bec2cc41083da30bea1401fd96d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
