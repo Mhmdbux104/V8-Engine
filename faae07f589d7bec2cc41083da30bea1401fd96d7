@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed61eb5e_ccee1e9d",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7035,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-05-12T11:44:09Z",
+      "side": 1,
+      "message": "Since there\u0027s only 1 hole map, you should be able to compare directly with the hole map.",
+      "revId": "faae07f589d7bec2cc41083da30bea1401fd96d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
