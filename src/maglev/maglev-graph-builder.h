@@ -20,6 +20,7 @@
 #include "src/compiler/heap-refs.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/processed-feedback.h"
+#include "src/compiler/turboshaft/snapshot-table.h"
 #include "src/deoptimizer/deoptimize-reason.h"
 #include "src/flags/flags.h"
 #include "src/interpreter/bytecode-array-iterator.h"
@@ -222,6 +223,11 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
                            LocalIsolate* isolate, ValueNode* node);
 
 class MaglevGraphBuilder {
+  using SnapshotTable =
+      compiler::turboshaft::SnapshotTable<base::Optional<bool>>;
+  using Key = SnapshotTable::Key;
+  using Snapshot = SnapshotTable::Snapshot;
+
  public:
   explicit MaglevGraphBuilder(
       LocalIsolate* local_isolate, MaglevCompilationUnit* compilation_unit,
@@ -379,6 +385,8 @@ class MaglevGraphBuilder {
     }
     DCHECK_NULL(current_block_);
     current_block_ = zone()->New<BasicBlock>(nullptr, zone());
+    current_block_->set_predecessor(predecessor);
+    UpdateKnownBooleanValues();
     BasicBlock* result = FinishBlock<Jump>({}, &jump_targets_[offset]);
     result->set_edge_split_block(predecessor);
 #ifdef DEBUG
@@ -1333,7 +1341,10 @@ class MaglevGraphBuilder {
       current_block_->set_predecessor(predecessor);
     }
     ResolveJumpsToBlockAtOffset(current_block_, offset);
+    UpdateKnownBooleanValues();
   }
+
+  void UpdateKnownBooleanValues();
 
   template <typename ControlNodeT, typename... Args>
   BasicBlock* FinishBlock(std::initializer_list<ValueNode*> control_inputs,
@@ -1348,6 +1359,8 @@ class MaglevGraphBuilder {
 
     BasicBlock* block = current_block_;
     current_block_ = nullptr;
+
+    block->SetGraphBuildingSnapshot(to_boolean_values_.Seal());
 
     graph()->Add(block);
     if (has_graph_labeller()) {
@@ -1778,7 +1791,8 @@ class MaglevGraphBuilder {
   ValueNode* BuildToBooleanLogicalNot(ValueNode* node);
   BasicBlock* BuildSpecializedBranchIfCompareNode(ValueNode* node,
                                                   BasicBlockRef* true_target,
-                                                  BasicBlockRef* false_target);
+                                                  BasicBlockRef* false_target,
+                                                  JumpType jump_type);
 
   void BuildToNumberOrToNumeric(Object::Conversion mode);
 
@@ -1950,6 +1964,10 @@ class MaglevGraphBuilder {
   };
   ZoneStack<HandlerTableEntry> catch_block_stack_;
   int next_handler_table_index_ = 0;
+
+  SnapshotTable to_boolean_values_;
+  ZoneUnorderedMap<ValueNode*, Key> nodes_to_keys_;
+  ZoneVector<Snapshot> predecessor_snapshots_;
 
 #ifdef DEBUG
   bool IsNodeCreatedForThisBytecode(ValueNode* node) const {

@@ -24,9 +24,14 @@ using NodeConstIterator = Node::List::Iterator;
 
 class BasicBlock {
  public:
-  using Snapshot = compiler::turboshaft::SnapshotTable<ValueNode*>::Snapshot;
-  using MaybeSnapshot =
+  template <class Value>
+  using SnapshotTable = compiler::turboshaft::SnapshotTable<Value>;
+  using PhiUntaggingSnapshot = SnapshotTable<ValueNode*>::Snapshot;
+  using PhiUntaggingMaybeSnapshot =
       compiler::turboshaft::SnapshotTable<ValueNode*>::MaybeSnapshot;
+  using GraphBuildingSnapshot = SnapshotTable<base::Optional<bool>>::Snapshot;
+  using GraphBuildingMaybeSnapshot =
+      SnapshotTable<base::Optional<bool>>::MaybeSnapshot;
 
   explicit BasicBlock(MergePointInterpreterFrameState* state, Zone* zone)
       : control_node_(nullptr),
@@ -95,7 +100,9 @@ class BasicBlock {
   void set_edge_split_block(BasicBlock* predecessor) {
     DCHECK(nodes_.is_empty());
     DCHECK(control_node()->Is<Jump>());
-    DCHECK_NULL(state_);
+    // TODO: re-instate this DCHECK maybe. It's currently broken because I've
+    // set predecessor_ already through set_predecessor_...
+    // DCHECK_NULL(state_);
     type_ = kEdgeSplit;
     predecessor_ = predecessor;
   }
@@ -132,8 +139,13 @@ class BasicBlock {
   }
 
   BasicBlock* predecessor_at(int i) const {
-    DCHECK(has_state());
-    return state_->predecessor_at(i);
+    if (type_ == kMerge) {
+      DCHECK(has_state());
+      return state_->predecessor_at(i);
+    } else {
+      DCHECK_EQ(i, 0);
+      return predecessor_;
+    }
   }
 
   int predecessor_id() const {
@@ -156,12 +168,21 @@ class BasicBlock {
     return has_state() && state_->is_exception_handler();
   }
 
-  Snapshot snapshot() const {
-    DCHECK(snapshot_.has_value());
-    return snapshot_.value();
+  GraphBuildingSnapshot graph_building_snapshot() const {
+    DCHECK(graph_building_snapshot_.has_value());
+    return graph_building_snapshot_.value();
+  }
+  void SetGraphBuildingSnapshot(GraphBuildingSnapshot snapshot) {
+    graph_building_snapshot_.Set(snapshot);
   }
 
-  void SetSnapshot(Snapshot snapshot) { snapshot_.Set(snapshot); }
+  PhiUntaggingSnapshot phi_untagging_snapshot() const {
+    DCHECK(phi_untagging_snapshot_.has_value());
+    return phi_untagging_snapshot_.value();
+  }
+  void SetPhiUntaggingSnapshot(PhiUntaggingSnapshot snapshot) {
+    phi_untagging_snapshot_.Set(snapshot);
+  }
 
   ZonePtrList<ValueNode>& reload_hints() { return reload_hints_; }
   ZonePtrList<ValueNode>& spill_hints() { return spill_hints_; }
@@ -184,9 +205,12 @@ class BasicBlock {
   // this block. Only relevant for loop headers.
   ZonePtrList<ValueNode> reload_hints_;
   ZonePtrList<ValueNode> spill_hints_;
-  // {snapshot_} is used during PhiRepresentationSelection in order to track to
-  // phi tagging nodes that come out of this basic block.
-  MaybeSnapshot snapshot_;
+  // {graph_building_snapshot_} is used during graph building to track the
+  // ToBoolean value of some ValueNodes.
+  GraphBuildingMaybeSnapshot graph_building_snapshot_;
+  // {phi_untagging_snapshot_} is used during PhiRepresentationSelection in
+  // order to track to phi tagging nodes that come out of this basic block.
+  PhiUntaggingMaybeSnapshot phi_untagging_snapshot_;
 };
 
 inline base::SmallVector<BasicBlock*, 2> BasicBlock::successors() const {

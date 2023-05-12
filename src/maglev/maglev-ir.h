@@ -624,14 +624,14 @@ class BasicBlockRef {
 
  public:
   BasicBlockRef() : next_ref_(nullptr) {
-#ifdef DEBUG
+    // #ifdef DEBUG
     state_ = kRefList;
-#endif
+    // #endif
   }
   explicit BasicBlockRef(BasicBlock* block) : block_ptr_(block) {
-#ifdef DEBUG
+    // #ifdef DEBUG
     state_ = kBlockPointer;
-#endif
+    // #endif
   }
 
   // Refs can't be copied or moved, since they are referenced by `this` pointer
@@ -656,9 +656,9 @@ class BasicBlockRef {
 
     BasicBlockRef* old_next_ptr = next_ref_;
     block_ptr_ = block;
-#ifdef DEBUG
+    // #ifdef DEBUG
     state_ = kBlockPointer;
-#endif
+    // #endif
     return old_next_ptr;
   }
 
@@ -688,6 +688,7 @@ class BasicBlockRef {
     DCHECK_EQ(state_, kBlockPointer);
     return block_ptr_;
   }
+  bool has_block_ptr() const { return state_ == kBlockPointer; }
 
   BasicBlockRef* next_ref() const {
     DCHECK_EQ(state_, kRefList);
@@ -704,9 +705,9 @@ class BasicBlockRef {
     BasicBlock* block_ptr_;
     BasicBlockRef* next_ref_;
   };
-#ifdef DEBUG
+  // #ifdef DEBUG
   enum { kBlockPointer, kRefList } state_;
-#endif  // DEBUG
+  // #endif  // DEBUG
 };
 
 class OpProperties {
@@ -7396,6 +7397,8 @@ class BranchControlNode : public ConditionalControlNode {
 
   BasicBlock* if_true() const { return if_true_.block_ptr(); }
   BasicBlock* if_false() const { return if_false_.block_ptr(); }
+
+  bool if_true_is_bound() const { return if_true_.has_block_ptr(); }
 
  private:
   BasicBlockRef if_true_;
