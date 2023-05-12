@@ -92,8 +92,9 @@ class MainMarkingVisitor final
 class YoungGenerationMarkingState final
     : public MarkingStateBase<YoungGenerationMarkingState, AccessMode::ATOMIC> {
  public:
-  explicit YoungGenerationMarkingState(PtrComprCageBase cage_base)
-      : MarkingStateBase(cage_base) {}
+  YoungGenerationMarkingState(MinorMarkCompactCollector* collector,
+                              PtrComprCageBase cage_base)
+      : MarkingStateBase(cage_base), collector_(collector) {}
   V8_INLINE ~YoungGenerationMarkingState();
 
   const MarkingBitmap* bitmap(const MemoryChunk* chunk) const {
@@ -102,10 +103,22 @@ class YoungGenerationMarkingState final
 
   V8_INLINE void IncrementLiveBytes(MemoryChunk* chunk, intptr_t by);
 
+  V8_INLINE void IncrementIncomingRootCount(MemoryChunk* chunk);
+
  private:
+  struct LiveDataEntry final {
+    size_t live_bytes;
+    size_t old_to_new_refs;
+  };
+  using EntryType = std::pair<MemoryChunk*, LiveDataEntry>;
+
+  V8_INLINE void CheckAndFlushEntry(MemoryChunk*, EntryType&);
+  V8_INLINE void FlushEntry(EntryType&);
+
+  MinorMarkCompactCollector* collector_;
   static constexpr size_t kNumEntries = 128;
   static constexpr size_t kEntriesMask = kNumEntries - 1;
-  std::array<std::pair<MemoryChunk*, size_t>, kNumEntries> live_bytes_data_;
+  std::array<EntryType, kNumEntries> live_data_;
 };
 
 class YoungGenerationMainMarkingVisitor final
@@ -629,12 +642,15 @@ class MinorMarkCompactCollector final : public CollectorBase {
   bool StartSweepNewSpace();
   bool SweepNewLargeSpace();
 
+  base::Mutex mutex_;
+  std::unordered_map<Page*, size_t> old_to_new_refs_;
   std::unique_ptr<EphemeronRememberedSet::TableList> ephemeron_table_list_;
   std::unique_ptr<EphemeronRememberedSet::TableList::Local>
       local_ephemeron_table_list_;
   std::unique_ptr<YoungGenerationMainMarkingVisitor> main_marking_visitor_;
   Sweeper* const sweeper_;
 
+  friend class YoungGenerationMarkingState;
   friend class YoungGenerationMarkingTask;
   friend class YoungGenerationMarkingJob;
   friend class YoungGenerationMainMarkingVisitor;

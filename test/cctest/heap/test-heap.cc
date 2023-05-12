@@ -3301,6 +3301,8 @@ TEST(TransitionArrayShrinksDuringAllocToOnePropertyFound) {
 
 
 TEST(ReleaseOverReservedPages) {
+  // Minor MC cannot work without page promotion which is disabled below.
+  if (v8_flags.minor_mc) return;
   if (!v8_flags.compact) return;
   v8_flags.trace_gc = true;
   // The optimizer can allocate stuff, messing up the test.
