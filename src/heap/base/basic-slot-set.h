@@ -288,7 +288,7 @@ class BasicSlotSet {
     const uint32_t* cell(int cell_index) const { return cells_ + cell_index; }
 
     template <AccessMode access_mode = AccessMode::ATOMIC>
-    uint32_t LoadCell(int cell_index) {
+    uint32_t LoadCell(int cell_index) const {
       DCHECK_LT(cell_index, kCellsPerBucket);
       if constexpr (access_mode == AccessMode::ATOMIC)
         return v8::base::AsAtomic32::Acquire_Load(cell(cell_index));
@@ -329,6 +329,33 @@ class BasicSlotSet {
   };
 
  protected:
+  template <AccessMode access_mode = AccessMode::ATOMIC, typename Callback>
+  size_t Iterate(Address chunk_start, size_t start_bucket, size_t end_bucket,
+                 Callback callback) const {
+    size_t count = 0;
+    for (size_t bucket_index = start_bucket; bucket_index < end_bucket;
+         bucket_index++) {
+      const Bucket* bucket = LoadBucket<access_mode>(bucket_index);
+      if (bucket != nullptr) {
+        size_t in_bucket_count = 0;
+        size_t cell_offset = bucket_index << kBitsPerBucketLog2;
+        for (int i = 0; i < kCellsPerBucket; i++, cell_offset += kBitsPerCell) {
+          uint32_t cell = bucket->template LoadCell<access_mode>(i);
+          if (cell) {
+            while (cell) {
+              int bit_offset = v8::base::bits::CountTrailingZeros(cell);
+              const Address slot = (cell_offset + bit_offset) * SlotGranularity;
+              callback(chunk_start + slot);
+              cell ^= 1u << bit_offset;
+            }
+          }
+        }
+        count += in_bucket_count;
+      }
+    }
+    return count;
+  }
+
   template <AccessMode access_mode = AccessMode::ATOMIC, typename Callback,
             typename EmptyBucketCallback>
   size_t Iterate(Address chunk_start, size_t start_bucket, size_t end_bucket,
@@ -409,8 +436,18 @@ class BasicSlotSet {
   }
 
   template <AccessMode access_mode = AccessMode::ATOMIC>
+  const Bucket* LoadBucket(const Bucket* const* bucket) const {
+    return const_cast<BasicSlotSet*>(this)->LoadBucket(bucket);
+  }
+
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   Bucket* LoadBucket(size_t bucket_index) {
     return LoadBucket(bucket(bucket_index));
+  }
+
+  template <AccessMode access_mode = AccessMode::ATOMIC>
+  const Bucket* LoadBucket(size_t bucket_index) const {
+    return const_cast<BasicSlotSet*>(this)->LoadBucket(bucket(bucket_index));
   }
 
   template <AccessMode access_mode = AccessMode::ATOMIC>
@@ -452,7 +489,13 @@ class BasicSlotSet {
   }
 
   Bucket** buckets() { return reinterpret_cast<Bucket**>(this); }
+  const Bucket* const* buckets() const {
+    return reinterpret_cast<const Bucket* const*>(this);
+  }
   Bucket** bucket(size_t bucket_index) { return buckets() + bucket_index; }
+  const Bucket* const* bucket(size_t bucket_index) const {
+    return buckets() + bucket_index;
+  }
 
 #ifdef DEBUG
   size_t* initial_buckets() { return reinterpret_cast<size_t*>(this) - 1; }

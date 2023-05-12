@@ -144,8 +144,6 @@ class SlotSet final : public ::heap::base::BasicSlotSet<kTaggedSize> {
     }
   }
 
-  // Similar to BasicSlotSet::Iterate() but Callback takes the parameter of type
-  // MaybeObjectSlot.
   template <
       v8::internal::AccessMode access_mode = v8::internal::AccessMode::ATOMIC,
       typename Callback>
@@ -159,6 +157,16 @@ class SlotSet final : public ::heap::base::BasicSlotSet<kTaggedSize> {
             ReleaseBucket(bucket_index);
           }
         });
+  }
+
+  template <
+      v8::internal::AccessMode access_mode = v8::internal::AccessMode::ATOMIC,
+      typename Callback>
+  size_t Iterate(Address chunk_start, size_t start_bucket, size_t end_bucket,
+                 Callback callback) const {
+    return BasicSlotSet::Iterate<ConvertAccessMode<access_mode>()>(
+        chunk_start, start_bucket, end_bucket,
+        [&callback](Address slot) { return callback(MaybeObjectSlot(slot)); });
   }
 
   // Similar to SlotSet::Iterate() but marks potentially empty buckets
@@ -354,6 +362,12 @@ class V8_EXPORT_PRIVATE TypedSlotSet : public TypedSlots {
       chunk = next;
     }
     return new_count;
+  }
+
+  template <typename Callback>
+  int Iterate(Callback callback) const {
+    return const_cast<TypedSlotSet*>(this)->Iterate(
+        callback, IterationMode::KEEP_EMPTY_CHUNKS);
   }
 
   // Clears all slots that have the offset in the specified ranges.

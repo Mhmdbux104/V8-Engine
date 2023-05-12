@@ -2028,7 +2028,7 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
         },
         SlotSet::FREE_EMPTY_BUCKETS);
 
-    RememberedSet<OLD_TO_SHARED>::IterateTyped(
+    RememberedSet<OLD_TO_SHARED>::IterateTypedAndReleaseEmptySlotSets(
         chunk, [collector = this, heap](SlotType slot_type, Address slot) {
           HeapObject heap_object =
               UpdateTypedSlotHelper::GetTargetObject(heap, slot_type, slot);
@@ -5072,7 +5072,7 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
 
     if (chunk->InYoungGeneration()) chunk->ReleaseSlotSet<OLD_TO_SHARED>();
 
-    RememberedSet<OLD_TO_SHARED>::IterateTyped(
+    RememberedSet<OLD_TO_SHARED>::IterateTypedAndReleaseEmptySlotSets(
         chunk, [this](SlotType slot_type, Address slot) {
           // Using UpdateStrongSlot is OK here, because there are no weak
           // typed slots.
@@ -5820,7 +5820,7 @@ void PageMarkingItem::MarkTypedPointers(YoungGenerationMarkingTask* task) {
                "PageMarkingItem::MarkTypedPointers");
   const bool record_old_to_shared_slots =
       chunk_->heap()->isolate()->has_shared_space();
-  RememberedSet<OLD_TO_NEW>::IterateTyped(
+  RememberedSet<OLD_TO_NEW>::IterateTypedAndReleaseEmptySlotSets(
       chunk_, [this, task, record_old_to_shared_slots](SlotType slot_type,
                                                        Address slot_address) {
         return UpdateTypedSlotHelper::UpdateTypedSlot(
