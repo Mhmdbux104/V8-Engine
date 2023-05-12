@@ -601,6 +601,11 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   // in the transition tree. Returns either the constructor or the map at
   // which the walk has stopped.
   inline Object TryGetConstructor(Isolate* isolate, int max_steps);
+
+  DECL_GETTER(GetConstructorRaw, Object)
+
+  DECL_GETTER(GetNonInstancePrototype, Object)
+
   // [back pointer]: points back to the parent map from which a transition
   // leads to this map. The field overlaps with the constructor (see above).
   DECL_GETTER(GetBackPointer, HeapObject)
