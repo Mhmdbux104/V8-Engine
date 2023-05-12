@@ -46,6 +46,30 @@
       },
       "revId": "7d87f54e09ce45618e619eb01fd7d8120c6a3c7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f434125_c7b4b589",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-12T09:46:06Z",
+      "side": 1,
+      "message": "Still LGTM",
+      "parentUuid": "b3267db7_f2e4aee8",
+      "range": {
+        "startLine": 1566,
+        "startChar": 0,
+        "endLine": 1569,
+        "endChar": 53
+      },
+      "revId": "7d87f54e09ce45618e619eb01fd7d8120c6a3c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
