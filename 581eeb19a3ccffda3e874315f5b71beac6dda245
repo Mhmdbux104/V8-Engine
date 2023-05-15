@@ -133,6 +133,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "07fe2123_8f777015",
+        "filename": "tools/testrunner/build_config.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-15T13:00:51Z",
+      "side": 1,
+      "message": "Do you still need this, or could you take it from `build_config[\u0027mips_arch\u0027]` now to only maintain this logic once?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 46
+      },
+      "revId": "581eeb19a3ccffda3e874315f5b71beac6dda245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2df1a42c_45f8254f",
