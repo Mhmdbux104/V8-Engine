@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fddcaaf0_22f2e69e",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-15T10:56:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e69cb8ac_9611e32d",
+      "range": {
+        "startLine": 428,
+        "startChar": 10,
+        "endLine": 428,
+        "endChar": 53
+      },
+      "revId": "94389ce3a5cabc2b1cc8f33ecab0b1be7451fa24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80f9e41b_49a890c6",
@@ -111,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9baae190_c8d90d73",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-15T10:56:40Z",
+      "side": 1,
+      "message": "Yeah, because I only have 8 bits and that\u0027s the maximum amount of blocks and I don\u0027t want to run out of blocks. I changed it now to get more random bits if necessary and to shift by 2.",
+      "parentUuid": "80f9e41b_49a890c6",
+      "range": {
+        "startLine": 431,
+        "startChar": 21,
+        "endLine": 431,
+        "endChar": 22
+      },
+      "revId": "94389ce3a5cabc2b1cc8f33ecab0b1be7451fa24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03c34ca5_d21a7146",
@@ -124,6 +172,30 @@
       "writtenOn": "2023-05-15T10:31:12Z",
       "side": 1,
       "message": "Why is this separate from `block_count`?",
+      "range": {
+        "startLine": 437,
+        "startChar": 13,
+        "endLine": 437,
+        "endChar": 24
+      },
+      "revId": "94389ce3a5cabc2b1cc8f33ecab0b1be7451fa24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf25335_3953f9c0",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-15T10:56:40Z",
+      "side": 1,
+      "message": "Because they are unrelated. The `block_count` is the number of targets you can jump to.\nThe `entry_count` is the amount of entries in the table.\nHaving more blocks than entries results in having blocks which we don\u0027t jump to directly (but could still be reachable due to fall-throughs from an inner block).\nHaving more entries than blocks is totally fine and useful. Imagine the table:\n```\nvalue | target block\n--------------------\n0     | 0\n1     | 0\n2     | 1\n3     | 1\ndef   | 2\n```\nWhich would be something like:\n```\ncase 0:\ncase 1:\n  goto label_0;\ncase 2:\ncase 3:\n  goto label_1;\ndefault:\n  goto label_2;\n```",
+      "parentUuid": "03c34ca5_d21a7146",
       "range": {
         "startLine": 437,
         "startChar": 13,
