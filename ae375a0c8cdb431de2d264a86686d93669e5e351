@@ -52,6 +52,24 @@
       "parentUuid": "c32f85c2_d09c549d",
       "revId": "ae375a0c8cdb431de2d264a86686d93669e5e351",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78829c04_be04c8ea",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-15T16:42:40Z",
+      "side": 1,
+      "message": "The failure was in `ZoneVector::operator\u003d(const ZoneVector\u0026 other)`, which isn\u0027t expected to get called here. It\u0027s probably getting called because `auto segment` is resolved to `WasmDataSegment segment`, i.e. a copy of the value, which is a struct with a `ZoneVector` field. That\u0027s unintentional, we just want to iterate over the segments that are there. `auto` is harder to use than it looks, which is a reason to avoid it 😊\n\nI guess what\u0027s improved in GCC 12 is to realize that the `src` argument to `memcpy` is only `nullptr` when `size \u003d\u003d 0`, so it\u0027s actually safe, but a bit non-trivial for the compiler to prove that.\n\nIf you upload a fix, please change it to `const WasmDataSegment\u0026 segment` while you\u0027re at it.",
+      "parentUuid": "7f94cd2c_7a0d3e7e",
+      "revId": "ae375a0c8cdb431de2d264a86686d93669e5e351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
