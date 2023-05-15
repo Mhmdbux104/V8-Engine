@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b8ab4c9_b36f7c6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-15T12:44:19Z",
+      "side": 1,
+      "message": "With this CL we should have coverage for all (non-stringref) wasm-gc operations.",
+      "revId": "74c561d4a1b28aac69bebae904f056d96b76c8c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ba4087_f1b9e1f0",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-15T12:44:19Z",
+      "side": 1,
+      "message": "Just moved from below.",
+      "range": {
+        "startLine": 211,
+        "startChar": 9,
+        "endLine": 211,
+        "endChar": 38
+      },
+      "revId": "74c561d4a1b28aac69bebae904f056d96b76c8c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
