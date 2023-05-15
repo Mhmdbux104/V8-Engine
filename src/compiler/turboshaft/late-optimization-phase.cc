@@ -6,6 +6,7 @@
 
 #include "src/compiler/turboshaft/branch-elimination-reducer.h"
 #include "src/compiler/turboshaft/machine-optimization-reducer.h"
+#include "src/compiler/turboshaft/pretenuring-propagation-reducer.h"
 #include "src/compiler/turboshaft/select-lowering-reducer.h"
 #include "src/compiler/turboshaft/value-numbering-reducer.h"
 #include "src/compiler/turboshaft/variable-reducer.h"
@@ -18,6 +19,7 @@ void LateOptimizationPhase::Run(Zone* temp_zone) {
   turboshaft::OptimizationPhase<
       turboshaft::VariableReducer, turboshaft::BranchEliminationReducer,
       turboshaft::SelectLoweringReducer,
+      turboshaft::PretenuringPropagationReducer,
       turboshaft::MachineOptimizationReducerSignallingNanImpossible,
       turboshaft::ValueNumberingReducer>::Run(temp_zone);
 }
