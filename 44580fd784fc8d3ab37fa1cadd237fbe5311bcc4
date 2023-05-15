@@ -16,6 +16,24 @@
       "message": "If you want adapt riscv32, why not use this func? FLoat32 can help rv32 avoid normalize.",
       "revId": "44580fd784fc8d3ab37fa1cadd237fbe5311bcc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa1a3724_508f421c",
+        "filename": "src/execution/riscv/simulator-riscv.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2023-05-15T02:14:25Z",
+      "side": 1,
+      "message": "see src/utils/boxed-float.h:18",
+      "parentUuid": "1e219881_8f2c0578",
+      "revId": "44580fd784fc8d3ab37fa1cadd237fbe5311bcc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
