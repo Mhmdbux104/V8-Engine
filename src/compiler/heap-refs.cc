@@ -1803,7 +1803,7 @@ bool ObjectRef::IsNullOrUndefined(JSHeapBroker* broker) const {
 
 bool ObjectRef::IsTheHole(JSHeapBroker* broker) const {
   return IsHeapObject() &&
-         AsHeapObject().map(broker).oddball_type(broker) == OddballType::kHole;
+         AsHeapObject().map(broker).instance_type() == HOLE_TYPE;
 }
 
 base::Optional<bool> ObjectRef::TryGetBooleanValue(JSHeapBroker* broker) const {

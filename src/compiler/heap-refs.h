@@ -203,6 +203,8 @@ struct ref_traits<Object> {
 template <>
 struct ref_traits<Oddball> : public ref_traits<HeapObject> {};
 template <>
+struct ref_traits<Hole> : public ref_traits<HeapObject> {};
+template <>
 struct ref_traits<EnumCache> : public ref_traits<HeapObject> {};
 template <>
 struct ref_traits<PropertyArray> : public ref_traits<HeapObject> {};
