@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "535cdd1f_9ca506b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-15T12:42:45Z",
+      "side": 1,
+      "message": "While this change adds some complexity to the fuzzer code, it looks to me that the generated test cases are of much better quality as we don\u0027t end up generating constants and `ref.null xx` instructions as often as we did before (because of running out of \"random bits\").",
+      "revId": "4848a043db172c47a9ef83e493d31fde53de4407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
