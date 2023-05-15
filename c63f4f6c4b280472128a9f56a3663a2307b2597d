@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a48a8c_7608ea0c",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2023-05-15T13:38:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee0d8d7f_a460cb87",
+      "range": {
+        "startLine": 76,
+        "startChar": 23,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "c63f4f6c4b280472128a9f56a3663a2307b2597d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "236091e7_8b7b358f",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "722f506d_73c3ab78",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2023-05-15T13:38:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "236091e7_8b7b358f",
+      "range": {
+        "startLine": 1069,
+        "startChar": 2,
+        "endLine": 1069,
+        "endChar": 14
+      },
+      "revId": "c63f4f6c4b280472128a9f56a3663a2307b2597d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56e220d2_77219207",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-15T07:58:43Z",
       "side": 1,
       "message": "SV57 is not supported.",
+      "range": {
+        "startLine": 1087,
+        "startChar": 11,
+        "endLine": 1087,
+        "endChar": 15
+      },
+      "revId": "c63f4f6c4b280472128a9f56a3663a2307b2597d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e66c066_1619a2a7",
+        "filename": "src/codegen/riscv/assembler-riscv.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2023-05-15T13:38:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56e220d2_77219207",
       "range": {
         "startLine": 1087,
         "startChar": 11,
