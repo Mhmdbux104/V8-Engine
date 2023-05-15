@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef8d7aa1_39ce4a21",
+        "filename": "tools/testrunner/build_config.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T08:25:10Z",
+      "side": 0,
+      "message": "This was moved to base_runner.py to also drop the reference to self.options here.",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 29
+      },
+      "revId": "1d79abcf8c64314c733ca5498e0ebd31daa98555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06fb46a5_fdc0c803",
+        "filename": "tools/testrunner/build_config.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T08:25:10Z",
+      "side": 0,
+      "message": "Dropping this default value to create an error if the list contains an element that doesn\u0027t exist. Otherwise, we\u0027d silently stop applying the right scale factor.",
+      "range": {
+        "startLine": 141,
+        "startChar": 26,
+        "endLine": 141,
+        "endChar": 31
+      },
+      "revId": "1d79abcf8c64314c733ca5498e0ebd31daa98555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

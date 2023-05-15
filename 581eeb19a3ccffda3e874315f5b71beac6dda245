@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "522d2330_494520f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T08:25:10Z",
+      "side": 1,
+      "message": "PTAL. Review hints inline.",
+      "revId": "581eeb19a3ccffda3e874315f5b71beac6dda245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dca89b0a_880c1e3b",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 2428,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T08:25:10Z",
+      "side": 1,
+      "message": "The changes below are pure sorting, using a temp file with the lines and:\ncat temp_build_config | sort",
+      "range": {
+        "startLine": 2428,
+        "startChar": 2,
+        "endLine": 2428,
+        "endChar": 6
+      },
+      "revId": "581eeb19a3ccffda3e874315f5b71beac6dda245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "436b51c6_0d606fcc",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T08:25:10Z",
+      "side": 1,
+      "message": "This was moved here with no logical (or stylistic) changes, only fixing self.build_config references.",
+      "range": {
+        "startLine": 546,
+        "startChar": 2,
+        "endLine": 547,
+        "endChar": 30
+      },
+      "revId": "581eeb19a3ccffda3e874315f5b71beac6dda245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54423daa_73bacad5",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T08:25:10Z",
+      "side": 1,
+      "message": "These are the remaining items from the list on the left, not part of self.build_config, except simulator_run, which has some extra logic to it, which I kept.",
+      "range": {
+        "startLine": 584,
+        "startChar": 4,
+        "endLine": 584,
+        "endChar": 22
+      },
+      "revId": "581eeb19a3ccffda3e874315f5b71beac6dda245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f794b382_2fc8b8fd",
+        "filename": "tools/testrunner/build_config.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T08:25:10Z",
+      "side": 1,
+      "message": "Moved out of timeout_scalefactor method below.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "581eeb19a3ccffda3e874315f5b71beac6dda245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df1a42c_45f8254f",
+        "filename": "tools/testrunner/build_config.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T08:25:10Z",
+      "side": 1,
+      "message": "As one would expect from a __str__ rep, this now shows all flags. Positive ones and string values of the string flags. There\u0027s no good reason to only show some weird subset of the flags.",
+      "range": {
+        "startLine": 114,
+        "startChar": 6,
+        "endLine": 114,
+        "endChar": 13
+      },
+      "revId": "581eeb19a3ccffda3e874315f5b71beac6dda245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf243fab_f65bc49d",
+        "filename": "tools/testrunner/utils/test_utils.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T08:25:10Z",
+      "side": 1,
+      "message": "I\u0027ll do some pathlib clean-up in a follow-up. Avoided mixing this to this legacy. Want to rather clean it up all at once.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "revId": "581eeb19a3ccffda3e874315f5b71beac6dda245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
