@@ -89,6 +89,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7244054e_7d2a933e",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T18:00:30Z",
+      "side": 1,
+      "message": "I\u0027d post-pone more clean-ups until the end. This method could be heavily improved, but here I focused only on moving it, since it\u0027s old code.",
+      "parentUuid": "c13694b1_f98b14d6",
+      "range": {
+        "startLine": 575,
+        "startChar": 4,
+        "endLine": 575,
+        "endChar": 27
+      },
+      "revId": "581eeb19a3ccffda3e874315f5b71beac6dda245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "54423daa_73bacad5",
         "filename": "tools/testrunner/base_runner.py",
         "patchSetId": 5
@@ -146,6 +170,30 @@
       "writtenOn": "2023-05-15T13:00:51Z",
       "side": 1,
       "message": "Do you still need this, or could you take it from `build_config[\u0027mips_arch\u0027]` now to only maintain this logic once?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 46
+      },
+      "revId": "581eeb19a3ccffda3e874315f5b71beac6dda245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f359b912_c38e3051",
+        "filename": "tools/testrunner/build_config.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T18:00:30Z",
+      "side": 1,
+      "message": "I\u0027m dropping mips_arch in the next CL.",
+      "parentUuid": "07fe2123_8f777015",
       "range": {
         "startLine": 60,
         "startChar": 0,
