@@ -16,6 +16,24 @@
       "message": "I think we should also eliminate `OddballType::kHole`.\nThere are not many uses, but they are all either obsolete or look broken.",
       "revId": "3b6375eaa351f0264bd3bedf680b01df59689d97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3e5332_efa1ae44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-05-15T15:29:54Z",
+      "side": 1,
+      "message": "Yes I agree, thanks!\nI\u0027ve now also:\n- Turned `ObjectRef::IsTheHole` into simply `return object()-\u003eIsTheHole();`, I think that should work?\n- Removed a check for the_hole from `JSNativeContextSpecialization::ReduceElementLoadFromHeapConstant`. I don\u0027t think we should ever see a hole there?",
+      "parentUuid": "86fb0928_b3a4fee9",
+      "revId": "3b6375eaa351f0264bd3bedf680b01df59689d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
