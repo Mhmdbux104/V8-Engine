@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e8d17c7_cbc0e0d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-15T19:00:27Z",
+      "side": 1,
+      "message": "Yeah, can you just with some runtime folks that the SFI in the cache can be used without BytecodeArray?",
+      "parentUuid": "bb658131_2365d5bd",
+      "range": {
+        "startLine": 22,
+        "startChar": 21,
+        "endLine": 22,
+        "endChar": 65
+      },
+      "revId": "9921ebae578207927461aa4f331162b44b67afbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "819c7492_136aec88",
