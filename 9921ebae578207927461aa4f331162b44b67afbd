@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "735ce4d7_80924c1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-15T15:20:00Z",
+      "side": 1,
+      "message": "Can you add what happens if we want to use the entry between first and second GC?\n\nMaybe also add to `MarkCompactPrologue()` so that we document the expected behavior.",
+      "range": {
+        "startLine": 22,
+        "startChar": 21,
+        "endLine": 22,
+        "endChar": 65
+      },
+      "revId": "9921ebae578207927461aa4f331162b44b67afbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "819c7492_136aec88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-15T15:20:00Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9921ebae578207927461aa4f331162b44b67afbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
