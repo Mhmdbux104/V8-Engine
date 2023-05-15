@@ -33,6 +33,29 @@
       "message": "I intentionally left behind any existing ManualGCScopes that would be redundant now for the explicit documentation that those tests require manual gc in addition to manual evacuation candidates.",
       "revId": "b0d1e0b01a371949396031757dea2f0746ba8dca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5fea458_c687f2fd",
+        "filename": "test/cctest/heap/heap-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-15T15:23:20Z",
+      "side": 1,
+      "message": "How about taking the `ManualGCScope\u0026` as a parameter in the ctor and using that on all call sites?\n\nThis avoids nested `ManualGCScope`.",
+      "range": {
+        "startLine": 90,
+        "startChar": 16,
+        "endLine": 90,
+        "endChar": 31
+      },
+      "revId": "b0d1e0b01a371949396031757dea2f0746ba8dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
