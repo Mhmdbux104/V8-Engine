@@ -693,6 +693,12 @@ std::ostream& operator<<(std::ostream& os, TruncateKind kind) {
   V(I32x8UConvertI16x8, Operator::kNoProperties, 1, 0, 1)                  \
   V(I16x16SConvertI8x16, Operator::kNoProperties, 1, 0, 1)                 \
   V(I16x16UConvertI8x16, Operator::kNoProperties, 1, 0, 1)                 \
+  V(I64x4ExtMulI32x4S, Operator::kCommutative, 2, 0, 1)                    \
+  V(I64x4ExtMulI32x4U, Operator::kCommutative, 2, 0, 1)                    \
+  V(I32x8ExtMulI16x8S, Operator::kCommutative, 2, 0, 1)                    \
+  V(I32x8ExtMulI16x8U, Operator::kCommutative, 2, 0, 1)                    \
+  V(I16x16ExtMulI8x16S, Operator::kCommutative, 2, 0, 1)                   \
+  V(I16x16ExtMulI8x16U, Operator::kCommutative, 2, 0, 1)                   \
   V(S256Select, Operator::kNoProperties, 3, 0, 1)
 
 // The format is:
