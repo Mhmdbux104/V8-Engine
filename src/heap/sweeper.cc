@@ -420,47 +420,6 @@ Sweeper::Sweeper(Heap* heap)
 
 Sweeper::~Sweeper() { DCHECK(main_thread_local_sweeper_.IsEmpty()); }
 
-Sweeper::PauseScope::PauseScope(Sweeper* sweeper) : sweeper_(sweeper) {
-  DCHECK(!sweeper_->minor_sweeping_in_progress());
-  DCHECK(!sweeper_->minor_sweeping_state_.HasValidJob());
-
-  if (!sweeper_->major_sweeping_in_progress()) return;
-
-  sweeper_->major_sweeping_state_.StopConcurrentSweeping();
-}
-
-Sweeper::PauseScope::~PauseScope() {
-  if (!sweeper_->major_sweeping_in_progress()) return;
-
-  sweeper_->StartMajorSweeperTasks();
-}
-
-Sweeper::FilterSweepingPagesScope::FilterSweepingPagesScope(
-    Sweeper* sweeper, const PauseScope& pause_scope)
-    : sweeper_(sweeper),
-      major_sweeping_in_progress_(sweeper_->major_sweeping_in_progress()) {
-  // The PauseScope here only serves as a witness that concurrent sweeping has
-  // been paused.
-  USE(pause_scope);
-
-  if (!major_sweeping_in_progress_) return;
-
-  int old_space_index = GetSweepSpaceIndex(OLD_SPACE);
-  old_space_sweeping_list_ =
-      std::move(sweeper_->sweeping_list_[old_space_index]);
-  sweeper_->sweeping_list_[old_space_index].clear();
-}
-
-Sweeper::FilterSweepingPagesScope::~FilterSweepingPagesScope() {
-  DCHECK_EQ(major_sweeping_in_progress_,
-            sweeper_->major_sweeping_in_progress());
-  if (!major_sweeping_in_progress_) return;
-
-  sweeper_->sweeping_list_[GetSweepSpaceIndex(OLD_SPACE)] =
-      std::move(old_space_sweeping_list_);
-  // old_space_sweeping_list_ does not need to be cleared as we don't use it.
-}
-
 void Sweeper::TearDown() {
   minor_sweeping_state_.StopConcurrentSweeping();
   major_sweeping_state_.StopConcurrentSweeping();
