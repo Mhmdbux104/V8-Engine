@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d07b8e98_10b7b6c5",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-05-15T15:31:28Z",
+      "side": 1,
+      "message": "Hello,\n\nThis is causing a strange compilation error with gcc (gcc 10):\n```\nsrc/zone/zone-containers.h:130:25: error: argument 1 null where non-null expected       \n  if (size) memcpy(dst, src, size * sizeof(T));\n```\n\nWould it be ok to use a regular for loop as such, seems to compile fine:\n```\nfor (auto segment : data_segments_) {\n  if (!segment.is_active) {\n     //\n  }\n}\n```",
+      "revId": "ae375a0c8cdb431de2d264a86686d93669e5e351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
