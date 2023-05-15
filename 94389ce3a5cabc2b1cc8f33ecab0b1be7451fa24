@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "606b65c0_2094a2a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-15T10:31:12Z",
+      "side": 1,
+      "message": "LGTM with a few nits/questions.",
+      "revId": "94389ce3a5cabc2b1cc8f33ecab0b1be7451fa24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "683fbbbf_495cd0d0",
@@ -19,6 +36,99 @@
         "startChar": 16,
         "endLine": 414,
         "endChar": 37
+      },
+      "revId": "94389ce3a5cabc2b1cc8f33ecab0b1be7451fa24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50a3a1f5_42dbc254",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-15T10:31:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "683fbbbf_495cd0d0",
+      "range": {
+        "startLine": 414,
+        "startChar": 16,
+        "endLine": 414,
+        "endChar": 37
+      },
+      "revId": "94389ce3a5cabc2b1cc8f33ecab0b1be7451fa24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69cb8ac_9611e32d",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-15T10:31:12Z",
+      "side": 1,
+      "message": "nit: shorter (and arguably simpler):\n```\n  if ((entry_bits \u0026 3) \u003d\u003d 3) {\n```",
+      "range": {
+        "startLine": 428,
+        "startChar": 10,
+        "endLine": 428,
+        "endChar": 53
+      },
+      "revId": "94389ce3a5cabc2b1cc8f33ecab0b1be7451fa24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80f9e41b_49a890c6",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-15T10:31:12Z",
+      "side": 1,
+      "message": "Is it intentional that you\u0027re looking at two bits above, but only shifting by one here?",
+      "range": {
+        "startLine": 431,
+        "startChar": 21,
+        "endLine": 431,
+        "endChar": 22
+      },
+      "revId": "94389ce3a5cabc2b1cc8f33ecab0b1be7451fa24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03c34ca5_d21a7146",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-15T10:31:12Z",
+      "side": 1,
+      "message": "Why is this separate from `block_count`?",
+      "range": {
+        "startLine": 437,
+        "startChar": 13,
+        "endLine": 437,
+        "endChar": 24
       },
       "revId": "94389ce3a5cabc2b1cc8f33ecab0b1be7451fa24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
