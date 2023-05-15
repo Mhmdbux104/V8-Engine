@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ab6ad4d_29cd9317",
+        "filename": "src/base/platform/memory-protection-key.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-15T07:40:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b14a2b2b_871ac2d1",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 44
+      },
+      "revId": "a427723a9fae04bb888fc34af85ec84710d385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61b3468c_c4d790fc",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26b3b499_a66dd7e4",
+        "filename": "src/base/platform/memory-protection-key.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-15T07:40:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61b3468c_c4d790fc",
+      "revId": "a427723a9fae04bb888fc34af85ec84710d385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93b380ac_41218f8f",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-05-12T13:50:47Z",
       "side": 1,
       "message": "Should we really support this, or should we expect embedder to provide a default allocator if they don\u0027t want to override this?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 3
+      },
+      "revId": "a427723a9fae04bb888fc34af85ec84710d385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2f76508_d3c75802",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-15T07:40:52Z",
+      "side": 1,
+      "message": "We need the thread_isolated_allocator for our CFI plans, so I think it\u0027s fine to disable the support in v8 if the embedder doesn\u0027t provide it.\nNote that I also have a CL to add a simple thread_isolated_allocator to the default platform for testing.",
+      "parentUuid": "93b380ac_41218f8f",
       "range": {
         "startLine": 100,
         "startChar": 0,
@@ -83,6 +149,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41bed5fc_1d230564",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-15T07:40:52Z",
+      "side": 1,
+      "message": "Good point, we definitely want to know if this happens. I\u0027ll add a metric",
+      "parentUuid": "37a5a8f8_4c0c9266",
+      "revId": "a427723a9fae04bb888fc34af85ec84710d385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1499e823_e59e4ac3",
         "filename": "src/common/code-memory-access.h",
         "patchSetId": 5
@@ -106,6 +190,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92191088_7103683a",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-15T07:40:52Z",
+      "side": 1,
+      "message": "I think both makes sense, I would leave it on the global though since it\u0027s consistent with how we implemented it in PartitionAlloc, wdyt?",
+      "parentUuid": "1499e823_e59e4ac3",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 24
+      },
+      "revId": "a427723a9fae04bb888fc34af85ec84710d385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8beb6617_c7f95dcd",
         "filename": "src/common/code-memory-access.h",
         "patchSetId": 5
@@ -117,6 +225,24 @@
       "writtenOn": "2023-05-12T13:50:47Z",
       "side": 1,
       "message": "If we specify an alignment on the struct, doesn\u0027t it automatically get padding then?",
+      "revId": "a427723a9fae04bb888fc34af85ec84710d385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0571cf9f_02be81a4",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-15T07:40:52Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s guaranteed. I wrote similar code in PartitionAlloc and I ran into this problem that the alignas didn\u0027t provide padding after the struct (and it crashed because some variables became read-only unexpectedly).",
+      "parentUuid": "8beb6617_c7f95dcd",
       "revId": "a427723a9fae04bb888fc34af85ec84710d385bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
