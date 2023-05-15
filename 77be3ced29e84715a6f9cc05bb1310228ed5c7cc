@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a4f2000_dafe60a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T13:06:16Z",
+      "side": 1,
+      "message": "So you suggest to have is_ in front of all boolean properties? It\u0027s still nearly redundant, since we have mostly boolean properties. Except the arch or target cpu thing. I see that arch vs. mips_arch is confusing indeed. I can make mips_arch just contain the string as suggested. Though, I\u0027ll add that to the last CL in the chain.",
+      "parentUuid": "f21dd28e_dc287029",
+      "revId": "77be3ced29e84715a6f9cc05bb1310228ed5c7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9b716ca_d8280167",
