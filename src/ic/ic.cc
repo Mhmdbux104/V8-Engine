@@ -644,7 +644,6 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
 
   std::vector<MapAndHandler> maps_and_handlers;
   maps_and_handlers.reserve(v8_flags.max_valid_polymorphic_map_count);
-  int deprecated_maps = 0;
   int handler_to_overwrite = -1;
 
   {
@@ -654,14 +653,12 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
       if (it.handler()->IsCleared()) continue;
       MaybeObjectHandle existing_handler = handle(it.handler(), isolate());
       Handle<Map> existing_map = handle(it.map(), isolate());
+      if (existing_map->is_deprecated()) continue;
 
       maps_and_handlers.push_back(
           MapAndHandler(existing_map, existing_handler));
 
-      if (existing_map->is_deprecated()) {
-        // Filter out deprecated maps to ensure their instances get migrated.
-        deprecated_maps++;
-      } else if (map.is_identical_to(existing_map)) {
+      if (map.is_identical_to(existing_map)) {
         // If both map and handler stayed the same (and the name is also the
         // same as checked above, for keyed accesses), we're not progressing
         // in the lattice and need to go MEGAMORPHIC instead. There's one
@@ -687,8 +684,7 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
   }
 
   int number_of_maps = static_cast<int>(maps_and_handlers.size());
-  int number_of_valid_maps =
-      number_of_maps - deprecated_maps - (handler_to_overwrite != -1);
+  int number_of_valid_maps = number_of_maps - (handler_to_overwrite != -1);
 
   if (number_of_valid_maps >= v8_flags.max_valid_polymorphic_map_count)
     return false;
