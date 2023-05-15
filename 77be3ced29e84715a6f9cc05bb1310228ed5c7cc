@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe123a8_bc3a1c1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T08:08:05Z",
+      "side": 1,
+      "message": "PTAL. Review hints inline. Note, I didn\u0027t focus on any Py3 clean-up (there are many possibilities) - will do some after the next CL.",
+      "revId": "77be3ced29e84715a6f9cc05bb1310228ed5c7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99099adf_b2629197",
+        "filename": "BUILD.gn",
+        "patchSetId": 22
+      },
+      "lineNbr": 2409,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T08:08:05Z",
+      "side": 1,
+      "message": "Prefer non-negated flags.",
+      "range": {
+        "startLine": 2409,
+        "startChar": 2,
+        "endLine": 2409,
+        "endChar": 16
+      },
+      "revId": "77be3ced29e84715a6f9cc05bb1310228ed5c7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e8666a_444a090a",
+        "filename": "BUILD.gn",
+        "patchSetId": 22
+      },
+      "lineNbr": 2411,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T08:08:05Z",
+      "side": 1,
+      "message": "Let\u0027s not have any potentially uninitialized values.",
+      "range": {
+        "startLine": 2411,
+        "startChar": 2,
+        "endLine": 2411,
+        "endChar": 23
+      },
+      "revId": "77be3ced29e84715a6f9cc05bb1310228ed5c7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2428e962_953a8e08",
+        "filename": "BUILD.gn",
+        "patchSetId": 22
+      },
+      "lineNbr": 2418,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T08:08:05Z",
+      "side": 1,
+      "message": "Not sorting this to ease review. Will be sorted in follow up.",
+      "range": {
+        "startLine": 2418,
+        "startChar": 2,
+        "endLine": 2418,
+        "endChar": 6
+      },
+      "revId": "77be3ced29e84715a6f9cc05bb1310228ed5c7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c5f1243_3691469c",
+        "filename": "BUILD.gn",
+        "patchSetId": 22
+      },
+      "lineNbr": 2466,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T08:08:05Z",
+      "side": 1,
+      "message": "In this one, the grammar is a bit skewed. Probably is_jitless would be correct, but I use has_ to align it with has_maglev and has_turbofan. Also, this variant is too much known with this wording, that I don\u0027t want to change it to \u0027not has_jit\u0027.",
+      "range": {
+        "startLine": 2466,
+        "startChar": 5,
+        "endLine": 2466,
+        "endChar": 16
+      },
+      "revId": "77be3ced29e84715a6f9cc05bb1310228ed5c7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2c10772_ae3ac84d",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T08:08:05Z",
+      "side": 1,
+      "message": "not sorting this. will go away in next CL.",
+      "range": {
+        "startLine": 547,
+        "startChar": 4,
+        "endLine": 547,
+        "endChar": 10
+      },
+      "revId": "77be3ced29e84715a6f9cc05bb1310228ed5c7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c50d1ca2_50e1585b",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T08:08:05Z",
+      "side": 1,
+      "message": "In status files, I turn around the logic, dropping all these negated names.",
+      "range": {
+        "startLine": 618,
+        "startChar": 9,
+        "endLine": 618,
+        "endChar": 13
+      },
+      "revId": "77be3ced29e84715a6f9cc05bb1310228ed5c7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff66b83_b1c2e255",
+        "filename": "tools/testrunner/build_config.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T08:08:05Z",
+      "side": 1,
+      "message": "Not sorting this. Goes away in next CL.",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "77be3ced29e84715a6f9cc05bb1310228ed5c7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06939402_72cd5f01",
+        "filename": "tools/testrunner/build_config.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T08:08:05Z",
+      "side": 1,
+      "message": "Also here, not sorting. Goes away in next CL.",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 9
+      },
+      "revId": "77be3ced29e84715a6f9cc05bb1310228ed5c7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20fb10a5_5eba5e34",
+        "filename": "tools/testrunner/testdata/testroot1/out/build/v8_build_config.json",
+        "patchSetId": 22
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-15T08:08:05Z",
+      "side": 1,
+      "message": "The json files all go away next CL.",
+      "revId": "77be3ced29e84715a6f9cc05bb1310228ed5c7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
