@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74f15eba_f8900acf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-15T09:35:27Z",
+      "side": 1,
+      "message": "Hey Daniel, I\u0027m experimenting with using weak symbols for pkey functions instead of dlsym.\nI think this should work, have you tried this out before?",
+      "revId": "4630afe519f12f9fc2bd08afb111742cdf777d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
