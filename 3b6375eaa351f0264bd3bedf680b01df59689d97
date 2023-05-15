@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86fb0928_b3a4fee9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-15T14:05:42Z",
+      "side": 1,
+      "message": "I think we should also eliminate `OddballType::kHole`.\nThere are not many uses, but they are all either obsolete or look broken.",
+      "revId": "3b6375eaa351f0264bd3bedf680b01df59689d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
