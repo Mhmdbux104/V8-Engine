@@ -70,6 +70,24 @@
       "parentUuid": "7f94cd2c_7a0d3e7e",
       "revId": "ae375a0c8cdb431de2d264a86686d93669e5e351",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f011de9_833fe90c",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-05-15T17:48:17Z",
+      "side": 1,
+      "message": "Makes sense. So essentially `any_of` is creating a new object with uninitialized member variables whereas a range based loop just iterates objects as expected, so we need to force passing a reference here. Thank you for your help, here is a CL:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/4532963",
+      "parentUuid": "78829c04_be04c8ea",
+      "revId": "ae375a0c8cdb431de2d264a86686d93669e5e351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
