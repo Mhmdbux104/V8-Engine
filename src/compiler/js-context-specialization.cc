@@ -185,8 +185,7 @@ Reduction JSContextSpecialization::ReduceJSLoadContext(Node* node) {
     // that it won't change anymore.
     OddballType oddball_type =
         maybe_value->AsHeapObject().map(broker()).oddball_type(broker());
-    if (oddball_type == OddballType::kUndefined ||
-        oddball_type == OddballType::kHole) {
+    if (oddball_type == OddballType::kUndefined || maybe_value->IsTheHole()) {
       return SimplifyJSLoadContext(
           node, jsgraph()->Constant(concrete, broker()), depth);
     }
@@ -286,7 +285,7 @@ Reduction JSContextSpecialization::ReduceJSGetImportMeta(Node* node) {
       module->AsSourceTextModule().import_meta(broker());
   if (!import_meta.has_value()) return NoChange();
   if (!import_meta->IsJSObject()) {
-    DCHECK(import_meta->IsTheHole(broker()));
+    DCHECK(import_meta->IsTheHole());
     // The import.meta object has not yet been created. Let JSGenericLowering
     // replace the operator with a runtime call.
     return NoChange();
