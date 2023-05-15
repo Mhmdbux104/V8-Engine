@@ -64,6 +64,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c13694b1_f98b14d6",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-15T12:57:21Z",
+      "side": 1,
+      "message": "nit: This could all be an early return with \n\n```\n    return any(i in self.options.extra_flags for i in [\n        \u0027--noenable-sse3\u0027, \u0027--no-enable-sse3\u0027, \u0027--noenable-ssse3\u0027,\n        \u0027--no-enable-ssse3\u0027, \u0027--noenable-sse4-1\u0027, \u0027--no-enable-sse4_1\u0027\n    ])\n```\n\nas a fallback.",
+      "range": {
+        "startLine": 575,
+        "startChar": 4,
+        "endLine": 575,
+        "endChar": 27
+      },
+      "revId": "581eeb19a3ccffda3e874315f5b71beac6dda245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "54423daa_73bacad5",
