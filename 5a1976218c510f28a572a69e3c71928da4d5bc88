@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84337228_f19ca2fc",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2023-05-15T03:08:56Z",
+      "side": 1,
+      "message": "Welcome to contribute for RISC-V in V8! The modify is LGTM. However, if this CL is co-authored, all the authors\u0027 name and e-mail address should be added in the AUTHOR file, also should be mentioned in the commit log. Pls refer to this CL https://chromium-review.googlesource.com/c/v8/v8/+/3807124 to add the corresponding information. Thx!",
+      "revId": "5a1976218c510f28a572a69e3c71928da4d5bc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
