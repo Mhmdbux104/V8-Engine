@@ -226,6 +226,52 @@ TEST_F(RevecTest, ReorderLoadChain) {
   EXPECT_TRUE(revec.TryRevectorize(nullptr));
 }
 
+TEST_F(RevecTest, Reduce) {
+  if (!CpuFeatures::IsSupported(AVX) || !CpuFeatures::IsSupported(AVX2)) return;
+
+  Node* start = graph()->NewNode(common()->Start(5));
+  graph()->SetStart(start);
+
+  Node* zero = graph()->NewNode(common()->Int32Constant(0));
+  Node* control = graph()->start();
+  Node* effect = graph()->start();
+  Node* load_base = graph()->NewNode(common()->Parameter(0), graph()->start());
+  Node* store_base = graph()->NewNode(common()->Parameter(1), graph()->start());
+  Node* offset = graph()->NewNode(common()->Parameter(2), graph()->start());
+
+  LoadRepresentation load_rep(MachineType::Simd128());
+  StoreRepresentation store_rep(MachineRepresentation::kSimd128,
+                                WriteBarrierKind::kNoWriteBarrier);
+
+  Node* load[4];
+  for (int64_t i = 0; i < 4; ++i) {
+    Node* index = graph()->NewNode(common()->Int64Constant(i * 16));
+    Node* object = graph()->NewNode(machine()->Int64Add(), load_base, index);
+    load[i] = graph()->NewNode(machine()->ProtectedLoad(load_rep), object,
+                               offset, effect, control);
+    effect = load[i];
+  }
+
+  Node* sum1 = graph()->NewNode(machine()->I8x16Add(), load[0], load[2]);
+  Node* sum2 = graph()->NewNode(machine()->I8x16Add(), load[1], load[3]);
+  Node* sum = graph()->NewNode(machine()->I8x16Add(), sum1, sum2);
+  Node* store = graph()->NewNode(machine()->Store(store_rep), store_base,
+                                 offset, sum, load[3], control);
+  Node* ret = graph()->NewNode(common()->Return(0), zero, store, start);
+  Node* end = graph()->NewNode(common()->End(1), ret);
+  graph()->SetEnd(end);
+
+  graph()->RecordSimdReducer(sum);
+  graph()->SetSimd(true);
+
+  // DEBUG
+  //  graph()->Print();
+
+  // Test whether the graph can be revectorized
+  Revectorizer revec(zone(), graph(), mcgraph());
+  EXPECT_TRUE(revec.TryRevectorize(nullptr));
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8

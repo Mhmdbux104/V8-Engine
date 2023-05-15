@@ -4323,9 +4323,14 @@ Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
     case wasm::kExprI64x2ShrS:
       return graph()->NewNode(mcgraph()->machine()->I64x2ShrS(), inputs[0],
                               inputs[1]);
-    case wasm::kExprI64x2Add:
-      return graph()->NewNode(mcgraph()->machine()->I64x2Add(), inputs[0],
-                              inputs[1]);
+    case wasm::kExprI64x2Add: {
+      Node* node = graph()->NewNode(mcgraph()->machine()->I64x2Add(), inputs[0],
+                                    inputs[1]);
+      if (inputs[0]->opcode() == inputs[1]->opcode()) {
+        graph()->RecordSimdReducer(node);
+      }
+      return node;
+    }
     case wasm::kExprI64x2Sub:
       return graph()->NewNode(mcgraph()->machine()->I64x2Sub(), inputs[0],
                               inputs[1]);
@@ -4387,9 +4392,14 @@ Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
     case wasm::kExprI32x4ShrS:
       return graph()->NewNode(mcgraph()->machine()->I32x4ShrS(), inputs[0],
                               inputs[1]);
-    case wasm::kExprI32x4Add:
-      return graph()->NewNode(mcgraph()->machine()->I32x4Add(), inputs[0],
-                              inputs[1]);
+    case wasm::kExprI32x4Add: {
+      Node* node = graph()->NewNode(mcgraph()->machine()->I32x4Add(), inputs[0],
+                                    inputs[1]);
+      if (inputs[0]->opcode() == inputs[1]->opcode()) {
+        graph()->RecordSimdReducer(node);
+      }
+      return node;
+    }
     case wasm::kExprI32x4Sub:
       return graph()->NewNode(mcgraph()->machine()->I32x4Sub(), inputs[0],
                               inputs[1]);
@@ -4500,9 +4510,14 @@ Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
     case wasm::kExprI16x8Add:
       return graph()->NewNode(mcgraph()->machine()->I16x8Add(), inputs[0],
                               inputs[1]);
-    case wasm::kExprI16x8AddSatS:
-      return graph()->NewNode(mcgraph()->machine()->I16x8AddSatS(), inputs[0],
-                              inputs[1]);
+    case wasm::kExprI16x8AddSatS: {
+      Node* node = graph()->NewNode(mcgraph()->machine()->I16x8AddSatS(),
+                                    inputs[0], inputs[1]);
+      if (inputs[0]->opcode() == inputs[1]->opcode()) {
+        graph()->RecordSimdReducer(node);
+      }
+      return node;
+    }
     case wasm::kExprI16x8Sub:
       return graph()->NewNode(mcgraph()->machine()->I16x8Sub(), inputs[0],
                               inputs[1]);
@@ -4548,9 +4563,14 @@ Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
     case wasm::kExprI16x8ShrU:
       return graph()->NewNode(mcgraph()->machine()->I16x8ShrU(), inputs[0],
                               inputs[1]);
-    case wasm::kExprI16x8AddSatU:
-      return graph()->NewNode(mcgraph()->machine()->I16x8AddSatU(), inputs[0],
-                              inputs[1]);
+    case wasm::kExprI16x8AddSatU: {
+      Node* node = graph()->NewNode(mcgraph()->machine()->I16x8AddSatU(),
+                                    inputs[0], inputs[1]);
+      if (inputs[0]->opcode() == inputs[1]->opcode()) {
+        graph()->RecordSimdReducer(node);
+      }
+      return node;
+    }
     case wasm::kExprI16x8SubSatU:
       return graph()->NewNode(mcgraph()->machine()->I16x8SubSatU(), inputs[0],
                               inputs[1]);
@@ -4622,12 +4642,22 @@ Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
     case wasm::kExprI8x16SConvertI16x8:
       return graph()->NewNode(mcgraph()->machine()->I8x16SConvertI16x8(),
                               inputs[0], inputs[1]);
-    case wasm::kExprI8x16Add:
-      return graph()->NewNode(mcgraph()->machine()->I8x16Add(), inputs[0],
-                              inputs[1]);
-    case wasm::kExprI8x16AddSatS:
-      return graph()->NewNode(mcgraph()->machine()->I8x16AddSatS(), inputs[0],
-                              inputs[1]);
+    case wasm::kExprI8x16Add: {
+      Node* node = graph()->NewNode(mcgraph()->machine()->I8x16Add(), inputs[0],
+                                    inputs[1]);
+      if (inputs[0]->opcode() == inputs[1]->opcode()) {
+        graph()->RecordSimdReducer(node);
+      }
+      return node;
+    }
+    case wasm::kExprI8x16AddSatS: {
+      Node* node = graph()->NewNode(mcgraph()->machine()->I8x16AddSatS(),
+                                    inputs[0], inputs[1]);
+      if (inputs[0]->opcode() == inputs[1]->opcode()) {
+        graph()->RecordSimdReducer(node);
+      }
+      return node;
+    }
     case wasm::kExprI8x16Sub:
       return graph()->NewNode(mcgraph()->machine()->I8x16Sub(), inputs[0],
                               inputs[1]);
@@ -4664,9 +4694,14 @@ Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
     case wasm::kExprI8x16UConvertI16x8:
       return graph()->NewNode(mcgraph()->machine()->I8x16UConvertI16x8(),
                               inputs[0], inputs[1]);
-    case wasm::kExprI8x16AddSatU:
-      return graph()->NewNode(mcgraph()->machine()->I8x16AddSatU(), inputs[0],
-                              inputs[1]);
+    case wasm::kExprI8x16AddSatU: {
+      Node* node = graph()->NewNode(mcgraph()->machine()->I8x16AddSatU(),
+                                    inputs[0], inputs[1]);
+      if (inputs[0]->opcode() == inputs[1]->opcode()) {
+        graph()->RecordSimdReducer(node);
+      }
+      return node;
+    }
     case wasm::kExprI8x16SubSatU:
       return graph()->NewNode(mcgraph()->machine()->I8x16SubSatU(), inputs[0],
                               inputs[1]);

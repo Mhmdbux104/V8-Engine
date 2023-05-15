@@ -166,6 +166,7 @@ class V8_EXPORT_PRIVATE Revectorizer final
         graph_(graph),
         mcgraph_(mcgraph),
         group_of_stores_(zone),
+        revectorized_nodes(zone),
         support_simd256_(false) {
     DetectCPUFeatures();
     slp_tree_ = zone_->New<SLPTree>(zone, graph);
@@ -200,6 +201,7 @@ class V8_EXPORT_PRIVATE Revectorizer final
   Graph* const graph_;
   MachineGraph* const mcgraph_;
   ZoneMap<Node*, ZoneMap<Node*, StoreNodeSet>*> group_of_stores_;
+  ZoneSet<Node*> revectorized_nodes;
   SLPTree* slp_tree_;
 
   bool support_simd256_;

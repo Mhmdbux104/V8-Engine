@@ -101,6 +101,9 @@ class V8_EXPORT_PRIVATE Graph final : public NON_EXPORTED_BASE(ZoneObject) {
   void RecordSimdStore(Node* store);
   ZoneVector<Node*> const& GetSimdStoreNodes();
 
+  void RecordSimdReducer(Node* reducer);
+  ZoneVector<Node*> const& GetSimdReducers();
+
  private:
   friend class NodeMarkerBase;
 
@@ -114,6 +117,7 @@ class V8_EXPORT_PRIVATE Graph final : public NON_EXPORTED_BASE(ZoneObject) {
   ZoneVector<GraphDecorator*> decorators_;
   bool has_simd_;
   ZoneVector<Node*> simd_stores_;
+  ZoneVector<Node*> simd_reducers_;
 };
 
 

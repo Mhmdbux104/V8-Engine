@@ -912,16 +912,35 @@ void Revectorizer::DetectCPUFeatures() {
 
 bool Revectorizer::TryRevectorize(const char* function) {
   bool success = false;
-  if (support_simd256_ && graph_->GetSimdStoreNodes().size()) {
-    TRACE("TryRevectorize %s\n", function);
-    CollectSeeds();
-    for (auto entry : group_of_stores_) {
-      ZoneMap<Node*, StoreNodeSet>* store_chains = entry.second;
-      if (store_chains != nullptr) {
-        PrintStores(store_chains);
-        if (ReduceStoreChains(store_chains)) {
-          TRACE("Successful revectorize %s\n", function);
-          success = true;
+  if (support_simd256_) {
+    if (graph_->GetSimdStoreNodes().size()) {
+      TRACE("TryRevectorize %s\n", function);
+      CollectSeeds();
+      for (auto entry : group_of_stores_) {
+        ZoneMap<Node*, StoreNodeSet>* store_chains = entry.second;
+        if (store_chains != nullptr) {
+          PrintStores(store_chains);
+          if (ReduceStoreChains(store_chains)) {
+            TRACE("Successful revectorize %s\n", function);
+            success = true;
+          }
+        }
+      }
+    }
+    if (graph_->GetSimdReducers().size()) {
+      TRACE("TryRevectorize %s using reducer\n", function);
+      for (auto reducer : graph_->GetSimdReducers()) {
+        if (revectorized_nodes.find(reducer->InputAt(0)) ==
+                revectorized_nodes.end() &&
+            revectorized_nodes.find(reducer->InputAt(1)) ==
+                revectorized_nodes.end()) {
+          ZoneVector<Node*> reduce_root(zone_);
+          reduce_root.push_back(reducer->InputAt(0));
+          reduce_root.push_back(reducer->InputAt(1));
+          if (ReduceStoreChain(reduce_root)) {
+            TRACE("Successful revectorize %s using reducer\n", function);
+            success = true;
+          }
         }
       }
     }
@@ -968,8 +987,10 @@ bool Revectorizer::ReduceStoreChains(
                                     chain_iter->second.end(), zone_);
       for (auto it = store_chain.begin(); it < store_chain.end(); it = it + 2) {
         ZoneVector<Node*> stores_unit(it, it + 2, zone_);
-        if (ReduceStoreChain(stores_unit)) {
-          changed = true;
+        if (IsContinuousAccess(stores_unit)) {
+          if (ReduceStoreChain(stores_unit)) {
+            changed = true;
+          }
         }
       }
     }
@@ -981,9 +1002,6 @@ bool Revectorizer::ReduceStoreChains(
 bool Revectorizer::ReduceStoreChain(const ZoneVector<Node*>& Stores) {
   TRACE("Enter %s, root@ (#%d,#%d)\n", __func__, Stores[0]->id(),
         Stores[1]->id());
-  if (!IsContinuousAccess(Stores)) {
-    return false;
-  }
 
   PackNode* root = slp_tree_->BuildTree(Stores);
   if (!root) {
@@ -996,10 +1014,17 @@ bool Revectorizer::ReduceStoreChain(const ZoneVector<Node*>& Stores) {
   if (DecideVectorize()) {
     VectorizeTree(root);
     slp_tree_->Print("After vectorize tree");
+    // TODO backup
+    slp_tree_->ForEach([&](PackNode const* pnode) {
+      const ZoneVector<Node*>& nodes = pnode->Nodes();
+      revectorized_nodes.insert(nodes[0]);
+      revectorized_nodes.insert(nodes[1]);
+    });
+    return true;
   }
 
   TRACE("\n");
-  return true;
+  return false;
 }
 
 void Revectorizer::PrintStores(ZoneMap<Node*, StoreNodeSet>* store_chains) {
