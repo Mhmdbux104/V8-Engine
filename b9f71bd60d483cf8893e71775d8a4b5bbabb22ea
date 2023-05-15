@@ -16,6 +16,23 @@
       "message": "Rezvan, PTAL",
       "revId": "b9f71bd60d483cf8893e71775d8a4b5bbabb22ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d08435d2_0d47d726",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-05-15T22:15:48Z",
+      "side": 1,
+      "message": "lgtm, but I don\u0027t have the permission to CR+1",
+      "revId": "b9f71bd60d483cf8893e71775d8a4b5bbabb22ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
