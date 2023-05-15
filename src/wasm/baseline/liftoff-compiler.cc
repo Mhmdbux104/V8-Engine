@@ -2398,6 +2398,10 @@ class LiftoffCompiler {
     if (dynamic_tiering()) {
       TierupCheck(decoder, decoder->position(), __ pc_offset(), tmp1, tmp2);
     }
+    if (V8_UNLIKELY(max_steps_)) {
+      // Account the frame size as steps to avoid stack overflows.
+      CheckMaxSteps(decoder, __ GetTotalFrameSize());
+    }
     size_t num_returns = decoder->sig_->return_count();
     if (num_returns > 0) __ MoveToReturnLocations(decoder->sig_, descriptor_);
     __ LeaveFrame(StackFrame::WASM);
