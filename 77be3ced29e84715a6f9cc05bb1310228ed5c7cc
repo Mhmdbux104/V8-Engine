@@ -37,6 +37,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f21dd28e_dc287029",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-15T12:42:47Z",
+      "side": 1,
+      "message": "+1, though I prefer the previous naming with `is_*` which makes it easier to infer the type of the variable, e.g. instead of\n\n```\n  @property\n  def mips_arch(self):\n    return self.arch in [\u0027mips64\u0027, \u0027mips64el\u0027]\n```\n\nI\u0027d expect \n\n```\n  @property\n  def mips_arch(self):\n    return self.arch if self.arch in [\u0027mips64\u0027, \u0027mips64el\u0027] else None\n```\n\nRemoving the prefixes from the dump in BUILD.gn might make it more difficult to debug as – given the dump output – devs first need to find the mapping to the gn arg in the dump action (at least if they are only vaguely aware of the BUILD.gn internals).",
+      "revId": "77be3ced29e84715a6f9cc05bb1310228ed5c7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9b716ca_d8280167",
+        "filename": "BUILD.gn",
+        "patchSetId": 22
+      },
+      "lineNbr": 2404,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-15T12:42:47Z",
+      "side": 1,
+      "message": "nit: I see the point of simplifying the dump output",
+      "range": {
+        "startLine": 2404,
+        "startChar": 8,
+        "endLine": 2404,
+        "endChar": 28
+      },
+      "revId": "77be3ced29e84715a6f9cc05bb1310228ed5c7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "99099adf_b2629197",
         "filename": "BUILD.gn",
         "patchSetId": 22
