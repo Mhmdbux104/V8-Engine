@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fcae2ca_d48ea151",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-05-16T15:37:26Z",
+      "side": 1,
+      "message": "I\u0027m breaking my changes for fixing CSS for the client isolates in three CLs:\n\n1. This is the first one; it introduces parking witnesses and does some more cleanup and refactoring.\n2. The second CL will introduce `ExecuteWhileParked`, which will replace most explicit uses of `ParkedScope`.\n3. The third CL will add the trampoline whenever the main thread is parked.",
+      "revId": "6d5f105dd47c8740af89e372841eea9f686fc253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
