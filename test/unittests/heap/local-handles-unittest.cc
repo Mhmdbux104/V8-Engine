@@ -91,7 +91,7 @@ TEST_F(LocalHandlesTest, CreateLocalHandles) {
 
   sema_started.Wait();
 
-  CollectAllGarbage(isolate);
+  InvokeMajorGC(isolate);
   sema_gc_finished.Signal();
 
   thread->Join();
