@@ -142,6 +142,30 @@
       },
       "revId": "a0146708e9f4c788c51e4f4a4463936d64017f3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2231e41_3974e9f5",
+        "filename": "src/libplatform/default-thread-isolated-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-16T13:08:53Z",
+      "side": 1,
+      "message": "Do we expect a failure on those bots? \n\nIf so, please go ahead with the glibc dependency. Otherwise, I think we should investigate.",
+      "parentUuid": "acf11c04_b3626a86",
+      "range": {
+        "startLine": 21,
+        "startChar": 11,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "a0146708e9f4c788c51e4f4a4463936d64017f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
