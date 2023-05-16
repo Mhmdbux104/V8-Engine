@@ -68,6 +68,24 @@
       "parentUuid": "9915f944_5a862ae6",
       "revId": "b28e3155dc39822eec2e6ee683426bc0ca5625a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94572101_53342f9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-16T10:01:00Z",
+      "side": 1,
+      "message": "We already do something very similar at the function entry:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/baseline/liftoff-compiler.cc;l\u003d970\n\nSo the new code seems a bit redundant (at the return instead of the function prologue, and with a different factor). Only catching this is at return time is problematic anyway if we want to catch stack overflows; recursive calls might just never return.\nBut none of this will be able to completely prevente stack overflows anyway (and we also shouldn\u0027t rely on the \"max steps\" setting and \"max stack frame\" to be synchronized). So *if* we want to catch stack overflows reliably, I think we have no other choice than doing this in the fuzzer code where we actually execute the code and catch the exception.",
+      "parentUuid": "51b470de_bf49890d",
+      "revId": "b28e3155dc39822eec2e6ee683426bc0ca5625a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
