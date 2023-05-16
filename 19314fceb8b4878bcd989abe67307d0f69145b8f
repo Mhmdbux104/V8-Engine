@@ -16,6 +16,23 @@
       "message": "Hi. Could you PTAL? Thank you.",
       "revId": "19314fceb8b4878bcd989abe67307d0f69145b8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c046be0_142119d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-16T09:56:18Z",
+      "side": 1,
+      "message": "Liviu, can you take over this review?",
+      "revId": "19314fceb8b4878bcd989abe67307d0f69145b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
