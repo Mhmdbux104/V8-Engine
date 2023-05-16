@@ -98,6 +98,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4b152d33_23234aa1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-05-16T09:14:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a1330686_28a0c4ce",
+      "range": {
+        "startLine": 22,
+        "startChar": 21,
+        "endLine": 22,
+        "endChar": 65
+      },
+      "revId": "9921ebae578207927461aa4f331162b44b67afbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "819c7492_136aec88",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 8
