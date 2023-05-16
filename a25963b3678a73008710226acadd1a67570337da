@@ -80,6 +80,30 @@
       },
       "revId": "a25963b3678a73008710226acadd1a67570337da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae548618_c861b0ab",
+        "filename": "src/handles/maybe-handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-05-16T14:45:27Z",
+      "side": 1,
+      "message": "Ah, looks reasonable then :)",
+      "parentUuid": "78ad836b_5d4d6f37",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "a25963b3678a73008710226acadd1a67570337da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
