@@ -50,6 +50,24 @@
       "message": "Given that the maximum number of steps is 1M, I am not sure if this CL helps to protect against stack overflows. I was more thinking about a solution where we dynamically detect stack overflows when executing the two configurations against each other, somewhere in `ExecuteAgainstReference`. WDYT?",
       "revId": "b28e3155dc39822eec2e6ee683426bc0ca5625a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51b470de_bf49890d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-05-16T08:50:45Z",
+      "side": 1,
+      "message": "My thought was that the stack size is 1MB, and the steps limit is 1M, so it should mostly prevent stack overflows. Also other instructions increase the step size, so I think this fix is sufficient.\n\nI thought about checking for stack overflows in the fuzzer and then not executing the other configuration, but it would be a stronger check than what I added now, and I was not sure if such a strict check would be necessary, and if it would potentially hide some bugs. WDYT?",
+      "parentUuid": "9915f944_5a862ae6",
+      "revId": "b28e3155dc39822eec2e6ee683426bc0ca5625a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
