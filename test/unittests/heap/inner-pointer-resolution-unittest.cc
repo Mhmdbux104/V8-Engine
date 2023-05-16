@@ -5,6 +5,7 @@
 #include "src/heap/conservative-stack-visitor.h"
 #include "src/heap/gc-tracer.h"
 #include "test/unittests/heap/heap-utils.h"
+#include "test/unittests/heap/manual-gc-scope.h"
 #include "test/unittests/test-utils.h"
 
 namespace v8 {
