@@ -247,7 +247,7 @@ def _load_testsuite_module(name, root):
 class TestSuite(object):
   @staticmethod
   def Load(ctx, root, test_config):
-    name = root.split(os.path.sep)[-1]
+    name = root.name
     with _load_testsuite_module(name, root) as module:
       return module.TestSuite(ctx, name, root, test_config)
 
