@@ -54,10 +54,12 @@ struct FrameStateOp;
 // DEFINING NEW OPERATIONS
 // =======================
 // For each operation `Foo`, we define:
-// - an entry V(Foo) in TURBOSHAFT_OPERATION_LIST, which defines `Opcode::kFoo`.
-// - a `struct FooOp`
-// The struct derives from `OperationT<Foo>` or `FixedArityOperationT<k, Foo>`
-// Furthermore, it has to contain:
+// - An entry V(Foo) in either TURBOSHAFT_OPERATION_LIST_BLOCK_TERMINATOR or
+//   TURBOSHAFT_OPERATION_LIST_NOT_BLOCK_TERMINATOR, which defines
+//   `Opcode::kFoo` and whether the operation is a block terminator.
+// - A `struct FooOp`, which derives from either `OperationT<FooOp>` or
+//   `FixedArityOperationT<k, FooOp>` if the op always has excactly `k` inputs.
+// Furthermore, the struct has to contain:
 // - A bunch of options directly as public fields.
 // - A getter `options()` returning a tuple of all these options. This is used
 //   for default printing and hashing. Alternatively, `void
@@ -68,8 +70,8 @@ struct FrameStateOp;
 //   a variable arity operation where the constructor doesn't take the inputs as
 //   a single base::Vector<OpIndex> argument, it's also necessary to overwrite
 //   the static `New` function, see `CallOp` for an example.
-// - `OperatorProperties` as either a static constexpr member `properties` or a
-//   non-static method `Properties()` if the properties depend on the particular
+// - `OpEffects` as either a static constexpr member `effects` or a
+//   non-static method `Effects()` if the effects depend on the particular
 //   operation and not just the opcode.
 
 #ifdef V8_INTL_SUPPORT
@@ -78,106 +80,112 @@ struct FrameStateOp;
 #define TURBOSHAFT_INTL_OPERATION_LIST(V)
 #endif  // V8_INTL_SUPPORT
 
-#define TURBOSHAFT_OPERATION_LIST(V)  \
-  TURBOSHAFT_INTL_OPERATION_LIST(V)   \
-  V(WordBinop)                        \
-  V(FloatBinop)                       \
-  V(OverflowCheckedBinop)             \
-  V(WordUnary)                        \
-  V(FloatUnary)                       \
-  V(Shift)                            \
-  V(Equal)                            \
-  V(Comparison)                       \
-  V(Change)                           \
-  V(ChangeOrDeopt)                    \
-  V(TryChange)                        \
-  V(Float64InsertWord32)              \
-  V(TaggedBitcast)                    \
-  V(Select)                           \
-  V(PendingLoopPhi)                   \
-  V(Constant)                         \
-  V(Load)                             \
-  V(Store)                            \
-  V(Allocate)                         \
-  V(DecodeExternalPointer)            \
-  V(Retain)                           \
-  V(Parameter)                        \
-  V(OsrValue)                         \
-  V(Goto)                             \
-  V(StackPointerGreaterThan)          \
-  V(StackSlot)                        \
-  V(FrameConstant)                    \
-  V(Deoptimize)                       \
-  V(DeoptimizeIf)                     \
-  V(TrapIf)                           \
-  V(Phi)                              \
-  V(FrameState)                       \
-  V(Call)                             \
-  V(CallAndCatchException)            \
-  V(LoadException)                    \
-  V(TailCall)                         \
-  V(Unreachable)                      \
-  V(Return)                           \
-  V(Branch)                           \
-  V(Switch)                           \
-  V(Tuple)                            \
-  V(Projection)                       \
-  V(StaticAssert)                     \
-  V(CheckTurboshaftTypeOf)            \
-  V(ObjectIs)                         \
-  V(FloatIs)                          \
-  V(ObjectIsNumericValue)             \
-  V(Convert)                          \
-  V(ConvertOrDeopt)                   \
-  V(ConvertPrimitiveToObject)         \
-  V(ConvertPrimitiveToObjectOrDeopt)  \
-  V(ConvertObjectToPrimitive)         \
-  V(ConvertObjectToPrimitiveOrDeopt)  \
-  V(TruncateObjectToPrimitive)        \
-  V(TruncateObjectToPrimitiveOrDeopt) \
-  V(ConvertReceiver)                  \
-  V(Tag)                              \
-  V(Untag)                            \
-  V(NewConsString)                    \
-  V(NewArray)                         \
-  V(DoubleArrayMinMax)                \
-  V(LoadFieldByIndex)                 \
-  V(DebugBreak)                       \
-  V(BigIntBinop)                      \
-  V(BigIntEqual)                      \
-  V(BigIntComparison)                 \
-  V(BigIntUnary)                      \
-  V(LoadRootRegister)                 \
-  V(StringAt)                         \
-  V(StringLength)                     \
-  V(StringIndexOf)                    \
-  V(StringFromCodePointAt)            \
-  V(StringSubstring)                  \
-  V(StringConcat)                     \
-  V(StringEqual)                      \
-  V(StringComparison)                 \
-  V(ArgumentsLength)                  \
-  V(NewArgumentsElements)             \
-  V(LoadTypedElement)                 \
-  V(LoadDataViewElement)              \
-  V(LoadStackArgument)                \
-  V(StoreTypedElement)                \
-  V(StoreDataViewElement)             \
-  V(TransitionAndStoreArrayElement)   \
-  V(CompareMaps)                      \
-  V(CheckMaps)                        \
-  V(CheckedClosure)                   \
-  V(CheckEqualsInternalizedString)    \
-  V(LoadMessage)                      \
-  V(StoreMessage)                     \
-  V(SameValue)                        \
-  V(Float64SameValue)                 \
-  V(FastApiCall)                      \
-  V(RuntimeAbort)                     \
-  V(EnsureWritableFastElements)       \
-  V(MaybeGrowFastElements)            \
-  V(TransitionElementsKind)           \
+#define TURBOSHAFT_OPERATION_LIST_BLOCK_TERMINATOR(V) \
+  V(CallAndCatchException)                            \
+  V(Goto)                                             \
+  V(TailCall)                                         \
+  V(Unreachable)                                      \
+  V(Return)                                           \
+  V(Branch)                                           \
+  V(Switch)                                           \
+  V(Deoptimize)
+
+#define TURBOSHAFT_OPERATION_LIST_NOT_BLOCK_TERMINATOR(V) \
+  TURBOSHAFT_INTL_OPERATION_LIST(V)                       \
+  V(WordBinop)                                            \
+  V(FloatBinop)                                           \
+  V(OverflowCheckedBinop)                                 \
+  V(WordUnary)                                            \
+  V(FloatUnary)                                           \
+  V(Shift)                                                \
+  V(Equal)                                                \
+  V(Comparison)                                           \
+  V(Change)                                               \
+  V(ChangeOrDeopt)                                        \
+  V(TryChange)                                            \
+  V(Float64InsertWord32)                                  \
+  V(TaggedBitcast)                                        \
+  V(Select)                                               \
+  V(PendingLoopPhi)                                       \
+  V(Constant)                                             \
+  V(Load)                                                 \
+  V(Store)                                                \
+  V(Allocate)                                             \
+  V(DecodeExternalPointer)                                \
+  V(Retain)                                               \
+  V(Parameter)                                            \
+  V(OsrValue)                                             \
+  V(StackPointerGreaterThan)                              \
+  V(StackSlot)                                            \
+  V(FrameConstant)                                        \
+  V(DeoptimizeIf)                                         \
+  V(TrapIf)                                               \
+  V(Phi)                                                  \
+  V(FrameState)                                           \
+  V(Call)                                                 \
+  V(LoadException)                                        \
+  V(Tuple)                                                \
+  V(Projection)                                           \
+  V(StaticAssert)                                         \
+  V(CheckTurboshaftTypeOf)                                \
+  V(ObjectIs)                                             \
+  V(FloatIs)                                              \
+  V(ObjectIsNumericValue)                                 \
+  V(Convert)                                              \
+  V(ConvertOrDeopt)                                       \
+  V(ConvertPrimitiveToObject)                             \
+  V(ConvertPrimitiveToObjectOrDeopt)                      \
+  V(ConvertObjectToPrimitive)                             \
+  V(ConvertObjectToPrimitiveOrDeopt)                      \
+  V(TruncateObjectToPrimitive)                            \
+  V(TruncateObjectToPrimitiveOrDeopt)                     \
+  V(ConvertReceiver)                                      \
+  V(Tag)                                                  \
+  V(Untag)                                                \
+  V(NewConsString)                                        \
+  V(NewArray)                                             \
+  V(DoubleArrayMinMax)                                    \
+  V(LoadFieldByIndex)                                     \
+  V(DebugBreak)                                           \
+  V(BigIntBinop)                                          \
+  V(BigIntEqual)                                          \
+  V(BigIntComparison)                                     \
+  V(BigIntUnary)                                          \
+  V(LoadRootRegister)                                     \
+  V(StringAt)                                             \
+  V(StringLength)                                         \
+  V(StringIndexOf)                                        \
+  V(StringFromCodePointAt)                                \
+  V(StringSubstring)                                      \
+  V(StringConcat)                                         \
+  V(StringEqual)                                          \
+  V(StringComparison)                                     \
+  V(ArgumentsLength)                                      \
+  V(NewArgumentsElements)                                 \
+  V(LoadTypedElement)                                     \
+  V(LoadDataViewElement)                                  \
+  V(LoadStackArgument)                                    \
+  V(StoreTypedElement)                                    \
+  V(StoreDataViewElement)                                 \
+  V(TransitionAndStoreArrayElement)                       \
+  V(CompareMaps)                                          \
+  V(CheckMaps)                                            \
+  V(CheckedClosure)                                       \
+  V(CheckEqualsInternalizedString)                        \
+  V(LoadMessage)                                          \
+  V(StoreMessage)                                         \
+  V(SameValue)                                            \
+  V(Float64SameValue)                                     \
+  V(FastApiCall)                                          \
+  V(RuntimeAbort)                                         \
+  V(EnsureWritableFastElements)                           \
+  V(MaybeGrowFastElements)                                \
+  V(TransitionElementsKind)                               \
   V(FindOrderedHashEntry)
+
+#define TURBOSHAFT_OPERATION_LIST(V)            \
+  TURBOSHAFT_OPERATION_LIST_BLOCK_TERMINATOR(V) \
+  TURBOSHAFT_OPERATION_LIST_NOT_BLOCK_TERMINATOR(V)
 
 enum class Opcode : uint8_t {
 #define ENUM_CONSTANT(Name) k##Name,
@@ -191,79 +199,311 @@ constexpr std::underlying_type_t<Opcode> OpcodeIndex(Opcode x) {
 }
 
 #define COUNT_OPCODES(Name) +1
+constexpr uint16_t kNumberOfBlockTerminatorOpcodes =
+    0 TURBOSHAFT_OPERATION_LIST_BLOCK_TERMINATOR(COUNT_OPCODES);
+#undef COUNT_OPCODES
+
+#define COUNT_OPCODES(Name) +1
 constexpr uint16_t kNumberOfOpcodes =
     0 TURBOSHAFT_OPERATION_LIST(COUNT_OPCODES);
 #undef COUNT_OPCODES
 
-struct OpProperties {
-  // The operation may read memory or depend on other information beyond its
-  // inputs. Generating random numbers or nondeterministic behavior counts as
-  // reading.
-  const bool can_read;
-  // The operation may write memory or have other observable side-effects.
-  // Writing to memory allocated as part of the operation does not count, since
-  // it is not observable.
-  const bool can_write;
-  // The operation can allocate memory on the heap, which might also trigger GC.
-  const bool can_allocate;
-  // The operation can abort the current execution by throwing an exception or
-  // deoptimizing.
-  const bool can_abort;
-  // The last operation in a basic block.
-  const bool is_block_terminator;
-  // By being const and not being set in the constructor, these properties are
-  // guaranteed to be derived.
-  const bool is_pure_no_allocation = !(can_read || can_write || can_allocate ||
-                                       can_abort || is_block_terminator);
-  const bool observable_when_unused =
-      can_write || can_abort || is_block_terminator;
-  // Operations that don't read, write, allocate and aren't block terminators
-  // can be eliminated via value numbering, which means that if there are two
-  // identical operations where one dominates the other, then the second can be
-  // replaced with the first one. This is safe for deopting or throwing
-  // operations, because the first instance would have aborted the execution
-  // already as
-  // `!can_read` guarantees deterministic behavior.
-  const bool can_be_eliminated =
-      !(can_read || can_write || can_allocate || is_block_terminator);
+inline constexpr bool IsBlockTerminator(Opcode opcode) {
+  return OpcodeIndex(opcode) < kNumberOfBlockTerminatorOpcodes;
+}
 
-  constexpr OpProperties(bool can_read, bool can_write, bool can_allocate,
-                         bool can_abort, bool is_block_terminator)
-      : can_read(can_read),
-        can_write(can_write),
-        can_allocate(can_allocate),
-        can_abort(can_abort),
-        is_block_terminator(is_block_terminator) {}
+struct EffectDimensions {
+  // Produced by loads, consumed by operations that should not move before loads
+  // because they change memory.
+  bool load_heap_memory : 1;
+  bool load_off_heap_memory : 1;
 
-#define ALL_OP_PROPERTIES(V)                                        \
-  V(PureNoAllocation, false, false, false, false, false)            \
-  V(PureMayAllocate, false, false, true, false, false)              \
-  V(Reading, true, false, false, false, false)                      \
-  V(Writing, false, true, false, false, false)                      \
-  V(CanAbort, false, false, false, true, false)                     \
-  V(AnySideEffects, true, true, true, true, false)                  \
-  V(BlockTerminator, false, false, false, false, true)              \
-  V(BlockTerminatorWithAnySideEffect, true, true, true, true, true) \
-  V(ReadingAndCanAbort, true, false, false, true, false)            \
-  V(WritingAndCanAbort, false, true, false, true, false)
+  // Produced by stores, consumed by operations that should not move before
+  // stores because they load or store memory.
+  bool store_heap_memory : 1;
+  bool store_off_heap_memory : 1;
 
-#define DEFINE_OP_PROPERTY(Name, can_read, can_write, can_allocate, can_abort, \
-                           is_block_terminator)                                \
-  static constexpr OpProperties Name() {                                       \
-    return {can_read, can_write, can_allocate, can_abort,                      \
-            is_block_terminator};                                              \
+  // Produced by operations that might trigger GC, consumed by operations that
+  // shold not move before a GC.
+  bool gc : 1;
+  // Produced by operations that access raw/untagged pointers into the
+  // heap or keep such a pointer alive, consumed by operations that can GC to
+  // ensure they don't move before the raw access.
+  bool raw_heap_access : 1;
+
+  // Produced by any operation that can affect whether subsequent operations are
+  // executed, for example by branching, deopting, throwing or aborting.
+  // Consumed by all operations that should not be hoisted before a check
+  // because they rely on it. For example, loads usually rely on the shape of
+  // the heap object or the index being in bounds.
+  bool control_flow : 1;
+  // Operations that cannot be merged because they produce identity, for example
+  // allocations. Producing identity doesn't restrict reordering in
+  // straight-line code, but we must prevent using GVN or moving
+  // identity-producing operations in- or out of loops.
+  // This is an odd dimension, as it is only produced but never consumed. It
+  // would be cleaner to store this information elsewhere, but treating it as a
+  // dimension saves some memory.
+  bool identity : 1;
+
+  using Bits = uint8_t;
+  constexpr EffectDimensions()
+      : load_heap_memory(false),
+        load_off_heap_memory(false),
+        store_heap_memory(false),
+        store_off_heap_memory(false),
+        gc(false),
+        raw_heap_access(false),
+        control_flow(false),
+        identity(false) {}
+  Bits bits() const { return base::bit_cast<Bits>(*this); }
+  static EffectDimensions FromBits(Bits bits) {
+    return base::bit_cast<EffectDimensions>(bits);
   }
-
-  ALL_OP_PROPERTIES(DEFINE_OP_PROPERTY)
-#undef DEFINE_OP_PROPERTY
-
-  bool operator==(const OpProperties& other) const {
-    return can_read == other.can_read && can_write == other.can_write &&
-           can_abort == other.can_abort &&
-           is_block_terminator == other.is_block_terminator;
+  bool operator==(EffectDimensions other) const {
+    return bits() == other.bits();
+  }
+  bool operator!=(EffectDimensions other) const {
+    return bits() != other.bits();
   }
 };
-std::ostream& operator<<(std::ostream& os, OpProperties opProperties);
+static_assert(sizeof(EffectDimensions) <= sizeof(EffectDimensions::Bits));
+
+// Effects are classified as two bit vectors: `produces` and `consumes`. Two
+// operations cannot be reordered if the first operation produces an effect
+// dimension that the second operation consumes. This is not necessarily
+// symmetric. For example, it is possible to reorder
+//     Load(x)
+//     CheckMaps(y)
+// to become
+//     CheckMaps(x)
+//     Load(y)
+// because the load cannot affect the map check. But the other direction could
+// be unsound, if the load depends on the map check having been executed. The
+// former reordering is useful to push a load across a check into a branch if
+// it is only needed there. The effect system expresses this by having the map
+// check produce `EffectDimensions::control_flow` and the load consuming
+// `EffectDimensions::control_flow`. If the producing operation comes before the
+// consuming operation, then this order has to be preserved. But if the
+// consuming operation comes first, then we are free to reorder them. Operations
+// that produce and consume the same effect dimension always have a fixed order
+// among themselves. For example, stores produce and consume the store
+// dimensions. It is possible for operations to be reorderable unless certain
+// other operations appear in-between. This way, the IR can be generous with
+// reorderings as long as all operations are high-level, but become more
+// restrictive as soon as low-level operations appear. For example, allocations
+// can be freely reordered. Tagged bitcasts can be reordered with other tagged
+// bitcasts. But a tagged bitcast cannot be reordered with allocations, as this
+// would mean that an untagged pointer can be alive while a GC is happening. The
+// way this works is that allocations produce the `gc` dimension and consume the
+// `raw_heap_access` dimension. This means that there are no ordering
+// constraints between allocations themselves. Bitcasts from tagged should not
+// be moved before an allocation, so they consume the `gc` dimension. Bitcasts
+// to tagged should not be moved after an allocation, so they produce the
+// `raw_heap_access` dimension.
+struct OpEffects {
+  EffectDimensions produces;
+  EffectDimensions consumes;
+
+  using Bits = uint16_t;
+  Bits bits() const { return base::bit_cast<Bits>(*this); }
+  static OpEffects FromBits(Bits bits) {
+    return base::bit_cast<OpEffects>(bits);
+  }
+
+  bool operator==(OpEffects other) const { return bits() == other.bits(); }
+  bool operator!=(OpEffects other) const { return bits() != other.bits(); }
+  OpEffects operator|(OpEffects other) const {
+    return FromBits(bits() | other.bits());
+  }
+  bool IsSubsetOf(OpEffects other) const {
+    return (bits() & ~other.bits()) == 0;
+  }
+
+  // Like `CanAllocate()`, but allocated values must be immutable and not have
+  // identity (for example `HeapNumber`).
+  // Note that if we first allocate something as mutable and later make it
+  // immutable, we have to allocate it with identity.
+  constexpr OpEffects CanAllocateWithoutIdentity() const {
+    OpEffects result = *this;
+    result.produces.gc = true;
+    // Do not move the allocation before an operation using untagged heap
+    // pointers.
+    result.consumes.raw_heap_access = true;
+    return result;
+  }
+  // Allocations change the GC state and can trigger GC, as well as produce a
+  // fresh identity.
+  constexpr OpEffects CanAllocate() const {
+    return CanAllocateWithoutIdentity().CanProduceIdentity();
+  }
+  // A bitcast from tagged to word.
+  constexpr OpEffects CanBitcastFromTagged() const {
+    OpEffects result = *this;
+    // Do not move the bitcast before a GC, as this might cause the GC to miss
+    // the untracked pointer and the GC moving objects could cause the untagged
+    // pointer to change.
+    result.consumes.gc = true;
+    return result;
+  }
+  // A bitcast from word to tagged.
+  constexpr OpEffects CanBitcastToTagged() const {
+    OpEffects result = *this;
+    // Do not move the bitcast after a GC, as the untagged pointer would no
+    // longer be valid.
+    result.produces.raw_heap_access = true;
+    return result;
+  }
+  // A bitcast from word to tagged or an untagged access to the heap.
+  constexpr OpEffects CanAccessRawHeapAddress() const {
+    OpEffects result = *this;
+    // Do not move a GC before this access, since this could invalidate the raw
+    // address.
+    result.produces.raw_heap_access = true;
+    return result;
+  }
+  // An operation that might initialize a raw allocation or leave the heap in an
+  // inconsistent state.
+  constexpr OpEffects CanInitializeOrTransitionHeapObject() const {
+    OpEffects result = *this;
+    // Move allocations/GC neither before nor after this access.
+    result.produces.raw_heap_access = true;
+    result.consumes.gc = true;
+    return result;
+  }
+
+  // Reading mutable heap memory. Reading immutable memory doesn't count.
+  constexpr OpEffects CanReadHeapMemory() const {
+    OpEffects result = *this;
+    result.produces.load_heap_memory = true;
+    // Do not reorder before stores.
+    result.consumes.store_heap_memory = true;
+    return result;
+  }
+  // Reading mutable off-heap memory or other input. Reading immutable memory
+  // doesn't count.
+  constexpr OpEffects CanReadOffHeapMemory() const {
+    OpEffects result = *this;
+    result.produces.load_off_heap_memory = true;
+    // Do not reorder before stores.
+    result.consumes.store_off_heap_memory = true;
+    return result;
+  }
+  // Writing any off-memory or other output.
+  constexpr OpEffects CanWriteOffHeapMemory() const {
+    OpEffects result = *this;
+    result.produces.store_off_heap_memory = true;
+    // Do not reorder before stores.
+    result.consumes.store_off_heap_memory = true;
+    // Do not reorder before loads.
+    result.consumes.load_off_heap_memory = true;
+    // Do not move before deopting or aborting operations.
+    result.consumes.control_flow = true;
+    return result;
+  }
+  // Writing heap memory that existed before the operation started. Initializing
+  // newly allocated memory doesn't count.
+  constexpr OpEffects CanWriteHeapMemory() const {
+    OpEffects result = *this;
+    result.produces.store_heap_memory = true;
+    // Do not reorder before stores.
+    result.consumes.store_heap_memory = true;
+    // Do not reorder before loads.
+    result.consumes.load_heap_memory = true;
+    // Do not move before deopting or aborting operations.
+    result.consumes.control_flow = true;
+    return result;
+  }
+  // Writing any memory or other output, on- or off-heap.
+  constexpr OpEffects CanWriteMemory() const {
+    return CanWriteHeapMemory().CanWriteOffHeapMemory();
+  }
+  // Reading any memory or other input, on- or off-heap.
+  constexpr OpEffects CanReadMemory() const {
+    return CanReadHeapMemory().CanReadOffHeapMemory();
+  }
+  // Partial operations that are only safe to execute after we performed certain
+  // checks, for example loads may only be safe after a corresponding bound or
+  // map checks.
+  constexpr OpEffects CanDependOnChecks() const {
+    OpEffects result = *this;
+    result.consumes.control_flow = true;
+    return result;
+  }
+  // The operation can affect control flow (like branch, deopt, throw or crash).
+  constexpr OpEffects CanChangeControlFlow() const {
+    OpEffects result = *this;
+    // Signal that this changes control flow. Prevents stores or operations
+    // relying on checks from flowing before this operation.
+    result.produces.control_flow = true;
+    // Stores must not flow past something that affects control flow.
+    result.consumes.store_heap_memory = true;
+    result.consumes.store_off_heap_memory = true;
+    return result;
+  }
+  // The operation can deopt.
+  constexpr OpEffects CanDeopt() const {
+    return CanChangeControlFlow()
+        // We might depend on previous checks to avoid deopting.
+        .CanDependOnChecks();
+  }
+  // Producing identity doesn't prevent reorderings, but it prevents GVN from
+  // de-duplicating identical operations.
+  constexpr OpEffects CanProduceIdentity() const {
+    OpEffects result = *this;
+    result.produces.identity = true;
+    return result;
+  }
+  // The set of all possible effects.
+  constexpr static OpEffects AnyEffect() {
+    OpEffects result;
+    result.produces.load_heap_memory = true;
+    result.produces.store_heap_memory = true;
+    result.produces.load_off_heap_memory = true;
+    result.produces.store_off_heap_memory = true;
+    result.produces.gc = true;
+    result.produces.raw_heap_access = true;
+    result.produces.control_flow = true;
+    result.produces.identity = true;
+    result.consumes = result.produces;
+    return result;
+  }
+
+  // Operations that can be removed if their result is not used. Unused
+  // allocations can be removed.
+  bool observable_when_unused() const {
+    return !IsSubsetOf(OpEffects()
+                           .CanDependOnChecks()
+                           .CanAllocate()
+                           .CanReadMemory()
+                           .CanProduceIdentity());
+  }
+  // Operations that can be moved before a preceding branch or check.
+  bool hoistable_before_a_branch() const {
+    // Since this excludes `CanDependOnChecks()`, most loads actually cannot be
+    // hoisted.
+    return IsSubsetOf(OpEffects().CanReadMemory());
+  }
+  // Operations that can be eliminated via value numbering, which means that if
+  // there are two identical operations where one dominates the other, then the
+  // second can be replaced with the first one. This is safe for deopting or
+  // throwing operations, because the absence of read effects guarantees
+  // deterministic behavior.
+  bool repetition_is_eliminatable() const {
+    return IsSubsetOf(OpEffects()
+                          .CanDependOnChecks()
+                          .CanChangeControlFlow()
+                          .CanAllocateWithoutIdentity());
+  }
+  bool can_allocate() const { return produces.gc; }
+};
+static_assert(sizeof(OpEffects) <= sizeof(OpEffects::Bits));
+
+inline bool CannotSwapOperations(OpEffects first, OpEffects second) {
+  return first.produces.bits() & (second.consumes.bits());
+}
+
+std::ostream& operator<<(std::ostream& os, OpEffects op_effects);
 
 // Baseclass for all Turboshaft operations.
 // The `alignas(OpIndex)` is necessary because it is followed by an array of
@@ -319,7 +559,14 @@ struct alignas(OpIndex) Operation {
     if (!Is<Op>()) return nullptr;
     return static_cast<Op*>(this);
   }
-  OpProperties Properties() const;
+  OpEffects Effects() const;
+  bool IsBlockTerminator() const {
+    return turboshaft::IsBlockTerminator(opcode);
+  }
+  bool IsRequiredWhenUnused() const {
+    DCHECK_IMPLIES(IsBlockTerminator(), Effects().observable_when_unused());
+    return Effects().observable_when_unused();
+  }
 
   std::string ToString() const;
   void PrintInputs(std::ostream& os, const std::string& op_index_prefix) const;
@@ -352,12 +599,12 @@ void Print(const Operation& op);
 OperationStorageSlot* AllocateOpStorage(Graph* graph, size_t slot_count);
 const Operation& Get(const Graph& graph, OpIndex index);
 
-// Determine if an operation declares `properties`, which means that its
-// properties are static and don't depend on inputs or options.
+// Determine if an operation declares `effects`, which means that its
+// effects are static and don't depend on inputs or options.
 template <class Op, class = void>
-struct HasStaticProperties : std::bool_constant<false> {};
+struct HasStaticEffects : std::bool_constant<false> {};
 template <class Op>
-struct HasStaticProperties<Op, std::void_t<decltype(Op::properties)>>
+struct HasStaticEffects<Op, std::void_t<decltype(Op::effects)>>
     : std::bool_constant<true> {};
 
 // This template knows the complete type of the operation and is plugged into
@@ -372,11 +619,18 @@ struct OperationT : Operation {
 
   static const Opcode opcode;
 
-  static constexpr OpProperties Properties() { return Derived::properties; }
+  static constexpr OpEffects Effects() { return Derived::effects; }
+  static constexpr bool IsBlockTerminator() {
+    return turboshaft::IsBlockTerminator(opcode);
+  }
+  bool IsRequiredWhenUnused() const {
+    return IsBlockTerminator() ||
+           derived_this().Effects().observable_when_unused();
+  }
 
-  static constexpr base::Optional<OpProperties> PropertiesIfStatic() {
-    if constexpr (HasStaticProperties<Derived>::value) {
-      return Derived::Properties();
+  static constexpr base::Optional<OpEffects> EffectsIfStatic() {
+    if constexpr (HasStaticEffects<Derived>::value) {
+      return Derived::Effects();
     }
     return base::nullopt;
   }
@@ -622,7 +876,7 @@ struct WordBinopOp : FixedArityOperationT<2, WordBinopOp> {
   Kind kind;
   WordRepresentation rep;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return base::VectorOf(static_cast<const RegisterRepresentation*>(&rep), 1);
   }
@@ -714,7 +968,7 @@ struct FloatBinopOp : FixedArityOperationT<2, FloatBinopOp> {
   Kind kind;
   FloatRepresentation rep;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return base::VectorOf(static_cast<const RegisterRepresentation*>(&rep), 1);
   }
@@ -761,7 +1015,7 @@ struct OverflowCheckedBinopOp
   Kind kind;
   WordRepresentation rep;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     switch (rep.value()) {
       case WordRepresentation::Word32():
@@ -809,7 +1063,7 @@ struct WordUnaryOp : FixedArityOperationT<1, WordUnaryOp> {
   };
   Kind kind;
   WordRepresentation rep;
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return base::VectorOf(static_cast<const RegisterRepresentation*>(&rep), 1);
   }
@@ -861,7 +1115,7 @@ struct FloatUnaryOp : FixedArityOperationT<1, FloatUnaryOp> {
   };
   Kind kind;
   FloatRepresentation rep;
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return base::VectorOf(static_cast<const RegisterRepresentation*>(&rep), 1);
   }
@@ -892,7 +1146,7 @@ struct ShiftOp : FixedArityOperationT<2, ShiftOp> {
   Kind kind;
   WordRepresentation rep;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return base::VectorOf(static_cast<const RegisterRepresentation*>(&rep), 1);
   }
@@ -941,7 +1195,7 @@ std::ostream& operator<<(std::ostream& os, ShiftOp::Kind kind);
 struct EqualOp : FixedArityOperationT<2, EqualOp> {
   RegisterRepresentation rep;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Word32()>();
   }
@@ -986,7 +1240,7 @@ struct ComparisonOp : FixedArityOperationT<2, ComparisonOp> {
   Kind kind;
   RegisterRepresentation rep;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Word32()>();
   }
@@ -1139,7 +1393,7 @@ struct ChangeOp : FixedArityOperationT<1, ChangeOp> {
                         signalling_nan_possible);
   }
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return base::VectorOf(&to, 1);
   }
@@ -1171,7 +1425,7 @@ struct ChangeOrDeoptOp : FixedArityOperationT<2, ChangeOrDeoptOp> {
   CheckForMinusZeroMode minus_zero_mode;
   FeedbackSource feedback;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects().CanDeopt();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     switch (kind) {
       case Kind::kUint32ToInt32:
@@ -1234,7 +1488,7 @@ struct TryChangeOp : FixedArityOperationT<1, TryChangeOp> {
   FloatRepresentation from;
   WordRepresentation to;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     switch (to.value()) {
       case WordRepresentation::Word32():
@@ -1264,7 +1518,7 @@ struct Float64InsertWord32Op : FixedArityOperationT<2, Float64InsertWord32Op> {
   enum class Kind { kLowHalf, kHighHalf };
   Kind kind;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Float64()>();
   }
@@ -1289,7 +1543,18 @@ struct TaggedBitcastOp : FixedArityOperationT<1, TaggedBitcastOp> {
   RegisterRepresentation to;
 
   // Due to moving GC, converting from or to pointers doesn't commute with GC.
-  static constexpr OpProperties properties = OpProperties::Reading();
+  OpEffects Effects() const {
+    if (from == RegisterRepresentation::PointerSized()) {
+      DCHECK_EQ(to, RegisterRepresentation::Tagged());
+      return OpEffects().CanBitcastToTagged();
+    } else {
+      DCHECK((from == RegisterRepresentation::Tagged() &&
+              to == RegisterRepresentation::PointerSized()) ||
+             (from == RegisterRepresentation::Compressed() &&
+              to == RegisterRepresentation::Word32()));
+      return OpEffects().CanBitcastFromTagged();
+    }
+  }
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return base::VectorOf(&to, 1);
   }
@@ -1319,7 +1584,7 @@ struct SelectOp : FixedArityOperationT<3, SelectOp> {
   BranchHint hint;
   Implementation implem;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return base::VectorOf(&rep, 1);
   }
@@ -1350,7 +1615,10 @@ std::ostream& operator<<(std::ostream& os, SelectOp::Implementation kind);
 struct PhiOp : OperationT<PhiOp> {
   RegisterRepresentation rep;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  // Phis have to remain at the beginning of the current block. As effects
+  // cannot express this completely, we just mark them as having no effects but
+  // treat them specially when scheduling operations.
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return base::VectorOf(&rep, 1);
   }
@@ -1395,7 +1663,7 @@ struct PendingLoopPhiOp : FixedArityOperationT<1, PendingLoopPhiOp> {
   RegisterRepresentation rep;
   Data data;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return base::VectorOf(&rep, 1);
   }
@@ -1443,7 +1711,7 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
     Storage(Handle<HeapObject> constant) : handle(constant) {}
   } storage;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return base::VectorOf(&rep, 1);
   }
@@ -1685,9 +1953,13 @@ struct LoadOp : OperationT<LoadOp> {
   uint8_t element_size_log2;  // multiply index with 2^element_size_log2
   int32_t offset;             // add offset to scaled index
 
-  OpProperties Properties() const {
-    return kind.with_trap_handler ? OpProperties::ReadingAndCanAbort()
-                                  : OpProperties::Reading();
+  OpEffects Effects() const {
+    // Loads might depend on checks for pointer validity, object layout, bounds
+    // checks, etc.
+    // TODO(tebbi): Distinguish between on-heap and off-heap loads.
+    OpEffects effects = OpEffects().CanReadMemory().CanDependOnChecks();
+    if (kind.with_trap_handler) effects = effects.CanChangeControlFlow();
+    return effects;
   }
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return base::VectorOf(&result_rep, 1);
@@ -1761,9 +2033,16 @@ struct StoreOp : OperationT<StoreOp> {
   int32_t offset;             // add offset to scaled index
   bool maybe_initializing_or_transitioning;
 
-  OpProperties Properties() const {
-    return kind.with_trap_handler ? OpProperties::WritingAndCanAbort()
-                                  : OpProperties::Writing();
+  OpEffects Effects() const {
+    // Stores might depend on checks for pointer validity, object layout, bounds
+    // checks, etc.
+    // TODO(tebbi): Distinghish between on-heap and off-heap stores.
+    OpEffects effects = OpEffects().CanWriteMemory().CanDependOnChecks();
+    if (kind.with_trap_handler) effects = effects.CanChangeControlFlow();
+    if (maybe_initializing_or_transitioning) {
+      effects = effects.CanInitializeOrTransitionHeapObject();
+    }
+    return effects;
   }
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
@@ -1830,7 +2109,12 @@ struct AllocateOp : FixedArityOperationT<1, AllocateOp> {
   AllocationType type;
   AllowLargeObjects allow_large_objects;
 
-  static constexpr OpProperties properties = OpProperties::PureMayAllocate();
+  static constexpr OpEffects effects =
+      OpEffects()
+          .CanAllocate()
+          // Do not move allocations before checks, to avoid OOM or invalid
+          // size.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -1853,7 +2137,11 @@ struct DecodeExternalPointerOp
     : FixedArityOperationT<1, DecodeExternalPointerOp> {
   ExternalPointerTag tag;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  // Accessing external pointers is only safe if the garbage collected pointer
+  // keeping the external pointer alive is retained for the length of the
+  // operation. For this, it is essential that we use a `Retain` operation
+  // placed after the last access to the external data.
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::PointerSized()>();
   }
@@ -1876,9 +2164,8 @@ struct RetainOp : FixedArityOperationT<1, RetainOp> {
   OpIndex retained() const { return input(0); }
 
   // Retain doesn't actually write, it just keeps a value alive. However, since
-  // this must not be reordered with operations reading from the heap, we mark
-  // it as writing to prevent such reorderings.
-  static constexpr OpProperties properties = OpProperties::Writing();
+  // this must not be reordered with reading operations, we mark it as writing.
+  static constexpr OpEffects effects = OpEffects().CanWriteMemory();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   explicit RetainOp(OpIndex retained) : Base(retained) {}
@@ -1890,11 +2177,15 @@ struct RetainOp : FixedArityOperationT<1, RetainOp> {
   auto options() const { return std::tuple{}; }
 };
 
+// We compare the stack pointer register with the given limit and a
+// codegen-dependant adjustment.
 struct StackPointerGreaterThanOp
     : FixedArityOperationT<1, StackPointerGreaterThanOp> {
   StackCheckKind kind;
 
-  static constexpr OpProperties properties = OpProperties::Reading();
+  // Since the frame size of optimized functions is constant, this behaves like
+  // a pure operation.
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Word32()>();
   }
@@ -1918,7 +2209,9 @@ struct StackSlotOp : FixedArityOperationT<0, StackSlotOp> {
   int size;
   int alignment;
 
-  static constexpr OpProperties properties = OpProperties::Writing();
+  // We can freely reorder stack slot operations, but must not de-duplicate
+  // them.
+  static constexpr OpEffects effects = OpEffects().CanProduceIdentity();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::PointerSized()>();
   }
@@ -1935,7 +2228,7 @@ struct FrameConstantOp : FixedArityOperationT<0, FrameConstantOp> {
   enum class Kind { kStackCheckOffset, kFramePointer, kParentFramePointer };
   Kind kind;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     switch (kind) {
       case Kind::kStackCheckOffset:
@@ -1956,7 +2249,7 @@ struct FrameStateOp : OperationT<FrameStateOp> {
   bool inlined;
   const FrameStateData* data;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   OpIndex parent_frame_state() const {
@@ -1991,7 +2284,9 @@ struct FrameStateOp : OperationT<FrameStateOp> {
 struct DeoptimizeOp : FixedArityOperationT<1, DeoptimizeOp> {
   const DeoptimizeParameters* parameters;
 
-  static constexpr OpProperties properties = OpProperties::BlockTerminator();
+  // The effects don't matter, because nothing can be reordered across an
+  // unconditional deopt anyway.
+  static constexpr OpEffects effects = OpEffects::AnyEffect();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   OpIndex frame_state() const { return input(0); }
@@ -2008,7 +2303,7 @@ struct DeoptimizeIfOp : FixedArityOperationT<2, DeoptimizeIfOp> {
   bool negated;
   const DeoptimizeParameters* parameters;
 
-  static constexpr OpProperties properties = OpProperties::CanAbort();
+  static constexpr OpEffects effects = OpEffects().CanDeopt();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   OpIndex condition() const { return input(0); }
@@ -2032,7 +2327,12 @@ struct TrapIfOp : OperationT<TrapIfOp> {
   bool negated;
   const TrapId trap_id;
 
-  static constexpr OpProperties properties = OpProperties::CanAbort();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // Traps must not float above a protective check.
+          .CanDependOnChecks()
+          // Subsequent code can rely on the trap not having happened.
+          .CanChangeControlFlow();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   OpIndex condition() const { return input(0); }
@@ -2066,7 +2366,7 @@ struct TrapIfOp : OperationT<TrapIfOp> {
 };
 
 struct StaticAssertOp : FixedArityOperationT<1, StaticAssertOp> {
-  static constexpr OpProperties properties = OpProperties::CanAbort();
+  static constexpr OpEffects effects = OpEffects().CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
   const char* source;
 
@@ -2087,7 +2387,7 @@ struct ParameterOp : FixedArityOperationT<0, ParameterOp> {
   RegisterRepresentation rep;
   const char* debug_name;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return {&rep, 1};
   }
@@ -2106,7 +2406,7 @@ struct ParameterOp : FixedArityOperationT<0, ParameterOp> {
 struct OsrValueOp : FixedArityOperationT<0, OsrValueOp> {
   int32_t index;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -2140,7 +2440,7 @@ struct TSCallDescriptor : public NON_EXPORTED_BASE(ZoneObject) {
 struct CallOp : OperationT<CallOp> {
   const TSCallDescriptor* descriptor;
 
-  static constexpr OpProperties properties = OpProperties::AnySideEffects();
+  static constexpr OpEffects effects = OpEffects::AnyEffect();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return descriptor->out_reps;
   }
@@ -2191,8 +2491,7 @@ struct CallAndCatchExceptionOp : OperationT<CallAndCatchExceptionOp> {
   Block* if_success;
   Block* if_exception;
 
-  static constexpr OpProperties properties =
-      OpProperties::BlockTerminatorWithAnySideEffect();
+  static constexpr OpEffects effects = OpEffects::AnyEffect();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return descriptor->out_reps;
   }
@@ -2248,7 +2547,9 @@ struct CallAndCatchExceptionOp : OperationT<CallAndCatchExceptionOp> {
 };
 
 struct LoadExceptionOp : FixedArityOperationT<0, LoadExceptionOp> {
-  static constexpr OpProperties properties = OpProperties::Reading();
+  // This is a pseudo-operation to retrieve the exception, we prevent all
+  // reorderings to keep it in place.
+  static constexpr OpEffects effects = OpEffects::AnyEffect();
 
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
@@ -2263,8 +2564,8 @@ struct LoadExceptionOp : FixedArityOperationT<0, LoadExceptionOp> {
 struct TailCallOp : OperationT<TailCallOp> {
   const TSCallDescriptor* descriptor;
 
-  static constexpr OpProperties properties =
-      OpProperties::BlockTerminatorWithAnySideEffect();
+  // Effects don't matter for something that ends a function.
+  static constexpr OpEffects effects = OpEffects::AnyEffect();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return descriptor->out_reps;
   }
@@ -2293,7 +2594,8 @@ struct TailCallOp : OperationT<TailCallOp> {
 
 // Control-flow should never reach here.
 struct UnreachableOp : FixedArityOperationT<0, UnreachableOp> {
-  static constexpr OpProperties properties = OpProperties::BlockTerminator();
+  // Effects don't matter for something that ends a function.
+  static constexpr OpEffects effects = OpEffects::AnyEffect();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   UnreachableOp() : Base() {}
@@ -2302,7 +2604,8 @@ struct UnreachableOp : FixedArityOperationT<0, UnreachableOp> {
 };
 
 struct ReturnOp : OperationT<ReturnOp> {
-  static constexpr OpProperties properties = OpProperties::BlockTerminator();
+  // Effects don't matter for something that ends a function.
+  static constexpr OpEffects effects = OpEffects::AnyEffect();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   // Number of additional stack slots to be removed.
@@ -2333,7 +2636,7 @@ struct ReturnOp : OperationT<ReturnOp> {
 struct GotoOp : FixedArityOperationT<0, GotoOp> {
   Block* destination;
 
-  static constexpr OpProperties properties = OpProperties::BlockTerminator();
+  static constexpr OpEffects effects = OpEffects().CanChangeControlFlow();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   explicit GotoOp(Block* destination) : Base(), destination(destination) {}
@@ -2346,7 +2649,7 @@ struct BranchOp : FixedArityOperationT<1, BranchOp> {
   Block* if_false;
   BranchHint hint;
 
-  static constexpr OpProperties properties = OpProperties::BlockTerminator();
+  static constexpr OpEffects effects = OpEffects().CanChangeControlFlow();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   OpIndex condition() const { return input(0); }
@@ -2379,7 +2682,7 @@ struct SwitchOp : FixedArityOperationT<1, SwitchOp> {
   Block* default_case;
   BranchHint default_hint;
 
-  static constexpr OpProperties properties = OpProperties::BlockTerminator();
+  static constexpr OpEffects effects = OpEffects().CanChangeControlFlow();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   OpIndex input() const { return Base::input(0); }
@@ -2406,7 +2709,7 @@ struct fast_hash<SwitchOp::Case> {
 };
 
 inline base::SmallVector<Block*, 4> SuccessorBlocks(const Operation& op) {
-  DCHECK(op.Properties().is_block_terminator);
+  DCHECK(op.IsBlockTerminator());
   switch (op.opcode) {
     case Opcode::kCallAndCatchException: {
       auto& casted = op.Cast<CallAndCatchExceptionOp>();
@@ -2441,7 +2744,7 @@ inline base::SmallVector<Block*, 4> SuccessorBlocks(const Operation& op) {
 // Tuples are only used to lower operations with multiple outputs.
 // `TupleOp` should be folded away by subsequent `ProjectionOp`s.
 struct TupleOp : OperationT<TupleOp> {
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   explicit TupleOp(base::Vector<const OpIndex> inputs) : Base(inputs) {}
@@ -2455,7 +2758,7 @@ struct ProjectionOp : FixedArityOperationT<1, ProjectionOp> {
   uint16_t index;
   RegisterRepresentation rep;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return base::VectorOf(&rep, 1);
   }
@@ -2477,7 +2780,7 @@ struct CheckTurboshaftTypeOfOp
   Type type;
   bool successful;
 
-  static constexpr OpProperties properties = OpProperties::AnySideEffects();
+  static constexpr OpEffects effects = OpEffects().CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   OpIndex input() const { return Base::input(0); }
@@ -2518,7 +2821,10 @@ struct ObjectIsOp : FixedArityOperationT<1, ObjectIsOp> {
   Kind kind;
   InputAssumptions input_assumptions;
 
-  static constexpr OpProperties properties = OpProperties::Reading();
+  // All type checks performed by this operator are regarding immutable
+  // properties. Therefore, it can be considered pure. Input assumptions,
+  // howerever, can rely on being scheduled after checks.
+  static constexpr OpEffects effects = OpEffects().CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Word32()>();
   }
@@ -2552,7 +2858,7 @@ struct FloatIsOp : FixedArityOperationT<1, FloatIsOp> {
 
   FloatIsOp(OpIndex input, NumericKind kind, FloatRepresentation input_rep)
       : Base(input), kind(kind), input_rep(input_rep) {}
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Word32()>();
   }
@@ -2573,7 +2879,10 @@ struct ObjectIsNumericValueOp
   ObjectIsNumericValueOp(OpIndex input, NumericKind kind,
                          FloatRepresentation input_rep)
       : Base(input), kind(kind), input_rep(input_rep) {}
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+
+  // Heap numbers are immutable, so reading from them is pure. We might rely on
+  // checks to assume that the input is a heap number.
+  static constexpr OpEffects effects = OpEffects().CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Word32()>();
   }
@@ -2599,7 +2908,14 @@ struct ConvertOp : FixedArityOperationT<1, ConvertOp> {
   Kind from;
   Kind to;
 
-  static constexpr OpProperties properties = OpProperties::PureMayAllocate();
+  // All properties/values we read are immutable.
+  static constexpr OpEffects effects =
+      OpEffects()
+          // We only allocate identityless primitives here.
+          .CanAllocateWithoutIdentity()
+          // We might use preceding checks to ensure the input has the right
+          // type.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -2616,6 +2932,8 @@ struct ConvertOp : FixedArityOperationT<1, ConvertOp> {
 };
 std::ostream& operator<<(std::ostream& os, ConvertOp::Kind kind);
 
+// Check the type of the incoming value and either deopt or return the input
+// unchanged.
 struct ConvertOrDeoptOp : FixedArityOperationT<2, ConvertOrDeoptOp> {
   enum class Kind : uint8_t {
     kObject,
@@ -2626,7 +2944,7 @@ struct ConvertOrDeoptOp : FixedArityOperationT<2, ConvertOrDeoptOp> {
   Kind to;
   FeedbackSource feedback;
 
-  static constexpr OpProperties properties = OpProperties::CanAbort();
+  static constexpr OpEffects effects = OpEffects().CanDeopt();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -2668,7 +2986,9 @@ struct ConvertPrimitiveToObjectOp
   InputInterpretation input_interpretation;
   CheckForMinusZeroMode minus_zero_mode;
 
-  static constexpr OpProperties properties = OpProperties::PureMayAllocate();
+  // All properties/values we read are immutable and the results are
+  // identityless primitives.
+  static constexpr OpEffects effects = OpEffects().CanAllocateWithoutIdentity();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -2743,7 +3063,9 @@ struct ConvertPrimitiveToObjectOrDeoptOp
   InputInterpretation input_interpretation;
   FeedbackSource feedback;
 
-  static constexpr OpProperties properties = OpProperties::CanAbort();
+  // We currently only convert Word representations to Smi or deopt. We need to
+  // change the effects if we add more kinds.
+  static constexpr OpEffects effects = OpEffects().CanDeopt();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -2786,7 +3108,7 @@ struct ConvertObjectToPrimitiveOp
     kFloat64,
   };
   enum class InputAssumptions : uint8_t {
-    kObject,
+    kBoolean,
     kSmi,
     kNumberOrOddball,
     kPlainPrimitive,
@@ -2794,7 +3116,12 @@ struct ConvertObjectToPrimitiveOp
   Kind kind;
   InputAssumptions input_assumptions;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  // This operation can read memory, but only immutable aspects, so it counts as
+  // pure.
+  static constexpr OpEffects effects =
+      OpEffects()
+          // We might rely on preceding checks to avoid deopts.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     switch (kind) {
       case Kind::kInt32:
@@ -2845,7 +3172,9 @@ struct ConvertObjectToPrimitiveOrDeoptOp
   CheckForMinusZeroMode minus_zero_mode;
   FeedbackSource feedback;
 
-  static constexpr OpProperties properties = OpProperties::ReadingAndCanAbort();
+  // This operation can read memory, but only immutable aspects, so it counts as
+  // pure.
+  static constexpr OpEffects effects = OpEffects().CanDeopt();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     switch (to_kind) {
       case PrimitiveKind::kInt32:
@@ -2902,7 +3231,12 @@ struct TruncateObjectToPrimitiveOp
   Kind kind;
   InputAssumptions input_assumptions;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  // This operation can read memory, but only immutable aspects, so it counts as
+  // pure.
+  static constexpr OpEffects effects =
+      OpEffects()
+          // We might rely on preceding checks to ensure the input type.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     switch (kind) {
       case Kind::kInt32:
@@ -2940,7 +3274,7 @@ struct TruncateObjectToPrimitiveOrDeoptOp
   InputRequirement input_requirement;
   FeedbackSource feedback;
 
-  static constexpr OpProperties properties = OpProperties::CanAbort();
+  static constexpr OpEffects effects = OpEffects().CanDeopt();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     switch (kind) {
       case Kind::kInt32:
@@ -2977,7 +3311,7 @@ std::ostream& operator<<(std::ostream& os, TagKind kind);
 struct ConvertReceiverOp : FixedArityOperationT<2, ConvertReceiverOp> {
   ConvertReceiverMode mode;
 
-  static constexpr OpProperties properties = OpProperties::AnySideEffects();
+  static constexpr OpEffects effects = OpEffects::AnyEffect();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3001,7 +3335,7 @@ struct ConvertReceiverOp : FixedArityOperationT<2, ConvertReceiverOp> {
 struct TagOp : FixedArityOperationT<1, TagOp> {
   TagKind kind;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3020,7 +3354,7 @@ struct UntagOp : FixedArityOperationT<1, UntagOp> {
   TagKind kind;
   RegisterRepresentation rep;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return base::VectorOf(&rep, 1);
   }
@@ -3037,7 +3371,14 @@ struct UntagOp : FixedArityOperationT<1, UntagOp> {
 };
 
 struct NewConsStringOp : FixedArityOperationT<3, NewConsStringOp> {
-  static constexpr OpProperties properties = OpProperties::PureMayAllocate();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // Strings are conceptually immutable and don't have identity.
+          .CanAllocateWithoutIdentity()
+          // We might rely on preceding checks to ensure the input is a string
+          // and on their combined length being between ConsString::kMinLength
+          // and ConsString::kMaxLength.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3065,7 +3406,13 @@ struct NewArrayOp : FixedArityOperationT<1, NewArrayOp> {
   Kind kind;
   AllocationType allocation_type;
 
-  static constexpr OpProperties properties = OpProperties::PureMayAllocate();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // Allocate the result, which has identity.
+          .CanAllocate()
+          // We might have checks to ensure the array length is valid and not
+          // too big.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3090,7 +3437,14 @@ struct DoubleArrayMinMaxOp : FixedArityOperationT<1, DoubleArrayMinMaxOp> {
   };
   Kind kind;
 
-  static constexpr OpProperties properties = OpProperties::PureMayAllocate();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // Read the array contents.
+          .CanReadHeapMemory()
+          // Allocate the HeapNumber result.
+          .CanAllocateWithoutIdentity()
+          // We might depend on checks to ensure the input is an array.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3109,7 +3463,14 @@ std::ostream& operator<<(std::ostream& os, DoubleArrayMinMaxOp::Kind kind);
 // TODO(nicohartmann@): We should consider getting rid of the LoadFieldByIndex
 // operation.
 struct LoadFieldByIndexOp : FixedArityOperationT<2, LoadFieldByIndexOp> {
-  static constexpr OpProperties properties = OpProperties::PureMayAllocate();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // Read the possibly mutable property.
+          .CanReadHeapMemory()
+          // We may allocate heap number for the result.
+          .CanAllocateWithoutIdentity()
+          // We assume the input is an object.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3134,7 +3495,8 @@ struct LoadFieldByIndexOp : FixedArityOperationT<2, LoadFieldByIndexOp> {
 };
 
 struct DebugBreakOp : FixedArityOperationT<0, DebugBreakOp> {
-  static constexpr OpProperties properties = OpProperties::AnySideEffects();
+  // Prevent any reordering.
+  static constexpr OpEffects effects = OpEffects::AnyEffect();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<>();
   }
@@ -3160,9 +3522,12 @@ struct BigIntBinopOp : FixedArityOperationT<3, BigIntBinopOp> {
   };
   Kind kind;
 
-  // TODO(nicohartmann@): Maybe we can specify more precise properties here.
   // These operations can deopt (abort), allocate and read immutable data.
-  static constexpr OpProperties properties = OpProperties::AnySideEffects();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // Allocate the resulting BigInt, which does not have identity.
+          .CanAllocateWithoutIdentity()
+          .CanDeopt();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3184,7 +3549,10 @@ struct BigIntBinopOp : FixedArityOperationT<3, BigIntBinopOp> {
 std::ostream& operator<<(std::ostream& os, BigIntBinopOp::Kind kind);
 
 struct BigIntEqualOp : FixedArityOperationT<2, BigIntEqualOp> {
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // We rely on the inputs having BigInt type.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3209,7 +3577,10 @@ struct BigIntComparisonOp : FixedArityOperationT<2, BigIntComparisonOp> {
   };
   Kind kind;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // We rely on the inputs having BigInt type.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3235,7 +3606,13 @@ struct BigIntUnaryOp : FixedArityOperationT<1, BigIntUnaryOp> {
   };
   Kind kind;
 
-  static constexpr OpProperties properties = OpProperties::PureMayAllocate();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // BigInt content is immutable, the allocated result does not have
+          // identity.
+          .CanAllocateWithoutIdentity()
+          // We rely on the input being a BigInt.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3253,7 +3630,7 @@ struct BigIntUnaryOp : FixedArityOperationT<1, BigIntUnaryOp> {
 std::ostream& operator<<(std::ostream& os, BigIntUnaryOp::Kind kind);
 
 struct LoadRootRegisterOp : FixedArityOperationT<0, LoadRootRegisterOp> {
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::PointerSized()>();
   }
@@ -3270,7 +3647,11 @@ struct StringAtOp : FixedArityOperationT<2, StringAtOp> {
   };
   Kind kind;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects =
+      // String content is immutable, so this operation is pure.
+      OpEffects()
+          // We rely on the input being a string.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Word32()>();
   }
@@ -3299,7 +3680,13 @@ struct StringToCaseIntlOp : FixedArityOperationT<1, StringToCaseIntlOp> {
   };
   Kind kind;
 
-  static constexpr OpProperties properties = OpProperties::PureMayAllocate();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // String content is immutable, the allocated result does not have
+          // identity.
+          .CanAllocateWithoutIdentity()
+          // We rely on the input being a string.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3318,7 +3705,11 @@ std::ostream& operator<<(std::ostream& os, StringToCaseIntlOp::Kind kind);
 #endif  // V8_INTL_SUPPORT
 
 struct StringLengthOp : FixedArityOperationT<1, StringLengthOp> {
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects =
+      // String content is immutable, so this operation is pure.
+      OpEffects()
+          // We rely on the input being a string.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Word32()>();
   }
@@ -3335,7 +3726,13 @@ struct StringLengthOp : FixedArityOperationT<1, StringLengthOp> {
 };
 
 struct StringIndexOfOp : FixedArityOperationT<3, StringIndexOfOp> {
-  static constexpr OpProperties properties = OpProperties::PureMayAllocate();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // String content is immutable, the allocated result does not have
+          // identity.
+          .CanAllocateWithoutIdentity()
+          // We rely on the inputs being strings.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3361,7 +3758,13 @@ struct StringIndexOfOp : FixedArityOperationT<3, StringIndexOfOp> {
 
 struct StringFromCodePointAtOp
     : FixedArityOperationT<2, StringFromCodePointAtOp> {
-  static constexpr OpProperties properties = OpProperties::PureMayAllocate();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // String content is immutable, the allocated result does not have
+          // identity.
+          .CanAllocateWithoutIdentity()
+          // We rely on the input being in a certain char range.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3382,7 +3785,13 @@ struct StringFromCodePointAtOp
 };
 
 struct StringSubstringOp : FixedArityOperationT<3, StringSubstringOp> {
-  static constexpr OpProperties properties = OpProperties::PureMayAllocate();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // String content is immutable, the allocated result does not have
+          // identity.
+          .CanAllocateWithoutIdentity()
+          // We rely on the input being a string.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3404,7 +3813,13 @@ struct StringSubstringOp : FixedArityOperationT<3, StringSubstringOp> {
 };
 
 struct StringConcatOp : FixedArityOperationT<2, StringConcatOp> {
-  static constexpr OpProperties properties = OpProperties::PureMayAllocate();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // String content is immutable, the allocated result does not have
+          // identity.
+          .CanAllocateWithoutIdentity()
+          // We rely on the inputs being strings.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3423,7 +3838,11 @@ struct StringConcatOp : FixedArityOperationT<2, StringConcatOp> {
 };
 
 struct StringEqualOp : FixedArityOperationT<2, StringEqualOp> {
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects =
+      // String content is immutable, so the operation is pure.
+      OpEffects()
+          // We rely on the input being strings.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3448,7 +3867,11 @@ struct StringComparisonOp : FixedArityOperationT<2, StringComparisonOp> {
   };
   Kind kind;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects =
+      // String content is immutable, so the operation is pure.
+      OpEffects()
+          // We rely on the input being strings.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3477,7 +3900,7 @@ struct ArgumentsLengthOp : FixedArityOperationT<0, ArgumentsLengthOp> {
   int formal_parameter_count =
       0;  // This field is unused for kind == kArguments.
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3498,7 +3921,12 @@ struct NewArgumentsElementsOp
   CreateArgumentsType type;
   int formal_parameter_count;
 
-  static constexpr OpProperties properties = OpProperties::PureMayAllocate();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // Allocate the fixed array, which has identity.
+          .CanAllocate()
+          // Do not move the allocation before checks/branches.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3552,7 +3980,12 @@ inline base::Vector<const RegisterRepresentation> VectorForRep(
 struct LoadTypedElementOp : FixedArityOperationT<4, LoadTypedElementOp> {
   ExternalArrayType array_type;
 
-  static constexpr OpProperties properties = OpProperties::Reading();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // We read mutable memory.
+          .CanReadMemory()
+          // We rely on the input type and a valid index.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return VectorForRep(RegisterRepresentationForArrayType(array_type));
   }
@@ -3581,7 +4014,11 @@ struct LoadTypedElementOp : FixedArityOperationT<4, LoadTypedElementOp> {
 struct LoadDataViewElementOp : FixedArityOperationT<4, LoadDataViewElementOp> {
   ExternalArrayType element_type;
 
-  static constexpr OpProperties properties = OpProperties::Reading();
+  static constexpr OpEffects effects = OpEffects()
+                                           // We read mutable memory.
+                                           .CanReadMemory()
+                                           // We rely on the input type.
+                                           .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return VectorForRep(RegisterRepresentationForArrayType(element_type));
   }
@@ -3610,7 +4047,11 @@ struct LoadDataViewElementOp : FixedArityOperationT<4, LoadDataViewElementOp> {
 };
 
 struct LoadStackArgumentOp : FixedArityOperationT<2, LoadStackArgumentOp> {
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  // Stack arguments are immutable, so reading them is pure.
+  static constexpr OpEffects effects =
+      OpEffects()
+          // We rely on the input being in bounds.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3633,7 +4074,13 @@ struct LoadStackArgumentOp : FixedArityOperationT<2, LoadStackArgumentOp> {
 struct StoreTypedElementOp : FixedArityOperationT<5, StoreTypedElementOp> {
   ExternalArrayType array_type;
 
-  static constexpr OpProperties properties = OpProperties::Writing();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // We are reading the backing store pointer and writing into it.
+          .CanReadMemory()
+          .CanWriteMemory()
+          // We rely on the input type and a valid index.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   OpIndex buffer() const { return Base::input(0); }
@@ -3665,7 +4112,13 @@ struct StoreDataViewElementOp
     : FixedArityOperationT<5, StoreDataViewElementOp> {
   ExternalArrayType element_type;
 
-  static constexpr OpProperties properties = OpProperties::Writing();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // We are reading the backing store pointer and writing into it.
+          .CanReadMemory()
+          .CanWriteMemory()
+          // We rely on the input type and a valid index.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   OpIndex object() const { return Base::input(0); }
@@ -3707,7 +4160,13 @@ struct TransitionAndStoreArrayElementOp
   Handle<Map> fast_map;
   Handle<Map> double_map;
 
-  static constexpr OpProperties properties = OpProperties::Writing();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // We are reading and writing mutable memory.
+          .CanReadHeapMemory()
+          .CanWriteHeapMemory()
+          // We rely on the input type and a valid index.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   OpIndex array() const { return Base::input(0); }
@@ -3764,7 +4223,7 @@ std::ostream& operator<<(std::ostream& os,
 struct CompareMapsOp : FixedArityOperationT<1, CompareMapsOp> {
   ZoneRefSet<Map> maps;
 
-  static constexpr OpProperties properties = OpProperties::Reading();
+  static constexpr OpEffects effects = OpEffects().CanReadHeapMemory();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Word32()>();
   }
@@ -3787,7 +4246,8 @@ struct CheckMapsOp : FixedArityOperationT<2, CheckMapsOp> {
   CheckMapsFlags flags;
   FeedbackSource feedback;
 
-  static constexpr OpProperties properties = OpProperties::AnySideEffects();
+  // TODO(tebbi): Map checks without map transitions have less effects.
+  static constexpr OpEffects effects = OpEffects::AnyEffect();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   OpIndex heap_object() const { return Base::input(0); }
@@ -3812,7 +4272,8 @@ struct CheckMapsOp : FixedArityOperationT<2, CheckMapsOp> {
 struct CheckedClosureOp : FixedArityOperationT<2, CheckedClosureOp> {
   Handle<FeedbackCell> feedback_cell;
 
-  static constexpr OpProperties properties = OpProperties::ReadingAndCanAbort();
+  // We only check immutable aspects of the incoming value.
+  static constexpr OpEffects effects = OpEffects().CanDeopt();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3841,7 +4302,7 @@ struct CheckedClosureOp : FixedArityOperationT<2, CheckedClosureOp> {
 
 struct CheckEqualsInternalizedStringOp
     : FixedArityOperationT<3, CheckEqualsInternalizedStringOp> {
-  static constexpr OpProperties properties = OpProperties::CanAbort();
+  static constexpr OpEffects effects = OpEffects().CanDeopt();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   OpIndex expected() const { return Base::input(0); }
@@ -3863,7 +4324,10 @@ struct CheckEqualsInternalizedStringOp
 };
 
 struct LoadMessageOp : FixedArityOperationT<1, LoadMessageOp> {
-  static constexpr OpProperties properties = OpProperties::Reading();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // We are reading the message from the isolate.
+          .CanReadOffHeapMemory();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3881,7 +4345,10 @@ struct LoadMessageOp : FixedArityOperationT<1, LoadMessageOp> {
 };
 
 struct StoreMessageOp : FixedArityOperationT<2, StoreMessageOp> {
-  static constexpr OpProperties properties = OpProperties::Writing();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // We are writing the message in the isolate.
+          .CanWriteOffHeapMemory();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   OpIndex offset() const { return Base::input(0); }
@@ -3906,7 +4373,10 @@ struct SameValueOp : FixedArityOperationT<2, SameValueOp> {
   };
   Mode mode;
 
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects =
+      OpEffects()
+          // We might depend on the inputs being numbers.
+          .CanDependOnChecks();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -3927,7 +4397,7 @@ struct SameValueOp : FixedArityOperationT<2, SameValueOp> {
 std::ostream& operator<<(std::ostream& os, SameValueOp::Mode mode);
 
 struct Float64SameValueOp : FixedArityOperationT<2, Float64SameValueOp> {
-  static constexpr OpProperties properties = OpProperties::PureNoAllocation();
+  static constexpr OpEffects effects = OpEffects();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Word32()>();
   }
@@ -3972,7 +4442,7 @@ struct FastApiCallOp : OperationT<FastApiCallOp> {
   static constexpr uint32_t kFailureValue = 0;
   const FastApiCallParameters* parameters;
 
-  static constexpr OpProperties properties = OpProperties::AnySideEffects();
+  static constexpr OpEffects effects = OpEffects::AnyEffect();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Word32(),
                      RegisterRepresentation::Tagged()>();
@@ -4065,7 +4535,7 @@ struct FastApiCallOp : OperationT<FastApiCallOp> {
 struct RuntimeAbortOp : FixedArityOperationT<0, RuntimeAbortOp> {
   AbortReason reason;
 
-  static constexpr OpProperties properties = OpProperties::CanAbort();
+  static constexpr OpEffects effects = OpEffects::AnyEffect();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   explicit RuntimeAbortOp(AbortReason reason) : reason(reason) {}
@@ -4077,7 +4547,8 @@ struct RuntimeAbortOp : FixedArityOperationT<0, RuntimeAbortOp> {
 
 struct EnsureWritableFastElementsOp
     : FixedArityOperationT<2, EnsureWritableFastElementsOp> {
-  static constexpr OpProperties properties = OpProperties::AnySideEffects();
+  // TODO(tebbi): Can we have more precise effects here?
+  static constexpr OpEffects effects = OpEffects::AnyEffect();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -4101,7 +4572,9 @@ struct MaybeGrowFastElementsOp
     : FixedArityOperationT<5, MaybeGrowFastElementsOp> {
   GrowFastElementsMode mode;
   FeedbackSource feedback;
-  static constexpr OpProperties properties = OpProperties::AnySideEffects();
+
+  // TODO(tebbi): Can we have more precise effects here?
+  static constexpr OpEffects effects = OpEffects::AnyEffect();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     return RepVector<RegisterRepresentation::Tagged()>();
   }
@@ -4137,7 +4610,7 @@ struct TransitionElementsKindOp
     : FixedArityOperationT<1, TransitionElementsKindOp> {
   ElementsTransition transition;
 
-  static constexpr OpProperties properties = OpProperties::AnySideEffects();
+  static constexpr OpEffects effects = OpEffects::AnyEffect();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
   OpIndex object() const { return Base::input(0); }
@@ -4161,7 +4634,7 @@ struct FindOrderedHashEntryOp
   };
   Kind kind;
 
-  static constexpr OpProperties properties = OpProperties::AnySideEffects();
+  static constexpr OpEffects effects = OpEffects::AnyEffect();
   base::Vector<const RegisterRepresentation> outputs_rep() const {
     switch (kind) {
       case Kind::kFindOrderedHashMapEntry:
@@ -4191,11 +4664,11 @@ struct FindOrderedHashEntryOp
 };
 std::ostream& operator<<(std::ostream& os, FindOrderedHashEntryOp::Kind kind);
 
-#define OPERATION_PROPERTIES_CASE(Name) Name##Op::PropertiesIfStatic(),
-static constexpr base::Optional<OpProperties>
-    kOperationPropertiesTable[kNumberOfOpcodes] = {
-        TURBOSHAFT_OPERATION_LIST(OPERATION_PROPERTIES_CASE)};
-#undef OPERATION_PROPERTIES_CASE
+#define OPERATION_EFFECTS_CASE(Name) Name##Op::EffectsIfStatic(),
+static constexpr base::Optional<OpEffects>
+    kOperationEffectsTable[kNumberOfOpcodes] = {
+        TURBOSHAFT_OPERATION_LIST(OPERATION_EFFECTS_CASE)};
+#undef OPERATION_EFFECTS_CASE
 
 template <class Op>
 struct operation_to_opcode_map {};
@@ -4235,15 +4708,17 @@ inline base::Vector<const OpIndex> Operation::inputs() const {
   return {ptr, input_count};
 }
 
-inline OpProperties Operation::Properties() const {
-  if (auto prop = kOperationPropertiesTable[OpcodeIndex(opcode)]) {
+inline OpEffects Operation::Effects() const {
+  if (auto prop = kOperationEffectsTable[OpcodeIndex(opcode)]) {
     return *prop;
   }
   switch (opcode) {
     case Opcode::kLoad:
-      return Cast<LoadOp>().Properties();
+      return Cast<LoadOp>().Effects();
     case Opcode::kStore:
-      return Cast<StoreOp>().Properties();
+      return Cast<StoreOp>().Effects();
+    case Opcode::kTaggedBitcast:
+      return Cast<TaggedBitcastOp>().Effects();
     default:
       UNREACHABLE();
   }
