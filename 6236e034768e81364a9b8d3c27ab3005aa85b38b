@@ -16,6 +16,23 @@
       "message": "Hi there! Could you PTAL? Thank you very much.",
       "revId": "6236e034768e81364a9b8d3c27ab3005aa85b38b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c595f8_4b623030",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520127
+      },
+      "writtenOn": "2023-05-16T14:52:15Z",
+      "side": 1,
+      "message": "friendly ping 😊 thanks again.",
+      "revId": "6236e034768e81364a9b8d3c27ab3005aa85b38b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
