@@ -33,6 +33,57 @@
       "message": "@Jakob: Can you PTAL at the compilation_cache behavior change?",
       "revId": "cf6ab4d3af91a775e4c78c5a73d5f859b0397cf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbd15807_a4637448",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-16T08:31:26Z",
+      "side": 1,
+      "message": "Since you\u0027re here: We can remove this flag. I added it for NCI a few years back and it\u0027s unused.",
+      "revId": "cf6ab4d3af91a775e4c78c5a73d5f859b0397cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d22769b9_bc74e11e",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-16T08:31:26Z",
+      "side": 1,
+      "message": "Perhaps a oneliner comment that explains we clear the cache post-bytecode-flushing.",
+      "revId": "cf6ab4d3af91a775e4c78c5a73d5f859b0397cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4367e91_557bf763",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-16T08:31:26Z",
+      "side": 1,
+      "message": "Same here (update the comment).",
+      "revId": "cf6ab4d3af91a775e4c78c5a73d5f859b0397cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

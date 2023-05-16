@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1330686_28a0c4ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-16T08:31:26Z",
+      "side": 1,
+      "message": "Seems to be okay. `is_compiled` is not guaranteed at [0]. So as far as I understand, the change in behavior is: \n\n- cache removal is now delayed by 1 gc cycle\n- in this interval the returned SFI is uncompiled and such cache hits would later go through CompileLazy\n- that seems fine, given the aging assumption is that the bytecode is unused\n\n[0] https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/codegen/compiler.cc;l\u003d3483;drc\u003dae8937564d3cf43c2588e908e8abd7c750684a3e",
+      "parentUuid": "6e8d17c7_cbc0e0d3",
+      "range": {
+        "startLine": 22,
+        "startChar": 21,
+        "endLine": 22,
+        "endChar": 65
+      },
+      "revId": "9921ebae578207927461aa4f331162b44b67afbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "819c7492_136aec88",
