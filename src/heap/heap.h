@@ -849,6 +849,10 @@ class Heap final {
   NewLargeObjectSpace* new_lo_space() const { return new_lo_space_; }
   ReadOnlySpace* read_only_space() const { return read_only_space_; }
 
+  ExternalPointerTable::Space* external_pointer_space() {
+    return &external_pointer_space_;
+  }
+
   PagedSpace* shared_allocation_space() const {
     return shared_allocation_space_;
   }
@@ -2150,6 +2154,10 @@ class Heap final {
   NewLargeObjectSpace* new_lo_space_ = nullptr;
   SharedLargeObjectSpace* shared_lo_space_ = nullptr;
   ReadOnlySpace* read_only_space_ = nullptr;
+
+  // The space in the ExternalPointerTable containing entries owned by objects
+  // in this heap.
+  ExternalPointerTable::Space external_pointer_space_;
 
   // Either pointer to owned shared spaces or pointer to unowned shared spaces
   // in another isolate.
