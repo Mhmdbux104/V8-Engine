@@ -16,6 +16,24 @@
       "message": "You could add `IsUndefined` similar to `IsTheHole` and `IsNull` and simplify this code.",
       "revId": "ce8ff89ef91de3f7f2a57fe2251095dce9498210",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "126f368b_8eb54e12",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-05-16T11:57:18Z",
+      "side": 1,
+      "message": "Good idea, changed it here and in js-native-context-specialization.cc now",
+      "parentUuid": "2f93b6ce_9d9a033d",
+      "revId": "ce8ff89ef91de3f7f2a57fe2251095dce9498210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
