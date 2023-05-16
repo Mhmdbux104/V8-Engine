@@ -1323,16 +1323,29 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
     emit(mask.code() << 4);
   }
 
-#define DECLARE_SSE4_PMOV_AVX_INSTRUCTION(instruction, prefix, escape1,      \
-                                          escape2, opcode)                   \
-  void v##instruction(XMMRegister dst, XMMRegister src) {                    \
+#define DECLARE_SSE4_AVX_INSTRUCTION(instruction, prefix, escape1, escape2,  \
+                                     opcode, DstRegister, SrcRegister)       \
+  void v##instruction(DstRegister dst, SrcRegister src) {                    \
     vinstr(0x##opcode, dst, xmm0, src, k##prefix, k##escape1##escape2, kW0); \
   }                                                                          \
-  void v##instruction(XMMRegister dst, Operand src) {                        \
+  void v##instruction(DstRegister dst, Operand src) {                        \
     vinstr(0x##opcode, dst, xmm0, src, k##prefix, k##escape1##escape2, kW0); \
   }
-  SSE4_UNOP_INSTRUCTION_LIST(DECLARE_SSE4_PMOV_AVX_INSTRUCTION)
+#define DECLARE_SSE4_UNOP_AVX_INSTRUCTION(instruction, prefix, escape1,       \
+                                          escape2, opcode)                    \
+  DECLARE_SSE4_AVX_INSTRUCTION(instruction, prefix, escape1, escape2, opcode, \
+                               XMMRegister, XMMRegister)
+#define DECLARE_SSE4_PMOV_AVX2_INSTRUCTION(instruction, prefix, escape1,      \
+                                           escape2, opcode)                   \
+  DECLARE_SSE4_AVX_INSTRUCTION(instruction, prefix, escape1, escape2, opcode, \
+                               YMMRegister, XMMRegister)
+
+  SSE4_UNOP_INSTRUCTION_LIST(DECLARE_SSE4_UNOP_AVX_INSTRUCTION)
+  SSE4_UNOP_INSTRUCTION_LIST_PMOV(DECLARE_SSE4_PMOV_AVX2_INSTRUCTION)
+  DECLARE_SSE4_AVX_INSTRUCTION(ptest, 66, 0F, 38, 17, YMMRegister, YMMRegister)
+#undef DECLARE_SSE4_PMOV_AVX2_INSTRUCTION
 #undef DECLARE_SSE4_PMOV_AVX_INSTRUCTION
+#undef DECLARE_SSE4_AVX_INSTRUCTION
 
 #define DECLARE_AVX_INSTRUCTION(instruction, prefix, escape1, escape2, opcode) \
   void v##instruction(Register dst, XMMRegister src, uint8_t imm8) {           \
