@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e7af9b_da0c8667",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-16T20:24:07Z",
+      "side": 1,
+      "message": "Please adjust the description. It was really confusing to see the term \"steal\" in there. Really what you are doing is helping out finishing sweeping a page.",
+      "parentUuid": "5f5a1720_616f3cd9",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "a0d6f3fd79bd794411fdcc69b8e734953feef385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0fd6d62e_add1b664",
@@ -109,6 +133,23 @@
       "writtenOn": "2023-05-16T15:47:17Z",
       "side": 1,
       "message": "ptal.\n\nI considered not marking promoted page as pending sweeping, but it seems to me that whenever we have a bailout for not yet swept pages (e.g. changing the object size in JsonParser::BuildJsonObject) we would want the same behavior for promoted page iteration as well.",
+      "revId": "a0d6f3fd79bd794411fdcc69b8e734953feef385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f96371_5c04677e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-16T20:24:07Z",
+      "side": 1,
+      "message": "lgtm",
       "revId": "a0d6f3fd79bd794411fdcc69b8e734953feef385",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
