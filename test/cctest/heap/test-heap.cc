@@ -80,6 +80,7 @@
 #include "test/cctest/feedback-vector-helper.h"
 #include "test/cctest/heap/heap-tester.h"
 #include "test/cctest/heap/heap-utils.h"
+#include "test/cctest/heap/manual-gc-scope.h"
 #include "test/cctest/test-transitions.h"
 
 namespace v8 {
