@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "84baba8ad1228d17e743d138913691a0568c523d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d82ac88_47f31f3c",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-16T12:59:25Z",
+      "side": 1,
+      "message": "This can be NON_ATOMIC to get a bit more performance.\nTsan should alert if atomics become necessary again.",
+      "range": {
+        "startLine": 927,
+        "startChar": 63,
+        "endLine": 927,
+        "endChar": 69
+      },
+      "revId": "84baba8ad1228d17e743d138913691a0568c523d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
