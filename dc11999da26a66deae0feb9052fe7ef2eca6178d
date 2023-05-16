@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7436078_4965b297",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-16T11:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "419017eb_fa80f38c",
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "deea5616_22ba76b1",
@@ -65,6 +83,30 @@
       "writtenOn": "2023-05-10T11:37:40Z",
       "side": 1,
       "message": "This looks outdated",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 53
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a8bcec9_d1ead339",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-16T11:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "deea5616_22ba76b1",
       "range": {
         "startLine": 233,
         "startChar": 0,
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74e6b6ee_e9a42ed8",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-16T11:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80eb9a47_03656d65",
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9e0a22b_00984acb",
@@ -105,6 +165,30 @@
       "writtenOn": "2023-05-11T13:13:26Z",
       "side": 1,
       "message": "consuming",
+      "range": {
+        "startLine": 288,
+        "startChar": 3,
+        "endLine": 288,
+        "endChar": 12
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8ab0db9_e4338601",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-16T11:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9e0a22b_00984acb",
       "range": {
         "startLine": 288,
         "startChar": 3,
@@ -140,6 +224,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eee4512c_53c88d72",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-16T11:31:45Z",
+      "side": 1,
+      "message": "Maybe it is, in that a store in between loads prevents the loads from being reordered. But as a property of the produce-consume pairings, I still find it a bit interesting. And the example given afterwards is maybe not so obvious. And it is especially interesting as high level operations essentially never use things like bitcasts. We could even not have the corresponding dimensions on calls, which effectively makes calls not the worst thing w.r.t effects.",
+      "parentUuid": "f7ec8a9e_15c1df71",
+      "range": {
+        "startLine": 291,
+        "startChar": 15,
+        "endLine": 292,
+        "endChar": 38
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b49ec99_97629386",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 8
@@ -151,6 +259,30 @@
       "writtenOn": "2023-05-11T13:13:26Z",
       "side": 1,
       "message": "This sounds a bit restrictive to me. Most nodes that allocate have their own checks about what they\u0027ll allocate (ie, NewConsString, NewArray...). I think that the only node that allocate with a potential dependency of previous checks is AllocateOp. Thus, you could maybe remove consomes.control_flow from here and a .DependsOnChecks() in AllocateOp. What do you think?",
+      "range": {
+        "startLine": 331,
+        "startChar": 4,
+        "endLine": 332,
+        "endChar": 40
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30d7c611_b26a0a78",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-16T11:31:45Z",
+      "side": 1,
+      "message": "Good idea!",
+      "parentUuid": "8b49ec99_97629386",
       "range": {
         "startLine": 331,
         "startChar": 4,
@@ -257,6 +389,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "667536f7_84aa670b",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-16T11:31:45Z",
+      "side": 1,
+      "message": "That\u0027s not the same, because harmful operations can also include harmless dimensions. For example, `CanWriteMemory()` includes `result.consumes.control_flow \u003d true;`, but consuming control flow is not a reason to be observable when unused.",
+      "parentUuid": "d01c83d8_5439abd8",
+      "range": {
+        "startLine": 466,
+        "startChar": 11,
+        "endLine": 470,
+        "endChar": 49
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2356c163_543fb742",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 8
@@ -268,6 +424,30 @@
       "writtenOn": "2023-05-11T13:13:26Z",
       "side": 1,
       "message": "If all block terminators have the property CanChangeControlFlow, then IsBlockTerminator() is not required, as `observable_when_unused()` will return true for produces.control_flow. Maybe this function should be:\n```\nDCHECK_IMPLIES(IsBlockTerminator(), OpEffects().CanChangeControlFlow().IsSubsetOf(Effects()));\nreturn Effets().observable_when_unused();\n```\n\nEDIT: it turns out that Goto don\u0027t have the CanChangeControlFlow property (which makes sense). Could you add a comment then saying that `Effects().observable_when_unused()` is not enough because of Gotos? :)",
+      "range": {
+        "startLine": 558,
+        "startChar": 11,
+        "endLine": 558,
+        "endChar": 69
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff13568b_f1389911",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-16T11:31:45Z",
+      "side": 1,
+      "message": "I guess we can also make `Goto` change control flow. I don\u0027t think this prevents any meaningful reorderings and is less confusing.",
+      "parentUuid": "2356c163_543fb742",
       "range": {
         "startLine": 558,
         "startChar": 11,
@@ -303,6 +483,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f43ffca_1d9b50f4",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1608,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-16T11:31:45Z",
+      "side": 1,
+      "message": "Phis need to be scheduled specially anyway... so it doesn\u0027t matter. I added a comment.",
+      "parentUuid": "336aaaed_7e89719d",
+      "range": {
+        "startLine": 1608,
+        "startChar": 39,
+        "endLine": 1608,
+        "endChar": 48
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2dc212f_fbc11e73",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 8
@@ -314,6 +518,30 @@
       "writtenOn": "2023-05-10T11:37:40Z",
       "side": 1,
       "message": "nit: Maybe add a small comment here why `StackPointerGreaterThan` doesn\u0027t need `CanReadOffHeapMemory`.",
+      "range": {
+        "startLine": 2156,
+        "startChar": 39,
+        "endLine": 2156,
+        "endChar": 48
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a39e74_17044106",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2156,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-16T11:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2dc212f_fbc11e73",
       "range": {
         "startLine": 2156,
         "startChar": 39,
@@ -349,6 +577,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "040fd23f_b8a18089",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2894,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-16T11:31:45Z",
+      "side": 1,
+      "message": "My understanding is that `ConvertOrDeoptOp` is just a type check that deopts but doesn\u0027t modify the incoming value. Btw, I find the name `Convert` confusing because it sounds like changing the incoming value.\nHow about adding a comment that this is an invariant we want to keep?",
+      "parentUuid": "412b6892_4c26d70c",
+      "range": {
+        "startLine": 2894,
+        "startChar": 61,
+        "endLine": 2894,
+        "endChar": 62
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1f038bd_c8223f9d",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 8
@@ -360,6 +612,30 @@
       "writtenOn": "2023-05-11T13:13:26Z",
       "side": 1,
       "message": "We could have optimizations that mutate BigInts in place (like, \"BigIntAdd(freshly allocated bigint with a single use, some bigint) \u003d\u003d\u003e mutate the freshly allocated bigint in place\"). If we had such optimizations, then we should allocate BigInts with Identity.",
+      "range": {
+        "startLine": 2936,
+        "startChar": 0,
+        "endLine": 2938,
+        "endChar": 80
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "313e3f97_5d80ac55",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2938,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-16T11:31:45Z",
+      "side": 1,
+      "message": "Yes, but then we should replace the BigInt allocation with a separate `AllocateMutableBigInt` operation. We could do the same optimization for heap numbers or strings, but that shouldn\u0027t prevent us from optimizing them as long as we don\u0027t make such assumptions.\nI add a comment at the definition of `CanAllocateWithoutIdentity()`.",
+      "parentUuid": "b1f038bd_c8223f9d",
       "range": {
         "startLine": 2936,
         "startChar": 0,
@@ -395,6 +671,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2cc6338_64e52623",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 3013,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-16T11:31:45Z",
+      "side": 1,
+      "message": "How about naming this operation `ChangeWordToSmiOrDeopt` instead. I find `Primitive` (because it sounds like a primitive JS value), `Object` (because we only produce Smi) rather confusing. We could also consider merging this operation with `ChangeOrDeoptOp`, as they are very similar.\n\nIn any case, I added a warning comment.",
+      "parentUuid": "06c113ee_136f2bcd",
+      "range": {
+        "startLine": 3013,
+        "startChar": 61,
+        "endLine": 3013,
+        "endChar": 62
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7283fa5b_6cbb39ab",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 8
@@ -406,6 +706,30 @@
       "writtenOn": "2023-05-11T13:13:26Z",
       "side": 1,
       "message": "Optional additional end to this sentence: \"and on their combined length being more than ConsString::kMinLength\".\nAnd, after having added this, it makes sense to also add \"and the length being less that ConsString::kMaxLength\".\nFeel free to ignore :p",
+      "range": {
+        "startLine": 3323,
+        "startChar": 78,
+        "endLine": 3323,
+        "endChar": 79
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "432c9bf2_48f0bd59",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 3323,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-16T11:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7283fa5b_6cbb39ab",
       "range": {
         "startLine": 3323,
         "startChar": 78,
@@ -429,6 +753,30 @@
       "writtenOn": "2023-05-11T13:13:26Z",
       "side": 1,
       "message": "As I mentioned in my previous comment, BigInts could have identity...",
+      "range": {
+        "startLine": 3472,
+        "startChar": 11,
+        "endLine": 3472,
+        "endChar": 37
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94112352_006a5908",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 3472,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-16T11:31:45Z",
+      "side": 1,
+      "message": "As discussed, I guess we can keep it like this.",
+      "parentUuid": "345a6dfb_be3319bd",
       "range": {
         "startLine": 3472,
         "startChar": 11,
@@ -485,6 +833,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7283af5b_94e539f8",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 3709,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-16T11:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b92471a_80da2cd3",
+      "range": {
+        "startLine": 3709,
+        "startChar": 40,
+        "endLine": 3709,
+        "endChar": 47
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03bf2985_de451e49",
@@ -498,6 +870,30 @@
       "writtenOn": "2023-05-11T13:13:26Z",
       "side": 1,
       "message": "Is this CanReadMemory necessary? I\u0027d have though that CanWriteMemory would be enough?",
+      "range": {
+        "startLine": 4023,
+        "startChar": 11,
+        "endLine": 4023,
+        "endChar": 24
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "766344af_da3cccd3",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4023,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-16T11:31:45Z",
+      "side": 1,
+      "message": "We first have to read the backing store pointer.",
+      "parentUuid": "03bf2985_de451e49",
       "range": {
         "startLine": 4023,
         "startChar": 11,
@@ -533,6 +929,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a23cb117_2ffdbd1f",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4061,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-16T11:31:45Z",
+      "side": 1,
+      "message": "see above",
+      "parentUuid": "21ecc7d3_3e2d86fd",
+      "range": {
+        "startLine": 4061,
+        "startChar": 11,
+        "endLine": 4061,
+        "endChar": 24
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5907fcaa_e276022c",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 8
@@ -544,6 +964,30 @@
       "writtenOn": "2023-05-10T11:37:40Z",
       "side": 1,
       "message": "We do load the map from the `heap_object`, so I think it must not be reordered with loads/stores?",
+      "range": {
+        "startLine": 4169,
+        "startChar": 39,
+        "endLine": 4169,
+        "endChar": 49
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf4ed74_4cc55f9e",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4169,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-16T11:31:45Z",
+      "side": 1,
+      "message": "Good catch, thanks!",
+      "parentUuid": "5907fcaa_e276022c",
       "range": {
         "startLine": 4169,
         "startChar": 39,
@@ -579,6 +1023,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5798eed_a654a7cb",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4273,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-16T11:31:45Z",
+      "side": 1,
+      "message": "Not really, it\u0027s an isolate-global slot. On the other hand, it doesn\u0027t matter.",
+      "parentUuid": "f878999f_b2f02d12",
+      "range": {
+        "startLine": 4270,
+        "startChar": 2,
+        "endLine": 4273,
+        "endChar": 34
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64a540ce_5ce65407",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 8
@@ -590,6 +1058,30 @@
       "writtenOn": "2023-05-10T11:37:40Z",
       "side": 1,
       "message": "Do you think this and the `Elements` operations below can have more precise effects?",
+      "range": {
+        "startLine": 4493,
+        "startChar": 50,
+        "endLine": 4493,
+        "endChar": 59
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b1dc22a_070a2f9c",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4493,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-16T11:31:45Z",
+      "side": 1,
+      "message": "Maybe, let me add a TODO.",
+      "parentUuid": "64a540ce_5ce65407",
       "range": {
         "startLine": 4493,
         "startChar": 50,
