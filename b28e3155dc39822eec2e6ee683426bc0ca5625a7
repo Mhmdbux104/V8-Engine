@@ -33,6 +33,23 @@
       "message": "I could never reproduce the crash, even with an old checkout. The fix is a pure guess.",
       "revId": "b28e3155dc39822eec2e6ee683426bc0ca5625a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9915f944_5a862ae6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-16T08:37:22Z",
+      "side": 1,
+      "message": "Given that the maximum number of steps is 1M, I am not sure if this CL helps to protect against stack overflows. I was more thinking about a solution where we dynamically detect stack overflows when executing the two configurations against each other, somewhere in `ExecuteAgainstReference`. WDYT?",
+      "revId": "b28e3155dc39822eec2e6ee683426bc0ca5625a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
