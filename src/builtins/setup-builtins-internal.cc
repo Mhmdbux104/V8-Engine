@@ -124,6 +124,11 @@ Code BuildWithMacroAssembler(Isolate* isolate, Builtin builtin,
     HandlerTable::EmitReturnEntry(
         &masm, 0, isolate->builtins()->js_entry_handler_offset());
   }
+  if (builtin == Builtin::kWasmReturnPromiseOnSuspend) {
+    handler_table_offset = HandlerTable::EmitReturnTableStart(&masm);
+    HandlerTable::EmitReturnEntry(
+        &masm, 0, isolate->builtins()->jspi_prompt_handler_offset());
+  }
 
   CodeDesc desc;
   masm.GetCode(isolate, &desc, MacroAssembler::kNoSafepointTable,
