@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd6d62e_add1b664",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-16T15:47:17Z",
+      "side": 1,
+      "message": "ptal.\n\nI considered not marking promoted page as pending sweeping, but it seems to me that whenever we have a bailout for not yet swept pages (e.g. changing the object size in JsonParser::BuildJsonObject) we would want the same behavior for promoted page iteration as well.",
+      "revId": "a0d6f3fd79bd794411fdcc69b8e734953feef385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
