@@ -1101,6 +1101,7 @@ void Sweeper::AddNewSpacePage(Page* page) {
   heap_->IncrementNewSpaceSurvivingObjectSize(live_bytes);
   heap_->IncrementYoungSurvivorsCounter(live_bytes);
   AddPageImpl(NEW_SPACE, page, AddPageMode::REGULAR);
+  page->SetLiveBytesOnLastGC(live_bytes);
 }
 
 void Sweeper::AddPromotedPageForIteration(MemoryChunk* chunk) {
@@ -1274,6 +1275,7 @@ void Sweeper::SweepEmptyNewSpacePage(Page* page) {
     }
   }
 
+  page->SetLiveBytesOnLastGC(0);
   page->ResetAllocationStatistics();
   heap_->CreateFillerObjectAtSweeper(start, static_cast<int>(size));
   paged_space->UnaccountedFree(start, size);
