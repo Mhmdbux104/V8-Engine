@@ -790,10 +790,10 @@ TEST_F(ScannerStreamsTest, RelocatingCharacterStream) {
       i_isolate()->heap());
   // 1st GC moves `two_byte_string` to old space and 2nd GC evacuates it within
   // old space.
-  CollectGarbage(i::OLD_SPACE, i_isolate());
+  InvokeMajorGC(i_isolate());
   i::Page::FromHeapObject(*two_byte_string)
       ->SetFlag(i::MemoryChunk::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
-  CollectGarbage(i::OLD_SPACE, i_isolate());
+  InvokeMajorGC(i_isolate());
   // GC moved the string.
   CHECK_NE(raw, *two_byte_string);
   CHECK_EQ('c', two_byte_string_stream->Advance());
@@ -834,10 +834,10 @@ TEST_F(ScannerStreamsTest, RelocatingUnbufferedCharacterStream) {
       i_isolate()->heap());
   // 1st GC moves `two_byte_string` to old space and 2nd GC evacuates it within
   // old space.
-  CollectGarbage(i::OLD_SPACE, i_isolate());
+  InvokeMajorGC(i_isolate());
   i::Page::FromHeapObject(*two_byte_string)
       ->SetFlag(i::MemoryChunk::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
-  CollectGarbage(i::OLD_SPACE, i_isolate());
+  InvokeMajorGC(i_isolate());
   // GC moved the string and buffer was updated to the correct location.
   CHECK_NE(raw, *two_byte_string);
 
