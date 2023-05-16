@@ -86,6 +86,24 @@
       "message": "Happy to use a different name if there are preferences. Could use `Marker` or `MarkerObject` as Toon suggested. OTOH, `Hole` makes it pretty obvious what it is right now (but maybe in the future, other internal things will also be converted to this type).",
       "revId": "49c4aaf892a5990774fb3c7712065f51727181c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e84e9160_a12c4756",
+        "filename": "src/objects/hole.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-05-16T11:38:50Z",
+      "side": 1,
+      "message": "Hole is fine by me too.",
+      "parentUuid": "1c2aa8d0_55eb7303",
+      "revId": "49c4aaf892a5990774fb3c7712065f51727181c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
