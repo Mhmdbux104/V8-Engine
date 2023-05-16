@@ -56,6 +56,30 @@
       },
       "revId": "a25963b3678a73008710226acadd1a67570337da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78ad836b_5d4d6f37",
+        "filename": "src/handles/maybe-handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-05-16T10:32:52Z",
+      "side": 1,
+      "message": "`Handle\u003cT\u003e` has the same `equals` method with the same semantics, so I think that adding this is okay as it is just a generalization of handling the `null` properly.",
+      "parentUuid": "e729fe2f_a676823a",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "a25963b3678a73008710226acadd1a67570337da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
