@@ -354,6 +354,9 @@ void MemoryChunk::ValidateOffsets(MemoryChunk* chunk) {
   DCHECK_EQ(
       reinterpret_cast<Address>(&chunk->allocated_lab_size_) - chunk->address(),
       MemoryChunkLayout::kAllocatedLabSizeOffset);
+  DCHECK_EQ(reinterpret_cast<Address>(&chunk->live_bytes_on_last_gc_) -
+                chunk->address(),
+            MemoryChunkLayout::kLiveBytesOnLastGCOffset);
 }
 #endif
 

@@ -4,6 +4,7 @@
 
 #include "src/heap/mark-compact.h"
 
+#include <cstdint>
 #include <memory>
 #include <unordered_map>
 #include <unordered_set>
@@ -6199,6 +6200,21 @@ void MinorMarkCompactCollector::TraceFragmentation() {
                free_bytes_of_class[3]);
 }
 
+namespace {
+bool IsStableLiveBytesForPage(Page* p, intptr_t live_bytes) {
+  if ((live_bytes + p->wasted_memory()) <
+      (v8_flags.minor_mc_stable_live_bytes_min_threshold *
+       MemoryChunkLayout::AllocatableMemoryInDataPage() / 100))
+    return false;
+  intptr_t previous_live_bytes = p->LiveBytesOnLastGC();
+  if (previous_live_bytes == 0) return false;
+  intptr_t live_bytes_diff = std::abs(live_bytes - previous_live_bytes);
+  intptr_t live_bytes_diff_ratio = 100 * live_bytes_diff / previous_live_bytes;
+  return live_bytes_diff_ratio <=
+         v8_flags.minor_mc_stable_live_bytes_ratio_max_threshold;
+}
+}  // namespace
+
 bool MinorMarkCompactCollector::StartSweepNewSpace() {
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_SWEEP_NEW);
   PagedSpaceForNewSpace* paged_space = heap()->paged_new_space()->paged_space();
@@ -6229,7 +6245,8 @@ bool MinorMarkCompactCollector::StartSweepNewSpace() {
 
     if (ShouldMovePage(GarbageCollector::MINOR_MARK_COMPACTOR, p,
                        live_bytes_on_page, p->wasted_memory(),
-                       MemoryReductionMode::kNone)) {
+                       MemoryReductionMode::kNone) ||
+        IsStableLiveBytesForPage(p, live_bytes_on_page)) {
       EvacuateNewToOldSpacePageVisitor::Move(p);
       has_promoted_pages = true;
       sweeper()->AddPromotedPageForIteration(p);
