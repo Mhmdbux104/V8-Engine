@@ -63,6 +63,30 @@
       },
       "revId": "53cd088629ac5b26e60716fbba2ac851d2bb3022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72ced768_77f7a058",
+        "filename": "src/diagnostics/x64/disasm-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-05-16T10:14:21Z",
+      "side": 1,
+      "message": "wouldn\u0027t the line just fit with 78 characters? The line with group_1_prefix_ is the longest, isn\u0027t it?",
+      "parentUuid": "0ab3ba2d_71d9e958",
+      "range": {
+        "startLine": 331,
+        "startChar": 45,
+        "endLine": 331,
+        "endChar": 48
+      },
+      "revId": "53cd088629ac5b26e60716fbba2ac851d2bb3022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
