@@ -556,8 +556,7 @@ class BaseTestRunner(object):
     if self.build_config.arch == 'mips64el':
       no_simd_hardware = not self.build_config.simd_mips
 
-    if self.build_config.arch == 'loong64'  or \
-       self.build_config.arch == 'riscv32':
+    if self.build_config.arch == 'loong64':
       no_simd_hardware = True
 
     # S390 hosts without VEF1 do not support Simd.
