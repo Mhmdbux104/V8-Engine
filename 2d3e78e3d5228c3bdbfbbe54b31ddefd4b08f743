@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9811da82_2e504c84",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-05-16T18:40:23Z",
+      "side": 1,
+      "message": "Can we name this \"c++ strong persistent roots\" or so to make this a bit more clear what this means?",
+      "revId": "2d3e78e3d5228c3bdbfbbe54b31ddefd4b08f743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
