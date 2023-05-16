@@ -34,6 +34,24 @@
       "parentUuid": "f2417ca2_6357b061",
       "revId": "95f4ca0fd18bdd29344c40d015da8a18927b50d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c3853b_2b500c75",
+        "filename": "src/base/platform/memory-protection-key.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-16T15:03:55Z",
+      "side": 0,
+      "message": "What I mean is: We previously returned when the first function (which happened to be `pkey_alloc`) is not present. Otherwise we assumed that all other functions must be present as well.\nAfter this CL we will run into a CHECK (below) if the functions are not there. This will break on glibc before 2.27, no?",
+      "parentUuid": "59c6bb07_2a4e1b19",
+      "revId": "95f4ca0fd18bdd29344c40d015da8a18927b50d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

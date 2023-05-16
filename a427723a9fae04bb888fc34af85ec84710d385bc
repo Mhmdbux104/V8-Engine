@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8fd4f57a_f0a16728",
+        "filename": "src/base/platform/memory-protection-key.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-16T15:03:55Z",
+      "side": 1,
+      "message": "Is `RW` not used any more? Should we remove it then?",
+      "parentUuid": "6ab6ad4d_29cd9317",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 44
+      },
+      "revId": "a427723a9fae04bb888fc34af85ec84710d385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61b3468c_c4d790fc",
         "filename": "src/base/platform/memory-protection-key.cc",
         "patchSetId": 5
@@ -261,6 +285,24 @@
       "side": 1,
       "message": "I don\u0027t think it\u0027s guaranteed. I wrote similar code in PartitionAlloc and I ran into this problem that the alignas didn\u0027t provide padding after the struct (and it crashed because some variables became read-only unexpectedly).",
       "parentUuid": "8beb6617_c7f95dcd",
+      "revId": "a427723a9fae04bb888fc34af85ec84710d385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32c3bf03_7bf73b6e",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-16T15:03:55Z",
+      "side": 1,
+      "message": "I think the standard specifies that `sizeof(T) \u003e\u003d alignof(T)`.\nSee e.g. https://en.cppreference.com/w/cpp/language/sizeof:\n`When applied to a class type, the result is the number of bytes occupied by a complete object of that class, including any additional padding required to place such object in an array.`\n\nI don\u0027t think the compiler is allowed to place another object within the size (as of `sizeof(T)`) of another object. Otherwise standard patterns would break, like copying a POD via `memcpy(dst, src, sizeof(T))`.",
+      "parentUuid": "0571cf9f_02be81a4",
       "revId": "a427723a9fae04bb888fc34af85ec84710d385bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
