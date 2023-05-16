@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "b28e3155dc39822eec2e6ee683426bc0ca5625a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "754c0ced_4be11bd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-05-16T07:34:13Z",
+      "side": 1,
+      "message": "I could never reproduce the crash, even with an old checkout. The fix is a pure guess.",
+      "revId": "b28e3155dc39822eec2e6ee683426bc0ca5625a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
