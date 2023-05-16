@@ -305,6 +305,24 @@
       "parentUuid": "0571cf9f_02be81a4",
       "revId": "a427723a9fae04bb888fc34af85ec84710d385bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a71f74_50ecc646",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-16T15:31:24Z",
+      "side": 1,
+      "message": "ohh, I see now why this didn\u0027t work for me in the past. Since this only applies if the Type has the alignas and I was aligning the variable instead.",
+      "parentUuid": "32c3bf03_7bf73b6e",
+      "revId": "a427723a9fae04bb888fc34af85ec84710d385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
