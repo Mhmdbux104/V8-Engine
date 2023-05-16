@@ -111,6 +111,30 @@
       },
       "revId": "53cd088629ac5b26e60716fbba2ac851d2bb3022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75511a83_e7454de8",
+        "filename": "src/diagnostics/x64/disasm-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-05-16T11:00:14Z",
+      "side": 1,
+      "message": "Thanks, still LGTM",
+      "parentUuid": "34396e89_24f8a057",
+      "range": {
+        "startLine": 331,
+        "startChar": 45,
+        "endLine": 331,
+        "endChar": 48
+      },
+      "revId": "53cd088629ac5b26e60716fbba2ac851d2bb3022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
