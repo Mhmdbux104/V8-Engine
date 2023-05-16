@@ -16,6 +16,46 @@
       "message": "PTAL, thanks",
       "revId": "a25963b3678a73008710226acadd1a67570337da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f83b4492_ec58278e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-05-16T10:30:51Z",
+      "side": 1,
+      "message": "src/compiler + test LGTM",
+      "revId": "a25963b3678a73008710226acadd1a67570337da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e729fe2f_a676823a",
+        "filename": "src/handles/maybe-handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-05-16T10:30:51Z",
+      "side": 1,
+      "message": "FYI, there is a comment for the MaybeHandle class that says:\n```\n// Also note that Handles do not provide default equality comparison or hashing\n// operators on purpose. Such operators would be misleading, because intended\n// semantics is ambiguous between Handle location and object identity.\n```\n\nSo, I\u0027m not sure if we really want to add this `equals` method... Although, with the preceding `Location equality` comment, it might be fine...",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "a25963b3678a73008710226acadd1a67570337da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
