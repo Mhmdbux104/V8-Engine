@@ -174,7 +174,7 @@ class GlobalHandlesTest : public TestWithContext {
     construct_function(isolate, context, fp.get());
     CHECK(IsNewObjectInCorrectGeneration(isolate, fp->handle));
     modifier_function(fp.get());
-    CollectGarbage(i::NEW_SPACE, i_isolate());
+    InvokeMinorGC(i_isolate());
     // Scavenge clear properly resets the original handle, so we can check the
     // handle directly here.
     CHECK_IMPLIES(survives == SurvivalMode::kSurvives, !fp->handle.IsEmpty());
@@ -216,7 +216,7 @@ TEST_F(GlobalHandlesTest, EternalHandles) {
     CHECK(!eternals[i].IsEmpty());
   }
 
-  CollectAllAvailableGarbage(isolate);
+  InvokeMemoryReducingMajorGCs(isolate);
 
   for (int i = 0; i < kArrayLength; i++) {
     for (int j = 0; j < 2; j++) {
@@ -294,7 +294,7 @@ TEST_F(GlobalHandlesTest, PhantomHandlesWithoutCallbacks) {
   }
   CHECK(!g1.IsEmpty());
   CHECK(!g2.IsEmpty());
-  CollectAllAvailableGarbage(i_isolate());
+  InvokeMemoryReducingMajorGCs(i_isolate());
   CHECK(g1.IsEmpty());
   CHECK(g2.IsEmpty());
 }
@@ -308,8 +308,7 @@ TEST_F(GlobalHandlesTest, WeakHandleToUnmodifiedJSObjectDiesOnScavenge) {
 
   WeakHandleTest(
       v8_isolate(), &ConstructJSObject<FlagAndHandles>,
-      [](FlagAndHandles* fp) {},
-      [this]() { CollectGarbage(i::NEW_SPACE, i_isolate()); },
+      [](FlagAndHandles* fp) {}, [this]() { InvokeMinorGC(i_isolate()); },
       SurvivalMode::kDies);
 }
 
@@ -329,7 +328,7 @@ TEST_F(GlobalHandlesTest, WeakHandleToUnmodifiedJSObjectDiesOnMarkCompact) {
 
   WeakHandleTest(
       v8_isolate(), &ConstructJSObject<FlagAndHandles>,
-      [](FlagAndHandles* fp) {}, [this]() { CollectAllGarbage(i_isolate()); },
+      [](FlagAndHandles* fp) {}, [this]() { InvokeMajorGC(i_isolate()); },
       SurvivalMode::kDies);
 }
 
@@ -340,7 +339,7 @@ TEST_F(GlobalHandlesTest,
       [this](FlagAndHandles* fp) {
         fp->local = v8::Local<v8::Object>::New(v8_isolate(), fp->handle);
       },
-      [this]() { CollectAllGarbage(i_isolate()); }, SurvivalMode::kSurvives);
+      [this]() { InvokeMajorGC(i_isolate()); }, SurvivalMode::kSurvives);
 }
 
 TEST_F(GlobalHandlesTest, WeakHandleToUnmodifiedJSApiObjectDiesOnScavenge) {
@@ -352,8 +351,7 @@ TEST_F(GlobalHandlesTest, WeakHandleToUnmodifiedJSApiObjectDiesOnScavenge) {
 
   WeakHandleTest(
       v8_isolate(), &ConstructJSApiObject<FlagAndHandles>,
-      [](FlagAndHandles* fp) {},
-      [this]() { CollectGarbage(i::NEW_SPACE, i_isolate()); },
+      [](FlagAndHandles* fp) {}, [this]() { InvokeMinorGC(i_isolate()); },
       SurvivalMode::kDies);
 }
 
@@ -398,8 +396,7 @@ TEST_F(GlobalHandlesTest,
       [this](FlagAndHandles* fp) {
         fp->local = v8::Local<v8::Object>::New(v8_isolate(), fp->handle);
       },
-      [this]() { CollectGarbage(i::NEW_SPACE, i_isolate()); },
-      SurvivalMode::kSurvives);
+      [this]() { InvokeMinorGC(i_isolate()); }, SurvivalMode::kSurvives);
 }
 
 TEST_F(GlobalHandlesTest, WeakHandleToUnmodifiedJSApiObjectDiesOnMarkCompact) {
@@ -409,7 +406,7 @@ TEST_F(GlobalHandlesTest, WeakHandleToUnmodifiedJSApiObjectDiesOnMarkCompact) {
 
   WeakHandleTest(
       v8_isolate(), &ConstructJSApiObject<FlagAndHandles>,
-      [](FlagAndHandles* fp) {}, [this]() { CollectAllGarbage(i_isolate()); },
+      [](FlagAndHandles* fp) {}, [this]() { InvokeMajorGC(i_isolate()); },
       SurvivalMode::kDies);
 }
 
@@ -420,7 +417,7 @@ TEST_F(GlobalHandlesTest,
       [this](FlagAndHandles* fp) {
         fp->local = v8::Local<v8::Object>::New(v8_isolate(), fp->handle);
       },
-      [this]() { CollectAllGarbage(i_isolate()); }, SurvivalMode::kSurvives);
+      [this]() { InvokeMajorGC(i_isolate()); }, SurvivalMode::kSurvives);
 }
 
 TEST_F(GlobalHandlesTest,
@@ -441,7 +438,7 @@ TEST_F(GlobalHandlesTest,
     auto i = function->NewInstance(v8_context()).ToLocalChecked();
     handle.Reset(isolate, i);
   }
-  CollectGarbage(i::NEW_SPACE, i_isolate());
+  InvokeMinorGC(i_isolate());
   CHECK(!handle.IsEmpty());
 }
 
@@ -465,7 +462,7 @@ TEST_F(GlobalHandlesTest,
     auto i = function->NewInstance(v8_context()).ToLocalChecked();
     handle.Reset(isolate, i);
   }
-  CollectGarbage(i::NEW_SPACE, i_isolate());
+  InvokeMinorGC(i_isolate());
   CHECK(!handle.IsEmpty());
 }
 
@@ -473,7 +470,7 @@ namespace {
 
 void ForceMinorGC2(const v8::WeakCallbackInfo<FlagAndHandles>& data) {
   data.GetParameter()->flag = true;
-  CollectGarbage(NEW_SPACE, reinterpret_cast<Isolate*>(data.GetIsolate()));
+  InvokeMinorGC(reinterpret_cast<Isolate*>(data.GetIsolate()));
 }
 
 void ForceMinorGC1(const v8::WeakCallbackInfo<FlagAndHandles>& data) {
@@ -483,7 +480,7 @@ void ForceMinorGC1(const v8::WeakCallbackInfo<FlagAndHandles>& data) {
 
 void ForceMajorGC2(const v8::WeakCallbackInfo<FlagAndHandles>& data) {
   data.GetParameter()->flag = true;
-  CollectGarbage(OLD_SPACE, reinterpret_cast<Isolate*>(data.GetIsolate()));
+  InvokeMajorGC(reinterpret_cast<Isolate*>(data.GetIsolate()));
 }
 
 void ForceMajorGC1(const v8::WeakCallbackInfo<FlagAndHandles>& data) {
@@ -508,7 +505,7 @@ TEST_F(GlobalHandlesTest, GCFromWeakCallbacks) {
                   !InYoungGeneration(isolate, fp.handle));
     fp.flag = false;
     fp.handle.SetWeak(&fp, &ForceMajorGC1, v8::WeakCallbackType::kParameter);
-    CollectAllGarbage(i_isolate());
+    InvokeMajorGC(i_isolate());
     EmptyMessageQueues();
     CHECK(fp.flag);
     return;
@@ -521,8 +518,8 @@ TEST_F(GlobalHandlesTest, GCFromWeakCallbacks) {
 
   using GCInvoker = std::function<void(void)>;
   GCInvoker invoke_gc[kNumberOfGCTypes] = {
-      [this]() { CollectGarbage(i::NEW_SPACE, i_isolate()); },
-      [this]() { CollectAllGarbage(i_isolate()); }};
+      [this]() { InvokeMinorGC(i_isolate()); },
+      [this]() { InvokeMajorGC(i_isolate()); }};
 
   for (int outer_gc = 0; outer_gc < kNumberOfGCTypes; outer_gc++) {
     for (int inner_gc = 0; inner_gc < kNumberOfGCTypes; inner_gc++) {
@@ -564,8 +561,8 @@ TEST_F(GlobalHandlesTest, SecondPassPhantomCallbacks) {
   fp.flag = false;
   fp.handle.SetWeak(&fp, FirstPassCallback, v8::WeakCallbackType::kParameter);
   CHECK(!fp.flag);
-  CollectAllGarbage(i_isolate());
-  CollectAllGarbage(i_isolate());
+  InvokeMajorGC(i_isolate());
+  InvokeMajorGC(i_isolate());
   CHECK(fp.flag);
 }
 
@@ -575,10 +572,10 @@ TEST_F(GlobalHandlesTest, MoveStrongGlobal) {
 
   v8::Global<v8::Object>* global = new Global<v8::Object>();
   ConstructJSObject(isolate, global);
-  CollectAllGarbage(i_isolate());
+  InvokeMajorGC(i_isolate());
   v8::Global<v8::Object> global2(std::move(*global));
   delete global;
-  CollectAllGarbage(i_isolate());
+  InvokeMajorGC(i_isolate());
 }
 
 TEST_F(GlobalHandlesTest, MoveWeakGlobal) {
@@ -587,11 +584,11 @@ TEST_F(GlobalHandlesTest, MoveWeakGlobal) {
 
   v8::Global<v8::Object>* global = new Global<v8::Object>();
   ConstructJSObject(isolate, global);
-  CollectAllGarbage(i_isolate());
+  InvokeMajorGC(i_isolate());
   global->SetWeak();
   v8::Global<v8::Object> global2(std::move(*global));
   delete global;
-  CollectAllGarbage(i_isolate());
+  InvokeMajorGC(i_isolate());
 }
 
 TEST_F(GlobalHandlesTest, TotalSizeRegularNode) {
@@ -621,7 +618,7 @@ TEST_F(GlobalHandlesTest, TotalSizeTracedNode) {
   CHECK_GT(i_isolate()->traced_handles()->total_size_bytes(), 0);
   CHECK_GT(i_isolate()->traced_handles()->used_size_bytes(), 0);
   delete handle;
-  CollectAllGarbage(i_isolate());
+  InvokeMajorGC(i_isolate());
   CHECK_GT(i_isolate()->traced_handles()->total_size_bytes(), 0);
   CHECK_EQ(i_isolate()->traced_handles()->used_size_bytes(), 0);
 }
