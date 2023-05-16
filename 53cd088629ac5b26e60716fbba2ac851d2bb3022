@@ -39,6 +39,30 @@
       },
       "revId": "53cd088629ac5b26e60716fbba2ac851d2bb3022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab3ba2d_71d9e958",
+        "filename": "src/diagnostics/x64/disasm-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-16T09:38:22Z",
+      "side": 1,
+      "message": "That would make the comment below overflow, so it would be put in a second line, and that totally breaks the layout of the field declarations. So I decided that \"w/o\" is the better compromise.",
+      "parentUuid": "360aff65_f969b6b4",
+      "range": {
+        "startLine": 331,
+        "startChar": 45,
+        "endLine": 331,
+        "endChar": 48
+      },
+      "revId": "53cd088629ac5b26e60716fbba2ac851d2bb3022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
