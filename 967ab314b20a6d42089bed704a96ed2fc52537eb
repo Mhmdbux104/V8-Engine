@@ -16,6 +16,24 @@
       "message": "I think you used the wrong Chromium bug number here. This isn\u0027t related to https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1425712",
       "revId": "967ab314b20a6d42089bed704a96ed2fc52537eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22170f10_9b298c6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-05-16T07:48:47Z",
+      "side": 1,
+      "message": "Yes, indeed. The actual bug is https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1425714. Sorry",
+      "parentUuid": "6fafcddf_6192e5b0",
+      "revId": "967ab314b20a6d42089bed704a96ed2fc52537eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
