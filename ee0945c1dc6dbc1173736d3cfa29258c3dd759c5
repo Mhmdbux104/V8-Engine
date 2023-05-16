@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b69744d_39c977c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-16T12:57:59Z",
+      "side": 1,
+      "message": "Please take another look. PS1 is the original change.\nThe rest fixes two issues:\n- Allocate the Promise before the Suspender object. Otherwise a GC could happen before the Suspender is fully initialized.\n- And the main change: move the logic of rejecting the promise from the unwinder to the builtin. I think this is cleaner, but more importantly this avoids a potential GC inside the unwinder (which can invalidate the exception object for instance).",
+      "revId": "ee0945c1dc6dbc1173736d3cfa29258c3dd759c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
