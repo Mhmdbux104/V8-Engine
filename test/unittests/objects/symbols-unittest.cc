@@ -65,8 +65,8 @@ TEST_F(SymbolsTest, Create) {
 #endif
   }
 
-  CollectGarbage(i::NEW_SPACE, isolate());
-  CollectAllGarbage(isolate());
+  InvokeMinorGC(isolate());
+  InvokeMajorGC(isolate());
 
   // All symbols should be distinct.
   for (int i = 0; i < kNumSymbols; ++i) {
