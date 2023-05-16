@@ -46,6 +46,30 @@
       },
       "revId": "a0146708e9f4c788c51e4f4a4463936d64017f3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c61c23af_a3ec0595",
+        "filename": "src/libplatform/default-thread-isolated-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-16T09:40:35Z",
+      "side": 1,
+      "message": "IIUC, then it\u0027s a direct wrapper around a syscall (?)\n\nWouldn\u0027t it be easier to avoid the dependency on libc and just call it directly?\n\nIt also seems to be part of our sysroot:\n```\n#define __NR_pkey_alloc 330\n#define __NR_pkey_free 331\n```",
+      "parentUuid": "c1de440c_82908c12",
+      "range": {
+        "startLine": 21,
+        "startChar": 11,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "a0146708e9f4c788c51e4f4a4463936d64017f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
