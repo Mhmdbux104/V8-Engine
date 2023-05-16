@@ -29,7 +29,9 @@
 import imp
 import itertools
 import os
+
 from contextlib import contextmanager
+from pathlib import Path
 
 from . import statusfile
 from . import utils
@@ -186,7 +188,7 @@ class GenericTestLoader(TestLoader):
 
   def _list_test_filenames(self):
     for test_dir in sorted(self.test_dirs):
-      test_root = os.path.join(self.test_root, test_dir)
+      test_root = self.test_root / test_dir
       for dirname, dirs, files in os.walk(test_root, followlinks=True):
         dirs.sort()
         for dir in dirs:
@@ -195,7 +197,7 @@ class GenericTestLoader(TestLoader):
 
         files.sort()
         for filename in files:
-          abspath = os.path.join(dirname, filename)
+          abspath = Path(dirname) / filename
 
           yield self._to_relpath(abspath, test_root)
 
@@ -247,13 +249,13 @@ def _load_testsuite_module(name, root):
 class TestSuite(object):
   @staticmethod
   def Load(ctx, root, test_config):
-    name = root.split(os.path.sep)[-1]
+    name = root.name
     with _load_testsuite_module(name, root) as module:
       return module.TestSuite(ctx, name, root, test_config)
 
   def __init__(self, ctx, name, root, test_config):
     self.name = name  # string
-    self.root = root  # string containing path
+    self.root = root  # pathlib path
     self.test_config = test_config
     self.tests = None  # list of TestCase objects
     self.statusfile = None
