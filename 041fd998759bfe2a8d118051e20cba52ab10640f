@@ -46,6 +46,30 @@
       },
       "revId": "041fd998759bfe2a8d118051e20cba52ab10640f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "147643cd_76f40c4c",
+        "filename": "src/compiler/backend/jump-threading.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-05-16T05:35:10Z",
+      "side": 0,
+      "message": "Hi Tobias, I found that V8 already merged some of the deconstruct frame instructions before the Return instruction (https://chromium.googlesource.com/v8/v8.git/+/refs/heads/9.9-lkgr/src/compiler/backend/x64/code-generator-x64.cc#4761). That assumes the replacement code has the same frame deconstruction behavior as the original target, and the condition is the caller function shouldn\u0027t be a C function, the return instruction has no additional parameters to pop. This CL just try to forward the block with jump instruction, do you think should we add some checks for the jump scenario?",
+      "parentUuid": "4f85696b_5f951bb0",
+      "range": {
+        "startLine": 161,
+        "startChar": 36,
+        "endLine": 161,
+        "endChar": 68
+      },
+      "revId": "041fd998759bfe2a8d118051e20cba52ab10640f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
