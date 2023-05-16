@@ -294,11 +294,6 @@ void Sweeper::SweepingState<scope>::FinishSweeping() {
 
 void Sweeper::LocalSweeper::Finalize() {
   AssertMainThreadOrSharedMainThread(sweeper_->heap_);
-  for (auto it : old_to_new_remembered_sets_) {
-    MemoryChunk* chunk = it.first;
-    RememberedSet<OLD_TO_NEW>::MergeAndDelete(chunk, it.second);
-  }
-  old_to_new_remembered_sets_.clear();
 }
 
 void Sweeper::LocalSweeper::ContributeAndWaitForPromotedPagesIteration() {
@@ -393,8 +388,7 @@ void Sweeper::LocalSweeper::ParallelIteratePromotedPageForRememberedSets(
   chunk->set_concurrent_sweeping_state(
       Page::ConcurrentSweepingState::kInProgress);
   DCHECK(sweeper_->should_iterate_promoted_pages_);
-  sweeper_->RawIteratePromotedPageForRememberedSets(
-      chunk, &old_to_new_remembered_sets_);
+  sweeper_->RawIteratePromotedPageForRememberedSets(chunk);
   DCHECK(chunk->SweepingDone());
   sweeper_->IncrementAndNotifyPromotedPagesIterationFinishedIfNeeded();
 }
@@ -927,8 +921,6 @@ class PromotedPageRecordMigratedSlotVisitor final
     return false;
   }
 
-  SlotSet* cached_old_to_new() { return cached_old_to_new_; }
-
  private:
   V8_INLINE void VerifyHost(HeapObject host) {
     DCHECK(!host.InWritableSharedSpace());
@@ -949,11 +941,8 @@ class PromotedPageRecordMigratedSlotVisitor final
     value_chunk->SynchronizedHeapLoad();
 #endif  // THREAD_SANITIZER
     if (value_chunk->InYoungGeneration()) {
-      if (!cached_old_to_new_) {
-        cached_old_to_new_ = SlotSet::Allocate(host_chunk_->buckets());
-      }
-      RememberedSetOperations::Insert<AccessMode::NON_ATOMIC>(
-          cached_old_to_new_, host_chunk_, slot);
+      RememberedSet<OLD_TO_NEW_BACKGROUND>::Insert<AccessMode::ATOMIC>(
+          host_chunk_, slot);
     } else if (value_chunk->InWritableSharedSpace()) {
       RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(host_chunk_,
                                                                slot);
@@ -971,7 +960,6 @@ class PromotedPageRecordMigratedSlotVisitor final
   }
 
   MemoryChunk* const host_chunk_;
-  SlotSet* cached_old_to_new_ = nullptr;
   EphemeronRememberedSet* ephemeron_remembered_set_;
 };
 
@@ -990,9 +978,7 @@ inline void HandleFreeSpace(Address free_start, Address free_end, Heap* heap) {
 
 }  // namespace
 
-void Sweeper::RawIteratePromotedPageForRememberedSets(
-    MemoryChunk* chunk,
-    CachedOldToNewRememberedSets* old_to_new_remembered_sets) {
+void Sweeper::RawIteratePromotedPageForRememberedSets(MemoryChunk* chunk) {
   DCHECK(v8_flags.minor_mc);
   DCHECK(chunk->owner_identity() == OLD_SPACE ||
          chunk->owner_identity() == LO_SPACE);
@@ -1014,10 +1000,6 @@ void Sweeper::RawIteratePromotedPageForRememberedSets(
       free_start = free_end + size;
     }
     HandleFreeSpace(free_start, chunk->area_end(), heap_);
-  }
-  if (record_visitor.cached_old_to_new()) {
-    old_to_new_remembered_sets->emplace(chunk,
-                                        record_visitor.cached_old_to_new());
   }
   marking_state_->ClearLiveness(chunk);
   chunk->set_concurrent_sweeping_state(Page::ConcurrentSweepingState::kDone);
