@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fadeb65_67fd115e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-17T07:11:30Z",
+      "side": 1,
+      "message": "ptal.\nI already calibrated the new flag values based on benchmarks.\nI also tried immediately promoting instead of marking as NEVER_ALLOCATE but the benchmarks didn\u0027t like it as much.\n\nThis CL gets +0.3% on Octane, +0.4% on JetStream, +0.2% on Speedometer(M1) and -0.2% on Speedometer(Linux). I think the regression on Speedometer(Linux) is reasonable in exchange for the other improvements.",
+      "revId": "e7bb6ecccc1f2baa2c210906c7f0c8fa9ac6527b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
