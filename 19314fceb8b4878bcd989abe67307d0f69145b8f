@@ -33,6 +33,46 @@
       "message": "Liviu, can you take over this review?",
       "revId": "19314fceb8b4878bcd989abe67307d0f69145b8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69138ab6_c94d91ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2023-05-17T15:29:14Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "19314fceb8b4878bcd989abe67307d0f69145b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d42f16_54a75127",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2023-05-17T15:29:14Z",
+      "side": 1,
+      "message": "Nit: ideally this should be implemented in something like a `result_overrides` method to be called in the same place but in `BaseCommand`. In `BaseCommand.result_overrides` just `pass`, and implement it here for IOS. This would avoid the ugly copy-paste.",
+      "range": {
+        "startLine": 257,
+        "startChar": 4,
+        "endLine": 258,
+        "endChar": 28
+      },
+      "revId": "19314fceb8b4878bcd989abe67307d0f69145b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
