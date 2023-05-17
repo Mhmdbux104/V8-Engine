@@ -550,6 +550,7 @@ v8_source_set("v8_unittests_sources") {
       "compiler/turboshaft/snapshot-table-unittest.cc",
       "compiler/turboshaft/turboshaft-typer-unittest.cc",
       "compiler/turboshaft/turboshaft-types-unittest.cc",
+      "compiler/turboshaft/union-find-unittest.cc",
       "compiler/typed-optimization-unittest.cc",
       "compiler/typer-unittest.cc",
       "compiler/types-unittest.cc",
