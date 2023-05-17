@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "528f05b6_d917e823",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-17T13:00:00Z",
+      "side": 1,
+      "message": "Well, I\u0027m not actually sure that such an instruction tweaking is a good time investment especially given that we can\u0027t distinguish potential sub-percent improvement from the noise.\n\nSo, feel free to proceed but there might be other things that\u0027d bring bigger improvements.",
+      "parentUuid": "c1c7df15_6e74d47a",
+      "revId": "d4ffd9d7308c4199b9f1c25638312cc0b0d80686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3c100d1_36285742",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 4
