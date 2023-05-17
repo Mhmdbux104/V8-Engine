@@ -125,6 +125,8 @@ class EmbeddedData final {
   const uint8_t* data() const { return data_; }
   uint32_t data_size() const { return data_size_; }
 
+  static std::vector<Builtin>* reorder_builtins();
+
   bool IsInCodeRange(Address pc) const {
     Address start = reinterpret_cast<Address>(code_);
     return (start <= pc) && (pc < start + code_size_);
@@ -309,6 +311,8 @@ class EmbeddedData final {
   // permissions.
   const uint8_t* data_;
   uint32_t data_size_;
+
+  static std::vector<Builtin>* reorder_builtins_;
 };
 
 }  // namespace internal

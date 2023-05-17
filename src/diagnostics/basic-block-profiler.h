@@ -101,6 +101,37 @@ class BasicBlockProfiler {
 
 std::ostream& operator<<(std::ostream& os, const BasicBlockProfilerData& s);
 
+class BuiltinsStaticDataProfiler {
+ public:
+  using BuiltinCallMap =
+      std::unordered_map<Builtin,
+                         std::unordered_map<int32_t, std::set<Builtin>>>;
+
+  using BuiltinSizeMap = std::vector<std::pair<Builtin, uint32_t>>;
+
+  BuiltinsStaticDataProfiler() = default;
+  ~BuiltinsStaticDataProfiler() = default;
+  BuiltinsStaticDataProfiler(const BuiltinsStaticDataProfiler&) = delete;
+  BuiltinsStaticDataProfiler& operator=(const BuiltinsStaticDataProfiler&) =
+      delete;
+
+  V8_EXPORT_PRIVATE static BuiltinsStaticDataProfiler* Get();
+  V8_EXPORT_PRIVATE void AddBuiltinCall(Builtin builtin_a, Builtin builtin_b,
+                                        int32_t block_id);
+  V8_EXPORT_PRIVATE bool HasBuiltinCallData();
+  V8_EXPORT_PRIVATE void ResetBuiltinCallMap();
+  V8_EXPORT_PRIVATE void LogBuiltinCallMap(std::ostream& os);
+
+  V8_EXPORT_PRIVATE void AddBuiltinSize(Builtin builtin, uint32_t size);
+  V8_EXPORT_PRIVATE bool HasBuiltinSizeData();
+  V8_EXPORT_PRIVATE void ResetBuiltinSizeMap();
+  V8_EXPORT_PRIVATE void LogBuiltinSizeMap(std::ostream& os);
+
+ private:
+  BuiltinCallMap builtin_call_map_;
+  BuiltinSizeMap builtin_size_map_;
+};
+
 }  // namespace internal
 }  // namespace v8
 

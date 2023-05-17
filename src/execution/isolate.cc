@@ -4786,6 +4786,25 @@ void Isolate::DumpAndResetStats() {
     // v8_enable_builtins_profiling=true
     CHECK_NULL(v8_flags.turbo_profiling_output);
   }
+
+  if (BuiltinsStaticDataProfiler::Get()->HasBuiltinCallData() &&
+      BuiltinsStaticDataProfiler::Get()->HasBuiltinSizeData()) {
+    if (v8_flags.turbo_log_builtins_static_data != nullptr) {
+      FILE* f = std::fopen(v8_flags.turbo_log_builtins_static_data, "w");
+      if (f == nullptr) {
+        FATAL("Unable to open file \"%s\" for writing.\n",
+              v8_flags.turbo_log_builtins_static_data.value());
+      }
+      OFStream builtin_call_stream(f);
+      BuiltinsStaticDataProfiler::Get()->LogBuiltinCallMap(builtin_call_stream);
+
+      BuiltinsStaticDataProfiler::Get()->LogBuiltinSizeMap(builtin_call_stream);
+    } else {
+      // Only log builtins builtin call chain if v8 was built with
+      // turbo_log_builtins_static_data
+      CHECK_NULL(v8_flags.turbo_log_builtins_static_data);
+    }
+  }
 }
 
 void Isolate::AbortConcurrentOptimization(BlockingBehavior behavior) {
