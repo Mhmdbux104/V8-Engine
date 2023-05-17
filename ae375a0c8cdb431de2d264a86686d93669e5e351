@@ -88,6 +88,24 @@
       "parentUuid": "78829c04_be04c8ea",
       "revId": "ae375a0c8cdb431de2d264a86686d93669e5e351",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4bbdd86_601cbb3f",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-05-17T13:28:24Z",
+      "side": 1,
+      "message": "Resolved.",
+      "parentUuid": "3f011de9_833fe90c",
+      "revId": "ae375a0c8cdb431de2d264a86686d93669e5e351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
