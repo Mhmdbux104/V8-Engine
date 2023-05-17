@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58564d3c_a679d397",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2023-05-17T06:47:00Z",
+      "side": 1,
+      "message": "Hi Nico, the assembler part is waiting for your review, PTAL, Thanks!",
+      "revId": "bfad632c15db68a9de1cfe82be3683405275479d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
