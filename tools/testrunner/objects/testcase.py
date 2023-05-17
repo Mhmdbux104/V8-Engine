@@ -418,7 +418,7 @@ class TestCase(object):
   def _create_cmd(self, ctx, shell, params, env, timeout):
     return ctx.command(
         cmd_prefix=self.test_config.command_prefix,
-        shell=os.path.abspath(os.path.join(self.test_config.shell_dir, shell)),
+        shell=self.test_config.shell_dir.resolve() / shell,
         args=params,
         env=env,
         timeout=timeout,
