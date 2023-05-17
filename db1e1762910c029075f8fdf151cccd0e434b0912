@@ -16,6 +16,29 @@
       "message": "PTAL :)",
       "revId": "db1e1762910c029075f8fdf151cccd0e434b0912",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1325cef9_b6fc556b",
+        "filename": "src/compiler/turboshaft/pretenuring-propagation-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-05-17T10:03:17Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 50,
+        "startChar": 25,
+        "endLine": 50,
+        "endChar": 32
+      },
+      "revId": "db1e1762910c029075f8fdf151cccd0e434b0912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
