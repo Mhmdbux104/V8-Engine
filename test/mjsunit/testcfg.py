@@ -94,7 +94,7 @@ class TestCase(testcase.D8TestCase):
         break
     files = [ os.path.normpath(os.path.join(self.suite.root, '..', '..', f))
               for f in files_list ]
-    testfilename = self._get_source_path()
+    testfilename = str(self._get_source_path())
     if SELF_SCRIPT_PATTERN.search(source):
       files = (
         ["-e", "TEST_FILE_NAME=\"%s\"" % testfilename.replace("\\", "\\\\")] +
@@ -140,13 +140,14 @@ class TestCase(testcase.D8TestCase):
     return self._env
 
   def _get_source_path(self):
-    base_path = os.path.join(self.suite.root, self.path)
+    base_path = self.suite.root / self.path
     # Try .js first, and fall back to .mjs.
     # TODO(v8:9406): clean this up by never separating the path from
     # the extension in the first place.
-    if os.path.exists(base_path + self._get_suffix()):
-      return base_path + self._get_suffix()
-    return base_path + '.mjs'
+    js_file = base_path.with_suffix(self._get_suffix())
+    if js_file.exists():
+      return js_file
+    return base_path.with_suffix('.mjs')
 
 
 class TestCombiner(testsuite.TestCombiner):

@@ -73,10 +73,10 @@ class TestCase(testcase.D8TestCase):
 
   def _get_files_params(self):
     files = [
-      os.path.join(self.suite.root, f) for f in [
+      self.suite.root / f for f in [
         'assert.js',
         'utils.js',
-        self.path + self._get_suffix(),
+        self.path.with_suffix(self._get_suffix()),
       ]
     ]
 
@@ -91,4 +91,4 @@ class TestCase(testcase.D8TestCase):
     return ['--allow-natives-syntax']
 
   def _get_source_path(self):
-    return os.path.join(self.suite.root, self.path + self._get_suffix())
+    return self.suite.root / self.path.with_suffix(self._get_suffix())

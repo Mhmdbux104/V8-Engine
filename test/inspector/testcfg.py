@@ -42,30 +42,30 @@ class TestCase(testcase.TestCase):
 
   def _get_files_params(self):
     return [
-      os.path.join(self.suite.root, PROTOCOL_TEST_JS),
-      os.path.join(self.suite.root, self.path + self._get_suffix()),
+      self.suite.root / PROTOCOL_TEST_JS,
+      self.suite.root / self.path.with_suffix(self._get_suffix()),
     ]
 
   def _get_source_flags(self):
     return self._source_flags
 
   def _get_source_path(self):
-    return os.path.join(self.suite.root, self.path + self._get_suffix())
+    return self.suite.root / self.path.with_suffix(self._get_suffix())
 
   def get_shell(self):
     return 'inspector-test'
 
   def get_android_resources(self):
     super_resources = super().get_android_resources()
+    inspector_dir = Path('test') / 'inspector'
     return super_resources + [
-        os.path.join('test', 'inspector', 'debugger', 'resources',
-                     'break-locations.js'),
-        os.path.join('test', 'inspector', WASM_INSPECTOR_JS),
+        inspector_dir /'debugger' /'resources' /'break-locations.js',
+        inspector_dir / WASM_INSPECTOR_JS,
     ]
 
   @property
   def output_proc(self):
     return outproc.ExpectedOutProc(
         self.expected_outcomes,
-        os.path.join(self.suite.root, self.path) + EXPECTED_SUFFIX,
+        self.suite.root / self.path.parent / (self.path.name + EXPECTED_SUFFIX),
         self.test_config.regenerate_expected_files)
