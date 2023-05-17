@@ -39,28 +39,17 @@ transitioning macro GetIteratorFlattenable(implicit context: Context)(
     // (Unimplemented because unused.)
 
     // 5. If IsCallable(method) is false, then
-    //   a. Set method to ? Get(obj, @@iterator).
-    const method = GetProperty(obj, IteratorSymbolConstant());
+    //   a. Set method to ? GetMethod(obj, @@iterator).
+    const method = GetMethod(obj, IteratorSymbolConstant())
+        otherwise IfNullOrUndefined;
 
     // b. Set alreadyAsync to false.
     //
     // (Unimplemented because unused.)
 
-    let iterator: JSAny;
-
-    // 6. If IsCallable(method) is false, then
-    if (!Is<Callable>(method)) {
-      // a. Let iterator be obj.
-      iterator = obj;
-
-      // b. Set alreadyAsync to true.
-      //
-      // (Unimplemented because unused.)
-    } else {
-      // 7. Else,
-      // a. Let iterator be ? Call(method, obj).
-      iterator = Call(context, UnsafeCast<Callable>(method), obj);
-    }
+    // 7. Else (method is not undefined),
+    // a. Let iterator be ? Call(method, obj).
+    const iterator = Call(context, UnsafeCast<Callable>(method), obj);
 
     // 8. If iterator is not an Object, throw a TypeError exception.
     const iteratorObj = Cast<JSReceiver>(iterator)
@@ -93,6 +82,21 @@ transitioning macro GetIteratorFlattenable(implicit context: Context)(
     } else {
       ThrowTypeError(MessageTemplate::kNotIterable, obj);
     }
+  } label IfNullOrUndefined {
+    // 3. If method is undefined, then
+    //  a. Let iterator be obj.
+    const iterator = obj;
+
+    let iteratorObj: JSReceiver;
+    try {
+      // 5. If iterator is not an Object, throw a TypeError exception.
+      iteratorObj = Cast<JSReceiver>(iterator)
+          otherwise goto IteratorNotObject(obj, obj);
+    } label IteratorNotObject(_obj: JSAny, _method: JSAny) deferred {
+      ThrowTypeError(MessageTemplate::kSymbolIteratorInvalid);
+    }
+    // 6. Return ? GetIteratorDirect(iterator).
+    return GetIteratorDirect(iteratorObj);
   }
 }
 
