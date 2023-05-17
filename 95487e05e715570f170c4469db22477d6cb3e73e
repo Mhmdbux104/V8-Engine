@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c121ddd8_4c38b971",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-05-17T20:38:06Z",
+      "side": 1,
+      "message": "Weird `/a/` in the URL that prevents it from being valid.\n\nAlso mind wrapping commit message at 80?",
+      "range": {
+        "startLine": 10,
+        "startChar": 30,
+        "endLine": 10,
+        "endChar": 32
+      },
+      "revId": "95487e05e715570f170c4469db22477d6cb3e73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2fe0dd00_e80680a5",
@@ -14,6 +37,23 @@
       "writtenOn": "2023-05-17T18:35:03Z",
       "side": 1,
       "message": "This is the first change based on TC39 discussions.",
+      "revId": "95487e05e715570f170c4469db22477d6cb3e73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd24d42_df773bc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-05-17T20:38:06Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
       "revId": "95487e05e715570f170c4469db22477d6cb3e73e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
