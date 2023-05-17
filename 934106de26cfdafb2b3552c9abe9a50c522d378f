@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c99cfb_77bd8dc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-05-17T13:06:17Z",
+      "side": 1,
+      "message": "ptal\n\nHopefully I can then use these platform-independent parts in the next CL which is then the actual TransformElementsKindAndCheckMaps(WithMigration).",
+      "revId": "934106de26cfdafb2b3552c9abe9a50c522d378f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
