@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb61956b_67dd0233",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2023-05-17T07:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "830c8aff_693a3f8b",
+      "range": {
+        "startLine": 1256,
+        "startChar": 39,
+        "endLine": 1256,
+        "endChar": 48
+      },
+      "revId": "19bcf83671a6d0a31857a744c77264188760eea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "501f7152_a1803f0e",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-05-10T13:22:11Z",
       "side": 1,
       "message": "Please remove",
+      "range": {
+        "startLine": 1317,
+        "startChar": 6,
+        "endLine": 1318,
+        "endChar": 39
+      },
+      "revId": "19bcf83671a6d0a31857a744c77264188760eea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6535110_53e9c262",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2023-05-17T07:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "501f7152_a1803f0e",
       "range": {
         "startLine": 1317,
         "startChar": 6,
