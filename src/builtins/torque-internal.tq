@@ -184,6 +184,16 @@ macro NewConstSlice<T: type>(
   });
 }
 
+macro NewOffHeapMutableSlice<T: type>(
+    startPointer: RawPtr<T>, length: intptr): MutableSlice<T> {
+  return %RawDownCast<MutableSlice<T>>(Slice<T, &T>{
+    object: kZeroBitPattern,
+    offset: Convert<intptr>(Convert<RawPtr>(startPointer)) + kHeapObjectTag,
+    length: length,
+    unsafeMarker: Unsafe {}
+  });
+}
+
 macro NewOffHeapConstSlice<T: type>(
     startPointer: RawPtr<T>, length: intptr): ConstSlice<T> {
   return %RawDownCast<ConstSlice<T>>(Slice<T, const &T>{
@@ -223,6 +233,28 @@ struct SliceIterator<T: type, Reference: type> {
     dcheck(!this.Empty());
     const result = unsafe::NewReference<T>(this.object, this.start);
     this.start += %SizeOf<T>();
+    return result;
+  }
+
+  macro NextGCUnsafeRawPtr(): RawPtr labels NoMore {
+    if (this.Empty()) {
+      goto NoMore;
+    } else {
+      const result = unsafe::GCUnsafeReferenceToRawPtr(this.object, this.start);
+      this.start += %SizeOf<T>();
+      return result;
+    }
+  }
+
+  macro NextGCUnsafeRawPtrNotEmpty(): RawPtr {
+    dcheck(!this.Empty());
+    const result = unsafe::GCUnsafeReferenceToRawPtr(this.object, this.start);
+    this.start += %SizeOf<T>();
+    return result;
+  }
+
+  macro CurrentGCUnsafeRawPtr(): RawPtr {
+    const result = unsafe::GCUnsafeReferenceToRawPtr(this.object, this.start);
     return result;
   }
 

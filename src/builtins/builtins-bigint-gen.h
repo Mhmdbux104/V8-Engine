@@ -37,6 +37,13 @@ class BigIntBuiltinsAssembler : public CodeStubAssembler {
     StoreBigIntBitfield(bigint, bitfield);
   }
 
+  void CppCanonicalize(TNode<BigInt> value) {
+    TNode<ExternalReference> mutable_big_int_canonicalize = ExternalConstant(
+        ExternalReference::mutable_big_int_canonicalize_function());
+    CallCFunction(mutable_big_int_canonicalize, MachineType::AnyTagged(),
+                  std::make_pair(MachineType::AnyTagged(), value));
+  }
+
   void CppAbsoluteAddAndCanonicalize(TNode<BigInt> result, TNode<BigInt> x,
                                      TNode<BigInt> y) {
     TNode<ExternalReference> mutable_big_int_absolute_add_and_canonicalize =

@@ -121,6 +121,70 @@ Object ThrowWasmError(Isolate* isolate, MessageTemplate message,
 }
 }  // namespace
 
+Object JSToWasmObject(Isolate* isolate, Handle<Object> value,
+                      wasm::ValueType expected_canonical) {
+  const char* error_message;
+
+  Handle<Object> result;
+  bool success;
+  {
+    DisallowHeapAllocation no_gc;
+    success = internal::wasm::JSToWasmObject(isolate, value, expected_canonical,
+                                             &error_message)
+                  .ToHandle(&result);
+  }
+  Object ret = success ? *result
+                       : isolate->Throw(*isolate->factory()->NewTypeError(
+                             MessageTemplate::kWasmTrapJSTypeError));
+  return ret;
+}
+
+RUNTIME_FUNCTION(Runtime_WasmGenericWasmToJSObject) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(3, args.length());
+  Handle<WasmInstanceObject> instance(WasmInstanceObject::cast(args[0]),
+                                      isolate);
+  isolate->set_context(instance->native_context());
+  Handle<Object> value(args[1], isolate);
+  // Make sure ValueType fits properly in a Smi.
+  static_assert(wasm::ValueType::kLastUsedBit + 1 <= kSmiValueSize);
+  int raw_type = args.smi_value_at(2);
+
+  const wasm::WasmModule* module = instance->module();
+  wasm::ValueType type = wasm::ValueType::FromRawBitField(raw_type);
+  if (type.heap_representation() == wasm::HeapType::kFunc ||
+      module->has_signature(type.ref_index())) {
+    Handle<WasmInternalFunction> internal =
+        Handle<WasmInternalFunction>::cast(value);
+    return *WasmInternalFunction::GetOrCreateExternal(internal);
+  }
+  return *value;
+}
+
+// Takes a JS object and a wasm type as Smi. Type checks the object against the
+// type; if the check succeeds, returns the object in its wasm representation;
+// otherwise throws a type error.
+RUNTIME_FUNCTION(Runtime_WasmGenericJSToWasmObject) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(3, args.length());
+  Handle<WasmInstanceObject> instance(WasmInstanceObject::cast(args[0]),
+                                      isolate);
+  Handle<Object> value(args[1], isolate);
+  // Make sure ValueType fits properly in a Smi.
+  static_assert(wasm::ValueType::kLastUsedBit + 1 <= kSmiValueSize);
+  int raw_type = args.smi_value_at(2);
+
+  const wasm::WasmModule* module = instance->module();
+  wasm::ValueType type = wasm::ValueType::FromRawBitField(raw_type);
+  if (type.has_index()) {
+    DCHECK_NOT_NULL(module);
+    uint32_t canonical_index =
+        module->isorecursive_canonical_type_ids[type.ref_index()];
+    type = wasm::ValueType::RefMaybeNull(canonical_index, type.nullability());
+  }
+  return JSToWasmObject(isolate, value, type);
+}
+
 // Takes a JS object and a wasm type as Smi. Type checks the object against the
 // type; if the check succeeds, returns the object in its wasm representation;
 // otherwise throws a type error.
@@ -139,15 +203,7 @@ RUNTIME_FUNCTION(Runtime_WasmJSToWasmObject) {
 
   wasm::ValueType expected_canonical =
       wasm::ValueType::FromRawBitField(raw_type);
-  const char* error_message;
-
-  Handle<Object> result;
-  bool success = internal::wasm::JSToWasmObject(
-                     isolate, value, expected_canonical, &error_message)
-                     .ToHandle(&result);
-  Object ret = success ? *result
-                       : isolate->Throw(*isolate->factory()->NewTypeError(
-                             MessageTemplate::kWasmTrapJSTypeError));
+  Object ret = JSToWasmObject(isolate, value, expected_canonical);
   if (thread_in_wasm && !isolate->has_pending_exception()) {
     trap_handler::SetThreadInWasm();
   }
@@ -320,11 +376,10 @@ void ReplaceWrapper(Isolate* isolate, Handle<WasmInstanceObject> instance,
 
 RUNTIME_FUNCTION(Runtime_WasmCompileWrapper) {
   HandleScope scope(isolate);
-  DCHECK_EQ(2, args.length());
-  Handle<WasmInstanceObject> instance(WasmInstanceObject::cast(args[0]),
-                                      isolate);
+  DCHECK_EQ(1, args.length());
   Handle<WasmExportedFunctionData> function_data(
-      WasmExportedFunctionData::cast(args[1]), isolate);
+      WasmExportedFunctionData::cast(args[0]), isolate);
+  Handle<WasmInstanceObject> instance(function_data->instance(), isolate);
   DCHECK(isolate->context().is_null());
   isolate->set_context(instance->native_context());
 

@@ -13,6 +13,7 @@ const kLessThan: intptr = -1;
 
 const kMustRoundDownBitShift: uint32 = 30;
 
+extern macro BigIntBuiltinsAssembler::CppCanonicalize(MutableBigInt): void;
 extern macro BigIntBuiltinsAssembler::CppAbsoluteAddAndCanonicalize(
     MutableBigInt, BigIntBase, BigIntBase): void;
 extern macro BigIntBuiltinsAssembler::CppAbsoluteSubAndCanonicalize(

@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --validate-asm --allow-natives-syntax
+// Flags: --validate-asm --allow-natives-syntax --no-wasm-new-wrapper
 
 var filename = '(?:[^ ]+/)?test/mjsunit/wasm/asm-wasm-stack.js';
 filename = filename.replace(/\//g, '[/\\\\]');

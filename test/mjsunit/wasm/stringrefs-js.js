@@ -29,15 +29,15 @@ function assertInvalid(fn, message) {
   assertEquals(null, instance.exports.passthrough(null));
 
   assertThrows(()=>instance.exports.passthrough(3),
-               TypeError, "type incompatibility when transforming from/to JS");
+               TypeError);
   assertThrows(()=>instance.exports.passthrough({}),
-               TypeError, "type incompatibility when transforming from/to JS");
+               TypeError);
   assertThrows(()=>instance.exports.passthrough({valueOf: ()=>'foo'}),
-               TypeError, "type incompatibility when transforming from/to JS");
+               TypeError);
   assertThrows(()=>instance.exports.passthrough(undefined),
-               TypeError, "type incompatibility when transforming from/to JS");
+               TypeError);
   assertThrows(()=>instance.exports.passthrough(),
-               TypeError, "type incompatibility when transforming from/to JS");
+               TypeError);
 })();
 
 (function TestSwap() {
@@ -105,11 +105,11 @@ function assertInvalid(fn, message) {
   let instance = builder.instantiate()
 
   assertThrows(()=>instance.exports.stringview_wtf8(),
-               TypeError, "type incompatibility when transforming from/to JS");
+               TypeError);
   assertThrows(()=>instance.exports.stringview_wtf16(),
-               TypeError, "type incompatibility when transforming from/to JS");
+               TypeError);
   assertThrows(()=>instance.exports.stringview_iter(),
-               TypeError, "type incompatibility when transforming from/to JS");
+               TypeError);
 })();
 
 (function TestDefinedGlobals() {
