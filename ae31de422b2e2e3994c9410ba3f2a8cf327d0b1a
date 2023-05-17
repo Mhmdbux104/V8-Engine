@@ -334,6 +334,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96b1d582_5d891e81",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-05-17T08:06:18Z",
+      "side": 1,
+      "message": "Hi Tobias, I add a check before skipping ChangeUint32ToUint64.\nThe safe (the input is know as 32-bits [1])ChangeUint32ToUint64 will be recorded in the graph. When calculating the offset, only the safe ChangeUint32ToUint64 will be skipped.\n\n\n[1]. https://source.chromium.org/chromium/chromium/src/+/31992b0003473bfb4ca501006fe4acbdaa01a8b2:v8/src/compiler/wasm-compiler.h;l\u003d655",
+      "parentUuid": "4d75bfd3_633aa2b5",
+      "range": {
+        "startLine": 1043,
+        "startChar": 34,
+        "endLine": 1043,
+        "endChar": 55
+      },
+      "revId": "ae31de422b2e2e3994c9410ba3f2a8cf327d0b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "015cbcac_31599ccc",
         "filename": "src/compiler/revectorizer.cc",
         "patchSetId": 6
