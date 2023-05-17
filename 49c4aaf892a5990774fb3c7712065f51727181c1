@@ -104,6 +104,24 @@
       "parentUuid": "1c2aa8d0_55eb7303",
       "revId": "49c4aaf892a5990774fb3c7712065f51727181c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7739688b_de9913cb",
+        "filename": "src/objects/hole.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-05-17T14:24:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e84e9160_a12c4756",
+      "revId": "49c4aaf892a5990774fb3c7712065f51727181c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
