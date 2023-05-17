@@ -30,6 +30,8 @@ import os
 import re
 import shlex
 
+from pathlib import Path
+
 from testrunner.outproc import base as outproc
 from testrunner.local import command
 from testrunner.local import statusfile
@@ -418,7 +420,7 @@ class TestCase(object):
   def _create_cmd(self, ctx, shell, params, env, timeout):
     return ctx.command(
         cmd_prefix=self.test_config.command_prefix,
-        shell=os.path.abspath(os.path.join(self.test_config.shell_dir, shell)),
+        shell=self.test_config.shell_dir.resolve() / shell,
         args=params,
         env=env,
         timeout=timeout,
@@ -494,10 +496,9 @@ class TestCase(object):
     source = read_file(file)
     result = []
     def add_path(path):
-      result.append(os.path.abspath(path.replace('/', os.path.sep)))
+      result.append(Path(path.replace('/', os.path.sep)).resolve())
     def add_import_path(import_path):
-      add_path(os.path.normpath(
-        os.path.join(os.path.dirname(file), import_path)))
+      add_path((file.parent / import_path).resolve())
     def strip_test262_frontmatter(input):
       return TEST262_FRONTMATTER_PATTERN.sub('', input)
     for match in RESOURCES_PATTERN.finditer(source):
@@ -536,7 +537,7 @@ class TestCase(object):
       for resource in self._get_resources_for_file(next_resource):
         # Only add files that exist on disc. The pattens we check for give some
         # false positives otherwise.
-        if resource not in result and os.path.exists(resource):
+        if resource not in result and resource.exists():
           to_check.append(resource)
     return sorted(list(result))
 

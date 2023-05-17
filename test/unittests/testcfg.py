@@ -95,9 +95,9 @@ class TestCase(testcase.TestCase):
     # Android.
     parts = self.name.split('.')
     if parts[0] == 'BytecodeGeneratorTest':
-      expectation_file = os.path.join(self.suite.root, 'interpreter',
-                                      'bytecode_expectations',
-                                      '%s.golden' % parts[1])
-      if os.path.exists(expectation_file):
+      expectation_file = (
+          self.suite.root / 'interpreter' / 'bytecode_expectations' /
+          f'{parts[1]}.golden')
+      if expectation_file.exists():
         return [expectation_file]
     return []
