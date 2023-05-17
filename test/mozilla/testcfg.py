@@ -78,7 +78,7 @@ class TestSuite(testsuite.TestSuite):
 
   def __init__(self, ctx, *args, **kwargs):
     super(TestSuite, self).__init__(ctx, *args, **kwargs)
-    self.test_root = os.path.join(self.root, "data")
+    self.test_root = self.root / "data"
     self._test_loader.test_root = self.test_root
 
   def _test_loader_class(self):
@@ -107,7 +107,7 @@ class TestCase(testcase.D8TestCase):
     return ['--expose-gc']
 
   def _get_source_path(self):
-    return os.path.join(self.suite.test_root, self.path + self._get_suffix())
+    return self.suite.test_root / (self.path + self._get_suffix())
 
   @property
   def output_proc(self):
