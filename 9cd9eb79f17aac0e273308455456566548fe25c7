@@ -1,6 +1,57 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a86306_6d90fe52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-17T11:45:37Z",
+      "side": 1,
+      "message": "nit: 80 chars and a [wasm] tag",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93ac27aa_ffb56e28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-17T11:45:37Z",
+      "side": 1,
+      "message": "nit: line breaks at 80 chars please",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "206f686b_694f77c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-17T11:45:37Z",
+      "side": 1,
+      "message": "Please mention that stack iteration support is still TODO, and that  FastApiCalls (wrappers?) / CallCFunction (whitelist?) support will also follow in future work.\n\nAlso more extensive testing is still TODO.",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f37f6940_9d68b6d5",
@@ -14,6 +65,261 @@
       "writtenOn": "2023-05-10T12:52:34Z",
       "side": 1,
       "message": "Hey Ilya, thanks, I\u0027ll start on this tomorrow morning.",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac16a3c0_7324e60e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-17T11:45:37Z",
+      "side": 1,
+      "message": "I haven\u0027t reviewed the builtin asm changes yet. General comments:\n\n- I still think switching at CallRuntimeStub boundaries is preferable to switching in CEntry. This CL sprinkles stack-switching related knowledge in a bunch of spots that shouldn\u0027t know about it, e.g. code-assembler. I understand switching in CEntry is somewhat convenient because the calling convention doesn\u0027t have stack args, but I think we should strongly consider switching around CallRuntimeStub once you guys have mechanisms to copy stack args around.\n\n- Please leave optimizations (skipping stack switches for certain runtime targets) to future CLs and keep this one minimal. I\u0027m not convinced the current optimization whitelist is safe.\n\n- IMO this needs a lot more test coverage to have any chance of uncovering bugs. Call all target functions, call them close to the stack limit, tests with the StackIteratorForProfiling... It\u0027s fine for me to extend test coverage in future CLs.",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a4f67f_a0a9ba47",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3053,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-17T11:45:37Z",
+      "side": 1,
+      "message": "Outdated comment",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c87dd23_4ed004ba",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3078,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-17T11:45:37Z",
+      "side": 1,
+      "message": "leftover",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ec6dcf_cf7f4098",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-17T11:45:37Z",
+      "side": 1,
+      "message": "IF_WASM would be good",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90fc2410_348de842",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-17T11:45:37Z",
+      "side": 1,
+      "message": "Let\u0027s stick with CEntry and just pass all required parameters.",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b2bf1af_6054a806",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-17T11:45:37Z",
+      "side": 1,
+      "message": "This too?",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68b1c4c7_f08de341",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3153,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-17T11:45:37Z",
+      "side": 1,
+      "message": "Do you mean \u0027it is executed on the central stack\u0027?",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e8cdc71_5aa40e09",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3155,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-17T11:45:37Z",
+      "side": 1,
+      "message": "nit: Let\u0027s reuse the result of the check in L3142.",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f235acd_a926223a",
+        "filename": "src/execution/thread-local-top.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-17T11:45:37Z",
+      "side": 1,
+      "message": "Mention this is about wasm-specific stack switching (remember, V8 devs have no context about stack switching).",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aa39a42_5520437b",
+        "filename": "src/execution/thread-local-top.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-17T11:45:37Z",
+      "side": 1,
+      "message": "nit: full sentences please \u0027If set, then we are currently executing on the central stack.\u0027",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0db9d19_d2dec1cc",
+        "filename": "src/runtime/runtime.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-17T11:45:37Z",
+      "side": 1,
+      "message": "Why are these safe? These can be quite involved, e.g. StackOverflow goes into https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/execution/isolate.cc;l\u003d1613;drc\u003df7ad0c97ab13f1ba4836f3019e728e62e4f98cff, and StackGuard can handle arbitrary interrupts \u003d\u003d call arbitrary JS code. I think we need to be more conservative here.\n\nCan we move this optimization to future CLs and just switch to the central stack unconditionally when calling from Wasm for now?",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "418477c5_32ca7004",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-17T11:45:37Z",
+      "side": 1,
+      "message": "s/should/can/",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "969654c2_bbeb36f2",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-17T11:45:37Z",
+      "side": 1,
+      "message": "nit: remove the comment and just call this `IsWasm` (the current comment isn\u0027t precise since you also call non-WASM runtime functions from wasm).",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c995cb57_15362869",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-17T11:45:37Z",
+      "side": 1,
+      "message": "Note this doesn\u0027t cover StackIteratorForProfiler, would it be possible to add tests in test-cpu-profiler.cc? Doesn\u0027t have to be in this CL as long as it\u0027s clear that iterator isn\u0027t supported yet and will be done in the future.",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d702c83_be627a79",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-17T11:45:37Z",
+      "side": 1,
+      "message": "Is --dump-counters a leftover?",
       "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

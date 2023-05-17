@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17419633_9c85af0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-17T11:45:37Z",
+      "side": 1,
+      "message": "\u003e and Wasm-\u003eCallCFunction is considered safe to be executed on the secondary stack.\n\nSeparate discussion, but CallCFunction is only \u0027safe\u0027 for targets that are known to use little stack space. IMO it\u0027d be important to have all CallCFunction uses from Wasm-land go through a whitelist.",
+      "parentUuid": "d591cbed_da000aae",
+      "revId": "ca1772efb8933c89162dcbb27212d5e16557d568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c4204d3_516aa837",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "I had to introduce the \"magic\" macro not only to make code cleaner in call sites, but because builtin names became too long to fit in 80 characters per line limit.",
       "parentUuid": "8c4204d3_516aa837",
+      "revId": "ca1772efb8933c89162dcbb27212d5e16557d568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb20146_10921b7d",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 2022,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-17T11:45:37Z",
+      "side": 1,
+      "message": "I think I\u0027d prefer going over the 80 char limit vs. this macro definition. Could you please try that?\n\nAlso I\u0027d suggest only creating the CEntry variants you actually need instead of duplicating all of them. I suspect you only need one or two. So:\n\n```\n  ASM(CEntry_Return1_ArgvInRegister_NoBuiltinExit, CEntryDummy)                \\\n  ...\n  ASM(CEntry_Return2_ArgvOnStack_NoBuiltinExit, CEntryDummy)                   \\\n  ASM(WasmCEntry_Foo_Bar, CEntryDummy)\n```\n  \nWdyt?",
+      "parentUuid": "a8e1aa46_6e1298b0",
       "revId": "ca1772efb8933c89162dcbb27212d5e16557d568",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -277,6 +313,24 @@
       "side": 1,
       "message": "Yes, the intention is to switch on `caller-is-wasm \u0026\u0026 !callee-is-stack-local` condition and it should cover WasmBuiltins-Runtime boundary.\nI considered switching before making runtime call and back after, but it will block usage of `tail runtime::WasmRuntimeCall(...)` in torque code.",
       "parentUuid": "99ac7ae2_3148e65c",
+      "revId": "ca1772efb8933c89162dcbb27212d5e16557d568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf52233_6a462605",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-17T11:45:37Z",
+      "side": 1,
+      "message": "Mid-term, I think it\u0027d be good to switch at the CallRuntimeStub boundaries instead of CEntry. Currently we don\u0027t know while generating builtin code if we\u0027re \u0027in wasm land\u0027 and thus have stack-switching requirements, or we\u0027re generating general-purpose builtins.",
+      "parentUuid": "9d2a74df_89489449",
       "revId": "ca1772efb8933c89162dcbb27212d5e16557d568",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
