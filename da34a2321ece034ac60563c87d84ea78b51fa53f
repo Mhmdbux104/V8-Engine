@@ -16,6 +16,92 @@
       "message": "LGTM.\n\nI don\u0027t fully understand the unwinder-related code, also in the builtins, e.g. setting up the landing pad in the wrapper. I looks like it makes sense. The generic-wrapper-specific changes make senes to me, also changes in the other files.",
       "revId": "da34a2321ece034ac60563c87d84ea78b51fa53f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c428044e_d399764b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-17T13:26:19Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "da34a2321ece034ac60563c87d84ea78b51fa53f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ae06890_3ae0780b",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4497,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-17T13:26:19Z",
+      "side": 1,
+      "message": "nit: `sp`",
+      "range": {
+        "startLine": 4497,
+        "startChar": 15,
+        "endLine": 4497,
+        "endChar": 18
+      },
+      "revId": "da34a2321ece034ac60563c87d84ea78b51fa53f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a68027e7_0893c87c",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-17T13:26:19Z",
+      "side": 1,
+      "message": "`CHECK_EQ`?",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 9
+      },
+      "revId": "da34a2321ece034ac60563c87d84ea78b51fa53f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72842616_68d985ad",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4121,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-17T13:26:19Z",
+      "side": 1,
+      "message": "Is it possible to add a `static_assert` that the `Builtin_RejectPromise_InterfaceDescriptor`\u0027s parameter registers are indeed `rax`, `rbx`, and `rcx` in that order?",
+      "range": {
+        "startLine": 4121,
+        "startChar": 28,
+        "endLine": 4121,
+        "endChar": 42
+      },
+      "revId": "da34a2321ece034ac60563c87d84ea78b51fa53f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
