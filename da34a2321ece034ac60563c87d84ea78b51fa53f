@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6d6c120_8ca3d3e2",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4497,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-17T14:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ae06890_3ae0780b",
+      "range": {
+        "startLine": 4497,
+        "startChar": 15,
+        "endLine": 4497,
+        "endChar": 18
+      },
+      "revId": "da34a2321ece034ac60563c87d84ea78b51fa53f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a68027e7_0893c87c",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef8263f_b7687a92",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-17T14:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a68027e7_0893c87c",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 9
+      },
+      "revId": "da34a2321ece034ac60563c87d84ea78b51fa53f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72842616_68d985ad",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-05-17T13:26:19Z",
       "side": 1,
       "message": "Is it possible to add a `static_assert` that the `Builtin_RejectPromise_InterfaceDescriptor`\u0027s parameter registers are indeed `rax`, `rbx`, and `rcx` in that order?",
+      "range": {
+        "startLine": 4121,
+        "startChar": 28,
+        "endLine": 4121,
+        "endChar": 42
+      },
+      "revId": "da34a2321ece034ac60563c87d84ea78b51fa53f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e3fcbaf_832fa202",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4121,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-17T14:20:56Z",
+      "side": 1,
+      "message": "Done (also on arm64).",
+      "parentUuid": "72842616_68d985ad",
       "range": {
         "startLine": 4121,
         "startChar": 28,
