@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce944589_7afd8e40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-17T18:01:56Z",
+      "side": 1,
+      "message": "I\u0027m sorry for a long delay, I\u0027ll get back to your CL next week.",
+      "revId": "a841d0a4fd1f798c28058bf4621c750743e4f364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
