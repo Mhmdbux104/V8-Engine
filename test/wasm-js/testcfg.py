@@ -5,6 +5,8 @@
 import os
 import re
 
+from pathlib import Path
+
 from testrunner.local import testsuite
 from testrunner.objects import testcase
 
@@ -43,9 +45,8 @@ class TestSuite(testsuite.TestSuite):
 
   def __init__(self, ctx, *args, **kwargs):
     super(TestSuite, self).__init__(ctx, *args, **kwargs)
-    self.mjsunit_js = os.path.join(os.path.dirname(self.root), "mjsunit",
-                                   "mjsunit.js")
-    self.test_root = os.path.join(self.root, "tests")
+    self.mjsunit_js = self.root.parent / "mjsunit" /"mjsunit.js"
+    self.test_root = self.root / "tests"
     self._test_loader.test_root = self.test_root
 
   def _test_loader_class(self):
@@ -73,39 +74,37 @@ class TestCase(testcase.D8TestCase):
 
   def _get_files_params(self):
     files = [self.suite.mjsunit_js,
-             os.path.join(self.suite.root, "third_party", "testharness.js"),
-             os.path.join(self.suite.root, "testharness-additions.js"),
-             os.path.join(self.suite.root, "report.js")]
+             self.suite.root / "third_party" / "testharness.js",
+             self.suite.root / "testharness-additions.js",
+             self.suite.root / "report.js"]
 
     source = self.get_source()
-    current_dir = os.path.dirname(self._get_source_path())
+    current_dir = self._get_source_path().parent
     for script in META_SCRIPT_REGEXP.findall(source):
       if script.startswith(WPT_ROOT):
         # Matched an absolute path, strip the root and replace it with our
         # local root.
         found = False
         for proposal in proposal_flags:
-          if get_proposal_path_identifier(proposal) in current_dir:
+          if get_proposal_path_identifier(proposal) in str(current_dir):
             found = True
-            script = os.path.join(self.suite.test_root,
-                                  os.sep.join(['proposals', proposal['name']]),
-                                  script[len(WPT_ROOT):])
-        if 'wpt' in current_dir:
+            script = (self.suite.test_root
+                      / os.sep.join(['proposals', proposal['name']])
+                      / script[len(WPT_ROOT):])
+        if 'wpt' in str(current_dir):
           found = True
-          script = os.path.join(self.suite.test_root, 'wpt',
-                                script[len(WPT_ROOT):])
+          script = self.suite.test_root / 'wpt' / script[len(WPT_ROOT):]
         if not found:
-          script = os.path.join(self.suite.test_root, script[len(WPT_ROOT):])
-      elif not script.startswith("/"):
+          script = self.suite.test_root / script[len(WPT_ROOT):]
+      elif not Path(script).is_absolute():
         # Matched a relative path, prepend this test's directory.
-        script = os.path.join(current_dir, script)
+        script = current_dir / script
       else:
         raise Exception("Unexpected absolute path for script: \"%s\"" % script);
 
       files.append(script)
 
-    files.extend([self._get_source_path(),
-                  os.path.join(self.suite.root, "after.js")])
+    files.extend([self._get_source_path(), self.suite.root / "after.js"])
     return files
 
   def _get_source_flags(self):
@@ -116,4 +115,4 @@ class TestCase(testcase.D8TestCase):
 
   def _get_source_path(self):
     # All tests are named `path/name.any.js`
-    return os.path.join(self.suite.test_root, self.path + ANY_JS)
+    return self.suite.test_root / (self.path + ANY_JS)
