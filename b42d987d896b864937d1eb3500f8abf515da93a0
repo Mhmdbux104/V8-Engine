@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d17d697e_6049349b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1572243
+      },
+      "writtenOn": "2023-05-17T17:08:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83a8cf30_f6d37b86",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "b42d987d896b864937d1eb3500f8abf515da93a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "08576606_53c43c0b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc26196b_2e528307",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572243
+      },
+      "writtenOn": "2023-05-17T17:08:02Z",
+      "side": 1,
+      "message": "Right, `IdentifierNeedsSlowPath()` is based on the `kIdentifierNeedsSlowPath` flag set earlier.\n\nSee `ScanIdentifierOrKeywordInner()`:\n...\nif (V8_UNLIKELY(static_cast\u003cuint32_t\u003e(c0) \u003e kMaxAscii)) {\n          // A non-ascii character means we need to drop through to the slow\n          // path.\n          // TODO(leszeks): This would be most efficient as a goto to the slow\n          // path, check codegen and maybe use a bool instead.\n          scan_flags |\u003d\n              static_cast\u003cuint8_t\u003e(ScanFlags::kIdentifierNeedsSlowPath);\n          return true;\n        }\n...",
+      "parentUuid": "cfb1609d_3e6f2d14",
+      "revId": "b42d987d896b864937d1eb3500f8abf515da93a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e28e3c94_1d7b4963",
@@ -88,6 +130,30 @@
       "writtenOn": "2023-03-22T19:32:26Z",
       "side": 1,
       "message": "Please remove all spurious changes like this (here and elsewhere)",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "b42d987d896b864937d1eb3500f8abf515da93a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af8e1f78_0ecab6dc",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1572243
+      },
+      "writtenOn": "2023-05-17T17:08:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e28e3c94_1d7b4963",
       "range": {
         "startLine": 2,
         "startChar": 0,
@@ -121,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a6ad152_4b32b78c",
+        "filename": "src/parsing/keywords-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1572243
+      },
+      "writtenOn": "2023-05-17T17:08:02Z",
+      "side": 1,
+      "message": "Probably happened due to needing to run the gen script in WSL2 (I\u0027m on Windows).\nI\u0027ll make sure to undue such changes at the end.",
+      "parentUuid": "33a00841_1d904243",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 45
+      },
+      "revId": "b42d987d896b864937d1eb3500f8abf515da93a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45692a53_92f103d4",
@@ -134,6 +224,30 @@
       "writtenOn": "2023-03-23T09:29:32Z",
       "side": 1,
       "message": "I\u0027m not sure this is actually necessary -- the deref of the first value of the string will still be valid, it will simply be the zero terminator.",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 20
+      },
+      "revId": "b42d987d896b864937d1eb3500f8abf515da93a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27659393_89cc4b00",
+        "filename": "src/parsing/keywords-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1572243
+      },
+      "writtenOn": "2023-05-17T17:08:02Z",
+      "side": 1,
+      "message": "Ah",
+      "parentUuid": "45692a53_92f103d4",
       "range": {
         "startLine": 97,
         "startChar": 6,
@@ -215,6 +329,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef474981_a05506f9",
+        "filename": "tools/gen-keywords-gen-h.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1572243
+      },
+      "writtenOn": "2023-05-17T17:08:02Z",
+      "side": 1,
+      "message": "- re: \"where\u0027s this from\" - I think I vaguely recalled something similar I\u0027d seen before, then played around with the expression (thinking of the bits in my head). I\u0027m certainly not an expert with C/C++ specs and UBs.\nAdding a static cast is certainly warranted.\n\n- re: \"double check whether this is actually more efficient\" - From my little experience and reading instruction-level perf optimization blog posts, even a simple ternary like `len \u003e\u003d 2 ? 1 : 0` is fickle and doesn\u0027t always result in a cmov.\nIf the code results in a branch, then we\u0027ll have exchanged one branch for another. Based on the results I\u0027ve gathered from the wild (handful of minified scripts like jquery, lodash, react-dom, etc. I still need to clean up and share the data), `len \u003d\u003d 1` is almost the entirety of `len \u003c 2 || len \u003e 10` (which makes sense - think 1-char variables/functions etc. produced by minifiers).\nThe overall distribution of these hovers around 40-60% and results in poor branch prediction.\nI\u0027ll do some re-experimenting to make sure, but IIRC eliminating the branch did contribute to the gain.\n\n\nSorry I had to put this CL on hold, I know it\u0027s annoying to have to come back and get context again.",
+      "parentUuid": "65bf5bce_ad1b0e13",
+      "range": {
+        "startLine": 89,
+        "startChar": 50,
+        "endLine": 89,
+        "endChar": 80
+      },
+      "revId": "b42d987d896b864937d1eb3500f8abf515da93a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "915424f8_56ffd2df",
@@ -228,6 +366,30 @@
       "writtenOn": "2023-03-23T08:05:10Z",
       "side": 1,
       "message": "I am wondering though, whether at this point it would be easier to replace the whole GetToken function at once, instead of doing all these individual replacements. There\u0027s basically 1 line of the original function left, right?",
+      "range": {
+        "startLine": 301,
+        "startChar": 19,
+        "endLine": 301,
+        "endChar": 26
+      },
+      "revId": "b42d987d896b864937d1eb3500f8abf515da93a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380f4148_f55b2766",
+        "filename": "tools/gen-keywords-gen-h.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1572243
+      },
+      "writtenOn": "2023-05-17T17:08:02Z",
+      "side": 1,
+      "message": "Sure, could do that. Was trying to keep in line with existing pattern.\n\nThe important thing (imo) is to properly document the optimizations being done and why they\u0027re better than default gperf output.\n\n\n*Edit*:\nI think it\u0027s ok to keep things as they are.\nIf/when somebody wants to see where the gen script produces source code (and/or deviates from the gperf output), searching in the script is simple enough.\n\nThe current setup groups some things (like the `DCHECK_LT`s) with modifying other things, so it would be a little awkward to just replace the whole GetToken function.",
+      "parentUuid": "915424f8_56ffd2df",
       "range": {
         "startLine": 301,
         "startChar": 19,
