@@ -14,6 +14,7 @@ OUTPUT_PATH = "src/parsing/keywords-gen.h"
 
 # TODO(leszeks): Trimming seems to regress performance, investigate.
 TRIM_CHAR_TABLE = False
+OPTIMIZE_BRANCHING = True
 
 
 def next_power_of_2(x):
@@ -32,8 +33,9 @@ def call_with_input(cmd, input_string=""):
 def checked_sub(pattern, sub, out, count=1, flags=0):
   out, n = re.subn(pattern, sub, out, flags=flags)
   if n != count:
-    raise Exception("Didn't get exactly %d replacement(s) for pattern: %s" %
-                    (count, pattern))
+    raise Exception(
+        "Didn't get exactly %d replacement(s) for pattern: '%s', got %d instead"
+        % (count, pattern, n))
   return out
 
 
@@ -80,13 +82,55 @@ def trim_and_dcheck_char_table(out):
   return out
 
 
+def remove_word_length_if(out):
+  # Remove the word length branch in GetToken
+
+  # replace 'if' statement opening, add DCHECK for length being greater than 0
+  out = checked_sub(
+      r'if \(len <= MAX_WORD_LENGTH && len >= MIN_WORD_LENGTH\)\s*\{',
+      r'DCHECK_GT\(len, 0\);', out)
+
+  # if statement closing
+  out = checked_sub(r'}\s+return 0;', r'return 0;', out, flags=re.MULTILINE)
+
+  return out
+
+
+def remove_word_length_branch(out):
+  # Gating GetToken with min/max word length can be costly due to branch mispredictions.
+  # Since we know `str`'s length is at least 1, we can safely read 2 chars (char + null terminator)
+  out = remove_word_length_if(out)
+
+  return out
+
+
+def check_first_char_before_length(out):
+  out = checked_sub(
+      r"if \(len == kPerfectKeywordLengthTable\[key\]\)\s*\{\s*const char \*s = kPerfectKeywordHashTable\[key\].name;",
+      """
+  const char* s = kPerfectKeywordHashTable[key].name;
+    if (*s++ != *str++) return Token::IDENTIFIER;
+    if (len == kPerfectKeywordLengthTable[key]) {
+  """, out)
+
+  return out
+
+
+def compare_first_char_before_length(out, table_length):
+  # The code for GetToken is on a fast path for all-ascii lookups
+  # We replace empty slot names with a non-ascii char so we can always compare the first char
+  # The result is more predicable branching
+  out = check_first_char_before_length(out)
+
+  return out
+
+
 def use_isinrange(out):
   # Our IsInRange method is more efficient than checking for min/max length
   return checked_sub(r'if \(len <= MAX_WORD_LENGTH && len >= MIN_WORD_LENGTH\)',
                      r'if (base::IsInRange(len, MIN_WORD_LENGTH, '
                      + r'MAX_WORD_LENGTH))',
                      out)
-
 
 def pad_tables(out):
   # We don't want to compare against the max hash value, so pad the tables up
@@ -142,7 +186,7 @@ def pad_tables(out):
       r'DCHECK_LT(key, arraysize(kPerfectKeywordLengthTable));DCHECK_LT(key, arraysize(kPerfectKeywordHashTable));',
       out)
 
-  return out
+  return out, new_table_length
 
 
 def return_token(out):
@@ -220,15 +264,18 @@ def main():
   try:
     script_dir = os.path.dirname(sys.argv[0])
     root_dir = os.path.join(script_dir, '..')
-
     out = subprocess.check_output(["gperf", "-m100", INPUT_PATH], cwd=root_dir)
 
     # And now some munging of the generated file.
     out = change_sizet_to_int(out)
     out = drop_line_directives(out)
     out = trim_and_dcheck_char_table(out)
-    out = use_isinrange(out)
-    out = pad_tables(out)
+    out, new_table_length = pad_tables(out)
+    if OPTIMIZE_BRANCHING:
+      out = remove_word_length_branch(out)
+      out = compare_first_char_before_length(out, new_table_length)
+    else:
+      out = use_isinrange(out)
     out = return_token(out)
     out = memcmp_to_while(out)
     out = wrap_namespace(out)

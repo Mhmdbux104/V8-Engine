@@ -14,7 +14,7 @@ namespace v8 {
 namespace internal {
 
 /* C++ code produced by gperf version 3.1 */
-/* Command-line: gperf -m100 src/parsing/keywords.txt  */
+/* Command-line: gperf -m100 keywords.txt  */
 /* Computed positions: -k'1-2' */
 
 #if !(                                                                         \
@@ -154,19 +154,19 @@ static const struct PerfectKeywordHashTableEntry kPerfectKeywordHashTable[64] =
      {"", Token::IDENTIFIER}};
 
 inline Token::Value PerfectKeywordHash::GetToken(const char* str, int len) {
-  if (base::IsInRange(len, MIN_WORD_LENGTH, MAX_WORD_LENGTH)) {
-    unsigned int key = Hash(str, len) & 0x3f;
+  DCHECK_GT(len, 0);
+  unsigned int key = Hash(str, len) & 0x3f;
 
-    DCHECK_LT(key, arraysize(kPerfectKeywordLengthTable));
-    DCHECK_LT(key, arraysize(kPerfectKeywordHashTable));
-    if (len == kPerfectKeywordLengthTable[key]) {
-      const char* s = kPerfectKeywordHashTable[key].name;
+  DCHECK_LT(key, arraysize(kPerfectKeywordLengthTable));
+  DCHECK_LT(key, arraysize(kPerfectKeywordHashTable));
 
-      while (*s != 0) {
-        if (*s++ != *str++) return Token::IDENTIFIER;
-      }
-      return kPerfectKeywordHashTable[key].value;
+  const char* s = kPerfectKeywordHashTable[key].name;
+  if (*s++ != *str++) return Token::IDENTIFIER;
+  if (len == kPerfectKeywordLengthTable[key]) {
+    while (*s != 0) {
+      if (*s++ != *str++) return Token::IDENTIFIER;
     }
+    return kPerfectKeywordHashTable[key].value;
   }
   return Token::IDENTIFIER;
 }
