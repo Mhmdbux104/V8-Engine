@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a659b0a_ea4a000b",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-17T11:36:03Z",
+      "side": 1,
+      "message": "I ran this CL on pinpoint with this flag set to 0 (which is essentially removing it) and benchmarks regress. Performance seems better with it.",
+      "parentUuid": "8ac457b6_29ee82d4",
+      "range": {
+        "startLine": 651,
+        "startChar": 53,
+        "endLine": 651,
+        "endChar": 55
+      },
+      "revId": "e7bb6ecccc1f2baa2c210906c7f0c8fa9ac6527b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76aac950_e22ab7cc",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-05-17T08:01:47Z",
       "side": 1,
       "message": "nit: const",
+      "range": {
+        "startLine": 6157,
+        "startChar": 2,
+        "endLine": 6157,
+        "endChar": 10
+      },
+      "revId": "e7bb6ecccc1f2baa2c210906c7f0c8fa9ac6527b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27abd32f_9773754c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6157,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-17T11:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76aac950_e22ab7cc",
       "range": {
         "startLine": 6157,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e88e3bc_123ec1fd",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6199,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-17T11:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a752d847_cf0ef0c2",
+      "range": {
+        "startLine": 6199,
+        "startChar": 10,
+        "endLine": 6199,
+        "endChar": 34
+      },
+      "revId": "e7bb6ecccc1f2baa2c210906c7f0c8fa9ac6527b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f9fd60b_03d588bf",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b9015a_d0e30300",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6200,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-17T11:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f9fd60b_03d588bf",
+      "range": {
+        "startLine": 6200,
+        "startChar": 25,
+        "endLine": 6200,
+        "endChar": 47
+      },
+      "revId": "e7bb6ecccc1f2baa2c210906c7f0c8fa9ac6527b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51299227_77d7bd2e",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-05-17T08:01:47Z",
       "side": 1,
       "message": "Here and elsewhere: `live_byte_on_last_young_gc_`",
+      "range": {
+        "startLine": 212,
+        "startChar": 44,
+        "endLine": 212,
+        "endChar": 66
+      },
+      "revId": "e7bb6ecccc1f2baa2c210906c7f0c8fa9ac6527b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7567379a_9bc409a8",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-05-17T11:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51299227_77d7bd2e",
       "range": {
         "startLine": 212,
         "startChar": 44,
