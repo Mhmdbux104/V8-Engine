@@ -4,6 +4,7 @@
 
 #include "src/heap/mark-compact.h"
 
+#include <cstdint>
 #include <memory>
 #include <unordered_map>
 #include <unordered_set>
@@ -4391,6 +4392,19 @@ bool ShouldMovePageForFullGC(Page* p, intptr_t live_bytes,
   return should_move_page;
 }
 
+bool IsStableLiveBytesForPage(Page* p, intptr_t live_bytes) {
+  if ((live_bytes + p->wasted_memory()) <
+      (v8_flags.minor_mc_stable_live_bytes_min_threshold *
+       MemoryChunkLayout::AllocatableMemoryInDataPage() / 100))
+    return false;
+  const intptr_t previous_live_bytes = p->LiveBytesOnLastYoungGC();
+  if (previous_live_bytes == 0) return false;
+  intptr_t live_bytes_diff = std::abs(live_bytes - previous_live_bytes);
+  intptr_t live_bytes_diff_ratio = 100 * live_bytes_diff / previous_live_bytes;
+  return live_bytes_diff_ratio <=
+         v8_flags.minor_mc_stable_live_bytes_ratio_max_threshold;
+}
+
 bool ShouldMovePageForYoungGC(Page* p, intptr_t live_bytes,
                               intptr_t wasted_bytes) {
   DCHECK(v8_flags.page_promotion);
@@ -4412,6 +4426,13 @@ bool ShouldMovePageForYoungGC(Page* p, intptr_t live_bytes,
         p, should_move_page, live_bytes, wasted_bytes,
         NewSpacePageEvacuationThreshold(GarbageCollector::MINOR_MARK_COMPACTOR),
         p->AllocatedLabSize());
+  }
+  if (!should_move_page && IsStableLiveBytesForPage(p, live_bytes)) {
+    // The page is stable in terms of live objects on it. New objects allocated
+    // on this page mostly die and live objects are mostly old. Mark this page
+    // such that we don't alloate on it anymore. As a result, the page would be
+    // promoted on the next GC because `AllocatedLabSize()` would 0.
+    p->SetFlag(Page::NEVER_ALLOCATE_ON_PAGE);
   }
   return should_move_page;
 }
