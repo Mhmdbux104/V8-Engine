@@ -16,6 +16,40 @@
       "message": "This is the second pull request from yesterday\u0027s discussion. When I looked up the updated spec, the `hint` was also removed. So I applied all the changes, but I am not sure if it is correct or not.",
       "revId": "fe7dd7c52be91b573eb65333a81efa97f269ec06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4242d26b_52f88911",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-05-17T22:01:14Z",
+      "side": 1,
+      "message": "Could you also add a test for this? https://github.com/tc39/proposal-iterator-helpers/pull/272 has an example with `Iterator.from` you can adapt.",
+      "revId": "fe7dd7c52be91b573eb65333a81efa97f269ec06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e225baa_3934b81a",
+        "filename": "src/builtins/iterator-from.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-05-17T22:01:14Z",
+      "side": 1,
+      "message": "GetMethod [1] and GetIteratorMethod do different things. GetIteratorMethod seems to just be a property get, whereas GetMethod returns `undefined` if the property is `undefined` or `null`, and throws on not being callable. There\u0027s a Torque implementation of `GetMethod` you should use instead. Though you\u0027d have to restructure your code because the undefined case for the `GetMethod` macro is a label, not a return value.\n\n[1] https://tc39.es/ecma262/#sec-getmethod",
+      "revId": "fe7dd7c52be91b573eb65333a81efa97f269ec06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
