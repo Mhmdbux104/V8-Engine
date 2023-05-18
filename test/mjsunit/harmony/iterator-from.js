@@ -76,3 +76,12 @@ assertThrows(() => {
     return { next: "not callable" };
   }});
 }, TypeError);
+
+assertThrows(() => {
+  Iterator.from({
+    [Symbol.iterator]: 0,
+    next() {
+      return 42;
+    },
+  });
+}, TypeError);
