@@ -32,7 +32,7 @@ class TestLoader(testsuite.GenericTestLoader):
     return SUB_TESTS
 
   def _to_relpath(self, abspath, _):
-    return os.path.relpath(abspath, self.suite.root)
+    return abspath.relative_to(self.suite.root)
 
   def _should_filter_by_name(self, _):
     return False
@@ -50,8 +50,8 @@ class TestSuite(testsuite.TestSuite):
 
 class TestCase(testcase.TestCase):
   def _get_files_params(self):
-    suite, name = self.path.split(os.path.sep)
-    return [os.path.join(self.suite.root, suite, name)]
+    suite, name = self.path.parts
+    return [self.suite.root / suite / name]
 
   def _get_variant_flags(self):
     return []
@@ -63,5 +63,4 @@ class TestCase(testcase.TestCase):
     return []
 
   def get_shell(self):
-    group, _ = self.path.split(os.path.sep, 1)
-    return 'v8_simple_%s_fuzzer' % group
+    return f'v8_simple_{self.path.parts[0]}_fuzzer'

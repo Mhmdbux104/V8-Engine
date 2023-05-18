@@ -17,10 +17,9 @@ class VariantsGenerator(testsuite.VariantsGenerator):
 
 class TestLoader(testsuite.TestLoader):
   def _list_test_filenames(self):
-    shell = os.path.abspath(
-      os.path.join(self.test_config.shell_dir, "wasm_api_tests"))
+    shell = self.test_config.shell_dir.resolve() / "wasm_api_tests"
     if utils.IsWindows():
-      shell += ".exe"
+      shell = shell.with_suffix(".exe")
 
     output = None
     for i in range(3): # Try 3 times in case of errors.
@@ -70,8 +69,8 @@ class TestSuite(testsuite.TestSuite):
 class TestCase(testcase.TestCase):
   def _get_suite_flags(self):
     return (
-        ["--gtest_filter=" + self.path] +
-        ["--gtest_random_seed=%s" % self.random_seed] +
+        [f"--gtest_filter={self.path}"] +
+        [f"--gtest_random_seed={self.random_seed}"] +
         ["--gtest_print_time=0"]
     )
 
