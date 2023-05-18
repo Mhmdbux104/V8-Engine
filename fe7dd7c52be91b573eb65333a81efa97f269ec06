@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "434f346c_2bafb874",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-05-18T00:17:00Z",
+      "side": 1,
+      "message": "Sure. Added one test.",
+      "parentUuid": "4242d26b_52f88911",
+      "revId": "fe7dd7c52be91b573eb65333a81efa97f269ec06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e225baa_3934b81a",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-05-17T22:01:14Z",
       "side": 1,
       "message": "GetMethod [1] and GetIteratorMethod do different things. GetIteratorMethod seems to just be a property get, whereas GetMethod returns `undefined` if the property is `undefined` or `null`, and throws on not being callable. There\u0027s a Torque implementation of `GetMethod` you should use instead. Though you\u0027d have to restructure your code because the undefined case for the `GetMethod` macro is a label, not a return value.\n\n[1] https://tc39.es/ecma262/#sec-getmethod",
+      "revId": "fe7dd7c52be91b573eb65333a81efa97f269ec06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea97e09b_cae43a76",
+        "filename": "src/builtins/iterator-from.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-05-18T00:17:00Z",
+      "side": 1,
+      "message": "Got it. The current uploaded version is the best thing I can think of today. At first, I tried moving steps after `GetMethod` to another macro and called it inside label `IfNullOrUndefined` and outside it with correct variables. The challenge was that the `IfNullOrUndefined` label has no input so we do not have access to variables in the body of the main macro to call the second macro. The current version is a combination of the previous spec (with `hint`) and the new spec. I am not satisfied with it. I will spend some time tomorrow to make it better.",
+      "parentUuid": "6e225baa_3934b81a",
       "revId": "fe7dd7c52be91b573eb65333a81efa97f269ec06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
