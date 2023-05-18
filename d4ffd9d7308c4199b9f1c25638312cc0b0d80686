@@ -126,6 +126,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b78d1a2_3c4f8d4a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-05-18T01:59:54Z",
+      "side": 1,
+      "message": "Thanks! We will consider the performance impact and whether it worth putting effort into it.",
+      "parentUuid": "528f05b6_d917e823",
+      "revId": "d4ffd9d7308c4199b9f1c25638312cc0b0d80686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3c100d1_36285742",
