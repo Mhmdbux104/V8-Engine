@@ -1181,6 +1181,10 @@
   V(I32x8DotI16x16S)               \
   V(I16x16RoundingAverageU)        \
   V(I8x32RoundingAverageU)         \
+  V(I32x8ExtAddPairwiseI16x16S)    \
+  V(I32x8ExtAddPairwiseI16x16U)    \
+  V(I16x16ExtAddPairwiseI8x32S)    \
+  V(I16x16ExtAddPairwiseI8x32U)    \
   V(ExtractF128)                   \
   V(S256Zero)                      \
   V(S256Not)                       \
