@@ -22,7 +22,7 @@ class TestLoader(testsuite.GenericTestLoader):
     return SUB_TESTS
 
   def _to_relpath(self, abspath, _):
-    return os.path.relpath(abspath, self.suite.root)
+    return abspath.relative_to(self.suite.root)
 
 
 class TestSuite(testsuite.TestSuite):
