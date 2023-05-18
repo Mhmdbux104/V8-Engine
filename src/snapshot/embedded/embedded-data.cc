@@ -8,9 +8,12 @@
 #include "src/codegen/callable.h"
 #include "src/snapshot/embedded/embedded-data-inl.h"
 #include "src/snapshot/snapshot-utils.h"
+#include "src/snapshot/sort-builtins.h"
 
 namespace v8 {
 namespace internal {
+
+std::vector<Builtin>* EmbeddedData::reorder_builtins_ = nullptr;
 
 Builtin EmbeddedData::TryLookupCode(Address address) const {
   if (!IsInCodeRange(address)) return Builtin::kNoBuiltinId;
@@ -231,6 +234,14 @@ void EnsureRelocatable(Code code) {
 }  // namespace
 
 // static
+std::vector<Builtin>* EmbeddedData::reorder_builtins() {
+  if (reorder_builtins_ == nullptr) {
+    reorder_builtins_ = new std::vector<Builtin>();
+  }
+  return EmbeddedData::reorder_builtins_;
+}
+
+// static
 EmbeddedData EmbeddedData::NewFromIsolate(Isolate* isolate) {
   Builtins* builtins = isolate->builtins();
 
@@ -242,6 +253,22 @@ EmbeddedData EmbeddedData::NewFromIsolate(Isolate* isolate) {
   uint32_t raw_code_size = 0;
   uint32_t raw_data_size = 0;
   static_assert(Builtins::kAllBuiltinsAreIsolateIndependent);
+
+  BuiltinsSorter sorter;
+  std::vector<uint32_t> size;
+  std::vector<Builtin> reordered_builtins;
+  if (v8_flags.turbo_profiling_input.value()) {
+    for (i::Builtin i = i::Builtins::kFirst; i <= i::Builtins::kLast; ++i) {
+      Code code = builtins->code(i);
+      uint32_t instruction_size =
+          static_cast<uint32_t>(code.instruction_size());
+      uint32_t padding_size = PadAndAlignCode(instruction_size);
+      size.push_back(padding_size);
+    }
+    reordered_builtins =
+        sorter.SortBuiltins(v8_flags.turbo_profiling_input.value(), &size);
+  }
+
   // We will traversal builtins in embedded snapshot order instead of builtin id
   // order.
   for (ReorderedBuiltinIndex embedded_index = 0;
@@ -249,7 +276,12 @@ EmbeddedData EmbeddedData::NewFromIsolate(Isolate* isolate) {
     // TODO(v8:13938): Update the static_cast later when we introduce reordering
     // builtins. At current stage builtin id equals to i in the loop, if we
     // introduce reordering builtin, we may have to map them in another method.
-    Builtin builtin = static_cast<Builtin>(embedded_index);
+    Builtin builtin;
+    if (reordered_builtins.size() != Builtins::kBuiltinCount) {
+      builtin = static_cast<Builtin>(embedded_index);
+    } else {
+      builtin = reordered_builtins[embedded_index];
+    }
     Code code = builtins->code(builtin);
 
     // Sanity-check that the given builtin is isolate-independent.
@@ -355,6 +387,14 @@ EmbeddedData EmbeddedData::NewFromIsolate(Isolate* isolate) {
   }
 
   EmbeddedData d(blob_code, blob_code_size, blob_data, blob_data_size);
+
+  if (reordered_builtins.size() == Builtins::kBuiltinCount) {
+    std::vector<Builtin>* order_pointer = EmbeddedData::reorder_builtins();
+    for (ReorderedBuiltinIndex embedded_index = 0;
+         embedded_index < Builtins::kBuiltinCount; embedded_index++) {
+      order_pointer->push_back(reordered_builtins[embedded_index]);
+    }
+  }
 
   // Fix up call targets that point to other embedded builtins.
   FinalizeEmbeddedCodeTargets(isolate, &d);
