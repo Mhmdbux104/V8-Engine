@@ -1059,6 +1059,16 @@ RUNTIME_FUNCTION(Runtime_TryMigrateInstance) {
   return *js_object;
 }
 
+RUNTIME_FUNCTION(Runtime_MigrateInstance) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  Handle<JSObject> js_object = args.at<JSObject>(0);
+  // It could have been a DCHECK but we call this function directly from tests.
+  if (!js_object->map().is_deprecated()) return *js_object;
+  JSObject::MigrateInstance(isolate, js_object);
+  return *js_object;
+}
+
 static bool IsValidAccessor(Isolate* isolate, Handle<Object> obj) {
   return obj->IsNullOrUndefined(isolate) || obj->IsCallable();
 }
