@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a276aa4_e493b01d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-19T07:14:21Z",
+      "side": 1,
+      "message": "Reviewed gn|py|status files.",
+      "revId": "4736eb63e9ecb7a40a0a6dc2b2cc52a562b360eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
