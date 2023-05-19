@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18a41c46_ff01f766",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-05-19T09:28:52Z",
+      "side": 1,
+      "message": "Actually no, scratch that. Memory reducer GCs can deopt but don\u0027t run here; and pretenuring just sets an interrupt that will fire at the next safe point. It won\u0027t directly lazy deopt this code. Yay.",
+      "parentUuid": "181da93c_e9fb7c18",
+      "revId": "934106de26cfdafb2b3552c9abe9a50c522d378f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4563148_3a53c781",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 3
