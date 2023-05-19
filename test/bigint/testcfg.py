@@ -21,10 +21,9 @@ class VariantsGenerator(testsuite.VariantsGenerator):
 
 class TestLoader(testsuite.TestLoader):
   def _list_test_filenames(self):
-    shell = os.path.abspath(
-      os.path.join(self.test_config.shell_dir, SHELL))
+    shell = self.test_config.shell_dir.resolve() / SHELL
     if utils.IsWindows():
-      shell += ".exe"
+      shell = shell.with_suffix(".exe")
     cmd = self.ctx.command(
         cmd_prefix=self.test_config.command_prefix,
         shell=shell,
