@@ -16,6 +16,40 @@
       "message": "ptal\n\nHopefully I can then use these platform-independent parts in the next CL which is then the actual TransformElementsKindAndCheckMaps(WithMigration).",
       "revId": "934106de26cfdafb2b3552c9abe9a50c522d378f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc9277f1_8dffdc6a",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-05-19T08:47:53Z",
+      "side": 1,
+      "message": "I think this should store the object, not the map. I think this is currently a bug on arm64. The map register is a temp we requested, so it can\u0027t contain any useful stuff. But object is a register that\u0027s live across this node; so we need to make sure it stays alive.\n\nAs discussed offline, I think we should do this entirely differently, which will simplify all of this:\n\n```start: if (object.map \u003d\u003d map1) { goto done }\n   else if (object.map \u003d\u003d map) { goto done }\n   ...\n   else if (object.is_deprecated()) {\n     // deferred.\n     { snapshot...\n       object \u003d Migrate(object) // (not TryMigrate; so we\u0027ll get never NULL back)\n     }\n     goto start;\n   } else {\n     deopt\n   }```\n   \nThis way we don\u0027t need to do the dance of saving the return value in a scratch register before restoring the object; the object will never be in the snapshot and will immediately be restored by the call/return. The return value itself will simply be restored by the snapshot. We don\u0027t need to duplicate map checks after dedeprecation. We can\u0027t only be in a deprecated state in the first run through the maps. After migrating the instance we\u0027ll always deopt if the map checks fail.\n\nThere\u0027s a comment about lazy deopt; this isn\u0027t relevant. If we end up deprecating maps the second run through the map checks is guaranteed to fail so we\u0027ll eager deopt.",
+      "revId": "934106de26cfdafb2b3552c9abe9a50c522d378f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4563148_3a53c781",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4708,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-05-19T08:47:53Z",
+      "side": 1,
+      "message": "Multiple inheritance isn\u0027t encouraged; so perhaps just go with delegation.",
+      "revId": "934106de26cfdafb2b3552c9abe9a50c522d378f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
