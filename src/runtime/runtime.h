@@ -334,6 +334,7 @@ namespace internal {
   F(JSReceiverSetPrototypeOfThrow, 2, 1)                               \
   F(LoadPrivateGetter, 1, 1)                                           \
   F(LoadPrivateSetter, 1, 1)                                           \
+  F(MigrateInstance, 1, 1)                                             \
   F(NewObject, 2, 1)                                                   \
   F(ObjectCreate, 2, 1)                                                \
   F(ObjectEntries, 1, 1)                                               \
