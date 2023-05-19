@@ -1483,23 +1483,35 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void vbroadcastss(YMMRegister dst, Operand src);
   void vbroadcastss(YMMRegister dst, XMMRegister src);
 
-  void fma_instr(uint8_t op, XMMRegister dst, XMMRegister src1,
-                 XMMRegister src2, VectorLength l, SIMDPrefix pp,
-                 LeadingOpcode m, VexW w);
-  void fma_instr(uint8_t op, XMMRegister dst, XMMRegister src1, Operand src2,
-                 VectorLength l, SIMDPrefix pp, LeadingOpcode m, VexW w);
+  template <typename Reg1, typename Reg2, typename Op>
+  void fma_instr(uint8_t op, Reg1 dst, Reg2 src1, Op src2, VectorLength l,
+                 SIMDPrefix pp, LeadingOpcode m, VexW w);
 
-#define FMA(instr, length, prefix, escape1, escape2, extension, opcode) \
-  void instr(XMMRegister dst, XMMRegister src1, XMMRegister src2) {     \
-    fma_instr(0x##opcode, dst, src1, src2, k##length, k##prefix,        \
-              k##escape1##escape2, k##extension);                       \
-  }                                                                     \
-  void instr(XMMRegister dst, XMMRegister src1, Operand src2) {         \
-    fma_instr(0x##opcode, dst, src1, src2, k##length, k##prefix,        \
-              k##escape1##escape2, k##extension);                       \
+#define FMA(instr, prefix, escape1, escape2, extension, opcode)     \
+  void instr(XMMRegister dst, XMMRegister src1, XMMRegister src2) { \
+    fma_instr(0x##opcode, dst, src1, src2, kL128, k##prefix,        \
+              k##escape1##escape2, k##extension);                   \
+  }                                                                 \
+  void instr(XMMRegister dst, XMMRegister src1, Operand src2) {     \
+    fma_instr(0x##opcode, dst, src1, src2, kL128, k##prefix,        \
+              k##escape1##escape2, k##extension);                   \
   }
   FMA_INSTRUCTION_LIST(FMA)
 #undef FMA
+
+#define DECLARE_FMA_YMM_INSTRUCTION(instr, prefix, escape1, escape2, \
+                                    extension, opcode)               \
+  void instr(YMMRegister dst, YMMRegister src1, YMMRegister src2) {  \
+    fma_instr(0x##opcode, dst, src1, src2, kL256, k##prefix,         \
+              k##escape1##escape2, k##extension);                    \
+  }                                                                  \
+  void instr(YMMRegister dst, YMMRegister src1, Operand src2) {      \
+    fma_instr(0x##opcode, dst, src1, src2, kL256, k##prefix,         \
+              k##escape1##escape2, k##extension);                    \
+  }
+  FMA_PS_INSTRUCTION_LIST(DECLARE_FMA_YMM_INSTRUCTION)
+  FMA_PD_INSTRUCTION_LIST(DECLARE_FMA_YMM_INSTRUCTION)
+#undef DECLARE_FMA_YMM_INSTRUCTION
 
   void vmovd(XMMRegister dst, Register src);
   void vmovd(XMMRegister dst, Operand src);
@@ -2705,6 +2717,32 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   std::unique_ptr<win64_unwindinfo::XdataEncoder> xdata_encoder_;
 #endif
 };
+
+extern template EXPORT_TEMPLATE_DECLARE(
+    V8_EXPORT_PRIVATE) void Assembler::fma_instr(uint8_t op, XMMRegister dst,
+                                                 XMMRegister src1,
+                                                 XMMRegister src2,
+                                                 VectorLength l, SIMDPrefix pp,
+                                                 LeadingOpcode m, VexW w);
+
+extern template EXPORT_TEMPLATE_DECLARE(
+    V8_EXPORT_PRIVATE) void Assembler::fma_instr(uint8_t op, YMMRegister dst,
+                                                 YMMRegister src1,
+                                                 YMMRegister src2,
+                                                 VectorLength l, SIMDPrefix pp,
+                                                 LeadingOpcode m, VexW w);
+
+extern template EXPORT_TEMPLATE_DECLARE(
+    V8_EXPORT_PRIVATE) void Assembler::fma_instr(uint8_t op, XMMRegister dst,
+                                                 XMMRegister src1, Operand src2,
+                                                 VectorLength l, SIMDPrefix pp,
+                                                 LeadingOpcode m, VexW w);
+
+extern template EXPORT_TEMPLATE_DECLARE(
+    V8_EXPORT_PRIVATE) void Assembler::fma_instr(uint8_t op, YMMRegister dst,
+                                                 YMMRegister src1, Operand src2,
+                                                 VectorLength l, SIMDPrefix pp,
+                                                 LeadingOpcode m, VexW w);
 
 extern template EXPORT_TEMPLATE_DECLARE(
     V8_EXPORT_PRIVATE) void Assembler::vinstr(uint8_t op, YMMRegister dst,
