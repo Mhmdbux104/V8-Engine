@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e665f579_f9618e70",
+        "filename": "src/builtins/iterator-from.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-05-19T17:40:42Z",
+      "side": 1,
+      "message": "On second read you don\u0027t need the `UnsafeCast` since `GetMethod` already returns a `Callable`.",
+      "range": {
+        "startLine": 31,
+        "startChar": 29,
+        "endLine": 31,
+        "endChar": 49
+      },
+      "revId": "fd7a7c5dea7c1b012fd0ae7b5a41ec919e7c9b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
