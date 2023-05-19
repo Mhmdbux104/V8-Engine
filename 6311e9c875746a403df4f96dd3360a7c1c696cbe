@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6088dc05_769d5e34",
+        "filename": "test/bigint/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-19T16:11:31Z",
+      "side": 0,
+      "message": "Moved this into a function test_config.resolve_shell.",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "6311e9c875746a403df4f96dd3360a7c1c696cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea35b6bf_ce07f93b",
+        "filename": "test/bigint/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-19T16:11:31Z",
+      "side": 0,
+      "message": "Path is now always os dependent, while the name is posix. I believe that the path was posix in some cases before, therefore it actually worked. Or the executable doesn\u0027t care in which style paths are passed...\n\nI\u0027m still going to verify this.",
+      "range": {
+        "startLine": 56,
+        "startChar": 17,
+        "endLine": 56,
+        "endChar": 21
+      },
+      "revId": "6311e9c875746a403df4f96dd3360a7c1c696cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1023c28_e22ff6a3",
+        "filename": "test/cctest/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-19T16:11:31Z",
+      "side": 0,
+      "message": "Here I got proof during manual runs. If this is not a posix path, the executable raises an error. Hence, previously path was posix here in this suite.",
+      "range": {
+        "startLine": 89,
+        "startChar": 17,
+        "endLine": 89,
+        "endChar": 21
+      },
+      "revId": "6311e9c875746a403df4f96dd3360a7c1c696cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2da7a40_2b723749",
+        "filename": "test/debugging/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-19T16:11:31Z",
+      "side": 0,
+      "message": "This might be dead-code?",
+      "revId": "6311e9c875746a403df4f96dd3360a7c1c696cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "185b69d1_e8f81dda",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-19T16:11:31Z",
+      "side": 0,
+      "message": "Moved infering that into the function.",
+      "range": {
+        "startLine": 325,
+        "startChar": 33,
+        "endLine": 325,
+        "endChar": 38
+      },
+      "revId": "6311e9c875746a403df4f96dd3360a7c1c696cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3578c1b1_a7ef35e6",
+        "filename": "tools/testrunner/testproc/filter.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-19T16:11:31Z",
+      "side": 0,
+      "message": "I believe that previously this was os-dependent in JS cases and posix in non-file-system paths like cctest. Probably it has never worked correctly on windows? Since also on the command line we always expect posix-style paths.",
+      "range": {
+        "startLine": 81,
+        "startChar": 25,
+        "endLine": 81,
+        "endChar": 34
+      },
+      "revId": "6311e9c875746a403df4f96dd3360a7c1c696cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f934fca0_c106fab1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-19T16:11:31Z",
+      "side": 1,
+      "message": "PTAL. Some thoughts inline.",
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f49eb46_5cfe66ba",
+        "filename": "test/benchmarks/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-19T16:11:31Z",
+      "side": 1,
+      "message": "is_relative_to would be nicer, but was first introduced in Python 3.9.",
+      "range": {
+        "startLine": 118,
+        "startChar": 7,
+        "endLine": 118,
+        "endChar": 32
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e704a1a_34a9a46a",
+        "filename": "test/message/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-19T16:11:31Z",
+      "side": 1,
+      "message": "This piece of code appears a few times and could be extracted. Will keep that on the TODO list to not blow up this CL even further. Also could work on above TODO, but in a separate CL.",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 0
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7131add3_113997e6",
+        "filename": "test/mozilla/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-19T16:11:31Z",
+      "side": 1,
+      "message": "pathlib doesn\u0027t care if forward or backward slashes are used in the strings added to a pathlib path. They are all correctly transformed.",
+      "range": {
+        "startLine": 96,
+        "startChar": 17,
+        "endLine": 96,
+        "endChar": 36
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "072a3a6a_1a61809e",
+        "filename": "test/wasm-api-tests/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-19T16:11:31Z",
+      "side": 1,
+      "message": "gtest also wants posix path and doesn\u0027t like backslashes.",
+      "range": {
+        "startLine": 70,
+        "startChar": 32,
+        "endLine": 70,
+        "endChar": 36
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac560ec4_767e1a0c",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-19T16:11:31Z",
+      "side": 1,
+      "message": "Using path.with_suffix was a trap. It removes the existing suffix (or what it believes is a suffix). E.g. mozilla tests have spec names with dots in the name and something like:\ntest-3.2.2 with suffix .js became test-3.2.js",
+      "range": {
+        "startLine": 426,
+        "startChar": 21,
+        "endLine": 426,
+        "endChar": 30
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85ca00eb_480ef9cb",
+        "filename": "tools/testrunner/testproc/filter.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-19T16:11:31Z",
+      "side": 1,
+      "message": "This piece here requires most scrutiny in review.\n\nThough on bots it\u0027s probably not that relevant, since we don\u0027t do any command-line filtering.\n\nI\u0027ll keep wrapping my head around it a bit more as well and check if we need more testing of it (of if I can break tests with code changes).",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 13
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

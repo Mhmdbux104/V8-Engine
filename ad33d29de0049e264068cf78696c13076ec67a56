@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f87d4c8_ab3acbb1",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 27
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-19T16:11:31Z",
+      "side": 1,
+      "message": "Including also linebreaks was a bug. E.g. see match in this file:\nhttps://regex101.com/r/LM5M5d/1\n\nPreviously it matched a ton of garbage, stored as a very long string, which then failed the os.path.exists check. Now the pathlib.Path.exists check also raises an exception on exceeding a maximum path length.",
+      "range": {
+        "startLine": 68,
+        "startChar": 29,
+        "endLine": 68,
+        "endChar": 31
+      },
+      "revId": "ad33d29de0049e264068cf78696c13076ec67a56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
