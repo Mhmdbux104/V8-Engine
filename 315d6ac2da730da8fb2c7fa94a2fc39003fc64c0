@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d214977_3363ea65",
+        "filename": "src/wasm/baseline/riscv/liftoff-assembler-riscv.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2023-05-19T03:12:42Z",
+      "side": 0,
+      "message": "Why delete it?",
+      "revId": "315d6ac2da730da8fb2c7fa94a2fc39003fc64c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
