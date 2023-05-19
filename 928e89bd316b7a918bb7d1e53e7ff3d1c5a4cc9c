@@ -16,6 +16,23 @@
       "message": "The same thing was done in ECL, but Regions are lost by the time we reach MachineLoweringReducer, so I just re-used ECL\u0027s logic in the graph builder :)",
       "revId": "928e89bd316b7a918bb7d1e53e7ff3d1c5a4cc9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65443e13_2a7d331a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-05-19T09:49:10Z",
+      "side": 1,
+      "message": "Forgot to say: this fixes the async-fs regression. In the future, it would be better to not mark non-initializing stores as initializing in the first place, but this is probably a good fix until then.",
+      "revId": "928e89bd316b7a918bb7d1e53e7ff3d1c5a4cc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
