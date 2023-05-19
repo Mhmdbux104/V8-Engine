@@ -16,6 +16,23 @@
       "message": "Thanks for the clarifying discussion Shu. The new Patchset is ready for review.",
       "revId": "17de1088af1d63595b366484b7f0fa91b0066584",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec77709_2ff84d00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-05-19T00:01:43Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "17de1088af1d63595b366484b7f0fa91b0066584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
