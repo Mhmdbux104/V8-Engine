@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d68072_2cea2643",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-19T12:50:53Z",
+      "side": 1,
+      "message": "Yes, there\u0027s a risk that deopt support will make live ranges longer and cost performance that way. It remains to be seen how much of an issue that is for Wasm in practice.",
+      "parentUuid": "9d651553_e9049212",
+      "range": {
+        "startLine": 267,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 19
+      },
+      "revId": "5e1d959b3fcce9a0330180f9e96d5b2552b84b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3633d88f_6ac6815c",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-05-17T16:56:14Z",
       "side": 1,
       "message": "This results in new performance numbers for my benchmark at https://chromium-review.googlesource.com/c/v8/v8/+/4537318/8/test/js-perf-test/TurboFan/wasm-inlining-loop-array.js#181:\n```\nWasmLoop-TurboFan(Score): 2175\nJSLoop-TurboFan(Score): 1989\nPureJSLoop-TurboFan(Score): 2000\n```\nWith `WasmLoop` being an iteration over a wasm array purely in wasm, `JSLoop` being an iteration over a wasm array in a JS loop using inlined wasm accessor calls and `PureJSLoop` being an iteration over a JS array in JS.\n\nSo, 10% performance difference to the wasm only code and negligible performance difference to plain JavaScript!\nSo the performance is great (in this special case, keep in mind that most wasm calls won\u0027t be inlineable due to various restrictions), now we \"only\" need to make it production-ready! 😎",
+      "revId": "5e1d959b3fcce9a0330180f9e96d5b2552b84b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec12de9_b530c728",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-19T12:50:53Z",
+      "side": 1,
+      "message": "Awesome!!! 🚀🚀🚀\n\n(Now do bounds check elimination please, for even more 🚀.)",
+      "parentUuid": "3633d88f_6ac6815c",
       "revId": "5e1d959b3fcce9a0330180f9e96d5b2552b84b4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

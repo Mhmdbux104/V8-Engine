@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b3a7cd9_e82b6c62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-19T12:50:53Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "356c627d0d7a1822db4ca66cb2ce9b97b4874d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "941f1ff1_2495d5a4",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-19T12:50:53Z",
+      "side": 1,
+      "message": "The code below looks like this should be called `skip_params`. Am I missing/misunderstanding something?",
+      "range": {
+        "startLine": 268,
+        "startChar": 6,
+        "endLine": 268,
+        "endChar": 19
+      },
+      "revId": "356c627d0d7a1822db4ca66cb2ce9b97b4874d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
