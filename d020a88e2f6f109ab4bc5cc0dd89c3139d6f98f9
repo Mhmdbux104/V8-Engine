@@ -16,6 +16,24 @@
       "message": "Hi @Leszek, I added the type hint generalization rule and updated the type hint flush strategy to make this optimization works for more scenarios. You can get the detailed explanation from the design doc: https://docs.google.com/document/d/1LFQ1sCgwZNHGWoGoXQoAJuT9iHIs0SwB3G18YORTBAQ/edit#heading\u003dh.w9uua0ihjdc4\nPlease take a look, thanks!",
       "revId": "d020a88e2f6f109ab4bc5cc0dd89c3139d6f98f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd29818_4e475688",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-05-20T07:41:51Z",
+      "side": 1,
+      "message": "Update in Patchset11: plan to add the type hint generalization rule and flush strategy in the next patch.",
+      "parentUuid": "bc510a86_8f0ee55f",
+      "revId": "d020a88e2f6f109ab4bc5cc0dd89c3139d6f98f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

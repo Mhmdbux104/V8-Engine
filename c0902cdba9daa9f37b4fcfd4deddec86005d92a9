@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52daf1ee_0af65c7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-05-20T07:41:51Z",
+      "side": 1,
+      "message": "Hi @Leszek, there are some updates in patchset11. \n1. I found a simple way to pass the type hint info from accumulator into local variable, and this will not increase the compile time.\n2. About the type hint generalization rule and flush strategy in the design doc, I plan to implement them in another CL for better debugging and bug tracking.",
+      "revId": "c0902cdba9daa9f37b4fcfd4deddec86005d92a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

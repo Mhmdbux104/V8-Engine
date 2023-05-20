@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37d0a43a_ad02c79a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4541,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-05-20T07:41:51Z",
+      "side": 1,
+      "message": "Update in Patchset11: found a way to pass the type hints by the accumulator register info without compile time regression(pinpoint: https://pinpoint-dot-chromeperf.appspot.com/job/11506490a60000).",
+      "parentUuid": "da465beb_d8e24b7c",
+      "range": {
+        "startLine": 4541,
+        "startChar": 12,
+        "endLine": 4541,
+        "endChar": 47
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00b19bb2_6b35b53a",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
@@ -410,6 +434,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "f5176a6b_e8f25ef9",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 160,
+        "endChar": 21
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc55b125_781f693f",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-05-20T07:41:51Z",
+      "side": 1,
+      "message": "Hi Leszek, I\u0027m not very clear about the subset in the DCHECK. Do you mean some generalization rules like this: \"kInternalizedString \u003c kString \u003c kAny\" ? In this rule, the kStirng type is a subset of kAny, and kInternalizedString is a subset of kString.",
+      "parentUuid": "798c6dbf_44254f1c",
       "range": {
         "startLine": 160,
         "startChar": 8,
