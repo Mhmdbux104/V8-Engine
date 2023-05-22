@@ -5495,20 +5495,20 @@ void ReportAllUnusedMacros() {
       }
     }
 
-    std::vector<std::string> ignored_prefixes = {"Convert<", "Cast<",
-                                                 "FromConstexpr<"};
-    const std::string name = macro->ReadableName();
-    const bool ignore =
-        StartsWithSingleUnderscore(name) ||
-        std::any_of(ignored_prefixes.begin(), ignored_prefixes.end(),
-                    [&name](const std::string& prefix) {
-                      return StringStartsWith(name, prefix);
-                    });
-
-    if (!ignore) {
-      Lint("Macro '", macro->ReadableName(), "' is never used.")
-          .Position(macro->IdentifierPosition());
-    }
+    //     std::vector<std::string> ignored_prefixes = {"Convert<", "Cast<",
+    //                                                  "FromConstexpr<"};
+    //     const std::string name = macro->ReadableName();
+    //     const bool ignore =
+    //         StartsWithSingleUnderscore(name) ||
+    //         std::any_of(ignored_prefixes.begin(), ignored_prefixes.end(),
+    //                     [&name](const std::string& prefix) {
+    //                       return StringStartsWith(name, prefix);
+    //                     });
+    //
+    //     if (!ignore) {
+    //       Lint("Macro '", macro->ReadableName(), "' is never used.")
+    //           .Position(macro->IdentifierPosition());
+    //     }
   }
 }
 

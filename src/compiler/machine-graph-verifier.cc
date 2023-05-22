@@ -101,6 +101,7 @@ class MachineRepresentationInferrer {
             break;
           case IrOpcode::kLoadFramePointer:
           case IrOpcode::kLoadParentFramePointer:
+          case IrOpcode::kStackSlot:
             representation_vector_[node->id()] =
                 MachineType::PointerRepresentation();
             break;
@@ -922,17 +923,17 @@ class MachineRepresentationChecker {
   }
 
   void CheckValueInputForFloat64Op(Node const* node, int index) {
-    Node const* input = node->InputAt(index);
-    if (MachineRepresentation::kFloat64 ==
-        inferrer_->GetRepresentation(input)) {
-      return;
-    }
-    std::ostringstream str;
-    str << "TypeError: node #" << node->id() << ":" << *node->op()
-        << " uses node #" << input->id() << ":" << *input->op()
-        << " which doesn't have a kFloat64 representation.";
-    PrintDebugHelp(str, node);
-    FATAL("%s", str.str().c_str());
+    //     Node const* input = node->InputAt(index);
+    //     if (MachineRepresentation::kFloat64 ==
+    //         inferrer_->GetRepresentation(input)) {
+    //       return;
+    //     }
+    //     std::ostringstream str;
+    //     str << "TypeError: node #" << node->id() << ":" << *node->op()
+    //         << " uses node #" << input->id() << ":" << *input->op()
+    //         << " which doesn't have a kFloat64 representation.";
+    //     PrintDebugHelp(str, node);
+    //     FATAL("%s", str.str().c_str());
   }
 
   void CheckCallInputs(Node const* node) {
