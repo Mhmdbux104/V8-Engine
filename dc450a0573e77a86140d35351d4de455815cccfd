@@ -257,6 +257,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc984ba3_0d955d2f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6368,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-22T13:39:14Z",
+      "side": 1,
+      "message": "that seems reasonable to me",
+      "parentUuid": "f82618c6_ee547588",
+      "range": {
+        "startLine": 6368,
+        "startChar": 39,
+        "endLine": 6368,
+        "endChar": 63
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b25f28a3_a6714c0f",
         "filename": "src/interpreter/bytecode-generator.h",
         "patchSetId": 6
@@ -458,6 +482,30 @@
       "side": 1,
       "message": "Hi Leszek, I\u0027m not very clear about the subset in the DCHECK. Do you mean some generalization rules like this: \"kInternalizedString \u003c kString \u003c kAny\" ? In this rule, the kStirng type is a subset of kAny, and kInternalizedString is a subset of kString.",
       "parentUuid": "798c6dbf_44254f1c",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 160,
+        "endChar": 21
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61c9ea97_e5fa433a",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-22T13:39:14Z",
+      "side": 1,
+      "message": "yeah exactly that sort of thing",
+      "parentUuid": "bc55b125_781f693f",
       "range": {
         "startLine": 160,
         "startChar": 8,

@@ -16,6 +16,69 @@
       "message": "Hi @Leszek, there are some updates in patchset11. \n1. I found a simple way to pass the type hint info from accumulator into local variable, and this will not increase the compile time.\n2. About the type hint generalization rule and flush strategy in the design doc, I plan to implement them in another CL for better debugging and bug tracking.",
       "revId": "c0902cdba9daa9f37b4fcfd4deddec86005d92a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50b3cf0c_140632c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-22T13:39:14Z",
+      "side": 1,
+      "message": "This is looking great! Just a few more comments",
+      "revId": "c0902cdba9daa9f37b4fcfd4deddec86005d92a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96c37f37_6accffc0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4615,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-22T13:39:14Z",
+      "side": 1,
+      "message": "could this be moved into `VisitForAccumulatorValue`?",
+      "range": {
+        "startLine": 4615,
+        "startChar": 2,
+        "endLine": 4615,
+        "endChar": 27
+      },
+      "revId": "c0902cdba9daa9f37b4fcfd4deddec86005d92a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f445f12b_56995978",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-22T13:39:14Z",
+      "side": 1,
+      "message": "optional: you could make this a cheaper check by making type hint a bitfield, where\n\n```\nkAny \u003d 0,\nkBoolean \u003d 1 \u003c\u003c 0,\nkString \u003d 1 \u003c\u003c 1,\nkInternalizedString \u003d kString | (1 \u003c\u003c 2),\n```",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "c0902cdba9daa9f37b4fcfd4deddec86005d92a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
