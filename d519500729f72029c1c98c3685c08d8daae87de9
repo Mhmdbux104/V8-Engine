@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47d0be1_981c8114",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-22T06:35:21Z",
+      "side": 1,
+      "message": "Is this a no-Android or a no-clang problem? If I follow your  CL description it sounds like you might actually want this?\n\nif (!is_clang)",
+      "range": {
+        "startLine": 723,
+        "startChar": 4,
+        "endLine": 723,
+        "endChar": 33
+      },
+      "revId": "d519500729f72029c1c98c3685c08d8daae87de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
