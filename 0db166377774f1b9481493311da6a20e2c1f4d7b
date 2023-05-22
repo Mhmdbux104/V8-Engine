@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6362d1f2_4b50e1ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-22T15:48:06Z",
+      "side": 1,
+      "message": "PTAL, PS1 in the last reland, PS2 is the fix.\nThe issue was that `DEFINE_PINNED(return_value, x1)` defines `return_value` in the local scope and stores a pointer to it in `regs`, so we must free it before we exit the scope using `FREE_REG`. Otherwise `ResetExcept()` attempts to access the stale pointer later. (I added the tsan bot in the dry run this time).",
+      "revId": "0db166377774f1b9481493311da6a20e2c1f4d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
