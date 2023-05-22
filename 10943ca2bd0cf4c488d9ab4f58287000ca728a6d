@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89cf0bff_ef406ee9",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-22T15:12:20Z",
+      "side": 1,
+      "message": "I don\u0027t think this is correct. A zero-extended left-hand side and a sign-extended constant on the right-hand side doesn\u0027t mean we can do a signed 32bit comparison. For example consider `Int64LessThan(ChangeUint32ToUint64(x), Int64Constant(-1))` is false for `x \u003d\u003d -2`, but true for `Int32LessThan(x, Int32Constant(-1))`.",
+      "range": {
+        "startLine": 1814,
+        "startChar": 18,
+        "endLine": 1814,
+        "endChar": 40
+      },
+      "revId": "10943ca2bd0cf4c488d9ab4f58287000ca728a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
