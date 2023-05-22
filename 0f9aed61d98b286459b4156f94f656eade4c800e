@@ -50,6 +50,23 @@
       "message": "@victorgomes PTAL, Thanks!",
       "revId": "0f9aed61d98b286459b4156f94f656eade4c800e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4271cd7b_e1ba1be0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-22T07:36:23Z",
+      "side": 1,
+      "message": "LGTM! Thanks, Luis!",
+      "revId": "0f9aed61d98b286459b4156f94f656eade4c800e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
