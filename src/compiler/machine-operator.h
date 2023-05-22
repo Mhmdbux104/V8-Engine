@@ -988,6 +988,10 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
 
   // SIMD256
   const Operator* F64x4Add();
+  const Operator* F64x4Sqrt();
+  const Operator* F32x8Abs();
+  const Operator* F32x8Neg();
+  const Operator* F32x8Sqrt();
   const Operator* F32x8Add();
   const Operator* I64x4Add();
   const Operator* I32x8Add();
@@ -1019,9 +1023,33 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* F32x8Pmin();
   const Operator* F32x8Pmax();
   const Operator* F32x8Eq();
+  const Operator* F64x4Eq();
+  const Operator* I64x4Eq();
+  const Operator* I32x8Eq();
+  const Operator* I16x16Eq();
+  const Operator* I8x32Eq();
   const Operator* F32x8Ne();
+  const Operator* F64x4Ne();
+  const Operator* I64x4GtS();
+  const Operator* I32x8GtS();
+  const Operator* I16x16GtS();
+  const Operator* I8x32GtS();
+  const Operator* F64x4Lt();
   const Operator* F32x8Lt();
+  const Operator* F64x4Le();
   const Operator* F32x8Le();
+  const Operator* I32x8MinS();
+  const Operator* I16x16MinS();
+  const Operator* I8x32MinS();
+  const Operator* I32x8MinU();
+  const Operator* I16x16MinU();
+  const Operator* I8x32MinU();
+  const Operator* I32x8MaxS();
+  const Operator* I16x16MaxS();
+  const Operator* I8x32MaxS();
+  const Operator* I32x8MaxU();
+  const Operator* I16x16MaxU();
+  const Operator* I8x32MaxU();
   const Operator* F64x4ConvertI32x4S();
   const Operator* F32x8SConvertI32x8();
   const Operator* F32x4DemoteF64x4();
@@ -1031,8 +1059,29 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* I32x8UConvertI16x8();
   const Operator* I16x16SConvertI8x16();
   const Operator* I16x16UConvertI8x16();
-  const Operator* S256Select();
+  const Operator* I16x16SConvertI32x8();
+  const Operator* I16x16UConvertI32x8();
+  const Operator* I8x32SConvertI16x16();
+  const Operator* I8x32UConvertI16x16();
+  const Operator* I32x8Neg();
+  const Operator* I32x8Abs();
+  const Operator* I16x16Neg();
+  const Operator* I16x16Abs();
+  const Operator* I8x32Neg();
+  const Operator* I8x32Abs();
+  const Operator* I32x8DotI16x16S();
+  const Operator* I16x16RoundingAverageU();
+  const Operator* I8x32RoundingAverageU();
+
   const Operator* ExtractF128(int32_t lane_index);
+
+  const Operator* S256Zero();
+  const Operator* S256And();
+  const Operator* S256Or();
+  const Operator* S256Xor();
+  const Operator* S256Not();
+  const Operator* S256Select();
+  const Operator* S256AndNot();
 
   // load [base + index]
   const Operator* Load(LoadRepresentation rep);

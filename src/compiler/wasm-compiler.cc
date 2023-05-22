@@ -2288,6 +2288,20 @@ Node* WasmGraphBuilder::Rethrow(Node* except_obj) {
                                 Operator::kNoProperties, except_obj);
 }
 
+Node* WasmGraphBuilder::IsExceptionTagUndefined(Node* tag) {
+  return gasm_->TaggedEqual(tag, UndefinedValue());
+}
+
+Node* WasmGraphBuilder::LoadJSTag() {
+  Node* context =
+      LOAD_INSTANCE_FIELD(NativeContext, MachineType::TaggedPointer());
+  Node* tag_obj =
+      gasm_->Load(MachineType::TaggedPointer(), context,
+                  NativeContext::SlotOffset(Context::WASM_JS_TAG_INDEX));
+  return gasm_->Load(MachineType::TaggedPointer(), tag_obj,
+                     wasm::ObjectAccess::ToTagged(WasmTagObject::kTagOffset));
+}
+
 Node* WasmGraphBuilder::ExceptionTagEqual(Node* caught_tag,
                                           Node* expected_tag) {
   return gasm_->WordEqual(caught_tag, expected_tag);
@@ -5504,6 +5518,24 @@ void WasmGraphBuilder::ManagedObjectInstanceCheck(Node* object,
                         BranchHint::kTrue);
 }
 
+void WasmGraphBuilder::StringCheck(Node* object, bool object_can_be_null,
+                                   Callbacks callbacks, bool null_succeeds) {
+  if (object_can_be_null) {
+    if (null_succeeds) {
+      callbacks.succeed_if(IsNull(object, wasm::kWasmAnyRef),
+                           BranchHint::kFalse);
+    } else {
+      // The {IsDataRefMap} check below will fail for {null} anyway.
+    }
+  }
+  callbacks.fail_if(gasm_->IsSmi(object), BranchHint::kFalse);
+  Node* map = gasm_->LoadMap(object);
+  Node* instance_type = gasm_->LoadInstanceType(map);
+  Node* check = gasm_->Uint32LessThan(
+      instance_type, gasm_->Uint32Constant(FIRST_NONSTRING_TYPE));
+  callbacks.fail_if_not(check, BranchHint::kTrue);
+}
+
 void WasmGraphBuilder::BrOnCastAbs(
     Node** match_control, Node** match_effect, Node** no_match_control,
     Node** no_match_effect, std::function<void(Callbacks)> type_checker) {
@@ -5559,6 +5591,8 @@ Node* WasmGraphBuilder::RefTestAbstract(Node* object, wasm::HeapType type,
       return RefIsStruct(object, is_nullable, null_succeeds);
     case wasm::HeapType::kArray:
       return RefIsArray(object, is_nullable, null_succeeds);
+    case wasm::HeapType::kString:
+      return RefIsString(object, is_nullable, null_succeeds);
     case wasm::HeapType::kNone:
     case wasm::HeapType::kNoExtern:
     case wasm::HeapType::kNoFunc:
@@ -5592,6 +5626,8 @@ Node* WasmGraphBuilder::RefCastAbstract(Node* object, wasm::HeapType type,
       return RefAsStruct(object, is_nullable, position, null_succeeds);
     case wasm::HeapType::kArray:
       return RefAsArray(object, is_nullable, position, null_succeeds);
+    case wasm::HeapType::kString:
+      return RefAsString(object, is_nullable, position, null_succeeds);
     case wasm::HeapType::kNone:
     case wasm::HeapType::kNoExtern:
     case wasm::HeapType::kNoFunc: {
@@ -5778,6 +5814,40 @@ void WasmGraphBuilder::BrOnI31(Node* object, Node* /* rtt */,
                 }
                 callbacks.fail_if_not(gasm_->IsSmi(object), BranchHint::kTrue);
               });
+}
+
+Node* WasmGraphBuilder::RefIsString(Node* object, bool object_can_be_null,
+                                    bool null_succeeds) {
+  auto done = gasm_->MakeLabel(MachineRepresentation::kWord32);
+  StringCheck(object, object_can_be_null, TestCallbacks(&done), null_succeeds);
+  gasm_->Goto(&done, Int32Constant(1));
+  gasm_->Bind(&done);
+  return done.PhiAt(0);
+}
+
+Node* WasmGraphBuilder::RefAsString(Node* object, bool object_can_be_null,
+                                    wasm::WasmCodePosition position,
+                                    bool null_succeeds) {
+  auto done = gasm_->MakeLabel();
+  StringCheck(object, object_can_be_null, CastCallbacks(&done, position),
+              null_succeeds);
+  gasm_->Goto(&done);
+  gasm_->Bind(&done);
+  return object;
+}
+
+void WasmGraphBuilder::BrOnString(Node* object, Node* /*rtt*/,
+                                  WasmTypeCheckConfig config,
+                                  Node** match_control, Node** match_effect,
+                                  Node** no_match_control,
+                                  Node** no_match_effect) {
+  bool null_succeeds = config.to.is_nullable();
+  BrOnCastAbs(
+      match_control, match_effect, no_match_control, no_match_effect,
+      [this, config, object, null_succeeds](Callbacks callbacks) -> void {
+        return StringCheck(object, config.from.is_nullable(), callbacks,
+                           null_succeeds);
+      });
 }
 
 Node* WasmGraphBuilder::TypeGuard(Node* value, wasm::ValueType type) {
@@ -6578,7 +6648,8 @@ Node* WasmGraphBuilder::WellKnown_StringIndexOf(
 }
 
 Node* WasmGraphBuilder::WellKnown_StringToLocaleLowerCaseStringref(
-    Node* string, Node* locale, CheckForNull string_null_check) {
+    int func_index, Node* string, Node* locale,
+    CheckForNull string_null_check) {
 #if V8_INTL_SUPPORT
   if (string_null_check == kWithNullCheck) {
     // We can let the builtin throw the exception, but it only checks for
@@ -6588,18 +6659,15 @@ Node* WasmGraphBuilder::WellKnown_StringToLocaleLowerCaseStringref(
     string = gasm_->WasmExternExternalize(string);
   }
   int param_count = 2;  // String, locale.
-  CallDescriptor* call_descriptor = Linkage::GetJSBuiltinCallDescriptor(
-      zone_, param_count, Operator::kNoDeopt | Operator::kNoWrite);
-  // TODO(jkummerow): This ends up leaving the Smi-tagged builtin ID in the
-  // "function" frame slot. That won't work for other builtins which expect
-  // that slot to contain an actual function; so when generalizing this
-  // technique to other/all builtins we'll have to find another solution.
-  Node* call_target = gasm_->GetBuiltinPointerTarget(
-      Builtin::kStringPrototypeToLocaleLowerCase);
-  Node* context =
-      LOAD_INSTANCE_FIELD(NativeContext, MachineType::TaggedPointer());
+  CallDescriptor* call_descriptor = Linkage::GetJSCallDescriptor(
+      zone_, false, param_count, CallDescriptor::kCanUseRoots,
+      Operator::kNoDeopt | Operator::kNoWrite);
+  Node* callees_array =
+      LOAD_INSTANCE_FIELD(WellKnownImports, MachineType::TaggedPointer());
+  Node* callee = gasm_->LoadFixedArrayElementPtr(callees_array, func_index);
+  Node* context = gasm_->LoadContextFromJSFunction(callee);
   BuildModifyThreadInWasmFlag(false);
-  Node* result = gasm_->Call(call_descriptor, call_target, string, locale,
+  Node* result = gasm_->Call(call_descriptor, callee, string, locale,
                              UndefinedValue(),                   // new.target
                              gasm_->Int32Constant(param_count),  // argc
                              context);                           // context

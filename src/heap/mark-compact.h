@@ -266,8 +266,6 @@ class MarkCompactCollector final : public CollectorBase {
   // Returns whether compaction is running.
   bool StartCompaction(StartCompactionMode mode);
 
-  void AbortCompaction();
-
   void StartMarking() final;
 
   static inline bool IsOnEvacuationCandidate(Object obj) {
@@ -441,6 +439,11 @@ class MarkCompactCollector final : public CollectorBase {
   // Clears bytecode arrays / baseline code that have not been executed for
   // multiple collections.
   void ProcessOldCodeCandidates();
+
+  bool ProcessOldBytecodeSFI(SharedFunctionInfo flushing_candidate);
+  bool ProcessOldBaselineSFI(SharedFunctionInfo flushing_candidate);
+  void FlushSFI(SharedFunctionInfo sfi, bool bytecode_already_decompiled);
+
   void ProcessFlushedBaselineCandidates();
 
   // Resets any JSFunctions which have had their bytecode flushed.

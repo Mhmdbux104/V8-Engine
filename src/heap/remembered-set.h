@@ -13,6 +13,7 @@
 #include "src/common/globals.h"
 #include "src/heap/base/worklist.h"
 #include "src/heap/heap.h"
+#include "src/heap/memory-chunk-layout.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/paged-spaces.h"
 #include "src/heap/slot-set.h"
@@ -83,17 +84,6 @@ class RememberedSetOperations {
           SlotSet::KEEP_EMPTY_BUCKETS);
     }
   }
-
-  // Iterates over all old generation memory chunks.
-  // The callback should take (MemoryChunk* chunk) and return void.
-  template <typename Callback>
-  static void IterateOldMemoryChunks(Heap* heap, Callback callback) {
-    OldGenerationMemoryChunkIterator it(heap);
-    MemoryChunk* chunk;
-    while ((chunk = it.next()) != nullptr) {
-      callback(chunk);
-    }
-  }
 };
 
 template <RememberedSetType type>
@@ -106,22 +96,9 @@ class RememberedSet : public AllStatic {
     DCHECK(chunk->Contains(slot_addr));
     SlotSet* slot_set = chunk->slot_set<type, access_mode>();
     if (slot_set == nullptr) {
-      slot_set = chunk->AllocateSlotSet<type>();
+      slot_set = chunk->AllocateSlotSet(type);
     }
     RememberedSetOperations::Insert<access_mode>(slot_set, chunk, slot_addr);
-  }
-
-  // Given a page and a slot set, this function merges the slot set to the set
-  // of the page. |other_slot_set| should not be used after calling this method.
-  static void MergeAndDelete(MemoryChunk* chunk, SlotSet* other_slot_set) {
-    static_assert(type == RememberedSetType::OLD_TO_NEW);
-    SlotSet* slot_set = chunk->slot_set<type, AccessMode::NON_ATOMIC>();
-    if (slot_set == nullptr) {
-      chunk->set_slot_set<RememberedSetType::OLD_TO_NEW>(other_slot_set);
-      return;
-    }
-    slot_set->Merge(other_slot_set, chunk->buckets());
-    SlotSet::Delete(other_slot_set, chunk->buckets());
   }
 
   // Given a page and a slot in that page, this function returns true if
@@ -204,21 +181,13 @@ class RememberedSet : public AllStatic {
     return slots;
   }
 
-  static void FreeEmptyBuckets(MemoryChunk* chunk) {
-    DCHECK(type == OLD_TO_NEW);
-    SlotSet* slot_set = chunk->slot_set<type>();
-    if (slot_set != nullptr && slot_set->FreeEmptyBuckets(chunk->buckets())) {
-      chunk->ReleaseSlotSet<type>();
-    }
-  }
-
   static bool CheckPossiblyEmptyBuckets(MemoryChunk* chunk) {
     DCHECK(type == OLD_TO_NEW || type == OLD_TO_NEW_BACKGROUND);
     SlotSet* slot_set = chunk->slot_set<type, AccessMode::NON_ATOMIC>();
     if (slot_set != nullptr &&
         slot_set->CheckPossiblyEmptyBuckets(chunk->buckets(),
                                             chunk->possibly_empty_buckets())) {
-      chunk->ReleaseSlotSet<type>();
+      chunk->ReleaseSlotSet(type);
       return true;
     }
 
@@ -231,7 +200,7 @@ class RememberedSet : public AllStatic {
                           uint32_t offset) {
     TypedSlotSet* slot_set = memory_chunk->typed_slot_set<type>();
     if (slot_set == nullptr) {
-      slot_set = memory_chunk->AllocateTypedSlotSet<type>();
+      slot_set = memory_chunk->AllocateTypedSlotSet(type);
     }
     slot_set->Insert(slot_type, offset);
   }
@@ -241,7 +210,7 @@ class RememberedSet : public AllStatic {
     if (slot_set == nullptr) {
       CodePageHeaderModificationScope header_modification_scope(
           "Allocating a typed slot set requires header write permissions.");
-      slot_set = page->AllocateTypedSlotSet<type>();
+      slot_set = page->AllocateTypedSlotSet(type);
     }
     slot_set->Merge(other.get());
   }
@@ -270,7 +239,7 @@ class RememberedSet : public AllStatic {
       int new_count =
           slot_set->Iterate(callback, TypedSlotSet::KEEP_EMPTY_CHUNKS);
       if (new_count == 0) {
-        chunk->ReleaseTypedSlotSet<type>();
+        chunk->ReleaseTypedSlotSet(type);
       }
     }
   }
@@ -281,9 +250,9 @@ class RememberedSet : public AllStatic {
     OldGenerationMemoryChunkIterator it(heap);
     MemoryChunk* chunk;
     while ((chunk = it.next()) != nullptr) {
-      chunk->ReleaseSlotSet<OLD_TO_OLD>();
-      chunk->ReleaseSlotSet<OLD_TO_CODE>();
-      chunk->ReleaseTypedSlotSet<OLD_TO_OLD>();
+      chunk->ReleaseSlotSet(OLD_TO_OLD);
+      chunk->ReleaseSlotSet(OLD_TO_CODE);
+      chunk->ReleaseTypedSlotSet(OLD_TO_OLD);
     }
   }
 };

@@ -87,7 +87,7 @@ struct WordOperationTyper {
   // element either by increasing the 'to' or decreasing the 'from' of the
   // range, whichever leads to a smaller range.
   static std::pair<word_t, word_t> MakeRange(
-      const base::Vector<const word_t>& elements) {
+      base::Vector<const word_t> elements) {
     DCHECK(!elements.empty());
     DCHECK(detail::is_unique_and_sorted(elements));
     if (elements[elements.size() - 1] - elements[0] <= max / 2) {
@@ -267,21 +267,15 @@ struct WordOperationTyper {
   static type_t WidenMaximal(const type_t& old_type, const type_t& new_type,
                              Zone* zone) {
     if (new_type.is_any()) return new_type;
+    if (old_type.is_wrapping() || new_type.is_wrapping()) return type_t::Any();
 
-    if (old_type.is_wrapping()) {
-      DCHECK(new_type.is_wrapping());
-      return type_t::Any();
-    } else if (new_type.is_wrapping()) {
-      return type_t::Any();
-    } else {
-      word_t result_from = new_type.unsigned_min();
-      if (result_from < old_type.unsigned_min()) result_from = 0;
-      word_t result_to = new_type.unsigned_max();
-      if (result_to > old_type.unsigned_max()) {
-        result_to = std::numeric_limits<word_t>::max();
-      }
-      return type_t::Range(result_from, result_to, zone);
+    word_t result_from = new_type.unsigned_min();
+    if (result_from < old_type.unsigned_min()) result_from = 0;
+    word_t result_to = new_type.unsigned_max();
+    if (result_to > old_type.unsigned_max()) {
+      result_to = std::numeric_limits<word_t>::max();
     }
+    return type_t::Range(result_from, result_to, zone);
   }
 
   // Performs exponential widening, which means that the number of values
@@ -429,6 +423,10 @@ struct FloatOperationTyper {
     if (base::erase_if(elements, [](float_t v) { return IsMinusZero(v); }) >
         0) {
       special_values |= type_t::kMinusZero;
+    }
+    if (elements.empty()) {
+      DCHECK_NE(0, special_values);
+      return type_t::OnlySpecialValues(special_values);
     }
     return type_t::Set(elements, special_values, zone);
   }
@@ -906,7 +904,7 @@ struct FloatOperationTyper {
     // Precise checks for when the result can be -0 is difficult, because of
     // large (negative) exponents. To be safe we add -0 whenever the left hand
     // side can be negative. We might refine this when necessary.
-    bool maybe_minus_zero = l.max() < 0.0 || l.has_minus_zero();
+    bool maybe_minus_zero = l.min() < 0.0 || l.has_minus_zero();
     uint32_t special_values = (maybe_nan ? type_t::kNaN : 0) |
                               (maybe_minus_zero ? type_t::kMinusZero : 0) |
                               l.special_values();

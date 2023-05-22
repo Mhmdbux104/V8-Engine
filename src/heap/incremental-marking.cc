@@ -232,7 +232,7 @@ void IncrementalMarking::MarkRoots() {
 
     std::vector<PageMarkingItem> marking_items;
 
-    RememberedSetOperations::IterateOldMemoryChunks(
+    OldGenerationMemoryChunkIterator::ForAll(
         heap(), [&marking_items](MemoryChunk* chunk) {
           if (chunk->slot_set<OLD_TO_NEW>() ||
               chunk->slot_set<OLD_TO_NEW_BACKGROUND>()) {
@@ -311,8 +311,6 @@ void IncrementalMarking::StartMarkingMajor() {
   MarkingBarrier::ActivateAll(heap(), is_compacting_,
                               MarkingBarrierType::kMajor);
   isolate()->traced_handles()->SetIsMarking(true);
-
-  isolate()->compilation_cache()->MarkCompactPrologue();
 
   StartBlackAllocation();
 

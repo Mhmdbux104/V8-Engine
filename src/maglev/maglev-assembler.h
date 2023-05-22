@@ -177,8 +177,8 @@ class MaglevAssembler : public MacroAssembler {
                           Label* char_code_fits_one_byte, Register result,
                           Register char_code, Register scratch);
 
-  void ToBoolean(Register value, ZoneLabelRef is_true, ZoneLabelRef is_false,
-                 bool fallthrough_when_true);
+  void ToBoolean(Register value, CheckType check_type, ZoneLabelRef is_true,
+                 ZoneLabelRef is_false, bool fallthrough_when_true);
   void TestTypeOf(Register object,
                   interpreter::TestTypeOfFlags::LiteralFlag literal,
                   Label* if_true, Label::Distance true_distance,
@@ -314,6 +314,7 @@ class MaglevAssembler : public MacroAssembler {
   inline void SmiToDouble(DoubleRegister result, Register smi);
 
   void StringLength(Register result, Register string);
+  void FunctionLength(Register result, Register function);
 
   // The registers WriteBarrierDescriptor::ObjectRegister and
   // WriteBarrierDescriptor::SlotAddressRegister can be clobbered.
@@ -358,6 +359,10 @@ class MaglevAssembler : public MacroAssembler {
   }
   MaglevCompilationInfo* compilation_info() const {
     return code_gen_state()->compilation_info();
+  }
+
+  ScratchRegisterScope* scratch_register_scope() const {
+    return scratch_register_scope_;
   }
 
  private:

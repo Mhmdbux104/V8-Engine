@@ -571,15 +571,9 @@ Handle<NativeContext> GetAccessorContext(
   base::Optional<NativeContext> maybe_context =
       call_optimization.GetAccessorContext(holder_map);
 
-  if (maybe_context.has_value()) {
-    return handle(maybe_context.value(), isolate);
-  }
-
-  // This happens when the holder is a JSFunction with a
-  // |native_context_index_symbol| property containing index of the
-  // respective constructor function that's supposed to be taken the
-  // current native context. See InstallWithIntrinsicDefaultProto().
-  return isolate->native_context();
+  // Holders which are remote objects are not expected in the IC system.
+  CHECK(maybe_context.has_value());
+  return handle(maybe_context.value(), isolate);
 }
 
 }  // namespace
@@ -696,8 +690,12 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
   int number_of_valid_maps =
       number_of_maps - deprecated_maps - (handler_to_overwrite != -1);
 
-  if (number_of_valid_maps >= v8_flags.max_valid_polymorphic_map_count)
+  if (number_of_valid_maps >= v8_flags.max_valid_polymorphic_map_count) {
     return false;
+  }
+  if (deprecated_maps >= v8_flags.max_valid_polymorphic_map_count) {
+    return false;
+  }
   if (number_of_maps == 0 && state() != MONOMORPHIC && state() != POLYMORPHIC) {
     return false;
   }

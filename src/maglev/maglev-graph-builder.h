@@ -359,11 +359,13 @@ class MaglevGraphBuilder {
   class CallSpeculationScope;
   class LazyDeoptFrameScope;
 
-  bool CheckStaticType(ValueNode* node, NodeType type);
-  bool CheckType(ValueNode* node, NodeType type);
+  bool CheckStaticType(ValueNode* node, NodeType type, NodeType* old = nullptr);
+  bool CheckType(ValueNode* node, NodeType type, NodeType* old = nullptr);
   bool EnsureType(ValueNode* node, NodeType type, NodeType* old = nullptr);
+  void SetKnownType(ValueNode* node, NodeType type);
   void SetKnownValue(ValueNode* node, compiler::ObjectRef constant);
   bool ShouldEmitInterruptBudgetChecks() {
+    if (is_inline()) return false;
     return v8_flags.force_emit_interrupt_budget_checks || v8_flags.turbofan;
   }
   bool MaglevIsTopTier() const { return !v8_flags.turbofan && v8_flags.maglev; }
@@ -1400,7 +1402,8 @@ class MaglevGraphBuilder {
   ValueNode* GetConvertReceiver(compiler::SharedFunctionInfoRef shared,
                                 const CallArguments& args);
 
-  compiler::OptionalHeapObjectRef TryGetConstant(ValueNode* node);
+  compiler::OptionalHeapObjectRef TryGetConstant(
+      ValueNode* node, ValueNode** constant_node = nullptr);
 
   template <typename LoadNode>
   ReduceResult TryBuildLoadDataView(const CallArguments& args,
@@ -1491,11 +1494,9 @@ class MaglevGraphBuilder {
       compiler::OptionalFeedbackVectorRef feedback_vector, CallArguments& args,
       const compiler::FeedbackSource& feedback_source);
   ValueNode* BuildGenericCall(ValueNode* target, Call::TargetType target_type,
-                              const CallArguments& args,
-                              const compiler::FeedbackSource& feedback_source =
-                                  compiler::FeedbackSource());
+                              const CallArguments& args);
   ReduceResult ReduceCall(
-      compiler::ObjectRef target, CallArguments& args,
+      compiler::JSFunctionRef target, CallArguments& args,
       const compiler::FeedbackSource& feedback_source =
           compiler::FeedbackSource(),
       SpeculationMode speculation_mode = SpeculationMode::kDisallowSpeculation);
@@ -1514,7 +1515,10 @@ class MaglevGraphBuilder {
       CallArguments& args, const compiler::FeedbackSource& feedback_source,
       SpeculationMode speculation_mode);
   void BuildCall(ValueNode* target_node, CallArguments& args,
-                 compiler::FeedbackSource& feedback_source);
+                 const compiler::FeedbackSource& feedback_source,
+                 SpeculationMode speculation_mode);
+  void BuildCallWithFeedback(ValueNode* target_node, CallArguments& args,
+                             const compiler::FeedbackSource& feedback_source);
   void BuildCallFromRegisterList(ConvertReceiverMode receiver_mode);
   void BuildCallFromRegisters(int argc_count,
                               ConvertReceiverMode receiver_mode);
@@ -1640,8 +1644,8 @@ class MaglevGraphBuilder {
       KeyedAccessLoadMode load_mode);
   ReduceResult TryBuildElementStoreOnJSArrayOrJSObject(
       ValueNode* object, ValueNode* index_object, ValueNode* value,
-      const base::Vector<const compiler::MapRef>& maps, ElementsKind kind,
-      KeyedAccessStoreMode store_mode);
+      base::Vector<const compiler::MapRef> maps, ElementsKind kind,
+      const compiler::KeyedAccessMode& keyed_mode);
   ReduceResult TryBuildElementAccessOnJSArrayOrJSObject(
       ValueNode* object, ValueNode* index,
       const compiler::ElementAccessInfo& access_info,
@@ -1746,7 +1750,8 @@ class MaglevGraphBuilder {
   void VisitBinarySmiOperation();
 
   base::Optional<int> TryFindNextBranch();
-  template <typename BranchControlNodeT, typename... Args>
+  template <typename BranchControlNodeT, bool init_flip = false,
+            typename... Args>
   bool TryBuildBranchFor(std::initializer_list<ValueNode*> control_inputs,
                          Args&&... args);
 
@@ -1768,8 +1773,8 @@ class MaglevGraphBuilder {
   void BuildBranchIfNull(ValueNode* node, JumpType jump_type);
   void BuildBranchIfUndefined(ValueNode* node, JumpType jump_type);
   void BuildBranchIfToBooleanTrue(ValueNode* node, JumpType jump_type);
-  ValueNode* BuildToBoolean(ValueNode* node);
-  ValueNode* BuildToBooleanLogicalNot(ValueNode* node);
+  void BuildToBoolean(ValueNode* node);
+  void BuildToBooleanLogicalNot(ValueNode* node);
   BasicBlock* BuildSpecializedBranchIfCompareNode(ValueNode* node,
                                                   BasicBlockRef* true_target,
                                                   BasicBlockRef* false_target);

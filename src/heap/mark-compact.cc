@@ -110,7 +110,7 @@ class MarkingVerifier : public ObjectVisitorWithCageBases, public RootVisitor {
   virtual void VerifyMap(Map map) = 0;
   virtual void VerifyPointers(ObjectSlot start, ObjectSlot end) = 0;
   virtual void VerifyPointers(MaybeObjectSlot start, MaybeObjectSlot end) = 0;
-  virtual void VerifyCodePointer(CodeObjectSlot slot) = 0;
+  virtual void VerifyCodePointer(InstructionStreamSlot slot) = 0;
   virtual void VerifyRootPointers(FullObjectSlot start, FullObjectSlot end) = 0;
 
   virtual bool IsMarked(HeapObject object) = 0;
@@ -125,7 +125,8 @@ class MarkingVerifier : public ObjectVisitorWithCageBases, public RootVisitor {
     VerifyPointers(start, end);
   }
 
-  void VisitCodePointer(Code host, CodeObjectSlot slot) override {
+  void VisitInstructionStreamPointer(Code host,
+                                     InstructionStreamSlot slot) override {
     VerifyCodePointer(slot);
   }
 
@@ -252,7 +253,7 @@ class FullMarkingVerifier : public MarkingVerifier {
     VerifyPointersImpl(start, end);
   }
 
-  void VerifyCodePointer(CodeObjectSlot slot) override {
+  void VerifyCodePointer(InstructionStreamSlot slot) override {
     Object maybe_code = slot.load(code_cage_base());
     HeapObject code;
     // The slot might contain smi during Code creation, so skip it.
@@ -418,7 +419,6 @@ MarkCompactCollector::~MarkCompactCollector() = default;
 void MarkCompactCollector::SetUp() {}
 
 void MarkCompactCollector::TearDown() {
-  AbortCompaction();
   if (heap()->incremental_marking()->IsMajorMarking()) {
     local_marking_worklists()->Publish();
     heap()->main_thread_local_heap()->marking_barrier()->PublishIfNeeded();
@@ -520,6 +520,12 @@ void MarkCompactCollector::StartMarking() {
       heap_, epoch(), code_flush_mode(), heap_->cpp_heap(),
       heap_->ShouldCurrentGCKeepAgesUnchanged(),
       heap_->tracer()->CodeFlushingIncrease());
+  // This method evicts SFIs with flushed bytecode from the cache before
+  // iterating the compilation cache as part of the root set. SFIs that get
+  // flushed in this GC cycle will get evicted out of the cache in the next GC
+  // cycle. The SFI will remain in the cache until then and may remain in the
+  // cache even longer in case the SFI is re-compiled.
+  isolate()->compilation_cache()->MarkCompactPrologue();
 // Marking bits are cleared by the sweeper.
 #ifdef VERIFY_HEAP
   if (v8_flags.verify_heap) {
@@ -792,23 +798,6 @@ void MarkCompactCollector::CollectEvacuationCandidates(PagedSpace* space) {
                  space->name(), reduce_memory, candidate_count,
                  total_live_bytes / KB);
   }
-}
-
-void MarkCompactCollector::AbortCompaction() {
-  if (compacting_) {
-    CodePageHeaderModificationScope rwx_write_scope(
-        "Changing Code page flags and remembered sets require "
-        "write access "
-        "to the page header");
-    RememberedSet<OLD_TO_OLD>::ClearAll(heap());
-    RememberedSet<OLD_TO_CODE>::ClearAll(heap());
-    for (Page* p : evacuation_candidates_) {
-      p->ClearEvacuationCandidate();
-    }
-    compacting_ = false;
-    evacuation_candidates_.clear();
-  }
-  DCHECK(evacuation_candidates_.empty());
 }
 
 void MarkCompactCollector::Prepare() {
@@ -1089,7 +1078,8 @@ class MarkCompactCollector::CustomRootBodyMarkingVisitor final
     }
   }
 
-  void VisitCodePointer(Code host, CodeObjectSlot slot) override {
+  void VisitInstructionStreamPointer(Code host,
+                                     InstructionStreamSlot slot) override {
     MarkObject(host, slot.load(code_cage_base()));
   }
 
@@ -1151,7 +1141,8 @@ class MarkCompactCollector::SharedHeapObjectVisitor final
     }
   }
 
-  void VisitCodePointer(Code host, CodeObjectSlot slot) override {
+  void VisitInstructionStreamPointer(Code host,
+                                     InstructionStreamSlot slot) override {
     UNREACHABLE();
   }
 
@@ -1312,7 +1303,8 @@ class MarkExternalPointerFromExternalStringTable : public RootVisitor {
                        MaybeObjectSlot end) override {
       UNREACHABLE();
     }
-    void VisitCodePointer(Code host, CodeObjectSlot slot) override {
+    void VisitInstructionStreamPointer(Code host,
+                                       InstructionStreamSlot slot) override {
       UNREACHABLE();
     }
     void VisitCodeTarget(InstructionStream host, RelocInfo* rinfo) override {
@@ -1406,7 +1398,8 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
     }
   }
 
-  inline void VisitCodePointer(Code host, CodeObjectSlot slot) final {
+  inline void VisitInstructionStreamPointer(Code host,
+                                            InstructionStreamSlot slot) final {
     // This code is similar to the implementation of VisitPointer() modulo
     // new kind of slot.
     DCHECK(!HasWeakHeapObjectTag(slot.load(code_cage_base())));
@@ -1418,14 +1411,6 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
                              ObjectSlot value) override {
     DCHECK(host.IsEphemeronHashTable());
     DCHECK(!Heap::InYoungGeneration(host));
-
-    if (v8_flags.minor_mc) {
-      // Minor MC lacks support for specialized generational ephemeron barriers.
-      // The regular write barrier works as well but keeps more memory alive.
-      // TODO(v8:12612): Add support to MinorMC.
-      ObjectVisitorWithCageBases::VisitEphemeron(host, index, key, value);
-      return;
-    }
 
     VisitPointer(host, value);
 
@@ -2928,7 +2913,6 @@ void MarkCompactCollector::ClearNonLiveReferences() {
   PROFILE(heap()->isolate(), WeakCodeClearEvent());
 
   MarkDependentCodeForDeoptimization();
-  Deoptimizer::DeoptimizeMarkedCode(heap()->isolate());
 
 #ifdef V8_ENABLE_SANDBOX
   {
@@ -3087,75 +3071,14 @@ void MarkCompactCollector::ProcessOldCodeCandidates() {
   int number_of_flushed_sfis = 0;
   while (local_weak_objects()->code_flushing_candidates_local.Pop(
       &flushing_candidate)) {
-    Code baseline_code;
-    InstructionStream baseline_istream;
-    HeapObject baseline_bytecode_or_interpreter_data;
+    bool is_bytecode_live;
     if (v8_flags.flush_baseline_code && flushing_candidate.HasBaselineCode()) {
-      baseline_code =
-          Code::cast(flushing_candidate.function_data(kAcquireLoad));
-      // Safe to do a relaxed load here since the Code was acquire-loaded.
-      baseline_istream = baseline_code.instruction_stream(
-          baseline_code.code_cage_base(), kRelaxedLoad);
-      baseline_bytecode_or_interpreter_data =
-          baseline_code.bytecode_or_interpreter_data();
-    }
-    // During flushing a BytecodeArray is transformed into an UncompiledData in
-    // place. Seeing an UncompiledData here implies that another
-    // SharedFunctionInfo had a reference to the same BytecodeArray and flushed
-    // it before processing this candidate. This can happen when using
-    // CloneSharedFunctionInfo().
-    bool bytecode_already_decompiled =
-        flushing_candidate.function_data(isolate(), kAcquireLoad)
-            .IsUncompiledData(isolate()) ||
-        (!baseline_istream.is_null() &&
-         baseline_bytecode_or_interpreter_data.IsUncompiledData(isolate()));
-    bool is_bytecode_live = !bytecode_already_decompiled &&
-                            non_atomic_marking_state()->IsMarked(
-                                flushing_candidate.GetBytecodeArray(isolate()));
-    if (!baseline_istream.is_null()) {
-      if (non_atomic_marking_state()->IsMarked(baseline_istream)) {
-        // Currently baseline code holds bytecode array strongly and it is
-        // always ensured that bytecode is live if baseline code is live. Hence
-        // baseline code can safely load bytecode array without any additional
-        // checks. In future if this changes we need to update these checks to
-        // flush code if the bytecode is not live and also update baseline code
-        // to bailout if there is no bytecode.
-        DCHECK(is_bytecode_live);
-
-        // Regardless of whether the Code is a Code or
-        // the InstructionStream itself, if the InstructionStream is live then
-        // the Code has to be live and will have been marked via
-        // the owning JSFunction.
-        DCHECK(non_atomic_marking_state()->IsMarked(baseline_code));
-      } else if (is_bytecode_live || bytecode_already_decompiled) {
-        // Reset the function_data field to the BytecodeArray, InterpreterData,
-        // or UncompiledData found on the baseline code. We can skip this step
-        // if the BytecodeArray is not live and not already decompiled, because
-        // FlushBytecodeFromSFI below will set the function_data field.
-        flushing_candidate.set_function_data(
-            baseline_bytecode_or_interpreter_data, kReleaseStore);
-      }
+      is_bytecode_live = ProcessOldBaselineSFI(flushing_candidate);
+    } else {
+      is_bytecode_live = ProcessOldBytecodeSFI(flushing_candidate);
     }
 
-    if (!is_bytecode_live) {
-      // If baseline code flushing is disabled we should only flush bytecode
-      // from functions that don't have baseline data.
-      DCHECK(v8_flags.flush_baseline_code ||
-             !flushing_candidate.HasBaselineCode());
-
-      if (bytecode_already_decompiled) {
-        flushing_candidate.DiscardCompiledMetadata(
-            isolate(),
-            [](HeapObject object, ObjectSlot slot, HeapObject target) {
-              RecordSlot(object, slot, target);
-            });
-      } else {
-        // If the BytecodeArray is dead, flush it, which will replace the field
-        // with an uncompiled data object.
-        FlushBytecodeFromSFI(flushing_candidate);
-      }
-      number_of_flushed_sfis++;
-    }
+    if (!is_bytecode_live) number_of_flushed_sfis++;
 
     // Now record the slot, which has either been updated to an uncompiled data,
     // Baseline code or BytecodeArray which is still alive.
@@ -3167,6 +3090,96 @@ void MarkCompactCollector::ProcessOldCodeCandidates() {
   if (v8_flags.trace_flush_code) {
     PrintIsolate(isolate(), "%d flushed SharedFunctionInfo(s)\n",
                  number_of_flushed_sfis);
+  }
+}
+
+bool MarkCompactCollector::ProcessOldBytecodeSFI(
+    SharedFunctionInfo flushing_candidate) {
+  // During flushing a BytecodeArray is transformed into an UncompiledData
+  // in place. Seeing an UncompiledData here implies that another
+  // SharedFunctionInfo had a reference to the same BytecodeArray and
+  // flushed it before processing this candidate. This can happen when using
+  // CloneSharedFunctionInfo().
+  const bool bytecode_already_decompiled =
+      flushing_candidate.function_data(isolate(), kAcquireLoad)
+          .IsUncompiledData(isolate());
+  const bool is_bytecode_live =
+      !bytecode_already_decompiled &&
+      non_atomic_marking_state()->IsMarked(
+          flushing_candidate.GetBytecodeArray(isolate()));
+
+  if (!is_bytecode_live) {
+    FlushSFI(flushing_candidate, bytecode_already_decompiled);
+  }
+  return is_bytecode_live;
+}
+
+bool MarkCompactCollector::ProcessOldBaselineSFI(
+    SharedFunctionInfo flushing_candidate) {
+  Code baseline_code =
+      Code::cast(flushing_candidate.function_data(kAcquireLoad));
+  // Safe to do a relaxed load here since the Code was acquire-loaded.
+  InstructionStream baseline_istream = baseline_code.instruction_stream(
+      baseline_code.code_cage_base(), kRelaxedLoad);
+  HeapObject baseline_bytecode_or_interpreter_data =
+      baseline_code.bytecode_or_interpreter_data();
+
+  // During flushing a BytecodeArray is transformed into an UncompiledData
+  // in place. Seeing an UncompiledData here implies that another
+  // SharedFunctionInfo had a reference to the same BytecodeArray and
+  // flushed it before processing this candidate. This can happen when using
+  // CloneSharedFunctionInfo().
+  const bool bytecode_already_decompiled =
+      baseline_bytecode_or_interpreter_data.IsUncompiledData(isolate());
+  const bool is_bytecode_live =
+      !bytecode_already_decompiled &&
+      non_atomic_marking_state()->IsMarked(
+          flushing_candidate.GetBytecodeArray(isolate()));
+
+  if (non_atomic_marking_state()->IsMarked(baseline_istream)) {
+    // Currently baseline code holds bytecode array strongly and it is
+    // always ensured that bytecode is live if baseline code is live. Hence
+    // baseline code can safely load bytecode array without any additional
+    // checks. In future if this changes we need to update these checks to
+    // flush code if the bytecode is not live and also update baseline code
+    // to bailout if there is no bytecode.
+    DCHECK(is_bytecode_live);
+
+    // Regardless of whether the Code is a Code or
+    // the InstructionStream itself, if the InstructionStream is live then
+    // the Code has to be live and will have been marked via
+    // the owning JSFunction.
+    DCHECK(non_atomic_marking_state()->IsMarked(baseline_code));
+  } else if (is_bytecode_live || bytecode_already_decompiled) {
+    // Reset the function_data field to the BytecodeArray, InterpreterData,
+    // or UncompiledData found on the baseline code. We can skip this step
+    // if the BytecodeArray is not live and not already decompiled, because
+    // FlushBytecodeFromSFI below will set the function_data field.
+    flushing_candidate.set_function_data(baseline_bytecode_or_interpreter_data,
+                                         kReleaseStore);
+  }
+
+  if (!is_bytecode_live) {
+    FlushSFI(flushing_candidate, bytecode_already_decompiled);
+  }
+  return is_bytecode_live;
+}
+
+void MarkCompactCollector::FlushSFI(SharedFunctionInfo sfi,
+                                    bool bytecode_already_decompiled) {
+  // If baseline code flushing is disabled we should only flush bytecode
+  // from functions that don't have baseline data.
+  DCHECK(v8_flags.flush_baseline_code || !sfi.HasBaselineCode());
+
+  if (bytecode_already_decompiled) {
+    sfi.DiscardCompiledMetadata(
+        isolate(), [](HeapObject object, ObjectSlot slot, HeapObject target) {
+          RecordSlot(object, slot, target);
+        });
+  } else {
+    // If the BytecodeArray is dead, flush it, which will replace the field
+    // with an uncompiled data object.
+    FlushBytecodeFromSFI(sfi);
   }
 }
 
@@ -3664,7 +3677,7 @@ MaybeObject MakeSlotValue<FullMaybeObjectSlot, HeapObjectReferenceType::STRONG>(
 
 #ifdef V8_EXTERNAL_CODE_SPACE
 template <>
-Object MakeSlotValue<CodeObjectSlot, HeapObjectReferenceType::STRONG>(
+Object MakeSlotValue<InstructionStreamSlot, HeapObjectReferenceType::STRONG>(
     HeapObject heap_object) {
   return heap_object;
 }
@@ -3685,9 +3698,9 @@ static inline void UpdateSlot(PtrComprCageBase cage_base, TSlot slot,
                     std::is_same<TSlot, FullMaybeObjectSlot>::value ||
                     std::is_same<TSlot, MaybeObjectSlot>::value ||
                     std::is_same<TSlot, OffHeapObjectSlot>::value ||
-                    std::is_same<TSlot, CodeObjectSlot>::value,
+                    std::is_same<TSlot, InstructionStreamSlot>::value,
                 "Only [Full|OffHeap]ObjectSlot, [Full]MaybeObjectSlot "
-                "or CodeObjectSlot are expected here");
+                "or InstructionStreamSlot are expected here");
   MapWord map_word = heap_obj.map_word(cage_base, kRelaxedLoad);
   if (map_word.IsForwardingAddress()) {
     DCHECK_IMPLIES((!v8_flags.minor_mc && !Heap::InFromPage(heap_obj)),
@@ -3773,7 +3786,7 @@ template <AccessMode access_mode>
 static inline void UpdateStrongCodeSlot(HeapObject host,
                                         PtrComprCageBase cage_base,
                                         PtrComprCageBase code_cage_base,
-                                        CodeObjectSlot slot) {
+                                        InstructionStreamSlot slot) {
   Object obj = slot.Relaxed_Load(code_cage_base);
   DCHECK(!HAS_WEAK_HEAP_OBJECT_TAG(obj.ptr()));
   HeapObject heap_obj;
@@ -3822,7 +3835,8 @@ class PointersUpdatingVisitor final : public ObjectVisitorWithCageBases,
     }
   }
 
-  void VisitCodePointer(Code host, CodeObjectSlot slot) override {
+  void VisitInstructionStreamPointer(Code host,
+                                     InstructionStreamSlot slot) override {
     UpdateStrongCodeSlot<AccessMode::NON_ATOMIC>(host, cage_base(),
                                                  code_cage_base(), slot);
   }
@@ -4139,7 +4153,6 @@ void Evacuator::Finalize() {
   heap()->pretenuring_handler()->MergeAllocationSitePretenuringFeedback(
       local_pretenuring_feedback_);
 
-  DCHECK_IMPLIES(v8_flags.minor_mc, ephemeron_remembered_set_.empty());
   auto* table_map = heap()->ephemeron_remembered_set()->tables();
   for (auto it = ephemeron_remembered_set_.begin();
        it != ephemeron_remembered_set_.end(); ++it) {
@@ -4355,29 +4368,49 @@ intptr_t NewSpacePageEvacuationThreshold(GarbageCollector collector) {
          MemoryChunkLayout::AllocatableMemoryInDataPage() / 100;
 }
 
-bool ShouldMovePage(GarbageCollector collector, Page* p, intptr_t live_bytes,
-                    intptr_t wasted_bytes,
-                    MemoryReductionMode memory_reduction_mode) {
+bool ShouldMovePageForFullGC(Page* p, intptr_t live_bytes,
+                             MemoryReductionMode memory_reduction_mode) {
   Heap* heap = p->heap();
   DCHECK(!p->NeverEvacuate());
-  bool should_move_page =
+  const bool should_move_page =
       v8_flags.page_promotion &&
       (memory_reduction_mode == MemoryReductionMode::kNone) &&
-      ((live_bytes + wasted_bytes >
-        NewSpacePageEvacuationThreshold(collector)) ||
-       (collector == GarbageCollector::MINOR_MARK_COMPACTOR &&
-        (p->AllocatedLabSize() == 0))) &&
-      (collector == GarbageCollector::MARK_COMPACTOR ||
-       heap->new_space()->IsPromotionCandidate(p)) &&
+      (live_bytes >
+       NewSpacePageEvacuationThreshold(GarbageCollector::MARK_COMPACTOR)) &&
       heap->CanExpandOldGeneration(live_bytes);
-  if (v8_flags.trace_page_promotions && should_move_page) {
+  if (v8_flags.trace_page_promotions) {
     PrintIsolate(
-        p->owner()->heap()->isolate(),
-        "[Page Promotion] %p: collector=%s, live bytes = %zu, "
-        "wasted bytes = %zu, promotion threshold = %zu, allocated labs size = "
-        "%zu\n",
-        p, collector == GarbageCollector::MARK_COMPACTOR ? "mc" : "mmc",
-        live_bytes, wasted_bytes, NewSpacePageEvacuationThreshold(collector),
+        heap->isolate(),
+        "[Page Promotion] %p: collector=mc, should move: %d"
+        ", live bytes = %zu, promotion threshold = %zu"
+        ", allocated labs size = %zu\n",
+        p, should_move_page, live_bytes,
+        NewSpacePageEvacuationThreshold(GarbageCollector::MARK_COMPACTOR),
+        p->AllocatedLabSize());
+  }
+  return should_move_page;
+}
+
+bool ShouldMovePageForYoungGC(Page* p, intptr_t live_bytes,
+                              intptr_t wasted_bytes) {
+  DCHECK(v8_flags.page_promotion);
+  Heap* heap = p->heap();
+  DCHECK(!p->NeverEvacuate());
+  const bool should_move_page =
+      ((live_bytes + wasted_bytes) >
+           NewSpacePageEvacuationThreshold(
+               GarbageCollector::MINOR_MARK_COMPACTOR) ||
+       (p->AllocatedLabSize() == 0)) &&
+      (heap->new_space()->IsPromotionCandidate(p)) &&
+      heap->CanExpandOldGeneration(live_bytes);
+  if (v8_flags.trace_page_promotions) {
+    PrintIsolate(
+        heap->isolate(),
+        "[Page Promotion] %p: collector=mmc, should move: %d"
+        ", live bytes = %zu, wasted bytes = %zu, promotion threshold = %zu"
+        ", allocated labs size = %zu\n",
+        p, should_move_page, live_bytes, wasted_bytes,
+        NewSpacePageEvacuationThreshold(GarbageCollector::MINOR_MARK_COMPACTOR),
         p->AllocatedLabSize());
   }
   return should_move_page;
@@ -4417,8 +4450,8 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
     MemoryReductionMode memory_reduction_mode =
         heap()->ShouldReduceMemory() ? MemoryReductionMode::kShouldReduceMemory
                                      : MemoryReductionMode::kNone;
-    if (ShouldMovePage(GarbageCollector::MARK_COMPACTOR, page,
-                       live_bytes_on_page, 0, memory_reduction_mode) ||
+    if (ShouldMovePageForFullGC(page, live_bytes_on_page,
+                                memory_reduction_mode) ||
         force_page_promotion) {
       EvacuateNewToOldSpacePageVisitor::Move(page);
       page->SetFlag(Page::PAGE_NEW_OLD_PROMOTION);
@@ -4762,7 +4795,7 @@ class RememberedSetUpdatingItem : public UpdatingItem {
     }
 
     // Full GCs will empty new space, so [old_to_new_type] is empty.
-    chunk_->ReleaseSlotSet<old_to_new_type>();
+    chunk_->ReleaseSlotSet(old_to_new_type);
   }
 
   void UpdateUntypedOldToOldPointers() {
@@ -4782,7 +4815,7 @@ class RememberedSetUpdatingItem : public UpdatingItem {
             return KEEP_SLOT;
           },
           SlotSet::KEEP_EMPTY_BUCKETS);
-      chunk_->ReleaseSlotSet<OLD_TO_OLD>();
+      chunk_->ReleaseSlotSet(OLD_TO_OLD);
     }
   }
 
@@ -4802,13 +4835,13 @@ class RememberedSetUpdatingItem : public UpdatingItem {
             DCHECK(host.IsCode(cage_base));
             UpdateStrongCodeSlot<AccessMode::NON_ATOMIC>(
                 host, cage_base, code_cage_base,
-                CodeObjectSlot(slot.address()));
+                InstructionStreamSlot(slot.address()));
             // Always keep slot since all slots are dropped at once after
             // iteration.
             return KEEP_SLOT;
           },
           SlotSet::FREE_EMPTY_BUCKETS);
-      chunk_->ReleaseSlotSet<OLD_TO_CODE>();
+      chunk_->ReleaseSlotSet(OLD_TO_CODE);
     }
   }
 
@@ -4840,7 +4873,7 @@ class RememberedSetUpdatingItem : public UpdatingItem {
           return KEEP_SLOT;
         });
     // Full GCs will empty new space, so OLD_TO_NEW is empty.
-    chunk_->ReleaseTypedSlotSet<OLD_TO_NEW>();
+    chunk_->ReleaseTypedSlotSet(OLD_TO_NEW);
     // OLD_TO_NEW_BACKGROUND typed slots set should always be empty.
     DCHECK_NULL(chunk_->typed_slot_set<OLD_TO_NEW_BACKGROUND>());
   }
@@ -4866,7 +4899,7 @@ class RememberedSetUpdatingItem : public UpdatingItem {
           }
           return result;
         });
-    chunk_->ReleaseTypedSlotSet<OLD_TO_OLD>();
+    chunk_->ReleaseTypedSlotSet(OLD_TO_OLD);
   }
 
   Heap* heap_;
@@ -4886,7 +4919,7 @@ void CollectRememberedSetUpdatingItems(
     // No need to update pointers on evacuation candidates. Evacuated pages will
     // be released after this phase.
     if (chunk->IsEvacuationCandidate()) continue;
-    if (chunk->HasRecordedSlots()) {
+    if (chunk->ContainsAnySlots()) {
       items->emplace_back(
           std::make_unique<RememberedSetUpdatingItem>(space->heap(), chunk));
     }
@@ -5043,7 +5076,7 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
         },
         SlotSet::FREE_EMPTY_BUCKETS);
 
-    if (chunk->InYoungGeneration()) chunk->ReleaseSlotSet<OLD_TO_SHARED>();
+    if (chunk->InYoungGeneration()) chunk->ReleaseSlotSet(OLD_TO_SHARED);
 
     RememberedSet<OLD_TO_SHARED>::IterateTyped(
         chunk, [this](SlotType slot_type, Address slot) {
@@ -5055,7 +5088,7 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
                 return UpdateStrongOldToSharedSlot(cage_base, slot);
               });
         });
-    if (chunk->InYoungGeneration()) chunk->ReleaseTypedSlotSet<OLD_TO_SHARED>();
+    if (chunk->InYoungGeneration()) chunk->ReleaseTypedSlotSet(OLD_TO_SHARED);
   }
 }
 
@@ -5303,7 +5336,7 @@ class YoungGenerationMarkingVerifier : public MarkingVerifier {
   void VerifyPointers(MaybeObjectSlot start, MaybeObjectSlot end) override {
     VerifyPointersImpl(start, end);
   }
-  void VerifyCodePointer(CodeObjectSlot slot) override {
+  void VerifyCodePointer(InstructionStreamSlot slot) override {
     // Code slots never appear in new space because
     // Code objects, the only object that can contain code pointers, are
     // always allocated in the old space.
@@ -5408,7 +5441,6 @@ void MinorMarkCompactCollector::PerformWrapperTracing() {
   auto* cpp_heap = CppHeap::From(heap_->cpp_heap());
   if (!cpp_heap) return;
 
-  DCHECK(CppHeap::From(heap_->cpp_heap())->generational_gc_supported());
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_MARK_EMBEDDER_TRACING);
   cpp_heap->AdvanceTracing(std::numeric_limits<double>::infinity());
 }
@@ -5785,7 +5817,7 @@ void PageMarkingItem::MarkUntypedPointers(YoungGenerationMarkingTask* task) {
           },
           SlotSet::FREE_EMPTY_BUCKETS);
   if (slot_count == 0) {
-    chunk_->ReleaseSlotSet<old_to_new_type>();
+    chunk_->ReleaseSlotSet(old_to_new_type);
   }
 }
 
@@ -5944,7 +5976,7 @@ void MinorMarkCompactCollector::MarkLiveObjectsInParallel(
 
     if (!was_marked_incrementally) {
       // Create items for each page.
-      RememberedSetOperations::IterateOldMemoryChunks(
+      OldGenerationMemoryChunkIterator::ForAll(
           heap(), [&marking_items](MemoryChunk* chunk) {
             if (chunk->slot_set<OLD_TO_NEW>() ||
                 chunk->slot_set<OLD_TO_NEW_BACKGROUND>()) {
@@ -6149,9 +6181,7 @@ bool MinorMarkCompactCollector::StartSweepNewSpace() {
       continue;
     }
 
-    if (ShouldMovePage(GarbageCollector::MINOR_MARK_COMPACTOR, p,
-                       live_bytes_on_page, p->wasted_memory(),
-                       MemoryReductionMode::kNone)) {
+    if (ShouldMovePageForYoungGC(p, live_bytes_on_page, p->wasted_memory())) {
       EvacuateNewToOldSpacePageVisitor::Move(p);
       has_promoted_pages = true;
       sweeper()->AddPromotedPageForIteration(p);
