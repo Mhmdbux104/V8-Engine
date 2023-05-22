@@ -73,6 +73,30 @@
       },
       "revId": "19314fceb8b4878bcd989abe67307d0f69145b8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "581ec289_26f9e8da",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1520127
+      },
+      "writtenOn": "2023-05-22T16:52:03Z",
+      "side": 1,
+      "message": "good idea! I\u0027ll work in a follow-up refactor. Thank you!",
+      "parentUuid": "07d42f16_54a75127",
+      "range": {
+        "startLine": 257,
+        "startChar": 4,
+        "endLine": 258,
+        "endChar": 28
+      },
+      "revId": "19314fceb8b4878bcd989abe67307d0f69145b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
