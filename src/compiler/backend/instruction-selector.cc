@@ -1492,8 +1492,7 @@ void InstructionSelector::VisitNode(Node* node) {
     }
     case IrOpcode::kLoadTransform: {
       LoadTransformParameters params = LoadTransformParametersOf(node->op());
-      if (params.transformation == LoadTransformation::kS256Load32Splat ||
-          params.transformation == LoadTransformation::kS256Load64Splat) {
+      if (params.transformation >= LoadTransformation::kS256Load8Splat) {
         MarkAsRepresentation(MachineRepresentation::kSimd256, node);
       } else {
         MarkAsRepresentation(MachineRepresentation::kSimd128, node);
