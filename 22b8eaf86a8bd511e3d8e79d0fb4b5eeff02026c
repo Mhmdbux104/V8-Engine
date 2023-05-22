@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f0ea0a5_5a8dfefa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2023-05-22T06:30:05Z",
+      "side": 1,
+      "message": "Hi Deepti, the previous merged cl contains a bug. The ptest and pmov should use different source registers. This CL is rebased and will fix the issue. PTAL, Thanks!",
+      "revId": "22b8eaf86a8bd511e3d8e79d0fb4b5eeff02026c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
