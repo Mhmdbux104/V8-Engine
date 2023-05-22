@@ -22,6 +22,30 @@
       },
       "revId": "d519500729f72029c1c98c3685c08d8daae87de9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d785a89_2d06eab7",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1579002
+      },
+      "writtenOn": "2023-05-22T12:26:06Z",
+      "side": 1,
+      "message": "Yes, I agree. Thanks for your suggestion. Code is updated.",
+      "parentUuid": "b47d0be1_981c8114",
+      "range": {
+        "startLine": 723,
+        "startChar": 4,
+        "endLine": 723,
+        "endChar": 33
+      },
+      "revId": "d519500729f72029c1c98c3685c08d8daae87de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
