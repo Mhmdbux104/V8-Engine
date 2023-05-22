@@ -34,6 +34,24 @@
       "parentUuid": "2d214977_3363ea65",
       "revId": "315d6ac2da730da8fb2c7fa94a2fc39003fc64c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07d13773_7c673610",
+        "filename": "src/wasm/baseline/riscv/liftoff-assembler-riscv.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1569947
+      },
+      "writtenOn": "2023-05-22T09:31:12Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "ce5c58e5_efdc01c5",
+      "revId": "315d6ac2da730da8fb2c7fa94a2fc39003fc64c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7543137_971ad402",
+        "filename": "BUILD.gn",
+        "patchSetId": 44
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1569947
+      },
+      "writtenOn": "2023-05-22T09:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49e42b37_c02ecfd6",
+      "range": {
+        "startLine": 1313,
+        "startChar": 80,
+        "endLine": 1313,
+        "endChar": 93
+      },
+      "revId": "380f3386cd1a069be14f455cc11a491b4ff7d5bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4a15a0b_adef2257",
@@ -71,6 +95,24 @@
       "writtenOn": "2023-05-20T03:26:42Z",
       "side": 1,
       "message": "Please using sizeof(void *) * 8",
+      "revId": "380f3386cd1a069be14f455cc11a491b4ff7d5bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18438702_db5035b1",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 2548,
+      "author": {
+        "id": 1569947
+      },
+      "writtenOn": "2023-05-22T09:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4a15a0b_adef2257",
       "revId": "380f3386cd1a069be14f455cc11a491b4ff7d5bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
