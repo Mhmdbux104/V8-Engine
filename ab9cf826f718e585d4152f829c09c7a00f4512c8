@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "27a38109_92d63fad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T12:53:11Z",
+      "side": 1,
+      "message": "…and the second chunk – I reviewed including `tools/testrunner/local/testsuite.py`.",
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1f49eb46_5cfe66ba",
         "filename": "test/benchmarks/testcfg.py",
         "patchSetId": 33
@@ -374,6 +391,190 @@
         "startLine": 70,
         "startChar": 32,
         "endLine": 70,
+        "endChar": 36
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fffeb90a_82eee4ba",
+        "filename": "test/wasm-js/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T12:53:11Z",
+      "side": 1,
+      "message": "nit: Maybe remove `path` to avoid confusion with other methods which return Path objects?",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcf83558_f93edf50",
+        "filename": "test/wasm-js/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T12:53:11Z",
+      "side": 1,
+      "message": "Sometimes `path.as_posix()` is used (a few lines above) instead. I assume, the main difference is the behaviour on Windows, where `str(Path(\u0027foo/bar\u0027))` converts to `foo\\\\bar`?\n\nAs `path.as_posix()` is platform agnostic, maybe we should prefer it whenever we don\u0027t need platform affinity?",
+      "range": {
+        "startLine": 93,
+        "startChar": 20,
+        "endLine": 93,
+        "endChar": 36
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0844ce1_bf759fb9",
+        "filename": "test/webkit/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T12:53:11Z",
+      "side": 1,
+      "message": "nit: `parents[1]`",
+      "range": {
+        "startLine": 71,
+        "startChar": 29,
+        "endLine": 71,
+        "endChar": 42
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81f83e4_b0a82025",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T12:53:11Z",
+      "side": 1,
+      "message": "Maybe use `.with_suffix(\u0027.exe\u0027)` and f-strings?",
+      "range": {
+        "startLine": 495,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 67
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a7491be_b44f05e1",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T12:53:11Z",
+      "side": 1,
+      "message": "I assume that\u0027s added for passing Path objects as an arg. IIUC, d8 needs posix paths even on windows, but `str`, will return a Windows-styled path?",
+      "range": {
+        "startLine": 93,
+        "startChar": 25,
+        "endLine": 93,
+        "endChar": 28
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ce51e9_e5708b36",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T12:53:11Z",
+      "side": 1,
+      "message": "self.args should already be a list of strings – maybe only convert self.cmd_prefix and self.shell to make this clear?\n\nAlternatively, maybe don\u0027t map args in the constructor as it only is only used in this method.",
+      "range": {
+        "startLine": 184,
+        "startChar": 25,
+        "endLine": 184,
+        "endChar": 55
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "387ca7b0_4c94f636",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T12:53:11Z",
+      "side": 1,
+      "message": "Is it an issue that it\u0027s only executable in py3.9+? There are more `relative_to` calls which I stop highlighting now.",
+      "range": {
+        "startLine": 330,
+        "startChar": 24,
+        "endLine": 330,
+        "endChar": 35
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d90a23de_1c414cfd",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T12:53:11Z",
+      "side": 1,
+      "message": "Not sure if `PosixCommand` is ever run on windows, but this would probably fail then as `str(arg)` below contains backslashes.",
+      "range": {
+        "startLine": 338,
+        "startChar": 35,
+        "endLine": 338,
         "endChar": 36
       },
       "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
