@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cce7219_c4644b43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-05-22T09:31:11Z",
+      "side": 1,
+      "message": "Let\u0027s try to revert this and see if it fixes https://crbug.com/1446480...",
+      "revId": "5dc523b89d2177c762f0b9960bbdb249afe9c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
