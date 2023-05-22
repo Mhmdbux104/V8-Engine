@@ -168,7 +168,11 @@ class StatsCounter;
   V(invalidate_prototype_chains_function,                                      \
     "JSObject::InvalidatePrototypeChains()")                                   \
   V(invoke_accessor_getter_callback, "InvokeAccessorGetterCallback")           \
-  V(invoke_function_callback, "InvokeFunctionCallback")                        \
+  V(invoke_function_callback_generic, "InvokeFunctionCallbackGeneric")         \
+  V(invoke_function_callback_no_side_effects,                                  \
+    "InvokeFunctionCallbackNoSideEffects")                                     \
+  V(invoke_function_callback_with_side_effects,                                \
+    "InvokeFunctionCallbackWithSideEffects")                                   \
   V(jsarray_array_join_concat_to_sequential_string,                            \
     "jsarray_array_join_concat_to_sequential_string")                          \
   V(jsreceiver_create_identity_hash, "jsreceiver_create_identity_hash")        \
@@ -500,6 +504,8 @@ class ExternalReference {
   address_of_store_to_stack_count(const char* function_name);
 
   Address address() const { return address_; }
+
+  static ExternalReference invoke_function_callback(CallApiCallbackMode mode);
 
   // Creates a redirection trampoline for given C function and signature for
   // simulated builds.
