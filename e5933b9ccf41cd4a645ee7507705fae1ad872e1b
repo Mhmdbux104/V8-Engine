@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c9d2639_2f4c535c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-22T06:07:53Z",
+      "side": 1,
+      "message": "Thanks!\n\nBtw, in this file https://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipe_modules/chromium/api.py;l\u003d1395;drc\u003d1b77ac872b09972a793092a02d15067e85d130ef there are still a couple of use_goma\u003dTrue for some steps on Chromium builders. These still cause an ensure_goma step to run. Wonder if all builders on Chromium have switched so that it can be removed?",
+      "revId": "e5933b9ccf41cd4a645ee7507705fae1ad872e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
