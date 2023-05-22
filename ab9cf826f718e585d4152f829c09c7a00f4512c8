@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e55d4092_35ddc9e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T10:47:24Z",
+      "side": 1,
+      "message": "I reviewed till `test/wasm-api-tests/testcfg.py`. I\u0027ll have a second round later today or tomorrow morning.",
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1f49eb46_5cfe66ba",
         "filename": "test/benchmarks/testcfg.py",
         "patchSetId": 33
@@ -36,6 +53,190 @@
         "startChar": 7,
         "endLine": 118,
         "endChar": 32
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d34c9bc_6580bbb6",
+        "filename": "test/benchmarks/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T10:47:24Z",
+      "side": 1,
+      "message": "nit: This could now be\n\n```suggestion\n      files.append(self._get_source_path())\n```",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 133,
+        "endChar": 43
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0dd9304_627ab7c7",
+        "filename": "test/debugger/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T10:47:24Z",
+      "side": 1,
+      "message": "nit: I find `self.suite.root.parents[1]` easier to read.",
+      "range": {
+        "startLine": 50,
+        "startChar": 18,
+        "endLine": 50,
+        "endChar": 47
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d10fc3d_702c55ab",
+        "filename": "test/debugging/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T10:47:24Z",
+      "side": 1,
+      "message": "How does `Path` get imported here?",
+      "range": {
+        "startLine": 20,
+        "startChar": 11,
+        "endLine": 20,
+        "endChar": 15
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9957d85_9673dbff",
+        "filename": "test/fuzzer/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T10:47:24Z",
+      "side": 1,
+      "message": "Is it an issue here as well that this is only available in Python 3.9+?",
+      "range": {
+        "startLine": 33,
+        "startChar": 19,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc59d025_6289ebee",
+        "filename": "test/fuzzer/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T10:47:24Z",
+      "side": 1,
+      "message": "nit: Shorter, but we lose the semantics of the path?\n\n```suggestion\n    return [self.suite.root / self.path]\n```\n\n\nedit: Looking at `get_shell` below, we also assume that `.parts` returns a tuple of length 2 only. Maybe we should assert this explicitly if it\u0027s something we want to guarantee here.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 43
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d8834b2_28994abb",
+        "filename": "test/fuzzilli/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T10:47:24Z",
+      "side": 1,
+      "message": "As above: Python 3.9+ compatibility only might be an issue?",
+      "range": {
+        "startLine": 23,
+        "startChar": 19,
+        "endLine": 23,
+        "endChar": 30
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f686715e_c0c9382c",
+        "filename": "test/fuzzilli/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T10:47:24Z",
+      "side": 1,
+      "message": "Same comment as above, this could either be shorter or should have an explicit assert.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 43
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab06cff3_b40d560a",
+        "filename": "test/intl/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T10:47:24Z",
+      "side": 1,
+      "message": "nit: By using `files.append()` three times, this loop would be shorter and easier to read.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 5
       },
       "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -64,6 +265,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "10d6ddea_d091fb43",
+        "filename": "test/mozilla/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T10:47:24Z",
+      "side": 1,
+      "message": "Python 3.9+ only?",
+      "range": {
+        "startLine": 74,
+        "startChar": 11,
+        "endLine": 74,
+        "endChar": 46
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7131add3_113997e6",
@@ -81,6 +305,52 @@
         "startLine": 96,
         "startChar": 17,
         "endLine": 96,
+        "endChar": 36
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e598e413_87acc2d3",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T10:47:24Z",
+      "side": 1,
+      "message": "nit: This seems to be unused?",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 27
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "365fd4c7_88f4f5a5",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T10:47:24Z",
+      "side": 1,
+      "message": "nit: `.parents[1]`",
+      "range": {
+        "startLine": 73,
+        "startChar": 11,
+        "endLine": 73,
         "endChar": 36
       },
       "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
@@ -105,6 +375,29 @@
         "startChar": 32,
         "endLine": 70,
         "endChar": 36
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bb7556b_e9abe538",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T10:47:24Z",
+      "side": 1,
+      "message": "Given the behaviour of pathlib where `with_*` replaces the component of the path, I find this name slightly misleading.\n\nMaybe we could change it to `path_and_suffix` or `extend_path_by_suffix`?",
+      "range": {
+        "startLine": 425,
+        "startChar": 6,
+        "endLine": 425,
+        "endChar": 22
       },
       "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
