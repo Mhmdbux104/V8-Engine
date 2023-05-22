@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e61bdc3_2a6d2e81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-05-22T11:56:27Z",
+      "side": 1,
+      "message": "As mentioned in the CL message, we need to revert this one in order to revert dependent CL https://crrev.com/c/4526145, which is the suspected cause of https://crbug.com/1446480. Nico, could you please owner-override +1? :)",
+      "revId": "d34b0f57e5b1573f43f28582ccd08d70cff7aee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
