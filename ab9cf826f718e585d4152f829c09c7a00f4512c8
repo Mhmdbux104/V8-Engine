@@ -54,6 +54,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c8f7d4d0_fd4457f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T18:24:36Z",
+      "side": 1,
+      "message": "Last chunk – thanks a ton for the refactoring and improving the readability here!\n\nOverall lgtm with some nits, comments and questions.",
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1f49eb46_5cfe66ba",
         "filename": "test/benchmarks/testcfg.py",
         "patchSetId": 33
@@ -583,6 +600,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea5293aa_4f028868",
+        "filename": "tools/testrunner/local/testsuite_test.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T18:24:36Z",
+      "side": 1,
+      "message": "```suggestion\nTOOLS_PATH \u003d Path(__file__).resolve().parents[2]\n```\n\nI stop highlighting chained `.parent`s below.",
+      "range": {
+        "startLine": 13,
+        "startChar": 38,
+        "endLine": 13,
+        "endChar": 58
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3bb7556b_e9abe538",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 33
@@ -629,6 +669,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6c259d3_b0052805",
+        "filename": "tools/testrunner/outproc/message.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T18:24:36Z",
+      "side": 1,
+      "message": "Can we guarantee that `basepath.name` does not contain a dot already (also below)?",
+      "range": {
+        "startLine": 27,
+        "startChar": 29,
+        "endLine": 27,
+        "endChar": 40
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c55b9145_16d587e4",
+        "filename": "tools/testrunner/standard_runner_test.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T18:24:36Z",
+      "side": 1,
+      "message": "Why did this change – or has it been wrong before?\n\nedit: Found it in `tools/testrunner/utils/test_utils.py`.",
+      "range": {
+        "startLine": 133,
+        "startChar": 28,
+        "endLine": 133,
+        "endChar": 36
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85ca00eb_480ef9cb",
         "filename": "tools/testrunner/testproc/filter.py",
         "patchSetId": 33
@@ -640,6 +726,30 @@
       "writtenOn": "2023-05-19T16:11:31Z",
       "side": 1,
       "message": "This piece here requires most scrutiny in review.\n\nThough on bots it\u0027s probably not that relevant, since we don\u0027t do any command-line filtering.\n\nI\u0027ll keep wrapping my head around it a bit more as well and check if we need more testing of it (of if I can break tests with code changes).",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 13
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b08dfb39_9575f237",
+        "filename": "tools/testrunner/testproc/filter.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-05-22T18:24:36Z",
+      "side": 1,
+      "message": "I don\u0027t see any obvious culprits.\n\nMaybe temporarily change the test to make it failing, so you don\u0027t need to compile d8.",
+      "parentUuid": "85ca00eb_480ef9cb",
       "range": {
         "startLine": 77,
         "startChar": 6,
