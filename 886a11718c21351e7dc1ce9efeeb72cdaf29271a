@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a701ce_4f59fab1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-05-23T16:50:46Z",
+      "side": 1,
+      "message": "Actually this approach didn\u0027t work. It seems like CompileLazy also gets here at least sometimes. Now I just implied the IsNone from having no bytecode yet.",
+      "revId": "886a11718c21351e7dc1ce9efeeb72cdaf29271a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
