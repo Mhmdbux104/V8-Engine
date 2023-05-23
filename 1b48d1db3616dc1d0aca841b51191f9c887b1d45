@@ -16,6 +16,23 @@
       "message": "Could you please review this patch?",
       "revId": "1b48d1db3616dc1d0aca841b51191f9c887b1d45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf92dcc_4c442ca9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-05-23T15:48:16Z",
+      "side": 1,
+      "message": "What about changing the builder to use a LiteralBuffer instead so we don\u0027t create a bunch of string segments? That way we can collect all the chars and copy it out once. That\u0027s probably much better than the current approach. We could have different constants for the literal buffer used in this context.",
+      "revId": "1b48d1db3616dc1d0aca841b51191f9c887b1d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
