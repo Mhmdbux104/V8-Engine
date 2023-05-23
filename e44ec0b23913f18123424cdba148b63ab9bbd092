@@ -83,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d006fb0_0178cbab",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 2612,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-05-23T11:46:21Z",
+      "side": 1,
+      "message": "CanEndFunction implies CanReadMemory, which prevents Return from flowing before Stores. I think that with that + value edges, it should be fine (ish ^^).",
+      "parentUuid": "e18cdadd_b53b08c0",
+      "range": {
+        "startLine": 2612,
+        "startChar": 39,
+        "endLine": 2612,
+        "endChar": 68
+      },
+      "revId": "e44ec0b23913f18123424cdba148b63ab9bbd092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ec1755f_b8e0b882",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 16
