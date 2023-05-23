@@ -107,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28e42fa2_472f92b7",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 2612,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-05-23T11:52:35Z",
+      "side": 1,
+      "message": "`CanEndFunction` is a confusing name, imho.",
+      "parentUuid": "0d006fb0_0178cbab",
+      "range": {
+        "startLine": 2612,
+        "startChar": 39,
+        "endLine": 2612,
+        "endChar": 68
+      },
+      "revId": "e44ec0b23913f18123424cdba148b63ab9bbd092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ec1755f_b8e0b882",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 16
