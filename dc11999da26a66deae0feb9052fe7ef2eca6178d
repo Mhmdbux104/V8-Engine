@@ -647,6 +647,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d2a44b_4c014f7b",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2894,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-05-23T11:42:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "040fd23f_b8a18089",
+      "range": {
+        "startLine": 2894,
+        "startChar": 61,
+        "endLine": 2894,
+        "endChar": 62
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1f038bd_c8223f9d",
@@ -731,6 +755,30 @@
       "side": 1,
       "message": "How about naming this operation `ChangeWordToSmiOrDeopt` instead. I find `Primitive` (because it sounds like a primitive JS value), `Object` (because we only produce Smi) rather confusing. We could also consider merging this operation with `ChangeOrDeoptOp`, as they are very similar.\n\nIn any case, I added a warning comment.",
       "parentUuid": "06c113ee_136f2bcd",
+      "range": {
+        "startLine": 3013,
+        "startChar": 61,
+        "endLine": 3013,
+        "endChar": 62
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0538bc46_63cc474a",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 3013,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-05-23T11:42:12Z",
+      "side": 1,
+      "message": "Renaming CL coming.",
+      "parentUuid": "e2cc6338_64e52623",
       "range": {
         "startLine": 3013,
         "startChar": 61,
@@ -1226,6 +1274,30 @@
       "side": 1,
       "message": "Maybe, let me add a TODO.",
       "parentUuid": "64a540ce_5ce65407",
+      "range": {
+        "startLine": 4493,
+        "startChar": 50,
+        "endLine": 4493,
+        "endChar": 59
+      },
+      "revId": "dc11999da26a66deae0feb9052fe7ef2eca6178d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f867cb0_f331c7a4",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4493,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-05-23T11:42:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5b1dc22a_070a2f9c",
       "range": {
         "startLine": 4493,
         "startChar": 50,
