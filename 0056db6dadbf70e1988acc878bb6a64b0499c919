@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f52f390_07dac5ed",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-05-23T14:12:34Z",
+      "side": 0,
+      "message": "Was never used.",
+      "revId": "0056db6dadbf70e1988acc878bb6a64b0499c919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
