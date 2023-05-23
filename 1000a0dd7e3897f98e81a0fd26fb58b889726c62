@@ -33,6 +33,23 @@
       "message": "Still +1 on non-riscv-specific files.",
       "revId": "1000a0dd7e3897f98e81a0fd26fb58b889726c62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a46288_6ba5b852",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 46
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-23T12:15:54Z",
+      "side": 1,
+      "message": "Still LGTM on non-risc-specific files.",
+      "revId": "1000a0dd7e3897f98e81a0fd26fb58b889726c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
