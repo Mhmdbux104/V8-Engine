@@ -80,6 +80,30 @@
       },
       "revId": "b25f4c0d58623135992c00b78eac42f04de5d299",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47256fe_d80ad000",
+        "filename": "src/maglev/maglev-concurrent-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-05-23T14:52:55Z",
+      "side": 1,
+      "message": "The goal is to cancel the job early since we are going to throw away the result.",
+      "parentUuid": "4e678333_2bb63ad7",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 69
+      },
+      "revId": "b25f4c0d58623135992c00b78eac42f04de5d299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
