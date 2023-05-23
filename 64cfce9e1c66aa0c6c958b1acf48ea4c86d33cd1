@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8f889e1_10455395",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-05-23T13:36:44Z",
+      "side": 1,
+      "message": "Did you mean \"The\"?",
+      "range": {
+        "startLine": 11,
+        "startChar": 28,
+        "endLine": 11,
+        "endChar": 35
+      },
+      "revId": "64cfce9e1c66aa0c6c958b1acf48ea4c86d33cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0904447c_9ce49910",
+        "filename": "src/profiler/interpreted-functions-registry.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-05-23T13:36:44Z",
+      "side": 1,
+      "message": "nit: maybe some more early returns would help readability by reducing nesting levels here a bit.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "64cfce9e1c66aa0c6c958b1acf48ea4c86d33cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c122e12_b71bcd35",
+        "filename": "src/profiler/interpreted-functions-registry.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-05-23T13:36:44Z",
+      "side": 1,
+      "message": "nit: Add `DisallowGarbageCollection no_gc;` and use raw pointer directly.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 67
+      },
+      "revId": "64cfce9e1c66aa0c6c958b1acf48ea4c86d33cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdbb43fb_3621f5f4",
+        "filename": "src/profiler/interpreted-functions-registry.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-05-23T13:36:44Z",
+      "side": 1,
+      "message": "Maybe we can simplify this by adding a fast-path for just checking for copies of the interpreter entry trampoline?\n- We can guarantee that it\u0027s large object (that\u0027s one mutex less)\n- Add a global interpreter_entry-trampoline check mutex to avoid having two threads being in the middle of Heap::GcSafeTryFindInstructionStreamForInnerPointer",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "64cfce9e1c66aa0c6c958b1acf48ea4c86d33cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04aea91d_b24c538f",
+        "filename": "src/profiler/interpreted-functions-registry.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-05-23T13:36:44Z",
+      "side": 1,
+      "message": "I think it would make more sense to store use `\u003cAddress, Address\u003e` for start_address, end_address here, since likely querying is more frequent than added.",
+      "range": {
+        "startLine": 105,
+        "startChar": 11,
+        "endLine": 105,
+        "endChar": 26
+      },
+      "revId": "64cfce9e1c66aa0c6c958b1acf48ea4c86d33cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2603280_3ced55d9",
+        "filename": "src/profiler/interpreted-functions-registry.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-05-23T13:36:44Z",
+      "side": 1,
+      "message": "Why do you need the additional tracking here?\nI think you only need to the address and everything should be kept in sync via the code-events?",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 39
+      },
+      "revId": "64cfce9e1c66aa0c6c958b1acf48ea4c86d33cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
