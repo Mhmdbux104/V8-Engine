@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03a7dbce_7334b137",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2569,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-05-23T16:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b258e1e9_d036958c",
+      "range": {
+        "startLine": 2569,
+        "startChar": 20,
+        "endLine": 2569,
+        "endChar": 27
+      },
+      "revId": "7543063e1cd5e2bc2a1de6e135c90fb421f597f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d324d2e3_526691e9",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-23T16:43:13Z",
       "side": 1,
       "message": "I guess we shouldn\u0027t do this anymore?",
+      "range": {
+        "startLine": 2579,
+        "startChar": 2,
+        "endLine": 2584,
+        "endChar": 3
+      },
+      "revId": "7543063e1cd5e2bc2a1de6e135c90fb421f597f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96986151_5bb25005",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2584,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-05-23T16:55:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d324d2e3_526691e9",
       "range": {
         "startLine": 2579,
         "startChar": 2,
