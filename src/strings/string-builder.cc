@@ -240,11 +240,13 @@ void ReplacementStringBuilder::AddElement(Handle<Object> element) {
   array_builder_.Add(*element);
 }
 
-IncrementalStringBuilder::IncrementalStringBuilder(Isolate* isolate)
+IncrementalStringBuilder::IncrementalStringBuilder(Isolate* isolate,
+                                                   int initial_part_length)
     : isolate_(isolate),
       encoding_(String::ONE_BYTE_ENCODING),
       overflowed_(false),
-      part_length_(kInitialPartLength),
+      part_length_(initial_part_length),
+      initial_part_length_(initial_part_length),
       current_index_(0) {
   // Create an accumulator handle starting with the empty string.
   accumulator_ =
@@ -339,7 +341,7 @@ void IncrementalStringBuilder::AppendString(Handle<String> string) {
   }
 
   ShrinkCurrentPart();
-  part_length_ = kInitialPartLength;  // Allocate conservatively.
+  part_length_ = initial_part_length_;  // Allocate conservatively.
   Extend();  // Attach current part and allocate new part.
   Accumulate(string);
 }

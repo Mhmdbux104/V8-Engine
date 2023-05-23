@@ -118,7 +118,8 @@ class ReplacementStringBuilder {
 
 class IncrementalStringBuilder {
  public:
-  explicit IncrementalStringBuilder(Isolate* isolate);
+  explicit IncrementalStringBuilder(Isolate* isolate,
+                                    int initial_part_length = 32);
 
   V8_INLINE String::Encoding CurrentEncoding() { return encoding_; }
 
@@ -315,7 +316,6 @@ class IncrementalStringBuilder {
   void AppendStringByCopy(Handle<String> string);
   bool CanAppendByCopy(Handle<String> string);
 
-  static const int kInitialPartLength = 32;
   static const int kMaxPartLength = 16 * 1024;
   static const int kPartLengthGrowthFactor = 2;
   static const int kIntToCStringBufferSize = 100;
@@ -324,6 +324,7 @@ class IncrementalStringBuilder {
   String::Encoding encoding_;
   bool overflowed_;
   int part_length_;
+  int initial_part_length_;
   int current_index_;
   Handle<String> accumulator_;
   Handle<String> current_part_;

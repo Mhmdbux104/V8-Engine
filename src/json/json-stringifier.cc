@@ -214,7 +214,7 @@ const char* const JsonStringifier::JsonEscapeTable =
 
 JsonStringifier::JsonStringifier(Isolate* isolate)
     : isolate_(isolate),
-      builder_(isolate),
+      builder_(isolate, 4096),
       gap_(nullptr),
       indent_(0),
       stack_() {}
