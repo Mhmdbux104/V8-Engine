@@ -2566,6 +2566,7 @@ bool Compiler::Compile(Isolate* isolate, Handle<JSFunction> function,
   // We should never reach here if the function is already compiled or
   // optimized.
   DCHECK(!function->is_compiled());
+  DCHECK(!function->shared().is_compiled());
   DCHECK(IsNone(function->tiering_state()));
   DCHECK(!function->HasAvailableOptimizedCode());
 
@@ -2576,9 +2577,7 @@ bool Compiler::Compile(Isolate* isolate, Handle<JSFunction> function,
   Handle<SharedFunctionInfo> shared_info = handle(function->shared(), isolate);
 
   // Ensure shared function info is compiled.
-  *is_compiled_scope = shared_info->is_compiled_scope(isolate);
-  if (!is_compiled_scope->is_compiled() &&
-      !Compile(isolate, shared_info, flag, is_compiled_scope)) {
+  if (!Compile(isolate, shared_info, flag, is_compiled_scope)) {
     return false;
   }
 
