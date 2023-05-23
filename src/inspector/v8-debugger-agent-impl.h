@@ -185,6 +185,9 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
 
   void clearBreakDetails();
 
+  std::vector<std::unique_ptr<V8DebuggerScript>> getCompiledScripts();
+  bool locateJSSource(const String16 scriptId, String16* jsSource);
+
  private:
   void enableImpl();
 
