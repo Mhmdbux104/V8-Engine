@@ -610,6 +610,30 @@
       },
       "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dc8700f_fd575feb",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-23T13:25:32Z",
+      "side": 1,
+      "message": "hm, this assignment should have moved `a` into a new equivalence class, which should have then had type kAny -- I see now that you removed `type_hint_ \u003d RegisterTypeHint::kAny` in MoveToNewEquivalenceSet, what\u0027s the reason for this?",
+      "parentUuid": "cf461d09_5dbe7cb5",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 160,
+        "endChar": 21
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
