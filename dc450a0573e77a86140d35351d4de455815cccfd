@@ -160,6 +160,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31284f83_66bc9dcf",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4541,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-05-23T13:18:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37d0a43a_ad02c79a",
+      "range": {
+        "startLine": 4541,
+        "startChar": 12,
+        "endLine": 4541,
+        "endChar": 47
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00b19bb2_6b35b53a",
@@ -279,6 +303,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc37dd8_ff3a5297",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6368,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-05-23T13:18:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc984ba3_0d955d2f",
+      "range": {
+        "startLine": 6368,
+        "startChar": 39,
+        "endLine": 6368,
+        "endChar": 63
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b25f28a3_a6714c0f",
@@ -364,6 +412,30 @@
       "side": 1,
       "message": "I used the original TypeHint directly and added the type hint generalization rule, you can get the detailed explanation about the generalization rule from the design doc: https://docs.google.com/document/d/1LFQ1sCgwZNHGWoGoXQoAJuT9iHIs0SwB3G18YORTBAQ/edit#heading\u003dh.w9uua0ihjdc4",
       "parentUuid": "b3feb94d_2a03b5c0",
+      "range": {
+        "startLine": 91,
+        "startChar": 9,
+        "endLine": 91,
+        "endChar": 25
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9bc10d3_5d230f59",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-05-23T13:18:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a3d4f34_e72c166c",
       "range": {
         "startLine": 91,
         "startChar": 9,
@@ -506,6 +578,30 @@
       "side": 1,
       "message": "yeah exactly that sort of thing",
       "parentUuid": "bc55b125_781f693f",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 160,
+        "endChar": 21
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf461d09_5dbe7cb5",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-05-23T13:18:24Z",
+      "side": 1,
+      "message": "Thank you for your explanation! I tried to add the DCHECK but met some error.\nFor micro case like this:\n```\nlet a \u003d \"hello\";\na \u003d true;\n```\nThe type hint in variable `a` will change from `kInternalizedString` into `kBoolean`. This change doesn\u0027t follow the subset rule, but I think it\u0027s right to keep the type hint update with the variable\u0027s content.\n\n-----------\n\nInspired by the DCHECK, I added the type hint generalization rule in the design doc: https://docs.google.com/document/d/1LFQ1sCgwZNHGWoGoXQoAJuT9iHIs0SwB3G18YORTBAQ/edit#heading\u003dh.w9uua0ihjdc4 I will upload another CL to implement it if the design doc looks good to you.",
+      "parentUuid": "61c9ea97_e5fa433a",
       "range": {
         "startLine": 160,
         "startChar": 8,
