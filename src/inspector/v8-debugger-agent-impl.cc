@@ -441,7 +441,7 @@ void V8DebuggerAgentImpl::enableImpl() {
   m_debugger->enable();
 
   std::vector<std::unique_ptr<V8DebuggerScript>> compiledScripts =
-      m_debugger->getCompiledScripts(m_session->contextGroupId(), this);
+      getCompiledScripts();
   for (auto& script : compiledScripts) {
     didParseSource(std::move(script), true);
   }
@@ -456,6 +456,11 @@ void V8DebuggerAgentImpl::enableImpl() {
              v8::debug::kException, false,
              v8::debug::BreakReasons({v8::debug::BreakReason::kAlreadyPaused}));
   }
+}
+
+std::vector<std::unique_ptr<V8DebuggerScript>>
+V8DebuggerAgentImpl::getCompiledScripts() {
+  return m_debugger->getCompiledScripts(m_session->contextGroupId(), this);
 }
 
 Response V8DebuggerAgentImpl::enable(Maybe<double> maxScriptsCacheSize,
@@ -1196,6 +1201,29 @@ Response V8DebuggerAgentImpl::restartFrame(
   m_session->releaseObjectGroup(kBacktraceObjectGroup);
   *newCallFrames = std::make_unique<Array<CallFrame>>();
   return Response::Success();
+}
+
+// Used by DevTools rehydrate functionality to get a script source
+// for a given script ID
+bool V8DebuggerAgentImpl::locateJSSource(const String16 scriptId,
+                                         String16* scriptSource) {
+  DCHECK(enabled());
+
+  ScriptsMap::iterator it = m_scripts.find(scriptId);
+  if (it == m_scripts.end()) {
+    auto cachedScriptIt =
+        std::find_if(m_cachedScripts.begin(), m_cachedScripts.end(),
+                     [&scriptId](const CachedScript& cachedScript) {
+                       return cachedScript.scriptId == scriptId;
+                     });
+    if (cachedScriptIt != m_cachedScripts.end()) {
+      *scriptSource = cachedScriptIt->source;
+      return true;
+    }
+    return false;
+  }
+  *scriptSource = it->second->source(0);
+  return true;
 }
 
 Response V8DebuggerAgentImpl::getScriptSource(

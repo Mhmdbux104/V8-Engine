@@ -74,6 +74,8 @@ class V8ConsoleMessage {
   int estimatedSize() const {
     return m_v8Size + static_cast<int>(m_message.length() * sizeof(UChar));
   }
+  void reportToHost(V8RuntimeMessageEnumerationDelegate*,
+                    V8InspectorSessionImpl*) const;
 
  private:
   V8ConsoleMessage(V8MessageOrigin, double timestamp, const String16& message);
