@@ -2430,6 +2430,7 @@ class AssemblerOpInterface {
     }
     stack().ReduceDebugBreak();
   }
+
   void DebugPrint(OpIndex input, RegisterRepresentation rep) {
     // TODO(nicohartmann@): Relax this.
     DCHECK_EQ(rep, RegisterRepresentation::PointerSized());
@@ -2437,6 +2438,9 @@ class AssemblerOpInterface {
       return;
     }
     stack().ReduceDebugPrint(input, rep);
+  }
+  void DebugPrint(V<WordPtr> input) {
+    return DebugPrint(input, RegisterRepresentation::PointerSized());
   }
 
   V<Tagged> BigIntBinop(V<Tagged> left, V<Tagged> right, OpIndex frame_state,
