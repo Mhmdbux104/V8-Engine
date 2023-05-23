@@ -16,6 +16,23 @@
       "message": "Relanding this CL that I mistakenly reverted ;)",
       "revId": "ad7cccd0f2144ab7e962ae7e4e61c369c077dc3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a4073f4_7f186835",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-23T08:24:11Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "ad7cccd0f2144ab7e962ae7e4e61c369c077dc3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
