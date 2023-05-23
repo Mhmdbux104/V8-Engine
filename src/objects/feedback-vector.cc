@@ -350,8 +350,10 @@ void FeedbackVector::SetOptimizedCode(Code code) {
   DCHECK(CodeKindIsOptimizedJSFunction(code.kind()));
   int32_t state = flags();
   // Skip setting optimized code if it would cause us to tier down.
-  if (has_optimized_code() && (!CodeKindCanTierUp(optimized_code().kind()) ||
-                               optimized_code().kind() > code.kind())) {
+  if (!has_optimized_code()) {
+    state = MaybeHasTurbofanCodeBit::update(state, false);
+  } else if (!CodeKindCanTierUp(optimized_code().kind()) ||
+             optimized_code().kind() > code.kind())) {
     if (!v8_flags.stress_concurrent_inlining_attach_code &&
         !optimized_code().marked_for_deoptimization()) {
       return;
@@ -360,7 +362,7 @@ void FeedbackVector::SetOptimizedCode(Code code) {
     // that when the current code is marked for deoptimization, or because we're
     // stress testing.
     state = MaybeHasTurbofanCodeBit::update(state, false);
-  }
+    }
   // TODO(mythria): We could see a CompileOptimized state here either from
   // tests that use %OptimizeFunctionOnNextCall, --always-turbofan or because we
   // re-mark the function for non-concurrent optimization after an OSR. We
