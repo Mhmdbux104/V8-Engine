@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4484de1_02d5e661",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-05-23T10:44:23Z",
+      "side": 1,
+      "message": "Could you add a small comment explaining what you mean by \"produce identity\". Something like \"We say that an operation Op \u0027produces identity\u0027 if two calls to Op in the same context with the same parameters returns two distinct values\". (and keep the allocation example and the end of the comment about GVN :) )",
+      "range": {
+        "startLine": 315,
+        "startChar": 46,
+        "endLine": 315,
+        "endChar": 67
+      },
+      "revId": "74b169e77150faa9be530360abed239085d2d5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb82385_cc65951e",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-05-23T10:44:23Z",
+      "side": 1,
+      "message": "😄",
+      "range": {
+        "startLine": 323,
+        "startChar": 40,
+        "endLine": 324,
+        "endChar": 49
+      },
+      "revId": "74b169e77150faa9be530360abed239085d2d5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
