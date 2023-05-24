@@ -47,7 +47,7 @@ void MinorGCJob::ScheduleTaskIfNeeded(Heap* heap) {
   v8::Isolate* isolate = reinterpret_cast<v8::Isolate*>(heap->isolate());
   auto taskrunner = V8::GetCurrentPlatform()->GetForegroundTaskRunner(isolate);
   if (taskrunner->NonNestableTasksEnabled()) {
-    taskrunner->PostNonNestableTask(
+    taskrunner->PostLowPriorityTask(
         std::make_unique<Task>(heap->isolate(), this));
     task_pending_ = true;
   }
