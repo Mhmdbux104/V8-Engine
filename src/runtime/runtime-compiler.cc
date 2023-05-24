@@ -36,8 +36,8 @@ void LogExecution(Isolate* isolate, Handle<JSFunction> function) {
     event_name += CodeKindToString(kind);
   }
   LOG(isolate,
-      FunctionEvent(event_name.c_str(), Script::cast(raw_sfi.script()).id(), 0,
-                    raw_sfi.StartPosition(), raw_sfi.EndPosition(), *name));
+      FunctionEvent(event_name.c_str(), Script::cast(raw_sfi->script()).id(), 0,
+                    raw_sfi->StartPosition(), raw_sfi->EndPosition(), *name));
   function->feedback_vector().set_log_next_execution(false);
 }
 }  // namespace
