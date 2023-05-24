@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f45dd1_d2885754",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-24T08:22:19Z",
+      "side": 1,
+      "message": "A couple of drive-by cleanup suggestions",
+      "revId": "2102dcfe6549a37b7dbf0e637a5f6ebc2c56b653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "255d7f6e_e3205e16",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-24T08:22:19Z",
+      "side": 1,
+      "message": "`MayHaveInterestingProperties`",
+      "range": {
+        "startLine": 521,
+        "startChar": 5,
+        "endLine": 521,
+        "endChar": 29
+      },
+      "revId": "2102dcfe6549a37b7dbf0e637a5f6ebc2c56b653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe9deb42_702792a0",
+        "filename": "src/objects/map.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-24T08:22:19Z",
+      "side": 1,
+      "message": "`Name::IsInteresting()`",
+      "range": {
+        "startLine": 387,
+        "startChar": 46,
+        "endLine": 387,
+        "endChar": 71
+      },
+      "revId": "2102dcfe6549a37b7dbf0e637a5f6ebc2c56b653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
