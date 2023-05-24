@@ -111,6 +111,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   // Performs incremental marking step and finalizes marking if complete.
   void AdvanceAndFinalizeIfComplete();
 
+  bool AdvanceAndReturnShouldFinalize();
+
   // Performs incremental marking step and finalizes marking if the stack guard
   // was already armed. If marking is complete but the stack guard wasn't armed
   // yet, a finalization task is scheduled.

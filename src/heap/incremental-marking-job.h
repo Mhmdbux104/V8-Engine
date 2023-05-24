@@ -20,11 +20,12 @@ class IncrementalMarkingJob final {
  public:
   explicit IncrementalMarkingJob(Heap* heap) V8_NOEXCEPT;
 
-  void ScheduleTask();
+  void ScheduleTask(bool about_to_finalize = false);
   double CurrentTimeToTask() const;
 
  private:
   class Task;
+  class FinalizeTask;
   static constexpr double kDelayInSeconds = 10.0 / 1000.0;
 
   Heap* heap_;
