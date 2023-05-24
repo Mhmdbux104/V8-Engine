@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee14114e_ce17b42d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-24T11:52:03Z",
+      "side": 1,
+      "message": "Needs to be submitted after crrev.com/c/4558609. Otherwise, we can have a chrome build that doesn\u0027t do this version check.",
+      "range": {
+        "startLine": 7,
+        "startChar": 35,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "f952a2b8fb6733d4dfe8656fea1c3ae40b91696b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
