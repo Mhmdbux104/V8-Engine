@@ -706,6 +706,30 @@
       },
       "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e086402_13535853",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-24T10:38:22Z",
+      "side": 1,
+      "message": "As I understand it, you had a bug that `MoveToNewEquivalenceSet` wasn\u0027t resetting the type, and a DCHECK caught it -- that sounds like this DCHECK is a good idea for catching issues? Or is the DCHECK here wrong?",
+      "parentUuid": "3f246997_16868a1d",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 160,
+        "endChar": 21
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
