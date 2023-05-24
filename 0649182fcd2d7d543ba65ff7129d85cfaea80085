@@ -22,6 +22,30 @@
       },
       "revId": "0649182fcd2d7d543ba65ff7129d85cfaea80085",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2010f76f_41dfe32e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-24T11:53:23Z",
+      "side": 1,
+      "message": "the build worked \\o/",
+      "parentUuid": "21657d71_519c4863",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 3
+      },
+      "revId": "0649182fcd2d7d543ba65ff7129d85cfaea80085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
