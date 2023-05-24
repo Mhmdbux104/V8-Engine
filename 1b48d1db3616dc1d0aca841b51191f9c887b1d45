@@ -51,6 +51,24 @@
       "parentUuid": "dbf92dcc_4c442ca9",
       "revId": "1b48d1db3616dc1d0aca841b51191f9c887b1d45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f5d74c_c14c73f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-05-24T10:46:55Z",
+      "side": 1,
+      "message": "Right but you could increase the initial size of the literal buffer. I\u0027m not particularly a fan of the fact that we\u0027re creating cons strings as output and need to trim down the buffer on the heap, especially if you preallocate a buffer for 6000 chars. At at least limit the buffer size to a few 100. The literal buffer itself could be presized to even 1024 or whatever since we\u0027ll immediately drop that memory anyway.",
+      "parentUuid": "0823d17c_b1740257",
+      "revId": "1b48d1db3616dc1d0aca841b51191f9c887b1d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
