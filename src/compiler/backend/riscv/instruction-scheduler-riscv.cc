@@ -367,7 +367,8 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kRiscvTruncUwS:
     case kRiscvTruncWD:
     case kRiscvTruncWS:
-    case kRiscvTst:
+    case kRiscvTst64:
+    case kRiscvTst32:
     case kRiscvXor:
     case kRiscvXor32:
       return kNoOpcodeFlags;
@@ -1342,7 +1343,8 @@ int InstructionScheduler::GetInstructionLatency(const Instruction* instr) {
 #endif
     case kRiscvRor32:
       return 1;
-    case kRiscvTst:
+    case kRiscvTst64:
+    case kRiscvTst32:
       return AndLatency(instr->InputAt(1)->IsRegister());
     case kRiscvMov:
       return 1;

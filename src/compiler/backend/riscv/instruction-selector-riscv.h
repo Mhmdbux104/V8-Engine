@@ -346,7 +346,7 @@ void VisitWordCompare(InstructionSelector* selector, Node* node,
   }
   // Match immediates on right side of comparison.
   if (g.CanBeImmediate(right, opcode)) {
-    if (opcode == kRiscvTst) {
+    if (opcode == kRiscvTst64 || opcode == kRiscvTst32) {
       VisitCompare(selector, opcode, g.UseRegister(left), g.UseImmediate(right),
                    cont);
     } else {
