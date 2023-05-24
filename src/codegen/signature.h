@@ -142,6 +142,17 @@ class Signature : public ZoneObject {
       kReturnCountOffset + kSizetSize;
   static constexpr size_t kRepsOffset = kParameterCountOffset + kSizetSize;
 
+#if V8_TARGET_ARCH_IA32
+  static constexpr int32_t kAHNumRegParams = 3;
+  static constexpr int32_t kAHNumFPRegParams = 6;
+#elif V8_TARGET_ARCH_X64
+  static constexpr int32_t kAHNumRegParams = 5;
+  static constexpr int32_t kAHNumFPRegParams = 6;
+#elif V8_TARGET_ARCH_ARM64
+  static constexpr int32_t kAHNumRegParams = 6;
+  static constexpr int32_t kAHNumFPRegParams = 8;
+#endif
+
  protected:
   size_t return_count_;
   size_t parameter_count_;

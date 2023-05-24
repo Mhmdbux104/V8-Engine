@@ -4454,11 +4454,11 @@ void GenericJSToWasmWrapperHelper(MacroAssembler* masm, bool stack_switch) {
     __ Stp(wasm_instance, function_data,
       MemOperand(sp, -2 * kSystemPointerSize, PreIndex));
     // Push the arguments for the runtime call.
-    __ Push(wasm_instance, function_data);
+    __ Push(xzr, function_data);
     // Set up context.
     __ Move(kContextRegister, Smi::zero());
     // Call the runtime function that kicks off compilation.
-    __ CallRuntime(Runtime::kWasmCompileWrapper, 2);
+    __ CallRuntime(Runtime::kWasmCompileWrapper, 1);
     __ Ldp(wasm_instance, function_data,
       MemOperand(sp, 2 * kSystemPointerSize, PostIndex));
     __ jmp(&compile_wrapper_done);
@@ -4772,6 +4772,169 @@ void Builtins::Generate_WasmOnStackReplace(MacroAssembler* masm) {
   // Only needed on x64.
   __ Trap();
 }
+
+void Builtins::Generate_NewGenericJSToWasmWrapper(MacroAssembler* masm) {
+  auto regs = RegisterAllocator::WithAllocatableGeneralRegisters();
+  __ EnterFrame(StackFrame::C_WASM_ENTRY);
+  DEFINE_PINNED(param_buffer, x8);
+  // Put the start of the buffer to the stack, we need it later for the result.
+  __ Push(param_buffer, xzr);
+  {
+    DEFINE_SCOPED(result_size);
+    __ Ldr(result_size, MemOperand(param_buffer, 16));
+    // The `result_size` is the number of slots needed on the stack to store the
+    // return values of the wasm function. If `result_size` is an odd number, we
+    // have to add `1` to preserve stack pointer alignment.
+    // The sequence `add(1); lsr(1); lsl(1)` rounds an integer to the next
+    // higher even number.
+    __ Add(result_size, result_size, Immediate(1));
+    __ lsr(result_size, result_size, 1);
+    __ lsl(result_size, result_size, 1 + kSystemPointerSizeLog2);
+
+    __ Sub(sp, sp, result_size);
+  }
+  {
+    DEFINE_SCOPED(scratch);
+    __ Mov(scratch, sp);
+    __ Str(scratch, MemOperand(param_buffer, 16));
+  }
+  DEFINE_PINNED(param6, x6);
+  DEFINE_PINNED(param5, x5);
+  DEFINE_PINNED(param4, x4);
+  DEFINE_PINNED(param3, x3);
+  DEFINE_PINNED(param2, x2);
+  DEFINE_PINNED(param1, x0);
+
+  {
+    DEFINE_SCOPED(params_start);
+    __ Ldr(params_start, MemOperand(param_buffer, 32));
+
+    {
+      // Push stack parameters on the stack.
+      DEFINE_SCOPED(params_end);
+      __ Ldr(params_end, MemOperand(param_buffer, 48));
+      DEFINE_SCOPED(last_stack_param);
+
+      __ Mov(last_stack_param, params_start);
+      __ Add(last_stack_param, last_stack_param,
+             Immediate(14 * kSystemPointerSize));
+
+      Label loop_start;
+      {
+        DEFINE_SCOPED(scratch);
+        __ Sub(scratch, params_end, last_stack_param);
+        __ And(scratch, scratch, 0x8);
+        __ Cmp(scratch, xzr);
+        // There is an even number of parameters, no alignment needed.
+        __ B(eq, &loop_start);
+
+        // Push the first parameter with alignment.
+        __ Sub(params_end, params_end, Immediate(kSystemPointerSize));
+        {
+          DEFINE_SCOPED(scratch);
+          __ Ldr(scratch, MemOperand(params_end, 0));
+          __ Push(xzr, scratch);
+        }
+      }
+      __ bind(&loop_start);
+
+      Label finish_stack_params;
+      __ Cmp(last_stack_param, params_end);
+      __ B(ge, &finish_stack_params);
+
+      // Push parameter
+      __ Sub(params_end, params_end, Immediate(2 * kSystemPointerSize));
+      {
+        DEFINE_SCOPED(scratch1);
+        DEFINE_SCOPED(scratch2);
+        __ Ldr(scratch1, MemOperand(params_end, kSystemPointerSize));
+        __ Ldr(scratch2, MemOperand(params_end, 0));
+        __ Push(scratch1, scratch2);
+      }
+      __ jmp(&loop_start);
+
+      __ bind(&finish_stack_params);
+    }
+
+    // Load register parameters.
+    __ Ldr(d7, MemOperand(params_start, 13 * kSystemPointerSize));
+    __ Ldr(d6, MemOperand(params_start, 12 * kSystemPointerSize));
+    __ Ldr(d5, MemOperand(params_start, 11 * kSystemPointerSize));
+    __ Ldr(d4, MemOperand(params_start, 10 * kSystemPointerSize));
+    __ Ldr(d3, MemOperand(params_start, 9 * kSystemPointerSize));
+    __ Ldr(d2, MemOperand(params_start, 8 * kSystemPointerSize));
+    __ Ldr(d1, MemOperand(params_start, 7 * kSystemPointerSize));
+    __ Ldr(d0, MemOperand(params_start, 6 * kSystemPointerSize));
+
+    // Fill the GP param registers.
+    __ Ldr(param6, MemOperand(params_start, 5 * kSystemPointerSize));
+    __ Ldr(param5, MemOperand(params_start, 4 * kSystemPointerSize));
+    __ Ldr(param4, MemOperand(params_start, 3 * kSystemPointerSize));
+    __ Ldr(param3, MemOperand(params_start, 2 * kSystemPointerSize));
+    __ Ldr(param2, MemOperand(params_start, 1 * kSystemPointerSize));
+    __ Ldr(param1, MemOperand(params_start, 0 * kSystemPointerSize));
+  }
+
+  // Load the instance
+  DEFINE_PINNED(wasm_instance, x7);
+  __ Ldr(wasm_instance, MemOperand(fp, 0x18));
+
+  {
+    DEFINE_SCOPED(thread_in_wasm_flag_addr);
+    __ Ldr(thread_in_wasm_flag_addr,
+           MemOperand(kRootRegister,
+                      Isolate::thread_in_wasm_flag_address_offset()));
+    DEFINE_SCOPED(scratch);
+    __ Mov(scratch, 1);
+    __ Str(scratch, MemOperand(thread_in_wasm_flag_addr, 0));
+  }
+
+  {
+    DEFINE_SCOPED(function_entry);
+    __ Ldr(function_entry, MemOperand(param_buffer, 24));
+    __ Call(function_entry);
+  }
+  FREE_REG(wasm_instance);
+  DEFINE_PINNED(result_buffer, x2);
+  DEFINE_PINNED(gp_result1, x0);
+  DEFINE_PINNED(gp_result2, x1);
+  {
+    DEFINE_SCOPED(thread_in_wasm_flag_addr);
+    __ Ldr(thread_in_wasm_flag_addr,
+           MemOperand(kRootRegister,
+                      Isolate::thread_in_wasm_flag_address_offset()));
+    __ Str(xzr, MemOperand(thread_in_wasm_flag_addr, 0));
+  }
+
+  DoubleRegister fp_result1 = d0;
+  DoubleRegister fp_result2 = d1;
+  FloatRegister fp32_result1 = s0;
+  FloatRegister fp32_result2 = s1;
+  __ Ldr(result_buffer, MemOperand(fp, -3 * kSystemPointerSize));
+
+  __ Str(fp_result1, MemOperand(result_buffer, 24));
+  __ Str(fp_result2, MemOperand(result_buffer, 32));
+  __ Str(fp32_result1, MemOperand(result_buffer, 40));
+  __ Str(fp32_result2, MemOperand(result_buffer, 48));
+  __ Str(gp_result1, MemOperand(result_buffer, 56));
+  __ Str(gp_result2, MemOperand(result_buffer, 64));
+
+  // Load the reference the the JSArray, which is the result for multireturn.
+  __ Ldr(x1, MemOperand(fp, 0x10));
+  // Load the instance
+  __ Ldr(x0, MemOperand(fp, 0x18));
+  // Call the return value builtin with
+  // x0: wasm instance.
+  // x1: the result JSArray for multi-return.
+  // x2: pointer to the byte buffer which contains all parameters.
+  __ Call(BUILTIN_CODE(masm->isolate(), JSToWasmHandleReturns),
+          RelocInfo::CODE_TARGET);
+
+  __ LeaveFrame(StackFrame::C_WASM_ENTRY);
+  __ DropArguments(2, MacroAssembler::kCountIncludesReceiver);
+  __ Ret(lr);
+}
+
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
