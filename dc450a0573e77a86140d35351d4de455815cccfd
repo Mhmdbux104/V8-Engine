@@ -682,6 +682,30 @@
       },
       "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f246997_16868a1d",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-05-24T09:59:35Z",
+      "side": 1,
+      "message": "Because I changed the `SetRegisterTypeHint` interface into `SetTypeHintForAccumulator`, and an accumulator can point to the intermediate result of any variable, so there is no need to DCHECK the subset of a accumulator.\nFor variable, I clear the type hint in variable when then is a jump, so there won\u0027t be two different type hints combination happens. \nI plan to implement the type hint generalization mechanism and support to combine different type hints from different branches in the next CL, and I will add the subset DECHECK for variables then.",
+      "parentUuid": "dceffce4_58582bcd",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 160,
+        "endChar": 21
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

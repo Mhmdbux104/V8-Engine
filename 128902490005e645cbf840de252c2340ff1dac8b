@@ -16,6 +16,23 @@
       "message": "Hi @Leszek, thank you for your reminder about clearing the type hint in MoveToNewEquivalenceSet. I have uploaded the patchset13 to fix it.",
       "revId": "128902490005e645cbf840de252c2340ff1dac8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8326cb49_bb422c65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-05-24T09:59:35Z",
+      "side": 1,
+      "message": "Hi @Leszek, the subset DCHECK didn\u0027t work for this CL. Because the type hint generalization mechanism is little complex, so I plan to implement it in the next CL for better bug tracking.",
+      "revId": "128902490005e645cbf840de252c2340ff1dac8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
