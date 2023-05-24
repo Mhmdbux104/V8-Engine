@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "644ca4fd_98f500d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-05-24T07:36:17Z",
+      "side": 1,
+      "message": "The dry run failure yesterday seems to have been an unrelated issue with the Linux ARM release bot (now all green). \nCould you now take a look, Thibaud?",
+      "revId": "e0ff430f8abd4a3ff55acf8f941c3f6f2bbd9c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
