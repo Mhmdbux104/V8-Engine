@@ -4193,8 +4193,7 @@ void AttemptOnStackReplacement(MaglevAssembler* masm,
                                TryOnStackReplacement* node, Register scratch0,
                                Register scratch1, int32_t loop_depth,
                                FeedbackSlot feedback_slot,
-                               BytecodeOffset osr_offset,
-                               Label::Distance distance) {
+                               BytecodeOffset osr_offset) {
   // Two cases may cause us to attempt OSR, in the following order:
   //
   // 1) Presence of cached OSR Turbofan code.
@@ -4211,7 +4210,7 @@ void AttemptOnStackReplacement(MaglevAssembler* masm,
   Label deopt;
   Register maybe_target_code = scratch1;
   __ TryLoadOptimizedOsrCode(scratch1, CodeKind::TURBOFAN, scratch0,
-                             feedback_slot, &deopt, Label::Distance::kFar);
+                             feedback_slot, &deopt, Label::kFar);
 
   // Case 2).
   {
@@ -4250,7 +4249,7 @@ void AttemptOnStackReplacement(MaglevAssembler* masm,
     // execution in Maglev, OSR code will be picked up once it exists and is
     // cached on the feedback vector.
     __ Cmp(maybe_target_code, 0);
-    __ JumpIf(kEqual, *no_code_for_osr, distance);
+    __ JumpIf(kEqual, *no_code_for_osr);
   }
 
   __ bind(&deopt);
@@ -4303,14 +4302,13 @@ void TryOnStackReplacement::GenerateCode(MaglevAssembler* masm,
     __ CompareInt32(osr_state, loop_depth_);
     __ JumpToDeferredIf(kUnsignedGreaterThan, AttemptOnStackReplacement,
                         no_code_for_osr, this, scratch0, scratch1, loop_depth_,
-                        feedback_slot_, osr_offset_, Label::Distance::kFar);
+                        feedback_slot_, osr_offset_);
   } else {
     // TODO(olivf) The above fast case is completely useless for maglev OSR'd
     // code since the maybe_has_optimized_code bit is guaranteed to be set. We
     // do have OSR maglev code ready (duh), but are waiting for TF.
     AttemptOnStackReplacement(masm, no_code_for_osr, this, scratch0, scratch1,
-                              loop_depth_, feedback_slot_, osr_offset_,
-                              Label::Distance::kNear);
+                              loop_depth_, feedback_slot_, osr_offset_);
   }
   __ bind(*no_code_for_osr);
 }

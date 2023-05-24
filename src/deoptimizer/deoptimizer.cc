@@ -894,7 +894,7 @@ void Deoptimizer::DoComputeOutputFrames() {
               DeoptExitIsInsideOsrLoop(isolate(), function_,
                                        bytecode_offset_in_outermost_frame_,
                                        compiled_code_.osr_offset())))) {
-    function_.SetInterruptBudget(isolate_, true);
+    function_.SetInterruptBudget(isolate_, {}, true);
     function_.reset_tiering_state();
   }
 

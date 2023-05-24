@@ -175,8 +175,9 @@ int InterruptBudgetFor(base::Optional<CodeKind> code_kind,
 }  // namespace
 
 // static
-int TieringManager::InterruptBudgetFor(Isolate* isolate, JSFunction function,
-                                       bool deoptimize) {
+int TieringManager::InterruptBudgetFor(
+    Isolate* isolate, JSFunction function,
+    base::Optional<CodeKind> override_active_tier, bool deoptimize) {
   DCHECK(function.shared().is_compiled());
   const int bytecode_length =
       function.shared().GetBytecodeArray(isolate).length();
@@ -188,7 +189,10 @@ int TieringManager::InterruptBudgetFor(Isolate* isolate, JSFunction function,
       return INT_MAX / 2;
     }
     base::Optional<CodeKind> active_tier =
-        deoptimize ? CodeKind::INTERPRETED_FUNCTION : function.GetActiveTier();
+        deoptimize
+            ? CodeKind::INTERPRETED_FUNCTION
+            : (override_active_tier.has_value() ? override_active_tier
+                                                : function.GetActiveTier());
     TieringState tiering_state =
         deoptimize ? TieringState::kNone : function.tiering_state();
     return ::i::InterruptBudgetFor(active_tier, tiering_state, bytecode_length);
