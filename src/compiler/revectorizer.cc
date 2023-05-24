@@ -42,6 +42,21 @@ bool IsSupportedLoad(const ZoneVector<Node*>& node_group) {
   }
   return true;
 }
+
+bool IsSupportedStore(const Node* node) {
+  if (node->opcode() == IrOpcode::kProtectedStore ||
+      node->opcode() == IrOpcode::kStore) {
+    return true;
+  }
+  return false;
+}
+
+bool IsSupportedStore(const ZoneVector<Node*>& node_group) {
+  for (auto node : node_group) {
+    if (!IsSupportedStore(node)) return false;
+  }
+  return true;
+}
 #endif
 
 int64_t GetConstantValue(const Node* node) {
@@ -428,6 +443,38 @@ bool SLPTree::IsSideEffectFreeLoad(const ZoneVector<Node*>& node_group) {
   return true;
 }
 
+// Return true if there is no effect intermediate between Store nodes.
+// For example:
+//        Store
+//          ^
+//          | effect edge
+//         Load
+//          ^
+//          | effect edge
+//        Store
+bool SLPTree::IsSideEffectFreeStore(const ZoneVector<Node*>& node_group) {
+  DCHECK(IsSupportedStore(node_group));
+  for (auto node : node_group) {
+    Node* effect = NodeProperties::GetEffectInput(node);
+    // It is ok to be directly connected to each other.
+    if (std::find(node_group.begin(), node_group.end(), effect) !=
+        node_group.end())
+      continue;
+
+    while (effect->op()->EffectInputCount() > 0 &&
+           SameBasicBlock(effect, node_group[0])) {
+      effect = NodeProperties::GetEffectInput(effect);
+      if (std::find(node_group.begin(), node_group.end(), effect) !=
+          node_group.end()) {
+        TRACE("Failed due to (%d, %s) is not side effect free\n", node->id(),
+              node->op()->mnemonic());
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
 PackNode* SLPTree::BuildTree(const ZoneVector<Node*>& roots) {
   TRACE("Enter %s\n", __func__);
 
@@ -671,6 +718,9 @@ PackNode* SLPTree::BuildTreeRec(const ZoneVector<Node*>& node_group,
       TRACE("Added a vector of stores.\n");
       if (!AllSameAddress(node_group)) {
         TRACE("Failed due to different store addr!\n");
+        return nullptr;
+      }
+      if (!IsSideEffectFreeStore(node_group)) {
         return nullptr;
       }
       PackNode* pnode = NewPackNodeAndRecurs(node_group, 2, 1, recursion_depth);

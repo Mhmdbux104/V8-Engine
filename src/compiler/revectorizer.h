@@ -139,6 +139,7 @@ class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
 
   void TryReduceLoadChain(const ZoneVector<Node*>& loads);
   bool IsSideEffectFreeLoad(const ZoneVector<Node*>& node_group);
+  bool IsSideEffectFreeStore(const ZoneVector<Node*>& node_group);
   bool SameBasicBlock(Node* node0, Node* node1) {
     return scheduler_->SameBasicBlock(node0, node1);
   }
