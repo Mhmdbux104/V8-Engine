@@ -36,12 +36,40 @@ class IncrementalMarkingJob::Task : public CancelableTask {
   const StackState stack_state_;
 };
 
+class IncrementalMarkingJob::FinalizeTask : public CancelableTask {
+ public:
+  FinalizeTask(Isolate* isolate, StackState stack_state)
+      : CancelableTask(isolate), isolate_(isolate), stack_state_(stack_state) {}
+
+  // CancelableTask overrides.
+  void RunInternal() override;
+
+  Isolate* isolate() const { return isolate_; }
+
+ private:
+  Isolate* const isolate_;
+  const StackState stack_state_;
+};
+
+void IncrementalMarkingJob::FinalizeTask::RunInternal() {
+  VMState<GC> state(isolate());
+  TRACE_EVENT_CALL_STATS_SCOPED(isolate(), "v8", "V8.Task");
+  // TRACE_EVENT0("v8", "IncrementalMarkingJob::FinalizeTask::RunInternal");
+
+  Heap* heap = isolate()->heap();
+  EmbedderStackStateScope scope(
+      heap, EmbedderStackStateScope::kImplicitThroughTask, stack_state_);
+
+  heap->FinalizeIncrementalMarkingIfComplete(
+      GarbageCollectionReason::kFinalizeMarkingViaTask);
+}
+
 IncrementalMarkingJob::IncrementalMarkingJob(Heap* heap) V8_NOEXCEPT
     : heap_(heap),
       foreground_task_runner_(V8::GetCurrentPlatform()->GetForegroundTaskRunner(
           reinterpret_cast<v8::Isolate*>(heap->isolate()))) {}
 
-void IncrementalMarkingJob::ScheduleTask() {
+void IncrementalMarkingJob::ScheduleTask(bool about_to_finalize) {
   base::MutexGuard guard(&mutex_);
 
   if (is_task_pending_ || heap_->IsTearingDown() ||
@@ -49,19 +77,22 @@ void IncrementalMarkingJob::ScheduleTask() {
     return;
   }
 
-  is_task_pending_ = true;
+  if (!about_to_finalize)
+    is_task_pending_ = true;
   const auto stack_state = foreground_task_runner_->NonNestableTasksEnabled()
                                ? StackState::kNoHeapPointers
                                : StackState::kMayContainHeapPointers;
 
-  auto task = std::make_unique<Task>(heap_->isolate(), this, stack_state);
-
   scheduled_time_ = heap_->MonotonicallyIncreasingTimeInMs();
 
-  if (foreground_task_runner_->NonNestableTasksEnabled()) {
+  CHECK(foreground_task_runner_->NonNestableTasksEnabled());
+
+  if (about_to_finalize) {
+    auto task = std::make_unique<FinalizeTask>(heap_->isolate(), stack_state);
     foreground_task_runner_->PostNonNestableTask(std::move(task));
   } else {
-    foreground_task_runner_->PostTask(std::move(task));
+    auto task = std::make_unique<Task>(heap_->isolate(), this, stack_state);
+    foreground_task_runner_->PostLowPriorityTask(std::move(task));
   }
 }
 
@@ -99,14 +130,15 @@ void IncrementalMarkingJob::Task::RunInternal() {
     heap->new_space()->MarkLabStartInitialized();
     heap->new_lo_space()->ResetPendingObject();
 
-    heap->incremental_marking()->AdvanceAndFinalizeIfComplete();
+    bool about_to_finalize =
+        heap->incremental_marking()->AdvanceAndReturnShouldFinalize();
 
     if (incremental_marking->IsMajorMarking()) {
       // TODO(v8:12775): It is quite suprising that we schedule the task
       // immediately here. This was introduced since delayed task were
       // unreliable at some point. Investigate whether this is still the case
       // and whether this could be improved.
-      job_->ScheduleTask();
+      job_->ScheduleTask(about_to_finalize);
     }
   }
 }

@@ -717,6 +717,15 @@ void IncrementalMarking::AdvanceAndFinalizeIfComplete() {
       GarbageCollectionReason::kFinalizeMarkingViaTask);
 }
 
+bool IncrementalMarking::AdvanceAndReturnShouldFinalize() {
+  ScheduleBytesToMarkBasedOnTime(heap()->MonotonicallyIncreasingTimeInMs());
+  if (v8_flags.fast_forward_schedule) {
+    FastForwardScheduleIfCloseToFinalization();
+  }
+  Step(kStepSizeInMs, StepOrigin::kTask);
+  return IsMajorMarkingComplete();
+}
+
 void IncrementalMarking::AdvanceAndFinalizeIfNecessary() {
   if (!IsMajorMarking()) return;
   DCHECK(!heap_->always_allocate());

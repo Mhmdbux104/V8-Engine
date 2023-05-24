@@ -132,6 +132,8 @@ class TaskRunner {
    */
   virtual void PostIdleTask(std::unique_ptr<IdleTask> task) = 0;
 
+  virtual void PostLowPriorityTask(std::unique_ptr<Task> task) {}
+
   /**
    * Returns true if idle tasks are enabled for this TaskRunner.
    */
