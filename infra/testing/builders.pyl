@@ -2711,4 +2711,14 @@
       },
     ],
   },
+  'v8_linux_builder_perf_try': {
+    'swarming_dimensions': {
+      'os': 'Ubuntu-18.04',
+    },
+    'tests': [
+      {
+        'name': 'd8_only'
+      },
+    ],
+  },
 }
