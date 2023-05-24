@@ -22,6 +22,30 @@
       },
       "revId": "a47e15e415cddfa95106b70fa2fcd8c0571695a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4a340b_26fcebda",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-05-24T12:21:41Z",
+      "side": 1,
+      "message": "Leszek, thanks for looking into this!\n\nYes, we can get rid of this one too --- not sure why I didn\u0027t need to, maybe the scenario that would be failing for me is not in our test coverage.\n\nI\u0027m uploading a new patchset.",
+      "parentUuid": "ed6b717a_435fa459",
+      "range": {
+        "startLine": 1029,
+        "startChar": 4,
+        "endLine": 1029,
+        "endChar": 15
+      },
+      "revId": "a47e15e415cddfa95106b70fa2fcd8c0571695a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
