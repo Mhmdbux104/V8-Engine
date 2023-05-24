@@ -59,9 +59,9 @@ void IncrementalMarkingJob::ScheduleTask() {
   scheduled_time_ = heap_->MonotonicallyIncreasingTimeInMs();
 
   if (foreground_task_runner_->NonNestableTasksEnabled()) {
-    foreground_task_runner_->PostNonNestableTask(std::move(task));
+    foreground_task_runner_->PostLowPriorityTask(std::move(task));
   } else {
-    foreground_task_runner_->PostTask(std::move(task));
+    foreground_task_runner_->PostLowPriorityTask(std::move(task));
   }
 }
 

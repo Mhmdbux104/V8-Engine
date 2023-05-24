@@ -169,7 +169,7 @@ void GCExtension::GC(const v8::FunctionCallbackInfo<v8::Value>& info) {
       auto task_runner =
           V8::GetCurrentPlatform()->GetForegroundTaskRunner(isolate);
       CHECK(task_runner->NonNestableTasksEnabled());
-      task_runner->PostNonNestableTask(
+      task_runner->PostLowPriorityTask(
           std::make_unique<AsyncGC>(isolate, resolver, options.type));
     } break;
   }
