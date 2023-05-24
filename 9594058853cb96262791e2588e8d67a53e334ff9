@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e856ae49_12b47a38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-24T09:46:19Z",
+      "side": 1,
+      "message": "Please file a bug to almuthanna@chromium.org to request bots for riscv64 with pointer compression.\n\nBesides the mb config we need another CL in infra/infra. We also always add pairs of CI and trybots. Not trybots alone.\n\nIs it necessary to have bots with and without pointer compression for this? E.g. why not just enable pointer compression for riscv64 here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/BUILD.gn;l\u003d438;drc\u003df18865b35f44b31e422ffb637034b7ccb7285e98",
+      "revId": "9594058853cb96262791e2588e8d67a53e334ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
