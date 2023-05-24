@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a91552b8_4666d4d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-05-24T22:30:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8f889e1_10455395",
+      "range": {
+        "startLine": 11,
+        "startChar": 28,
+        "endLine": 11,
+        "endChar": 35
+      },
+      "revId": "64cfce9e1c66aa0c6c958b1acf48ea4c86d33cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0904447c_9ce49910",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e88ea286_d8b3cd1d",
+        "filename": "src/profiler/interpreted-functions-registry.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-05-24T22:30:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0904447c_9ce49910",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "64cfce9e1c66aa0c6c958b1acf48ea4c86d33cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c122e12_b71bcd35",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-23T13:36:44Z",
       "side": 1,
       "message": "nit: Add `DisallowGarbageCollection no_gc;` and use raw pointer directly.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 67
+      },
+      "revId": "64cfce9e1c66aa0c6c958b1acf48ea4c86d33cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d4c177_9c8ebf66",
+        "filename": "src/profiler/interpreted-functions-registry.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-05-24T22:30:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c122e12_b71bcd35",
       "range": {
         "startLine": 23,
         "startChar": 0,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7812d3d8_f3b60a1d",
+        "filename": "src/profiler/interpreted-functions-registry.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-05-24T22:30:19Z",
+      "side": 1,
+      "message": "I\u0027d like the idea of simplifying this code. Rather than getting the Code object for that address in IsInterpreterFramePc, with:\n\n    Code interpreter_entry_trampoline \u003d\n        isolate-\u003eheap()-\u003eFindCodeForInnerPointer(pc);\n    return interpreter_entry_trampoline.is_interpreter_trampoline_builtin();\n\nwe could have a:\n\n    return isolate-\u003eheap()-\u003eIsInterpreterEntryTrampoline(pc);\n\nThat should be thread safe, without tracking the allocation of InterpreterEntryTrampolines. But I am not sure how to prevent deadlocks with the Sampler here. We would still need to call Heap::GcSafeTryFindInstructionStreamForInnerPointer(), which calls GcSafeTryFindInstructionStreamForInnerPointer(), which needs to lock on LargeObjectSpace::allocation_mutex_ in order to find the LargePage that contains that address. Then we need to lock on CodeObjectRegistry::code_object_registry_mutex_ to find the code object.\n\nI could not find a simpler way than keeping track of InterpreterEntryTrampolines in a separate map to avoid looking in the Heap...",
+      "parentUuid": "fdbb43fb_3621f5f4",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "64cfce9e1c66aa0c6c958b1acf48ea4c86d33cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04aea91d_b24c538f",
         "filename": "src/profiler/interpreted-functions-registry.h",
         "patchSetId": 12
@@ -106,6 +202,30 @@
       "writtenOn": "2023-05-23T13:36:44Z",
       "side": 1,
       "message": "I think it would make more sense to store use `\u003cAddress, Address\u003e` for start_address, end_address here, since likely querying is more frequent than added.",
+      "range": {
+        "startLine": 105,
+        "startChar": 11,
+        "endLine": 105,
+        "endChar": 26
+      },
+      "revId": "64cfce9e1c66aa0c6c958b1acf48ea4c86d33cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a36f7ff0_de9eb4ae",
+        "filename": "src/profiler/interpreted-functions-registry.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-05-24T22:30:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04aea91d_b24c538f",
       "range": {
         "startLine": 105,
         "startChar": 11,
@@ -129,6 +249,30 @@
       "writtenOn": "2023-05-23T13:36:44Z",
       "side": 1,
       "message": "Why do you need the additional tracking here?\nI think you only need to the address and everything should be kept in sync via the code-events?",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 39
+      },
+      "revId": "64cfce9e1c66aa0c6c958b1acf48ea4c86d33cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f30ab308_69a69b1b",
+        "filename": "src/profiler/interpreted-functions-registry.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-05-24T22:30:19Z",
+      "side": 1,
+      "message": "I was looking at the code in ProfilerListener, which emits CodeDelete events, using a WeakCodeRegistry to detect the deletion of Code objects. So I thought I should do the same here.\nMaybe this is not really necessary, we could keep \"stale\" entries in interpreter_trampolines_map_ because we should not expect to see addresses from deleted code objects in the call stack, and even if the code ranges are reused for new Code objects, we would get a CodeCreate event and update the map. But it seems cleaner to remove entries from the map.",
+      "parentUuid": "d2603280_3ced55d9",
       "range": {
         "startLine": 106,
         "startChar": 0,
