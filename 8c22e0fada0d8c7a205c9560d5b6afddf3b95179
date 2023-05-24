@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bcf6fbe_6365d5f8",
+        "filename": "include/v8config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-24T13:17:01Z",
+      "side": 1,
+      "message": "removed, since I already added this in another cl",
+      "parentUuid": "3eff6d13_eabe5a37",
+      "revId": "8c22e0fada0d8c7a205c9560d5b6afddf3b95179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "592b4a79_2829718d",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfdbee65_050505f3",
+        "filename": "src/base/platform/memory-protection-key.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-24T13:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "592b4a79_2829718d",
+      "revId": "8c22e0fada0d8c7a205c9560d5b6afddf3b95179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe11d2b6_cf6f9fa5",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-05-22T09:44:47Z",
       "side": 1,
       "message": "Shall we change the TODO to `v8-security` or `sroettger` given that I no longer work on pkey support?",
+      "revId": "8c22e0fada0d8c7a205c9560d5b6afddf3b95179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3efa4c4f_ea1debad",
+        "filename": "src/base/platform/memory-protection-key.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-24T13:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe11d2b6_cf6f9fa5",
       "revId": "8c22e0fada0d8c7a205c9560d5b6afddf3b95179",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
