@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "847091de_8440d847",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-05-25T09:20:43Z",
+      "side": 1,
+      "message": "This is the third CL, introducing the places where the trampoline will be used in a forthcoming CL.",
+      "revId": "b5e8f6088826467528df440022d4c2482d6616a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
