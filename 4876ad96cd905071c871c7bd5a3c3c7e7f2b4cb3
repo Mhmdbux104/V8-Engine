@@ -22,6 +22,30 @@
       },
       "revId": "4876ad96cd905071c871c7bd5a3c3c7e7f2b4cb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a8835d0_f24dab19",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5447,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-25T14:16:36Z",
+      "side": 0,
+      "message": "Just for the record, this removed line only removed an early exit, it did not remove the check itself. Only the first failed check is reported, so nothing should change if we continue here instead of aborting.\n\nAs you suggested, I restructured the code a bit anyway to always pop the value first, and then check it\u0027s type here. I still think the early exit is not needed, so skipping that.",
+      "parentUuid": "06b6f8e8_6d1f9e72",
+      "range": {
+        "startLine": 5447,
+        "startChar": 6,
+        "endLine": 5447,
+        "endChar": 42
+      },
+      "revId": "4876ad96cd905071c871c7bd5a3c3c7e7f2b4cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
