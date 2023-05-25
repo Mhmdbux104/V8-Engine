@@ -87,6 +87,24 @@
       "parentUuid": "69f5d74c_c14c73f9",
       "revId": "1b48d1db3616dc1d0aca841b51191f9c887b1d45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af5fc23_823bb98a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-05-25T08:11:09Z",
+      "side": 1,
+      "message": "I think the ~35% performance gap is caused by LiteralBuffer uses base::Vector\u003cbyte\u003e, IncrementalStringBuilder uses ***Seq***String (sequential buffer).\nAs for the writing an one byte character operation, LiteralBuffer does\n\n    V8_INLINE void AddOneByteChar(byte one_byte_char) {\n      ...\n      backing_store_[position_] \u003d one_byte_char;\n      position_ +\u003d kOneByteSize;\n      ...\n    }\n\nBoth operator [] and +\u003d are overloaded by base::Vector, it\u0027s much slower (~3x) than IncrementalStringBuilder does\n\n    void SeqOneByteString::SeqOneByteStringSet(int index, uint16_t value) {\n      ...\n      WriteField\u003cuint8_t\u003e(kHeaderSize + index * kCharSize,\n                          static_cast\u003cuint8_t\u003e(value));\n      ...\n    }\n\nWhat do you think of below solutions?\n1. Add a method FastStringify() and \"char buffer_[6000]\" to class JsonStringifier.\n   Run FastStringify() firstly, FastStringify() uses \"char buffer_[6000]\" to stringify likely objects (no uc16 character, no { circular|proxy|special_type } object).\n   If FastStringify() fail (e.g., overflow, circular object), run the existing Stringify(), Stringify use the IncrementalStringBuilder member to do existing operations.\n2. Use a pointer which pointed to large initial size (6000) char array on the C++ heap to replace StringBuilder which using cons strings on the v8 heap space. If overflow, allocate new larger space on the C++ heap, copy content from old to new, recycle old.",
+      "parentUuid": "5ef0cb87_b1342c67",
+      "revId": "1b48d1db3616dc1d0aca841b51191f9c887b1d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
