@@ -320,7 +320,8 @@ def v8_builder(defaults = None, **kwargs):
     parent_builder = kwargs.pop("parent_builder", None)
     if parent_builder:
         resolve_parent_triggering(kwargs, bucket_name, parent_builder)
-    kwargs["repo"] = "https://chromium.googlesource.com/v8/v8"
+    if "Branch Monitor" not in kwargs["name"]:
+        kwargs["repo"] = "https://chromium.googlesource.com/v8/v8"
     v8_basic_builder(defaults, **kwargs)
     if in_console:
         splited = in_console.split("/")
