@@ -69,6 +69,24 @@
       "parentUuid": "0823d17c_b1740257",
       "revId": "1b48d1db3616dc1d0aca841b51191f9c887b1d45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef0cb87_b1342c67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-05-25T01:34:56Z",
+      "side": 1,
+      "message": "Thanks, I got your comment. For avoiding big performance penalty of expanding buffer, large initial size literal buffer is better than large initial size on the heap cons string.\nI\u0027ll investigate why using LiteralBuffer is ~35% slower than using IncrementalStringBuilder.",
+      "parentUuid": "69f5d74c_c14c73f9",
+      "revId": "1b48d1db3616dc1d0aca841b51191f9c887b1d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
