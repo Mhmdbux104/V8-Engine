@@ -141,6 +141,24 @@
       "parentUuid": "1fb241d3_b91fceb2",
       "revId": "1b48d1db3616dc1d0aca841b51191f9c887b1d45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1716e058_9bd54715",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-05-25T11:45:53Z",
+      "side": 1,
+      "message": "Sure, make sure to do all the required checks. You can use a pattern similar to https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/parsing/scanner.cc;l\u003d471;drc\u003d4ff9fcc5abab42ce586d3637b5a3a75288dd620f;bpv\u003d1;bpt\u003d1 to build a faster path that ties the source and target closely together to avoid overhead whenever non-special characters are seen. If you do the same as https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/parsing/scanner-inl.h;l\u003d275;drc\u003d4ff9fcc5abab42ce586d3637b5a3a75288dd620f;bpv\u003d1;bpt\u003d1 you can avoid the character type check as well.\n\nMy brief guidance is just: make sure you copy as fast as possible to an off-heap buffer and then materialize that as a string. Please don\u0027t set the buffer size for Speedometer... I don\u0027t think the memcpy will significantly matter. Using 1024 or 2048 as initial size may be ok, but 6000 is pretty arbitrary and rather big.",
+      "parentUuid": "f0a12d6f_50c35491",
+      "revId": "1b48d1db3616dc1d0aca841b51191f9c887b1d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
