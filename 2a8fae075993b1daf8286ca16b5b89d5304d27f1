@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "48014841_9fb54681",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-25T15:20:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26573109_fbcbf602",
+      "range": {
+        "startLine": 311,
+        "startChar": 1,
+        "endLine": 314,
+        "endChar": 39
+      },
+      "revId": "2a8fae075993b1daf8286ca16b5b89d5304d27f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4d8f340d_f177f38a",
         "filename": "src/maglev/maglev-assembler.h",
         "patchSetId": 2
@@ -94,6 +118,30 @@
       "writtenOn": "2023-05-24T15:03:02Z",
       "side": 1,
       "message": "Nit: Should this now be `CanThrow`?",
+      "range": {
+        "startLine": 732,
+        "startChar": 32,
+        "endLine": 732,
+        "endChar": 37
+      },
+      "revId": "2a8fae075993b1daf8286ca16b5b89d5304d27f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ae5520_b8296cfe",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-25T15:20:29Z",
+      "side": 1,
+      "message": "sg",
+      "parentUuid": "f2ee1a3e_61f297a1",
       "range": {
         "startLine": 732,
         "startChar": 32,
