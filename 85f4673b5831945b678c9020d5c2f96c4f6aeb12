@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eb7a4dd_16b00166",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-05-25T05:12:50Z",
+      "side": 1,
+      "message": "I\"m assuming this change was \"git amended\" or interactively rebased on an existing CL given that we inherited the \"Change-Id\". Not sure how to fix this short of re-uploading cleanly.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 83
+      },
+      "revId": "85f4673b5831945b678c9020d5c2f96c4f6aeb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fbdabeba_c84b6027",
@@ -31,6 +54,161 @@
       "writtenOn": "2023-05-24T09:36:59Z",
       "side": 1,
       "message": "Can we please have tests for this?",
+      "revId": "85f4673b5831945b678c9020d5c2f96c4f6aeb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a711c0fe_07174d80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-05-25T05:12:50Z",
+      "side": 1,
+      "message": "Some comments. Tests could probably be implemented with cctests. Depending on how many edge cases there are or how extensive the tests will be it could be worth splitting the CL and do one enumeration method at a time.",
+      "revId": "85f4673b5831945b678c9020d5c2f96c4f6aeb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f7d1cea_b9382a40",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-05-25T05:12:50Z",
+      "side": 1,
+      "message": "style-nit: I think we should stay consistent within this file and use `lowerCamelCase` for method names.",
+      "range": {
+        "startLine": 171,
+        "startChar": 15,
+        "endLine": 171,
+        "endChar": 31
+      },
+      "revId": "85f4673b5831945b678c9020d5c2f96c4f6aeb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8986074b_978996ed",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-05-25T05:12:50Z",
+      "side": 1,
+      "message": "style-nit: Not sure if we really need to split declaration and definition here for the constructor and the `Enumerate` method.",
+      "range": {
+        "startLine": 193,
+        "startChar": 6,
+        "endLine": 193,
+        "endChar": 22
+      },
+      "revId": "85f4673b5831945b678c9020d5c2f96c4f6aeb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c3e0a6_6b040ddc",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-05-25T05:12:50Z",
+      "side": 1,
+      "message": "IIUC `store_` is invalid here after calling `Enumerate` once given that we move all the RemoteObjects out of the array. I think we should be more explicit about that, maybe reset `store_` to nullptr after the loop and add a `CHECK_NOT_NULL` before the loop?",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 0
+      },
+      "revId": "85f4673b5831945b678c9020d5c2f96c4f6aeb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d6f807d_10f15fc7",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-05-25T05:12:50Z",
+      "side": 1,
+      "message": "My C++ foo is not the best, but I guess we could have templatized `reportToFrontend` if it weren\u0027t for `arguments` and passing them as an `ObjectEnumerator`?\n\nMaybe we could extract at least the serialization of exception, arguments and stack trace into helper functions for sharing.",
+      "range": {
+        "startLine": 412,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 43
+      },
+      "revId": "85f4673b5831945b678c9020d5c2f96c4f6aeb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46a2fbd1_300746a0",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-05-25T05:12:50Z",
+      "side": 1,
+      "message": "Maybe I\u0027m missing something but why not re-use `V8DebuggerAgentImpl::getScriptSource`? The bytecode argument can be ignored as long as we pass in a tmp pointer and we can check the response for success in the caller.",
+      "range": {
+        "startLine": 1208,
+        "startChar": 26,
+        "endLine": 1208,
+        "endChar": 40
+      },
+      "revId": "85f4673b5831945b678c9020d5c2f96c4f6aeb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "139b2d4f_cfeb71ed",
+        "filename": "src/inspector/v8-inspector-session-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-05-25T05:12:50Z",
+      "side": 1,
+      "message": "Add `(D)CHECK(canCaptureStateSnapshotData())` in the enumeate methods.",
+      "range": {
+        "startLine": 516,
+        "startChar": 29,
+        "endLine": 516,
+        "endChar": 55
+      },
       "revId": "85f4673b5831945b678c9020d5c2f96c4f6aeb12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
