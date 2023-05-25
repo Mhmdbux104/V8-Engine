@@ -123,6 +123,24 @@
       "parentUuid": "5af5fc23_823bb98a",
       "revId": "1b48d1db3616dc1d0aca841b51191f9c887b1d45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0a12d6f_50c35491",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-05-25T11:07:33Z",
+      "side": 1,
+      "message": "Sorry for long comment!\nBecause of https://tc39.es/ecma262/#table-json-single-character-escapes, json stringify do per character check and writing, please refer to https://source.chromium.org/chromium/chromium/src/+/main:v8/src/json/json-stringifier.cc;drc\u003d221294ce14cb14f84afa156f3c590700bc615dc1;l\u003d1055 (writing general character of string)\n\n    builder_.Append\u003cSrcChar, DestChar\u003e(c);\n\nand https://source.chromium.org/chromium/chromium/src/+/main:v8/src/json/json-stringifier.cc;drc\u003d221294ce14cb14f84afa156f3c590700bc615dc1;l\u003d1099 (writing character space)\n\n    builder_.AppendCString(\u0026JsonEscapeTable[c * kJsonEscapeTableEntrySize]);\n\nIncrementalStringBuilder::AppendCString() -\u003e IncrementalStringBuilder::Append() -\u003e SeqOneByteString::SeqOneByteStringSet(), real writing is:\n\n    void SeqOneByteString::SeqOneByteStringSet(int index, uint16_t value) {\n      ...\n      WriteField\u003cuint8_t\u003e(kHeaderSize + index * kCharSize,\n                          static_cast\u003cuint8_t\u003e(value));\n      ...\n    }\n\nLet me explain my experiment for the upper conclusion about ~3x performance gap of writing an one byte character. Could you please help to check?\nI changed IncrementalStringBuilder to LiteralBuffer in json-stringifier.cc, e.g., change\n\n    (IncrementalStringBuilder) builder_.Append\u003cSrcChar, DestChar\u003e(c);\n\nto \n\n    (LiteralBuffer) buffer_.AddOneByteChar***ForTest***(static_cast\u003cbyte\u003e(c));\n\nThe LiteralBuffer::AddOneByteChar***ForTest***() is added for doing real writing without any overhead. The existing real writing is LiteralBuffer::AddChar() -\u003e LiteralBuffer::AddOneByteChar()\n\n    V8_INLINE void AddOneByteChar(byte one_byte_char) {\n      ...\n      backing_store_[position_] \u003d one_byte_char;\n      position_ +\u003d kOneByteSize;\n      ...\n    }\n\nRun the micro case in Bug: v8:13955, comment out \"buffer_.AddOneByteChar***ForTest***(static_cast\u003cbyte\u003e(c));\" is ~2.4s faster than not comment out.\n\nThen I use another v8 source to change\n\n    (IncrementalStringBuilder) builder_.Append\u003cSrcChar, DestChar\u003e(c);\n\nto \n    (IncrementalStringBuilder) builder_.Append***ForTest***\u003cSrcChar, DestChar\u003e(c);\n\n\nIncrementalStringBuilder::Append***ForTest***() is added for doing real writing without any overhead.\nRun the micro case in Bug: v8:13955, comment out \"builder_.Append***ForTest***\u003cSrcChar, DestChar\u003e(c);\" is ~0.8s faster than not comment out.\n\nCould you please give more detail guidance of \"an off-heap buffer and 1 copy to materialize the final string\"?\n\nAbout initial buffer size of 6000, it\u0027s a few bigger than the maximum size of json stringify result when running Speedometer2.1, if we use an extensible buffer, no problem start from 1024 just need to pay the cost of buffer growth. JFYI, JSC\u0027s ***Fast***Stringifier use a non extensible buffer, so the threshold is 6000, if not so, often ***Fast***Stringifier then Stringifier (~3x slower than ***Fast***Stringifier) when running Speedometer2.1.",
+      "parentUuid": "1fb241d3_b91fceb2",
+      "revId": "1b48d1db3616dc1d0aca841b51191f9c887b1d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
