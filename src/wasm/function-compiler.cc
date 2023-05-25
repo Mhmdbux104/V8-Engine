@@ -187,38 +187,37 @@ void WasmCompilationUnit::CompileWasmFunction(Counters* counters,
 
 namespace {
 bool UseGenericWrapper(const FunctionSig* sig) {
-#if V8_TARGET_ARCH_ARM64
-  if (!v8_flags.enable_wasm_arm64_generic_wrapper) {
-    return false;
-  }
-#endif
-#if (V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64)
-  if (sig->returns().size() > 1) {
-    return false;
-  }
-  if (sig->returns().size() == 1) {
-    ValueType ret = sig->GetReturn(0);
-    if (ret.kind() == kS128) return false;
-    if (ret.is_reference()) {
-      if (ret.heap_representation() != wasm::HeapType::kExtern &&
-          ret.heap_representation() != wasm::HeapType::kFunc) {
-        return false;
-      }
-    }
-  }
-  for (ValueType type : sig->parameters()) {
-    if (type.kind() != kI32 && type.kind() != kI64 && type.kind() != kF32 &&
-        type.kind() != kF64 &&
-        // TODO(7748): The generic wrapper should also take care of null checks.
-        !(type.kind() == kRefNull &&
-          type.heap_representation() == wasm::HeapType::kExtern)) {
-      return false;
-    }
-  }
   return v8_flags.wasm_generic_wrapper;
-#else
-  return false;
-#endif
+  // #if V8_TARGET_ARCH_ARM64
+  //   if (!v8_flags.enable_wasm_arm64_generic_wrapper) {
+  //     return false;
+  //   }
+  // #endif
+  //   if (sig->returns().size() > 1) {
+  //     return false;
+  //   }
+  //   if (sig->returns().size() == 1) {
+  //     ValueType ret = sig->GetReturn(0);
+  //     if (ret.kind() == kS128) return false;
+  //     if (ret.is_reference()) {
+  //       if (ret.heap_representation() != wasm::HeapType::kExtern &&
+  //           ret.heap_representation() != wasm::HeapType::kFunc) {
+  //         return false;
+  //       }
+  //     }
+  //   }
+  //   for (ValueType type : sig->parameters()) {
+  //     if (type.kind() != kI32 && type.kind() != kI64 && type.kind() != kF32
+  //     &&
+  //         type.kind() != kF64 &&
+  //         // TODO(7748): The generic wrapper should also take care of null
+  //         checks.
+  //         !(type.kind() == kRefNull &&
+  //           type.heap_representation() == wasm::HeapType::kExtern)) {
+  //       return false;
+  //     }
+  //   }
+  //   return v8_flags.wasm_generic_wrapper;
 }
 }  // namespace
 
@@ -232,26 +231,120 @@ JSToWasmWrapperCompilationUnit::JSToWasmWrapperCompilationUnit(
       canonical_sig_index_(canonical_sig_index),
       use_generic_wrapper_(allow_generic && UseGenericWrapper(sig) &&
                            !is_import),
-      job_(use_generic_wrapper_
-               ? nullptr
-               : compiler::NewJSToWasmCompilationJob(
-                     isolate, sig, module, is_import, enabled_features)) {}
+      job_(  // use_generic_wrapper_
+             //     ? nullptr
+             //     :
+          compiler::NewJSToWasmCompilationJob(isolate, sig, module, is_import,
+                                              enabled_features)) {}
 
 JSToWasmWrapperCompilationUnit::~JSToWasmWrapperCompilationUnit() = default;
 
 void JSToWasmWrapperCompilationUnit::Execute() {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.wasm.detailed"),
                "wasm.CompileJSToWasmWrapper");
-  if (!use_generic_wrapper_) {
-    CompilationJob::Status status = job_->ExecuteJob(nullptr);
-    CHECK_EQ(status, CompilationJob::SUCCEEDED);
-  }
+  // if (!use_generic_wrapper_) {
+  CompilationJob::Status status = job_->ExecuteJob(nullptr);
+  CHECK_EQ(status, CompilationJob::SUCCEEDED);
+  // }
 }
 
 Handle<Code> JSToWasmWrapperCompilationUnit::Finalize() {
-  if (use_generic_wrapper_) {
-    return isolate_->builtins()->code_handle(Builtin::kGenericJSToWasmWrapper);
+  // if (use_generic_wrapper_) {
+  if (v8_flags.wasm_new_wrapper && !is_import_) {
+    int i32_params = 0;
+    int f32_params = 0;
+    int i64_params = 0;
+    int f64_params = 0;
+    int extern_params = 0;
+    int other_params = 0;
+    for (auto param : sig_->parameters()) {
+      switch (param.kind()) {
+        case kI32:
+          i32_params++;
+          break;
+        case kI64:
+          i64_params++;
+          break;
+        case kF32:
+          f32_params++;
+          break;
+        case kF64:
+          f64_params++;
+          break;
+        case kRef:
+        case kRefNull:
+        case kRtt:
+          if (param.heap_representation() == wasm::HeapType::kExtern) {
+            extern_params++;
+          }
+          break;
+        default:
+          other_params++;
+      }
+    }
+    int i32_returns = 0;
+    int f32_returns = 0;
+    int i64_returns = 0;
+    int f64_returns = 0;
+    int extern_returns = 0;
+    int other_returns = 0;
+    for (auto ret : sig_->returns()) {
+      switch (ret.kind()) {
+        case kI32:
+          i32_returns++;
+          break;
+        case kI64:
+          i64_returns++;
+          break;
+        case kF32:
+          f32_returns++;
+          break;
+        case kF64:
+          f64_returns++;
+          break;
+        case kRef:
+        case kRefNull:
+        case kRtt:
+          if (ret.heap_representation() == wasm::HeapType::kExtern) {
+            extern_returns++;
+          }
+          break;
+        default:
+          other_returns++;
+      }
+    }
+    // #if V8_TARGET_ARCH_X64
+    bool good_return =
+        sig_->return_count() == 0 ||
+        (sig_->return_count() == 1 && other_returns == 0) ||
+        (i32_returns >= 0 && f32_returns >= 0 && f64_returns >= 0 &&
+         i64_returns >= 0 && extern_returns >= 0 && other_returns == 0);
+
+    bool good_params = (i32_params >= 0) && (i64_params >= 0) &&
+                       (f32_params >= 0) && (f64_params >= 0) &&
+                       (extern_params >= 0) && (other_params == 0);
+    // #elif V8_TARGET_ARCH_IA32
+    //     bool good_return =
+    //         sig_->return_count() == 0 ||
+    //         (sig_->return_count() == 1 && (sig_->GetReturn(0).kind() == kI32
+    //         ||
+    //                                        sig_->GetReturn(0).kind() == kF32
+    //                                        || sig_->GetReturn(0).kind() ==
+    //                                        kF64 || sig_->GetReturn(0).kind()
+    //                                        == kI64));
+    //     bool good_params = (i32_params >= 0) && (i64_params >= 0) &&
+    //                        (f32_params >= 0) && (f64_params >= 0) &&
+    //                        (other_params == 0);
+    // #endif
+
+    bool valid_sig = IsJSCompatibleSignature(sig_);
+    if (use_generic_wrapper_ && valid_sig && good_return && good_params) {
+      return isolate_->builtins()->code_handle(Builtin::kAHJSToWasmWrapper);
+    }
   }
+  //     return
+  //     isolate_->builtins()->code_handle(Builtin::kGenericJSToWasmWrapper);
+  //   }
 
   CompilationJob::Status status = job_->FinalizeJob(isolate_);
   CHECK_EQ(status, CompilationJob::SUCCEEDED);

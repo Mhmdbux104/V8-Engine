@@ -311,6 +311,9 @@ constexpr auto RunMicrotasksEntryDescriptor::registers() {
   return RegisterArray(r0, r1);
 }
 
+constexpr auto WasmNewJSToWasmWrapperDescriptor::registers() {
+  return RegisterArray(r8);
+}
 }  // namespace internal
 }  // namespace v8
 
