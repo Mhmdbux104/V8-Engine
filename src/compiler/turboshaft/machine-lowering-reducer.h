@@ -2279,13 +2279,16 @@ class MachineLoweringReducer : public Next {
       IF_NOT (LIKELY(CompareMapAgainstMultipleMaps(heap_object_map, maps))) {
         // Reloading the map slightly reduces register pressure, and we are on a
         // slow path here anyway.
-        MigrateInstanceOrDeopt(heap_object, __ LoadMapField(heap_object),
-                               frame_state, feedback);
+        MigrateInstanceOrDeopt(heap_object, heap_object_map, frame_state,
+                               feedback);
+        __ DeoptimizeIfNot(__ CompareMaps(heap_object, maps), frame_state,
+                           DeoptimizeReason::kWrongMap, feedback);
       }
       END_IF
+    } else {
+      __ DeoptimizeIfNot(__ CompareMaps(heap_object, maps), frame_state,
+                         DeoptimizeReason::kWrongMap, feedback);
     }
-    __ DeoptimizeIfNot(__ CompareMaps(heap_object, maps), frame_state,
-                       DeoptimizeReason::kWrongMap, feedback);
     return OpIndex::Invalid();
   }
 
