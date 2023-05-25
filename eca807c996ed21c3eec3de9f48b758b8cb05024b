@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2730d78b_8687b032",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-25T08:55:20Z",
+      "side": 1,
+      "message": "LGTM with minor comments. Thanks for cleaning this up!",
+      "revId": "eca807c996ed21c3eec3de9f48b758b8cb05024b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2c0a4a5_eaa5e878",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6056,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-25T08:55:20Z",
+      "side": 1,
+      "message": "While you\u0027re here: this comment is incorrect, `segment_index` comes between `length` and `array`.",
+      "range": {
+        "startLine": 6056,
+        "startChar": 32,
+        "endLine": 6056,
+        "endChar": 45
+      },
+      "revId": "eca807c996ed21c3eec3de9f48b758b8cb05024b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fc7d62c_9e1435c7",
+        "filename": "src/wasm/constant-expression-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-25T08:55:20Z",
+      "side": 1,
+      "message": "nit: `s/ \u003d handle//` to use the regular constructor syntax.\n\nSame thing a few more times below.",
+      "range": {
+        "startLine": 153,
+        "startChar": 17,
+        "endLine": 153,
+        "endChar": 26
+      },
+      "revId": "eca807c996ed21c3eec3de9f48b758b8cb05024b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba9bb919_d9702b97",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4853,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-25T08:55:20Z",
+      "side": 1,
+      "message": "nit: outdated and fairly meaningless comment, just drop it. Also the one below (line 4857).",
+      "range": {
+        "startLine": 4853,
+        "startChar": 14,
+        "endLine": 4853,
+        "endChar": 54
+      },
+      "revId": "eca807c996ed21c3eec3de9f48b758b8cb05024b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b98f7b_195eac2b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4872,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-25T08:55:20Z",
+      "side": 1,
+      "message": "You could `Push()` this value right here, but this code is deprecated anyway, so no need to bother.",
+      "range": {
+        "startLine": 4872,
+        "startChar": 22,
+        "endLine": 4872,
+        "endChar": 33
+      },
+      "revId": "eca807c996ed21c3eec3de9f48b758b8cb05024b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e273b52_902e4a81",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4960,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-25T08:55:20Z",
+      "side": 1,
+      "message": "nit: useless comment, just drop it.",
+      "range": {
+        "startLine": 4960,
+        "startChar": 12,
+        "endLine": 4960,
+        "endChar": 54
+      },
+      "revId": "eca807c996ed21c3eec3de9f48b758b8cb05024b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bd1784a_80f4bbf4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4966,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-25T08:55:20Z",
+      "side": 1,
+      "message": "nit: useless comment, just drop it.",
+      "range": {
+        "startLine": 4966,
+        "startChar": 14,
+        "endLine": 4966,
+        "endChar": 41
+      },
+      "revId": "eca807c996ed21c3eec3de9f48b758b8cb05024b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a700d5e_e3af0090",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5324,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-25T08:55:20Z",
+      "side": 1,
+      "message": "nit: I think these two lines can also be merged (like 5333 below).",
+      "range": {
+        "startLine": 5323,
+        "startChar": 6,
+        "endLine": 5324,
+        "endChar": 42
+      },
+      "revId": "eca807c996ed21c3eec3de9f48b758b8cb05024b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12d62b65_37603bd4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5342,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-25T08:55:20Z",
+      "side": 1,
+      "message": "This could/should probably be wrapped in `VALIDATE()`. But we can also consider that a separate cleanup; there might be other places as well (e.g. line 5457 is the same situation).",
+      "range": {
+        "startLine": 5341,
+        "startChar": 8,
+        "endLine": 5342,
+        "endChar": 58
+      },
+      "revId": "eca807c996ed21c3eec3de9f48b758b8cb05024b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "017db3e2_a398fc26",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5437,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-25T08:55:20Z",
+      "side": 1,
+      "message": "These lines could be merged.",
+      "range": {
+        "startLine": 5436,
+        "startChar": 6,
+        "endLine": 5437,
+        "endChar": 42
+      },
+      "revId": "eca807c996ed21c3eec3de9f48b758b8cb05024b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d04d2475_7107f962",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5448,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-25T08:55:20Z",
+      "side": 1,
+      "message": "And these.",
+      "range": {
+        "startLine": 5447,
+        "startChar": 4,
+        "endLine": 5448,
+        "endChar": 40
+      },
+      "revId": "eca807c996ed21c3eec3de9f48b758b8cb05024b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96ed46c2_c543b927",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5463,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-25T08:55:20Z",
+      "side": 1,
+      "message": "Since you dropped the equivalent `else` in 5347, might as well drop this one too.",
+      "range": {
+        "startLine": 5463,
+        "startChar": 6,
+        "endLine": 5463,
+        "endChar": 10
+      },
+      "revId": "eca807c996ed21c3eec3de9f48b758b8cb05024b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

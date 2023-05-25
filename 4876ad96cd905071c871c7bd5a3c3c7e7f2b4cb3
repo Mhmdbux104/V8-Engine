@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b6f8e8_6d1f9e72",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5447,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-25T08:55:20Z",
+      "side": 0,
+      "message": "I think this check was meaningful. If the `Peek(src_type)` right above (whose only purpose is to check that the topmost stack value has the right type) failed, we should stop and report that error.\n\nAlternatively, don\u0027t `Peek()` here, and check that `obj` has a subtype of `src_type` somewhere below.\n\n(In case you find it annoying/unfortunate that the spec requires us to check this, you\u0027re not alone.)",
+      "range": {
+        "startLine": 5447,
+        "startChar": 6,
+        "endLine": 5447,
+        "endChar": 42
+      },
+      "revId": "4876ad96cd905071c871c7bd5a3c3c7e7f2b4cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
