@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ba070b_fc36406c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-25T10:31:36Z",
+      "side": 1,
+      "message": "Maybe link to https://crrev.com/c/4272644 somewhere.",
+      "revId": "49ecc6ccd5bdbff8a64b2fca9cb37bf24d6302b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "782a43cb_9c76e97c",
@@ -14,6 +31,40 @@
       "writtenOn": "2023-05-25T09:49:03Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "49ecc6ccd5bdbff8a64b2fca9cb37bf24d6302b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53636388_9fefe215",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-25T10:31:36Z",
+      "side": 1,
+      "message": "Thanks for fixing this, LGTM with two small suggestions.",
+      "revId": "49ecc6ccd5bdbff8a64b2fca9cb37bf24d6302b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "953ee3c5_91b98c85",
+        "filename": "include/v8config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-25T10:31:36Z",
+      "side": 1,
+      "message": "We use this widely nowadays, so maybe drop this part as well.",
       "revId": "49ecc6ccd5bdbff8a64b2fca9cb37bf24d6302b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
