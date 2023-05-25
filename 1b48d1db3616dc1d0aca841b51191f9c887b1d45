@@ -105,6 +105,24 @@
       "parentUuid": "5ef0cb87_b1342c67",
       "revId": "1b48d1db3616dc1d0aca841b51191f9c887b1d45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fb241d3_b91fceb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-05-25T09:29:54Z",
+      "side": 1,
+      "message": "My guess is that the diff comes from APIs like https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/strings/string-builder.cc;l\u003d327;drc\u003d4ff9fcc5abab42ce586d3637b5a3a75288dd620f. We can easily add similar APIs to the literal buffer. I\u0027m no fan of having a separate stringify function; and I\u0027m still no fan of using heap string objects as buffers. It should be possible to get the same perf with an off-heap buffer and 1 copy to materialize the final string. I\u0027m also not sure why you keep insisting on an initial buffer size of 6000. I think 1024 should be plenty and we can grow from there?",
+      "parentUuid": "5af5fc23_823bb98a",
+      "revId": "1b48d1db3616dc1d0aca841b51191f9c887b1d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
