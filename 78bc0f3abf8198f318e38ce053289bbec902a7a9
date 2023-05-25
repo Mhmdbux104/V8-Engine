@@ -16,6 +16,24 @@
       "message": "As discussed, the LLVM fix relanded and the comment in `v8config.h` is outdated. Do you plan to revert this after https://crrev.com/c/4565297 landed (or already before)?",
       "revId": "78bc0f3abf8198f318e38ce053289bbec902a7a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "964df249_af312262",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-05-25T13:31:33Z",
+      "side": 1,
+      "message": "Yes I planned to revert it.\nJust waited for https://crrev.com/c/4565297 as a reminder to do it, but this comment served the same purpose 😊",
+      "parentUuid": "736ead7c_a2b3e036",
+      "revId": "78bc0f3abf8198f318e38ce053289bbec902a7a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
