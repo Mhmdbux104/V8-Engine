@@ -270,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09cba3ac_1007bc2c",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4063,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-26T11:35:08Z",
+      "side": 1,
+      "message": "Doing that all across the codebase actually exceeds my expectations, thank you ❤️",
+      "parentUuid": "6f25884b_ea2b626b",
+      "range": {
+        "startLine": 4063,
+        "startChar": 4,
+        "endLine": 4063,
+        "endChar": 8
+      },
+      "revId": "6283918f5801a2e241b1e8dcaeced929963ea248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "846cf7b6_2d8ae9ba",
