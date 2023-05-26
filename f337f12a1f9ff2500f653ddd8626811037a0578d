@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "685044bd_761af13a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6804,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-26T13:43:13Z",
+      "side": 1,
+      "message": "maybe worth renaming to \"falsy_value\" or similar",
+      "range": {
+        "startLine": 6804,
+        "startChar": 13,
+        "endLine": 6804,
+        "endChar": 23
+      },
+      "revId": "f337f12a1f9ff2500f653ddd8626811037a0578d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "922c56d2_1c60ac15",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6811,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-26T13:43:13Z",
+      "side": 1,
+      "message": "add a comment that we\u0027re negating since we\u0027re comparing to false",
+      "range": {
+        "startLine": 6811,
+        "startChar": 53,
+        "endLine": 6811,
+        "endChar": 58
+      },
+      "revId": "f337f12a1f9ff2500f653ddd8626811037a0578d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a34bc58_ef37554c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8060,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-26T13:43:13Z",
+      "side": 1,
+      "message": "nit: `known_to_boolean_value` or similar",
+      "range": {
+        "startLine": 8060,
+        "startChar": 7,
+        "endLine": 8060,
+        "endChar": 22
+      },
+      "revId": "f337f12a1f9ff2500f653ddd8626811037a0578d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
