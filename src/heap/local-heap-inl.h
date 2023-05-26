@@ -12,6 +12,7 @@
 #include "src/heap/concurrent-allocator-inl.h"
 #include "src/heap/heap.h"
 #include "src/heap/local-heap.h"
+#include "src/heap/parked-scope.h"
 
 namespace v8 {
 namespace internal {
@@ -83,6 +84,17 @@ Address LocalHeap::AllocateRawOrFail(int object_size, AllocationType type,
   if (result.To(&object)) return object.address();
   return PerformCollectionAndAllocateAgain(object_size, type, origin,
                                            alignment);
+}
+
+template <typename Callback>
+V8_INLINE void LocalHeap::ExecuteWhileParked(Callback callback) {
+  ParkedScope parked(this);
+  // Provide the parked scope as a witness, if the callback expects it.
+  if constexpr (std::is_invocable_v<Callback, const ParkedScope&>) {
+    callback(parked);
+  } else {
+    callback();
+  }
 }
 
 }  // namespace internal
