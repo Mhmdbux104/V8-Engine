@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "b6d6558783f14371e90fbc3827dd7cfb82ec9923",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce5db508_c0c8eb07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-26T10:13:40Z",
+      "side": 1,
+      "message": "Thanks for working on this! The additional `VectorOf` function is an indication that something is not right though, see below.",
+      "revId": "b6d6558783f14371e90fbc3827dd7cfb82ec9923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c580864_191bf374",
+        "filename": "src/base/vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-26T10:13:40Z",
+      "side": 1,
+      "message": "This does not look right. When requesting a vector starting at `nullptr` with size `size`, we always return a vector of size 0.\nCan we instead refactor the `AtomicOp` interface method to just receive a pointer, like the other interface methods?\n\nAlternative, split the `AtomicOp` interface method for methods receiving 0, 1, or 2 parameters in addition to the memory index. That would avoid any vector stuff as the number of inputs would be statically known. That would also be more efficient as it would avoid the `PopArgs` method which receives a dynamic parameter count.",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 20
+      },
+      "revId": "b6d6558783f14371e90fbc3827dd7cfb82ec9923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
