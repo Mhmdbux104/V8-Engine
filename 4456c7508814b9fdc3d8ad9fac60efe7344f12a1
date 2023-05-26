@@ -171,6 +171,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21d40877_c491d07b",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-26T13:00:40Z",
+      "side": 1,
+      "message": "\u003e I have it as \"implicit constructors followed by static casts\" to match the definition in Handle\u003cT\u003e. I could move casts to the top in both?\n\nAs you like, I generally like seeing statics at top and fields below as it makes it easier for me to navigate. (Surprisingly more than sorting by \"use case\".)\n\n\u003e \n\u003e The cast from non-tagged separate as it\u0027s part of the \"remove once we\u0027re using Tagged everywhere\" block.\n\nAck.",
+      "parentUuid": "29717852_fba3296d",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 8
+      },
+      "revId": "4456c7508814b9fdc3d8ad9fac60efe7344f12a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eca0b6ee_0ee0a7b5",
         "filename": "src/objects/tagged.h",
         "patchSetId": 21
