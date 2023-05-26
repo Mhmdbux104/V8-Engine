@@ -98,6 +98,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c83245c3_2058c1cb",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-26T12:46:25Z",
+      "side": 1,
+      "message": "Done -- I also tried to make `Tagged\u003cHeapObject\u003e/Tagged\u003cSmi\u003e -\u003e Tagged\u003cObject\u003e` but it didn\u0027t work because some overload resolution stuff is different in clang vs gcc: https://godbolt.org/z/jvfhcnee8",
+      "parentUuid": "fb870bcd_56a432c6",
+      "range": {
+        "startLine": 112,
+        "startChar": 3,
+        "endLine": 112,
+        "endChar": 10
+      },
+      "revId": "4456c7508814b9fdc3d8ad9fac60efe7344f12a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "966e4e12_5d238720",
@@ -123,6 +147,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29717852_fba3296d",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-26T12:46:25Z",
+      "side": 1,
+      "message": "I have it as \"implicit constructors followed by static casts\" to match the definition in Handle\u003cT\u003e. I could move casts to the top in both?\n\nThe cast from non-tagged separate as it\u0027s part of the \"remove once we\u0027re using Tagged everywhere\" block.",
+      "parentUuid": "966e4e12_5d238720",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 8
+      },
+      "revId": "4456c7508814b9fdc3d8ad9fac60efe7344f12a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eca0b6ee_0ee0a7b5",
         "filename": "src/objects/tagged.h",
         "patchSetId": 21
@@ -134,6 +182,30 @@
       "writtenOn": "2023-05-26T11:14:24Z",
       "side": 1,
       "message": "Here and below: These can be constexpr as well? (Not that it should ever matter)",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 6
+      },
+      "revId": "4456c7508814b9fdc3d8ad9fac60efe7344f12a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c771f00_dc2cb34f",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-26T12:46:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eca0b6ee_0ee0a7b5",
       "range": {
         "startLine": 167,
         "startChar": 2,
