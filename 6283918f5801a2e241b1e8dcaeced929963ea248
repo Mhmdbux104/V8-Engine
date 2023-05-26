@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f07b56_a0285e13",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-26T10:53:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "330c07ea_3950672d",
+      "range": {
+        "startLine": 126,
+        "startChar": 7,
+        "endLine": 126,
+        "endChar": 21
+      },
+      "revId": "6283918f5801a2e241b1e8dcaeced929963ea248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8872e7d_4e1a4f9c",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-05-24T17:23:33Z",
       "side": 1,
       "message": "This is surprising. Accidental change? Did you mean \"tagged.h\" perhaps?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 30
+      },
+      "revId": "6283918f5801a2e241b1e8dcaeced929963ea248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cd0ffa5_761e74c3",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-26T10:53:50Z",
+      "side": 1,
+      "message": "Indeed accidental.",
+      "parentUuid": "c8872e7d_4e1a4f9c",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a880a1_c0641b48",
+        "filename": "src/objects/allocation-site-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-26T10:53:50Z",
+      "side": 1,
+      "message": "Indeed no longer necessary, I must have added this double deref before adding the overloads.",
+      "parentUuid": "ff9ae0f2_eee760d6",
+      "range": {
+        "startLine": 265,
+        "startChar": 19,
+        "endLine": 265,
+        "endChar": 21
+      },
+      "revId": "6283918f5801a2e241b1e8dcaeced929963ea248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34dc3c79_e40f3ab4",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-05-24T17:23:33Z",
       "side": 1,
       "message": "Why?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 19
+      },
+      "revId": "6283918f5801a2e241b1e8dcaeced929963ea248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f048b7f7_138497e0",
+        "filename": "src/objects/dependent-code-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-26T10:53:50Z",
+      "side": 1,
+      "message": "accidental.",
+      "parentUuid": "34dc3c79_e40f3ab4",
       "range": {
         "startLine": 8,
         "startChar": 0,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f25884b_ea2b626b",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4063,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-26T10:53:50Z",
+      "side": 1,
+      "message": "Fair, I did a search for `auto raw_` and changed such cases.",
+      "parentUuid": "59e776f9_cae445ee",
+      "range": {
+        "startLine": 4063,
+        "startChar": 4,
+        "endLine": 4063,
+        "endChar": 8
+      },
+      "revId": "6283918f5801a2e241b1e8dcaeced929963ea248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "846cf7b6_2d8ae9ba",
@@ -163,6 +283,30 @@
       "writtenOn": "2023-05-24T17:23:33Z",
       "side": 1,
       "message": "same question here.",
+      "range": {
+        "startLine": 6894,
+        "startChar": 19,
+        "endLine": 6894,
+        "endChar": 21
+      },
+      "revId": "6283918f5801a2e241b1e8dcaeced929963ea248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c96cc60a_b23852ca",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 6894,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-26T10:53:50Z",
+      "side": 1,
+      "message": "same answer.",
+      "parentUuid": "846cf7b6_2d8ae9ba",
       "range": {
         "startLine": 6894,
         "startChar": 19,
@@ -196,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "733bc1cc_3eb863e5",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-26T10:53:50Z",
+      "side": 1,
+      "message": "reasonable suggestion",
+      "parentUuid": "092ba5ac_b2a29dd7",
+      "range": {
+        "startLine": 30,
+        "startChar": 22,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "6283918f5801a2e241b1e8dcaeced929963ea248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d592e66a_9caca354",
@@ -209,6 +377,30 @@
       "writtenOn": "2023-05-24T17:23:33Z",
       "side": 1,
       "message": "maybe `address`?",
+      "range": {
+        "startLine": 40,
+        "startChar": 24,
+        "endLine": 40,
+        "endChar": 48
+      },
+      "revId": "6283918f5801a2e241b1e8dcaeced929963ea248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0f93dcc_2fa175a1",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-26T10:53:50Z",
+      "side": 1,
+      "message": "good point.",
+      "parentUuid": "d592e66a_9caca354",
       "range": {
         "startLine": 40,
         "startChar": 24,
@@ -242,6 +434,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ce1b102_6cdc32e9",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-26T10:53:50Z",
+      "side": 1,
+      "message": "I\u0027ve had issues with being explicit (no pun intended) about the exception in the past, IIRC because of mismatches between gcc and clang 😞",
+      "parentUuid": "62640e8f_588b95b4",
+      "range": {
+        "startLine": 142,
+        "startChar": 5,
+        "endLine": 142,
+        "endChar": 19
+      },
+      "revId": "6283918f5801a2e241b1e8dcaeced929963ea248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69399ec6_48d56e78",
@@ -265,6 +481,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bafd9607_cae82bb0",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-26T10:53:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69399ec6_48d56e78",
+      "range": {
+        "startLine": 282,
+        "startChar": 42,
+        "endLine": 282,
+        "endChar": 49
+      },
+      "revId": "6283918f5801a2e241b1e8dcaeced929963ea248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff5ebcf4_f5f5b048",
@@ -278,6 +518,30 @@
       "writtenOn": "2023-05-24T17:23:33Z",
       "side": 1,
       "message": "why not simply `tail-\u003elength()`?",
+      "range": {
+        "startLine": 4059,
+        "startChar": 18,
+        "endLine": 4059,
+        "endChar": 35
+      },
+      "revId": "6283918f5801a2e241b1e8dcaeced929963ea248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75426f2d_89b8a563",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4059,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-26T10:53:50Z",
+      "side": 1,
+      "message": "Why not indeed.",
+      "parentUuid": "ff5ebcf4_f5f5b048",
       "range": {
         "startLine": 4059,
         "startChar": 18,
