@@ -56,6 +56,30 @@
       },
       "revId": "b6d6558783f14371e90fbc3827dd7cfb82ec9923",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87285196_3c6394fc",
+        "filename": "src/base/vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-05-26T10:53:20Z",
+      "side": 1,
+      "message": "I just realized that this function here is not necessary at all.\n\nThe reason I wanted to pass a `base::Vector` and not a pointer was that I wanted to pass the array length together with the pointer, and that\u0027s what the vector can do more nicely.\n\nSplitting `AtomicOp` seems like a much bigger refactoring. I\u0027m not sure this should be part of this CL, or whether it\u0027s worth the effort at all.",
+      "parentUuid": "8c580864_191bf374",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 20
+      },
+      "revId": "b6d6558783f14371e90fbc3827dd7cfb82ec9923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
