@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09778d85_838ca930",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-26T13:40:47Z",
+      "side": 1,
+      "message": "LGTM, as this is definitely an improvement over the current situation. Hopefully we eventually find time to just not rely on signatures at all, which also avoids the second signature in the opcode definition which is special to atomic opcodes now.\n\nTwo last comments.",
+      "revId": "98798aa2a93ad42ebc6f8caea8c6e46b39eb37f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a34d9884_63af7963",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-26T13:40:47Z",
+      "side": 1,
+      "message": "nit: missing `const` (for consistency with other interface methods)",
+      "range": {
+        "startLine": 1118,
+        "startChar": 33,
+        "endLine": 1118,
+        "endChar": 45
+      },
+      "revId": "98798aa2a93ad42ebc6f8caea8c6e46b39eb37f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ffe8109_0892b1f2",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-26T13:40:47Z",
+      "side": 1,
+      "message": "Can you add one line here explaining what the second signature is?",
+      "revId": "98798aa2a93ad42ebc6f8caea8c6e46b39eb37f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
