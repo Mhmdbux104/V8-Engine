@@ -22,6 +22,30 @@
       },
       "revId": "929bbf6aea73df60d001773c67191c14d8140781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a687c36_ec3435ff",
+        "filename": "lib/lib.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-05-26T08:43:57Z",
+      "side": 1,
+      "message": "What if we add a cron based batch processing CI builder in some distant future? I\u0027ll think about ways to improve. But let me land it like this and continue with notification testing.",
+      "parentUuid": "8a353607_84a81602",
+      "range": {
+        "startLine": 323,
+        "startChar": 4,
+        "endLine": 324,
+        "endChar": 66
+      },
+      "revId": "929bbf6aea73df60d001773c67191c14d8140781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
