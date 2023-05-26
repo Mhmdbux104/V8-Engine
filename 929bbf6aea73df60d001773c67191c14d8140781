@@ -46,6 +46,30 @@
       },
       "revId": "929bbf6aea73df60d001773c67191c14d8140781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7cad43_963855ab",
+        "filename": "lib/lib.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-26T08:46:06Z",
+      "side": 1,
+      "message": "Sure...",
+      "parentUuid": "5a687c36_ec3435ff",
+      "range": {
+        "startLine": 323,
+        "startChar": 4,
+        "endLine": 324,
+        "endChar": 66
+      },
+      "revId": "929bbf6aea73df60d001773c67191c14d8140781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
