@@ -80,6 +80,30 @@
       },
       "revId": "b6d6558783f14371e90fbc3827dd7cfb82ec9923",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18551a0c_199a10ea",
+        "filename": "src/base/vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-05-26T12:52:12Z",
+      "side": 1,
+      "message": "I was wrong, it is not possible to create a vector with nullptr and size \u003e 0. I changed the vector now to a pointer plus count.",
+      "parentUuid": "87285196_3c6394fc",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 20
+      },
+      "revId": "b6d6558783f14371e90fbc3827dd7cfb82ec9923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
