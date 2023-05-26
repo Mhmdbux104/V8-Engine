@@ -216,6 +216,7 @@ void CheckedTruncateFloat64ToUint32::GenerateCode(
 void MapCompare::GenerateMapLoad(MaglevAssembler* masm, Register object) {
   register_for_map_compare_ = masm->scratch_register_scope()->Acquire();
   __ LoadMap(register_for_map_compare_, object);
+  map_load_generated_ = true;
 }
 
 void MapCompare::GenerateMapCompare(MaglevAssembler* masm, Handle<Map> map) {
@@ -233,6 +234,11 @@ void MapCompare::GenerateMapDeprecatedCheck(MaglevAssembler* masm,
          FieldMemOperand(register_for_map_compare_, Map::kBitField3Offset));
   __ TestAndBranchIfAllClear(temp.W(), Map::Bits3::IsDeprecatedBit::kMask,
                              not_deprecated);
+}
+
+void MapCompare::GenerateMapReload(MaglevAssembler* masm, Register object) {
+  DCHECK(map_load_generated_);
+  __ LoadMap(register_for_map_compare_, object);
 }
 
 int MapCompare::TemporaryCountForMapLoad() { return 1; }

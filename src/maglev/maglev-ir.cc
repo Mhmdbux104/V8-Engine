@@ -1079,28 +1079,30 @@ void CheckMaps::SetValueLocationConstraints() {
   set_temporaries_needed(map_compare().TemporaryCountForMapLoad());
 }
 
-void CheckMaps::GenerateCode(MaglevAssembler* masm,
-                             const ProcessingState& state) {
-  Register object = ToRegister(receiver_input());
+namespace {
 
+template<typename NodeT>
+void GenerateCheckMaps(NodeT* node, MaglevAssembler* masm, Register object) {
   // TODO(victorgomes): This can happen, because we do not emit an unconditional
   // deopt when we intersect the map sets.
-  if (maps().is_empty()) {
-    __ EmitEagerDeopt(this, DeoptimizeReason::kWrongMap);
+  const auto& maps = node->maps();
+  if (maps.is_empty()) {
+    __ EmitEagerDeopt(node, DeoptimizeReason::kWrongMap);
     return;
   }
-
-  bool maps_include_heap_number = AnyMapIsHeapNumber(maps());
 
   // Exprimentally figured out map limit (with slack) which allows us to use
   // near jumps in the code below
   constexpr int kMapCountForNearJumps = 10;
-  Label::Distance jump_distance = maps().size() <= kMapCountForNearJumps
+  Label::Distance jump_distance = maps.size() <= kMapCountForNearJumps
                                       ? Label::Distance::kNear
                                       : Label::Distance::kFar;
 
   Label done;
-  if (check_type() == CheckType::kOmitHeapObjectCheck) {
+
+  bool maps_include_heap_number = AnyMapIsHeapNumber(maps);
+
+  if (node->check_type() == CheckType::kOmitHeapObjectCheck) {
     __ AssertNotSmi(object);
   } else {
     Condition is_smi = __ CheckSmi(object);
@@ -1108,23 +1110,34 @@ void CheckMaps::GenerateCode(MaglevAssembler* masm,
       // Smis count as matching the HeapNumber map, so we're done.
       __ JumpIf(is_smi, &done, jump_distance);
     } else {
-      __ EmitEagerDeoptIf(is_smi, DeoptimizeReason::kWrongMap, this);
+      __ EmitEagerDeoptIf(is_smi, DeoptimizeReason::kWrongMap, node);
     }
   }
-
+  MapCompare& map_compare = node->map_compare();
   MaglevAssembler::ScratchRegisterScope temps(masm);
-  map_compare().GenerateMapLoad(masm, object);
+  bool map_load_generated_outside = map_compare.map_load_generated();
+  if (!map_load_generated_outside) {
+    map_compare.GenerateMapLoad(masm, object);
+  }
 
-  size_t map_count = maps().size();
+  size_t map_count = maps.size();
   for (size_t i = 0; i < map_count - 1; ++i) {
-    Handle<Map> map = maps().at(i).object();
-    map_compare().GenerateMapCompare(masm, map);
+    Handle<Map> map = maps.at(i).object();
+    map_compare.GenerateMapCompare(masm, map);
     __ JumpIf(kEqual, &done, jump_distance);
   }
-  Handle<Map> last_map = maps().at(map_count - 1).object();
-  map_compare().GenerateMapCompare(masm, last_map);
-  __ EmitEagerDeoptIfNotEqual(DeoptimizeReason::kWrongMap, this);
+  Handle<Map> last_map = maps.at(map_count - 1).object();
+  map_compare.GenerateMapCompare(masm, last_map);
+  __ EmitEagerDeoptIfNotEqual(DeoptimizeReason::kWrongMap, node);
   __ bind(&done);
+}
+
+}  // namespace
+
+void CheckMaps::GenerateCode(MaglevAssembler* masm,
+                             const ProcessingState& state) {
+  Register object = ToRegister(receiver_input());
+  GenerateCheckMaps(this, masm, object);
 }
 
 int CheckMapsWithMigration::MaxCallStackArgs() const {
@@ -1138,40 +1151,46 @@ void CheckMapsWithMigration::SetValueLocationConstraints() {
                          map_compare().TemporaryCountForGetScratchRegister());
 }
 
-void CheckMapsWithMigration::GenerateCode(MaglevAssembler* masm,
-                                          const ProcessingState& state) {
+namespace {
+
+template<typename NodeT>
+void GenerateCheckMapsWithMigration(NodeT* node, MaglevAssembler* masm, Register object) {
   // TODO(victorgomes): This can happen, because we do not emit an unconditional
   // deopt when we intersect the map sets.
-  if (maps().is_empty()) {
-    __ EmitEagerDeopt(this, DeoptimizeReason::kWrongMap);
+  const auto& maps = node->maps();
+  if (maps.is_empty()) {
+    __ EmitEagerDeopt(node, DeoptimizeReason::kWrongMap);
     return;
   }
 
   MaglevAssembler::ScratchRegisterScope temps(masm);
-  Register object = ToRegister(receiver_input());
-
-  bool maps_include_heap_number = AnyMapIsHeapNumber(maps());
 
   ZoneLabelRef map_checks(masm), done(masm);
 
-  if (check_type() == CheckType::kOmitHeapObjectCheck) {
-    __ AssertNotSmi(object);
-  } else {
-    Condition is_smi = __ CheckSmi(object);
-    if (maps_include_heap_number) {
-      // Smis count as matching the HeapNumber map, so we're done.
-      __ JumpIf(is_smi, *done);
+    bool maps_include_heap_number = AnyMapIsHeapNumber(maps);
+    if (node->check_type() == CheckType::kOmitHeapObjectCheck) {
+      __ AssertNotSmi(object);
     } else {
-      __ EmitEagerDeoptIf(is_smi, DeoptimizeReason::kWrongMap, this);
+      Condition is_smi = __ CheckSmi(object);
+      if (maps_include_heap_number) {
+        // Smis count as matching the HeapNumber map, so we're done.
+        __ JumpIf(is_smi, *done);
+    } else {
+      __ EmitEagerDeoptIf(is_smi, DeoptimizeReason::kWrongMap, node);
     }
   }
+
+  MapCompare& map_compare = node->map_compare();
+  bool map_load_generated_outside = map_compare.map_load_generated();
 
   // If we jump from here from the deferred code (below), we need to reload
   // the map.
   __ bind(*map_checks);
-  map_compare().GenerateMapLoad(masm, object);
+  if (!map_load_generated_outside) {
+    map_compare.GenerateMapLoad(masm, object);
+  }
 
-  RegisterSnapshot save_registers = register_snapshot();
+  RegisterSnapshot save_registers = node->register_snapshot();
   // Make sure that the object register is not clobbered by the
   // Runtime::kMigrateInstance runtime call. It's ok to clobber the register
   // where the object map is, since the map is reloaded after the runtime call.
@@ -1182,13 +1201,13 @@ void CheckMapsWithMigration::GenerateCode(MaglevAssembler* masm,
   // deopt are included in it.
   // TODO(leszeks): This is a bit of a footgun -- we likely want the snapshot to
   // always include eager deopt input registers.
-  AddDeoptRegistersToSnapshot(&save_registers, eager_deopt_info());
+  AddDeoptRegistersToSnapshot(&save_registers, node->eager_deopt_info());
 
-  size_t map_count = maps().size();
+  size_t map_count = maps.size();
   bool has_migration_targets = false;
   for (size_t i = 0; i < map_count; ++i) {
-    Handle<Map> map_handle = maps().at(i).object();
-    map_compare().GenerateMapCompare(masm, map_handle);
+    Handle<Map> map_handle = maps.at(i).object();
+    map_compare.GenerateMapCompare(masm, map_handle);
     const bool last_map = (i == map_count - 1);
     if (!last_map) {
       __ JumpIf(kEqual, *done);
@@ -1200,14 +1219,14 @@ void CheckMapsWithMigration::GenerateCode(MaglevAssembler* masm,
 
   if (!has_migration_targets) {
     // Emit deopt for the last map.
-    __ EmitEagerDeoptIf(kNotEqual, DeoptimizeReason::kWrongMap, this);
+    __ EmitEagerDeoptIf(kNotEqual, DeoptimizeReason::kWrongMap, node);
   } else {
     ZoneLabelRef deopt(masm);
     __ JumpToDeferredIf(
         kNotEqual,
         [](MaglevAssembler* masm, RegisterSnapshot register_snapshot,
            ZoneLabelRef map_checks, ZoneLabelRef deopt, Register object,
-           CheckMapsWithMigration* node) {
+           NodeT* node, bool map_load_generated_outside) {
           // If the map is not deprecated, we fail the map check.
           node->map_compare().GenerateMapDeprecatedCheck(masm, *deopt);
 
@@ -1239,19 +1258,30 @@ void CheckMapsWithMigration::GenerateCode(MaglevAssembler* masm,
           // Otherwise, the return value is the object (it's always the same
           // object we called TryMigrate with). We already have it in a
           // register, so we can ignore the return value. We'll need to reload
-          // the map though since it might have changed; it's done right after
+          // the map though since it might have changed; it's done either here or right after
           // the map_checks label.
+          if (map_load_generated_outside) {
+            node->map_compare().GenerateMapReload(masm, object);
+          }
           __ Jump(*map_checks);
         },
-        save_registers, map_checks, deopt, object, this);
+        save_registers, map_checks, deopt, object, node, map_load_generated_outside);
     // If the jump to deferred code was not taken, the map was equal to the
     // last map.
     __ Jump(*done);
 
     __ bind(*deopt);
-    __ EmitEagerDeopt(this, DeoptimizeReason::kWrongMap);
+    __ EmitEagerDeopt(node, DeoptimizeReason::kWrongMap);
   }  // End of the `has_migration_targets` case.
   __ bind(*done);
+}
+
+}  // namespace
+
+void CheckMapsWithMigration::GenerateCode(MaglevAssembler* masm,
+                                          const ProcessingState& state) {
+  Register object = ToRegister(receiver_input());
+  GenerateCheckMapsWithMigration(this, masm, object);
 }
 
 int DeleteProperty::MaxCallStackArgs() const {
@@ -4262,61 +4292,83 @@ void ConstructWithSpread::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
-int TransitionElementsKind::MaxCallStackArgs() const {
+int TransitionElementsKindAndCheckMaps::MaxCallStackArgs() const {
   return std::max(WriteBarrierDescriptor::GetStackParameterCount(), 2);
 }
-void TransitionElementsKind::SetValueLocationConstraints() {
-  UseRegister(object_input());
-  set_temporaries_needed(1);
-}
-void TransitionElementsKind::GenerateCode(MaglevAssembler* masm,
-                                          const ProcessingState& state) {
-  MaglevAssembler::ScratchRegisterScope temps(masm);
-  Register object = ToRegister(object_input());
 
+void TransitionElementsKindAndCheckMaps::SetValueLocationConstraints() {
+  UseRegister(object_input());
+  set_temporaries_needed(1 + map_compare().TemporaryCountForMapLoad());
+}
+
+namespace {
+
+template<typename NodeT>
+void GenerateTransitionElementsKind(NodeT* node, MaglevAssembler* masm, Register object) {
+  MaglevAssembler::ScratchRegisterScope temps(masm);
   ZoneLabelRef done(masm);
 
-  // TODO(leszeks): We could consider just deopting straight away if the object
-  // is a Smi, but it's also fine to not deopt since there will be another Smi
-  // check in the map check after this transition. This second Smi check could
-  // be elided if we deopted here, but OTOH then we'd need extra deopt info for
-  // this node.
-  __ JumpIfSmi(object, *done, Label::kNear);
+  Condition is_smi = __ CheckSmi(object);
+  __ EmitEagerDeoptIf(is_smi, DeoptimizeReason::kWrongMap, node);
 
-  Register map = temps.Acquire();
-  __ LoadMap(map, object);
+  node->map_compare().GenerateMapLoad(masm, object);
 
-  for (compiler::MapRef transition_source : transition_sources_) {
+  for (compiler::MapRef transition_source : node->transition_sources()) {
     bool is_simple = IsSimpleMapChangeTransition(
-        transition_source.elements_kind(), transition_target_.elements_kind());
+        transition_source.elements_kind(), node->transition_target().elements_kind());
 
     // TODO(leszeks): If there are a lot of transition source maps, move the
     // source into a register and share the deferred code between maps.
-    __ CompareTagged(map, transition_source.object());
+    node->map_compare().GenerateMapCompare(masm, transition_source.object());
     __ JumpToDeferredIf(
         kEqual,
-        [](MaglevAssembler* masm, Register object, Register map,
-           RegisterSnapshot register_snapshot,
-           compiler::MapRef transition_target, bool is_simple,
+        [](MaglevAssembler* masm, Register object, NodeT* node,
+           bool is_simple,
            ZoneLabelRef done) {
           if (is_simple) {
-            __ Move(map, transition_target.object());
+            Register scratch = node->map_compare().GetScratchRegister(masm);
+            __ Move(scratch, node->transition_target().object());
             __ StoreTaggedFieldWithWriteBarrier(
-                object, HeapObject::kMapOffset, map, register_snapshot,
+                object, HeapObject::kMapOffset, scratch, node->register_snapshot(),
                 MaglevAssembler::kValueIsDecompressed,
                 MaglevAssembler::kValueCannotBeSmi);
           } else {
-            SaveRegisterStateForCall save_state(masm, register_snapshot);
-            __ Push(object, transition_target.object());
+            SaveRegisterStateForCall save_state(masm, node->register_snapshot());
+            __ Push(object, node->transition_target().object());
             __ Move(kContextRegister, masm->native_context().object());
             __ CallRuntime(Runtime::kTransitionElementsKind);
             save_state.DefineSafepoint();
           }
           __ Jump(*done);
         },
-        object, map, register_snapshot(), transition_target_, is_simple, done);
+        object, node, is_simple, done);
   }
   __ bind(*done);
+}
+
+} // namespace
+
+int TransitionElementsKindAndCheckMapsWithMigration::MaxCallStackArgs() const {
+  DCHECK_EQ(Runtime::FunctionForId(Runtime::kTryMigrateInstance)->nargs, 1);
+  return std::max(WriteBarrierDescriptor::GetStackParameterCount(), 2);
+}
+
+void TransitionElementsKindAndCheckMapsWithMigration::SetValueLocationConstraints() {
+  UseRegister(object_input());
+  set_temporaries_needed(map_compare().TemporaryCountForMapLoad() +
+                         2 * map_compare().TemporaryCountForGetScratchRegister());
+}
+
+void TransitionElementsKindAndCheckMaps::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
+   Register object = ToRegister(object_input());
+   GenerateTransitionElementsKind(this, masm, object);
+   GenerateCheckMaps(this, masm, object);
+}
+
+void TransitionElementsKindAndCheckMapsWithMigration::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
+   Register object = ToRegister(object_input());
+   GenerateTransitionElementsKind(this, masm, object);
+   GenerateCheckMapsWithMigration(this, masm, object);
 }
 
 // ---

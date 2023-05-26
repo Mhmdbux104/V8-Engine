@@ -3070,7 +3070,7 @@ class KnownMapsMerger {
 
 }  // namespace
 
-ReduceResult MaglevGraphBuilder::BuildCheckMaps(
+MaglevGraphBuilder::CheckMapsResult MaglevGraphBuilder::BuildCheckMapsHelper(
     ValueNode* object, base::Vector<const compiler::MapRef> maps) {
   // TODO(verwaest): Support other objects with possible known stable maps as
   // well.
@@ -3083,7 +3083,7 @@ ReduceResult MaglevGraphBuilder::BuildCheckMaps(
     if (std::find(maps.begin(), maps.end(), constant_map) != maps.end()) {
       if (constant_map.is_stable()) {
         broker()->dependencies()->DependOnStableMap(constant_map);
-        return ReduceResult::Done();
+        return MaglevGraphBuilder::CheckMapsResult::NoCheckNeeded();
       }
       // TODO(verwaest): Reduce maps to the constant map.
     } else {
@@ -3105,26 +3105,93 @@ ReduceResult MaglevGraphBuilder::BuildCheckMaps(
   // If the known maps are the subset of the maps to check, we are done.
   if (merger.known_maps_are_subset_of_maps()) {
     DCHECK(NodeTypeIs(known_info->type, merger.node_type()));
-    return ReduceResult::Done();
+    return MaglevGraphBuilder::CheckMapsResult::NoCheckNeeded();
   }
 
   if (merger.intersect_set().is_empty()) {
     EmitUnconditionalDeopt(DeoptimizeReason::kWrongMap);
-    return ReduceResult::DoneWithAbort();
+    return MaglevGraphBuilder::CheckMapsResult::Abort();
   }
 
   // TODO(v8:7700): Check if the {maps} - {known_maps} size is smaller than
   // {maps} \intersect {known_maps}, we can emit CheckNotMaps instead.
 
-  // Emit checks.
-  if (merger.emit_check_with_migration()) {
-    AddNewNode<CheckMapsWithMigration>({object}, merger.intersect_set(),
-                                       GetCheckType(known_info->type));
-  } else {
-    AddNewNode<CheckMaps>({object}, merger.intersect_set(),
-                          GetCheckType(known_info->type));
-  }
+  // We need a CheckMaps(WithMigration) check.
+  MaglevGraphBuilder::CheckMapsResult result(GetCheckType(known_info->type), merger.intersect_set(), merger.emit_check_with_migration());
   known_info->type = merger.node_type();
+  return result;
+}
+
+ReduceResult MaglevGraphBuilder::BuildCheckMaps(
+    ValueNode* object, base::Vector<const compiler::MapRef> maps) {
+  CheckMapsResult result = BuildCheckMapsHelper(object, maps);
+  switch (result.check_maps_type()) {
+    case CheckMapsType::kCheckMapsWithMigration:
+    AddNewNode<CheckMapsWithMigration>({object}, result.intersect_set(),
+                                       result.check_type());
+                                       break;
+  case CheckMapsType::kCheckMaps:
+    AddNewNode<CheckMaps>({object}, result.intersect_set(),
+                          result.check_type());
+                          break;
+  case CheckMapsType::kAbort:
+                          return ReduceResult::DoneWithAbort();
+   case CheckMapsType::kNoCheckNeeded:
+                          // The object's map is one of the allowed maps -> no check needed.
+                          break;
+
+  }
+  return ReduceResult::Done();
+}
+
+ReduceResult MaglevGraphBuilder::BuildTransitionElementsKindAndCheckMaps(
+    ValueNode* object, base::Vector<compiler::MapRef> transition_sources,
+    compiler::MapRef transition_target,
+    base::Vector<const compiler::MapRef> maps) {
+  base::Vector<compiler::MapRef> maps_without_transition_sources =
+      zone()->CloneVector(base::VectorOf(maps));
+
+  int insert_ix = 0;
+  // TODO(marja): Make this not quadratic if there are many transition sources.
+  for (auto& map : maps) {
+    if (std::find(transition_sources.begin(), transition_sources.end(), map) ==
+        transition_sources.end()) {
+      maps_without_transition_sources[insert_ix++] = map;
+    }
+  }
+  maps_without_transition_sources.Truncate(insert_ix);
+
+  if (std::find(maps.begin(), maps.end(), transition_target) == maps.end()) {
+    // The transition target is not an accepted map; it doesn't make sense to do
+    // the transition. Make sure we don't pass CheckMaps because the transition
+    // source was an accepted map.
+    return BuildCheckMaps(object, maps_without_transition_sources);
+  }
+  // The transition target is an accepted map, so we try to do the transition.
+  // If the transition succeeds, we no longer need to check the map.
+
+  // Remove transition sources from `maps` so that we don't accidentally
+  // shortcut inside BuildCheckMapsHelper and think no transition and no map
+  // check is needed.
+  auto result = BuildCheckMapsHelper(object, maps_without_transition_sources);
+
+  // We can omit the SMI done by CheckMaps(WithMigration), since
+  // TransitionElementsKind does it. So we can use CheckType::kOmitHeapObjectCheck below.
+  switch (result.check_maps_type()) {
+    case CheckMapsType::kCheckMapsWithMigration:
+    AddNewNode<TransitionElementsKindAndCheckMapsWithMigration>({object}, transition_sources, transition_target, result.intersect_set(),
+                                       CheckType::kOmitHeapObjectCheck);
+                                       break;
+  case CheckMapsType::kCheckMaps:
+    AddNewNode<TransitionElementsKindAndCheckMaps>({object}, transition_sources, transition_target, result.intersect_set(),
+                          CheckType::kOmitHeapObjectCheck);
+                          break;
+    case CheckMapsType::kAbort:
+                          return ReduceResult::DoneWithAbort();
+                          case CheckMapsType::kNoCheckNeeded:
+                          // The object's map is one of the allowed maps and it's not in transition_sources -> no transition and no check needed.
+                          break;
+  }
   return ReduceResult::Done();
 }
 
@@ -4215,12 +4282,14 @@ ReduceResult MaglevGraphBuilder::TryBuildElementAccess(
     if (!access_info.transition_sources().empty()) {
       base::Vector<compiler::MapRef> transition_sources =
           zone()->CloneVector(base::VectorOf(access_info.transition_sources()));
-      AddNewNode<TransitionElementsKind>({object}, transition_sources,
-                                         transition_target);
+      RETURN_IF_ABORT(BuildTransitionElementsKindAndCheckMaps(
+          object, transition_sources, transition_target,
+          base::VectorOf(access_info.lookup_start_object_maps())));
+    } else {
+      RETURN_IF_ABORT(BuildCheckMaps(
+        object, base::VectorOf(access_info.lookup_start_object_maps())));
     }
 
-    RETURN_IF_ABORT(BuildCheckMaps(
-        object, base::VectorOf(access_info.lookup_start_object_maps())));
     if (IsTypedArrayElementsKind(access_info.elements_kind())) {
       return TryBuildElementAccessOnTypedArray(object, index_object,
                                                access_info, keyed_mode);
