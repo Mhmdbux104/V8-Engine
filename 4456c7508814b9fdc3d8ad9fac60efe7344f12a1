@@ -33,6 +33,138 @@
       "message": "Jakob, PTAL again\nMichael, PTAL src/heap\nTobias, PTAL src/compiler",
       "revId": "4456c7508814b9fdc3d8ad9fac60efe7344f12a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e15e5c8_b909d190",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-26T11:14:24Z",
+      "side": 1,
+      "message": "lgtm looked at heap/ and tagged.h -- hope you don\u0027t mind",
+      "revId": "4456c7508814b9fdc3d8ad9fac60efe7344f12a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8190c6da_6b352ba6",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-26T11:14:24Z",
+      "side": 1,
+      "message": "`internal::detail` 😊",
+      "range": {
+        "startLine": 93,
+        "startChar": 10,
+        "endLine": 93,
+        "endChar": 16
+      },
+      "revId": "4456c7508814b9fdc3d8ad9fac60efe7344f12a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb870bcd_56a432c6",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-26T11:14:24Z",
+      "side": 1,
+      "message": "Do you want to describe that in the comment on top?\n\nE.g. we have \nTagged\u003cSmi\u003e -\u003e TaggedBase\nTagged\u003cObject\u003e -\u003e TaggedBase\nTagged\u003cFoo : HeapObject\u003e -\u003e Tagged\u003cHeapObject\u003e -\u003e TaggedBase",
+      "range": {
+        "startLine": 112,
+        "startChar": 3,
+        "endLine": 112,
+        "endChar": 10
+      },
+      "revId": "4456c7508814b9fdc3d8ad9fac60efe7344f12a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "966e4e12_5d238720",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-26T11:14:24Z",
+      "side": 1,
+      "message": "nit: can you move the static stuff to the top? I think this bundles all the casts?",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 8
+      },
+      "revId": "4456c7508814b9fdc3d8ad9fac60efe7344f12a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eca0b6ee_0ee0a7b5",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-26T11:14:24Z",
+      "side": 1,
+      "message": "Here and below: These can be constexpr as well? (Not that it should ever matter)",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 6
+      },
+      "revId": "4456c7508814b9fdc3d8ad9fac60efe7344f12a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b029a1_ff621c3d",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-26T11:14:24Z",
+      "side": 1,
+      "message": "I guess these could all be the free-standing casts, right?",
+      "range": {
+        "startLine": 248,
+        "startChar": 8,
+        "endLine": 248,
+        "endChar": 28
+      },
+      "revId": "4456c7508814b9fdc3d8ad9fac60efe7344f12a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
