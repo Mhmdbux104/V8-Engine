@@ -185,6 +185,12 @@ class V8_EXPORT_PRIVATE LocalHeap {
   // Used to make SetupMainThread() available to unit tests.
   void SetUpMainThreadForTesting();
 
+  // Execute the callback while the local heap is parked. The callback must be a
+  // callable object, expecting either no parameters or a const ParkedScope&,
+  // which serves as a witness for parking.
+  template <typename Callback>
+  V8_INLINE void ExecuteWhileParked(Callback callback);
+
  private:
   using ParkedBit = base::BitField8<bool, 0, 1>;
   using SafepointRequestedBit = ParkedBit::Next<bool, 1>;
