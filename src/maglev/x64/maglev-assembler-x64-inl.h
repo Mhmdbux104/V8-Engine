@@ -626,6 +626,12 @@ void MaglevAssembler::JumpIfByte(Condition cc, Register value, int32_t byte,
   j(cc, target, distance);
 }
 
+void MaglevAssembler::JumpIfZero(Register r1, Label* target,
+                                 Label::Distance distance) {
+  cmpl(r1, Immediate(0));
+  j(equal, target, distance);
+}
+
 void MaglevAssembler::CompareInt32AndJumpIf(Register r1, Register r2,
                                             Condition cond, Label* target,
                                             Label::Distance distance) {
