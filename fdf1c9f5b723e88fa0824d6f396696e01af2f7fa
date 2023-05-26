@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e4de44_f383a662",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-26T13:16:40Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "fdf1c9f5b723e88fa0824d6f396696e01af2f7fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efcd599a_55efc56a",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-05-26T13:16:40Z",
+      "side": 1,
+      "message": "There\u0027s a helper function for this now, introduced by a colleague of yours recently: `PrintCode(isolate, dest)`\n(same below)",
+      "range": {
+        "startLine": 1820,
+        "startChar": 0,
+        "endLine": 1826,
+        "endChar": 0
+      },
+      "revId": "fdf1c9f5b723e88fa0824d6f396696e01af2f7fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
