@@ -22,6 +22,30 @@
       },
       "revId": "f952a2b8fb6733d4dfe8656fea1c3ae40b91696b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d030032_864c437a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-26T07:48:03Z",
+      "side": 1,
+      "message": "the chromium cl landed",
+      "parentUuid": "ee14114e_ce17b42d",
+      "range": {
+        "startLine": 7,
+        "startChar": 35,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "f952a2b8fb6733d4dfe8656fea1c3ae40b91696b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
