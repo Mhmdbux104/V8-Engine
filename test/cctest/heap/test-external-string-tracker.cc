@@ -11,6 +11,7 @@
 #include "test/cctest/cctest.h"
 #include "test/cctest/heap/heap-tester.h"
 #include "test/cctest/heap/heap-utils.h"
+#include "test/cctest/heap/manual-gc-scope.h"
 
 #define TEST_STR "tests are great!"
 

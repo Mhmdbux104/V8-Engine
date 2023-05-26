@@ -282,16 +282,5 @@ bool IsNewObjectInCorrectGeneration(HeapObject object) {
                                     : i::Heap::InYoungGeneration(object);
 }
 
-void FinalizeGCIfRunning(Isolate* isolate) {
-  if (!isolate) {
-    return;
-  }
-  auto* heap = isolate->heap();
-  if (heap->incremental_marking()->IsMarking()) {
-    InvokeMajorGC(isolate);
-    heap->CompleteSweepingFull();
-  }
-}
-
 }  // namespace internal
 }  // namespace v8

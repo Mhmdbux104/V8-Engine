@@ -96,6 +96,8 @@ v8_source_set("cctest_sources") {
     "heap/heap-tester.h",
     "heap/heap-utils.cc",
     "heap/heap-utils.h",
+    "heap/manual-gc-scope.cc",
+    "heap/manual-gc-scope.h",
     "heap/test-alloc.cc",
     "heap/test-array-buffer-tracker.cc",
     "heap/test-compaction.cc",

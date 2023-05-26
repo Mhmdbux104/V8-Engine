@@ -25,6 +25,7 @@
 #include "src/objects/objects-inl.h"
 #include "test/unittests/heap/cppgc-js/unified-heap-utils.h"
 #include "test/unittests/heap/heap-utils.h"
+#include "test/unittests/heap/manual-gc-scope.h"
 
 namespace v8::internal {
 

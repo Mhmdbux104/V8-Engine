@@ -5,6 +5,7 @@
 #include "src/execution/isolate.h"
 #include "src/heap/marking-state-inl.h"
 #include "test/unittests/heap/heap-utils.h"
+#include "test/unittests/heap/manual-gc-scope.h"
 
 namespace v8 {
 namespace internal {
