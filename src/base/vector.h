@@ -355,6 +355,12 @@ inline constexpr Vector<T> VectorOf(T* start, size_t size) {
   return {start, size};
 }
 
+// Helper function for template magic.
+template <typename T>
+inline constexpr Vector<T> VectorOf(std::nullptr_t start, size_t size) {
+  return {start, 0};
+}
+
 // Construct a Vector from anything providing a {data()} and {size()} accessor.
 template <typename Container>
 inline constexpr auto VectorOf(Container&& c)
