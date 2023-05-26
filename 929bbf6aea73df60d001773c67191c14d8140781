@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a353607_84a81602",
+        "filename": "lib/lib.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-26T08:40:16Z",
+      "side": 1,
+      "message": "Do we really need the extra flag, or could we just check for the existence of a \"schedule\"?",
+      "range": {
+        "startLine": 323,
+        "startChar": 4,
+        "endLine": 324,
+        "endChar": 66
+      },
+      "revId": "929bbf6aea73df60d001773c67191c14d8140781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
