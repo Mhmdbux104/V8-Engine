@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6e68173_639b261e",
+        "filename": "src/ast/variables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-05-26T18:57:05Z",
+      "side": 1,
+      "message": "I made a different bitfield for personal organizational preference only. Happy to change to a single bitfield.",
+      "revId": "2e19c42a65f5799ce0d9d9c58ebd5aec03528dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
