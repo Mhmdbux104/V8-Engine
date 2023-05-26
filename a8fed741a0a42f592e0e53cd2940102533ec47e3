@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b5d693_714357b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-26T13:47:45Z",
+      "side": 1,
+      "message": "LGTM with one question / comment (maybe for a follow-up CL)",
+      "revId": "a8fed741a0a42f592e0e53cd2940102533ec47e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a4872d1_acdbd59e",
+        "filename": "src/wasm/code-space-access.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-05-26T13:47:45Z",
+      "side": 1,
+      "message": "Why don\u0027t we just remove this and replace all uses by `RwxMemoryWriteScope`?",
+      "revId": "a8fed741a0a42f592e0e53cd2940102533ec47e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
