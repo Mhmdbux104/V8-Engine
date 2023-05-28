@@ -639,6 +639,7 @@ void MaglevAssembler::Prologue(Graph* graph) {
     BailoutIfDeoptimized(rbx);
   }
 
+  CHECK_IMPLIES(graph->is_osr(), !graph->has_recursive_calls());
   if (graph->has_recursive_calls()) {
     bind(code_gen_state()->entry_label());
   }
@@ -704,6 +705,8 @@ void MaglevAssembler::Prologue(Graph* graph) {
         subq(rsp,
              Immediate((target_frame_size - size_so_far) * kSystemPointerSize));
       }
+    } else {
+      CHECK(source_frame_size >= graph->tagged_stack_slots());
     }
     return;
   }
