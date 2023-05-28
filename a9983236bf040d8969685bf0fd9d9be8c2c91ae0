@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88414551_5a94d881",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-05-28T12:54:51Z",
+      "side": 1,
+      "message": "I am facing a weird issue wherein creating `WeakMap` and `WeakSet`some how are entering the from_jsset flow even though is_jsset is false quite weird is there something i missed in the control flow?",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 19
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
