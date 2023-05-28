@@ -1997,6 +1997,7 @@ class MaglevGraphBuilder {
 
   // Bytecode offset at which compilation should start.
   int entrypoint_;
+  BytecodeOffset bailout_id_;
 
   LazyDeoptFrameScope* current_lazy_deopt_scope_ = nullptr;
 

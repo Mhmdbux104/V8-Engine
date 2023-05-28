@@ -317,6 +317,7 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
                             compilation_unit_->zone())),
       caller_bytecode_offset_(caller_bytecode_offset),
       entrypoint_(0),
+      bailout_id_(BytecodeOffset::None()),
       catch_block_stack_(zone()) {
   memset(merge_states_, 0,
          (bytecode().length() + 1) * sizeof(InterpreterFrameState*));
@@ -342,18 +343,18 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
            graph_->is_osr());
   if (compilation_unit_->is_osr()) {
     CHECK(!is_inline());
-    int osr = compilation_unit_->info()->toplevel_osr_offset().ToInt();
+    bailout_id_ = compilation_unit_->info()->toplevel_osr_offset();
     // OSR'ing into the middle of a loop is currently not supported. There
     // should not be any issue with OSR'ing outside of loops, just we currently
     // dont do it...
-    iterator_.SetOffset(osr);
+    iterator_.SetOffset(bailout_id_.ToInt());
     CHECK_EQ(iterator_.current_bytecode(), interpreter::Bytecode::kJumpLoop);
     entrypoint_ = iterator_.GetJumpTargetOffset();
     iterator_.SetOffset(entrypoint_);
 
     if (v8_flags.trace_maglev_graph_building) {
       std::cerr << "- Non-standard entrypoint @" << entrypoint_
-                << " by OSR from @" << osr << std::endl;
+                << " by OSR from @" << bailout_id_.ToInt() << std::endl;
     }
   }
   CHECK_IMPLIES(!compilation_unit_->is_osr(), entrypoint_ == 0);
@@ -703,10 +704,7 @@ InterpretedDeoptFrame MaglevGraphBuilder::GetDeoptFrameForEntryStackCheck() {
       zone()->New<CompactInterpreterFrameState>(*compilation_unit_,
                                                 GetInLivenessFor(entrypoint_),
                                                 current_interpreter_frame_),
-      GetClosure(),
-      BytecodeOffset(graph_->is_osr() ? entrypoint_
-                                      : kFunctionEntryBytecodeOffset),
-      current_source_position_, nullptr);
+      GetClosure(), bailout_id_, current_source_position_, nullptr);
 }
 
 ValueNode* MaglevGraphBuilder::GetTaggedValue(
@@ -5779,7 +5777,8 @@ ReduceResult MaglevGraphBuilder::TryBuildCallKnownJSFunction(
   ValueNode* closure = GetConstant(function);
   ValueNode* context = GetConstant(function.context(broker()));
   compiler::SharedFunctionInfoRef shared = function.shared(broker());
-  if (MaglevIsTopTier() && TargetIsCurrentCompilingUnit(function)) {
+  if (MaglevIsTopTier() && TargetIsCurrentCompilingUnit(function) &&
+      !graph_->is_osr()) {
     return BuildCallSelf(context, closure, new_target, shared, args);
   }
   if (v8_flags.maglev_inlining) {
