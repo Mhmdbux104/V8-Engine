@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d0ba91a_bb958e1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-05-29T18:45:54Z",
+      "side": 1,
+      "message": "PTAL. Debatable if we need the mac-arm64 sim bots at all. I think we added them in the beginning when we had little M1 hardware... Maybe these bots can be completely removed now... this is the first step.",
+      "revId": "02ad3c2c79ebc162c662d75a75d2d8953154900f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
