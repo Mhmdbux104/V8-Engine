@@ -730,6 +730,30 @@
       },
       "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ca9c82_6cf9e424",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-05-29T12:55:56Z",
+      "side": 1,
+      "message": "After some tests and debugging, I found potential vulnerability in my previous patches. The accumulator register will not be rewritten for some cases, so I added the `DCHECK(accumulator_info_-\u003etype_hint() \u003d\u003d TypeHint::kAny);` to make sure the type hint in accumulator must be cleared before update, this may help to catch issues.",
+      "parentUuid": "1e086402_13535853",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 160,
+        "endChar": 21
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
