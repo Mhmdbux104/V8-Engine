@@ -633,11 +633,10 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
     TNode<MaybeObject> handler, Label* miss, ExitPoint* exit_point,
     ICMode ic_mode, OnNonExistent on_nonexistent,
     ElementSupport support_elements) {
-  Label constant(this), field(this), normal(this, Label::kDeferred),
-      slow(this, Label::kDeferred), interceptor(this, Label::kDeferred),
-      nonexistent(this), accessor(this, Label::kDeferred),
-      global(this, Label::kDeferred), module_export(this, Label::kDeferred),
-      proxy(this, Label::kDeferred),
+  Label constant(this), field(this), normal(this), slow(this, Label::kDeferred),
+      interceptor(this, Label::kDeferred), nonexistent(this),
+      accessor(this, Label::kDeferred), global(this, Label::kDeferred),
+      module_export(this, Label::kDeferred), proxy(this, Label::kDeferred),
       native_data_property(this, Label::kDeferred),
       api_getter(this, Label::kDeferred);
 
