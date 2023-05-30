@@ -232,9 +232,9 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
       } else {
         ReportInvalidTypeCombination(node, {left_type, right_type});
       }
-      Truncation output_trunc = LeastGeneralTruncation(InputTruncation(node, 0),
-                                                       InputTruncation(node, 1),
-                                                       Truncation::Word32());
+      Truncation output_trunc =
+          LeastGeneralTruncation(Truncation::Word32(), InputTruncation(node, 0),
+                                 InputTruncation(node, 1));
       CHECK(IsModuloTruncation(output_trunc));
       CheckAndSet(node, output_type, output_trunc);
       break;
@@ -256,9 +256,9 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
       } else {
         ReportInvalidTypeCombination(node, {left_type, right_type});
       }
-      Truncation output_trunc = LeastGeneralTruncation(InputTruncation(node, 0),
-                                                       InputTruncation(node, 1),
-                                                       Truncation::Word32());
+      Truncation output_trunc =
+          LeastGeneralTruncation(Truncation::Word32(), InputTruncation(node, 0),
+                                 InputTruncation(node, 1));
       CHECK(IsModuloTruncation(output_trunc));
       CheckAndSet(node, output_type, output_trunc);
       break;
@@ -305,9 +305,9 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
         // Invalid type combination.
         ReportInvalidTypeCombination(node, {left_type, right_type});
       }
-      Truncation output_trunc = LeastGeneralTruncation(InputTruncation(node, 0),
-                                                       InputTruncation(node, 1),
-                                                       Truncation::Word64());
+      Truncation output_trunc =
+          LeastGeneralTruncation(Truncation::Word64(), InputTruncation(node, 0),
+                                 InputTruncation(node, 1));
       CHECK(IsModuloTruncation(output_trunc));
       CheckAndSet(node, output_type, output_trunc);
       break;
@@ -337,9 +337,9 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
         // Invalid type combination.
         ReportInvalidTypeCombination(node, {left_type, right_type});
       }
-      Truncation output_trunc = LeastGeneralTruncation(InputTruncation(node, 0),
-                                                       InputTruncation(node, 1),
-                                                       Truncation::Word64());
+      Truncation output_trunc =
+          LeastGeneralTruncation(Truncation::Word64(), InputTruncation(node, 0),
+                                 InputTruncation(node, 1));
       CHECK(IsModuloTruncation(output_trunc));
       CheckAndSet(node, output_type, output_trunc);
       break;
