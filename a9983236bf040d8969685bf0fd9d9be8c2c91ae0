@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4feda37_f7af38d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-05-30T17:50:50Z",
+      "side": 1,
+      "message": "Thank you so much for your time!",
+      "parentUuid": "098bb8d9_1afadb7f",
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82c584c3_b3f0772b",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-05-30T15:49:00Z",
       "side": 1,
       "message": "Please rename it to `is_fast_jsarray`.",
+      "range": {
+        "startLine": 50,
+        "startChar": 19,
+        "endLine": 50,
+        "endChar": 32
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83441860_fcf89b7b",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-05-30T17:50:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82c584c3_b3f0772b",
       "range": {
         "startLine": 50,
         "startChar": 19,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4332cd5_85c334d4",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-05-30T17:50:50Z",
+      "side": 1,
+      "message": "Done with rename, The following maybe a very newb question 😅😅😅😅 I tried something like this \n\n```c++\n  TVARIABLE(BoolT, is_fast_jsset, Int32FalseConstant());\n  Label check_for_fast_jsset(this), start(this);\n  GotoIfNot(is_fast_jsarray.value(), \u0026check_for_fast_jsset);\n  BIND(\u0026check_for_fast_jsset);\n  is_fast_jsset \u003d IsIterableWithOriginalValueSetIterator(\n        state(), initial_entries, context);\n  Goto(\u0026start);\n  BIND(\u0026start);\n ```\n \n I dont understand how this breaks control flow?",
+      "parentUuid": "73a39da3_4d72d60c",
+      "range": {
+        "startLine": 52,
+        "startChar": 19,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19489c02_dfa5bafe",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 4
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7250133b_0fdfd4a4",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-05-30T17:50:50Z",
+      "side": 1,
+      "message": "Should I update it to just use JS_SET, I was actually somewhat confused whether Js set iterator is allowed IIUC JS Set Iterator is Set[Symbol.iterator] right?\n\nrunning this works \n\n```\n\u003e x \u003d new Set([1,2,3])\nSet(3) { 1, 2, 3 }\n\u003e x[Symbol.iterator]\n[Function: values]\n\u003e x[Symbol.iterator]()\n[Set Iterator] { 1, 2, 3 }\n\u003e new Set(x[Symbol.iterator]())\nSet(3) { 1, 2, 3 }\n```",
+      "parentUuid": "19489c02_dfa5bafe",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 53,
+        "endChar": 50
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28affa20_79ea0bdf",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 4
@@ -100,6 +190,30 @@
       "writtenOn": "2023-05-30T15:49:00Z",
       "side": 1,
       "message": "Here and below: `from_fast_jsset`.",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f458e0_b92e2eb5",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-05-30T17:50:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28affa20_79ea0bdf",
       "range": {
         "startLine": 58,
         "startChar": 6,
@@ -159,6 +273,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92f52541_50d9303e",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-05-30T17:50:50Z",
+      "side": 1,
+      "message": "Weird this doesnt happen now but some different tests fail, for example this one\n\n```console\nout/x64.release/d8 --test test/mjsunit/mjsunit.js test/mjsunit/es6/collections.js --random-seed\u003d1550946931 --nohard-abort --testing-d8-test-runner --expose-gc --allow-natives-syntax\n\n\u003c--- Last few GCs ---\u003e\n\n[7681:0x7fb495250000]       21 ms: Mark-Compact 0.3 (3.1) -\u003e 0.3 (3.1) MB, 0.47 / 0.00 ms  (average mu \u003d 0.062, current mu \u003d 0.094) testing; GC in old space requested\n[7681:0x7fb495250000]       21 ms: Mark-Compact 0.3 (3.1) -\u003e 0.3 (3.1) MB, 0.39 / 0.00 ms  (average mu \u003d 0.043, current mu \u003d 0.020) testing; GC in old space requested\n[7681:0x7fb495250000]       22 ms: Mark-Compact 0.3 (3.1) -\u003e 0.3 (3.1) MB, 0.36 / 0.00 ms  (average mu \u003d 0.032, current mu \u003d 0.019) testing; GC in old space requested\n\n\n\u003c--- JS stacktrace ---\u003e\n\n\n#\n# Fatal JavaScript out of memory: invalid array length\n#\n\nReceived signal 6\n\n\u003d\u003d\u003d\u003d C stack trace \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n [0x000105a18ed7]\n [0x7ff813a395ed]\n [0x2029312e33282033]\n [0x7ff813932b45]\n [0x000105a17642]\n [0x0001049329bf]\n [0x000104b83787]\n [0x000104fa522d]\n [0x0001058bafb6]\n [0x0001058b6b16]\n [0x0001058213b2]\n[end of stack trace]\nzsh: abort      out/x64.release/d8 --test test/mjsunit/mjsunit.js  --random-seed\u003d1550946931\n```\nbasically for some reason EstimatedInitialSize is returning something wrong, trying to figure out. from mjsunit tests is there a way to know which assertion failed, because the test files are quite long",
+      "parentUuid": "d7c83ac7_f0f3c025",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 19
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "745ad1ca_95ee6ecc",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 4
@@ -170,6 +308,24 @@
       "writtenOn": "2023-05-30T15:49:00Z",
       "side": 1,
       "message": "The value of the table is not changed in the loop thus it doesn\u0027t have to be a variable.",
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea95795_0729ed0c",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-05-30T17:50:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "745ad1ca_95ee6ecc",
       "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -197,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1063131b_19a6aa9b",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-05-30T17:50:50Z",
+      "side": 1,
+      "message": "Done, So sorry in my intial reading of the code was just trying to cut and paste hence missed this",
+      "parentUuid": "d42a6a02_43e90b40",
+      "range": {
+        "startLine": 268,
+        "startChar": 55,
+        "endLine": 268,
+        "endChar": 60
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f3a46b8_36318630",
@@ -210,6 +390,24 @@
       "writtenOn": "2023-05-30T15:49:00Z",
       "side": 1,
       "message": "Multiplication and addition of the constant offset can be hoisted out of the loop if the index would point to the `key` element of the entry in the \"data table\" part.",
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c316e0_beac3656",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-05-30T17:50:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f3a46b8_36318630",
       "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -233,6 +431,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e37f0a79_94945ec7",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-05-30T17:50:50Z",
+      "side": 1,
+      "message": "Basically what we want is something like this?\n\n```\nfor (data in table_of_incoming_set) {\nnew_table.add(data)\n}\n```\n\ncould you tell me if there are some specific methods to use? can table be iterated with indexes?",
+      "parentUuid": "8c3a823b_cb081c92",
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4fac214_3bb307bb",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 4
@@ -244,6 +460,24 @@
       "writtenOn": "2023-05-30T15:49:00Z",
       "side": 1,
       "message": "Please add the same comment as for the fast JSArray case:\n```\n    // Instead of using the slower iteration protocol to iterate over the\n    // elements, a fast loop is used.  This assumes that adding an element\n    // to the collection does not call user code that could mutate the elements\n    // or collection.\n```",
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5159a1c8_d9e89d2d",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-05-30T17:50:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4fac214_3bb307bb",
       "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -261,6 +495,30 @@
       "writtenOn": "2023-05-30T15:49:00Z",
       "side": 1,
       "message": "It might be better to let the start/end be the index of the first entry element in the \"data table\" section of the OrderedHashSet. Thus we you can just increase the index by `OrderedHashSet::kEntrySize` and avoid multiplications in the loop.\nSuch a change will make it easier to generalize this implementation for `OrderedHashMap` case.",
+      "range": {
+        "startLine": 305,
+        "startChar": 25,
+        "endLine": 305,
+        "endChar": 26
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fed1c11b_0248758e",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-05-30T17:50:50Z",
+      "side": 1,
+      "message": "So no need to check for hole elements and all?",
+      "parentUuid": "80976019_a824e199",
       "range": {
         "startLine": 305,
         "startChar": 25,
@@ -294,6 +552,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59a06ab8_42cbc58e",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-05-30T17:50:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dcc1290_5142d59d",
+      "range": {
+        "startLine": 499,
+        "startChar": 31,
+        "endLine": 499,
+        "endChar": 36
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38fcc403_8d581481",
@@ -317,6 +599,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89fdb2f5_0123bf15",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-05-30T17:50:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38fcc403_8d581481",
+      "range": {
+        "startLine": 500,
+        "startChar": 46,
+        "endLine": 501,
+        "endChar": 28
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c3d91df_09492024",
@@ -330,6 +636,30 @@
       "writtenOn": "2023-05-30T15:49:00Z",
       "side": 1,
       "message": "IIUC it\u0027s not necessary to take the number of deleted elements into account.",
+      "range": {
+        "startLine": 504,
+        "startChar": 41,
+        "endLine": 504,
+        "endChar": 58
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d8347e4_61459e0a",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-05-30T17:50:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c3d91df_09492024",
       "range": {
         "startLine": 504,
         "startChar": 41,
