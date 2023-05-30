@@ -65,6 +65,8 @@ void SharedFunctionInfo::Init(ReadOnlyRoots ro_roots, int unique_id) {
 
   UpdateFunctionMapIndex();
 
+  set_age(0, kRelaxedStore);
+
   clear_padding();
 }
 
@@ -264,6 +266,7 @@ void SharedFunctionInfo::CopyFrom(SharedFunctionInfo other) {
 #if V8_SFI_HAS_UNIQUE_ID
   set_unique_id(other.unique_id());
 #endif
+  set_age(other.age(kRelaxedLoad), kRelaxedStore);
 
   // This should now be byte-for-byte identical to the input.
   DCHECK_EQ(memcmp(reinterpret_cast<void*>(address()),
@@ -825,6 +828,15 @@ void SharedFunctionInfo::UninstallDebugBytecode(SharedFunctionInfo shared,
       ReadOnlyRoots(isolate).undefined_value(), kReleaseStore);
   debug_info.set_debug_bytecode_array(ReadOnlyRoots(isolate).undefined_value(),
                                       kReleaseStore);
+}
+
+// static
+void SharedFunctionInfo::EnsureOldForTesting(SharedFunctionInfo sfi) {
+  uint16_t old_age = v8_flags.flush_code_based_on_time ||
+                             v8_flags.flush_code_based_on_tab_visibility
+                         ? UINT16_MAX
+                         : v8_flags.bytecode_old_age;
+  sfi.set_age(old_age, kRelaxedStore);
 }
 
 }  // namespace internal
