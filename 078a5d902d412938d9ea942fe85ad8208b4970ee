@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0610fc5_957f8dd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-05-30T18:35:35Z",
+      "side": 1,
+      "message": "This is low priority; I had it almost ready for months now.\nIgor, you\u0027re probably the only one who\u0027s seen this part of the code any recently...",
+      "revId": "078a5d902d412938d9ea942fe85ad8208b4970ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
