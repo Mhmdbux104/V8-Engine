@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a86f8b4b_73e955f7",
+        "filename": "src/heap/cppgc/gc-info-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-30T11:56:55Z",
+      "side": 0,
+      "message": "This bit was never used and we can safe ourselves the trampolines for creating.\n\nWe use pow2 sizes for the struct (asserted) to know that they always exactly fit on OS pages.",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "2ece7e7ef06bdf0c3231f8f5cd74de9b196ab022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

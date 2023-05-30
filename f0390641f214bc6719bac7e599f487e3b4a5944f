@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a6aa84_23d83033",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-30T11:56:55Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "f0390641f214bc6719bac7e599f487e3b4a5944f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac419d3e_83f52a44",
+        "filename": "include/cppgc/internal/gc-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-30T11:56:55Z",
+      "side": 1,
+      "message": "With `V8_PRESERVE_MOST` being fixed, we can use the return value.",
+      "range": {
+        "startLine": 118,
+        "startChar": 6,
+        "endLine": 118,
+        "endChar": 11
+      },
+      "revId": "f0390641f214bc6719bac7e599f487e3b4a5944f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
