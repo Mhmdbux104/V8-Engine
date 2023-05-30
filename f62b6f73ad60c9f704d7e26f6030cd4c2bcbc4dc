@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "f62b6f73ad60c9f704d7e26f6030cd4c2bcbc4dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d1b1b4_827e7899",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-30T15:19:34Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "f62b6f73ad60c9f704d7e26f6030cd4c2bcbc4dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82a7ffae_50a9a515",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-30T15:19:34Z",
+      "side": 1,
+      "message": "Unrelated to the CL. Can we introduce `kMaxAge` or `kOldMarker` or similar?",
+      "range": {
+        "startLine": 271,
+        "startChar": 50,
+        "endLine": 271,
+        "endChar": 60
+      },
+      "revId": "f62b6f73ad60c9f704d7e26f6030cd4c2bcbc4dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
