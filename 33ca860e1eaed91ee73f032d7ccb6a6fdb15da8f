@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55c18ee0_a029f97b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-30T15:54:29Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "33ca860e1eaed91ee73f032d7ccb6a6fdb15da8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5908f180_4aec3a46",
+        "filename": "include/cppgc/internal/gc-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-30T15:54:29Z",
+      "side": 1,
+      "message": "This ensures (I tested locally) `cppgc_enable_object_names \u003d true` doesn\u0027t break without adding another bot. \n\nThe breakage is usually a missing header in the file that cales `MakeGarbageCollected()` because `cppgc_enable_object_names` reqires that the destructor is well formed at this point. Without the flag, the destructor would delegate to the base class and we would be good.\n\nBinary size is checked here: https://crrev.com/c/4573569",
+      "range": {
+        "startLine": 127,
+        "startChar": 3,
+        "endLine": 127,
+        "endChar": 4
+      },
+      "revId": "33ca860e1eaed91ee73f032d7ccb6a6fdb15da8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
