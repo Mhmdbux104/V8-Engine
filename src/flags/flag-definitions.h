@@ -880,8 +880,19 @@ DEFINE_BOOL(maglev_overwrite_budget, false,
             "whether maglev resets the interrupt budget")
 DEFINE_WEAK_IMPLICATION(maglev, maglev_overwrite_budget)
 DEFINE_NEG_IMPLICATION(stress_concurrent_inlining, maglev_overwrite_budget)
+
 DEFINE_WEAK_VALUE_IMPLICATION(maglev_overwrite_budget,
                               invocation_count_for_turbofan, 5000)
+
+DEFINE_BOOL(maglev_osr_overwrite_budget, false,
+            "whether maglev resets the interrupt budget")
+DEFINE_WEAK_IMPLICATION(maglev_osr, maglev_osr_overwrite_budget)
+
+DEFINE_WEAK_VALUE_IMPLICATION(maglev_osr_overwrite_budget,
+                              invocation_count_for_turbofan, 10000)
+DEFINE_WEAK_VALUE_IMPLICATION(maglev_osr_overwrite_budget,
+                              invocation_count_for_osr, 3000)
+
 DEFINE_BOOL(stress_concurrent_inlining_attach_code, false,
             "create additional concurrent optimization jobs")
 DEFINE_IMPLICATION(stress_concurrent_inlining_attach_code,
