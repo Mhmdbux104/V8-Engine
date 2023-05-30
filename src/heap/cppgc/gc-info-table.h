@@ -22,10 +22,13 @@ namespace internal {
 // GCInfo contains metadata for objects that are instantiated from classes that
 // inherit from GarbageCollected.
 struct GCInfo final {
+  GCInfo(FinalizationCallback finalize, TraceCallback trace, NameCallback name)
+      : finalize(finalize), trace(trace), name(name) {}
+
   FinalizationCallback finalize;
   TraceCallback trace;
   NameCallback name;
-  bool has_v_table;
+  V8_ALLOW_UNUSED size_t padding;
 };
 
 class V8_EXPORT GCInfoTable final {
