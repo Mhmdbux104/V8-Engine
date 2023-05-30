@@ -1604,8 +1604,56 @@ class MaglevGraphBuilder {
   void BuildCheckJSReceiver(ValueNode* object);
   void BuildCheckString(ValueNode* object);
   void BuildCheckSymbol(ValueNode* object);
+
+  enum CheckMapsType {
+    kNoCheckNeeded,
+    kCheckMaps,
+    kCheckMapsWithMigration,
+    kAbort
+  };
+
+  class CheckMapsResult {
+   public:
+    CheckMapsResult(enum CheckType check_type,
+                    const compiler::ZoneRefSet<Map>& intersect_set,
+                    bool with_migration)
+        : check_type_(check_type),
+          check_maps_type_(with_migration ? kCheckMapsWithMigration
+                                          : kCheckMaps),
+          intersect_set_(intersect_set) {}
+
+    explicit CheckMapsResult(CheckMapsType check_maps_type)
+        : check_type_(CheckType::kCheckHeapObject), check_maps_type_(check_maps_type) {}
+
+    static CheckMapsResult Abort() {
+      return CheckMapsResult(CheckMapsType::kAbort);
+    }
+
+    static CheckMapsResult NoCheckNeeded() {
+      return CheckMapsResult(CheckMapsType::kNoCheckNeeded);
+    }
+
+    CheckMapsType check_maps_type() const { return check_maps_type_; }
+
+    enum CheckType check_type() const { return check_type_; }
+
+    compiler::ZoneRefSet<Map> intersect_set() const { return intersect_set_; }
+
+   private:
+    enum CheckType check_type_;
+    enum CheckMapsType check_maps_type_;
+    compiler::ZoneRefSet<Map> intersect_set_;
+  };
+
+  CheckMapsResult BuildCheckMapsHelper(
+      ValueNode* object, base::Vector<const compiler::MapRef> maps);
   ReduceResult BuildCheckMaps(ValueNode* object,
                               base::Vector<const compiler::MapRef> maps);
+  ReduceResult BuildTransitionElementsKindAndCheckMaps(
+      ValueNode* object, base::Vector<compiler::MapRef> transition_sources,
+      compiler::MapRef transition_target,
+      base::Vector<const compiler::MapRef> maps);
+
   // Emits an unconditional deopt and returns false if the node is a constant
   // that doesn't match the ref.
   ReduceResult BuildCheckValue(ValueNode* node, compiler::ObjectRef ref);

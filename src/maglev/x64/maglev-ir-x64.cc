@@ -62,6 +62,7 @@ void CheckNumber::GenerateCode(MaglevAssembler* masm,
 
 void MapCompare::GenerateMapLoad(MaglevAssembler* masm, Register object) {
   register_for_map_compare_ = object;
+  map_load_generated_ = true;
 }
 
 void MapCompare::GenerateMapCompare(MaglevAssembler* masm, Handle<Map> map) {
@@ -78,6 +79,11 @@ void MapCompare::GenerateMapDeprecatedCheck(MaglevAssembler* masm,
              FieldOperand(kScratchRegister, Map::kBitField3Offset));
   masm->testl(kScratchRegister, Immediate(Map::Bits3::IsDeprecatedBit::kMask));
   masm->j(zero, not_deprecated);
+}
+
+void MapCompare::GenerateMapReload(MaglevAssembler* masm, Register object) {
+  DCHECK(map_load_generated_);
+  DCHECK_EQ(register_for_map_compare_, object);
 }
 
 Register MapCompare::GetScratchRegister(MaglevAssembler* masm) {

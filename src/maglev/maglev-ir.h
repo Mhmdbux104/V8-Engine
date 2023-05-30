@@ -260,56 +260,57 @@ class MergePointInterpreterFrameState;
   V(ConstantGapMove)          \
   V(GapMove)
 
-#define NODE_LIST(V)                        \
-  V(AssertInt32)                            \
-  V(CheckDynamicValue)                      \
-  V(CheckInt32IsSmi)                        \
-  V(CheckUint32IsSmi)                       \
-  V(CheckHoleyFloat64IsSmi)                 \
-  V(CheckHeapObject)                        \
-  V(CheckInt32Condition)                    \
-  V(CheckFixedArrayNonEmpty)                \
-  V(CheckBounds)                            \
-  V(CheckJSDataViewBounds)                  \
-  V(CheckJSTypedArrayBounds)                \
-  V(CheckMaps)                              \
-  V(CheckMapsWithMigration)                 \
-  V(CheckNumber)                            \
-  V(CheckSmi)                               \
-  V(CheckString)                            \
-  V(CheckSymbol)                            \
-  V(CheckValue)                             \
-  V(CheckValueEqualsInt32)                  \
-  V(CheckValueEqualsFloat64)                \
-  V(CheckValueEqualsString)                 \
-  V(CheckInstanceType)                      \
-  V(DebugBreak)                             \
-  V(FunctionEntryStackCheck)                \
-  V(GeneratorStore)                         \
-  V(TryOnStackReplacement)                  \
-  V(StoreMap)                               \
-  V(StoreDoubleField)                       \
-  V(StoreFixedArrayElementWithWriteBarrier) \
-  V(StoreFixedArrayElementNoWriteBarrier)   \
-  V(StoreFixedDoubleArrayElement)           \
-  V(StoreFloat64)                           \
-  V(StoreIntTypedArrayElement)              \
-  V(StoreIntTypedArrayElementNoDeopt)       \
-  V(StoreDoubleTypedArrayElement)           \
-  V(StoreDoubleTypedArrayElementNoDeopt)    \
-  V(StoreSignedIntDataViewElement)          \
-  V(StoreDoubleDataViewElement)             \
-  V(StoreTaggedFieldNoWriteBarrier)         \
-  V(StoreTaggedFieldWithWriteBarrier)       \
-  V(ReduceInterruptBudgetForLoop)           \
-  V(ReduceInterruptBudgetForReturn)         \
-  V(ThrowReferenceErrorIfHole)              \
-  V(ThrowSuperNotCalledIfHole)              \
-  V(ThrowSuperAlreadyCalledIfNotHole)       \
-  V(ThrowIfNotSuperConstructor)             \
-  V(TransitionElementsKind)                 \
-  V(UpdateJSArrayLength)                    \
-  GAP_MOVE_NODE_LIST(V)                     \
+#define NODE_LIST(V)                                 \
+  V(AssertInt32)                                     \
+  V(CheckDynamicValue)                               \
+  V(CheckInt32IsSmi)                                 \
+  V(CheckUint32IsSmi)                                \
+  V(CheckHoleyFloat64IsSmi)                          \
+  V(CheckHeapObject)                                 \
+  V(CheckInt32Condition)                             \
+  V(CheckFixedArrayNonEmpty)                         \
+  V(CheckBounds)                                     \
+  V(CheckJSDataViewBounds)                           \
+  V(CheckJSTypedArrayBounds)                         \
+  V(CheckMaps)                                       \
+  V(CheckMapsWithMigration)                          \
+  V(CheckNumber)                                     \
+  V(CheckSmi)                                        \
+  V(CheckString)                                     \
+  V(CheckSymbol)                                     \
+  V(CheckValue)                                      \
+  V(CheckValueEqualsInt32)                           \
+  V(CheckValueEqualsFloat64)                         \
+  V(CheckValueEqualsString)                          \
+  V(CheckInstanceType)                               \
+  V(DebugBreak)                                      \
+  V(FunctionEntryStackCheck)                         \
+  V(GeneratorStore)                                  \
+  V(TryOnStackReplacement)                           \
+  V(StoreMap)                                        \
+  V(StoreDoubleField)                                \
+  V(StoreFixedArrayElementWithWriteBarrier)          \
+  V(StoreFixedArrayElementNoWriteBarrier)            \
+  V(StoreFixedDoubleArrayElement)                    \
+  V(StoreFloat64)                                    \
+  V(StoreIntTypedArrayElement)                       \
+  V(StoreIntTypedArrayElementNoDeopt)                \
+  V(StoreDoubleTypedArrayElement)                    \
+  V(StoreDoubleTypedArrayElementNoDeopt)             \
+  V(StoreSignedIntDataViewElement)                   \
+  V(StoreDoubleDataViewElement)                      \
+  V(StoreTaggedFieldNoWriteBarrier)                  \
+  V(StoreTaggedFieldWithWriteBarrier)                \
+  V(ReduceInterruptBudgetForLoop)                    \
+  V(ReduceInterruptBudgetForReturn)                  \
+  V(ThrowReferenceErrorIfHole)                       \
+  V(ThrowSuperNotCalledIfHole)                       \
+  V(ThrowSuperAlreadyCalledIfNotHole)                \
+  V(ThrowIfNotSuperConstructor)                      \
+  V(TransitionElementsKindAndCheckMaps)              \
+  V(TransitionElementsKindAndCheckMapsWithMigration) \
+  V(UpdateJSArrayLength)                             \
+  GAP_MOVE_NODE_LIST(V)                              \
   VALUE_NODE_LIST(V)
 
 #define BRANCH_CONTROL_NODE_LIST(V) \
@@ -3376,7 +3377,7 @@ class SetPendingMessage : public FixedInputValueNodeT<1, SetPendingMessage> {
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
-enum class CheckType { kCheckHeapObject, kOmitHeapObjectCheck };
+enum class CheckType { kCheckHeapObject, kOmitHeapObjectCheck};
 class ToBoolean : public FixedInputValueNodeT<1, ToBoolean> {
   using Base = FixedInputValueNodeT<1, ToBoolean>;
 
@@ -4444,6 +4445,7 @@ class MapCompare {
   // These can be used after GenerateMapLoad has been called.
   void GenerateMapCompare(MaglevAssembler* masm, Handle<Map> map);
   void GenerateMapDeprecatedCheck(MaglevAssembler* masm, Label* not_deprecated);
+  void GenerateMapReload(MaglevAssembler* masm, Register object);
 
   // Helpers:
   Register GetScratchRegister(MaglevAssembler* masm);
@@ -4452,8 +4454,14 @@ class MapCompare {
   int TemporaryCountForMapLoad();
   int TemporaryCountForGetScratchRegister();
 
+  bool map_load_generated() const { return map_load_generated_; }
+
+  MapCompare(const MapCompare&) = delete;
+  MapCompare& operator=(const MapCompare&) = delete;
+
  private:
   Register register_for_map_compare_;
+  bool map_load_generated_ = false;
 };
 
 class CheckMaps : public FixedInputNodeT<1, CheckMaps> {
@@ -7348,35 +7356,108 @@ class ThrowIfNotSuperConstructor
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
-class TransitionElementsKind
-    : public FixedInputNodeT<1, TransitionElementsKind> {
-  using Base = FixedInputNodeT<1, TransitionElementsKind>;
+class TransitionElementsKindAndCheckMaps
+    : public FixedInputNodeT<1, TransitionElementsKindAndCheckMaps> {
+  using Base = FixedInputNodeT<1, TransitionElementsKindAndCheckMaps>;
 
  public:
-  explicit TransitionElementsKind(
+  explicit TransitionElementsKindAndCheckMaps(
       uint64_t bitfield,
       base::Vector<const compiler::MapRef> transition_sources,
-      compiler::MapRef transition_target)
-      : Base(bitfield),
+      compiler::MapRef transition_target, const compiler::ZoneRefSet<Map>& maps,
+      CheckType check_type)
+      : Base(CheckTypeBitField::update(bitfield, check_type)),
         transition_sources_(transition_sources),
-        transition_target_(transition_target) {}
+        transition_target_(transition_target),
+        maps_(maps) {}
 
   // TODO(leszeks): Special case the case where all transitions are fast.
-  static constexpr OpProperties kProperties =
-      OpProperties::AnySideEffects() | OpProperties::DeferredCall();
+  static constexpr OpProperties kProperties = OpProperties::AnySideEffects() |
+                                              OpProperties::DeferredCall() |
+                                              OpProperties::EagerDeopt();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
   Input& object_input() { return Node::input(0); }
+
+  const compiler::ZoneRefSet<Map>& maps() const { return maps_; }
+  CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
+
+  const base::Vector<const compiler::MapRef>& transition_sources() const {
+    return transition_sources_;
+  }
+
+  const compiler::MapRef& transition_target() const {
+    return transition_target_;
+  }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 
+  MapCompare& map_compare() { return map_compare_; }
+
  private:
+  using CheckTypeBitField = NextBitField<CheckType, 1>;
   const base::Vector<const compiler::MapRef> transition_sources_;
   const compiler::MapRef transition_target_;
+  const compiler::ZoneRefSet<Map> maps_;
+  MapCompare map_compare_;
+};
+
+class TransitionElementsKindAndCheckMapsWithMigration
+    : public FixedInputNodeT<1,
+                             TransitionElementsKindAndCheckMapsWithMigration> {
+  using Base =
+      FixedInputNodeT<1, TransitionElementsKindAndCheckMapsWithMigration>;
+
+ public:
+  explicit TransitionElementsKindAndCheckMapsWithMigration(
+      uint64_t bitfield,
+      base::Vector<const compiler::MapRef> transition_sources,
+      compiler::MapRef transition_target, const compiler::ZoneRefSet<Map>& maps,
+      CheckType check_type)
+      : Base(CheckTypeBitField::update(bitfield, check_type)),
+        transition_sources_(transition_sources),
+        transition_target_(transition_target),
+        maps_(maps) {}
+
+  // TODO(leszeks): Special case the case where all transitions are fast.
+  static constexpr OpProperties kProperties =
+      OpProperties::EagerDeopt() | OpProperties::DeferredCall() |
+      OpProperties::CanAllocate() | OpProperties::CanWrite() |
+      OpProperties::CanRead() | OpProperties::AnySideEffects();
+
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
+
+  Input& object_input() { return Node::input(0); }
+
+  const compiler::ZoneRefSet<Map>& maps() const { return maps_; }
+  CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
+
+  const base::Vector<const compiler::MapRef>& transition_sources() const {
+    return transition_sources_;
+  }
+
+  const compiler::MapRef& transition_target() const {
+    return transition_target_;
+  }
+
+  int MaxCallStackArgs() const;
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+  MapCompare& map_compare() { return map_compare_; }
+
+ private:
+  using CheckTypeBitField = NextBitField<CheckType, 1>;
+  const base::Vector<const compiler::MapRef> transition_sources_;
+  const compiler::MapRef transition_target_;
+  const compiler::ZoneRefSet<Map> maps_;
+  MapCompare map_compare_;
 };
 
 class ControlNode : public NodeBase {
