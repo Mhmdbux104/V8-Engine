@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07e3ff34_4e8b0bec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-05-30T22:29:49Z",
+      "side": 1,
+      "message": "olivf@ PTAL for the changes related to static roots and putting JSReceiver maps in RO space. It seems to work as in it\u0027s not crashing, but I\u0027m not confident I didn\u0027t miss anything.\n\ntebbi@ PTAL for the heap-ref changes.\n\ndinfuehr@ PTAL for the rest.",
+      "revId": "5fa39a4da51e606e18162eae9040d55d0e52cf37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
