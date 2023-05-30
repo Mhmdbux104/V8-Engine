@@ -16,7 +16,7 @@ BOTS = {
   '--linux64': 'v8_linux64_perf_try',
   '--m1': 'v8_mac_arm64_perf_try',
   '--nexus5': 'v8_android_arm_perf_try',
-  '--pixel2': 'v8_android_arm64_perf_try',
+  '--pixel4': 'v8_android_arm64_perf_try',
 }
 
 DEFAULT_BOTS = [
@@ -100,6 +100,7 @@ def main():
   subprocess.check_output(
       'update_depot_tools', shell=True, stderr=subprocess.STDOUT, cwd=V8_BASE)
 
+  # Trigger the perf try bots.
   cmd = ['git cl try', '-B', 'v8-internal/try']
   cmd += ['-b %s' % bot for bot in options.bots]
   if options.revision:
@@ -114,6 +115,12 @@ def main():
     cmd.append('-vv')
     print('Running %s' % ' '.join(cmd))
   subprocess.check_call(' '.join(cmd), shell=True, cwd=V8_BASE)
+
+  # Show a hint to report bugs.
+  print('To file a bug or new feature:    %s' % (
+      'https://bugs.chromium.org/p/v8/issues/entry?summary=[perf-trybots]%20%'
+      '3CIssue%3E&components=Infrastructure'
+  ))
 
 if __name__ == '__main__':  # pragma: no cover
   sys.exit(main())
