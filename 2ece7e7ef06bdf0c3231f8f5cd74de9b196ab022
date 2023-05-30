@@ -22,6 +22,30 @@
       },
       "revId": "2ece7e7ef06bdf0c3231f8f5cd74de9b196ab022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8666e31_2d61de7f",
+        "filename": "src/heap/cppgc/gc-info-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-05-30T12:05:28Z",
+      "side": 0,
+      "message": "Maybe use a `static_assert(4*word \u003d\u003d ..)` for this?",
+      "parentUuid": "a86f8b4b_73e955f7",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "2ece7e7ef06bdf0c3231f8f5cd74de9b196ab022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
