@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ad7d8c4_151965d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-30T11:21:01Z",
+      "side": 1,
+      "message": "Please update this and below with our findings re stack overflows.",
+      "revId": "e70da77031e9f1195fcdf1156c9670194f83d29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c3fddfe0_d4ef38b7",
@@ -14,6 +31,74 @@
       "writtenOn": "2023-05-30T09:21:43Z",
       "side": 1,
       "message": "Jaro: FYI",
+      "revId": "e70da77031e9f1195fcdf1156c9670194f83d29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ff30e7_80a726c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-30T11:21:01Z",
+      "side": 1,
+      "message": "Please also put a comment in TickSample::GetStackSample that briefly describes the problem scenario (stack overflows triggered by large stack reservations from the linker, caused by V8_EXPORT_PRIVATE resolution).",
+      "revId": "e70da77031e9f1195fcdf1156c9670194f83d29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "542b4a99_70d49f23",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1496,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-30T11:21:01Z",
+      "side": 1,
+      "message": ".. may crash with a stack overflow ..",
+      "revId": "e70da77031e9f1195fcdf1156c9670194f83d29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae2ecd83_4f7e5d19",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-30T11:21:01Z",
+      "side": 1,
+      "message": "Cannot export why? Or link to the bug.",
+      "revId": "e70da77031e9f1195fcdf1156c9670194f83d29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11949aed_b10432a3",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1543,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-30T11:21:01Z",
+      "side": 1,
+      "message": "nit: the magic naming convention is \u0027ForTesting\u0027",
       "revId": "e70da77031e9f1195fcdf1156c9670194f83d29b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
