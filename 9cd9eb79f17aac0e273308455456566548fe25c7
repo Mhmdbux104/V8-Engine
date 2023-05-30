@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e125730d_eea530b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-05-30T21:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85a86306_6d90fe52",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93ac27aa_ffb56e28",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-17T11:45:37Z",
       "side": 1,
       "message": "nit: line breaks at 80 chars please",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bea5ae9e_585809ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-05-30T21:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93ac27aa_ffb56e28",
       "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72e3eff2_9e6c9712",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3053,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-05-30T21:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80a4f67f_a0a9ba47",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c87dd23_4ed004ba",
@@ -120,6 +174,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "661beec4_156cd88b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3078,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-05-30T21:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c87dd23_4ed004ba",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4ec6dcf_cf7f4098",
@@ -133,6 +205,24 @@
       "writtenOn": "2023-05-17T11:45:37Z",
       "side": 1,
       "message": "IF_WASM would be good",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c8100ae_49f5717e",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-05-30T21:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4ec6dcf_cf7f4098",
       "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -190,6 +280,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d245c1c_89386617",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3153,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-05-30T21:06:00Z",
+      "side": 1,
+      "message": "No. We iterate a chain of parents of the current stack and looking for the stack without a parent, because only the central stack doesn\u0027t have a parent.",
+      "parentUuid": "68b1c4c7_f08de341",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e8cdc71_5aa40e09",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 22
@@ -201,6 +309,24 @@
       "writtenOn": "2023-05-17T11:45:37Z",
       "side": 1,
       "message": "nit: Let\u0027s reuse the result of the check in L3142.",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6db972b3_09ff9a31",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3155,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-05-30T21:06:00Z",
+      "side": 1,
+      "message": "`current` is updated in the cycle, we cannot reuse L3142 check",
+      "parentUuid": "7e8cdc71_5aa40e09",
       "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -222,6 +348,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a47da0f_02402028",
+        "filename": "src/execution/thread-local-top.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-05-30T21:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f235acd_a926223a",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7aa39a42_5520437b",
@@ -235,6 +379,24 @@
       "writtenOn": "2023-05-17T11:45:37Z",
       "side": 1,
       "message": "nit: full sentences please \u0027If set, then we are currently executing on the central stack.\u0027",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d25fa23_efdfe15a",
+        "filename": "src/execution/thread-local-top.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-05-30T21:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aa39a42_5520437b",
       "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -256,6 +418,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc0230b_8d276891",
+        "filename": "src/runtime/runtime.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-05-30T21:06:00Z",
+      "side": 1,
+      "message": "Nice catch! Handling interruptions is a good reason to implement it differently.\n\nIt wasn\u0027t just optimization originally. A stack local function was a way to execute C++ code on the secondary stack without involving stack switching machinery. It was critical for function accessing or modifying the stack limit(like `WasmStackGuard` does), because they need access to original stack limit, not the central stack\u0027s one.\n\nI reimplemented it using dedicated slot in isolate for \"logical\" stack limit and check it from `WasmHasOverflow` function now.",
+      "parentUuid": "e0db9d19_d2dec1cc",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "418477c5_32ca7004",
@@ -273,6 +453,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c271dba_bc693de2",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-05-30T21:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "418477c5_32ca7004",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "969654c2_bbeb36f2",
@@ -286,6 +484,24 @@
       "writtenOn": "2023-05-17T11:45:37Z",
       "side": 1,
       "message": "nit: remove the comment and just call this `IsWasm` (the current comment isn\u0027t precise since you also call non-WASM runtime functions from wasm).",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a098439_06a272c9",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-05-30T21:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "969654c2_bbeb36f2",
       "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -320,6 +536,24 @@
       "writtenOn": "2023-05-17T11:45:37Z",
       "side": 1,
       "message": "Is --dump-counters a leftover?",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2068fc8c_6edb7132",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-05-30T21:06:00Z",
+      "side": 1,
+      "message": "No. Counters work only with that flag. I spotted that approach in other tests and I haven\u0027t found a way to run gather counters without dumping them.",
+      "parentUuid": "9d702c83_be627a79",
       "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
