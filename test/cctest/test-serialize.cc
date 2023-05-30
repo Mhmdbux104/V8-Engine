@@ -64,13 +64,7 @@
 namespace v8 {
 namespace internal {
 
-enum CodeCacheType { kLazy, kEager, kAfterExecute };
-
-void DisableAlwaysOpt() {
-  // Isolates prepared for serialization do not optimize. The only exception is
-  // with the flag --always-turbofan.
-  v8_flags.always_turbofan = false;
-}
+namespace {
 
 // A convenience struct to simplify management of the blobs required to
 // deserialize an isolate.
@@ -85,6 +79,8 @@ struct StartupBlobs {
     shared_space.Dispose();
   }
 };
+
+}  // namespace
 
 // TestSerializer is used for testing isolate serialization.
 class TestSerializer {
@@ -136,15 +132,22 @@ class TestSerializer {
   }
 };
 
-static base::Vector<const uint8_t> WritePayload(
-    base::Vector<const uint8_t> payload) {
+namespace {
+
+enum CodeCacheType { kLazy, kEager, kAfterExecute };
+
+void DisableAlwaysOpt() {
+  // Isolates prepared for serialization do not optimize. The only exception is
+  // with the flag --always-turbofan.
+  v8_flags.always_turbofan = false;
+}
+
+base::Vector<const byte> WritePayload(const base::Vector<const byte>& payload) {
   int length = payload.length();
   uint8_t* blob = NewArray<uint8_t>(length);
   memcpy(blob, payload.begin(), length);
   return base::Vector<const uint8_t>(const_cast<const uint8_t*>(blob), length);
 }
-
-namespace {
 
 // Convenience wrapper around the convenience wrapper.
 v8::StartupData CreateSnapshotDataBlob(const char* embedded_source) {
@@ -153,9 +156,13 @@ v8::StartupData CreateSnapshotDataBlob(const char* embedded_source) {
   return data;
 }
 
-}  // namespace
+enum class SerializeQuirks {
+  kNone,
+  kReadOnlySpaceIsSealed,
+};
 
-static StartupBlobs Serialize(v8::Isolate* isolate) {
+StartupBlobs Serialize(v8::Isolate* isolate,
+                       SerializeQuirks quirks = SerializeQuirks::kNone) {
   // We have to create one context.  One reason for this is so that the builtins
   // can be loaded from self hosted JS builtins and their addresses can be
   // processed.  This will clear the pending fixups array, which would otherwise
@@ -170,8 +177,20 @@ static StartupBlobs Serialize(v8::Isolate* isolate) {
   Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
   heap::CollectAllAvailableGarbage(i_isolate->heap());
 
+  // Note this effectively reimplements Snapshot::Create, keep in sync.
+
   IsolateSafepointScope safepoint(i_isolate->heap());
   HandleScope scope(i_isolate);
+
+  if (!i_isolate->initialized_from_snapshot() &&
+      quirks != SerializeQuirks::kReadOnlySpaceIsSealed) {
+    // When creating the snapshot from scratch, we are responsible for sealing
+    // the RO heap here. Note we cannot delegate the responsibility e.g. to
+    // Isolate::Init since it should still be possible to allocate into RO
+    // space after the Isolate has been initialized, for example as part of
+    // Context creation.
+    i_isolate->read_only_heap()->OnCreateHeapObjectsComplete(i_isolate);
+  }
 
   DisallowGarbageCollection no_gc;
   ReadOnlySerializer read_only_serializer(i_isolate,
@@ -196,6 +215,95 @@ static StartupBlobs Serialize(v8::Isolate* isolate) {
           WritePayload(shared_space_snapshot.RawData())};
 }
 
+void SerializeContext(base::Vector<const byte>* startup_blob_out,
+                      base::Vector<const byte>* read_only_blob_out,
+                      base::Vector<const byte>* shared_space_blob_out,
+                      base::Vector<const byte>* context_blob_out,
+                      SerializeQuirks quirks = SerializeQuirks::kNone) {
+  v8::Isolate* v8_isolate = TestSerializer::NewIsolateInitialized();
+  Isolate* isolate = reinterpret_cast<Isolate*>(v8_isolate);
+  Heap* heap = isolate->heap();
+  {
+    v8::Isolate::Scope isolate_scope(v8_isolate);
+
+    v8::Persistent<v8::Context> env;
+    {
+      HandleScope scope(isolate);
+      env.Reset(v8_isolate, v8::Context::New(v8_isolate));
+    }
+    CHECK(!env.IsEmpty());
+    {
+      v8::HandleScope handle_scope(v8_isolate);
+      v8::Local<v8::Context>::New(v8_isolate, env)->Enter();
+    }
+
+    // If we don't do this then we end up with a stray root pointing at the
+    // context even after we have disposed of env.
+    CcTest::CollectAllAvailableGarbage(isolate);
+
+    {
+      v8::HandleScope handle_scope(v8_isolate);
+      v8::Local<v8::Context>::New(v8_isolate, env)->Exit();
+    }
+
+    HandleScope scope(isolate);
+    i::Context raw_context = i::Context::cast(*v8::Utils::OpenPersistent(env));
+
+    env.Reset();
+
+    IsolateSafepointScope safepoint(heap);
+
+    // Note this effectively reimplements Snapshot::Create, keep in sync.
+
+    if (!isolate->initialized_from_snapshot() &&
+        quirks != SerializeQuirks::kReadOnlySpaceIsSealed) {
+      // When creating the snapshot from scratch, we are responsible for sealing
+      // the RO heap here. Note we cannot delegate the responsibility e.g. to
+      // Isolate::Init since it should still be possible to allocate into RO
+      // space after the Isolate has been initialized, for example as part of
+      // Context creation.
+      isolate->read_only_heap()->OnCreateHeapObjectsComplete(isolate);
+    }
+
+    DisallowGarbageCollection no_gc;
+    SnapshotByteSink read_only_sink;
+    ReadOnlySerializer read_only_serializer(isolate,
+                                            Snapshot::kDefaultSerializerFlags);
+    read_only_serializer.SerializeReadOnlyRoots();
+
+    SharedHeapSerializer shared_space_serializer(
+        isolate, Snapshot::kDefaultSerializerFlags, &read_only_serializer);
+
+    SnapshotByteSink startup_sink;
+    StartupSerializer startup_serializer(
+        isolate, Snapshot::kDefaultSerializerFlags, &read_only_serializer,
+        &shared_space_serializer);
+    startup_serializer.SerializeStrongReferences(no_gc);
+
+    SnapshotByteSink context_sink;
+    ContextSerializer context_serializer(
+        isolate, Snapshot::kDefaultSerializerFlags, &startup_serializer,
+        v8::SerializeInternalFieldsCallback());
+    context_serializer.Serialize(&raw_context, no_gc);
+
+    startup_serializer.SerializeWeakReferencesAndDeferred();
+
+    shared_space_serializer.FinalizeSerialization();
+    read_only_serializer.FinalizeSerialization();
+
+    SnapshotData read_only_snapshot(&read_only_serializer);
+    SnapshotData shared_space_snapshot(&shared_space_serializer);
+    SnapshotData startup_snapshot(&startup_serializer);
+    SnapshotData context_snapshot(&context_serializer);
+
+    *context_blob_out = WritePayload(context_snapshot.RawData());
+    *startup_blob_out = WritePayload(startup_snapshot.RawData());
+    *read_only_blob_out = WritePayload(read_only_snapshot.RawData());
+    *shared_space_blob_out = WritePayload(shared_space_snapshot.RawData());
+  }
+  v8_isolate->Dispose();
+}
+
 base::Vector<const char> ConstructSource(base::Vector<const char> head,
                                          base::Vector<const char> body,
                                          base::Vector<const char> tail,
@@ -212,13 +320,123 @@ base::Vector<const char> ConstructSource(base::Vector<const char> head,
   return base::VectorOf(source, source_length);
 }
 
-static v8::Isolate* Deserialize(const StartupBlobs& blobs) {
+void SerializeCustomContext(base::Vector<const byte>* startup_blob_out,
+                            base::Vector<const byte>* read_only_blob_out,
+                            base::Vector<const byte>* shared_space_blob_out,
+                            base::Vector<const byte>* context_blob_out,
+                            SerializeQuirks quirks = SerializeQuirks::kNone) {
+  v8::Isolate* v8_isolate = TestSerializer::NewIsolateInitialized();
+  Isolate* isolate = reinterpret_cast<Isolate*>(v8_isolate);
+  {
+    v8::Isolate::Scope isolate_scope(v8_isolate);
+
+    v8::Persistent<v8::Context> env;
+    {
+      HandleScope scope(isolate);
+      env.Reset(v8_isolate, v8::Context::New(v8_isolate));
+    }
+    CHECK(!env.IsEmpty());
+    {
+      v8::HandleScope handle_scope(v8_isolate);
+      v8::Local<v8::Context>::New(v8_isolate, env)->Enter();
+      // After execution, e's function context refers to the global object.
+      CompileRun(
+          "var e;"
+          "(function() {"
+          "  e = function(s) { return eval (s); }"
+          "})();"
+          "var o = this;"
+          "var r = Math.random();"
+          "var c = Math.sin(0) + Math.cos(0);"
+          "var f = (function(a, b) { return a + b; }).bind(1, 2, 3);"
+          "var s = parseInt('12345');"
+          "var p = 0;"
+          "(async ()=>{ p = await 42; })();");
+
+      base::Vector<const char> source = ConstructSource(
+          base::StaticCharVector("function g() { return [,"),
+          base::StaticCharVector("1,"),
+          base::StaticCharVector("];} a = g(); b = g(); b.push(1);"), 100000);
+      v8::MaybeLocal<v8::String> source_str =
+          v8::String::NewFromUtf8(v8_isolate, source.begin(),
+                                  v8::NewStringType::kNormal, source.length());
+      CompileRun(source_str.ToLocalChecked());
+      source.Dispose();
+    }
+    // If we don't do this then we end up with a stray root pointing at the
+    // context even after we have disposed of env.
+    CcTest::CollectAllAvailableGarbage(isolate);
+
+    {
+      v8::HandleScope handle_scope(v8_isolate);
+      v8::Local<v8::Context>::New(v8_isolate, env)->Exit();
+    }
+
+    HandleScope scope(isolate);
+    i::Context raw_context = i::Context::cast(*v8::Utils::OpenPersistent(env));
+
+    env.Reset();
+
+    IsolateSafepointScope safepoint(isolate->heap());
+
+    // Note this effectively reimplements Snapshot::Create, keep in sync.
+
+    if (!isolate->initialized_from_snapshot() &&
+        quirks != SerializeQuirks::kReadOnlySpaceIsSealed) {
+      // When creating the snapshot from scratch, we are responsible for sealing
+      // the RO heap here. Note we cannot delegate the responsibility e.g. to
+      // Isolate::Init since it should still be possible to allocate into RO
+      // space after the Isolate has been initialized, for example as part of
+      // Context creation.
+      isolate->read_only_heap()->OnCreateHeapObjectsComplete(isolate);
+    }
+
+    DisallowGarbageCollection no_gc;
+    SnapshotByteSink read_only_sink;
+    ReadOnlySerializer read_only_serializer(isolate,
+                                            Snapshot::kDefaultSerializerFlags);
+    read_only_serializer.SerializeReadOnlyRoots();
+
+    SharedHeapSerializer shared_space_serializer(
+        isolate, Snapshot::kDefaultSerializerFlags, &read_only_serializer);
+
+    SnapshotByteSink startup_sink;
+    StartupSerializer startup_serializer(
+        isolate, Snapshot::kDefaultSerializerFlags, &read_only_serializer,
+        &shared_space_serializer);
+    startup_serializer.SerializeStrongReferences(no_gc);
+
+    SnapshotByteSink context_sink;
+    ContextSerializer context_serializer(
+        isolate, Snapshot::kDefaultSerializerFlags, &startup_serializer,
+        v8::SerializeInternalFieldsCallback());
+    context_serializer.Serialize(&raw_context, no_gc);
+
+    startup_serializer.SerializeWeakReferencesAndDeferred();
+
+    shared_space_serializer.FinalizeSerialization();
+    read_only_serializer.FinalizeSerialization();
+
+    SnapshotData read_only_snapshot(&read_only_serializer);
+    SnapshotData shared_space_snapshot(&shared_space_serializer);
+    SnapshotData startup_snapshot(&startup_serializer);
+    SnapshotData context_snapshot(&context_serializer);
+
+    *context_blob_out = WritePayload(context_snapshot.RawData());
+    *startup_blob_out = WritePayload(startup_snapshot.RawData());
+    *read_only_blob_out = WritePayload(read_only_snapshot.RawData());
+    *shared_space_blob_out = WritePayload(shared_space_snapshot.RawData());
+  }
+  v8_isolate->Dispose();
+}
+
+v8::Isolate* Deserialize(const StartupBlobs& blobs) {
   v8::Isolate* isolate = TestSerializer::NewIsolateFromBlob(blobs);
   CHECK(isolate);
   return isolate;
 }
 
-static void SanityCheck(v8::Isolate* v8_isolate) {
+void SanityCheck(v8::Isolate* v8_isolate) {
   Isolate* isolate = reinterpret_cast<Isolate*>(v8_isolate);
   v8::HandleScope scope(v8_isolate);
 #ifdef VERIFY_HEAP
@@ -248,6 +466,8 @@ void TestStartupSerializerOnceImpl() {
   FreeCurrentEmbeddedBlob();
 }
 
+}  // namespace
+
 UNINITIALIZED_TEST(StartupSerializerOnce) {
   DisableAlwaysOpt();
   TestStartupSerializerOnceImpl();
@@ -257,7 +477,8 @@ UNINITIALIZED_TEST(StartupSerializerTwice) {
   DisableAlwaysOpt();
   v8::Isolate* isolate = TestSerializer::NewIsolateInitialized();
   StartupBlobs blobs1 = Serialize(isolate);
-  StartupBlobs blobs2 = Serialize(isolate);
+  StartupBlobs blobs2 =
+      Serialize(isolate, SerializeQuirks::kReadOnlySpaceIsSealed);
   isolate->Dispose();
   blobs1.Dispose();
   isolate = Deserialize(blobs2);
@@ -304,7 +525,8 @@ UNINITIALIZED_TEST(StartupSerializerTwiceRunScript) {
   DisableAlwaysOpt();
   v8::Isolate* isolate = TestSerializer::NewIsolateInitialized();
   StartupBlobs blobs1 = Serialize(isolate);
-  StartupBlobs blobs2 = Serialize(isolate);
+  StartupBlobs blobs2 =
+      Serialize(isolate, SerializeQuirks::kReadOnlySpaceIsSealed);
   isolate->Dispose();
   blobs1.Dispose();
   isolate = Deserialize(blobs2);
