@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e6d9321_7ab9168b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-30T09:34:58Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "aff5b3076aa3cdd9508ff5bd83133489c60eedb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea204189_a6a9c79e",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-30T09:34:58Z",
+      "side": 1,
+      "message": "I guess we could try to get the bytecode offset from the next frame, that is, make GetBytecodeOffsetForOSR understand the special construct stubs indexes (cf. OptimizedFrame::Summarize).\n\nBut since this is only for testing, I guess it is fine to fail now until we need! 😊",
+      "range": {
+        "startLine": 698,
+        "startChar": 0,
+        "endLine": 698,
+        "endChar": 77
+      },
+      "revId": "aff5b3076aa3cdd9508ff5bd83133489c60eedb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edbc0c0f_26ca8157",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-05-30T09:34:58Z",
+      "side": 1,
+      "message": "Nit: This CL makes this comment stale.\nWe can now fail because we hit an inlined constructor in maglev.",
+      "range": {
+        "startLine": 710,
+        "startChar": 0,
+        "endLine": 711,
+        "endChar": 54
+      },
+      "revId": "aff5b3076aa3cdd9508ff5bd83133489c60eedb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
