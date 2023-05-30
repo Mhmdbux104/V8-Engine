@@ -109,6 +109,16 @@ class V8InspectorSessionImpl : public V8InspectorSession,
     return m_clientTrustLevel;
   }
 
+  void enumerateScripts(V8ScriptEnumerationDelegate* delegate,
+                        bool includeSources) override;
+  void enumerateExecutionContexts(
+      V8ExecutionContextEnumerationDelegate* delegate) override;
+  void enumerateConsoleMessages(
+      V8RuntimeMessageEnumerationDelegate* delegate) override;
+  void getHeapUsageInfo(double* usedSize, double* totalSize,
+                        double* executableHeapSize) override;
+  bool canCaptureStateSnapshotData() override;
+
  private:
   V8InspectorSessionImpl(V8InspectorImpl*, int contextGroupId, int sessionId,
                          V8Inspector::Channel*, StringView state,

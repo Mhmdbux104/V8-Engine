@@ -1065,4 +1065,13 @@ bool V8RuntimeAgentImpl::reportMessage(V8ConsoleMessage* message,
   m_frontend.flush();
   return m_inspector->hasConsoleMessageStorage(m_session->contextGroupId());
 }
+
+void V8RuntimeAgentImpl::enumerateConsoleMessages(
+    V8RuntimeMessageEnumerationDelegate* receiver) {
+  V8ConsoleMessageStorage* storage =
+      m_inspector->ensureConsoleMessageStorage(m_session->contextGroupId());
+  for (const auto& message : storage->messages()) {
+    message->reportToHost(receiver, m_session);
+  }
+}
 }  // namespace v8_inspector

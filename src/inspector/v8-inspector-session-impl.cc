@@ -513,6 +513,78 @@ void V8InspectorSessionImpl::triggerPreciseCoverageDeltaUpdate(
   m_profilerAgent->triggerPreciseCoverageDeltaUpdate(toString16(occasion));
 }
 
+void V8InspectorSessionImpl::enumerateExecutionContexts(
+    V8ExecutionContextEnumerationDelegate* delegate) {
+  DCHECK(canCaptureStateSnapshotData());
+  m_inspector->forEachContext(m_contextGroupId, [&delegate](
+                                                    InspectedContext* context) {
+    int id = context->contextId();
+    String16 origin = context->origin();
+    String16 name = context->humanReadableName();
+    String16 uniqueId = context->uniqueId().toString();
+
+    delegate->executionContextEnumerated(
+        id, toStringView(origin), toStringView(name), toStringView(uniqueId));
+  });
+}
+
+void V8InspectorSessionImpl::enumerateScripts(
+    V8ScriptEnumerationDelegate* delegate, bool includeSources) {
+  DCHECK(canCaptureStateSnapshotData());
+
+  std::vector<std::unique_ptr<V8DebuggerScript>> compiledScripts =
+      m_debuggerAgent->getCompiledScripts();
+
+  for (auto& script : compiledScripts) {
+    bool validId;
+    int scriptId = script->scriptId().toInteger(&validId);
+    if (!validId) {
+      continue;
+    }
+    String16 url = script->sourceURL();
+    StringView hash = toStringView(script->hash());
+    StringView sourceMappingURL = toStringView(script->sourceMappingURL());
+    int scriptLanguage =
+        script->getLanguage() == V8DebuggerScript::Language::JavaScript ? 0 : 1;
+    StringView scriptSource;
+    String16 jsSource;
+    if (includeSources) {
+      Maybe<protocol::Binary> bytecode;
+      if (m_debuggerAgent
+              ->getScriptSource(script->scriptId(), &jsSource, &bytecode)
+              .IsSuccess()) {
+        scriptSource = toStringView(jsSource);
+      }
+    }
+
+    delegate->scriptEnumerated(
+        scriptId, toStringView(url), script->startLine(), script->startColumn(),
+        script->endLine(), script->endColumn(), script->executionContextId(),
+        hash, sourceMappingURL, script->hasSourceURLComment(),
+        script->isModule(), script->length(), scriptLanguage, scriptSource);
+  }
+}
+
+void V8InspectorSessionImpl::enumerateConsoleMessages(
+    V8RuntimeMessageEnumerationDelegate* delegate) {
+  DCHECK(canCaptureStateSnapshotData());
+  m_runtimeAgent->enumerateConsoleMessages(delegate);
+}
+
+void V8InspectorSessionImpl::getHeapUsageInfo(double* usedSize,
+                                              double* totalSize,
+                                              double* executableHeapSize) {
+  v8::HeapStatistics stats;
+  m_inspector->isolate()->GetHeapStatistics(&stats);
+  *usedSize = stats.used_heap_size();
+  *totalSize = stats.total_heap_size();
+  *executableHeapSize = stats.total_heap_size_executable();
+}
+
+bool V8InspectorSessionImpl::canCaptureStateSnapshotData() {
+  return m_runtimeAgent->enabled() && m_debuggerAgent->enabled();
+}
+
 void V8InspectorSessionImpl::stop() { m_debuggerAgent->stop(); }
 
 }  // namespace v8_inspector

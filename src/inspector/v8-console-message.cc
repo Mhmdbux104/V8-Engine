@@ -188,6 +188,26 @@ class V8ValueStringBuilder {
   v8::Local<v8::Context> m_context;
 };
 
+// Used to enumerate RemoteObject instances to the host (where the
+// `protocol::Array` API isn't available because it's in generated code)
+class ObjectEnumerator : public V8RemoteObjectListEnumerator {
+ public:
+  ObjectEnumerator(
+      std::unique_ptr<protocol::Array<protocol::Runtime::RemoteObject>> src)
+      : store_(std::move(src)) {}
+  void enumerate(V8RemoteObjectListEnumerationDelegate* receiver) override {
+    CHECK_NOT_NULL(store_);
+
+    for (auto& obj : *store_) {
+      receiver->onObject(std::move(obj));
+    }
+    store_ = nullptr;
+  }
+  ~ObjectEnumerator() override = default;
+
+ private:
+  std::unique_ptr<protocol::Array<protocol::Runtime::RemoteObject>> store_;
+};
 }  // namespace
 
 V8ConsoleMessage::V8ConsoleMessage(V8MessageOrigin origin, double timestamp,
@@ -314,28 +334,9 @@ void V8ConsoleMessage::reportToFrontend(protocol::Runtime::Frontend* frontend,
   V8InspectorImpl* inspector = session->inspector();
 
   if (m_origin == V8MessageOrigin::kException) {
-    std::unique_ptr<protocol::Runtime::RemoteObject> exception =
-        wrapException(session, generatePreview);
     if (!inspector->hasConsoleMessageStorage(contextGroupId)) return;
-    std::unique_ptr<protocol::Runtime::ExceptionDetails> exceptionDetails =
-        protocol::Runtime::ExceptionDetails::create()
-            .setExceptionId(m_exceptionId)
-            .setText(exception ? m_message : m_detailedMessage)
-            .setLineNumber(m_lineNumber ? m_lineNumber - 1 : 0)
-            .setColumnNumber(m_columnNumber ? m_columnNumber - 1 : 0)
-            .build();
-    if (m_scriptId)
-      exceptionDetails->setScriptId(String16::fromInteger(m_scriptId));
-    if (!m_url.isEmpty()) exceptionDetails->setUrl(m_url);
-    if (m_stackTrace) {
-      exceptionDetails->setStackTrace(
-          m_stackTrace->buildInspectorObjectImpl(inspector->debugger()));
-    }
-    if (m_contextId) exceptionDetails->setExecutionContextId(m_contextId);
-    if (exception) exceptionDetails->setException(std::move(exception));
-    std::unique_ptr<protocol::DictionaryValue> data =
-        getAssociatedExceptionData(inspector, session);
-    if (data) exceptionDetails->setExceptionMetaData(std::move(data));
+
+    auto exceptionDetails = serializeException(session, generatePreview);
     frontend->exceptionThrown(m_timestamp, std::move(exceptionDetails));
     return;
   }
@@ -344,42 +345,142 @@ void V8ConsoleMessage::reportToFrontend(protocol::Runtime::Frontend* frontend,
     return;
   }
   if (m_origin == V8MessageOrigin::kConsole) {
-    std::unique_ptr<protocol::Array<protocol::Runtime::RemoteObject>>
-        arguments = wrapArguments(session, generatePreview);
     if (!inspector->hasConsoleMessageStorage(contextGroupId)) return;
-    if (!arguments) {
-      arguments =
-          std::make_unique<protocol::Array<protocol::Runtime::RemoteObject>>();
-      if (!m_message.isEmpty()) {
-        std::unique_ptr<protocol::Runtime::RemoteObject> messageArg =
-            protocol::Runtime::RemoteObject::create()
-                .setType(protocol::Runtime::RemoteObject::TypeEnum::String)
-                .build();
-        messageArg->setValue(protocol::StringValue::create(m_message));
-        arguments->emplace_back(std::move(messageArg));
-      }
-    }
+    std::unique_ptr<protocol::Array<protocol::Runtime::RemoteObject>>
+        arguments = serializeMessageArguments(session, generatePreview);
+
     Maybe<String16> consoleContext;
     if (!m_consoleContext.isEmpty()) consoleContext = m_consoleContext;
-    std::unique_ptr<protocol::Runtime::StackTrace> stackTrace;
-    if (m_stackTrace) {
-      switch (m_type) {
-        case ConsoleAPIType::kAssert:
-        case ConsoleAPIType::kError:
-        case ConsoleAPIType::kTrace:
-        case ConsoleAPIType::kWarning:
-          stackTrace =
-              m_stackTrace->buildInspectorObjectImpl(inspector->debugger());
-          break;
-        default:
-          stackTrace =
-              m_stackTrace->buildInspectorObjectImpl(inspector->debugger(), 0);
-          break;
-      }
-    }
+    std::unique_ptr<protocol::Runtime::StackTrace> stackTrace =
+        serializeStackTrace(inspector);
     frontend->consoleAPICalled(
         consoleAPITypeValue(m_type), std::move(arguments), m_contextId,
         m_timestamp, std::move(stackTrace), std::move(consoleContext));
+    return;
+  }
+  UNREACHABLE();
+}
+
+std::unique_ptr<protocol::Runtime::ExceptionDetails>
+V8ConsoleMessage::serializeException(V8InspectorSessionImpl* session,
+                                     bool generatePreview) const {
+  DCHECK_EQ(m_origin, V8MessageOrigin::kException);
+  int contextGroupId = session->contextGroupId();
+  V8InspectorImpl* inspector = session->inspector();
+  DCHECK(inspector->hasConsoleMessageStorage(contextGroupId));
+
+  std::unique_ptr<protocol::Runtime::RemoteObject> exception =
+      wrapException(session, generatePreview);
+  std::unique_ptr<protocol::Runtime::ExceptionDetails> exceptionDetails =
+      protocol::Runtime::ExceptionDetails::create()
+          .setExceptionId(m_exceptionId)
+          .setText(exception ? m_message : m_detailedMessage)
+          .setLineNumber(m_lineNumber ? m_lineNumber - 1 : 0)
+          .setColumnNumber(m_columnNumber ? m_columnNumber - 1 : 0)
+          .build();
+  if (m_scriptId)
+    exceptionDetails->setScriptId(String16::fromInteger(m_scriptId));
+  if (!m_url.isEmpty()) exceptionDetails->setUrl(m_url);
+  if (m_stackTrace) {
+    exceptionDetails->setStackTrace(
+        m_stackTrace->buildInspectorObjectImpl(inspector->debugger()));
+  }
+  if (m_contextId) exceptionDetails->setExecutionContextId(m_contextId);
+  if (exception) exceptionDetails->setException(std::move(exception));
+  std::unique_ptr<protocol::DictionaryValue> data =
+      getAssociatedExceptionData(inspector, session);
+  if (data) exceptionDetails->setExceptionMetaData(std::move(data));
+
+  return exceptionDetails;
+}
+
+std::unique_ptr<protocol::Array<protocol::Runtime::RemoteObject>>
+V8ConsoleMessage::serializeMessageArguments(V8InspectorSessionImpl* session,
+                                            bool generatePreview) const {
+  DCHECK_EQ(m_origin, V8MessageOrigin::kConsole);
+  int contextGroupId = session->contextGroupId();
+  V8InspectorImpl* inspector = session->inspector();
+  DCHECK(inspector->hasConsoleMessageStorage(contextGroupId));
+
+  std::unique_ptr<protocol::Array<protocol::Runtime::RemoteObject>> arguments =
+      wrapArguments(session, generatePreview);
+  if (!arguments) {
+    arguments =
+        std::make_unique<protocol::Array<protocol::Runtime::RemoteObject>>();
+    if (!m_message.isEmpty()) {
+      std::unique_ptr<protocol::Runtime::RemoteObject> messageArg =
+          protocol::Runtime::RemoteObject::create()
+              .setType(protocol::Runtime::RemoteObject::TypeEnum::String)
+              .build();
+      messageArg->setValue(protocol::StringValue::create(m_message));
+      arguments->emplace_back(std::move(messageArg));
+    }
+  }
+  return arguments;
+}
+
+std::unique_ptr<protocol::Runtime::StackTrace>
+V8ConsoleMessage::serializeStackTrace(V8InspectorImpl* inspector) const {
+  DCHECK_NOT_NULL(m_stackTrace);
+  std::unique_ptr<protocol::Runtime::StackTrace> stackTrace = nullptr;
+  switch (m_type) {
+    case ConsoleAPIType::kAssert:
+    case ConsoleAPIType::kError:
+    case ConsoleAPIType::kTrace:
+    case ConsoleAPIType::kWarning:
+      stackTrace =
+          m_stackTrace->buildInspectorObjectImpl(inspector->debugger());
+      break;
+    default:
+      stackTrace =
+          m_stackTrace->buildInspectorObjectImpl(inspector->debugger(), 0);
+      break;
+  }
+
+  return stackTrace;
+}
+
+// This function is tightly based on ::reportToFrontend.
+// It is close, but because the `frontend` param above is
+// a generated interface, there isn't a ready way to make it polymorphic
+// so the results need to go here. Changes to reportToFrontend should
+// likely be echoed in this implementation.
+void V8ConsoleMessage::reportToHost(
+    V8RuntimeMessageEnumerationDelegate* reporter,
+    V8InspectorSessionImpl* session) const {
+  bool generatePreview = false;
+
+  int contextGroupId = session->contextGroupId();
+  V8InspectorImpl* inspector = session->inspector();
+
+  if (m_origin == V8MessageOrigin::kException) {
+    if (!inspector->hasConsoleMessageStorage(contextGroupId)) return;
+
+    auto exceptionDetails = serializeException(session, generatePreview);
+    reporter->exceptionThrown(m_timestamp, std::move(exceptionDetails));
+    return;
+  }
+  if (m_origin == V8MessageOrigin::kRevokedException) {
+    StringView reason = toStringView(m_message);
+    reporter->exceptionRevoked(reason, m_revokedExceptionId);
+    return;
+  }
+  if (m_origin == V8MessageOrigin::kConsole) {
+    if (!inspector->hasConsoleMessageStorage(contextGroupId)) return;
+
+    std::unique_ptr<protocol::Array<protocol::Runtime::RemoteObject>>
+        arguments = serializeMessageArguments(session, generatePreview);
+    ObjectEnumerator argsEnumerator(std::move(arguments));
+    StringView consoleContext;
+    if (!m_consoleContext.isEmpty())
+      consoleContext = toStringView(m_consoleContext);
+    std::unique_ptr<protocol::Runtime::API::StackTrace> stackTrace =
+        serializeStackTrace(inspector);
+    String16 typeValue = consoleAPITypeValue(m_type);
+    StringView type = toStringView(typeValue);
+    reporter->messageEnumerated(type, &argsEnumerator, m_contextId, m_timestamp,
+                                std::move(stackTrace), consoleContext);
+
     return;
   }
   UNREACHABLE();

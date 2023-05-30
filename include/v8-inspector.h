@@ -35,6 +35,7 @@ class SearchMatch;
 }  // namespace Debugger
 namespace Runtime {
 namespace API {
+class ExceptionDetails;
 class RemoteObject;
 class StackTrace;
 class StackTraceId;
@@ -162,6 +163,61 @@ class V8_EXPORT V8StackTrace {
   virtual std::vector<V8StackFrame> frames() const = 0;
 };
 
+// To be implemented by a host that wants to enumerate runtime scripts.
+// Callee must copy strings out before returning from callback; strings
+// will be deallocated after call returns.
+class V8_EXPORT V8ScriptEnumerationDelegate {
+ public:
+  virtual void scriptEnumerated(int scriptId, StringView url, int startLine,
+                                int startColumn, int endLine, int endColumn,
+                                int contextId, StringView hash,
+                                StringView sourceMapURL, bool hasSourceURL,
+                                bool isModule, int length, int scriptLanguage,
+                                StringView scriptSource) = 0;
+};
+
+// To be implemented by a host that wants to enumerate execution contexts.
+// Callee must copy strings out before returning from callback; strings
+// will be deallocated after call returns.
+class V8_EXPORT V8ExecutionContextEnumerationDelegate {
+ public:
+  virtual void executionContextEnumerated(int id, StringView origin,
+                                          StringView name,
+                                          StringView uniqueId) = 0;
+};
+
+// To be implemented by the host. Callee must copy strings out before
+// returning from callback; strings will be deallocated after call.
+class V8_EXPORT V8RemoteObjectListEnumerationDelegate {
+ public:
+  virtual void onObject(
+      std::unique_ptr<protocol::Runtime::API::RemoteObject> obj) = 0;
+};
+
+// To be implemented internally to support enumerating objects.
+class V8_EXPORT V8RemoteObjectListEnumerator {
+ public:
+  virtual void enumerate(V8RemoteObjectListEnumerationDelegate* receiver) = 0;
+  virtual ~V8RemoteObjectListEnumerator() = default;
+};
+
+// To be implemented by the host. Callee must copy strings out before
+// returning from callback; strings will be deallocated after call.
+class V8_EXPORT V8RuntimeMessageEnumerationDelegate {
+ public:
+  virtual void messageEnumerated(
+      StringView type, V8RemoteObjectListEnumerator* args,
+      int executionContextId, double timestamp,
+      std::unique_ptr<protocol::Runtime::API::StackTrace> stackTrace,
+      StringView context) = 0;
+
+  virtual void exceptionThrown(
+      double timestamp,
+      std::unique_ptr<protocol::Runtime::API::ExceptionDetails>
+          exceptionDetails) = 0;
+
+  virtual void exceptionRevoked(StringView reason, uint32_t exceptionId) = 0;
+};
 class V8_EXPORT V8InspectorSession {
  public:
   virtual ~V8InspectorSession() = default;
@@ -212,6 +268,19 @@ class V8_EXPORT V8InspectorSession {
                             std::unique_ptr<StringBuffer>* objectGroup) = 0;
   virtual void releaseObjectGroup(StringView) = 0;
   virtual void triggerPreciseCoverageDeltaUpdate(StringView occasion) = 0;
+
+  // Support for "enhanced traces"
+  virtual void enumerateScripts(V8ScriptEnumerationDelegate* delegate,
+                                bool includeSources) = 0;
+  virtual void enumerateExecutionContexts(
+      V8ExecutionContextEnumerationDelegate* delegate) = 0;
+  virtual void enumerateConsoleMessages(
+      V8RuntimeMessageEnumerationDelegate* delegate) = 0;
+  virtual void getHeapUsageInfo(double* usedSize, double* totalSize,
+                                double* executableHeapSize) = 0;
+  // Returns true if Runtime and Debugger domains are enabled, meaning
+  // that "enhanced traces" state data can be captured
+  virtual bool canCaptureStateSnapshotData() = 0;
 
   // Prepare for shutdown (disables debugger pausing, etc.).
   virtual void stop() = 0;

@@ -184,6 +184,7 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
   v8::Isolate* isolate() { return m_isolate; }
 
   void clearBreakDetails();
+  std::vector<std::unique_ptr<V8DebuggerScript>> getCompiledScripts();
 
  private:
   void enableImpl();

@@ -74,6 +74,8 @@ class V8ConsoleMessage {
   int estimatedSize() const {
     return m_v8Size + static_cast<int>(m_message.length() * sizeof(UChar));
   }
+  void reportToHost(V8RuntimeMessageEnumerationDelegate*,
+                    V8InspectorSessionImpl*) const;
 
  private:
   V8ConsoleMessage(V8MessageOrigin, double timestamp, const String16& message);
@@ -88,6 +90,13 @@ class V8ConsoleMessage {
                    int scriptId);
   std::unique_ptr<protocol::DictionaryValue> getAssociatedExceptionData(
       V8InspectorImpl* inspector, V8InspectorSessionImpl* session) const;
+  std::unique_ptr<protocol::Runtime::ExceptionDetails> serializeException(
+      V8InspectorSessionImpl* session, bool generatePreview) const;
+  std::unique_ptr<protocol::Array<protocol::Runtime::RemoteObject>>
+  serializeMessageArguments(V8InspectorSessionImpl* session,
+                            bool generatePreview) const;
+  std::unique_ptr<protocol::Runtime::StackTrace> serializeStackTrace(
+      V8InspectorImpl* inspector) const;
 
   V8MessageOrigin m_origin;
   double m_timestamp;

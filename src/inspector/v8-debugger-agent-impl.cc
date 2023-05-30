@@ -441,7 +441,7 @@ void V8DebuggerAgentImpl::enableImpl() {
   m_debugger->enable();
 
   std::vector<std::unique_ptr<V8DebuggerScript>> compiledScripts =
-      m_debugger->getCompiledScripts(m_session->contextGroupId(), this);
+      getCompiledScripts();
   for (auto& script : compiledScripts) {
     didParseSource(std::move(script), true);
   }
@@ -456,6 +456,11 @@ void V8DebuggerAgentImpl::enableImpl() {
              v8::debug::kException, false,
              v8::debug::BreakReasons({v8::debug::BreakReason::kAlreadyPaused}));
   }
+}
+
+std::vector<std::unique_ptr<V8DebuggerScript>>
+V8DebuggerAgentImpl::getCompiledScripts() {
+  return m_debugger->getCompiledScripts(m_session->contextGroupId(), this);
 }
 
 Response V8DebuggerAgentImpl::enable(Maybe<double> maxScriptsCacheSize,

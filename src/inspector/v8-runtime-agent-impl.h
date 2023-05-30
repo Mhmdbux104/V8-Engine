@@ -147,6 +147,8 @@ class V8RuntimeAgentImpl : public protocol::Runtime::Backend {
   void messageAdded(V8ConsoleMessage*);
   bool enabled() const { return m_enabled; }
 
+  void enumerateConsoleMessages(V8RuntimeMessageEnumerationDelegate* receiver);
+
  private:
   bool reportMessage(V8ConsoleMessage*, bool generatePreview);
 
