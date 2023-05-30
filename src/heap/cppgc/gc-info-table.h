@@ -25,7 +25,7 @@ struct GCInfo final {
   FinalizationCallback finalize;
   TraceCallback trace;
   NameCallback name;
-  bool has_v_table;
+  [[maybe_unused]] size_t padding;
 };
 
 class V8_EXPORT GCInfoTable final {
