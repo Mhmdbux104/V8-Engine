@@ -726,7 +726,7 @@ class MaglevGraphBuilder {
     static_assert(!NodeT::kProperties.can_eager_deopt());
     static_assert(!NodeT::kProperties.can_lazy_deopt());
     static_assert(!NodeT::kProperties.can_throw());
-    static_assert(!NodeT::kProperties.has_any_side_effects());
+    static_assert(!NodeT::kProperties.can_write());
     return node;
   }
 
@@ -1282,7 +1282,7 @@ class MaglevGraphBuilder {
   template <typename NodeT>
   void MarkPossibleSideEffect(NodeT* node) {
     // Don't do anything for nodes without side effects.
-    if constexpr (!NodeT::kProperties.has_any_side_effects()) return;
+    if constexpr (!NodeT::kProperties.can_write()) return;
 
     // Simple field stores are stores which do nothing but change a field value
     // (i.e. no map transitions or calls into user code).
@@ -1381,7 +1381,7 @@ class MaglevGraphBuilder {
     AttachEagerDeoptInfo(control_node);
     static_assert(!ControlNodeT::kProperties.can_lazy_deopt());
     static_assert(!ControlNodeT::kProperties.can_throw());
-    static_assert(!ControlNodeT::kProperties.has_any_side_effects());
+    static_assert(!ControlNodeT::kProperties.can_write());
     current_block_->set_control_node(control_node);
 
     BasicBlock* block = current_block_;
@@ -1791,7 +1791,12 @@ class MaglevGraphBuilder {
   template <Operation kOperation>
   void VisitBinarySmiOperation();
 
-  base::Optional<int> TryFindNextBranch();
+  base::Optional<int> TryFindNextBranch(int* inline_level);
+  template <typename BranchControlNodeT, typename... Args>
+  void BuildFusedBranch(int branch_offset, int inline_level,
+                        BasicBlock* current_block, bool init_flip,
+                        std::initializer_list<ValueNode*> control_inputs,
+                        Args&&... args);
   template <typename BranchControlNodeT, bool init_flip = false,
             typename... Args>
   bool TryBuildBranchFor(std::initializer_list<ValueNode*> control_inputs,
@@ -1956,6 +1961,10 @@ class MaglevGraphBuilder {
 
   bool in_peeled_iteration_ = false;
   bool allow_loop_peeling_;
+
+  // True if a test in an inlined function is fused into a branch in the caller.
+  bool terminated_with_fused_branch_ = false;
+
   // When processing the peeled iteration of a loop, we need to reset the
   // decremented predecessor counts inside of the loop before processing the
   // body again. For this, we record offsets where we decremented the
