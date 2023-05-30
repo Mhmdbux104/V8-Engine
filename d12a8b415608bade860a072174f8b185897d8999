@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d4dfcc9_2d20fd37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T16:59:59Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "d12a8b415608bade860a072174f8b185897d8999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9d09314_853bc4c1",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T16:59:59Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure this is the right fix mostly because I didn\u0027t manage to figure out why this kind of change is not necessary for instance member initializers.\nIs it because the scope of the member initializer has an outer scope which is a constructor function\u0027s scope having an already bound \"this\" variable?",
+      "revId": "d12a8b415608bade860a072174f8b185897d8999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
