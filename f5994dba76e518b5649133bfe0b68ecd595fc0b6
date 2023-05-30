@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "561423a2_f87149d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-30T12:39:16Z",
+      "side": 1,
+      "message": "Alright, with crrev.com/c/4543306 this should be unblocked. PTAL again!",
+      "revId": "f5994dba76e518b5649133bfe0b68ecd595fc0b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
