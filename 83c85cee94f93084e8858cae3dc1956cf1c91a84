@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "955305d0_0a01d843",
+        "filename": "src/profiler/interpreted-functions-registry.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-05-30T20:27:34Z",
+      "side": 1,
+      "message": "I think I still don\u0027t fully understand the problem.\n\nI just realised that since we use a SIGPROF handler platforms [1] called by DoSample [2] the sampling happens on the profiled thread and since we\u0027re guarding everything with `base::RecursiveMutex` we should be good.\n\nHow can ETW sampling interfere with V8\u0027s samplers? Isn\u0027t ETW working on a different level and \"just\" walking the native stack without binary support?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/libsampler/sampler.cc;l\u003d381;drc\u003d02199fc586b3af08fee6a7b188d731f381cd814c;bpv\u003d1;bpt\u003d1?q\u003dSIGPROF%20-path:(%5E%7C%2F)gen%20path:v8\n[2] https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/libsampler/sampler.cc;l\u003d589;drc\u003d02199fc586b3af08fee6a7b188d731f381cd814c;bpv\u003d1;bpt\u003d1",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 58
+      },
+      "revId": "83c85cee94f93084e8858cae3dc1956cf1c91a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
