@@ -46,6 +46,30 @@
       },
       "revId": "2ece7e7ef06bdf0c3231f8f5cd74de9b196ab022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97e89965_354be9ef",
+        "filename": "src/heap/cppgc/gc-info-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-30T14:49:53Z",
+      "side": 0,
+      "message": "There\u0027s a static assert in `gc-info-table.cc` that checks and explains the requirement.",
+      "parentUuid": "d8666e31_2d61de7f",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "2ece7e7ef06bdf0c3231f8f5cd74de9b196ab022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
