@@ -16,6 +16,74 @@
       "message": "PTAL",
       "revId": "776ccbca15dbbcf31a49c1593c3885d0e54bbb56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a80cb9_33b97a99",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4756,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-30T11:59:33Z",
+      "side": 1,
+      "message": "nit: update these (also other architectures if applicable)",
+      "revId": "776ccbca15dbbcf31a49c1593c3885d0e54bbb56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b6d8bb_cd7c3021",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4854,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-30T11:59:33Z",
+      "side": 1,
+      "message": "scratch",
+      "revId": "776ccbca15dbbcf31a49c1593c3885d0e54bbb56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2222e01f_9faefd45",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-30T11:59:33Z",
+      "side": 1,
+      "message": "nit: move this up 2 lines",
+      "revId": "776ccbca15dbbcf31a49c1593c3885d0e54bbb56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ddc679_d0873422",
+        "filename": "src/common/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-05-30T11:59:33Z",
+      "side": 1,
+      "message": "reconstruction",
+      "revId": "776ccbca15dbbcf31a49c1593c3885d0e54bbb56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
