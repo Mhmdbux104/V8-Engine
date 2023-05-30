@@ -362,6 +362,30 @@ class ZoneVector {
     return position;
   }
 
+  // Split a new vector off from `this` that ranges from `split_begin_pos` to
+  // `end`. Splits the backing store into two, avoiding any allocation and
+  // copying of elements.
+  ZoneVector<T> split_off(const T* split_begin_pos) {
+    DCHECK(data_ <= split_begin_pos && split_begin_pos <= end());
+    ZoneVector<T> result(zone_);
+    // We must not leave an empty backing store behind, as this is a required
+    // invariant of the implementation (e.g. when calling `zone->DeleteArray`).
+    if (split_begin_pos == end_) {
+      // `result` is an empty freshly-constructed vector after the split.
+    } else if (split_begin_pos == data_) {
+      // `this` is an empty freshly-constructed vector after the split.
+      this->swap(result);
+    } else {
+      // There is at least one element in either `this` or the `result` vector.
+      result.data_ = const_cast<T*>(split_begin_pos);
+      result.end_ = end_;
+      result.capacity_ = capacity_;
+      end_ = const_cast<T*>(split_begin_pos);
+      capacity_ = const_cast<T*>(split_begin_pos);
+    }
+    return result;
+  }
+
   T* erase(const T* pos) {
     DCHECK(data_ <= pos && pos <= end());
     if (pos == end()) return const_cast<T*>(pos);
