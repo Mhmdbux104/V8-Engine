@@ -562,6 +562,15 @@ void StackFrameIteratorForProfiler::Advance() {
   }
 }
 
+StackFrameIteratorForProfilerForTest::StackFrameIteratorForProfilerForTest(
+    Isolate* isolate, Address pc, Address fp, Address sp, Address lr,
+    Address js_entry_sp)
+    : StackFrameIteratorForProfiler(isolate, pc, fp, sp, lr, js_entry_sp) {}
+
+void StackFrameIteratorForProfilerForTest::Advance() {
+  StackFrameIteratorForProfiler::Advance();
+}
+
 // -------------------------------------------------------------------------
 
 namespace {
