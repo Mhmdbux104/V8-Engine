@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c55a045_49188ec9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T11:26:42Z",
+      "side": 1,
+      "message": "Hi Tao,\nThese \"0\" items on the benchmarks are related to broken V8 rolls and not to your CL. I closed the perf regression issue.",
+      "parentUuid": "8df0d74b_d13e85d0",
+      "revId": "2102dcfe6549a37b7dbf0e637a5f6ebc2c56b653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "255d7f6e_e3205e16",
