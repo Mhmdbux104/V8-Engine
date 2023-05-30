@@ -16,15 +16,13 @@ namespace cppgc::internal {
 
 namespace {
 
-class AgeTableTest : public testing::TestWithHeap {
+class AgeTableTest : public testing::TestSupportingAllocationOnly {
  public:
   using Age = AgeTable::Age;
   using AdjacentCardsPolicy = AgeTable::AdjacentCardsPolicy;
   static constexpr auto kCardSizeInBytes = AgeTable::kCardSizeInBytes;
 
-  AgeTableTest()
-      : disallow_gc_(GetHeapHandle()),
-        age_table_(CagedHeapLocalData::Get().age_table) {}
+  AgeTableTest() : age_table_(CagedHeapLocalData::Get().age_table) {}
 
   ~AgeTableTest() override { age_table_.ResetForTesting(); }
 
@@ -51,6 +49,10 @@ class AgeTableTest : public testing::TestWithHeap {
     return page;
   }
 
+  uintptr_t GetCagedHeapLowerBound() const {
+    return CagedHeapBase::GetBase() + age_table_.GetCageOffsetLowerBound();
+  }
+
   void SetAgeForAddressRange(void* begin, void* end, Age age,
                              AdjacentCardsPolicy adjacent_cards_policy) {
     age_table_.SetAgeForRange(CagedHeap::OffsetFromAddress(begin),
@@ -75,8 +77,9 @@ class AgeTableTest : public testing::TestWithHeap {
       EXPECT_EQ(age, age_table_.GetAge(offset));
   }
 
+  AgeTable& age_table() const { return age_table_; }
+
  private:
-  subtle::DisallowGarbageCollectionScope disallow_gc_;
   std::vector<std::unique_ptr<BasePage, void (*)(BasePage*)>> allocated_pages_;
   AgeTable& age_table_;
 };
@@ -200,12 +203,32 @@ TEST_F(AgeTableTest, SetAgeForMultipleCardsConsiderAdjacentCards) {
 }
 
 TEST_F(AgeTableTest, MarkAllCardsAsYoung) {
-  uint8_t* heap_start = reinterpret_cast<uint8_t*>(CagedHeapBase::GetBase());
-  void* heap_end = heap_start + kCagedHeapReservationSize - 1;
+  uint8_t* heap_start = reinterpret_cast<uint8_t*>(GetCagedHeapLowerBound());
+  void* heap_end = reinterpret_cast<void*>(CagedHeapBase::GetBase() +
+                                           kCagedHeapReservationSize - 1);
   AssertAgeForAddressRange(heap_start, heap_end, Age::kOld);
   SetAgeForAddressRange(heap_start, heap_end, Age::kYoung,
                         AdjacentCardsPolicy::kIgnore);
   AssertAgeForAddressRange(heap_start, heap_end, Age::kYoung);
+}
+
+TEST_F(AgeTableTest, AgeTableSize) {
+  // The default cage size should yield a 1MB table.
+  EXPECT_EQ(1 * kMB, age_table().GetCageOffsetLowerBound());
+
+  // Pretend there's a larger cage and verify that the age table reserves the
+  // correct amount of space for itself.
+  size_t age_table_size = AgeTable::CalculateAgeTableSizeForHeapSize(
+      api_constants::kCagedHeapReservationSize * 4);
+  v8::PageAllocator& page_allocator = CagedHeap::Instance().page_allocator();
+  AgeTable* age_table_for_larger_cage =
+      reinterpret_cast<AgeTable*>(page_allocator.AllocatePages(
+          nullptr, age_table_size, page_allocator.AllocatePageSize(),
+          PageAllocator::kReadWrite));
+  ASSERT_NE(nullptr, age_table_for_larger_cage);
+  age_table_for_larger_cage->SetSize(age_table_size);
+  EXPECT_EQ(4 * kMB, age_table_for_larger_cage->GetCageOffsetLowerBound());
+  page_allocator.FreePages(age_table_for_larger_cage, age_table_size);
 }
 
 }  // namespace cppgc::internal

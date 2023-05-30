@@ -58,7 +58,8 @@ AgeTable::Age AgeTable::GetAgeForRange(uintptr_t offset_begin,
 }
 
 void AgeTable::ResetForTesting() {
-  std::fill(table_.begin(), table_.end(), Age::kOld);
+  std::fill(&table_[kFirstUsableTableEntry], &table_[metadata_.table_size_],
+            Age::kOld);
 }
 
 #endif  // defined(CPPGC_YOUNG_GENERATION)
