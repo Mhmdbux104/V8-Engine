@@ -1,6 +1,115 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "098bb8d9_1afadb7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T15:49:00Z",
+      "side": 1,
+      "message": "first round of comments plus a suggestion to consider another approach",
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82c584c3_b3f0772b",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T15:49:00Z",
+      "side": 1,
+      "message": "Please rename it to `is_fast_jsarray`.",
+      "range": {
+        "startLine": 50,
+        "startChar": 19,
+        "endLine": 50,
+        "endChar": 32
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a39da3_4d72d60c",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T15:49:00Z",
+      "side": 1,
+      "message": "Here and below `is_fast_jsset`. \nNote that we don\u0027t want to compute this value if the `is_fast_jsarray` is already true.",
+      "range": {
+        "startLine": 52,
+        "startChar": 19,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19489c02_dfa5bafe",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T15:49:00Z",
+      "side": 1,
+      "message": "Note that this returns true also for `JSSetIterator` objects.",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 53,
+        "endChar": 50
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28affa20_79ea0bdf",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T15:49:00Z",
+      "side": 1,
+      "message": "Here and below: `from_fast_jsset`.",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88414551_5a94d881",
@@ -19,6 +128,213 @@
         "startChar": 11,
         "endLine": 70,
         "endChar": 19
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c83ac7_f0f3c025",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T15:49:00Z",
+      "side": 1,
+      "message": "Hm.. I don\u0027t see how this could happen. Are you sure you are interpreting the results correctly? Try to add `Print(\"\u003d\u003d\u003d \", SmiFromInt32(js_jsset.value()));`",
+      "parentUuid": "88414551_5a94d881",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 19
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "745ad1ca_95ee6ecc",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T15:49:00Z",
+      "side": 1,
+      "message": "The value of the table is not changed in the loop thus it doesn\u0027t have to be a variable.",
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d42a6a02_43e90b40",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T15:49:00Z",
+      "side": 1,
+      "message": "Did you mean `JSSet` here? Please consider using `GetTableOffset(variant)`.",
+      "range": {
+        "startLine": 268,
+        "startChar": 55,
+        "endLine": 268,
+        "endChar": 60
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f3a46b8_36318630",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T15:49:00Z",
+      "side": 1,
+      "message": "Multiplication and addition of the constant offset can be hoisted out of the loop if the index would point to the `key` element of the entry in the \"data table\" part.",
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c3a823b_cb081c92",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T15:49:00Z",
+      "side": 1,
+      "message": "Suggestion for alternative approach to consider: it might be faster and simpler to \n1) figure out on the CodeStubAssembler side if the fast case is possible,\n2) allocate the new table\n3) do one call to unhandlified C++ function to iterate the incoming table and add entries to the new table (this is ok since we are not expecting any side effects anyway)\n\ninstead of calling `add_func` for every element.\n\nThis would allow us to make this whole loop even faster. And we can do the same for fast array case too.",
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4fac214_3bb307bb",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T15:49:00Z",
+      "side": 1,
+      "message": "Please add the same comment as for the fast JSArray case:\n```\n    // Instead of using the slower iteration protocol to iterate over the\n    // elements, a fast loop is used.  This assumes that adding an element\n    // to the collection does not call user code that could mutate the elements\n    // or collection.\n```",
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80976019_a824e199",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T15:49:00Z",
+      "side": 1,
+      "message": "It might be better to let the start/end be the index of the first entry element in the \"data table\" section of the OrderedHashSet. Thus we you can just increase the index by `OrderedHashSet::kEntrySize` and avoid multiplications in the loop.\nSuch a change will make it easier to generalize this implementation for `OrderedHashMap` case.",
+      "range": {
+        "startLine": 305,
+        "startChar": 25,
+        "endLine": 305,
+        "endChar": 26
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dcc1290_5142d59d",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T15:49:00Z",
+      "side": 1,
+      "message": "Ditto, why `JSMap`?",
+      "range": {
+        "startLine": 499,
+        "startChar": 31,
+        "endLine": 499,
+        "endChar": 36
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38fcc403_8d581481",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T15:49:00Z",
+      "side": 1,
+      "message": "Please use LoadAndUntagPositiveSmiObjectField().",
+      "range": {
+        "startLine": 500,
+        "startChar": 46,
+        "endLine": 501,
+        "endChar": 28
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c3d91df_09492024",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T15:49:00Z",
+      "side": 1,
+      "message": "IIUC it\u0027s not necessary to take the number of deleted elements into account.",
+      "range": {
+        "startLine": 504,
+        "startChar": 41,
+        "endLine": 504,
+        "endChar": 58
       },
       "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
