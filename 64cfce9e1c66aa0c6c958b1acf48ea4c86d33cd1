@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d7f2035_efe8e64b",
+        "filename": "src/profiler/interpreted-functions-registry.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-05-30T20:16:12Z",
+      "side": 1,
+      "message": "Ups, sorry, I just realised my typo above: The interpreter entry trampoline is *never* a large object, so you can definitely skip that check, but we\u0027d still need a special case for the other mutex.\n\nWe should probably also update the comment on CodeObjectRegistry [1] this should work.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/heap/code-object-registry.h;l\u003d37;drc\u003d02199fc586b3af08fee6a7b188d731f381cd814c;bpv\u003d1;bpt\u003d1",
+      "parentUuid": "7812d3d8_f3b60a1d",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "64cfce9e1c66aa0c6c958b1acf48ea4c86d33cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04aea91d_b24c538f",
         "filename": "src/profiler/interpreted-functions-registry.h",
         "patchSetId": 12
