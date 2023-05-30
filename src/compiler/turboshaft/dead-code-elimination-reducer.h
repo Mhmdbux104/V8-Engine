@@ -184,9 +184,7 @@ class DeadCodeAnalysis {
         rewritable_branch_targets_(phase_zone) {}
 
   template <bool trace_analysis>
-  std::pair<FixedSidetable<OperationState::Liveness>,
-            ZoneMap<uint32_t, BlockIndex>>
-  Run() {
+  ZoneMap<uint32_t, BlockIndex> Run() {
     if constexpr (trace_analysis) {
       std::cout << "===== Running Dead Code Analysis =====\n";
     }
@@ -219,7 +217,21 @@ class DeadCodeAnalysis {
       std::cout << "==========\n";
     }
 
-    return {std::move(liveness_), std::move(rewritable_branch_targets_)};
+    // Iterating over the graph and setting saturated_use_count of dead
+    // operations to 0 (and decrementing their input's saturated_use_count).
+    for (Operation& op : graph_.AllOperations()) {
+      if (liveness_[graph_.Index(op)] == OperationState::kDead) {
+        op.saturated_use_count = 0;
+        for (OpIndex input_idx : op.inputs()) {
+          Operation& input = graph_.Get(input_idx);
+          if (input.saturated_use_count != 0) {
+            input.saturated_use_count--;
+          }
+        }
+      }
+    }
+
+    return rewritable_branch_targets_;
   }
 
   template <bool trace_analysis>
@@ -412,18 +424,14 @@ class DeadCodeAnalysis {
 };
 
 template <class Next>
-class DeadCodeEliminationReducer
-    : public UniformReducerAdapter<DeadCodeEliminationReducer, Next> {
+class DeadCodeEliminationReducer : public Next {
  public:
   TURBOSHAFT_REDUCER_BOILERPLATE()
-
-  using Adapter = UniformReducerAdapter<DeadCodeEliminationReducer, Next>;
 
   void Analyze() {
     // TODO(nicohartmann@): We might want to make this a flag.
     constexpr bool trace_analysis = false;
-    std::tie(liveness_, branch_rewrite_targets_) =
-        analyzer_.Run<trace_analysis>();
+    branch_rewrite_targets_ = analyzer_.Run<trace_analysis>();
     Next::Analyze();
   }
 
@@ -437,16 +445,7 @@ class DeadCodeEliminationReducer
     return Next::ReduceInputGraphBranch(ig_index, branch);
   }
 
-  template <typename Op, typename Continuation>
-  OpIndex ReduceInputGraphOperation(OpIndex ig_index, const Op& op) {
-    if ((*liveness_)[ig_index] == OperationState::kDead) {
-      return OpIndex::Invalid();
-    }
-    return Continuation{this}.ReduceInputGraph(ig_index, op);
-  }
-
  private:
-  base::Optional<FixedSidetable<OperationState::Liveness>> liveness_;
   ZoneMap<uint32_t, BlockIndex> branch_rewrite_targets_{Asm().phase_zone()};
   DeadCodeAnalysis analyzer_{Asm().modifiable_input_graph(),
                              Asm().phase_zone()};
