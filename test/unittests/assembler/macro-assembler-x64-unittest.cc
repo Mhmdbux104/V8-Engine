@@ -28,6 +28,7 @@
 #include <stdlib.h>
 
 #include <cstdint>
+#include <limits>
 
 #include "src/codegen/macro-assembler.h"
 #include "src/codegen/x64/assembler-x64-inl.h"
@@ -125,6 +126,8 @@ using F5 = int(int32_t, int32_t*, int32_t*, int32_t*);
 using F6 = int(int64_t, int64_t*, int64_t*, int64_t*);
 using F7 = int(double*, double*, double*);
 using F8 = int(float*, float*, float*);
+using F9 = int(double, double*);
+using F10 = int(float, float*);
 
 #define __ masm->
 
@@ -1784,6 +1787,102 @@ TEST_F(MacroAssemblerX64Test, I64x4ExtMulI32x4S) {
 TEST_F(MacroAssemblerX64Test, I64x4ExtMulI32x4U) {
   Isolate* isolate = i_isolate();
   RunExtMulTest<uint32_t, uint64_t>(isolate, MultiplyLong);
+}
+
+TEST_F(MacroAssemblerX64Test, F64x4Splat) {
+  if (!CpuFeatures::IsSupported(AVX) || !CpuFeatures::IsSupported(AVX2)) return;
+  Isolate* isolate = i_isolate();
+  HandleScope handles(isolate);
+  auto buffer = AllocateAssemblerBuffer();
+  MacroAssembler assembler(isolate, v8::internal::CodeObjectRequired::kYes,
+                           buffer->CreateView());
+  MacroAssembler* masm = &assembler;
+  CpuFeatureScope avx_scope(masm, AVX);
+  CpuFeatureScope avx2_scope(masm, AVX2);
+
+  const XMMRegister float_arg_reg_1 = xmm0;
+  const YMMRegister dst = ymm4;
+
+  __ F64x4Splat(dst, float_arg_reg_1);
+  __ vmovdqu(Operand(arg_reg_2, 0), dst);
+  __ ret(0);
+
+  CodeDesc desc;
+  __ GetCode(i_isolate(), &desc);
+
+  PrintCode(isolate, desc);
+  buffer->MakeExecutable();
+  /* Call the function from C++. */
+  auto f = GeneratedCode<F9>::FromBuffer(i_isolate(), buffer->start());
+  double test_cases[] = {3.14,
+                         1.5926,
+                         0,
+                         255.55,
+                         1.144,
+                         246.237,
+                         0.001,
+                         3463.16623,
+                         std::numeric_limits<double>::min(),
+                         std::numeric_limits<double>::max(),
+                         std::numeric_limits<double>::infinity(),
+                         std::numeric_limits<double>::epsilon(),
+                         std::numeric_limits<double>::lowest()};
+  constexpr int kLaneNum = 4;
+  double output[kLaneNum];
+  for (double input : test_cases) {
+    f.Call(input, output);
+    for (int i = 0; i < kLaneNum; ++i) {
+      CHECK_EQ(input, output[i]);
+    }
+  }
+}
+
+TEST_F(MacroAssemblerX64Test, F32x8Splat) {
+  if (!CpuFeatures::IsSupported(AVX) || !CpuFeatures::IsSupported(AVX2)) return;
+  Isolate* isolate = i_isolate();
+  HandleScope handles(isolate);
+  auto buffer = AllocateAssemblerBuffer();
+  MacroAssembler assembler(isolate, v8::internal::CodeObjectRequired::kYes,
+                           buffer->CreateView());
+  MacroAssembler* masm = &assembler;
+  CpuFeatureScope avx_scope(masm, AVX);
+  CpuFeatureScope avx2_scope(masm, AVX2);
+
+  const XMMRegister float_arg_reg_1 = xmm0;
+  const YMMRegister dst = ymm4;
+
+  __ F32x8Splat(dst, float_arg_reg_1);
+  __ vmovdqu(Operand(arg_reg_2, 0), dst);
+  __ ret(0);
+
+  CodeDesc desc;
+  __ GetCode(i_isolate(), &desc);
+
+  PrintCode(isolate, desc);
+  buffer->MakeExecutable();
+  /* Call the function from C++. */
+  auto f = GeneratedCode<F10>::FromBuffer(i_isolate(), buffer->start());
+  float test_cases[] = {3.14f,
+                        1.5926f,
+                        0,
+                        255.55f,
+                        1.144f,
+                        246.237f,
+                        0.001f,
+                        3463.16623f,
+                        std::numeric_limits<float>::min(),
+                        std::numeric_limits<float>::max(),
+                        std::numeric_limits<float>::infinity(),
+                        std::numeric_limits<float>::epsilon(),
+                        std::numeric_limits<float>::lowest()};
+  constexpr int kLaneNum = 8;
+  float output[kLaneNum];
+  for (float input : test_cases) {
+    f.Call(input, output);
+    for (int i = 0; i < kLaneNum; ++i) {
+      CHECK_EQ(input, output[i]);
+    }
+  }
 }
 
 #undef __
