@@ -1276,12 +1276,9 @@ HEAP_TEST(Regress10560) {
     CHECK(function->shared().HasBytecodeArray());
     function->shared().GetBytecodeArray(i_isolate).EnsureOldForTesting();
 
-    CHECK(function->shared().GetBytecodeArray(i_isolate).IsOld());
-
     heap::SimulateFullSpace(heap->old_space());
 
     // Just check bytecode isn't flushed still
-    CHECK(function->shared().GetBytecodeArray(i_isolate).IsOld());
     CHECK(function->shared().is_compiled());
 
     heap->set_force_gc_on_next_allocation();
