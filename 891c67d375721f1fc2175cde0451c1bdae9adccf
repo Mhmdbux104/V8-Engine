@@ -16,6 +16,24 @@
       "message": "I guess we should mention here that the callback is only allowed to run blocking operations. Maybe also that this method is supposed to be the only way to park a main thread in the future?\n\nA bit of bike shedding: I am a bit unsure about `ExecuteWhileParked` because it may imply to users that you can do anything in such callbacks. I don\u0027t have a good alternative but maybe something long like `InvokeBlockingOperation(WhileParked)` could prevent misuses like that? Do you have a better name?",
       "revId": "891c67d375721f1fc2175cde0451c1bdae9adccf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1f4e74e_cfefb7de",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-05-30T12:22:10Z",
+      "side": 1,
+      "message": "Renamed to `BlockWhileParked`, after our offline conversation.\nI also introduced `BlockMainThreadWhileParked`, as we agreed, and updated the comment.",
+      "parentUuid": "1d5fa9f1_ef0f1bd0",
+      "revId": "891c67d375721f1fc2175cde0451c1bdae9adccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

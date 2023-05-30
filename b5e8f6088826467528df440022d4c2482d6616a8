@@ -16,6 +16,24 @@
       "message": "This is the third CL, introducing the places where the trampoline will be used in a forthcoming CL.",
       "revId": "b5e8f6088826467528df440022d4c2482d6616a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47eb347f_95dba33d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-05-30T12:22:10Z",
+      "side": 1,
+      "message": "This is now mentioned in the commit message.",
+      "parentUuid": "847091de_8440d847",
+      "revId": "b5e8f6088826467528df440022d4c2482d6616a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
