@@ -21,7 +21,15 @@ Truncation LeastGeneralTruncation(const Truncation& t1, const Truncation& t2) {
 
 Truncation LeastGeneralTruncation(const Truncation& t1, const Truncation& t2,
                                   const Truncation& t3) {
-  return LeastGeneralTruncation(LeastGeneralTruncation(t1, t2), t3);
+  if (t1.IsLessGeneralThan(t2) && t1.IsLessGeneralThan(t3)) {
+    return t1;
+  }
+  if (t2.IsLessGeneralThan(t1) && t2.IsLessGeneralThan(t3)) {
+    return t2;
+  }
+  CHECK(t3.IsLessGeneralThan(t1));
+  CHECK(t3.IsLessGeneralThan(t2));
+  return t3;
 }
 
 bool IsNonTruncatingMachineTypeFor(const MachineType& mt, const Type& type,
