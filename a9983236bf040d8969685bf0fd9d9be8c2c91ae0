@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5221b9ef_5ba57918",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T18:10:53Z",
+      "side": 1,
+      "message": "There is no fall through in CSA. There should be `Goto(\u0026check_for_fast_jsset)` before `BIND(\u0026check_for_fast_jsset)`.",
+      "parentUuid": "e4332cd5_85c334d4",
+      "range": {
+        "startLine": 52,
+        "startChar": 19,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19489c02_dfa5bafe",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 4
@@ -297,6 +321,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a275680d_9bd8cb2f",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T18:10:53Z",
+      "side": 1,
+      "message": "It\u0027s better to use `optdebug` build mode instead of `release` because of additional checks the former adds. I think the issue is that EstimatedInitialSize doesn\u0027t expect to see a `JSSetIterator`.\nAnd for actual failure debugging the `debug` mode is the right choice.",
+      "parentUuid": "92f52541_50d9303e",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 19
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "745ad1ca_95ee6ecc",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 4
@@ -449,6 +497,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2e0345f_9d2fe543",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T18:10:53Z",
+      "side": 1,
+      "message": "Yes, yes. Current code is already doing a sort of iteration by index. Check how does the layout of the `OrderedHashSet` table look like.",
+      "parentUuid": "e37f0a79_94945ec7",
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4fac214_3bb307bb",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 4
@@ -519,6 +585,30 @@
       "side": 1,
       "message": "So no need to check for hole elements and all?",
       "parentUuid": "80976019_a824e199",
+      "range": {
+        "startLine": 305,
+        "startChar": 25,
+        "endLine": 305,
+        "endChar": 26
+      },
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a95e062a_f09491c8",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-30T18:10:53Z",
+      "side": 1,
+      "message": "No, the hole checks are still necessary. My suggestion was about computation of the index passed to `UnsafeLoadFixedArrayElement()`.",
+      "parentUuid": "fed1c11b_0248758e",
       "range": {
         "startLine": 305,
         "startChar": 25,
