@@ -548,6 +548,76 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
 
   void LoadMap(Register destination, Register object);
 
+  int PushAll(RegList registers) {
+    // TODO(victorgomes): Support Maglev in arm.
+    return 0;
+  }
+
+  int PopAll(RegList registers) {
+    // TODO(victorgomes): Support Maglev in arm.
+    return 0;
+  }
+
+  int PushAll(DoubleRegList registers, int stack_slot_size = kDoubleSize) {
+    // TODO(victorgomes): Support Maglev in arm.
+    return 0;
+  }
+
+  int PopAll(DoubleRegList registers, int stack_slot_size = kDoubleSize) {
+    // TODO(victorgomes): Support Maglev in arm.
+    return 0;
+  }
+
+  inline void Cmp(const Register& rn, int n) {}
+
+  inline void CmpTagged(const Register& rn, const Register& operand) {}
+
+  // Functions performing a check on a known or potential smi. Returns
+  // a condition that is satisfied if the check is successful.
+  Condition CheckSmi(Register src) { return eq; }
+
+  void DecompressTagged(const Register& destination,
+                        const MemOperand& field_operand) {}
+
+  void DecompressTagged(const Register& destination, const Register& source) {}
+
+  void AssertMap(Register object) {}
+  NOOP_UNLESS_DEBUG_CODE
+
+  void LoadTaggedField(const Register& destination,
+                       const MemOperand& field_operand) {
+    ldr(destination, field_operand);
+  }
+
+  void LoadTaggedFieldWithoutDecompressing(const Register& destination,
+                                           const MemOperand& field_operand) {
+    LoadTaggedField(destination, field_operand);
+  }
+
+  void StoreTaggedField(const Register& value,
+                        const MemOperand& dst_field_operand) {}
+
+  // For compatibility with platform-independent code.
+  void StoreTaggedField(const MemOperand& dst_field_operand,
+                        const Register& value) {
+    StoreTaggedField(value, dst_field_operand);
+  }
+
+  void Switch(Register scratch, Register value, int case_value_base,
+              Label** labels, int num_labels) {}
+
+  // Falls through and sets scratch_and_result to 0 on failure, jumps to
+  // on_result on success.
+  void TryLoadOptimizedOsrCode(Register scratch_and_result,
+                               CodeKind min_opt_level, Register feedback_vector,
+                               FeedbackSlot slot, Label* on_result,
+                               Label::Distance distance) {}
+
+  // Abort execution if a 64 bit register containing a 32 bit payload does
+  // not have zeros in the top 32 bits, enabled via --debug-code.
+  void AssertZeroExtended(Register int32_register) {}
+  NOOP_UNLESS_DEBUG_CODE
+
   // Performs a truncating conversion of a floating point number as used by
   // the JS bitwise operations. See ECMA-262 9.5: ToInt32. Goes to 'done' if it
   // succeeds, otherwise falls through if result is saturated. On return
