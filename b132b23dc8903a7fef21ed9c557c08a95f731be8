@@ -16,6 +16,46 @@
       "message": "Jakob, PTAL.\nNote: No regression test here for the assembler bug as the issue does not reproduce with the clusterfuzz-generated testcase. The liftoff-compiler bug is already covered (once we use the correct GetUnusedRegister method).",
       "revId": "b132b23dc8903a7fef21ed9c557c08a95f731be8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "176f422b_0cc4abf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-30T08:23:01Z",
+      "side": 1,
+      "message": "LGTM with a suggestion for simplification.",
+      "revId": "b132b23dc8903a7fef21ed9c557c08a95f731be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ed9807_add88495",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-05-30T08:23:01Z",
+      "side": 1,
+      "message": "Why not simply:\n```\n  static_assert(kRootRegister \u003d\u003d ebx);\n  Register byte_src \u003d ebx;\n```\nQuality of generated code will be the same, but we\u0027d save a few instructions when generating that code. Besides, there is precedent in the same file for using `ebx` in such situations.\n\n(In the spirit of simplification, I\u0027d even be fine with replacing all of the lines 523-541 with simply picking `ebx`.)",
+      "range": {
+        "startLine": 536,
+        "startChar": 10,
+        "endLine": 541,
+        "endChar": 67
+      },
+      "revId": "b132b23dc8903a7fef21ed9c557c08a95f731be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
