@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bd68327_30e979d9",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 2313,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-30T10:32:52Z",
+      "side": 1,
+      "message": "Yes, but this is hard to avoid within the effect system. Essentially, it\u0027s about distinguishing reading before and after deciding to deoptimize... So we probably better do this by special-casing outside of the effect system.",
+      "parentUuid": "72b1034a_fa977690",
+      "range": {
+        "startLine": 2313,
+        "startChar": 19,
+        "endLine": 2313,
+        "endChar": 62
+      },
+      "revId": "e44ec0b23913f18123424cdba148b63ab9bbd092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c813968_8ccf9c64",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 16
@@ -71,6 +95,30 @@
       "writtenOn": "2023-05-23T10:44:23Z",
       "side": 1,
       "message": "I think that this requires a .CanDependOnChecks to prevent it from floating upwards above some checks.",
+      "range": {
+        "startLine": 2603,
+        "startChar": 39,
+        "endLine": 2603,
+        "endChar": 67
+      },
+      "revId": "e44ec0b23913f18123424cdba148b63ab9bbd092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c76da92_c40b57ad",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 2603,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-30T10:32:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c813968_8ccf9c64",
       "range": {
         "startLine": 2603,
         "startChar": 39,
@@ -154,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4a1642e_59169522",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 2612,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-30T10:32:52Z",
+      "side": 1,
+      "message": "Renamed to `CanLeaveCurrentFunction`. wdyt?",
+      "parentUuid": "28e42fa2_472f92b7",
+      "range": {
+        "startLine": 2612,
+        "startChar": 39,
+        "endLine": 2612,
+        "endChar": 68
+      },
+      "revId": "e44ec0b23913f18123424cdba148b63ab9bbd092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ec1755f_b8e0b882",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 16
@@ -165,6 +237,30 @@
       "writtenOn": "2023-05-23T11:42:12Z",
       "side": 1,
       "message": "Why is this `CanChangeControlFlow` and why not `DependOnChecks`?",
+      "range": {
+        "startLine": 3527,
+        "startChar": 18,
+        "endLine": 3527,
+        "endChar": 40
+      },
+      "revId": "e44ec0b23913f18123424cdba148b63ab9bbd092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "592f7af1_c13a046d",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 3527,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-05-30T10:32:52Z",
+      "side": 1,
+      "message": "I clarified the comment. `CanChangeControlFlow()` is needed to avoid it being removed when the (non-existant) result is unused. I added `CanDependOnChecks()` to be on the safe side.",
+      "parentUuid": "0ec1755f_b8e0b882",
       "range": {
         "startLine": 3527,
         "startChar": 18,
