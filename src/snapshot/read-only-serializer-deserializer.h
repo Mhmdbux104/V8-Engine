@@ -18,31 +18,35 @@ namespace ro {
 // --------------------------------------------------------------------
 // page_content[1..n]      - content of each page
 // kReadOnlyRootsTable
+// #ifndef V8_STATIC_ROOTS
 // read_only_roots[1..n]   - all entries of the ro roots table
+// #endif  // V8_STATIC_ROOTS
 // kFinalizeReadOnlySpace  - end mark
 // --------------------------------------------------------------------
 //
 // where page_content is:
 // ------------------------------------------------------------------
-// kReadOnlyPage           - page begin mark
+// kPage                   - page begin mark
 // segment_content[1..n]   - content of each segment
-// kFinalizeReadOnlyPage   - page end mark
+// kFinalizePage           - page end mark
 // ------------------------------------------------------------------
 //
 // where segment_content is:
 // ----------------------------------------------------------------
-// kReadOnlySegment        - segment mark
+// kSegment                - segment mark
 // offset                  - start of segment rel. to area_start
 // size                    - size of segment in bytes
 // bytes[1..size]          - content
 // #ifndef V8_STATIC_ROOTS
+// kRelocateSegment        - segment relocation mark
 // tagged_slots_bitfield[] - bitfield of tagged slots
 // #endif  // V8_STATIC_ROOTS
 // ----------------------------------------------------------------
 enum Bytecode {
-  kReadOnlyPage,
-  kReadOnlySegment,
-  kFinalizeReadOnlyPage,
+  kPage,
+  kSegment,
+  kRelocateSegment,
+  kFinalizePage,
   kReadOnlyRootsTable,
   kFinalizeReadOnlySpace,
 };

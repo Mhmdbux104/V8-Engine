@@ -34,13 +34,15 @@ class ReadOnlyHeapImageDeserializer final {
       int bytecode_as_int = source_->Get();
       DCHECK_LT(bytecode_as_int, ro::kNumberOfBytecodes);
       switch (static_cast<Bytecode>(bytecode_as_int)) {
-        case Bytecode::kReadOnlyPage:
+        case Bytecode::kPage:
           DeserializeReadOnlyPage();
           break;
-        case Bytecode::kReadOnlySegment:
+        case Bytecode::kSegment:
           DeserializeReadOnlySegment();
           break;
-        case Bytecode::kFinalizeReadOnlyPage:
+        case Bytecode::kRelocateSegment:
+          UNREACHABLE();  // Handled together with kSegment.
+        case Bytecode::kFinalizePage:
           ro_space()->FinalizeExternallyInitializedPage();
           break;
         case Bytecode::kReadOnlyRootsTable:
@@ -72,8 +74,9 @@ class ReadOnlyHeapImageDeserializer final {
     source_->CopyRaw(reinterpret_cast<void*>(start), size_in_bytes);
     ro_space()->top_ = start + size_in_bytes;
 
-    // Relocate if needed.
     if (!V8_STATIC_ROOTS_BOOL) {
+      uint8_t next_byte = source_->Get();
+      CHECK_EQ(next_byte, Bytecode::kRelocateSegment);
       int tagged_slots_size_in_bits = size_in_bytes / kTaggedSize;
       // The const_cast is unfortunate, but we promise not to mutate data.
       uint8_t* data =
@@ -108,10 +111,15 @@ class ReadOnlyHeapImageDeserializer final {
 
   void DeserializeReadOnlyRootsTable() {
     ReadOnlyRoots roots(isolate_);
-    for (size_t i = 0; i < ReadOnlyRoots::kEntriesCount; i++) {
-      uint32_t encoded_as_int = source_->GetInt();
-      Address rudolf = Decode(ro::EncodedTagged_t::FromUint32(encoded_as_int));
-      roots.read_only_roots_[i] = rudolf + kHeapObjectTag;
+    if (V8_STATIC_ROOTS_BOOL) {
+      roots.InitFromStaticRootsTable(isolate_->cage_base());
+    } else {
+      for (size_t i = 0; i < ReadOnlyRoots::kEntriesCount; i++) {
+        uint32_t encoded_as_int = source_->GetInt();
+        Address rudolf =
+            Decode(ro::EncodedTagged_t::FromUint32(encoded_as_int));
+        roots.read_only_roots_[i] = rudolf + kHeapObjectTag;
+      }
     }
   }
 

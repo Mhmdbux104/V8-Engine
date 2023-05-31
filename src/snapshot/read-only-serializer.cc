@@ -222,7 +222,7 @@ class ReadOnlyHeapImageSerializer {
 
   void WritePage(const ReadOnlyPage* page,
                  const std::vector<MemoryRegion>& unmapped_regions) {
-    sink_->Put(Bytecode::kReadOnlyPage, "page begin");
+    sink_->Put(Bytecode::kPage, "page begin");
     if (COMPRESS_POINTERS_BOOL) {
       auto page_addr = reinterpret_cast<Address>(page);
       sink_->PutInt(V8HeapCompressionScheme::CompressAny(page_addr),
@@ -253,17 +253,17 @@ class ReadOnlyHeapImageSerializer {
     ReadOnlySegmentForSerialization segment(isolate_, page, pos, segment_size);
     WriteSegment(&segment);
 
-    sink_->Put(Bytecode::kFinalizeReadOnlyPage, "page end");
+    sink_->Put(Bytecode::kFinalizePage, "page end");
   }
 
   void WriteSegment(const ReadOnlySegmentForSerialization* segment) {
-    sink_->Put(Bytecode::kReadOnlySegment, "segment begin");
+    sink_->Put(Bytecode::kSegment, "segment begin");
     sink_->PutInt(segment->segment_offset, "segment start offset");
     sink_->PutInt(segment->segment_size, "segment byte size");
     sink_->PutRaw(segment->contents.get(),
                   static_cast<int>(segment->segment_size), "page");
     if (!V8_STATIC_ROOTS_BOOL) {
-      // Non-static roots builds need the relocation table:
+      sink_->Put(Bytecode::kRelocateSegment, "relocate segment");
       sink_->PutRaw(segment->tagged_slots.data(),
                     static_cast<int>(segment->tagged_slots.size_in_bytes()),
                     "tagged_slots");
@@ -272,12 +272,14 @@ class ReadOnlyHeapImageSerializer {
 
   void SerializeReadOnlyRootsTable() {
     sink_->Put(Bytecode::kReadOnlyRootsTable, "read only roots table");
-    ReadOnlyRoots roots(isolate_);
-    for (size_t i = 0; i < ReadOnlyRoots::kEntriesCount; i++) {
-      RootIndex rudi = static_cast<RootIndex>(i);
-      HeapObject rudolf = HeapObject::cast(roots.object_at(rudi));
-      ro::EncodedTagged_t encoded = Encode(isolate_, rudolf);
-      sink_->PutInt(encoded.ToUint32(), "read only roots entry");
+    if (V8_STATIC_ROOTS_BOOL) {
+      ReadOnlyRoots roots(isolate_);
+      for (size_t i = 0; i < ReadOnlyRoots::kEntriesCount; i++) {
+        RootIndex rudi = static_cast<RootIndex>(i);
+        HeapObject rudolf = HeapObject::cast(roots.object_at(rudi));
+        ro::EncodedTagged_t encoded = Encode(isolate_, rudolf);
+        sink_->PutInt(encoded.ToUint32(), "read only roots entry");
+      }
     }
   }
 
