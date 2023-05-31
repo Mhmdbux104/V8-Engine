@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b392aa2a_e1f2514d",
+        "filename": "include/cppgc/internal/gc-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-31T07:15:17Z",
+      "side": 1,
+      "message": "(resolve)",
+      "parentUuid": "5908f180_4aec3a46",
+      "range": {
+        "startLine": 127,
+        "startChar": 3,
+        "endLine": 127,
+        "endChar": 4
+      },
+      "revId": "33ca860e1eaed91ee73f032d7ccb6a6fdb15da8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a920dc5c_683a1a39",
@@ -71,6 +95,24 @@
       "writtenOn": "2023-05-30T17:00:29Z",
       "side": 1,
       "message": "Nit: mode?",
+      "revId": "33ca860e1eaed91ee73f032d7ccb6a6fdb15da8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea342fb9_7000bdb9",
+        "filename": "include/cppgc/internal/gc-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-31T07:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a920dc5c_683a1a39",
       "revId": "33ca860e1eaed91ee73f032d7ccb6a6fdb15da8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5b7e80d_de5af937",
+        "filename": "include/cppgc/internal/gc-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-31T07:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d39c2b0_3a9ca651",
+      "revId": "33ca860e1eaed91ee73f032d7ccb6a6fdb15da8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0e6afd1_4a9e4e76",
@@ -105,6 +165,24 @@
       "writtenOn": "2023-05-30T17:00:29Z",
       "side": 1,
       "message": "Nit: would regresses - seems wrong to me.",
+      "revId": "33ca860e1eaed91ee73f032d7ccb6a6fdb15da8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d907b09_ed79d3cd",
+        "filename": "include/cppgc/internal/gc-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-31T07:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0e6afd1_4a9e4e76",
       "revId": "33ca860e1eaed91ee73f032d7ccb6a6fdb15da8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
