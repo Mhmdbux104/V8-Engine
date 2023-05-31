@@ -70,6 +70,30 @@
       },
       "revId": "792863bfdc9b76811b8545f48eecfa6bdf3b60a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f73e2c18_14abe162",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-05-31T13:32:35Z",
+      "side": 1,
+      "message": "Got it checking that basically what I saw was this DCHECK being hit \n```min_block \u003d\u003d BasicBlock::GetCommonDominator(block, min_block)``` in https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/scheduler.cc;drc\u003d4e9d9468d870cebe93fec786435187b0a58ccd61;l\u003d1551\n\nwhen i removed this line and set size \u003d 0 it compiled successfully",
+      "parentUuid": "8ce20349_cd9c0cfd",
+      "range": {
+        "startLine": 505,
+        "startChar": 8,
+        "endLine": 505,
+        "endChar": 29
+      },
+      "revId": "792863bfdc9b76811b8545f48eecfa6bdf3b60a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
