@@ -46,6 +46,30 @@
       },
       "revId": "792863bfdc9b76811b8545f48eecfa6bdf3b60a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ce20349_cd9c0cfd",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-31T13:10:58Z",
+      "side": 1,
+      "message": "JSCollectionIterator has a pointer to table it iterates. And the offset of the table field is the same for JSCollection objects, so if the table is there this load should have successfully loaded it.\nMaybe in some cases the JSCollectionIterator\u0027s table is set to something else.\nYou can try to Print initial_entries object here and check what do the other users of `BranchIfIterableWithOriginalValueSetIterator` do in case of the iterator.",
+      "parentUuid": "1af2ea5b_02753f9b",
+      "range": {
+        "startLine": 505,
+        "startChar": 8,
+        "endLine": 505,
+        "endChar": 29
+      },
+      "revId": "792863bfdc9b76811b8545f48eecfa6bdf3b60a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
