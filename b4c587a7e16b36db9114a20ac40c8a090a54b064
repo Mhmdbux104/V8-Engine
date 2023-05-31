@@ -16,6 +16,23 @@
       "message": "Hi,\n\nThis makes it possible to get jitted symbols with simpleperf on Android, using the basic support: https://android.googlesource.com/platform/system/extras/+/master/simpleperf/doc/jit_symbols.md#generic-jit-symbols\n\nFor it to work, I also needed to land a change to simpleperf, to allow spaces in symbols which we use a lot. So to test this, a new simpleperf build is needed I\u0027m afraid: https://android-review.googlesource.com/c/platform/system/extras/+/2607771\n\nPTAL\nPierre",
       "revId": "b4c587a7e16b36db9114a20ac40c8a090a54b064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "268af2e4_0661fd88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-31T09:59:33Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b4c587a7e16b36db9114a20ac40c8a090a54b064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
