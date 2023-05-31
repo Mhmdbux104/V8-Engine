@@ -34,6 +34,24 @@
       "parentUuid": "c967bf1c_3bc7a469",
       "revId": "0a9026c8f204bb72026a81bb531c18482977b88f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a679ff0d_7bbfe345",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-31T08:59:33Z",
+      "side": 1,
+      "message": "nvm, not on arm",
+      "parentUuid": "f0c41d6c_8902f20b",
+      "revId": "0a9026c8f204bb72026a81bb531c18482977b88f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
