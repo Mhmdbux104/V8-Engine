@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6913d0eb_0a2cc0e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-05-31T22:37:32Z",
+      "side": 1,
+      "message": "lgtm. However, I have added one question to learn.",
+      "revId": "c60097a124b9888752c67c837bdf6fdf5805d72e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12367be3_2a72ce22",
+        "filename": "src/builtins/builtins-collections-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-05-31T22:37:32Z",
+      "side": 1,
+      "message": "What is the benefit of having the function body in the .h file instead of the .cc file?",
+      "range": {
+        "startLine": 320,
+        "startChar": 4,
+        "endLine": 321,
+        "endChar": 68
+      },
+      "revId": "c60097a124b9888752c67c837bdf6fdf5805d72e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
