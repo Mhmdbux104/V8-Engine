@@ -7,6 +7,7 @@
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/turboshaft/dead-code-elimination-reducer.h"
 #include "src/compiler/turboshaft/tag-untag-lowering-reducer.h"
+#include "src/compiler/turboshaft/wasm-js-lowering-reducer.h"
 
 namespace v8::internal::compiler::turboshaft {
 
@@ -15,7 +16,8 @@ void DeadCodeEliminationPhase::Run(Zone* temp_zone) {
 
   turboshaft::OptimizationPhase<
       turboshaft::DeadCodeEliminationReducer,
-      turboshaft::TagUntagLoweringReducer>::Run(temp_zone);
+      turboshaft::TagUntagLoweringReducer,
+      turboshaft::WasmJSLoweringReducer>::Run(temp_zone);
 }
 
 }  // namespace v8::internal::compiler::turboshaft
