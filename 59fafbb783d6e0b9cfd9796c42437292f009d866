@@ -16,6 +16,24 @@
       "message": "The static roots changes lgtm. You might see regressions for the receiver limit change because 0x1fdd is not an arm64 immediate whereas 0x10000 is (using shifts).",
       "revId": "59fafbb783d6e0b9cfd9796c42437292f009d866",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e074eb_d4d6c476",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-05-31T14:21:05Z",
+      "side": 1,
+      "message": "Oh I see, huh. I thought Arm64 constants were just about size but I see there\u0027s special encoding requirements to be represented as immediates. I can probably find a different constant.",
+      "parentUuid": "bfad1f07_0999ab89",
+      "revId": "59fafbb783d6e0b9cfd9796c42437292f009d866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
