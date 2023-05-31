@@ -17,6 +17,8 @@
 #error "Only include this file on arm64 simulator builds on x64."
 #endif
 
+#ifdef V8_TRAP_HANDLER_VIA_SIMULATOR
+
 namespace v8 {
 namespace internal {
 namespace trap_handler {
@@ -151,3 +153,5 @@ TEST_F(SimulatorTrapHandlerTest, ProbeMemoryWithLandingPad) {
 }  // namespace trap_handler
 }  // namespace internal
 }  // namespace v8
+
+#endif  // V8_TRAP_HANDLER_VIA_SIMULATOR
