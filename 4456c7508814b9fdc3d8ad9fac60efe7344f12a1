@@ -193,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faa44b0d_3817387d",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-31T08:59:41Z",
+      "side": 1,
+      "message": "Fair enough, done.",
+      "parentUuid": "21d40877_c491d07b",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 8
+      },
+      "revId": "4456c7508814b9fdc3d8ad9fac60efe7344f12a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eca0b6ee_0ee0a7b5",
