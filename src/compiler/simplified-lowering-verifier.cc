@@ -13,17 +13,6 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
-Truncation LeastGeneralTruncation(const Truncation& t1, const Truncation& t2) {
-  if (t1.IsLessGeneralThan(t2)) return t1;
-  CHECK(t2.IsLessGeneralThan(t1));
-  return t2;
-}
-
-Truncation LeastGeneralTruncation(const Truncation& t1, const Truncation& t2,
-                                  const Truncation& t3) {
-  return LeastGeneralTruncation(LeastGeneralTruncation(t1, t2), t3);
-}
-
 bool IsNonTruncatingMachineTypeFor(const MachineType& mt, const Type& type,
                                    Zone* graph_zone) {
   if (type.IsNone()) return true;
@@ -138,6 +127,22 @@ Truncation SimplifiedLoweringVerifier::GeneralizeTruncation(
       // TODO(nicohartmann): Support remaining truncations.
       UNREACHABLE();
   }
+}
+
+Truncation SimplifiedLoweringVerifier::LeastGeneralTruncation(
+    const Truncation& t1, const Truncation& t2) {
+  Truncation::TruncationKind kind;
+  if (Truncation::LessGeneral(t1.kind(), t2.kind())) {
+    kind = t1.kind();
+  } else {
+    CHECK(Truncation::LessGeneral(t2.kind(), t1.kind()));
+    kind = t2.kind();
+  }
+  IdentifyZeros identify_zeros = Truncation::LessGeneralIdentifyZeros(
+                                     t1.identify_zeros(), t2.identify_zeros())
+                                     ? t1.identify_zeros()
+                                     : t2.identify_zeros();
+  return Truncation(kind, identify_zeros);
 }
 
 void SimplifiedLoweringVerifier::VisitNode(Node* node,
