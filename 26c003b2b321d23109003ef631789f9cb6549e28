@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d6dd5e3_aa5a9bd6",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-31T10:28:01Z",
+      "side": 1,
+      "message": "That\u0027s a bit more involved since we have tests that change the flag back and forth at runtime in the same process",
+      "parentUuid": "9d46665e_a5fd1388",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 40
+      },
+      "revId": "26c003b2b321d23109003ef631789f9cb6549e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8eaef957_b4b3aad3",
         "filename": "src/heap/memory-allocator.cc",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "writtenOn": "2023-05-31T09:52:58Z",
       "side": 1,
       "message": "I\u0027d rather suggest to keep using the `!jitless \u0026\u0026` here to be uniform with the surrounding code or at least add a `DCHECK(!jitless);` to document the implication.",
+      "revId": "26c003b2b321d23109003ef631789f9cb6549e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d764d626_73cf5651",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-31T10:28:01Z",
+      "side": 1,
+      "message": "added the DCHECK",
+      "parentUuid": "8eaef957_b4b3aad3",
       "revId": "26c003b2b321d23109003ef631789f9cb6549e28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
