@@ -7,6 +7,7 @@
 
 #include <type_traits>
 
+#include "src/codegen/machine-type.h"
 #include "src/maglev/maglev-assembler.h"
 
 #ifdef V8_TARGET_ARCH_ARM64
@@ -307,11 +308,241 @@ inline void MaglevAssembler::LoadTaggedSignedField(Register result,
   MacroAssembler::LoadTaggedField(result, FieldMemOperand(object, offset));
 }
 
+namespace detail {
+
+#ifdef DEBUG
+inline bool Clobbers(Register target, Register reg) { return target == reg; }
+inline bool Clobbers(Register target, DoubleRegister reg) { return false; }
+inline bool Clobbers(Register target, Handle<Object> handle) { return false; }
+inline bool Clobbers(Register target, Smi smi) { return false; }
+inline bool Clobbers(Register target, TaggedIndex index) { return false; }
+inline bool Clobbers(Register target, int32_t imm) { return false; }
+inline bool Clobbers(Register target, RootIndex index) { return false; }
+inline bool Clobbers(Register target, const Input& input) {
+  if (!input.IsGeneralRegister()) return false;
+  return Clobbers(target, input.AssignedGeneralRegister());
+}
+inline bool Clobbers(DoubleRegister target, Register reg) { return false; }
+inline bool Clobbers(DoubleRegister target, DoubleRegister reg) {
+  return target == reg;
+}
+inline bool Clobbers(DoubleRegister target, Handle<Object> handle) {
+  return false;
+}
+inline bool Clobbers(DoubleRegister target, Smi smi) { return false; }
+inline bool Clobbers(DoubleRegister target, TaggedIndex index) { return false; }
+inline bool Clobbers(DoubleRegister target, int32_t imm) { return false; }
+inline bool Clobbers(DoubleRegister target, RootIndex index) { return false; }
+inline bool Clobbers(DoubleRegister target, const Input& input) {
+  if (!input.IsDoubleRegister()) return false;
+  return Clobbers(target, input.AssignedDoubleRegister());
+}
+
+// We don't know what's inside machine registers or operands, so assume they
+// match.
+inline bool MachineTypeMatches(MachineType type, Register reg) {
+  return !IsFloatingPoint(type.representation());
+}
+inline bool MachineTypeMatches(MachineType type, DoubleRegister reg) {
+  return IsFloatingPoint(type.representation());
+}
+inline bool MachineTypeMatches(MachineType type, MemOperand reg) {
+  return true;
+}
+inline bool MachineTypeMatches(MachineType type, Handle<HeapObject> handle) {
+  return type.IsTagged() && !type.IsTaggedSigned();
+}
+inline bool MachineTypeMatches(MachineType type, Smi handle) {
+  return type.IsTagged() && !type.IsTaggedPointer();
+}
+inline bool MachineTypeMatches(MachineType type, TaggedIndex handle) {
+  // TaggedIndex doesn't have a separate type, so check for the same type as for
+  // Smis.
+  return type.IsTagged() && !type.IsTaggedPointer();
+}
+inline bool MachineTypeMatches(MachineType type, int32_t imm) {
+  // 32-bit immediates can be used for 64-bit params -- they'll be
+  // zero-extended.
+  return type.representation() == MachineRepresentation::kWord32 ||
+         type.representation() == MachineRepresentation::kWord64;
+}
+inline bool MachineTypeMatches(MachineType type, RootIndex index) {
+  return type.IsTagged() && !type.IsTaggedSigned();
+}
+inline bool MachineTypeMatches(MachineType type, interpreter::Register reg) {
+  return type.IsTagged();
+}
+inline bool MachineTypeMatches(MachineType type, const Input& input) {
+  return type.representation() == input.node()->GetMachineRepresentation();
+}
+
+template <typename Descriptor, typename... Args>
+struct CheckArgsHelper;
+
+template <typename Descriptor>
+struct CheckArgsHelper<Descriptor> {
+  static void Check(MaglevAssembler* masm, int i) {
+    if (Descriptor::AllowVarArgs()) {
+      CHECK_GE(i, Descriptor::GetParameterCount());
+    } else {
+      CHECK_EQ(i, Descriptor::GetParameterCount());
+    }
+  }
+};
+
+template <typename Descriptor, typename Arg, typename... Args>
+struct CheckArgsHelper<Descriptor, Arg, Args...> {
+  static void Check(MaglevAssembler* masm, int i, Arg&& arg, Args&&... args) {
+    if (i >= Descriptor::GetParameterCount()) {
+      CHECK(Descriptor::AllowVarArgs());
+      return;
+    }
+    CHECK(MachineTypeMatches(Descriptor().GetParameterType(i), arg));
+    CheckArgsHelper<Descriptor, Args...>::Check(masm, i + 1,
+                                                std::forward<Args>(args)...);
+  }
+};
+
+template <typename Descriptor, typename... Args>
+struct CheckArgsHelper<Descriptor, interpreter::RegisterList, Args...> {
+  static void Check(MaglevAssembler* masm, int i,
+                    interpreter::RegisterList list, Args&&... args) {
+    for (int reg_index = 0; reg_index < list.register_count();
+         ++reg_index, ++i) {
+      if (i >= Descriptor::GetParameterCount()) {
+        CHECK(Descriptor::AllowVarArgs());
+        return;
+      }
+      CHECK(MachineTypeMatches(Descriptor().GetParameterType(i),
+                               list[reg_index]));
+    }
+    CheckArgsHelper<Descriptor, Args...>::Check(masm, i,
+                                                std::forward<Args>(args)...);
+  }
+};
+
+template <typename Descriptor, typename... Args>
+void CheckArgs(MaglevAssembler* masm, Args&&... args) {
+  CheckArgsHelper<Descriptor, Args...>::Check(masm, 0,
+                                              std::forward<Args>(args)...);
+}
+
+template <typename... Args>
+void CheckSettingDoesntClobber(Register target, Args&&... args) {
+  DCHECK(!Clobbers(target, std::forward<Args>(args)) && ...);
+}
+
+template <typename... Args>
+void CheckSettingDoesntClobber(DoubleRegister target, Args&&... args) {
+  DCHECK(!Clobbers(target, std::forward<Args>(args)) && ...);
+}
+
+#else  // DEBUG
+
+template <typename Descriptor, typename... Args>
+void CheckArgs(Args... args) {}
+
+template <typename... Args>
+void CheckSettingDoesntClobber(Register target, Args... args) {}
+
+#endif  // DEBUG
+
+template <typename Descriptor, int ArgIndex, bool kIsRegister, typename... Args>
+struct ArgumentSettingHelper;
+
+template <typename Descriptor, int ArgIndex, bool kIsRegister>
+struct ArgumentSettingHelper<Descriptor, ArgIndex, kIsRegister> {
+  static void Set(MaglevAssembler* masm) {
+    // Should only ever be called for the end of register arguments.
+    static_assert(ArgIndex == Descriptor::GetRegisterParameterCount());
+  }
+};
+
+template <typename Descriptor, int ArgIndex, typename Arg, typename... Args>
+struct ArgumentSettingHelper<Descriptor, ArgIndex, true, Arg, Args...> {
+  static void Set(MaglevAssembler* masm, Arg&& arg, Args&&... args) {
+    static_assert(ArgIndex < Descriptor::GetRegisterParameterCount());
+    static constexpr bool use_double_register = IsFloatingPoint(
+        Descriptor::GetParameterMachineType(ArgIndex).representation());
+    if constexpr (use_double_register) {
+      DoubleRegister target = Descriptor::GetDoubleRegisterParameter(ArgIndex);
+      CheckSettingDoesntClobber(target, std::forward<Args>(args)...);
+      if constexpr (std::is_same_v<Input, std::decay_t<Arg>>) {
+        DCHECK_EQ(target, arg.AssignedDoubleRegister());
+      } else {
+        masm->Move(target, std::forward<Arg>(arg));
+      }
+    } else {
+      Register target = Descriptor::GetRegisterParameter(ArgIndex);
+      CheckSettingDoesntClobber(target, std::forward<Args>(args)...);
+      if constexpr (std::is_same_v<Input, std::decay_t<Arg>>) {
+        DCHECK_EQ(target, arg.AssignedGeneralRegister());
+      } else {
+        masm->Move(target, std::forward<Arg>(arg));
+      }
+    }
+    ArgumentSettingHelper<Descriptor, ArgIndex + 1,
+                          (ArgIndex + 1 <
+                           Descriptor::GetRegisterParameterCount()),
+                          Args...>::Set(masm, std::forward<Args>(args)...);
+  }
+};
+
+// template <typename Descriptor, int ArgIndex>
+// struct ArgumentSettingHelper<Descriptor, ArgIndex, true,
+//                              interpreter::RegisterList> {
+//   static void Set(MaglevAssembler* masm, interpreter::RegisterList list) {
+//     static_assert(ArgIndex < Descriptor::GetRegisterParameterCount());
+//     DCHECK_EQ(ArgIndex + list.register_count(),
+//               Descriptor::GetRegisterParametesrCount());
+//     for (int i = 0; ArgIndex + i < Descriptor::GetRegisterParameterCount();
+//          ++i) {
+//       Register target = Descriptor::GetRegisterParameter(ArgIndex + i);
+//       // masm->Move(target, masm->RegisterFrameOperand(list[i]));
+//     }
+//   }
+// };
+
+template <typename Descriptor, int ArgIndex, typename Arg, typename... Args>
+struct ArgumentSettingHelper<Descriptor, ArgIndex, false, Arg, Args...> {
+  static void Set(MaglevAssembler* masm, Arg&& arg, Args&&... args) {
+    if (Descriptor::kStackArgumentOrder == StackArgumentOrder::kDefault) {
+      masm->Push(arg, std::forward<Args>(args)...);
+    } else {
+      masm->PushReverse(arg, std::forward<Args>(args)...);
+    }
+  }
+};
+
+template <Builtin kBuiltin, typename... Args>
+void MoveArgumentsForBuiltin(MaglevAssembler* masm, Args&&... args) {
+  using Descriptor = typename CallInterfaceDescriptorFor<kBuiltin>::type;
+  CheckArgs<Descriptor>(masm, args...);
+  ArgumentSettingHelper<Descriptor, 0,
+                        (0 < Descriptor::GetRegisterParameterCount()),
+                        Args...>::Set(masm, std::forward<Args>(args)...);
+  // if (Descriptor::HasContextParameter()) {
+  //   masm->LoadContext(Descriptor::ContextRegister());
+  // }
+}
+
+}  // namespace detail
+
 inline void MaglevAssembler::CallBuiltin(Builtin builtin) {
   // Special case allowing calls to DoubleToI, which takes care to preserve all
   // registers and therefore doesn't require special spill handling.
   DCHECK(allow_call() || builtin == Builtin::kDoubleToI);
   MacroAssembler::CallBuiltin(builtin);
+}
+
+template <Builtin kBuiltin, typename... Args>
+inline void MaglevAssembler::CallBuiltin(Args&&... args) {
+  // Special case allowing calls to DoubleToI, which takes care to preserve all
+  // registers and therefore doesn't require special spill handling.
+  DCHECK(allow_call() || kBuiltin == Builtin::kDoubleToI);
+  ASM_CODE_COMMENT(this);
+  detail::MoveArgumentsForBuiltin<kBuiltin>(this, std::forward<Args>(args)...);
+  MacroAssembler::CallBuiltin(kBuiltin);
 }
 
 inline void MaglevAssembler::CallRuntime(Runtime::FunctionId fid) {

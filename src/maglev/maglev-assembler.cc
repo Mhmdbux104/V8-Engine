@@ -111,7 +111,8 @@ void MaglevAssembler::EnsureWritableFastElements(
           snapshot.live_tagged_registers.clear(result_reg);
           SaveRegisterStateForCall save_register_state(masm, snapshot);
           __ Move(D::GetRegisterParameter(D::kObject), object);
-          __ CallBuiltin(Builtin::kCopyFastSmiOrObjectElements);
+          __ CallBuiltin<Builtin::kCopyFastSmiOrObjectElements>(
+              D::GetRegisterParameter(D::kObject));
           save_register_state.DefineSafepoint();
           __ Move(result_reg, kReturnRegister0);
         }

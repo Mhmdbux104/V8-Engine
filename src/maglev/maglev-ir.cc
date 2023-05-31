@@ -2543,12 +2543,12 @@ void GetTemplateObject::SetValueLocationConstraints() {
 }
 void GetTemplateObject::GenerateCode(MaglevAssembler* masm,
                                      const ProcessingState& state) {
-  using D = GetTemplateObjectDescriptor;
-  __ Move(D::ContextRegister(), masm->native_context().object());
-  __ Move(D::GetRegisterParameter(D::kMaybeFeedbackVector), feedback().vector);
-  __ Move(D::GetRegisterParameter(D::kSlot), feedback().slot.ToInt());
-  __ Move(D::GetRegisterParameter(D::kShared), shared_function_info_.object());
-  __ CallBuiltin(Builtin::kGetTemplateObject);
+  __ CallBuiltin<Builtin::kGetTemplateObject>(
+      shared_function_info_.object(),  // shared function info
+      description(),                   // description
+      feedback().slot.ToInt(),         // slot
+      feedback().vector,               // feedback_vector
+      masm->native_context().object());
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
