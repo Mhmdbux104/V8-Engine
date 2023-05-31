@@ -362,6 +362,58 @@ class ZoneVector {
     return position;
   }
 
+  // Split a new vector off from `this` that ranges from `split_begin_pos` to
+  // `end`. Splits the backing store into two, avoiding allocation and
+  // copying of elements (unless required for alignment).
+  ZoneVector<T> split_off(const T* split_begin_pos) {
+    DCHECK(data_ <= split_begin_pos && split_begin_pos <= end());
+    size_t old_size = size();
+
+    ZoneVector<T> result(zone_);
+    // We must not leave an empty backing store behind, as this is a required
+    // invariant of the implementation (e.g. when calling `zone->DeleteArray`).
+    if (split_begin_pos == end_) {
+      // `result` is an empty freshly-constructed vector after the split.
+    } else if (split_begin_pos == data_) {
+      // `this` is an empty freshly-constructed vector after the split.
+      this->swap(result);
+    } else {
+      // There is at least one element in either `this` or the `result` vector.
+
+      // Ensure proper alignment of the start and sizes of the backing stores,
+      // since this is assumed by the zone allocator implementation
+      // (e.g., on `Delete`, they are zapped up to the aligned size).
+      // Do so by inserting uninitialized elements in the middle before
+      // splitting.
+      size_t elements_to_insert = 0;
+      bool constexpr may_require_alignment =
+          sizeof(T) % Zone::kAlignmentInBytes != 0;
+      if constexpr (may_require_alignment) {
+        static_assert(Zone::kAlignmentInBytes % sizeof(T) == 0);
+        T* split_begin_pos_aligned = reinterpret_cast<T*>(
+            RoundUp(reinterpret_cast<uintptr_t>(split_begin_pos),
+                    Zone::kAlignmentInBytes));
+        elements_to_insert = split_begin_pos_aligned - split_begin_pos;
+        if (elements_to_insert > 0) {
+          size_t assignable;
+          split_begin_pos = PrepareForInsertion(
+              split_begin_pos, elements_to_insert, &assignable);
+        }
+      }
+
+      result.data_ = const_cast<T*>(split_begin_pos + elements_to_insert);
+      result.end_ = end_;
+      result.capacity_ = capacity_;
+      end_ = const_cast<T*>(split_begin_pos);
+      capacity_ = const_cast<T*>(split_begin_pos + elements_to_insert);
+    }
+
+    DCHECK_EQ(old_size, size() + result.size());
+    USE(old_size);
+
+    return result;
+  }
+
   T* erase(const T* pos) {
     DCHECK(data_ <= pos && pos <= end());
     if (pos == end()) return const_cast<T*>(pos);
