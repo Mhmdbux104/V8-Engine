@@ -309,6 +309,9 @@ class OperationMatching {
     return false;
   }
 
+  // Note that this function can match both ShiftOp or UntagSmiOp (since the
+  // latter is equivalent to doing an arithmetic right-shift shifting out 1
+  // zero).
   bool MatchConstantShiftRightArithmeticShiftOutZeros(OpIndex matched,
                                                       OpIndex* input,
                                                       WordRepresentation rep,
@@ -320,6 +323,10 @@ class OperationMatching {
         rhs_constant < static_cast<uint64_t>(rep.bit_width())) {
       *input = op->left();
       *amount = static_cast<uint16_t>(rhs_constant);
+      return true;
+    } else if (const UntagSmiOp* untag_smi = TryCast<UntagSmiOp>(matched)) {
+      *input = untag_smi->input();
+      *amount = 1;
       return true;
     }
     return false;
