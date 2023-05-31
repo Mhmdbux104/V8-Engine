@@ -63,6 +63,30 @@
       },
       "revId": "c60097a124b9888752c67c837bdf6fdf5805d72e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2042ef8_f5b00e19",
+        "filename": "src/builtins/builtins-collections-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-05-31T23:32:56Z",
+      "side": 1,
+      "message": "Got it. Thanks for the explanation.",
+      "parentUuid": "72416ca7_cc44d2f3",
+      "range": {
+        "startLine": 320,
+        "startChar": 4,
+        "endLine": 321,
+        "endChar": 68
+      },
+      "revId": "c60097a124b9888752c67c837bdf6fdf5805d72e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
