@@ -34,7 +34,7 @@ Handle<WasmInstanceObject> CompileModule(Zone* zone, Isolate* isolate,
 
 bool IsGeneric(Code wrapper) {
   return wrapper.is_builtin() &&
-         wrapper.builtin_id() == Builtin::kGenericJSToWasmWrapper;
+         wrapper.builtin_id() == Builtin::kJSToWasmWrapper;
 }
 
 bool IsSpecific(Code wrapper) {
