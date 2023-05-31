@@ -49,6 +49,10 @@ class V8_EXPORT_PRIVATE Zone final {
     return COMPRESS_ZONES_BOOL && supports_compression_;
   }
 
+  // All pointers returned from New() are 8-byte aligned.
+  // ASan requires 8-byte alignment. MIPS also requires 8-byte alignment.
+  static const size_t kAlignmentInBytes = 8;
+
   // Allocate 'size' bytes of uninitialized memory in the Zone; expands the Zone
   // by allocating new segments of memory on demand using AccountingAllocator
   // (see AccountingAllocator::AllocateSegment()).
@@ -215,9 +219,6 @@ class V8_EXPORT_PRIVATE Zone final {
   // Releases the current segment without performing any local bookkeeping
   // (e.g. tracking allocated bytes, maintaining linked lists, etc).
   void ReleaseSegment(Segment* segment);
-
-  // All pointers returned from New() are 8-byte aligned.
-  static const size_t kAlignmentInBytes = 8;
 
   // Never allocate segments smaller than this size in bytes.
   static const size_t kMinimumSegmentSize = 8 * KB;
