@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b210abf_2e0a373d",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-31T11:35:05Z",
+      "side": 1,
+      "message": "tmp for testing",
+      "range": {
+        "startLine": 281,
+        "startChar": 42,
+        "endLine": 281,
+        "endChar": 46
+      },
+      "revId": "35fb10dd3786843d59cc180b25f284796685501b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
