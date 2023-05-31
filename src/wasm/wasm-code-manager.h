@@ -1129,6 +1129,7 @@ class V8_EXPORT_PRIVATE WasmCodeManager final {
   // Protected by {native_modules_mutex_}:
 
   std::map<Address, std::pair<Address, NativeModule*>> lookup_map_;
+  std::vector<Address> protected_code_ranges_;
 
   // End of fields protected by {native_modules_mutex_}.
   //////////////////////////////////////////////////////////////////////////////

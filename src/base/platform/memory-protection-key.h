@@ -31,6 +31,7 @@ class V8_BASE_EXPORT MemoryProtectionKey {
   // benefit that calling pkey_mprotect() with -1 behaves the same as regular
   // mprotect().
   static constexpr int kNoMemoryProtectionKey = -1;
+  static constexpr int kDefaultMemoryProtectionKey = 0;
 
   // Permissions for memory protection keys on top of the page's permissions.
   // NOTE: Since there is no executable bit, the executable permission cannot be
@@ -64,7 +65,7 @@ class V8_BASE_EXPORT MemoryProtectionKey {
   // permissions of the page, not the key. For changing the permissions of the
   // key, use {SetPermissionsForKey()} instead.
   static bool SetPermissionsAndKey(
-      v8::PageAllocator* page_allocator, base::AddressRegion region,
+      base::AddressRegion region,
       v8::PageAllocator::Permission page_permissions, int key);
 
   // Set the key's permissions. {key} must be valid, i.e. not
