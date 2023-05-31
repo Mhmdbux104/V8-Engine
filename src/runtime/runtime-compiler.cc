@@ -522,6 +522,13 @@ Object CompileOptimizedOSRFromMaglev(Isolate* isolate,
     // letting it handle OSR. How do we trigger the early bailout? Returning
     // any non-null InstructionStream from this function triggers the deopt in
     // JumpLoop.
+    if (v8_flags.trace_osr) {
+      CodeTracer::Scope scope(isolate->GetCodeTracer());
+      PrintF(scope.file(),
+             "[OSR - Tiering from Maglev to Turbofan failed because "
+             "concurrent_osr is disabled. function: %s, osr offset: %d]\n",
+             function->DebugNameCStr().get(), osr_offset.ToInt());
+    }
     return function->code();
   }
 
@@ -560,7 +567,10 @@ RUNTIME_FUNCTION(Runtime_CompileOptimizedOSRFromMaglevInlined) {
   if (*function != frame->function()) {
     // We are OSRing an inlined function. Mark the top frame one for
     // optimization.
-    isolate->tiering_manager()->MarkForTurboFanOptimization(frame->function());
+    if (!function->ActiveTierIsTurbofan()) {
+      isolate->tiering_manager()->MarkForTurboFanOptimization(
+          frame->function());
+    }
   }
 
   return CompileOptimizedOSRFromMaglev(isolate, function, osr_offset);
