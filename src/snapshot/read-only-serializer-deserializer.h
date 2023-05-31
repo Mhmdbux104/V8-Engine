@@ -18,7 +18,9 @@ namespace ro {
 // --------------------------------------------------------------------
 // page_content[1..n]      - content of each page
 // kReadOnlyRootsTable
+// #ifndef V8_STATIC_ROOTS
 // read_only_roots[1..n]   - all entries of the ro roots table
+// #endif  // V8_STATIC_ROOTS
 // kFinalizeReadOnlySpace  - end mark
 // --------------------------------------------------------------------
 //

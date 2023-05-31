@@ -108,10 +108,15 @@ class ReadOnlyHeapImageDeserializer final {
 
   void DeserializeReadOnlyRootsTable() {
     ReadOnlyRoots roots(isolate_);
-    for (size_t i = 0; i < ReadOnlyRoots::kEntriesCount; i++) {
-      uint32_t encoded_as_int = source_->GetInt();
-      Address rudolf = Decode(ro::EncodedTagged_t::FromUint32(encoded_as_int));
-      roots.read_only_roots_[i] = rudolf + kHeapObjectTag;
+    if (V8_STATIC_ROOTS_BOOL) {
+      roots.InitFromStaticRootsTable(isolate_->cage_base());
+    } else {
+      for (size_t i = 0; i < ReadOnlyRoots::kEntriesCount; i++) {
+        uint32_t encoded_as_int = source_->GetInt();
+        Address rudolf =
+            Decode(ro::EncodedTagged_t::FromUint32(encoded_as_int));
+        roots.read_only_roots_[i] = rudolf + kHeapObjectTag;
+      }
     }
   }
 

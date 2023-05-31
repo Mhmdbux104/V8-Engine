@@ -272,12 +272,14 @@ class ReadOnlyHeapImageSerializer {
 
   void SerializeReadOnlyRootsTable() {
     sink_->Put(Bytecode::kReadOnlyRootsTable, "read only roots table");
-    ReadOnlyRoots roots(isolate_);
-    for (size_t i = 0; i < ReadOnlyRoots::kEntriesCount; i++) {
-      RootIndex rudi = static_cast<RootIndex>(i);
-      HeapObject rudolf = HeapObject::cast(roots.object_at(rudi));
-      ro::EncodedTagged_t encoded = Encode(isolate_, rudolf);
-      sink_->PutInt(encoded.ToUint32(), "read only roots entry");
+    if (V8_STATIC_ROOTS_BOOL) {
+      ReadOnlyRoots roots(isolate_);
+      for (size_t i = 0; i < ReadOnlyRoots::kEntriesCount; i++) {
+        RootIndex rudi = static_cast<RootIndex>(i);
+        HeapObject rudolf = HeapObject::cast(roots.object_at(rudi));
+        ro::EncodedTagged_t encoded = Encode(isolate_, rudolf);
+        sink_->PutInt(encoded.ToUint32(), "read only roots entry");
+      }
     }
   }
 
