@@ -94,6 +94,30 @@
       },
       "revId": "792863bfdc9b76811b8545f48eecfa6bdf3b60a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41ca72b3_5ffc9ea3",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-05-31T16:34:03Z",
+      "side": 1,
+      "message": "Hey so an alternative to this I noticed is `TransitionAndUpdate\u003cJSSetIterator, OrderedHashSet\u003e` but it seems to be a protected function of `CollectionsBuiltinsAssembler` is it ok to expose a public version of it? either by making it public or copying its implementation?",
+      "parentUuid": "f73e2c18_14abe162",
+      "range": {
+        "startLine": 505,
+        "startChar": 8,
+        "endLine": 505,
+        "endChar": 29
+      },
+      "revId": "792863bfdc9b76811b8545f48eecfa6bdf3b60a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
