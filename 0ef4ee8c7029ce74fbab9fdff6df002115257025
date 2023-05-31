@@ -16,6 +16,40 @@
       "message": "Andreas, PTAL.",
       "revId": "0ef4ee8c7029ce74fbab9fdff6df002115257025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6ed1b19_b3da7ebd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-05-31T12:08:18Z",
+      "side": 1,
+      "message": "LGTM. Please also add spec tests to the spec repository.",
+      "revId": "0ef4ee8c7029ce74fbab9fdff6df002115257025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ec61176_b0aafdf5",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1586,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-05-31T12:08:18Z",
+      "side": 1,
+      "message": "Should we throw here if the incoming value is `null`?",
+      "revId": "0ef4ee8c7029ce74fbab9fdff6df002115257025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
