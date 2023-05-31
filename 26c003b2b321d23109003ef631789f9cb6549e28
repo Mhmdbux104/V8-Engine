@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ae2f9c1_462b365d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-31T09:52:58Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "26c003b2b321d23109003ef631789f9cb6549e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d46665e_a5fd1388",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-31T09:52:58Z",
+      "side": 1,
+      "message": "While you are here, it seems that you can resolve this TODO too.",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 40
+      },
+      "revId": "26c003b2b321d23109003ef631789f9cb6549e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eaef957_b4b3aad3",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-05-31T09:52:58Z",
+      "side": 1,
+      "message": "I\u0027d rather suggest to keep using the `!jitless \u0026\u0026` here to be uniform with the surrounding code or at least add a `DCHECK(!jitless);` to document the implication.",
+      "revId": "26c003b2b321d23109003ef631789f9cb6549e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
