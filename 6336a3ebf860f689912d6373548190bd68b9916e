@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4651b08e_043eb08b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-05-31T11:32:27Z",
+      "side": 1,
+      "message": "without this change, the test will start failing once we enable the pkey tagged code space",
+      "revId": "6336a3ebf860f689912d6373548190bd68b9916e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
