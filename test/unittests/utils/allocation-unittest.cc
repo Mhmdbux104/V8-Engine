@@ -33,6 +33,7 @@ namespace {
 
 class MemoryAllocationPermissionsTest : public TestWithPlatform {
   static void SignalHandler(int signal, siginfo_t* info, void*) {
+    RwxMemoryWriteScope::SetDefaultPermissionsForSignalHandler();
     siglongjmp(continuation_, 1);
   }
   struct sigaction old_action_;
