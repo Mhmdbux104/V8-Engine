@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7354c43c_4682b2e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-05-31T10:13:27Z",
+      "side": 1,
+      "message": "Looking for a stamp from anyone (this is just s/Tagged/kTaggedSize/ in this file).",
+      "revId": "ba9798b875eb8854752dd4799b26f634e67ae2f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
