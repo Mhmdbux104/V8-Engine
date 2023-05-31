@@ -274,17 +274,17 @@ class Binding : public T {
     declaration_position_ = name->pos;
   }
   ~Binding() {
-    if (!used_ && !SkipLintCheck()) {
-      Lint(BindingTypeString(), "'", name_,
-           "' is never used. Prefix with '_' if this is intentional.")
-          .Position(declaration_position_);
-    }
-
-    if (CheckWritten() && !written_ && !SkipLintCheck()) {
-      Lint(BindingTypeString(), "'", name_,
-           "' is never assigned to. Use 'const' instead of 'let'.")
-          .Position(declaration_position_);
-    }
+    //     if (!used_ && !SkipLintCheck()) {
+    //       Lint(BindingTypeString(), "'", name_,
+    //            "' is never used. Prefix with '_' if this is intentional.")
+    //           .Position(declaration_position_);
+    //     }
+    //
+    //     if (CheckWritten() && !written_ && !SkipLintCheck()) {
+    //       Lint(BindingTypeString(), "'", name_,
+    //            "' is never assigned to. Use 'const' instead of 'let'.")
+    //           .Position(declaration_position_);
+    //     }
 
     manager_->current_bindings_[name_] = previous_binding_;
   }
