@@ -78,7 +78,7 @@ Address MicrotaskQueue::CallEnqueueMicrotask(Isolate* isolate,
 }
 
 void MicrotaskQueue::EnqueueMicrotask(v8::Isolate* v8_isolate,
-                                      v8::Local<Function> function) {
+                                      v8::Local<v8::Function> function) {
   Isolate* isolate = reinterpret_cast<Isolate*>(v8_isolate);
   HandleScope scope(isolate);
   Handle<CallableTask> microtask = isolate->factory()->NewCallableTask(

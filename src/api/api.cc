@@ -77,6 +77,7 @@
 #include "src/logging/tracing-flags.h"
 #include "src/numbers/conversions-inl.h"
 #include "src/objects/api-callbacks.h"
+#include "src/objects/casting-inl.h"
 #include "src/objects/contexts.h"
 #include "src/objects/embedder-data-array-inl.h"
 #include "src/objects/embedder-data-slot-inl.h"
@@ -5269,13 +5270,13 @@ Maybe<bool> v8::Object::HasRealNamedCallbackProperty(Local<Context> context,
 
 bool v8::Object::HasNamedLookupInterceptor() const {
   auto self = *Utils::OpenHandle(this);
-  if (!self.IsJSObject()) return false;
+  if (!i::IsA<i::JSObject>(self)) return false;
   return i::JSObject::cast(self).HasNamedInterceptor();
 }
 
 bool v8::Object::HasIndexedLookupInterceptor() const {
   auto self = *Utils::OpenHandle(this);
-  if (!self.IsJSObject()) return false;
+  if (!i::IsA<i::JSObject>(self)) return false;
   return i::JSObject::cast(self).HasIndexedInterceptor();
 }
 

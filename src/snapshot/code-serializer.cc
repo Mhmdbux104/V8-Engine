@@ -19,6 +19,7 @@
 #include "src/logging/counters-scopes.h"
 #include "src/logging/log.h"
 #include "src/logging/runtime-call-stats-scope.h"
+#include "src/objects/casting-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/shared-function-info.h"
 #include "src/objects/slots.h"
@@ -357,8 +358,8 @@ void FinalizeDeserialization(Isolate* isolate,
     Script::InitLineEnds(isolate, script);
   }
 
-  Handle<String> name(script->name().IsString()
-                          ? Tagged<String>::cast(script->name())
+  Handle<String> name(IsA<String>(script->name())
+                          ? Cast<String>(script->name())
                           : ReadOnlyRoots(isolate).empty_string(),
                       isolate);
 

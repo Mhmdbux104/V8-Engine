@@ -71,6 +71,9 @@ class TaggedBase {
   constexpr explicit TaggedBase(Address ptr) : ptr_(ptr) {}
   // TODO(leszeks): Consider a different default value, e.g. a tagged null.
   Address ptr_ = kNullAddress;
+
+  template <typename Derived, typename Base>
+  friend constexpr Tagged<Derived> Cast(Tagged<Base> other);
 };
 
 // Implicit comparisons with raw pointers
@@ -213,6 +216,9 @@ class Tagged : public detail::GetBaseForTagged<T> {
   constexpr T ToRawPtr() const {
     return T::unchecked_cast(Object(this->ptr()));
   }
+
+  template <typename F>
+  friend struct DowncastTraits;
 };
 
 // Specialization for Object, where it's unknown whether this is a Smi or a
@@ -284,6 +290,9 @@ class Tagged<Object> : public TaggedBase {
 
  private:
   constexpr Object ToRawPtr() const { return Object(ptr()); }
+
+  template <typename F>
+  friend struct DowncastTraits;
 };
 
 // Specialization for Smi disallowing any implicit creation or access via ->,
@@ -334,6 +343,9 @@ class Tagged<Smi> : public TaggedBase {
   friend class Handle<Smi>;
 
   using TaggedBase::TaggedBase;
+
+  template <typename F>
+  friend struct DowncastTraits;
 };
 
 static_assert(Tagged<HeapObject>().is_null());

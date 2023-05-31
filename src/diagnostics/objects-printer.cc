@@ -15,6 +15,7 @@
 #include "src/init/bootstrapper.h"
 #include "src/interpreter/bytecodes.h"
 #include "src/objects/all-objects-inl.h"
+#include "src/objects/casting-inl.h"
 #include "src/objects/code-kind.h"
 #include "src/objects/instance-type.h"
 #include "src/regexp/regexp.h"
@@ -666,8 +667,8 @@ void JSGeneratorObject::JSGeneratorObjectPrint(std::ostream& os) {
     SharedFunctionInfo fun_info = function().shared();
     if (fun_info.HasSourceCode()) {
       Script script = Script::cast(fun_info.script());
-      String script_name = script.name().IsString()
-                               ? Tagged<String>::cast(script.name())
+      String script_name = IsA<String>(script.name())
+                               ? Cast<String>(script.name())
                                : GetReadOnlyRoots().empty_string();
 
       os << "\n - source position: ";

@@ -15,6 +15,7 @@
 #include "src/common/globals.h"
 #include "src/execution/isolate-utils.h"
 #include "src/logging/log.h"
+#include "src/objects/casting-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/string-inl.h"
 #include "src/objects/tagged.h"
@@ -312,7 +313,7 @@ LogFile::MessageBuilder& LogFile::MessageBuilder::operator<< <Tagged<Symbol>>(
 template <>
 LogFile::MessageBuilder& LogFile::MessageBuilder::operator<< <Tagged<Name>>(
     Tagged<Name> name) {
-  if (name.IsString()) {
+  if (IsA<String>(name)) {
     this->AppendString(String::cast(name));
   } else {
     this->AppendSymbolName(Symbol::cast(name));

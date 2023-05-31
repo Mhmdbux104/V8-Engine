@@ -49,6 +49,7 @@
 #include "src/logging/counters-scopes.h"
 #include "src/logging/log-inl.h"
 #include "src/logging/runtime-call-stats-scope.h"
+#include "src/objects/casting-inl.h"
 #include "src/objects/feedback-cell-inl.h"
 #include "src/objects/js-function-inl.h"
 #include "src/objects/map.h"
@@ -325,8 +326,8 @@ void Compiler::LogFunctionCompilation(Isolate* isolate,
   Script::GetPositionInfo(script, shared->StartPosition(), &info);
   int line_num = info.line + 1;
   int column_num = info.column + 1;
-  Handle<String> script_name(script->name().IsString()
-                                 ? Tagged<String>::cast(script->name())
+  Handle<String> script_name(IsA<String>(script->name())
+                                 ? Cast<String>(script->name())
                                  : ReadOnlyRoots(isolate).empty_string(),
                              isolate);
   LogEventListener::CodeTag log_tag =
@@ -662,10 +663,10 @@ void InstallInterpreterTrampolineCopy(Isolate* isolate,
   Script::GetPositionInfo(script, shared_info->StartPosition(), &info);
   int line_num = info.line + 1;
   int column_num = info.column + 1;
-  Handle<String> script_name =
-      handle(script->name().IsString() ? Tagged<String>::cast(script->name())
-                                       : ReadOnlyRoots(isolate).empty_string(),
-             isolate);
+  Handle<String> script_name = handle(
+      IsA<String>(script->name()) ? Cast<String>(script->name())
+                                  : ReadOnlyRoots(isolate).empty_string(),
+      isolate);
   PROFILE(isolate, CodeCreateEvent(log_tag, abstract_code, shared_info,
                                    script_name, line_num, column_num));
 }
