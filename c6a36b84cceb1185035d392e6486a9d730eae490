@@ -16,6 +16,24 @@
       "message": "Thanks for the comments Simon and Danil. No immediate feedback is required -- just uploading my changes based on code review -- but I\u0027m a little lost as to where to where in CCtests to add tests for the new functionality. I don\u0027t see inspector APIs being tested anywhere. I *do* see inspector tests being run in test/inspector -- but these for the most part appear to be protocol-driven tests.\n\nFWIW in Edge we test these APIs via protocol tests in web_tests (which are planned to be migrated in the Blink implementation which will be forthcoming once this lands). I can appreciate why V8 would not want to depend on this, but it appears that I\u0027m going to need to invent a new \"inspector API test\" or something like that. This is not a problem, but it\u0027s just going to take more time. Will be investigating.",
       "revId": "c6a36b84cceb1185035d392e6486a9d730eae490",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaf3409d_64e80b8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-05-31T05:05:42Z",
+      "side": 1,
+      "message": "We have \"inspector-unittest.cc\" here https://source.chromium.org/chromium/chromium/src/+/main:v8/test/unittests/inspector/inspector-unittest.cc that are able to run some JS and allows you to call some inspector APIs. Not sure if all the necessary stuff you\u0027d need is already plugged in or not.",
+      "parentUuid": "e5c1efc1_fc4d3216",
+      "revId": "c6a36b84cceb1185035d392e6486a9d730eae490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
