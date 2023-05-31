@@ -400,6 +400,7 @@ class WasmOutOfLineTrap : public OutOfLineCode {
   WasmOutOfLineTrap(CodeGenerator* gen, Instruction* instr)
       : OutOfLineCode(gen), gen_(gen), instr_(instr) {}
   void Generate() override {
+    DCHECK(gen_->IsWasm());
     auto [trap_id, frame_state_offset] =
         gen_->DecodeTrapIdAndFrameStateOffset<Arm64OperandConverter>(instr_);
     GenerateCallToTrap(trap_id, frame_state_offset);
