@@ -46,7 +46,7 @@ class V8_EXPORT AgeTable final {
   enum class AdjacentCardsPolicy : uint8_t { kConsider, kIgnore };
 
   static constexpr size_t kCardSizeInBytes =
-      api_constants::kCagedHeapReservationSize / kRequiredSize;
+      api_constants::kCagedHeapDefaultReservationSize / kRequiredSize;
 
   static size_t CalculateAgeTableSizeForHeapSize(size_t heap_size) {
     return heap_size / kCardSizeInBytes;
@@ -111,8 +111,9 @@ class V8_EXPORT AgeTable final {
   struct Metadata {
     size_t table_size_;
   };
-  static_assert(sizeof(Metadata) < (api_constants::kCagedHeapReservationSize /
-                                    kCardSizeInBytes / kCardSizeInBytes));
+  static_assert(sizeof(Metadata) <
+                (api_constants::kCagedHeapDefaultReservationSize /
+                 kCardSizeInBytes / kCardSizeInBytes));
 
   union {
     Metadata metadata_;
