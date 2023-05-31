@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30dc3644_a7e56229",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-31T20:07:21Z",
+      "side": 1,
+      "message": "This is still WIP but maybe you have some ideas for the q below.",
+      "revId": "37dee96573d9a1a2dcd6e026756b89b1d3e6cd22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "695e8c54_85e23187",
+        "filename": "src/objects/casting-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-31T20:07:21Z",
+      "side": 1,
+      "message": "There\u0027s really no great list here:\n- The instance type list doesn\u0027t have all types available and fwd decls are not always trivial (e.g. template classes)\n- Heap object lists don\u0027t just contain types and instance type checks",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "37dee96573d9a1a2dcd6e026756b89b1d3e6cd22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1355b711_e573054c",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-05-31T20:07:21Z",
+      "side": 1,
+      "message": "I think we could already get rid of this getters here.",
+      "range": {
+        "startLine": 272,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 23
+      },
+      "revId": "37dee96573d9a1a2dcd6e026756b89b1d3e6cd22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
