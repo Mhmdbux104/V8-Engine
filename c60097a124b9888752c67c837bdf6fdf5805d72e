@@ -39,6 +39,30 @@
       },
       "revId": "c60097a124b9888752c67c837bdf6fdf5805d72e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72416ca7_cc44d2f3",
+        "filename": "src/builtins/builtins-collections-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-05-31T23:28:13Z",
+      "side": 1,
+      "message": "Usually this is done for easier inlining for the compiler for small functions, as the compilation unit can see the definition at compilation time. Inlining is also the reason we have `-inl.h` headers, which can only be included from `.cc` files but not from other `.h` files.",
+      "parentUuid": "12367be3_2a72ce22",
+      "range": {
+        "startLine": 320,
+        "startChar": 4,
+        "endLine": 321,
+        "endChar": 68
+      },
+      "revId": "c60097a124b9888752c67c837bdf6fdf5805d72e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
