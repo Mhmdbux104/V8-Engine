@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b97638a_375a1140",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-05-31T16:34:44Z",
+      "side": 1,
+      "message": "@Jakob: Could you take a look at `zone.h` and `zone-containers.h` (context: our offline discussion today).\n@Thibaud: Could you take a look at the rest (maybe including the zone changes).",
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5f9603e_8fc05df4",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-05-31T16:34:44Z",
+      "side": 1,
+      "message": "Just documented what we discovered during the refactoring.",
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5fdf79c_7cbe1213",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-05-31T16:34:44Z",
+      "side": 1,
+      "message": "This uses the new `ZoneVector::split_off` function, which is essential for performance. A first version used just `result-\u003einsert(...)` and `positions_.pop_back(...)`, but that had 50-100% slower total compile time for pathological cases.\n\n@Thibaud: Do you think this \"hack\" is OK? I also considered the alternative of making `LiveRange` store basically just a `(begin, end)` view into a vector that is owned by the `TopLevelLiveRange`, but the downside of that is that insertion at the front would become more expensive (right now, it at least only requires copying the positions in that one live range, not all positions in the top-level live range).",
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e1cf6b_98585cc9",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-05-31T16:34:44Z",
+      "side": 1,
+      "message": "I stored both the `current_hint_position` and `last_processed_use` as an index instead of a pointer, such that they are not as brittle on reallocation of the `positions_` vector.",
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b73fb9_6523fff4",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-05-31T16:34:44Z",
+      "side": 1,
+      "message": "This is arguably the \"dirties\" part of this CL: Are we assuming too much about the internals of zone allocation here? Can we assume that a single zone allocation may be split and then deleted in two parts (e.g., if the first vector is destroyed independently of the second half)?",
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59cbc94f_51368c7d",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-05-31T16:34:44Z",
+      "side": 1,
+      "message": "Is there some better way to suppress the error of unused `old_size`, which I need just for the `DCHECK` here?",
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcaea7d8_56c198d4",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-05-31T16:34:44Z",
+      "side": 1,
+      "message": "Added back a comment that was removed with https://codereview.chromium.org/2672203002/patch/1/10002, which I think is helpful to understand why we always align to 8 bytes, even on platforms where `kSystemPointerSize \u003c 8`.",
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c1f7aed_0b6f0bd1",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-05-31T16:34:44Z",
+      "side": 1,
+      "message": "Made public, such that we can use it in `ZoneVector::split_off`. Any better way to make only this constant available there? (I didn\u0027t want to use `friend class ZoneVector` since that exposes all private members.)",
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
