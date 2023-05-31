@@ -248,7 +248,7 @@ class MemoryAllocator {
 
   // Zaps a contiguous block of memory [start..(start+size)[ with
   // a given zap value.
-  void ZapBlock(Address start, size_t size, uintptr_t zap_value);
+  static void ZapBlock(Address start, size_t size, uintptr_t zap_value);
 
   // Page allocator instance for allocating non-executable pages.
   // Guaranteed to be a valid pointer.
@@ -332,7 +332,8 @@ class MemoryAllocator {
   Address AllocateAlignedMemory(size_t chunk_size, size_t area_size,
                                 size_t alignment, AllocationSpace space,
                                 Executability executable, void* hint,
-                                VirtualMemory* controller);
+                                VirtualMemory* controller,
+                                bool zap_executable_memory);
 
   // Commit memory region owned by given reservation object.  Returns true if
   // it succeeded and false otherwise.
@@ -342,7 +343,8 @@ class MemoryAllocator {
   // header (RW), guard pages (no access) and the object area (code modification
   // permissions).
   V8_WARN_UNUSED_RESULT bool SetPermissionsOnExecutableMemoryChunk(
-      VirtualMemory* vm, Address start, size_t area_size, size_t reserved_size);
+      VirtualMemory* vm, Address start, size_t area_size, size_t reserved_size,
+      bool zap);
 
   // Disallows any access on memory region owned by given reservation object.
   // Returns true if it succeeded and false otherwise.
