@@ -248,7 +248,7 @@ void MemoryAllocator::FreeMemoryRegion(v8::PageAllocator* page_allocator,
 Address MemoryAllocator::AllocateAlignedMemory(
     size_t chunk_size, size_t area_size, size_t alignment,
     AllocationSpace space, Executability executable, void* hint,
-    VirtualMemory* controller) {
+    VirtualMemory* controller, bool zap_executable_memory) {
   v8::PageAllocator* page_allocator = this->page_allocator(executable);
   DCHECK_LT(area_size, chunk_size);
 
@@ -271,8 +271,8 @@ Address MemoryAllocator::AllocateAlignedMemory(
   Address base = reservation.address();
 
   if (executable == EXECUTABLE) {
-    if (!SetPermissionsOnExecutableMemoryChunk(&reservation, base, area_size,
-                                               chunk_size)) {
+    if (!SetPermissionsOnExecutableMemoryChunk(
+            &reservation, base, area_size, chunk_size, zap_executable_memory)) {
       return HandleAllocationFailure(executable);
     }
   } else {
@@ -369,7 +369,8 @@ MemoryAllocator::AllocateUninitializedChunkAt(BaseSpace* space,
 
   Address base = AllocateAlignedMemory(
       chunk_size, area_size, MemoryChunk::kAlignment, space->identity(),
-      executable, reinterpret_cast<void*>(hint), &reservation);
+      executable, reinterpret_cast<void*>(hint), &reservation,
+      Heap::ShouldZapGarbage());
   if (base == kNullAddress) return {};
 
   size_ += reservation.size();
@@ -381,12 +382,9 @@ MemoryAllocator::AllocateUninitializedChunkAt(BaseSpace* space,
 
   if (Heap::ShouldZapGarbage()) {
     if (executable == EXECUTABLE) {
-      // Page header and object area is split by guard page. Zap page header
-      // first.
+      // Page header and object area is split by guard page. We only zap the
+      // page header here, the executable memory is zapped during allocation.
       ZapBlock(base, MemoryChunkLayout::CodePageGuardStartOffset(), kZapValue);
-      // Now zap object area.
-      ZapBlock(base + MemoryChunkLayout::ObjectPageOffsetInCodePage(),
-               area_size, kZapValue);
     } else {
       DCHECK_EQ(executable, NOT_EXECUTABLE);
       // Zap both page header and object area at once. No guard page in-between.
@@ -519,6 +517,12 @@ void MemoryAllocator::PerformFreeMemory(MemoryChunk* chunk) {
   DCHECK(chunk->IsFlagSet(MemoryChunk::PRE_FREED));
   DCHECK(!chunk->InReadOnlySpace());
   chunk->ReleaseAllAllocatedMemory();
+
+  if (chunk->IsFlagSet(MemoryChunk::IS_EXECUTABLE)) {
+    Address rwx_start =
+        chunk->address() + MemoryChunkLayout::ObjectPageOffsetInCodePage();
+    ThreadIsolation::Unregister(rwx_start);
+  }
 
   VirtualMemory* reservation = chunk->reserved_memory();
   if (chunk->IsFlagSet(MemoryChunk::POOLED)) {
@@ -657,6 +661,7 @@ MemoryAllocator::AllocateUninitializedPageFromPool(Space* space) {
   };
 }
 
+// static
 void MemoryAllocator::ZapBlock(Address start, size_t size,
                                uintptr_t zap_value) {
   DCHECK(IsAligned(start, kTaggedSize));
@@ -689,7 +694,8 @@ base::AddressRegion MemoryAllocator::ComputeDiscardMemoryArea(Address addr,
 bool MemoryAllocator::SetPermissionsOnExecutableMemoryChunk(VirtualMemory* vm,
                                                             Address start,
                                                             size_t area_size,
-                                                            size_t chunk_size) {
+                                                            size_t chunk_size,
+                                                            bool zap) {
   const size_t page_size = GetCommitPageSize();
 
   // The code area starts at an offset on the first page. To calculate the page
@@ -724,11 +730,17 @@ bool MemoryAllocator::SetPermissionsOnExecutableMemoryChunk(VirtualMemory* vm,
     // to change permissions to anything else.
     if (vm->RecommitPages(start, pre_guard_offset,
                           PageAllocator::kReadWriteExecute)) {
+      if (zap) {
+        ZapBlock(start, pre_guard_offset, kZapValue);
+      }
       // Create the pre-code guard page, following the header.
       if (vm->DiscardSystemPages(pre_guard_page, page_size)) {
         // Commit the executable code body.
         if (vm->RecommitPages(code_area, aligned_area_size,
                               PageAllocator::kReadWriteExecute)) {
+          if (zap) {
+            ZapBlock(code_area, aligned_area_size, kZapValue);
+          }
           // Create the post-code guard page.
           if (vm->DiscardSystemPages(post_guard_page, page_size)) {
             UpdateAllocatedSpaceLimits(start, code_area + aligned_area_size);
@@ -745,27 +757,26 @@ bool MemoryAllocator::SetPermissionsOnExecutableMemoryChunk(VirtualMemory* vm,
     // Commit the non-executable header, from start to pre-code guard page.
     if (vm->SetPermissions(start, pre_guard_offset,
                            PageAllocator::kReadWrite)) {
+      if (zap) {
+        ZapBlock(start, pre_guard_offset, kZapValue);
+      }
       // Create the pre-code guard page, following the header.
       if (vm->SetPermissions(pre_guard_page, page_size,
                              PageAllocator::kNoAccess)) {
         // Commit the executable code body.
         bool set_permission_successed = false;
-#if V8_HEAP_USE_PKU_JIT_WRITE_PROTECT
-        if (RwxMemoryWriteScope::IsSupported()) {
+        if (ThreadIsolation::Enabled()) {
           DCHECK(!jitless);
-          base::AddressRegion region(code_area, aligned_area_size);
-          set_permission_successed =
-              base::MemoryProtectionKey::SetPermissionsAndKey(
-                  code_page_allocator_, region,
-                  PageAllocator::kReadWriteExecute,
-                  RwxMemoryWriteScope::memory_protection_key());
-        } else
-#endif
-        {
+          set_permission_successed = ThreadIsolation::RegisterAndMakeExecutable(
+              code_area, aligned_area_size, zap);
+        } else {
           set_permission_successed = vm->SetPermissions(
               code_area, aligned_area_size,
               jitless ? PageAllocator::kReadWrite
                       : MemoryChunk::GetCodeModificationPermission());
+          if (zap) {
+            ZapBlock(code_area, aligned_area_size, kZapValue);
+          }
         }
         if (set_permission_successed) {
           // Create the post-code guard page.
@@ -783,6 +794,7 @@ bool MemoryAllocator::SetPermissionsOnExecutableMemoryChunk(VirtualMemory* vm,
                                PageAllocator::kNoAccess));
     }
   }
+
   return false;
 }
 
