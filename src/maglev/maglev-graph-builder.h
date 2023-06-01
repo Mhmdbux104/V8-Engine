@@ -1605,7 +1605,7 @@ class MaglevGraphBuilder {
   void BuildCheckString(ValueNode* object);
   void BuildCheckSymbol(ValueNode* object);
   ReduceResult BuildCheckMaps(ValueNode* object,
-                              base::Vector<const compiler::MapRef> maps);
+                              base::Vector<const compiler::MapRef> maps, bool transition_elements_kind_added = false);
   // Emits an unconditional deopt and returns false if the node is a constant
   // that doesn't match the ref.
   ReduceResult BuildCheckValue(ValueNode* node, compiler::ObjectRef ref);

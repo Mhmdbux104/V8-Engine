@@ -3147,7 +3147,7 @@ class KnownMapsMerger {
 }  // namespace
 
 ReduceResult MaglevGraphBuilder::BuildCheckMaps(
-    ValueNode* object, base::Vector<const compiler::MapRef> maps) {
+    ValueNode* object, base::Vector<const compiler::MapRef> maps, bool transition_elements_kind_added) {
   // TODO(verwaest): Support other objects with possible known stable maps as
   // well.
   if (compiler::OptionalHeapObjectRef constant = TryGetConstant(object)) {
@@ -3194,6 +3194,8 @@ ReduceResult MaglevGraphBuilder::BuildCheckMaps(
 
   // Emit checks.
   if (merger.emit_check_with_migration()) {
+    // Does this ever happen?
+    CHECK(!transition_elements_kind_added);
     AddNewNode<CheckMapsWithMigration>({object}, merger.intersect_set(),
                                        GetCheckType(known_info->type));
   } else {
@@ -4297,15 +4299,17 @@ ReduceResult MaglevGraphBuilder::TryBuildElementAccess(
 
     compiler::MapRef transition_target =
         access_info.lookup_start_object_maps().front();
+    bool transition_elements_kind_added = false;
     if (!access_info.transition_sources().empty()) {
       base::Vector<compiler::MapRef> transition_sources =
           zone()->CloneVector(base::VectorOf(access_info.transition_sources()));
       AddNewNode<TransitionElementsKind>({object}, transition_sources,
                                          transition_target);
+      transition_elements_kind_added = true;
     }
 
     RETURN_IF_ABORT(BuildCheckMaps(
-        object, base::VectorOf(access_info.lookup_start_object_maps())));
+        object, base::VectorOf(access_info.lookup_start_object_maps()), transition_elements_kind_added));
     if (IsTypedArrayElementsKind(access_info.elements_kind())) {
       return TryBuildElementAccessOnTypedArray(object, index_object,
                                                access_info, keyed_mode);
