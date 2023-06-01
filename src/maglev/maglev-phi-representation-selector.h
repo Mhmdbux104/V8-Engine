@@ -9,6 +9,7 @@
 #include "src/maglev/maglev-compilation-info.h"
 #include "src/maglev/maglev-graph-builder.h"
 #include "src/maglev/maglev-graph-processor.h"
+#include "src/maglev/maglev.h"
 
 namespace v8 {
 namespace internal {
