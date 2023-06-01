@@ -85,6 +85,30 @@
       },
       "revId": "618b3bf0c46276970bc5c7f6da191c4d6d09d5dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dcd2762_74f418fe",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-01T11:21:45Z",
+      "side": 1,
+      "message": "\u003e doesn\u0027t allow deletion-during-iteration\n\nYes, this. I considered extending IdentityMap to allow deletion-during-iteration (in which case we wouldn\u0027t need the vector), but that doesn\u0027t work well given the underlying IdentityMap impl.\n\nWe could\u0027ve stayed with the linked list (instead of the vector), but really there\u0027s no reason to. The vector is more compact and we don\u0027t manually have to mess with linked list pointers.",
+      "parentUuid": "89df4a67_be8380d6",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 36
+      },
+      "revId": "618b3bf0c46276970bc5c7f6da191c4d6d09d5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
