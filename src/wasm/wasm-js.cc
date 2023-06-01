@@ -1591,7 +1591,7 @@ void WebAssemblyGlobal(const v8::FunctionCallbackInfo<v8::Value>& info) {
                               : Utils::OpenHandle(*value);
       const char* error_message;
       // The JS API does not allow for indexed types.
-      // TODO(7748): Fix this if that changes.
+      // TODO(?): Fix this if that changes.
       DCHECK(!type.has_index());
       if (!i::wasm::JSToWasmObject(i_isolate, value_handle, type,
                                    &error_message)
@@ -1801,7 +1801,7 @@ void EncodeExceptionValues(v8::Isolate* isolate,
           case internal::wasm::HeapType::kBottom:
             UNREACHABLE();
           default:
-            // TODO(7748): Add support for custom struct/array types.
+            // TODO(?): Add support for custom struct/array types.
             UNIMPLEMENTED();
         }
         break;
@@ -2131,7 +2131,7 @@ void WebAssemblyFunction(const v8::FunctionCallbackInfo<v8::Value>& info) {
         instance->module_object().native_module()->enabled_features().has_gc();
     if (has_gc) {
       int sig_index = instance->module()->functions[func_index].sig_index;
-      // TODO(7748): Create funcref RTTs lazily?
+      // TODO(?): Create funcref RTTs lazily?
       rtt = handle(i::Map::cast(instance->managed_object_maps().get(sig_index)),
                    i_isolate);
     } else {
@@ -2608,7 +2608,7 @@ void WebAssemblyExceptionGetArg(
           case i::wasm::HeapType::kBottom:
             UNREACHABLE();
           default:
-            // TODO(7748): Add support for custom struct/array types.
+            // TODO(?): Add support for custom struct/array types.
             UNIMPLEMENTED();
         }
         break;
@@ -2673,7 +2673,7 @@ void WebAssemblyExceptionGetArg(
         case i::wasm::HeapType::kBottom:
           UNREACHABLE();
         default:
-          // TODO(7748): Add support for custom struct/array types.
+          // TODO(?): Add support for custom struct/array types.
           UNIMPLEMENTED();
       }
       break;
@@ -3016,7 +3016,7 @@ void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
   InstallFunc(isolate, webassembly, "validate", WebAssemblyValidate, 1);
   InstallFunc(isolate, webassembly, "instantiate", WebAssemblyInstantiate, 1);
 
-  // TODO(7748): These built-ins should not be shipped with wasm GC.
+  // TODO(?): These built-ins should not be shipped with wasm GC.
   // Either a new flag will be needed or the built-ins have to be deleted prior
   // to shipping.
   // TODO(13810): We should install these later, when we can query the

@@ -37,7 +37,7 @@ function testThrowsRepeated(fn, ErrorType) {
   for (let i = 0; i < 5; i++) assertThrows(fn, ErrorType);
   %OptimizeFunctionOnNextCall(fn);
   assertThrows(fn, ErrorType);
-  // TODO(7748): This assertion doesn't hold true, as some cases run into
+  // TODO(?): This assertion doesn't hold true, as some cases run into
   // deopt loops.
   // assertTrue(%ActiveTierIsTurbofan(fn));
 }
@@ -47,7 +47,7 @@ function repeated(fn) {
   for (let i = 0; i < 5; i++) fn();
   %OptimizeFunctionOnNextCall(fn);
   fn();
-  // TODO(7748): This assertion doesn't hold true, as some cases run into
+  // TODO(?): This assertion doesn't hold true, as some cases run into
   // deopt loops.
   // assertTrue(%ActiveTierIsTurbofan(fn));
 }

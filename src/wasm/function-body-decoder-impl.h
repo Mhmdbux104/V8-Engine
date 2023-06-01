@@ -4473,7 +4473,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
 #if V8_TARGET_BIG_ENDIAN
         // Byte sequences in data segments are interpreted as little endian for
         // the purposes of this instruction. This means that those will have to
-        // be transformed in big endian architectures. TODO(7748): Implement.
+        // be transformed in big endian architectures. TODO(?): Implement.
         if (element_type.value_kind_size() > 1) {
           UNIMPLEMENTED();
         }
@@ -4552,7 +4552,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
 #if V8_TARGET_BIG_ENDIAN
         // Byte sequences in data segments are interpreted as little endian for
         // the purposes of this instruction. This means that those will have to
-        // be transformed in big endian architectures. TODO(7748): Implement.
+        // be transformed in big endian architectures. TODO(?): Implement.
         if (element_type.value_kind_size() > 1) {
           UNIMPLEMENTED();
         }

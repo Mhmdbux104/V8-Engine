@@ -2092,7 +2092,7 @@ void WasmStruct::WasmStructPrint(std::ostream& os) {
         break;
       }
       case wasm::kS128:
-        os << "UNIMPLEMENTED";  // TODO(7748): Implement.
+        os << "UNIMPLEMENTED";  // TODO(?): Implement.
         break;
       case wasm::kBottom:
       case wasm::kVoid:
