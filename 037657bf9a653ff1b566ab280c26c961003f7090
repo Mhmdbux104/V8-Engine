@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9370954_a2b06ff7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-01T12:09:38Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "037657bf9a653ff1b566ab280c26c961003f7090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53d2ddfa_f2323a98",
+        "filename": "src/init/isolate-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-01T12:09:38Z",
+      "side": 1,
+      "message": "Nit: this applies to regular executable pages too, it\u0027s just the \"builtins copy\" was the first attempt to allocate an executable page within the non-external code range.",
+      "range": {
+        "startLine": 37,
+        "startChar": 7,
+        "endLine": 37,
+        "endChar": 25
+      },
+      "revId": "037657bf9a653ff1b566ab280c26c961003f7090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
