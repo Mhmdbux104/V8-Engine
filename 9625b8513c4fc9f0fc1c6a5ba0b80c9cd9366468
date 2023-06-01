@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0eb386f_b9e2e923",
+        "filename": "src/heap/local-heap-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-06-01T13:19:23Z",
+      "side": 1,
+      "message": "I guess this confused me initially. Could you please add a comment that we only scan main threads conservatively and that\u0027s why we can store the stack stuff in Heap?",
+      "revId": "9625b8513c4fc9f0fc1c6a5ba0b80c9cd9366468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "210e06cb_7e61a25a",
+        "filename": "src/heap/local-heap-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-06-01T13:19:23Z",
+      "side": 1,
+      "message": "Can we use `IsMainThreadOfClientIsolate()` here as well? I guess we could avoid the trampoline when not using the shared heap?",
+      "revId": "9625b8513c4fc9f0fc1c6a5ba0b80c9cd9366468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

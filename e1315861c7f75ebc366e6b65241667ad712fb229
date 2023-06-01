@@ -33,6 +33,24 @@
       "message": "`DCHECK` or `CHECK` here?",
       "revId": "e1315861c7f75ebc366e6b65241667ad712fb229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18b7fbab_4db1a74e",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-06-01T13:19:23Z",
+      "side": 1,
+      "message": "DCHECK is good enough IMHO, but up to you ;)",
+      "parentUuid": "c862baa6_0b15c143",
+      "revId": "e1315861c7f75ebc366e6b65241667ad712fb229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
