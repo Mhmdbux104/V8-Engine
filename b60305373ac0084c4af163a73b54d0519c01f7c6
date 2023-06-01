@@ -33,6 +33,24 @@
       "message": "Can we avoid the anonymous namespace in the header file? I guess that could cause in theory name clashes? Could we replace it e.g. with private LocalHeap method?",
       "revId": "b60305373ac0084c4af163a73b54d0519c01f7c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "219e79d4_a4f41f72",
+        "filename": "src/heap/local-heap-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-01T12:36:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbe32244_e493497e",
+      "revId": "b60305373ac0084c4af163a73b54d0519c01f7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
