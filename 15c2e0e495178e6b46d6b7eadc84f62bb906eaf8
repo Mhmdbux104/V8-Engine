@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "37908512_064708f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-01T12:32:49Z",
+      "side": 1,
+      "message": "nit: for conciseness, I probably would have shortened these paragraphs to something like:\n```\nIterating over the linked list of `UsePosition`s in `LiveRange`s\nhas been identified as a bottleneck in the register allocator (up\nto 36% of total compilation time in the repros in the linked bugs;\nthe lists are tens of thousands of entries long).\n```\nBut I don\u0027t feel strongly about it.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 72
+      },
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4b97638a_375a1140",
@@ -31,6 +54,23 @@
       "writtenOn": "2023-06-01T11:43:31Z",
       "side": 1,
       "message": "Nice! I haven\u0027t looked at the ZoneVector changes yet, but here are some comments already.",
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b486aba2_bcab6594",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-01T12:32:49Z",
+      "side": 1,
+      "message": "Some comments. For RegisterAllocator-specific insight, I defer to Thibaud.\n\nIn light of his comments, if you end up not needing the ZoneVector changes after all, please don\u0027t land them \"just in case\". It\u0027s nice for future flexibility if ZoneVector\u0027s public interface is a strict subset of std::vector\u0027s interface. We can deviate from that if we have a reason to, but as long as we don\u0027t have such a reason, I\u0027d prefer to uphold that guideline.",
       "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -66,6 +106,29 @@
       "side": 1,
       "message": "Thanks!",
       "parentUuid": "a5f9603e_8fc05df4",
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d1a1c79_6757df37",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-01T12:32:49Z",
+      "side": 1,
+      "message": "nit: for consistency, use `[]` here too",
+      "range": {
+        "startLine": 401,
+        "startChar": 22,
+        "endLine": 401,
+        "endChar": 25
+      },
       "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -124,6 +187,29 @@
       "side": 1,
       "message": "The `(begin, end)` view would be strictly better AFAICT. There are two places where we do insertions:\n- When we build the live ranges, and at this point the top-level ranges haven\u0027t been split yet, so both approaches would be inserting into a vector of the same size\n- When we merge two consecutive ranges in the `MaybeUndePreviousSplit` optimization, and with the `(begin, end)` view, that would just be a O(1) merge of the two views, where you currently have to copy one vector into the other",
       "parentUuid": "b5fdf79c_7cbe1213",
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b252f45_48138a40",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-01T12:32:49Z",
+      "side": 1,
+      "message": "nit: please move this up to make it stand out more: right after `public:`, separated from the constructor(s) by an empty line.",
+      "range": {
+        "startLine": 530,
+        "startChar": 2,
+        "endLine": 530,
+        "endChar": 50
+      },
       "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -205,6 +291,70 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79227c4a_28be2446",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-01T12:32:49Z",
+      "side": 1,
+      "message": "That should all be fine.\n\nTests would be good though, see `zone-vector-unittests.cc`.",
+      "parentUuid": "b4b73fb9_6523fff4",
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "128198af_4b8d808f",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-01T12:32:49Z",
+      "side": 1,
+      "message": "This feels like a bit much of a limitation. If we\u0027re adding this infrastructure to something as central as `ZoneVector`, it should support e.g. 12-byte structs.",
+      "range": {
+        "startLine": 392,
+        "startChar": 8,
+        "endLine": 392,
+        "endChar": 64
+      },
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7586864a_dc34868c",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-01T12:32:49Z",
+      "side": 1,
+      "message": "This will reallocate the entire backing store (unless there happens to be sufficient capacity at the end). I don\u0027t think that\u0027s what you want: when there isn\u0027t enough capacity, then the section before `split_begin_pos` shouldn\u0027t be touched at all (and `capacity_` shouldn\u0027t be touched either), and only the later elements should be moved to a newly allocated backing store of appropriate size.",
+      "range": {
+        "startLine": 399,
+        "startChar": 28,
+        "endLine": 399,
+        "endChar": 47
+      },
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59cbc94f_51368c7d",
         "filename": "src/zone/zone-containers.h",
         "patchSetId": 5
@@ -216,6 +366,24 @@
       "writtenOn": "2023-05-31T16:34:44Z",
       "side": 1,
       "message": "Is there some better way to suppress the error of unused `old_size`, which I need just for the `DCHECK` here?",
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "402ca414_a92d0cc5",
+        "filename": "src/zone/zone-containers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-01T12:32:49Z",
+      "side": 1,
+      "message": "`USE()` is the common pattern for this.",
+      "parentUuid": "59cbc94f_51368c7d",
       "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -237,6 +405,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b0fd639_87a80bcd",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-01T12:32:49Z",
+      "side": 1,
+      "message": "Ack, good idea.",
+      "parentUuid": "bcaea7d8_56c198d4",
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c1f7aed_0b6f0bd1",
@@ -250,6 +436,24 @@
       "writtenOn": "2023-05-31T16:34:44Z",
       "side": 1,
       "message": "Made public, such that we can use it in `ZoneVector::split_off`. Any better way to make only this constant available there? (I didn\u0027t want to use `friend class ZoneVector` since that exposes all private members.)",
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e950b755_2beb3aab",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-01T12:32:49Z",
+      "side": 1,
+      "message": "Making this public is okay.",
+      "parentUuid": "2c1f7aed_0b6f0bd1",
       "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
