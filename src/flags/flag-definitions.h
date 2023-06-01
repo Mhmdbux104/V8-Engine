@@ -666,6 +666,9 @@ DEFINE_BOOL(minor_mc_shortcut_strings, false,
             "short cut strings during marking")
 DEFINE_UINT(minor_mc_max_page_age, 4,
             "max age for a page after which it is force promoted to old space")
+DEFINE_UINT(minor_mc_max_capacity_ratio, 2,
+            "ratio between new space max capacity when using MinorMC compared "
+            "to Scavenger")
 DEFINE_BOOL(trace_page_promotions, false, "trace page promotion decisions")
 DEFINE_BOOL(trace_pretenuring, false,
             "trace pretenuring decisions of HAllocate instructions")
