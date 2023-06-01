@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5071d7f0_8061926b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1575637
+      },
+      "writtenOn": "2023-06-01T14:34:54Z",
+      "side": 1,
+      "message": "I\u0027ve made the suggested changes.",
+      "parentUuid": "c7fe50a3_346e6cac",
+      "revId": "34303d9a252fc2270ed1b372969c157f6560133e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "188e8ec2_4a22daca",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3bc7021_6aa3c993",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1575637
+      },
+      "writtenOn": "2023-06-01T14:34:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "188e8ec2_4a22daca",
+      "revId": "34303d9a252fc2270ed1b372969c157f6560133e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "837a4c9d_1d2e95a9",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-05-31T21:37:59Z",
       "side": 1,
       "message": "Can you remove the #ifdef around this #include, please, since it should be unnecessary now?",
+      "revId": "34303d9a252fc2270ed1b372969c157f6560133e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f229871b_a3eb2c93",
+        "filename": "src/trap-handler/handler-inside-win.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1575637
+      },
+      "writtenOn": "2023-06-01T14:34:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "837a4c9d_1d2e95a9",
       "revId": "34303d9a252fc2270ed1b372969c157f6560133e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c557d39_036aac1e",
+        "filename": "src/trap-handler/trap-handler-simulator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1575637
+      },
+      "writtenOn": "2023-06-01T14:34:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee7c5448_58cfbbd9",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 6
+      },
+      "revId": "34303d9a252fc2270ed1b372969c157f6560133e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42bdc5c0_bfa7ceb5",
@@ -88,6 +166,30 @@
       "writtenOn": "2023-05-31T21:37:59Z",
       "side": 1,
       "message": "Same here: this check and #error can be removed.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 6
+      },
+      "revId": "34303d9a252fc2270ed1b372969c157f6560133e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ea90dcd_1bfc8c1c",
+        "filename": "test/unittests/wasm/trap-handler-simulator-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1575637
+      },
+      "writtenOn": "2023-06-01T14:34:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42bdc5c0_bfa7ceb5",
       "range": {
         "startLine": 16,
         "startChar": 0,
