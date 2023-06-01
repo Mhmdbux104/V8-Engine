@@ -466,7 +466,7 @@ class CFGBuilder : public ZoneObject {
     CollectSuccessorBlocks(branch, successor_blocks,
                            arraysize(successor_blocks));
 
-    BranchHint hint_from_profile = BranchHint::kNone;
+    BranchHintFromProfile hint_from_profile = BranchHintFromProfile::kNone;
     if (const ProfileDataFromFile* profile_data = scheduler_->profile_data()) {
       hint_from_profile =
           profile_data->GetHint(successor_blocks[0]->id().ToSize(),
@@ -475,7 +475,7 @@ class CFGBuilder : public ZoneObject {
 
     // Consider branch hints.
     switch (hint_from_profile) {
-      case BranchHint::kNone:
+      case BranchHintFromProfile::kNone:
         switch (BranchHintOf(branch->op())) {
           case BranchHint::kNone:
             break;
@@ -487,11 +487,31 @@ class CFGBuilder : public ZoneObject {
             break;
         }
         break;
-      case BranchHint::kTrue:
+      case BranchHintFromProfile::kTrue:
         successor_blocks[1]->set_deferred(true);
         break;
-      case BranchHint::kFalse:
+      case BranchHintFromProfile::kFalse:
         successor_blocks[0]->set_deferred(true);
+        break;
+      case BranchHintFromProfile::kLikely_True:
+        switch (BranchHintOf(branch->op())) {
+          case BranchHint::kNone:
+          case BranchHint::kFalse:
+            break;
+          case BranchHint::kTrue:
+            successor_blocks[1]->set_deferred(true);
+            break;
+        }
+        break;
+      case BranchHintFromProfile::kLikely_False:
+        switch (BranchHintOf(branch->op())) {
+          case BranchHint::kNone:
+          case BranchHint::kTrue:
+            break;
+          case BranchHint::kFalse:
+            successor_blocks[0]->set_deferred(true);
+            break;
+        }
         break;
     }
 

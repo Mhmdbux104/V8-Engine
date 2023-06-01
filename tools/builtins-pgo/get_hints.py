@@ -34,10 +34,11 @@ where:
 
 import argparse
 import sys
+from enum import Enum
 
 PARSER = argparse.ArgumentParser(
     description="A script that generates the branch hints for profile-guided \
-                optimization"                             ,
+                optimization",
     epilog="Example:\n\tget_hints.py --min n1 --ratio n2 branches_file log_file output_file\""
 )
 PARSER.add_argument(
@@ -45,14 +46,14 @@ PARSER.add_argument(
     type=int,
     default=1000,
     help="The minimum count at which a basic block will be taken as a valid \
-          destination of a hinted branch decision"                                                  )
+          destination of a hinted branch decision")
 PARSER.add_argument(
     '--ratio',
     type=int,
     default=40,
     help="The ratio at which, when compared to the alternative destination's \
           count,a branch destination's count is considered sufficient to \
-          require a branch hint to be produced"                                               )
+          require a branch hint to be produced")
 PARSER.add_argument(
     'log_file',
     help="The v8.log file produced after running v8 with the \
@@ -67,6 +68,14 @@ ARGS = vars(PARSER.parse_args())
 BLOCK_COUNT_MARKER = "block"
 BRANCH_HINT_MARKER = "block_hint"
 BUILTIN_HASH_MARKER = "builtin_hash"
+
+
+class BranchHintFromProfile(Enum):
+  kNone = 0
+  kFalse = 1
+  kTrue = 2
+  kLikely_False = 3
+  kLikely_True = 4
 
 
 def parse_log_file(log_file):
@@ -117,15 +126,19 @@ def get_branch_hints(block_counts, branches, min_count, threshold_ratio):
         true_block_count = block_counts[builtin_name][true_block_id]
       if false_block_id < len(block_counts[builtin_name]):
         false_block_count = block_counts[builtin_name][false_block_id]
-      hint = -1
-      if (true_block_count >= min_count) and (true_block_count / threshold_ratio
-                                              >= false_block_count):
-        hint = 1
-      elif (false_block_count >= min_count) and (
-          false_block_count / threshold_ratio >= true_block_count):
-        hint = 0
-      if hint >= 0:
-        branch_hints[(builtin_name, true_block_id, false_block_id)] = hint
+      hint = BranchHintFromProfile.kNone
+      if (true_block_count >= min_count):
+        if (true_block_count / threshold_ratio >= false_block_count):
+          hint = BranchHintFromProfile.kTrue
+        elif (true_block_count > false_block_count):
+          hint = BranchHintFromProfile.kLikely_True
+      if (false_block_count >= min_count):
+        if (false_block_count / threshold_ratio >= true_block_count):
+          hint = BranchHintFromProfile.kFalse
+        elif (false_block_count > true_block_count):
+          hint = BranchHintFromProfile.kLikely_False
+      if hint != BranchHintFromProfile.kNone:
+        branch_hints[(builtin_name, true_block_id, false_block_id)] = hint.value
   return branch_hints
 
 
