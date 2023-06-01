@@ -16,6 +16,23 @@
       "message": "PTAL, made only the compiler blocking since the tester takes a long time and it is not needed currently",
       "revId": "08eb7acb8aa802ccbde41cf4c9799395d3c540dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3313364b_7d4e5dde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2023-06-01T12:40:33Z",
+      "side": 1,
+      "message": "still lgtm",
+      "revId": "08eb7acb8aa802ccbde41cf4c9799395d3c540dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
