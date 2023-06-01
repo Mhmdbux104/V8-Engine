@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a67c9ae6_b6abe155",
+        "filename": "src/objects/casting-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-01T08:23:12Z",
+      "side": 1,
+      "message": "How about `HEAP_OBJECT_ORDINARY_TYPE_LIST`?",
+      "parentUuid": "695e8c54_85e23187",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "37dee96573d9a1a2dcd6e026756b89b1d3e6cd22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1355b711_e573054c",
         "filename": "src/objects/tagged.h",
         "patchSetId": 3
