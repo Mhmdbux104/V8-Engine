@@ -63,6 +63,30 @@
       },
       "revId": "da44cec96a37512b8d067d5bfdce914f491f725e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "641122ff_2b6e6fab",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 7262,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-01T12:03:15Z",
+      "side": 1,
+      "message": "I see, this is because we have a type hint for `d`, but VisitForRegisterValue doesn\u0027t read it, so it sets Any. In other words, we \"lose\" the type hint for a variable expression when it is visited.\n\nIn that case, perhaps this logic should be that the type_hint is not set if it is \"any\"? i.e.\n\n```\n  const TypeHint type_hint \u003d accumulator_scope.type_hint();\n  BytecodeRegisterOptimizer* optimizer \u003d builder()-\u003eGetRegisterOptimizer();\n  if (optimizer \u0026\u0026 type_hint !\u003d TypeHint::kAny) {\n    optimizer-\u003eSetTypeHintForAccumulator(type_hint);\n  }\n```\n\nThat way, `type_hint` is `any` when we don\u0027t actually know what it should be, and has some value otherwise (which is DCHECKed to be compatible with the existing type hint).",
+      "parentUuid": "327032b1_69fecc6d",
+      "range": {
+        "startLine": 7258,
+        "startChar": 0,
+        "endLine": 7262,
+        "endChar": 5
+      },
+      "revId": "da44cec96a37512b8d067d5bfdce914f491f725e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
