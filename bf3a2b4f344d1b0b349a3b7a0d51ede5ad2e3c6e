@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89867906_c5d10bc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-01T09:52:42Z",
+      "side": 1,
+      "message": "Usually I\u0027d prefer to have it in 100%-experiment state first and make it blocking thereafter.\n\nAlso not sure about our capacity, can you check that the bot\u0027s shard configs are fast enough? Also, did you talk to the maintainers of this feature, how long we\u0027ll need this bot? We can\u0027t make CQ blocking for every one-off build-time feature...",
+      "revId": "bf3a2b4f344d1b0b349a3b7a0d51ede5ad2e3c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa588a9e_28f6aad0",
