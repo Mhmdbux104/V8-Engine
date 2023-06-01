@@ -109,6 +109,30 @@
       },
       "revId": "618b3bf0c46276970bc5c7f6da191c4d6d09d5dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e4c27a4_5aefe3a9",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-01T11:24:13Z",
+      "side": 1,
+      "message": "I agree with that call. Maybe we could call this out in the comment of `DebugInfoCollection`.",
+      "parentUuid": "7dcd2762_74f418fe",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 36
+      },
+      "revId": "618b3bf0c46276970bc5c7f6da191c4d6d09d5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
