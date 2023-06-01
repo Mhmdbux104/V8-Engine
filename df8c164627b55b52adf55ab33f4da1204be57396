@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8befded_e8fcb773",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-01T08:19:29Z",
+      "side": 1,
+      "message": "Marja, PTAL (simple reland which fixes a DCHECK)",
+      "revId": "df8c164627b55b52adf55ab33f4da1204be57396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
