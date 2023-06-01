@@ -811,7 +811,7 @@ void MaglevAssembler::TruncateDoubleToInt32(Register dst, DoubleRegister src) {
       [](MaglevAssembler* masm, DoubleRegister src, Register dst,
          ZoneLabelRef done) {
         __ MacroAssembler::Push(xzr, src);
-        __ CallBuiltin(Builtin::kDoubleToI);
+        __ CallBuiltin<Builtin::kDoubleToI>();
         __ Ldr(dst.W(), MemOperand(sp, 0));
         DCHECK_EQ(xzr.SizeInBytes(), src.SizeInBytes());
         __ Drop(2);
