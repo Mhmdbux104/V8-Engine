@@ -28,11 +28,8 @@
 #include <windows.h>
 
 #include "src/trap-handler/trap-handler-internal.h"
-#include "src/trap-handler/trap-handler.h"
-
-#ifdef V8_TRAP_HANDLER_VIA_SIMULATOR
 #include "src/trap-handler/trap-handler-simulator.h"
-#endif
+#include "src/trap-handler/trap-handler.h"
 
 namespace v8 {
 namespace internal {
