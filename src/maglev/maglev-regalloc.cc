@@ -27,7 +27,9 @@
 #include "src/maglev/maglev-regalloc-data.h"
 #include "src/zone/zone-containers.h"
 
-#ifdef V8_TARGET_ARCH_ARM64
+#ifdef V8_TARGET_ARCH_ARM
+#include "src/codegen/arm/register-arm.h"
+#elif V8_TARGET_ARCH_ARM64
 #include "src/codegen/arm64/register-arm64.h"
 #elif V8_TARGET_ARCH_X64
 #include "src/codegen/x64/register-x64.h"
@@ -1435,7 +1437,7 @@ void StraightForwardRegisterAllocator::VerifyInputs(NodeBase* node) {
 }
 
 void StraightForwardRegisterAllocator::VerifyRegisterState() {
-#ifdef DEBUG
+#if defined(DEBUG)
   // We shouldn't have any blocked registers by now.
   DCHECK(general_registers_.blocked().is_empty());
   DCHECK(double_registers_.blocked().is_empty());

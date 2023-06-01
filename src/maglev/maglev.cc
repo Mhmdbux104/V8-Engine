@@ -14,7 +14,7 @@ namespace internal {
 
 MaybeHandle<Code> Maglev::Compile(Isolate* isolate, Handle<JSFunction> function,
                                   BytecodeOffset osr_offset) {
-  DCHECK(v8_flags.maglev);
+  DCHECK(maglev::IsMaglevEnabled());
   RCS_SCOPE(isolate, RuntimeCallCounterId::kOptimizeNonConcurrentMaglev);
   std::unique_ptr<maglev::MaglevCompilationInfo> info =
       maglev::MaglevCompilationInfo::New(isolate, function, osr_offset);
