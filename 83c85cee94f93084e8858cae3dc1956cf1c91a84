@@ -22,6 +22,30 @@
       },
       "revId": "83c85cee94f93084e8858cae3dc1956cf1c91a84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66f8c5c9_26cafbe4",
+        "filename": "src/profiler/interpreted-functions-registry.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-06-01T02:36:02Z",
+      "side": 1,
+      "message": "I saw this happening on Windows, ETW does not work on other platforms. It happens quite frequently when running with also the --interpreted-frames-native-stack flag, together with --enable-etw-stack-walking.\n\nWhen there is also a DevTools profiling session running, what can happen is:\n\n1. In the main thread, we are creating a new Code object (generally a copy of the InterpreterEntryTrampoline, because of the --interpreted-frames-native-stack flag).  This causes a call to CodeObjectRegistry::RegisterNewlyAllocatedCodeObject. There, we acquire the CodeObjectRegistry::code_object_registry_mutex_.\n\n2. In a worker thread (the Sampler thread), we are profiling.  We get to Sampler::DoSample(), which suspends the main thread that has just acquired the mutex. https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/libsampler/sampler.cc;l\u003d381;drc\u003d02199fc586b3af08fee6a7b188d731f381cd814c?q\u003dSIGPROF%20-path:(%5E%7C%2F)gen%20path:v8#:~:text\u003dif%20(-,SuspendThread,-(profiled_thread)%20%3D%3D%20kSuspendFailed)\n\n3. Always in the Sampler thread, in TickSample::GetStackSample we iterate on a  StackFrameIteratorForProfiler.\n  We call StackFrameIteratorForProfiler::ComputeStackFrameType()\n \u003d\u003e IsInterpreterFramePc()\n \u003d\u003e Heap::FindCodeForInnerPointer()\n \u003d\u003e ...\n \u003d\u003e Heap::GcSafeTryFindCodeForInnerPointer()\n \u003d\u003e page-\u003eGetCodeObjectRegistry()\n \u003d\u003e GetCodeObjectStartFromInnerAddress(addr) and here we can block on the same code_object_registry_mutex_, if we are hitting the same page.\n\nNow the Sampler thread is blocked and will not have a chance to resume the main thread.\n\nThis depends on ETW tracing only because in practice I saw this deadlock happening only when creating copies of the InterpreterEntryTrampoline, but in general, as long as the Sampler thread acquires some synchronization object after having stopped the main thread, if it is possible that that synchronization object might be acquired by the main thread, then there is a possibility of deadlock.\n\nAs far as I have understood, the only case where the Sampler thread can acquire a mutex shared with some code running in the main thread is in StackFrameIteratorForProfiler::ComputeStackFrameType() when checking if the pc belongs to an InterpreterEntryTrampoline, calling IsInterpreterFramePc() https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/execution/frames.cc;drc\u003d66941d1f0cfe9155b400aef887fe39a403c1f518;l\u003d281\n\nLooking at IsInterpreterFramePc, https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/execution/frames.cc;bpv\u003d1;bpt\u003d1;l\u003d281?gsn\u003dIsInterpreterFramePc\u0026gs\u003dKYTHE%3A%2F%2FKrYCCpgBa3l0aGU6Ly9jaHJvbWl1bS5nb29nbGVzb3VyY2UuY29tL2NvZGVzZWFyY2gvY2hyb21pdW0vc3JjLy9tYWluP2xhbmc9YyUyQiUyQj9wYXRoPXY4L3NyYy9leGVjdXRpb24vZnJhbWVzLmNjIy1Dd2psbmpPU3ppQzZyRXpKcDNwaFlJQWwzaFV3TmdOV3BheUluYkpBeXcKmAFreXRoZTovL2Nocm9taXVtLmdvb2dsZXNvdXJjZS5jb20vY29kZXNlYXJjaC9jaHJvbWl1bS9zcmMvL21haW4_bGFuZz1jJTJCJTJCP3BhdGg9djgvc3JjL2V4ZWN1dGlvbi9mcmFtZXMuY2MjZEdJRTRiVEN2THQzc0N0Q2FINUx0MlVtZjI3OU5fZmpVbDVZcUE3aXRUaw%3D%3D,\nit detects right away if the pc belongs to the \"default\" InterpreterEntryTrampoline builtin, but if the flag --interpreted-frames-native-stack is set it also has to check whether the pc belongs to a copy of the InterpreterEntryTrampoline.\n\nThis is what ties the problem to ETW.",
+      "parentUuid": "955305d0_0a01d843",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 58
+      },
+      "revId": "83c85cee94f93084e8858cae3dc1956cf1c91a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
