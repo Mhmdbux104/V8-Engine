@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c9dc7cb_ead6022b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-01T11:43:31Z",
+      "side": 1,
+      "message": "Nice! I haven\u0027t looked at the ZoneVector changes yet, but here are some comments already.",
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5f9603e_8fc05df4",
@@ -31,6 +48,47 @@
       "writtenOn": "2023-05-31T16:34:44Z",
       "side": 1,
       "message": "Just documented what we discovered during the refactoring.",
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b7015a_e3662ebd",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-01T11:43:31Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "a5f9603e_8fc05df4",
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5102c29d_d693c82e",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-01T11:43:31Z",
+      "side": 1,
+      "message": "No need for parenthesis here because of the operators precedence",
+      "range": {
+        "startLine": 450,
+        "startChar": 9,
+        "endLine": 450,
+        "endChar": 41
+      },
       "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +112,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32ad995d_63fb2b35",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-01T11:43:31Z",
+      "side": 1,
+      "message": "The `(begin, end)` view would be strictly better AFAICT. There are two places where we do insertions:\n- When we build the live ranges, and at this point the top-level ranges haven\u0027t been split yet, so both approaches would be inserting into a vector of the same size\n- When we merge two consecutive ranges in the `MaybeUndePreviousSplit` optimization, and with the `(begin, end)` view, that would just be a O(1) merge of the two views, where you currently have to copy one vector into the other",
+      "parentUuid": "b5fdf79c_7cbe1213",
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b390c3f4_35dd471b",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-01T11:43:31Z",
+      "side": 1,
+      "message": "Let\u0027s use `operator[]`, unless there is a good reason to have the bounds check in release mode.\nFor debug mode, `operator[]` already has an assert, so the DCHECK above is redundant.",
+      "range": {
+        "startLine": 618,
+        "startChar": 0,
+        "endLine": 620,
+        "endChar": 0
+      },
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31e1cf6b_98585cc9",
         "filename": "src/compiler/backend/register-allocator.h",
         "patchSetId": 5
@@ -65,6 +164,24 @@
       "writtenOn": "2023-05-31T16:34:44Z",
       "side": 1,
       "message": "I stored both the `current_hint_position` and `last_processed_use` as an index instead of a pointer, such that they are not as brittle on reallocation of the `positions_` vector.",
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "147a8630_425cfa7f",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-01T11:43:31Z",
+      "side": 1,
+      "message": "Do you think these cached values are still needed after your change?\nIt was meant to prevent repeated iterations over the linked list, but this has been completely replaced with binary searches over the vectors now (`lower_bound` and `upper_bound`).",
+      "parentUuid": "31e1cf6b_98585cc9",
       "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
