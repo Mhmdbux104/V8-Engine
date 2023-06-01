@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f62c093b_683f872f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-01T11:14:28Z",
+      "side": 1,
+      "message": "lgtm % question.\n\nI really like how much cleaner the interaction with the DebugInfoCollection is in debug.cc, great job!",
+      "revId": "618b3bf0c46276970bc5c7f6da191c4d6d09d5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9620e00c_e34efe01",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-01T11:14:28Z",
+      "side": 1,
+      "message": "alternatively `list_.back()` if you prefer.",
+      "range": {
+        "startLine": 513,
+        "startChar": 17,
+        "endLine": 513,
+        "endChar": 40
+      },
+      "revId": "618b3bf0c46276970bc5c7f6da191c4d6d09d5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a877cc2_833adaca",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-01T11:14:28Z",
+      "side": 1,
+      "message": "Nice refactoring, I like it a lot!",
+      "range": {
+        "startLine": 180,
+        "startChar": 6,
+        "endLine": 180,
+        "endChar": 25
+      },
+      "revId": "618b3bf0c46276970bc5c7f6da191c4d6d09d5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89df4a67_be8380d6",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-01T11:14:28Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with the characteristics, the `DebugInfoCollection::Iterator` is faster then `IdentityMap::Iterator`? Or `IdentityMap::Iterator` doesn\u0027t allow deletion-during-iteration?\n\nAFAICT we don\u0027t really require indexed access into the std::vector.",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 36
+      },
+      "revId": "618b3bf0c46276970bc5c7f6da191c4d6d09d5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
