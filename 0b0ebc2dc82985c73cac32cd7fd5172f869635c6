@@ -16,6 +16,29 @@
       "message": "PTAL :)",
       "revId": "0b0ebc2dc82985c73cac32cd7fd5172f869635c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5154596_0e8dcadf",
+        "filename": "src/compiler/turboshaft/operation-matching.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-06-01T08:56:05Z",
+      "side": 1,
+      "message": "This is only valid if we have 31bit Smis. This is effectively a selective early lowering of `UntagSmi`. Maybe we should add `MachineOptimizationReducer` after `TagUntagLoweringReducer`?",
+      "range": {
+        "startLine": 328,
+        "startChar": 6,
+        "endLine": 330,
+        "endChar": 18
+      },
+      "revId": "0b0ebc2dc82985c73cac32cd7fd5172f869635c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
