@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75fba6d0_50bc8293",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-01T10:40:32Z",
+      "side": 1,
+      "message": "PTAL! Just a copy from `CodeGenerator::AssembleArchTableSwitch`.",
+      "revId": "dc951104cb8dedbad9375ab2cdd04f8369c58ebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
