@@ -101,6 +101,9 @@ class V8_EXPORT_PRIVATE Graph final : public NON_EXPORTED_BASE(ZoneObject) {
   void RecordSimdStore(Node* store);
   ZoneVector<Node*> const& GetSimdStoreNodes();
 
+  void RecordSafeUint32toUint64(Node* node);
+  ZoneSet<NodeId> const& GetSafeUint32toUint64();
+
  private:
   friend class NodeMarkerBase;
 
@@ -114,8 +117,9 @@ class V8_EXPORT_PRIVATE Graph final : public NON_EXPORTED_BASE(ZoneObject) {
   ZoneVector<GraphDecorator*> decorators_;
   bool has_simd_;
   ZoneVector<Node*> simd_stores_;
+  // Hold nodes with opcode ChangeUint32ToUint64, and the input is known 32-bit.
+  ZoneSet<NodeId> safe_uint32_to_uint64_;
 };
-
 
 // A graph decorator can be used to add behavior to the creation of nodes
 // in a graph.
