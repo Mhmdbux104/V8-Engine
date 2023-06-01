@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73f1a947_546c0356",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2939,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-01T14:19:25Z",
+      "side": 1,
+      "message": "the add only happens if value \u003c num labels. Check the lo at the end.\nSo the branch to fall through happens later.",
+      "parentUuid": "5fcf8141_50d6dde9",
+      "range": {
+        "startLine": 2938,
+        "startChar": 2,
+        "endLine": 2939,
+        "endChar": 34
+      },
+      "revId": "905f2291b83a72cf6199883ebccb54e4cd385c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b697cef_4d6ab6e7",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-01T13:55:42Z",
       "side": 1,
       "message": "why `+2`?",
+      "range": {
+        "startLine": 2942,
+        "startChar": 31,
+        "endLine": 2942,
+        "endChar": 34
+      },
+      "revId": "905f2291b83a72cf6199883ebccb54e4cd385c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b9691ac_069afa84",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2942,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-01T14:19:25Z",
+      "side": 1,
+      "message": "honestly idk why 2, I copied from CodeGenerator.\nwe have num_labels + 1 (the fall through) labels.\nI guess we need to have an extra for the start of the const pool. not sure.",
+      "parentUuid": "4b697cef_4d6ab6e7",
       "range": {
         "startLine": 2942,
         "startChar": 31,
