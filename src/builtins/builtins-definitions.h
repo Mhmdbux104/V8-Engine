@@ -18,7 +18,7 @@ namespace internal {
 // TFJ: Builtin in Turbofan, with JS linkage (callable as Javascript function).
 //      Args: name, arguments count, explicit argument names...
 // TFS: Builtin in Turbofan, with CodeStub linkage.
-//      Args: name, explicit argument names...
+//      Args: name, needs context, explicit argument names...
 // TFC: Builtin in Turbofan, with CodeStub linkage and custom descriptor.
 //      Args: name, interface descriptor
 // TFH: Handlers in Turbofan, with CodeStub linkage.
@@ -144,7 +144,7 @@ namespace internal {
   ASM(JSConstructStubGeneric, ConstructStub)                                   \
   ASM(JSBuiltinsConstructStub, ConstructStub)                                  \
   TFC(FastNewObject, FastNewObject)                                            \
-  TFS(FastNewClosure, kSharedFunctionInfo, kFeedbackCell)                      \
+  TFS(FastNewClosure, true, kSharedFunctionInfo, kFeedbackCell)                \
   /* ES6 section 9.5.14 [[Construct]] ( argumentsList, newTarget) */           \
   TFC(ConstructProxy, JSTrampoline)                                            \
                                                                                \
@@ -169,7 +169,7 @@ namespace internal {
   TFC(StringSubstring, StringSubstring)                                        \
                                                                                \
   /* OrderedHashTable helpers */                                               \
-  TFS(OrderedHashTableHealIndex, kTable, kIndex)                               \
+  TFS(OrderedHashTableHealIndex, true, kTable, kIndex)                         \
                                                                                \
   /* Interpreter */                                                            \
   /* InterpreterEntryTrampoline dispatches to the interpreter to run a */      \
@@ -249,7 +249,7 @@ namespace internal {
   TFC(NewHeapNumber, NewHeapNumber)                                            \
                                                                                \
   /* TurboFan support builtins */                                              \
-  TFS(CopyFastSmiOrObjectElements, kObject)                                    \
+  TFS(CopyFastSmiOrObjectElements, false, kObject)                             \
   TFC(GrowFastDoubleElements, GrowArrayElements)                               \
   TFC(GrowFastSmiOrObjectElements, GrowArrayElements)                          \
                                                                                \
@@ -308,16 +308,16 @@ namespace internal {
   TFH(HasIndexedInterceptorIC, LoadWithVector)                                 \
                                                                                \
   /* Microtask helpers */                                                      \
-  TFS(EnqueueMicrotask, kMicrotask)                                            \
+  TFS(EnqueueMicrotask, true, kMicrotask)                                      \
   ASM(RunMicrotasksTrampoline, RunMicrotasksEntry)                             \
   TFC(RunMicrotasks, RunMicrotasks)                                            \
                                                                                \
   /* Object property helpers */                                                \
-  TFS(HasProperty, kObject, kKey)                                              \
-  TFS(DeleteProperty, kObject, kKey, kLanguageMode)                            \
+  TFS(HasProperty, true, kObject, kKey)                                        \
+  TFS(DeleteProperty, true, kObject, kKey, kLanguageMode)                      \
   /* ES #sec-copydataproperties */                                             \
-  TFS(CopyDataProperties, kTarget, kSource)                                    \
-  TFS(SetDataProperties, kTarget, kSource)                                     \
+  TFS(CopyDataProperties, true, kTarget, kSource)                              \
+  TFS(SetDataProperties, true, kTarget, kSource)                               \
   TFC(CopyDataPropertiesWithExcludedPropertiesOnStack,                         \
       CopyDataPropertiesWithExcludedPropertiesOnStack)                         \
   TFC(CopyDataPropertiesWithExcludedProperties,                                \
@@ -375,20 +375,21 @@ namespace internal {
   /* ES6 #sec-array.prototype.fill */                                          \
   CPP(ArrayPrototypeFill)                                                      \
   /* ES7 #sec-array.prototype.includes */                                      \
-  TFS(ArrayIncludesSmi, kElements, kSearchElement, kLength, kFromIndex)        \
-  TFS(ArrayIncludesSmiOrObject, kElements, kSearchElement, kLength,            \
+  TFS(ArrayIncludesSmi, true, kElements, kSearchElement, kLength, kFromIndex)  \
+  TFS(ArrayIncludesSmiOrObject, true, kElements, kSearchElement, kLength,      \
       kFromIndex)                                                              \
-  TFS(ArrayIncludesPackedDoubles, kElements, kSearchElement, kLength,          \
+  TFS(ArrayIncludesPackedDoubles, true, kElements, kSearchElement, kLength,    \
       kFromIndex)                                                              \
-  TFS(ArrayIncludesHoleyDoubles, kElements, kSearchElement, kLength,           \
+  TFS(ArrayIncludesHoleyDoubles, true, kElements, kSearchElement, kLength,     \
       kFromIndex)                                                              \
   TFJ(ArrayIncludes, kDontAdaptArgumentsSentinel)                              \
   /* ES6 #sec-array.prototype.indexof */                                       \
-  TFS(ArrayIndexOfSmi, kElements, kSearchElement, kLength, kFromIndex)         \
-  TFS(ArrayIndexOfSmiOrObject, kElements, kSearchElement, kLength, kFromIndex) \
-  TFS(ArrayIndexOfPackedDoubles, kElements, kSearchElement, kLength,           \
+  TFS(ArrayIndexOfSmi, true, kElements, kSearchElement, kLength, kFromIndex)   \
+  TFS(ArrayIndexOfSmiOrObject, true, kElements, kSearchElement, kLength,       \
       kFromIndex)                                                              \
-  TFS(ArrayIndexOfHoleyDoubles, kElements, kSearchElement, kLength,            \
+  TFS(ArrayIndexOfPackedDoubles, true, kElements, kSearchElement, kLength,     \
+      kFromIndex)                                                              \
+  TFS(ArrayIndexOfHoleyDoubles, true, kElements, kSearchElement, kLength,      \
       kFromIndex)                                                              \
   TFJ(ArrayIndexOf, kDontAdaptArgumentsSentinel)                               \
   /* ES6 #sec-array.prototype.pop */                                           \
@@ -406,9 +407,9 @@ namespace internal {
   CPP(ArrayUnshift)                                                            \
   CPP(ArrayFromAsync)                                                          \
   /* Support for Array.from and other array-copying idioms */                  \
-  TFS(CloneFastJSArray, kSource)                                               \
-  TFS(CloneFastJSArrayFillingHoles, kSource)                                   \
-  TFS(ExtractFastJSArray, kSource, kBegin, kCount)                             \
+  TFS(CloneFastJSArray, true, kSource)                                         \
+  TFS(CloneFastJSArrayFillingHoles, true, kSource)                             \
+  TFS(ExtractFastJSArray, true, kSource, kBegin, kCount)                       \
   /* ES6 #sec-array.prototype.entries */                                       \
   TFJ(ArrayPrototypeEntries, kJSArgcReceiverSlots, kReceiver)                  \
   /* ES6 #sec-array.prototype.keys */                                          \
@@ -418,8 +419,8 @@ namespace internal {
   /* ES6 #sec-%arrayiteratorprototype%.next */                                 \
   TFJ(ArrayIteratorPrototypeNext, kJSArgcReceiverSlots, kReceiver)             \
   /* https://tc39.github.io/proposal-flatMap/#sec-FlattenIntoArray */          \
-  TFS(FlattenIntoArray, kTarget, kSource, kSourceLength, kStart, kDepth)       \
-  TFS(FlatMapIntoArray, kTarget, kSource, kSourceLength, kStart, kDepth,       \
+  TFS(FlattenIntoArray, true, kTarget, kSource, kSourceLength, kStart, kDepth) \
+  TFS(FlatMapIntoArray, true, kTarget, kSource, kSourceLength, kStart, kDepth, \
       kMapperFunction, kThisArg)                                               \
   /* https://tc39.github.io/proposal-flatMap/#sec-Array.prototype.flat */      \
   TFJ(ArrayPrototypeFlat, kDontAdaptArgumentsSentinel)                         \
@@ -438,12 +439,12 @@ namespace internal {
   CPP(ArrayBufferPrototypeTransferToFixedLength)                               \
                                                                                \
   /* AsyncFunction */                                                          \
-  TFS(AsyncFunctionEnter, kClosure, kReceiver)                                 \
-  TFS(AsyncFunctionReject, kAsyncFunctionObject, kReason)                      \
-  TFS(AsyncFunctionResolve, kAsyncFunctionObject, kValue)                      \
+  TFS(AsyncFunctionEnter, true, kClosure, kReceiver)                           \
+  TFS(AsyncFunctionReject, true, kAsyncFunctionObject, kReason)                \
+  TFS(AsyncFunctionResolve, true, kAsyncFunctionObject, kValue)                \
   TFC(AsyncFunctionLazyDeoptContinuation, AsyncFunctionStackParameter)         \
-  TFS(AsyncFunctionAwaitCaught, kAsyncFunctionObject, kValue)                  \
-  TFS(AsyncFunctionAwaitUncaught, kAsyncFunctionObject, kValue)                \
+  TFS(AsyncFunctionAwaitCaught, true, kAsyncFunctionObject, kValue)            \
+  TFS(AsyncFunctionAwaitUncaught, true, kAsyncFunctionObject, kValue)          \
   TFJ(AsyncFunctionAwaitRejectClosure, kJSArgcReceiverSlots + 1, kReceiver,    \
       kSentError)                                                              \
   TFJ(AsyncFunctionAwaitResolveClosure, kJSArgcReceiverSlots + 1, kReceiver,   \
@@ -594,10 +595,10 @@ namespace internal {
   CPP(FunctionPrototypeToString)                                               \
                                                                                \
   /* Belongs to Objects but is a dependency of GeneratorPrototypeResume */     \
-  TFS(CreateIterResultObject, kValue, kDone)                                   \
+  TFS(CreateIterResultObject, true, kValue, kDone)                             \
                                                                                \
   /* Generator and Async */                                                    \
-  TFS(CreateGeneratorObject, kClosure, kReceiver)                              \
+  TFS(CreateGeneratorObject, true, kClosure, kReceiver)                        \
   CPP(GeneratorFunctionConstructor)                                            \
   /* ES6 #sec-generator.prototype.next */                                      \
   TFJ(GeneratorPrototypeNext, kDontAdaptArgumentsSentinel)                     \
@@ -690,18 +691,18 @@ namespace internal {
                                                                                \
   /* IterableToList */                                                         \
   /* ES #sec-iterabletolist */                                                 \
-  TFS(IterableToList, kIterable, kIteratorFn)                                  \
-  TFS(IterableToFixedArray, kIterable, kIteratorFn)                            \
-  TFS(IterableToListWithSymbolLookup, kIterable)                               \
-  TFS(IterableToFixedArrayWithSymbolLookupSlow, kIterable)                     \
-  TFS(IterableToListMayPreserveHoles, kIterable, kIteratorFn)                  \
-  IF_WASM(TFS, IterableToFixedArrayForWasm, kIterable, kExpectedLength)        \
+  TFS(IterableToList, true, kIterable, kIteratorFn)                            \
+  TFS(IterableToFixedArray, true, kIterable, kIteratorFn)                      \
+  TFS(IterableToListWithSymbolLookup, true, kIterable)                         \
+  TFS(IterableToFixedArrayWithSymbolLookupSlow, true, kIterable)               \
+  TFS(IterableToListMayPreserveHoles, true, kIterable, kIteratorFn)            \
+  IF_WASM(TFS, IterableToFixedArrayForWasm, true, kIterable, kExpectedLength)  \
                                                                                \
   /* #sec-createstringlistfromiterable */                                      \
-  TFS(StringListFromIterable, kIterable)                                       \
+  TFS(StringListFromIterable, true, kIterable)                                 \
                                                                                \
   /* Map */                                                                    \
-  TFS(FindOrderedHashMapEntry, kTable, kKey)                                   \
+  TFS(FindOrderedHashMapEntry, true, kTable, kKey)                             \
   TFJ(MapConstructor, kDontAdaptArgumentsSentinel)                             \
   TFJ(MapPrototypeSet, kJSArgcReceiverSlots + 2, kReceiver, kKey, kValue)      \
   TFJ(MapPrototypeDelete, kJSArgcReceiverSlots + 1, kReceiver, kKey)           \
@@ -720,7 +721,7 @@ namespace internal {
   TFJ(MapPrototypeValues, kJSArgcReceiverSlots, kReceiver)                     \
   /* ES #sec-%mapiteratorprototype%.next */                                    \
   TFJ(MapIteratorPrototypeNext, kJSArgcReceiverSlots, kReceiver)               \
-  TFS(MapIteratorToList, kSource)                                              \
+  TFS(MapIteratorToList, true, kSource)                                        \
                                                                                \
   /* ES #sec-number-constructor */                                             \
   CPP(NumberPrototypeToExponential)                                            \
@@ -825,7 +826,7 @@ namespace internal {
   CPP(ObjectPrototypeGetProto)                                                 \
   CPP(ObjectPrototypeSetProto)                                                 \
   CPP(ObjectSeal)                                                              \
-  TFS(ObjectToString, kReceiver)                                               \
+  TFS(ObjectToString, true, kReceiver)                                         \
   TFJ(ObjectValues, kJSArgcReceiverSlots + 1, kReceiver, kObject)              \
                                                                                \
   /* instanceof */                                                             \
@@ -835,9 +836,9 @@ namespace internal {
   TFC(InstanceOf_Baseline, Compare_Baseline)                                   \
                                                                                \
   /* for-in */                                                                 \
-  TFS(ForInEnumerate, kReceiver)                                               \
+  TFS(ForInEnumerate, true, kReceiver)                                         \
   TFC(ForInPrepare, ForInPrepare)                                              \
-  TFS(ForInFilter, kKey, kObject)                                              \
+  TFS(ForInFilter, true, kKey, kObject)                                        \
                                                                                \
   /* Reflect */                                                                \
   ASM(ReflectApply, JSTrampoline)                                              \
@@ -871,13 +872,13 @@ namespace internal {
   CPP(RegExpRightContextGetter)                                                \
                                                                                \
   /* RegExp helpers */                                                         \
-  TFS(RegExpExecAtom, kRegExp, kString, kLastIndex, kMatchInfo)                \
-  TFS(RegExpExecInternal, kRegExp, kString, kLastIndex, kMatchInfo)            \
+  TFS(RegExpExecAtom, true, kRegExp, kString, kLastIndex, kMatchInfo)          \
+  TFS(RegExpExecInternal, true, kRegExp, kString, kLastIndex, kMatchInfo)      \
   ASM(RegExpInterpreterTrampoline, CCall)                                      \
   ASM(RegExpExperimentalTrampoline, CCall)                                     \
                                                                                \
   /* Set */                                                                    \
-  TFS(FindOrderedHashSetEntry, kTable, kKey)                                   \
+  TFS(FindOrderedHashSetEntry, true, kTable, kKey)                             \
   TFJ(SetConstructor, kDontAdaptArgumentsSentinel)                             \
   TFJ(SetPrototypeHas, kJSArgcReceiverSlots + 1, kReceiver, kKey)              \
   TFJ(SetPrototypeAdd, kJSArgcReceiverSlots + 1, kReceiver, kKey)              \
@@ -893,11 +894,12 @@ namespace internal {
   TFJ(SetPrototypeValues, kJSArgcReceiverSlots, kReceiver)                     \
   /* ES #sec-%setiteratorprototype%.next */                                    \
   TFJ(SetIteratorPrototypeNext, kJSArgcReceiverSlots, kReceiver)               \
-  TFS(SetOrSetIteratorToList, kSource)                                         \
+  TFS(SetOrSetIteratorToList, true, kSource)                                   \
                                                                                \
   /* ShadowRealm */                                                            \
   CPP(ShadowRealmConstructor)                                                  \
-  TFS(ShadowRealmGetWrappedValue, kCreationContext, kTargetContext, kValue)    \
+  TFS(ShadowRealmGetWrappedValue, true, kCreationContext, kTargetContext,      \
+      kValue)                                                                  \
   CPP(ShadowRealmPrototypeEvaluate)                                            \
   TFJ(ShadowRealmPrototypeImportValue, kJSArgcReceiverSlots + 2, kReceiver,    \
       kSpecifier, kExportName)                                                 \
@@ -1002,7 +1004,7 @@ namespace internal {
                                                                                \
   /* WeakMap */                                                                \
   TFJ(WeakMapConstructor, kDontAdaptArgumentsSentinel)                         \
-  TFS(WeakMapLookupHashIndex, kTable, kKey)                                    \
+  TFS(WeakMapLookupHashIndex, true, kTable, kKey)                              \
   TFJ(WeakMapGet, kJSArgcReceiverSlots + 1, kReceiver, kKey)                   \
   TFJ(WeakMapPrototypeHas, kJSArgcReceiverSlots + 1, kReceiver, kKey)          \
   TFJ(WeakMapPrototypeSet, kJSArgcReceiverSlots + 2, kReceiver, kKey, kValue)  \
@@ -1015,8 +1017,8 @@ namespace internal {
   TFJ(WeakSetPrototypeDelete, kJSArgcReceiverSlots + 1, kReceiver, kValue)     \
                                                                                \
   /* WeakSet / WeakMap Helpers */                                              \
-  TFS(WeakCollectionDelete, kCollection, kKey)                                 \
-  TFS(WeakCollectionSet, kCollection, kKey, kValue)                            \
+  TFS(WeakCollectionDelete, true, kCollection, kKey)                           \
+  TFS(WeakCollectionSet, true, kCollection, kKey, kValue)                      \
                                                                                \
   /* JS Structs and friends */                                                 \
   CPP(SharedSpaceJSObjectHasInstance)                                          \
@@ -1036,11 +1038,11 @@ namespace internal {
                                                                                \
   /* AsyncGenerator */                                                         \
                                                                                \
-  TFS(AsyncGeneratorResolve, kGenerator, kValue, kDone)                        \
-  TFS(AsyncGeneratorReject, kGenerator, kValue)                                \
-  TFS(AsyncGeneratorYieldWithAwait, kGenerator, kValue, kIsCaught)             \
-  TFS(AsyncGeneratorReturn, kGenerator, kValue, kIsCaught)                     \
-  TFS(AsyncGeneratorResumeNext, kGenerator)                                    \
+  TFS(AsyncGeneratorResolve, true, kGenerator, kValue, kDone)                  \
+  TFS(AsyncGeneratorReject, true, kGenerator, kValue)                          \
+  TFS(AsyncGeneratorYieldWithAwait, true, kGenerator, kValue, kIsCaught)       \
+  TFS(AsyncGeneratorReturn, true, kGenerator, kValue, kIsCaught)               \
+  TFS(AsyncGeneratorResumeNext, true, kGenerator)                              \
                                                                                \
   /* AsyncGeneratorFunction( p1, p2, ... pn, body ) */                         \
   /* proposal-async-iteration/#sec-asyncgeneratorfunction-constructor */       \
@@ -1057,8 +1059,8 @@ namespace internal {
                                                                                \
   /* Await (proposal-async-iteration/#await), with resume behaviour */         \
   /* specific to Async Generators. Internal / Not exposed to JS code. */       \
-  TFS(AsyncGeneratorAwaitCaught, kAsyncGeneratorObject, kValue)                \
-  TFS(AsyncGeneratorAwaitUncaught, kAsyncGeneratorObject, kValue)              \
+  TFS(AsyncGeneratorAwaitCaught, true, kAsyncGeneratorObject, kValue)          \
+  TFS(AsyncGeneratorAwaitUncaught, true, kAsyncGeneratorObject, kValue)        \
   TFJ(AsyncGeneratorAwaitResolveClosure, kJSArgcReceiverSlots + 1, kReceiver,  \
       kValue)                                                                  \
   TFJ(AsyncGeneratorAwaitRejectClosure, kJSArgcReceiverSlots + 1, kReceiver,   \
@@ -1095,21 +1097,21 @@ namespace internal {
   ASM(DirectCEntry, CEntryDummy)                                               \
                                                                                \
   /* String helpers */                                                         \
-  TFS(StringAdd_CheckNone, kLeft, kRight)                                      \
-  TFS(SubString, kString, kFrom, kTo)                                          \
+  TFS(StringAdd_CheckNone, true, kLeft, kRight)                                \
+  TFS(SubString, true, kString, kFrom, kTo)                                    \
                                                                                \
   /* Miscellaneous */                                                          \
   ASM(DoubleToI, Void)                                                         \
   TFC(GetProperty, GetProperty)                                                \
-  TFS(GetPropertyWithReceiver, kObject, kKey, kReceiver, kOnNonExistent)       \
-  TFS(SetProperty, kReceiver, kKey, kValue)                                    \
-  TFS(CreateDataProperty, kReceiver, kKey, kValue)                             \
-  TFS(GetOwnPropertyDescriptor, kReceiver, kKey)                               \
+  TFS(GetPropertyWithReceiver, true, kObject, kKey, kReceiver, kOnNonExistent) \
+  TFS(SetProperty, true, kReceiver, kKey, kValue)                              \
+  TFS(CreateDataProperty, true, kReceiver, kKey, kValue)                       \
+  TFS(GetOwnPropertyDescriptor, true, kReceiver, kKey)                         \
   ASM(MemCopyUint8Uint8, CCall)                                                \
   ASM(MemMove, CCall)                                                          \
   TFC(FindNonDefaultConstructorOrConstruct,                                    \
       FindNonDefaultConstructorOrConstruct)                                    \
-  TFS(OrdinaryGetOwnPropertyDescriptor, kReceiver, kKey)                       \
+  TFS(OrdinaryGetOwnPropertyDescriptor, true, kReceiver, kKey)                 \
                                                                                \
   /* Trace */                                                                  \
   CPP(IsTraceCategoryEnabled)                                                  \
@@ -1905,7 +1907,7 @@ namespace internal {
   TFJ(StringPrototypeToLowerCaseIntl, kJSArgcReceiverSlots, kReceiver) \
   /* ES #sec-string.prototype.touppercase */                           \
   CPP(StringPrototypeToUpperCaseIntl)                                  \
-  TFS(StringToLowerCaseIntl, kString)                                  \
+  TFS(StringToLowerCaseIntl, true, kString)                            \
                                                                        \
   /* Temporal */                                                       \
   /* Temporal #sec-temporal.calendar.prototype.era */                  \
