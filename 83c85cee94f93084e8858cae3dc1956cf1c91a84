@@ -46,6 +46,30 @@
       },
       "revId": "83c85cee94f93084e8858cae3dc1956cf1c91a84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a5dd4b_2514ef44",
+        "filename": "src/profiler/interpreted-functions-registry.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-06-01T14:31:25Z",
+      "side": 1,
+      "message": "Ok, seems like my main assumption was wrong: signals can be handled by *any* thread. Which makes this issue also possible on linux it (at least I can repro it).\n\nI was under the impression that we handle the SIGPROF interrupt in the very same thread that is being interrupted. Which in turn would make the RecursiveMutex work as intended.",
+      "parentUuid": "66f8c5c9_26cafbe4",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 58
+      },
+      "revId": "83c85cee94f93084e8858cae3dc1956cf1c91a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
