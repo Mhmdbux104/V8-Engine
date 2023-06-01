@@ -25,6 +25,9 @@ namespace internal {
 // - CodePageMemoryModificationScopeForPerf:
 //     A scope to mark places where we switch permissions more broadly for
 //     performance reasons.
+// - CodePageMemoryModificationScopeForZapping:
+//     A scope only used for code zapping and thus won't be enabled in release
+//     builds.
 // - wasm::CodeSpaceWriteScope:
 //     Allows access to Wasm code
 //
