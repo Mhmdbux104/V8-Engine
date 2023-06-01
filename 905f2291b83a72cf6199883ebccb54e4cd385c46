@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c26229_f11714f7",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2939,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-06-01T14:44:29Z",
+      "side": 1,
+      "message": "Ah yeah thanks vor clarifying.",
+      "parentUuid": "73f1a947_546c0356",
+      "range": {
+        "startLine": 2938,
+        "startChar": 2,
+        "endLine": 2939,
+        "endChar": 34
+      },
+      "revId": "905f2291b83a72cf6199883ebccb54e4cd385c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b697cef_4d6ab6e7",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "honestly idk why 2, I copied from CodeGenerator.\nwe have num_labels + 1 (the fall through) labels.\nI guess we need to have an extra for the start of the const pool. not sure.",
       "parentUuid": "4b697cef_4d6ab6e7",
+      "range": {
+        "startLine": 2942,
+        "startChar": 31,
+        "endLine": 2942,
+        "endChar": 34
+      },
+      "revId": "905f2291b83a72cf6199883ebccb54e4cd385c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "787ccc70_1d8b7380",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2942,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-06-01T14:44:29Z",
+      "side": 1,
+      "message": "Could be that it is +1 for the fallthrough and +1 for the `add`.. Would be nice to clarify and add a comment though.\nAlso we have similar code also in `BaselineAssembler`, blocking constant pool only for `num_labels` instructions. If your assumption is correct, then the code there might be wrong.",
+      "parentUuid": "1b9691ac_069afa84",
       "range": {
         "startLine": 2942,
         "startChar": 31,
