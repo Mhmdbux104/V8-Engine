@@ -290,27 +290,25 @@ bool IsInterpreterFramePc(Isolate* isolate, Address pc,
        builtin == Builtin::kBaselineOrInterpreterEnterAtBytecode ||
        builtin == Builtin::kBaselineOrInterpreterEnterAtNextBytecode)) {
     return true;
-  } else if (v8_flags.interpreted_frames_native_stack) {
-    intptr_t marker = Memory<intptr_t>(
-        state->fp + CommonFrameConstants::kContextOrFrameTypeOffset);
-    MSAN_MEMORY_IS_INITIALIZED(
-        state->fp + StandardFrameConstants::kFunctionOffset,
-        kSystemPointerSize);
-    Object maybe_function = Object(
-        Memory<Address>(state->fp + StandardFrameConstants::kFunctionOffset));
-    // There's no need to run a full ContainsSlow if we know the frame can't be
-    // an InterpretedFrame,  so we do these fast checks first
-    if (StackFrame::IsTypeMarker(marker) || maybe_function.IsSmi()) {
-      return false;
-    } else if (!isolate->heap()->InSpaceSlow(pc, CODE_SPACE)) {
-      return false;
-    }
-    Code interpreter_entry_trampoline =
-        isolate->heap()->FindCodeForInnerPointer(pc);
-    return interpreter_entry_trampoline.is_interpreter_trampoline_builtin();
-  } else {
+  }
+  if (!v8_flags.interpreted_frames_native_stack) {
     return false;
   }
+  intptr_t marker = Memory<intptr_t>(
+      state->fp + CommonFrameConstants::kContextOrFrameTypeOffset);
+  MSAN_MEMORY_IS_INITIALIZED(
+      state->fp + StandardFrameConstants::kFunctionOffset, kSystemPointerSize);
+  Object maybe_function = Object(
+      Memory<Address>(state->fp + StandardFrameConstants::kFunctionOffset));
+  // There's no need to run a full ContainsSlow if we know the frame can't be
+  // an InterpretedFrame,  so we do these fast checks first
+  if (StackFrame::IsTypeMarker(marker) || !maybe_function.IsJSFunction()) {
+    return false;
+  } else if (!isolate->heap()->InSpaceSlow(pc, CODE_SPACE)) {
+    return false;
+  }
+  Code interpreter_entry_trampoline = JSFunction::cast(maybe_function).code();
+  return interpreter_entry_trampoline.is_interpreter_trampoline_builtin();
 }
 
 }  // namespace
