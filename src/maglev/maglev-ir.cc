@@ -10,6 +10,7 @@
 #include "src/builtins/builtins-constructor.h"
 #include "src/codegen/interface-descriptors-inl.h"
 #include "src/codegen/interface-descriptors.h"
+#include "src/codegen/x64/assembler-x64.h"
 #include "src/compiler/heap-refs.h"
 #include "src/deoptimizer/deoptimize-reason.h"
 #include "src/execution/isolate-inl.h"
@@ -4273,19 +4274,26 @@ void TransitionElementsKind::SetValueLocationConstraints() {
 }
 void TransitionElementsKind::GenerateCode(MaglevAssembler* masm,
                                           const ProcessingState& state) {
-  MaglevAssembler::ScratchRegisterScope temps(masm);
+  /*MaglevAssembler::ScratchRegisterScope temps(masm);
   Register object = ToRegister(object_input());
 
   ZoneLabelRef done(masm);
 
-  // TODO(leszeks): We could consider just deopting straight away if the object
-  // is a Smi, but it's also fine to not deopt since there will be another Smi
-  // check in the map check after this transition. This second Smi check could
-  // be elided if we deopted here, but OTOH then we'd need extra deopt info for
-  // this node.
-  __ JumpIfSmi(object, *done, Label::kNear);
+  // FIXME: is this true though?
+  // what if we only have the transition target as a possible map?
+  DCHECK(!transition_sources_.is_empty());
+  DCHECK(!AnyMapIsHeapNumber(transition_sources()));
+
+  Label done;
+  if (check_type() == CheckType::kOmitHeapObjectCheck) {
+    __ AssertNotSmi(object);
+  } else {
+    Condition is_smi = __ CheckSmi(object);
+    __ EmitEagerDeoptIf(is_smi, DeoptimizeReason::kWrongMap, this);
+  }
 
   Register map = temps.Acquire();
+  // FIXME: make this use MapCompare.
   __ LoadMap(map, object);
 
   for (compiler::MapRef transition_source : transition_sources_) {
@@ -4318,7 +4326,82 @@ void TransitionElementsKind::GenerateCode(MaglevAssembler* masm,
         },
         object, map, register_snapshot(), transition_target_, is_simple, done);
   }
+  // None of the transition sources matched; check that the map matches the transition target.
+  __ CompareTagged(map, transition_target_.object());
+  __ EmitEagerDeoptIfNotEqual(DeoptimizeReason::kWrongMap, this);
+
   __ bind(*done);
+  */
+}
+
+// FIXME: a bit unsure about this migration thing...
+int TransitionElementsKindWithMigration::MaxCallStackArgs() const {
+  return std::max(WriteBarrierDescriptor::GetStackParameterCount(), 2);
+}
+void TransitionElementsKindWithMigration::SetValueLocationConstraints() {
+  UseRegister(object_input());
+  set_temporaries_needed(1);
+}
+void TransitionElementsKindWithMigration::GenerateCode(MaglevAssembler* masm,
+                                          const ProcessingState& state) {
+  /*
+  MaglevAssembler::ScratchRegisterScope temps(masm);
+  Register object = ToRegister(object_input());
+
+  ZoneLabelRef done(masm);
+
+  // FIXME: is this true though?
+  // what if we only have the transition target as a possible map?
+  DCHECK(!transition_sources_().is_empty());
+  DCHECK(!AnyMapIsHeapNumber(maps()));
+
+  Label done;
+  if (check_type() == CheckType::kOmitHeapObjectCheck) {
+    __ AssertNotSmi(object);
+  } else {
+    Condition is_smi = __ CheckSmi(object);
+    __ EmitEagerDeoptIf(is_smi, DeoptimizeReason::kWrongMap, this);
+  }
+
+  Register map = temps.Acquire();
+  // FIXME: make this use MapCompare.
+  __ LoadMap(map, object);
+
+  for (compiler::MapRef transition_source : transition_sources_) {
+    bool is_simple = IsSimpleMapChangeTransition(
+        transition_source.elements_kind(), transition_target_.elements_kind());
+
+    // TODO(leszeks): If there are a lot of transition source maps, move the
+    // source into a register and share the deferred code between maps.
+    __ CompareTagged(map, transition_source.object());
+    __ JumpToDeferredIf(
+        kEqual,
+        [](MaglevAssembler* masm, Register object, Register map,
+           RegisterSnapshot register_snapshot,
+           compiler::MapRef transition_target, bool is_simple,
+           ZoneLabelRef done) {
+          if (is_simple) {
+            __ Move(map, transition_target.object());
+            __ StoreTaggedFieldWithWriteBarrier(
+                object, HeapObject::kMapOffset, map, register_snapshot,
+                MaglevAssembler::kValueIsDecompressed,
+                MaglevAssembler::kValueCannotBeSmi);
+          } else {
+            SaveRegisterStateForCall save_state(masm, register_snapshot);
+            __ Push(object, transition_target.object());
+            __ Move(kContextRegister, masm->native_context().object());
+            __ CallRuntime(Runtime::kTransitionElementsKind);
+            save_state.DefineSafepoint();
+          }
+          __ Jump(*done);
+        },
+        object, map, register_snapshot(), transition_target_, is_simple, done);
+  }
+  // None of the transition sources matched; check that the map matches the transition target.
+  __ CompareTagged(map, transition_target.object());
+  __ JumpIf(kEqual, *done);
+
+  __ bind(*done);*/
 }
 
 // ---

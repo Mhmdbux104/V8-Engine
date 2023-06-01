@@ -3204,6 +3204,111 @@ ReduceResult MaglevGraphBuilder::BuildCheckMaps(
   return ReduceResult::Done();
 }
 
+// FIXME: do we even need to do this with migration? I guess yes!
+// Can the transition target be a migration target?
+// Need to do the migration if any of the transition sources is a migration
+// target or the transition target is a migration target!
+
+ReduceResult MaglevGraphBuilder::BuildTransitionElementsKind(
+    ValueNode* object, base::Vector<const compiler::MapRef> transition_sources, compiler::MapRef transition_target) {
+
+  // 1) If the map is surely the transition target map, we don't need anything
+  // (no transition check, no map check).
+  // 2) If the map is surely one of the transition source maps, we generate
+  // code which force-transitions the object without checking the map.
+  // Afterwards, the map will be the transition target map, and we don't need
+  // to check it anymore.
+  // 3) Otherwise, generate generic code which first tries to migrate the object if needed (i.e., if any of the relevant maps are migration targets), then checks whether the map is one
+  // of the transition source maps, and if yes, does the transition (no map
+  // check needed after), and if not, checks whether the map already is the
+  // transition target map and deopts otherwise.
+
+  // TODO(verwaest): Support other objects with possible known stable maps as
+  // well.
+  if (compiler::OptionalHeapObjectRef constant = TryGetConstant(object)) {
+    // For constants with stable maps that match the transition target, we
+    // don't need to emit a map check, and can use the dependency -- we
+    // can't do this for unstable maps because the constant could migrate
+    // during compilation.
+
+    // Transition sources are not stable, so we cannot depend on them the same way.
+    compiler::MapRef constant_map = constant.value().map(broker());
+    if (constant_map == transition_target) {
+      if (constant_map.is_stable()) {
+        broker()->dependencies()->DependOnStableMap(constant_map);
+        return ReduceResult::Done();
+      }
+      // TODO(verwaest): Reduce maps to the constant map.
+    } else {
+      // TODO(leszeks): Insert an unconditional deopt if the constant map
+      // doesn't match the transition target or the transition sources.
+    }
+  }
+
+  KnownMapsMerger merger_for_transition_target(broker(), {transition_target});
+
+  // FIXME: what to do with this
+  //  known_info->type = CombineType(
+  //    known_info->type, StaticTypeForNode(broker(), local_isolate(), object));
+
+  merger_for_transition_target.IntersectWithKnownNodeAspects(object, known_node_aspects());
+
+  // If we know that the map is the transition target map, we don't need to emit any checks.
+  if (merger_for_transition_target.known_maps_are_subset_of_maps()) {
+    merger_for_transition_target.UpdateKnownNodeAspects(object, known_node_aspects());
+    DCHECK(NodeTypeIs(known_info->type, merger.node_type()));
+    return ReduceResult::Done();
+  }
+
+  base::Vector<const compiler::MapRef> transition_sources_and_target = base::Vector<const compiler::MapRef>::New(transition_sources.length() + 1);
+  transition_sources_and_target.OverwriteWith(transition_sources);
+  transition_sources_and_target[transition_sources.length()] = transition_target;
+  KnownMapsMerger merger(broker(), transition_sources_and_target);
+
+  // FIXME: what to do with this
+  NodeInfo* known_info = known_node_aspects().GetOrCreateInfoFor(object);
+  known_info->type = CombineType(
+      known_info->type, StaticTypeForNode(broker(), local_isolate(), object));
+
+  merger.IntersectWithKnownNodeAspects(object, known_node_aspects());
+
+  // If we know that the map is one of the transition source maps, emit the code
+  // to unconditionally transition.
+
+  // FIXME: faster to just write?
+
+  if (merger.known_maps_are_subset_of_maps()) {
+    // FIXME: is this right? is any of this right?
+    merger.UpdateKnownNodeAspects(object, known_node_aspects());
+    DCHECK(NodeTypeIs(known_info->type, merger.node_type()));
+
+    AddNewNode<TransitionElementsKindNoCheck>({object}, merger.intersect_set(),
+                                         GetCheckType(known_info->type));
+    return ReduceResult::Done();
+    // FIXME: now the object's map will be the transition target map!
+  }
+
+  // FIXME: is this correct also in the presence of migration?
+  if (merger.intersect_set().is_empty()) {
+    EmitUnconditionalDeopt(DeoptimizeReason::kWrongMap);
+    return ReduceResult::DoneWithAbort();
+  }
+
+  // Emit the generic path.
+  if (merger.emit_check_with_migration()) {
+    AddNewNode<TransitionElementsKindWithMigration>({object}, merger.intersect_set(),
+                                       GetCheckType(known_info->type));
+  } else {
+    // FIXME: maybe rename the nodes
+    AddNewNode<TransitionElementsKind>({object}, merger.intersect_set(),
+                          GetCheckType(known_info->type));
+  }
+  known_info->type = merger.node_type();
+  return ReduceResult::Done();
+
+  // FIXME: add the code which tells that after this whole debacle, the map is the transition target map.
+}
+
 namespace {
 AllocateRaw* GetAllocation(ValueNode* object) {
   if (object->Is<FoldedAllocation>()) {
@@ -4300,12 +4405,12 @@ ReduceResult MaglevGraphBuilder::TryBuildElementAccess(
     if (!access_info.transition_sources().empty()) {
       base::Vector<compiler::MapRef> transition_sources =
           zone()->CloneVector(base::VectorOf(access_info.transition_sources()));
-      AddNewNode<TransitionElementsKind>({object}, transition_sources,
-                                         transition_target);
-    }
-
-    RETURN_IF_ABORT(BuildCheckMaps(
+    RETURN_IF_ABORT(BuildTransitionElementsKind(
+        object, transition_sources, transition_target));
+    } else {
+      RETURN_IF_ABORT(BuildCheckMaps(
         object, base::VectorOf(access_info.lookup_start_object_maps())));
+    }
     if (IsTypedArrayElementsKind(access_info.elements_kind())) {
       return TryBuildElementAccessOnTypedArray(object, index_object,
                                                access_info, keyed_mode);
