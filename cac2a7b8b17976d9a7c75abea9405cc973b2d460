@@ -22,6 +22,30 @@
       },
       "revId": "cac2a7b8b17976d9a7c75abea9405cc973b2d460",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41ec3543_7344655a",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2023-06-01T12:03:51Z",
+      "side": 1,
+      "message": "\u003e As discussed offline this shouldn\u0027t be necessary since the whole CodeRange should have been already initialized as kNoAccessWillJitLater region (https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/heap/code-range.cc;drc\u003d658513873aafd7e3b6e89072d4f220b0e9292883;bpv\u003d1;bpt\u003d1;l\u003d128).\n\nAs discussed offline, this boils down to a difference in build configuration between ARM64 and x64 under Fuchsia - latest patch-set adds a Fuchsia-specific conditional.  It sounds like some similar conditional would in principle be needed for Mac OS X.\n\nSeparately, I will try out cleaning up the Fuchsia configuration difference, to enable external code-space and the V8 heap sandbox.",
+      "parentUuid": "329ba6c8_f37c8281",
+      "range": {
+        "startLine": 365,
+        "startChar": 25,
+        "endLine": 365,
+        "endChar": 46
+      },
+      "revId": "cac2a7b8b17976d9a7c75abea9405cc973b2d460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
