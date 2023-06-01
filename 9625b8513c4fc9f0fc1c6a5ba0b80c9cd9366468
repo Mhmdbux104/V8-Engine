@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b443f07f_e547ea97",
+        "filename": "src/heap/local-heap-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-01T15:54:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0eb386f_b9e2e923",
+      "revId": "9625b8513c4fc9f0fc1c6a5ba0b80c9cd9366468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "210e06cb_7e61a25a",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-01T13:19:23Z",
       "side": 1,
       "message": "Can we use `IsMainThreadOfClientIsolate()` here as well? I guess we could avoid the trampoline when not using the shared heap?",
+      "revId": "9625b8513c4fc9f0fc1c6a5ba0b80c9cd9366468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dee7a83_4464b15a",
+        "filename": "src/heap/local-heap-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-01T15:54:31Z",
+      "side": 1,
+      "message": "I think we cannot avoid this, at least not easily.\nEven without shared heap, the main thread needs to set the marker before GC because during mark verification we don\u0027t scan the entire stack.\nATM, this happens in Heap::CollectGarbage, but without using the trampoline.\nThis will be fixed in a subsequent CL and I will consider your comment there.",
+      "parentUuid": "210e06cb_7e61a25a",
       "revId": "9625b8513c4fc9f0fc1c6a5ba0b80c9cd9366468",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

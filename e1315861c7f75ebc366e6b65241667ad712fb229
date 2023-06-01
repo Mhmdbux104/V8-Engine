@@ -51,6 +51,24 @@
       "parentUuid": "c862baa6_0b15c143",
       "revId": "e1315861c7f75ebc366e6b65241667ad712fb229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23884cd9_b9e31748",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-01T15:54:31Z",
+      "side": 1,
+      "message": "I had planned for it to be a `DCHECK` and had a `CHECK` locally for making sure it\u0027s also good in release builts. Then I forgot to change it. I\u0027m changing it now.",
+      "parentUuid": "18b7fbab_4db1a74e",
+      "revId": "e1315861c7f75ebc366e6b65241667ad712fb229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

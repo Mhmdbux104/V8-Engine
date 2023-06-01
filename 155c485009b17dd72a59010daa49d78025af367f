@@ -33,6 +33,24 @@
       "message": "As discussed offline: It may make sense to rename this method in a subsequent CL.",
       "revId": "155c485009b17dd72a59010daa49d78025af367f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3543f8a_04a904bc",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-01T15:54:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c61c5600_5b6a03ba",
+      "revId": "155c485009b17dd72a59010daa49d78025af367f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
