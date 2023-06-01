@@ -39,6 +39,30 @@
       },
       "revId": "7778b8282894dd2b0e887f1fdb4906e7a0e486b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3443b3dc_903a1735",
+        "filename": "src/heap/conservative-stack-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-01T08:46:55Z",
+      "side": 1,
+      "message": "I\u0027m changing this to `const BasicMemoryChunk*`, as `auto` doesn\u0027t really save anything here.",
+      "parentUuid": "2e1a0b99_6614d603",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 6
+      },
+      "revId": "7778b8282894dd2b0e887f1fdb4906e7a0e486b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
