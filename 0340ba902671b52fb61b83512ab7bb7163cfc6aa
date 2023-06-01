@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c12aacca_441335f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-01T14:57:51Z",
+      "side": 1,
+      "message": "This was reverted although it was innocent. :-(\nPlease stamp again.",
+      "revId": "0340ba902671b52fb61b83512ab7bb7163cfc6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
