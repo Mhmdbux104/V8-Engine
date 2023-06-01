@@ -2993,6 +2993,128 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   __ Trap();
 }
 
+void Builtins::Generate_NewGenericJSToWasmWrapper(MacroAssembler* masm) {
+  __ EnterFrame(StackFrame::JS_TO_WASM);
+  // Incoming parameter
+  Register params_start = eax;
+  // Incoming parameter
+  Register params_end = esi;
+  // Incoming parameter
+  Register wrapper_buffer = edi;
+  // Put the start of the buffer to the stack, we need it later for the result.
+  __ push(wrapper_buffer);
+  Register result_size = eax;
+  __ mov(result_size,
+         MemOperand(
+             wrapper_buffer,
+             JSToWasmWrapperConstants::kWrapperBufferStackReturnBufferSize));
+  __ shl(result_size, kSystemPointerSizeLog2);
+  __ sub(esp, result_size);
+  __ mov(MemOperand(
+             wrapper_buffer,
+             JSToWasmWrapperConstants::kWrapperBufferStackReturnBufferStart),
+         esp);
+  Register call_target = edi;
+  __ mov(params_start,
+         MemOperand(wrapper_buffer,
+                    JSToWasmWrapperConstants::kWrapperBufferParamStart));
+  __ mov(params_end,
+         MemOperand(wrapper_buffer,
+                    JSToWasmWrapperConstants::kWrapperBufferParamEnd));
+  __ mov(call_target,
+         MemOperand(wrapper_buffer,
+                    JSToWasmWrapperConstants::kWrapperBufferCallTarget));
+
+  Register last_stack_param = ecx;
+
+  __ mov(last_stack_param, params_start);
+  // Offset 15 is two slots(because of double) above the last register
+  // parameters offset used below.
+  __ add(last_stack_param, Immediate(15 * kSystemPointerSize));
+
+  Label loop_start;
+  __ bind(&loop_start);
+
+  Label finish_stack_params;
+  __ cmp(last_stack_param, params_end);
+  __ j(greater_equal, &finish_stack_params);
+
+  // Push parameter
+  __ sub(params_end, Immediate(kSystemPointerSize));
+  __ push(MemOperand(params_end, 0));
+  __ jmp(&loop_start);
+
+  __ bind(&finish_stack_params);
+
+  __ Movsd(xmm6, MemOperand(params_start, 13 * kSystemPointerSize));
+  __ Movsd(xmm5, MemOperand(params_start, 11 * kSystemPointerSize));
+  __ Movsd(xmm4, MemOperand(params_start, 9 * kSystemPointerSize));
+  __ Movsd(xmm3, MemOperand(params_start, 7 * kSystemPointerSize));
+  __ Movsd(xmm2, MemOperand(params_start, 5 * kSystemPointerSize));
+  __ Movsd(xmm1, MemOperand(params_start, 3 * kSystemPointerSize));
+
+  Register thread_in_wasm_flag_addr = ecx;
+
+  __ mov(
+      thread_in_wasm_flag_addr,
+      MemOperand(kRootRegister, Isolate::thread_in_wasm_flag_address_offset()));
+  __ mov(MemOperand(thread_in_wasm_flag_addr, 0), Immediate(1));
+
+  __ mov(ecx, MemOperand(params_start, 2 * kSystemPointerSize));
+  __ mov(edx, MemOperand(params_start, kSystemPointerSize));
+  __ mov(eax, MemOperand(params_start, 0));
+
+  // load the instance
+  __ mov(kWasmInstanceRegister,
+         MemOperand(ebp, JSToWasmWrapperConstants::kInstanceOffset));
+
+  __ call(call_target);
+
+  __ mov(
+      thread_in_wasm_flag_addr,
+      MemOperand(kRootRegister, Isolate::thread_in_wasm_flag_address_offset()));
+  __ mov(MemOperand(thread_in_wasm_flag_addr, 0), Immediate(0));
+  thread_in_wasm_flag_addr = no_reg;
+
+  wrapper_buffer = esi;
+  XMMRegister fp_result1 = xmm1;
+  XMMRegister fp_result2 = xmm2;
+  Register gp_result1 = eax;
+  Register gp_result2 = edx;
+  __ mov(wrapper_buffer, MemOperand(ebp, -2 * kSystemPointerSize));
+
+  __ Movsd(
+      MemOperand(wrapper_buffer,
+                 JSToWasmWrapperConstants::kWrapperBufferFPReturnRegister1),
+      fp_result1);
+  __ Movsd(
+      MemOperand(wrapper_buffer,
+                 JSToWasmWrapperConstants::kWrapperBufferFPReturnRegister2),
+      fp_result2);
+  __ mov(MemOperand(wrapper_buffer,
+                    JSToWasmWrapperConstants::kWrapperBufferGPReturnRegister1),
+         gp_result1);
+  __ mov(MemOperand(wrapper_buffer,
+                    JSToWasmWrapperConstants::kWrapperBufferGPReturnRegister2),
+         gp_result2);
+
+  // Load the reference the the JSArray, which is the result for multireturn.
+  __ mov(ecx, MemOperand(ebp, JSToWasmWrapperConstants::kResultArrayOffset));
+  // Load the instance
+  __ mov(eax, MemOperand(ebp, JSToWasmWrapperConstants::kInstanceOffset));
+  // Load the result buffer
+  __ mov(edx, esi);
+  // Call the return value builtin with
+  // eax: wasm instance.
+  // ecx: the result JSArray for multi-return.
+  // edx: pointer to the wrapper buffer which contains all parameters.
+  __ Call(BUILTIN_CODE(masm->isolate(), JSToWasmHandleReturns),
+          RelocInfo::CODE_TARGET);
+
+  __ LeaveFrame(StackFrame::JS_TO_WASM);
+  __ ret(0);
+}
+
 void Builtins::Generate_WasmReturnPromiseOnSuspend(MacroAssembler* masm) {
   // TODO(v8:12191): Implement for this platform.
   __ Trap();
