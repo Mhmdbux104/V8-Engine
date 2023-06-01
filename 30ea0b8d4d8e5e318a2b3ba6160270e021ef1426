@@ -16,6 +16,23 @@
       "message": "Thanks for adding this direct iteration support for collections, Shu.",
       "revId": "30ea0b8d4d8e5e318a2b3ba6160270e021ef1426",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "839c80b6_49559921",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2023-06-01T19:29:17Z",
+      "side": 1,
+      "message": "lgtm\n\nThis is a bit of an unusual CL since it has zero test coverage (yet). I don\u0027t see much precedent for trying to test domain-specific Torque macros directly, only for testing features of Torque itself in test/torque/torque-test.tq, so this seems like it\u0027s just a consequence of splitting this work over multiple CLs. But it does mean we should be careful to double-check that it does get appropriately covered once this new stuff starts getting used.",
+      "revId": "30ea0b8d4d8e5e318a2b3ba6160270e021ef1426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
