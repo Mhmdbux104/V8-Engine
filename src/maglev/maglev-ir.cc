@@ -4258,29 +4258,37 @@ void ConstructWithSpread::GenerateCode(MaglevAssembler* masm,
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
-int TransitionElementsKind::MaxCallStackArgs() const {
+int TransitionElementsKindOrCheckMap::MaxCallStackArgs() const {
   return std::max(WriteBarrierDescriptor::GetStackParameterCount(), 2);
 }
-void TransitionElementsKind::SetValueLocationConstraints() {
+
+void TransitionElementsKindOrCheckMap::SetValueLocationConstraints() {
   UseRegister(object_input());
-  set_temporaries_needed(1);
+  set_temporaries_needed(map_compare_.TemporaryCountForMapLoad() + 1);
 }
-void TransitionElementsKind::GenerateCode(MaglevAssembler* masm,
-                                          const ProcessingState& state) {
+
+void TransitionElementsKindOrCheckMap::GenerateCode(
+    MaglevAssembler* masm, const ProcessingState& state) {
   MaglevAssembler::ScratchRegisterScope temps(masm);
   Register object = ToRegister(object_input());
 
   ZoneLabelRef done(masm);
 
-  // TODO(leszeks): We could consider just deopting straight away if the object
-  // is a Smi, but it's also fine to not deopt since there will be another Smi
-  // check in the map check after this transition. This second Smi check could
-  // be elided if we deopted here, but OTOH then we'd need extra deopt info for
-  // this node.
-  __ JumpIfSmi(object, *done, Label::kNear);
+#ifdef DEBUG
+  for (compiler::MapRef transition_source : transition_sources_) {
+    DCHECK(!transition_source.object()->IsHeapNumberMap());
+  }
+  DCHECK(!transition_target_.object()->IsHeapNumberMap());
+#endif  // DEBUG
 
-  Register map = temps.Acquire();
-  __ LoadMap(map, object);
+  if (check_type() == CheckType::kOmitHeapObjectCheck) {
+    __ AssertNotSmi(object);
+  } else {
+    Condition is_smi = __ CheckSmi(object);
+    __ EmitEagerDeoptIf(is_smi, DeoptimizeReason::kWrongMap, this);
+  }
+
+  map_compare_.GenerateMapLoad(masm, object);
 
   for (compiler::MapRef transition_source : transition_sources_) {
     bool is_simple = IsSimpleMapChangeTransition(
@@ -4288,17 +4296,18 @@ void TransitionElementsKind::GenerateCode(MaglevAssembler* masm,
 
     // TODO(leszeks): If there are a lot of transition source maps, move the
     // source into a register and share the deferred code between maps.
-    __ CompareTagged(map, transition_source.object());
+    map_compare_.GenerateMapCompare(masm, transition_source.object());
     __ JumpToDeferredIf(
         kEqual,
-        [](MaglevAssembler* masm, Register object, Register map,
+        [](MaglevAssembler* masm, Register object,
            RegisterSnapshot register_snapshot,
            compiler::MapRef transition_target, bool is_simple,
            ZoneLabelRef done) {
           if (is_simple) {
-            __ Move(map, transition_target.object());
+            Register temp = masm->scratch_register_scope()->Acquire();
+            __ Move(temp, transition_target.object());
             __ StoreTaggedFieldWithWriteBarrier(
-                object, HeapObject::kMapOffset, map, register_snapshot,
+                object, HeapObject::kMapOffset, temp, register_snapshot,
                 MaglevAssembler::kValueIsDecompressed,
                 MaglevAssembler::kValueCannotBeSmi);
           } else {
@@ -4310,8 +4319,10 @@ void TransitionElementsKind::GenerateCode(MaglevAssembler* masm,
           }
           __ Jump(*done);
         },
-        object, map, register_snapshot(), transition_target_, is_simple, done);
+        object, register_snapshot(), transition_target_, is_simple, done);
   }
+  map_compare_.GenerateMapCompare(masm, transition_target_.object());
+  __ EmitEagerDeoptIfNotEqual(DeoptimizeReason::kWrongMap, this);
   __ bind(*done);
 }
 
