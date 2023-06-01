@@ -15,6 +15,17 @@
 namespace v8 {
 namespace internal {
 
+enum class BranchHintFromProfile : uint8_t {
+  kNone,
+  kFalse,
+  kTrue,
+  kLikely_False,  // IfFalse is more likely than IfTrue, this is used to
+                  // override the the manual branch hint that marks IfFalse to
+                  // be deferred.
+  kLikely_True  // IfTrue is more likely than IfFalse, this is used to override
+                // the the manual branch hint that marks IfTrue to be deferred.
+};
+
 class ProfileDataFromFile {
  public:
   // A hash of the function's Graph before scheduling. Allows us to avoid using
@@ -22,13 +33,21 @@ class ProfileDataFromFile {
   int hash() const { return hash_; }
 
   // Returns the hint for a pair of blocks with the given IDs.
-  BranchHint GetHint(size_t true_block_id, size_t false_block_id) const {
+  BranchHintFromProfile GetHint(size_t true_block_id,
+                                size_t false_block_id) const {
     auto it =
         block_hints_by_id.find(std::make_pair(true_block_id, false_block_id));
     if (it != block_hints_by_id.end()) {
-      return it->second ? BranchHint::kTrue : BranchHint::kFalse;
+      if (it->second == 1)
+        return BranchHintFromProfile::kFalse;
+      else if (it->second == 2)
+        return BranchHintFromProfile::kTrue;
+      else if (it->second == 3)
+        return BranchHintFromProfile::kLikely_False;
+      else if (it->second == 4)
+        return BranchHintFromProfile::kLikely_True;
     }
-    return BranchHint::kNone;
+    return BranchHintFromProfile::kNone;
   }
 
 #ifdef LOG_BUILTIN_BLOCK_COUNT
@@ -49,7 +68,7 @@ class ProfileDataFromFile {
   // Branch hints, indicated by true or false to reflect the hinted result of
   // the branch condition. The vector is indexed by the basic block ids of
   // the two destinations of the branch.
-  std::map<std::pair<size_t, size_t>, bool> block_hints_by_id;
+  std::map<std::pair<size_t, size_t>, int> block_hints_by_id;
 
 #ifdef LOG_BUILTIN_BLOCK_COUNT
   std::unordered_map<size_t, uint64_t> executed_count_;
