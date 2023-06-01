@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cc3665d_a24da528",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-06-01T14:45:26Z",
+      "side": 1,
+      "message": "+1 to unblock you as I am leaving in ~30 mins.\nBut please try to clarify the +2 I commented on and add a comment.",
+      "revId": "905f2291b83a72cf6199883ebccb54e4cd385c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fcf8141_50d6dde9",
