@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de1f1444_39db580d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-01T13:15:47Z",
+      "side": 1,
+      "message": "Also rebased on top of the bugfix https://crrev.com/c/4573580, so we first fix the existing issue before doing more modifications to the inlining.",
+      "revId": "e67fe01836a7a3c30eb270c549d36aa0b2ae4ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

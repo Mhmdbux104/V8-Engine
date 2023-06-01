@@ -39,6 +39,30 @@
       },
       "revId": "356c627d0d7a1822db4ca66cb2ce9b97b4874d5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e761c3ce_4cff7759",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-01T13:15:47Z",
+      "side": 1,
+      "message": "Right. I renamed it now. The value that causes the performance issue isn\u0027t a user parameter but the second parameter of the wasm function:\n```\nparams.push_back(\n        node-\u003eInputAt(JSCallOrConstructNode::ReceiverOrNewTargetIndex()));\n```\n(I\u0027d have to recheck if that\u0027s the wasm instance in my example or something else, it\u0027s always somewhat confusing but these indexes (including the actual parameter indexes) are anyways somewhat wrong as they assume a JavaScript function signature.)\n\nThe `parameter_count` was already set to `0` by the caller for wasm frames inlined into JS to not keep them alive artificially either.",
+      "parentUuid": "941f1ff1_2495d5a4",
+      "range": {
+        "startLine": 268,
+        "startChar": 6,
+        "endLine": 268,
+        "endChar": 19
+      },
+      "revId": "356c627d0d7a1822db4ca66cb2ce9b97b4874d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
