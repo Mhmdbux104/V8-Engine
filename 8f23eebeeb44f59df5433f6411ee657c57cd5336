@@ -190,6 +190,30 @@
       },
       "revId": "8f23eebeeb44f59df5433f6411ee657c57cd5336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eede3f9a_2aca5938",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2430,
+      "author": {
+        "id": 1571527
+      },
+      "writtenOn": "2023-06-02T11:26:06Z",
+      "side": 1,
+      "message": "Failure occurred when I try to port maglev on loong64，and I have not seen any failure on arm64 till now. But this may be risky as I understand？",
+      "parentUuid": "ea4adfea_40fc017e",
+      "range": {
+        "startLine": 2430,
+        "startChar": 4,
+        "endLine": 2430,
+        "endChar": 30
+      },
+      "revId": "8f23eebeeb44f59df5433f6411ee657c57cd5336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
