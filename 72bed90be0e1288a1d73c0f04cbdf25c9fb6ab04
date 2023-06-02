@@ -118,6 +118,30 @@
       },
       "revId": "72bed90be0e1288a1d73c0f04cbdf25c9fb6ab04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79b0044c_4ddca34c",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-02T08:42:24Z",
+      "side": 1,
+      "message": "Then I would change the signature for the iteration that does not use a marker to be `const` and use a `const_cast` internally, relying on the fact that the callback does not set up a marker.\n\nThis preserves the API in that we signal that some methods don\u0027t use a marker/change state. \n\nwdyt?",
+      "parentUuid": "b825b21b_48174f33",
+      "range": {
+        "startLine": 45,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "72bed90be0e1288a1d73c0f04cbdf25c9fb6ab04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
