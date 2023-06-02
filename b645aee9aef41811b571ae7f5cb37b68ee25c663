@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f03109_8f7edc2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-02T17:59:36Z",
+      "side": 1,
+      "message": "I can locally reproduce the race with earlier revisions. Not sure why it didn\u0027t show up on the bot, but it wasn\u0027t caused by this CL.",
+      "revId": "b645aee9aef41811b571ae7f5cb37b68ee25c663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
