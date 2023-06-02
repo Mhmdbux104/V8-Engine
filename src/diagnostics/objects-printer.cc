@@ -1308,8 +1308,23 @@ void FeedbackNexus::Print(std::ostream& os) {
     case FeedbackSlotKind::kSetKeyedStrict: {
       os << InlineCacheState2String(ic_state());
       if (ic_state() == InlineCacheState::MONOMORPHIC) {
+<<<<<<< HEAD   (7f410a Version 10.8.168.33)
         os << "\n   " << Brief(GetFeedback()) << ": ";
         StoreHandler::PrintHandler(GetFeedbackExtra().GetHeapObjectOrSmi(), os);
+=======
+        HeapObject feedback = GetFeedback().GetHeapObject();
+        HeapObject feedback_extra = GetFeedbackExtra().GetHeapObject();
+        if (feedback.IsName()) {
+          os << " with name " << Brief(feedback);
+          WeakFixedArray array = WeakFixedArray::cast(feedback_extra);
+          os << "\n   " << Brief(array.Get(0)) << ": ";
+          Object handler = array.Get(1).GetHeapObjectOrSmi();
+          StoreHandler::PrintHandler(handler, os);
+        } else {
+          os << "\n   " << Brief(feedback) << ": ";
+          StoreHandler::PrintHandler(feedback_extra, os);
+        }
+>>>>>>> CHANGE (e144f3 [ic] Fix store handler selection for arguments objects)
       } else if (ic_state() == InlineCacheState::POLYMORPHIC) {
         WeakFixedArray array =
             WeakFixedArray::cast(GetFeedback().GetHeapObject());
