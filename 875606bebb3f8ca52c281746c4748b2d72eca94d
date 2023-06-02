@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a46063a_29b4b0b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-02T16:37:46Z",
+      "side": 1,
+      "message": "Thanks for providing iteration support on collections! Please take a look to the code when you had a chance next week.",
+      "revId": "875606bebb3f8ca52c281746c4748b2d72eca94d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
