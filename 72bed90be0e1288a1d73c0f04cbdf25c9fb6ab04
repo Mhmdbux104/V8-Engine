@@ -94,6 +94,30 @@
       },
       "revId": "72bed90be0e1288a1d73c0f04cbdf25c9fb6ab04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b825b21b_48174f33",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-02T08:27:39Z",
+      "side": 1,
+      "message": "The name `PushAllRegistersAndIterateStack` is misleading. It should be something like `PushRegistersAndExecuteCallback`. One of the callbacks that it takes is `Stack::IteratePointersImpl`, which would be fine with a `const Stack*` --- stack iteration does not modify the stack object. Another is `Stack::SetMarkerAndCallbackImpl`, which sets the stack marker. This will not compile with a `const Stack*`.",
+      "parentUuid": "869fe5f3_c7b286ba",
+      "range": {
+        "startLine": 45,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "72bed90be0e1288a1d73c0f04cbdf25c9fb6ab04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
