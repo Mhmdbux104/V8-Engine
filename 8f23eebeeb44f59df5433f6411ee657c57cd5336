@@ -70,6 +70,30 @@
       },
       "revId": "8f23eebeeb44f59df5433f6411ee657c57cd5336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "834826e1_7db3a994",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2430,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-02T09:38:20Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand your question -- yes, the temporary can be aliased by the parameters to the call, but it\u0027ll be clobbered by the call anyway, so it shouldn\u0027t matter.",
+      "parentUuid": "4e2b08d3_98eadfbf",
+      "range": {
+        "startLine": 2430,
+        "startChar": 4,
+        "endLine": 2430,
+        "endChar": 30
+      },
+      "revId": "8f23eebeeb44f59df5433f6411ee657c57cd5336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
