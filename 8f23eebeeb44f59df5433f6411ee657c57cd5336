@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "835b6ab8_4e5a342c",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2430,
+      "author": {
+        "id": 1571527
+      },
+      "writtenOn": "2023-06-02T03:33:07Z",
+      "side": 1,
+      "message": "Hi Victor and Leszek, I have a question that how to ensure the temp_register doesn\u0027t alias with Discriptor::RegisterParameters. Since CallBuiltin need a scratch when short_builtin_call disabled, parameters may be clobbered. I try on arm64 with short_builtin_call disabled and that doesn\u0027t happen. But I cannot figure out why and find how do we prevent register alias.",
+      "range": {
+        "startLine": 2430,
+        "startChar": 4,
+        "endLine": 2430,
+        "endChar": 30
+      },
+      "revId": "8f23eebeeb44f59df5433f6411ee657c57cd5336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
