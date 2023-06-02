@@ -100,7 +100,7 @@ function testOptimized(run, fctToOptimize) {
     testOptimized(() => assertTraps(trap, getLargeNumber), getLargeNumber);
 
     print("- test inlining into try block");
-    // TODO(7748): This is currently not supported by inlining yet.
+    // TODO(14034): This is currently not supported by inlining yet.
     const getTry = () => {
       try {
         get(null);
@@ -161,7 +161,7 @@ function testOptimized(run, fctToOptimize) {
       kExprLocalGet, 0,
       kGCPrefix, kExprExternInternalize,
       kGCPrefix, kExprRefCast, struct,
-      // TODO(7748): Currently struct.get_s / struct.get_u does not get inlined.
+      // TODO(14034): Currently struct.get_s does not get inlined.
       kGCPrefix, kExprStructGetS, struct, 2,
     ])
     .exportFunc();
@@ -170,7 +170,7 @@ function testOptimized(run, fctToOptimize) {
       kExprLocalGet, 0,
       kGCPrefix, kExprExternInternalize,
       kGCPrefix, kExprRefCast, struct,
-      // TODO(7748): Currently struct.get_s / struct.get_u does not get inlined.
+      // TODO(14034): Currently struct.get_u does not get inlined.
       kGCPrefix, kExprStructGetU, struct, 3,
     ])
     .exportFunc();
