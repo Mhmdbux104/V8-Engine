@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40d25dfb_62c26fe6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-06-02T14:31:12Z",
+      "side": 1,
+      "message": "Hi @Leszek, thank you for your comments! I have uploaded the patch set to resolve the DECHECK issue.",
+      "revId": "8793a70452233dae112df64bc33500dacffda014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
