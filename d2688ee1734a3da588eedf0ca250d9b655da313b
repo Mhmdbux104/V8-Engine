@@ -39,6 +39,30 @@
       },
       "revId": "d2688ee1734a3da588eedf0ca250d9b655da313b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aedfd20_4fe381db",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2578,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-06-02T07:42:30Z",
+      "side": 1,
+      "message": "SG, done. Thanks for the review!",
+      "parentUuid": "94b45105_d0952f4c",
+      "range": {
+        "startLine": 2578,
+        "startChar": 37,
+        "endLine": 2578,
+        "endChar": 47
+      },
+      "revId": "d2688ee1734a3da588eedf0ca250d9b655da313b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
