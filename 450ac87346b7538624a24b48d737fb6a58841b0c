@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25f2ecaa_55fa57c8",
+        "filename": "test/mjsunit/wasm/gc-optimizations.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-02T10:27:26Z",
+      "side": 1,
+      "message": "I verified with Turbolizer that this is optimized away.",
+      "range": {
+        "startLine": 564,
+        "startChar": 17,
+        "endLine": 564,
+        "endChar": 33
+      },
+      "revId": "450ac87346b7538624a24b48d737fb6a58841b0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

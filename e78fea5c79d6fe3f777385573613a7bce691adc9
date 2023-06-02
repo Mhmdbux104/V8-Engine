@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af36cacd_e5428d9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-02T10:27:26Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: PTAL.\n\nNote: To see all `TODO(7748)` markers, the first commit renames all of them to `TODO(?)`, so it might make sense to use first quickly check https://crrev.com/c/4580055/1 and then review https://crrev.com/c/4580055/1..4 to see all classifications of all TODOs including those remaining in 7748.",
+      "revId": "e78fea5c79d6fe3f777385573613a7bce691adc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
