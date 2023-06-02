@@ -22,6 +22,30 @@
       },
       "revId": "72bed90be0e1288a1d73c0f04cbdf25c9fb6ab04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac02685f_5fbb963d",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-02T07:00:26Z",
+      "side": 1,
+      "message": "Both the trampoline function `PushAllRegistersAndIterateStack` and the callback type `Stack::IterateStackCallback` now take a `Stack*` as the first parameter, not a `const Stack*`. The implementation of `Stack::IteratePointers` could not pass `this` to the trampoline, if it were declared as `const`.\n\nThe reason for the change is that the trampoline is now used for setting the stack marker and `Stack::SetMarkerToCurrentStackPosition` is not a `const` method.",
+      "parentUuid": "91f25a61_70a5dac6",
+      "range": {
+        "startLine": 45,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "72bed90be0e1288a1d73c0f04cbdf25c9fb6ab04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
