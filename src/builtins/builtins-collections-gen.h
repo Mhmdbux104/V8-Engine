@@ -20,6 +20,10 @@ void BranchIfIterableWithOriginalValueSetIterator(
     TNode<Context> context, compiler::CodeAssemblerLabel* if_true,
     compiler::CodeAssemblerLabel* if_false);
 
+TNode<BoolT> IsIterableWithOriginalValueSetIterator(
+    compiler::CodeAssemblerState* state, TNode<Object> iterable,
+    TNode<Context> context);
+
 class BaseCollectionsAssembler : public CodeStubAssembler {
  public:
   explicit BaseCollectionsAssembler(compiler::CodeAssemblerState* state)
@@ -61,6 +65,11 @@ class BaseCollectionsAssembler : public CodeStubAssembler {
       Variant variant, TNode<Context> context, TNode<Context> native_context,
       TNode<Object> collection, TNode<Object> iterable, Label* if_exception,
       TVariable<JSReceiver>* var_iterator, TVariable<Object>* var_exception);
+
+  void AddConstructorEntriesFromSet(Variant variant, TNode<Context> context,
+                                    TNode<Context> native_context,
+                                    TNode<Object> collection, TNode<Object> set,
+                                    TVariable<IntPtrT>& var_current_index);
 
   // Constructs a collection instance. Choosing a fast path when possible.
   TNode<JSObject> AllocateJSCollection(TNode<Context> context,
@@ -119,7 +128,8 @@ class BaseCollectionsAssembler : public CodeStubAssembler {
   // entries passed in the constructor. AllocateTable() can use this to avoid
   // the time of growing/rehashing when adding the constructor entries.
   TNode<IntPtrT> EstimatedInitialSize(TNode<Object> initial_entries,
-                                      TNode<BoolT> is_fast_jsarray);
+                                      TNode<BoolT> is_fast_jsarray,
+                                      TNode<BoolT> is_jsset);
 
   // Determines whether the collection's prototype has been modified.
   TNode<BoolT> HasInitialCollectionPrototype(Variant variant,
@@ -167,6 +177,8 @@ class CollectionsBuiltinsAssembler : public BaseCollectionsAssembler {
                                       TNode<OrderedHashSet> table,
                                       TNode<Object> key,
                                       TNode<String> method_name);
+  TNode<BoolT> IsIterableWithOriginalValueSetIterator(TNode<Object> iterable,
+                                                      TNode<Context> context);
 
  protected:
   template <typename IteratorType>
