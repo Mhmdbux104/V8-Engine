@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d23e3cd3_6e040792",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-06-02T19:17:12Z",
+      "side": 1,
+      "message": "\u003e @mseaborn@chromium.org I see three checks failed. `v8_linux64_bazel` fails because of `trap-handler-simulator.h file not found` error. I assume that can be fixed by making a change in `BUILD.bazel`, but I\u0027m not sure if that is the right way to go or if I should revert changes to what I had in the patch set 1.\n\nOK, see my other comments.\n\n\u003e Failures in `v8_linux_arm64_rel` and `v8_mac_arm64_rel` seem unrelated to my changes, but I do not like that only two checks with `arm64` in their name fail since my changes are ARM64 related. Could it be just flaky tests rerunning fixes?\n\nI re-ran them and they passed, so those failures do seem to be unrelated.",
+      "parentUuid": "e305778a_99b99b1f",
+      "revId": "34303d9a252fc2270ed1b372969c157f6560133e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "188e8ec2_4a22daca",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "188e8ec2_4a22daca",
+      "revId": "34303d9a252fc2270ed1b372969c157f6560133e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad77ca5_e3eb1c3f",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-06-02T19:17:12Z",
+      "side": 1,
+      "message": "OK, let\u0027s revert this part to fix the breakage of v8_linux64_bazel.  The cleanup is not worth the hassle of adjusting the Bazel build.",
+      "parentUuid": "d3bc7021_6aa3c993",
       "revId": "34303d9a252fc2270ed1b372969c157f6560133e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3decaa6d_c1923021",
+        "filename": "src/trap-handler/handler-inside-win.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-06-02T19:17:12Z",
+      "side": 1,
+      "message": "OK, let\u0027s revert this part too to fix the breakage of v8_linux64_bazel.",
+      "parentUuid": "f229871b_a3eb2c93",
+      "revId": "34303d9a252fc2270ed1b372969c157f6560133e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee7c5448_58cfbbd9",
         "filename": "src/trap-handler/trap-handler-simulator.h",
         "patchSetId": 1
@@ -161,6 +215,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "ee7c5448_58cfbbd9",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 6
+      },
+      "revId": "34303d9a252fc2270ed1b372969c157f6560133e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc7e17d_0d848192",
+        "filename": "src/trap-handler/trap-handler-simulator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2023-06-02T19:17:12Z",
+      "side": 1,
+      "message": "Let\u0027s keep the change to this, though.  That shouldn\u0027t affect v8_linux64_bazel.",
+      "parentUuid": "2c557d39_036aac1e",
       "range": {
         "startLine": 16,
         "startChar": 0,
