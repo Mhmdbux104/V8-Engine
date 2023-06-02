@@ -50,6 +50,7 @@ class OutProc(base.ExpectedOutProc):
       pattern = re.escape(expected.rstrip() % env)
       pattern = pattern.replace('\\*', '.*')
       pattern = pattern.replace('\\{NUMBER\\}', '\d+(?:\.\d*)?')
+      pattern = pattern.replace('\\{ADDRESS\\}', '0x[0-9a-f]+')
       pattern = '^%s$' % pattern
       if not re.match(pattern, actual):
         return True

@@ -713,6 +713,14 @@ const wasm::WasmModule* SharedFunctionInfo::wasm_module() const {
   return wasm_module_object.module();
 }
 
+base::Optional<WasmModuleObject> SharedFunctionInfo::wasm_module_object()
+    const {
+  if (!HasWasmExportedFunctionData()) return {};
+  const WasmExportedFunctionData& function_data = wasm_exported_function_data();
+  const WasmInstanceObject& wasm_instance = function_data.instance();
+  return wasm_instance.module_object();
+}
+
 const wasm::FunctionSig* SharedFunctionInfo::wasm_function_signature() const {
   const wasm::WasmModule* module = wasm_module();
   if (!module) return nullptr;
