@@ -8,6 +8,7 @@
 #include <memory>
 #include <sstream>
 
+#include "src/api/api-natives.h"
 #include "src/base/bits.h"
 #include "src/codegen/interface-descriptors.h"
 #include "src/codegen/macro-assembler.h"
@@ -659,6 +660,7 @@ StackFrame::Type ComputeBuiltinFrameType(GcSafeCode code) {
 StackFrame::Type SafeStackFrameType(StackFrame::Type candidate) {
   DCHECK_LE(static_cast<uintptr_t>(candidate), StackFrame::NUMBER_OF_TYPES);
   switch (candidate) {
+    case StackFrame::API_CALLBACK_EXIT:
     case StackFrame::BUILTIN_CONTINUATION:
     case StackFrame::BUILTIN_EXIT:
     case StackFrame::CONSTRUCT:
@@ -933,6 +935,7 @@ StackFrame::Type ExitFrame::ComputeFrameType(Address fp) {
   StackFrame::Type frame_type = static_cast<StackFrame::Type>(marker_int >> 1);
   switch (frame_type) {
     case BUILTIN_EXIT:
+    case API_CALLBACK_EXIT:
 #if V8_ENABLE_WEBASSEMBLY
     case WASM_EXIT:
     case STACK_SWITCH:
@@ -1022,6 +1025,45 @@ Handle<FixedArray> BuiltinExitFrame::GetParameters() const {
 
 bool BuiltinExitFrame::IsConstructor() const {
   return !new_target_slot_object().IsUndefined(isolate());
+}
+
+HeapObject ApiCallbackExitFrame::raw_function() const {
+  HeapObject function = HeapObject::cast(target_slot_object());
+  DCHECK(function.IsJSFunction() || function.IsFunctionTemplateInfo());
+  return function;
+}
+
+void ApiCallbackExitFrame::set_raw_function(HeapObject function) const {
+  DCHECK(function.IsJSFunction() || function.IsFunctionTemplateInfo());
+  base::Memory<Address>(fp() + BuiltinExitFrameConstants::kTargetOffset) =
+      function.ptr();
+}
+
+void ApiCallbackExitFrame::Summarize(std::vector<FrameSummary>* frames) const {
+  DCHECK(frames->empty());
+  Handle<FixedArray> parameters = GetParameters();
+  InstantiateLazyFunction();
+  DisallowGarbageCollection no_gc;
+  Code code = LookupCode();
+  int code_offset = code.GetOffsetFromInstructionStart(isolate(), pc());
+  FrameSummary::JavaScriptFrameSummary summary(
+      isolate(), receiver(), function(), AbstractCode::cast(code), code_offset,
+      IsConstructor(), *parameters);
+  frames->push_back(summary);
+}
+
+void ApiCallbackExitFrame::InstantiateLazyFunction() const {
+  HeapObject maybe_function = raw_function();
+  if (maybe_function.IsFunctionTemplateInfo()) {
+    Handle<FunctionTemplateInfo> function_template_info(
+        FunctionTemplateInfo::cast(maybe_function), isolate());
+    auto function =
+        ApiNatives::InstantiateFunction(isolate(), isolate()->native_context(),
+                                        function_template_info)
+            .ToHandleChecked();
+
+    set_raw_function(*function);
+  }
 }
 
 namespace {
