@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "16a47cc5_861e2a2d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-02T09:46:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f2ec18b_4f85f4e9",
+      "range": {
+        "startLine": 12,
+        "startChar": 29,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "4861cb95c1012b1c11cf514d79735958cb81de77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e1136c5c_8ad70283",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-02T08:47:55Z",
       "side": 1,
       "message": "I am not sure we should tie anytyhing back to scavenger at all. Why cannot we just set different set of capacities for minor mc?",
+      "range": {
+        "startLine": 669,
+        "startChar": 12,
+        "endLine": 669,
+        "endChar": 39
+      },
+      "revId": "4861cb95c1012b1c11cf514d79735958cb81de77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab1e3d57_f9b4a9d2",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-02T09:46:14Z",
+      "side": 1,
+      "message": "How would you feel about just phrasing it differently? Something like \"we have a base unit of 8MB for max capacity and MinorMC uses 10 such units\"? We would also introduce an equivalent flag for Scavenger that would be set to 1.\nWe can also consider setting the base unit to less than 8MB and adjust the flags accordingly, but I think the size of the base unit is anyway arbitrary.",
+      "parentUuid": "3641d27f_add42a60",
       "range": {
         "startLine": 669,
         "startChar": 12,
