@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cc02ad7_fe862fab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-06-02T23:17:26Z",
+      "side": 1,
+      "message": "Your change fixes the issue with ETW/Dev Tools Profiling on Windows.\n\nNow I\u0027m even a little ashamed because I proposed such a complicated solution... :-|\nSo I am going to abandon this PR.\nThank you for your help!",
+      "parentUuid": "ed4658af_9da5dbd1",
+      "revId": "83c85cee94f93084e8858cae3dc1956cf1c91a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "955305d0_0a01d843",
