@@ -211,6 +211,16 @@ deps = {
       'condition': 'checkout_android',
       'dep_type': 'cipd',
   },
+  'third_party/android_toolchain': {
+    'packages': [
+      {
+        'package': 'chromium/third_party/android_toolchain/r25c/android_toolchain',
+        'version': 'LoL5RmnMV26uBz_KJJ50ixVnRcuY55MpuOYoHCX1c7kC',
+      },
+    ],
+    'condition': 'checkout_android',
+    'dep_type': 'cipd',
+  },
   'third_party/catapult': {
     'url': Var('chromium_url') + '/catapult.git' + '@' + 'af64cd4fef041a6a0953cce7e407b647b366328c',
     'condition': 'checkout_android',
