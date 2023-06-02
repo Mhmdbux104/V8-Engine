@@ -22,6 +22,30 @@
       },
       "revId": "f3f1db3cc7be6c122bf3ca92e4160cbdd7ebd4a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430a8806_3059be8a",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-06-02T09:11:02Z",
+      "side": 1,
+      "message": "I implemented the `IsSameOrSubTypeHint` check by the bitwise operation like this `return parent \u003d\u003d (parent | sub)`. For the `Unknown` type, I consider it as a subtype of `Any`, so I let `Unknown \u003d 1 \u003c\u003c 3` for simplicity. But if we don\u0027t consider the `Unknown` as a subtype of `Any`, then set `Unknown` as `0` maybe more appropriately.\n\nHi @Leszek, what do you think?",
+      "parentUuid": "9b3a242b_cb03f5a4",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "f3f1db3cc7be6c122bf3ca92e4160cbdd7ebd4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

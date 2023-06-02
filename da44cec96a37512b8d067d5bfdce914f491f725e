@@ -87,6 +87,30 @@
       },
       "revId": "da44cec96a37512b8d067d5bfdce914f491f725e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f59b5492_66da8c85",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 7262,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-06-02T09:11:02Z",
+      "side": 1,
+      "message": "Thanks! I added the `kUnknown` type to distinguish between combinations of multiple types and unidentified types. And I set the default type in expression result scope as unknown. When the generator visit an expression and uses the accumulator, the type hint in accumulator will firstly be reset as `kAny`. Then we can check if the expression really has a identified hint, and if the hint is not unknown, we will store the type hint into accumulator. This change follows the type hint subtype rule, so I added the `DCHECK(BytecodeGenerator::IsSameOrSubTypeHint(accumulator_info_-\u003etype_hint(),hint));` to verify that.",
+      "parentUuid": "641122ff_2b6e6fab",
+      "range": {
+        "startLine": 7258,
+        "startChar": 0,
+        "endLine": 7262,
+        "endChar": 5
+      },
+      "revId": "da44cec96a37512b8d067d5bfdce914f491f725e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

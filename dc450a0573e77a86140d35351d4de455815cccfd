@@ -778,6 +778,30 @@
       },
       "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa174f71_c12ad53d",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-06-02T09:11:02Z",
+      "side": 1,
+      "message": "Added this scenario into `bytecode-generator-unittest.cc`",
+      "parentUuid": "dfa614f2_7cea2be4",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 160,
+        "endChar": 21
+      },
+      "revId": "dc450a0573e77a86140d35351d4de455815cccfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
