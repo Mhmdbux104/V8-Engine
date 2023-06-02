@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a54b9f_813059e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-02T22:31:15Z",
+      "side": 1,
+      "message": "I started working on the slow path for intersection while I was waiting for the cl of collection iterators to land, so this CL will have a merge conflict with the cl of the fast path for set union.",
+      "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
