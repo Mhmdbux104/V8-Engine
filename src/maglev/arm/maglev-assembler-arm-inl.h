@@ -433,6 +433,11 @@ inline void MaglevAssembler::CompareTagged(Register src1, Register src2) {
   MAGLEV_NOT_IMPLEMENTED();
 }
 
+inline void MaglevAssembler::CompareInt32(Register reg, int32_t imm,
+                                          int32_t mask) {
+  MAGLEV_NOT_IMPLEMENTED();
+}
+
 inline void MaglevAssembler::CompareInt32(Register reg, int32_t imm) {
   MAGLEV_NOT_IMPLEMENTED();
 }

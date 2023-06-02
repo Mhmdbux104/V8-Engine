@@ -4458,16 +4458,16 @@ void TryOnStackReplacement::GenerateCode(MaglevAssembler* masm,
     static_assert(FeedbackVector::MaybeHasOptimizedOsrCodeBit::encode(true) >
                   FeedbackVector::kMaxOsrUrgency);
     __ CompareInt32(osr_state, loop_depth_);
-    __ JumpToDeferredIf(kUnsignedGreaterThan, AttemptOnStackReplacement,
-                        no_code_for_osr, this, scratch0, scratch1, loop_depth_,
-                        feedback_slot_, osr_offset_);
   } else {
     // TODO(olivf) The above fast case is completely useless for maglev OSR'd
     // code since the maybe_has_optimized_code bit is guaranteed to be set. We
     // do have OSR maglev code ready (duh), but are waiting for TF.
-    AttemptOnStackReplacement(masm, no_code_for_osr, this, scratch0, scratch1,
-                              loop_depth_, feedback_slot_, osr_offset_);
+    __ CompareInt32(osr_state, loop_depth_,
+                    FeedbackVector::OsrUrgencyBits::kMax);
   }
+  __ JumpToDeferredIf(kUnsignedGreaterThan, AttemptOnStackReplacement,
+                      no_code_for_osr, this, scratch0, scratch1, loop_depth_,
+                      feedback_slot_, osr_offset_);
   __ bind(*no_code_for_osr);
 }
 
