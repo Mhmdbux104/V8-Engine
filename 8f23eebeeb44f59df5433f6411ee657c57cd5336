@@ -142,6 +142,30 @@
       },
       "revId": "8f23eebeeb44f59df5433f6411ee657c57cd5336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ec470a_600c1f57",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2430,
+      "author": {
+        "id": 1571527
+      },
+      "writtenOn": "2023-06-02T10:22:23Z",
+      "side": 1,
+      "message": "Yes, I think failure may happen when set_temporaries_needed and CallBuiltin come together in an IR node, with short_builtin_call disabled. But I didn\u0027t see that happen, So I wonder how you prevent that or just because tests didn\u0027t cover the situation. If the latter, we may need fix the register aliasing?",
+      "parentUuid": "a9605d31_bb621733",
+      "range": {
+        "startLine": 2430,
+        "startChar": 4,
+        "endLine": 2430,
+        "endChar": 30
+      },
+      "revId": "8f23eebeeb44f59df5433f6411ee657c57cd5336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
