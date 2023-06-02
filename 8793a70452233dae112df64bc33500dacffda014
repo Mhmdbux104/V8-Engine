@@ -16,6 +16,46 @@
       "message": "Hi @Leszek, thank you for your comments! I have uploaded the patch set to resolve the DECHECK issue.",
       "revId": "8793a70452233dae112df64bc33500dacffda014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16b487d4_733c495a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-02T14:33:10Z",
+      "side": 1,
+      "message": "Thanks for all the changes, and for your patience with this review. LGTM with one nit.",
+      "revId": "8793a70452233dae112df64bc33500dacffda014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e7f8f85_efa8c2f5",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-02T14:33:10Z",
+      "side": 1,
+      "message": "nit: `0xFFu`, since this is unsigned.",
+      "range": {
+        "startLine": 39,
+        "startChar": 15,
+        "endLine": 39,
+        "endChar": 19
+      },
+      "revId": "8793a70452233dae112df64bc33500dacffda014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
