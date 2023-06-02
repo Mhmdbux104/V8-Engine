@@ -46,6 +46,30 @@
       },
       "revId": "72bed90be0e1288a1d73c0f04cbdf25c9fb6ab04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ddcad57_e8ffb8e0",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-02T07:03:47Z",
+      "side": 1,
+      "message": "If we want to keep it `const`, we can either `const_cast` or use `mutable`. Or have two versions of trampoline wrappers and allbacks (`const` and not). I thought all this wasn\u0027t worth the effort.",
+      "parentUuid": "ac02685f_5fbb963d",
+      "range": {
+        "startLine": 45,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "72bed90be0e1288a1d73c0f04cbdf25c9fb6ab04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
