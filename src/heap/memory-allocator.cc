@@ -526,6 +526,14 @@ void MemoryAllocator::PerformFreeMemory(MemoryChunk* chunk) {
   DCHECK(!chunk->InReadOnlySpace());
   chunk->ReleaseAllAllocatedMemory();
 
+#if V8_HEAP_USE_PKU_JIT_WRITE_PROTECT
+  if (chunk->IsFlagSet(MemoryChunk::IS_EXECUTABLE)) {
+    Address rwx_start =
+        chunk->address() + MemoryChunkLayout::ObjectPageOffsetInCodePage();
+    ThreadIsolation::Unregister(rwx_start);
+  }
+#endif
+
   VirtualMemory* reservation = chunk->reserved_memory();
   if (chunk->IsFlagSet(MemoryChunk::POOLED)) {
     UncommitMemory(reservation);
@@ -757,13 +765,11 @@ bool MemoryAllocator::SetPermissionsOnExecutableMemoryChunk(VirtualMemory* vm,
         // Commit the executable code body.
         bool set_permission_successed = false;
 #if V8_HEAP_USE_PKU_JIT_WRITE_PROTECT
-        if (!jitless && RwxMemoryWriteScope::IsSupported()) {
+        if (ThreadIsolation::Enabled()) {
+          DCHECK(!jitless);
           base::AddressRegion region(code_area, aligned_area_size);
-          set_permission_successed =
-              base::MemoryProtectionKey::SetPermissionsAndKey(
-                  code_page_allocator_, region,
-                  PageAllocator::kReadWriteExecute,
-                  RwxMemoryWriteScope::memory_protection_key());
+          set_permission_successed = ThreadIsolation::RegisterAndMakeExecutable(
+              code_area, aligned_area_size);
         } else
 #endif
         {
