@@ -16,6 +16,29 @@
       "message": "Tobias, PTAL",
       "revId": "3bb3a94b7da72d614ecde7be4c0e8b1eaed9f490",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb442599_1b3419ff",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-06-02T12:33:06Z",
+      "side": 1,
+      "message": "nit: `true`/`false` in these long lists with many parameters is not very readable. How about `NeedsContext::kTrue`/`NeedsContext::kFalse`?",
+      "range": {
+        "startLine": 147,
+        "startChar": 22,
+        "endLine": 147,
+        "endChar": 26
+      },
+      "revId": "3bb3a94b7da72d614ecde7be4c0e8b1eaed9f490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
