@@ -22,6 +22,30 @@
       },
       "revId": "8f23eebeeb44f59df5433f6411ee657c57cd5336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c548649b_d8a4100a",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2430,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-02T08:06:08Z",
+      "side": 1,
+      "message": "What exactly is the problem, that CallBuiltin writes to a scratch register which is holding one of the CallBuiltin parameters? How can that happen, the parameters aren\u0027t in a temporary but in explicit descriptor-defined registers",
+      "parentUuid": "835b6ab8_4e5a342c",
+      "range": {
+        "startLine": 2430,
+        "startChar": 4,
+        "endLine": 2430,
+        "endChar": 30
+      },
+      "revId": "8f23eebeeb44f59df5433f6411ee657c57cd5336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
