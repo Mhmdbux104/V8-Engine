@@ -50,6 +50,24 @@
       "message": "I\u0027m wondering if we should add some wording here to indicate that this is a \"best effort\" thing? Maybe something like \"extra bounds checks to protect against some known typer mismatch exploit techniques (best effort)\"? WDYT?",
       "revId": "fa3c0c59c9b9e024e0fab2c4c63c5253aedf549b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bee7601_5a0b9d8d",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-06-02T12:48:57Z",
+      "side": 1,
+      "message": "Sounds good!",
+      "parentUuid": "4213f92c_bfafde4a",
+      "revId": "fa3c0c59c9b9e024e0fab2c4c63c5253aedf549b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
