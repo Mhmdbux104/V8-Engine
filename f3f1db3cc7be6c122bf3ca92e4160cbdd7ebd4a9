@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3a242b_cb03f5a4",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-02T08:09:55Z",
+      "side": 1,
+      "message": "optional: Unknown could also be `0`.",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "f3f1db3cc7be6c122bf3ca92e4160cbdd7ebd4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
