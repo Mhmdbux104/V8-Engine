@@ -593,7 +593,7 @@ void MaglevAssembler::TruncateDoubleToInt32(Register dst, DoubleRegister src) {
         // Push the double register onto the stack as an input argument.
         __ AllocateStackSpace(kDoubleSize);
         __ Movsd(MemOperand(rsp, 0), src);
-        __ CallBuiltin(Builtin::kDoubleToI);
+        __ CallBuiltin<Builtin::kDoubleToI>();
         // DoubleToI sets the result on the stack, pop the result off the stack.
         // Avoid using `pop` to not mix implicit and explicit rsp updates.
         __ movl(dst, MemOperand(rsp, 0));
