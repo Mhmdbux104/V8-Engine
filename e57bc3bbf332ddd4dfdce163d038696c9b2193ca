@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae4dc473_b2e695cf",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4652,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-06-02T21:23:09Z",
+      "side": 1,
+      "message": "This looks good to me. (But I cannot +1).",
+      "range": {
+        "startLine": 4652,
+        "startChar": 0,
+        "endLine": 4652,
+        "endChar": 46
+      },
+      "revId": "e57bc3bbf332ddd4dfdce163d038696c9b2193ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
