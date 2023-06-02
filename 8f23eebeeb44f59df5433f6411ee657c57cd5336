@@ -46,6 +46,30 @@
       },
       "revId": "8f23eebeeb44f59df5433f6411ee657c57cd5336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e2b08d3_98eadfbf",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2430,
+      "author": {
+        "id": 1571527
+      },
+      "writtenOn": "2023-06-02T09:34:47Z",
+      "side": 1,
+      "message": "Yes, but we set a temporary_need here, which makes an allocatable register can be scratched, from my understanding. I mean, could this temporary_need register alias descriptor-defined registers. If cannot, what prevents this happens?",
+      "parentUuid": "c548649b_d8a4100a",
+      "range": {
+        "startLine": 2430,
+        "startChar": 4,
+        "endLine": 2430,
+        "endChar": 30
+      },
+      "revId": "8f23eebeeb44f59df5433f6411ee657c57cd5336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
