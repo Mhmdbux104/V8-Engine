@@ -46,6 +46,30 @@
       },
       "revId": "f3f1db3cc7be6c122bf3ca92e4160cbdd7ebd4a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "875efdd3_40d0a93f",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-02T09:22:40Z",
+      "side": 1,
+      "message": "By that definition, I guess `0` would end up being a subtype of everything, which is not quite right. Maybe unknown should be `~0`, i.e. all bits set? This would effectively make it a supertype of everything, which seems more accurate (at that point it\u0027s not clear what the practical difference is between kAny and kUnknown, but it\u0027s ok to differentiate them nevertheless).",
+      "parentUuid": "430a8806_3059be8a",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "f3f1db3cc7be6c122bf3ca92e4160cbdd7ebd4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
