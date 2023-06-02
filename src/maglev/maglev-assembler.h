@@ -280,6 +280,7 @@ class MaglevAssembler : public MacroAssembler {
                                      Label::Distance distance = Label::kFar);
 
   inline void CompareInt32(Register reg, int32_t imm);
+  inline void CompareInt32(Register reg, int32_t imm, int32_t mask);
   inline void CompareInt32(Register src1, Register src2);
 
   inline void CompareFloat64(DoubleRegister src1, DoubleRegister src2);

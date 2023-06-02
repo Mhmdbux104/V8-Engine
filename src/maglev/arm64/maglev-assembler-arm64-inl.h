@@ -685,6 +685,12 @@ inline void MaglevAssembler::CompareTagged(Register src1, Register src2) {
   CmpTagged(src1, src2);
 }
 
+inline void MaglevAssembler::CompareInt32(Register reg, int32_t imm,
+                                          int32_t mask) {
+  And(reg.W(), reg.W(), Immediate(mask));
+  Cmp(reg.W(), Immediate(imm));
+}
+
 inline void MaglevAssembler::CompareInt32(Register reg, int32_t imm) {
   Cmp(reg.W(), Immediate(imm));
 }
