@@ -142,6 +142,30 @@
       },
       "revId": "72bed90be0e1288a1d73c0f04cbdf25c9fb6ab04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7349244c_c4187099",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-02T09:28:36Z",
+      "side": 1,
+      "message": "OK, I\u0027m doing this now and we may revisit it if/when we rename the trampoline functions.",
+      "parentUuid": "79b0044c_4ddca34c",
+      "range": {
+        "startLine": 45,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "72bed90be0e1288a1d73c0f04cbdf25c9fb6ab04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
