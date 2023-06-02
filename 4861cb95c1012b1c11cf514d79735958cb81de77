@@ -110,6 +110,30 @@
       },
       "revId": "4861cb95c1012b1c11cf514d79735958cb81de77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b9926d1_348a0b7e",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-02T10:24:53Z",
+      "side": 1,
+      "message": "Why not just use 80M capacity directly? I think we should stop relating them for our own good.\n\nA base unit of 1M would also achieve that :)",
+      "parentUuid": "ab1e3d57_f9b4a9d2",
+      "range": {
+        "startLine": 669,
+        "startChar": 12,
+        "endLine": 669,
+        "endChar": 39
+      },
+      "revId": "4861cb95c1012b1c11cf514d79735958cb81de77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
