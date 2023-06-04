@@ -118,6 +118,30 @@
       },
       "revId": "792863bfdc9b76811b8545f48eecfa6bdf3b60a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a5dab2_8bb571a3",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-06-04T17:50:15Z",
+      "side": 1,
+      "message": "Hey! I made a helper method for Transitioning set iterator in the latest patchset the method correctly calculates sizes for Set Iterator, but one problem still exists the CAST fails in debug builds in other places where casting of SetIterator is used it seems they are casting `HeapObject` and not `Object` I even tried converting Object -\u003e HeapObject -\u003e JSSetIterator but even that seems to fail 😓😓 not sure what i could do here 😅",
+      "parentUuid": "41ca72b3_5ffc9ea3",
+      "range": {
+        "startLine": 505,
+        "startChar": 8,
+        "endLine": 505,
+        "endChar": 29
+      },
+      "revId": "792863bfdc9b76811b8545f48eecfa6bdf3b60a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -563,6 +563,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c58e3311_832c37d7",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-06-04T17:50:15Z",
+      "side": 1,
+      "message": "Hey! for this I tried using the `UnsafeStoreFixedArrayElement` method and the final code looks something like this\n \n\n```\nTNode\u003cOrderedHashSet\u003e var_table_collection \u003d LoadObjectField\u003cOrderedHashSet\u003e(\n      CAST(collection), GetTableOffset(Variant::kSet));\n\nTNode\u003cInt32T\u003e number_of_buckets_collection \u003d LoadAndUntagToWord32ObjectField(\n      var_table_collection, OrderedHashSet::NumberOfBucketsOffset());\n\nTVARIABLE(IntPtrT, var_entry_index, ChangeInt32ToIntPtr(number_of_buckets_collection));\n  VariableList loop_vars({ \u0026var_entry_index, \u0026var_current_index }, zone());\n\n  auto set_entry \u003d [\u0026](TNode\u003cIntPtrT\u003e index) {\n    entry_key \u003d UnsafeLoadFixedArrayElement(var_table, index, offset);\n    Label if_key_is_not_hole(this), continue_loop(this);\n    Branch(IsTheHole(entry_key), \u0026continue_loop, \u0026if_key_is_not_hole);\n    BIND(\u0026if_key_is_not_hole);\n    {\n      UnsafeStoreFixedArrayElement(var_table_collection, var_entry_index.value(),\n                                   entry_key, UPDATE_WRITE_BARRIER, offset);\n      Increment(\u0026var_entry_index, OrderedHashSet::kEntrySize);\n      Goto(\u0026continue_loop);\n    }\n    BIND(\u0026continue_loop);\n    return;\n  };\n  \n ```\n \n But the outcome is it never adds any thing to the table 😓, I made the implementation similar to how SetPrototypeAdd is using the method but everytime I see nothing added to the set is there something missing?",
+      "parentUuid": "b2e0345f_9d2fe543",
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4fac214_3bb307bb",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 4
