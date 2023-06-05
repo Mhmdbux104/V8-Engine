@@ -16,6 +16,115 @@
       "message": "@jkummerow@chromium.org: PTAL.\n\nNote: To see all `TODO(7748)` markers, the first commit renames all of them to `TODO(?)`, so it might make sense to use first quickly check https://crrev.com/c/4580055/1 and then review https://crrev.com/c/4580055/1..4 to see all classifications of all TODOs including those remaining in 7748.",
       "revId": "e78fea5c79d6fe3f777385573613a7bce691adc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adcc6694_4dbfa9b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T12:19:09Z",
+      "side": 1,
+      "message": "LGTM, thanks for doing this. I agree with all decisions, just have some minor comments.",
+      "revId": "e78fea5c79d6fe3f777385573613a7bce691adc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53b5359f_ece53be5",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T12:19:09Z",
+      "side": 1,
+      "message": "Kind of the wrong bug number for `kS128` (both before and after this CL), but I don\u0027t know if we have a more suitable bug on file, and ultimately it doesn\u0027t matter much.",
+      "range": {
+        "startLine": 1577,
+        "startChar": 16,
+        "endLine": 1577,
+        "endChar": 21
+      },
+      "revId": "e78fea5c79d6fe3f777385573613a7bce691adc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16655597_c7cec25d",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T12:19:09Z",
+      "side": 1,
+      "message": "Good news: this is being addressed in crrev.com/c/4358156 as we speak. Maybe undo the change here to ease rebasing of that CL?",
+      "range": {
+        "startLine": 212,
+        "startChar": 16,
+        "endLine": 212,
+        "endChar": 21
+      },
+      "revId": "e78fea5c79d6fe3f777385573613a7bce691adc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66f7c419_2a616ad0",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T12:19:09Z",
+      "side": 1,
+      "message": "I find this description misleading. While you\u0027re here, please improve it, maybe:\n```\n// While the JS API generally allows indexed types, it currently has\n// no way to specify such types in `new WebAssembly.Global(...)`.\n```\nSo this will possibly be addressed as part of issue 7742, depending on how that proposal evolves before it\u0027s finalized.",
+      "range": {
+        "startLine": 1593,
+        "startChar": 6,
+        "endLine": 1593,
+        "endChar": 53
+      },
+      "revId": "e78fea5c79d6fe3f777385573613a7bce691adc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a2d218f_8f86d279",
+        "filename": "test/mjsunit/wasm/gc-js-interop-helpers.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T12:19:09Z",
+      "side": 1,
+      "message": "Are you looking for an idea for your next CL? 😊",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "e78fea5c79d6fe3f777385573613a7bce691adc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
