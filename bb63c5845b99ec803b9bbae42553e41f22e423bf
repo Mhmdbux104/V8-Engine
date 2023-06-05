@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d4521fe_063412bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-05T10:20:46Z",
+      "side": 1,
+      "message": "Changed `LiveRange::positions()` to be just a view into a vector of use positions owned by `TopLevelLiveRange`. This in turn no longer requires `ZoneVector::split_off`, which I hence removed again. Improves performance a bit more still, also reduces the added memory overhead. I also addressed smaller comments.",
+      "revId": "bb63c5845b99ec803b9bbae42553e41f22e423bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "588defe3_7106aa48",
+        "filename": "src/base/vector.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-05T10:20:46Z",
+      "side": 1,
+      "message": "The `const` overloads of `first`, `cbegin` and `cend` were missing and are used below; and the overload for `last` was added for consistency with `first`.",
+      "revId": "bb63c5845b99ec803b9bbae42553e41f22e423bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
