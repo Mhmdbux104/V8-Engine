@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e726ec15_c18b9ffe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-05T23:11:52Z",
+      "side": 1,
+      "message": "Jakobs, PTAL.\n\nThis seems to be a bug introduced by https://chromium-review.googlesource.com/c/v8/v8/+/1647696 which Jakob Linke originally reviewed. I don\u0027t quite understand why the representation check in IncrementalStringBuilder::CanAppendByCopy is the way it is, but it seems to come from a suggestion by Yang.\n\nThe bug is that if encoding_ \u003d\u003d String::TWO_BYTE_ENCODING, then current_part() is a SeqTwoByteString (see Extend()). But AppendStringByCopy currently always casts current_part() to a SeqOneByteString.\n\nI don\u0027t really know how this has not managed to trip the fuzzers for all this time, but I guess AppendString is not used very often.",
+      "revId": "da86ab5d676c4f1a34540667c861db3dc90cc7f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
