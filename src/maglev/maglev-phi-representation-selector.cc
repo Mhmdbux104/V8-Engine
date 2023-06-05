@@ -24,7 +24,10 @@ namespace maglev {
 
 ProcessResult MaglevPhiRepresentationSelector::Process(Phi* node,
                                                        const ProcessingState&) {
-  DCHECK_EQ(node->value_representation(), ValueRepresentation::kTagged);
+  if (node->value_representation() != ValueRepresentation::kTagged) {
+    // We might have manually untagged this Phi.
+    return ProcessResult::kContinue;
+  }
 
   if (node->is_exception_phi()) {
     // Exception phis have no inputs (or, at least, none accessible through

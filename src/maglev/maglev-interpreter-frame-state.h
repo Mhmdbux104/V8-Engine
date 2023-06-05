@@ -547,6 +547,13 @@ class MergePointInterpreterFrameState {
         kBasicBlockTypeBits::update(bitfield_, BasicBlockType::kDefault);
   }
 
+  // Merges an predecessor into a dummy state (created manually).
+  void MergeDummy(BasicBlock* predecessor) {
+    DCHECK_LT(predecessors_so_far_, predecessor_count_);
+    predecessors_[predecessors_so_far_] = predecessor;
+    predecessors_so_far_++;
+  }
+
   const CompactInterpreterFrameState& frame_state() const {
     return frame_state_;
   }

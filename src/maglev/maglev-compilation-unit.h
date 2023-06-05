@@ -33,6 +33,13 @@ class MaglevCompilationUnit : public ZoneObject {
     return zone->New<MaglevCompilationUnit>(
         caller->info(), caller, shared_function_info, feedback_vector);
   }
+  static MaglevCompilationUnit* NewDummy(Zone* zone,
+                                         const MaglevCompilationUnit* caller,
+                                         int register_count,
+                                         int parameter_count) {
+    return zone->New<MaglevCompilationUnit>(caller->info(), caller,
+                                            register_count, parameter_count);
+  }
 
   MaglevCompilationUnit(MaglevCompilationInfo* info,
                         Handle<JSFunction> function);
@@ -41,6 +48,10 @@ class MaglevCompilationUnit : public ZoneObject {
                         const MaglevCompilationUnit* caller,
                         compiler::SharedFunctionInfoRef shared_function_info,
                         compiler::FeedbackVectorRef feedback_vector);
+
+  MaglevCompilationUnit(MaglevCompilationInfo* info,
+                        const MaglevCompilationUnit* caller, int register_count,
+                        int parameter_count);
 
   MaglevCompilationInfo* info() const { return info_; }
   const MaglevCompilationUnit* caller() const { return caller_; }

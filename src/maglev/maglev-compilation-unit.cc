@@ -36,6 +36,19 @@ MaglevCompilationUnit::MaglevCompilationUnit(
       parameter_count_(bytecode_.parameter_count()),
       inlining_depth_(caller == nullptr ? 0 : caller->inlining_depth_ + 1) {}
 
+MaglevCompilationUnit::MaglevCompilationUnit(
+    MaglevCompilationInfo* info, const MaglevCompilationUnit* caller,
+    int register_count, int parameter_count)
+    : info_(info),
+      caller_(caller),
+      shared_function_info_(reinterpret_cast<compiler::ObjectData*>(0x1),
+                            false),
+      bytecode_(reinterpret_cast<compiler::ObjectData*>(0x1), false),
+      feedback_(reinterpret_cast<compiler::ObjectData*>(0x1), false),
+      register_count_(register_count),
+      parameter_count_(parameter_count),
+      inlining_depth_(caller == nullptr ? 0 : caller->inlining_depth_ + 1) {}
+
 compiler::JSHeapBroker* MaglevCompilationUnit::broker() const {
   return info_->broker();
 }

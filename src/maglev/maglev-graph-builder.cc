@@ -47,6 +47,7 @@
 #include "src/objects/shared-function-info.h"
 #include "src/objects/slots-inl.h"
 #include "src/objects/type-hints.h"
+#include "src/roots/roots.h"
 #include "src/utils/utils.h"
 
 namespace v8::internal::maglev {
@@ -256,6 +257,15 @@ class V8_NODISCARD MaglevGraphBuilder::LazyDeoptFrameScope {
         parent_(builder->current_lazy_deopt_scope_),
         data_(DeoptFrame::BuiltinContinuationFrameData{
             continuation, {}, builder->GetContext()}) {
+    builder_->current_lazy_deopt_scope_ = this;
+  }
+  LazyDeoptFrameScope(MaglevGraphBuilder* builder, Builtin continuation,
+                      base::Vector<ValueNode* const> parameters)
+      : builder_(builder),
+        parent_(builder->current_lazy_deopt_scope_),
+        data_(DeoptFrame::BuiltinContinuationFrameData{
+            continuation, builder->zone()->CloneVector(parameters),
+            builder->GetContext()}) {
     builder_->current_lazy_deopt_scope_ = this;
   }
 
@@ -5322,6 +5332,199 @@ ReduceResult MaglevGraphBuilder::TryBuildInlinedCall(
       ->SetToBlockAndReturnNext(current_block_);
 
   return result;
+}
+
+namespace {
+
+bool CanInlineArrayIteratingBuiltin(compiler::JSHeapBroker* broker,
+                                    compiler::ZoneRefSet<Map> const& maps,
+                                    ElementsKind* kind_return) {
+  DCHECK_NE(0, maps.size());
+  *kind_return = maps.at(0).elements_kind();
+  for (compiler::MapRef map : maps) {
+    if (!map.supports_fast_array_iteration(broker) ||
+        !UnionElementsKindUptoSize(kind_return, map.elements_kind())) {
+      return false;
+    }
+  }
+  return true;
+}
+
+}  // namespace
+
+ReduceResult MaglevGraphBuilder::TryReduceArrayForEach(CallArguments& args) {
+  ValueNode* receiver = args.receiver();
+  if (!receiver) return ReduceResult::Fail();
+
+  if (args.count() < 1) {
+    std::cout
+        << "  ! Failed to reduce Array.prototype.forEach - not enough arguments"
+        << std::endl;
+    return ReduceResult::Fail();
+  }
+
+  auto receiver_maps_it = known_node_aspects().possible_maps.find(receiver);
+  if (receiver_maps_it == known_node_aspects().possible_maps.end()) {
+    std::cout << "  ! Failed to reduce Array.prototype.forEach - no known "
+                 "reciever maps"
+              << std::endl;
+    return ReduceResult::Fail();
+  }
+  const KnownNodeAspects::PossibleMaps& receiver_maps =
+      receiver_maps_it->second;
+
+  ElementsKind elements_kind;
+  if (!CanInlineArrayIteratingBuiltin(broker(), receiver_maps.possible_maps,
+                                      &elements_kind)) {
+    std::cout << "  ! Failed to reduce Array.prototype.forEach - doesn't "
+                 "support fast array iteration or incompatible maps"
+              << std::endl;
+    return ReduceResult::Fail();
+  }
+
+  // TODO(leszeks): May only be needed for holey elements kinds.
+  if (!broker()->dependencies()->DependOnNoElementsProtector()) {
+    std::cout << "  ! Failed to reduce Array.prototype.forEach - invalidated "
+                 "no elements protector"
+              << std::endl;
+    return ReduceResult::Fail();
+  }
+
+  ValueNode* callback = args[0];
+  ValueNode* this_arg =
+      args.count() > 1 ? args[1] : GetRootConstant(RootIndex::kUndefinedValue);
+
+  AddNewNode<ThrowIfNotCallable>({callback});
+
+  // TODO(leszeks): Load cached value if any.
+  ValueNode* original_length =
+      AddNewNode<LoadTaggedField>({receiver}, JSArray::kLengthOffset);
+
+  ValueNode* original_length_int32 =
+      AddNewNode<UnsafeSmiUntag>({original_length});
+
+  BasicBlockRef loop_check_block_ref;
+  BasicBlock* loop_predecessor = FinishBlock<Jump>({}, &loop_check_block_ref);
+
+  // Create a pseudo compilation unit, interpreter frame state, liveness and
+  // loop state for the inlined builtin.
+
+  // One fake register for the index Phi.
+  const int register_count = 1;
+  // One fake parameter since functions expect to always have a receiver.
+  const int parameter_count = 1;
+  interpreter::Register index_reg(0);
+  MaglevCompilationUnit* foreach_unit = MaglevCompilationUnit::NewDummy(
+      zone(), compilation_unit_, register_count, parameter_count);
+
+  InterpreterFrameState loop_frame_state(*foreach_unit);
+  compiler::BytecodeLivenessState loop_header_liveness(register_count, zone());
+  loop_header_liveness.MarkRegisterLive(index_reg.index());
+  compiler::LoopInfo loop_info(-1, 0, 1, parameter_count, register_count,
+                               zone());
+  loop_info.assignments().Add(index_reg);
+
+  BasicBlock* loop_check_block =
+      zone()->New<BasicBlock>(MergePointInterpreterFrameState::NewForLoop(
+                                  loop_frame_state, *foreach_unit, 0, 2,
+                                  &loop_header_liveness, &loop_info),
+                              zone());
+  loop_check_block_ref.SetToBlockAndReturnNext(loop_check_block)
+      ->SetToBlockAndReturnNext(loop_check_block);
+  current_block_ = loop_check_block;
+
+  loop_check_block->state()->MergeDummy(loop_predecessor);
+  loop_predecessor->set_predecessor_id(0);
+
+  Phi* index_tagged = loop_check_block->phis()->first();
+  if (has_graph_labeller()) {
+    graph_labeller()->RegisterNode(index_tagged);
+  }
+  DCHECK_EQ(index_tagged->owner(), index_reg);
+  index_tagged->set_input(0, GetSmiConstant(0));
+  index_tagged->set_type(NodeType::kSmi);
+  index_tagged->set_post_loop_type(NodeType::kSmi);
+
+  index_tagged->RecordUseReprHint(UseRepresentation::kInt32, 0);
+  ValueNode* index_int32 = AddNewNode<UnsafeSmiUntag>({index_tagged});
+
+  BasicBlockRef loop_body_ref;
+  BasicBlockRef loop_end_ref;
+  FinishBlock<BranchIfInt32Compare>({index_int32, original_length_int32},
+                                    Operation::kLessThan, &loop_body_ref,
+                                    &loop_end_ref);
+
+  {
+    BasicBlock* loop_body = zone()->New<BasicBlock>(nullptr, zone());
+    loop_body->set_predecessor(loop_check_block);
+    loop_body_ref.SetToBlockAndReturnNext(loop_body)->SetToBlockAndReturnNext(
+        loop_body);
+    current_block_ = loop_body;
+
+    ValueNode* next_index_int32 =
+        AddNewNode<Int32IncrementWithOverflow>({index_int32});
+
+    LazyDeoptFrameScope lazy_deopt_scope(
+        this, Builtin::kArrayForEachLoopLazyDeoptContinuation,
+        base::VectorOf<ValueNode*>(
+            {receiver, callback, this_arg, next_index_int32, original_length}));
+
+    ValueNode* elements =
+        AddNewNode<LoadTaggedField>({receiver}, JSArray::kElementsOffset);
+    ValueNode* element;
+    if (IsDoubleElementsKind(elements_kind)) {
+      element =
+          AddNewNode<LoadFixedDoubleArrayElement>({elements, index_int32});
+    } else {
+      element = AddNewNode<LoadFixedArrayElement>({elements, index_int32});
+    }
+    if (IsHoleyElementsKind(elements_kind)) {
+      // TODO(leszeks): Handle holes.
+      UNREACHABLE();
+      // if (IsDoubleElementsKind(elements_kind)) {
+      //   UNREACHABLE();
+      //   // TODO(leszeks): Handle holey doubles.
+      //   // AddNewNode<BranchIfFloat64IsHole>({element});
+      // } else {
+      //   AddNewNode<BranchIfRootConstant>({element},
+      //   RootIndex::kTheHoleValue);
+      // }
+    }
+
+    if (args.count() < 2) {
+      CallArguments call_args(ConvertReceiverMode::kNullOrUndefined,
+                              {element, index_int32, receiver});
+      // TODO(leszeks): Allow speculation, forwarding through to the current
+      // speculation scope.
+      ReduceResult result = ReduceCall(callback, call_args, {},
+                                       SpeculationMode::kDisallowSpeculation);
+      DCHECK(result.IsDoneWithValue());
+    } else {
+      // TODO(leszeks): Deduplicate.
+      CallArguments call_args(ConvertReceiverMode::kAny,
+                              {this_arg, element, index_int32, receiver});
+      // TODO(leszeks): Allow speculation, forwarding through to the current
+      // speculation scope.
+      ReduceResult result = ReduceCall(callback, call_args, {},
+                                       SpeculationMode::kDisallowSpeculation);
+      DCHECK(result.IsDoneWithValue());
+    }
+
+    loop_check_block->state()->MergeDummy(loop_body);
+    index_tagged->set_input(1, AddNewNode<UnsafeSmiTag>({next_index_int32}));
+
+    FinishBlock<JumpLoop>({}, loop_check_block);
+    loop_body->set_predecessor_id(1);
+  }
+
+  current_block_ = zone()->New<BasicBlock>(
+      MergePointInterpreterFrameState::New(
+          *compilation_unit_, current_interpreter_frame_,
+          iterator_.current_offset(), 1, loop_check_block, GetInLiveness()),
+      zone());
+  loop_end_ref.SetToBlockAndReturnNext(current_block_)
+      ->SetToBlockAndReturnNext(current_block_);
+  return GetRootConstant(RootIndex::kUndefinedValue);
 }
 
 ReduceResult MaglevGraphBuilder::TryReduceStringFromCharCode(
