@@ -80,8 +80,11 @@ extern class SharedFunctionInfo extends HeapObject {
   // even if the GC moves this SharedFunctionInfo.
   @if(V8_SFI_HAS_UNIQUE_ID) unique_id: int32;
 
-  @if(V8_SFI_NEEDS_PADDING) optional_padding: uint32;
-  @ifnot(V8_SFI_NEEDS_PADDING) optional_padding: void;
+  // Age used for code flushing.
+  age: uint16;
+  padding: uint16;
+
+  @if(TAGGED_SIZE_8_BYTES) optional_padding: uint32;
 }
 
 const kDontAdaptArgumentsSentinel: constexpr int32
