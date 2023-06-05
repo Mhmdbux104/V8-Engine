@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a21b2fd_14520f9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-05T16:21:26Z",
+      "side": 1,
+      "message": "src/base lgtm\noverall - nice!",
+      "revId": "b9dee5f80e7606c3f4ff78ac703e6bf76cc6b749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
