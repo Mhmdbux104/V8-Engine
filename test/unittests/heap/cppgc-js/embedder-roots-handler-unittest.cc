@@ -58,40 +58,6 @@ class ClearingEmbedderRootsHandler final : public v8::EmbedderRootsHandler {
   const uint16_t class_id_to_optimize_;
 };
 
-// EmbedderRootsHandler that forwards handle processing to the main thread and
-// makes sure that concurrently processed handles get reprocessed if needed.
-class MainThreadForwardingRootHandler final : public v8::EmbedderRootsHandler {
- public:
-  bool IsRoot(const v8::TracedReference<v8::Value>& handle) { return false; }
-
-  void ResetRoot(const v8::TracedReference<v8::Value>& handle) final {
-    {
-      auto* address = *reinterpret_cast<const Address* const*>(&handle);
-      base::LockGuard<base::Mutex> _(&mutex);
-      if (auto it = unprocessed_.find(address); it != unprocessed_.end())
-        unprocessed_.erase(it);
-    }
-    // Convention (for test): Set first field as a back pointer.
-    BasicTracedReference<v8::Value>* original_handle =
-        reinterpret_cast<BasicTracedReference<v8::Value>*>(
-            v8::Object::GetAlignedPointerFromInternalField(
-                handle.As<v8::Object>(), 0));
-    original_handle->Reset();
-  }
-
-  bool TryResetRoot(const v8::TracedReference<v8::Value>& handle) final {
-    base::LockGuard<base::Mutex> _(&mutex);
-    unprocessed_.insert(*reinterpret_cast<const Address* const*>(&handle));
-    return false;
-  }
-
-  const auto& unprocessed() const { return unprocessed_; }
-
- private:
-  base::Mutex mutex;
-  std::unordered_set<const Address*> unprocessed_;
-};
-
 template <typename T>
 void SetupOptimizedAndNonOptimizedHandle(v8::Isolate* isolate,
                                          uint16_t optimized_class_id,
@@ -318,6 +284,7 @@ TEST_F(
       [this]() { YoungGC(); }, SurvivalMode::kDies);
 }
 
+<<<<<<< HEAD   (84b0af Version 11.5.150.4)
 // Test that concurrently processed handles are reprocessed on the main thread.
 TEST_F(EmbedderRootsHandlerTest, ReprocessConcurrentHandlesOnTheMainThread) {
   static constexpr size_t kHandlesToConstruct = 1 << 14;
@@ -355,4 +322,6 @@ TEST_F(EmbedderRootsHandlerTest, ReprocessConcurrentHandlesOnTheMainThread) {
   EXPECT_TRUE(handler.unprocessed().empty());
 }
 
+=======
+>>>>>>> CHANGE (629368 Revert "Parallelize young wrapper reclamation")
 }  // namespace v8::internal
