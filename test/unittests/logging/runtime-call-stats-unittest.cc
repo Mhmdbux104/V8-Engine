@@ -10,6 +10,7 @@
 #include "src/api/api-inl.h"
 #include "src/base/atomic-utils.h"
 #include "src/base/platform/time.h"
+#include "src/common/globals.h"
 #include "src/flags/flags.h"
 #include "src/handles/handles-inl.h"
 #include "src/logging/counters.h"
@@ -113,6 +114,10 @@ class V8_NODISCARD ElapsedTimeScope {
 class V8_NODISCARD NativeTimeScope {
  public:
   NativeTimeScope() {
+    // Make sure there are no concurrent optimizations which might be measuring
+    // RCS.
+    Isolate::Current()->AbortConcurrentOptimization(BlockingBehavior::kBlock);
+
     CHECK_EQ(RuntimeCallTimer::Now, &RuntimeCallStatsTestNow);
     RuntimeCallTimer::Now = &base::TimeTicks::Now;
   }
