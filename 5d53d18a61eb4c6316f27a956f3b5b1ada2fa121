@@ -37,6 +37,328 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4b6d59b_86cca766",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2759,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "I think you can merge the `lsl` above into this, something like:\n`__ sub(sp, sp, Operand(result_size, LSL, kPointerSizeLog2));`\n\n(We call it \"RISC\", because, uh, I dunno... 😊)",
+      "range": {
+        "startLine": 2759,
+        "startChar": 7,
+        "endLine": 2759,
+        "endChar": 10
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0433542a_df7c9066",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "Why not use `sp` here and drop the `mov` above?",
+      "range": {
+        "startLine": 2764,
+        "startChar": 11,
+        "endLine": 2764,
+        "endChar": 18
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55681ae_c9f5f476",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2806,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "nit: could deduplicate this with line 2778, but I guess it\u0027s not important.",
+      "range": {
+        "startLine": 2806,
+        "startChar": 7,
+        "endLine": 2806,
+        "endChar": 10
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42d7a6bd_2b0dcaa8",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2820,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "Would be nice to use the constants defined in `wasm-linkage.h` here...",
+      "range": {
+        "startLine": 2820,
+        "startChar": 11,
+        "endLine": 2820,
+        "endChar": 13
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a79c3cbf_d6ca8f27",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2880,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "`of the`?",
+      "range": {
+        "startLine": 2880,
+        "startChar": 24,
+        "endLine": 2880,
+        "endChar": 31
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff54988_45904fe5",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2882,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "nit: punctuation or drop it",
+      "range": {
+        "startLine": 2882,
+        "startChar": 5,
+        "endLine": 2882,
+        "endChar": 22
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6948d170_237aa92c",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4884,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "Why not use `sp` here and drop the `Mov` above?",
+      "range": {
+        "startLine": 4884,
+        "startChar": 11,
+        "endLine": 4884,
+        "endChar": 18
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e21f650_ab815911",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4912,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "just put `params_start` here and drop the `Mov` above.",
+      "range": {
+        "startLine": 4912,
+        "startChar": 31,
+        "endLine": 4912,
+        "endChar": 47
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14fe951a_b8f33f65",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4922,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "`__ TestAndBranchIfAllClear(scratch, 0x8, \u0026loop_start);`",
+      "range": {
+        "startLine": 4919,
+        "startChar": 11,
+        "endLine": 4922,
+        "endChar": 30
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d6ae533_ea862db4",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4927,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "This shadows the `scratch` definition in line 4917. Please either just reuse that (dropping lines 4926, 4927, 4930), or put 4917-4922 into its own `{}`-block. (I\u0027d go with the former because it\u0027s simpler, but the choice is yours.)",
+      "range": {
+        "startLine": 4927,
+        "startChar": 10,
+        "endLine": 4927,
+        "endChar": 33
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c3f547_47b5482c",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4971,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "nit: punctuation please, or just drop it.",
+      "range": {
+        "startLine": 4971,
+        "startChar": 5,
+        "endLine": 4971,
+        "endChar": 22
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f9573b5_7623eaec",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 5030,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "`of the`?",
+      "range": {
+        "startLine": 5030,
+        "startChar": 24,
+        "endLine": 5030,
+        "endChar": 31
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0c72e82_811d5dc5",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 5032,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "punctuation or drop it",
+      "range": {
+        "startLine": 5032,
+        "startChar": 5,
+        "endLine": 5032,
+        "endChar": 22
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ccd15df_5362c91b",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2998,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "Generally same comments as on x64 for this entire function",
+      "range": {
+        "startLine": 2998,
+        "startChar": 5,
+        "endLine": 2998,
+        "endChar": 23
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "afa9267e_1fc47c1c",
         "filename": "src/builtins/wasm.tq",
         "patchSetId": 19
@@ -651,6 +973,351 @@
         "startChar": 31,
         "endLine": 1977,
         "endChar": 33
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffbfc77b_d31cbfdc",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 2003,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "nit: `generate`",
+      "range": {
+        "startLine": 2003,
+        "startChar": 53,
+        "endLine": 2003,
+        "endChar": 62
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b49b5e67_0375dad1",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 2015,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "nit: trailing punctuation please.",
+      "range": {
+        "startLine": 2015,
+        "startChar": 18,
+        "endLine": 2015,
+        "endChar": 26
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad3705d5_551375a9",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 2021,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "Here too (and in the next line as well), please ensure via assert or import that these constants match the definitions in `value-type.h`.",
+      "range": {
+        "startLine": 2021,
+        "startChar": 30,
+        "endLine": 2021,
+        "endChar": 34
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7eed163_949a2b00",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 2028,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "Doesn\u0027t make much of a difference here either way, but the three none-types can\u0027t happen with non-null reftypes (because that\u0027an uninhabited combination).",
+      "range": {
+        "startLine": 2027,
+        "startChar": 39,
+        "endLine": 2028,
+        "endChar": 68
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94c8ae14_76daff1e",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 2031,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "This is overly pessimistic: all module-defined struct and array types can be passed to JS as-is as well; and for function types we could at least support the fast path where the `WasmExternalFunction` has already been created. Maybe add a `TODO` to come back to this?",
+      "range": {
+        "startLine": 2031,
+        "startChar": 20,
+        "endLine": 2031,
+        "endChar": 45
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e56b663_ac507063",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 2040,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "Unless I\u0027m missing something, this condition is wholly subsumed by the next (line 2041), so you can just drop it.",
+      "range": {
+        "startLine": 2038,
+        "startChar": 4,
+        "endLine": 2040,
+        "endChar": 5
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "124fc3fd_628334e7",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 2049,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "Same as above, the only slow path that really needs the runtime call is (value is WasmInternalFunction) \u0026\u0026 (value.external \u003d\u003d undefined). No need to improve this right away, a `TODO` is fine.",
+      "range": {
+        "startLine": 2049,
+        "startChar": 20,
+        "endLine": 2049,
+        "endChar": 45
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46e1c5d5_7d3bae2a",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 2129,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "nit: `for`-loop?",
+      "range": {
+        "startLine": 2128,
+        "startChar": 4,
+        "endLine": 2129,
+        "endChar": 44
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b57f9bfe_6372e562",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 2151,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "nit: `++`, again in line 2159",
+      "range": {
+        "startLine": 2151,
+        "startChar": 7,
+        "endLine": 2151,
+        "endChar": 15
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0601a0d9_3c5d51d5",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4147,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "nit1: trailing punctuation (`.` or `:`).\nnit2: how about making this plural, and dropping the repetitions in lines 4149 and 4151?",
+      "range": {
+        "startLine": 4147,
+        "startChar": 5,
+        "endLine": 4147,
+        "endChar": 23
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "026c1eb9_629ef0ed",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4156,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "So this overwrites `rax`, which hasn\u0027t been spilled yet, and `params_start` is actually reloaded below (4167), which appears to make the `Incoming parameter` comment in 4147 incorrect?",
+      "range": {
+        "startLine": 4155,
+        "startChar": 2,
+        "endLine": 4156,
+        "endChar": 22
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c88a80f_639c51c6",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4181,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "nit: you can replace these two instructions with a single `leaq`.",
+      "range": {
+        "startLine": 4179,
+        "startChar": 5,
+        "endLine": 4181,
+        "endChar": 9
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f2de19_294f3b9d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4209,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "nit: Capitalization and punctuation, please.\n(Or just drop the comment; it doesn\u0027t convey any information beyond what the next line of code says anyway.)",
+      "range": {
+        "startLine": 4209,
+        "startChar": 5,
+        "endLine": 4209,
+        "endChar": 22
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94aede16_fbea636c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4249,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "nit: `of the`?",
+      "range": {
+        "startLine": 4249,
+        "startChar": 24,
+        "endLine": 4249,
+        "endChar": 31
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43c16be3_74ea0f26",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4251,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:11:21Z",
+      "side": 1,
+      "message": "nit: punctuation, or drop it entirely.",
+      "range": {
+        "startLine": 4251,
+        "startChar": 5,
+        "endLine": 4251,
+        "endChar": 22
       },
       "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
