@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a511694_e5f5683b",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4874,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-06-05T12:01:58Z",
+      "side": 1,
+      "message": "Elsewhere in V8 we\u0027ve typically used `add(N);bic(N)` to round up for alignment, here you could write the sequence as:\n\n    __ Add(result_size, result_size, 1);\n    __ Bic(result_size, result_size, 1);\n    __ Sub(sp, sp, Operand(result_size, LSL, kSystemPointerSizeLog2));\n    \nI\u0027m not sure which is most efficient, but I\u0027d say the rounding up sequence is a little more canonical this way",
+      "revId": "b8a55eeb8a15b60fa09b107c951455cdf227b320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a80c1d2_261b3293",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4943,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-06-05T12:01:58Z",
+      "side": 1,
+      "message": "You could use `__ Ldp(scratch2, scratch1, MemOperand(params_end));` here, or even `__ Ldp(scratch2, scratch1, MemOperand(params_end, -2 * kSystemPointerSize, PreIndex))` to avoid the `sub` as well.\n\nYou can also use pairs further down when loading register parameters, and even when storing the results, assuming the slots are adjacent with a `static_assert()`.",
+      "revId": "b8a55eeb8a15b60fa09b107c951455cdf227b320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bffb204f_0b0e866e",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 5043,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-06-05T12:01:58Z",
+      "side": 1,
+      "message": "nit: You don\u0027t need to specify `lr` here, it\u0027s implicit",
+      "revId": "b8a55eeb8a15b60fa09b107c951455cdf227b320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

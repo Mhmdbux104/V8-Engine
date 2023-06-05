@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dabe4f16_d266df85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-06-05T12:01:58Z",
+      "side": 1,
+      "message": "Hi! Just a few minor comments on the builtin code in passing, otherwise the Arm code LGTM",
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a7d2d65_a262e7eb",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2797,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-06-05T12:01:58Z",
+      "side": 1,
+      "message": "You can avoid the `sub` with pre-index addressing mode: `ldr(scratch, MemOperand(params_end, -kSystemPointerSize, PreIndex))`.",
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c46d4adc_fe2a8001",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4928,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-06-05T12:01:58Z",
+      "side": 1,
+      "message": "Here too:\n\n    __ Ldr(scratch, MemOperand(params_end, -kSystemPointerSize, PreIndex))",
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
