@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac6563b1_64d421b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-05T13:06:34Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "5f7bc080fe559e97461f5b22948d5b50a2ee0088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d128f6db_3784fc2e",
@@ -41,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd9b87d5_72798654",
+        "filename": "src/maglev/arm/maglev-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-05T13:06:34Z",
+      "side": 1,
+      "message": "Right, we can add to to the temporaries.\nThis was not possible in the first version of this code. I will write a follow up.",
+      "parentUuid": "d128f6db_3784fc2e",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "5f7bc080fe559e97461f5b22948d5b50a2ee0088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3643be03_224762e2",
@@ -54,6 +95,30 @@
       "writtenOn": "2023-06-05T13:01:53Z",
       "side": 1,
       "message": "maybe it\u0027s worth making this arch independent too, the only arch dependent parts are these external reference loads and compares, so we could add LoadIntPtr/CompareIntPtr to the maglev assembler.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "5f7bc080fe559e97461f5b22948d5b50a2ee0088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89070994_d9165adf",
+        "filename": "src/maglev/arm/maglev-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-05T13:06:34Z",
+      "side": 1,
+      "message": "I was actually thinking about that... We would need to have Add as well, and as usual x64 is pretty different here. But I am on it... follow up!",
+      "parentUuid": "3643be03_224762e2",
       "range": {
         "startLine": 48,
         "startChar": 2,
