@@ -24,6 +24,7 @@
 #include "src/objects/string-forwarding-table-inl.h"
 #include "test/cctest/cctest.h"
 #include "test/cctest/heap/heap-utils.h"
+#include "test/cctest/heap/manual-gc-scope.h"
 
 namespace v8 {
 namespace internal {
@@ -2249,7 +2250,6 @@ class ClientIsolateThreadForRetainingByRememberedSet : public v8::base::Thread {
     Isolate* i_client = reinterpret_cast<Isolate*>(client_isolate_);
     Factory* factory = i_client->factory();
     Heap* heap = i_client->heap();
-    ManualGCScope manual_gc_scope(i_client);
 
     // Cache the thread's task runner.
     task_runner_ =
