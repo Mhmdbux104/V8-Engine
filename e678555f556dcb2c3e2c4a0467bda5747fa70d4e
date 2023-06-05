@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44053003_6c280d17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-05T11:50:22Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "e678555f556dcb2c3e2c4a0467bda5747fa70d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af434b99_79bcc9a9",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-05T11:50:22Z",
+      "side": 1,
+      "message": "Not needed anymore",
+      "range": {
+        "startLine": 293,
+        "startChar": 57,
+        "endLine": 293,
+        "endChar": 61
+      },
+      "revId": "e678555f556dcb2c3e2c4a0467bda5747fa70d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3a71f14_859367c9",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-05T11:50:22Z",
+      "side": 1,
+      "message": "We could wait until we have added all the positions to initialize the span, instead of updating it for every new use position.\nMaybe as a post-processing step in `LiveRangeBuilder::BuildLiveRanges()`.",
+      "revId": "e678555f556dcb2c3e2c4a0467bda5747fa70d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

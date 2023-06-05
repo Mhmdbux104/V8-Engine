@@ -428,6 +428,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d740d45_c103beca",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-05T11:50:22Z",
+      "side": 1,
+      "message": "I do think `NextUsePosition` is called frequently with an ascending `pos`, which is why the cache was introduced. But with a binary search, the cache is exponentially less useful than it was with the linked-list search, so it makes sense to me that the difference is negligible now.\nAck, keeping the hint cache looks like it makes sense. Otherwise we need to iterate the vector every time, and we can\u0027t use a binary search here.",
+      "parentUuid": "13c312a9_dffb9158",
+      "revId": "15c2e0e495178e6b46d6b7eadc84f62bb906eaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4b73fb9_6523fff4",
