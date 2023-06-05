@@ -16,6 +16,52 @@
       "message": "PTAL!",
       "revId": "5f7bc080fe559e97461f5b22948d5b50a2ee0088",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d128f6db_3784fc2e",
+        "filename": "src/maglev/arm/maglev-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-05T13:01:53Z",
+      "side": 1,
+      "message": "drive-by -- we could make this dependent on the registers in the register snapshot, since we know that all non-live registers could be used as temps.",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "5f7bc080fe559e97461f5b22948d5b50a2ee0088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3643be03_224762e2",
+        "filename": "src/maglev/arm/maglev-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-05T13:01:53Z",
+      "side": 1,
+      "message": "maybe it\u0027s worth making this arch independent too, the only arch dependent parts are these external reference loads and compares, so we could add LoadIntPtr/CompareIntPtr to the maglev assembler.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "5f7bc080fe559e97461f5b22948d5b50a2ee0088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
