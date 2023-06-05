@@ -96,12 +96,12 @@ extern macro CollectionsBuiltinsAssembler::NextKeyValueIndexTuple(
 
 // The underlying table must not be resized during iteration!
 struct OrderedHashMapIterator {
-  // macro Next(): KeyValuePair labels Done {
-  //   this.current = NextKeyValueIndexTuple(
-  //       this.table, this.numBuckets, this.usedCapacity, this.current.index)
-  //       otherwise Done;
-  //   return KeyValuePair{key: this.current.key, value: this.current.value};
-  // }
+  macro Next(): KeyValuePair labels Done {
+    this.current = NextKeyValueIndexTuple(
+        this.table, this.numBuckets, this.usedCapacity, this.current.index)
+        otherwise Done;
+    return KeyValuePair{key: this.current.key, value: this.current.value};
+  }
   const table: OrderedHashMap;
   const numBuckets: int32;
   const usedCapacity: int32;

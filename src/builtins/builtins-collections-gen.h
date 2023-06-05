@@ -179,6 +179,16 @@ class CollectionsBuiltinsAssembler : public BaseCollectionsAssembler {
       const TNode<Int32T> used_capacity, const TNode<IntPtrT> index,
       Label* if_end);
 
+  // Adds {value} to a FixedArray keyed by {key} in {groups}.
+  //
+  // Utility used by Object.groupBy and Map.groupBy.
+  const TNode<OrderedHashMap> AddValueToKeyedGroup(
+      const TNode<OrderedHashMap> groups, const TNode<Object> key,
+      const TNode<Object> value, const TNode<String> methodName);
+
+  // Normalizes -0 to +0.
+  const TNode<Object> NormalizeNumberKey(const TNode<Object> key);
+
  protected:
   template <typename IteratorType>
   TNode<HeapObject> AllocateJSCollectionIterator(
@@ -301,8 +311,6 @@ class CollectionsBuiltinsAssembler : public BaseCollectionsAssembler {
                                       TVariable<IntPtrT>* result,
                                       Label* if_entry_found,
                                       Label* if_not_found);
-
-  const TNode<Object> NormalizeNumberKey(const TNode<Object> key);
 
   // Generates code to store a new entry into {table}, connecting to the bucket
   // chain, and updating the bucket head. {store_new_entry} is called to
@@ -469,6 +477,9 @@ class WeakCollectionsBuiltinsAssembler : public BaseCollectionsAssembler {
                               TNode<IntPtrT> number_of_elements);
   TNode<IntPtrT> ValueIndexFromKeyIndex(TNode<IntPtrT> key_index);
 };
+
+// Controls the key coercion behavior for Object.groupBy and Map.groupBy.
+enum class GroupByCoercionMode { kZero, kProperty };
 
 }  // namespace internal
 }  // namespace v8
