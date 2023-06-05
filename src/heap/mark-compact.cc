@@ -1597,8 +1597,15 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
     } else if (dest == CODE_SPACE) {
       DCHECK_CODEOBJECT_SIZE(size, base->heap_->code_space());
       {
-        CodePageMemoryModificationScope memory_modification_scope(
-            BasicMemoryChunk::FromAddress(dst_addr));
+        MemoryChunk* dst_chunk = MemoryChunk::FromAddress(dst_addr);
+        dst_chunk->GetCodeObjectRegistry()->RegisterNewlyAllocatedCodeObject(
+            dst_addr);
+
+        CodePageMemoryModificationScope memory_modification_scope(dst_chunk);
+#if V8_HEAP_USE_PKU_JIT_WRITE_PROTECT
+        // TODO(sroettger): ThreadIsolation::MoveJitAllocation(...);
+        ThreadIsolation::RegisterJitAllocation(dst_addr, size);
+#endif
         base->heap_->CopyBlock(dst_addr, src_addr, size);
         InstructionStream istream = InstructionStream::cast(dst);
         istream.Relocate(dst_addr - src_addr);
@@ -1670,11 +1677,6 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
     }
     if (allocation.To(target_object)) {
       MigrateObject(*target_object, object, size, target_space);
-      if (target_space == CODE_SPACE) {
-        MemoryChunk::FromHeapObject(*target_object)
-            ->GetCodeObjectRegistry()
-            ->RegisterNewlyAllocatedCodeObject((*target_object).address());
-      }
       return true;
     }
     return false;
