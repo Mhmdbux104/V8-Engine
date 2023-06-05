@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "80b468e782ccb19ebecfa44d032a7ddf564170ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba3f310f_5924a666",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-05T10:19:53Z",
+      "side": 1,
+      "message": "LGTM % suggestion",
+      "revId": "80b468e782ccb19ebecfa44d032a7ddf564170ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e9c5773_4e462797",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3647,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-05T10:19:53Z",
+      "side": 1,
+      "message": "I guess this is _slightly_ more verbose than needed in x64.\nSuggestion: Should we overload TestInt32AndJumpIfAllClear to a FieldMemOperand?",
+      "range": {
+        "startLine": 3645,
+        "startChar": 0,
+        "endLine": 3647,
+        "endChar": 32
+      },
+      "revId": "80b468e782ccb19ebecfa44d032a7ddf564170ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
