@@ -334,6 +334,30 @@
       },
       "revId": "8f23eebeeb44f59df5433f6411ee657c57cd5336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8aa1e55_e59516e3",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2430,
+      "author": {
+        "id": 1571527
+      },
+      "writtenOn": "2023-06-05T09:30:19Z",
+      "side": 1,
+      "message": "It\u0027s excellent that you take charge of this. I am new to Maglev\u0027s cross-platform parts honestly.",
+      "parentUuid": "47c7d205_3ef2a15d",
+      "range": {
+        "startLine": 2430,
+        "startChar": 4,
+        "endLine": 2430,
+        "endChar": 30
+      },
+      "revId": "8f23eebeeb44f59df5433f6411ee657c57cd5336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
