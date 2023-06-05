@@ -5,9 +5,13 @@
 #ifndef V8_COMMON_CODE_MEMORY_ACCESS_H_
 #define V8_COMMON_CODE_MEMORY_ACCESS_H_
 
+#include <map>
+
+#include "include/v8-internal.h"
 #include "include/v8-platform.h"
 #include "src/base/build_config.h"
 #include "src/base/macros.h"
+#include "src/base/platform/mutex.h"
 
 namespace v8 {
 namespace internal {
@@ -66,6 +70,18 @@ class CodeSpaceWriteScope;
 
 #endif  // V8_HAS_PKU_JIT_WRITE_PROTECT
 
+class JitPage {
+ public:
+  explicit JitPage(size_t size) : size_(size) {}
+  size_t Size() const { return size_; }
+
+ private:
+  size_t size_;
+};
+
+template <class T>
+struct ThreadIsolatedStlAllocator;
+
 // Global data used for thread isolation (== per-thread memory permissions).
 // This data needs to be write-protected with the same mechanism we use for
 // thread isolation, hence it has to be aligned and padded to (a multiple of)
@@ -75,9 +91,11 @@ class V8_EXPORT ThreadIsolation {
   static bool Enabled();
   static void Initialize(ThreadIsolatedAllocator* allocator);
 
-  static ThreadIsolatedAllocator* allocator() {
-    return trusted_data_.allocator;
-  }
+  // Register a new JIT region and make it exectuable. Should only be called if
+  // Enabled() is true.
+  static bool RegisterJitPageAndMakeExecutable(Address address, size_t size);
+  // Unregister a JIT region that is about to be unmpapped.
+  static void UnregisterJitPage(Address address);
 
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
   static int pkey() { return trusted_data_.pkey; }
@@ -88,15 +106,27 @@ class V8_EXPORT ThreadIsolation {
 
 #if DEBUG
   static bool initialized() { return untrusted_data_.initialized; }
+  static void CheckTrackedMemoryEmpty();
 #endif
 
  private:
+  static ThreadIsolatedAllocator* allocator() {
+    return trusted_data_.allocator;
+  }
+
+  typedef std::map<
+      Address, JitPage, std::less<Address>,
+      ThreadIsolatedStlAllocator<std::pair<const Address, JitPage>>>
+      jit_page_map_t;
   struct THREAD_ISOLATION_ALIGN TrustedData {
     ThreadIsolatedAllocator* allocator = nullptr;
 
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
     int pkey = -1;
 #endif
+
+    base::Mutex* jit_pages_mutex_;
+    jit_page_map_t* jit_pages_;
   };
 
   struct UntrustedData {
@@ -113,6 +143,32 @@ class V8_EXPORT ThreadIsolation {
 
   static_assert(THREAD_ISOLATION_ALIGN_SZ == 0 ||
                 sizeof(trusted_data_) == THREAD_ISOLATION_ALIGN_SZ);
+
+  template <typename T, typename... Args>
+  static void ConstructNew(T** ptr, Args&&... args);
+
+  static void CheckForRegionOverlapLocked(Address addr, size_t size);
+
+  template <class T>
+  friend struct ThreadIsolatedStlAllocator;
+};
+
+template <class T>
+struct ThreadIsolatedStlAllocator {
+  typedef T value_type;
+
+  template <class Type>
+  struct rebind {
+    typedef ThreadIsolatedStlAllocator<Type> other;
+  };
+
+  static value_type* allocate(size_t n) {
+    return reinterpret_cast<value_type*>(
+        ThreadIsolation::allocator()->Allocate(n * sizeof(value_type)));
+  }
+  static void deallocate(value_type* ptr, size_t n) {
+    ThreadIsolation::allocator()->Free(ptr);
+  }
 };
 
 // This scope is a wrapper for APRR/MAP_JIT machinery on MacOS on ARM64
