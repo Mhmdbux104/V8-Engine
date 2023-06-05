@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31e7ba3d_da1b5b87",
+        "filename": "src/builtins/set-union.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-05T21:35:42Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. Done.",
+      "parentUuid": "d4177763_4ff0aea4",
+      "revId": "875606bebb3f8ca52c281746c4748b2d72eca94d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de8b9e75_bc40b250",
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8847d10_d20eaa0d",
+        "filename": "src/builtins/set-union.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-05T21:35:42Z",
+      "side": 1,
+      "message": "Didn\u0027t complain, so I removed this one and the one in `JSMap` fast path.",
+      "parentUuid": "de8b9e75_bc40b250",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "875606bebb3f8ca52c281746c4748b2d72eca94d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a901aabf_a64de173",
@@ -88,6 +130,30 @@
       "writtenOn": "2023-06-05T19:54:13Z",
       "side": 1,
       "message": "Same here, does Torque complain without the `unreachable`?",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 6
+      },
+      "revId": "875606bebb3f8ca52c281746c4748b2d72eca94d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc366b3_4c54dba5",
+        "filename": "src/builtins/set-union.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-05T21:35:42Z",
+      "side": 1,
+      "message": "Did complain. So I added it again.",
+      "parentUuid": "a901aabf_a64de173",
       "range": {
         "startLine": 109,
         "startChar": 0,
