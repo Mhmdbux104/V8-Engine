@@ -93,12 +93,34 @@ void ThreadIsolation::Initialize(
 #endif
 }
 
+// TODO(sroettger): use checked math
+
 // static
-void ThreadIsolation::CheckForRegionOverlapLocked(Address addr, size_t size) {
+JitPage& ThreadIsolation::JitPageFromAddressLocked(Address addr) {
   // Find an entry in the map with key > addr
   auto it = trusted_data_.jit_regions_->upper_bound(addr);
-  bool is_begin = it == trusted_data_.jit_regions_->begin();
-  bool is_end = it == trusted_data_.jit_regions_->end();
+
+  // The previous region should contain our object.
+  CHECK_NE(it, trusted_data_.jit_regions_->begin());
+  it--;
+
+  // Check that the object is actually inside the region.
+  Address prev_addr = it->first;
+  JitPage& prev_region = it->second;
+  Address offset = addr - prev_addr;
+  CHECK_GT(prev_region.Size(), offset);
+
+  return prev_region;
+}
+
+namespace {
+
+template <class T>
+void CheckForMapOverlap(const T& map, Address addr, size_t size) {
+  // Find an entry in the map with key > addr
+  auto it = map.upper_bound(addr);
+  bool is_begin = it == map.begin();
+  bool is_end = it == map.end();
 
   // Check for overlap with the next entry
   if (!is_end) {
@@ -111,11 +133,44 @@ void ThreadIsolation::CheckForRegionOverlapLocked(Address addr, size_t size) {
   if (!is_begin) {
     it--;
     Address prev_addr = it->first;
-    JitPage& prev_region = it->second;
+    const typename T::value_type::second_type& prev_region = it->second;
     Address offset = addr - prev_addr;
     CHECK_LE(prev_region.Size(), offset);
   }
 }
+
+}  // namespace
+
+void JitPage::RegisterAllocation(Address addr, size_t size) {
+  Address offset = addr - address_;
+  Address end_offset = offset + size;
+  CHECK_GT(size_, offset);
+  CHECK_GT(size_, end_offset);
+
+  CheckForMapOverlap(allocations_, addr, size);
+  allocations_.emplace(addr, JitAllocation(size));
+}
+
+void JitPage::UnregisterAllocation(Address addr) {
+  CHECK_EQ(allocations_.erase(addr), 1);
+}
+
+void JitPage::UnregisterAllocationsExcept(const std::vector<Address>& keep) {
+  allocation_map_t keep_allocations;
+  auto keep_iterator = keep.begin();
+  for (const auto allocation : allocations_) {
+    if (keep_iterator == keep.end()) break;
+    if (allocation.first == *keep_iterator) {
+      keep_allocations.emplace_hint(keep_allocations.end(), allocation.first,
+                                    allocation.second);
+      keep_iterator++;
+    }
+  }
+  CHECK_EQ(keep_iterator, keep.end());
+  allocations_.swap(keep_allocations);
+}
+
+void JitPage::UnregisterAllAllocations() { allocations_.clear(); }
 
 // static
 bool ThreadIsolation::RegisterJitPageAndMakeExecutable(Address address,
@@ -130,8 +185,8 @@ bool ThreadIsolation::RegisterJitPageAndMakeExecutable(Address address,
 
   {
     base::MutexGuard guard(trusted_data_.jit_regions_mutex_);
-    CheckForRegionOverlapLocked(address, size);
-    trusted_data_.jit_regions_->emplace(address, JitPage(size));
+    CheckForMapOverlap(*trusted_data_.jit_regions_, address, size);
+    trusted_data_.jit_regions_->emplace(address, JitPage(address, size));
   }
 
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
@@ -150,7 +205,30 @@ void ThreadIsolation::UnregisterJitPage(Address address) {
 
   RwxMemoryWriteScope write_scope("Removing executable memory.");
   base::MutexGuard guard(trusted_data_.jit_regions_mutex_);
+  // TODO(sroettger): make sure it's not in use before deleting it.
   CHECK_EQ(trusted_data_.jit_regions_->erase(address), 1);
+}
+
+void ThreadIsolation::RegisterJitAllocation(Address addr, size_t size) {
+  if (!Enabled()) return;
+  base::MutexGuard guard(trusted_data_.jit_regions_mutex_);
+  JitPageFromAddressLocked(addr).RegisterAllocation(addr, size);
+}
+
+// static
+void ThreadIsolation::UnregisterJitAllocationsInPageExcept(
+    Address addr, const std::vector<Address>& keep) {
+  if (!Enabled()) return;
+  base::MutexGuard guard(trusted_data_.jit_regions_mutex_);
+
+  // TODO(sroettger): does this need a nested lock to avoid contention?
+  //       * lock jit_regions_mutex_
+  //       * lookup jit_region (need to make sure addr can't change)
+  //       * lock jit_region (should never clash, only for security)
+  //       * unlock jit_regions_mutex_
+  //       * process
+  //       * unlock jit_region
+  JitPageFromAddressLocked(addr).UnregisterAllocationsExcept(keep);
 }
 
 #if DEBUG
@@ -162,6 +240,20 @@ void ThreadIsolation::CheckTrackedMemoryEmpty() {
 }
 
 #endif  // DEBUG
+
+// static
+template <class T>
+ThreadIsolatedStlAllocator<T>::value_type*
+ThreadIsolatedStlAllocator<T>::allocate(size_t n) {
+  return reinterpret_cast<value_type*>(
+      ThreadIsolation::allocator()->Allocate(n * sizeof(value_type)));
+}
+
+// static
+template <class T>
+void ThreadIsolatedStlAllocator<T>::deallocate(value_type* ptr, size_t n) {
+  ThreadIsolation::allocator()->Free(ptr);
+}
 
 }  // namespace internal
 }  // namespace v8

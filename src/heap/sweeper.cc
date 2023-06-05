@@ -770,6 +770,12 @@ int Sweeper::RawSweep(Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
   }
 
   if (code_object_registry) {
+    // TODO(sroettger): behind ifdef
+    if (p->IsFlagSet(MemoryChunk::Flag::IS_EXECUTABLE)) {
+      ThreadIsolation::UnregisterJitAllocationsInPageExcept(
+          p->address() + MemoryChunkLayout::ObjectPageOffsetInCodePage(),
+          code_objects);
+    }
     code_object_registry->ReinitializeFrom(std::move(code_objects));
   }
 
