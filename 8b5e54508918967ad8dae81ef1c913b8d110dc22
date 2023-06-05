@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af5ddf24_666b83c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-05T13:29:30Z",
+      "side": 1,
+      "message": "It looks like this CL was unrelated to the failure... Possibly it was just an infra issue.\nSorry for the wrong revert.",
+      "revId": "8b5e54508918967ad8dae81ef1c913b8d110dc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
