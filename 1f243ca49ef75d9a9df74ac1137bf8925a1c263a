@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51b796aa_1dd8a01f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-05T13:58:04Z",
+      "side": 1,
+      "message": "ptal again. lgtm was reset 😞",
+      "revId": "1f243ca49ef75d9a9df74ac1137bf8925a1c263a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

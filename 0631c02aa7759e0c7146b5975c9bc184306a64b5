@@ -56,6 +56,30 @@
       },
       "revId": "0631c02aa7759e0c7146b5975c9bc184306a64b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "121a4efc_51496039",
+        "filename": "test/cctest/heap/manual-gc-scope.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-05T13:58:04Z",
+      "side": 1,
+      "message": "Because when this originally came up in another CL a few weeks ago, you asked for it to be in a separate file.\nI\u0027m more than happy to merge it into heap-utils 😊",
+      "parentUuid": "e8f9aa09_8407124a",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 46
+      },
+      "revId": "0631c02aa7759e0c7146b5975c9bc184306a64b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
