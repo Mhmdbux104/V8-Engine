@@ -4678,8 +4678,7 @@ TEST(BytecodeFlushEventsEagerLogging) {
     heap::CollectAllGarbage(CcTest::heap());
     CHECK(function->shared().is_compiled());
 
-    BytecodeArray::EnsureOldForTesting(
-        function->shared().GetBytecodeArray(i_isolate));
+    SharedFunctionInfo::EnsureOldForTesting(function->shared());
     heap::CollectAllGarbage(CcTest::heap());
 
     // foo should no longer be in the compilation cache
