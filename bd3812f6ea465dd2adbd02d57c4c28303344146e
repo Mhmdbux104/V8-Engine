@@ -33,6 +33,29 @@
       "message": "src/compiler LGTM :)",
       "revId": "bd3812f6ea465dd2adbd02d57c4c28303344146e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d7ae578_1edd76a2",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-05T14:52:52Z",
+      "side": 1,
+      "message": "This is just outdated. https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/wasm-inlining-into-js.cc;l\u003d132 (same for `get_u` below).\nI also verified it in turbolizer that we indeed inline these functions.",
+      "range": {
+        "startLine": 164,
+        "startChar": 32,
+        "endLine": 164,
+        "endChar": 44
+      },
+      "revId": "bd3812f6ea465dd2adbd02d57c4c28303344146e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
