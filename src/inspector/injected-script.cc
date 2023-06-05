@@ -608,6 +608,18 @@ Response InjectedScript::wrapObject(
                           maxCustomPreviewDepth, result);
 }
 
+std::vector<std::pair<StringView, StringView>> getAdditionalParametersView(
+    const std::map<String16, String16>& additionalParameters) {
+  std::vector<std::pair<StringView, StringView>> result;
+
+  for (const auto& parameter : additionalParameters) {
+    result.push_back(
+        {toStringView(parameter.first), toStringView(parameter.second)});
+  }
+
+  return result;
+}
+
 Response InjectedScript::wrapObjectMirror(
     const ValueMirror& mirror, const String16& groupName,
     const WrapOptions& wrapOptions,
@@ -636,7 +648,9 @@ Response InjectedScript::wrapObjectMirror(
     V8SerializationDuplicateTracker duplicateTracker{context};
 
     std::unique_ptr<protocol::DictionaryValue> deepSerializedValueDict =
-        mirror.buildDeepSerializedValue(context, maxDepth, duplicateTracker);
+        mirror.buildDeepSerializedValue(
+            context, maxDepth, std::vector<std::pair<StringView, StringView>>(),
+            duplicateTracker);
 
     String16 type;
     deepSerializedValueDict->getString("type", &type);
@@ -667,6 +681,8 @@ Response InjectedScript::wrapObjectMirror(
     std::unique_ptr<protocol::DictionaryValue> deepSerializedValueDict =
         mirror.buildDeepSerializedValue(
             context, wrapOptions.serializationOptions.maxDepth,
+            getAdditionalParametersView(
+                wrapOptions.serializationOptions.additionalParameters),
             duplicateTracker);
 
     String16 type;
