@@ -229,6 +229,17 @@ Object FixedArray::swap(int index, Object value, SeqCstAccessTag,
   return previous_value;
 }
 
+Object FixedArray::compare_and_swap(int index, Object desired, Object value,
+                                    bool& success, SeqCstAccessTag,
+                                    WriteBarrierMode mode) {
+  DCHECK_NE(map(), GetReadOnlyRoots().fixed_cow_array_map());
+  DCHECK_LT(static_cast<unsigned>(index), static_cast<unsigned>(length()));
+  Object previous_value = SEQ_CST_COMPARE_AND_SWAP_FIELD(
+      *this, OffsetOfElementAt(index), desired, value, success);
+  CONDITIONAL_WRITE_BARRIER(*this, OffsetOfElementAt(index), value, mode);
+  return previous_value;
+}
+
 Object FixedArray::swap(int index, Smi value, SeqCstAccessTag tag) {
   DCHECK(Object(value).IsSmi());
   return swap(index, value, tag, SKIP_WRITE_BARRIER);

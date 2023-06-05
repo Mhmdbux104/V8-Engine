@@ -690,6 +690,19 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     UNREACHABLE();
   }
 
+  Handle<Object> CompareAndSwapAtomic(Isolate* isolate, Handle<JSObject> holder,
+                                      InternalIndex entry, Object shared_value,
+                                      Object value, SeqCstAccessTag tag) final {
+    return Subclass::CompareAndSwapAtomicInternalImpl(
+        isolate, holder->elements(), entry, shared_value, value, tag);
+  }
+
+  static Handle<Object> CompareAndSwapAtomicInternalImpl(
+      Isolate* isolate, FixedArrayBase backing_store, InternalIndex entry,
+      Object shared_value, Object value, SeqCstAccessTag tag) {
+    UNREACHABLE();
+  }
+
   void Set(Handle<JSObject> holder, InternalIndex entry, Object value) final {
     Subclass::SetImpl(holder, entry, value);
   }
@@ -2901,6 +2914,34 @@ class SharedArrayElementsAccessor
     return handle(
         BackingStore::cast(backing_store).swap(entry.as_int(), value, tag),
         isolate);
+  }
+
+  static Handle<Object> CompareAndSwapAtomicInternalImpl(
+      Isolate* isolate, FixedArrayBase backing_store, InternalIndex entry,
+      Object desired, Object value, SeqCstAccessTag tag) {
+    Object old_value;
+    // Will be true if the desired and store values are equal.
+    bool compare_equal;
+    do {
+      old_value = BackingStore::cast(backing_store)
+                      .compare_and_swap(entry.as_int(), desired, value,
+                                        compare_equal, tag);
+      if (compare_equal || !old_value.IsNumber() || !desired.IsNumber()) {
+        return handle(old_value, isolate);
+      }
+      if (!Object::SameNumberValue(old_value.Number(), desired.Number())) {
+        return handle(old_value, isolate);
+      }
+      // The pointer comparison failed, but the numbers are equal. This can
+      // happen even if both numbers are HeapNumbers with the same value.
+      // Exchange for the new value if the stored value has not changed.
+      old_value = BackingStore::cast(backing_store)
+                      .compare_and_swap(entry.as_int(), old_value, value,
+                                        compare_equal, tag);
+      if (compare_equal) {
+        return handle(old_value, isolate);
+      }
+    } while (true);
   }
 };
 

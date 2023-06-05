@@ -1147,6 +1147,29 @@ Handle<Object> LookupIterator::SwapDataValue(Handle<Object> value,
                 isolate_);
 }
 
+Handle<Object> LookupIterator::CompareAndSwapDataValue(Handle<Object> desired,
+                                                       Handle<Object> value,
+                                                       SeqCstAccessTag tag) {
+  DCHECK_EQ(DATA, state_);
+  // Currently only shared structs and arrays support sequentially consistent
+  // access.
+  DCHECK(holder_->IsJSSharedStruct(isolate_) ||
+         holder_->IsJSSharedArray(isolate_));
+  Handle<JSObject> holder = GetHolder<JSObject>();
+  if (IsElement(*holder)) {
+    ElementsAccessor* accessor = holder->GetElementsAccessor(isolate_);
+    return accessor->CompareAndSwapAtomic(isolate_, holder, number_, *desired,
+                                          *value, kSeqCstAccess);
+  }
+  DCHECK_EQ(PropertyLocation::kField, property_details_.location());
+  DCHECK_EQ(PropertyKind::kData, property_details_.kind());
+  DisallowGarbageCollection no_gc;
+  FieldIndex field_index =
+      FieldIndex::ForDescriptor(holder->map(isolate_), descriptor_number());
+  return handle(holder->RawFastPropertyAtSwap(field_index, *value, tag),
+                isolate_);
+}
+
 template <bool is_element>
 bool LookupIterator::SkipInterceptor(JSObject holder) {
   InterceptorInfo info = GetInterceptor<is_element>(holder);
