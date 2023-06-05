@@ -3663,6 +3663,20 @@ void InstructionSelector::VisitF32x4Splat(Node* node) {
        g.DefineAsRegister(node), g.UseRegister(node->InputAt(0)));
 }
 
+void InstructionSelector::VisitF64x4Splat(Node* node) {
+  X64OperandGenerator g(this);
+  Emit(kX64FSplat | LaneSizeField::encode(kL64) |
+           VectorLengthField::encode(kV256),
+       g.DefineAsRegister(node), g.UseRegister(node->InputAt(0)));
+}
+
+void InstructionSelector::VisitF32x8Splat(Node* node) {
+  X64OperandGenerator g(this);
+  Emit(kX64FSplat | LaneSizeField::encode(kL32) |
+           VectorLengthField::encode(kV256),
+       g.DefineAsRegister(node), g.UseRegister(node->InputAt(0)));
+}
+
 #define SIMD_VISIT_EXTRACT_LANE(IF, Type, Sign, LaneSize, VectorLength)  \
   void InstructionSelector::Visit##Type##ExtractLane##Sign(Node* node) { \
     X64OperandGenerator g(this);                                         \

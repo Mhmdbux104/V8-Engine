@@ -2028,6 +2028,100 @@ TEST_F(MacroAssemblerX64Test, I16x16ExtAddPairwiseI8x32U) {
   }
 }
 
+TEST_F(MacroAssemblerX64Test, F64x4Splat) {
+  if (!CpuFeatures::IsSupported(AVX) || !CpuFeatures::IsSupported(AVX2)) return;
+  Isolate* isolate = i_isolate();
+  HandleScope handles(isolate);
+  auto buffer = AllocateAssemblerBuffer();
+  MacroAssembler assembler(isolate, v8::internal::CodeObjectRequired::kYes,
+                           buffer->CreateView());
+  MacroAssembler* masm = &assembler;
+  CpuFeatureScope avx_scope(masm, AVX);
+  CpuFeatureScope avx2_scope(masm, AVX2);
+
+  __ vmovsd(xmm1, Operand(arg_reg_1, 0));
+  __ F64x4Splat(ymm2, xmm1);
+  __ vmovdqu(Operand(arg_reg_2, 0), ymm2);
+  __ ret(0);
+
+  CodeDesc desc;
+  __ GetCode(i_isolate(), &desc);
+
+  PrintCode(isolate, desc);
+  buffer->MakeExecutable();
+  /* Call the function from C++. */
+  using F = int(double*, double*);
+  auto f = GeneratedCode<F>::FromBuffer(i_isolate(), buffer->start());
+  double test_cases[] = {3.14,
+                         1.5926,
+                         0,
+                         255.55,
+                         1.144,
+                         246.237,
+                         0.001,
+                         3463.16623,
+                         std::numeric_limits<double>::min(),
+                         std::numeric_limits<double>::max(),
+                         std::numeric_limits<double>::infinity(),
+                         std::numeric_limits<double>::epsilon(),
+                         std::numeric_limits<double>::lowest()};
+  constexpr int kLaneNum = 4;
+  double output[kLaneNum];
+  for (double input : test_cases) {
+    f.Call(&input, output);
+    for (int i = 0; i < kLaneNum; ++i) {
+      CHECK_EQ(input, output[i]);
+    }
+  }
+}
+
+TEST_F(MacroAssemblerX64Test, F32x8Splat) {
+  if (!CpuFeatures::IsSupported(AVX) || !CpuFeatures::IsSupported(AVX2)) return;
+  Isolate* isolate = i_isolate();
+  HandleScope handles(isolate);
+  auto buffer = AllocateAssemblerBuffer();
+  MacroAssembler assembler(isolate, v8::internal::CodeObjectRequired::kYes,
+                           buffer->CreateView());
+  MacroAssembler* masm = &assembler;
+  CpuFeatureScope avx_scope(masm, AVX);
+  CpuFeatureScope avx2_scope(masm, AVX2);
+
+  __ vmovss(xmm1, Operand(arg_reg_1, 0));
+  __ F32x8Splat(ymm2, xmm1);
+  __ vmovdqu(Operand(arg_reg_2, 0), ymm2);
+  __ ret(0);
+
+  CodeDesc desc;
+  __ GetCode(i_isolate(), &desc);
+
+  PrintCode(isolate, desc);
+  buffer->MakeExecutable();
+  /* Call the function from C++. */
+  using F = int(float*, float*);
+  auto f = GeneratedCode<F>::FromBuffer(i_isolate(), buffer->start());
+  float test_cases[] = {3.14f,
+                        1.5926f,
+                        0,
+                        255.55f,
+                        1.144f,
+                        246.237f,
+                        0.001f,
+                        3463.16623f,
+                        std::numeric_limits<float>::min(),
+                        std::numeric_limits<float>::max(),
+                        std::numeric_limits<float>::infinity(),
+                        std::numeric_limits<float>::epsilon(),
+                        std::numeric_limits<float>::lowest()};
+  constexpr int kLaneNum = 8;
+  float output[kLaneNum];
+  for (float input : test_cases) {
+    f.Call(&input, output);
+    for (int i = 0; i < kLaneNum; ++i) {
+      CHECK_EQ(input, output[i]);
+    }
+  }
+}
+
 #undef __
 
 }  // namespace test_macro_assembler_x64
