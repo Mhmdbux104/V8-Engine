@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10354d18_3c33713d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-05T13:01:11Z",
+      "side": 1,
+      "message": "@Toon: Could you give owners approval for the comment in `zone.h` (recovered from an old change) and the additional `const` overloads in `vector.h`?",
+      "revId": "e678555f556dcb2c3e2c4a0467bda5747fa70d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af434b99_79bcc9a9",
@@ -48,6 +65,30 @@
       "writtenOn": "2023-06-05T11:50:22Z",
       "side": 1,
       "message": "Not needed anymore",
+      "range": {
+        "startLine": 293,
+        "startChar": 57,
+        "endLine": 293,
+        "endChar": 61
+      },
+      "revId": "e678555f556dcb2c3e2c4a0467bda5747fa70d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b8d758a_7894ab8f",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-05T13:01:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af434b99_79bcc9a9",
       "range": {
         "startLine": 293,
         "startChar": 57,
@@ -81,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b07081_1cd95eba",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-05T13:01:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b9d3bc8_0d4b3f2b",
+      "range": {
+        "startLine": 369,
+        "startChar": 21,
+        "endLine": 369,
+        "endChar": 75
+      },
+      "revId": "e678555f556dcb2c3e2c4a0467bda5747fa70d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3a71f14_859367c9",
@@ -94,6 +159,24 @@
       "writtenOn": "2023-06-05T11:50:22Z",
       "side": 1,
       "message": "We could wait until we have added all the positions to initialize the span, instead of updating it for every new use position.\nMaybe as a post-processing step in `LiveRangeBuilder::BuildLiveRanges()`.",
+      "revId": "e678555f556dcb2c3e2c4a0467bda5747fa70d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5495b01_0dbbe285",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-05T13:01:11Z",
+      "side": 1,
+      "message": "I quickly tried that, but did get some segfault.\nLooking at the assembly: This is exactly two additional `movs` to a location where we anyway already write to close-by, so I think this is not going to have a measurable impact, and makes the code a bit more brittle, so I would not spend more time on that right now.",
+      "parentUuid": "f3a71f14_859367c9",
       "revId": "e678555f556dcb2c3e2c4a0467bda5747fa70d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
