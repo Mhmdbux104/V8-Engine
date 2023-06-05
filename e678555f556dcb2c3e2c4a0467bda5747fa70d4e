@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82825a1b_a1e8120e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:56:17Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "e678555f556dcb2c3e2c4a0467bda5747fa70d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af434b99_79bcc9a9",
@@ -36,6 +53,29 @@
         "startChar": 57,
         "endLine": 293,
         "endChar": 61
+      },
+      "revId": "e678555f556dcb2c3e2c4a0467bda5747fa70d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b9d3bc8_0d4b3f2b",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T11:56:17Z",
+      "side": 1,
+      "message": "nit: if you wrote this as `this_size + next_size`, you\u0027d avoid duplication, and the following DCHECK would become obsolete (due to glaring obviousness).",
+      "range": {
+        "startLine": 369,
+        "startChar": 21,
+        "endLine": 369,
+        "endChar": 75
       },
       "revId": "e678555f556dcb2c3e2c4a0467bda5747fa70d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
