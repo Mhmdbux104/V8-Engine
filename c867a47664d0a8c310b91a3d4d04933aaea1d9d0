@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "521a3736_ea8ab8d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T13:22:41Z",
+      "side": 1,
+      "message": "Manos: PTAL.\n\nTobias: for src/compiler/OWNERS approval.\n\nThis was motivated by my \"externrefs as strings\" experimentation, but should be generally useful.",
+      "revId": "c867a47664d0a8c310b91a3d4d04933aaea1d9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0fd8bc_595250aa",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-05T13:22:41Z",
+      "side": 1,
+      "message": "If I understood you correctly, this `TypeGuard` should already have been there.",
+      "range": {
+        "startLine": 1424,
+        "startChar": 27,
+        "endLine": 1424,
+        "endChar": 46
+      },
+      "revId": "c867a47664d0a8c310b91a3d4d04933aaea1d9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
