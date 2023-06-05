@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6628854d_38f1b771",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-05T10:31:12Z",
+      "side": 1,
+      "message": "In general, LGTM!\nI am not the best person to review the C++ witchery, although it is surprisingly readable.\nWe should reset the temporaries before masm-\u003eCallBuiltin as we discussed.",
+      "revId": "5f8ec5073b0175ef38f5141e8c6a9d19735b2c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26743301_879e0ad0",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-05T10:31:12Z",
+      "side": 1,
+      "message": "C++🧙!",
+      "range": {
+        "startLine": 448,
+        "startChar": 5,
+        "endLine": 448,
+        "endChar": 28
+      },
+      "revId": "5f8ec5073b0175ef38f5141e8c6a9d19735b2c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0362bdfd_fe2d822b",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-05T10:31:12Z",
+      "side": 1,
+      "message": "Can we get rid of these generic nodes (maybe in a follow up)? Lower directly to a CallBuiltin node.",
+      "range": {
+        "startLine": 919,
+        "startChar": 0,
+        "endLine": 924,
+        "endChar": 4
+      },
+      "revId": "5f8ec5073b0175ef38f5141e8c6a9d19735b2c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
