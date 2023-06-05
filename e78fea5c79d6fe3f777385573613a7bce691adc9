@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9db8c3c_0dd102d5",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-05T14:34:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16655597_c7cec25d",
+      "range": {
+        "startLine": 212,
+        "startChar": 16,
+        "endLine": 212,
+        "endChar": 21
+      },
+      "revId": "e78fea5c79d6fe3f777385573613a7bce691adc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66f7c419_2a616ad0",
@@ -104,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "388f34e3_7f13ecdf",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-05T14:34:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66f7c419_2a616ad0",
+      "range": {
+        "startLine": 1593,
+        "startChar": 6,
+        "endLine": 1593,
+        "endChar": 53
+      },
+      "revId": "e78fea5c79d6fe3f777385573613a7bce691adc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a2d218f_8f86d279",
@@ -117,6 +165,30 @@
       "writtenOn": "2023-06-05T12:19:09Z",
       "side": 1,
       "message": "Are you looking for an idea for your next CL? 😊",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "e78fea5c79d6fe3f777385573613a7bce691adc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76318b5c_c69168f8",
+        "filename": "test/mjsunit/wasm/gc-js-interop-helpers.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-05T14:34:49Z",
+      "side": 1,
+      "message": "As discussed offline, I took a quick look: Unfortunately these are indeed deopt loops (at least in some cases): `++wasm_obj` is one of the examples (interestingly `wasm_obj--` doesn\u0027t run into a deopt loop.\nSo I took the liberty to upgrade this to `7748` again. 😊",
+      "parentUuid": "1a2d218f_8f86d279",
       "range": {
         "startLine": 41,
         "startChar": 5,
