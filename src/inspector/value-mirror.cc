@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 #include "include/v8-container.h"
 #include "include/v8-date.h"
@@ -18,11 +19,12 @@
 #include "include/v8-wasm.h"
 #include "src/base/optional.h"
 #include "src/debug/debug-interface.h"
+#include "src/inspector/protocol/Forward.h"
 #include "src/inspector/v8-debugger.h"
 #include "src/inspector/v8-deep-serializer.h"
 #include "src/inspector/v8-inspector-impl.h"
 #include "src/inspector/v8-serialization-duplicate-tracker.h"
-#include "src/inspector/v8-value-utils.h"
+#include "v8-inspector.h"
 
 namespace v8_inspector {
 
@@ -470,50 +472,60 @@ class PrimitiveValueMirror final : public ValueMirror {
       (*preview)->setSubtype(RemoteObject::SubtypeEnum::Null);
   }
 
-  std::unique_ptr<protocol::DictionaryValue> buildDeepSerializedValue(
+  Response buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
-      V8SerializationDuplicateTracker& duplicateTracker) const override {
+      V8SerializationDuplicateTracker& duplicateTracker,
+      std::unique_ptr<protocol::DictionaryValue>* result) const override {
     if (m_value->IsUndefined()) {
-      std::unique_ptr<protocol::DictionaryValue> result =
+      std::unique_ptr<protocol::DictionaryValue> serializedValue =
           protocol::DictionaryValue::create();
-      result->setString(
+      serializedValue->setString(
           "type", protocol::Runtime::DeepSerializedValue::TypeEnum::Undefined);
-      return result;
+      *result = std::move(serializedValue);
+      return Response::Success();
     }
     if (m_value->IsNull()) {
-      std::unique_ptr<protocol::DictionaryValue> result =
+      std::unique_ptr<protocol::DictionaryValue> serializedValue =
           protocol::DictionaryValue::create();
-      result->setString("type",
-                        protocol::Runtime::DeepSerializedValue::TypeEnum::Null);
-      return result;
+      serializedValue->setString(
+          "type", protocol::Runtime::DeepSerializedValue::TypeEnum::Null);
+      *result = std::move(serializedValue);
+      return Response::Success();
     }
     if (m_value->IsString()) {
-      std::unique_ptr<protocol::DictionaryValue> result =
+      std::unique_ptr<protocol::DictionaryValue> serializedValue =
           protocol::DictionaryValue::create();
-      result->setString(
+      serializedValue->setString(
           "type", protocol::Runtime::DeepSerializedValue::TypeEnum::String);
-      result->setString("value", toProtocolString(context->GetIsolate(),
-                                                  m_value.As<v8::String>()));
-      return result;
+      serializedValue->setString(
+          "value",
+          toProtocolString(context->GetIsolate(), m_value.As<v8::String>()));
+      *result = std::move(serializedValue);
+      return Response::Success();
     }
     if (m_value->IsBoolean()) {
-      std::unique_ptr<protocol::DictionaryValue> result =
+      std::unique_ptr<protocol::DictionaryValue> serializedValue =
           protocol::DictionaryValue::create();
-      result->setString(
+      serializedValue->setString(
           "type", protocol::Runtime::DeepSerializedValue::TypeEnum::Boolean);
-      result->setBoolean("value", m_value.As<v8::Boolean>()->Value());
-      return result;
+      serializedValue->setBoolean("value", m_value.As<v8::Boolean>()->Value());
+      *result = std::move(serializedValue);
+      return Response::Success();
     }
 
     // Fallback in case of unexpected type.
     bool isKnown;
-    std::unique_ptr<protocol::DictionaryValue> result =
+    std::unique_ptr<protocol::DictionaryValue> serializedValue =
         duplicateTracker.LinkExistingOrCreate(m_value, &isKnown);
-    if (isKnown) return result;
+    if (isKnown) {
+      *result = std::move(serializedValue);
+      return Response::Success();
+    }
 
-    result->setString("type",
-                      protocol::Runtime::DeepSerializedValue::TypeEnum::Object);
-    return result;
+    serializedValue->setString(
+        "type", protocol::Runtime::DeepSerializedValue::TypeEnum::Object);
+    *result = std::move(serializedValue);
+    return Response::Success();
   }
 
  private:
@@ -566,24 +578,26 @@ class NumberMirror final : public ValueMirror {
             .build();
   }
 
-  std::unique_ptr<protocol::DictionaryValue> buildDeepSerializedValue(
+  Response buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
-      V8SerializationDuplicateTracker& duplicateTracker) const override {
-    std::unique_ptr<protocol::DictionaryValue> result =
+      V8SerializationDuplicateTracker& duplicateTracker,
+      std::unique_ptr<protocol::DictionaryValue>* result) const override {
+    std::unique_ptr<protocol::DictionaryValue> serializedValue =
         protocol::DictionaryValue::create();
-    result->setString("type",
-                      protocol::Runtime::DeepSerializedValue::TypeEnum::Number);
+    serializedValue->setString(
+        "type", protocol::Runtime::DeepSerializedValue::TypeEnum::Number);
 
     bool unserializable = false;
     String16 descriptionValue = description(&unserializable);
     if (unserializable) {
-      result->setValue("value",
-                       protocol::StringValue::create(descriptionValue));
+      serializedValue->setValue(
+          "value", protocol::StringValue::create(descriptionValue));
     } else {
-      result->setValue("value",
-                       toProtocolValue(m_value.As<v8::Number>()->Value()));
+      serializedValue->setValue(
+          "value", toProtocolValue(m_value.As<v8::Number>()->Value()));
     }
-    return result;
+    *result = std::move(serializedValue);
+    return Response::Success();
   }
 
  private:
@@ -646,20 +660,23 @@ class BigIntMirror final : public ValueMirror {
 
   v8::Local<v8::Value> v8Value() const override { return m_value; }
 
-  std::unique_ptr<protocol::DictionaryValue> buildDeepSerializedValue(
+  Response buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
-      V8SerializationDuplicateTracker& duplicateTracker) const override {
+      V8SerializationDuplicateTracker& duplicateTracker,
+      std::unique_ptr<protocol::DictionaryValue>* result) const override {
     v8::Local<v8::String> stringValue =
         v8::debug::GetBigIntStringValue(context->GetIsolate(), m_value);
 
-    std::unique_ptr<protocol::DictionaryValue> result =
+    std::unique_ptr<protocol::DictionaryValue> serializedValue =
         protocol::DictionaryValue::create();
-    result->setString("type",
-                      protocol::Runtime::DeepSerializedValue::TypeEnum::Bigint);
+    serializedValue->setString(
+        "type", protocol::Runtime::DeepSerializedValue::TypeEnum::Bigint);
 
-    result->setValue("value", protocol::StringValue::create(toProtocolString(
-                                  context->GetIsolate(), stringValue)));
-    return result;
+    serializedValue->setValue(
+        "value", protocol::StringValue::create(
+                     toProtocolString(context->GetIsolate(), stringValue)));
+    *result = std::move(serializedValue);
+    return Response::Success();
   }
 
  private:
@@ -710,17 +727,22 @@ class SymbolMirror final : public ValueMirror {
 
   v8::Local<v8::Value> v8Value() const override { return m_symbol; }
 
-  std::unique_ptr<protocol::DictionaryValue> buildDeepSerializedValue(
+  Response buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
-      V8SerializationDuplicateTracker& duplicateTracker) const override {
+      V8SerializationDuplicateTracker& duplicateTracker,
+      std::unique_ptr<protocol::DictionaryValue>* result) const override {
     bool isKnown;
-    std::unique_ptr<protocol::DictionaryValue> result =
+    std::unique_ptr<protocol::DictionaryValue> serializedValue =
         duplicateTracker.LinkExistingOrCreate(m_symbol, &isKnown);
-    if (isKnown) return result;
+    if (isKnown) {
+      *result = std::move(serializedValue);
+      return Response::Success();
+    }
 
-    result->setString("type",
-                      protocol::Runtime::DeepSerializedValue::TypeEnum::Symbol);
-    return result;
+    serializedValue->setString(
+        "type", protocol::Runtime::DeepSerializedValue::TypeEnum::Symbol);
+    *result = std::move(serializedValue);
+    return Response::Success();
   }
 
  private:
@@ -767,17 +789,22 @@ class LocationMirror final : public ValueMirror {
   }
   v8::Local<v8::Value> v8Value() const override { return m_value; }
 
-  std::unique_ptr<protocol::DictionaryValue> buildDeepSerializedValue(
+  Response buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
-      V8SerializationDuplicateTracker& duplicateTracker) const override {
+      V8SerializationDuplicateTracker& duplicateTracker,
+      std::unique_ptr<protocol::DictionaryValue>* result) const override {
     bool isKnown;
-    std::unique_ptr<protocol::DictionaryValue> result =
+    std::unique_ptr<protocol::DictionaryValue> serializedValue =
         duplicateTracker.LinkExistingOrCreate(m_value, &isKnown);
-    if (isKnown) return result;
+    if (isKnown) {
+      *result = std::move(serializedValue);
+      return Response::Success();
+    }
 
-    result->setString("type",
-                      protocol::Runtime::DeepSerializedValue::TypeEnum::Object);
-    return result;
+    serializedValue->setString(
+        "type", protocol::Runtime::DeepSerializedValue::TypeEnum::Object);
+    *result = std::move(serializedValue);
+    return Response::Success();
   }
 
  private:
@@ -857,17 +884,22 @@ class FunctionMirror final : public ValueMirror {
             .build();
   }
 
-  std::unique_ptr<protocol::DictionaryValue> buildDeepSerializedValue(
+  Response buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
-      V8SerializationDuplicateTracker& duplicateTracker) const override {
+      V8SerializationDuplicateTracker& duplicateTracker,
+      std::unique_ptr<protocol::DictionaryValue>* result) const override {
     bool isKnown;
-    std::unique_ptr<protocol::DictionaryValue> result =
+    std::unique_ptr<protocol::DictionaryValue> serializedValue =
         duplicateTracker.LinkExistingOrCreate(m_value, &isKnown);
-    if (isKnown) return result;
+    if (isKnown) {
+      *result = std::move(serializedValue);
+      return Response::Success();
+    }
 
-    result->setString(
+    serializedValue->setString(
         "type", protocol::Runtime::DeepSerializedValue::TypeEnum::Function);
-    return result;
+    *result = std::move(serializedValue);
+    return Response::Success();
   }
 
  private:
@@ -1157,40 +1189,65 @@ class ObjectMirror final : public ValueMirror {
     if (m_hasSubtype) (*result)->setSubtype(m_subtype);
   }
 
-  std::unique_ptr<protocol::DictionaryValue> buildDeepSerializedValue(
+  Response buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
-      V8SerializationDuplicateTracker& duplicateTracker) const override {
+      V8SerializationDuplicateTracker& duplicateTracker,
+      std::unique_ptr<protocol::DictionaryValue>* result) const override {
     maxDepth = std::min(kMaxProtocolDepth, maxDepth);
     bool isKnown;
-    std::unique_ptr<protocol::DictionaryValue> result =
+    std::unique_ptr<protocol::DictionaryValue> serializedValue =
         duplicateTracker.LinkExistingOrCreate(m_value, &isKnown);
-    if (isKnown) return result;
+    if (isKnown) {
+      *result = std::move(serializedValue);
+      return Response::Success();
+    }
 
     // Check if embedder implemented custom serialization.
-    // TODO(crbug.com/1420968): pass additional serialization `deepOptions`.
-    // Until then, limit depth to 0, meaning no children should be serialized.
-    // TODO(crbug.com/1420968): pass `duplicateTracker`.
+    std::unique_ptr<v8_inspector::WebDriverValue> embedderDeepSerializedResult =
+        clientFor(context)->serializeToWebDriverValue(m_value, maxDepth);
+
+    if (embedderDeepSerializedResult) {
+      // Embedder-implemented serialization.
+      serializedValue->setString(
+          "type", toString16(embedderDeepSerializedResult->type->string()));
+      v8::Local<v8::Value> v8Value;
+      if (embedderDeepSerializedResult->value.ToLocal(&v8Value)) {
+        // Embedder-implemented serialization has value.
+        std::unique_ptr<protocol::Value> protocolValue;
+        Response response = toProtocolValue(context, v8Value, &protocolValue);
+        DCHECK(response.IsSuccess());
+        serializedValue->setValue("value", std::move(protocolValue));
+      }
+      *result = std::move(serializedValue);
+      return Response::Success();
+    }
+
+    // TODO(crbug.com/1420968): remove as deprecated.
     std::unique_ptr<v8_inspector::WebDriverValue> embedderSerializedResult =
         clientFor(context)->serializeToWebDriverValue(m_value, 0);
 
     if (embedderSerializedResult) {
       // Embedder-implemented serialization.
-      result->setString("type",
-                        toString16(embedderSerializedResult->type->string()));
+      serializedValue->setString(
+          "type", toString16(embedderSerializedResult->type->string()));
       v8::Local<v8::Value> v8Value;
       if (embedderSerializedResult->value.ToLocal(&v8Value)) {
         // Embedder-implemented serialization has value.
         std::unique_ptr<protocol::Value> protocolValue;
         Response response = toProtocolValue(context, v8Value, &protocolValue);
         DCHECK(response.IsSuccess());
-        result->setValue("value", std::move(protocolValue));
+        serializedValue->setValue("value", std::move(protocolValue));
       }
-      return result;
+      *result = std::move(serializedValue);
+      return Response::Success();
     }
 
     // No embedder-implemented serialization. Serialize as V8 Object.
-    return V8DeepSerializer::serializeV8Value(
-        m_value, context, maxDepth, duplicateTracker, std::move(result));
+    Response response = V8DeepSerializer::serializeV8Value(
+        m_value, context, maxDepth, duplicateTracker, *serializedValue.get());
+    if (!response.IsSuccess()) return response;
+    *result = std::move(serializedValue);
+    return Response::Success();
   }
 
  private:
