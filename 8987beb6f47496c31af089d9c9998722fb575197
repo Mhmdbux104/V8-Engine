@@ -16,6 +16,98 @@
       "message": "PTAL again!",
       "revId": "8987beb6f47496c31af089d9c9998722fb575197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916583df_5f527e9e",
+        "filename": "src/maglev/arm/maglev-assembler-arm-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-05T15:02:51Z",
+      "side": 1,
+      "message": "not tagged",
+      "range": {
+        "startLine": 302,
+        "startChar": 18,
+        "endLine": 302,
+        "endChar": 34
+      },
+      "revId": "8987beb6f47496c31af089d9c9998722fb575197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa39be3_e4b8ae36",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-05T15:02:51Z",
+      "side": 1,
+      "message": "not tagged",
+      "range": {
+        "startLine": 491,
+        "startChar": 20,
+        "endLine": 491,
+        "endChar": 36
+      },
+      "revId": "8987beb6f47496c31af089d9c9998722fb575197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c959fba_57e0180a",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2996,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-05T15:02:51Z",
+      "side": 1,
+      "message": "DCHECK that stale_input().node() is a RootConstant",
+      "range": {
+        "startLine": 2996,
+        "startChar": 5,
+        "endLine": 2996,
+        "endChar": 35
+      },
+      "revId": "8987beb6f47496c31af089d9c9998722fb575197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e134f285_fa336cb5",
+        "filename": "src/maglev/x64/maglev-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-05T15:02:51Z",
+      "side": 1,
+      "message": "or `StoreTaggedFieldNoWriteBarrier`, your choice.",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 34
+      },
+      "revId": "8987beb6f47496c31af089d9c9998722fb575197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
