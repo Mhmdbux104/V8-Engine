@@ -16,6 +16,86 @@
       "message": "Thanks for providing iteration support on collections! Please take a look to the code when you had a chance next week.",
       "revId": "875606bebb3f8ca52c281746c4748b2d72eca94d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a022c3d8_5ff4d2f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-05T19:54:13Z",
+      "side": 1,
+      "message": "lgtm % style suggestions",
+      "revId": "875606bebb3f8ca52c281746c4748b2d72eca94d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4177763_4ff0aea4",
+        "filename": "src/builtins/set-union.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-05T19:54:13Z",
+      "side": 1,
+      "message": "A `typeswitch` would read better here:\n\n```\ntry {\n\n  typeswitch (other) {\n    case (set: JSSet): {\n      ...\n    }\n    case (map: JSMap): {\n      ...\n    }\n    case (JSAny): {\n      goto SlowPath;\n    }\n  }\n} label SlowPath {\n  ...\n}\n```",
+      "revId": "875606bebb3f8ca52c281746c4748b2d72eca94d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de8b9e75_bc40b250",
+        "filename": "src/builtins/set-union.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-05T19:54:13Z",
+      "side": 1,
+      "message": "Does Torque complain if you don\u0027t have this `unreachable` here?",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "875606bebb3f8ca52c281746c4748b2d72eca94d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a901aabf_a64de173",
+        "filename": "src/builtins/set-union.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-05T19:54:13Z",
+      "side": 1,
+      "message": "Same here, does Torque complain without the `unreachable`?",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 6
+      },
+      "revId": "875606bebb3f8ca52c281746c4748b2d72eca94d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
