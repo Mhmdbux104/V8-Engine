@@ -53,6 +53,13 @@ class MaglevAssembler::ScratchRegisterScope {
 
   ~ScratchRegisterScope() { masm_->scratch_register_scope_ = prev_scope_; }
 
+  void ResetToDefault() {
+    // TODO(leszeks): These defaults are based on the constructor in
+    // assembler-arm.cc, ideally we'd have a single definition here.
+    wrapped_scope_.SetAvailable({ip});
+    wrapped_scope_.SetAvailableFP({});
+  }
+
   Register GetDefaultScratchRegister() { return Acquire(); }
   DoubleRegister GetDefaultScratchDoubleRegister() { return AcquireDouble(); }
 
