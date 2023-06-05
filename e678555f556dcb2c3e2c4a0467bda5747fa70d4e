@@ -179,6 +179,24 @@
       "parentUuid": "f3a71f14_859367c9",
       "revId": "e678555f556dcb2c3e2c4a0467bda5747fa70d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "071c5152_148c8e95",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-05T13:06:41Z",
+      "side": 1,
+      "message": "Ack, I guess we sometimes use the span implicitly during live range building, where we could use the top-level positions vector directly instead, since they would be the same at this point.\nSGTM then if you don\u0027t think it\u0027s worth it.",
+      "parentUuid": "f5495b01_0dbbe285",
+      "revId": "e678555f556dcb2c3e2c4a0467bda5747fa70d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
