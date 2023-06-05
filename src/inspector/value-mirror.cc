@@ -474,6 +474,8 @@ class PrimitiveValueMirror final : public ValueMirror {
 
   Response buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
+      const std::vector<std::pair<StringView, StringView>>&
+          additionalParameters,
       V8SerializationDuplicateTracker& duplicateTracker,
       std::unique_ptr<protocol::DictionaryValue>* result) const override {
     if (m_value->IsUndefined()) {
@@ -580,6 +582,8 @@ class NumberMirror final : public ValueMirror {
 
   Response buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
+      const std::vector<std::pair<StringView, StringView>>&
+          additionalParameters,
       V8SerializationDuplicateTracker& duplicateTracker,
       std::unique_ptr<protocol::DictionaryValue>* result) const override {
     std::unique_ptr<protocol::DictionaryValue> serializedValue =
@@ -662,6 +666,8 @@ class BigIntMirror final : public ValueMirror {
 
   Response buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
+      const std::vector<std::pair<StringView, StringView>>&
+          additionalParameters,
       V8SerializationDuplicateTracker& duplicateTracker,
       std::unique_ptr<protocol::DictionaryValue>* result) const override {
     v8::Local<v8::String> stringValue =
@@ -729,6 +735,8 @@ class SymbolMirror final : public ValueMirror {
 
   Response buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
+      const std::vector<std::pair<StringView, StringView>>&
+          additionalParameters,
       V8SerializationDuplicateTracker& duplicateTracker,
       std::unique_ptr<protocol::DictionaryValue>* result) const override {
     bool isKnown;
@@ -791,6 +799,8 @@ class LocationMirror final : public ValueMirror {
 
   Response buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
+      const std::vector<std::pair<StringView, StringView>>&
+          additionalParameters,
       V8SerializationDuplicateTracker& duplicateTracker,
       std::unique_ptr<protocol::DictionaryValue>* result) const override {
     bool isKnown;
@@ -886,6 +896,8 @@ class FunctionMirror final : public ValueMirror {
 
   Response buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
+      const std::vector<std::pair<StringView, StringView>>&
+          additionalParameters,
       V8SerializationDuplicateTracker& duplicateTracker,
       std::unique_ptr<protocol::DictionaryValue>* result) const override {
     bool isKnown;
@@ -1191,6 +1203,8 @@ class ObjectMirror final : public ValueMirror {
 
   Response buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
+      const std::vector<std::pair<StringView, StringView>>&
+          additionalParameters,
       V8SerializationDuplicateTracker& duplicateTracker,
       std::unique_ptr<protocol::DictionaryValue>* result) const override {
     maxDepth = std::min(kMaxProtocolDepth, maxDepth);
@@ -1244,7 +1258,8 @@ class ObjectMirror final : public ValueMirror {
 
     // No embedder-implemented serialization. Serialize as V8 Object.
     Response response = V8DeepSerializer::serializeV8Value(
-        m_value, context, maxDepth, duplicateTracker, *serializedValue.get());
+        m_value, context, maxDepth, additionalParameters, duplicateTracker,
+        *serializedValue.get());
     if (!response.IsSuccess()) return response;
     *result = std::move(serializedValue);
     return Response::Success();
