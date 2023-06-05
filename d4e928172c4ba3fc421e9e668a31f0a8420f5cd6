@@ -16,6 +16,23 @@
       "message": "Thanks for the review. I have applied your suggestion.",
       "revId": "d4e928172c4ba3fc421e9e668a31f0a8420f5cd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b2ec74_2e528bc1",
+        "filename": "src/builtins/set-union.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-05T21:53:06Z",
+      "side": 1,
+      "message": "Reading this again, it looks like we can factor out the `Done` label since it always does the same thing across all 3 paths.",
+      "revId": "d4e928172c4ba3fc421e9e668a31f0a8420f5cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
