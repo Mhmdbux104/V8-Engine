@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c464248_a89f02de",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-06-05T11:57:02Z",
+      "side": 1,
+      "message": "I\u0027m considering making the method return bool `isSucceed` and provide an error message.",
+      "revId": "a0d741b1ed3faffef078f75de931a13fad54ce4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
