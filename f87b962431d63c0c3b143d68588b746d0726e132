@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe7df5a_760725b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-05T10:35:24Z",
+      "side": 1,
+      "message": "Is there a bug to track for the inconsistency with the renderer script? I think this may be useful for digging in future.",
+      "revId": "f87b962431d63c0c3b143d68588b746d0726e132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3a9939d0_96e1893a",
@@ -14,6 +31,23 @@
       "writtenOn": "2023-06-05T10:14:50Z",
       "side": 1,
       "message": "ptal",
+      "revId": "f87b962431d63c0c3b143d68588b746d0726e132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb6b397_dac4fb34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-05T10:35:24Z",
+      "side": 1,
+      "message": "lgtm",
       "revId": "f87b962431d63c0c3b143d68588b746d0726e132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
