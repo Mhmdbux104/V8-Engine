@@ -56,6 +56,30 @@
       },
       "revId": "80b468e782ccb19ebecfa44d032a7ddf564170ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89e5c663_a747f0eb",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3647,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-05T11:02:03Z",
+      "side": 1,
+      "message": "Maybe in a followup, adding this overload adds some complexity around releasing the scratch register (since the scratch here is reused).",
+      "parentUuid": "9e9c5773_4e462797",
+      "range": {
+        "startLine": 3645,
+        "startChar": 0,
+        "endLine": 3647,
+        "endChar": 32
+      },
+      "revId": "80b468e782ccb19ebecfa44d032a7ddf564170ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
