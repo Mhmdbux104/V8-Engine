@@ -16,6 +16,125 @@
       "message": "I started working on the slow path for intersection while I was waiting for the cl of collection iterators to land, so this CL will have a merge conflict with the cl of the fast path for set union.",
       "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "268a552a_05f632d3",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2001,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-05T21:09:57Z",
+      "side": 1,
+      "message": "I\u0027d refactor this to take the `if_found` and `if_not_found` labels instead of always returning `True` or `False`, since using those constants to branch in the `intersection` method is just extra work. Only `SetPrototypeHas` needs to return JS `True` or `False` values; `intersection` can branch directly by passing labels.",
+      "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9403d2aa_5289718f",
+        "filename": "src/builtins/collections.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-05T21:09:57Z",
+      "side": 1,
+      "message": "Let\u0027s put this in `base.tq` next to `AllocateOrderedHashMap`.",
+      "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "003d989c_750e1b01",
+        "filename": "src/builtins/collections.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-05T21:09:57Z",
+      "side": 1,
+      "message": "What\u0027s this `@export` for?",
+      "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "390282bd_1871591d",
+        "filename": "src/builtins/set-intersection.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-05T21:09:57Z",
+      "side": 1,
+      "message": "Accidentally left in debugging `Print`s.",
+      "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2958707_ea9b95f1",
+        "filename": "src/builtins/set-intersection.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-05T21:09:57Z",
+      "side": 1,
+      "message": "Unfortunately the iterator doesn\u0027t work here because of the warning comment above `OrderedHashSetIterator` that the underlying set must not be resized during iteration.\n\nIn this method, because it\u0027s calling out to an arbitrary user method `other.has(key)`, the underlying set can be resized during iteration, making the iterator invalid. That\u0027s also what all the NOTEs in the spec text about O.[[SetData]] changing are about.\n\nI\u0027d try to fix this by:\n\n1. Make a `transient type ImmutableJSSet extends JSSet`\n2. Renaming the existing iterator something like `ImmutableOrderedHashSetIterator` and make the iterator constructor take an `ImmutableJSSet`\n3. Add a new iterator `OrderedHashSetIterator` that reloads the underlying table\u0027s capacity each time `Next` is called, like what the first overload of `CollectionsBuiltinsAssembler::NextSkipHoles` is doing, and use that iterator here.",
+      "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91085655_95f1631e",
+        "filename": "src/builtins/set-intersection.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-05T21:09:57Z",
+      "side": 1,
+      "message": "You should call the `ToBoolean` here. The spec AO `ToBoolean` does coercion possibly executing user code, while `Cast` just tries to do a cast.",
+      "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d63115f0_169c99c8",
+        "filename": "src/builtins/set-intersection.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-05T21:09:57Z",
+      "side": 1,
+      "message": "Weird formatting for steps in comment.",
+      "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
