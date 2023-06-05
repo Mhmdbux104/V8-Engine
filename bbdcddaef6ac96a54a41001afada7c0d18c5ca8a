@@ -22,6 +22,30 @@
       },
       "revId": "bbdcddaef6ac96a54a41001afada7c0d18c5ca8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e92a5319_4263f7f2",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-06-05T08:41:57Z",
+      "side": 1,
+      "message": "renamed it to RegisterJitPageAndMakeExecutable\nFor the sub allocations, I\u0027ll use JitAllocation (next cl)",
+      "parentUuid": "a951bea9_58a3d4ba",
+      "range": {
+        "startLine": 96,
+        "startChar": 14,
+        "endLine": 96,
+        "endChar": 39
+      },
+      "revId": "bbdcddaef6ac96a54a41001afada7c0d18c5ca8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
