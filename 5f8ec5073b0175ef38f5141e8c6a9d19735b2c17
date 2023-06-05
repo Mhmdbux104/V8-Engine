@@ -62,6 +62,30 @@
       },
       "revId": "5f8ec5073b0175ef38f5141e8c6a9d19735b2c17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f33a82_24f2c79d",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-05T11:05:24Z",
+      "side": 1,
+      "message": "Yeah, we could probably do that (in a followup). We already have all the logic around adding in the feedback vector, so it\u0027d just be about adding in the native context too.",
+      "parentUuid": "0362bdfd_fe2d822b",
+      "range": {
+        "startLine": 919,
+        "startChar": 0,
+        "endLine": 924,
+        "endChar": 4
+      },
+      "revId": "5f8ec5073b0175ef38f5141e8c6a9d19735b2c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
