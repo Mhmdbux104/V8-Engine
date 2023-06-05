@@ -184,6 +184,16 @@ macro NewConstSlice<T: type>(
   });
 }
 
+macro NewOffHeapMutableSlice<T: type>(
+    startPointer: RawPtr<T>, length: intptr): MutableSlice<T> {
+  return %RawDownCast<MutableSlice<T>>(Slice<T, &T>{
+    object: kZeroBitPattern,
+    offset: Convert<intptr>(Convert<RawPtr>(startPointer)) + kHeapObjectTag,
+    length: length,
+    unsafeMarker: Unsafe {}
+  });
+}
+
 macro NewOffHeapConstSlice<T: type>(
     startPointer: RawPtr<T>, length: intptr): ConstSlice<T> {
   return %RawDownCast<ConstSlice<T>>(Slice<T, const &T>{

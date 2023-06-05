@@ -2786,6 +2786,12 @@ WasmInstanceObject WasmToJsFrame::wasm_instance() const {
 }
 
 void JsToWasmFrame::Iterate(RootVisitor* v) const {
+  if (GetContainingCode(isolate(), pc())->builtin_id() ==
+      Builtin::kNewGenericJSToWasmWrapper) {
+    // This builtin does not have to scan anything.
+    return;
+  }
+
   DCHECK_EQ(GetContainingCode(isolate(), pc())->builtin_id(),
             Builtin::kGenericJSToWasmWrapper);
 
