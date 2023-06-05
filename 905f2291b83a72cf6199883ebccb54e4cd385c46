@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e33e179_c360d27f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-05T10:41:13Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "905f2291b83a72cf6199883ebccb54e4cd385c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fcf8141_50d6dde9",
@@ -167,6 +184,30 @@
       "side": 1,
       "message": "Could be that it is +1 for the fallthrough and +1 for the `add`.. Would be nice to clarify and add a comment though.\nAlso we have similar code also in `BaselineAssembler`, blocking constant pool only for `num_labels` instructions. If your assumption is correct, then the code there might be wrong.",
       "parentUuid": "1b9691ac_069afa84",
+      "range": {
+        "startLine": 2942,
+        "startChar": 31,
+        "endLine": 2942,
+        "endChar": 34
+      },
+      "revId": "905f2291b83a72cf6199883ebccb54e4cd385c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa827e8d_425db304",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2942,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-05T10:41:13Z",
+      "side": 1,
+      "message": "The comment in BlockConstPoolFor is actually pretty straightforward: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm/assembler-arm.h;drc\u003d854643666a743498aa136243a9283354fe11802c;l\u003d1174\nWe need to count the add instruction too. So we need +2 here.\nThe BaselineAssembler is actually wrong. I\u0027ll submit a fix.",
+      "parentUuid": "787ccc70_1d8b7380",
       "range": {
         "startLine": 2942,
         "startChar": 31,
