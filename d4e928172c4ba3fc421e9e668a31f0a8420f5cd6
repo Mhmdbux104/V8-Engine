@@ -33,6 +33,24 @@
       "message": "Reading this again, it looks like we can factor out the `Done` label since it always does the same thing across all 3 paths.",
       "revId": "d4e928172c4ba3fc421e9e668a31f0a8420f5cd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f397596_8bdbbff0",
+        "filename": "src/builtins/set-union.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-05T22:24:14Z",
+      "side": 1,
+      "message": "Good point. I have missed that. It is done now.",
+      "parentUuid": "f5b2ec74_2e528bc1",
+      "revId": "d4e928172c4ba3fc421e9e668a31f0a8420f5cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
