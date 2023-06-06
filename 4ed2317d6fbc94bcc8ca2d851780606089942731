@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7348a422_130a909c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-06T07:35:25Z",
+      "side": 1,
+      "message": "ptal, still need to add a few tests",
+      "revId": "4ed2317d6fbc94bcc8ca2d851780606089942731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "387139ab_eeb67a2d",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-06T07:35:25Z",
+      "side": 1,
+      "message": "This is technically not needed but I guess it would be nice to have the Blink code here uniform? wdyt?\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/platform/heap/collection_support/heap_vector_backing.h;l\u003d167;bpv\u003d1;bpt\u003d1?q\u003dheap_vector_backing.h\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 145,
+        "startChar": 7,
+        "endLine": 145,
+        "endChar": 20
+      },
+      "revId": "4ed2317d6fbc94bcc8ca2d851780606089942731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
