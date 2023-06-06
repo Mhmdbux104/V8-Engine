@@ -166,8 +166,15 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
       DisallowGarbageCollection no_gc;
       InstructionStream raw_istream = *istream;
       CodePageMemoryModificationScope memory_modification_scope(raw_istream);
-      raw_istream.set_body_size(code_desc_.instruction_size() +
-                                code_desc_.metadata_size());
+      int body_size = code_desc_.body_size();
+#if V8_HEAP_USE_PKU_JIT_WRITE_PROTECT
+      Address rwx_start = BasicMemoryChunk::BaseAddress(raw_istream.address()) +
+                          MemoryChunkLayout::ObjectPageOffsetInCodePage();
+      ThreadIsolation::RegisterJitAllocation(
+          rwx_start, raw_istream.address(),
+          InstructionStream::SizeFor(body_size));
+#endif
+      raw_istream.set_body_size(body_size);
       raw_istream.initialize_code_to_smi_zero(kReleaseStore);
       raw_istream.set_relocation_info(*reloc_info);
       raw_istream.clear_padding();
