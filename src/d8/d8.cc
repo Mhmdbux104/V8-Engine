@@ -1414,6 +1414,9 @@ void Shell::DoHostImportModuleDynamically(void* import_data) {
                               module_type)
                   .ToLocal(&root_module)) {
     CHECK(try_catch.HasCaught());
+    if (isolate->IsExecutionTerminating()) {
+      Shell::ReportException(isolate, &try_catch);
+    }
     resolver->Reject(realm, try_catch.Exception()).ToChecked();
     return;
   }
