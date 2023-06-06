@@ -1413,6 +1413,7 @@ void Shell::DoHostImportModuleDynamically(void* import_data) {
   } else if (!FetchModuleTree(Local<Module>(), realm, absolute_path,
                               module_type)
                   .ToLocal(&root_module)) {
+    if (isolate->IsExecutionTerminating()) return;
     CHECK(try_catch.HasCaught());
     resolver->Reject(realm, try_catch.Exception()).ToChecked();
     return;
