@@ -42,11 +42,18 @@ RwxMemoryWriteScopeForTesting::~RwxMemoryWriteScopeForTesting() {}
 bool ThreadIsolation::Enabled() { return allocator() != nullptr; }
 
 // static
-template <class T, typename... Args>
+template <typename T, typename... Args>
 void ThreadIsolation::ConstructNew(T** ptr, Args&&... args) {
   *ptr = reinterpret_cast<T*>(trusted_data_.allocator->Allocate(sizeof(T)));
   if (!*ptr) return;
   new (*ptr) T(std::forward<Args>(args)...);
+}
+
+// static
+template <typename T>
+void ThreadIsolation::Delete(T* ptr) {
+  ptr->~T();
+  trusted_data_.allocator->Free(ptr);
 }
 
 // static
@@ -93,12 +100,36 @@ void ThreadIsolation::Initialize(
 #endif
 }
 
+// TODO(sroettger): use checked math
+
 // static
-void ThreadIsolation::CheckForRegionOverlapLocked(Address addr, size_t size) {
+JitPageReference ThreadIsolation::LookupJitPageLocked(Address page,
+                                                      Address obj) {
+  auto it = trusted_data_.jit_pages_->find(page);
+  CHECK_NE(it, trusted_data_.jit_pages_->end());
+
+  // Check that the object is actually inside the region.
+  JitPage* jit_page = it->second;
+  JitPageReference page_ref(jit_page);
+  CHECK_LE(page, obj);
+  Address offset = obj - page;
+  CHECK_GT(page_ref.Size(), offset);
+
+  return page_ref;
+}
+
+namespace {
+
+size_t GetSize(JitPage* jit_page) { return JitPageReference(jit_page).Size(); }
+
+size_t GetSize(JitAllocation allocation) { return allocation.Size(); }
+
+template <class T>
+void CheckForRegionOverlap(const T& map, Address addr, size_t size) {
   // Find an entry in the map with key > addr
-  auto it = trusted_data_.jit_pages_->upper_bound(addr);
-  bool is_begin = it == trusted_data_.jit_pages_->begin();
-  bool is_end = it == trusted_data_.jit_pages_->end();
+  auto it = map.upper_bound(addr);
+  bool is_begin = it == map.begin();
+  bool is_end = it == map.end();
 
   // Check for overlap with the next entry
   if (!is_end) {
@@ -111,10 +142,56 @@ void ThreadIsolation::CheckForRegionOverlapLocked(Address addr, size_t size) {
   if (!is_begin) {
     it--;
     Address prev_addr = it->first;
-    JitPage& prev_region = it->second;
+    const typename T::value_type::second_type& prev_entry = it->second;
     Address offset = addr - prev_addr;
-    CHECK_LE(prev_region.Size(), offset);
+    CHECK_LE(GetSize(prev_entry), offset);
   }
+}
+
+// options
+// 1) copy the code
+// 2) template magic to access ptr/nonptr
+// 3) pass fn to access size
+// 4) make all maps use pointers
+
+}  // namespace
+
+JitPage::~JitPage() {
+  // TODO(sroettger): check that the page is not in use (scan shadow stacks).
+}
+
+JitPageReference::JitPageReference(JitPage* jit_page)
+    : page_lock_(&jit_page->mutex_), jit_page_(jit_page) {}
+
+size_t JitPageReference::Size() const { return jit_page_->size_; }
+bool JitPageReference::Empty() const { return jit_page_->allocations_.empty(); }
+
+void JitPageReference::RegisterAllocation(Address addr, size_t size) {
+  Address offset = addr - jit_page_->address_;
+  Address end_offset = offset + size;
+  CHECK_GT(end_offset, offset);
+  CHECK_GT(jit_page_->size_, offset);
+  CHECK_GT(jit_page_->size_, end_offset);
+
+  CheckForRegionOverlap(jit_page_->allocations_, addr, size);
+  jit_page_->allocations_.emplace(addr, JitAllocation(size));
+}
+
+void JitPageReference::UnregisterAllocationsExcept(
+    const std::vector<Address>& keep) {
+  // TODO(sroettger): check that the page is not in use (scan shadow stacks).
+  JitPage::allocation_map_t keep_allocations;
+  auto keep_iterator = keep.begin();
+  for (const auto allocation : jit_page_->allocations_) {
+    if (keep_iterator == keep.end()) break;
+    if (allocation.first == *keep_iterator) {
+      keep_allocations.emplace_hint(keep_allocations.end(), allocation.first,
+                                    allocation.second);
+      keep_iterator++;
+    }
+  }
+  CHECK_EQ(keep_iterator, keep.end());
+  jit_page_->allocations_.swap(keep_allocations);
 }
 
 // static
@@ -130,8 +207,10 @@ bool ThreadIsolation::RegisterJitPageAndMakeExecutable(Address address,
 
   {
     base::MutexGuard guard(trusted_data_.jit_pages_mutex_);
-    CheckForRegionOverlapLocked(address, size);
-    trusted_data_.jit_pages_->emplace(address, JitPage(size));
+    CheckForRegionOverlap(*trusted_data_.jit_pages_, address, size);
+    JitPage* jit_page;
+    ConstructNew(&jit_page, address, size);
+    trusted_data_.jit_pages_->emplace(address, jit_page);
   }
 
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
@@ -145,9 +224,36 @@ bool ThreadIsolation::RegisterJitPageAndMakeExecutable(Address address,
 void ThreadIsolation::UnregisterJitPage(Address address) {
   if (!Enabled()) return;
 
+  JitPage* jit_page;
+
   RwxMemoryWriteScope write_scope("Removing executable memory.");
+  {
+    base::MutexGuard guard(trusted_data_.jit_pages_mutex_);
+    auto it = trusted_data_.jit_pages_->find(address);
+    CHECK_NE(it, trusted_data_.jit_pages_->end());
+    jit_page = it->second;
+    // Lock the mutex to ensure no other thread holds a reference to the object.
+    // Acquiring a reference is guarded behind jit_pages_mutex_ above.
+    jit_page->mutex_.Lock();
+    trusted_data_.jit_pages_->erase(it);
+  }
+  jit_page->mutex_.Unlock();
+  Delete(jit_page);
+}
+
+void ThreadIsolation::RegisterJitAllocation(Address page, Address obj,
+                                            size_t size) {
+  if (!Enabled()) return;
   base::MutexGuard guard(trusted_data_.jit_pages_mutex_);
-  CHECK_EQ(trusted_data_.jit_pages_->erase(address), 1);
+  LookupJitPageLocked(page, obj).RegisterAllocation(obj, size);
+}
+
+// static
+void ThreadIsolation::UnregisterJitAllocationsInPageExcept(
+    Address page, const std::vector<Address>& keep) {
+  if (!Enabled()) return;
+  base::MutexGuard guard(trusted_data_.jit_pages_mutex_);
+  LookupJitPageLocked(page, page).UnregisterAllocationsExcept(keep);
 }
 
 #if DEBUG
@@ -159,6 +265,20 @@ void ThreadIsolation::CheckTrackedMemoryEmpty() {
 }
 
 #endif  // DEBUG
+
+// static
+template <class T>
+typename ThreadIsolatedStlAllocator<T>::value_type*
+ThreadIsolatedStlAllocator<T>::allocate(size_t n) {
+  return reinterpret_cast<value_type*>(
+      ThreadIsolation::allocator()->Allocate(n * sizeof(value_type)));
+}
+
+// static
+template <class T>
+void ThreadIsolatedStlAllocator<T>::deallocate(value_type* ptr, size_t n) {
+  ThreadIsolation::allocator()->Free(ptr);
+}
 
 }  // namespace internal
 }  // namespace v8
