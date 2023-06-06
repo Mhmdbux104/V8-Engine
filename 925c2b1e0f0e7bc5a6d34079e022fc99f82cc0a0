@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed73f4bc_e7262f61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-06-06T19:26:32Z",
+      "side": 1,
+      "message": "I found a comment stating that the present API ignores capacity but dont see a explanation https://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/test-code-stub-assembler.cc;drc\u003d5992439d25f71ce29efa8db1c699b99e8773d41f;l\u003d2037",
+      "revId": "925c2b1e0f0e7bc5a6d34079e022fc99f82cc0a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
