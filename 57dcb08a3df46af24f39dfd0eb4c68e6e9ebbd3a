@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48fc3f1_646b29d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-06T15:19:59Z",
+      "side": 1,
+      "message": "A bunch of comments for now. Not quite through though.",
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a7d2d65_a262e7eb",
@@ -48,6 +65,213 @@
       "writtenOn": "2023-06-05T12:01:58Z",
       "side": 1,
       "message": "Here too:\n\n    __ Ldr(scratch, MemOperand(params_end, -kSystemPointerSize, PreIndex))",
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f458cf8_c382e9cc",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-06T15:19:59Z",
+      "side": 1,
+      "message": "Did you consider using an `enum` for those constants?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f282e91f_1042f9f2",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-06T15:19:59Z",
+      "side": 1,
+      "message": "You can add a check here using `Is64()`.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 48
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2802884_9761a975",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-06T15:19:59Z",
+      "side": 1,
+      "message": "What happens if this is not representable? If truncation is intended, consider making this explicit in the function name, otherwise we could have a check here.",
+      "range": {
+        "startLine": 157,
+        "startChar": 5,
+        "endLine": 157,
+        "endChar": 25
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6fb5da2_aaccba3c",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-06T15:19:59Z",
+      "side": 1,
+      "message": "Is this needed? There should be one in `torque-internal.tq` already.",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 46
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0142de27_a3e5d31e",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-06T15:19:59Z",
+      "side": 1,
+      "message": "How does this work? Will this generate overloads of `Float64Extract[Low|High]Word32` in the assembler that accept `Float32T` inputs? What happens to those? Are they implicitly converted to `Float64T`? Otherwise it\u0027s not clear to me what low and high words are here.\n\nWhy is this necessary? Is this used to pass a float32 inside a float64 register/slot? I think you mentioned something like this.\n\nI think we need a comment here at least.",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 50
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8743620_51389927",
+        "filename": "test/mjsunit/wasm/torque-wrapper.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-06T15:19:59Z",
+      "side": 1,
+      "message": "Isn\u0027t this truncating to 32 bits here? Is this intended?\n\nEdit: I see that you are only passing small values here. Maybe add a short comment here or a TODO.",
+      "range": {
+        "startLine": 132,
+        "startChar": 20,
+        "endLine": 132,
+        "endChar": 29
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbdc9bda_b94c01d0",
+        "filename": "test/mjsunit/wasm/torque-wrapper.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-06T15:19:59Z",
+      "side": 1,
+      "message": "nit: Maybe `map` could have a more descriptive name or a comment of what it\u0027s going to map (from/to).",
+      "range": {
+        "startLine": 150,
+        "startChar": 8,
+        "endLine": 150,
+        "endChar": 11
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a48138b_cd23ca3b",
+        "filename": "test/mjsunit/wasm/torque-wrapper.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-06T15:19:59Z",
+      "side": 1,
+      "message": "nit: I find something like this slightly more readable, but no strong opinion:\n```\nfor (let i \u003d 0; i \u003c params.length; ++i) {\n  testcase +\u003d (i \u003d\u003d 0 ? \u0027\u0027 : \u0027, \u0027) + TypeString(params[i]);\n}\n```\n\n(same below)",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 3
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a788845_4fef30de",
+        "filename": "test/mjsunit/wasm/torque-wrapper.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-06T15:19:59Z",
+      "side": 1,
+      "message": "Why is this a special case? It looks like it would be covered by the following loop. Am I missing something?",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 3
+      },
       "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
