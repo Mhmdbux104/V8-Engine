@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55fa6f15_50671906",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17136,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-06T22:01:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e8fa8ce_edc223c1",
+      "range": {
+        "startLine": 17136,
+        "startChar": 34,
+        "endLine": 17136,
+        "endChar": 57
+      },
+      "revId": "6b13d5e9103cb1eb4097c0e99c3f578b42fabecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5a23cc3_aa20bb01",
@@ -88,6 +112,30 @@
       "writtenOn": "2023-06-06T14:39:13Z",
       "side": 1,
       "message": "I\u0027m wondering if this (and the `requested_capacity` calculation above) are susceptible to integer overflow more than `ArrayList::EnsureSpace`, by virtue of working on int31 instead of int32. Maybe add some DCHECKs that the result hasn\u0027t overflowed?",
+      "range": {
+        "startLine": 17138,
+        "startChar": 8,
+        "endLine": 17138,
+        "endChar": 14
+      },
+      "revId": "6b13d5e9103cb1eb4097c0e99c3f578b42fabecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d9f75d0_3586bfa3",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17138,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-06T22:01:38Z",
+      "side": 1,
+      "message": "I\u0027ve switched to `TryAddSmi` with overflow jumping to a runtime function that does `FATAL(\"Invalid size\")`, to match the `FATAL` in `Factory::AllocateRawFixedArray`.",
+      "parentUuid": "b5a23cc3_aa20bb01",
       "range": {
         "startLine": 17138,
         "startChar": 8,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbb4506f_dd2f2c71",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17141,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-06T22:01:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1bae221_024a6dc0",
+      "range": {
+        "startLine": 17141,
+        "startChar": 33,
+        "endLine": 17141,
+        "endChar": 59
+      },
+      "revId": "6b13d5e9103cb1eb4097c0e99c3f578b42fabecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16c1526f_9224eb1e",
@@ -134,6 +206,30 @@
       "writtenOn": "2023-06-06T14:39:13Z",
       "side": 1,
       "message": "this is length, not capacity",
+      "range": {
+        "startLine": 17190,
+        "startChar": 17,
+        "endLine": 17190,
+        "endChar": 25
+      },
+      "revId": "6b13d5e9103cb1eb4097c0e99c3f578b42fabecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee2f21d_d0185abf",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17190,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-06T22:01:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16c1526f_9224eb1e",
       "range": {
         "startLine": 17190,
         "startChar": 17,
