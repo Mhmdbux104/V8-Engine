@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cbfc934_ecc90552",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-06-06T15:22:06Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll keep it in mind. I think we might add v8 specific code once we start implementing the jit write validation though",
+      "parentUuid": "cb4197b5_ac7816f1",
+      "range": {
+        "startLine": 82,
+        "startChar": 16,
+        "endLine": 82,
+        "endChar": 31
+      },
+      "revId": "857a3cc2313b546a0deb871c0b8b55374ec77e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c3c682b_5678754c",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-06-06T13:36:31Z",
       "side": 1,
       "message": "`if(ThreadIsolation::Enabled())`?",
+      "range": {
+        "startLine": 477,
+        "startChar": 4,
+        "endLine": 477,
+        "endChar": 11
+      },
+      "revId": "857a3cc2313b546a0deb871c0b8b55374ec77e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86acc857_1af2f95a",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-06-06T15:22:06Z",
+      "side": 1,
+      "message": "There\u0027s a `if(!Enabled()) return;` inside the `UnregisterJitPage`.",
+      "parentUuid": "5c3c682b_5678754c",
       "range": {
         "startLine": 477,
         "startChar": 4,
