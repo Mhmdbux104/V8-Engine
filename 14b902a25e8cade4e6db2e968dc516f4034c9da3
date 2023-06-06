@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6aaa6ab_a31c8884",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-06-06T10:30:31Z",
+      "side": 1,
+      "message": "Overall looks good! I think a few places could use some comments to explain what the code wants to achieve though",
+      "revId": "14b902a25e8cade4e6db2e968dc516f4034c9da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f61b44b_c6d326b5",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-06-06T10:30:31Z",
+      "side": 1,
+      "message": "Is this class only used inside `ThreadIsolation`? If yes, maybe make it an inner class/struct?",
+      "revId": "14b902a25e8cade4e6db2e968dc516f4034c9da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9114ee48_0ef77419",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-06-06T10:30:31Z",
+      "side": 1,
+      "message": "I think somewhere it\u0027d be nice to have a high-level explanation of what this is trying to achieve, I guess in particular what kinds of attacks it\u0027s preventing. Maybe above this function would be a decent place, or for the entire class?",
+      "revId": "14b902a25e8cade4e6db2e968dc516f4034c9da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c1eed4f_a0b5a33c",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-06-06T10:30:31Z",
+      "side": 1,
+      "message": "Nit: I think in other V8 code we typically use UpperCamelcaseTypenames, also for typedefs",
+      "revId": "14b902a25e8cade4e6db2e968dc516f4034c9da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f117aa27_fbc4a646",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-06-06T10:30:31Z",
+      "side": 1,
+      "message": "Maybe add a short comment about why this is required?",
+      "revId": "14b902a25e8cade4e6db2e968dc516f4034c9da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c1af68_eac4278c",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-06-06T10:30:31Z",
+      "side": 1,
+      "message": "Same here, maybe add a short comment what this is used for",
+      "revId": "14b902a25e8cade4e6db2e968dc516f4034c9da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
