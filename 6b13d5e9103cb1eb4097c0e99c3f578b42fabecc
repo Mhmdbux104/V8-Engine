@@ -33,6 +33,98 @@
       "message": "Argh sorry Marja, thought you were a CSA OWNER. +Leszek instead.",
       "revId": "6b13d5e9103cb1eb4097c0e99c3f578b42fabecc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e8fa8ce_edc223c1",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17136,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-06T14:39:13Z",
+      "side": 1,
+      "message": "can you add a similar comment to `ArrayList::EnsureSpace`?",
+      "range": {
+        "startLine": 17136,
+        "startChar": 34,
+        "endLine": 17136,
+        "endChar": 57
+      },
+      "revId": "6b13d5e9103cb1eb4097c0e99c3f578b42fabecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a23cc3_aa20bb01",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17138,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-06T14:39:13Z",
+      "side": 1,
+      "message": "I\u0027m wondering if this (and the `requested_capacity` calculation above) are susceptible to integer overflow more than `ArrayList::EnsureSpace`, by virtue of working on int31 instead of int32. Maybe add some DCHECKs that the result hasn\u0027t overflowed?",
+      "range": {
+        "startLine": 17138,
+        "startChar": 8,
+        "endLine": 17138,
+        "endChar": 14
+      },
+      "revId": "6b13d5e9103cb1eb4097c0e99c3f578b42fabecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1bae221_024a6dc0",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17141,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-06T14:39:13Z",
+      "side": 1,
+      "message": "how about explicitly setting the template argument `ExtractFixedArray\u003cSmi\u003e` so that it doesn\u0027t have to be inferred, and then allowing the implicit conversion from `TNode\u003cSmi\u003e` to `base::Optional\u003cTNode\u003cSmi\u003e\u003e`",
+      "range": {
+        "startLine": 17141,
+        "startChar": 33,
+        "endLine": 17141,
+        "endChar": 59
+      },
+      "revId": "6b13d5e9103cb1eb4097c0e99c3f578b42fabecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c1526f_9224eb1e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17190,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-06T14:39:13Z",
+      "side": 1,
+      "message": "this is length, not capacity",
+      "range": {
+        "startLine": 17190,
+        "startChar": 17,
+        "endLine": 17190,
+        "endChar": 25
+      },
+      "revId": "6b13d5e9103cb1eb4097c0e99c3f578b42fabecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
