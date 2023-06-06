@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c37761c7_cc35002f",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-06T14:49:28Z",
+      "side": 0,
+      "message": "For some reason we were not handling RefIsEq in the deprecated casts. Please make this consistent (possibly in a future CL), i.e. have a single function for all abstract casts, or one for each (I prefer the former).",
+      "range": {
+        "startLine": 1177,
+        "startChar": 2,
+        "endLine": 1177,
+        "endChar": 48
+      },
+      "revId": "6d68bb646900606a7505f1a6dae2a99ccd5d5b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

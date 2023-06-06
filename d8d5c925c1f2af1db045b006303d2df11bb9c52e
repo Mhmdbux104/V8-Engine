@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf7e9bf_b3381afa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-06T14:49:28Z",
+      "side": 1,
+      "message": "Thanks for the great work! I have a few comments.",
+      "revId": "d8d5c925c1f2af1db045b006303d2df11bb9c52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1705cba1_a69bdab3",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-06T14:49:28Z",
+      "side": 1,
+      "message": "I think you don\u0027t need a null check if null fails and you are checking for i31 because then you are checking for `IsSmi` anyway?",
+      "range": {
+        "startLine": 219,
+        "startChar": 8,
+        "endLine": 219,
+        "endChar": 73
+      },
+      "revId": "d8d5c925c1f2af1db045b006303d2df11bb9c52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d444af10_0fa49148",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-06T14:49:28Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 391,
+        "startChar": 8,
+        "endLine": 391,
+        "endChar": 74
+      },
+      "revId": "d8d5c925c1f2af1db045b006303d2df11bb9c52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1716abf6_84951e22",
+        "filename": "src/compiler/wasm-gc-operator-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-06T14:49:28Z",
+      "side": 1,
+      "message": "Why aren\u0027t we using explicit internalize or a new operator to express this? It seems much more principled than overloading casts.",
+      "range": {
+        "startLine": 461,
+        "startChar": 2,
+        "endLine": 465,
+        "endChar": 48
+      },
+      "revId": "d8d5c925c1f2af1db045b006303d2df11bb9c52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86e275ed_f0927a57",
+        "filename": "src/compiler/wasm-gc-operator-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-06T14:49:28Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 584,
+        "startChar": 2,
+        "endLine": 588,
+        "endChar": 48
+      },
+      "revId": "d8d5c925c1f2af1db045b006303d2df11bb9c52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78d8cd2d_b9d0c8da",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-06T14:49:28Z",
+      "side": 1,
+      "message": "It seems you don\u0027t need the type guard here anymore since you now return a new node which you can type accordingly (you would still need it in the \"assume cast succeeds\" case).",
+      "range": {
+        "startLine": 1436,
+        "startChar": 4,
+        "endLine": 1436,
+        "endChar": 68
+      },
+      "revId": "d8d5c925c1f2af1db045b006303d2df11bb9c52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

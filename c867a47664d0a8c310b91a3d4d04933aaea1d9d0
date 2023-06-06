@@ -39,6 +39,30 @@
       },
       "revId": "c867a47664d0a8c310b91a3d4d04933aaea1d9d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70fd249a_d2f83030",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-06T14:49:28Z",
+      "side": 1,
+      "message": "No, RefCast returns a new node which subsumes the type guarding. This was inconsistent with abstract type casts.",
+      "parentUuid": "ed0fd8bc_595250aa",
+      "range": {
+        "startLine": 1424,
+        "startChar": 27,
+        "endLine": 1424,
+        "endChar": 46
+      },
+      "revId": "c867a47664d0a8c310b91a3d4d04933aaea1d9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
