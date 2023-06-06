@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5634a58_1b300505",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-06-06T09:02:03Z",
+      "side": 1,
+      "message": "PTAL. I\u0027m not 100% this is safe... 😎",
+      "revId": "51dbfce28c8a84a0d6cb6ac9054e36f4caa39661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
