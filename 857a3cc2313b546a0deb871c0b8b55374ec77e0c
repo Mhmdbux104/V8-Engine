@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e3e81be_7354cb2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-06T13:36:31Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "857a3cc2313b546a0deb871c0b8b55374ec77e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb4197b5_ac7816f1",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-06T13:36:31Z",
+      "side": 1,
+      "message": "High level comment: None of this is V8 dependent, so you could move it to base/. It probably fits well in here but if you feel like it\u0027s better suited close to the base stuff that\u0027s also possible.",
+      "range": {
+        "startLine": 82,
+        "startChar": 16,
+        "endLine": 82,
+        "endChar": 31
+      },
+      "revId": "857a3cc2313b546a0deb871c0b8b55374ec77e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c3c682b_5678754c",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-06T13:36:31Z",
+      "side": 1,
+      "message": "`if(ThreadIsolation::Enabled())`?",
+      "range": {
+        "startLine": 477,
+        "startChar": 4,
+        "endLine": 477,
+        "endChar": 11
+      },
+      "revId": "857a3cc2313b546a0deb871c0b8b55374ec77e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
