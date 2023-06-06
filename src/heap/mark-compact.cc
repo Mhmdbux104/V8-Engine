@@ -1597,8 +1597,13 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
     } else if (dest == CODE_SPACE) {
       DCHECK_CODEOBJECT_SIZE(size, base->heap_->code_space());
       {
-        CodePageMemoryModificationScope memory_modification_scope(
-            BasicMemoryChunk::FromAddress(dst_addr));
+        MemoryChunk* dst_chunk = MemoryChunk::FromAddress(dst_addr);
+        CodePageMemoryModificationScope memory_modification_scope(dst_chunk);
+#if V8_HEAP_USE_PKU_JIT_WRITE_PROTECT
+        Address rwx_start = dst_chunk->address() +
+                            MemoryChunkLayout::ObjectPageOffsetInCodePage();
+        ThreadIsolation::RegisterJitAllocation(rwx_start, dst_addr, size);
+#endif
         base->heap_->CopyBlock(dst_addr, src_addr, size);
         InstructionStream istream = InstructionStream::cast(dst);
         istream.Relocate(dst_addr - src_addr);

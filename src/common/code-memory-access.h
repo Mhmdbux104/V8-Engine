@@ -90,6 +90,11 @@ class V8_EXPORT ThreadIsolation {
   // Unregister a JIT region that is about to be unmpapped.
   static void UnregisterJitPage(Address address);
 
+  // Track individual allocations. The caller needs to hold an rwx write scope.
+  static void RegisterJitAllocation(Address page, Address obj, size_t size);
+  static void UnregisterJitAllocationsInPageExcept(
+      Address page, const std::vector<Address>& keep);
+
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
   static int pkey() { return trusted_data_.pkey; }
   // A copy of the pkey, but taken from untrusted memory. This function should
@@ -101,15 +106,6 @@ class V8_EXPORT ThreadIsolation {
   static bool initialized() { return untrusted_data_.initialized; }
   static void CheckTrackedMemoryEmpty();
 #endif
-
-  class JitPage {
-   public:
-    explicit JitPage(size_t size) : size_(size) {}
-    size_t Size() const { return size_; }
-
-   private:
-    size_t size_;
-  };
 
   // A std::allocator implementation that wraps the ThreadIsolated allocator.
   // This is needed to create STL containers backed by ThreadIsolated memory.
@@ -131,13 +127,60 @@ class V8_EXPORT ThreadIsolation {
     }
   };
 
+  class JitAllocation {
+   public:
+    explicit JitAllocation(size_t size) : size_(size) {}
+    size_t Size() const { return size_; }
+
+   private:
+    size_t size_;
+  };
+
+  class JitPage;
+
+  class JitPageReference {
+   public:
+    explicit JitPageReference(JitPage* page);
+    JitPageReference(JitPageReference&&) V8_NOEXCEPT = default;
+    JitPageReference(const JitPageReference&) = delete;
+    JitPageReference& operator=(const JitPageReference&) = delete;
+
+    size_t Size() const;
+    void RegisterAllocation(Address addr, size_t size);
+    void UnregisterAllocationsExcept(const std::vector<Address>& addr);
+    bool Empty() const;
+
+   private:
+    base::MutexGuard page_lock_;
+    JitPage* jit_page_;
+  };
+
+  class JitPage {
+   public:
+    explicit JitPage(Address address, size_t size)
+        : address_(address), size_(size) {}
+    ~JitPage();
+
+   private:
+    base::Mutex mutex_;
+    typedef std::map<Address, JitAllocation, std::less<Address>,
+                     StlAllocator<std::pair<const Address, JitAllocation>>>
+        AllocationMap;
+    AllocationMap allocations_;
+    Address address_;
+    size_t size_;
+
+    friend class JitPageReference;
+    friend void ThreadIsolation::UnregisterJitPage(Address address);
+  };
+
  private:
   static ThreadIsolatedAllocator* allocator() {
     return trusted_data_.allocator;
   }
 
-  typedef std::map<Address, JitPage, std::less<Address>,
-                   StlAllocator<std::pair<const Address, JitPage>>>
+  typedef std::map<Address, JitPage*, std::less<Address>,
+                   StlAllocator<std::pair<const Address, JitPage*>>>
       JitPageMap;
 
   // The TrustedData needs to be page aligned so that we can protect it using
@@ -172,8 +215,10 @@ class V8_EXPORT ThreadIsolation {
   // ThreadIsolated allocator.
   template <typename T, typename... Args>
   static void ConstructNew(T** ptr, Args&&... args);
+  template <typename T>
+  static void Delete(T* ptr);
 
-  static void CheckForRegionOverlapLocked(Address addr, size_t size);
+  static JitPageReference LookupJitPageLocked(Address page, Address obj);
 
   template <class T>
   friend struct StlAllocator;
