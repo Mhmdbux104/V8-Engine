@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d25f205_d210e575",
+        "filename": "src/maglev/arm/maglev-assembler-arm-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-06T11:53:41Z",
+      "side": 1,
+      "message": "Your\u0027re right! Thanks!",
+      "parentUuid": "29d94ed5_e28ba163",
+      "range": {
+        "startLine": 190,
+        "startChar": 19,
+        "endLine": 190,
+        "endChar": 21
+      },
+      "revId": "40e9107da267b0176246d9e523cbbd355720f246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b8af90c_4f67f4f4",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-06-06T11:49:31Z",
       "side": 1,
       "message": "I think that you can use `result` as temporary rather than use an extra temporary.",
+      "range": {
+        "startLine": 658,
+        "startChar": 2,
+        "endLine": 659,
+        "endChar": 52
+      },
+      "revId": "40e9107da267b0176246d9e523cbbd355720f246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3347d4_c75f0d50",
+        "filename": "src/maglev/arm/maglev-assembler-arm-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-06T11:53:41Z",
+      "side": 1,
+      "message": "The vmov only works for SwVfpRegister, the DoubleRegister is a DwVfpRegister.\nTF seems to do the same thing here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/arm/code-generator-arm.cc;drc\u003da764401e64fdef9834cafeba32fc219eba9bd74b;l\u003d1495",
+      "parentUuid": "8b8af90c_4f67f4f4",
       "range": {
         "startLine": 658,
         "startChar": 2,
