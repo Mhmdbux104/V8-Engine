@@ -3503,7 +3503,7 @@ Handle<String> Factory::SizeToString(size_t value, bool check_cache) {
 }
 
 Handle<DebugInfo> Factory::NewDebugInfo(Handle<SharedFunctionInfo> shared) {
-  DCHECK(!shared->HasDebugInfo());
+  DCHECK(!shared->HasDebugInfo(isolate()));
 
   auto debug_info =
       NewStructInternal<DebugInfo>(DEBUG_INFO_TYPE, AllocationType::kOld);

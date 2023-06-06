@@ -179,7 +179,7 @@ TEST(TestConcurrentSharedFunctionInfo) {
 
     // PreparedForDebugExecution ==> DebugInfo
     {
-      DebugInfo debug_info = test_sfi->GetDebugInfo();
+      DebugInfo debug_info = test_sfi->GetDebugInfo(isolate);
       debug_info.ClearBreakInfo(isolate);
       ExpectSharedFunctionInfoState(*test_sfi, SfiState::DebugInfo);
     }
