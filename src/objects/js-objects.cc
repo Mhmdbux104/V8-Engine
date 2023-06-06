@@ -2959,7 +2959,15 @@ void JSObject::JSObjectShortPrint(StringStream* accumulator) {
       bool printed = false;
       if (constructor.IsHeapObject() &&
           !heap->Contains(HeapObject::cast(constructor))) {
-        accumulator->Add("!!!INVALID CONSTRUCTOR!!!");
+        if (map_of_this.IsJSMessageObjectMap()) {
+          accumulator->Add("<JSMessageObject>");
+
+        } else if (map_of_this.IsJSExternalObjectMap()) {
+          accumulator->Add("<JSExternalObject>");
+
+        } else {
+          accumulator->Add("!!!INVALID CONSTRUCTOR!!!");
+        }
       } else {
         bool is_global_proxy = IsJSGlobalProxy();
         if (constructor.IsJSFunction()) {
