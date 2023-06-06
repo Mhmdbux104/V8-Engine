@@ -474,6 +474,8 @@ class PrimitiveValueMirror final : public ValueMirror {
 
   Response buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
+      const std::vector<std::pair<StringView, StringView>>&
+          additionalParameters,
       V8SerializationDuplicateTracker& duplicateTracker,
       std::unique_ptr<protocol::DictionaryValue>* result) const override {
     if (m_value->IsUndefined()) {
@@ -580,6 +582,8 @@ class NumberMirror final : public ValueMirror {
 
   Response buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
+      const std::vector<std::pair<StringView, StringView>>&
+          additionalParameters,
       V8SerializationDuplicateTracker& duplicateTracker,
       std::unique_ptr<protocol::DictionaryValue>* result) const override {
     std::unique_ptr<protocol::DictionaryValue> serializedValue =
@@ -662,6 +666,8 @@ class BigIntMirror final : public ValueMirror {
 
   Response buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
+      const std::vector<std::pair<StringView, StringView>>&
+          additionalParameters,
       V8SerializationDuplicateTracker& duplicateTracker,
       std::unique_ptr<protocol::DictionaryValue>* result) const override {
     v8::Local<v8::String> stringValue =
@@ -729,6 +735,8 @@ class SymbolMirror final : public ValueMirror {
 
   Response buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
+      const std::vector<std::pair<StringView, StringView>>&
+          additionalParameters,
       V8SerializationDuplicateTracker& duplicateTracker,
       std::unique_ptr<protocol::DictionaryValue>* result) const override {
     bool isKnown;
@@ -791,6 +799,8 @@ class LocationMirror final : public ValueMirror {
 
   Response buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
+      const std::vector<std::pair<StringView, StringView>>&
+          additionalParameters,
       V8SerializationDuplicateTracker& duplicateTracker,
       std::unique_ptr<protocol::DictionaryValue>* result) const override {
     bool isKnown;
@@ -886,6 +896,8 @@ class FunctionMirror final : public ValueMirror {
 
   Response buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
+      const std::vector<std::pair<StringView, StringView>>&
+          additionalParameters,
       V8SerializationDuplicateTracker& duplicateTracker,
       std::unique_ptr<protocol::DictionaryValue>* result) const override {
     bool isKnown;
@@ -1191,6 +1203,8 @@ class ObjectMirror final : public ValueMirror {
 
   Response buildDeepSerializedValue(
       v8::Local<v8::Context> context, int maxDepth,
+      const std::vector<std::pair<StringView, StringView>>&
+          additionalParameters,
       V8SerializationDuplicateTracker& duplicateTracker,
       std::unique_ptr<protocol::DictionaryValue>* result) const override {
     maxDepth = std::min(kMaxProtocolDepth, maxDepth);
@@ -1203,15 +1217,24 @@ class ObjectMirror final : public ValueMirror {
     }
 
     // Check if embedder implemented custom serialization.
-    std::unique_ptr<v8_inspector::WebDriverValue> embedderDeepSerializedResult =
-        clientFor(context)->serializeToWebDriverValue(m_value, maxDepth);
-
+    std::unique_ptr<v8_inspector::DeepSerializationResult>
+        embedderDeepSerializedResult = clientFor(context)->deepSerialize(
+            m_value, maxDepth, additionalParameters);
     if (embedderDeepSerializedResult) {
       // Embedder-implemented serialization.
+
+      if (!embedderDeepSerializedResult->isSuccess)
+        return Response::ServerError(
+            toString16(embedderDeepSerializedResult->errorMessage->string())
+                .utf8());
+
       serializedValue->setString(
-          "type", toString16(embedderDeepSerializedResult->type->string()));
+          "type",
+          toString16(
+              embedderDeepSerializedResult->serializedValue->type->string()));
       v8::Local<v8::Value> v8Value;
-      if (embedderDeepSerializedResult->value.ToLocal(&v8Value)) {
+      if (embedderDeepSerializedResult->serializedValue->value.ToLocal(
+              &v8Value)) {
         // Embedder-implemented serialization has value.
         std::unique_ptr<protocol::Value> protocolValue;
         Response response = toProtocolValue(context, v8Value, &protocolValue);
@@ -1223,15 +1246,15 @@ class ObjectMirror final : public ValueMirror {
     }
 
     // TODO(crbug.com/1420968): remove as deprecated.
-    std::unique_ptr<v8_inspector::WebDriverValue> embedderSerializedResult =
+    std::unique_ptr<v8_inspector::WebDriverValue> embedderWebDriverValue =
         clientFor(context)->serializeToWebDriverValue(m_value, 0);
 
-    if (embedderSerializedResult) {
+    if (embedderWebDriverValue) {
       // Embedder-implemented serialization.
       serializedValue->setString(
-          "type", toString16(embedderSerializedResult->type->string()));
+          "type", toString16(embedderWebDriverValue->type->string()));
       v8::Local<v8::Value> v8Value;
-      if (embedderSerializedResult->value.ToLocal(&v8Value)) {
+      if (embedderWebDriverValue->value.ToLocal(&v8Value)) {
         // Embedder-implemented serialization has value.
         std::unique_ptr<protocol::Value> protocolValue;
         Response response = toProtocolValue(context, v8Value, &protocolValue);
@@ -1244,7 +1267,8 @@ class ObjectMirror final : public ValueMirror {
 
     // No embedder-implemented serialization. Serialize as V8 Object.
     Response response = V8DeepSerializer::serializeV8Value(
-        m_value, context, maxDepth, duplicateTracker, *serializedValue.get());
+        m_value, context, maxDepth, additionalParameters, duplicateTracker,
+        *serializedValue.get());
     if (!response.IsSuccess()) return response;
     *result = std::move(serializedValue);
     return Response::Success();
