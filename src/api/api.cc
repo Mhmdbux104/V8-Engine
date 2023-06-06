@@ -2136,8 +2136,11 @@ ScriptCompiler::CachedData::~CachedData() {
 }
 
 ScriptCompiler::StreamedSource::StreamedSource(
-    std::unique_ptr<ExternalSourceStream> stream, Encoding encoding)
-    : impl_(new i::ScriptStreamingData(std::move(stream), encoding)) {}
+    std::unique_ptr<ExternalSourceStream> stream, Encoding encoding,
+    CompileHintCallback compile_hint_callback, void* compile_hint_callback_data)
+    : impl_(new i::ScriptStreamingData(std::move(stream), encoding,
+                                       compile_hint_callback,
+                                       compile_hint_callback_data)) {}
 
 ScriptCompiler::StreamedSource::~StreamedSource() = default;
 
@@ -2929,10 +2932,10 @@ void ScriptCompiler::ScriptStreamingTask::Run() { data_->task->Run(); }
 ScriptCompiler::ScriptStreamingTask* ScriptCompiler::StartStreaming(
     Isolate* v8_isolate, StreamedSource* source, v8::ScriptType type,
     CompileOptions options) {
-  Utils::ApiCheck(options == kNoCompileOptions || options == kEagerCompile ||
-                      options == kProduceCompileHints,
-                  "v8::ScriptCompiler::StartStreaming",
-                  "Invalid CompileOptions");
+  Utils::ApiCheck(
+      options == kNoCompileOptions || options == kEagerCompile ||
+          options == kProduceCompileHints || options == kConsumeCompileHints,
+      "v8::ScriptCompiler::StartStreaming", "Invalid CompileOptions");
   if (!i::v8_flags.script_streaming) return nullptr;
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   i::ScriptStreamingData* data = source->impl();
