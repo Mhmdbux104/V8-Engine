@@ -14,6 +14,8 @@ class V8DeepSerializer {
  public:
   static protocol::Response serializeV8Value(
       v8::Local<v8::Object> value, v8::Local<v8::Context> context, int maxDepth,
+      const std::vector<std::pair<StringView, StringView>>&
+          additionalParameters,
       V8SerializationDuplicateTracker& duplicateTracker,
       protocol::DictionaryValue& result);
 
