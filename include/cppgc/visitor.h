@@ -113,6 +113,14 @@ class V8_EXPORT Visitor {
   }
 #endif  // defined(CPPGC_POINTER_COMPRESSION)
 
+  template <typename T>
+  void TraceMultiple(const Member<T>* start, size_t len) {
+    static_assert(sizeof(T), "Pointee type must be fully defined.");
+    static_assert(internal::IsGarbageCollectedOrMixinType<T>::value,
+                  "T must be GarbageCollected or GarbageCollectedMixin type");
+    VisitMultiple(start, len, &TraceTrait<T>::GetTraceDescriptor);
+  }
+
   /**
    * Trace method for inlined objects that are not allocated themselves but
    * otherwise follow managed heap layout and have a Trace() method.
@@ -313,6 +321,16 @@ class V8_EXPORT Visitor {
                                   TraceDescriptor weak_desc,
                                   WeakCallback callback, const void* data) {}
   virtual void HandleMovableReference(const void**) {}
+
+  virtual void VisitMultiple(const void** start, size_t len,
+                             TraceDescriptorCallback get_trace_descriptor) {
+    for (size_t i = 0; i < len; ++i) {
+      const void* t = start[i];
+      if (!t) continue;
+
+      Visit(t, get_trace_descriptor(t));
+    }
+  }
 
  private:
   template <typename T, void (T::*method)(const LivenessBroker&)>
