@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "183bac5e_f4d64f3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-06T11:41:55Z",
+      "side": 1,
+      "message": "ptal.\n\nFix is in https://chromium-review.googlesource.com/c/v8/v8/+/4588530/1..2.\nI\u0027m tracking the main thread id and checking against it before using the libc value. CppHeap is actually currently initialized before the OS is (😐) so I\u0027m initializing the main thread id on the first call and checking it when the OS is initialized later. It\u0027s not ideal but I think it\u0027s good enough.",
+      "revId": "7c8206331f1233279b99e0325b1c8c5882603e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
