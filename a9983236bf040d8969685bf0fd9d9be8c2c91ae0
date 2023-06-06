@@ -599,6 +599,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "555b2979_408c4427",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-06-06T19:22:31Z",
+      "side": 1,
+      "message": "Hey! in the latest patch i seem to have found a way to add elements in way you are suggesting i copied the implementation from https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/builtins/builtins-collections-gen.cc;drc\u003d5992439d25f71ce29efa8db1c699b99e8773d41f;bpv\u003d1;bpt\u003d1;l\u003d1566?gsn\u003dStoreOrderedHashTableNewEntry\u0026gs\u003dKYTHE%3A%2F%2Fkythe%3A%2F%2Fchromium.googlesource.com%2Fcodesearch%2Fchromium%2Fsrc%2F%2Fmain%3Flang%3Dc%252B%252B%3Fpath%3Dv8%2Fsrc%2Fbuiltins%2Fbuiltins-collections-gen.cc%23pf88ehutIggdFCHKzfR_H1_1N78rxIzjvB1310EYEz0 here, but it hits segmentation fault rn, i was expecting `AllocateTable` to allocate a table as per the estimated size but turns out `AllocateTable` doesn\u0027t take that into consideration at all! as seen here https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/builtins/builtins-collections-gen.cc;drc\u003d5992439d25f71ce29efa8db1c699b99e8773d41f;bpv\u003d1;bpt\u003d1;l\u003d601?gsn\u003dAllocateTable\u0026gs\u003dKYTHE%3A%2F%2Fkythe%3A%2F%2Fchromium.googlesource.com%2Fcodesearch%2Fchromium%2Fsrc%2F%2Fmain%3Flang%3Dc%252B%252B%3Fpath%3Dv8%2Fsrc%2Fbuiltins%2Fbuiltins-collections-gen.cc%23u4ggaFXjg-yyrf5FKYJvPyz5PZAga-lcxoBF_RS0sXY\n\nI dont know if this is expected behaviour? if thats so then I think we would have to implement the growing logic too here somewhat confused right now 😅😅",
+      "parentUuid": "2127dc5f_75dbf345",
+      "revId": "a9983236bf040d8969685bf0fd9d9be8c2c91ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4fac214_3bb307bb",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 4
