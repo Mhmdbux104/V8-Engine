@@ -47,11 +47,20 @@ void BaseCollectionsAssembler::AddConstructorEntry(
 void BaseCollectionsAssembler::AddConstructorEntries(
     Variant variant, TNode<Context> context, TNode<Context> native_context,
     TNode<HeapObject> collection, TNode<Object> initial_entries) {
-  TVARIABLE(BoolT, use_fast_loop,
+  TVARIABLE(BoolT, is_fast_jsarray,
             IsFastJSArrayWithNoCustomIteration(context, initial_entries));
-  TNode<IntPtrT> at_least_space_for =
-      EstimatedInitialSize(initial_entries, use_fast_loop.value());
-  Label allocate_table(this, &use_fast_loop), exit(this), fast_loop(this),
+  TVARIABLE(BoolT, is_fast_jsset, Int32FalseConstant());
+  Label check_for_fast_jsset(this), start(this);
+  Branch(is_fast_jsarray.value(), &start, &check_for_fast_jsset);
+  BIND(&check_for_fast_jsset);
+  is_fast_jsset =
+      IsIterableWithOriginalValueSetIterator(state(), initial_entries, context);
+  Goto(&start);
+  BIND(&start);
+  TNode<IntPtrT> at_least_space_for = EstimatedInitialSize(
+      initial_entries, is_fast_jsarray.value(), is_fast_jsset.value());
+  Label allocate_table(this, &is_fast_jsarray), exit(this),
+      from_fast_jssaray(this), from_fast_jsset(this),
       slow_loop(this, Label::kDeferred);
   TVARIABLE(JSReceiver, var_iterator_object);
   TVARIABLE(Object, var_exception);
@@ -64,9 +73,18 @@ void BaseCollectionsAssembler::AddConstructorEntries(
     GotoIf(IsNullOrUndefined(initial_entries), &exit);
     GotoIfInitialAddFunctionModified(variant, CAST(native_context), collection,
                                      &slow_loop);
-    Branch(use_fast_loop.value(), &fast_loop, &slow_loop);
+    GotoIf(Word32And(is_fast_jsset.value(), variant == Variant::kSet),
+           &from_fast_jsset);
+    Branch(is_fast_jsarray.value(), &from_fast_jssaray, &slow_loop);
   }
-  BIND(&fast_loop);
+  BIND(&from_fast_jsset);
+  {
+    TVARIABLE(IntPtrT, var_index, IntPtrConstant(0));
+    AddConstructorEntriesFromSet(variant, context, native_context, collection,
+                                 initial_entries, var_index);
+    Goto(&exit);
+  }
+  BIND(&from_fast_jssaray);
   {
     Label if_exception_during_fast_iteration(this, Label::kDeferred);
     TVARIABLE(IntPtrT, var_index, IntPtrConstant(0));
@@ -104,7 +122,7 @@ void BaseCollectionsAssembler::AddConstructorEntries(
       CSA_DCHECK(this, TaggedEqual(original_initial_entries_map,
                                    LoadMap(initial_entries_jsarray)));
 #endif
-      use_fast_loop = Int32FalseConstant();
+      is_fast_jsarray = Int32FalseConstant();
       Goto(&allocate_table);
     }
     BIND(&if_exception_during_fast_iteration);
@@ -247,6 +265,98 @@ void BaseCollectionsAssembler::AddConstructorEntriesFromIterable(
     Goto(&loop);
   }
   BIND(&exit);
+}
+
+void BaseCollectionsAssembler::AddConstructorEntriesFromSet(
+    Variant variant, TNode<Context> context, TNode<Context> native_context,
+    TNode<Object> collection, TNode<Object> set,
+    TVariable<IntPtrT>& var_current_index) {
+  Label exit(this);
+
+  TNode<OrderedHashSet> var_table =
+      LoadObjectField<OrderedHashSet>(CAST(set), GetTableOffset(Variant::kSet));
+  TNode<OrderedHashSet> var_table_collection = LoadObjectField<OrderedHashSet>(
+      CAST(collection), GetTableOffset(Variant::kSet));
+
+  TNode<Int32T> number_of_buckets = LoadAndUntagToWord32ObjectField(
+      var_table, OrderedHashSet::NumberOfBucketsOffset());
+  TNode<Int32T> number_of_buckets_collection = LoadAndUntagToWord32ObjectField(
+      var_table_collection, OrderedHashSet::NumberOfBucketsOffset());
+
+  TNode<Int32T> number_of_elements = LoadAndUntagToWord32ObjectField(
+      var_table, OrderedHashSet::NumberOfElementsOffset());
+  TNode<Int32T> number_of_deleted_elements = LoadAndUntagToWord32ObjectField(
+      var_table, OrderedHashSet::NumberOfDeletedElementsOffset());
+  TNode<Int32T> used_capacity =
+      Int32Add(number_of_elements, number_of_deleted_elements);
+  // For calculating the bounds of the loop
+  TNode<Int32T> actual_used_capacity =
+      Int32Mul(used_capacity, Int32Constant(OrderedHashSet::kEntrySize));
+
+  int offset = OrderedHashSet::HashTableStartIndex() * kTaggedSize;
+  TNode<Object> entry_key;
+
+  TVARIABLE(IntPtrT, var_entry_index,
+            ChangeInt32ToIntPtr(number_of_buckets_collection));
+  TVARIABLE(IntPtrT, occupancy, IntPtrConstant(0));
+  VariableList loop_vars({&var_entry_index, &var_current_index, &occupancy},
+                         zone());
+
+  auto set_entry = [&](TNode<IntPtrT> index) {
+    entry_key = UnsafeLoadFixedArrayElement(var_table, index, offset);
+    Label if_key_is_not_hole(this), continue_loop(this);
+    Branch(IsTheHole(entry_key), &continue_loop, &if_key_is_not_hole);
+    BIND(&if_key_is_not_hole);
+    {
+      const TNode<IntPtrT> bucket =
+          WordAnd(var_entry_index.value(),
+                  IntPtrSub(ChangeInt32ToIntPtr(number_of_buckets_collection),
+                            IntPtrConstant(1)));
+      TNode<Smi> bucket_entry = CAST(
+          UnsafeLoadFixedArrayElement(var_table_collection, bucket, offset));
+
+      // Store the element.
+      UnsafeStoreFixedArrayElement(var_table_collection,
+                                   var_entry_index.value(), entry_key,
+                                   UPDATE_WRITE_BARRIER, offset);
+      // Connect the element to the bucket chain.
+      UnsafeStoreFixedArrayElement(
+          var_table_collection, var_entry_index.value(), bucket_entry,
+          kTaggedSize * (OrderedHashSet::HashTableStartIndex() +
+                         OrderedHashSet::kChainOffset));
+
+      // Update the bucket head.
+      UnsafeStoreFixedArrayElement(var_table_collection, bucket,
+                                   SmiTag(occupancy.value()), offset);
+      // Bump the elements count.
+      const TNode<Smi> number_of_elements = CAST(LoadObjectField(
+          var_table_collection, OrderedHashSet::NumberOfElementsOffset()));
+      StoreObjectFieldNoWriteBarrier(
+          var_table_collection, OrderedHashSet::NumberOfElementsOffset(),
+          SmiAdd(number_of_elements, SmiConstant(1)));
+
+      Increment(&var_entry_index, OrderedHashSet::kEntrySize);
+      Increment(&occupancy, 1);
+      Goto(&continue_loop);
+    }
+    BIND(&continue_loop);
+    return;
+  };
+
+  // Instead of using the slower iteration protocol to iterate over the
+  // elements, a fast loop is used.  This assumes that adding an element
+  // to the collection does not call user code that could mutate the elements
+  // or collection.
+  BuildFastLoop<IntPtrT>(
+      loop_vars, ChangePositiveInt32ToIntPtr(number_of_buckets),
+      ChangePositiveInt32ToIntPtr(Int32Add(
+          actual_used_capacity, Int32Constant(OrderedHashSet::kEntrySize))),
+      set_entry, OrderedHashSet::kEntrySize, LoopUnrollingMode::kNo,
+      IndexAdvanceMode::kPost);
+
+  Goto(&exit);
+  BIND(&exit);
+  return;
 }
 
 RootIndex BaseCollectionsAssembler::GetAddFunctionNameIndex(Variant variant) {
@@ -421,13 +531,29 @@ int BaseCollectionsAssembler::GetTableOffset(Variant variant) {
 }
 
 TNode<IntPtrT> BaseCollectionsAssembler::EstimatedInitialSize(
-    TNode<Object> initial_entries, TNode<BoolT> is_fast_jsarray) {
-  return Select<IntPtrT>(
-      is_fast_jsarray,
-      [=] {
-        return PositiveSmiUntag(LoadFastJSArrayLength(CAST(initial_entries)));
-      },
-      [=] { return IntPtrConstant(0); });
+    TNode<Object> initial_entries, TNode<BoolT> is_fast_jsarray,
+    TNode<BoolT> is_fast_jsset) {
+  TNode<IntPtrT> size = IntPtrConstant(0);
+  Label exit(this), from_fast_jsarray(this), from_fast_jsset(this);
+  GotoIf(IsUndefined(initial_entries), &exit);
+  GotoIf(is_fast_jsarray, &from_fast_jsarray);
+  GotoIf(is_fast_jsset, &from_fast_jsset);
+  Goto(&exit);
+  BIND(&from_fast_jsarray);
+  {
+    size = SmiUntag(LoadFastJSArrayLength(CAST(initial_entries)));
+    Goto(&exit);
+  }
+  BIND(&from_fast_jsset);
+  {
+    const TNode<OrderedHashSet> table =
+        TransitionSetOrSetIteratorToOrderedHashSet(state(), initial_entries);
+    size = LoadAndUntagPositiveSmiObjectField(
+        table, OrderedHashSet::NumberOfElementsOffset());
+    Goto(&exit);
+  }
+  BIND(&exit);
+  return size;
 }
 
 // https://tc39.es/ecma262/#sec-canbeheldweakly
@@ -831,6 +957,75 @@ void BranchIfIterableWithOriginalValueSetIterator(
   CollectionsBuiltinsAssembler assembler(state);
   assembler.BranchIfIterableWithOriginalValueSetIterator(iterable, context,
                                                          if_true, if_false);
+}
+
+TNode<BoolT>
+CollectionsBuiltinsAssembler::IsIterableWithOriginalValueSetIterator(
+    TNode<Object> iterable, TNode<Context> context) {
+  TVARIABLE(BoolT, var_result);
+  Label if_true(this), if_false(this), exit(this);
+  BranchIfIterableWithOriginalValueSetIterator(iterable, context, &if_true,
+                                               &if_false);
+  BIND(&if_true);
+  {
+    var_result = BoolConstant(true);
+    Goto(&exit);
+  }
+  BIND(&if_false);
+  {
+    var_result = BoolConstant(false);
+    Goto(&exit);
+  }
+  BIND(&exit);
+  return var_result.value();
+}
+
+TNode<BoolT> IsIterableWithOriginalValueSetIterator(
+    compiler::CodeAssemblerState* state, TNode<Object> iterable,
+    TNode<Context> context) {
+  CollectionsBuiltinsAssembler assembler(state);
+  return assembler.IsIterableWithOriginalValueSetIterator(iterable, context);
+}
+
+TNode<OrderedHashSet>
+CollectionsBuiltinsAssembler::TransitionSetOrSetIteratorToOrderedHashSet(
+    TNode<Object> iterable) {
+  TVARIABLE(OrderedHashSet, var_table);
+  Label if_set(this), if_iterator(this), done(this);
+
+  const TNode<Uint16T> instance_type = LoadInstanceType(CAST(iterable));
+  Branch(InstanceTypeEqual(instance_type, JS_SET_TYPE), &if_set, &if_iterator);
+
+  BIND(&if_set);
+  {
+    // {iterable} is a JSSet.
+    var_table = LoadObjectField<OrderedHashSet>(CAST(iterable),
+                                                GetTableOffset(Variant::kSet));
+    Goto(&done);
+  }
+
+  BIND(&if_iterator);
+  {
+    // {iterable} is a JSSetIterator.
+    // Transition the {iterable} table if necessary.
+    TNode<JSSetIterator> iterator = UncheckedCast<JSSetIterator>(iterable);
+    TNode<OrderedHashSet> table;
+    TNode<IntPtrT> index;
+    std::tie(table, index) =
+        TransitionAndUpdate<JSSetIterator, OrderedHashSet>(iterator);
+    CSA_DCHECK(this, IntPtrEqual(index, IntPtrConstant(0)));
+    var_table = table;
+    Goto(&done);
+  }
+
+  BIND(&done);
+  return var_table.value();
+}
+
+TNode<OrderedHashSet> TransitionSetOrSetIteratorToOrderedHashSet(
+    compiler::CodeAssemblerState* state, TNode<Object> iterable) {
+  CollectionsBuiltinsAssembler assembler(state);
+  return assembler.TransitionSetOrSetIteratorToOrderedHashSet(iterable);
 }
 
 TNode<JSArray> CollectionsBuiltinsAssembler::MapIteratorToList(
