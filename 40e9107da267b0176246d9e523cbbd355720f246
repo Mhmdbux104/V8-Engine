@@ -16,6 +16,69 @@
       "message": "PTAL!",
       "revId": "40e9107da267b0176246d9e523cbbd355720f246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47eea923_82bd5225",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-06-06T11:49:31Z",
+      "side": 1,
+      "message": "LGTM with 2 small comments ;)",
+      "revId": "40e9107da267b0176246d9e523cbbd355720f246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29d94ed5_e28ba163",
+        "filename": "src/maglev/arm/maglev-assembler-arm-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-06-06T11:49:31Z",
+      "side": 1,
+      "message": "I think that you need SetCC here.",
+      "range": {
+        "startLine": 190,
+        "startChar": 19,
+        "endLine": 190,
+        "endChar": 21
+      },
+      "revId": "40e9107da267b0176246d9e523cbbd355720f246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b8af90c_4f67f4f4",
+        "filename": "src/maglev/arm/maglev-assembler-arm-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-06-06T11:49:31Z",
+      "side": 1,
+      "message": "I think that you can use `result` as temporary rather than use an extra temporary.",
+      "range": {
+        "startLine": 658,
+        "startChar": 2,
+        "endLine": 659,
+        "endChar": 52
+      },
+      "revId": "40e9107da267b0176246d9e523cbbd355720f246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
