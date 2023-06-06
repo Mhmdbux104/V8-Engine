@@ -265,6 +265,9 @@ class V8_EXPORT_PRIVATE MacroAssembler
 
 #undef DECLARE_ISPLAT
 
+  void F64x4Splat(YMMRegister dst, XMMRegister src);
+  void F32x8Splat(YMMRegister dst, XMMRegister src);
+
   // ---------------------------------------------------------------------------
   // Conversions between tagged smi values and non-tagged integer values.
 

@@ -3637,7 +3637,7 @@ void InstructionSelector::VisitS256Zero(Node* node) {
     X64OperandGenerator g(this);                                             \
     Node* input = node->InputAt(0);                                          \
     if (g.CanBeImmediate(input) && g.GetImmediateIntegerValue(input) == 0) { \
-      Emit(kX64SZero | VectorLengthField::encode(kV128),                     \
+      Emit(kX64SZero | VectorLengthField::encode(VectorLength),              \
            g.DefineAsRegister(node));                                        \
     } else {                                                                 \
       Emit(kX64ISplat | LaneSizeField::encode(LaneSize) |                    \
@@ -3660,6 +3660,20 @@ void InstructionSelector::VisitF32x4Splat(Node* node) {
   X64OperandGenerator g(this);
   Emit(kX64FSplat | LaneSizeField::encode(kL32) |
            VectorLengthField::encode(kV128),
+       g.DefineAsRegister(node), g.UseRegister(node->InputAt(0)));
+}
+
+void InstructionSelector::VisitF64x4Splat(Node* node) {
+  X64OperandGenerator g(this);
+  Emit(kX64FSplat | LaneSizeField::encode(kL64) |
+           VectorLengthField::encode(kV256),
+       g.DefineAsRegister(node), g.UseRegister(node->InputAt(0)));
+}
+
+void InstructionSelector::VisitF32x8Splat(Node* node) {
+  X64OperandGenerator g(this);
+  Emit(kX64FSplat | LaneSizeField::encode(kL32) |
+           VectorLengthField::encode(kV256),
        g.DefineAsRegister(node), g.UseRegister(node->InputAt(0)));
 }
 
