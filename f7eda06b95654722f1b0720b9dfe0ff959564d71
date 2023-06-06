@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "f7eda06b95654722f1b0720b9dfe0ff959564d71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1add7267_f8df8c9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-06T08:40:55Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "f7eda06b95654722f1b0720b9dfe0ff959564d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d62a9f46_00f75210",
+        "filename": "src/maglev/arm/maglev-assembler-arm-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-06T08:40:55Z",
+      "side": 1,
+      "message": "A static function returning a DefautTmpList like arm64 would suffice. 😊",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 39
+      },
+      "revId": "f7eda06b95654722f1b0720b9dfe0ff959564d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b2f1a8_730bd190",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-06T08:40:55Z",
+      "side": 1,
+      "message": "Nit: I would inline the definition here. I don\u0027t see the reason why we would ever call CallBuiltin(Builtin) elsewhere.",
+      "range": {
+        "startLine": 577,
+        "startChar": 2,
+        "endLine": 577,
+        "endChar": 24
+      },
+      "revId": "f7eda06b95654722f1b0720b9dfe0ff959564d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
