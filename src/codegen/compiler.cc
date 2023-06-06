@@ -1616,7 +1616,9 @@ BackgroundCompileTask::BackgroundCompileTask(
       timer_(isolate->counters()->compile_script_on_background()),
       start_position_(0),
       end_position_(0),
-      function_literal_id_(kFunctionLiteralIdTopLevel) {
+      function_literal_id_(kFunctionLiteralIdTopLevel),
+      compile_hint_callback_(streamed_data->compile_hint_callback),
+      compile_hint_callback_data_(streamed_data->compile_hint_callback_data) {
   if (options == ScriptCompiler::CompileOptions::kProduceCompileHints) {
     flags_.set_produce_compile_hints(true);
   }
@@ -1833,6 +1835,8 @@ void BackgroundCompileTask::Run(
   ParseInfo info(isolate, flags_, &compile_state_, reusable_state,
                  GetCurrentStackPosition() - stack_size_ * KB);
   info.set_character_stream(std::move(character_stream_));
+  info.SetCompileHintCallbackAndData(compile_hint_callback_,
+                                     compile_hint_callback_data_);
   if (is_streaming_compilation()) info.set_is_streaming_compilation();
 
   if (toplevel_script_compilation) {
@@ -4089,8 +4093,12 @@ void Compiler::PostInstantiation(Handle<JSFunction> function) {
 
 ScriptStreamingData::ScriptStreamingData(
     std::unique_ptr<ScriptCompiler::ExternalSourceStream> source_stream,
-    ScriptCompiler::StreamedSource::Encoding encoding)
-    : source_stream(std::move(source_stream)), encoding(encoding) {}
+    ScriptCompiler::StreamedSource::Encoding encoding,
+    CompileHintCallback compile_hint_callback, void* compile_hint_callback_data)
+    : source_stream(std::move(source_stream)),
+      encoding(encoding),
+      compile_hint_callback(compile_hint_callback),
+      compile_hint_callback_data(compile_hint_callback_data) {}
 
 ScriptStreamingData::~ScriptStreamingData() = default;
 

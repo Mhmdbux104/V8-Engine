@@ -493,7 +493,9 @@ class V8_EXPORT ScriptCompiler {
     enum Encoding { ONE_BYTE, TWO_BYTE, UTF8, WINDOWS_1252 };
 
     StreamedSource(std::unique_ptr<ExternalSourceStream> source_stream,
-                   Encoding encoding);
+                   Encoding encoding,
+                   CompileHintCallback compile_hint_callback = nullptr,
+                   void* compile_hint_callback_data = nullptr);
     ~StreamedSource();
 
     internal::ScriptStreamingData* impl() const { return impl_.get(); }
