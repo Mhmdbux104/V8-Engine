@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e08a1f3_e4e09808",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-06-06T10:46:47Z",
+      "side": 1,
+      "message": "Returning different kinds of errors here seems an overkill, so returning generic \"Response::ServerError\".",
+      "revId": "541710378a70d77dc8f570033ee3a1d4ccebc224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
