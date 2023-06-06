@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1922f828_c2e8345a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-06T08:16:22Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL.\n@tebbi@chromium.org: Please component-review `src/compiler`",
+      "revId": "26c7f4e4ebc923cbe00631d1a0d5c8db95c1323f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59729c3d_d1351177",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-06T08:16:22Z",
+      "side": 1,
+      "message": "Is this the best way available to do tracing in v8?\nIt feels somewhat very unfortunate to redefine these macros everywhere. Some `TRACE` macros use streams, some use printf...",
+      "range": {
+        "startLine": 168,
+        "startChar": 8,
+        "endLine": 168,
+        "endChar": 16
+      },
+      "revId": "26c7f4e4ebc923cbe00631d1a0d5c8db95c1323f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
