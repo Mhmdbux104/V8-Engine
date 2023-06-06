@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac6cbf14_7ae73e95",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-06-06T08:18:20Z",
+      "side": 1,
+      "message": "I\u0027ve moved this before checking whether the addresses are adjacent.\n\nWe have another CL that tried to improve the relative address calculation:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/4290927\nPlease let me know if you prefer to merge this CL into that one. Thanks!",
+      "parentUuid": "e41c7b92_a030cfcc",
+      "range": {
+        "startLine": 443,
+        "startChar": 5,
+        "endLine": 443,
+        "endChar": 73
+      },
+      "revId": "d71ff6bf337e6bb49e993e60e8be784ec0dc048d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7db0049_2c510ea6",
         "filename": "src/compiler/revectorizer.cc",
         "patchSetId": 5
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Currently there are two nodes in `node_group`. In the future we might support four-nodes group. Maybe we need a \"has_seen\" check to avoid visiting same nodes?",
       "parentUuid": "c7db0049_2c510ea6",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 456,
+        "endChar": 29
+      },
+      "revId": "d71ff6bf337e6bb49e993e60e8be784ec0dc048d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53238f68_d179e58c",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-06-06T08:18:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f70d461_145e45e9",
       "range": {
         "startLine": 452,
         "startChar": 0,
