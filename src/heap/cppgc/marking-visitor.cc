@@ -19,6 +19,17 @@ void MarkingVisitorBase::Visit(const void* object, TraceDescriptor desc) {
   marking_state_.MarkAndPush(object, desc);
 }
 
+void MarkingVisitorBase::VisitMultiple(
+    const void** start, size_t len,
+    TraceDescriptorCallback get_trace_descriptor) {
+  for (size_t i = 0; i < len; ++i) {
+    const void* object = start[i];
+    if (!object) continue;
+
+    marking_state_.MarkAndPush(object, get_trace_descriptor(object));
+  }
+}
+
 void MarkingVisitorBase::VisitWeak(const void* object, TraceDescriptor desc,
                                    WeakCallback weak_callback,
                                    const void* weak_member) {

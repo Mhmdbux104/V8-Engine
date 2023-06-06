@@ -27,6 +27,7 @@ class SourceLocation;
 namespace internal {
 
 using cppgc::TraceDescriptor;
+using cppgc::TraceDescriptorCallback;
 using cppgc::WeakCallback;
 using cppgc::internal::HeapBase;
 using cppgc::internal::MutatorMarkingState;
@@ -42,6 +43,7 @@ class V8_EXPORT_PRIVATE UnifiedHeapMarkingVisitorBase : public JSVisitor {
  protected:
   // C++ handling.
   void Visit(const void*, TraceDescriptor) final;
+  void VisitMultiple(const void**, size_t, TraceDescriptorCallback) final;
   void VisitWeak(const void*, TraceDescriptor, WeakCallback, const void*) final;
   void VisitEphemeron(const void*, const void*, TraceDescriptor) final;
   void VisitWeakContainer(const void* self, TraceDescriptor strong_desc,
