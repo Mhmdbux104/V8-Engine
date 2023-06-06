@@ -16,6 +16,24 @@
       "message": "I\u0027d prefer to defer review to Liviu if this isn\u0027t urgent.",
       "revId": "88fff326b23ceded266ed3bb943c463812995c4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "608b3b76_f7cdb64d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1174609
+      },
+      "writtenOn": "2023-06-06T00:17:38Z",
+      "side": 1,
+      "message": "That\u0027s fine (I\u0027m hoping I can get a review by midday tomorrow) - I should note that there are two options for the V8 team here, please note that this change will temporarily increase the checkout size. I can either land this, then land the upstream fix, then patchset 2 to make this a smooth transition roll,\n\nOR\n\nIf you would not prefer the temporary checkout size increase, we can forgo landing this, I can land the upstream change (this will break the V8 roller) and then we can land a single patch that swaps the toolchains.",
+      "parentUuid": "2d06a25b_4359435a",
+      "revId": "88fff326b23ceded266ed3bb943c463812995c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
