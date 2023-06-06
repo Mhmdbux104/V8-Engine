@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dffb36d_98f464d2",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-06-06T12:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f61b44b_c6d326b5",
+      "revId": "14b902a25e8cade4e6db2e968dc516f4034c9da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9114ee48_0ef77419",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-06-06T10:30:31Z",
       "side": 1,
       "message": "I think somewhere it\u0027d be nice to have a high-level explanation of what this is trying to achieve, I guess in particular what kinds of attacks it\u0027s preventing. Maybe above this function would be a decent place, or for the entire class?",
+      "revId": "14b902a25e8cade4e6db2e968dc516f4034c9da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "148be621_24ce88d9",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-06-06T12:00:01Z",
+      "side": 1,
+      "message": "Rewrote the class description",
+      "parentUuid": "9114ee48_0ef77419",
       "revId": "14b902a25e8cade4e6db2e968dc516f4034c9da3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b26053_4a028609",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-06-06T12:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c1eed4f_a0b5a33c",
+      "revId": "14b902a25e8cade4e6db2e968dc516f4034c9da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f117aa27_fbc4a646",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50fefd27_c0619786",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-06-06T12:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f117aa27_fbc4a646",
+      "revId": "14b902a25e8cade4e6db2e968dc516f4034c9da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5c1af68_eac4278c",
@@ -99,6 +171,24 @@
       "writtenOn": "2023-06-06T10:30:31Z",
       "side": 1,
       "message": "Same here, maybe add a short comment what this is used for",
+      "revId": "14b902a25e8cade4e6db2e968dc516f4034c9da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e93785b8_3d588bef",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-06-06T12:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5c1af68_eac4278c",
       "revId": "14b902a25e8cade4e6db2e968dc516f4034c9da3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
