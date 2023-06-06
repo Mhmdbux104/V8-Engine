@@ -50,6 +50,24 @@
       "message": "Should we throw here if the incoming value is `null`?",
       "revId": "0ef4ee8c7029ce74fbab9fdff6df002115257025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "012f3c97_7871a14f",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1586,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-06T07:46:55Z",
+      "side": 1,
+      "message": "It will be done by `JSToWasmObject` below.",
+      "parentUuid": "6ec61176_b0aafdf5",
+      "revId": "0ef4ee8c7029ce74fbab9fdff6df002115257025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
