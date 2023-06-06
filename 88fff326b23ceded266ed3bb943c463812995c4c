@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d06a25b_4359435a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-06T00:13:50Z",
+      "side": 1,
+      "message": "I\u0027d prefer to defer review to Liviu if this isn\u0027t urgent.",
+      "revId": "88fff326b23ceded266ed3bb943c463812995c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
