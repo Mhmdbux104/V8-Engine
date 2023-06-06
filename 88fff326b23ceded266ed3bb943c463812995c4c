@@ -52,6 +52,23 @@
       "parentUuid": "608b3b76_f7cdb64d",
       "revId": "88fff326b23ceded266ed3bb943c463812995c4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c227dff_80f51fc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-06T18:00:00Z",
+      "side": 1,
+      "message": "lgmt\n\nRecapping chat:\n\n- third_party/android_ndk being deprecated in favor of android_toolchain\n- chromium/src/build (which V8 has a DEP for) will use android_toolchain, so if V8 doesn\u0027t have it, things break\n- this CL adds android_toolchain besides third_party/android_ndk temporarily\n- third_party/android_ndk will be removed after chromium/src/build switches to using android_toolchain",
+      "revId": "88fff326b23ceded266ed3bb943c463812995c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
