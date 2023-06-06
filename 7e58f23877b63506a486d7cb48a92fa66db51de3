@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "57aa7eae_cac3a4cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-06T11:31:14Z",
+      "side": 1,
+      "message": "[csa]",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "7e58f23877b63506a486d7cb48a92fa66db51de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f2d342_0e3fb169",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-06T11:31:14Z",
+      "side": 1,
+      "message": "Please mention the bug of the CL that introduced `GetInterestingProperty` too.",
+      "revId": "7e58f23877b63506a486d7cb48a92fa66db51de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1414c824_61330ca8",
@@ -14,6 +54,80 @@
       "writtenOn": "2023-06-06T05:41:47Z",
       "side": 1,
       "message": "Could you please review this patch?",
+      "revId": "7e58f23877b63506a486d7cb48a92fa66db51de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c462ec_7795ddb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-06T11:31:14Z",
+      "side": 1,
+      "message": "Please add respective regression tests for these cases.",
+      "revId": "7e58f23877b63506a486d7cb48a92fa66db51de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "955c75cb_70482818",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10608,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-06T11:31:14Z",
+      "side": 1,
+      "message": "I think we have the same issue with fast maps too - there might be a different interesting property in the fast mode object and a JSProxy up the prototype chain.",
+      "range": {
+        "startLine": 10608,
+        "startChar": 13,
+        "endLine": 10608,
+        "endChar": 20
+      },
+      "revId": "7e58f23877b63506a486d7cb48a92fa66db51de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bcb890a_6f4df367",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10625,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-06T11:31:14Z",
+      "side": 1,
+      "message": "We can jump straight to lookup here if we don\u0027t care about special handling of proxies (i.e. if the `if_proxy` is nullptr).",
+      "revId": "7e58f23877b63506a486d7cb48a92fa66db51de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8568efe_9ff4c385",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10627,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-06T11:31:14Z",
+      "side": 1,
+      "message": "I\u0027m afraid this approach is also not fully correct. If the prototype chain tail contains JSProxies then we\u0027d walk the prototype chain twice causing respective side effects from calling proxy traps.\n\nI think the correct way would be to do an own lookup right here, see `AccessorAssembler::GenericPropertyLoad`.",
       "revId": "7e58f23877b63506a486d7cb48a92fa66db51de3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
