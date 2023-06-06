@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "b20ea3c9d08c25e678a92e73fe8e25bc60520e3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f2400b_bfd609d3",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2140,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-06T13:41:31Z",
+      "side": 1,
+      "message": "it might be more elegant to pass these into `ScriptCompiler::StartStreaming` and pass them through into `BackgroundCompileTask` from there, rather than storing them twice separately on `ScriptStreamingData` and on `BackgroundCompileTask`.",
+      "range": {
+        "startLine": 2140,
+        "startChar": 24,
+        "endLine": 2140,
+        "endChar": 45
+      },
+      "revId": "b20ea3c9d08c25e678a92e73fe8e25bc60520e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
