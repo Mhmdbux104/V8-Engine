@@ -179,6 +179,10 @@ class CollectionsBuiltinsAssembler : public BaseCollectionsAssembler {
       const TNode<Int32T> used_capacity, const TNode<IntPtrT> index,
       Label* if_end);
 
+  // Checks if the set contains a key.
+  void SetTableHasKey(const TNode<Object> context, TNode<Object> table,
+                      TNode<Object> key, Label* if_found, Label* if_not_found);
+
  protected:
   template <typename IteratorType>
   TNode<HeapObject> AllocateJSCollectionIterator(

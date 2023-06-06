@@ -1997,18 +1997,26 @@ TF_BUILTIN(SetPrototypeHas, CollectionsBuiltinsAssembler) {
 
   const TNode<Object> table =
       LoadObjectField(CAST(receiver), JSMap::kTableOffset);
-  TNode<Smi> index =
-      CAST(CallBuiltin(Builtin::kFindOrderedHashSetEntry, context, table, key));
 
   Label if_found(this), if_not_found(this);
-  Branch(SmiGreaterThanOrEqual(index, SmiConstant(0)), &if_found,
-         &if_not_found);
+  SetTableHasKey(context, table, key, &if_found, &if_not_found);
 
   BIND(&if_found);
   Return(TrueConstant());
 
   BIND(&if_not_found);
   Return(FalseConstant());
+}
+
+void CollectionsBuiltinsAssembler::SetTableHasKey(const TNode<Object> context,
+                                                  TNode<Object> table,
+                                                  TNode<Object> key,
+                                                  Label* if_found,
+                                                  Label* if_not_found) {
+  TNode<Smi> index =
+      CAST(CallBuiltin(Builtin::kFindOrderedHashSetEntry, context, table, key));
+
+  Branch(SmiGreaterThanOrEqual(index, SmiConstant(0)), if_found, if_not_found);
 }
 
 TF_BUILTIN(SetPrototypeEntries, CollectionsBuiltinsAssembler) {

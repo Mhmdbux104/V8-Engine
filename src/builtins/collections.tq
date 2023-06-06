@@ -28,6 +28,10 @@ extern macro CodeStubAssembler::CloneFixedArray(
 extern macro CollectionsBuiltinsAssembler::AddToSetTable(
     implicit context: Context)(OrderedHashSet, Object, String): OrderedHashSet;
 
+extern macro CollectionsBuiltinsAssembler::SetTableHasKey(
+    implicit context: Context)(Object, Object): void labels Found,
+    NotFound;
+
 // Direct iteration helpers.
 @export
 struct KeyIndexPair {
@@ -41,12 +45,12 @@ extern macro CollectionsBuiltinsAssembler::NextKeyIndexPair(
 
 // The underlying table must not be resized during iteration!
 struct OrderedHashSetIterator {
-  // macro Next(): JSAny labels Done {
-  //   this.current = NextKeyIndexPair(
-  //       this.table, this.numBuckets, this.usedCapacity, this.current.index)
-  //       otherwise Done;
-  //   return this.current.key;
-  // }
+  macro Next(): JSAny labels Done {
+    this.current = NextKeyIndexPair(
+        this.table, this.numBuckets, this.usedCapacity, this.current.index)
+        otherwise Done;
+    return this.current.key;
+  }
   const table: OrderedHashSet;
   const numBuckets: int32;
   const usedCapacity: int32;
@@ -65,8 +69,6 @@ const kOrderedHashSetNumberOfElementsIndex:
 const kOrderedHashSetNumberOfDeletedElementsIndex: constexpr int32
     generates 'OrderedHashSet::NumberOfDeletedElementsIndex()';
 
-// TODO(v8:13556): Remove @export once used.
-@export
 macro NewOrderedHashSetIterator(table: OrderedHashSet): OrderedHashSetIterator {
   const numBuckets =
       LoadOrderedHashTableMetadata(table, kOrderedHashSetNumberOfBucketsIndex);
