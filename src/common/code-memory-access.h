@@ -70,17 +70,47 @@ class CodeSpaceWriteScope;
 
 #endif  // V8_HAS_PKU_JIT_WRITE_PROTECT
 
-class JitPage {
+template <class T>
+struct ThreadIsolatedStlAllocator {
+  typedef T value_type;
+
+  template <class Type>
+  struct rebind {
+    typedef ThreadIsolatedStlAllocator<Type> other;
+  };
+
+  static value_type* allocate(size_t n);
+  static void deallocate(value_type* ptr, size_t n);
+};
+
+class JitAllocation {
  public:
-  explicit JitPage(size_t size) : size_(size) {}
+  explicit JitAllocation(size_t size) : size_(size) {}
   size_t Size() const { return size_; }
 
  private:
   size_t size_;
 };
 
-template <class T>
-struct ThreadIsolatedStlAllocator;
+class JitPage {
+ public:
+  explicit JitPage(Address address, size_t size)
+      : address_(address), size_(size) {}
+  ~JitPage();
+  size_t Size() const { return size_; }
+  void RegisterAllocation(Address addr, size_t size);
+  void UnregisterAllocationsExcept(const std::vector<Address>& addr);
+  bool Empty() const { return allocations_.empty(); }
+
+ private:
+  typedef std::map<
+      Address, JitAllocation, std::less<Address>,
+      ThreadIsolatedStlAllocator<std::pair<const Address, JitAllocation>>>
+      allocation_map_t;
+  allocation_map_t allocations_;
+  Address address_;
+  size_t size_;
+};
 
 // Global data used for thread isolation (== per-thread memory permissions).
 // This data needs to be write-protected with the same mechanism we use for
@@ -96,6 +126,11 @@ class V8_EXPORT ThreadIsolation {
   static bool RegisterJitPageAndMakeExecutable(Address address, size_t size);
   // Unregister a JIT region that is about to be unmpapped.
   static void UnregisterJitPage(Address address);
+
+  // Track individual allocations. The caller needs to hold an rwx write scope.
+  static void RegisterJitAllocation(Address page, Address obj, size_t size);
+  static void UnregisterJitAllocationsInPageExcept(
+      Address page, const std::vector<Address>& keep);
 
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
   static int pkey() { return trusted_data_.pkey; }
@@ -147,28 +182,10 @@ class V8_EXPORT ThreadIsolation {
   template <typename T, typename... Args>
   static void ConstructNew(T** ptr, Args&&... args);
 
-  static void CheckForRegionOverlapLocked(Address addr, size_t size);
+  static JitPage& LookupJitPageLocked(Address page, Address obj);
 
   template <class T>
   friend struct ThreadIsolatedStlAllocator;
-};
-
-template <class T>
-struct ThreadIsolatedStlAllocator {
-  typedef T value_type;
-
-  template <class Type>
-  struct rebind {
-    typedef ThreadIsolatedStlAllocator<Type> other;
-  };
-
-  static value_type* allocate(size_t n) {
-    return reinterpret_cast<value_type*>(
-        ThreadIsolation::allocator()->Allocate(n * sizeof(value_type)));
-  }
-  static void deallocate(value_type* ptr, size_t n) {
-    ThreadIsolation::allocator()->Free(ptr);
-  }
 };
 
 // This scope is a wrapper for APRR/MAP_JIT machinery on MacOS on ARM64
