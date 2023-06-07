@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "610c9c2f_57ee8c01",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-06-07T10:27:32Z",
+      "side": 1,
+      "message": "Removed artrefacts",
+      "parentUuid": "e02b28ec_74a511b0",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "a74ee73a37a2db28160230c0941e71626d92aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2878f071_b833ce13",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-07T08:37:53Z",
       "side": 1,
       "message": "Why the \"v8-inspector.h\" include? If it\u0027s needed add the \"include\" prefix like the others above.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "a74ee73a37a2db28160230c0941e71626d92aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f709331_eb112769",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-06-07T10:27:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2878f071_b833ce13",
       "range": {
         "startLine": 27,
         "startChar": 0,
