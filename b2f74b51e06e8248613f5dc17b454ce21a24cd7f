@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "b2f74b51e06e8248613f5dc17b454ce21a24cd7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "213b0fe7_748307cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-07T09:20:29Z",
+      "side": 1,
+      "message": "Please also remove the \"test/inspector/regress/regress-crbug-1366843-expected.txt\" file :)",
+      "revId": "b2f74b51e06e8248613f5dc17b454ce21a24cd7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
