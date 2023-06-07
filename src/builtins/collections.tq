@@ -6,6 +6,16 @@
 
 namespace collections {
 
+type BuiltinsName extends int31 constexpr 'Builtin';
+const kSetPrototypeValues: constexpr BuiltinsName
+    generates 'Builtin::kSetPrototypeValues';
+const kSetPrototypeHas: constexpr BuiltinsName
+    generates 'Builtin::kSetPrototypeHas';
+const kMapPrototypeKeys: constexpr BuiltinsName
+    generates 'Builtin::kMapPrototypeKeys';
+const kMapPrototypeHas: constexpr BuiltinsName
+    generates 'Builtin::kMapPrototypeHas';
+
 @export
 struct SetRecord {
   // SetRecord.[[Set]]
@@ -240,5 +250,39 @@ transitioning macro GetKeysIterator(implicit context: Context)(
   // 5. Return a new Iterator Record { [[Iterator]]: keysIter, [[NextMethod]]:
   // nextMethod, [[Done]]: false }.
   return iterator::IteratorRecord{object: keysIterObj, next: nextMethod};
+}
+
+macro CheckSetProtector(setRecord: SetRecord): bool {
+  try {
+    const keys = Cast<JSFunction>(setRecord.keys) otherwise NotSatisfied;
+    const has = Cast<JSFunction>(setRecord.has) otherwise NotSatisfied;
+    if (TaggedEqual(
+            keys.shared_function_info.function_data,
+            SmiConstant(kSetPrototypeValues)) &&
+        TaggedEqual(
+            has.shared_function_info.function_data,
+            SmiConstant(kSetPrototypeHas)))
+      return true;
+    return false;
+  } label NotSatisfied {
+    return false;
+  }
+}
+
+macro CheckMapProtector(setRecord: SetRecord): bool {
+  try {
+    const keys = Cast<JSFunction>(setRecord.keys) otherwise NotSatisfied;
+    const has = Cast<JSFunction>(setRecord.has) otherwise NotSatisfied;
+    if (TaggedEqual(
+            keys.shared_function_info.function_data,
+            SmiConstant(kMapPrototypeKeys)) &&
+        TaggedEqual(
+            has.shared_function_info.function_data,
+            SmiConstant(kMapPrototypeHas)))
+      return true;
+    return false;
+  } label NotSatisfied {
+    return false;
+  }
 }
 }
