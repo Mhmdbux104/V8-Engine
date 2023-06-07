@@ -2967,9 +2967,13 @@ bool Debug::PerformSideEffectCheckForCallback(
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   DCHECK_EQ(isolate_->debug_execution_mode(), DebugInfo::kSideEffects);
 
-  CallHandlerInfo info = CallHandlerInfo::cast(*call_handler_info);
-  if (info.IsSideEffectFreeCallHandlerInfo()) {
-    return true;
+  // Empty |call_handler_info| handle means side-effectful callback called
+  // via CallApiGetterWithSideEffects builtin.
+  if (!call_handler_info->is_null()) {
+    CallHandlerInfo info = CallHandlerInfo::cast(*call_handler_info);
+    if (info.IsSideEffectFreeCallHandlerInfo()) {
+      return true;
+    }
   }
   if (!ignore_side_effects_for_call_handler_info_.is_null()) {
     // If the |ignore_side_effects_for_call_handler_info_| is set then the next

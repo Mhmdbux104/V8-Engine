@@ -16,7 +16,7 @@ const { Protocol, contextGroup } = InspectorTest.start('Don\'t crash when inject
   // that the expression is somewhat carefully crafted so we stop in the right
   // micro task.
   Protocol.Runtime.evaluate({
-    expression: `(() => ({ foo: 42 }))()`,
+    expression: `(() => (let r = 42; { foo: r }))()`,
     awaitPromise: true,
   });
 
