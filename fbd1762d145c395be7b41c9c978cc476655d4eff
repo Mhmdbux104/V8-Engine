@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ee18890_e9f8e605",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-07T09:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23b247df_52d4e2f9",
+      "range": {
+        "startLine": 313,
+        "startChar": 11,
+        "endLine": 313,
+        "endChar": 13
+      },
+      "revId": "fbd1762d145c395be7b41c9c978cc476655d4eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ded9c45_eb7869d1",
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "The original intent behind merging them was that the difference is only in asserts (since the tagging operation, shifting, is the same for both). But, maybe it\u0027s conceptually simpler to split them -- no strong opinion here.",
       "parentUuid": "7ded9c45_eb7869d1",
+      "range": {
+        "startLine": 1131,
+        "startChar": 5,
+        "endLine": 1131,
+        "endChar": 17
+      },
+      "revId": "fbd1762d145c395be7b41c9c978cc476655d4eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c99c65_897ddb6d",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-07T09:08:49Z",
+      "side": 1,
+      "message": "Well.. it is not bothering me right now. 😊",
+      "parentUuid": "d5517c71_40457b33",
       "range": {
         "startLine": 1131,
         "startChar": 5,
