@@ -52,6 +52,57 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6617dd_73fdeb39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-07T12:52:37Z",
+      "side": 1,
+      "message": "Just some minor comments for now, I haven\u0027t finished reviewing the main torque file.",
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2545dcc_a746e2c9",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2776,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-07T12:52:37Z",
+      "side": 1,
+      "message": "Move one line down, next to the first use (same on other platforms).",
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a76a5dd_c20e4a4a",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2778,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-07T12:52:37Z",
+      "side": 1,
+      "message": "Can you not do the same as what you did on other platforms: load the param start and compute the last stack param in two different registers, so that you don\u0027t have to load the param start again l.2806?",
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a7d2d65_a262e7eb",
@@ -82,6 +133,29 @@
       "writtenOn": "2023-06-05T12:01:58Z",
       "side": 1,
       "message": "Here too:\n\n    __ Ldr(scratch, MemOperand(params_end, -kSystemPointerSize, PreIndex))",
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae256b1d_2b75eea1",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-07T12:52:37Z",
+      "side": 1,
+      "message": "Naming suggestion, feel free to ignore: keep the name `GenericJSToWasmWrapper` for this new wrapper, and rename the other one to something like `JSPIPromisingWrapper`.",
+      "range": {
+        "startLine": 990,
+        "startChar": 15,
+        "endLine": 990,
+        "endChar": 40
+      },
       "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -362,6 +436,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c44c3b_b41ec13c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 5928,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-07T12:52:37Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0142de27_a3e5d31e",
@@ -381,6 +472,92 @@
         "endLine": 325,
         "endChar": 50
       },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1263baa6_656c3650",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-07T12:52:37Z",
+      "side": 1,
+      "message": "Why is the difference 16 here, are 8 bytes not enough to store the ParamStart?",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 54
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3effe4_333c8f74",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2789,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-07T12:52:37Z",
+      "side": 1,
+      "message": "Put this in a variable so you don\u0027t have to repeat it in the DCHECK?",
+      "range": {
+        "startLine": 2789,
+        "startChar": 6,
+        "endLine": 2789,
+        "endChar": 54
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "651bbc15_8f851005",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-07T12:52:37Z",
+      "side": 1,
+      "message": "creates",
+      "range": {
+        "startLine": 201,
+        "startChar": 61,
+        "endLine": 201,
+        "endChar": 67
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23606f91_c5135658",
+        "filename": "test/mjsunit/wasm/torque-wrapper.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-07T12:52:37Z",
+      "side": 1,
+      "message": "I think this test could benefit from a top-level comment, here or where the `test()` function is defined, to explain that it fuzzes random signatures to test the torque generic js-to-wasm wrapper.",
       "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -456,6 +633,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a0da5c2_6f5d5da6",
+        "filename": "test/mjsunit/wasm/torque-wrapper.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-07T12:52:37Z",
+      "side": 1,
+      "message": "Can you declare the imports and assign the indices before creating the function body, so that they are correct by construction, instead of having to assert it?",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 33
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5705218c_d2f861c0",
+        "filename": "test/mjsunit/wasm/torque-wrapper.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-07T12:52:37Z",
+      "side": 1,
+      "message": "Full stop.",
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a788845_4fef30de",
         "filename": "test/mjsunit/wasm/torque-wrapper.js",
         "patchSetId": 21
@@ -467,6 +684,30 @@
       "writtenOn": "2023-06-06T15:19:59Z",
       "side": 1,
       "message": "Why is this a special case? It looks like it would be covered by the following loop. Am I missing something?",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 3
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a251e760_ec529147",
+        "filename": "test/mjsunit/wasm/torque-wrapper.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-07T12:52:37Z",
+      "side": 1,
+      "message": "I guess that\u0027s because `result` is not an array in this case, so we can\u0027t do `result[0]`. But we could maybe set `result \u003d [result]` and fall through to the general case.",
+      "parentUuid": "2a788845_4fef30de",
       "range": {
         "startLine": 218,
         "startChar": 2,
