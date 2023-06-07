@@ -82,6 +82,10 @@ class V8_TRIVIAL_ABI BasicMember final : private MemberBase<StorageType>,
   using PointeeType = T;
   using RawStorage = typename Base::RawStorage;
 
+  static constexpr size_t kSize =
+      sizeof(BasicMember<T, WeaknessTag, WriteBarrierPolicy, CheckingPolicy,
+                         StorageType>);
+
   V8_INLINE constexpr BasicMember() = default;
   V8_INLINE constexpr BasicMember(std::nullptr_t) {}     // NOLINT
   V8_INLINE BasicMember(SentinelPointer s) : Base(s) {}  // NOLINT
@@ -596,6 +600,17 @@ template <typename T>
 using UncompressedMember = internal::BasicMember<
     T, internal::StrongMemberTag, internal::DijkstraWriteBarrierPolicy,
     internal::DefaultMemberCheckingPolicy, internal::RawPointer>;
+
+#if defined(CPPGC_POINTER_COMPRESSION)
+/**
+ * CompressedMember. Default implementation of cppgc::Member on builds with
+ * pointer compression.
+ */
+template <typename T>
+using CompressedMember = internal::BasicMember<
+    T, internal::StrongMemberTag, internal::DijkstraWriteBarrierPolicy,
+    internal::DefaultMemberCheckingPolicy, internal::CompressedPointer>;
+#endif  // defined(CPPGC_POINTER_COMPRESSION)
 
 }  // namespace subtle
 
