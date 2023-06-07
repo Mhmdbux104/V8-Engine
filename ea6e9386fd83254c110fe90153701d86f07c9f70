@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30a01fb3_e7c75f6a",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 11
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-06-07T16:24:07Z",
+      "side": 1,
+      "message": "Note: the parameter in BiDi is called `maxDomDepth`, but it defines only Node\u0027s children serialization. So I called it `maxNodeDepth`.",
+      "revId": "ea6e9386fd83254c110fe90153701d86f07c9f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
