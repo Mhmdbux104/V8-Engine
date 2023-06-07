@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd4c0da3_f093f443",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-07T08:35:18Z",
+      "side": 1,
+      "message": "You can leave as-is if you prefer, that\u0027s why I added the \"optional\" :)",
+      "parentUuid": "62a169dc_2bcecac2",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 478,
+        "endChar": 74
+      },
+      "revId": "66b1542a158845e8739712d6de600ac06d53cb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2908ed01_c3ade5b4",
