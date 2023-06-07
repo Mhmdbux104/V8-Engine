@@ -22,6 +22,29 @@
       },
       "revId": "7066b7fee8a67217a690bde9e1c77cced2fb8d15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab12b54b_8f2023b1",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-06-07T14:25:51Z",
+      "side": 1,
+      "message": "Do we actually want to override it in concrete visitors? Can we keep it unvirtual and only actual `Visit()` virtual?",
+      "range": {
+        "startLine": 359,
+        "startChar": 2,
+        "endLine": 359,
+        "endChar": 9
+      },
+      "revId": "7066b7fee8a67217a690bde9e1c77cced2fb8d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
