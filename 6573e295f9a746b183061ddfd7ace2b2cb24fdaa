@@ -16,6 +16,75 @@
       "message": "Hi bikineev@, this is #1 of 3 refactoring CLs preparing for the Oilpan heap size parameter change.",
       "revId": "6573e295f9a746b183061ddfd7ace2b2cb24fdaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15c05fa4_5eb8c7e0",
+        "filename": "include/cppgc/internal/caged-heap-local-data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-06-07T05:57:49Z",
+      "side": 1,
+      "message": "nit: constexpr",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 9
+      },
+      "revId": "6573e295f9a746b183061ddfd7ace2b2cb24fdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10948ffd_3dbdee38",
+        "filename": "include/cppgc/internal/caged-heap-local-data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-06-07T05:57:49Z",
+      "side": 1,
+      "message": "Since we have a shared cage, could we instead just store table-size in a global variable, e.g. with `g_heap_base_` here: https://source.chromium.org/chromium/chromium/src/+/main:v8/include/cppgc/internal/caged-heap.h;l\u003d53",
+      "range": {
+        "startLine": 103,
+        "startChar": 46,
+        "endLine": 105,
+        "endChar": 39
+      },
+      "revId": "6573e295f9a746b183061ddfd7ace2b2cb24fdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6372741d_1f4f9494",
+        "filename": "include/cppgc/internal/caged-heap-local-data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-06-07T05:57:49Z",
+      "side": 1,
+      "message": "nit: constexpr",
+      "range": {
+        "startLine": 137,
+        "startChar": 8,
+        "endLine": 137,
+        "endChar": 9
+      },
+      "revId": "6573e295f9a746b183061ddfd7ace2b2cb24fdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
