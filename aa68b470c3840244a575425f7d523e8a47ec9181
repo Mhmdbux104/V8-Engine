@@ -16,6 +16,23 @@
       "message": "Hi bikineev@, this is #2 of 3 refactoring CLs preparing for the Oilpan heap size parameter change.",
       "revId": "aa68b470c3840244a575425f7d523e8a47ec9181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cec205a_7d3fcb4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-06-07T06:00:29Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "aa68b470c3840244a575425f7d523e8a47ec9181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
