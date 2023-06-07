@@ -14,6 +14,8 @@
 namespace v8 {
 namespace internal {
 
+struct Dummy;
+
 namespace {
 std::unique_ptr<MarkingWorklists::Local> GetV8MarkingWorklists(
     Heap* heap, cppgc::internal::CollectionType collection_type) {
@@ -36,6 +38,38 @@ UnifiedHeapMarkingVisitorBase::UnifiedHeapMarkingVisitorBase(
 void UnifiedHeapMarkingVisitorBase::Visit(const void* object,
                                           TraceDescriptor desc) {
   marking_state_.MarkAndPush(object, desc);
+}
+
+void UnifiedHeapMarkingVisitorBase::VisitMultipleMember(
+    const void* start, size_t len,
+    TraceDescriptorCallback get_trace_descriptor) {
+  const char* it = static_cast<const char*>(start);
+  const char* end = it + len * cppgc::Member<internal::Dummy>::kSize;
+  for (; it < end; it += cppgc::Member<internal::Dummy>::kSize) {
+    const auto* current =
+        reinterpret_cast<const cppgc::internal::CompressedPointer*>(it);
+    const void* object = current->LoadAtomic();
+    if (!object) continue;
+
+    marking_state_.MarkAndPush(object, get_trace_descriptor(object));
+  }
+}
+
+void UnifiedHeapMarkingVisitorBase::VisitMultipleUncompressedMember(
+    const void* start, size_t len,
+    TraceDescriptorCallback get_trace_descriptor) {
+  const char* it = static_cast<const char*>(start);
+  const char* end =
+      it + len * cppgc::subtle::UncompressedMember<internal::Dummy>::kSize;
+  for (; it < end;
+       it += cppgc::subtle::UncompressedMember<internal::Dummy>::kSize) {
+    const auto* current =
+        reinterpret_cast<const cppgc::internal::RawPointer*>(it);
+    const void* object = current->LoadAtomic();
+    if (!object) continue;
+
+    marking_state_.MarkAndPush(object, get_trace_descriptor(object));
+  }
 }
 
 void UnifiedHeapMarkingVisitorBase::VisitWeak(const void* object,

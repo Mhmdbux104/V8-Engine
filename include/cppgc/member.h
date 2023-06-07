@@ -82,6 +82,10 @@ class V8_TRIVIAL_ABI BasicMember final : private MemberBase<StorageType>,
   using PointeeType = T;
   using RawStorage = typename Base::RawStorage;
 
+  static constexpr size_t kSize =
+      sizeof(BasicMember<T, WeaknessTag, WriteBarrierPolicy, CheckingPolicy,
+                         StorageType>);
+
   V8_INLINE constexpr BasicMember() = default;
   V8_INLINE constexpr BasicMember(std::nullptr_t) {}     // NOLINT
   V8_INLINE BasicMember(SentinelPointer s) : Base(s) {}  // NOLINT
