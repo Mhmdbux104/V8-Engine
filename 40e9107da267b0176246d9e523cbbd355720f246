@@ -151,6 +151,30 @@
       },
       "revId": "40e9107da267b0176246d9e523cbbd355720f246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cfd3645_6e0720c6",
+        "filename": "src/maglev/arm/maglev-assembler-arm-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-07T06:11:02Z",
+      "side": 1,
+      "message": "I think I misunderstood you. I thought you wanted to do the vmov directly. But it seems that architecturally they share registers for float and double, so one can take the floating part to do the vmov. It doesn\u0027t change the amount of instructions, but it would avoid the temp!\nI wonder why TF does not do that...\nI like the idea, I will submit change! Thanks!",
+      "parentUuid": "2ff97e9f_cf9903ac",
+      "range": {
+        "startLine": 658,
+        "startChar": 2,
+        "endLine": 659,
+        "endChar": 52
+      },
+      "revId": "40e9107da267b0176246d9e523cbbd355720f246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
