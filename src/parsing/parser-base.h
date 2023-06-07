@@ -187,6 +187,7 @@ struct ParserTypes;
 enum class ParsePropertyKind : uint8_t {
   kAccessorGetter,
   kAccessorSetter,
+  kAccessorPair,
   kValue,
   kShorthand,
   kAssign,
@@ -739,6 +740,8 @@ class ParserBase {
         return ClassLiteralProperty::GETTER;
       case ParsePropertyKind::kAccessorSetter:
         return ClassLiteralProperty::SETTER;
+      case ParsePropertyKind::kAccessorPair:
+        return ClassLiteralProperty::ACCESSOR;
       case ParsePropertyKind::kMethod:
         return ClassLiteralProperty::METHOD;
       case ParsePropertyKind::kClassField:
@@ -759,6 +762,8 @@ class ParserBase {
         return VariableMode::kPrivateGetterOnly;
       case ClassLiteralProperty::Kind::SETTER:
         return VariableMode::kPrivateSetterOnly;
+      case ClassLiteralProperty::Kind::ACCESSOR:
+        return VariableMode::kPrivateGetterAndSetter;
     }
   }
 
@@ -2266,7 +2271,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseProperty(
   }
 
   if (prop_info->kind == ParsePropertyKind::kNotSet &&
-      base::IsInRange(peek(), Token::GET, Token::SET)) {
+      base::IsInRange(peek(), Token::GET, Token::ACCESSOR)) {
     Token::Value token = Next();
     if (prop_info->ParsePropertyKindFromToken(peek())) {
       prop_info->name = impl()->GetIdentifier();
@@ -2280,6 +2285,8 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseProperty(
       prop_info->kind = ParsePropertyKind::kAccessorGetter;
     } else if (token == Token::SET) {
       prop_info->kind = ParsePropertyKind::kAccessorSetter;
+    } else if (token == Token::ACCESSOR) {
+      prop_info->kind = ParsePropertyKind::kAccessorPair;
     }
   }
 
