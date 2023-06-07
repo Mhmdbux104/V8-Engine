@@ -5,6 +5,7 @@
 #include "src/compiler/turboshaft/store-store-elimination-phase.h"
 
 #include "src/compiler/turboshaft/branch-elimination-reducer.h"
+#include "src/compiler/turboshaft/low-level-load-elimination-reducer.h"
 #include "src/compiler/turboshaft/machine-optimization-reducer.h"
 #include "src/compiler/turboshaft/store-store-elimination-reducer.h"
 #include "src/compiler/turboshaft/value-numbering-reducer.h"
@@ -14,8 +15,9 @@
 namespace v8::internal::compiler::turboshaft {
 
 void StoreStoreEliminationPhase::Run(Zone* temp_zone) {
-  turboshaft::OptimizationPhase<
-      turboshaft::StoreStoreEliminationReducer, turboshaft::VariableReducer,
+  turboshaft::OptimizationPhase < turboshaft::StoreStoreEliminationReducer,
+      turboshaft::LowLevelLoadEliminationReducer,
+      turboshaft::VariableReducer,
       turboshaft::MachineOptimizationReducerSignallingNanImpossible,
       turboshaft::BranchEliminationReducer,
       turboshaft::ValueNumberingReducer>::Run(temp_zone);
