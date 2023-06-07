@@ -1412,6 +1412,19 @@ class V8_EXPORT_PRIVATE V8_NODISCARD UseScratchRegisterScope {
   bool CanAcquireD() const { return CanAcquireVfp<DwVfpRegister>(); }
   bool CanAcquireQ() const { return CanAcquireVfp<QwNeonRegister>(); }
 
+<<<<<<< HEAD   (44c878 Version 11.5.150.8)
+=======
+  RegList Available() { return *assembler_->GetScratchRegisterList(); }
+  void SetAvailable(RegList available) {
+    *assembler_->GetScratchRegisterList() = available;
+  }
+
+  VfpRegList AvailableVfp() { return *assembler_->GetScratchVfpRegisterList(); }
+  void SetAvailableVfp(VfpRegList available) {
+    *assembler_->GetScratchVfpRegisterList() = available;
+  }
+
+>>>>>>> CHANGE (70ce75 [maglev] Reset temps on CallBuiltin)
   void Include(const Register& reg1, const Register& reg2 = no_reg) {
     RegList* available = assembler_->GetScratchRegisterList();
     DCHECK_NOT_NULL(available);
