@@ -51,6 +51,14 @@ bool PretenuringHandler::DeoptMaybeTenuredAllocationSites() const {
 
 namespace {
 
+double GetPretenuringRatio() {
+  static constexpr double kPretenureRatioScavenger = 0.85;
+  // MinorMC allows for a much larger new space, thus we require a lower
+  // survival rate for pretenuring.
+  static constexpr double kPretenureRatioMinorMC = 0.2;
+  return v8_flags.minor_mc ? kPretenureRatioMinorMC : kPretenureRatioScavenger;
+}
+
 inline bool MakePretenureDecision(
     AllocationSite site, AllocationSite::PretenureDecision current_decision,
     double ratio, bool minor_gc_above_pretenuring_threshold) {
@@ -58,7 +66,7 @@ inline bool MakePretenureDecision(
   // to don't tenure, maybe tenure, or tenure.
   if ((current_decision == AllocationSite::kUndecided ||
        current_decision == AllocationSite::kMaybeTenure)) {
-    if (ratio >= AllocationSite::kPretenureRatio) {
+    if (ratio >= GetPretenuringRatio()) {
       // We just transition into tenure state when the semi-space was at
       // maximum capacity.
       if (minor_gc_above_pretenuring_threshold) {
@@ -89,7 +97,7 @@ inline bool DigestPretenuringFeedback(
   int create_count = site.memento_create_count();
   int found_count = site.memento_found_count();
   bool minimum_mementos_created =
-      create_count >= AllocationSite::kPretenureMinimumCreated;
+      create_count >= PretenuringHandler::kPretenureMinimumCreated;
   double ratio =
       minimum_mementos_created || v8_flags.trace_pretenuring_statistics
           ? static_cast<double>(found_count) / create_count

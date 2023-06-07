@@ -21,6 +21,8 @@ class Heap;
 class PretenuringHandler final {
  public:
   static const int kInitialFeedbackCapacity = 256;
+  static const int kPretenureMinimumCreated = 100;
+
   using PretenuringFeedbackMap =
       std::unordered_map<AllocationSite, size_t, Object::Hasher>;
   enum FindMementoMode { kForRuntime, kForGC };
