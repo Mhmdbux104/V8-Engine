@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23b247df_52d4e2f9",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-07T08:52:03Z",
+      "side": 1,
+      "message": "might be nicer to use our verbose conditions (kOverflow etc)",
+      "range": {
+        "startLine": 313,
+        "startChar": 11,
+        "endLine": 313,
+        "endChar": 13
+      },
+      "revId": "fbd1762d145c395be7b41c9c978cc476655d4eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ded9c45_eb7869d1",
         "filename": "src/maglev/maglev-ir.cc",
         "patchSetId": 1
@@ -31,6 +54,30 @@
       "writtenOn": "2023-06-07T07:37:27Z",
       "side": 1,
       "message": "I wonder if we should split this node into UnsafeSmiTagInt32 and UnsafeSmiTagUint32 to be more consistent with the other nodes.",
+      "range": {
+        "startLine": 1131,
+        "startChar": 5,
+        "endLine": 1131,
+        "endChar": 17
+      },
+      "revId": "fbd1762d145c395be7b41c9c978cc476655d4eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5517c71_40457b33",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-07T08:52:03Z",
+      "side": 1,
+      "message": "The original intent behind merging them was that the difference is only in asserts (since the tagging operation, shifting, is the same for both). But, maybe it\u0027s conceptually simpler to split them -- no strong opinion here.",
+      "parentUuid": "7ded9c45_eb7869d1",
       "range": {
         "startLine": 1131,
         "startChar": 5,
