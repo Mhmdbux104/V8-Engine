@@ -71,6 +71,12 @@ class V8_EXPORT_PRIVATE IdentityMapBase {
   virtual uintptr_t* NewPointerArray(size_t length) = 0;
   virtual void DeletePointerArray(uintptr_t* array, size_t length) = 0;
 
+ public:
+  // TODO(jgruber): IdentityMap seems to have a bug in which Contains
+  // incorrectly returns false due to a missing Rehash call. Make Rehash
+  // private again once this is fixed.
+  void Rehash();
+
  private:
   // Internal implementation should not be called directly by subclasses.
   int ScanKeysFor(Address address, uint32_t hash) const;
@@ -78,7 +84,6 @@ class V8_EXPORT_PRIVATE IdentityMapBase {
   int Lookup(Address key) const;
   std::pair<int, bool> LookupOrInsert(Address key);
   bool DeleteIndex(int index, uintptr_t* deleted_value);
-  void Rehash();
   void Resize(int new_capacity);
   uint32_t Hash(Address address) const;
 
