@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "618fb90f_6c95703a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-07T08:37:53Z",
+      "side": 1,
+      "message": "lgtm % some last questions",
+      "revId": "a74ee73a37a2db28160230c0941e71626d92aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e02b28ec_74a511b0",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-07T08:37:53Z",
+      "side": 1,
+      "message": "What are we using from utility?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "a74ee73a37a2db28160230c0941e71626d92aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2878f071_b833ce13",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-07T08:37:53Z",
+      "side": 1,
+      "message": "Why the \"v8-inspector.h\" include? If it\u0027s needed add the \"include\" prefix like the others above.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "a74ee73a37a2db28160230c0941e71626d92aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
