@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc86907_58ebec54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-07T05:49:49Z",
+      "side": 1,
+      "message": "Rubberstamp lgtm",
+      "revId": "e57bc3bbf332ddd4dfdce163d038696c9b2193ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae4dc473_b2e695cf",
@@ -61,6 +78,23 @@
         "endLine": 4652,
         "endChar": 46
       },
+      "revId": "e57bc3bbf332ddd4dfdce163d038696c9b2193ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd0ee64_d41c6a83",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4654,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-07T05:49:49Z",
+      "side": 1,
+      "message": "nit: // defined(V8_OS_WIN) \u0026\u0026 defined(V8_ENABLE_ETW_STACK_WALKING)",
       "revId": "e57bc3bbf332ddd4dfdce163d038696c9b2193ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
