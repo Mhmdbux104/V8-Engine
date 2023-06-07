@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5468274b_fbb3d8bc",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-06-07T14:20:54Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed?",
+      "range": {
+        "startLine": 128,
+        "startChar": 12,
+        "endLine": 129,
+        "endChar": 69
+      },
+      "revId": "7066b7fee8a67217a690bde9e1c77cced2fb8d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
