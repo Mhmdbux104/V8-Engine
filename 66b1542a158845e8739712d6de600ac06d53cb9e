@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e164e6c5_2bea982b",
+        "filename": "src/inspector/v8-deep-serializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-06-07T08:15:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94f4112d_7a5cebd3",
+      "range": {
+        "startLine": 152,
+        "startChar": 6,
+        "endLine": 152,
+        "endChar": 53
+      },
+      "revId": "66b1542a158845e8739712d6de600ac06d53cb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2dcff98_37428327",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62a169dc_2bcecac2",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-06-07T08:15:24Z",
+      "side": 1,
+      "message": "Not sure if it\u0027s more readable, as instead of end reading at \"return\" statement, one need to go to the very end of the method to understand the behaviour. But can do this way if you insist or there are guidelines for that.",
+      "parentUuid": "f2dcff98_37428327",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 478,
+        "endChar": 74
+      },
+      "revId": "66b1542a158845e8739712d6de600ac06d53cb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2908ed01_c3ade5b4",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 7
@@ -77,6 +125,30 @@
       "writtenOn": "2023-06-07T06:08:38Z",
       "side": 1,
       "message": "No need for the `if` here, you can still directly return the result of `V8DeepSerializer::serializeV8Value`.",
+      "range": {
+        "startLine": 1200,
+        "startChar": 0,
+        "endLine": 1203,
+        "endChar": 31
+      },
+      "revId": "66b1542a158845e8739712d6de600ac06d53cb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0745b35_7690d10e",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-06-07T08:15:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2908ed01_c3ade5b4",
       "range": {
         "startLine": 1200,
         "startChar": 0,
