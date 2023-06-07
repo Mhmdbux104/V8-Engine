@@ -2938,6 +2938,8 @@ filegroup(
         "src/compiler/turboshaft/index.h",
         "src/compiler/turboshaft/late-escape-analysis-reducer.cc",
         "src/compiler/turboshaft/late-escape-analysis-reducer.h",
+        "src/compiler/turboshaft/low-level-load-elimination-reducer.cc",
+        "src/compiler/turboshaft/low-level-load-elimination-reducer.h",
         "src/compiler/turboshaft/layered-hash-map.h",
         "src/compiler/turboshaft/machine-lowering-phase.cc",
         "src/compiler/turboshaft/machine-lowering-phase.h",
