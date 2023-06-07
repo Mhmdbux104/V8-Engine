@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe62649e_bb63256c",
+        "filename": "src/maglev/arm/maglev-assembler-arm-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-07T09:56:00Z",
+      "side": 1,
+      "message": "for vfp there seems to be some extra logic though I guess it doesn\u0027t matter too much. Followup work.",
+      "parentUuid": "d62a9f46_00f75210",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 39
+      },
+      "revId": "f7eda06b95654722f1b0720b9dfe0ff959564d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40b2f1a8_730bd190",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-06-06T08:40:55Z",
       "side": 1,
       "message": "Nit: I would inline the definition here. I don\u0027t see the reason why we would ever call CallBuiltin(Builtin) elsewhere.",
+      "range": {
+        "startLine": 577,
+        "startChar": 2,
+        "endLine": 577,
+        "endChar": 24
+      },
+      "revId": "f7eda06b95654722f1b0720b9dfe0ff959564d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "897c7731_e64b9200",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-07T09:56:00Z",
+      "side": 1,
+      "message": "We call it from e.g. the CallBuiltin IR node (which has a runtime builtin id, not a compile time one)",
+      "parentUuid": "40b2f1a8_730bd190",
       "range": {
         "startLine": 577,
         "startChar": 2,
