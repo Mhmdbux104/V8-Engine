@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c538f417_30635772",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-07T11:30:37Z",
+      "side": 1,
+      "message": "ptal.\n\nOctane regresses due to Splay (https://pinpoint-dot-chromeperf.appspot.com/job/154a89c5a60000).\nI will investigate it separately.\n\nMemory locally appears to be a mixed bag. We should wait to see what comes back from Finch.\n\nMax age of 4 still appears to be a good values (as measured on Speedometer).",
+      "revId": "ea08cda4f6112af2463fe265289b9c825b261460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
