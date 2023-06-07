@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "565198dc_4b22feee",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 10
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-06-07T08:19:45Z",
+      "side": 1,
+      "message": "In BiDi the flag name is `maxDomDepth`, not `maxNodeDepth`, but in fact it shows only the Node\u0027s depth. So I called `maxNodeDepth` here.",
+      "revId": "541710378a70d77dc8f570033ee3a1d4ccebc224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1e08a1f3_e4e09808",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 10
