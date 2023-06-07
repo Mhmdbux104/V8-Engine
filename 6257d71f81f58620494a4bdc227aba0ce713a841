@@ -16,6 +16,244 @@
       "message": "PTAL",
       "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2427c42_3d1ade01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-07T12:36:06Z",
+      "side": 1,
+      "message": "lg with comments",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85931e11_ec7f4392",
+        "filename": "src/builtins/builtins-api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-07T12:36:06Z",
+      "side": 1,
+      "message": "Combine with the CHECK above",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c6e2a20_8ae5393f",
+        "filename": "src/builtins/builtins-call-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-07T12:36:06Z",
+      "side": 1,
+      "message": "Doesn\u0027t the runtime fn return `undefined`?",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94fb5ff2_01e0cfcb",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4936,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-07T12:36:06Z",
+      "side": 1,
+      "message": "Please static-assert the related frame constants here.",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "424d00ab_ae79825f",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2970,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-07T12:36:06Z",
+      "side": 1,
+      "message": "nit: I\u0027m having some difficulty parsing this comment, could you rephrase?",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa70ea4_46db5518",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2973,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-07T12:36:06Z",
+      "side": 1,
+      "message": "nit: the cast and deref doesn\u0027t seem needed, just combine the 2 conditions?",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a918e3d9_5f085581",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-07T12:36:06Z",
+      "side": 1,
+      "message": "\u0027between different exit frame types\u0027",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "050a1dbb_c9e5571f",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-07T12:36:06Z",
+      "side": 1,
+      "message": "Just curious - why not `return handle(JSFunction::cast(maybe_function), isolate())`?",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "514ce2e7_f6ae49c2",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-07T12:36:06Z",
+      "side": 1,
+      "message": "nit: I\u0027d suggest \"`MaterializeParameters` or so to clarify semantics\", but I see BuiltinExitFrame does the same.",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29130bfd_c5c42186",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-07T12:36:06Z",
+      "side": 1,
+      "message": "api exit",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f24ff344_a64ccdb8",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-07T12:36:06Z",
+      "side": 1,
+      "message": "nit: perhaps `target` instead of `raw_function`? Since it reads the `target` slot. Same for `set_raw_function`.",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f35fa76_cd1ce925",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-07T12:36:06Z",
+      "side": 1,
+      "message": "Remove the {}",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdb48275_587f52e7",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2954,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-07T12:36:06Z",
+      "side": 1,
+      "message": "nit: seems like this obj type list is incomplete, either remove it or extend it?",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b95851d7_8e442d6f",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2963,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-07T12:36:06Z",
+      "side": 1,
+      "message": "Why are these ctors not on the heap? Where are they?",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
