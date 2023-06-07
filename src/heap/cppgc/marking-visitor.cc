@@ -4,6 +4,7 @@
 
 #include "src/heap/cppgc/marking-visitor.h"
 
+#include "include/cppgc/internal/member-storage.h"
 #include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/heap.h"
 #include "src/heap/cppgc/marking-state.h"
@@ -11,12 +12,44 @@
 namespace cppgc {
 namespace internal {
 
+struct Dummy;
+
 MarkingVisitorBase::MarkingVisitorBase(HeapBase& heap,
                                        BasicMarkingState& marking_state)
     : marking_state_(marking_state) {}
 
 void MarkingVisitorBase::Visit(const void* object, TraceDescriptor desc) {
   marking_state_.MarkAndPush(object, desc);
+}
+
+void MarkingVisitorBase::VisitMultipleMember(
+    const void* start, size_t len,
+    TraceDescriptorCallback get_trace_descriptor) {
+  const char* it = static_cast<const char*>(start);
+  const char* end = it + len * Member<internal::Dummy>::kSize;
+  for (; it < end; it += Member<internal::Dummy>::kSize) {
+    const auto* current =
+        reinterpret_cast<const internal::CompressedPointer*>(it);
+    const void* object = current->LoadAtomic();
+    if (!object) continue;
+
+    marking_state_.MarkAndPush(object, get_trace_descriptor(object));
+  }
+}
+
+void MarkingVisitorBase::VisitMultipleUncompressedMember(
+    const void* start, size_t len,
+    TraceDescriptorCallback get_trace_descriptor) {
+  const char* it = static_cast<const char*>(start);
+  const char* end =
+      it + len * subtle::UncompressedMember<internal::Dummy>::kSize;
+  for (; it < end; it += subtle::UncompressedMember<internal::Dummy>::kSize) {
+    const auto* current = reinterpret_cast<const internal::RawPointer*>(it);
+    const void* object = current->LoadAtomic();
+    if (!object) continue;
+
+    marking_state_.MarkAndPush(object, get_trace_descriptor(object));
+  }
 }
 
 void MarkingVisitorBase::VisitWeak(const void* object, TraceDescriptor desc,
