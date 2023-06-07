@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf02c3d8_3f3e6ef5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-07T06:08:38Z",
+      "side": 1,
+      "message": "Mostly lgtm, some comments",
+      "revId": "66b1542a158845e8739712d6de600ac06d53cb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94f4112d_7a5cebd3",
+        "filename": "src/inspector/v8-deep-serializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-07T06:08:38Z",
+      "side": 1,
+      "message": "I think we should leave existing `DCHECKs` alone. The DCHECK conveys a stronger invariant then an early return. This `if` should actually never succeed, otherwise something is seriously broken.\n\n(Here and everywhere).",
+      "range": {
+        "startLine": 152,
+        "startChar": 6,
+        "endLine": 152,
+        "endChar": 53
+      },
+      "revId": "66b1542a158845e8739712d6de600ac06d53cb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2dcff98_37428327",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-07T06:08:38Z",
+      "side": 1,
+      "message": "Optional: You could save some lines here if you use.\n\n```\nif (m_value-\u003eIsUndefined()) {\n  *result \u003d ...;\n  (*result)-\u003esetString(...);\n} else if (m_value-\u003eIsNull()) {\n  ...\n} else {\n  ...\n}\nreturn Response::Success();\n````",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 478,
+        "endChar": 74
+      },
+      "revId": "66b1542a158845e8739712d6de600ac06d53cb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2908ed01_c3ade5b4",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-07T06:08:38Z",
+      "side": 1,
+      "message": "No need for the `if` here, you can still directly return the result of `V8DeepSerializer::serializeV8Value`.",
+      "range": {
+        "startLine": 1200,
+        "startChar": 0,
+        "endLine": 1203,
+        "endChar": 31
+      },
+      "revId": "66b1542a158845e8739712d6de600ac06d53cb9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
