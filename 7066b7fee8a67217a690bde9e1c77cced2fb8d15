@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2fb9302_a7a99d1e",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-06-07T15:01:45Z",
+      "side": 1,
+      "message": "ack.",
+      "parentUuid": "1d0644a8_63f17bbb",
+      "range": {
+        "startLine": 128,
+        "startChar": 12,
+        "endLine": 129,
+        "endChar": 69
+      },
+      "revId": "7066b7fee8a67217a690bde9e1c77cced2fb8d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab12b54b_8f2023b1",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "I think we \na) need to provide a default implementation, and\nb) need to be able to override to replace the contents as we want to avoid the virtual calls for `Visit()`.",
       "parentUuid": "ab12b54b_8f2023b1",
+      "range": {
+        "startLine": 359,
+        "startChar": 2,
+        "endLine": 359,
+        "endChar": 9
+      },
+      "revId": "7066b7fee8a67217a690bde9e1c77cced2fb8d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef82188_98852ab9",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-06-07T15:01:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "daff9f48_3119e5f8",
       "range": {
         "startLine": 359,
         "startChar": 2,
