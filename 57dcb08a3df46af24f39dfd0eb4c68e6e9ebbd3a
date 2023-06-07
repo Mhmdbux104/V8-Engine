@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc04b24_355afdb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-07T07:36:49Z",
+      "side": 1,
+      "message": "Few more comments/questions.",
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a7d2d65_a262e7eb",
@@ -156,6 +173,190 @@
         "startChar": 0,
         "endLine": 246,
         "endChar": 46
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "980a98bd_703fcf49",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-07T07:36:49Z",
+      "side": 1,
+      "message": "It looks like `smallSlotLast` is not required and you could just use `smallSlot !\u003d 0`.",
+      "range": {
+        "startLine": 260,
+        "startChar": 8,
+        "endLine": 260,
+        "endChar": 35
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66f39bc0_dd503f77",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-07T07:36:49Z",
+      "side": 1,
+      "message": "What about using the constructors here to initialize these objects? Same below.",
+      "range": {
+        "startLine": 355,
+        "startChar": 1,
+        "endLine": 360,
+        "endChar": 72
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "127b9bf5_e6daa047",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-07T07:36:49Z",
+      "side": 1,
+      "message": "Not sure I understand this. Say `result.nextFPReg` is `8k+4` then `(8k+4) \u0026 %SizeOf\u003cintptr\u003e()` is `0` because `%SizeOf\u003cintptr\u003e()` is `4` because we are on a 32 bit architecture. Am I missing something?",
+      "range": {
+        "startLine": 363,
+        "startChar": 4,
+        "endLine": 363,
+        "endChar": 63
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ccf5a09_1d0fe6a1",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-07T07:36:49Z",
+      "side": 1,
+      "message": "What if `wrapper_budget` is `0` initially? Can this ever happen (in the future)?. Maybe change the condition below to be a bit more robust.",
+      "range": {
+        "startLine": 394,
+        "startChar": 2,
+        "endLine": 394,
+        "endChar": 29
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83dc57ae_57cb7acc",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-07T07:36:49Z",
+      "side": 1,
+      "message": "nit: Turn this into `18 * 8` to match the comment above.",
+      "range": {
+        "startLine": 477,
+        "startChar": 50,
+        "endLine": 477,
+        "endChar": 53
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aaab814_8ef59d9a",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-07T07:36:49Z",
+      "side": 1,
+      "message": "nit: Maybe rephrase this as \"because Torque currently doesn\u0027t support `continue` in `for` loops. 😊",
+      "range": {
+        "startLine": 555,
+        "startChar": 40,
+        "endLine": 556,
+        "endChar": 54
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c78d7f55_ab9f7706",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-07T07:36:49Z",
+      "side": 1,
+      "message": "nit: Could use a `for` loop here.",
+      "range": {
+        "startLine": 757,
+        "startChar": 4,
+        "endLine": 757,
+        "endChar": 44
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c2043d_03b32315",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-07T07:36:49Z",
+      "side": 1,
+      "message": "Please add a comment what is the high and what is the low word argument.",
+      "range": {
+        "startLine": 531,
+        "startChar": 15,
+        "endLine": 531,
+        "endChar": 31
       },
       "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
