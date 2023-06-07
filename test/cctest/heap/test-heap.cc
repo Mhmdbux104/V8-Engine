@@ -7064,6 +7064,12 @@ HEAP_TEST(CodeLargeObjectSpace) {
         size_in_bytes, AllocationType::kCode, AllocationOrigin::kRuntime);
     CHECK(allocation.To(&obj));
     CHECK_EQ(allocation.ToAddress(), allocation_tracker.address());
+#if V8_HEAP_USE_PKU_JIT_WRITE_PROTECT
+    Address rwx_start = BasicMemoryChunk::BaseAddress(obj.address()) +
+                        MemoryChunkLayout::ObjectPageOffsetInCodePage();
+    ThreadIsolation::RegisterJitAllocation(rwx_start, obj.address(),
+                                           size_in_bytes);
+#endif
 
     heap->CreateFillerObjectAt(obj.address(), size_in_bytes);
   }
@@ -7097,6 +7103,12 @@ UNINITIALIZED_HEAP_TEST(CodeLargeObjectSpace64k) {
           size_in_bytes, AllocationType::kCode, AllocationOrigin::kRuntime);
       CHECK(allocation.To(&obj));
       CHECK_EQ(allocation.ToAddress(), allocation_tracker.address());
+#if V8_HEAP_USE_PKU_JIT_WRITE_PROTECT
+      Address rwx_start = BasicMemoryChunk::BaseAddress(obj.address()) +
+                          MemoryChunkLayout::ObjectPageOffsetInCodePage();
+      ThreadIsolation::RegisterJitAllocation(rwx_start, obj.address(),
+                                             size_in_bytes);
+#endif
 
       heap->CreateFillerObjectAt(obj.address(), size_in_bytes);
     }
@@ -7118,6 +7130,12 @@ UNINITIALIZED_HEAP_TEST(CodeLargeObjectSpace64k) {
           size_in_bytes, AllocationType::kCode, AllocationOrigin::kRuntime);
       CHECK(allocation.To(&obj));
       CHECK_EQ(allocation.ToAddress(), allocation_tracker.address());
+#if V8_HEAP_USE_PKU_JIT_WRITE_PROTECT
+      Address rwx_start = BasicMemoryChunk::BaseAddress(obj.address()) +
+                          MemoryChunkLayout::ObjectPageOffsetInCodePage();
+      ThreadIsolation::RegisterJitAllocation(rwx_start, obj.address(),
+                                             size_in_bytes);
+#endif
 
       heap->CreateFillerObjectAt(obj.address(), size_in_bytes);
     }
