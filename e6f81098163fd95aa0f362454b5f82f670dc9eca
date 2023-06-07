@@ -33,6 +33,41 @@
       "message": "Hi bikineev@, friendly ping on this CL and the ones leading up to it, could you PTAL? Thanks!",
       "revId": "e6f81098163fd95aa0f362454b5f82f670dc9eca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "057b20f6_9452fb0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-06-07T06:14:32Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e6f81098163fd95aa0f362454b5f82f670dc9eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc7d0ac5_c068cde7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-06-07T06:14:32Z",
+      "side": 1,
+      "message": "Sorry, for the delay.. Vacation + sick leave... Thanks for the CLs!",
+      "parentUuid": "3829bb70_11295a55",
+      "revId": "e6f81098163fd95aa0f362454b5f82f670dc9eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
