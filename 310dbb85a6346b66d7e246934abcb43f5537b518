@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eed2e12_cda29de7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-07T11:21:55Z",
+      "side": 1,
+      "message": "PTAL again!",
+      "revId": "310dbb85a6346b66d7e246934abcb43f5537b518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f124e76e_2b69879c",
@@ -14,6 +31,30 @@
       "writtenOn": "2023-06-07T11:15:49Z",
       "side": 1,
       "message": "I guess you could take the alternative approach of using the arm-assembler `UseScratchRegisterScope` here instead of `MaglevAssembler::ScratchRegisterScope` with arm-only functions -- your choice.",
+      "range": {
+        "startLine": 239,
+        "startChar": 38,
+        "endLine": 239,
+        "endChar": 52
+      },
+      "revId": "310dbb85a6346b66d7e246934abcb43f5537b518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f35824c_5106567e",
+        "filename": "src/maglev/arm/maglev-assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-07T11:21:55Z",
+      "side": 1,
+      "message": "It makes sense, but it is not defined in MacroAssembler for arm (which is a bit confusing). But anyways... Done!",
+      "parentUuid": "f124e76e_2b69879c",
       "range": {
         "startLine": 239,
         "startChar": 38,
