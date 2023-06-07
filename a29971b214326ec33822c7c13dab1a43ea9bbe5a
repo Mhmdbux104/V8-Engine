@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c1867b4_80492e75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-07T10:04:31Z",
+      "side": 1,
+      "message": "PTAL again, Dominik there\u0027s a comment for you in setup-heap-internal.cc.",
+      "revId": "a29971b214326ec33822c7c13dab1a43ea9bbe5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e1c2aa_5316446a",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-07T10:04:31Z",
+      "side": 1,
+      "message": "Note we assume (checked below) that the filler comes right after `obj`. I suppose this holds because RO space is not compacted or something? Please confirm.",
+      "revId": "a29971b214326ec33822c7c13dab1a43ea9bbe5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
