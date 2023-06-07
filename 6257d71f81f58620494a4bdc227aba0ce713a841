@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61978a9c_9f04ec37",
+        "filename": "src/builtins/builtins-api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-07T13:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85931e11_ec7f4392",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c6e2a20_8ae5393f",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-06-07T12:36:06Z",
       "side": 1,
       "message": "Doesn\u0027t the runtime fn return `undefined`?",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8154c27e_4c1dbc18",
+        "filename": "src/builtins/builtins-call-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-07T13:18:06Z",
+      "side": 1,
+      "message": "Sorry, I forgot to upload the most recent patchset. This code should be unmodified. Runtime::kAccessCheck should either throw OR pass the access check.",
+      "parentUuid": "6c6e2a20_8ae5393f",
       "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14cf1e81_11246d06",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4936,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-07T13:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94fb5ff2_01e0cfcb",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "424d00ab_ae79825f",
@@ -99,6 +153,24 @@
       "writtenOn": "2023-06-07T12:36:06Z",
       "side": 1,
       "message": "nit: I\u0027m having some difficulty parsing this comment, could you rephrase?",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99a19fe7_09a00144",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2970,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-07T13:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "424d00ab_ae79825f",
       "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae11d43a_dad12d7a",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2973,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-07T13:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6aa70ea4_46db5518",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a918e3d9_5f085581",
@@ -133,6 +223,24 @@
       "writtenOn": "2023-06-07T12:36:06Z",
       "side": 1,
       "message": "\u0027between different exit frame types\u0027",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e34e27b2_40173540",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-07T13:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a918e3d9_5f085581",
       "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +262,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90654a6f_74d9da5d",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-07T13:18:06Z",
+      "side": 1,
+      "message": "Just a premature \"optimization\" to avoid allocation of a handle. \nThe only purpose of this function to return a handle was to indicate that it might allocate. It would be totally fine to return a raw value from here as the other Frame implementations do when read stack slots.",
+      "parentUuid": "050a1dbb_c9e5571f",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "514ce2e7_f6ae49c2",
@@ -167,6 +293,24 @@
       "writtenOn": "2023-06-07T12:36:06Z",
       "side": 1,
       "message": "nit: I\u0027d suggest \"`MaterializeParameters` or so to clarify semantics\", but I see BuiltinExitFrame does the same.",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "366f5345_c9cdacaf",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-07T13:18:06Z",
+      "side": 1,
+      "message": "Let\u0027s keep it as is for now to reduce the code churn and keep it uniform.",
+      "parentUuid": "514ce2e7_f6ae49c2",
       "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +332,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db06d6e5_40738cf8",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-07T13:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29130bfd_c5c42186",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f24ff344_a64ccdb8",
@@ -201,6 +363,24 @@
       "writtenOn": "2023-06-07T12:36:06Z",
       "side": 1,
       "message": "nit: perhaps `target` instead of `raw_function`? Since it reads the `target` slot. Same for `set_raw_function`.",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0e7d9b7_56f33247",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-07T13:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f24ff344_a64ccdb8",
       "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -222,6 +402,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f703e88_a3b9f9e4",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-07T13:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f35fa76_cd1ce925",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdb48275_587f52e7",
@@ -239,6 +437,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcebd34a_3d25f9e6",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2954,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-07T13:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdb48275_587f52e7",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b95851d7_8e442d6f",
@@ -252,6 +468,24 @@
       "writtenOn": "2023-06-07T12:36:06Z",
       "side": 1,
       "message": "Why are these ctors not on the heap? Where are they?",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b299ec65_50e7ccad",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2963,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-07T13:18:06Z",
+      "side": 1,
+      "message": "These objects are used for passing exception message and external (off-heap) pointer values across the Api boundary. Despite looking like a regular JSObjects they are not tied to any particular native context and they are not supposed to be leaked into regular JS code.\n\nI moved their printing out of the default case.",
+      "parentUuid": "b95851d7_8e442d6f",
       "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
