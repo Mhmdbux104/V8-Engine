@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d0644a8_63f17bbb",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-07T14:57:25Z",
+      "side": 1,
+      "message": "in non-ptr compressed builds Member and UncompressedMember are the same type and this is a redeclaration.",
+      "parentUuid": "5468274b_fbb3d8bc",
+      "range": {
+        "startLine": 128,
+        "startChar": 12,
+        "endLine": 129,
+        "endChar": 69
+      },
+      "revId": "7066b7fee8a67217a690bde9e1c77cced2fb8d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab12b54b_8f2023b1",
         "filename": "include/cppgc/visitor.h",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-07T14:25:51Z",
       "side": 1,
       "message": "Do we actually want to override it in concrete visitors? Can we keep it unvirtual and only actual `Visit()` virtual?",
+      "range": {
+        "startLine": 359,
+        "startChar": 2,
+        "endLine": 359,
+        "endChar": 9
+      },
+      "revId": "7066b7fee8a67217a690bde9e1c77cced2fb8d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daff9f48_3119e5f8",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-07T14:57:25Z",
+      "side": 1,
+      "message": "I think we \na) need to provide a default implementation, and\nb) need to be able to override to replace the contents as we want to avoid the virtual calls for `Visit()`.",
+      "parentUuid": "ab12b54b_8f2023b1",
       "range": {
         "startLine": 359,
         "startChar": 2,
