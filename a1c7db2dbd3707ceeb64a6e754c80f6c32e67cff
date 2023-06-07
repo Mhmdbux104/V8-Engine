@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "a1c7db2dbd3707ceeb64a6e754c80f6c32e67cff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "483ae0cc_2bb3ee1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-07T14:36:04Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "a1c7db2dbd3707ceeb64a6e754c80f6c32e67cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09daf45d_c07b6843",
+        "filename": "src/interpreter/bytecode-register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-07T14:36:04Z",
+      "side": 1,
+      "message": "Nit: You could use a constexpr function that does the conversion\n```\nstatic constexpr int ToRegisterIndex(int offset) {\n  return (InterpreterFrameConstants::kRegisterFileFromFp - offset) / kSystemPointerSize;\n}\n```\nThen:\n```\nstatic constexpr int kFunctionClosureRegisterIndex \u003d ToRegisterIndex(StandardFrameConstants::kContextOffset);\n```",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 25
+      },
+      "revId": "a1c7db2dbd3707ceeb64a6e754c80f6c32e67cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
