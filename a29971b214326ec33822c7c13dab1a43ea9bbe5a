@@ -33,6 +33,24 @@
       "message": "Note we assume (checked below) that the filler comes right after `obj`. I suppose this holds because RO space is not compacted or something? Please confirm.",
       "revId": "a29971b214326ec33822c7c13dab1a43ea9bbe5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9093c6db_bc06bb3a",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-07T10:10:19Z",
+      "side": 1,
+      "message": "Kind of yes but now I\u0027m not sure how do we guarantee that.",
+      "parentUuid": "76e1c2aa_5316446a",
+      "revId": "a29971b214326ec33822c7c13dab1a43ea9bbe5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
