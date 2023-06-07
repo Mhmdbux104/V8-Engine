@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62ea04ca_546f571f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-07T13:12:09Z",
+      "side": 1,
+      "message": "Hey Igor, please have an early look. I\u0027m aware of the tsan failures due to thread archiving, I\u0027ll look at those asap. But overall I think this CL is ready for an initial review.",
+      "revId": "37cf9a073bd1b5e2043eebfd632317a171c8b031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
