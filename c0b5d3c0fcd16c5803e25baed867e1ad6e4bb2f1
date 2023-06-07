@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6286cdc_2e08a3b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-06-07T13:06:13Z",
+      "side": 1,
+      "message": "Nit: \"the JS side\"?",
+      "range": {
+        "startLine": 9,
+        "startChar": 120,
+        "endLine": 9,
+        "endChar": 122
+      },
+      "revId": "c0b5d3c0fcd16c5803e25baed867e1ad6e4bb2f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b76f25fe_6780fb7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-06-07T13:06:13Z",
+      "side": 1,
+      "message": "Overall looks good, with a few questions.",
+      "revId": "c0b5d3c0fcd16c5803e25baed867e1ad6e4bb2f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba4b0fec_02b68618",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-06-07T13:06:13Z",
+      "side": 1,
+      "message": "Also here it could be good to add some comments that these are not just general integrity checks but instead required for CFI to work correctly.",
+      "revId": "c0b5d3c0fcd16c5803e25baed867e1ad6e4bb2f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a15d06f_94e12ab6",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-06-07T13:06:13Z",
+      "side": 1,
+      "message": "Maybe add an explicit comment that these are security critical CHECKs?",
+      "revId": "c0b5d3c0fcd16c5803e25baed867e1ad6e4bb2f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81e23d84_326873c9",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-06-07T13:06:13Z",
+      "side": 1,
+      "message": "consecutive or concurrent?",
+      "range": {
+        "startLine": 143,
+        "startChar": 27,
+        "endLine": 143,
+        "endChar": 38
+      },
+      "revId": "c0b5d3c0fcd16c5803e25baed867e1ad6e4bb2f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb3e0f2d_2f89a384",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-06-07T13:06:13Z",
+      "side": 1,
+      "message": "Would we notice if the allocator forgets to call this for some allocation, or would that lead to a potential CFI bypass?",
+      "revId": "c0b5d3c0fcd16c5803e25baed867e1ad6e4bb2f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b0301f5_fea0d2ac",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-06-07T13:06:13Z",
+      "side": 1,
+      "message": "What is locked here? I assume the Map, not the Page?",
+      "revId": "c0b5d3c0fcd16c5803e25baed867e1ad6e4bb2f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
