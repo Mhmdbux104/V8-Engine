@@ -160,6 +160,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "682b0647_905fa39b",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-08T10:58:29Z",
+      "side": 1,
+      "message": "I saw that the old wrapper is still used for the no-pointer-compression builds because of the GC issue, so it is not true yet that it is only used for JSPI and this renaming could be confusing, please ignore this comment.",
+      "parentUuid": "ae256b1d_2b75eea1",
+      "range": {
+        "startLine": 990,
+        "startChar": 15,
+        "endLine": 990,
+        "endChar": 40
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f458cf8_c382e9cc",
@@ -178,6 +202,52 @@
         "startChar": 0,
         "endLine": 89,
         "endChar": 0
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff05f629_979ac6be",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-08T10:58:29Z",
+      "side": 1,
+      "message": "Unused?",
+      "range": {
+        "startLine": 129,
+        "startChar": 13,
+        "endLine": 129,
+        "endChar": 34
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa38cd95_62650bf3",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-08T10:58:29Z",
+      "side": 1,
+      "message": "Unused?",
+      "range": {
+        "startLine": 137,
+        "startChar": 6,
+        "endLine": 137,
+        "endChar": 21
       },
       "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -224,6 +294,29 @@
         "startChar": 5,
         "endLine": 157,
         "endChar": 25
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5230396_2d1eafcf",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-08T10:58:29Z",
+      "side": 1,
+      "message": "Maybe a comment to explain these two fields? (The rest looks self-explanatory).\nEdit: I see that you commented them for the location allocator.",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 22
       },
       "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -346,6 +439,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b68e2f4_20e6f6cd",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-08T10:58:29Z",
+      "side": 1,
+      "message": "This looks like this could be a boolean, you only check whether the count is \u003e 0 later.",
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83dc57ae_57cb7acc",
         "filename": "src/builtins/js-to-wasm.tq",
         "patchSetId": 21
@@ -362,6 +472,29 @@
         "startChar": 50,
         "endLine": 477,
         "endChar": 53
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a10803d0_bebbb210",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-08T10:58:29Z",
+      "side": 1,
+      "message": "Also could be a bool.",
+      "range": {
+        "startLine": 504,
+        "startChar": 21,
+        "endLine": 504,
+        "endChar": 26
       },
       "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
