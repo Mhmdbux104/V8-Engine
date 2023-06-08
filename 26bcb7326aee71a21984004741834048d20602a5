@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "188fdcc6_812199b7",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2932,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-08T00:27:08Z",
+      "side": 1,
+      "message": "`SameNumberValue(NaN, NaN)` is true and I honestly have no idea how to think about whether I should be able to CAS NaNs. Why... not... I guess?",
+      "revId": "26bcb7326aee71a21984004741834048d20602a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a195a6c7_7d267ec0",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2944,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-08T00:27:08Z",
+      "side": 1,
+      "message": "AFAICT this loop works and is still lock-free. My past concern is mainly about the performance expectation that `Atomics.Foo` methods are fast in the absolute sense, like, very few instructions.\n\nThat said, this concern is quite possibly overblown, and as a pure performance _expectation_ concern, I\u0027m happy to do this thing and let the actual users complain about misplaced expectations if they arise.",
+      "revId": "26bcb7326aee71a21984004741834048d20602a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
