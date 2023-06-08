@@ -68,6 +68,24 @@
       "parentUuid": "2fa158df_1db33b24",
       "revId": "3e8ee4853edc9a81ad801004f75aa68f31a70c06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1b73d6c_6a33da7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2023-06-08T01:52:04Z",
+      "side": 1,
+      "message": "Hey, the rookie question here. If I decant myself into the \"adding\" a `CallWithArrayLike` overload, must I modify all the `Generate_ReflectApply|FunctionPrototypeApply` for each assembly architecture?\n\nMy concern is that I could modify changes for the x64 (that\u0027s my intel-based computer machine), but that will create inconsistent behavior between CPU architectures. Not sure if that is what we truly want.\n\nP.S. The \"overload\" choice would be my preferred choice, the more I learn, the better for me.\n\nThanks for taking the time and sorry about the delay",
+      "parentUuid": "b236ed88_62d68f1f",
+      "revId": "3e8ee4853edc9a81ad801004f75aa68f31a70c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
