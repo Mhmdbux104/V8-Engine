@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "155c03aa_8e1e517c",
+        "filename": "src/builtins/collections.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-08T18:06:50Z",
+      "side": 1,
+      "message": "Sure. Done",
+      "parentUuid": "4700be1e_22accc2d",
+      "revId": "e5e9e2c285190042910c3a7886d792d5069d3844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a584d793_b21dcf6c",
@@ -69,6 +87,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1b9286c_3acc1b30",
+        "filename": "src/builtins/collections.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-08T18:06:50Z",
+      "side": 1,
+      "message": "Makes sense. Done.",
+      "parentUuid": "294ca0e9_70fa1985",
+      "revId": "e5e9e2c285190042910c3a7886d792d5069d3844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93f90d40_e399379d",
+        "filename": "src/builtins/collections.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-08T18:06:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a584d793_b21dcf6c",
+      "revId": "e5e9e2c285190042910c3a7886d792d5069d3844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87d19317_f9a51aac",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-06-08T00:43:19Z",
       "side": 1,
       "message": "What is this for?",
+      "revId": "e5e9e2c285190042910c3a7886d792d5069d3844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f2d0553_21836f67",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-08T18:06:50Z",
+      "side": 1,
+      "message": "I added this to be able to get the set iterator from native context. I forgot to remove it. It is removed now.",
+      "parentUuid": "87d19317_f9a51aac",
       "revId": "e5e9e2c285190042910c3a7886d792d5069d3844",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

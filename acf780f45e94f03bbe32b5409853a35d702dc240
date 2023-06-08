@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a5037b_7ac69e40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-08T18:06:50Z",
+      "side": 1,
+      "message": "Shu, thanks for your comments.\nAdam, can you please stamp the CL for OWNER? Thanks!",
+      "revId": "acf780f45e94f03bbe32b5409853a35d702dc240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
