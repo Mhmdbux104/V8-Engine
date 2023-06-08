@@ -19,7 +19,6 @@ namespace v8_inspector {
 
 namespace {
 using protocol::Response;
-
 std::unique_ptr<protocol::Value> DescriptionForDate(
     v8::Local<v8::Context> context, v8::Local<v8::Date> date) {
   v8::Isolate* isolate = context->GetIsolate();
@@ -84,10 +83,11 @@ Response SerializeDate(v8::Local<v8::Date> value,
   return Response::Success();
 }
 
-Response SerializeArrayValue(v8::Local<v8::Array> value,
-                             v8::Local<v8::Context> context, int maxDepth,
-                             V8SerializationDuplicateTracker& duplicateTracker,
-                             std::unique_ptr<protocol::ListValue>* result) {
+Response SerializeArrayValue(
+    v8::Local<v8::Array> value, v8::Local<v8::Context> context, int maxDepth,
+    const std::vector<std::pair<StringView, StringView>>& additionalParameters,
+    V8SerializationDuplicateTracker& duplicateTracker,
+    std::unique_ptr<protocol::ListValue>* result) {
   std::unique_ptr<protocol::ListValue> serializedValue =
       protocol::ListValue::create();
   uint32_t length = value->Length();
@@ -99,10 +99,10 @@ Response SerializeArrayValue(v8::Local<v8::Array> value,
     USE(success);
 
     std::unique_ptr<protocol::DictionaryValue> elementProtocolValue;
-    Response response =
-        ValueMirror::create(context, elementValue)
-            ->buildDeepSerializedValue(context, maxDepth - 1, duplicateTracker,
-                                       &elementProtocolValue);
+    Response response = ValueMirror::create(context, elementValue)
+                            ->buildDeepSerializedValue(
+                                context, maxDepth - 1, additionalParameters,
+                                duplicateTracker, &elementProtocolValue);
     if (!response.IsSuccess()) return response;
     serializedValue->pushValue(std::move(elementProtocolValue));
   }
@@ -110,17 +110,19 @@ Response SerializeArrayValue(v8::Local<v8::Array> value,
   return Response::Success();
 }
 
-Response SerializeArray(v8::Local<v8::Array> value,
-                        v8::Local<v8::Context> context, int maxDepth,
-                        V8SerializationDuplicateTracker& duplicateTracker,
-                        protocol::DictionaryValue& result) {
+Response SerializeArray(
+    v8::Local<v8::Array> value, v8::Local<v8::Context> context, int maxDepth,
+    const std::vector<std::pair<StringView, StringView>>& additionalParameters,
+    V8SerializationDuplicateTracker& duplicateTracker,
+    protocol::DictionaryValue& result) {
   result.setString("type",
                    protocol::Runtime::DeepSerializedValue::TypeEnum::Array);
 
   if (maxDepth > 0) {
     std::unique_ptr<protocol::ListValue> serializedValue;
-    Response response = SerializeArrayValue(value, context, maxDepth,
-                                            duplicateTracker, &serializedValue);
+    Response response =
+        SerializeArrayValue(value, context, maxDepth, additionalParameters,
+                            duplicateTracker, &serializedValue);
     if (!response.IsSuccess()) return response;
 
     result.setValue("value", std::move(serializedValue));
@@ -129,10 +131,11 @@ Response SerializeArray(v8::Local<v8::Array> value,
   return Response::Success();
 }
 
-Response SerializeMap(v8::Local<v8::Map> value, v8::Local<v8::Context> context,
-                      int maxDepth,
-                      V8SerializationDuplicateTracker& duplicateTracker,
-                      protocol::DictionaryValue& result) {
+Response SerializeMap(
+    v8::Local<v8::Map> value, v8::Local<v8::Context> context, int maxDepth,
+    const std::vector<std::pair<StringView, StringView>>& additionalParameters,
+    V8SerializationDuplicateTracker& duplicateTracker,
+    protocol::DictionaryValue& result) {
   result.setString("type",
                    protocol::Runtime::DeepSerializedValue::TypeEnum::Map);
 
@@ -161,18 +164,19 @@ Response SerializeMap(v8::Local<v8::Map> value, v8::Local<v8::Context> context,
             context->GetIsolate(), keyV8Value.As<v8::String>()));
       } else {
         std::unique_ptr<protocol::DictionaryValue> keyDictionaryProtocolValue;
-        Response response = ValueMirror::create(context, keyV8Value)
-                                ->buildDeepSerializedValue(
-                                    context, maxDepth - 1, duplicateTracker,
-                                    &keyDictionaryProtocolValue);
+        Response response =
+            ValueMirror::create(context, keyV8Value)
+                ->buildDeepSerializedValue(
+                    context, maxDepth - 1, additionalParameters,
+                    duplicateTracker, &keyDictionaryProtocolValue);
         if (!response.IsSuccess()) return response;
         keyProtocolValue = std::move(keyDictionaryProtocolValue);
       }
 
       Response response = ValueMirror::create(context, propertyV8Value)
                               ->buildDeepSerializedValue(
-                                  context, maxDepth - 1, duplicateTracker,
-                                  &propertyProtocolValue);
+                                  context, maxDepth - 1, additionalParameters,
+                                  duplicateTracker, &propertyProtocolValue);
       if (!response.IsSuccess()) return response;
 
       std::unique_ptr<protocol::ListValue> keyValueList =
@@ -189,16 +193,18 @@ Response SerializeMap(v8::Local<v8::Map> value, v8::Local<v8::Context> context,
   return Response::Success();
 }
 
-Response SerializeSet(v8::Local<v8::Set> value, v8::Local<v8::Context> context,
-                      int maxDepth,
-                      V8SerializationDuplicateTracker& duplicateTracker,
-                      protocol::DictionaryValue& result) {
+Response SerializeSet(
+    v8::Local<v8::Set> value, v8::Local<v8::Context> context, int maxDepth,
+    const std::vector<std::pair<StringView, StringView>>& additionalParameters,
+    V8SerializationDuplicateTracker& duplicateTracker,
+    protocol::DictionaryValue& result) {
   result.setString("type",
                    protocol::Runtime::DeepSerializedValue::TypeEnum::Set);
 
   if (maxDepth > 0) {
     std::unique_ptr<protocol::ListValue> serializedValue;
     Response response = SerializeArrayValue(value->AsArray(), context, maxDepth,
+                                            additionalParameters,
 
                                             duplicateTracker, &serializedValue);
     result.setValue("value", std::move(serializedValue));
@@ -206,10 +212,11 @@ Response SerializeSet(v8::Local<v8::Set> value, v8::Local<v8::Context> context,
   return Response::Success();
 }
 
-Response SerializeObjectValue(v8::Local<v8::Object> value,
-                              v8::Local<v8::Context> context, int maxDepth,
-                              V8SerializationDuplicateTracker& duplicateTracker,
-                              std::unique_ptr<protocol::ListValue>* result) {
+Response SerializeObjectValue(
+    v8::Local<v8::Object> value, v8::Local<v8::Context> context, int maxDepth,
+    const std::vector<std::pair<StringView, StringView>>& additionalParameters,
+    V8SerializationDuplicateTracker& duplicateTracker,
+    std::unique_ptr<protocol::ListValue>* result) {
   std::unique_ptr<protocol::ListValue> serializedValue =
       protocol::ListValue::create();
   // Iterate through object's properties.
@@ -239,10 +246,11 @@ Response SerializeObjectValue(v8::Local<v8::Object> value,
           toProtocolString(context->GetIsolate(), keyV8Value.As<v8::String>()));
     } else {
       std::unique_ptr<protocol::DictionaryValue> keyDictionaryProtocolValue;
-      Response response = ValueMirror::create(context, keyV8Value)
-                              ->buildDeepSerializedValue(
-                                  context, maxDepth - 1, duplicateTracker,
-                                  &keyDictionaryProtocolValue);
+      Response response =
+          ValueMirror::create(context, keyV8Value)
+              ->buildDeepSerializedValue(context, maxDepth - 1,
+                                         additionalParameters, duplicateTracker,
+                                         &keyDictionaryProtocolValue);
       if (!response.IsSuccess()) return response;
       keyProtocolValue = std::move(keyDictionaryProtocolValue);
     }
@@ -251,10 +259,10 @@ Response SerializeObjectValue(v8::Local<v8::Object> value,
     DCHECK(success);
     USE(success);
 
-    Response response =
-        ValueMirror::create(context, propertyV8Value)
-            ->buildDeepSerializedValue(context, maxDepth - 1, duplicateTracker,
-                                       &propertyProtocolValue);
+    Response response = ValueMirror::create(context, propertyV8Value)
+                            ->buildDeepSerializedValue(
+                                context, maxDepth - 1, additionalParameters,
+                                duplicateTracker, &propertyProtocolValue);
     if (!response.IsSuccess()) return response;
 
     std::unique_ptr<protocol::ListValue> keyValueList =
@@ -269,18 +277,19 @@ Response SerializeObjectValue(v8::Local<v8::Object> value,
   return Response::Success();
 }
 
-Response SerializeObject(v8::Local<v8::Object> value,
-                         v8::Local<v8::Context> context, int maxDepth,
-                         V8SerializationDuplicateTracker& duplicateTracker,
-                         protocol::DictionaryValue& result) {
+Response SerializeObject(
+    v8::Local<v8::Object> value, v8::Local<v8::Context> context, int maxDepth,
+    const std::vector<std::pair<StringView, StringView>>& additionalParameters,
+    V8SerializationDuplicateTracker& duplicateTracker,
+    protocol::DictionaryValue& result) {
   result.setString("type",
                    protocol::Runtime::DeepSerializedValue::TypeEnum::Object);
 
   if (maxDepth > 0) {
     std::unique_ptr<protocol::ListValue> serializedValue;
-    Response response =
-        SerializeObjectValue(value.As<v8::Object>(), context, maxDepth,
-                             duplicateTracker, &serializedValue);
+    Response response = SerializeObjectValue(
+        value.As<v8::Object>(), context, maxDepth, additionalParameters,
+        duplicateTracker, &serializedValue);
     if (!response.IsSuccess()) return response;
     result.setValue("value", std::move(serializedValue));
   }
@@ -290,11 +299,12 @@ Response SerializeObject(v8::Local<v8::Object> value,
 
 Response V8DeepSerializer::serializeV8Value(
     v8::Local<v8::Object> value, v8::Local<v8::Context> context, int maxDepth,
+    const std::vector<std::pair<StringView, StringView>>& additionalParameters,
     V8SerializationDuplicateTracker& duplicateTracker,
     protocol::DictionaryValue& result) {
   if (value->IsArray()) {
     return SerializeArray(value.As<v8::Array>(), context, maxDepth,
-                          duplicateTracker, result);
+                          additionalParameters, duplicateTracker, result);
   }
   if (value->IsRegExp()) {
     return SerializeRegexp(value.As<v8::RegExp>(), context, duplicateTracker,
@@ -306,11 +316,11 @@ Response V8DeepSerializer::serializeV8Value(
   }
   if (value->IsMap()) {
     return SerializeMap(value.As<v8::Map>(), context, maxDepth,
-                        duplicateTracker, result);
+                        additionalParameters, duplicateTracker, result);
   }
   if (value->IsSet()) {
     return SerializeSet(value.As<v8::Set>(), context, maxDepth,
-                        duplicateTracker, result);
+                        additionalParameters, duplicateTracker, result);
   }
   if (value->IsWeakMap()) {
     result.setString("type",
@@ -355,7 +365,7 @@ Response V8DeepSerializer::serializeV8Value(
 
   // Serialize as an Object.
   return SerializeObject(value.As<v8::Object>(), context, maxDepth,
-                         duplicateTracker, result);
+                         additionalParameters, duplicateTracker, result);
 }
 
 }  // namespace v8_inspector
