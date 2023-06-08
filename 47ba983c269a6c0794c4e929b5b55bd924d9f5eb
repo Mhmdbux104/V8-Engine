@@ -16,6 +16,81 @@
       "message": "Hi Thibaud,\nSince Tobias is very busy and we have several more patches waiting for his review.\nCould you help take a look at this CL? Thank you!\n\nRegards\nYolanda",
       "revId": "47ba983c269a6c0794c4e929b5b55bd924d9f5eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf4fb23b_7a782ab2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-08T13:34:33Z",
+      "side": 1,
+      "message": "Hi Yolanda, sorry for the wait, I was also a bit busy.",
+      "parentUuid": "12dc8e4d_a7261feb",
+      "revId": "47ba983c269a6c0794c4e929b5b55bd924d9f5eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed136d0_fe16b48d",
+        "filename": "src/compiler/revectorizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-08T13:34:33Z",
+      "side": 1,
+      "message": "Full stop at the end of comments (same for other comments below).",
+      "revId": "47ba983c269a6c0794c4e929b5b55bd924d9f5eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cc99c3f_ce4a2463",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3430,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-08T13:34:33Z",
+      "side": 1,
+      "message": "to",
+      "range": {
+        "startLine": 3430,
+        "startChar": 24,
+        "endLine": 3430,
+        "endChar": 26
+      },
+      "revId": "47ba983c269a6c0794c4e929b5b55bd924d9f5eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "957a265f_4aa07251",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3459,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-08T13:34:33Z",
+      "side": 1,
+      "message": "Let\u0027s make this a `TEST` with hardcoded `kTurbofan` tier, like the one above. This test does not make sense for Liftoff.\nAnd this is missing an `EXPERIMENTAL_FLAG_SCOPE(revectorize)` to enable the flag locally. Also for the test above, please.",
+      "revId": "47ba983c269a6c0794c4e929b5b55bd924d9f5eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
