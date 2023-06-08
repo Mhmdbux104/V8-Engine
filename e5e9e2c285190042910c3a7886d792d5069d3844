@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a599af46_5ae68e6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-08T00:43:19Z",
+      "side": 1,
+      "message": "Nice! Just some code organization suggestions.",
+      "revId": "e5e9e2c285190042910c3a7886d792d5069d3844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4700be1e_22accc2d",
+        "filename": "src/builtins/collections.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-08T00:43:19Z",
+      "side": 1,
+      "message": "Since both `typed-array-from.tq` and this file now declare `BuiltinsName`, let\u0027s move this into `base.tq`.",
+      "revId": "e5e9e2c285190042910c3a7886d792d5069d3844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a584d793_b21dcf6c",
+        "filename": "src/builtins/collections.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-08T00:43:19Z",
+      "side": 1,
+      "message": "This macro and the one below can take a label directly instead of returning true/false, since at their callsites the return value is checked to goto the slow path.\n\nSomething like:\n\n```\nmacro SetRecordHasBuiltinJSSetMethods(setRecord: SetRecord):\n  void labels HasUserProvidedMethods {\n  const keys \u003d Cast\u003c...\u003e otherwise HasUserProvidedMethods;\n  ...\n}\n```\n\nAnd then you can provide the `SlowPath` label directly when calling it.",
+      "revId": "e5e9e2c285190042910c3a7886d792d5069d3844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "294ca0e9_70fa1985",
+        "filename": "src/builtins/collections.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-08T00:43:19Z",
+      "side": 1,
+      "message": "Naming nit: naming this (and `CheckMapProtector` below) with `Protector` isn\u0027t accurate. Protectors are specifically the 1-way cells that get invalidated on certain behaviors. This macro is just checking some assumptions, so I\u0027d rename this `CheckSetRecordIsJSSet` or something.",
+      "revId": "e5e9e2c285190042910c3a7886d792d5069d3844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d19317_f9a51aac",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-08T00:43:19Z",
+      "side": 1,
+      "message": "What is this for?",
+      "revId": "e5e9e2c285190042910c3a7886d792d5069d3844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
