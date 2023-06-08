@@ -244,7 +244,7 @@ RECLIENT_JOBS = struct(
     J150 = 150,
 )
 
-def _reclient_properties(use_remoteexec, reclient_jobs, name, scandeps_server):
+def _reclient_properties(use_remoteexec, reclient_jobs, name, os):
     if use_remoteexec == None:
         return {}
 
@@ -274,8 +274,11 @@ def _reclient_properties(use_remoteexec, reclient_jobs, name, scandeps_server):
     if reclient_jobs:
         reclient["jobs"] = reclient_jobs
 
-    if scandeps_server:
+    if os == "mac":
         reclient["scandeps_server"] = True
+        reclient["bootstrap_env"] = {
+            "RBE_cas_concurrency": "250",
+        }
 
     return {
         "$build/reclient": reclient,
@@ -365,12 +368,12 @@ def v8_basic_builder(defaults, **kwargs):
     # Should be replaced by the description below at some point.
     properties["__builder_name__"] = kwargs["name"]
 
-    scandeps_server = kwargs.get("dimensions", {}).get("os", "").lower() == "mac"
+    os = kwargs.get("dimensions", {}).get("os", "").lower()
     properties.update(_reclient_properties(
         kwargs.pop("use_remoteexec", None),
         kwargs.pop("reclient_jobs", None),
         kwargs["name"],
-        scandeps_server,
+        os,
     ))
     properties.update(_gclient_vars_properties(kwargs.pop("gclient_vars", [])))
 
