@@ -16,6 +16,52 @@
       "message": "ptal.\nthis CL solves the Octane regression",
       "revId": "96bc9f1806590ea885984108ce00f87bfdea2491",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fdf5d04_f48534a1",
+        "filename": "src/heap/pretenuring-handler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-09T06:49:41Z",
+      "side": 1,
+      "message": "Isn\u0027t this very fragile? We can have any capacity \u003e min capacity required for pretenuring.\n\nWouldn\u0027t a simple function suffice here? We should have ratio .85 at 16M and ~.2 at 72M.",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 26
+      },
+      "revId": "96bc9f1806590ea885984108ce00f87bfdea2491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09490b0_27510fcd",
+        "filename": "src/heap/pretenuring-handler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-09T06:49:41Z",
+      "side": 1,
+      "message": "kMinMementoCount",
+      "range": {
+        "startLine": 24,
+        "startChar": 19,
+        "endLine": 24,
+        "endChar": 43
+      },
+      "revId": "96bc9f1806590ea885984108ce00f87bfdea2491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

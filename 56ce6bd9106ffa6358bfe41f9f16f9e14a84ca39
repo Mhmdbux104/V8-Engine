@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "345b1bc0_b3ab4ce9",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2816,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-09T06:49:41Z",
+      "side": 0,
+      "message": "Why this change?",
+      "range": {
+        "startLine": 2816,
+        "startChar": 40,
+        "endLine": 2816,
+        "endChar": 43
+      },
+      "revId": "56ce6bd9106ffa6358bfe41f9f16f9e14a84ca39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
