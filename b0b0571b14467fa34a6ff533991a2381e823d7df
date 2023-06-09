@@ -209,6 +209,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a49583d9_31b6f426",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1511722
+      },
+      "writtenOn": "2023-06-09T20:15:14Z",
+      "side": 1,
+      "message": "We will need to validate the contents anyway, why don\u0027t use v8::Value right away?",
+      "parentUuid": "6feb8d3c_82dac79e",
+      "range": {
+        "startLine": 282,
+        "startChar": 6,
+        "endLine": 283,
+        "endChar": 30
+      },
+      "revId": "b0b0571b14467fa34a6ff533991a2381e823d7df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2170451b_43193c17",
         "filename": "src/inspector/v8-debugger.h",
         "patchSetId": 12
