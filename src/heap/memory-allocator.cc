@@ -473,8 +473,12 @@ void MemoryAllocator::UnregisterBasicMemoryChunk(BasicMemoryChunk* chunk,
     UnregisterExecutableMemoryChunk(static_cast<MemoryChunk*>(chunk));
 #endif  // DEBUG
 
-    ThreadIsolation::UnregisterJitPage(
-        chunk->address() + MemoryChunkLayout::ObjectPageOffsetInCodePage());
+    Address executable_page_start =
+        chunk->address() + MemoryChunkLayout::ObjectPageOffsetInCodePage();
+    size_t aligned_area_size =
+        RoundUp(chunk->area_end() - executable_page_start, GetCommitPageSize());
+    ThreadIsolation::UnregisterJitPage(executable_page_start,
+                                       aligned_area_size);
   }
   chunk->SetFlag(MemoryChunk::UNREGISTERED);
 }
@@ -764,8 +768,9 @@ bool MemoryAllocator::SetPermissionsOnExecutableMemoryChunk(VirtualMemory* vm,
           DCHECK(!jitless);
           base::AddressRegion region(code_area, aligned_area_size);
           set_permission_successed =
-              ThreadIsolation::RegisterJitPageAndMakeExecutable(
-                  code_area, aligned_area_size);
+              ThreadIsolation::RegisterJitPageAndSetPermission(
+                  code_area, aligned_area_size,
+                  PageAllocator::Permission::kReadWriteExecute);
         } else
 #endif
         {
