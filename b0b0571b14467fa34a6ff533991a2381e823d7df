@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd4aea34_e5d770be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-09T06:13:51Z",
+      "side": 1,
+      "message": "lgtm % some last comments",
+      "revId": "b0b0571b14467fa34a6ff533991a2381e823d7df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f044f26_7a01a9bc",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-09T06:13:51Z",
+      "side": 1,
+      "message": "This can be a `struct` instead. Maybe also `DeepSerializedValue`.",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 5
+      },
+      "revId": "b0b0571b14467fa34a6ff533991a2381e823d7df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06cb9dc1_727a76dc",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-09T06:13:51Z",
+      "side": 1,
+      "message": "```\nunion {\n  std::unique_ptr\u003cDeepSerializedValue\u003e serializedValue;\n  std::unique_ptr\u003cStringBuffer\u003e errorMessage;\n}\nbool isSuccess;\n```\n\nWould be even clearer.",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 45
+      },
+      "revId": "b0b0571b14467fa34a6ff533991a2381e823d7df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2170451b_43193c17",
+        "filename": "src/inspector/v8-debugger.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-09T06:13:51Z",
+      "side": 1,
+      "message": "not sure if the initialization is actually needed here or if it\u0027s default constructed anyway otherwise. Maybe you could check?",
+      "range": {
+        "startLine": 38,
+        "startChar": 51,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "b0b0571b14467fa34a6ff533991a2381e823d7df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d4e3245_1cdbb294",
+        "filename": "src/inspector/v8-deep-serializer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-09T06:13:51Z",
+      "side": 1,
+      "message": "We could add a `using StringPairs \u003d std::vector\u003cstd::pair\u003cStringView, StringView\u003e\u003e;` as a public type declaration.\n\nThen you don\u0027t have to spell it out everywhere. Other names for the alias are `AdditionalParamters` or `NameValuePairs`.",
+      "revId": "b0b0571b14467fa34a6ff533991a2381e823d7df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b83207_91570a64",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-09T06:13:51Z",
+      "side": 1,
+      "message": "nit: Invert the condition and early return to reduce nesting.",
+      "range": {
+        "startLine": 248,
+        "startChar": 2,
+        "endLine": 248,
+        "endChar": 40
+      },
+      "revId": "b0b0571b14467fa34a6ff533991a2381e823d7df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
