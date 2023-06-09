@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e656994_5128cb93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-09T16:13:56Z",
+      "side": 1,
+      "message": "PTAL.\n\nThe meat of the change is in wasm-load-elimination.cc, modeled after what `BranchElimination` does, which matches Tobias\u0027 advice on chat.\nAdding the DCE reducer is subsequently a requirement, otherwise graph verification at the end of the phase complains that there are Dead nodes in the graph.",
+      "revId": "e53ed33b93d1b5d1bb1f3b6e93d78cb82929a7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
