@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f57b83e4_b6b36f35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-09T14:58:32Z",
+      "side": 1,
+      "message": "overall looks good, just nits",
+      "revId": "7cae8a8867f52fbc05452bab12175fdff2754990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44ea0140_7dde942a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2491,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-09T14:58:32Z",
+      "side": 1,
+      "message": "Looks like a leftover.",
+      "revId": "7cae8a8867f52fbc05452bab12175fdff2754990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1540e41a_6923535d",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-09T14:58:32Z",
+      "side": 1,
+      "message": "nit: Why is it necessary?",
+      "revId": "7cae8a8867f52fbc05452bab12175fdff2754990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d671eadc_b30e12f9",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1663,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-09T14:58:32Z",
+      "side": 1,
+      "message": "Dropped `DCHECK(shared-\u003eHasDebugInfo());`.",
+      "revId": "7cae8a8867f52fbc05452bab12175fdff2754990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa28b4b5_4e64442d",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-09T14:58:32Z",
+      "side": 1,
+      "message": "Perhaps it\u0027s just a `DebugInfo::cast(Object(*list_[index]))`?",
+      "revId": "7cae8a8867f52fbc05452bab12175fdff2754990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b92ca69e_cbcc749e",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-09T14:58:32Z",
+      "side": 1,
+      "message": "Creation of this handle doesn\u0027t seem to be necessary.",
+      "revId": "7cae8a8867f52fbc05452bab12175fdff2754990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
