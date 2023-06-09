@@ -754,9 +754,6 @@ base::Vector<uint8_t> WasmCodeAllocator::AllocateForCodeInRegion(
   DCHECK(IsAligned(code_space.begin(), kCodeAlignment));
   generated_code_size_.fetch_add(code_space.size(), std::memory_order_relaxed);
 
-  ThreadIsolation::RegisterWasmAllocation(code_space.begin(),
-                                          code_space.size());
-
   TRACE_HEAP("Code alloc for %p: 0x%" PRIxPTR ",+%zu\n", this,
              code_space.begin(), size);
   return {reinterpret_cast<uint8_t*>(code_space.begin()), code_space.size()};
@@ -953,6 +950,8 @@ WasmCode* NativeModule::AddCodeForTesting(Handle<Code> code) {
       code_allocator_.AllocateForCode(this, instructions.size());
   {
     CodeSpaceWriteScope write_scope;
+    ThreadIsolation::RegisterWasmAllocation(
+        reinterpret_cast<Address>(dst_code_bytes.begin()), instructions.size());
     memcpy(dst_code_bytes.begin(), instructions.begin(), instructions.size());
 
     // Apply the relocation delta by iterating over the RelocInfo.
@@ -1107,6 +1106,8 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
 
   {
     CodeSpaceWriteScope write_scope;
+    ThreadIsolation::RegisterWasmAllocation(
+        reinterpret_cast<Address>(dst_code_bytes.begin()), desc.instr_size);
     memcpy(dst_code_bytes.begin(), desc.buffer,
            static_cast<size_t>(desc.instr_size));
 
@@ -1436,6 +1437,8 @@ WasmCode* NativeModule::CreateEmptyJumpTableInRegionLocked(
                    WasmCode::kJumpTable,  // kind
                    ExecutionTier::kNone,  // tier
                    kNotForDebugging}};    // for_debugging
+  ThreadIsolation::RegisterWasmAllocation(
+      reinterpret_cast<Address>(code_space.begin()), code_space.size());
   return PublishCodeLocked(std::move(code));
 }
 

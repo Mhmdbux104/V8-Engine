@@ -50,16 +50,24 @@ bool ThreadIsolation::Enabled() {
 // static
 template <typename T, typename... Args>
 void ThreadIsolation::ConstructNew(T** ptr, Args&&... args) {
-  *ptr = reinterpret_cast<T*>(trusted_data_.allocator->Allocate(sizeof(T)));
-  if (!*ptr) return;
-  new (*ptr) T(std::forward<Args>(args)...);
+  if (Enabled()) {
+    *ptr = reinterpret_cast<T*>(trusted_data_.allocator->Allocate(sizeof(T)));
+    if (!*ptr) return;
+    new (*ptr) T(std::forward<Args>(args)...);
+  } else {
+    *ptr = new T(std::forward<Args>(args)...);
+  }
 }
 
 // static
 template <typename T>
 void ThreadIsolation::Delete(T* ptr) {
-  ptr->~T();
-  trusted_data_.allocator->Free(ptr);
+  if (Enabled()) {
+    ptr->~T();
+    trusted_data_.allocator->Free(ptr);
+  } else {
+    delete ptr;
+  }
 }
 
 // static
@@ -69,36 +77,40 @@ void ThreadIsolation::Initialize(
   untrusted_data_.initialized = true;
 #endif
 
-  if (!thread_isolated_allocator) {
-    return;
-  }
-
-  if (v8_flags.jitless) {
-    return;
-  }
+  bool enable = thread_isolated_allocator != nullptr && !v8_flags.jitless;
 
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
-  if (!base::MemoryProtectionKey::InitializeMemoryProtectionKeySupport()) {
-    return;
+  if (enable &&
+      !base::MemoryProtectionKey::InitializeMemoryProtectionKeySupport()) {
+    enable = false;
   }
 #endif
 
-  // Check that our compile time assumed page size that we use for padding was
-  // large enough.
-  CHECK_GE(THREAD_ISOLATION_ALIGN_SZ,
-           GetPlatformPageAllocator()->CommitPageSize());
-
-  trusted_data_.allocator = thread_isolated_allocator;
-
+  if (enable) {
+    trusted_data_.allocator = thread_isolated_allocator;
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
-  trusted_data_.pkey = trusted_data_.allocator->Pkey();
-  untrusted_data_.pkey = trusted_data_.pkey;
+    trusted_data_.pkey = trusted_data_.allocator->Pkey();
+    untrusted_data_.pkey = trusted_data_.pkey;
+#endif
+  }
 
   {
+    // We need to allocate the memory for jit page tracking even if we don't
+    // enable the ThreadIsolation protections.
     RwxMemoryWriteScope write_scope("Initialize thread isolation.");
     ConstructNew(&trusted_data_.jit_pages_mutex_);
     ConstructNew(&trusted_data_.jit_pages_);
   }
+
+  if (!enable) {
+    return;
+  }
+
+#if V8_HAS_PKU_JIT_WRITE_PROTECT
+  // Check that our compile time assumed page size that we use for padding was
+  // large enough.
+  CHECK_GE(THREAD_ISOLATION_ALIGN_SZ,
+           GetPlatformPageAllocator()->CommitPageSize());
 
   base::MemoryProtectionKey::SetPermissionsAndKey(
       {reinterpret_cast<Address>(&trusted_data_), sizeof(trusted_data_)},
@@ -187,8 +199,9 @@ bool ThreadIsolation::JitPageReference::Empty() const {
 
 void ThreadIsolation::JitPageReference::Shrink(JitPageReference& tail) {
   jit_page_->size_ -= tail.Size();
+  DCHECK_EQ(End(), tail.Address());
   // Move all allocations that are out of bounds.
-  auto it = jit_page_->allocations_.lower_bound(address_ + jit_page_->size_);
+  auto it = jit_page_->allocations_.lower_bound(End());
   tail.jit_page_->allocations_.insert(it, jit_page_->allocations_.end());
   jit_page_->allocations_.erase(it, jit_page_->allocations_.end());
 }
@@ -201,9 +214,8 @@ void ThreadIsolation::JitPageReference::Merge(JitPageReference& next) {
   DCHECK_EQ(End(), next.Address());
   jit_page_->size_ += next.jit_page_->size_;
   next.jit_page_->size_ = 0;
-  jit_page_->allocations_.insert(next.jit_page_->allocations_.begin(),
-                                 next.jit_page_->allocations_.end());
-  next.jit_page_->allocations_.clear();
+  jit_page_->allocations_.merge(next.jit_page_->allocations_);
+  DCHECK(next.jit_page_->allocations_.empty());
 }
 
 void ThreadIsolation::JitPageReference::RegisterAllocation(base::Address addr,
@@ -228,26 +240,54 @@ void ThreadIsolation::JitPageReference::UnregisterAllocation(
 }
 
 void ThreadIsolation::JitPageReference::UnregisterAllocationsExcept(
-    const std::vector<base::Address>& keep) {
+    base::Address start, size_t size, const std::vector<base::Address>& keep) {
   // TODO(sroettger): check that the page is not in use (scan shadow stacks).
   JitPage::AllocationMap keep_allocations;
+
+  auto keep_before = jit_page_->allocations_.lower_bound(start);
+  auto keep_after = jit_page_->allocations_.lower_bound(start + size);
+
+  // keep all allocations before the start address.
+  if (keep_before != jit_page_->allocations_.begin()) {
+    keep_before--;
+    keep_allocations.insert(jit_page_->allocations_.begin(), keep_before);
+  }
+
+  // from the start address, keep only allocations passed in the vector
   auto keep_iterator = keep.begin();
-  for (const auto allocation : jit_page_->allocations_) {
+  for (auto it = keep_before; it != keep_after; it++) {
     if (keep_iterator == keep.end()) break;
-    if (allocation.first == *keep_iterator) {
-      keep_allocations.emplace_hint(keep_allocations.end(), allocation.first,
-                                    allocation.second);
+    if (it->first == *keep_iterator) {
+      keep_allocations.emplace_hint(keep_allocations.end(), it->first,
+                                    it->second);
       keep_iterator++;
     }
   }
   CHECK_EQ(keep_iterator, keep.end());
+
+  // keep all allocations after the region
+  keep_allocations.insert(keep_after, jit_page_->allocations_.end());
+
   jit_page_->allocations_.swap(keep_allocations);
+}
+
+base::Optional<base::Address>
+ThreadIsolation::JitPageReference::AllocationContaining(
+    base::Address inner_pointer) {
+  auto it = jit_page_->allocations_.upper_bound(inner_pointer);
+  if (it == jit_page_->allocations_.begin()) {
+    return {};
+  }
+  it--;
+  size_t offset = inner_pointer - it->first;
+  if (offset >= it->second.Size()) {
+    return {};
+  }
+  return it->first;
 }
 
 // static
 void ThreadIsolation::RegisterJitPage(Address address, size_t size) {
-  if (!Enabled()) return;
-
   RwxMemoryWriteScope write_scope("Adding new executable memory.");
 
   {
@@ -301,8 +341,6 @@ void ThreadIsolation::RegisterJitPage(Address address, size_t size) {
 }
 
 void ThreadIsolation::UnregisterJitPage(Address address, size_t size) {
-  if (!Enabled()) return;
-
   RwxMemoryWriteScope write_scope("Removing executable memory.");
 
   JitPage* to_delete;
@@ -365,48 +403,43 @@ bool ThreadIsolation::MakeExecutable(Address address, size_t size) {
 
 // static
 void ThreadIsolation::RegisterJitAllocation(Address obj, size_t size) {
-  // private, so we skip the Enabled() check.
   LookupJitPage(obj, size).RegisterAllocation(obj, size);
 }
 
 // static
 void ThreadIsolation::RegisterInstructionStreamAllocation(Address addr,
                                                           size_t size) {
-  if (!Enabled()) return;
-
   return RegisterJitAllocation(addr, size);
 }
 
 // static
 void ThreadIsolation::UnregisterInstructionStreamsInPageExcept(
     MemoryChunk* chunk, const std::vector<Address>& keep) {
-  if (!Enabled()) return;
-
   LookupJitPage(
       chunk->address() + MemoryChunkLayout::ObjectPageOffsetInCodePage(), 1)
-      .UnregisterAllocationsExcept(keep);
+      .UnregisterAllocationsExcept(chunk->address(), chunk->size(), keep);
 }
 
 // static
 void ThreadIsolation::RegisterWasmAllocation(Address addr, size_t size) {
-  if (!Enabled()) return;
-
   return RegisterJitAllocation(addr, size);
 }
 
 // static
 void ThreadIsolation::UnregisterWasmAllocation(Address addr, size_t size) {
-  if (!Enabled()) return;
-
   LookupJitPage(addr, size).UnregisterAllocation(addr);
+}
+
+// static
+base::Optional<Address> ThreadIsolation::JitAllocationContaining(
+    Address inner_pointer) {
+  return LookupJitPage(inner_pointer, 1).AllocationContaining(inner_pointer);
 }
 
 #if DEBUG
 
 // static
 void ThreadIsolation::CheckTrackedMemoryEmpty() {
-  if (!Enabled()) return;
-
   DCHECK(trusted_data_.jit_pages_->empty());
 }
 
