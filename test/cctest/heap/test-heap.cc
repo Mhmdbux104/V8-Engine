@@ -4533,32 +4533,6 @@ TEST(ObjectsInEagerlyDeoptimizedCodeAreWeak) {
   CHECK(code->embedded_objects_cleared());
 }
 
-static Handle<InstructionStream> DummyOptimizedCode(Isolate* isolate) {
-  uint8_t buffer[i::Assembler::kDefaultBufferSize];
-  MacroAssembler masm(isolate, v8::internal::CodeObjectRequired::kYes,
-                      ExternalAssemblerBuffer(buffer, sizeof(buffer)));
-  CodeDesc desc;
-#if V8_TARGET_ARCH_ARM64
-  UseScratchRegisterScope temps(&masm);
-  Register tmp = temps.AcquireX();
-  masm.Mov(tmp, Operand(isolate->factory()->undefined_value()));
-  masm.Push(tmp, tmp);
-#else
-  masm.Push(isolate->factory()->undefined_value());
-  masm.Push(isolate->factory()->undefined_value());
-#endif
-  masm.Drop(2);
-  masm.GetCode(isolate, &desc);
-  Handle<InstructionStream> code(
-      Factory::CodeBuilder(isolate, desc, CodeKind::TURBOFAN)
-          .set_self_reference(masm.CodeObject())
-          .Build()
-          ->instruction_stream(),
-      isolate);
-  CHECK(code->IsInstructionStream());
-  return code;
-}
-
 static bool weak_ic_cleared = false;
 
 static void ClearWeakIC(
@@ -6908,34 +6882,6 @@ TEST(AllocateExternalBackingStore) {
   CHECK_NULL(result);
   // At least two GCs should happen.
   CHECK_LE(2, heap->ms_count() - initial_ms_count);
-}
-
-TEST(CodeObjectRegistry) {
-  // We turn off compaction to ensure that code is not moving.
-  v8_flags.compact = false;
-
-  Isolate* isolate = CcTest::i_isolate();
-  Heap* heap = isolate->heap();
-
-  Handle<InstructionStream> code1;
-  HandleScope outer_scope(heap->isolate());
-  Address code2_address;
-  {
-    // Ensure that both code objects end up on the same page.
-    CHECK(HeapTester::CodeEnsureLinearAllocationArea(
-        heap, MemoryChunkLayout::MaxRegularCodeObjectSize()));
-    code1 = DummyOptimizedCode(isolate);
-    Handle<InstructionStream> code2 = DummyOptimizedCode(isolate);
-    code2_address = code2->address();
-
-    CHECK_EQ(MemoryChunk::FromHeapObject(*code1),
-             MemoryChunk::FromHeapObject(*code2));
-    CHECK(MemoryChunk::FromHeapObject(*code1)->Contains(code1->address()));
-    CHECK(MemoryChunk::FromHeapObject(*code2)->Contains(code2->address()));
-  }
-  heap::InvokeMemoryReducingMajorGCs(heap);
-  CHECK(MemoryChunk::FromHeapObject(*code1)->Contains(code1->address()));
-  CHECK(MemoryChunk::FromAddress(code2_address)->Contains(code2_address));
 }
 
 TEST(Regress9701) {
