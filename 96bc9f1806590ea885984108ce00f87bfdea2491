@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9127ffc_9514e7a2",
+        "filename": "src/heap/pretenuring-handler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-09T11:31:45Z",
+      "side": 1,
+      "message": "Done\n\nI set a range from 0.9 at 16MB to 0.2 at 72MB. I sued 0.9 instead of 0.85 since it shouldn\u0027t affect the benchmarks but results in a simpler computation for getting 0.2 at 72MB.\nNote that it requires piping through the new space capacity before the GC all the way done to here, which required changes elsewhere.\nWe cannot use current capacity since the pretenuring happens after the GC and the space may have been shrunk/grown during the GC, which will affect the expected ratio.\nWe also can\u0027t move pretenuring to before the space capacity is changed due to our heuristic in line 236 below (we need to know the capacity before and after the GC).",
+      "parentUuid": "6fdf5d04_f48534a1",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 26
+      },
+      "revId": "96bc9f1806590ea885984108ce00f87bfdea2491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f09490b0_27510fcd",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-09T06:49:41Z",
       "side": 1,
       "message": "kMinMementoCount",
+      "range": {
+        "startLine": 24,
+        "startChar": 19,
+        "endLine": 24,
+        "endChar": 43
+      },
+      "revId": "96bc9f1806590ea885984108ce00f87bfdea2491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c717fe34_d7d72734",
+        "filename": "src/heap/pretenuring-handler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-09T11:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f09490b0_27510fcd",
       "range": {
         "startLine": 24,
         "startChar": 19,
