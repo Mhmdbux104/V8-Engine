@@ -40,6 +40,7 @@
 #include "include/v8-function.h"
 #include "include/v8-inspector.h"
 #include "include/v8-microtask-queue.h"
+#include "src/base/logging.h"
 #include "src/debug/debug-interface.h"
 #include "src/inspector/injected-script.h"
 #include "src/inspector/inspected-context.h"
@@ -171,8 +172,8 @@ void innerCallFunctionOn(
   if (scope.tryCatch().HasCaught()) {
     wrapEvaluateResultAsync(scope.injectedScript(), maybeFunctionValue,
                             scope.tryCatch(), objectGroup,
-                            WrapOptions({WrapMode::kIdOnly, {}}),
-                            throwOnSideEffect, callback.get());
+                            WrapOptions({WrapMode::kIdOnly}), throwOnSideEffect,
+                            callback.get());
     return;
   }
 
@@ -242,6 +243,40 @@ Response ensureContext(V8InspectorImpl* inspector, int contextGroupId,
   return Response::Success();
 }
 
+Response parseAdditionalSerializationParameters(
+    protocol::DictionaryValue* additionalParameters,
+    std::map<String16, String16>& result) {
+  if (additionalParameters == nullptr) return Response::Success();
+  for (size_t i = 0; i < additionalParameters->size(); ++i) {
+    String16 key = (*additionalParameters).at(i).first;
+    protocol::Value* value = (*additionalParameters).at(i).second;
+    String16 stringValue;
+    if (value->asString(&stringValue)) {
+      result.insert({key, stringValue});
+      continue;
+    }
+    bool boolValue;
+    if (value->asBoolean(&boolValue)) {
+      result.insert({key, boolValue ? "true" : "false"});
+      continue;
+    }
+    int intValue;
+    if (value->asInteger(&intValue)) {
+      result.insert({key, String16::fromInteger(intValue)});
+      continue;
+    }
+    double doubleValue;
+    if (value->asDouble(&doubleValue)) {
+      result.insert({key, String16::fromDouble(intValue)});
+      continue;
+    }
+    return Response::InvalidParams(
+        "Values of serializationOptions.additionalParameters can be only of "
+        "type string, boolean, integer or double.");
+  }
+  return Response::Success();
+}
+
 Response getWrapOptions(
     Maybe<bool> returnByValue, Maybe<bool> generatePreview,
     Maybe<bool> generateWebDriverValue,
@@ -252,21 +287,27 @@ Response getWrapOptions(
     String16 serializationModeStr = serializationOptions->getSerialization();
     if (serializationModeStr ==
         protocol::Runtime::SerializationOptions::SerializationEnum::Deep) {
-      *result = std::make_unique<WrapOptions>(WrapOptions{
-          WrapMode::kDeep,
-          {serializationOptions->getMaxDepth(v8::internal::kMaxInt)}});
+      std::map<String16, String16> additionalParameters;
+      Response response = parseAdditionalSerializationParameters(
+          serializationOptions->getAdditionalParameters(nullptr),
+          additionalParameters);
+      if (!response.IsSuccess()) {
+        return response;
+      }
+      *result = std::make_unique<WrapOptions>(
+          WrapOptions{WrapMode::kDeep,
+                      {serializationOptions->getMaxDepth(v8::internal::kMaxInt),
+                       additionalParameters}});
       return Response::Success();
     }
     if (serializationModeStr ==
         protocol::Runtime::SerializationOptions::SerializationEnum::Json) {
-      *result = std::make_unique<WrapOptions>(
-          WrapOptions{WrapMode::kJson, {v8::internal::kMaxInt}});
+      *result = std::make_unique<WrapOptions>(WrapOptions{WrapMode::kJson});
       return Response::Success();
     }
     if (serializationModeStr ==
         protocol::Runtime::SerializationOptions::SerializationEnum::IdOnly) {
-      *result =
-          std::make_unique<WrapOptions>(WrapOptions{WrapMode::kIdOnly, {}});
+      *result = std::make_unique<WrapOptions>(WrapOptions{WrapMode::kIdOnly});
       return Response::Success();
     }
     return Response::InvalidParams(
@@ -275,20 +316,18 @@ Response getWrapOptions(
   }
 
   if (generateWebDriverValue.fromMaybe(false)) {
-    *result =
-        std::make_unique<WrapOptions>(WrapOptions{WrapMode::kWebDriver, {}});
+    *result = std::make_unique<WrapOptions>(WrapOptions{WrapMode::kWebDriver});
     return Response::Success();
   }
   if (returnByValue.fromMaybe(false)) {
-    *result = std::make_unique<WrapOptions>(WrapOptions{WrapMode::kJson, {}});
+    *result = std::make_unique<WrapOptions>(WrapOptions{WrapMode::kJson});
     return Response::Success();
   }
   if (generatePreview.fromMaybe(false)) {
-    *result =
-        std::make_unique<WrapOptions>(WrapOptions{WrapMode::kPreview, {}});
+    *result = std::make_unique<WrapOptions>(WrapOptions{WrapMode::kPreview});
     return Response::Success();
   }
-  *result = std::make_unique<WrapOptions>(WrapOptions{WrapMode::kIdOnly, {}});
+  *result = std::make_unique<WrapOptions>(WrapOptions{WrapMode::kIdOnly});
   return Response::Success();
 }
 
@@ -771,7 +810,7 @@ Response V8RuntimeAgentImpl::queryObjects(
       scope.context(), scope.object().As<v8::Object>());
   return scope.injectedScript()->wrapObject(
       resultArray, objectGroup.fromMaybe(scope.objectGroupName()),
-      WrapOptions({WrapMode::kIdOnly, {}}), objects);
+      WrapOptions({WrapMode::kIdOnly}), objects);
 }
 
 Response V8RuntimeAgentImpl::globalLexicalScopeNames(

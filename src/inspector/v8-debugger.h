@@ -35,11 +35,12 @@ enum class WrapMode { kJson, kIdOnly, kPreview, kWebDriver, kDeep };
 
 struct WrapSerializationOptions {
   int maxDepth = v8::internal::kMaxInt;
+  std::map<String16, String16> additionalParameters;
 };
 
 struct WrapOptions {
   WrapMode mode;
-  WrapSerializationOptions serializationOptions;
+  WrapSerializationOptions serializationOptions = {};
 };
 
 using protocol::Response;
