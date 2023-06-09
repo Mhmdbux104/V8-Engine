@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d32bb244_a601a43f",
+        "filename": "src/builtins/builtins-call-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-09T09:20:28Z",
+      "side": 1,
+      "message": "The CL that\u0027s supposed to clean this up is blocked on Blink side, so I have to return this code back for now.",
+      "parentUuid": "8154c27e_4c1dbc18",
+      "revId": "6257d71f81f58620494a4bdc227aba0ce713a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94fb5ff2_01e0cfcb",
