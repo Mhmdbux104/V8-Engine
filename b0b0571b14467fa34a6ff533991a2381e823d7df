@@ -66,6 +66,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74e3e4d5_7bf9bd70",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-09T07:46:49Z",
+      "side": 1,
+      "message": "Hey Danil, given that this interface needs to be implemented by blink and comes with some cost to change later I wanted to get your opinion here.\n\nWe are leaning between the two types for `additionalParameters`:\n\n```\nusing StringPairs \u003d std::vector\u003cstd::pair\u003cStringView, StringView\u003e\u003e;\nusing NamedValues \u003d std::vector\u003cstd::pair\u003cStringView, absl::variant\u003cStringView, int, double, bool\u003e\u003e\u003e;\n```\n\nThe latter would save us from converting from and to string. Note that we can\u0027t use `std::map` here, since `StringView` doesn\u0027t implement `operator\u003c` or `std::hash` (and it\u0027s not straight-forward since the underlying StringBuffer has multiple sub-classes).",
+      "range": {
+        "startLine": 282,
+        "startChar": 6,
+        "endLine": 283,
+        "endChar": 30
+      },
+      "revId": "b0b0571b14467fa34a6ff533991a2381e823d7df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2170451b_43193c17",
         "filename": "src/inspector/v8-debugger.h",
         "patchSetId": 12
