@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ac9b87e_d818d6c5",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-09T07:49:36Z",
+      "side": 1,
+      "message": "I would give this a descriptive name such as \"v8_enable_private_mapping\". I think it\u0027s also useful if the comment above would describe what it does wrt to fork/execve",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 21
+      },
+      "revId": "5694d9d640cd84dae4498b74c66a10fe8ef4db89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
