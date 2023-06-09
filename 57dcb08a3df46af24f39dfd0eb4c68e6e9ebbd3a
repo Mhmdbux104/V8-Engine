@@ -86,6 +86,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d6aef6_1d36665c",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2776,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2545dcc_a746e2c9",
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a76a5dd_c20e4a4a",
@@ -99,6 +117,24 @@
       "writtenOn": "2023-06-07T12:52:37Z",
       "side": 1,
       "message": "Can you not do the same as what you did on other platforms: load the param start and compute the last stack param in two different registers, so that you don\u0027t have to load the param start again l.2806?",
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe0c5c85_60a72daf",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2778,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a76a5dd_c20e4a4a",
       "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +156,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e48654f_39af0329",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2797,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a7d2d65_a262e7eb",
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c46d4adc_fe2a8001",
@@ -133,6 +187,24 @@
       "writtenOn": "2023-06-05T12:01:58Z",
       "side": 1,
       "message": "Here too:\n\n    __ Ldr(scratch, MemOperand(params_end, -kSystemPointerSize, PreIndex))",
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a08ebc86_b3ca5529",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4928,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c46d4adc_fe2a8001",
       "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -207,6 +279,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6733ee32_e6c1fea4",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f458cf8_c382e9cc",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff05f629_979ac6be",
@@ -220,6 +316,30 @@
       "writtenOn": "2023-06-08T10:58:29Z",
       "side": 1,
       "message": "Unused?",
+      "range": {
+        "startLine": 129,
+        "startChar": 13,
+        "endLine": 129,
+        "endChar": 34
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ed98c93_53190caa",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff05f629_979ac6be",
       "range": {
         "startLine": 129,
         "startChar": 13,
@@ -253,6 +373,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb182777_08224a9c",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa38cd95_62650bf3",
+      "range": {
+        "startLine": 137,
+        "startChar": 6,
+        "endLine": 137,
+        "endChar": 21
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f282e91f_1042f9f2",
@@ -266,6 +410,30 @@
       "writtenOn": "2023-06-06T15:19:59Z",
       "side": 1,
       "message": "You can add a check here using `Is64()`.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 48
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b588fe48_19b58186",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f282e91f_1042f9f2",
       "range": {
         "startLine": 147,
         "startChar": 0,
@@ -301,6 +469,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18b5312e_d665aa49",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "The code here works as intended. `Signed()` may causes an integer overflow, and that\u0027s okay. I added a comment saying that this is okay. I renamed the function now to `TruncateBigIntToI64`. Is this what you meant with the comment?",
+      "parentUuid": "e2802884_9761a975",
+      "range": {
+        "startLine": 157,
+        "startChar": 5,
+        "endLine": 157,
+        "endChar": 25
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5230396_2d1eafcf",
         "filename": "src/builtins/js-to-wasm.tq",
         "patchSetId": 21
@@ -312,6 +504,30 @@
       "writtenOn": "2023-06-08T10:58:29Z",
       "side": 1,
       "message": "Maybe a comment to explain these two fields? (The rest looks self-explanatory).\nEdit: I see that you commented them for the location allocator.",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 22
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d2322e7_3e47dd70",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5230396_2d1eafcf",
       "range": {
         "startLine": 231,
         "startChar": 0,
@@ -345,6 +561,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9057a6b_b69ecb9c",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6fb5da2_aaccba3c",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 46
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "980a98bd_703fcf49",
@@ -358,6 +598,30 @@
       "writtenOn": "2023-06-07T07:36:49Z",
       "side": 1,
       "message": "It looks like `smallSlotLast` is not required and you could just use `smallSlot !\u003d 0`.",
+      "range": {
+        "startLine": 260,
+        "startChar": 8,
+        "endLine": 260,
+        "endChar": 35
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0124f99d_d863c2ae",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "No, in `GetFP64Slot` `smallSlotLast` is set to `false` without setting `smallSlot` to `0`.",
+      "parentUuid": "980a98bd_703fcf49",
       "range": {
         "startLine": 260,
         "startChar": 8,
@@ -391,6 +655,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7adbf90_d265509a",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "The compiler says that constructors only work for classes, not for structs. I guess classes are heap objects, so I can\u0027t use that.",
+      "parentUuid": "66f39bc0_dd503f77",
+      "range": {
+        "startLine": 355,
+        "startChar": 1,
+        "endLine": 360,
+        "endChar": 72
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "127b9bf5_e6daa047",
@@ -404,6 +692,30 @@
       "writtenOn": "2023-06-07T07:36:49Z",
       "side": 1,
       "message": "Not sure I understand this. Say `result.nextFPReg` is `8k+4` then `(8k+4) \u0026 %SizeOf\u003cintptr\u003e()` is `0` because `%SizeOf\u003cintptr\u003e()` is `4` because we are on a 32 bit architecture. Am I missing something?",
+      "range": {
+        "startLine": 363,
+        "startChar": 4,
+        "endLine": 363,
+        "endChar": 63
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c952e1_fc5f6276",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "I fixed the alignment code now and added a DCHECK.",
+      "parentUuid": "127b9bf5_e6daa047",
       "range": {
         "startLine": 363,
         "startChar": 4,
@@ -437,6 +749,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1a9ee46_09054156",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "I think we can expect that the wrapper_budget is greater than 0. We could add code to handle this case, but it\u0027s only a testing setup and would make production code worse. Making the condition more robust, e.g. use `\u003e\u003d` instead of `\u003d\u003d` would just trigger multiple calls to `WasmCompileWrapper`, which I want to avoid.",
+      "parentUuid": "5ccf5a09_1d0fe6a1",
+      "range": {
+        "startLine": 394,
+        "startChar": 2,
+        "endLine": 394,
+        "endChar": 29
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b68e2f4_20e6f6cd",
@@ -454,6 +790,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e33dc6a_7cdd397a",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b68e2f4_20e6f6cd",
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83dc57ae_57cb7acc",
@@ -467,6 +821,30 @@
       "writtenOn": "2023-06-07T07:36:49Z",
       "side": 1,
       "message": "nit: Turn this into `18 * 8` to match the comment above.",
+      "range": {
+        "startLine": 477,
+        "startChar": 50,
+        "endLine": 477,
+        "endChar": 53
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea1ff8e_b170fc68",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Torque does not support multiplication of constexpr, e.g. writing `18 * 8` instead of 144.",
+      "parentUuid": "83dc57ae_57cb7acc",
       "range": {
         "startLine": 477,
         "startChar": 50,
@@ -500,6 +878,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55274b52_107fa694",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a10803d0_bebbb210",
+      "range": {
+        "startLine": 504,
+        "startChar": 21,
+        "endLine": 504,
+        "endChar": 26
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aaab814_8ef59d9a",
@@ -513,6 +915,30 @@
       "writtenOn": "2023-06-07T07:36:49Z",
       "side": 1,
       "message": "nit: Maybe rephrase this as \"because Torque currently doesn\u0027t support `continue` in `for` loops. 😊",
+      "range": {
+        "startLine": 555,
+        "startChar": 40,
+        "endLine": 556,
+        "endChar": 54
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75d1b765_e765a370",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done. Sorry, that formulation was really bad 😞.",
+      "parentUuid": "2aaab814_8ef59d9a",
       "range": {
         "startLine": 555,
         "startChar": 40,
@@ -546,6 +972,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95aed614_978ada71",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c78d7f55_ab9f7706",
+      "range": {
+        "startLine": 757,
+        "startChar": 4,
+        "endLine": 757,
+        "endChar": 44
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6c2043d_03b32315",
@@ -559,6 +1009,30 @@
       "writtenOn": "2023-06-07T07:36:49Z",
       "side": 1,
       "message": "Please add a comment what is the high and what is the low word argument.",
+      "range": {
+        "startLine": 531,
+        "startChar": 15,
+        "endLine": 531,
+        "endChar": 31
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83babf17_9acf8195",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6c2043d_03b32315",
       "range": {
         "startLine": 531,
         "startChar": 15,
@@ -609,6 +1083,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04e28503_30650881",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Thanks for noticing, this is code that is fortunately not needed anymore.",
+      "parentUuid": "0142de27_a3e5d31e",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 50
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1263baa6_656c3650",
@@ -622,6 +1120,30 @@
       "writtenOn": "2023-06-07T12:52:37Z",
       "side": 1,
       "message": "Why is the difference 16 here, are 8 bytes not enough to store the ParamStart?",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 54
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "636dd26f_1d261afe",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "No reason, I changed it.",
+      "parentUuid": "1263baa6_656c3650",
       "range": {
         "startLine": 270,
         "startChar": 0,
@@ -655,6 +1177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1b995bb_f8dc0621",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2789,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b3effe4_333c8f74",
+      "range": {
+        "startLine": 2789,
+        "startChar": 6,
+        "endLine": 2789,
+        "endChar": 54
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "651bbc15_8f851005",
@@ -668,6 +1214,30 @@
       "writtenOn": "2023-06-07T12:52:37Z",
       "side": 1,
       "message": "creates",
+      "range": {
+        "startLine": 201,
+        "startChar": 61,
+        "endLine": 201,
+        "endChar": 67
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8212deb_2b47d070",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "651bbc15_8f851005",
       "range": {
         "startLine": 201,
         "startChar": 61,
@@ -695,6 +1265,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "299d8fb2_85f79636",
+        "filename": "test/mjsunit/wasm/torque-wrapper.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23606f91_c5135658",
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8743620_51389927",
@@ -708,6 +1296,30 @@
       "writtenOn": "2023-06-06T15:19:59Z",
       "side": 1,
       "message": "Isn\u0027t this truncating to 32 bits here? Is this intended?\n\nEdit: I see that you are only passing small values here. Maybe add a short comment here or a TODO.",
+      "range": {
+        "startLine": 132,
+        "startChar": 20,
+        "endLine": 132,
+        "endChar": 29
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c9f38c_ca7d7ef0",
+        "filename": "test/mjsunit/wasm/torque-wrapper.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "I changed it to `Math.trunc`.",
+      "parentUuid": "b8743620_51389927",
       "range": {
         "startLine": 132,
         "startChar": 20,
@@ -741,6 +1353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19dd970c_f1b78cd3",
+        "filename": "test/mjsunit/wasm/torque-wrapper.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbdc9bda_b94c01d0",
+      "range": {
+        "startLine": 150,
+        "startChar": 8,
+        "endLine": 150,
+        "endChar": 11
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a48138b_cd23ca3b",
@@ -754,6 +1390,30 @@
       "writtenOn": "2023-06-06T15:19:59Z",
       "side": 1,
       "message": "nit: I find something like this slightly more readable, but no strong opinion:\n```\nfor (let i \u003d 0; i \u003c params.length; ++i) {\n  testcase +\u003d (i \u003d\u003d 0 ? \u0027\u0027 : \u0027, \u0027) + TypeString(params[i]);\n}\n```\n\n(same below)",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 3
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d012ab86_e5996437",
+        "filename": "test/mjsunit/wasm/torque-wrapper.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a48138b_cd23ca3b",
       "range": {
         "startLine": 171,
         "startChar": 2,
@@ -787,6 +1447,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9160c18b_3dfc0885",
+        "filename": "test/mjsunit/wasm/torque-wrapper.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a0da5c2_6f5d5da6",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 33
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5705218c_d2f861c0",
@@ -800,6 +1484,24 @@
       "writtenOn": "2023-06-07T12:52:37Z",
       "side": 1,
       "message": "Full stop.",
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a0f3fcc_96514088",
+        "filename": "test/mjsunit/wasm/torque-wrapper.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "??",
+      "parentUuid": "5705218c_d2f861c0",
       "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -840,6 +1542,30 @@
       "writtenOn": "2023-06-07T12:52:37Z",
       "side": 1,
       "message": "I guess that\u0027s because `result` is not an array in this case, so we can\u0027t do `result[0]`. But we could maybe set `result \u003d [result]` and fall through to the general case.",
+      "parentUuid": "2a788845_4fef30de",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 3
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "960b4cc4_e757d517",
+        "filename": "test/mjsunit/wasm/torque-wrapper.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "`result` is not an array here. But you are right, I could combine the code paths.",
       "parentUuid": "2a788845_4fef30de",
       "range": {
         "startLine": 218,

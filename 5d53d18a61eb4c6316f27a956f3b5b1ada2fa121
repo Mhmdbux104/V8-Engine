@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6df9b13_15f8f2d7",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2759,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4b6d59b_86cca766",
+      "range": {
+        "startLine": 2759,
+        "startChar": 7,
+        "endLine": 2759,
+        "endChar": 10
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0433542a_df7c9066",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-06-05T11:11:21Z",
       "side": 1,
       "message": "Why not use `sp` here and drop the `mov` above?",
+      "range": {
+        "startLine": 2764,
+        "startChar": 11,
+        "endLine": 2764,
+        "endChar": 18
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe7690f6_f5343aa9",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0433542a_df7c9066",
       "range": {
         "startLine": 2764,
         "startChar": 11,
@@ -127,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4cfb4fd_13057a9c",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2820,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42d7a6bd_2b0dcaa8",
+      "range": {
+        "startLine": 2820,
+        "startChar": 11,
+        "endLine": 2820,
+        "endChar": 13
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a79c3cbf_d6ca8f27",
@@ -140,6 +212,30 @@
       "writtenOn": "2023-06-05T11:11:21Z",
       "side": 1,
       "message": "`of the`?",
+      "range": {
+        "startLine": 2880,
+        "startChar": 24,
+        "endLine": 2880,
+        "endChar": 31
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef250cba_00f8c1cf",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2880,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a79c3cbf_d6ca8f27",
       "range": {
         "startLine": 2880,
         "startChar": 24,
@@ -173,6 +269,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "140bc11a_1c8487bd",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2882,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fff54988_45904fe5",
+      "range": {
+        "startLine": 2882,
+        "startChar": 5,
+        "endLine": 2882,
+        "endChar": 22
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6948d170_237aa92c",
@@ -186,6 +306,30 @@
       "writtenOn": "2023-06-05T11:11:21Z",
       "side": 1,
       "message": "Why not use `sp` here and drop the `Mov` above?",
+      "range": {
+        "startLine": 4884,
+        "startChar": 11,
+        "endLine": 4884,
+        "endChar": 18
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1dc3e14_7fa140aa",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4884,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "I cannot tell you why, but there is a DCHECK that prevents `sp` from being used as the source of `__ Str()`.",
+      "parentUuid": "6948d170_237aa92c",
       "range": {
         "startLine": 4884,
         "startChar": 11,
@@ -219,6 +363,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59681f6a_ef7357f1",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4912,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e21f650_ab815911",
+      "range": {
+        "startLine": 4912,
+        "startChar": 31,
+        "endLine": 4912,
+        "endChar": 47
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14fe951a_b8f33f65",
@@ -232,6 +400,30 @@
       "writtenOn": "2023-06-05T11:11:21Z",
       "side": 1,
       "message": "`__ TestAndBranchIfAllClear(scratch, 0x8, \u0026loop_start);`",
+      "range": {
+        "startLine": 4919,
+        "startChar": 11,
+        "endLine": 4922,
+        "endChar": 30
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47355a3c_f39c7f4d",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4922,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14fe951a_b8f33f65",
       "range": {
         "startLine": 4919,
         "startChar": 11,
@@ -265,6 +457,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9b2dd72_afe919e8",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4927,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d6ae533_ea862db4",
+      "range": {
+        "startLine": 4927,
+        "startChar": 10,
+        "endLine": 4927,
+        "endChar": 33
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90c3f547_47b5482c",
@@ -278,6 +494,30 @@
       "writtenOn": "2023-06-05T11:11:21Z",
       "side": 1,
       "message": "nit: punctuation please, or just drop it.",
+      "range": {
+        "startLine": 4971,
+        "startChar": 5,
+        "endLine": 4971,
+        "endChar": 22
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "852aa67f_fdd12824",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4971,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90c3f547_47b5482c",
       "range": {
         "startLine": 4971,
         "startChar": 5,
@@ -311,6 +551,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b6d63c0_867d2341",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 5030,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f9573b5_7623eaec",
+      "range": {
+        "startLine": 5030,
+        "startChar": 24,
+        "endLine": 5030,
+        "endChar": 31
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0c72e82_811d5dc5",
@@ -324,6 +588,30 @@
       "writtenOn": "2023-06-05T11:11:21Z",
       "side": 1,
       "message": "punctuation or drop it",
+      "range": {
+        "startLine": 5032,
+        "startChar": 5,
+        "endLine": 5032,
+        "endChar": 22
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c1579a4_56d2007e",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 5032,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0c72e82_811d5dc5",
       "range": {
         "startLine": 5032,
         "startChar": 5,
@@ -357,6 +645,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "418e4b5f_14d4f195",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2998,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0ccd15df_5362c91b",
+      "range": {
+        "startLine": 2998,
+        "startChar": 5,
+        "endLine": 2998,
+        "endChar": 23
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afa9267e_1fc47c1c",
@@ -370,6 +682,30 @@
       "writtenOn": "2023-06-02T16:58:01Z",
       "side": 1,
       "message": "High-level comment: in particular considering the large number of helper definitions (constants, externs, ...), how would you feel about giving the generic wrapper its own .tq file? I don\u0027t feel strongly about it either way, I just think that this wrapper is (1) large enough and (2) special enough that we don\u0027t gain much by throwing it in with all the other (typically _much_ smaller) Wasm Torque builtins.",
+      "range": {
+        "startLine": 1381,
+        "startChar": 0,
+        "endLine": 1381,
+        "endChar": 6
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7fb7dc_f93266dc",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done. To help with reviewing I first moved the wrapper into its own file in one PS, without any changes. The comments below then get addressed in the next PS.",
+      "parentUuid": "afa9267e_1fc47c1c",
       "range": {
         "startLine": 1381,
         "startChar": 0,
@@ -403,6 +739,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d42354ca_e8f20b18",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfebf8b5_580f01b0",
+      "range": {
+        "startLine": 1386,
+        "startChar": 2,
+        "endLine": 1386,
+        "endChar": 36
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "309968ea_d92b00f5",
@@ -416,6 +776,30 @@
       "writtenOn": "2023-06-02T16:58:01Z",
       "side": 1,
       "message": "You don\u0027t need this, see comment where it\u0027s used.",
+      "range": {
+        "startLine": 1396,
+        "startChar": 6,
+        "endLine": 1396,
+        "endChar": 27
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d680a580_a27a810b",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "309968ea_d92b00f5",
       "range": {
         "startLine": 1396,
         "startChar": 6,
@@ -472,6 +856,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3038769c_33f92452",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b38a245_916e5b96",
+      "range": {
+        "startLine": 1513,
+        "startChar": 6,
+        "endLine": 1513,
+        "endChar": 17
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39c8a2fd_e90b3212",
@@ -485,6 +893,30 @@
       "writtenOn": "2023-06-02T16:58:01Z",
       "side": 1,
       "message": "why not simply: `this.nextFPReg +\u003d 8;`? Or `... +\u003d %SizeOf(float64)` if you prefer.\nAgain below (1660-1664).",
+      "range": {
+        "startLine": 1646,
+        "startChar": 6,
+        "endLine": 1650,
+        "endChar": 7
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "893c4eed_29bbe495",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1650,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39c8a2fd_e90b3212",
       "range": {
         "startLine": 1646,
         "startChar": 6,
@@ -518,6 +950,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fc1216e_2133acf2",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1709,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc30feaa_85973671",
+      "range": {
+        "startLine": 1706,
+        "startChar": 2,
+        "endLine": 1709,
+        "endChar": 13
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37f71348_4890441b",
@@ -531,6 +987,30 @@
       "writtenOn": "2023-06-02T16:58:01Z",
       "side": 1,
       "message": "nit: superfluous word",
+      "range": {
+        "startLine": 1712,
+        "startChar": 71,
+        "endLine": 1712,
+        "endChar": 74
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0072fae9_cc2f9892",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1712,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37f71348_4890441b",
       "range": {
         "startLine": 1712,
         "startChar": 71,
@@ -564,6 +1044,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b51326_353e23fc",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "stale comment, sorry.",
+      "parentUuid": "02acdfb6_3d918089",
+      "range": {
+        "startLine": 1730,
+        "startChar": 2,
+        "endLine": 1730,
+        "endChar": 12
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cceb8aec_419bc419",
@@ -577,6 +1081,30 @@
       "writtenOn": "2023-06-02T16:58:01Z",
       "side": 1,
       "message": "To maintain alignment of `nextFPReg`, this relies on `kNumGPRegisterParams` to be an even number on 32-bit platforms, right? That doesn\u0027t seem to be the case on ppc32 and riscv32. Maybe add an assert, or round up to the next multiple of 2 to be robust? For the latter, `x \u003d (x + 1) \u0026 (~1)` should do the trick, or `x +\u003d (x \u0026 1)`.",
+      "range": {
+        "startLine": 1732,
+        "startChar": 27,
+        "endLine": 1732,
+        "endChar": 51
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd0f23e_5f5212d9",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cceb8aec_419bc419",
       "range": {
         "startLine": 1732,
         "startChar": 27,
@@ -610,6 +1138,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95cd4350_4858c56c",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1820,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f594157c_f119c6e9",
+      "range": {
+        "startLine": 1820,
+        "startChar": 22,
+        "endLine": 1820,
+        "endChar": 43
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f5637d6_b400ce11",
@@ -623,6 +1175,30 @@
       "writtenOn": "2023-06-02T16:58:01Z",
       "side": 1,
       "message": "`18`, according to line 1843?",
+      "range": {
+        "startLine": 1839,
+        "startChar": 67,
+        "endLine": 1839,
+        "endChar": 69
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42e0efd5_00369d72",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f5637d6_b400ce11",
       "range": {
         "startLine": 1839,
         "startChar": 67,
@@ -656,6 +1232,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b67f966_1ab12104",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "I changed it to `%SizeOf\u003cfloat64\u003e` now.",
+      "parentUuid": "5f2d96e5_eefbc25b",
+      "range": {
+        "startLine": 1847,
+        "startChar": 55,
+        "endLine": 1847,
+        "endChar": 72
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd31d4f9_7d0e501c",
@@ -669,6 +1269,30 @@
       "writtenOn": "2023-06-02T16:58:01Z",
       "side": 1,
       "message": "nit: `segments are`",
+      "range": {
+        "startLine": 1857,
+        "startChar": 20,
+        "endLine": 1857,
+        "endChar": 32
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "321b1efa_234c0cc9",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1857,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd31d4f9_7d0e501c",
       "range": {
         "startLine": 1857,
         "startChar": 20,
@@ -702,6 +1326,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a63095_3b9efdf1",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0920db63_d224e63a",
+      "range": {
+        "startLine": 1858,
+        "startChar": 63,
+        "endLine": 1860,
+        "endChar": 42
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7b8bb5c_65281955",
@@ -715,6 +1363,30 @@
       "writtenOn": "2023-06-02T16:58:01Z",
       "side": 1,
       "message": "Looking at where this is used, I guess you meant `%SizeOf(float64)` or simply `8`.\n(That would also explain why you didn\u0027t reuse `kSlotSize` in line 1864, where using `SizeOf\u003cintptr\u003e` is indeed appropriate.)",
+      "range": {
+        "startLine": 1862,
+        "startChar": 30,
+        "endLine": 1862,
+        "endChar": 47
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "774643e0_2c2d4b17",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1862,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Thanks for noticing this! Done.",
+      "parentUuid": "c7b8bb5c_65281955",
       "range": {
         "startLine": 1862,
         "startChar": 30,
@@ -748,6 +1420,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ae2c1e_42f2b28d",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Why? Do you mean for alignment? I don\u0027t think we have to adjust the buffer size for this, as we allocate the buffer bigger anyways already. But I did adjust the offsets in the buffer so that float64 values are aligned now.",
+      "parentUuid": "4310558f_9527bc67",
+      "range": {
+        "startLine": 1864,
+        "startChar": 8,
+        "endLine": 1864,
+        "endChar": 32
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2efc40c_464f267a",
@@ -761,6 +1457,30 @@
       "writtenOn": "2023-06-02T16:58:01Z",
       "side": 1,
       "message": "This is surprising, float registers are bigger than `%SizeOf\u003cintptr\u003e` on 32-bit platforms.",
+      "range": {
+        "startLine": 1865,
+        "startChar": 35,
+        "endLine": 1865,
+        "endChar": 44
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab9cf289_3da7325f",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2efc40c_464f267a",
       "range": {
         "startLine": 1865,
         "startChar": 35,
@@ -794,6 +1514,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a0f3036_1fb64edc",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5edb6811_f3336fba",
+      "range": {
+        "startLine": 1866,
+        "startChar": 38,
+        "endLine": 1866,
+        "endChar": 47
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34bea3ef_b26feb37",
@@ -807,6 +1551,30 @@
       "writtenOn": "2023-06-02T16:58:01Z",
       "side": 1,
       "message": "`++`",
+      "range": {
+        "startLine": 1876,
+        "startChar": 42,
+        "endLine": 1876,
+        "endChar": 50
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf37b5e4_d4b3b588",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34bea3ef_b26feb37",
       "range": {
         "startLine": 1876,
         "startChar": 42,
@@ -840,6 +1608,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "918df574_c532e3bb",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18b4b4c9_ad097c33",
+      "range": {
+        "startLine": 1916,
+        "startChar": 19,
+        "endLine": 1916,
+        "endChar": 39
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57358e50_6e0fd5d1",
@@ -853,6 +1645,30 @@
       "writtenOn": "2023-06-02T16:58:01Z",
       "side": 1,
       "message": "nit: why isn\u0027t this the same `for`-loop header as line 1876?",
+      "range": {
+        "startLine": 1926,
+        "startChar": 4,
+        "endLine": 1926,
+        "endChar": 28
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1fcd17f_c348ada0",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1926,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "See the comment above the while loop.",
+      "parentUuid": "57358e50_6e0fd5d1",
       "range": {
         "startLine": 1926,
         "startChar": 4,
@@ -886,6 +1702,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "648d44f0_cc84cbbd",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1930,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03fd36bf_016b361e",
+      "range": {
+        "startLine": 1930,
+        "startChar": 9,
+        "endLine": 1930,
+        "endChar": 17
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ad03514_f55c0b87",
@@ -899,6 +1739,30 @@
       "writtenOn": "2023-06-02T16:58:01Z",
       "side": 1,
       "message": "While I don\u0027t see this value changing any time soon, I\u0027d like some sort of safeguard that it matches `ValueType::kKindBits`. Please either import that constant, or assert that it has the same value. (Similar for the size of the bitmask.)",
+      "range": {
+        "startLine": 1936,
+        "startChar": 37,
+        "endLine": 1936,
+        "endChar": 38
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61fb2256_3566dcb9",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1936,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ad03514_f55c0b87",
       "range": {
         "startLine": 1936,
         "startChar": 37,
@@ -932,6 +1796,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb4e1962_7153b621",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d278807_b079a5a4",
+      "range": {
+        "startLine": 1954,
+        "startChar": 14,
+        "endLine": 1954,
+        "endChar": 53
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a286cb3c_0d9975d4",
@@ -945,6 +1833,30 @@
       "writtenOn": "2023-06-02T16:58:01Z",
       "side": 1,
       "message": "`const callTarget \u003d internal.call_target_ptr` will do the right thing, and then you don\u0027t need line 1396. (See line 576 for precedent.)\n\n(We could consider building similar infrastructure for `WasmExternalFunctionData.sig`, which might even be easier than it was done in the past by using `LoadExternalPointerFromObject` in base.tq, but this CL is big enough so let\u0027s postpone any optional cleanups.)",
+      "range": {
+        "startLine": 1972,
+        "startChar": 2,
+        "endLine": 1974,
+        "endChar": 62
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "063f8a77_a630b5b7",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1974,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done.\n\nI added a TODO for the signature.",
+      "parentUuid": "a286cb3c_0d9975d4",
       "range": {
         "startLine": 1972,
         "startChar": 2,
@@ -978,6 +1890,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f16c376_21d19d25",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 1977,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "905ab569_5438b070",
+      "range": {
+        "startLine": 1977,
+        "startChar": 31,
+        "endLine": 1977,
+        "endChar": 33
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffbfc77b_d31cbfdc",
@@ -991,6 +1927,30 @@
       "writtenOn": "2023-06-05T11:11:21Z",
       "side": 1,
       "message": "nit: `generate`",
+      "range": {
+        "startLine": 2003,
+        "startChar": 53,
+        "endLine": 2003,
+        "endChar": 62
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a526e63_6be80a57",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 2003,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffbfc77b_d31cbfdc",
       "range": {
         "startLine": 2003,
         "startChar": 53,
@@ -1024,6 +1984,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "952643ea_446a1d16",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 2015,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b49b5e67_0375dad1",
+      "range": {
+        "startLine": 2015,
+        "startChar": 18,
+        "endLine": 2015,
+        "endChar": 26
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad3705d5_551375a9",
@@ -1037,6 +2021,30 @@
       "writtenOn": "2023-06-05T11:11:21Z",
       "side": 1,
       "message": "Here too (and in the next line as well), please ensure via assert or import that these constants match the definitions in `value-type.h`.",
+      "range": {
+        "startLine": 2021,
+        "startChar": 30,
+        "endLine": 2021,
+        "endChar": 34
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aef7e4c_e20467f5",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 2021,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad3705d5_551375a9",
       "range": {
         "startLine": 2021,
         "startChar": 30,
@@ -1093,6 +2101,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1f763ab_c43e66b5",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 2031,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94c8ae14_76daff1e",
+      "range": {
+        "startLine": 2031,
+        "startChar": 20,
+        "endLine": 2031,
+        "endChar": 45
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e56b663_ac507063",
@@ -1106,6 +2138,30 @@
       "writtenOn": "2023-06-05T11:11:21Z",
       "side": 1,
       "message": "Unless I\u0027m missing something, this condition is wholly subsumed by the next (line 2041), so you can just drop it.",
+      "range": {
+        "startLine": 2038,
+        "startChar": 4,
+        "endLine": 2040,
+        "endChar": 5
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96c1d957_f15c107a",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 2040,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e56b663_ac507063",
       "range": {
         "startLine": 2038,
         "startChar": 4,
@@ -1139,6 +2195,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd2172d2_d0766854",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 2049,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "124fc3fd_628334e7",
+      "range": {
+        "startLine": 2049,
+        "startChar": 20,
+        "endLine": 2049,
+        "endChar": 45
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46e1c5d5_7d3bae2a",
@@ -1152,6 +2232,30 @@
       "writtenOn": "2023-06-05T11:11:21Z",
       "side": 1,
       "message": "nit: `for`-loop?",
+      "range": {
+        "startLine": 2128,
+        "startChar": 4,
+        "endLine": 2129,
+        "endChar": 44
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8179c29_c3a8be40",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 2129,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46e1c5d5_7d3bae2a",
       "range": {
         "startLine": 2128,
         "startChar": 4,
@@ -1185,6 +2289,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48d7b886_01bac460",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 2151,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b57f9bfe_6372e562",
+      "range": {
+        "startLine": 2151,
+        "startChar": 7,
+        "endLine": 2151,
+        "endChar": 15
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0601a0d9_3c5d51d5",
@@ -1198,6 +2326,30 @@
       "writtenOn": "2023-06-05T11:11:21Z",
       "side": 1,
       "message": "nit1: trailing punctuation (`.` or `:`).\nnit2: how about making this plural, and dropping the repetitions in lines 4149 and 4151?",
+      "range": {
+        "startLine": 4147,
+        "startChar": 5,
+        "endLine": 4147,
+        "endChar": 23
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "739206ec_11faaba2",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4147,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0601a0d9_3c5d51d5",
       "range": {
         "startLine": 4147,
         "startChar": 5,
@@ -1231,6 +2383,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "226b114b_a396da5f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4156,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "I cleaned that up. `params_start` isn\u0027t an incoming parameter anymore. I make it more clear now what\u0027s an incoming parameter.",
+      "parentUuid": "026c1eb9_629ef0ed",
+      "range": {
+        "startLine": 4155,
+        "startChar": 2,
+        "endLine": 4156,
+        "endChar": 22
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c88a80f_639c51c6",
@@ -1244,6 +2420,30 @@
       "writtenOn": "2023-06-05T11:11:21Z",
       "side": 1,
       "message": "nit: you can replace these two instructions with a single `leaq`.",
+      "range": {
+        "startLine": 4179,
+        "startChar": 5,
+        "endLine": 4181,
+        "endChar": 9
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ec8830a_d6ee10ed",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4181,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c88a80f_639c51c6",
       "range": {
         "startLine": 4179,
         "startChar": 5,
@@ -1277,6 +2477,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9738a611_536ade34",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4209,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3f2de19_294f3b9d",
+      "range": {
+        "startLine": 4209,
+        "startChar": 5,
+        "endLine": 4209,
+        "endChar": 22
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94aede16_fbea636c",
@@ -1290,6 +2514,30 @@
       "writtenOn": "2023-06-05T11:11:21Z",
       "side": 1,
       "message": "nit: `of the`?",
+      "range": {
+        "startLine": 4249,
+        "startChar": 24,
+        "endLine": 4249,
+        "endChar": 31
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d36e48c_ab6e9854",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4249,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94aede16_fbea636c",
       "range": {
         "startLine": 4249,
         "startChar": 24,
@@ -1323,6 +2571,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a365cefd_3d0d291f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4251,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43c16be3_74ea0f26",
+      "range": {
+        "startLine": 4251,
+        "startChar": 5,
+        "endLine": 4251,
+        "endChar": 22
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37b6093f_f7c8db25",
@@ -1336,6 +2608,30 @@
       "writtenOn": "2023-06-02T16:58:01Z",
       "side": 1,
       "message": "Here and on the other platforms: were there any particular constraints or considerations that led to this choice of register, or was it chosen by fair dice roll? A comment would be nice.",
+      "range": {
+        "startLine": 340,
+        "startChar": 23,
+        "endLine": 340,
+        "endChar": 25
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cac836d_e8fcc4b1",
+        "filename": "src/codegen/arm/interface-descriptors-arm-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37b6093f_f7c8db25",
       "range": {
         "startLine": 340,
         "startChar": 23,
@@ -1369,6 +2665,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "600f3398_388d90b4",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7873170_9c625129",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 46
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ed1117e_7157b39e",
@@ -1392,6 +2712,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaeb72a9_27d8d6a8",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ed1117e_7157b39e",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 16
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e2cf368_c1db7aa9",
@@ -1405,6 +2749,30 @@
       "writtenOn": "2023-06-02T16:58:01Z",
       "side": 1,
       "message": "Ha, at first I thought this was a bug, then I saw the comment in `function-compiler.cc`. Maybe repeat a summary of that here, e.g. `TODO(ahaas): Make the wrapper GC-safe, and enable it for 32-bit Smis.`?",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 33
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "147ca0df_17dbbd30",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e2cf368_c1db7aa9",
       "range": {
         "startLine": 169,
         "startChar": 4,
@@ -1484,6 +2852,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2a1c2c_59b87a7d",
+        "filename": "test/mjsunit/wasm/torque-wrapper.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34bd5359_a1844407",
+      "range": {
+        "startLine": 125,
+        "startChar": 6,
+        "endLine": 125,
+        "endChar": 17
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "580b8baa_4ca4277a",
@@ -1497,6 +2889,30 @@
       "writtenOn": "2023-06-02T16:58:01Z",
       "side": 1,
       "message": "Looking at how `map` is populated in lines 157/158, I don\u0027t see why these fixups would ever be necessary?",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 3
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b11332d9_9e831a28",
+        "filename": "test/mjsunit/wasm/torque-wrapper.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "I put the code behind an `if (debug)`.",
+      "parentUuid": "580b8baa_4ca4277a",
       "range": {
         "startLine": 164,
         "startChar": 2,
@@ -1530,6 +2946,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f9af06_1b61572c",
+        "filename": "test/mjsunit/wasm/torque-wrapper.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "959d2b61_d8a10391",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 185,
+        "endChar": 18
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe03b04b_5a4202e9",
@@ -1543,6 +2983,30 @@
       "writtenOn": "2023-06-02T16:58:01Z",
       "side": 1,
       "message": "It would be fun to exercise some \"interesting\" values:\n- negative values\n- values outside Smi range (but inside i32 range)\n- values outside i32 range. That will need changes to `GetParam`, specifically `BigInt(Math.trunc(value))` instead of `...|0`.\n\n(We can always add that later though; in that case a `TODO` would be nice.)",
+      "range": {
+        "startLine": 211,
+        "startChar": 34,
+        "endLine": 211,
+        "endChar": 43
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2cd824b_2bc82201",
+        "filename": "test/mjsunit/wasm/torque-wrapper.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe03b04b_5a4202e9",
       "range": {
         "startLine": 211,
         "startChar": 34,
@@ -1589,6 +3053,30 @@
       "writtenOn": "2023-06-06T15:19:59Z",
       "side": 1,
       "message": "+1",
+      "parentUuid": "baa2d738_b870d143",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 31
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7283155c_1c301d1a",
+        "filename": "test/mjsunit/wasm/torque-wrapper.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "baa2d738_b870d143",
       "range": {
         "startLine": 233,

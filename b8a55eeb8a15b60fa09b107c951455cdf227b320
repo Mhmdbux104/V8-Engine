@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c870777e_0bce74bf",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4874,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a511694_e5f5683b",
+      "revId": "b8a55eeb8a15b60fa09b107c951455cdf227b320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a80c1d2_261b3293",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd60c5c2_2fc8d86c",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4943,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a80c1d2_261b3293",
+      "revId": "b8a55eeb8a15b60fa09b107c951455cdf227b320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bffb204f_0b0e866e",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-06-05T12:01:58Z",
       "side": 1,
       "message": "nit: You don\u0027t need to specify `lr` here, it\u0027s implicit",
+      "revId": "b8a55eeb8a15b60fa09b107c951455cdf227b320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed8d647_f48ae0ee",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 5043,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-09T11:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bffb204f_0b0e866e",
       "revId": "b8a55eeb8a15b60fa09b107c951455cdf227b320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
