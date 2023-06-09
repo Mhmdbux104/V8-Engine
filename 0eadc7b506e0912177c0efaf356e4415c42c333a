@@ -16,6 +16,29 @@
       "message": "+mlippautz@ for src/heap/",
       "revId": "0eadc7b506e0912177c0efaf356e4415c42c333a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd5c033_41cecdcb",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-09T06:52:31Z",
+      "side": 1,
+      "message": "Can we replace the `CodeObjectRegistry` with the state we have in `ThreadIsolation`? I think they should have the same information (objects on jited pages).\n\nMaybe this would mean that parts of `ThreadIsolate` are in use everywhere?",
+      "range": {
+        "startLine": 776,
+        "startChar": 23,
+        "endLine": 776,
+        "endChar": 63
+      },
+      "revId": "0eadc7b506e0912177c0efaf356e4415c42c333a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
