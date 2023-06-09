@@ -185,6 +185,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6feb8d3c_82dac79e",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-06-09T10:31:10Z",
+      "side": 1,
+      "message": "Additionally, as we don\u0027t need `bool` and `double` values yet, I can remove them.",
+      "parentUuid": "d2578cff_8b163fbf",
+      "range": {
+        "startLine": 282,
+        "startChar": 6,
+        "endLine": 283,
+        "endChar": 30
+      },
+      "revId": "b0b0571b14467fa34a6ff533991a2381e823d7df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2170451b_43193c17",
         "filename": "src/inspector/v8-debugger.h",
         "patchSetId": 12
