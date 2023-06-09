@@ -16,6 +16,23 @@
       "message": "Thanks for the review!",
       "revId": "623b641abf16fed1366b35e2d79138a15e78671c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b0166c_5afe4bab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1317674
+      },
+      "writtenOn": "2023-06-09T15:32:59Z",
+      "side": 1,
+      "message": "bikineev@ - comments have been addressed, does this LGTY?",
+      "revId": "623b641abf16fed1366b35e2d79138a15e78671c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
