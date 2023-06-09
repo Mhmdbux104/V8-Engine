@@ -83,6 +83,17 @@ declare_args() {
   # Sets -dENABLE_HUGEPAGE
   v8_enable_hugepage = false
 
+  # Sets -dV8_MARK_PAGES_AS_DONTFORK.
+  #
+  # For embedders which perform fork/exec on Linux systems (like Node.js), it's
+  # useful for performance to mark the pages that V8 allocates as
+  # MADV_DONTFORK. V8 can allocate a lot of pages for its heap. Without this
+  # flag set, the Linux kernel spends a long time unnecessarily manipulating
+  # these page mappings on fork and exec.
+  #
+  # See v8:7381 for more details.
+  v8_mark_pages_as_dontfork = false
+
   # Sets -dENABLE_HANDLE_ZAPPING.
   v8_enable_handle_zapping = is_asan || is_debug
 
@@ -990,6 +1001,9 @@ config("features") {
   }
   if (v8_enable_hugepage) {
     defines += [ "ENABLE_HUGEPAGE" ]
+  }
+  if (v8_mark_pages_as_dontfork) {
+    defines += [ "V8_MARK_PAGES_AS_DONTFORK" ]
   }
   if (v8_enable_object_print) {
     defines += [ "OBJECT_PRINT" ]
