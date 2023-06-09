@@ -16,6 +16,23 @@
       "message": "Fixed merge conflict, PTAL",
       "revId": "0fe70a9c913b90f14d70fff50cf96cb863919aa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df9f5de4_56af960d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001250
+      },
+      "writtenOn": "2023-06-09T19:26:13Z",
+      "side": 1,
+      "message": "lgtm, but no permissions to vote.",
+      "revId": "0fe70a9c913b90f14d70fff50cf96cb863919aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
