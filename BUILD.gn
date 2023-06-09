@@ -83,6 +83,9 @@ declare_args() {
   # Sets -dENABLE_HUGEPAGE
   v8_enable_hugepage = false
 
+  # Sets -dV8_MADVISE_DONTFORK
+  v8_madvise_dontfork = false
+
   # Sets -dENABLE_HANDLE_ZAPPING.
   v8_enable_handle_zapping = is_asan || is_debug
 
@@ -990,6 +993,9 @@ config("features") {
   }
   if (v8_enable_hugepage) {
     defines += [ "ENABLE_HUGEPAGE" ]
+  }
+  if (v8_madvise_dontfork) {
+    defines += [ "V8_MADVISE_DONTFORK" ]
   }
   if (v8_enable_object_print) {
     defines += [ "OBJECT_PRINT" ]
