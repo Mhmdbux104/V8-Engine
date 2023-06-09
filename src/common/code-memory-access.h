@@ -87,9 +87,12 @@ class V8_EXPORT ThreadIsolation {
 
   // Register a new JIT region and make it exectuable. Should only be called if
   // Enabled() is true.
-  static bool RegisterJitPageAndMakeExecutable(Address address, size_t size);
+  V8_NODISCARD static bool RegisterJitPageAndSetPermission(
+      Address address, size_t size, PageAllocator::Permission permission);
   // Unregister a JIT region that is about to be unmpapped.
-  static void UnregisterJitPage(Address address);
+  static void UnregisterJitPage(Address address, size_t size);
+  // Make a page executable. Needs to be registered first.
+  V8_NODISCARD static bool MakeExecutable(Address address, size_t size);
 
   // Track individual allocations. The caller needs to hold an rwx write scope.
   static void RegisterInstructionStreamAllocation(Address addr, size_t size);
@@ -143,25 +146,31 @@ class V8_EXPORT ThreadIsolation {
   // will guard it against concurrent access.
   class JitPageReference {
    public:
-    explicit JitPageReference(JitPage* page);
+    explicit JitPageReference(class JitPage* page, Address address);
     JitPageReference(JitPageReference&&) V8_NOEXCEPT = default;
     JitPageReference(const JitPageReference&) = delete;
     JitPageReference& operator=(const JitPageReference&) = delete;
 
+    base::Address Address() const { return address_; }
     size_t Size() const;
-    void RegisterAllocation(Address addr, size_t size);
-    void UnregisterAllocationsExcept(const std::vector<Address>& addr);
+    base::Address End() const { return Address() + Size(); }
+    void RegisterAllocation(base::Address addr, size_t size);
+    void UnregisterAllocationsExcept(const std::vector<base::Address>& addr);
     bool Empty() const;
+    void Shrink(JitPageReference& tail);
+    void Expand(size_t offset);
+    void Merge(JitPageReference& next);
+    class JitPage* JitPage() { return jit_page_; }
 
    private:
     base::MutexGuard page_lock_;
-    JitPage* jit_page_;
+    class JitPage* jit_page_;
+    base::Address address_;
   };
 
   class JitPage {
    public:
-    explicit JitPage(Address address, size_t size)
-        : address_(address), size_(size) {}
+    explicit JitPage(size_t size) : size_(size) {}
     ~JitPage();
 
    private:
@@ -170,11 +179,9 @@ class V8_EXPORT ThreadIsolation {
                      StlAllocator<std::pair<const Address, JitAllocation>>>
         AllocationMap;
     AllocationMap allocations_;
-    Address address_;
     size_t size_;
 
     friend class JitPageReference;
-    friend void ThreadIsolation::UnregisterJitPage(Address address);
   };
 
  private:
@@ -227,8 +234,10 @@ class V8_EXPORT ThreadIsolation {
 
   static void RegisterJitAllocation(Address page, Address obj, size_t size);
 
-  // The caller needs to hold a lock of the jit_pages_mutex_.
+  // The caller needs to hold a lock of the jit_pages_mutex_
   static JitPageReference LookupJitPageLocked(Address page);
+  static JitPageReference LookupJitPageForRangeLocked(Address addr,
+                                                      size_t size);
 
   template <class T>
   friend struct StlAllocator;
