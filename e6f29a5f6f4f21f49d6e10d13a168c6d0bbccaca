@@ -16,6 +16,23 @@
       "message": "PTAL, this should be a no-op refactoring but I extracted it out of another CL so lmk if I missed something.",
       "revId": "e6f29a5f6f4f21f49d6e10d13a168c6d0bbccaca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cabf47f_55e65501",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-06-09T08:23:32Z",
+      "side": 1,
+      "message": "Yay, less duplication! 😊",
+      "revId": "e6f29a5f6f4f21f49d6e10d13a168c6d0bbccaca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
