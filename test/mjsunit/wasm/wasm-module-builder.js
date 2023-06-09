@@ -914,6 +914,29 @@ let kExprI32x4TruncSatF64x2UZero = 0xfd;
 let kExprF64x2ConvertLowI32x4S = 0xfe;
 let kExprF64x2ConvertLowI32x4U = 0xff;
 
+// Relaxed SIMD.
+let kExprF32x4RelaxedMin = wasmSignedLeb(0x10d);
+let kI8x16RelaxedSwizzle = wasmSignedLeb(0x100);
+let kI32x4RelaxedTruncF32x4S = wasmSignedLeb(0x101);
+let kI32x4RelaxedTruncF32x4U = wasmSignedLeb(0x102);
+let kI32x4RelaxedTruncF64x2SZero = wasmSignedLeb(0x103);
+let kI32x4RelaxedTruncF64x2UZero = wasmSignedLeb(0x104);
+let kF32x4Qfma = wasmSignedLeb(0x105);
+let kF32x4Qfms = wasmSignedLeb(0x106);
+let kF64x2Qfma = wasmSignedLeb(0x107);
+let kF64x2Qfms = wasmSignedLeb(0x108);
+let kI8x16RelaxedLaneSelect = wasmSignedLeb(0x109);
+let kI16x8RelaxedLaneSelect = wasmSignedLeb(0x10a);
+let kI32x4RelaxedLaneSelect = wasmSignedLeb(0x10b);
+let kI64x2RelaxedLaneSelect = wasmSignedLeb(0x10c);
+let kF32x4RelaxedMin = wasmSignedLeb(0x10d);
+let kF32x4RelaxedMax = wasmSignedLeb(0x10e);
+let kF64x2RelaxedMin = wasmSignedLeb(0x10f);
+let kF64x2RelaxedMax = wasmSignedLeb(0x110);
+let kI16x8RelaxedQ15MulRS = wasmSignedLeb(0x111);
+let kI16x8DotI8x16I7x16S = wasmSignedLeb(0x112);
+let kI32x4DotI8x16I7x16AddS = wasmSignedLeb(0x113);
+
 // Compilation hint constants.
 let kCompilationHintStrategyDefault = 0x00;
 let kCompilationHintStrategyLazy = 0x01;
