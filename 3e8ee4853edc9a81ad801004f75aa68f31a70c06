@@ -86,6 +86,24 @@
       "parentUuid": "b236ed88_62d68f1f",
       "revId": "3e8ee4853edc9a81ad801004f75aa68f31a70c06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3140a2b4_afa59e55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-09T09:36:52Z",
+      "side": 1,
+      "message": "In case platform-dependent code is modified we\u0027d want the changes to be made for ia32/x64/arm/arm64, the other port\u0027s maintainers will take it from there.\n\nI\u0027d suggest to start with just x64 to discuss the details and then port it to ia32/arm/arm64 once it\u0027s ready.",
+      "parentUuid": "f1b73d6c_6a33da7f",
+      "revId": "3e8ee4853edc9a81ad801004f75aa68f31a70c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
