@@ -22,6 +22,30 @@
       },
       "revId": "5694d9d640cd84dae4498b74c66a10fe8ef4db89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bc7f8be_758b9d8e",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1580807
+      },
+      "writtenOn": "2023-06-09T16:42:07Z",
+      "side": 1,
+      "message": "Hm, I\u0027m not sure how I feel about \"v8_enable_private_mapping\" -- \"private\" to me suggests something with MAP_PRIVATE/MAP_SHARED.\n\nwdyt about \"v8_mark_pages_as_dontfork\"? \"mark\" feels a little wrong, but \"pages\" and \"dontfork\" feel descriptive to me\"",
+      "parentUuid": "1ac9b87e_d818d6c5",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 21
+      },
+      "revId": "5694d9d640cd84dae4498b74c66a10fe8ef4db89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
