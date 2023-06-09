@@ -340,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c0dfd85_f7a309bc",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4884,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2023-06-09T12:04:42Z",
+      "side": 1,
+      "message": "Indeed, `sp` cannot be used directly as a source of `str` on 64-bit Arm (it works for 32-bit bit though!). The reason is that the encoding of the SP register is shared with that of the zero register, so operands only accept one or the other, based on what\u0027s most common.",
+      "parentUuid": "e1dc3e14_7fa140aa",
+      "range": {
+        "startLine": 4884,
+        "startChar": 11,
+        "endLine": 4884,
+        "endChar": 18
+      },
+      "revId": "5d53d18a61eb4c6316f27a956f3b5b1ada2fa121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e21f650_ab815911",
