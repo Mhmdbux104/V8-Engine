@@ -689,23 +689,23 @@ V8_EXPORT_PRIVATE bool IsJSCompatibleSignature(const FunctionSig* sig);
   V(AtomicFence, 0xfe03, v_v, "atomic.fence", v_v)
 
 #define FOREACH_GC_OPCODE(V) /*              Force 80 columns               */ \
+  V(StructNew, 0xfb01, _, "struct.new")                                        \
+  V(StructNewDefault, 0xfb08, _, "struct.new_default")                         \
   V(StructGet, 0xfb03, _, "struct.get")                                        \
   V(StructGetS, 0xfb04, _, "struct.get_s")                                     \
   V(StructGetU, 0xfb05, _, "struct.get_u")                                     \
   V(StructSet, 0xfb06, _, "struct.set")                                        \
-  V(StructNew, 0xfb07, _, "struct.new")                                        \
-  V(StructNewDefault, 0xfb08, _, "struct.new_default")                         \
+  V(ArrayNew, 0xfb11, _, "array.new")                                          \
+  V(ArrayNewDefault, 0xfb12, _, "array.new_default")                           \
   V(ArrayGet, 0xfb13, _, "array.get")                                          \
   V(ArrayGetS, 0xfb14, _, "array.get_s")                                       \
   V(ArrayGetU, 0xfb15, _, "array.get_u")                                       \
   V(ArraySet, 0xfb16, _, "array.set")                                          \
+  V(ArrayLen, 0xfb17, _, "array.len")                                          \
   V(ArrayCopy, 0xfb18, _, "array.copy")                                        \
-  V(ArrayLen, 0xfb19, _, "array.len")                                          \
-  V(ArrayNewFixed, 0xfb1a, _, "array.new_fixed")                               \
-  V(ArrayNew, 0xfb1b, _, "array.new")                                          \
-  V(ArrayNewDefault, 0xfb1c, _, "array.new_default")                           \
-  V(ArrayNewData, 0xfb1d, _, "array.new_data")                                 \
-  V(ArrayNewElem, 0xfb1f, _, "array.new_elem")                                 \
+  V(ArrayNewFixed, 0xfb19, _, "array.new_fixed")                               \
+  V(ArrayNewData, 0xfb1b, _, "array.new_data")                                 \
+  V(ArrayNewElem, 0xfb1c, _, "array.new_elem")                                 \
   V(ArrayFill, 0xfb0f, _, "array.fill")                                        \
   V(ArrayInitData, 0xfb54, _, "array.init_data")                               \
   V(ArrayInitElem, 0xfb55, _, "array.init_elem")                               \
