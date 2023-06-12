@@ -16,6 +16,13 @@ function testOptimized(run, fctToOptimize) {
   }
   %OptimizeFunctionOnNextCall(fctToOptimize);
   run();
+  // assertOptimized() below calls OptimizationStatus in mjsunit.js which lazily
+  // initializes a JS function to check for optimization status. When this
+  // happens and minor mc is triggered, the already optimized function may be
+  // deopted due to "Insufficient type feedback".
+  // Calling %PrepareFunctionForOptimization seems to ensure that the feedback
+  // vector is kept alive.
+  %PrepareFunctionForOptimization(fctToOptimize);
   assertOptimized(fctToOptimize);
 }
 
