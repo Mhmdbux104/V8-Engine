@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93768bae_952c400f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-06-12T10:30:44Z",
+      "side": 1,
+      "message": "Hi, as discussed in https://bugs.chromium.org/p/v8/issues/detail?id\u003d13960#c6, I think this would still be useful for the embedder if the layout-dependent tracing enabling is still going to stay. PTAL, thanks!",
+      "revId": "dfedc0ec7f659bc76b91b3ad7f5fbe72fb18657f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
