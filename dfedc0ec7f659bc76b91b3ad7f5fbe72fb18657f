@@ -16,6 +16,29 @@
       "message": "Hi, as discussed in https://bugs.chromium.org/p/v8/issues/detail?id\u003d13960#c6, I think this would still be useful for the embedder if the layout-dependent tracing enabling is still going to stay. PTAL, thanks!",
       "revId": "dfedc0ec7f659bc76b91b3ad7f5fbe72fb18657f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "530c1c1c_6114d1ab",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-12T20:06:46Z",
+      "side": 1,
+      "message": "Just to be clear. The embedder can keep track of this information themselves, right?\n\nI don\u0027t have a strong reason to not expose this information, other than we eventually want to deprecate it anyways.",
+      "range": {
+        "startLine": 150,
+        "startChar": 31,
+        "endLine": 150,
+        "endChar": 49
+      },
+      "revId": "dfedc0ec7f659bc76b91b3ad7f5fbe72fb18657f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
