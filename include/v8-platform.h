@@ -42,6 +42,9 @@ enum class TaskPriority : uint8_t {
   kUserBlocking,
 };
 
+// Priorities for ForegroundTaskRunner's task queue.
+enum class TaskRunnerPriority : uint8_t { kDefault, kLowPriority };
+
 /**
  * A Task represents a unit of work.
  */
@@ -1043,9 +1046,14 @@ class Platform {
    * Returns a TaskRunner which can be used to post a task on the foreground.
    * The TaskRunner's NonNestableTasksEnabled() must be true. This function
    * should only be called from a foreground thread.
+   * TODO(chromium:1448758): Make non-virtual once embedders are migrated to
+   * GetForegroundTaskRunnerWithPriority().
    */
   virtual std::shared_ptr<v8::TaskRunner> GetForegroundTaskRunner(
-      Isolate* isolate) = 0;
+      Isolate* isolate) {
+    return GetForegroundTaskRunnerWithPriority(isolate,
+                                               TaskRunnerPriority::kDefault);
+  }
 
   /**
    * Schedules a task to be invoked on a worker thread.
@@ -1286,6 +1294,15 @@ class Platform {
   virtual void PostDelayedTaskOnWorkerThreadImpl(
       TaskPriority priority, std::unique_ptr<Task> task,
       double delay_in_seconds, const SourceLocation& location) {}
+
+  /**
+   * Returns a ForegroundTaskRunner with a specific priority.
+   * TODO(chromium:1448758): Make pure virtual once embedders implement it.
+   */
+  virtual std::shared_ptr<v8::TaskRunner> GetForegroundTaskRunnerWithPriority(
+      Isolate* isolate, TaskRunnerPriority priority) {
+    return nullptr;
+  }
 };
 
 }  // namespace v8
