@@ -16,6 +16,46 @@
       "message": "Matthias, PTAL.",
       "revId": "14dbdeff24629dbfcaa5985df3e7b284681f6a8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b31012a_162a8402",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-12T08:52:45Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "14dbdeff24629dbfcaa5985df3e7b284681f6a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "423ba34e_0d8f9511",
+        "filename": "test/mjsunit/wasm/exceptions-gc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-12T08:52:45Z",
+      "side": 1,
+      "message": "2023, the future is now! 😊",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "14dbdeff24629dbfcaa5985df3e7b284681f6a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
