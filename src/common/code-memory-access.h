@@ -100,6 +100,8 @@ class V8_EXPORT ThreadIsolation {
   static void RegisterWasmAllocation(Address addr, size_t size);
   static void UnregisterWasmAllocation(Address addr, size_t size);
 
+  static base::Optional<Address> JitAllocationContaining(Address inner_pointer);
+
   // For testing.
   static void UnregisterAllocationsInPageExcept(
       Address page, size_t page_size, const std::vector<Address>& keep);
@@ -119,7 +121,7 @@ class V8_EXPORT ThreadIsolation {
   // A std::allocator implementation that wraps the ThreadIsolated allocator.
   // This is needed to create STL containers backed by ThreadIsolated memory.
   template <class T>
-  struct StlAllocator {
+  struct StlAllocator : public std::allocator<T> {
     typedef T value_type;
 
     template <class Type>
@@ -127,12 +129,21 @@ class V8_EXPORT ThreadIsolation {
       typedef StlAllocator<Type> other;
     };
 
-    static value_type* allocate(size_t n) {
-      return reinterpret_cast<value_type*>(
-          ThreadIsolation::allocator()->Allocate(n * sizeof(value_type)));
+    value_type* allocate(size_t n) {
+      if (Enabled()) {
+        return reinterpret_cast<value_type*>(
+            ThreadIsolation::allocator()->Allocate(n * sizeof(value_type)));
+      } else {
+        return std::allocator<T>::allocate(n);
+      }
     }
-    static void deallocate(value_type* ptr, size_t n) {
-      ThreadIsolation::allocator()->Free(ptr);
+
+    void deallocate(value_type* ptr, size_t n) {
+      if (Enabled()) {
+        ThreadIsolation::allocator()->Free(ptr);
+      } else {
+        std::allocator<T>::deallocate(ptr, n);
+      }
     }
   };
 
@@ -163,6 +174,10 @@ class V8_EXPORT ThreadIsolation {
     void UnregisterAllocation(base::Address addr);
     void UnregisterAllocationsExcept(base::Address start, size_t size,
                                      const std::vector<base::Address>& addr);
+
+    base::Optional<base::Address> AllocationContaining(
+        base::Address inner_pointer);
+
     bool Empty() const;
     void Shrink(class JitPage* tail);
     void Expand(size_t offset);
