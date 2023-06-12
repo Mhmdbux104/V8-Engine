@@ -16,6 +16,24 @@
       "message": "Hi Igor \u0026 Marja,\n\nThis breaks Node.js\u0027 test: https://github.com/nodejs/node-v8/issues/250. The test verifies that it can generate stacktrace when no context is entered or the context is manually exited in an API call. With this patch, this assumption is broken when `ApiCallbackExitFrame::Summarize` tries to instantiate the function in `ApiCallbackExitFrame::GetFunction` with `isolate-\u003enative_context()`.\n\nWould you mind sharing any hints on what\u0027s the best course for Node.js to take action on this change? Thank you!",
       "revId": "7b42c0bfde1efbf03baf8a819671efdb3d09853f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aacbf64c_f7b37171",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-12T12:17:44Z",
+      "side": 1,
+      "message": "Hi Chengzhong,\n\nInteresting... I\u0027m not sure that these scenarios are actually valid from V8 point of view.\nAFAICT the `node::report::PrintJavaScriptErrorStack` is going to execute JS code (and there might even be a callback installed for formatting a stack trace: https://v8.dev/docs/stack-trace-api), so there must be an entered context and it must be the same one that was active when the Api callback was called, otherwise the JSFunction object will be instantiated for a wrong context and there might be other issues caused by context mismatch.\nGiven that for Api calls the JSFunction object has to be instantiated only for the purpose of the stack trace rendering we\u0027d like it to be done lazily.\n\nDo you know why does Node.js expects such a behaviour from V8 in general? What are the use cases?",
+      "parentUuid": "86c58db2_3bbcf1e6",
+      "revId": "7b42c0bfde1efbf03baf8a819671efdb3d09853f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
