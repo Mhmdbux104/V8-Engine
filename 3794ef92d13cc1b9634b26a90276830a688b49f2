@@ -39,6 +39,30 @@
       },
       "revId": "3794ef92d13cc1b9634b26a90276830a688b49f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f116fc8_4049e4d4",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-06-12T13:05:03Z",
+      "side": 1,
+      "message": "Done\n\nAnd while doing that, I noticed there\u0027s a bug in MapCompare::GenerateMapDeprecatedCheck, so fixed that too.",
+      "parentUuid": "093439b2_4c2b8482",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 8
+      },
+      "revId": "3794ef92d13cc1b9634b26a90276830a688b49f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
