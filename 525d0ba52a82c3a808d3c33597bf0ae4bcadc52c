@@ -16,6 +16,92 @@
       "message": "wdyt about making the code a bit shorter like this?\n\n(I couldn\u0027t show the shorter code would be faster though, but...)",
       "revId": "525d0ba52a82c3a808d3c33597bf0ae4bcadc52c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c6db6da_c9a076e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-12T13:10:42Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "525d0ba52a82c3a808d3c33597bf0ae4bcadc52c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a7293f_b03f58b2",
+        "filename": "src/maglev/maglev-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-12T13:10:42Z",
+      "side": 1,
+      "message": "this could also use std::any_of",
+      "range": {
+        "startLine": 614,
+        "startChar": 2,
+        "endLine": 614,
+        "endChar": 5
+      },
+      "revId": "525d0ba52a82c3a808d3c33597bf0ae4bcadc52c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abab8104_5f3d243d",
+        "filename": "src/maglev/maglev-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-12T13:10:42Z",
+      "side": 1,
+      "message": "you can probably call `AnyMapIsHeapNumber(base::VectorOf(access_info.maps()))` here.",
+      "range": {
+        "startLine": 616,
+        "startChar": 13,
+        "endLine": 616,
+        "endChar": 19
+      },
+      "revId": "525d0ba52a82c3a808d3c33597bf0ae4bcadc52c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c44b5ce_1bde71ff",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2020,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-12T13:10:42Z",
+      "side": 1,
+      "message": "instead of tracking this, consider changing the loop into an iterator one (between `access_infos-\u003ebegin()` and `end()`), and comparing against `end() - 1`, for consistency with the `if (it \u003d\u003d maps.end() - 1)` check above.\n\nMight also be worth extracting these checks to named booleans, e.g. `is_last_map`, `is_last_access_info`",
+      "range": {
+        "startLine": 2020,
+        "startChar": 14,
+        "endLine": 2020,
+        "endChar": 28
+      },
+      "revId": "525d0ba52a82c3a808d3c33597bf0ae4bcadc52c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
