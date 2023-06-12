@@ -56,6 +56,30 @@
       },
       "revId": "14dbdeff24629dbfcaa5985df3e7b284681f6a8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87243254_83268b6c",
+        "filename": "test/mjsunit/wasm/exceptions-gc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-12T09:26:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "423ba34e_0d8f9511",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "14dbdeff24629dbfcaa5985df3e7b284681f6a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
