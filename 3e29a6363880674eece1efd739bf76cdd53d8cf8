@@ -16,6 +16,23 @@
       "message": "Matthias, PTAL at the updated test and approve again.",
       "revId": "3e29a6363880674eece1efd739bf76cdd53d8cf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e359554d_0e5df5cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-12T14:59:36Z",
+      "side": 1,
+      "message": "LGTM, the changes in the test case make sense imo.",
+      "revId": "3e29a6363880674eece1efd739bf76cdd53d8cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
