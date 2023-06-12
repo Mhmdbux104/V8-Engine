@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "100d6a2d_7d74a2df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-06-12T11:03:06Z",
+      "side": 1,
+      "message": "Sorry for the late review. I think this is not the fully correct approach to this.\n\nI didn\u0027t have time to profile the deserialisation on it\u0027s own yet, but 450ms is indeed quite bad :/",
+      "revId": "423594aca6b6e093e96d3e7b0c37f43f75ee93e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d9f9dd_bfad054f",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-06-12T11:03:06Z",
+      "side": 1,
+      "message": "We have rather bad coverage for this (especially with custom flags).\n\nWith this change we\u0027re not initialised line ends with a bunch of debug flags, which I think is not be correct. Since we don\u0027t want to allocate line-ends for scripts in many places (since we assume that no GC happens there)",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 64
+      },
+      "revId": "423594aca6b6e093e96d3e7b0c37f43f75ee93e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86413c5c_94f52870",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-06-12T11:03:06Z",
+      "side": 1,
+      "message": "You can drop the second part here as `v8_flags.log_function_events` implies `log_code_creation` [1] (feel free to add a DCHECK for this here for documentation)\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/isolate.cc;l\u003d4814?q\u003dNeedsSourcePositions%20-path:(%5E%7C%2F)gen",
+      "range": {
+        "startLine": 353,
+        "startChar": 28,
+        "endLine": 353,
+        "endChar": 57
+      },
+      "revId": "423594aca6b6e093e96d3e7b0c37f43f75ee93e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "150c1a93_b38ae071",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-06-12T11:03:06Z",
+      "side": 1,
+      "message": "This is not needed, see comment above.",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 33
+      },
+      "revId": "423594aca6b6e093e96d3e7b0c37f43f75ee93e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
