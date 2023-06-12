@@ -1983,10 +1983,18 @@ void EmitPolymorphicAccesses(MaglevAssembler* masm, NodeT* node,
   Label done;
   Label is_number;
 
-  Condition is_smi = __ CheckSmi(object);
-  __ JumpIf(is_smi, &is_number);
-  __ LoadMap(object_map, object);
+  bool any_access_info_has_heap_number_map =
+      AnyMapIsHeapNumber(node->access_infos());
 
+  Condition is_smi = __ CheckSmi(object);
+  if (any_access_info_has_heap_number_map) {
+    __ JumpIf(is_smi, &is_number);
+  } else {
+    __ EmitEagerDeoptIf(is_smi, DeoptimizeReason::kWrongMap, node);
+  }
+
+  __ LoadMap(object_map, object);
+  size_t access_info_ix = 0;
   for (const PolymorphicAccessInfo& access_info : node->access_infos()) {
     Label next;
     Label map_found;
@@ -2007,8 +2015,14 @@ void EmitPolymorphicAccesses(MaglevAssembler* masm, NodeT* node,
           __ CompareTagged(object_map, it->object());
         }
         if (it == maps.end() - 1) {
-          __ JumpIf(kNotEqual, &next);
-          // Fallthrough... to map_found.
+          // If this is the last map of the last accessinfo, emit a deopt if not
+          // equal.
+          if (access_info_ix == node->access_infos().size() - 1) {
+            __ EmitEagerDeoptIfNotEqual(DeoptimizeReason::kWrongMap, node);
+          } else {
+            __ JumpIf(kNotEqual, &next);
+            // Fallthrough... to map_found.
+          }
         } else {
           __ JumpIf(kEqual, &map_found);
         }
@@ -2024,16 +2038,9 @@ void EmitPolymorphicAccesses(MaglevAssembler* masm, NodeT* node,
     __ Jump(&done);
 
     __ bind(&next);
+    ++access_info_ix;
   }
-
-  // A HeapNumberMap was not found, we should eager deopt here in case of a
-  // number.
-  if (!is_number.is_bound()) {
-    __ bind(&is_number);
-  }
-
-  // No map matched!
-  __ EmitEagerDeopt(node, DeoptimizeReason::kWrongMap);
+  DCHECK_EQ(is_number.is_bound(), any_access_info_has_heap_number_map);
   __ bind(&done);
 }
 

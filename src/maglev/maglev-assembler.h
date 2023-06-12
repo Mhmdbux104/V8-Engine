@@ -610,6 +610,18 @@ inline bool AnyMapIsHeapNumber(
   });
 }
 
+inline bool AnyMapIsHeapNumber(ZoneVector<PolymorphicAccessInfo> access_infos) {
+  for (const PolymorphicAccessInfo& access_info : access_infos) {
+    auto& maps = access_info.maps();
+    if (std::any_of(maps.begin(), maps.end(), [](compiler::MapRef map) {
+          return map.IsHeapNumberMap();
+        })) {
+      return true;
+    }
+  }
+  return false;
+}
+
 inline Condition ToCondition(AssertCondition cond) {
   switch (cond) {
 #define CASE(Name)               \
