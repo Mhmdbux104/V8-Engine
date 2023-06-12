@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a721535_1d12f58e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-12T12:27:26Z",
+      "side": 1,
+      "message": "Pretty mechanical changes to prepare for the instruction selector CLs.\nPTAL, thanks.",
+      "revId": "722075459b327f4594911d03beddd68861e4b39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
