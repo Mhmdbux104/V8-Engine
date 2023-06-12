@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "442a1d41_e5dd010d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6748,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-06-12T13:56:20Z",
+      "side": 1,
+      "message": "do we need to check for code_space / code_lo_space here?",
+      "range": {
+        "startLine": 6748,
+        "startChar": 23,
+        "endLine": 6748,
+        "endChar": 46
+      },
+      "revId": "fc8b410f9c48367d2268f8faeb043c0306d006bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
