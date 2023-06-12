@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "547e2e22_b8f97161",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584113
+      },
+      "writtenOn": "2023-06-12T04:29:14Z",
+      "side": 1,
+      "message": "We have set up reviewers according to the reviewer suggestions. Could you please review it if you can?\n\nI have modified wasm opcodes to follow the GC proposal.\nrefs: https://github.com/WebAssembly/gc/blob/main/proposals/gc/MVP.md#binary-format\n\nThank you\n\nTomomasa Matsunaga",
+      "revId": "1b1e7b552b07708a1cee30f346364125040ce95c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
