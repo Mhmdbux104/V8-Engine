@@ -350,13 +350,9 @@ void FinalizeDeserialization(Isolate* isolate,
   }
 
   bool needs_source_positions = isolate->NeedsSourcePositions();
-  if (!log_code_creation && !needs_source_positions) return;
+  if (!log_code_creation) return;
 
   Handle<Script> script(Script::cast(result->script()), isolate);
-  if (needs_source_positions) {
-    Script::InitLineEnds(isolate, script);
-  }
-
   Handle<String> name(script->name().IsString()
                           ? Tagged<String>::cast(script->name())
                           : ReadOnlyRoots(isolate).empty_string(),
@@ -367,6 +363,10 @@ void FinalizeDeserialization(Isolate* isolate,
         FunctionEvent("deserialize", script->id(),
                       timer.Elapsed().InMillisecondsF(),
                       result->StartPosition(), result->EndPosition(), *name));
+  }
+
+  if (needs_source_positions) {
+    Script::InitLineEnds(isolate, script);
   }
 
   SharedFunctionInfo::ScriptIterator iter(isolate, *script);
