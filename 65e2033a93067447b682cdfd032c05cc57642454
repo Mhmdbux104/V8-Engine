@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "63e39c56_6b02d7d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-12T10:03:27Z",
+      "side": 1,
+      "message": "Just `,`.",
+      "range": {
+        "startLine": 10,
+        "startChar": 21,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "65e2033a93067447b682cdfd032c05cc57642454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f95c4220_abd03de6",
@@ -14,6 +37,46 @@
       "writtenOn": "2023-06-12T08:50:08Z",
       "side": 1,
       "message": "Could you please help to review this patch?",
+      "revId": "65e2033a93067447b682cdfd032c05cc57642454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "033d5413_868447af",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2207,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-12T10:03:27Z",
+      "side": 1,
+      "message": "This would fix the issue but it seems like an overkill to me.\n1) What about other interesting properties if we ever extend the list?\n2) I think the right fix for classes with fast properties would be to add this check somewhere in this method: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/runtime/runtime-classes.cc;l\u003d315?q\u003dAddDescriptorsByTemplate\u0026ss\u003dchromium \nwith a `TODO(v8:5799): consider adding a ClassBoilerplate flag \"has_interesting_properties\"`.",
+      "range": {
+        "startLine": 2207,
+        "startChar": 8,
+        "endLine": 2207,
+        "endChar": 44
+      },
+      "revId": "65e2033a93067447b682cdfd032c05cc57642454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e79de9c7_2adf1b7a",
+        "filename": "test/mjsunit/regress/regress-1452254.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-12T10:03:27Z",
+      "side": 1,
+      "message": "Please add a regression test for classes with dictionary properties and same for static properties.\n\nPlease also add an object boilerplate case to the regression test (it should work now but just in case).",
       "revId": "65e2033a93067447b682cdfd032c05cc57642454",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
