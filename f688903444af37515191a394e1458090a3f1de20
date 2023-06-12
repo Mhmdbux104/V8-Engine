@@ -86,6 +86,24 @@
       "message": "LGTM!",
       "revId": "f688903444af37515191a394e1458090a3f1de20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c583e11_5667ae3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-12T09:44:11Z",
+      "side": 1,
+      "message": "I\u0027ll look into something like this in a followup.",
+      "parentUuid": "5065068b_bde6c261",
+      "revId": "f688903444af37515191a394e1458090a3f1de20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
