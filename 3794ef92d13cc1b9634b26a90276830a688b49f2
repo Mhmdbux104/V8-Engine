@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "3794ef92d13cc1b9634b26a90276830a688b49f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "093439b2_4c2b8482",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-12T12:55:39Z",
+      "side": 1,
+      "message": "Nit: you can use the macro `__` everywhere\n__ CompareTagged ...",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 8
+      },
+      "revId": "3794ef92d13cc1b9634b26a90276830a688b49f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
