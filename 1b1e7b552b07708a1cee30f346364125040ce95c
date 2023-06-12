@@ -50,6 +50,23 @@
       "message": "For opcode modifications, we usually work on the same timeline as the toolks updating Wasm opcodes to minimize disruption for the folks using experimental features. Was that already done in this case? +jkummerow is the right person to review this.",
       "revId": "1b1e7b552b07708a1cee30f346364125040ce95c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cffc0b1_1df11f0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-12T18:10:36Z",
+      "side": 1,
+      "message": "Thanks for trying to help. The opcodes understood by all current prototypes (engines and toolchains) are documented at https://bit.ly/3cWcm6Q.\n\nThis patch would break things.\n\nRest assured that we will update the opcodes as needed as the proposal gets finalized.",
+      "revId": "1b1e7b552b07708a1cee30f346364125040ce95c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
