@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c4c63a1_64f83ae6",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-06-12T13:41:44Z",
+      "side": 1,
+      "message": "Currently Isolate::NeedsSourcePositions() is implemented as follows:\n\nbool Isolate::NeedsSourcePositions() const {\n  return\n      // Static conditions.\n      v8_flags.trace_deopt || v8_flags.trace_turbo ||\n      v8_flags.trace_turbo_graph || v8_flags.turbo_profiling ||\n      v8_flags.print_maglev_code || v8_flags.perf_prof || v8_flags.log_maps ||\n      v8_flags.log_ic || v8_flags.log_function_events ||\n#if V8_ENABLE_WEBASSEMBLY\n      // TODO(mliedtke): We need the source positions of wasm trap nodes.\n      // All other positions are not needed. For wasm we do not have the source\n      // position in the FrameState as we only have one FrameState per inlined\n      // function which itself could have many trap instructions.\n      v8_flags.experimental_wasm_js_inlining ||\n#endif  // V8_ENABLE_WEBASSEMBLY\n      // Dynamic conditions; changing any of these conditions triggers source\n      // position collection for the entire heap\n      // (CollectSourcePositionsForAllBytecodeArrays).\n      is_profiling() || debug_-\u003eis_active() || v8_file_logger_-\u003eis_logging();\n}\n\nYou are right there there could be a number of debug flags that require source positions.\nOn the other hand, we have a regression in our perf tests in cases where all of the above v8_flags were not set, but we were attaching \"Web Test Framework\"-based perf testing tool that acts a debugger; the consequence is that here debug_-\u003eis_active() returns true.\nThe problem is that not always a debugging session really requires full source positions, which can be quite expensive to calculate.\nAnother example is ETW logging, where we only need to know the initial source line and column when we log a function, but not its full source positions data.\n\nWe would need a more granular way to determine when we really need to compute the source positions.",
+      "parentUuid": "e0d9f9dd_bfad054f",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 64
+      },
+      "revId": "423594aca6b6e093e96d3e7b0c37f43f75ee93e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86413c5c_94f52870",
         "filename": "src/snapshot/code-serializer.cc",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-12T11:03:06Z",
       "side": 1,
       "message": "You can drop the second part here as `v8_flags.log_function_events` implies `log_code_creation` [1] (feel free to add a DCHECK for this here for documentation)\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/isolate.cc;l\u003d4814?q\u003dNeedsSourcePositions%20-path:(%5E%7C%2F)gen",
+      "range": {
+        "startLine": 353,
+        "startChar": 28,
+        "endLine": 353,
+        "endChar": 57
+      },
+      "revId": "423594aca6b6e093e96d3e7b0c37f43f75ee93e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78d6cc2_c938ccf9",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-06-12T13:41:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86413c5c_94f52870",
       "range": {
         "startLine": 353,
         "startChar": 28,
@@ -77,6 +125,30 @@
       "writtenOn": "2023-06-12T11:03:06Z",
       "side": 1,
       "message": "This is not needed, see comment above.",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 33
+      },
+      "revId": "423594aca6b6e093e96d3e7b0c37f43f75ee93e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11c2133c_bbba07e4",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2023-06-12T13:41:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "150c1a93_b38ae071",
       "range": {
         "startLine": 368,
         "startChar": 0,
