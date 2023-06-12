@@ -1096,7 +1096,7 @@ bool ApiCallbackExitFrame::IsConstructor() const {
 
 void ApiCallbackExitFrame::set_target(HeapObject function) const {
   DCHECK(function.IsJSFunction() || function.IsFunctionTemplateInfo());
-  base::Memory<Address>(fp() + BuiltinExitFrameConstants::kTargetOffset) =
+  base::Memory<Address>(fp() + ApiCallbackExitFrameConstants::kTargetOffset) =
       function.ptr();
 }
 
