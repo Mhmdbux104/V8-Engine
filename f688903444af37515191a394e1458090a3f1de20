@@ -33,6 +33,24 @@
       "message": "The advantage of JumpTo was that we could clearly see when/where we inlined a function (and we even printed its name).\nWhat happens now? Can we still identify the inlined functions? What about the node ids? Do they suddenly refer to the parent graph?\nWould it make sense to add some dummy nodes that delimit/show the inlined nodes (and which function)? Or other mechanism that makes it easy to debug.",
       "revId": "f688903444af37515191a394e1458090a3f1de20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed8a0c7d_a46a6149",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-12T08:00:38Z",
+      "side": 1,
+      "message": "We already mix them up a bit due to branch fusion (a boolean value returned from an inlined function may be fused with a branch in the parent). With this change we do indeed mix them together harder (though node ids were always graph-global and inlining independent, so that\u0027s unchanged), so it is harder to see outside of --trace-maglev-graph-building.\n\nMaybe what we could do is add a mechanism to the graph labeller, to set the provenance of each node? Could even add source position information if we do that, make the graph labeller more into a debug info strucuture.",
+      "parentUuid": "05cc03c9_0f223098",
+      "revId": "f688903444af37515191a394e1458090a3f1de20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
