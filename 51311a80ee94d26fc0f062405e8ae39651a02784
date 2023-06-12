@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e4438fa_e9530807",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2023-06-12T08:35:34Z",
+      "side": 1,
+      "message": "I\u0027m unable to view the bug report, \u0027permission denied\u0027, is anyone able to grant me access?",
+      "revId": "51311a80ee94d26fc0f062405e8ae39651a02784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
