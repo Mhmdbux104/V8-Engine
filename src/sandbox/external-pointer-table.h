@@ -224,18 +224,75 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
     : public ExternalEntityTable<
           ExternalPointerTableEntry,
           kExternalPointerTableReservationSizeAfterAccountingForLSan> {
+  static_assert(kMaxExternalPointers == kMaxCapacity);
+
  public:
   // Size of an ExternalPointerTable, for layout computation in IsolateData.
-  static int constexpr kSize = 4 * kSystemPointerSize;
-  static_assert(kMaxExternalPointers == kMaxCapacity);
+  // Asserted to be equal to the actual size in external-pointer-table.cc.
+  static int constexpr kSize = 3 * kSystemPointerSize;
 
   ExternalPointerTable() = default;
   ExternalPointerTable(const ExternalPointerTable&) = delete;
   ExternalPointerTable& operator=(const ExternalPointerTable&) = delete;
 
-  // Initializes this external pointer table by reserving the backing memory
-  // and initializing the freelist.
+  struct Space
+      : public ExternalEntityTable<
+            ExternalPointerTableEntry,
+            kExternalPointerTableReservationSizeAfterAccountingForLSan>::Space {
+   public:
+    Space() : start_of_evacuation_area_(kNotCompactingMarker) {}
+
+    inline bool IsCompacting();
+
+    inline void StartCompacting(uint32_t start_of_evacuation_area);
+
+    inline void StopCompacting();
+
+    inline void AbortCompacting(uint32_t start_of_evacuation_area);
+
+    inline bool CompactingWasAbortedDuringMarking();
+
+    // Determine if table compaction is needed and if so start the compaction.
+    // This is expected to be called at the start of the GC marking phase.
+    void StartCompactingIfNeeded();
+
+   private:
+    friend class ExternalPointerTable;
+
+    // This value indicates that the table is not currently being compacted. It
+    // is set to uint32_t max so that determining whether an entry should be
+    // evacuated becomes a single comparison:
+    // `bool should_be_evacuated = index >= start_of_evacuation_area`.
+    static constexpr uint32_t kNotCompactingMarker =
+        std::numeric_limits<uint32_t>::max();
+
+    // This value may be ORed into the start of evacuation area threshold
+    // (stored in the extra_ field) during the GC marking phase to indicate that
+    // table compaction has been aborted because the freelist grew to short and
+    // so evacuation entry allocation is no longer possible. This will prevent
+    // any further evacuation attempts as entries will be evacuated if their
+    // index is at or above the start of the evacuation area, which is now a
+    // huge value.
+    static constexpr uint32_t kCompactionAbortedMarker = 0xf0000000;
+
+    // When compacting this space, this field contains the index of the first
+    // entry in the evacuation area. The evacuation area is the region at the
+    // end of the table from which entries are moved out of so that the
+    // underyling memory pages can be freed after sweeping. The field can have
+    // the following values:
+    // - kNotCompactingMarker: compaction is not currently running.
+    // - A kEntriesPerBlock aligned value within (0, capacity): table compaction
+    //   is running and all entries after this value should be evacuated.
+    // - A value that has kCompactionAbortedMarker in its top bits: table
+    //   compaction has been aborted during marking. The original start of the
+    //   evacuation area is still contained in the lower bits.
+    std::atomic<uint32_t> start_of_evacuation_area_;
+  };
+
+  // Initializes this external pointer table by reserving the backing memory.
   void Init();
+
+  void InitSpace(Space* space);
 
   // Resets this external pointer table and deletes all associated memory.
   void TearDown();
@@ -265,16 +322,18 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
   //
   // This method is atomic and can be called from background threads.
   inline ExternalPointerHandle AllocateAndInitializeEntry(
-      Address initial_value, ExternalPointerTag tag);
+      Space* space, Address initial_value, ExternalPointerTag tag);
 
   // Marks the specified entry as alive.
   //
-  // If the table is currently being compacted, this may also mark the entry
-  // for evacuation for which the location of the handle is required. See the
-  // comments about table compaction below for more details.
+  // If the space to which the entry belongs is currently being compacted, this
+  // may also mark the entry for evacuation for which the location of the
+  // handle is required. See the comments about table compaction below for more
+  // details.
   //
   // This method is atomic and can be called from background threads.
-  inline void Mark(ExternalPointerHandle handle, Address handle_location);
+  inline void Mark(Space* space, ExternalPointerHandle handle,
+                   Address handle_location);
 
   // Table compaction.
   //
@@ -325,35 +384,23 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
   // not safe to allocate table entries while the table is being swept.
   //
   // Returns the number of live entries after sweeping.
-  uint32_t SweepAndCompact(Isolate* isolate);
-
-  // Determine if table compaction is needed and if so start the compaction.
-  // This is expected to be called at the start of the GC marking phase.
-  void StartCompactingIfNeeded();
+  uint32_t SweepAndCompact(Space* space);
 
  private:
   // Required for Isolate::CheckIsolateLayout().
   friend class Isolate;
 
+  inline bool IsValidHandle(ExternalPointerHandle handle) const;
+  inline bool IsValidIndex(uint32_t index) const;
   inline uint32_t HandleToIndex(ExternalPointerHandle handle) const;
   inline ExternalPointerHandle IndexToHandle(uint32_t index) const;
 
-  inline void MaybeCreateEvacuationEntry(uint32_t index,
+  inline void MaybeCreateEvacuationEntry(Space* space, uint32_t index,
                                          Address handle_location);
 
   void ResolveEvacuationEntryDuringSweeping(
       uint32_t index, ExternalPointerHandle* handle_location,
       uint32_t start_of_evacuation_area);
-
-  inline bool IsCompacting();
-
-  inline void StartCompacting(uint32_t start_of_evacuation_area);
-
-  inline void StopCompacting();
-
-  inline void AbortCompacting(uint32_t start_of_evacuation_area);
-
-  inline bool CompactingWasAbortedDuringMarking();
 
 #ifdef DEBUG
   // In debug builds during GC marking, this value is ORed into
@@ -369,33 +416,6 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
     return (handle & kVisitedHandleMarker) == kVisitedHandleMarker;
   }
 #endif  // DEBUG
-
-  // When compacting the table, the extra_ field in our parent class contains
-  // the index of the first entry in the evacuation area. The evacuation area is
-  // the region at the end of the table from which entries are moved out of so
-  // that the underyling memory pages can be freed after sweeping. The field can
-  // have the following values:
-  // - kNotCompactingMarker: compaction is not currently running.
-  // - A kEntriesPerBlock aligned value within (0, capacity): table compaction
-  //   is running and all entries after this value should be evacuated.
-  // - A value that has kCompactionAbortedMarker in its top bits: table
-  //   compaction has been aborted during marking. The original start of the
-  //   evacuation area is still contained in the lower bits.
-  //
-  // This value indicates that the table is not currently being compacted. It
-  // is set to uint32_t max so that determining whether an entry should be
-  // evacuated becomes a single comparison:
-  // `bool should_be_evacuated = index >= start_of_evacuation_area`.
-  static constexpr uint32_t kNotCompactingMarker =
-      std::numeric_limits<uint32_t>::max();
-
-  // This value may be ORed into the start of evacuation area threshold (stored
-  // in the extra_ field) during the GC marking phase to indicate that table
-  // compaction has been aborted because the freelist grew to short and so
-  // evacuation entry allocation is no longer possible. This will prevent any
-  // further evacuation attempts as entries will be evacuated if their index is
-  // at or above the start of the evacuation area, which is now a huge value.
-  static constexpr uint32_t kCompactionAbortedMarker = 0xf0000000;
 
   // Outcome of external pointer table compaction to use for the
   // ExternalPointerTableCompactionOutcome histogram.

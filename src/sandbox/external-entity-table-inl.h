@@ -16,6 +16,12 @@ namespace v8 {
 namespace internal {
 
 template <typename Entry, size_t size>
+uint32_t ExternalEntityTable<Entry, size>::Space::freelist_length() const {
+  auto freelist = freelist_head_.load(std::memory_order_relaxed);
+  return freelist.length();
+}
+
+template <typename Entry, size_t size>
 Entry& ExternalEntityTable<Entry, size>::at(uint32_t index) {
   DCHECK_LT(index, capacity());
   return buffer_[index];
@@ -38,13 +44,6 @@ uint32_t ExternalEntityTable<Entry, size>::capacity() const {
 }
 
 template <typename Entry, size_t size>
-uint32_t ExternalEntityTable<Entry, size>::freelist_length() const {
-  auto freelist = freelist_head_.load(std::memory_order_relaxed);
-  DCHECK_LE(freelist.length(), capacity());
-  return freelist.length();
-}
-
-template <typename Entry, size_t size>
 void ExternalEntityTable<Entry, size>::InitializeTable() {
   DCHECK(!is_initialized());
 
@@ -55,20 +54,27 @@ void ExternalEntityTable<Entry, size>::InitializeTable() {
       VirtualAddressSpace::kNoHint, kReservationSize,
       root_space->allocation_granularity(), PagePermissions::kNoAccess);
   if (!buffer_start) {
-    V8::FatalProcessOutOfMemory(nullptr,
-                                "ExternalEntityTable::InitializeTable");
+    V8::FatalProcessOutOfMemory(
+        nullptr, "ExternalEntityTable::InitializeTable (buffer allocation)");
   }
   buffer_ = reinterpret_cast<Entry*>(buffer_start);
 
   mutex_ = new base::Mutex;
   if (!mutex_) {
-    V8::FatalProcessOutOfMemory(nullptr,
-                                "ExternalEntityTable::InitializeTable");
+    V8::FatalProcessOutOfMemory(
+        nullptr, "ExternalEntityTable::InitializeTable (mutex allocation)");
   }
 
-  // Allocate the initial block. Mutex must be held for that.
-  base::MutexGuard guard(mutex_);
-  Grow();
+  // Allocate the first segment of the table as read-only memory. This segment
+  // will contain the null entry, which should always contain nullptr.
+  if (!root_space->SetPagePermissions(buffer_start, kSegmentSize,
+                                      PagePermissions::kRead)) {
+    V8::FatalProcessOutOfMemory(
+        nullptr,
+        "ExternalEntityTable::InitializeTable (first segment allocation)");
+  }
+
+  capacity_ = kEntriesPerSegment;
 }
 
 template <typename Entry, size_t size>
@@ -81,13 +87,11 @@ void ExternalEntityTable<Entry, size>::TearDownTable() {
 
   buffer_ = nullptr;
   mutex_ = nullptr;
-  freelist_head_ = FreelistHead();
   capacity_ = 0;
-  extra_ = 0;
 }
 
 template <typename Entry, size_t size>
-uint32_t ExternalEntityTable<Entry, size>::AllocateEntry() {
+uint32_t ExternalEntityTable<Entry, size>::AllocateEntry(Space* space) {
   DCHECK(is_initialized());
 
   // We currently don't want entry allocation to trigger garbage collection as
@@ -105,27 +109,28 @@ uint32_t ExternalEntityTable<Entry, size>::AllocateEntry() {
     // and so requires an acquire load as well as a release store in Grow() to
     // prevent reordering of memory accesses, which could for example cause one
     // thread to read a freelist entry before it has been properly initialized.
-    freelist = freelist_head_.load(std::memory_order_acquire);
+    freelist = space->freelist_head_.load(std::memory_order_acquire);
     if (freelist.is_empty()) {
       // Freelist is empty. Need to take the lock, then attempt to grow the
       // table if no other thread has done it in the meantime.
       base::MutexGuard guard(mutex_);
 
       // Reload freelist head in case another thread already grew the table.
-      freelist = freelist_head_.load(std::memory_order_relaxed);
+      freelist = space->freelist_head_.load(std::memory_order_relaxed);
 
       if (freelist.is_empty()) {
         // Freelist is (still) empty so grow the table.
-        freelist = Grow();
-        // Grow() adds one block to the table and so to the freelist.
-        DCHECK_EQ(freelist.length(), kEntriesPerBlock);
+        freelist = Grow(space);
+        // Grow() adds one segment to the table and so to the freelist.
+        DCHECK_EQ(freelist.length(), kEntriesPerSegment);
       }
     }
 
-    success = TryAllocateEntryFromFreelist(freelist);
+    success = TryAllocateEntryFromFreelist(space, freelist);
   }
 
   uint32_t allocated_entry = freelist.next();
+  DCHECK(space->Contains(allocated_entry));
   DCHECK_NE(allocated_entry, 0);
   DCHECK_LT(allocated_entry, capacity());
   return allocated_entry;
@@ -133,21 +138,22 @@ uint32_t ExternalEntityTable<Entry, size>::AllocateEntry() {
 
 template <typename Entry, size_t size>
 uint32_t ExternalEntityTable<Entry, size>::AllocateEntryBelow(
-    uint32_t threshold_index) {
+    Space* space, uint32_t threshold_index) {
   DCHECK(is_initialized());
   DCHECK_LE(threshold_index, capacity());
 
   FreelistHead freelist;
   bool success = false;
   while (!success) {
-    freelist = freelist_head_.load(std::memory_order_acquire);
+    freelist = space->freelist_head_.load(std::memory_order_acquire);
     // Check that the next free entry is below the threshold.
     if (freelist.is_empty() || freelist.next() >= threshold_index) return 0;
 
-    success = TryAllocateEntryFromFreelist(freelist);
+    success = TryAllocateEntryFromFreelist(space, freelist);
   }
 
   uint32_t allocated_entry = freelist.next();
+  DCHECK(space->Contains(allocated_entry));
   DCHECK_NE(allocated_entry, 0);
   DCHECK_LT(allocated_entry, threshold_index);
   return allocated_entry;
@@ -155,15 +161,16 @@ uint32_t ExternalEntityTable<Entry, size>::AllocateEntryBelow(
 
 template <typename Entry, size_t size>
 bool ExternalEntityTable<Entry, size>::TryAllocateEntryFromFreelist(
-    FreelistHead freelist) {
+    Space* space, FreelistHead freelist) {
   DCHECK(!freelist.is_empty());
   DCHECK_LT(freelist.next(), capacity());
   DCHECK_LT(freelist.length(), capacity());
+  DCHECK(space->Contains(freelist.next()));
 
   Entry& freelist_entry = at(freelist.next());
   uint32_t next_freelist_entry = freelist_entry.GetNextFreelistEntryIndex();
   FreelistHead new_freelist(next_freelist_entry, freelist.length() - 1);
-  bool success = freelist_head_.compare_exchange_strong(
+  bool success = space->freelist_head_.compare_exchange_strong(
       freelist, new_freelist, std::memory_order_relaxed);
 
   // When the CAS succeeded, the entry must've been a freelist entry.
@@ -180,31 +187,33 @@ bool ExternalEntityTable<Entry, size>::TryAllocateEntryFromFreelist(
 
 template <typename Entry, size_t size>
 typename ExternalEntityTable<Entry, size>::FreelistHead
-ExternalEntityTable<Entry, size>::Grow() {
+ExternalEntityTable<Entry, size>::Grow(Space* space) {
   // Freelist should be empty when calling this method.
-  DCHECK_EQ(freelist_length(), 0);
+  DCHECK_EQ(space->freelist_length(), 0);
   // The caller must lock the mutex before calling Grow().
   mutex_->AssertHeld();
 
-  // Grow the table by one block.
+  // Grow the table by one segment.
   VirtualAddressSpace* root_space = GetPlatformVirtualAddressSpace();
-  DCHECK(IsAligned(kBlockSize, root_space->page_size()));
+  DCHECK(IsAligned(kSegmentSize, root_space->page_size()));
   uint32_t old_capacity = capacity();
-  uint32_t new_capacity = old_capacity + kEntriesPerBlock;
-  if (new_capacity > kMaxCapacity) {
-    V8::FatalProcessOutOfMemory(nullptr, "ExternalEntityTable::Grow");
+  uint32_t new_capacity = old_capacity + kEntriesPerSegment;
+  if (new_capacity > kMaxExternalPointers) {
+    V8::FatalProcessOutOfMemory(
+        nullptr, "ExternalEntityTable::Grow (max capacity reached)");
   }
   Address buffer_start = reinterpret_cast<Address>(buffer_);
   if (!root_space->SetPagePermissions(buffer_start + old_capacity * kEntrySize,
-                                      kBlockSize,
+                                      kSegmentSize,
                                       PagePermissions::kReadWrite)) {
-    V8::FatalProcessOutOfMemory(nullptr, "ExternalEntityTable::Grow");
+    V8::FatalProcessOutOfMemory(
+        nullptr, "ExternalEntityTable::Grow (SetPagePermissions)");
   }
 
   capacity_.store(new_capacity, std::memory_order_relaxed);
 
-  // Build the freelist bottom to top but skip entry zero, which is reserved.
-  uint32_t start = std::max<uint32_t>(old_capacity, 1);
+  DCHECK_GT(old_capacity, 0);
+  uint32_t start = old_capacity;
   uint32_t last = new_capacity - 1;
   for (uint32_t i = start; i < last; i++) {
     uint32_t next_free_entry = i + 1;
@@ -212,19 +221,22 @@ ExternalEntityTable<Entry, size>::Grow() {
   }
   at(last).MakeFreelistEntry(0);
 
+  space->segments_.insert(old_capacity / kEntriesPerSegment);
+
   // This must be a release store to prevent reordering of the preceeding
   // stores to the freelist from being reordered past this store. See
   // AllocateEntry() for more details.
   FreelistHead new_freelist_head(start, last - start + 1);
-  freelist_head_.store(new_freelist_head, std::memory_order_release);
+  space->freelist_head_.store(new_freelist_head, std::memory_order_release);
 
   return new_freelist_head;
 }
 
 template <typename Entry, size_t size>
-void ExternalEntityTable<Entry, size>::Shrink(uint32_t new_capacity) {
+void ExternalEntityTable<Entry, size>::Shrink(Space* space,
+                                              uint32_t new_capacity) {
   uint32_t old_capacity = capacity();
-  DCHECK(IsAligned(new_capacity, kEntriesPerBlock));
+  DCHECK(IsAligned(new_capacity, kEntriesPerSegment));
   DCHECK_GT(new_capacity, 0);
   DCHECK_LT(new_capacity, old_capacity);
 
@@ -238,6 +250,11 @@ void ExternalEntityTable<Entry, size>::Shrink(uint32_t new_capacity) {
   // guarantees that the pages become inaccessible and will be zeroed out.
   VirtualAddressSpace* root_space = GetPlatformVirtualAddressSpace();
   CHECK(root_space->DecommitPages(new_table_end, bytes_to_decommit));
+
+  for (uint32_t segment = Space::SegmentForEntry(new_capacity);
+       segment < Space::SegmentForEntry(old_capacity); segment++) {
+    space->segments_.erase(segment);
+  }
 }
 
 }  // namespace internal

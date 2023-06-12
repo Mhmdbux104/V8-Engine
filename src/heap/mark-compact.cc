@@ -829,7 +829,7 @@ void MarkCompactCollector::Prepare() {
       CppHeap::From(heap()->cpp_heap())->StartTracing();
     }
 #ifdef V8_COMPRESS_POINTERS
-    heap_->isolate()->external_pointer_table().StartCompactingIfNeeded();
+    heap_->external_pointer_space()->StartCompactingIfNeeded();
 #endif  // V8_COMPRESS_POINTERS
   }
 
@@ -1262,8 +1262,8 @@ class ExternalStringTableCleaner : public RootVisitor {
 class MarkExternalPointerFromExternalStringTable : public RootVisitor {
  public:
   explicit MarkExternalPointerFromExternalStringTable(
-      ExternalPointerTable* shared_table)
-      : visitor(shared_table) {}
+      ExternalPointerTable::Space* space, ExternalPointerTable* shared_table)
+      : visitor(shared_table, space) {}
 
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) override {
@@ -1286,14 +1286,15 @@ class MarkExternalPointerFromExternalStringTable : public RootVisitor {
  private:
   class MarkExternalPointerTableVisitor : public ObjectVisitor {
    public:
-    explicit MarkExternalPointerTableVisitor(ExternalPointerTable* table)
-        : table_(table) {}
+    explicit MarkExternalPointerTableVisitor(ExternalPointerTable* table,
+                                             ExternalPointerTable::Space* space)
+        : table_(table), space_(space) {}
     void VisitExternalPointer(HeapObject host, ExternalPointerSlot slot,
                               ExternalPointerTag tag) override {
       DCHECK_NE(tag, kExternalPointerNullTag);
       DCHECK(IsSharedExternalPointerType(tag));
       ExternalPointerHandle handle = slot.Relaxed_LoadHandle();
-      table_->Mark(handle, slot.address());
+      table_->Mark(space_, handle, slot.address());
     }
     void VisitPointers(HeapObject host, ObjectSlot start,
                        ObjectSlot end) override {
@@ -1317,6 +1318,7 @@ class MarkExternalPointerFromExternalStringTable : public RootVisitor {
 
    private:
     ExternalPointerTable* table_;
+    ExternalPointerTable::Space* space_;
   };
 
   MarkExternalPointerTableVisitor visitor;
@@ -2057,7 +2059,7 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
   // table. Mark entries from client heaps.
   ExternalPointerTable& shared_table = client->shared_external_pointer_table();
   MarkExternalPointerFromExternalStringTable external_string_visitor(
-      &shared_table);
+      client->heap()->external_pointer_space(), &shared_table);
   heap->external_string_table_.IterateAll(&external_string_visitor);
 #endif  // V8_ENABLE_SANDBOX
 }
@@ -2074,7 +2076,8 @@ void MarkCompactCollector::MarkWaiterQueueNode(Isolate* isolate) {
   ExternalPointerHandle handle =
       base::AsAtomic32::Relaxed_Load(handle_location);
   if (handle) {
-    shared_table.Mark(handle, reinterpret_cast<Address>(handle_location));
+    shared_table.Mark(isolate->heap()->external_pointer_space(), handle,
+                      reinterpret_cast<Address>(handle_location));
   }
 #endif  // V8_COMPRESS_POINTERS
 }
@@ -2922,9 +2925,11 @@ void MarkCompactCollector::ClearNonLiveReferences() {
     // External pointer table sweeping needs to happen before evacuating live
     // objects as it may perform table compaction, which requires objects to
     // still be at the same location as during marking.
-    isolate()->external_pointer_table().SweepAndCompact(isolate());
+    isolate()->external_pointer_table().SweepAndCompact(
+        isolate()->heap()->external_pointer_space());
     if (isolate()->owns_shareable_data()) {
-      isolate()->shared_external_pointer_table().SweepAndCompact(isolate());
+      isolate()->shared_external_pointer_table().SweepAndCompact(
+          isolate()->shared_external_pointer_space());
     }
   }
 #endif  // V8_ENABLE_SANDBOX
