@@ -4726,6 +4726,19 @@ void BranchIfFloat64ToBooleanTrue::GenerateCode(MaglevAssembler* masm,
   __ Branch(kEqual, if_false(), if_true(), state.next_block());
 }
 
+void BranchIfFloat64IsHole::SetValueLocationConstraints() {
+  UseRegister(condition_input());
+  set_temporaries_needed(1);
+}
+void BranchIfFloat64IsHole::GenerateCode(MaglevAssembler* masm,
+                                         const ProcessingState& state) {
+  MaglevAssembler::ScratchRegisterScope temps(masm);
+  Register scratch = temps.Acquire();
+  __ DoubleToInt64Repr(scratch, ToDoubleRegister(condition_input()));
+  __ Branch(__ IsInt64Constant(scratch, kHoleNanInt64), if_true(), if_false(),
+            state.next_block());
+}
+
 void BranchIfFloat64Compare::SetValueLocationConstraints() {
   UseRegister(left_input());
   UseRegister(right_input());
