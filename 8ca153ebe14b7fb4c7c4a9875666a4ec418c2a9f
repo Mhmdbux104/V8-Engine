@@ -16,6 +16,46 @@
       "message": "LGTM with nits.",
       "revId": "8ca153ebe14b7fb4c7c4a9875666a4ec418c2a9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0eec2b4_a89cbc8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-12T11:50:14Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "8ca153ebe14b7fb4c7c4a9875666a4ec418c2a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b2e20c0_842328a6",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 24
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-12T11:50:14Z",
+      "side": 1,
+      "message": "Update to something like \"check if there is any reference return values\".",
+      "range": {
+        "startLine": 448,
+        "startChar": 16,
+        "endLine": 448,
+        "endChar": 63
+      },
+      "revId": "8ca153ebe14b7fb4c7c4a9875666a4ec418c2a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

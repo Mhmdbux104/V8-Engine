@@ -1506,6 +1506,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0acf20f3_d8b98f29",
+        "filename": "test/mjsunit/wasm/torque-wrapper.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-12T11:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a0f3fcc_96514088",
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a788845_4fef30de",
