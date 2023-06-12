@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26bbdb84_a94ae3f1",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-06-12T13:52:01Z",
+      "side": 1,
+      "message": "No need in passing parameters to deprecated `webDriver` serialization.",
+      "revId": "14f98a3b979b3448902b71b5433b5b8f2b5272e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

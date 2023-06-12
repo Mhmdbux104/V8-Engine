@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a2c265_30cd298c",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-06-12T13:52:01Z",
+      "side": 1,
+      "message": "UPD: I removed the union, as it\u0027s non-trivial to handle unique_ptr",
+      "parentUuid": "0a5ee003_8d74f677",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 45
+      },
+      "revId": "b0b0571b14467fa34a6ff533991a2381e823d7df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74e3e4d5_7bf9bd70",
@@ -221,6 +245,30 @@
       "side": 1,
       "message": "We will need to validate the contents anyway, why don\u0027t use v8::Value right away?",
       "parentUuid": "6feb8d3c_82dac79e",
+      "range": {
+        "startLine": 282,
+        "startChar": 6,
+        "endLine": 283,
+        "endChar": 30
+      },
+      "revId": "b0b0571b14467fa34a6ff533991a2381e823d7df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87674341_523cbb2b",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-06-12T13:52:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a49583d9_31b6f426",
       "range": {
         "startLine": 282,
         "startChar": 6,
