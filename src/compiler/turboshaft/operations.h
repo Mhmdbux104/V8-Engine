@@ -342,6 +342,9 @@ struct OpEffects {
   OpEffects operator|(OpEffects other) const {
     return FromBits(bits() | other.bits());
   }
+  OpEffects operator&(OpEffects other) const {
+    return FromBits(bits() & other.bits());
+  }
   bool IsSubsetOf(OpEffects other) const {
     return (bits() & ~other.bits()) == 0;
   }
@@ -512,6 +515,9 @@ struct OpEffects {
   }
   bool requires_consistent_heap() const {
     return produces.before_raw_heap_access | consumes.after_raw_heap_access;
+  }
+  bool can_write() const {
+    return produces.store_heap_memory | produces.store_off_heap_memory;
   }
 };
 static_assert(sizeof(OpEffects) == sizeof(OpEffects::Bits));
