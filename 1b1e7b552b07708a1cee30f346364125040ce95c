@@ -33,6 +33,23 @@
       "message": "Leaving this to Deepti. I only review non-c++ changes. AUTHORS can be stamped by any other reviewer...",
       "revId": "1b1e7b552b07708a1cee30f346364125040ce95c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0815156_70ddc967",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2023-06-12T18:02:19Z",
+      "side": 1,
+      "message": "For opcode modifications, we usually work on the same timeline as the toolks updating Wasm opcodes to minimize disruption for the folks using experimental features. Was that already done in this case? +jkummerow is the right person to review this.",
+      "revId": "1b1e7b552b07708a1cee30f346364125040ce95c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
