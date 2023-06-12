@@ -61,6 +61,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a6300d6d_ef9f0e9f",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 5420,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-12T14:03:05Z",
+      "side": 1,
+      "message": "I didn\u0027t manage to come up with a nice way of doing that in a way that\u0027s not going to make it even more confusing. At least, if the frame layout changes the static assert a couple of lines above will force us to update the related code snippets.",
+      "parentUuid": "b7a86f02_ac3eb064",
+      "range": {
+        "startLine": 5420,
+        "startChar": 34,
+        "endLine": 5420,
+        "endChar": 57
+      },
+      "revId": "7b42c0bfde1efbf03baf8a819671efdb3d09853f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ecc4fa7f_6b6188f5",
         "filename": "test/cctest/test-log-stack-tracer.cc",
         "patchSetId": 17
