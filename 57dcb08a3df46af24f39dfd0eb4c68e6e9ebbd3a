@@ -491,6 +491,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae48ef14_b5843c28",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-12T12:09:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "18b5312e_d665aa49",
+      "range": {
+        "startLine": 157,
+        "startChar": 5,
+        "endLine": 157,
+        "endChar": 25
+      },
+      "revId": "57dcb08a3df46af24f39dfd0eb4c68e6e9ebbd3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5230396_2d1eafcf",
