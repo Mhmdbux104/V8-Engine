@@ -61,12 +61,21 @@ void CheckNumber::GenerateCode(MaglevAssembler* masm,
 }
 
 void MapCompare::GenerateMapLoad(MaglevAssembler* masm, Register object) {
-  register_for_map_compare_ = object;
+  if (map_count_ == 1) {
+    register_for_map_compare_ = object;
+  } else {
+    register_for_map_compare_ = masm->scratch_register_scope()->Acquire();
+    masm->LoadMap(register_for_map_compare_, object);
+  }
 }
 
 void MapCompare::GenerateMapCompare(MaglevAssembler* masm, Handle<Map> map) {
-  masm->Cmp(FieldOperand(register_for_map_compare_, HeapObject::kMapOffset),
-            map);
+  if (map_count_ == 1) {
+    masm->Cmp(FieldOperand(register_for_map_compare_, HeapObject::kMapOffset),
+              map);
+  } else {
+    masm->CompareTagged(register_for_map_compare_, map);
+  }
 }
 
 void MapCompare::GenerateMapDeprecatedCheck(MaglevAssembler* masm,
@@ -84,7 +93,7 @@ Register MapCompare::GetScratchRegister(MaglevAssembler* masm) {
   return kScratchRegister;
 }
 
-int MapCompare::TemporaryCountForMapLoad() { return 0; }
+int MapCompare::TemporaryCountForMapLoad() { return map_count_ == 1 ? 0 : 1; }
 
 int MapCompare::TemporaryCountForGetScratchRegister() { return 0; }
 

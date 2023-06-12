@@ -1282,7 +1282,7 @@ void TruncateNumberOrOddballToInt32::GenerateCode(
 
 void CheckMaps::SetValueLocationConstraints() {
   UseRegister(receiver_input());
-  set_temporaries_needed(map_compare().TemporaryCountForMapLoad());
+  set_temporaries_needed(map_compare().TemporaryCountForMapLoad() + 1);
 }
 
 void CheckMaps::GenerateCode(MaglevAssembler* masm,
