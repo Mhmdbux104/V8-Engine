@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "935f4384_e1f24dd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-12T13:39:52Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9d03c7c791915abac35ee2cad43375267babd920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "329532b0_4826a5a1",
+        "filename": "src/objects/allocation-site-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-12T13:39:52Z",
+      "side": 1,
+      "message": "How about a `PretenuringHandler::IncrementMementoCount()` that calls `AllocationSite::Increment()` which just returns the count.\n\nThen the min count could move to the handler.",
+      "range": {
+        "startLine": 184,
+        "startChar": 21,
+        "endLine": 184,
+        "endChar": 47
+      },
+      "revId": "9d03c7c791915abac35ee2cad43375267babd920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
