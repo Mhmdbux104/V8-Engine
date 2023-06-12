@@ -2202,6 +2202,12 @@ int Map::ComputeMinObjectSlack(Isolate* isolate) {
 
 void Map::SetInstanceDescriptors(Isolate* isolate, DescriptorArray descriptors,
                                  int number_of_own_descriptors) {
+  for (int i = 0; i < number_of_own_descriptors; i++) {
+    if (descriptors.GetKey(InternalIndex(i)) ==
+        *isolate->factory()->toJSON_string()) {
+      set_may_have_interesting_properties(true);
+    }
+  }
   set_instance_descriptors(descriptors, kReleaseStore);
   SetNumberOfOwnDescriptors(number_of_own_descriptors);
 #ifndef V8_DISABLE_WRITE_BARRIERS
