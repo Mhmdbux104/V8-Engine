@@ -33,6 +33,24 @@
       "message": "The name of this method here is probably not appropriate --- the main thread is not exactly blocking --- but this is the one we have...",
       "revId": "3978a940ba4c68644ce6b68f651c30b2008dce7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc9f11a3_1f771eef",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-13T09:47:20Z",
+      "side": 1,
+      "message": "As Dominik remarked offline, strictly speaking, we\u0027re not blocking the main isolate here, but we\u0027re doing work with a different isolate. It\u0027s a slight abuse of the method\u0027s name, but we\u0027re not really violating our invariant about blocking.",
+      "parentUuid": "6db5a3d9_a116d12c",
+      "revId": "3978a940ba4c68644ce6b68f651c30b2008dce7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
