@@ -2248,6 +2248,13 @@ DEFINE_BOOL(minor_mc, false, "perform young generation mark compact GCs")
 DEFINE_IMPLICATION(minor_mc, separate_gc_phases)
 DEFINE_IMPLICATION(minor_mc, page_promotion)
 
+DEFINE_UINT(
+    max_evacuated_bytes_minor_mc_mb, 4,
+    "Amount of evacuated bytes during major GCs when running with MinorMC")
+DEFINE_UINT(
+    max_evacuated_bytes_scavenger_mb, 4,
+    "Amount of evacuated bytes during major GCs when running with Scavenger")
+
 DEFINE_EXPERIMENTAL_FEATURE(concurrent_minor_mc_marking,
                             "perform young generation marking concurrently")
 DEFINE_NEG_NEG_IMPLICATION(concurrent_marking, concurrent_minor_mc_marking)

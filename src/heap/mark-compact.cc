@@ -596,19 +596,22 @@ void MarkCompactCollector::ComputeEvacuationHeuristics(
     size_t* max_evacuated_bytes) {
   // For memory reducing and optimize for memory mode we directly define both
   // constants.
-  const int kTargetFragmentationPercentForReduceMemory = 20;
-  const size_t kMaxEvacuatedBytesForReduceMemory = 12 * MB;
-  const int kTargetFragmentationPercentForOptimizeMemory = 20;
-  const size_t kMaxEvacuatedBytesForOptimizeMemory = 6 * MB;
+  static constexpr int kTargetFragmentationPercentForReduceMemory = 20;
+  static constexpr size_t kMaxEvacuatedBytesForReduceMemory = 12 * MB;
+  static constexpr int kTargetFragmentationPercentForOptimizeMemory = 20;
+  static constexpr size_t kMaxEvacuatedBytesForOptimizeMemory = 6 * MB;
 
   // For regular mode (which is latency critical) we define less aggressive
   // defaults to start and switch to a trace-based (using compaction speed)
   // approach as soon as we have enough samples.
-  const int kTargetFragmentationPercent = 70;
-  const size_t kMaxEvacuatedBytes = 4 * MB;
+  static constexpr int kTargetFragmentationPercent = 70;
+  const size_t kMaxEvacuatedBytes =
+      (v8_flags.minor_mc ? v8_flags.max_evacuated_bytes_minor_mc_mb
+                         : v8_flags.max_evacuated_bytes_scavenger_mb) *
+      MB;
   // Time to take for a single area (=payload of page). Used as soon as there
   // exist enough compaction speed samples.
-  const float kTargetMsPerArea = .5;
+  static constexpr float kTargetMsPerArea = .5;
 
   if (heap()->ShouldReduceMemory()) {
     *target_fragmentation_percent = kTargetFragmentationPercentForReduceMemory;
