@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df35c2d0_bb533274",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2023-06-13T21:28:08Z",
+      "side": 1,
+      "message": "This includes all changes from [1] to provide DirectHandle/Handle symmetry with the exclusion of the implicit `OpenHandle` conversions.\n\n[1]: https://chromium-review.googlesource.com/c/v8/v8/+/4341499",
+      "revId": "bae7efdaf4b20b47dbfdd2e57c637cc5405d2a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
