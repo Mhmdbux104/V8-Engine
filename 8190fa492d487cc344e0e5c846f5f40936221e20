@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03aa1b12_823b6aaa",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-13T16:24:56Z",
+      "side": 1,
+      "message": "If we hoist the heap number value as you suggested, I would say no, not worth it.",
+      "parentUuid": "46f9ce9f_39a6d4e9",
+      "range": {
+        "startLine": 1269,
+        "startChar": 32,
+        "endLine": 1269,
+        "endChar": 34
+      },
+      "revId": "8190fa492d487cc344e0e5c846f5f40936221e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d00b2636_843de9ac",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f4f4671_5a8b3199",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-13T16:24:56Z",
+      "side": 1,
+      "message": "Good idea! Done.",
+      "parentUuid": "d00b2636_843de9ac",
+      "range": {
+        "startLine": 1287,
+        "startChar": 15,
+        "endLine": 1287,
+        "endChar": 38
+      },
+      "revId": "8190fa492d487cc344e0e5c846f5f40936221e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "344da1d3_f6b40e2a",
@@ -77,6 +125,24 @@
       "writtenOn": "2023-06-13T16:03:24Z",
       "side": 1,
       "message": "not in this CL, but maybe we should wrap this up in a helper like CallBuiltin...",
+      "revId": "8190fa492d487cc344e0e5c846f5f40936221e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b51d1cc0_c69fd814",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-13T16:24:56Z",
+      "side": 1,
+      "message": "I thought the same thing!\nI even added a TODO and then remove it... 😊",
+      "parentUuid": "344da1d3_f6b40e2a",
       "revId": "8190fa492d487cc344e0e5c846f5f40936221e20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
