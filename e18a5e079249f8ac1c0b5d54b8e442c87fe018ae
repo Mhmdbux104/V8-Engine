@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e7a87c2_40a50f1b",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 21
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-06-13T07:19:56Z",
+      "side": 1,
+      "message": "I suggest keeping only `string` and `integer` for now, as we don\u0027t have any use cases for other data. If there will be other use cases, there would be no need in changing the V8 API `deepSerialize`. So we can add new data types quite for cheap on-demand.",
+      "revId": "e18a5e079249f8ac1c0b5d54b8e442c87fe018ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
