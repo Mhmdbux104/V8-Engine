@@ -458,6 +458,9 @@ UNINITIALIZED_TEST(ConcurrentWriteBarrier) {
                                 i::GarbageCollectionReason::kTesting);
   CHECK(heap->marking_state()->IsUnmarked(value));
 
+  // Mark host fixed_array to trigger the barrier.
+  heap->marking_state()->TryMarkAndAccountLiveBytes(fixed_array);
+
   auto thread =
       std::make_unique<ConcurrentWriteBarrierThread>(heap, fixed_array, value);
   CHECK(thread->Start());
@@ -486,6 +489,8 @@ class ConcurrentRecordRelocSlotThread final : public v8::base::Thread {
     RwxMemoryWriteScopeForTesting rwx_write_scope;
     DisallowGarbageCollection no_gc;
     InstructionStream istream = code_.instruction_stream();
+    // Mark host istream to trigger the barrier.
+    heap_->marking_state()->TryMarkAndAccountLiveBytes(istream);
     int mode_mask = RelocInfo::EmbeddedObjectModeMask();
     CodePageMemoryModificationScope memory_modification_scope(istream);
     for (RelocIterator it(code_, mode_mask); !it.done(); it.next()) {
