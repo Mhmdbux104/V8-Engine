@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "955b0245_291f78f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-06-13T05:55:29Z",
+      "side": 1,
+      "message": "The purpose is checking whether the expected SIMD256 node is created. But I found it\u0027s difficult to get the IR nodes from `WasmRunner`, so I tried to use an isolation level observer to inspect those new created SIMD256 nodes during the revec phase. And I noticed there is already a `NodeObserver` class which may could be reused here.\n\nPlease take a look, thanks!",
+      "revId": "dfdaa112cb343ef4b1a39f7df4ad4b40c248fe70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
