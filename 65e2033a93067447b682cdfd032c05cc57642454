@@ -145,6 +145,24 @@
       "parentUuid": "e79de9c7_2adf1b7a",
       "revId": "65e2033a93067447b682cdfd032c05cc57642454",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fb1ce81_10a07226",
+        "filename": "test/mjsunit/regress/regress-1452254.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-13T09:59:34Z",
+      "side": 1,
+      "message": "Object boilerplate case: `let o \u003d { toJSON() {} };` the map should be marked as having interesting properties.\n\nStatic properties: `class C { static toJSON(){} }`, the class function should have the interesting properties bit.\n\nDictionary properties case (it\u0027s enough to have one property with computed name):\n```\nfunction ID(x) { return x; }\nclass C { \n  toJSON(){}\n  [ID(\u0027x\u0027)](){}\n};\n```\nand same with static toJSON().\n```\nclass C {\n  static toJSON(){}\n  static [ID(\u0027x\u0027)](){}\n};\n```",
+      "parentUuid": "ac1e4fc2_4181ec7e",
+      "revId": "65e2033a93067447b682cdfd032c05cc57642454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
