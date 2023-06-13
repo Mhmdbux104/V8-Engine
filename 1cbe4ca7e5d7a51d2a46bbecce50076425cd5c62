@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "70cfa728_1b21c013",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-13T15:57:50Z",
+      "side": 1,
+      "message": "unfinished sentence",
+      "range": {
+        "startLine": 18,
+        "startChar": 35,
+        "endLine": 18,
+        "endChar": 36
+      },
+      "revId": "1cbe4ca7e5d7a51d2a46bbecce50076425cd5c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "06b7ed23_0f20c6f5",
@@ -14,6 +37,29 @@
       "writtenOn": "2023-06-13T15:52:51Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "1cbe4ca7e5d7a51d2a46bbecce50076425cd5c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea86b97e_997c3b10",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-13T15:57:50Z",
+      "side": 1,
+      "message": "I\u0027m not sure this works if there was intermediate tierup, e.g. in a recursive call. How accurate does this predicate have to be?",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 78
+      },
       "revId": "1cbe4ca7e5d7a51d2a46bbecce50076425cd5c62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
