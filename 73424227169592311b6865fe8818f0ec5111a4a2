@@ -147,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc3e882_3e40e5f8",
+        "filename": "src/builtins/set-intersection.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-13T23:20:09Z",
+      "side": 1,
+      "message": "Oh duh, you\u0027re absolutely right, thanks for the correction.",
+      "parentUuid": "4d4d77db_cf0efd97",
+      "revId": "73424227169592311b6865fe8818f0ec5111a4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a93e8ae_5fdd71a2",
