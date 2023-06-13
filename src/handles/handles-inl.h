@@ -97,6 +97,51 @@ inline std::ostream& operator<<(std::ostream& os, Handle<T> handle) {
   return os << Brief(*handle);
 }
 
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+
+template <typename T>
+V8_INLINE DirectHandle<T>::DirectHandle(T object) : obj_(object.ptr()) {}
+
+template <typename T>
+template <typename S>
+V8_INLINE const DirectHandle<T> DirectHandle<T>::cast(DirectHandle<S> that) {
+  T::cast(Object(that.address()));
+  return DirectHandle<T>(that.address());
+}
+
+template <typename T>
+template <typename S>
+V8_INLINE const DirectHandle<T> DirectHandle<T>::cast(Handle<S> that) {
+  DCHECK(that.location() != nullptr);
+  T::cast(*FullObjectSlot(that.address()));
+  return DirectHandle<T>(*that.location());
+}
+
+#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+
+#ifdef V8_ENABLE_DIRECT_LOCAL
+
+template <typename T>
+V8_INLINE Handle<T>::Handle(DirectHandle<T> handle)
+    : HandleBase(Handle<T>::New(handle)) {}
+
+// Constructor for handling automatic up casting.
+// Ex. DirectHandle<JSFunction> can be passed when Handle<Object> is expected.
+template <typename T>
+template <typename S>
+V8_INLINE Handle<T>::Handle(DirectHandle<S> handle)
+    : Handle(Handle<S>::New(handle)) {}
+
+template <typename T>
+template <typename S>
+V8_INLINE const Handle<T> Handle<T>::cast(DirectHandle<S> that) {
+  DCHECK(that.address() != kTaggedNullAddress);
+  T::cast(Object(that.address()));
+  return Handle<T>(that.address(), Isolate::Current());
+}
+
+#endif  // V8_ENABLE_DIRECT_LOCAL
+
 HandleScope::HandleScope(Isolate* isolate) {
   HandleScopeData* data = isolate->handle_scope_data();
   isolate_ = isolate;

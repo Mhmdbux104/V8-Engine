@@ -94,6 +94,28 @@ class HandleBase {
 template <typename T>
 class Handle final : public HandleBase {
  public:
+  // {ObjectRef} is returned by {Handle::operator->}. It should never be stored
+  // anywhere or used in any other code; no one should ever have to spell out
+  // {ObjectRef} in code. Its only purpose is to be dereferenced immediately by
+  // "operator-> chaining". Returning the address of the field is valid because
+  // this objects lifetime only ends at the end of the full statement.
+  class ObjectRef {
+   public:
+    T* operator->() { return &object_; }
+
+    // Delete copy/move constructors and assignment operators.
+    ObjectRef(const ObjectRef&) = delete;
+    ObjectRef& operator=(const ObjectRef&) = delete;
+    ObjectRef(ObjectRef&&) = delete;
+    ObjectRef& operator=(ObjectRef&&) = delete;
+
+   private:
+    friend class Handle<T>;
+    explicit ObjectRef(T object) : object_(object) {}
+
+    T object_;
+  };
+
   V8_INLINE Handle() : HandleBase(nullptr) {
     // Skip static type check in order to allow Handle<XXX>::null() as default
     // parameter values in non-inl header files without requiring full
@@ -110,6 +132,16 @@ class Handle final : public HandleBase {
   V8_INLINE Handle(Tagged<T> object, Isolate* isolate);
   V8_INLINE Handle(Tagged<T> object, LocalIsolate* isolate);
   V8_INLINE Handle(Tagged<T> object, LocalHeap* local_heap);
+
+#ifdef V8_ENABLE_DIRECT_LOCAL
+  V8_INLINE Handle(DirectHandle<T> handle);
+
+  template <typename S>
+  V8_INLINE Handle(DirectHandle<S> handle);
+
+  template <typename S>
+  V8_INLINE static const Handle<T> cast(DirectHandle<S> that);
+#endif
 
   // Allocate a new handle for the object.
   V8_INLINE static Handle<T> New(Tagged<T> object, Isolate* isolate);
@@ -168,6 +200,7 @@ class Handle final : public HandleBase {
   // MaybeHandle is allowed to access location_.
   template <typename>
   friend class MaybeHandle;
+
 };
 
 template <typename T>
@@ -319,6 +352,28 @@ static_assert(HandleScopeData::kSizeInBytes == sizeof(HandleScopeData));
 template <typename T>
 class DirectHandle final {
  public:
+  // {ObjectRef} is returned by {DirectHandle::operator->}. It should never be
+  // stored anywhere or used in any other code; no one should ever have to spell
+  // out {ObjectRef} in code. Its only purpose is to be dereferenced immediately
+  // by "operator-> chaining". Returning the address of the field is valid
+  // because this objects lifetime only ends at the end of the full statement.
+  class ObjectRef {
+   public:
+    T* operator->() { return &object_; }
+
+    // Delete copy/move constructors and assignment operators.
+    ObjectRef(const ObjectRef&) = delete;
+    ObjectRef& operator=(const ObjectRef&) = delete;
+    ObjectRef(ObjectRef&&) = delete;
+    ObjectRef& operator=(ObjectRef&&) = delete;
+
+   private:
+    friend class DirectHandle<T>;
+    explicit ObjectRef(T object) : object_(object) {}
+
+    T object_;
+  };
+
   V8_INLINE explicit DirectHandle() : obj_(kTaggedNullAddress) {
     // Skip static type check in order to allow DirectHandle<XXX>::null() as
     // default parameter values in non-inl header files without requiring full
@@ -333,6 +388,20 @@ class DirectHandle final {
                   "static type violation");
   }
 
+  V8_INLINE explicit DirectHandle(T object);
+  V8_INLINE DirectHandle(T object, Isolate* isolate) : DirectHandle(object) {}
+  V8_INLINE DirectHandle(T object, LocalIsolate* isolate)
+      : DirectHandle(object) {}
+  V8_INLINE DirectHandle(T object, LocalHeap* local_heap)
+      : DirectHandle(object) {}
+
+  V8_INLINE explicit DirectHandle(Address* address)
+      : obj_(address == nullptr ? kTaggedNullAddress : *address) {}
+
+  V8_INLINE static DirectHandle<T> New(T object, Isolate* isolate) {
+    return DirectHandle<T>(object);
+  }
+
   // Constructor for handling automatic up casting.
   // Ex. DirectHandle<JSFunction> can be passed when DirectHandle<Object> is
   // expected.
@@ -340,27 +409,31 @@ class DirectHandle final {
                             std::is_convertible<S*, T*>::value>::type>
   V8_INLINE DirectHandle(DirectHandle<S> handle) : obj_(handle.obj_) {}
 
-  V8_INLINE T operator->() const { return obj_; }
+  template <typename S, typename = typename std::enable_if<
+                            std::is_convertible<S*, T*>::value>::type>
+  V8_INLINE DirectHandle(Handle<S> handle)
+      : obj_(handle.location() != nullptr ? *handle.location()
+                                          : kTaggedNullAddress) {}
+
+  V8_INLINE ObjectRef operator->() const { return ObjectRef{**this}; }
 
   V8_INLINE T operator*() const {
-    SLOW_DCHECK(IsDereferenceAllowed());
+    // unchecked_cast because we rather trust Handle<T> to contain a T than
+    // include all the respective -inl.h headers for SLOW_DCHECKs.
     return T::unchecked_cast(Object(obj_));
   }
 
   template <typename S>
-  inline static const DirectHandle<T> cast(DirectHandle<S> that);
+  V8_INLINE static const DirectHandle<T> cast(DirectHandle<S> that);
+
+  template <typename S>
+  V8_INLINE static const DirectHandle<T> cast(Handle<S> that);
 
   // Consider declaring values that contain empty handles as
   // MaybeHandle to force validation before being used as handles.
-  static const DirectHandle<T> null() { return DirectHandle<T>(); }
+  V8_INLINE static const DirectHandle<T> null() { return DirectHandle<T>(); }
 
- protected:
-#ifdef DEBUG
-  bool V8_EXPORT_PRIVATE IsDereferenceAllowed() const;
-#else
-  V8_INLINE
-  bool V8_EXPORT_PRIVATE IsDereferenceAllowed() const { return true; }
-#endif  // DEBUG
+  V8_INLINE Address address() const { return obj_; }
 
  private:
   // DirectHandles of different classes are allowed to access each other's
@@ -371,13 +444,25 @@ class DirectHandle final {
   template <typename>
   friend class MaybeDirectHandle;
 
+#ifdef DEBUG
+  bool V8_EXPORT_PRIVATE IsDereferenceAllowed() const;
+#else
+  V8_INLINE
+  bool V8_EXPORT_PRIVATE IsDereferenceAllowed() const { return true; }
+#endif  // DEBUG
+
   // This is a direct pointer to either a tagged object or SMI. Design overview:
   // https://docs.google.com/document/d/1uRGYQM76vk1fc_aDqDH3pm2qhaJtnK2oyzeVng4cS6I/
-  T obj_;
+  Address obj_;
 };
 
 template <typename T>
 std::ostream& operator<<(std::ostream& os, DirectHandle<T> handle);
+
+#else
+
+template <typename T>
+using DirectHandle = Handle<T>;
 
 #endif
 
