@@ -50,8 +50,8 @@ void CodePointerTable::Set(CodePointerHandle handle, Address value) {
 }
 
 CodePointerHandle CodePointerTable::AllocateAndInitializeEntry(
-    Address initial_value) {
-  uint32_t index = AllocateEntry();
+    Space* space, Address initial_value) {
+  uint32_t index = AllocateEntry(space);
   at(index).MakeCodePointerEntry(initial_value);
   return IndexToHandle(index);
 }
