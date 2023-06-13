@@ -536,6 +536,25 @@ void MaglevAssembler::TryTruncateDoubleToInt32(Register dst, DoubleRegister src,
   bind(&check_done);
 }
 
+void MaglevAssembler::ChangeHeapNumberToIndex(Register result, Register object,
+                                              Label* success, Label* fail) {
+  ScratchRegisterScope temps(this);
+  DoubleRegister number_value = temps.AcquireDouble();
+  DoubleRegister converted_back = kScratchDoubleReg;
+  // Load the heap number value into a double register.
+  LoadHeapNumberValue(number_value, object);
+  // Convert the input float64 value to int32.
+  Cvttsd2si(result, number_value);
+  // Convert that int32 value back to float64.
+  Cvtlsi2sd(converted_back, result);
+  // Check that the result of the float64->int32->float64 is equal to
+  // the input (i.e. that the conversion didn't truncate).
+  Ucomisd(number_value, converted_back);
+  JumpIf(parity_even, fail);
+  JumpIf(kEqual, success);
+  Jump(fail);
+}
+
 void MaglevAssembler::Prologue(Graph* graph) {
   if (!graph->is_osr()) {
     BailoutIfDeoptimized(rbx);
