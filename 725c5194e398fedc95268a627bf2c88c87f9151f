@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3811689_ec1cc4f6",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-13T09:55:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5147842_f282a1b6",
+      "revId": "725c5194e398fedc95268a627bf2c88c87f9151f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9822ec5a_4905d6bc",
@@ -65,6 +83,30 @@
       "writtenOn": "2023-06-13T09:01:16Z",
       "side": 1,
       "message": "by",
+      "range": {
+        "startLine": 1282,
+        "startChar": 60,
+        "endLine": 1282,
+        "endChar": 63
+      },
+      "revId": "725c5194e398fedc95268a627bf2c88c87f9151f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e1c2342_7c395171",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-13T09:55:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9822ec5a_4905d6bc",
       "range": {
         "startLine": 1282,
         "startChar": 60,
