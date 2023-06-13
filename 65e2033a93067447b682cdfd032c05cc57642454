@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5ae077c7_810f33ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-06-13T01:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63e39c56_6b02d7d8",
+      "range": {
+        "startLine": 10,
+        "startChar": 21,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "65e2033a93067447b682cdfd032c05cc57642454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f95c4220_abd03de6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ec1ee31_e1881147",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2207,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-06-13T01:53:02Z",
+      "side": 1,
+      "message": "I think just \"|| descriptors.GetKey(InternalIndex(i)) \u003d\u003d another_interesting_string\" or add a helper function to compare all interesting strings if we ever extend the list.\nMove fixing code to your pointed position is much better, thanks!",
+      "parentUuid": "033d5413_868447af",
+      "range": {
+        "startLine": 2207,
+        "startChar": 8,
+        "endLine": 2207,
+        "endChar": 44
+      },
+      "revId": "65e2033a93067447b682cdfd032c05cc57642454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e79de9c7_2adf1b7a",
@@ -77,6 +125,24 @@
       "writtenOn": "2023-06-12T10:03:27Z",
       "side": 1,
       "message": "Please add a regression test for classes with dictionary properties and same for static properties.\n\nPlease also add an object boilerplate case to the regression test (it should work now but just in case).",
+      "revId": "65e2033a93067447b682cdfd032c05cc57642454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac1e4fc2_4181ec7e",
+        "filename": "test/mjsunit/regress/regress-1452254.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-06-13T01:53:02Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with class, dictionary properties, object boilerplate case. I\u0027m referring to the existing test cases and mdn web docs, if you know any reference, please recommend it to me, thanks!",
+      "parentUuid": "e79de9c7_2adf1b7a",
       "revId": "65e2033a93067447b682cdfd032c05cc57642454",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
