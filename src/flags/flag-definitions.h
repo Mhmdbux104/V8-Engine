@@ -1043,7 +1043,8 @@ DEFINE_BOOL(turbo_inline_array_builtins, true,
 DEFINE_BOOL(use_osr, true, "use on-stack replacement")
 
 DEFINE_BOOL(maglev_osr, true, "use maglev as on-stack replacement target")
-DEFINE_NEG_VALUE_IMPLICATION(maglev, maglev_osr, false)
+DEFINE_WEAK_IMPLICATION(maglev, maglev_osr)
+DEFINE_WEAK_NEG_IMPLICATION(maglev, maglev_osr)
 
 // When using maglev as OSR target allow us to tier up further
 DEFINE_WEAK_VALUE_IMPLICATION(maglev_osr, osr_from_maglev, true)
