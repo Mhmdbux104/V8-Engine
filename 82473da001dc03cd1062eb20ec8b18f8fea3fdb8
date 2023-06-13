@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b4e561_846c4369",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-06-13T16:49:11Z",
+      "side": 1,
+      "message": "That looks very nice!",
+      "revId": "82473da001dc03cd1062eb20ec8b18f8fea3fdb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3894c546_e3c7841d",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-06-13T16:49:11Z",
+      "side": 1,
+      "message": "Add an `kExtraFixedJSFrameParameters \u003d 3;` and `DCHECK_EQ(3, ...);` at 1247 to make it easier to identify that these are linked.",
+      "revId": "82473da001dc03cd1062eb20ec8b18f8fea3fdb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23be93f_3f6b6d95",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5680,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-06-13T16:49:11Z",
+      "side": 1,
+      "message": "receiver",
+      "revId": "82473da001dc03cd1062eb20ec8b18f8fea3fdb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c97162d3_b25f3129",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5772,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-06-13T16:49:11Z",
+      "side": 1,
+      "message": "Not that it hugely matters I guess, but you could check only after the second iteration. You could move the exit condition to the end and do the map check after we loop back.\n\nI\u0027m guessing it basically never happens that we only have stable maps...",
+      "revId": "82473da001dc03cd1062eb20ec8b18f8fea3fdb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
