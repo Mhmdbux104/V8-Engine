@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2246594_8f259dec",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2001,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-13T22:17:42Z",
+      "side": 1,
+      "message": "It is done, in the way that we discussed.",
+      "parentUuid": "268a552a_05f632d3",
+      "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9403d2aa_5289718f",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-06-05T21:09:57Z",
       "side": 1,
       "message": "Let\u0027s put this in `base.tq` next to `AllocateOrderedHashMap`.",
+      "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "926a2477_cedf424e",
+        "filename": "src/builtins/collections.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-13T22:17:42Z",
+      "side": 1,
+      "message": "I couldn\u0027t find `AllocateOrderedHashMap` in `base.tq`. I put this line next to `AllocateOrderedNameDictionary` and `AllocateSwissNameDictionary`.",
+      "parentUuid": "9403d2aa_5289718f",
       "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca86656c_999f4cc6",
+        "filename": "src/builtins/collections.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-13T22:17:42Z",
+      "side": 1,
+      "message": "I mistakenly thought if I don\u0027t add `@export` here, I cannot call this macro outside this file. I have just reviewed the logic behind `@export` and removed it from here.",
+      "parentUuid": "003d989c_750e1b01",
+      "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "390282bd_1871591d",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-06-05T21:09:57Z",
       "side": 1,
       "message": "Accidentally left in debugging `Print`s.",
+      "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46f4dcf4_b7de5ce5",
+        "filename": "src/builtins/set-intersection.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-13T22:17:42Z",
+      "side": 1,
+      "message": "Oops. Sorry for that.",
+      "parentUuid": "390282bd_1871591d",
       "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +193,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde4d868_04510252",
+        "filename": "src/builtins/set-intersection.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-13T22:17:42Z",
+      "side": 1,
+      "message": "I have added a new iterator type and a constructor for modifiable tables and use that in `intersection` method, based on our discussion in the meeting.",
+      "parentUuid": "85b4eb25_446f39e5",
+      "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ae41ea8_b6fa8f29",
+        "filename": "src/builtins/set-intersection.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-13T22:17:42Z",
+      "side": 1,
+      "message": "Rename IteratorType to UnmodifiedOrderedHashSetIterator.",
+      "parentUuid": "85b4eb25_446f39e5",
+      "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91085655_95f1631e",
@@ -138,6 +246,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "397dfb8f_afec41df",
+        "filename": "src/builtins/set-intersection.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-13T22:17:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91085655_95f1631e",
+      "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d63115f0_169c99c8",
@@ -151,6 +277,24 @@
       "writtenOn": "2023-06-05T21:09:57Z",
       "side": 1,
       "message": "Weird formatting for steps in comment.",
+      "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5503307f_32d0a72a",
+        "filename": "src/builtins/set-intersection.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-13T22:17:42Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "d63115f0_169c99c8",
       "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
