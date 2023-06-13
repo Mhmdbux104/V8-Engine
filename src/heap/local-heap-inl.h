@@ -108,7 +108,7 @@ V8_INLINE void LocalHeap::BlockWhileParked(Callback callback) {
 
 template <typename Callback>
 V8_INLINE void LocalHeap::BlockMainThreadWhileParked(Callback callback) {
-  ExecuteWithStackMarker(
+  ExecuteWithStackMarkerReentrant(
       [this, callback]() { ParkAndExecuteCallback(callback); });
 }
 
@@ -123,6 +123,17 @@ V8_INLINE void LocalHeap::ExecuteWithStackMarker(Callback callback) {
   is_in_trampoline_ = true;
   heap()->stack().SetMarkerAndCallback(callback);
   is_in_trampoline_ = false;
+}
+
+template <typename Callback>
+V8_INLINE void LocalHeap::ExecuteWithStackMarkerReentrant(Callback callback) {
+  // The trampoline is not re-entrant. This method ensures that we only enter it
+  // if we have not entered it before.
+  if (!is_in_trampoline()) {
+    ExecuteWithStackMarker(callback);
+  } else {
+    callback();
+  }
 }
 
 template <typename Callback>
