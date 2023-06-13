@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c276c872_9e78543b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-13T10:21:43Z",
+      "side": 1,
+      "message": "Thanks for the review! Comments addressed, PTAL. (PS3 is without rebasing.)",
+      "revId": "67a208163c00310bd44559172990da154328cb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
