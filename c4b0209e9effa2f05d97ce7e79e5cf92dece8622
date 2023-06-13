@@ -297,6 +297,24 @@
       "parentUuid": "d63115f0_169c99c8",
       "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e11aa438_6e3496e1",
+        "filename": "src/builtins/set-intersection.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-13T22:52:41Z",
+      "side": 1,
+      "message": "Still looks like multiple steps got squashed to the same line. Is the formatter messing this up for some reason?",
+      "parentUuid": "5503307f_32d0a72a",
+      "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
