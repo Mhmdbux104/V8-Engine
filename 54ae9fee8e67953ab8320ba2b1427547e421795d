@@ -56,6 +56,30 @@
       },
       "revId": "54ae9fee8e67953ab8320ba2b1427547e421795d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "945ff26a_4e27ae18",
+        "filename": "include/cppgc/internal/caged-heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1317674
+      },
+      "writtenOn": "2023-06-13T17:30:28Z",
+      "side": 1,
+      "message": "Renamed kHalfWordShift to kHeapBaseShift, let me know if you\u0027d like something different instead.",
+      "parentUuid": "b8509f87_d370ee1d",
+      "range": {
+        "startLine": 39,
+        "startChar": 28,
+        "endLine": 39,
+        "endChar": 42
+      },
+      "revId": "54ae9fee8e67953ab8320ba2b1427547e421795d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
