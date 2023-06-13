@@ -33,6 +33,40 @@
       "message": "lgtm",
       "revId": "8fb2edc11e045a936bf51efb93558747833228fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a66b774_6f762424",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-06-13T14:35:49Z",
+      "side": 1,
+      "message": "src/heap LGTM",
+      "revId": "8fb2edc11e045a936bf51efb93558747833228fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f64be750_c758488d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3141,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-06-13T14:35:49Z",
+      "side": 1,
+      "message": "Does it make sense to also explain why we can\u0027t use GetBytecodeArray here?",
+      "revId": "8fb2edc11e045a936bf51efb93558747833228fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
