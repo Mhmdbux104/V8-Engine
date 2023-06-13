@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "dda4738cbbd748c5ea491183af877693f2d35aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56d9f40f_c4cfc548",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-13T09:02:49Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "dda4738cbbd748c5ea491183af877693f2d35aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94199997_628ce240",
+        "filename": "src/objects/allocation-site-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-13T09:02:49Z",
+      "side": 1,
+      "message": "inline in `new_value`",
+      "range": {
+        "startLine": 187,
+        "startChar": 6,
+        "endLine": 187,
+        "endChar": 11
+      },
+      "revId": "dda4738cbbd748c5ea491183af877693f2d35aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
