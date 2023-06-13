@@ -142,6 +142,30 @@
       },
       "revId": "792863bfdc9b76811b8545f48eecfa6bdf3b60a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e00c0828_0302ce04",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-13T15:08:56Z",
+      "side": 1,
+      "message": "The DCHECK failure means that the code structure is broken, removing it is not an option. \nRe failing CAST you can try to add Prints to see what kind of object we are trying to cast there. Maybe it\u0027d shed some light on what\u0027s going on there.",
+      "parentUuid": "90a5dab2_8bb571a3",
+      "range": {
+        "startLine": 505,
+        "startChar": 8,
+        "endLine": 505,
+        "endChar": 29
+      },
+      "revId": "792863bfdc9b76811b8545f48eecfa6bdf3b60a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
