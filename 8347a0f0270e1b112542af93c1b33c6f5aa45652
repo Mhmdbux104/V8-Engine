@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8417a53_7b586497",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2023-06-13T08:18:06Z",
+      "side": 1,
+      "message": "It looks really good, but I would slightly prefer having a stricter type for the additional parameters. Let me not block the CL just because of that.",
+      "revId": "8347a0f0270e1b112542af93c1b33c6f5aa45652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3143c91a_cf73bb84",
+        "filename": "src/inspector/v8-deep-serializer.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2023-06-13T08:18:06Z",
+      "side": 1,
+      "message": "I do not know the history of this decision, but it would be nice to have some stricter type. \n\nCould we perhaps have a wrapper around the MaybeLocal so that the interface is obvious?\n\nI am imagining (roughly) something like\n\n```\nclass AdditionalParameters {\n  static optional\u003cAdditionalParameters\u003e Parse(protocol::DictionaryValue* parameters);\n  optional\u003cstring\u003e GetAsString(string key);\n  optional\u003cint\u003e GetAsInt(string key);\n}\n```\n\nIf you are not happy with this, let\u0027s leave the decision to Simon.",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 52
+      },
+      "revId": "8347a0f0270e1b112542af93c1b33c6f5aa45652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
