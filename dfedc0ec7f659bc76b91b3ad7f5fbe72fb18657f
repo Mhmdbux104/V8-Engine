@@ -39,6 +39,30 @@
       },
       "revId": "dfedc0ec7f659bc76b91b3ad7f5fbe72fb18657f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b9221d2_ef4c2537",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-06-13T14:57:58Z",
+      "side": 1,
+      "message": "\u003e The embedder can keep track of this information themselves, right?\n\nIt would only be possible when there is only one embedder involved. In the case of Electron, Node.js does not own the CppHeap, which is initialized by Blink, so the only way for it to be sure about the layout with the existing isolate that\u0027s given to it is through this API.\n\n\u003e other than we eventually want to deprecate it anyways\n\nI think if we go with the explicit `object-\u003eSetCppgcReference()` route, for Node.js it should be pretty trivial to move away from it - by not having to use it at all. But while the layout descriptor still exist as a parallel mechanism to enable cppgc-traced reference, Node.js would still need to access the descriptor to avoid enable cppgc-tracing by accident. When the layout descriptor gets removed as an enabling mechanism, Node.js can stop worrying about the layout at all, so this method would not be needed by then anyway.",
+      "parentUuid": "530c1c1c_6114d1ab",
+      "range": {
+        "startLine": 150,
+        "startChar": 31,
+        "endLine": 150,
+        "endChar": 49
+      },
+      "revId": "dfedc0ec7f659bc76b91b3ad7f5fbe72fb18657f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
