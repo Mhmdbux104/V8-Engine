@@ -16,6 +16,23 @@
       "message": "PTAL again, +1 got reset.",
       "revId": "fc7b2a02911bb71639083b3a96c195224178b367",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39bb16ec_0efc0654",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-13T17:29:59Z",
+      "side": 1,
+      "message": "Review ping",
+      "revId": "fc7b2a02911bb71639083b3a96c195224178b367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
