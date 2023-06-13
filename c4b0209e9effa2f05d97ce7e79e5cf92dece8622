@@ -315,6 +315,24 @@
       "parentUuid": "5503307f_32d0a72a",
       "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1fd904b_ed953b12",
+        "filename": "src/builtins/set-intersection.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-13T23:16:45Z",
+      "side": 1,
+      "message": "That\u0027s weird. It is formatter and I don\u0027t know why it is merging lines.",
+      "parentUuid": "e11aa438_6e3496e1",
+      "revId": "c4b0209e9effa2f05d97ce7e79e5cf92dece8622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

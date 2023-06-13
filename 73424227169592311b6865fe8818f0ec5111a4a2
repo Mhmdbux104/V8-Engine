@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db5f465b_9fac0fce",
+        "filename": "src/builtins/collections.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-13T23:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "868c47c5_6a19314c",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 28
+      },
+      "revId": "73424227169592311b6865fe8818f0ec5111a4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b4a6260_23316a82",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-13T22:52:41Z",
       "side": 1,
       "message": "For the same reason as above, these don\u0027t need to be loaded.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 48
+      },
+      "revId": "73424227169592311b6865fe8818f0ec5111a4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3123fd5f_ee98390e",
+        "filename": "src/builtins/collections.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-13T23:16:45Z",
+      "side": 1,
+      "message": "That\u0027s right. Removed.",
+      "parentUuid": "9b4a6260_23316a82",
       "range": {
         "startLine": 118,
         "startChar": 0,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4d77db_cf0efd97",
+        "filename": "src/builtins/set-intersection.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-13T23:16:45Z",
+      "side": 1,
+      "message": "In the above steps, step 4 checks the existence of the `nextValue` in the `resultSetData` which I skipped because as you said `AddToSetTable` is taking care of this check. However, step 5 checks the existence of the `nextValue` in `receiver` to see if it is actually part of the intersection between `receiver` and `other`, so it checks if `nextValue` should be added to `resultSetData` or not. So I added this line to check the step 5. If my understanding is incorrect, let me know and I will remove it.",
+      "parentUuid": "34bfb332_b7491fa2",
+      "revId": "73424227169592311b6865fe8818f0ec5111a4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a93e8ae_5fdd71a2",
@@ -94,6 +160,30 @@
       "writtenOn": "2023-06-13T22:52:41Z",
       "side": 1,
       "message": "Here and below, looks like copy/paste errors in these tests named `Union`, and variable names like `unionArray`.",
+      "range": {
+        "startLine": 45,
+        "startChar": 14,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "73424227169592311b6865fe8818f0ec5111a4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c02cd3_8b03fc9f",
+        "filename": "test/mjsunit/harmony/set-intersection.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-13T23:16:45Z",
+      "side": 1,
+      "message": "Sorry for that. I completely missed them. They are fixed.",
+      "parentUuid": "5a93e8ae_5fdd71a2",
       "range": {
         "startLine": 45,
         "startChar": 14,
