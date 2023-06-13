@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f714cb7_c77d4164",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-13T12:27:58Z",
+      "side": 1,
+      "message": "LGTM, I was also thinking that we should test this somehow, this looks like a great solution!",
+      "revId": "91acec02fd8f7bb6f87c7ea1ad00a7337d0fb429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
