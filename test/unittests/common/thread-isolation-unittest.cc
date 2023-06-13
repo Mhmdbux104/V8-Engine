@@ -29,6 +29,9 @@ TEST(ThreadIsolation, ReuseJitPage) {
 
 TEST(ThreadIsolation, CatchJitPageOverlap) {
   ThreadIsolation::Initialize(nullptr);
+  // TODO(sroettger): remove this bailout and below once tracking is enabled
+  // unconditionally.
+  if (!ThreadIsolation::Enabled()) return;
 
   Address address1 = 0x4100000;
   size_t size = 0x1000;
@@ -62,6 +65,7 @@ TEST(ThreadIsolation, JitAllocation) {
 
 TEST(ThreadIsolation, CatchOOBJitAllocation) {
   ThreadIsolation::Initialize(nullptr);
+  if (!ThreadIsolation::Enabled()) return;
 
   Address address1 = 0x4100000;
   size_t size = 0x1000;
@@ -101,6 +105,7 @@ TEST(ThreadIsolation, MergeJitPages) {
 
 TEST(ThreadIsolation, UnregisterAllocationsExcept) {
   ThreadIsolation::Initialize(nullptr);
+  if (!ThreadIsolation::Enabled()) return;
 
   Address address1 = 0x4100000;
   size_t size = 0x1000;
@@ -137,6 +142,7 @@ TEST(ThreadIsolation, UnregisterAllocationsExcept) {
 
 TEST(ThreadIsolation, UnregisterAllocationsExceptNextPage) {
   ThreadIsolation::Initialize(nullptr);
+  if (!ThreadIsolation::Enabled()) return;
 
   Address address1 = 0x4100000;
   size_t size = 0x1000;
