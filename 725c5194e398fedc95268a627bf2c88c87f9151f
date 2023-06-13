@@ -16,6 +16,63 @@
       "message": "ptal",
       "revId": "725c5194e398fedc95268a627bf2c88c87f9151f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a29231f3_0100b386",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-13T09:01:16Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "725c5194e398fedc95268a627bf2c88c87f9151f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5147842_f282a1b6",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-13T09:01:16Z",
+      "side": 1,
+      "message": "Here and below: Maybe more readable this way:\n```\nDCHECK(MainThreadIsCurrentThread());\n```\n\nwith delegating to this free standing function.",
+      "revId": "725c5194e398fedc95268a627bf2c88c87f9151f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9822ec5a_4905d6bc",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-13T09:01:16Z",
+      "side": 1,
+      "message": "by",
+      "range": {
+        "startLine": 1282,
+        "startChar": 60,
+        "endLine": 1282,
+        "endChar": 63
+      },
+      "revId": "725c5194e398fedc95268a627bf2c88c87f9151f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
