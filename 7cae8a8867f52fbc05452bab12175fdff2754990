@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de0f854a_71305f5a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2491,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-13T07:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44ea0140_7dde942a",
+      "revId": "7cae8a8867f52fbc05452bab12175fdff2754990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1540e41a_6923535d",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-06-09T14:58:32Z",
       "side": 1,
       "message": "nit: Why is it necessary?",
+      "revId": "7cae8a8867f52fbc05452bab12175fdff2754990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05aec851_7760041e",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-13T07:16:23Z",
+      "side": 1,
+      "message": "Thanks, this was also a leftover from when I first tried to update the code based on handles. Done.",
+      "parentUuid": "1540e41a_6923535d",
       "revId": "7cae8a8867f52fbc05452bab12175fdff2754990",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4add9564_bd4dc58c",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1663,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-13T07:16:23Z",
+      "side": 1,
+      "message": "It\u0027s replaced by the `TryGet(..).value()` pattern.",
+      "parentUuid": "d671eadc_b30e12f9",
+      "revId": "7cae8a8867f52fbc05452bab12175fdff2754990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa28b4b5_4e64442d",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b4a51b1_0b2e700f",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-13T07:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa28b4b5_4e64442d",
+      "revId": "7cae8a8867f52fbc05452bab12175fdff2754990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b92ca69e_cbcc749e",
@@ -99,6 +171,24 @@
       "writtenOn": "2023-06-09T14:58:32Z",
       "side": 1,
       "message": "Creation of this handle doesn\u0027t seem to be necessary.",
+      "revId": "7cae8a8867f52fbc05452bab12175fdff2754990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cad23c36_62be5aa5",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-13T07:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b92ca69e_cbcc749e",
       "revId": "7cae8a8867f52fbc05452bab12175fdff2754990",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

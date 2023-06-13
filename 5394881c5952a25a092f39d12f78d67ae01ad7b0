@@ -16,6 +16,24 @@
       "message": "I might still be useful to print the corresponding DebugInfo even though it\u0027s stored elsewhere.",
       "revId": "5394881c5952a25a092f39d12f78d67ae01ad7b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64ddc4a4_3316f505",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-13T07:16:23Z",
+      "side": 0,
+      "message": "Hmm I can imagine situations where it might be useful, but they seem rare/unlikely. We don\u0027t usually print OOL-but-related objects in debug prints, do we? Weak preference to remove the print, but willing to be overruled if you have a stronger opinion.",
+      "parentUuid": "e2af98dc_dbc6da94",
+      "revId": "5394881c5952a25a092f39d12f78d67ae01ad7b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
