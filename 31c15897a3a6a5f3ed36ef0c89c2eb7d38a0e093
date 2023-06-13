@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8cc641f_bc762cbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-06-13T13:42:45Z",
+      "side": 1,
+      "message": "Hi Andreas,\n\nWould you think this needs an immediate port to other platforms or can we emit a `Trap();` for the the time being similar to some of the other wasm generators?\n\nEmitting a trap still passes the newly added test `torque-wrapper.js`.",
+      "revId": "31c15897a3a6a5f3ed36ef0c89c2eb7d38a0e093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
