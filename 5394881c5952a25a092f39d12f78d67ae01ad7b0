@@ -34,6 +34,24 @@
       "parentUuid": "e2af98dc_dbc6da94",
       "revId": "5394881c5952a25a092f39d12f78d67ae01ad7b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "906b14e9_25abf226",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-13T09:12:32Z",
+      "side": 0,
+      "message": "My preference is also weak, so let\u0027s remove it then.",
+      "parentUuid": "64ddc4a4_3316f505",
+      "revId": "5394881c5952a25a092f39d12f78d67ae01ad7b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
