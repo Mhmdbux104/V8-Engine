@@ -206,7 +206,7 @@ let kSig_w_zi = makeSig([kWasmStringViewIter, kWasmI32],
   builder.addFunction("stringview_wtf16.get_codeunit", kSig_i_yi)
     .addBody([
       kExprLocalGet, 0, kExprLocalGet, 1,
-      ...GCInstr(kExprStringViewWtf16GetCodeunit)
+      ...GCInstr(kExprStringViewWtf16GetCodeUnit)
     ]);
 
   builder.addFunction("stringview_wtf16.encode", kSig_i_yiii)

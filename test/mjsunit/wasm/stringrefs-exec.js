@@ -713,7 +713,7 @@ function makeWtf16TestDataSegment() {
       kExprLocalGet, 0,
       ...GCInstr(kExprStringAsWtf16),
       kExprLocalGet, 1,
-      ...GCInstr(kExprStringViewWtf16GetCodeunit)
+      ...GCInstr(kExprStringViewWtf16GetCodeUnit)
     ]);
 
   builder.addFunction("get_codeunit_null", kSig_i_v)
@@ -721,7 +721,7 @@ function makeWtf16TestDataSegment() {
     .addBody([
       kExprRefNull, kStringViewWtf16Code,
       kExprI32Const, 0,
-      ...GCInstr(kExprStringViewWtf16GetCodeunit)
+      ...GCInstr(kExprStringViewWtf16GetCodeUnit)
     ]);
 
   builder.addFunction("encode", kSig_i_wiii)
