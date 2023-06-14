@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b585ac0_af433d2d",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-06-14T14:07:21Z",
+      "side": 1,
+      "message": "I think we can use a bitcast to 64bit here, as the upper bits should be unobserved anyway. This should avoid explicit sign/zero extension.",
+      "range": {
+        "startLine": 331,
+        "startChar": 48,
+        "endLine": 331,
+        "endChar": 68
+      },
+      "revId": "a4d6df88ba1f65d7666a7bb0185cf6597e3c89df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
