@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c590ecdd_0491b346",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-14T10:48:01Z",
+      "side": 1,
+      "message": "LGTM with a question.",
+      "revId": "ddea651f1c5ff39f77e56db7bc5e06f1ef954eac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0f91e062_9c5f3c89",
         "filename": "src/compiler/wasm-load-elimination.cc",
         "patchSetId": 3
@@ -48,6 +65,29 @@
       "writtenOn": "2023-06-14T09:37:06Z",
       "side": 1,
       "message": "Just out of interest: How much faster (roughly) is a `ZoneUnorderedSet` in a temp zone compared with `std::unordered_set`? And is the temp zone tracked in statistics such as `--turbo-stats-wasm`?",
+      "revId": "ddea651f1c5ff39f77e56db7bc5e06f1ef954eac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "867d2cce_079776ce",
+        "filename": "src/compiler/wasm-load-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-14T10:48:01Z",
+      "side": 1,
+      "message": "Is the overhead of creating a fresh Zone for each loop really worth it? The `zone()` is already a phase-local temp zone.\n\n(One possible alternative: allocate the set in the `zone()`, and make it reusable by the next invocation of `ComputeLoopState`. We could also reserve capacity for x% of the total graph size, to avoid overly many incremental growth steps.)",
+      "range": {
+        "startLine": 480,
+        "startChar": 2,
+        "endLine": 480,
+        "endChar": 20
+      },
       "revId": "ddea651f1c5ff39f77e56db7bc5e06f1ef954eac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
