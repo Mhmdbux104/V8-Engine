@@ -67,6 +67,24 @@
       "message": "Does it make sense to also explain why we can\u0027t use GetBytecodeArray here?",
       "revId": "8fb2edc11e045a936bf51efb93558747833228fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f48c65d_24a42295",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3141,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T05:36:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f64be750_c758488d",
+      "revId": "8fb2edc11e045a936bf51efb93558747833228fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
