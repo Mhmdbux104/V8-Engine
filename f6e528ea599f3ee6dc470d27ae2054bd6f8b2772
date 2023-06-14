@@ -16,6 +16,24 @@
       "message": "LGTM\n\nThis is a first step to a major reorganization of the backend (for now primarily the instruction selection) to allow running on our new cfg IR (Turboshaft) directly. In order to not have to rewrite the instruction selection logic, we decided to solve this by abstracting from a concrete input graph implementation. As a consequence, almost every function in the instruction selectors need to be changed (some just slight signature changes, while others major changes). We are trying to make this somewhat incrementally, but a series of large CLs is probably unavoidable. Please feel free to ping me in case you want to discuss how can transition in a way that is convenient for you.",
       "revId": "f6e528ea599f3ee6dc470d27ae2054bd6f8b2772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be2e17d_8e40b96c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-06-14T12:46:10Z",
+      "side": 1,
+      "message": "Thank you for the information Nico.\n\nI\u0027m assuming changes will also affect code-gen down the road? We also share a lot of functions between Liftoff and TF which might requires changes at some point.",
+      "parentUuid": "410f656a_d2e05fdb",
+      "revId": "f6e528ea599f3ee6dc470d27ae2054bd6f8b2772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
