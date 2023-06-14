@@ -1306,6 +1306,13 @@
 }],  # 'arch == ppc64'
 
 ##############################################################################
+['arch == ppc64 and simulator_run', {
+
+  # Slow on PPC simulator
+  'regress/regress-1449567': [PASS, SLOW],
+}],  # 'arch == ppc64 and simulator_run'
+
+##############################################################################
 ['system == aix', {
   # stack overflow
   'regress/regress-crbug-178790': [PASS, ['mode == debug', SKIP]],
