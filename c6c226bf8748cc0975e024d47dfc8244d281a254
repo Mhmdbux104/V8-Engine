@@ -1,0 +1,305 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4470e61b_8d5c317a",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 2890,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T10:57:45Z",
+      "side": 1,
+      "message": "Suggestion: Handle WasmCEntry on unsupported platforms like DirectCEntry, i.e. define a Builtins::Generate_WasmCEntry that does int3() on unsupported platforms and otherwise calls Generate_CEntry.",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d48c0ad_e69bd771",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4561,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T10:57:45Z",
+      "side": 1,
+      "message": "nit: please restructure slightly to \n```\n#if V8_ENABLE_WEBASSEMBLY\nconst int kSwitchToTheCentralStackSlots \u003d ..\nconst int kR12SpillSlot \u003d ..\n#else\nCHECK(!switch_to_central_stack);\nconst int kSwitchToTheCentralStackSlots \u003d 0;\n#endif\n```\n\nThat way the kR12SpillSlot definition moves closer to kSwitchToTheCentralStackSlots.",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc3da0d_2d2cc166",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4602,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T10:57:45Z",
+      "side": 1,
+      "message": "Next to use sites: please add `DCHECK(AreAliased(...))` between arg_reg_1, arg_reg_2, and all other regs that must be preserved. Also update or remove the comment (afaict only 1 and 2 are used, there is no \u0027arg_reg_0\u0027). If you keep it, move inside the #if.",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c21482e_300222cd",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4606,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T10:57:45Z",
+      "side": 1,
+      "message": "Also here `AreAliased`.",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e172e07_90f0bcc5",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4607,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T10:57:45Z",
+      "side": 1,
+      "message": "For readability, please consider extracting this to a function. Otherwise the CEntry code is interrupted by a large chunk of code only relevant for the WasmCEntry builtin. Same below for the second `if(switch..)` block. I\u0027m thinking:\n\n`if (switch_to_central_stack) { SwitchToCentralStackIfNeeded(...); }`\n\nThen you could also drop the `#if V8_ENABLE_WEBASSEMBLY`.",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82974cf4_91a7777f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4640,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T10:57:45Z",
+      "side": 1,
+      "message": "I\u0027d propose moving all this (and some logic below) into the C function. Writing/reading ThreadLocalTop slots and similar is much more natural there.\n\nYou could additionally pass the current `rsp` to `wasm_set_stack_limit`, then in C we can do:\n\n```\nIsolateAddressId::kIsOnCentralStackFlagAddress \u003d 1\nIsolateAddressId::kSecondaryStackLimitAddress \u003d\n  StackLimitKind::kRealStackLimit\nIsolateAddressId::kSecondaryStackSpAddress \u003d old_sp\n```\n\nFinally, `wasm_set_stack_limit` could return IsolateAddressId::kCentralStackSpAddress so you don\u0027t need to read it from the ExternalReference.\n\n(That means we\u0027d have to specialize the C function for switching to/from the central stack.)",
+      "range": {
+        "startLine": 4624,
+        "startChar": 0,
+        "endLine": 4640,
+        "endChar": 66
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3425a74a_2779e8cc",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4641,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T10:57:45Z",
+      "side": 1,
+      "message": "Why? What requires this alignment? Is there similar alignment code anywhere else?",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cf23ddd_4e6626d8",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4647,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T10:57:45Z",
+      "side": 1,
+      "message": "nit: move definition to use (or just inline `ER::wasm_set_stack_limit()`)",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0673efaf_a23dab79",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4730,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T10:57:45Z",
+      "side": 1,
+      "message": "Same comment here, this could/should go into the C function.",
+      "range": {
+        "startLine": 4723,
+        "startChar": 1,
+        "endLine": 4730,
+        "endChar": 0
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4941a5c6_dbbe78be",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4741,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T10:57:45Z",
+      "side": 1,
+      "message": "Leftover",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5adc0cd8_dc0c9bbf",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4754,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T10:57:45Z",
+      "side": 1,
+      "message": "Perhaps static_assert(old_sp \u003d\u003d r12);",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938eeb48_a443a0dc",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T10:57:45Z",
+      "side": 1,
+      "message": "Please add a brief comment that explains what the stack switch is, and that this code relies on the expectation that `Runtime::IsWasm` runtime functions are only called from wasm code (either actual wasm code, or \u0027wasm runtime stubs\u0027 builtins).\n\nSame for arm64, same for code-assembler.cc. Actually, perhaps it\u0027s best to rename the predicate `Runtime::SwitchToCentralStackForTarget(..)` and put the comment there, wdyt?",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f227d14_43c79255",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5915,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T10:57:45Z",
+      "side": 1,
+      "message": "Don\u0027t we have to combine with the simulator-specific checks above? AFAIK all V8-generated code uses the special simulator stack (including wasm).",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "445a987c_75c6c85c",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 2620,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T10:57:45Z",
+      "side": 1,
+      "message": "Let\u0027s add how this is different from JsHasOverflowed.",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa617473_17abae27",
+        "filename": "src/execution/stack-guard.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T10:57:45Z",
+      "side": 1,
+      "message": "nit: \u0027.. it means we are currently switching to the central stack from a secondary stack.\u0027",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b466b0fb_3709fde6",
+        "filename": "src/execution/stack-guard.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T10:57:45Z",
+      "side": 1,
+      "message": "How does this all interact with `StackLimitCheck::InterruptRequested`? If the assumption is we only call that on the central stack, please add a DCHECK there.",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb910a7_19e19e15",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T10:57:45Z",
+      "side": 1,
+      "message": "nit: please add a `StatsCounter::Get()` method instead",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

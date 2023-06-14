@@ -334,6 +334,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "087bc0f4_5277e1b5",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3153,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T10:57:45Z",
+      "side": 1,
+      "message": "Please update the comment: \u0027If the parent is undefined, wasm_stack is the central stack.\u0027",
+      "parentUuid": "5d245c1c_89386617",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e8cdc71_5aa40e09",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 22
@@ -363,6 +381,24 @@
       "side": 1,
       "message": "`current` is updated in the cycle, we cannot reuse L3142 check",
       "parentUuid": "7e8cdc71_5aa40e09",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45f6e1f3_56295767",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3155,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T10:57:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6db972b3_09ff9a31",
       "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -590,6 +626,24 @@
       "side": 1,
       "message": "No. Counters work only with that flag. I spotted that approach in other tests and I haven\u0027t found a way to run gather counters without dumping them.",
       "parentUuid": "9d702c83_be627a79",
+      "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0072089d_0a466460",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T10:57:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2068fc8c_6edb7132",
       "revId": "9cd9eb79f17aac0e273308455456566548fe25c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
