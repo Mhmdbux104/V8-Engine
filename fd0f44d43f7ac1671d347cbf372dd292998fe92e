@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc0c9047_7655695a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-06-14T14:30:06Z",
+      "side": 1,
+      "message": "thanks! still LGTM",
+      "revId": "fd0f44d43f7ac1671d347cbf372dd292998fe92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb463887_933bfb6f",
+        "filename": "tools/testrunner/local/android.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-06-14T14:30:06Z",
+      "side": 1,
+      "message": "not sure whether these values here are variable (but we\u0027ll see 😊)",
+      "revId": "fd0f44d43f7ac1671d347cbf372dd292998fe92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
