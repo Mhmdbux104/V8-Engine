@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "77be9ea8_7edcdc56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-14T20:46:37Z",
+      "side": 1,
+      "message": "I guess you mean it only adds constructors to `DirectHandle` for all kinds of conversion needs? (Not both)",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "fca4160dcea91af407667c380af2b1734f8df31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a3a7a8_408115eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-14T20:46:37Z",
+      "side": 1,
+      "message": "Where this part?",
+      "range": {
+        "startLine": 16,
+        "startChar": 56,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "fca4160dcea91af407667c380af2b1734f8df31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "22813fa9_04a59dc1",
