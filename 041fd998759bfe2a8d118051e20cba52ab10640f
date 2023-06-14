@@ -70,6 +70,30 @@
       },
       "revId": "041fd998759bfe2a8d118051e20cba52ab10640f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d31000f_8a48a440",
+        "filename": "src/compiler/backend/jump-threading.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-06-14T14:33:34Z",
+      "side": 0,
+      "message": "I honestly don\u0027t understand this code well enough to answer these questions. I was worried that the CL mixes up blocks with and without frame deconstruction, but I can\u0027t tell if this is the case. In any case, I\u0027d think that we shouldn\u0027t mix them up and that if this is an invariant, it would be better to have a check for it.",
+      "parentUuid": "147643cd_76f40c4c",
+      "range": {
+        "startLine": 161,
+        "startChar": 36,
+        "endLine": 161,
+        "endChar": 68
+      },
+      "revId": "041fd998759bfe2a8d118051e20cba52ab10640f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
