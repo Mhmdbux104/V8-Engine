@@ -16,6 +16,23 @@
       "message": "Thanks for the review! Comments addressed, PTAL. (PS3 is without rebasing.)",
       "revId": "67a208163c00310bd44559172990da154328cb13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab0b4e93_13e7f7e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-14T04:08:44Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "67a208163c00310bd44559172990da154328cb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
