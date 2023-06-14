@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe62e54e_48223087",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584597
+      },
+      "writtenOn": "2023-06-14T16:41:55Z",
+      "side": 1,
+      "message": "This is my first contribution and I don\u0027t really know how to choose reviewers, but I saw that you reviewed the original code at https://chromium-review.googlesource.com/c/v8/v8/+/2620578",
+      "revId": "27914afe652f22be25251d274dd6dd1b4ec04d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
