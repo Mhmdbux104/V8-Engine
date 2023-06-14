@@ -16,6 +16,92 @@
       "message": "Jakob, PTAL.",
       "revId": "41e0e695cb5a208863ad2364462d25d94d6342c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee36001_4056ed9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-14T12:00:55Z",
+      "side": 1,
+      "message": "LGTM with basically the same comment three times. Am I missing something?",
+      "revId": "41e0e695cb5a208863ad2364462d25d94d6342c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe9b5efa_5aa93844",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-14T12:00:55Z",
+      "side": 1,
+      "message": "I don\u0027t understand this option. All generic types used below are nullable.",
+      "range": {
+        "startLine": 142,
+        "startChar": 30,
+        "endLine": 142,
+        "endChar": 51
+      },
+      "revId": "41e0e695cb5a208863ad2364462d25d94d6342c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "549bdd3c_fa961d23",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-14T12:00:55Z",
+      "side": 1,
+      "message": "Why are these two added unconditionally? They\u0027re just as nullable as `kWasmStructRef` etc in lines 167/168.",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 57
+      },
+      "revId": "41e0e695cb5a208863ad2364462d25d94d6342c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce9ad6d_9fb8d08b",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3185,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-14T12:00:55Z",
+      "side": 1,
+      "message": "But they\u0027re all nullable!",
+      "range": {
+        "startLine": 3184,
+        "startChar": 24,
+        "endLine": 3185,
+        "endChar": 43
+      },
+      "revId": "41e0e695cb5a208863ad2364462d25d94d6342c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
