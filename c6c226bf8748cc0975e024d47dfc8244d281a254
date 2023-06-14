@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "755d6186_c840a4d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-14T15:44:26Z",
+      "side": 1,
+      "message": "I took a proper look now that we have settled on the design. I agree with Jakob that we need more tests / code coverage (and that this can be done separately), otherwise that looks pretty good to me already.\nI would prefer tests that test more directly the properties that we are trying to preserve, e.g. calling a runtime function that would overflow on a secondary stack, but does not thanks to the switch, or checking inside a runtime function that we are near (\u003c1MB) the stack base reported by pthread.",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4470e61b_8d5c317a",
@@ -48,6 +65,258 @@
       "writtenOn": "2023-06-14T10:57:45Z",
       "side": 1,
       "message": "Suggestion: Handle WasmCEntry on unsupported platforms like DirectCEntry, i.e. define a Builtins::Generate_WasmCEntry that does int3() on unsupported platforms and otherwise calls Generate_CEntry.",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d233edc_d4df9a1a",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3265,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-14T15:44:26Z",
+      "side": 1,
+      "message": "`on_central_stack`",
+      "range": {
+        "startLine": 3265,
+        "startChar": 57,
+        "endLine": 3265,
+        "endChar": 72
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81e0fbf1_22b86185",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3272,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-14T15:44:26Z",
+      "side": 1,
+      "message": "We don\u0027t need to set this slot afaict, the runtime function does not GC. I guess this was already the case before, but now that you switched to a C call, the function should definitely not GC.\n\nWe do need to ensure that the slot is zero before we switch stacks though, as the inactive stack could be scanned later.",
+      "range": {
+        "startLine": 3268,
+        "startChar": 0,
+        "endLine": 3272,
+        "endChar": 39
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50579ee5_0aaa00ce",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3274,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-14T15:44:26Z",
+      "side": 1,
+      "message": "`context_address`\nThe style guide discourages unnecessary abbreviations: https://google.github.io/styleguide/cppguide.html#General_Naming_Rules",
+      "range": {
+        "startLine": 3274,
+        "startChar": 11,
+        "endLine": 3274,
+        "endChar": 19
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9363e573_33e3fac7",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5103,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-14T15:44:26Z",
+      "side": 1,
+      "message": "`kArgcCSlot` got moved away from this comment. Please move it back up, next to `argc`, so that it\u0027s clear what this comment refers to.",
+      "range": {
+        "startLine": 5102,
+        "startChar": 39,
+        "endLine": 5103,
+        "endChar": 20
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1c26a70_128bd6d5",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5146,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-14T15:44:26Z",
+      "side": 1,
+      "message": "Have you also considered reusing the `central_stack_sp` to check whether we are on the central stack? I.e. reset it to null when we switch to the central stack, and only switch if it is not null.\nThen we wouldn\u0027t need to load a separate flag.",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd4bd7c5_0e664031",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5147,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-14T15:44:26Z",
+      "side": 1,
+      "message": "Punctuation at the end of comments (also comments below).",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b777ae_c256baec",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5154,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-14T15:44:26Z",
+      "side": 1,
+      "message": "This is confusing, this has nothing to do with the old stack limit, right? You are just reusing it as a scratch reg?\nMaybe just use the raw register name `x24`, or rename it to `scratch` locally.",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "973bf00b_04b645da",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5244,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-14T15:44:26Z",
+      "side": 1,
+      "message": "maybe `secondary_stack_limit_address` for clarity and consistency?",
+      "range": {
+        "startLine": 5244,
+        "startChar": 15,
+        "endLine": 5244,
+        "endChar": 36
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e71137b_a6a1603c",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5246,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-14T15:44:26Z",
+      "side": 1,
+      "message": "`clobbered`",
+      "range": {
+        "startLine": 5246,
+        "startChar": 27,
+        "endLine": 5246,
+        "endChar": 37
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca60c273_0d7e08f2",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5260,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-14T15:44:26Z",
+      "side": 1,
+      "message": "If you save these registers earlier, before l.5247, then you could load the stack limit directly in `arg_reg_2` and save one `Mov` below.",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "606145df_1d697d26",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5270,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-14T15:44:26Z",
+      "side": 1,
+      "message": "I think it would also be less confusing to use the raw register name here, `x24`, since we are just restoring its old value. Same for `x23`/`old_sp`.",
+      "range": {
+        "startLine": 5270,
+        "startChar": 12,
+        "endLine": 5270,
+        "endChar": 27
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8749138b_7c8795bf",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3062,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-14T15:44:26Z",
+      "side": 1,
+      "message": "Same here, I don\u0027t think this is needed.",
+      "range": {
+        "startLine": 3060,
+        "startChar": 0,
+        "endLine": 3062,
+        "endChar": 43
+      },
       "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -274,6 +543,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d12666d8_a46c9954",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3144,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-14T15:44:26Z",
+      "side": 1,
+      "message": "Maybe rename `RecordStackSwitchForScanning` to `ProcessStackChainAfterSwitch` or something like this, since stack scanning is not the only purpose now.\n\nI think this whole function needs to be revisited when we want to scale to many stacks. Right now we iterate the whole stack chain but only the source and target stacks really matter. We already have the target (from the root), so we would just need to add a source parameter to the runtime function, which we can get easily at the call site.\n\nAnyway, this definitely doesn\u0027t need to be addressed in this CL, just a thought.",
+      "range": {
+        "startLine": 3139,
+        "startChar": 0,
+        "endLine": 3144,
+        "endChar": 0
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f227d14_43c79255",
@@ -338,6 +630,29 @@
       "writtenOn": "2023-06-14T10:57:45Z",
       "side": 1,
       "message": "How does this all interact with `StackLimitCheck::InterruptRequested`? If the assumption is we only call that on the central stack, please add a DCHECK there.",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d4622ce_d5dffa28",
+        "filename": "src/execution/thread-local-top.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-14T15:44:26Z",
+      "side": 1,
+      "message": "... or JS, or anything else? I would just drop \"Wasm code\" from that sentence to avoid confusion. The flag will be set regardless of what runs on the central stack.",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 151,
+        "endChar": 75
+      },
       "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
