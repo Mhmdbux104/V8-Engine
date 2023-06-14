@@ -17,6 +17,7 @@ BASE_DIR = os.path.normpath(
     os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 ANDROID_DIR = os.path.join(BASE_DIR, 'build', 'android')
 DEVICE_DIR = '/data/local/tmp/v8/'
+LINKER_WARNING = 'WARNING: linker: '
 
 
 class TimeoutException(Exception):
@@ -176,7 +177,9 @@ class Driver(object):
             timeout=timeout,
             retries=0,
         )
-        return '\n'.join(output)
+        # Return output without linker warnings (https://crbug.com/1454414).
+        return '\n'.join(
+            line for line in output if not line.startswith(LINKER_WARNING))
       except device_errors.AdbCommandFailedError as e:
         raise CommandFailedException(e.status, e.output)
       except device_errors.CommandTimeoutError as e:
