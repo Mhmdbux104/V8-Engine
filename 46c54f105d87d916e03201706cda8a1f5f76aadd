@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01968fc1_9777a1ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2023-06-14T13:11:52Z",
+      "side": 1,
+      "message": "I\u0027ve removed the `ObjectRef` stuff in order to make this symmetrical with the `Tagged\u003cT\u003e` changes in `Handle`.",
+      "revId": "46c54f105d87d916e03201706cda8a1f5f76aadd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
