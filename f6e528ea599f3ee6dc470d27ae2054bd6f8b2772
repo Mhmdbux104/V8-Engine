@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "410f656a_d2e05fdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-14T07:24:47Z",
+      "side": 1,
+      "message": "LGTM\n\nThis is a first step to a major reorganization of the backend (for now primarily the instruction selection) to allow running on our new cfg IR (Turboshaft) directly. In order to not have to rewrite the instruction selection logic, we decided to solve this by abstracting from a concrete input graph implementation. As a consequence, almost every function in the instruction selectors need to be changed (some just slight signature changes, while others major changes). We are trying to make this somewhat incrementally, but a series of large CLs is probably unavoidable. Please feel free to ping me in case you want to discuss how can transition in a way that is convenient for you.",
+      "revId": "f6e528ea599f3ee6dc470d27ae2054bd6f8b2772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
