@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "575c11d0_52d58720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-14T23:37:29Z",
+      "side": 1,
+      "message": "Shu, the CL is ready for review. This CL adds the fast path to intersection method.",
+      "revId": "081ed42f25764cffb0dbd0905f497caaf6330594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
