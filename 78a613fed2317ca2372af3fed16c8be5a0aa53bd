@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92731237_756750ed",
+        "filename": "test/mjsunit/regress/regress-1452254.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-14T09:33:31Z",
+      "side": 1,
+      "message": "Ah, sorry, I clicked +1 too early. \nWe need the case `class C01 { toJSON() {} }` too. C0 will have dictionary properties (because of property with computed name) while C01 will have fast properties.",
+      "revId": "78a613fed2317ca2372af3fed16c8be5a0aa53bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ae22774_023fbd3b",
+        "filename": "test/mjsunit/regress/regress-1452254.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-14T09:33:31Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "78a613fed2317ca2372af3fed16c8be5a0aa53bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
