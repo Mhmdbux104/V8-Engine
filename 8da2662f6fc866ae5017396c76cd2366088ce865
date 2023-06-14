@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77649c3f_816b8587",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-14T10:12:16Z",
+      "side": 1,
+      "message": "PTAL. The Android part of the perf-runner has no proper unittests due to the heavy mocking needed. So it\u0027s hard to add anything for this case.",
+      "revId": "8da2662f6fc866ae5017396c76cd2366088ce865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
