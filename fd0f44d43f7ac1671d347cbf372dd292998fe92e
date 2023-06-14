@@ -33,6 +33,24 @@
       "message": "not sure whether these values here are variable (but we\u0027ll see 😊)",
       "revId": "fd0f44d43f7ac1671d347cbf372dd292998fe92e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd3c5b11_fa68e9c4",
+        "filename": "tools/testrunner/local/android.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-14T18:53:56Z",
+      "side": 1,
+      "message": "The first .* is for the path that might change dependent on the dir layout on the devices. The second and last are for a difference on how I saw this reported during local testing and on the bots... I had a pixel2 locally on the bot was a pixel4. Maybe the different Android versions played a roll.",
+      "parentUuid": "eb463887_933bfb6f",
+      "revId": "fd0f44d43f7ac1671d347cbf372dd292998fe92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
