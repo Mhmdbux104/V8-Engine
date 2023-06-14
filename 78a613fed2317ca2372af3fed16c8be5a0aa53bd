@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "802de4f3_e3bfa95b",
+        "filename": "test/mjsunit/regress/regress-1452254.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-06-14T10:12:14Z",
+      "side": 1,
+      "message": "I added test case for fast interesting properties in https://chromium-review.googlesource.com/c/v8/v8/+/4612089, could you please review the new patch?",
+      "parentUuid": "92731237_756750ed",
+      "revId": "78a613fed2317ca2372af3fed16c8be5a0aa53bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ae22774_023fbd3b",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-14T09:33:31Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "78a613fed2317ca2372af3fed16c8be5a0aa53bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cf5ea73_357c26ca",
+        "filename": "test/mjsunit/regress/regress-1452254.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-06-14T10:12:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ae22774_023fbd3b",
       "revId": "78a613fed2317ca2372af3fed16c8be5a0aa53bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
