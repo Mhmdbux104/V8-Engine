@@ -660,6 +660,8 @@ class ModuleDecoderImpl : public Decoder {
                  kV8MaxWasmTypes);
           return;
         }
+        module_->explicit_recursive_type_groups.emplace(
+            static_cast<uint32_t>(module_->types.size()), group_size);
         // We need to resize types before decoding the type definitions in this
         // group, so that the correct type size is visible to type definitions.
         module_->types.resize(initial_size + group_size);
