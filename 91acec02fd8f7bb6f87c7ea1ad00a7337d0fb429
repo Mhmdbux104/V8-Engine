@@ -50,6 +50,23 @@
       "message": "LGTM!\n\nVery nice to see more uses of the NodeObserver mechanism!",
       "revId": "91acec02fd8f7bb6f87c7ea1ad00a7337d0fb429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d6c440d_ac8a2afb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-06-14T08:37:22Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "91acec02fd8f7bb6f87c7ea1ad00a7337d0fb429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
