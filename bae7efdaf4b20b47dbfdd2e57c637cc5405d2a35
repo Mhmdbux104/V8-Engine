@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f191fc93_fbfa41ee",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2023-06-14T17:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "007361e3_7d7633af",
+      "revId": "bae7efdaf4b20b47dbfdd2e57c637cc5405d2a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecc570c7_4dc81578",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-06-14T16:52:08Z",
       "side": 1,
       "message": "nit: add `// V8_ENABLE_CONSERVATIVE_STACK_SCANNING`",
+      "revId": "bae7efdaf4b20b47dbfdd2e57c637cc5405d2a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49afde3f_22f9db1e",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2023-06-14T17:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecc570c7_4dc81578",
       "revId": "bae7efdaf4b20b47dbfdd2e57c637cc5405d2a35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

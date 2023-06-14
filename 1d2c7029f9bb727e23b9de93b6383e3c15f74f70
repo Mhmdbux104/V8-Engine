@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "165ed826_8e979b4b",
+        "filename": "include/v8-version.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2023-06-14T17:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6be72aa_c6fbac4d",
+      "revId": "1d2c7029f9bb727e23b9de93b6383e3c15f74f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "914717d1_7650a5f4",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-06-14T16:52:08Z",
       "side": 1,
       "message": "These two are still implicit conversions. They create a `Handle`, behind the scenes, which requires a `HandleScope` to be in place. I\u0027m wondering if we can avoid them.\n\nIn this CL, they are not needed, as far as I can see.\nIf that\u0027s the case, let\u0027s remove them.\nIf on the other hand they are important for what follows, can we make them `explicit`?",
+      "revId": "1d2c7029f9bb727e23b9de93b6383e3c15f74f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72851331_2716153b",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2023-06-14T17:30:18Z",
+      "side": 1,
+      "message": "I\u0027ll remove them for now and we can re-add and address them if they become necessary in a future CL.",
+      "parentUuid": "914717d1_7650a5f4",
       "revId": "1d2c7029f9bb727e23b9de93b6383e3c15f74f70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
