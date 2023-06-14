@@ -33,6 +33,23 @@
       "message": "Hi Nico, do you have any comments? Thanks!",
       "revId": "91acec02fd8f7bb6f87c7ea1ad00a7337d0fb429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd516c6b_70215ec8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-14T08:33:48Z",
+      "side": 1,
+      "message": "LGTM!\n\nVery nice to see more uses of the NodeObserver mechanism!",
+      "revId": "91acec02fd8f7bb6f87c7ea1ad00a7337d0fb429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
