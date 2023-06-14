@@ -69,6 +69,24 @@
       "message": "We might need to revert this CL after all because of https://crbug.com/1454701 - leaving this to sheriff...",
       "revId": "31c15897a3a6a5f3ed36ef0c89c2eb7d38a0e093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32f2307c_6545f5d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-14T07:27:15Z",
+      "side": 1,
+      "message": "Shu created a revert alread: https://chromium-review.googlesource.com/c/v8/v8/+/4610174",
+      "parentUuid": "4b6e12d7_935176a1",
+      "revId": "31c15897a3a6a5f3ed36ef0c89c2eb7d38a0e093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
