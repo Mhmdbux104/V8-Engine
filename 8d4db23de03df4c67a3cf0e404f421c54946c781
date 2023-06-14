@@ -39,6 +39,30 @@
       },
       "revId": "8d4db23de03df4c67a3cf0e404f421c54946c781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3a59f98_6dcd901b",
+        "filename": "tools/testrunner/local/android.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-14T14:28:22Z",
+      "side": 1,
+      "message": "Done. Please take another look.",
+      "parentUuid": "4a166869_ded4ca46",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 36
+      },
+      "revId": "8d4db23de03df4c67a3cf0e404f421c54946c781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
