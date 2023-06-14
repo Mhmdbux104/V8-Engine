@@ -1133,6 +1133,9 @@ void AstPrinter::PrintClassProperty(ClassLiteral::Property* property) {
     case ClassLiteral::Property::SETTER:
       prop_kind = "SETTER";
       break;
+    case ClassLiteral::Property::ACCESSOR:
+      prop_kind = "ACCESSOR";
+      break;
     case ClassLiteral::Property::FIELD:
       prop_kind = "FIELD";
       break;
