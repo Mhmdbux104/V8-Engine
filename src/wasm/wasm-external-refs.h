@@ -126,6 +126,9 @@ void array_fill_wrapper(Address raw_array, uint32_t index, uint32_t length,
 
 double flat_string_to_f64(Address string_address);
 
+intptr_t switch_to_the_central_stack(Isolate* isolate, uintptr_t sp);
+void switch_from_the_central_stack(Isolate* isolate);
+
 using WasmTrapCallbackForTesting = void (*)();
 
 V8_EXPORT_PRIVATE void set_trap_callback_for_testing(
