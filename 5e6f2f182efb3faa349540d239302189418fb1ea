@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "5e6f2f182efb3faa349540d239302189418fb1ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c36fb87_066f4606",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-14T12:02:46Z",
+      "side": 1,
+      "message": "Could you please try to use the `UniqueIntPtrConstant` here to ensure that whoever will use these constants later don\u0027t have to bother about PGO consequences? I\u0027m not 100% sure how to express this in Torque though...",
+      "range": {
+        "startLine": 42,
+        "startChar": 32,
+        "endLine": 42,
+        "endChar": 70
+      },
+      "revId": "5e6f2f182efb3faa349540d239302189418fb1ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
