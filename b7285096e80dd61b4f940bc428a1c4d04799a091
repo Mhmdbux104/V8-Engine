@@ -16,6 +16,23 @@
       "message": "@jkummerow@chromium.org: See commit message, this is just to ensure that you can copy \"pretty printed\" wasm function bodys e.g. from turbolizer.",
       "revId": "b7285096e80dd61b4f940bc428a1c4d04799a091",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89ed226c_11e21667",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-14T13:42:58Z",
+      "side": 1,
+      "message": "I think we should change the definition in `wasm-opcodes.h` instead. The upstream proposal uses the spelling `get_codeunit`, which is most faithfully converted to camel-case by keeping the \u0027u\u0027 lowercase.",
+      "revId": "b7285096e80dd61b4f940bc428a1c4d04799a091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
