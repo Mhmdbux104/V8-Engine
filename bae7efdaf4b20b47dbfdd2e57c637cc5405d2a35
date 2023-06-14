@@ -16,6 +16,40 @@
       "message": "This includes all changes from [1] to provide DirectHandle/Handle symmetry with the exclusion of the implicit `OpenHandle` conversions.\n\n[1]: https://chromium-review.googlesource.com/c/v8/v8/+/4341499",
       "revId": "bae7efdaf4b20b47dbfdd2e57c637cc5405d2a35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "007361e3_7d7633af",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-14T16:52:08Z",
+      "side": 1,
+      "message": "nit: add `// !V8_ENABLE_CONSERVATIVE_STACK_SCANNING`",
+      "revId": "bae7efdaf4b20b47dbfdd2e57c637cc5405d2a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecc570c7_4dc81578",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-14T16:52:08Z",
+      "side": 1,
+      "message": "nit: add `// V8_ENABLE_CONSERVATIVE_STACK_SCANNING`",
+      "revId": "bae7efdaf4b20b47dbfdd2e57c637cc5405d2a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

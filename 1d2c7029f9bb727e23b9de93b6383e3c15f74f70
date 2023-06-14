@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d70ccc8b_59a6f796",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-14T16:52:08Z",
+      "side": 1,
+      "message": "Thanks Jake, it looks good.\nJust a few comments, they should be easy to fix.\nI\u0027m also adding Michi as a reviewer, as I don\u0027t own some of these files.",
+      "revId": "1d2c7029f9bb727e23b9de93b6383e3c15f74f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "574f8263_a9952a56",
+        "filename": "WATCHLISTS",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-14T16:52:08Z",
+      "side": 1,
+      "message": "Irrelevant changes, please remove this file from the CL.",
+      "revId": "1d2c7029f9bb727e23b9de93b6383e3c15f74f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6be72aa_c6fbac4d",
+        "filename": "include/v8-version.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-14T16:52:08Z",
+      "side": 1,
+      "message": "Irrelevant changes, please remove this file from the CL.",
+      "revId": "1d2c7029f9bb727e23b9de93b6383e3c15f74f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "914717d1_7650a5f4",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-14T16:52:08Z",
+      "side": 1,
+      "message": "These two are still implicit conversions. They create a `Handle`, behind the scenes, which requires a `HandleScope` to be in place. I\u0027m wondering if we can avoid them.\n\nIn this CL, they are not needed, as far as I can see.\nIf that\u0027s the case, let\u0027s remove them.\nIf on the other hand they are important for what follows, can we make them `explicit`?",
+      "revId": "1d2c7029f9bb727e23b9de93b6383e3c15f74f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
