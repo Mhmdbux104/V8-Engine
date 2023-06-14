@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54a434ce_a0685aa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T11:08:21Z",
+      "side": 1,
+      "message": "Note I didn\u0027t review the wasm-specific builtins.",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4470e61b_8d5c317a",
@@ -14,6 +31,29 @@
       "writtenOn": "2023-06-14T10:57:45Z",
       "side": 1,
       "message": "Suggestion: Handle WasmCEntry on unsupported platforms like DirectCEntry, i.e. define a Builtins::Generate_WasmCEntry that does int3() on unsupported platforms and otherwise calls Generate_CEntry.",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af6b928c_6078ee15",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3070,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-14T11:08:21Z",
+      "side": 1,
+      "message": "Same comment here, could this move into the C function?",
+      "range": {
+        "startLine": 3067,
+        "startChar": 0,
+        "endLine": 3070,
+        "endChar": 64
+      },
       "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
