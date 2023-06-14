@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9deceea8_dfad47f0",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-14T15:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85438474_ef74bb78",
+      "range": {
+        "startLine": 477,
+        "startChar": 36,
+        "endLine": 477,
+        "endChar": 37
+      },
+      "revId": "26c7f4e4ebc923cbe00631d1a0d5c8db95c1323f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59729c3d_d1351177",
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "Also, I wonder if it makes sense to only enable tracing in debug builds, as this likely blocks C++ compiler optimizations. The same applies to `js-inlining.cc` I guess... At least in Turboshaft, that\u0027s how we did it so far. But yeah, we should settle on something reasonable and then apply this more widely I guess.",
       "parentUuid": "59729c3d_d1351177",
+      "range": {
+        "startLine": 168,
+        "startChar": 8,
+        "endLine": 168,
+        "endChar": 16
+      },
+      "revId": "26c7f4e4ebc923cbe00631d1a0d5c8db95c1323f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "144a739f_346961db",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-14T15:15:19Z",
+      "side": 1,
+      "message": "Yeah, unrelated to this CL but might be something to come back to. Maybe checking if there are any jit compile time differences in TS between having the traces as an if vs. optimizing it out in release builds.",
+      "parentUuid": "65756fd4_e5f31bca",
       "range": {
         "startLine": 168,
         "startChar": 8,
