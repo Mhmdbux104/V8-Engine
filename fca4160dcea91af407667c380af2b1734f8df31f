@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8503cc31_d6017121",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2023-06-14T21:12:44Z",
+      "side": 1,
+      "message": "Good question! We iterated on this and decided to remove those conversions from this CL but I forgot to update the commit message. I\u0027ve updated it now.",
+      "parentUuid": "77be9ea8_7edcdc56",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "fca4160dcea91af407667c380af2b1734f8df31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5a3a7a8_408115eb",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-14T20:46:37Z",
       "side": 1,
       "message": "Where this part?",
+      "range": {
+        "startLine": 16,
+        "startChar": 56,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "fca4160dcea91af407667c380af2b1734f8df31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f66506_d55748f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2023-06-14T21:12:44Z",
+      "side": 1,
+      "message": "As above",
+      "parentUuid": "d5a3a7a8_408115eb",
       "range": {
         "startLine": 16,
         "startChar": 56,
