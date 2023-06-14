@@ -39,6 +39,8 @@ inline int EncodeComputedEntry(ClassBoilerplate::ValueKind value_kind,
 
 constexpr AccessorComponent ToAccessorComponent(
     ClassBoilerplate::ValueKind value_kind) {
+  DCHECK(value_kind == ClassBoilerplate::kGetter ||
+         value_kind == ClassBoilerplate::kSetter);
   return value_kind == ClassBoilerplate::kGetter ? ACCESSOR_GETTER
                                                  : ACCESSOR_SETTER;
 }
@@ -59,9 +61,16 @@ void AddToDescriptorArrayTemplate(
       d = Descriptor::DataConstant(name, value, DONT_ENUM);
     } else {
       DCHECK(value_kind == ClassBoilerplate::kGetter ||
-             value_kind == ClassBoilerplate::kSetter);
+             value_kind == ClassBoilerplate::kSetter ||
+             value_kind == ClassBoilerplate::kAccessor);
       Handle<AccessorPair> pair = isolate->factory()->NewAccessorPair();
-      pair->set(ToAccessorComponent(value_kind), *value);
+      if (value_kind == ClassBoilerplate::kAccessor) {
+        DCHECK(value->IsJSFunction());
+        pair->set(ACCESSOR_GETTER, *value);
+        pair->set(ACCESSOR_SETTER, *value);
+      } else {
+        pair->set(ToAccessorComponent(value_kind), *value);
+      }
       d = Descriptor::AccessorConstant(name, pair, DONT_ENUM);
     }
     descriptor_array_template->Append(&d);
@@ -75,7 +84,8 @@ void AddToDescriptorArrayTemplate(
       descriptor_array_template->Set(entry, &d);
     } else {
       DCHECK(value_kind == ClassBoilerplate::kGetter ||
-             value_kind == ClassBoilerplate::kSetter);
+             value_kind == ClassBoilerplate::kSetter ||
+             value_kind == ClassBoilerplate::kAccessor);
       Object raw_accessor = descriptor_array_template->GetStrongValue(entry);
       AccessorPair pair;
       if (raw_accessor.IsAccessorPair()) {
@@ -88,6 +98,13 @@ void AddToDescriptorArrayTemplate(
         pair = *new_pair;
       }
       pair.set(ToAccessorComponent(value_kind), *value, kReleaseStore);
+      if (value_kind == ClassBoilerplate::kAccessor) {
+        DCHECK(value->IsJSFunction());
+        pair.set(ACCESSOR_GETTER, *value, kReleaseStore);
+        pair.set(ACCESSOR_SETTER, *value, kReleaseStore);
+      } else {
+        pair.set(ToAccessorComponent(value_kind), *value, kReleaseStore);
+      }
     }
   }
 }
@@ -680,6 +697,9 @@ Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
       case ClassLiteral::Property::SETTER:
         value_kind = ClassBoilerplate::kSetter;
         break;
+      case ClassLiteral::Property::ACCESSOR:
+        value_kind = ClassBoilerplate::kAccessor;
+        break;
       case ClassLiteral::Property::FIELD:
         DCHECK_IMPLIES(property->is_computed_name(), !property->is_private());
         if (property->is_computed_name()) {
@@ -702,7 +722,6 @@ Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
     uint32_t index;
     if (key_literal->AsArrayIndex(&index)) {
       desc.AddIndexedProperty(isolate, index, value_kind, value_index);
-
     } else {
       Handle<String> name = key_literal->AsRawPropertyName()->string();
       DCHECK(name->IsInternalizedString());

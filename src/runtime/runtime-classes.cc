@@ -312,6 +312,7 @@ bool AddDescriptorsByTemplate(
     }
     DisallowGarbageCollection no_gc;
     Name name = descriptors_template->GetKey(i);
+    name.Print();
     // TODO(v8:5799): consider adding a ClassBoilerplate flag
     // "has_interesting_properties".
     if (name.IsInteresting(isolate)) {
@@ -425,6 +426,7 @@ bool AddDescriptorsByTemplate(
     Smi value = Smi::FromInt(key_index + 1);  // Value follows name.
 
     Handle<Object> key = args.at(key_index);
+    key->Print();
     DCHECK(key->IsName());
     uint32_t element;
     Handle<Name> name = Handle<Name>::cast(key);

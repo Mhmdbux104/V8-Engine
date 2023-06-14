@@ -15,6 +15,7 @@
 
 struct PerfectKeywordHashTableEntry { const char* name; Token::Value value; };
 %%
+accessor, Token::ACCESSOR
 async, Token::ASYNC
 await, Token::AWAIT
 break, Token::BREAK

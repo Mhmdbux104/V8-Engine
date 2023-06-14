@@ -15,6 +15,7 @@
 #include "src/ast/scopes.h"
 #include "src/base/flags.h"
 #include "src/base/hashmap.h"
+#include "src/base/logging.h"
 #include "src/base/pointer-with-payload.h"
 #include "src/base/v8-fallthrough.h"
 #include "src/codegen/bailout-reason.h"
@@ -187,6 +188,7 @@ struct ParserTypes;
 enum class ParsePropertyKind : uint8_t {
   kAccessorGetter,
   kAccessorSetter,
+  kAccessorPair,
   kValue,
   kShorthand,
   kAssign,
@@ -739,6 +741,8 @@ class ParserBase {
         return ClassLiteralProperty::GETTER;
       case ParsePropertyKind::kAccessorSetter:
         return ClassLiteralProperty::SETTER;
+      case ParsePropertyKind::kAccessorPair:
+        return ClassLiteralProperty::ACCESSOR;
       case ParsePropertyKind::kMethod:
         return ClassLiteralProperty::METHOD;
       case ParsePropertyKind::kClassField:
@@ -759,6 +763,8 @@ class ParserBase {
         return VariableMode::kPrivateGetterOnly;
       case ClassLiteralProperty::Kind::SETTER:
         return VariableMode::kPrivateSetterOnly;
+      case ClassLiteralProperty::Kind::ACCESSOR:
+        return VariableMode::kPrivateGetterAndSetter;
     }
   }
 
@@ -2266,7 +2272,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseProperty(
   }
 
   if (prop_info->kind == ParsePropertyKind::kNotSet &&
-      base::IsInRange(peek(), Token::GET, Token::SET)) {
+      base::IsInRange(peek(), Token::GET, Token::ACCESSOR)) {
     Token::Value token = Next();
     if (prop_info->ParsePropertyKindFromToken(peek())) {
       prop_info->name = impl()->GetIdentifier();
@@ -2280,6 +2286,8 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseProperty(
       prop_info->kind = ParsePropertyKind::kAccessorGetter;
     } else if (token == Token::SET) {
       prop_info->kind = ParsePropertyKind::kAccessorSetter;
+    } else if (token == Token::ACCESSOR) {
+      prop_info->kind = ParsePropertyKind::kAccessorPair;
     }
   }
 
@@ -2434,6 +2442,7 @@ ParserBase<Impl>::ParseClassPropertyDefinition(ClassInfo* class_info,
   switch (prop_info->kind) {
     case ParsePropertyKind::kAssign:
     case ParsePropertyKind::kClassField:
+    case ParsePropertyKind::kAccessorPair:
     case ParsePropertyKind::kShorthandOrClassField:
     case ParsePropertyKind::kNotSet: {  // This case is a name followed by a
                                         // name or other property. Here we have
@@ -2444,7 +2453,14 @@ ParserBase<Impl>::ParseClassPropertyDefinition(ClassInfo* class_info,
                                         // will be a syntax error after parsing
                                         // the first name as an uninitialized
                                         // field.
-      prop_info->kind = ParsePropertyKind::kClassField;
+
+      auto literal_type = ClassLiteralProperty::FIELD;
+      if (prop_info->kind == ParsePropertyKind::kAccessorPair) {
+        // TODO ensure no line break
+        literal_type = ClassLiteralProperty::ACCESSOR;
+      } else {
+        prop_info->kind = ParsePropertyKind::kClassField;
+      }
       DCHECK_IMPLIES(prop_info->is_computed_name, !prop_info->is_private);
 
       if (!prop_info->is_computed_name) {
@@ -2456,9 +2472,8 @@ ParserBase<Impl>::ParseClassPropertyDefinition(ClassInfo* class_info,
       ExpectSemicolon();
 
       ClassLiteralPropertyT result = factory()->NewClassLiteralProperty(
-          name_expression, initializer, ClassLiteralProperty::FIELD,
-          prop_info->is_static, prop_info->is_computed_name,
-          prop_info->is_private);
+          name_expression, initializer, literal_type, prop_info->is_static,
+          prop_info->is_computed_name, prop_info->is_private);
       impl()->SetFunctionNameFromPropertyName(result, prop_info->name);
 
       return result;
@@ -2741,6 +2756,8 @@ ParserBase<Impl>::ParseObjectPropertyDefinition(ParsePropertyInfo* prop_info,
       return result;
     }
 
+    case ParsePropertyKind::kAccessorPair:
+      UNREACHABLE();
     case ParsePropertyKind::kAccessorGetter:
     case ParsePropertyKind::kAccessorSetter: {
       DCHECK_EQ(function_flags, ParseFunctionFlag::kIsNormal);

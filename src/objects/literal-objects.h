@@ -93,7 +93,7 @@ class RegExpBoilerplateDescription
 
 class ClassBoilerplate : public FixedArray {
  public:
-  enum ValueKind { kData, kGetter, kSetter };
+  enum ValueKind { kData, kGetter, kSetter, kAccessor };
 
   struct ComputedEntryFlags {
 #define COMPUTED_ENTRY_BIT_FIELDS(V, _) \

@@ -13,6 +13,7 @@
 #include "src/ast/ast-source-ranges.h"
 #include "src/ast/ast.h"
 #include "src/ast/scopes.h"
+#include "src/base/logging.h"
 #include "src/builtins/builtins-constructor.h"
 #include "src/codegen/compiler.h"
 #include "src/codegen/unoptimized-compilation-info.h"
@@ -2830,6 +2831,7 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
         private_accessors.LookupOrInsert(key)->setter = property;
         break;
       }
+      // TODO: private accessors
       default:
         UNREACHABLE();
     }
@@ -2900,7 +2902,13 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
       }
 
       Register value = register_allocator()->GrowRegisterList(&args);
-      VisitForRegisterValue(property->value(), value);
+      if (property->kind() == ClassLiteral::Property::ACCESSOR) {
+        Register setter_register =
+            register_allocator()->GrowRegisterList(&args);
+        BuildClassAccessor(property, value, setter_register);
+      } else {
+        VisitForRegisterValue(property->value(), value);
+      }
     }
 
     builder()->CallRuntime(Runtime::kDefineClass, args);
@@ -2985,6 +2993,14 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
                       feedback_index(feedback_spec()->AddCallICSlot()));
   }
   builder()->LoadAccumulatorWithRegister(class_constructor);
+}
+
+void BytecodeGenerator::BuildClassAccessor(ClassLiteral::Property* property,
+                                           Register getter_reg,
+                                           Register setter_reg) {
+  DCHECK_EQ(property->kind(), ClassLiteral::Property::ACCESSOR);
+  builder()->SetExpressionAsStatementPosition(property->key());
+  UNREACHABLE();
 }
 
 void BytecodeGenerator::VisitClassLiteral(ClassLiteral* expr) {
