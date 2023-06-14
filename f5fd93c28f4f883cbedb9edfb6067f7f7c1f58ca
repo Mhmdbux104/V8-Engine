@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0575e49f_7ea20c41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-14T08:50:29Z",
+      "side": 1,
+      "message": "I missed that the +1 got lost, here\u0027s another.",
+      "revId": "f5fd93c28f4f883cbedb9edfb6067f7f7c1f58ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "845f9267_e40c1490",
@@ -14,6 +31,30 @@
       "writtenOn": "2023-06-14T08:42:44Z",
       "side": 1,
       "message": "Could you maybe add a unittests that checks the that CSA version stay in sync?",
+      "range": {
+        "startLine": 17103,
+        "startChar": 0,
+        "endLine": 17103,
+        "endChar": 72
+      },
+      "revId": "f5fd93c28f4f883cbedb9edfb6067f7f7c1f58ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e21d75d_7cd033ab",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 17103,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-14T08:50:29Z",
+      "side": 1,
+      "message": "+1 if this is feasible.",
+      "parentUuid": "845f9267_e40c1490",
       "range": {
         "startLine": 17103,
         "startChar": 0,
