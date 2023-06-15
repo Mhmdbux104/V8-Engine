@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "1d0487318cd5ecbe808a54f7dc1f96d59bec1169",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4802bc00_e8fe7747",
+        "filename": "src/heap/marking-worklist.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-15T13:59:16Z",
+      "side": 1,
+      "message": "All worklsits are checked for emptiness in their dtor. Do we need this check here?",
+      "range": {
+        "startLine": 127,
+        "startChar": 23,
+        "endLine": 127,
+        "endChar": 35
+      },
+      "revId": "1d0487318cd5ecbe808a54f7dc1f96d59bec1169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
