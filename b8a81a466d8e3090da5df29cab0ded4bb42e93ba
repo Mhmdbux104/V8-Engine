@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6260b24_3f398f3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-15T11:31:02Z",
+      "side": 1,
+      "message": "Thanks for the changes, getting close now.",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9b603d8_2097ded4",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 5118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-15T11:31:02Z",
+      "side": 1,
+      "message": "Same comment about extracting to a separate function here. The arm64/x64 impls should stay as similar as possible.",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bb8661d_0a2bf06b",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 5125,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-15T11:31:02Z",
+      "side": 1,
+      "message": "\u0027because\u0027 - to avoid such nits in the future, perhaps your IDE has a spellchecker?",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef745fc5_81bbcb2a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 3075,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-15T11:31:02Z",
+      "side": 1,
+      "message": "Runtime::kFoo fns shouldn\u0027t be called through CallCFunction. Either change Runtime::kWasmSyncStackLimit to be a plain C function (i.e. not part of Runtime), or use CallRuntime. Same for arm64.",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c71ffab_65d2ccd3",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 4569,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-15T11:31:02Z",
+      "side": 1,
+      "message": "nit: kReturnRegister0 here and for the pop.",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ab587a0_8282b96c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 4583,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-15T11:31:02Z",
+      "side": 1,
+      "message": "Please refactor as discussed and combine with https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/codegen/x64/macro-assembler-x64.cc;l\u003d3440;drc\u003d20911ffd8a0e1636801ddf303c17375fdedf9c83. Let\u0027s just extract \n\n```  // Get the required frame alignment for the OS.\n  const int kFrameAlignment \u003d base::OS::ActivationFrameAlignment();\n  if (kFrameAlignment \u003e 0) {\n    DCHECK(base::bits::IsPowerOfTwo(kFrameAlignment));\n    DCHECK(is_int8(kFrameAlignment));\n    andq(rsp, Immediate(-kFrameAlignment));\n  }\n```\n\nto a MacroAssembler method.",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95641ea4_ac8f13ca",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 4602,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-15T11:31:02Z",
+      "side": 1,
+      "message": "nit: seems to be missing formatting?",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ff183f_bb314a72",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 4685,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-15T11:31:02Z",
+      "side": 1,
+      "message": "`if (switch_to_central_stack)` ?",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "309f3ba2_79a00060",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 4733,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-15T11:31:02Z",
+      "side": 1,
+      "message": "Move this to the method too (and pass the `ExitFrameStackSlotOperand(kR12SpillSlot)` operand)",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d898ff46_70805b1b",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 5921,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-15T11:31:02Z",
+      "side": 1,
+      "message": "I\u0027m still not sure I understand how stack switching interacts with separate simulator stacks. Won\u0027t the simulator stack become confused in the presence of stack switching, if you don\u0027t explicitly handle it there? I\u0027d like to understand how simulators interact with stack switching.\n\nI suspect you\u0027d have to check for sim-specific overflows also when `sp !\u003d 0`.",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c021442f_73d725e5",
+        "filename": "src/runtime/runtime.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-15T11:31:02Z",
+      "side": 1,
+      "message": "stubs",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

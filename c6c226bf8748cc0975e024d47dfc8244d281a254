@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "214e5b75_6b3e0466",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 2890,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-15T11:31:02Z",
+      "side": 1,
+      "message": "Hmm it\u0027s unexpected that we ask for `switch_to_central_stack \u003d true` but then the impl doesn\u0027t switch - but I guess I\u0027m okay with that if you plan to port to all arch\u0027s in the mid-term.\n\nIf not, I would dispatch at another spot - e.g. you could add CodeFactory::WasmCEntry and return the correct CEntry variant there depending on the current arch.",
+      "parentUuid": "0980262d_aa125dbe",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d233edc_d4df9a1a",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 28
@@ -640,6 +658,30 @@
       "side": 1,
       "message": "I would prefer to do it in a separate CL.",
       "parentUuid": "af6b928c_6078ee15",
+      "range": {
+        "startLine": 3067,
+        "startChar": 0,
+        "endLine": 3070,
+        "endChar": 64
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5938feb0_4f31890c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3070,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-15T11:31:02Z",
+      "side": 1,
+      "message": "Isn\u0027t it easier to do in this CL? Add to the Isolate:\n\n```\ninline void reset_context() {\n  thread_local_top()-\u003econtext_ \u003d Context();\n}\n```\n\nand call that in Runtime::kWasmSyncStackLimit. Also some comment re. why we\u0027re resetting the context would be nice.",
+      "parentUuid": "8c8c06a0_9a964ac8",
       "range": {
         "startLine": 3067,
         "startChar": 0,
