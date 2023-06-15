@@ -387,6 +387,9 @@ v8::StartupData Snapshot::Create(
   // string table is safe to iterate. Unlike mksnapshot, embedders may have
   // background threads running.
 
+  // Persist the last assigned serialized SFI::unique_id.
+  isolate->heap()->SetLastSerializedUniqueSfiId(isolate->next_unique_sfi_id());
+
   ReadOnlySerializer read_only_serializer(isolate, flags);
   read_only_serializer.SerializeReadOnlyRoots();
 
