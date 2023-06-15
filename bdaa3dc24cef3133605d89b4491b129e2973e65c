@@ -16,6 +16,29 @@
       "message": "PTAL! MacroAssembler::CompareInstanceTypeRange already requires 2 registers on Arm.",
       "revId": "bdaa3dc24cef3133605d89b4491b129e2973e65c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe2b32ed_d6c15593",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2133,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-15T09:19:28Z",
+      "side": 1,
+      "message": "still needed, despite using map as the second scratch?",
+      "range": {
+        "startLine": 2133,
+        "startChar": 25,
+        "endLine": 2133,
+        "endChar": 26
+      },
+      "revId": "bdaa3dc24cef3133605d89b4491b129e2973e65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
