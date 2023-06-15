@@ -240,15 +240,23 @@ constexpr size_t kExternalPointerTableReservationSizeAfterAccountingForLSan =
  * necessary:
  *  - At the start of the GC marking phase, determine if a space needs to be
  *    compacted. This decisiont is mostly based on the absolute and relative
- * size of the freelist.
- *  - If compaction is needed, this algorithm attempts to shrink the space by
- *    at one or more segments. This is achieved by moving all live entries out
- *    of the selected segments (the "evacuation area"), then deallocating those
- *    segments at the end of SweepAndCompact().
+ *    size of the freelist.
+ *  - If compaction is needed, this algorithm determines by how many segments
+ *    it would like to shrink the space (N). It will then attempts to move all
+ *    live entries out of these segments so that they can be deallocated
+ *    afterwards during sweeping.
+ *  - The algorithm then simply selects the last N segments for evacuation, and
+ *    it "marks" them for evacuation simply by remembering the start of the
+ *    first selected segment. Everything after this threshold value is then the
+ *    evacuation area. In this way, it becomes very cheap to test if an entry or
+ *    segment should be evacuated: only a single integer comparison against the
+ *    threshold is required. It also establishes a simple compaction invariant
+ *    that can be verified with a few DCHECKs: compaction always moves an entry
+ *    at or above the threshold to a new position before the threshold.
  *  - During marking, whenever a live entry inside the evacuation area is
  *    found, a new "evacuation entry" is allocated from the freelist (which is
- *    assumed to have enough free slots) and the address of the handle is
- *    written into it.
+ *    assumed to have enough free slots) and the address of the handle in the
+ *    object owning the table entry is written into it.
  *  - During sweeping, these evacuation entries are resolved: the content of
  *    the old entry is copied into the new entry and the handle in the object
  *    is updated to point to the new entry.
@@ -257,10 +265,10 @@ constexpr size_t kExternalPointerTableReservationSizeAfterAccountingForLSan =
  * entries and that the freelist will be able to serve all evacuation entry
  * allocations. In that case, compaction is essentially free (very little
  * marking overhead, no memory overhead). However, it can happen that the
- * application allocates a large number of entries from the table during
- * marking, in which case the freelist would no longer be able to serve all
- * allocation without allocating additional table segments. If that situation
- * is detected, compaction is aborted during marking.
+ * application allocates a large number of table entries during marking, in
+ * which case we might end up allocating new entries inside the evacuation area
+ * or even allocate entire new segments for the space that's being compacted.
+ * If that situation is detected, compaction is aborted during marking.
  *
  * This algorithm assumes that table entries (except for the null entry) are
  * never shared between multiple objects. Otherwise, the following could
@@ -307,7 +315,7 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
     inline void StartCompacting(uint32_t start_of_evacuation_area);
     inline void StopCompacting();
     inline void AbortCompacting(uint32_t start_of_evacuation_area);
-    inline bool CompactingWasAbortedDuringMarking();
+    inline bool CompactingWasAborted();
 
     // This value indicates that this space is not currently being compacted. It
     // is set to uint32_t max so that determining whether an entry should be
@@ -425,13 +433,9 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
   enum class TableCompactionOutcome {
     // Table compaction was successful.
     kSuccess = 0,
-    // Table compaction was partially successful: marking finished successfully,
-    // but not all blocks that we wanted to free could be freed because some new
-    // entries had already been allocated in them again.
-    kPartialSuccess = 1,
-    // Table compaction was aborted during marking because the freelist grew to
-    // short.
-    kAbortedDuringMarking = 2,
+    // Outcome 1, partial success, is no longer supported.
+    // Table compaction was aborted because the freelist grew to short.
+    kAborted = 2,
   };
 };
 
