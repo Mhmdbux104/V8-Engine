@@ -46,6 +46,29 @@
       },
       "revId": "5f46cb6590b595ca809743bfbc66bb4b5993bd8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3240402_1cb247db",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-15T14:26:49Z",
+      "side": 1,
+      "message": "Nit: maybe should have helpers in the graph builder? IsResumable? IsOSR?",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 540,
+        "endChar": 77
+      },
+      "revId": "5f46cb6590b595ca809743bfbc66bb4b5993bd8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
