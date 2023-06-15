@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "349a0855_edec94c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-06-15T15:16:40Z",
+      "side": 1,
+      "message": "Hi @Leszek, this is the reland of \"[interpreter] improve the bytecode generator type hint mechanism.\" The original CL failed this testcase (https://luci-milo.appspot.com/ui/inv/build-8779148806942006017/test-results?q\u003dPasswordManagerUICheckupTest.All), and the root cause is this pattern:\n\n```\nlet a \u003d true;\nlet b \u003d a || \u0027s\u0027;\nif (b \u003d\u003d\u003d \u0027str\u0027) {}\n```\n\nIn this case, the type hint in `b` comes from two path (`boolean` in `a` or `internalizedString` in `\u0027s\u0027`). Since this CL dones\u0027t support type hint combination, so the type hint in accumulator should be cleared before moving into variable `b`. After visiting the `a || \u0027s\u0027` expression, V8 will call the `flush` function, but the type hint in accumulator will not be cleared because the accumulator is not in the flush list, which caused this bug. To fix this, I clear the type hint in accumulator whenever flush happens, even if the accumulator is not in flush list.",
+      "revId": "57c523ff4bf4392ad26e82b903d887c5b2e51686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
