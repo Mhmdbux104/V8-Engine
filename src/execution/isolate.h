@@ -1653,7 +1653,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   int GetNextScriptId();
 
-  uint32_t GetNextUniqueSharedFunctionInfoId() {
+  uint32_t GetAndIncNextUniqueSfiId() {
     return next_unique_sfi_id_.fetch_add(1, std::memory_order_relaxed);
   }
 
