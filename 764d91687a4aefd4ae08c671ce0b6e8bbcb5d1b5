@@ -33,6 +33,216 @@
       "message": "Ping...",
       "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7ac3592_edd85797",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-15T15:40:07Z",
+      "side": 1,
+      "message": "Next round of comments.",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab727ca_7892d02b",
+        "filename": "BUILD.gn",
+        "patchSetId": 25
+      },
+      "lineNbr": 3725,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-15T15:40:07Z",
+      "side": 1,
+      "message": "Please update `BUILD.bazel` too.",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f53376b6_347427ec",
+        "filename": "src/compiler/basic-block-instrumentor.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-15T15:40:07Z",
+      "side": 1,
+      "message": "Please pass it here as a parameter.",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beecb90f_5d908d27",
+        "filename": "src/compiler/basic-block-instrumentor.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-15T15:40:07Z",
+      "side": 1,
+      "message": "Please move it closer to `StoreCallGraph`.",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf88ae83_5e08447e",
+        "filename": "src/compiler/basic-block-instrumentor.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-15T15:40:07Z",
+      "side": 1,
+      "message": "Maybe it\u0027s obvious for TurboFan folks but could you please explain why do we need this? Wouldn\u0027t the above loop already iterate all the nodes in all the blocks?",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36e7b6dc_f48c3c96",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3224,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-15T15:40:07Z",
+      "side": 1,
+      "message": "We should probably disable builtins reordering if the graph structure doesn\u0027t match for any of the builtins.",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a7c3a42_ae54bb7f",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3832,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-15T15:40:07Z",
+      "side": 1,
+      "message": "Thinking out loud... given that \na) we are storing the data in the `BuiltinsStaticDataProfiler::Get()` global,\nb) this whole machinery is only for builtins,\nwe could have skipped the call graph serialization/deserialization step and let the BuiltinsSorter access the call graph structure directly (just like we do it for builtin sizes), note that the graph hash check guarantees that the graph structure is the same. \nThe benefits are:\n1) simpler `mksnapshot` workflow,\n2) `get_hints.py` could have just propagated the execution counts for interesting blocks (those which contain builtin calls),\n3) the `combine_hints.py` could have just added the block execution counts directly or taking into account a profile weigh.\n\nWDYT?",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a65e71d6_71c035b3",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-15T15:40:07Z",
+      "side": 1,
+      "message": "Please move the above two inside if.",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fad12a31_d29ce4a2",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-15T15:40:07Z",
+      "side": 1,
+      "message": "Here you can check use just `.empty()` and hoist the length check as a `CHECK_EQ` right after the `SortBuiltins` call.",
+      "range": {
+        "startLine": 280,
+        "startChar": 8,
+        "endLine": 280,
+        "endChar": 60
+      },
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a715e313_d3f3baae",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-15T15:40:07Z",
+      "side": 1,
+      "message": "After this loop this should be the source of builtins order truth, see comments in `WriteCodeSection`.",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e77cf56_666a3934",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-15T15:40:07Z",
+      "side": 1,
+      "message": "I think this is not necessary, see comments in `WriteCodeSection`.",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "422d6a51_cceb2314",
+        "filename": "src/snapshot/embedded/embedded-file-writer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-15T15:40:07Z",
+      "side": 1,
+      "message": "Please introduce \n```\nBuiltin EmbeddedData::GetBuiltinId(ReorderedBuiltinIndex index) {\n  return static_cast\u003cBuiltin\u003e(BuiltinLookupEntry(embedded_index)-\u003ebuiltin_id);\n}\n```\nand use it here. That way the `EmbeddedData::reorder_builtins()` becomes unnecessary.",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

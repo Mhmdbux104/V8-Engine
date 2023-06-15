@@ -215,6 +215,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "999867c3_b9b97266",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-15T15:40:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cf909525_2ae1efd1",
+      "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4db4fb14_b7c43c9d",
@@ -282,6 +300,24 @@
       "side": 1,
       "message": "Thanks for this clarification, I would like to investigate on it after this CL was landed.",
       "parentUuid": "a9653f42_16b5e1dc",
+      "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf65d79_d44b26bd",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-15T15:40:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "307aa773_ef9cb42d",
       "revId": "85f24fa0e5408dca36e6fc8ad8be040c8d4561d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

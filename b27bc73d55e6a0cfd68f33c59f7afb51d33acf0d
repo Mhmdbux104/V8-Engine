@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e43f9825_954bee59",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 2216,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-15T15:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83d1b7c4_46b09f16",
+      "revId": "b27bc73d55e6a0cfd68f33c59f7afb51d33acf0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "123f4e48_f7447a96",
@@ -79,6 +97,30 @@
       "side": 1,
       "message": "Thanks for your suggestion, I will survey on `embedded_variant`.",
       "parentUuid": "c1b11fe8_6b6444b3",
+      "range": {
+        "startLine": 2315,
+        "startChar": 4,
+        "endLine": 2315,
+        "endChar": 32
+      },
+      "revId": "b27bc73d55e6a0cfd68f33c59f7afb51d33acf0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7550612_f240a0b4",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 2315,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-15T15:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8b58ec0_72b03ef8",
       "range": {
         "startLine": 2315,
         "startChar": 4,
