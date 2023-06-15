@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c4c47f3_01a2b3ee",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-15T12:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3894c546_e3c7841d",
+      "revId": "82473da001dc03cd1062eb20ec8b18f8fea3fdb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c23be93f_3f6b6d95",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95062825_641a2b72",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5680,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-15T12:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c23be93f_3f6b6d95",
+      "revId": "82473da001dc03cd1062eb20ec8b18f8fea3fdb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c97162d3_b25f3129",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-06-13T16:49:11Z",
       "side": 1,
       "message": "Not that it hugely matters I guess, but you could check only after the second iteration. You could move the exit condition to the end and do the map check after we loop back.\n\nI\u0027m guessing it basically never happens that we only have stable maps...",
+      "revId": "82473da001dc03cd1062eb20ec8b18f8fea3fdb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21d0dbea_59b5e253",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5772,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-15T12:19:05Z",
+      "side": 1,
+      "message": "Yeah that\u0027s the TODO above -- I\u0027ll do it in a followup.",
+      "parentUuid": "c97162d3_b25f3129",
       "revId": "82473da001dc03cd1062eb20ec8b18f8fea3fdb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
