@@ -90,7 +90,7 @@ TARGET_TEST_F(CodeStubAssemblerTest, ArrayListAllocateEquivalent) {
     allocate_arraylist_in_csa = tester.GenerateCodeCloseAndEscape();
   }
 
-  Handle<ArrayList> array1 = i_isolate()->factory()->NewArrayList(L);
+  Handle<ArrayList> array1 = ArrayList::New(i_isolate(), L);
   compiler::FunctionTester ft(i_isolate(), allocate_arraylist_in_csa, 0);
   Handle<ArrayList> array2 = ft.CallChecked<ArrayList>();
   ExpectArrayListsEqual(array1, array2);
@@ -115,7 +115,7 @@ TARGET_TEST_F(CodeStubAssemblerTest, ArrayListAddEquivalent) {
     allocate_arraylist_in_csa = tester.GenerateCodeCloseAndEscape();
   }
 
-  Handle<ArrayList> array1 = i_isolate()->factory()->NewArrayList(L);
+  Handle<ArrayList> array1 = ArrayList::New(i_isolate(), L);
   for (int i = 0; i < 5; i++) {
     array1 = ArrayList::Add(i_isolate(), array1, Smi::FromInt(i));
   }
@@ -143,7 +143,7 @@ TARGET_TEST_F(CodeStubAssemblerTest, ArrayListElementsEquivalent) {
     allocate_arraylist_in_csa = tester.GenerateCodeCloseAndEscape();
   }
 
-  Handle<ArrayList> array1 = i_isolate()->factory()->NewArrayList(L);
+  Handle<ArrayList> array1 = ArrayList::New(i_isolate(), L);
   for (int i = 0; i < 5; i++) {
     array1 = ArrayList::Add(i_isolate(), array1, Smi::FromInt(i));
   }
