@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf88af8_8e4a2361",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-15T07:24:23Z",
+      "side": 1,
+      "message": "PTAL, as always, changes are based on PS1. Dominik please verify the EnsureSweepingCompleted fix. Thanks!",
+      "revId": "e2be9e403f878c615d1f6b07e9196b78e01469ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
