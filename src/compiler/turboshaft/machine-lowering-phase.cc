@@ -13,6 +13,10 @@
 namespace v8::internal::compiler::turboshaft {
 
 void MachineLoweringPhase::Run(Zone* temp_zone) {
+  // MachineOptimizationReducer can dereference handles.
+  UnparkedScopeIfNeeded scope(PipelineData::Get().broker());
+  AllowHandleDereference allow_handle_dereference;
+
   turboshaft::OptimizationPhase<
       turboshaft::MachineLoweringReducer, turboshaft::FastApiCallReducer,
       turboshaft::SelectLoweringReducer,

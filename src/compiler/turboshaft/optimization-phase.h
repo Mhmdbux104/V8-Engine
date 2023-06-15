@@ -854,6 +854,10 @@ class GraphVisitor {
                                        MapToNewGraph(op.frame_state()), op.maps,
                                        op.flags, op.feedback);
   }
+  OpIndex AssembleOutputGraphAssumeMap(const AssumeMapOp& op) {
+    return assembler().ReduceAssumeMap(MapToNewGraph(op.heap_object()),
+                                       op.maps);
+  }
   OpIndex AssembleOutputGraphCheckedClosure(const CheckedClosureOp& op) {
     return assembler().ReduceCheckedClosure(MapToNewGraph(op.input()),
                                             MapToNewGraph(op.frame_state()),
