@@ -16,6 +16,24 @@
       "message": "See comment above, this is still needed and does not belong to the sync stack limit logic.",
       "revId": "edc879b5a114406036180436b1c97a1682fc338b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dc1ab14_0e0eb289",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4669,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "6748c11f_25050f93",
+      "revId": "edc879b5a114406036180436b1c97a1682fc338b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0980262d_aa125dbe",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 2890,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "After we discussed it, I realized we cannot do it, because we need WasmCEntry on all platforms anyway. It simply doesn\u0027t switch to the central stack on 32-bits for now. So I think we can keep it as is.",
+      "parentUuid": "4470e61b_8d5c317a",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d233edc_d4df9a1a",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 28
@@ -82,6 +100,30 @@
       "writtenOn": "2023-06-14T15:44:26Z",
       "side": 1,
       "message": "`on_central_stack`",
+      "range": {
+        "startLine": 3265,
+        "startChar": 57,
+        "endLine": 3265,
+        "endChar": 72
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f50c3fe_d10ee409",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3265,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d233edc_d4df9a1a",
       "range": {
         "startLine": 3265,
         "startChar": 57,
@@ -115,6 +157,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55f8b1cc_3c99e207",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3272,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81e0fbf1_22b86185",
+      "range": {
+        "startLine": 3268,
+        "startChar": 0,
+        "endLine": 3272,
+        "endChar": 39
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50579ee5_0aaa00ce",
@@ -128,6 +194,30 @@
       "writtenOn": "2023-06-14T15:44:26Z",
       "side": 1,
       "message": "`context_address`\nThe style guide discourages unnecessary abbreviations: https://google.github.io/styleguide/cppguide.html#General_Naming_Rules",
+      "range": {
+        "startLine": 3274,
+        "startChar": 11,
+        "endLine": 3274,
+        "endChar": 19
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc6798b1_25b4ef60",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3274,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50579ee5_0aaa00ce",
       "range": {
         "startLine": 3274,
         "startChar": 11,
@@ -161,6 +251,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b0376d9_325099c9",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5103,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9363e573_33e3fac7",
+      "range": {
+        "startLine": 5102,
+        "startChar": 39,
+        "endLine": 5103,
+        "endChar": 20
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1c26a70_128bd6d5",
@@ -174,6 +288,24 @@
       "writtenOn": "2023-06-14T15:44:26Z",
       "side": 1,
       "message": "Have you also considered reusing the `central_stack_sp` to check whether we are on the central stack? I.e. reset it to null when we switch to the central stack, and only switch if it is not null.\nThen we wouldn\u0027t need to load a separate flag.",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7f8f266_66d4f9e8",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5146,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "In this case we will need to store original `central_stack_sp` somewhere when we switch to the central stack in `CEntry`, because we will have to reset it while we are running on the central stack.\nI don\u0027t feel it makes the code easier to understand.",
+      "parentUuid": "f1c26a70_128bd6d5",
       "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -195,6 +327,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87a9b353_6d1c04af",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5147,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd4bd7c5_0e664031",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23b777ae_c256baec",
@@ -212,6 +362,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62463494_e62c5c4c",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5154,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23b777ae_c256baec",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "973bf00b_04b645da",
@@ -225,6 +393,30 @@
       "writtenOn": "2023-06-14T15:44:26Z",
       "side": 1,
       "message": "maybe `secondary_stack_limit_address` for clarity and consistency?",
+      "range": {
+        "startLine": 5244,
+        "startChar": 15,
+        "endLine": 5244,
+        "endChar": 36
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e89e7e0_dfe9ef07",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5244,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "973bf00b_04b645da",
       "range": {
         "startLine": 5244,
         "startChar": 15,
@@ -258,6 +450,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d86973e_864e0c43",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5246,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e71137b_a6a1603c",
+      "range": {
+        "startLine": 5246,
+        "startChar": 27,
+        "endLine": 5246,
+        "endChar": 37
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca60c273_0d7e08f2",
@@ -271,6 +487,24 @@
       "writtenOn": "2023-06-14T15:44:26Z",
       "side": 1,
       "message": "If you save these registers earlier, before l.5247, then you could load the stack limit directly in `arg_reg_2` and save one `Mov` below.",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c0d5580_d0584707",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5260,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca60c273_0d7e08f2",
       "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -298,6 +532,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ecb30a1_d401de3a",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5270,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "606145df_1d697d26",
+      "range": {
+        "startLine": 5270,
+        "startChar": 12,
+        "endLine": 5270,
+        "endChar": 27
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8749138b_7c8795bf",
@@ -311,6 +569,30 @@
       "writtenOn": "2023-06-14T15:44:26Z",
       "side": 1,
       "message": "Same here, I don\u0027t think this is needed.",
+      "range": {
+        "startLine": 3060,
+        "startChar": 0,
+        "endLine": 3062,
+        "endChar": 43
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97337a3c_88cac29b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3062,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8749138b_7c8795bf",
       "range": {
         "startLine": 3060,
         "startChar": 0,
@@ -346,6 +628,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c8c06a0_9a964ac8",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3070,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "I would prefer to do it in a separate CL.",
+      "parentUuid": "af6b928c_6078ee15",
+      "range": {
+        "startLine": 3067,
+        "startChar": 0,
+        "endLine": 3070,
+        "endChar": 64
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d48c0ad_e69bd771",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 28
@@ -357,6 +663,24 @@
       "writtenOn": "2023-06-14T10:57:45Z",
       "side": 1,
       "message": "nit: please restructure slightly to \n```\n#if V8_ENABLE_WEBASSEMBLY\nconst int kSwitchToTheCentralStackSlots \u003d ..\nconst int kR12SpillSlot \u003d ..\n#else\nCHECK(!switch_to_central_stack);\nconst int kSwitchToTheCentralStackSlots \u003d 0;\n#endif\n```\n\nThat way the kR12SpillSlot definition moves closer to kSwitchToTheCentralStackSlots.",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41731887_ec0960da",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4561,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "I don\u0027t think it is possible here.\n`kR12SpillSlot` refers `kReservedStackSlots` and `kReservedStackSlots` refers `kSwitchToTheCentralStackSlots`. So we cannot keep it together anyway.",
+      "parentUuid": "7d48c0ad_e69bd771",
       "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -378,6 +702,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cf6bf2c_90803b17",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4602,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dc3da0d_2d2cc166",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c21482e_300222cd",
@@ -395,6 +737,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d0e344_c5903531",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4606,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c21482e_300222cd",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e172e07_90f0bcc5",
@@ -408,6 +768,24 @@
       "writtenOn": "2023-06-14T10:57:45Z",
       "side": 1,
       "message": "For readability, please consider extracting this to a function. Otherwise the CEntry code is interrupted by a large chunk of code only relevant for the WasmCEntry builtin. Same below for the second `if(switch..)` block. I\u0027m thinking:\n\n`if (switch_to_central_stack) { SwitchToCentralStackIfNeeded(...); }`\n\nThen you could also drop the `#if V8_ENABLE_WEBASSEMBLY`.",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bebd279c_3129ceca",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4607,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e172e07_90f0bcc5",
       "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -435,6 +813,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01528696_d81db8fe",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4640,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82974cf4_91a7777f",
+      "range": {
+        "startLine": 4624,
+        "startChar": 0,
+        "endLine": 4640,
+        "endChar": 66
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3425a74a_2779e8cc",
@@ -452,6 +854,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f911683_7d897f7f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4641,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "3425a74a_2779e8cc",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cf23ddd_4e6626d8",
@@ -465,6 +885,24 @@
       "writtenOn": "2023-06-14T10:57:45Z",
       "side": 1,
       "message": "nit: move definition to use (or just inline `ER::wasm_set_stack_limit()`)",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98b4cf93_bb9403f6",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4647,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cf23ddd_4e6626d8",
       "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -492,6 +930,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc25c739_62bd3979",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4730,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0673efaf_a23dab79",
+      "range": {
+        "startLine": 4723,
+        "startChar": 1,
+        "endLine": 4730,
+        "endChar": 0
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4941a5c6_dbbe78be",
@@ -505,6 +967,24 @@
       "writtenOn": "2023-06-14T10:57:45Z",
       "side": 1,
       "message": "Leftover",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be12c5e2_7f39038b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4741,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4941a5c6_dbbe78be",
       "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -526,6 +1006,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b0dc09_612f296e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4754,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5adc0cd8_dc0c9bbf",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "938eeb48_a443a0dc",
@@ -539,6 +1037,24 @@
       "writtenOn": "2023-06-14T10:57:45Z",
       "side": 1,
       "message": "Please add a brief comment that explains what the stack switch is, and that this code relies on the expectation that `Runtime::IsWasm` runtime functions are only called from wasm code (either actual wasm code, or \u0027wasm runtime stubs\u0027 builtins).\n\nSame for arm64, same for code-assembler.cc. Actually, perhaps it\u0027s best to rename the predicate `Runtime::SwitchToCentralStackForTarget(..)` and put the comment there, wdyt?",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "140c1745_21d7a7e7",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "938eeb48_a443a0dc",
       "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -583,6 +1099,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0529b3c_737d46ba",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5915,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f227d14_43c79255",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "445a987c_75c6c85c",
@@ -596,6 +1130,24 @@
       "writtenOn": "2023-06-14T10:57:45Z",
       "side": 1,
       "message": "Let\u0027s add how this is different from JsHasOverflowed.",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71aafc3c_554d3fcd",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 2620,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "445a987c_75c6c85c",
       "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -617,6 +1169,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe1cbae_6db506ec",
+        "filename": "src/execution/stack-guard.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa617473_17abae27",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b466b0fb_3709fde6",
@@ -630,6 +1200,24 @@
       "writtenOn": "2023-06-14T10:57:45Z",
       "side": 1,
       "message": "How does this all interact with `StackLimitCheck::InterruptRequested`? If the assumption is we only call that on the central stack, please add a DCHECK there.",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f4b049_8141c473",
+        "filename": "src/execution/stack-guard.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Yes, it is only called from the central stack. DCHECK was added.",
+      "parentUuid": "b466b0fb_3709fde6",
       "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -657,6 +1245,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f14af19e_637d3db4",
+        "filename": "src/execution/thread-local-top.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d4622ce_d5dffa28",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 151,
+        "endChar": 75
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cb910a7_19e19e15",
@@ -670,6 +1282,24 @@
       "writtenOn": "2023-06-14T10:57:45Z",
       "side": 1,
       "message": "nit: please add a `StatsCounter::Get()` method instead",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d53bdd88_fbae7ca1",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T00:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cb910a7_19e19e15",
       "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
