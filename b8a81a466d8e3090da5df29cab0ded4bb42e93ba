@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa1a5e74_65e8e68f",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 5118,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T23:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9b603d8_2097ded4",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d2105f5_2156525b",
@@ -71,6 +89,24 @@
       "writtenOn": "2023-06-15T11:31:02Z",
       "side": 1,
       "message": "\u0027because\u0027 - to avoid such nits in the future, perhaps your IDE has a spellchecker?",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c4ce375_87b74c4a",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 5125,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T23:02:33Z",
+      "side": 1,
+      "message": "Installed!",
+      "parentUuid": "8bb8661d_0a2bf06b",
       "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +168,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce14d71d_8c006aab",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 4569,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T23:02:33Z",
+      "side": 1,
+      "message": "it is actually `argc_input`. Name was added for clarity",
+      "parentUuid": "2c71ffab_65d2ccd3",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ab587a0_8282b96c",
@@ -166,6 +220,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f232ce73_3ea51af3",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 4602,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T23:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95641ea4_ac8f13ca",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52ff183f_bb314a72",
@@ -185,6 +257,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d04d541d_aed62451",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 4685,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T23:02:33Z",
+      "side": 1,
+      "message": "If you mean we can get rid of `V8_ENABLE_WEBASSEMBLY` pragma guarding here, I\u0027m afraid not. `SwitchToTheCentralStackIfNeeded` and `SwitchFromTheCentralStackIfNeeded` use Wasm specific definitions so I made them available only in `V8_ENABLE_WEBASSEMBLY` mode. Otherwise wasm specific stuff inside `SwitchToTheCentralStackIfNeeded` should be guarded with `V8_ENABLE_WEBASSEMBLY`, but I don\u0027t see how it makes code cleaner.",
+      "parentUuid": "52ff183f_bb314a72",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "309f3ba2_79a00060",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 34
@@ -196,6 +286,24 @@
       "writtenOn": "2023-06-15T11:31:02Z",
       "side": 1,
       "message": "Move this to the method too (and pass the `ExitFrameStackSlotOperand(kR12SpillSlot)` operand)",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc75ab9e_921b184c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 4733,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T23:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "309f3ba2_79a00060",
       "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -230,6 +338,24 @@
       "writtenOn": "2023-06-15T11:31:02Z",
       "side": 1,
       "message": "stubs",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac86a68_bc40ce4e",
+        "filename": "src/runtime/runtime.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2023-06-15T23:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c021442f_73d725e5",
       "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
