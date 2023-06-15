@@ -67,6 +67,24 @@
       "message": "(what\u0027s gerrit doing? why did it reset my vote? smh)",
       "revId": "27914afe652f22be25251d274dd6dd1b4ec04d21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dba52c3_12bc9a1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584597
+      },
+      "writtenOn": "2023-06-15T11:20:04Z",
+      "side": 1,
+      "message": "Yes, the spec doesn\u0027t really distinguish between integer properties and other string properties when collecting object keys, other than for the order in which they appear.",
+      "parentUuid": "d2e5d4b9_ab1d35eb",
+      "revId": "27914afe652f22be25251d274dd6dd1b4ec04d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
