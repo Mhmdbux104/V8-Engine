@@ -3546,7 +3546,7 @@ void Isolate::Deinit() {
 
   FutexEmulation::IsolateDeinit(this);
 
-  debug()->TearDown();
+  debug()->Unload();
 
 #if V8_ENABLE_WEBASSEMBLY
   wasm::GetWasmEngine()->DeleteCompileJobsOnIsolate(this);
@@ -4513,6 +4513,8 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     StartupDeserializer startup_deserializer(this, startup_snapshot_data,
                                              can_rehash);
     startup_deserializer.DeserializeIntoIsolate();
+
+    InitializeNextUniqueSfiId();
   }
   if (DEBUG_BOOL) VerifyStaticRoots();
   load_stub_cache_->Initialize();
@@ -5626,6 +5628,12 @@ void Isolate::CountUsage(v8::Isolate::UseCounterFeature feature, int count) {
 }
 
 int Isolate::GetNextScriptId() { return heap()->NextScriptId(); }
+
+void Isolate::InitializeNextUniqueSfiId() {
+  next_unique_sfi_id_.store(static_cast<uint32_t>(Smi::ToInt(
+                                heap()->last_serialized_unique_sfi_id())),
+                            std::memory_order_relaxed);
+}
 
 // static
 std::string Isolate::GetTurboCfgFileName(Isolate* isolate) {
