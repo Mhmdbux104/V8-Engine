@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c3bb177_85f9088f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-15T12:21:02Z",
+      "side": 1,
+      "message": "PTAL! I did not specialise for Arm, since for the other archs, it does not really matter if we add the register to the free scratch set.",
+      "revId": "5043ccdaeb689a4fd5804bad925b6a6761f147c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
