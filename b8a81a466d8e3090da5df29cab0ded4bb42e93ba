@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d2105f5_2156525b",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 5120,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-15T14:33:35Z",
+      "side": 1,
+      "message": "Here too, I would prefer using the raw register names since they contain an unknown value at this point.\nIn fact I also find the spill offset names confusing for the same reason.\nSuggestion: either rename them to `kX24SpillSlot` or similar, or just use push/pop instead of poke/peek (also for argc).",
+      "range": {
+        "startLine": 5119,
+        "startChar": 0,
+        "endLine": 5120,
+        "endChar": 32
+      },
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bb8661d_0a2bf06b",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 34
@@ -48,6 +71,29 @@
       "writtenOn": "2023-06-15T11:31:02Z",
       "side": 1,
       "message": "\u0027because\u0027 - to avoid such nits in the future, perhaps your IDE has a spellchecker?",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eee22b5_7ea94206",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 5149,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-15T14:33:35Z",
+      "side": 1,
+      "message": "The argc is also live in x22 at this point since it\u0027s callee saved, right? So you could restore it from there instead of using the stack (but see my other related question to Jakob).",
+      "range": {
+        "startLine": 5149,
+        "startChar": 47,
+        "endLine": 5149,
+        "endChar": 57
+      },
       "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

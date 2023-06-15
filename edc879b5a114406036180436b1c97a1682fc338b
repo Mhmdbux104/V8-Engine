@@ -34,6 +34,46 @@
       "parentUuid": "6748c11f_25050f93",
       "revId": "edc879b5a114406036180436b1c97a1682fc338b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea13fa0_68e8af75",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 5084,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-15T14:33:35Z",
+      "side": 0,
+      "message": "A question for Jakob about the current code: shouldn\u0027t x22 already be preserved by the caller? I thought TF doesn\u0027t have callee-saved registers, and will spill all allocatable registers, which includes x22. (The question also applies to the new code).",
+      "range": {
+        "startLine": 5083,
+        "startChar": 39,
+        "endLine": 5084,
+        "endChar": 19
+      },
+      "revId": "edc879b5a114406036180436b1c97a1682fc338b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf77c1b_4110d210",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 5096,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-15T14:33:35Z",
+      "side": 0,
+      "message": "Another question for Jakob: Why not spill `argc_input` here and restore that on return? Then we don\u0027t need the move below and the extra register.",
+      "revId": "edc879b5a114406036180436b1c97a1682fc338b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

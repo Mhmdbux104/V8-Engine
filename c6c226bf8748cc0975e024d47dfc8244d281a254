@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "117a43e6_21abc874",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 28
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-15T14:33:35Z",
+      "side": 1,
+      "message": "nit: the central stack is never suspended (\u003dcaptured), at least not in the sense of the `WasmSuspenderObject::State` enum. This should be `inactive` to be consistent with the terminology we\u0027ve used so far.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 9
+      },
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "54a434ce_a0685aa8",
@@ -324,6 +347,24 @@
       "side": 1,
       "message": "In this case we will need to store original `central_stack_sp` somewhere when we switch to the central stack in `CEntry`, because we will have to reset it while we are running on the central stack.\nI don\u0027t feel it makes the code easier to understand.",
       "parentUuid": "f1c26a70_128bd6d5",
+      "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa46838a_412045bb",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5146,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-15T14:33:35Z",
+      "side": 1,
+      "message": "I think we have to store it anyway because of reentrency. If you switch to the central stack, and the central stack calls wasm and switches stacks again, this will overwrite the global `central_stack_sp` with the current SP, and it will not be restored on the way back.\nSpeaking of, it would be good to have a test for reentrancy.",
+      "parentUuid": "c7f8f266_66d4f9e8",
       "revId": "c6c226bf8748cc0975e024d47dfc8244d281a254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
