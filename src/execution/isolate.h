@@ -1653,8 +1653,12 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   int GetNextScriptId();
 
+  void InitializeNextUniqueSfiId();
   uint32_t GetNextUniqueSharedFunctionInfoId() {
     return next_unique_sfi_id_.fetch_add(1, std::memory_order_relaxed);
+  }
+  uint32_t next_unique_sfi_id() const {
+    return next_unique_sfi_id_.load(std::memory_order_relaxed);
   }
 
 #ifdef V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS
