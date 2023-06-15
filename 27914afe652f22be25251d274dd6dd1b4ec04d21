@@ -50,6 +50,23 @@
       "message": "ah, looks like we need someone from src/execution/OWNERS here. victorgomes@, ptal",
       "revId": "27914afe652f22be25251d274dd6dd1b4ec04d21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d043d28_f83276ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-06-15T10:49:25Z",
+      "side": 1,
+      "message": "(what\u0027s gerrit doing? why did it reset my vote? smh)",
+      "revId": "27914afe652f22be25251d274dd6dd1b4ec04d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
