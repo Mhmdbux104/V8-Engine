@@ -63,6 +63,30 @@
       },
       "revId": "e6fa608eeb3195b2da170ac7a017a1c669db9406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d41eaeff_d3a82150",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2023-06-15T17:34:45Z",
+      "side": 1,
+      "message": "Task queue priority in SequenceScheduler are arbitrary numbers (int) that only mean something relative to each others.\nThe browser process maps base::TaskPriority to BrowserTaskPriority here\nhttps://source.chromium.org/chromium/chromium/src/+/refs/heads/main:content/browser/scheduler/browser_task_queues.cc;l\u003d171;drc\u003d20911ffd8a0e1636801ddf303c17375fdedf9c83;bpv\u003d1;bpt\u003d1\n\nkUserBlock: BrowserTaskPriority::kDefaultPriority\nkUserVisible: BrowserTaskPriority::kLowPriority\nkBestEffort: BrowserTaskPriority::kBestEffortPriority\n\nblink also has \nTaskPriority::kDefaultPriority\nTaskPriority::kLowPriority\nTaskPriority::kBestEffortPriority \n\nhttps://source.chromium.org/chromium/chromium/src/+/refs/heads/main:third_party/blink/renderer/platform/scheduler/common/task_priority.h;drc\u003d20911ffd8a0e1636801ddf303c17375fdedf9c83;bpv\u003d1;bpt\u003d1;l\u003d14\n\nSo it might make sense to support the existing 3 base::TaskPriority and map them to blink::scheduler::TaskPriority.",
+      "parentUuid": "636444dc_c0032aae",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 30
+      },
+      "revId": "e6fa608eeb3195b2da170ac7a017a1c669db9406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
