@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e1148d2_f4e31601",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-06-15T15:02:58Z",
+      "side": 1,
+      "message": "Next little refactoring; PTAL.\nAnd thanks for the fast reviews so far! :D",
+      "revId": "8651502f7f49b43fa5843b4a8d910b7435aafa7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
