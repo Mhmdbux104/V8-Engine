@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "777c4528_7bc6475b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-15T12:13:18Z",
+      "side": 1,
+      "message": "PTAL at reland diff in https://chromium-review.googlesource.com/c/v8/v8/+/4614487/1..7",
+      "revId": "9a4d52cb3c446da46ab2f9181453cc52bd15c5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
