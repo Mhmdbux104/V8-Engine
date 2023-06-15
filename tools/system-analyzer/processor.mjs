@@ -141,7 +141,7 @@ export class Processor extends LogReader {
       },
       'sfi-move': {
         parsers: [this.parseAddress, this.parseAddress],
-        processor: this.processFunctionMove
+        processor: this.processSFIMove
       },
       'tick': {
         parsers: [
@@ -434,8 +434,8 @@ export class Processor extends LogReader {
     this._profile.deleteCode(start);
   }
 
-  processFunctionMove(from, to) {
-    this._profile.moveFunc(from, to);
+  processSFIMove(from, to) {
+    this._profile.moveSharedFunctionInfo(from, to);
   }
 
   processTick(
