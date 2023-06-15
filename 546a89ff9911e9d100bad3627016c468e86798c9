@@ -16,6 +16,23 @@
       "message": "Hi Igor and Dominik, ptal - this is a fixed partial version of https://chromium-review.googlesource.com/c/v8/v8/+/4590636. The IdentityMap use didn\u0027t work out here due to concurrency. This CL replaces it with an unordered_map.\n\nThe SFI::script_or_debug_info changes will be done in a followup.",
       "revId": "546a89ff9911e9d100bad3627016c468e86798c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22d038ab_685965e8",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4517,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-15T10:56:46Z",
+      "side": 1,
+      "message": ".. alternatively all deserializers could assign new ids post-deserialization. We already need to do this for SFIs from the code cache. It might be better to do so for all SFIs and scrap the persist-last-unique-id approach. Wdyt?",
+      "revId": "546a89ff9911e9d100bad3627016c468e86798c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
