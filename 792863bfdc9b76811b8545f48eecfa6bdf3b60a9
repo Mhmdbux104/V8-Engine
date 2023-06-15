@@ -166,6 +166,30 @@
       },
       "revId": "792863bfdc9b76811b8545f48eecfa6bdf3b60a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba0f698_1c7d327c",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-06-15T18:55:43Z",
+      "side": 1,
+      "message": "\u003e failing CAST you can try to add Prints to see what kind of object we are trying to cast there. Maybe it\u0027d shed some light on what\u0027s going on there.\n\nChecking the same other than using the CSA::Print() can we see what the debug build is seeing mapped to the original CSA code? I tried printing the details of min_block-\u003edebug_info() but nothing there.",
+      "parentUuid": "e00c0828_0302ce04",
+      "range": {
+        "startLine": 505,
+        "startChar": 8,
+        "endLine": 505,
+        "endChar": 29
+      },
+      "revId": "792863bfdc9b76811b8545f48eecfa6bdf3b60a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
