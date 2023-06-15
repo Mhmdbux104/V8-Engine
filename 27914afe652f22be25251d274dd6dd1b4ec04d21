@@ -33,6 +33,23 @@
       "message": "LGTM, thanks for sending this fix in!\n\n(I was momentarily a bit lost in the spec trying to figure out whether integer properties will appear in step 11.e.ii in https://tc39.es/proposal-import-attributes/#sec-evaluate-import-call but I think this is legit)",
       "revId": "27914afe652f22be25251d274dd6dd1b4ec04d21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a575569_bc71e379",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-06-15T10:48:46Z",
+      "side": 1,
+      "message": "ah, looks like we need someone from src/execution/OWNERS here. victorgomes@, ptal",
+      "revId": "27914afe652f22be25251d274dd6dd1b4ec04d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
