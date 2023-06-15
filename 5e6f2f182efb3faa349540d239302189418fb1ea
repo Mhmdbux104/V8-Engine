@@ -39,6 +39,30 @@
       },
       "revId": "5e6f2f182efb3faa349540d239302189418fb1ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6460c91b_a46c3bd5",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-15T12:48:15Z",
+      "side": 1,
+      "message": "I think it is not possible to express this in Torque. An alternative would be to do it in CSA, and then import the CSA macro here, but I don\u0027t think that\u0027s necessary. I added comments now.",
+      "parentUuid": "6c36fb87_066f4606",
+      "range": {
+        "startLine": 42,
+        "startChar": 32,
+        "endLine": 42,
+        "endChar": 70
+      },
+      "revId": "5e6f2f182efb3faa349540d239302189418fb1ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
