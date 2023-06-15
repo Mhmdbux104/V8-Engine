@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7685a80e_a64243c3",
+        "filename": "src/heap/concurrent-marking.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-15T14:18:54Z",
+      "side": 1,
+      "message": "I think you can avoid putting this behind DEBUG",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 9
+      },
+      "revId": "6a89ce81724eb5e6b088f7411aec03de340f6d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3950f9f1_8192ccaa",
+        "filename": "src/heap/concurrent-marking.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-15T14:18:54Z",
+      "side": 1,
+      "message": "This seems weird to me. Why can\u0027t we use the same design with on-stack visitors like the full marker?",
+      "range": {
+        "startLine": 161,
+        "startChar": 9,
+        "endLine": 161,
+        "endChar": 19
+      },
+      "revId": "6a89ce81724eb5e6b088f7411aec03de340f6d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
