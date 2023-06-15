@@ -691,6 +691,7 @@ namespace internal {
   F(WasmNumCodeSpaces, 1, 1)               \
   F(WasmEnterDebugging, 0, 1)              \
   F(WasmLeaveDebugging, 0, 1)              \
+  F(WasmSwitchToTheCentralStackCount, 0, 1)\
   F(WasmTierUpFunction, 1, 1)              \
   F(WasmTraceEnter, 0, 1)                  \
   F(WasmTraceExit, 1, 1)                   \
@@ -855,6 +856,10 @@ class Runtime : public AllStatic {
   // Check if a runtime function with the given {id} is allowlisted for
   // using it with fuzzers.
   static bool IsAllowListedForFuzzing(FunctionId id);
+
+  // Check if a switch to the central stack should be performed
+  // for a runtime function.
+  static bool SwitchToTheCentralStackForTarget(FunctionId id);
 
   // Get the intrinsic function with the given name.
   static const Function* FunctionForName(const unsigned char* name, int length);
