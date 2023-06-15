@@ -548,7 +548,7 @@ DEFINE_BOOL(maglev_print_feedback, true,
             "print feedback vector for maglev compiled code")
 
 DEFINE_BOOL(print_maglev_code, false, "print maglev code")
-DEFINE_BOOL(trace_maglev_graph_building, false, "trace maglev graph building")
+DEFINE_BOOL(trace_maglev_graph_building, true, "trace maglev graph building")
 DEFINE_BOOL(trace_maglev_inlining, false, "trace maglev inlining")
 DEFINE_BOOL(trace_maglev_inlining_verbose, false,
             "trace maglev inlining (verbose)")
@@ -563,7 +563,7 @@ DEFINE_BOOL(trace_maglev_regalloc, false, "trace maglev register allocation")
 #else
 DEFINE_BOOL_READONLY(print_maglev_deopt_verbose, false,
                      "print verbose deopt info")
-DEFINE_BOOL_READONLY(print_maglev_graph, false, "print the final maglev graph")
+DEFINE_BOOL_READONLY(print_maglev_graph, true, "print the final maglev graph")
 DEFINE_BOOL_READONLY(print_maglev_graphs, false,
                      "print maglev graph across all phases")
 DEFINE_BOOL_READONLY(trace_maglev_phi_untagging, false,
@@ -888,7 +888,7 @@ DEFINE_BOOL(write_code_using_rwx, true,
 DEFINE_NEG_IMPLICATION(jitless, write_code_using_rwx)
 
 // Flags for concurrent recompilation.
-DEFINE_BOOL(concurrent_recompilation, true,
+DEFINE_BOOL(concurrent_recompilation, false,
             "optimizing hot functions asynchronously on a separate thread")
 DEFINE_BOOL(trace_concurrent_recompilation, false,
             "track concurrent recompilation")
