@@ -477,20 +477,25 @@ void DebugInfoCollection::Insert(SharedFunctionInfo sfi, DebugInfo debug_info) {
   HandleLocation location =
       isolate_->global_handles()->Create(debug_info).location();
   list_.push_back(location);
-  map_.Insert(sfi, location);
+  map_.emplace(sfi.unique_id(), location);
   DCHECK(Contains(sfi));
+  DCHECK_EQ(list_.size(), map_.size());
 }
 
 bool DebugInfoCollection::Contains(SharedFunctionInfo sfi) const {
-  HandleLocation* result = map_.Find(sfi);
-  return result != nullptr;
+  auto it = map_.find(sfi.unique_id());
+  if (it == map_.end()) return false;
+  DCHECK_EQ(DebugInfo::cast(Object(*it->second)).shared(), sfi);
+  return true;
 }
 
 base::Optional<DebugInfo> DebugInfoCollection::Find(
     SharedFunctionInfo sfi) const {
-  HandleLocation* result = map_.Find(sfi);
-  if (result == nullptr) return {};
-  return *Handle<DebugInfo>(*result);
+  auto it = map_.find(sfi.unique_id());
+  if (it == map_.end()) return {};
+  DebugInfo di = DebugInfo::cast(Object(*it->second));
+  DCHECK_EQ(di.shared(), sfi);
+  return di;
 }
 
 void DebugInfoCollection::DeleteSlow(SharedFunctionInfo sfi) {
@@ -502,13 +507,6 @@ void DebugInfoCollection::DeleteSlow(SharedFunctionInfo sfi) {
     return;
   }
   UNREACHABLE();
-}
-
-void DebugInfoCollection::TearDown() {
-  base::SharedMutexGuard<base::kExclusive> mutex_guard(
-      isolate_->shared_function_info_access());
-  list_.clear();
-  map_.Clear();
 }
 
 DebugInfo DebugInfoCollection::EntryAsDebugInfo(size_t index) const {
@@ -524,15 +522,17 @@ void DebugInfoCollection::DeleteIndex(size_t index) {
   SharedFunctionInfo sfi = debug_info.shared();
   DCHECK(Contains(sfi));
 
-  HandleLocation location;
-  map_.Delete(sfi, &location);
+  auto it = map_.find(sfi.unique_id());
+  HandleLocation location = it->second;
   DCHECK_EQ(location, list_[index]);
+  map_.erase(it);
 
   list_[index] = list_.back();
   list_.pop_back();
 
   GlobalHandles::Destroy(location);
   DCHECK(!Contains(sfi));
+  DCHECK_EQ(list_.size(), map_.size());
 }
 
 void Debug::Unload() {
@@ -1212,7 +1212,7 @@ void Debug::PrepareStepIn(Handle<JSFunction> function) {
   if (IsBlackboxed(shared)) return;
   if (*function == thread_local_.ignore_step_into_function_) return;
   thread_local_.ignore_step_into_function_ = Smi::zero();
-  FloodWithOneShot(Handle<SharedFunctionInfo>(function->shared(), isolate_));
+  FloodWithOneShot(shared);
 }
 
 void Debug::PrepareStepInSuspendedGenerator() {
@@ -2121,7 +2121,10 @@ Handle<Object> Debug::FindInnermostContainingFunctionInfo(Handle<Script> script,
 bool Debug::EnsureBreakInfo(Handle<SharedFunctionInfo> shared) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   // Return if we already have the break info for shared.
-  if (shared->HasBreakInfo(isolate_)) return true;
+  if (shared->HasBreakInfo(isolate_)) {
+    DCHECK(shared->is_compiled());
+    return true;
+  }
   if (!shared->IsSubjectToDebugging() && !CanBreakAtEntry(shared)) {
     return false;
   }

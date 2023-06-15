@@ -6476,6 +6476,11 @@ void Heap::SetDetachedContexts(WeakArrayList detached_contexts) {
   set_detached_contexts(detached_contexts);
 }
 
+void Heap::SetLastSerializedUniqueSfiId(uint32_t id) {
+  DCHECK(Smi::IsValid(id));
+  set_last_serialized_unique_sfi_id(Smi::FromInt(id));
+}
+
 void Heap::PostFinalizationRegistryCleanupTaskIfNeeded() {
   // Only one cleanup task is posted at a time.
   if (!HasDirtyJSFinalizationRegistries() ||

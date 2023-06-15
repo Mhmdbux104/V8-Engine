@@ -6,6 +6,7 @@
 #define V8_DEBUG_DEBUG_H_
 
 #include <memory>
+#include <unordered_map>
 #include <vector>
 
 #include "src/base/enum-set.h"
@@ -19,7 +20,6 @@
 #include "src/handles/handles.h"
 #include "src/objects/debug-objects.h"
 #include "src/objects/shared-function-info.h"
-#include "src/utils/identity-map.h"
 
 namespace v8 {
 namespace internal {
@@ -178,15 +178,15 @@ class V8_EXPORT_PRIVATE BreakIterator {
 //
 // DebugInfos are held strongly through global handles.
 //
-// TODO(jgruber): If we had a map-like data structure that supports fast
-// deletion-during-iteration, the list-like part of this data structure could
-// be removed. However, that's a no-go with IdentityMap.
+// TODO(jgruber): Now that we use an unordered_map as the map-like structure,
+// which supports deletion-during-iteration, the list-like part of this data
+// structure could be removed.
 class DebugInfoCollection final {
   using HandleLocation = Address*;
+  using SFIUniqueId = uint32_t;  // The type of SFI::unique_id.
 
  public:
-  explicit DebugInfoCollection(Isolate* isolate)
-      : isolate_(isolate), map_(isolate->heap()) {}
+  explicit DebugInfoCollection(Isolate* isolate) : isolate_(isolate) {}
 
   void Insert(SharedFunctionInfo sfi, DebugInfo debug_info);
 
@@ -196,9 +196,6 @@ class DebugInfoCollection final {
   void DeleteSlow(SharedFunctionInfo sfi);
 
   size_t Size() const { return list_.size(); }
-
-  // Call this before the Isolate dies.
-  void TearDown();
 
   class Iterator final {
    public:
@@ -239,7 +236,7 @@ class DebugInfoCollection final {
 
   Isolate* const isolate_;
   std::vector<HandleLocation> list_;
-  IdentityMap<HandleLocation, FreeStoreAllocationPolicy> map_;
+  std::unordered_map<SFIUniqueId, HandleLocation> map_;
 };
 
 class DebugFeatureTracker {
@@ -514,13 +511,6 @@ class V8_EXPORT_PRIVATE Debug {
   void UpdateState();
   void UpdateHookOnFunctionCall();
   void Unload();
-
-  void TearDown() {
-    Unload();
-    // Must be done explicitly prior to Heap::TearDown to avoid double-freeing
-    // the registered strong roots.
-    debug_infos_.TearDown();
-  }
 
   // Return the number of virtual frames below debugger entry.
   int CurrentFrameCount();
