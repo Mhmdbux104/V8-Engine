@@ -48,7 +48,11 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
   // For managing the table's backing memory, the table is partitioned into
   // segments of this size. Segments can then be allocated and freed using the
   // AllocateTableSegment() and FreeTableSegment() routines.
-  static constexpr size_t kSegmentSize = 64 * KB;
+#if defined(V8_TARGET_OS_WIN) || defined(V8_TARGET_OS_MACOS)
+  static constexpr size_t kSegmentSize = 16 * KB;
+#else
+  static constexpr size_t kSegmentSize = 4 * KB;
+#endif
   static constexpr size_t kEntriesPerSegment = kSegmentSize / kEntrySize;
 
   // Struct representing a segment of the table.

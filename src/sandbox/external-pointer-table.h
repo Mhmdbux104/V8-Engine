@@ -307,7 +307,7 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
     inline void StartCompacting(uint32_t start_of_evacuation_area);
     inline void StopCompacting();
     inline void AbortCompacting(uint32_t start_of_evacuation_area);
-    inline bool CompactingWasAbortedDuringMarking();
+    inline bool CompactingWasAborted();
 
     // This value indicates that this space is not currently being compacted. It
     // is set to uint32_t max so that determining whether an entry should be
