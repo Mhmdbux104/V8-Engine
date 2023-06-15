@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae07d191_90f9fa90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-15T10:14:59Z",
+      "side": 1,
+      "message": "Hi Igor and Dominik, ptal - this is a fixed partial version of https://chromium-review.googlesource.com/c/v8/v8/+/4590636. The IdentityMap use didn\u0027t work out here due to concurrency. This CL replaces it with an unordered_map.\n\nThe SFI::script_or_debug_info changes will be done in a followup.",
+      "revId": "546a89ff9911e9d100bad3627016c468e86798c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
