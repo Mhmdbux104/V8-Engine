@@ -39,6 +39,30 @@
       },
       "revId": "e6fa608eeb3195b2da170ac7a017a1c669db9406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "636444dc_c0032aae",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-15T09:46:59Z",
+      "side": 1,
+      "message": "I wonder if we should add more here (thinking of just mapping to base)?\n\nEtienne, any thoughts? I am not sure if all of the scheduler\u0027s priorities are needed but maybe there\u0027s a handful that are interesting. I guess we need a mapping function after all?",
+      "parentUuid": "8b3d48dd_ce87505e",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 30
+      },
+      "revId": "e6fa608eeb3195b2da170ac7a017a1c669db9406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
