@@ -3257,6 +3257,20 @@ void LoadTargetJumpBuffer(MacroAssembler* masm, Register target_continuation,
   LoadJumpBuffer(masm, target_jmpbuf, false, tmp);
 }
 
+void SyncStackLimit(MacroAssembler* masm, const CPURegister& keep1 = NoReg,
+                    const CPURegister& keep2 = padreg) {
+  using ER = ExternalReference;
+
+  __ Push(keep1, keep2);
+  ER wasm_sync_stack_limit_fn = ER::wasm_sync_stack_limit();
+  {
+    FrameScope scope(masm, StackFrame::MANUAL);
+    __ Mov(arg_reg_1, ER::isolate_address(masm->isolate()));
+    __ CallCFunction(wasm_sync_stack_limit_fn, 1);
+  }
+  __ Pop(keep2, keep1);
+}
+
 void ReloadParentContinuation(MacroAssembler* masm, Register return_reg,
                               Register tmp1, Register tmp2) {
   Register active_continuation = tmp1;
@@ -3295,14 +3309,7 @@ void ReloadParentContinuation(MacroAssembler* masm, Register return_reg,
   // Switch stack!
   LoadJumpBuffer(masm, jmpbuf, false, tmp1);
 
-  __ Mov(tmp1, 1);
-  __ Str(tmp1,
-         MemOperand(fp, BuiltinWasmWrapperConstants::kGCScanSlotCountOffset));
-  __ Stp(padreg, return_reg,
-         MemOperand(sp, -2 * kSystemPointerSize, PreIndex));  // Spill.
-  __ Move(kContextRegister, Smi::zero());
-  __ CallRuntime(Runtime::kWasmSyncStackLimit);
-  __ Ldp(padreg, return_reg, MemOperand(sp, 2 * kSystemPointerSize, PostIndex));
+  SyncStackLimit(masm, return_reg);
 }
 
 void RestoreParentSuspender(MacroAssembler* masm, Register tmp1,
@@ -4651,14 +4658,7 @@ void Builtins::Generate_WasmSuspend(MacroAssembler* masm) {
   // -------------------------------------------
   // Load jump buffer.
   // -------------------------------------------
-  MemOperand GCScanSlotPlace =
-      MemOperand(fp, BuiltinWasmWrapperConstants::kGCScanSlotCountOffset);
-  ASSIGN_REG(scratch);
-  __ Mov(scratch, 2);
-  __ Str(scratch, GCScanSlotPlace);
-  __ Stp(caller, suspender, MemOperand(sp, -2 * kSystemPointerSize, PreIndex));
-  __ CallRuntime(Runtime::kWasmSyncStackLimit);
-  __ Ldp(caller, suspender, MemOperand(sp, 2 * kSystemPointerSize, PostIndex));
+  SyncStackLimit(masm, caller, suspender);
   ASSIGN_REG(jmpbuf);
   __ LoadExternalPointerField(
       jmpbuf, FieldMemOperand(caller, WasmContinuationObject::kJmpbufOffset),
@@ -4666,7 +4666,10 @@ void Builtins::Generate_WasmSuspend(MacroAssembler* masm) {
   __ LoadTaggedField(
       kReturnRegister0,
       FieldMemOperand(suspender, WasmSuspenderObject::kPromiseOffset));
+  MemOperand GCScanSlotPlace =
+      MemOperand(fp, BuiltinWasmWrapperConstants::kGCScanSlotCountOffset);
   __ Str(xzr, GCScanSlotPlace);
+  ASSIGN_REG(scratch)
   LoadJumpBuffer(masm, jmpbuf, true, scratch);
   __ Trap();
   __ bind(&resume);
@@ -4804,15 +4807,7 @@ void Generate_WasmResumeHelper(MacroAssembler* masm, wasm::OnResume on_resume) {
   __ Str(target_continuation,
          MemOperand(kRootRegister, active_continuation_offset));
 
-  MemOperand GCScanSlotPlace =
-      MemOperand(fp, BuiltinWasmWrapperConstants::kGCScanSlotCountOffset);
-  __ Mov(scratch, 1);
-  __ Str(scratch, GCScanSlotPlace);
-  __ Stp(target_continuation, scratch,  // Scratch for padding.
-         MemOperand(sp, -2 * kSystemPointerSize, PreIndex));
-  __ CallRuntime(Runtime::kWasmSyncStackLimit);
-  __ Ldp(target_continuation, scratch,
-         MemOperand(sp, 2*kSystemPointerSize, PostIndex));
+  SyncStackLimit(masm, target_continuation);
 
   regs.ResetExcept(target_continuation);
 
@@ -4829,6 +4824,8 @@ void Generate_WasmResumeHelper(MacroAssembler* masm, wasm::OnResume on_resume) {
       kWasmContinuationJmpbufTag);
   // Move resolved value to return register.
   __ Ldr(kReturnRegister0, MemOperand(fp, 3 * kSystemPointerSize));
+  MemOperand GCScanSlotPlace =
+    MemOperand(fp, BuiltinWasmWrapperConstants::kGCScanSlotCountOffset);
   __ Str(xzr, GCScanSlotPlace);
   if (on_resume == wasm::OnResume::kThrow) {
     // Switch to the continuation's stack without restoring the PC.
@@ -5044,8 +5041,86 @@ void Builtins::Generate_NewGenericJSToWasmWrapper(MacroAssembler* masm) {
 
 #endif  // V8_ENABLE_WEBASSEMBLY
 
+
+#if V8_ENABLE_WEBASSEMBLY
+namespace {
+Register old_sp = x23;
+Register switch_flag = x24;
+
+void SwitchToTheCentralStackIfNeeded(MacroAssembler* masm, int x23Slot,
+                                    int x24Slot, Register argc_input,
+                                    Register target_input,
+                                    Register argv_input) {
+  using ER = ExternalReference;
+
+  __ Poke(x23, x23Slot);
+  __ Poke(x24, x24Slot);
+
+  __ Mov(switch_flag, 0);
+  __ Mov(old_sp, sp);
+
+  // Using x2-x4 as temporary registers, because they will be rewritten
+  // before exiting to native code anyway.
+
+  ER on_central_stack_flag_loc =
+      ER::Create(IsolateAddressId::kIsOnCentralStackFlagAddress,
+                masm->isolate());
+  const Register& on_central_stack_flag = x2;
+  __ Mov(on_central_stack_flag, on_central_stack_flag_loc);
+  __ Ldr(on_central_stack_flag, MemOperand(on_central_stack_flag));
+
+  Label do_not_need_to_switch;
+  __ Cbnz(on_central_stack_flag, &do_not_need_to_switch);
+  // Switch to central stack.
+
+  static constexpr Register central_stack_sp = x4;
+  DCHECK(!AreAliased(central_stack_sp, argc_input, argv_input,
+                            target_input));
+  ER switch_to_the_central_stack_fn = ER::wasm_switch_to_the_central_stack();
+  {
+    __ Push(argc_input, target_input, argv_input, padreg);
+    __ Mov(arg_reg_1, ER::isolate_address(masm->isolate()));
+    __ Mov(arg_reg_2, old_sp);
+    __ CallCFunction(switch_to_the_central_stack_fn, 2);
+    __ Mov(central_stack_sp, kReturnRegister0);
+    __ Pop(padreg, argv_input, target_input, argc_input);
+  }
+  __ Mov(sp, central_stack_sp);
+  __ Mov(switch_flag, 1);
+
+  __ bind(&do_not_need_to_switch);
+}
+
+void SwitchFromTheCentralStackIfNeeded(MacroAssembler* masm, int x23Slot,
+                                       int x24Slot) {
+  using ER = ExternalReference;
+
+  Label no_stack_change;
+  __ Cbz(switch_flag, &no_stack_change);
+
+  __ Mov(sp, old_sp);
+
+  ER switch_from_the_central_stack_fn =
+    ER::wasm_switch_from_the_central_stack();
+  {
+    __ Push(kReturnRegister0, kReturnRegister1);
+    __ Mov(arg_reg_1, ER::isolate_address(masm->isolate()));
+    __ CallCFunction(switch_from_the_central_stack_fn, 1);
+    __ Pop(kReturnRegister1, kReturnRegister0);
+  }
+
+  __ bind(&no_stack_change);
+
+  // Restore saved registers.
+  __ Peek(x23, x23Slot);
+  __ Peek(x24, x24Slot);
+}
+} // namespace
+#endif  // V8_ENABLE_WEBASSEMBLY
+
 void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
-                               ArgvMode argv_mode, bool builtin_exit_frame) {
+                               ArgvMode argv_mode, bool builtin_exit_frame,
+                               bool switch_to_central_stack) {
   ASM_LOCATION("CEntry::Generate entry");
 
   using ER = ExternalReference;
@@ -5083,7 +5158,15 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   // call in a callee-saved register.  Reserve a stack slot to preserve x22's
   // previous value.
   static constexpr Register argc = x22;
-  const int kExtraStackSpace = argv_mode == ArgvMode::kStack ? 1 : 0;
+  const int kArgCSlot =
+      (argv_mode == ArgvMode::kStack ? 1 : 0) * kSystemPointerSize;
+
+  const int kx23Slot = kArgCSlot + kSystemPointerSize;
+  const int kx24Slot = kx23Slot + kSystemPointerSize;
+
+  const int kStackSwitchExtraStackSpace = switch_to_central_stack ? 2 : 0;
+  const int kExtraStackSpace = (argv_mode == ArgvMode::kStack ? 1 : 0)
+      + kStackSwitchExtraStackSpace;
 
   // Enter the exit frame.
   FrameScope scope(masm, StackFrame::MANUAL);
@@ -5092,13 +5175,24 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
       builtin_exit_frame ? StackFrame::BUILTIN_EXIT : StackFrame::EXIT);
 
   if (argv_mode == ArgvMode::kStack) {
-    DCHECK_EQ(kExtraStackSpace, 1);
-    __ Poke(x22, 1 * kSystemPointerSize);
+    DCHECK_EQ(kExtraStackSpace, kStackSwitchExtraStackSpace + 1);
+    __ Poke(x22, kArgCSlot);
     __ Mov(argc, argc_input);
   } else {
-    DCHECK_EQ(kExtraStackSpace, 0);
+    DCHECK_EQ(kExtraStackSpace, kStackSwitchExtraStackSpace);
   }
 
+#if V8_ENABLE_WEBASSEMBLY
+  if (switch_to_central_stack) {
+    SwitchToTheCentralStackIfNeeded(masm, kx23Slot, kx24Slot, argc_input,
+                                    target_input, argv_input);
+  }
+#endif  // V8_ENABLE_WEBASSEMBLY
+
+  // x21 : argv
+  // x22 : argc
+  // x23 : call target
+  //
   // The stack (on entry) holds the arguments and the receiver, with the
   // receiver at the highest address:
   //
@@ -5132,7 +5226,11 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   static_assert(argv == x1);        // Already in the right spot.
   __ Mov(x2, ER::isolate_address(masm->isolate()));
 
-  __ StoreReturnAddressAndCall(target);
+  if (switch_to_central_stack) {
+    __ StoreReturnAddressAndCall(target, old_sp);
+  } else {
+    __ StoreReturnAddressAndCall(target);
+  }
 
   // Result returned in x0 or x1:x0 - do not destroy these registers!
 
@@ -5141,22 +5239,26 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   //  x22   argc         .. only if ArgvMode::kStack.
   const Register& result = x0;
 
+#if V8_ENABLE_WEBASSEMBLY
+  if (switch_to_central_stack) {
+    SwitchFromTheCentralStackIfNeeded(masm, kx23Slot, kx24Slot);
+  }
+#endif  // V8_ENABLE_WEBASSEMBLY
+
   // Check result for exception sentinel.
   Label exception_returned;
   __ CompareRoot(result, RootIndex::kException);
   __ B(eq, &exception_returned);
 
   // The call succeeded, so unwind the stack and return.
-
-  // Restore saved registers.
   if (argv_mode == ArgvMode::kStack) {
-    DCHECK_EQ(kExtraStackSpace, 1);
+    DCHECK_EQ(kExtraStackSpace, kStackSwitchExtraStackSpace + 1);
     __ Mov(x11, argc);  // x11 used as scratch, just til DropArguments below.
-    __ Peek(x22, 1 * kSystemPointerSize);
+    __ Peek(x22, kArgCSlot);
     __ LeaveExitFrame(x10, x9);
     __ DropArguments(x11);
   } else {
-    DCHECK_EQ(kExtraStackSpace, 0);
+    DCHECK_EQ(kExtraStackSpace, kStackSwitchExtraStackSpace);
     __ LeaveExitFrame(x10, x9);
   }
 
