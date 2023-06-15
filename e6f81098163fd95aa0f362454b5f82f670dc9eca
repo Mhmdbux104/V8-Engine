@@ -68,6 +68,23 @@
       "parentUuid": "3829bb70_11295a55",
       "revId": "e6f81098163fd95aa0f362454b5f82f670dc9eca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fefda7fd_4b03a2fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2023-06-15T14:35:56Z",
+      "side": 1,
+      "message": "Regarding VA exhaustion: In Chrome we see quite a few OOMs due to that. This is because the Oilpan cage is reserved the latest (after the V8 Sandbox, PA, V8 and Wasm cages...). Since with the CPPGC_ENABLE_LARGER_CAGE the reservation becomes 32GB, there\u0027ll be a higher chance of the exhaustion in Edge (as we discussed before).\n\nWhat could be done there is a fallback mechanism - in case reserving 16GB fails, 8GB (or 4GB) could be reserved instead.",
+      "revId": "e6f81098163fd95aa0f362454b5f82f670dc9eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
