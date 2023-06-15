@@ -39,6 +39,30 @@
       },
       "revId": "bdaa3dc24cef3133605d89b4491b129e2973e65c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94d668bf_34111813",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2133,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-15T09:27:14Z",
+      "side": 1,
+      "message": "map is not the second scratch here! I think you\u0027re looking at CheckInstanceType below.\n\nThis one will call EmitPolymorphicAccesses, the function above. Unfortunately we will need to loop and compare the maps for every access_info.\n\nI guess if we force that the access_info containing string maps is *the* last one, we could reuse the map as scratch.",
+      "parentUuid": "fe2b32ed_d6c15593",
+      "range": {
+        "startLine": 2133,
+        "startChar": 25,
+        "endLine": 2133,
+        "endChar": 26
+      },
+      "revId": "bdaa3dc24cef3133605d89b4491b129e2973e65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
