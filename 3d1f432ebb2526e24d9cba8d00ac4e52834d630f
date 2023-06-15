@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a54e028c_5cf9199f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-06-15T07:58:12Z",
+      "side": 1,
+      "message": "Hi! I think this change is ready for review. I\u0027ve tried to explain why this change is beneficial, and it does also simplify a few smaller things related to the table, but let me know if you have any further questions! :)",
+      "revId": "3d1f432ebb2526e24d9cba8d00ac4e52834d630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
