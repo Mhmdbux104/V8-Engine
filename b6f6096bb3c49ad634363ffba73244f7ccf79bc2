@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43802155_6182a0d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-06-15T19:58:14Z",
+      "side": 1,
+      "message": "Thanks for fixing! LGTM",
+      "revId": "b6f6096bb3c49ad634363ffba73244f7ccf79bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70627957_0d3f90eb",
+        "filename": "src/heap/local-heap-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-06-15T19:58:14Z",
+      "side": 1,
+      "message": "Nit: DCHECK that this is only used on the main thread?",
+      "revId": "b6f6096bb3c49ad634363ffba73244f7ccf79bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
