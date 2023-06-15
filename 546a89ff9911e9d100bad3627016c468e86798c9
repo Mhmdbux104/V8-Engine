@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1618214_2afadb04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-15T11:50:38Z",
+      "side": 1,
+      "message": "It\u0027s available in all builds since https://chromium-review.googlesource.com/c/v8/v8/+/4614507 😊",
+      "parentUuid": "1007a9dc_a4e8250e",
+      "revId": "546a89ff9911e9d100bad3627016c468e86798c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78409484_8046f23a",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-06-15T11:34:18Z",
       "side": 1,
       "message": "I guess it\u0027s possible to use v8::Global as value here as well. It should only require casts between Local/Handle I believe. But we shouldn\u0027t need explicit Destroy() calls anymore.",
+      "revId": "546a89ff9911e9d100bad3627016c468e86798c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "067f3286_3ab6f4db",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-15T11:50:38Z",
+      "side": 1,
+      "message": "Interesting, wasn\u0027t aware of v8::Global. I don\u0027t particularly like using API objects in internal code though. The Create/Destroy calls are both bottlenecked so overall that still seems slightly nicer to me.",
+      "parentUuid": "78409484_8046f23a",
       "revId": "546a89ff9911e9d100bad3627016c468e86798c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +119,24 @@
       "side": 1,
       "message": "+1, if I could choose I would probably do this (but I am definitely fine with this solution as well if you think it\u0027s better).",
       "parentUuid": "22d038ab_685965e8",
+      "revId": "546a89ff9911e9d100bad3627016c468e86798c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "052df0f2_a17f8020",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4517,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-15T11:50:38Z",
+      "side": 1,
+      "message": "Yeah I agree, I\u0027m tending towards that approach too. I\u0027ll give it a try and update this CL if it works out well.",
+      "parentUuid": "7c455451_81e79834",
       "revId": "546a89ff9911e9d100bad3627016c468e86798c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
