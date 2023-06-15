@@ -39,6 +39,30 @@
       },
       "revId": "3344217bb197c6b3b66371ad8e506ac2c366561e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50093b4e_1512a250",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2059,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-15T12:07:36Z",
+      "side": 1,
+      "message": "Currently, that would be a bit harder. In debug mode, we run VerifyRegisterState much too often (and too early). It means that we currently check the state of a Phi node before even visiting it.",
+      "parentUuid": "b5b64fd2_29fc95d5",
+      "range": {
+        "startLine": 2059,
+        "startChar": 4,
+        "endLine": 2059,
+        "endChar": 26
+      },
+      "revId": "3344217bb197c6b3b66371ad8e506ac2c366561e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
