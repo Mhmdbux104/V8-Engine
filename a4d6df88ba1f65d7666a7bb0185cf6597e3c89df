@@ -22,6 +22,30 @@
       },
       "revId": "a4d6df88ba1f65d7666a7bb0185cf6597e3c89df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "451f2496_2bfbe5d3",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-06-15T06:47:08Z",
+      "side": 1,
+      "message": "Do you means `BitcastWord32ToWord64`? It seems that its representation is `MachineRepresentation::kNone` so it still fails the check. Is this on purpose or we should change it to `MachineRepresentation::kWord64`?\n\nBTW, I also did a small change to avoid creating duplicated nodes.",
+      "parentUuid": "4b585ac0_af433d2d",
+      "range": {
+        "startLine": 331,
+        "startChar": 48,
+        "endLine": 331,
+        "endChar": 68
+      },
+      "revId": "a4d6df88ba1f65d7666a7bb0185cf6597e3c89df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
