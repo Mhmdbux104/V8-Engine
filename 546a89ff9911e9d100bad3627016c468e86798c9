@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1007a9dc_a4e8250e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-06-15T11:34:18Z",
+      "side": 1,
+      "message": "Naive question from my side... Your CL seems to work on all bots but SFI::unique_id doesn\u0027t seem to be available in every configuration. Don\u0027t we need it now everywhere now that we use it for debugging as well?\n\nCool! LGTM",
+      "revId": "546a89ff9911e9d100bad3627016c468e86798c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78409484_8046f23a",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-06-15T11:34:18Z",
+      "side": 1,
+      "message": "I guess it\u0027s possible to use v8::Global as value here as well. It should only require casts between Local/Handle I believe. But we shouldn\u0027t need explicit Destroy() calls anymore.",
+      "revId": "546a89ff9911e9d100bad3627016c468e86798c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22d038ab_685965e8",
@@ -31,6 +65,24 @@
       "writtenOn": "2023-06-15T10:56:46Z",
       "side": 1,
       "message": ".. alternatively all deserializers could assign new ids post-deserialization. We already need to do this for SFIs from the code cache. It might be better to do so for all SFIs and scrap the persist-last-unique-id approach. Wdyt?",
+      "revId": "546a89ff9911e9d100bad3627016c468e86798c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c455451_81e79834",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4517,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-06-15T11:34:18Z",
+      "side": 1,
+      "message": "+1, if I could choose I would probably do this (but I am definitely fine with this solution as well if you think it\u0027s better).",
+      "parentUuid": "22d038ab_685965e8",
       "revId": "546a89ff9911e9d100bad3627016c468e86798c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
