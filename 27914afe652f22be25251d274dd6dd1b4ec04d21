@@ -16,6 +16,23 @@
       "message": "This is my first contribution and I don\u0027t really know how to choose reviewers, but I saw that you reviewed the original code at https://chromium-review.googlesource.com/c/v8/v8/+/2620578",
       "revId": "27914afe652f22be25251d274dd6dd1b4ec04d21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2e5d4b9_ab1d35eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-06-15T10:47:33Z",
+      "side": 1,
+      "message": "LGTM, thanks for sending this fix in!\n\n(I was momentarily a bit lost in the spec trying to figure out whether integer properties will appear in step 11.e.ii in https://tc39.es/proposal-import-attributes/#sec-evaluate-import-call but I think this is legit)",
+      "revId": "27914afe652f22be25251d274dd6dd1b4ec04d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
