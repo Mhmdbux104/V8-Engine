@@ -90,6 +90,30 @@
       },
       "revId": "ddea651f1c5ff39f77e56db7bc5e06f1ef954eac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec86b58_f3d37877",
+        "filename": "src/compiler/wasm-load-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-16T05:31:18Z",
+      "side": 1,
+      "message": "I noticed a significant increase in memory usage when using `zone()` here. I also tried reserving capacity early and noticed no significant improvement.",
+      "parentUuid": "867d2cce_079776ce",
+      "range": {
+        "startLine": 480,
+        "startChar": 2,
+        "endLine": 480,
+        "endChar": 20
+      },
+      "revId": "ddea651f1c5ff39f77e56db7bc5e06f1ef954eac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
