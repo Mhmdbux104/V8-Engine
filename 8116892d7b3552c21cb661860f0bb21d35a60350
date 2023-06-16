@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "48eeff3a_b4f0a729",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-16T12:07:39Z",
+      "side": 1,
+      "message": "Good point, I made a tracking bug for the register allocator improvements: https://crbug.com/v8/14082 and linked that.\nDid you mean to also make a separate bug just for the ZoneChunkList changes?",
+      "parentUuid": "375fcc34_943c1e34",
+      "revId": "8116892d7b3552c21cb661860f0bb21d35a60350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d1863e86_d6d72fc5",
