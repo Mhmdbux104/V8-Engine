@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb8b325f_0dd75f3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-06-16T14:06:49Z",
+      "side": 1,
+      "message": "We can discuss the naming here. I like \"bases\" more than \"starts\", but this is inconsistent with \"memory0_start\" now. Should we use \"base\" everywhere? Or do you prefer \"memory_starts_and_sizes\" for the new field?",
+      "range": {
+        "startLine": 10,
+        "startChar": 38,
+        "endLine": 10,
+        "endChar": 60
+      },
+      "revId": "6abad4b46f99b39c209bc78709bbafe0aa670810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ab3b44_d0321df2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-06-16T14:06:49Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "6abad4b46f99b39c209bc78709bbafe0aa670810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
