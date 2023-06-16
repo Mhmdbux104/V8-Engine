@@ -108,13 +108,15 @@ function BasicMemory64Tests(num_pages, use_atomic_ops) {
   }
 }
 
+function isOOM(exn) {
+  return (exn instanceof RangeError) && exn.message.includes('Out of memory');
+}
+
 function allowOOM(fn) {
   try {
     fn();
   } catch (e) {
-    const is_oom =
-        (e instanceof RangeError) && e.message.includes('Out of memory');
-    if (!is_oom) throw e;
+    if (!isOOM(e)) throw e;
   }
 }
 
@@ -229,6 +231,44 @@ function allowOOM(fn) {
   assertEquals(-1n, grow(1n << 63n));
   assertEquals(-1n, grow(7n));  // Above the maximum of 10.
   assertEquals(4n, grow(6n));   // Just at the maximum of 10.
+})();
+
+(function TestGrow64_Above4GB() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  let max_pages = 5 * GB / kPageSize;
+  builder.addMemory64(1, max_pages, true);
+
+  builder.addFunction('grow', makeSig([kWasmI64], [kWasmI64]))
+      .addBody([
+        kExprLocalGet, 0,    // local.get 0
+        kExprMemoryGrow, 0,  // memory.grow 0
+      ])
+      .exportFunc();
+
+  let instance = builder.instantiate();
+
+  // Grow from 1 to 3 pages.
+  assertEquals(1n, instance.exports.grow(2n));
+  // Grow from 3 to {max_pages - 1} pages.
+  // This step can fail. We have to allow this, even though it weakens this test
+  // (we do not know if we failed because of OOM or because of a wrong
+  // engine-internal limit of 4GB).
+  try {
+    assertEquals(3n, instance.exports.grow(BigInt(max_pages) - 4n));
+  } catch (e) {
+    if (isOOM(e)) return;
+    // Everything else is an error.
+    throw e;
+  }
+  // Cannot grow by 2 pages.
+  assertEquals(-1n, instance.exports.grow(2n));
+  // Cannot grow by 2^32 pages.
+  assertEquals(-1n, instance.exports.grow(1n << 32n));
+  // Grow by one more page to the maximum.
+  assertEquals(BigInt(max_pages) - 1n, instance.exports.grow(1n));
+  // Cannot grow further.
+  assertEquals(-1n, instance.exports.grow(1n));
 })();
 
 (function TestBulkMemoryOperations() {
