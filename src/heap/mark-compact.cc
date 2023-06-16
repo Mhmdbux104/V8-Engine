@@ -540,10 +540,10 @@ void MarkCompactCollector::CollectGarbage() {
   DCHECK(state_ == PREPARE_GC);
 
   MarkLiveObjects();
+  RecordObjectStats();
   ClearNonLiveReferences();
   VerifyMarking();
   heap()->memory_measurement()->FinishProcessing(native_context_stats_);
-  RecordObjectStats();
 
   Sweep();
   Evacuate();
@@ -2935,6 +2935,14 @@ void MarkCompactCollector::ClearNonLiveReferences() {
     }
   }
 #endif  // V8_ENABLE_SANDBOX
+
+#ifdef V8_CODE_POINTER_SANDBOXING
+  {
+    TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_SWEEP_CODE_POINTER_TABLE);
+    GetProcessWideCodePointerTable()->Sweep(
+        isolate()->heap()->code_pointer_space(), isolate()->counters());
+  }
+#endif  // V8_CODE_POINTER_SANDBOXING
 
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_CLEAR_JOIN_JOB);
