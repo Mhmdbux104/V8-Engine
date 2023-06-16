@@ -16,6 +16,24 @@
       "message": "Why did the failures on Mac not show up on CQ?\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Mac64/52287/overview\n\nThese should also run on the trybots. Or was there an interaction with another CL?",
       "revId": "31b769abf90c3bff182250c9e9faf479f5f635e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "534ec415_357422f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2023-06-16T03:16:08Z",
+      "side": 1,
+      "message": "These failures seems be caused by unsupported AVX2, I guess v8.try.mac64_rel support AVX2 but v8.ci.Mac64 doesn\u0027t. I will add the checks in the re-land CL.",
+      "parentUuid": "9f5efd94_54e2773d",
+      "revId": "31b769abf90c3bff182250c9e9faf479f5f635e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
