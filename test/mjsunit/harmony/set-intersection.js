@@ -42,6 +42,27 @@
   assertEquals(resultArray, intersectionArray);
 })();
 
+(function TestIntersectionSetEqualLength() {
+  const firstSet = new Set();
+  firstSet.add(42);
+  firstSet.add(43);
+  firstSet.add(44);
+
+  const otherSet = new Set();
+  otherSet.add(42);
+  otherSet.add(43);
+  otherSet.add(45);
+
+  const resultSet = new Set();
+  resultSet.add(42);
+  resultSet.add(43);
+
+  const resultArray = Array.from(resultSet);
+  const intersectionArray = Array.from(firstSet.intersection(otherSet));
+
+  assertEquals(resultArray, intersectionArray);
+})();
+
 (function TestIntersectionMapFirstShorter() {
   const firstSet = new Set();
   firstSet.add(42);
@@ -79,9 +100,35 @@
   assertEquals(resultArray, intersectionArray);
 })();
 
-(function TestIntersectionSetLikeObject() {
+(function TestIntersectionSetLikeObjectFirstShorter() {
   const SetLike = {
     arr: [42, 43, 45],
+    size: 3,
+    keys() {
+      return this.arr[Symbol.iterator]();
+    },
+    has(key) {
+      return this.arr.indexOf(key) != -1;
+    }
+  };
+
+  const firstSet = new Set();
+  firstSet.add(42);
+  firstSet.add(43);
+
+  const resultSet = new Set();
+  resultSet.add(42);
+  resultSet.add(43);
+
+  const resultArray = Array.from(resultSet);
+  const intersectionArray = Array.from(firstSet.intersection(SetLike));
+
+  assertEquals(resultArray, intersectionArray);
+})();
+
+(function TestIntersectionSetLikeObjectSecondShorter() {
+  const SetLike = {
+    arr: [42, 43],
     size: 3,
     keys() {
       return this.arr[Symbol.iterator]();
