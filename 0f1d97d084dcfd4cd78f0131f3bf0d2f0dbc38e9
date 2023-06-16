@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fd4acef_3752a3cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-16T12:27:39Z",
+      "side": 1,
+      "message": "These failures showed up already on the trybot used on the CL:\n v8_linux64_minor_mc_dbg\n\nYou can also make it block the CL next time by adding it to the CL description. There\u0027s a shortcut for that after clicking the \"Choose Trybot\" button.",
+      "revId": "0f1d97d084dcfd4cd78f0131f3bf0d2f0dbc38e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
