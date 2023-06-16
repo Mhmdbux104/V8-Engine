@@ -33,3 +33,23 @@ assertArrayEquals(['undefined'], Object.getOwnPropertyNames(grouped2));
 // to length 2.
 let expectedGrouped2 = [0,1];
 assertArrayEquals(expectedGrouped2, grouped2['undefined']);
+
+// Test slow elements
+let arr3 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+let grouped3 = Object.groupBy(arr3, () => {
+  delete arr3[4];
+  delete arr3[5];
+  delete arr3[6];
+  delete arr3[7];
+  Array.prototype[14] = 42;
+  arr3.length = 20;
+});
+// 'undefined' is the only group.
+assertArrayEquals(['undefined'], Object.getOwnPropertyNames(grouped3));
+
+let expectedGrouped3 = [
+  0,         1,         2,         3,         undefined, undefined, undefined,
+  undefined, 8,         9,         undefined, undefined, undefined, undefined,
+  42,        undefined, undefined, undefined, undefined, undefined
+];
+assertArrayEquals(expectedGrouped3, grouped3['undefined']);
