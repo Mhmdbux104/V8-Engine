@@ -84,15 +84,11 @@ class Sweeper::ConcurrentMinorSweeper final {
     return false;
   }
 
-  bool ConcurrentSweepForRememberedSet(JobDelegate* delegate) {
-    if (!sweeper_->should_iterate_promoted_pages_) {
-      local_sweeper_.CleanPromotedPages();
-      return true;
-    }
+  bool ConcurrentSweepPromotedPages(JobDelegate* delegate) {
     while (!delegate->ShouldYield()) {
-      MemoryChunk* chunk = sweeper_->GetPromotedPageForIterationSafe();
+      MemoryChunk* chunk = sweeper_->GetPromotedPageSafe();
       if (chunk == nullptr) return true;
-      local_sweeper_.ParallelIteratePromotedPageForRememberedSets(chunk);
+      local_sweeper_.ParallelIterateAndSweepPromotedPage(chunk);
     }
     return false;
   }
@@ -202,7 +198,7 @@ class Sweeper::MinorSweeperJob final : public JobTask {
         tracer_, sweeper_->GetTracingScope(NEW_SPACE, is_joining_thread),
         is_joining_thread ? ThreadKind::kMain : ThreadKind::kBackground);
     if (!concurrent_sweeper.ConcurrentSweepSpace(delegate)) return;
-    concurrent_sweeper.ConcurrentSweepForRememberedSet(delegate);
+    concurrent_sweeper.ConcurrentSweepPromotedPages(delegate);
   }
 
   Sweeper* const sweeper_;
@@ -287,7 +283,7 @@ void Sweeper::SweepingState<scope>::FinishSweeping() {
 void Sweeper::LocalSweeper::ContributeAndWaitForPromotedPagesIteration() {
   if (!sweeper_->sweeping_in_progress()) return;
   if (!sweeper_->IsIteratingPromotedPages()) return;
-  ParallelIteratePromotedPagesForRememberedSets();
+  ParallelIterateAndSweepPromotedPages();
   base::MutexGuard guard(
       &sweeper_->promoted_pages_iteration_notification_mutex_);
   // Check again that iteration is not yet finished.
@@ -344,6 +340,7 @@ int Sweeper::LocalSweeper::ParallelSweepPage(Page* page,
                                  : FreeSpaceTreatmentMode::kIgnoreFreeSpace;
     max_freed = sweeper_->RawSweep(
         page, free_space_treatment_mode, sweeping_mode,
+        LiveObjectHandlingMode::kIgnore,
         identity == NEW_SPACE
             ? sweeper_->minor_sweeping_state_.should_reduce_memory()
             : sweeper_->major_sweeping_state_.should_reduce_memory());
@@ -355,49 +352,41 @@ int Sweeper::LocalSweeper::ParallelSweepPage(Page* page,
   return max_freed;
 }
 
-void Sweeper::LocalSweeper::ParallelIteratePromotedPagesForRememberedSets() {
-  if (sweeper_->should_iterate_promoted_pages_) {
-    MemoryChunk* chunk = nullptr;
-    while ((chunk = sweeper_->GetPromotedPageForIterationSafe()) != nullptr) {
-      ParallelIteratePromotedPageForRememberedSets(chunk);
-    }
-  } else {
-    CleanPromotedPages();
+void Sweeper::LocalSweeper::ParallelIterateAndSweepPromotedPages() {
+  MemoryChunk* chunk = nullptr;
+  while ((chunk = sweeper_->GetPromotedPageSafe()) != nullptr) {
+    ParallelIterateAndSweepPromotedPage(chunk);
   }
 }
 
-void Sweeper::LocalSweeper::ParallelIteratePromotedPageForRememberedSets(
+void Sweeper::LocalSweeper::ParallelIterateAndSweepPromotedPage(
     MemoryChunk* chunk) {
   DCHECK_NOT_NULL(chunk);
-  base::MutexGuard guard(chunk->mutex());
-  DCHECK(!chunk->SweepingDone());
-  DCHECK_EQ(Page::ConcurrentSweepingState::kPending,
-            chunk->concurrent_sweeping_state());
-  chunk->set_concurrent_sweeping_state(
-      Page::ConcurrentSweepingState::kInProgress);
-  DCHECK(sweeper_->should_iterate_promoted_pages_);
-  sweeper_->RawIteratePromotedPageForRememberedSets(chunk);
-  sweeper_->NotifyPromotedPageIterationFinished(chunk);
-  DCHECK(chunk->SweepingDone());
-}
-
-void Sweeper::LocalSweeper::CleanPromotedPages() {
-  DCHECK(!sweeper_->should_iterate_promoted_pages_);
-  std::vector<MemoryChunk*> promoted_pages =
-      sweeper_->GetAllPromotedPagesForIterationSafe();
-  if (promoted_pages.empty()) return;
-  for (MemoryChunk* chunk : promoted_pages) {
-    sweeper_->marking_state_->ClearLiveness(chunk);
-    chunk->set_concurrent_sweeping_state(Page::ConcurrentSweepingState::kDone);
-  }
   {
-    // Notify in case main thread was waiting for some page to be swept.
-    base::MutexGuard guard(&sweeper_->mutex_);
-    sweeper_->cv_page_swept_.NotifyAll();
+    base::MutexGuard guard(chunk->mutex());
+    DCHECK(!chunk->SweepingDone());
+    DCHECK_EQ(Page::ConcurrentSweepingState::kPending,
+              chunk->concurrent_sweeping_state());
+    chunk->set_concurrent_sweeping_state(
+        Page::ConcurrentSweepingState::kInProgress);
+    if (chunk->IsLargePage()) {
+      sweeper_->RawIteratePromotedLargePage(chunk);
+    } else {
+      const FreeSpaceTreatmentMode free_space_treatment_mode =
+          Heap::ShouldZapGarbage() ? FreeSpaceTreatmentMode::kZapFreeSpace
+                                   : FreeSpaceTreatmentMode::kIgnoreFreeSpace;
+      sweeper_->RawSweep(
+          static_cast<Page*>(chunk), free_space_treatment_mode,
+          SweepingMode::kLazyOrConcurrent, LiveObjectHandlingMode::kIterate,
+          sweeper_->minor_sweeping_state_.should_reduce_memory());
+    }
+    sweeper_->NotifyPromotedPageIterationFinished(chunk);
   }
-  DCHECK_EQ(0u, sweeper_->iterated_promoted_pages_count_);
-  sweeper_->iterated_promoted_pages_count_ = promoted_pages.size();
-  sweeper_->NotifyPromotedPagesIterationFinished();
+
+  if (!chunk->IsLargePage()) {
+    sweeper_->AddSweptPage(static_cast<Page*>(chunk), OLD_SPACE);
+  }
+  DCHECK(chunk->SweepingDone());
 }
 
 Sweeper::Sweeper(Heap* heap)
@@ -680,109 +669,6 @@ void Sweeper::ClearMarkBitsAndHandleLivenessStatistics(Page* page,
   DCHECK_EQ(live_bytes, page->allocated_bytes());
 }
 
-int Sweeper::RawSweep(Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
-                      SweepingMode sweeping_mode, bool should_reduce_memory) {
-  Space* space = p->owner();
-  DCHECK_NOT_NULL(space);
-  DCHECK(space->identity() == OLD_SPACE || space->identity() == CODE_SPACE ||
-         space->identity() == SHARED_SPACE ||
-         (space->identity() == NEW_SPACE && v8_flags.minor_mc));
-  DCHECK(!p->IsEvacuationCandidate() && !p->SweepingDone());
-
-  // Phase 1: Prepare the page for sweeping.
-
-  CodeObjectRegistry* code_object_registry = p->GetCodeObjectRegistry();
-  std::vector<Address> code_objects;
-
-  base::Optional<ActiveSystemPages> active_system_pages_after_sweeping;
-  if (should_reduce_memory) {
-    // Only decrement counter when we discard unused system pages.
-    active_system_pages_after_sweeping = ActiveSystemPages();
-    active_system_pages_after_sweeping->Init(
-        MemoryChunkLayout::kMemoryChunkHeaderSize,
-        MemoryAllocator::GetCommitPageSizeBits(), Page::kPageSize);
-  }
-
-  // Phase 2: Free the non-live memory and clean-up the regular remembered set
-  // entires.
-
-  // Liveness and freeing statistics.
-  size_t live_bytes = 0;
-  size_t max_freed_bytes = 0;
-
-  bool record_free_ranges = p->typed_slot_set<OLD_TO_NEW>() != nullptr ||
-                            p->typed_slot_set<OLD_TO_OLD>() != nullptr ||
-                            p->typed_slot_set<OLD_TO_SHARED>() != nullptr ||
-                            DEBUG_BOOL;
-
-  // The free ranges map is used for filtering typed slots.
-  TypedSlotSet::FreeRangesMap free_ranges_map;
-
-  // Iterate over the page using the live objects and free the memory before
-  // the given live object.
-  Address free_start = p->area_start();
-  PtrComprCageBase cage_base(heap_->isolate());
-  for (auto [object, size] : LiveObjectRange(p)) {
-    if (code_object_registry) code_objects.push_back(object.address());
-    DCHECK(marking_state_->IsMarked(object));
-    Address free_end = object.address();
-    if (free_end != free_start) {
-      max_freed_bytes =
-          std::max(max_freed_bytes,
-                   FreeAndProcessFreedMemory(free_start, free_end, p, space,
-                                             free_space_treatment_mode,
-                                             should_reduce_memory));
-      CleanupRememberedSetEntriesForFreedMemory(
-          free_start, free_end, p, record_free_ranges, &free_ranges_map,
-          sweeping_mode);
-    }
-    live_bytes += size;
-    free_start = free_end + size;
-
-    if (active_system_pages_after_sweeping) {
-      active_system_pages_after_sweeping->Add(
-          free_end - p->address(), free_start - p->address(),
-          MemoryAllocator::GetCommitPageSizeBits());
-    }
-  }
-
-  // If there is free memory after the last live object also free that.
-  Address free_end = p->area_end();
-  if (free_end != free_start) {
-    max_freed_bytes = std::max(
-        max_freed_bytes, FreeAndProcessFreedMemory(
-                             free_start, free_end, p, space,
-                             free_space_treatment_mode, should_reduce_memory));
-    CleanupRememberedSetEntriesForFreedMemory(free_start, free_end, p,
-                                              record_free_ranges,
-                                              &free_ranges_map, sweeping_mode);
-  }
-
-  // Phase 3: Post process the page.
-  CleanupTypedSlotsInFreeMemory(p, free_ranges_map, sweeping_mode);
-  ClearMarkBitsAndHandleLivenessStatistics(p, live_bytes);
-
-  if (active_system_pages_after_sweeping) {
-    // Decrement accounted memory for discarded memory.
-    PagedSpaceBase* paged_space = static_cast<PagedSpaceBase*>(p->owner());
-    paged_space->ReduceActiveSystemPages(p,
-                                         *active_system_pages_after_sweeping);
-  }
-
-  DCHECK_IMPLIES(!code_object_registry,
-                 !p->IsFlagSet(MemoryChunk::Flag::IS_EXECUTABLE));
-  if (code_object_registry) {
-    if (p->IsFlagSet(MemoryChunk::Flag::IS_EXECUTABLE)) {
-      ThreadIsolation::UnregisterInstructionStreamsInPageExcept(p,
-                                                                code_objects);
-    }
-    code_object_registry->ReinitializeFrom(std::move(code_objects));
-  }
-
-  return static_cast<int>(
-      p->owner()->free_list()->GuaranteedAllocatable(max_freed_bytes));
-}
-
 namespace {
 
 class PromotedPageRecordMigratedSlotVisitor final
@@ -914,25 +800,124 @@ class PromotedPageRecordMigratedSlotVisitor final
   EphemeronRememberedSet* ephemeron_remembered_set_;
 };
 
-inline void HandleFreeSpace(Address free_start, Address free_end, Heap* heap) {
-  if (!heap->ShouldZapGarbage()) return;
-  if (free_end == free_start) return;
-  size_t size = static_cast<size_t>(free_end - free_start);
-  DCHECK(
-      heap->non_atomic_marking_state()
-          ->bitmap(Page::FromAddress(free_start))
-          ->AllBitsClearInRange(MarkingBitmap::AddressToIndex(free_start),
-                                MarkingBitmap::LimitAddressToIndex(free_end)));
-  AtomicZapBlock(free_start, size);
-  heap->CreateFillerObjectAtSweeper(free_start, static_cast<int>(size));
-}
-
 }  // namespace
 
-void Sweeper::RawIteratePromotedPageForRememberedSets(MemoryChunk* chunk) {
+int Sweeper::RawSweep(Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
+                      SweepingMode sweeping_mode,
+                      LiveObjectHandlingMode live_object_handling_mode,
+                      bool should_reduce_memory) {
+  Space* space = p->owner();
+  DCHECK_NOT_NULL(space);
+  DCHECK(space->identity() == OLD_SPACE || space->identity() == CODE_SPACE ||
+         space->identity() == SHARED_SPACE ||
+         (space->identity() == NEW_SPACE && v8_flags.minor_mc));
+  DCHECK(!p->IsEvacuationCandidate());
+  DCHECK(!p->SweepingDone());
+  DCHECK(!heap_->incremental_marking()->IsMarking());
+  DCHECK_IMPLIES(live_object_handling_mode == LiveObjectHandlingMode::kIterate,
+                 v8_flags.minor_mc);
+
+  // Phase 1: Prepare the page for sweeping.
+  CodeObjectRegistry* code_object_registry = p->GetCodeObjectRegistry();
+  std::vector<Address> code_objects;
+
+  base::Optional<ActiveSystemPages> active_system_pages_after_sweeping;
+  if (should_reduce_memory) {
+    // Only decrement counter when we discard unused system pages.
+    active_system_pages_after_sweeping = ActiveSystemPages();
+    active_system_pages_after_sweeping->Init(
+        MemoryChunkLayout::kMemoryChunkHeaderSize,
+        MemoryAllocator::GetCommitPageSizeBits(), Page::kPageSize);
+  }
+
+  // Phase 2: Free the non-live memory and clean-up the regular remembered set
+  // entires.
+
+  // Liveness and freeing statistics.
+  size_t live_bytes = 0;
+  size_t max_freed_bytes = 0;
+
+  bool record_free_ranges = p->typed_slot_set<OLD_TO_NEW>() != nullptr ||
+                            p->typed_slot_set<OLD_TO_OLD>() != nullptr ||
+                            p->typed_slot_set<OLD_TO_SHARED>() != nullptr ||
+                            DEBUG_BOOL;
+
+  // The free ranges map is used for filtering typed slots.
+  TypedSlotSet::FreeRangesMap free_ranges_map;
+
+  // Iterate over the page using the live objects and free the memory before
+  // the given live object.
+  Address free_start = p->area_start();
+  PtrComprCageBase cage_base(heap_->isolate());
+  for (auto [object, size] : LiveObjectRange(p)) {
+    if (code_object_registry) code_objects.push_back(object.address());
+    DCHECK(marking_state_->IsMarked(object));
+    if (live_object_handling_mode == LiveObjectHandlingMode::kIterate &&
+        should_iterate_promoted_pages_) {
+      PromotedPageRecordMigratedSlotVisitor record_visitor(heap_->isolate(), p);
+      record_visitor.Process(object);
+    }
+    Address free_end = object.address();
+    if (free_end != free_start) {
+      max_freed_bytes =
+          std::max(max_freed_bytes,
+                   FreeAndProcessFreedMemory(free_start, free_end, p, space,
+                                             free_space_treatment_mode,
+                                             should_reduce_memory));
+      CleanupRememberedSetEntriesForFreedMemory(
+          free_start, free_end, p, record_free_ranges, &free_ranges_map,
+          sweeping_mode);
+    }
+    live_bytes += size;
+    free_start = free_end + size;
+
+    if (active_system_pages_after_sweeping) {
+      active_system_pages_after_sweeping->Add(
+          free_end - p->address(), free_start - p->address(),
+          MemoryAllocator::GetCommitPageSizeBits());
+    }
+  }
+
+  // If there is free memory after the last live object also free that.
+  Address free_end = p->area_end();
+  if (free_end != free_start) {
+    max_freed_bytes = std::max(
+        max_freed_bytes, FreeAndProcessFreedMemory(
+                             free_start, free_end, p, space,
+                             free_space_treatment_mode, should_reduce_memory));
+    CleanupRememberedSetEntriesForFreedMemory(free_start, free_end, p,
+                                              record_free_ranges,
+                                              &free_ranges_map, sweeping_mode);
+  }
+
+  // Phase 3: Post process the page.
+  CleanupTypedSlotsInFreeMemory(p, free_ranges_map, sweeping_mode);
+  ClearMarkBitsAndHandleLivenessStatistics(p, live_bytes);
+
+  if (active_system_pages_after_sweeping) {
+    // Decrement accounted memory for discarded memory.
+    PagedSpaceBase* paged_space = static_cast<PagedSpaceBase*>(p->owner());
+    paged_space->ReduceActiveSystemPages(p,
+                                         *active_system_pages_after_sweeping);
+  }
+
+  DCHECK_IMPLIES(!code_object_registry,
+                 !p->IsFlagSet(MemoryChunk::Flag::IS_EXECUTABLE));
+  if (code_object_registry) {
+    if (p->IsFlagSet(MemoryChunk::Flag::IS_EXECUTABLE)) {
+      ThreadIsolation::UnregisterInstructionStreamsInPageExcept(p,
+                                                                code_objects);
+    }
+    code_object_registry->ReinitializeFrom(std::move(code_objects));
+  }
+
+  return static_cast<int>(
+      p->owner()->free_list()->GuaranteedAllocatable(max_freed_bytes));
+}
+
+void Sweeper::RawIteratePromotedLargePage(MemoryChunk* chunk) {
   DCHECK(v8_flags.minor_mc);
-  DCHECK(chunk->owner_identity() == OLD_SPACE ||
-         chunk->owner_identity() == LO_SPACE);
+  DCHECK(chunk->owner_identity() == LO_SPACE);
   DCHECK(!chunk->SweepingDone());
   DCHECK(!chunk->IsEvacuationCandidate());
 
@@ -940,18 +925,8 @@ void Sweeper::RawIteratePromotedPageForRememberedSets(MemoryChunk* chunk) {
   // the given live object.
   PromotedPageRecordMigratedSlotVisitor record_visitor(heap_->isolate(), chunk);
   DCHECK(!heap_->incremental_marking()->IsMarking());
-  if (chunk->IsLargePage()) {
-    record_visitor.Process(LargePage::cast(chunk)->GetObject());
-  } else {
-    Address free_start = chunk->area_start();
-    for (auto [object, size] : LiveObjectRange(Page::cast(chunk))) {
-      record_visitor.Process(object);
-      Address free_end = object.address();
-      HandleFreeSpace(free_start, free_end, heap_);
-      free_start = free_end + size;
-    }
-    HandleFreeSpace(free_start, chunk->area_end(), heap_);
-  }
+  DCHECK(chunk->IsLargePage());
+  record_visitor.Process(LargePage::cast(chunk)->GetObject());
   marking_state_->ClearLiveness(chunk);
 }
 
@@ -1023,8 +998,7 @@ void Sweeper::EnsurePageIsSwept(Page* page) {
           page, space, SweepingMode::kLazyOrConcurrent);
     } else if (TryRemovePromotedPageSafe(page)) {
       // Page was successfully removed and can now be swept.
-      main_thread_local_sweeper_.ParallelIteratePromotedPageForRememberedSets(
-          page);
+      main_thread_local_sweeper_.ParallelIterateAndSweepPromotedPage(page);
     }
     {
       // Some sweeper task already took ownership of that page, wait until
@@ -1090,37 +1064,7 @@ void Sweeper::AddNewSpacePage(Page* page) {
   page->IncrementAgeInNewSpace();
 }
 
-void Sweeper::AddPromotedPageForIteration(MemoryChunk* chunk) {
-  DCHECK(heap_->IsMainThread());
-  DCHECK(chunk->owner_identity() == OLD_SPACE ||
-         chunk->owner_identity() == LO_SPACE);
-  DCHECK_IMPLIES(v8_flags.concurrent_sweeping,
-                 !minor_sweeping_state_.HasValidJob());
-  size_t live_bytes = marking_state_->live_bytes(chunk);
-  DCHECK_GE(chunk->area_size(), live_bytes);
-  heap_->IncrementPromotedObjectsSize(live_bytes);
-  heap_->IncrementYoungSurvivorsCounter(live_bytes);
-#if DEBUG
-  if (!chunk->IsLargePage()) {
-    static_cast<Page*>(chunk)->ForAllFreeListCategories(
-        [chunk](FreeListCategory* category) {
-          DCHECK(!category->is_linked(chunk->owner()->free_list()));
-        });
-  }
-#endif  // DEBUG
-  DCHECK_EQ(Page::ConcurrentSweepingState::kDone,
-            chunk->concurrent_sweeping_state());
-  chunk->set_concurrent_sweeping_state(Page::ConcurrentSweepingState::kPending);
-  // This method is called only from the main thread while sweeping tasks have
-  // not yet started, thus a mutex is not needed.
-  sweeping_list_for_promoted_page_iteration_.push_back(chunk);
-  promoted_pages_for_iteration_count_++;
-}
-
 void Sweeper::AddPageImpl(AllocationSpace space, Page* page) {
-  // This assert only checks that the non_atomic version is only used on the
-  // main thread. It would not catch cases where main thread add a page
-  // non-atomically while concurrent jobs are adding pages atomically.
   AssertMainThreadOrSharedMainThread(heap_);
   DCHECK(IsValidSweepingSpace(space));
   DCHECK_IMPLIES(v8_flags.concurrent_sweeping && (space != NEW_SPACE),
@@ -1133,6 +1077,38 @@ void Sweeper::AddPageImpl(AllocationSpace space, Page* page) {
   sweeping_list_[GetSweepSpaceIndex(space)].push_back(page);
   has_sweeping_work_[GetSweepSpaceIndex(space)].store(
       true, std::memory_order_release);
+}
+
+void Sweeper::AddPromotedPage(MemoryChunk* chunk) {
+  AssertMainThreadOrSharedMainThread(heap_);
+  DCHECK(chunk->owner_identity() == OLD_SPACE ||
+         chunk->owner_identity() == LO_SPACE);
+  DCHECK_IMPLIES(v8_flags.concurrent_sweeping,
+                 !minor_sweeping_state_.HasValidJob());
+  size_t live_bytes = marking_state_->live_bytes(chunk);
+  DCHECK_GE(chunk->area_size(), live_bytes);
+  heap_->IncrementPromotedObjectsSize(live_bytes);
+  heap_->IncrementYoungSurvivorsCounter(live_bytes);
+  DCHECK_EQ(Page::ConcurrentSweepingState::kDone,
+            chunk->concurrent_sweeping_state());
+  if (!chunk->IsLargePage()) {
+#if DEBUG
+    static_cast<Page*>(chunk)->ForAllFreeListCategories(
+        [chunk](FreeListCategory* category) {
+          DCHECK(!category->is_linked(chunk->owner()->free_list()));
+        });
+#endif  // DEBUG
+    PrepareToBeSweptPage(chunk->owner_identity(), static_cast<Page*>(chunk));
+  } else {
+    chunk->set_concurrent_sweeping_state(
+        Page::ConcurrentSweepingState::kPending);
+  }
+  DCHECK_EQ(Page::ConcurrentSweepingState::kPending,
+            chunk->concurrent_sweeping_state());
+  // This method is called only from the main thread while sweeping tasks have
+  // not yet started, thus a mutex is not needed.
+  sweeping_list_for_promoted_page_iteration_.push_back(chunk);
+  promoted_pages_for_iteration_count_++;
 }
 
 void Sweeper::PrepareToBeSweptPage(AllocationSpace space, Page* page) {
@@ -1178,7 +1154,7 @@ Page* Sweeper::GetSweepingPageSafe(AllocationSpace space) {
   return page;
 }
 
-MemoryChunk* Sweeper::GetPromotedPageForIterationSafe() {
+MemoryChunk* Sweeper::GetPromotedPageSafe() {
   base::MutexGuard guard(&mutex_);
   MemoryChunk* chunk = nullptr;
   if (!sweeping_list_for_promoted_page_iteration_.empty()) {
