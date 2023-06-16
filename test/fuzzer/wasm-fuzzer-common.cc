@@ -560,7 +560,13 @@ void GenerateTestCase(Isolate* isolate, ModuleWireBytes wire_bytes,
         "\n"
         "const builder = new WasmModuleBuilder();\n";
 
+  std::unordered_set<uint32_t> recursive_groups_ends;
   for (int i = 0; i < static_cast<int>(module->types.size()); i++) {
+    auto rec_group = module->explicit_recursive_type_groups.find(i);
+    if (rec_group != module->explicit_recursive_type_groups.end()) {
+      os << "builder.startRecGroup();\n";
+      recursive_groups_ends.emplace(rec_group->first + rec_group->second - 1);
+    }
     if (module->has_struct(i)) {
       const StructType* struct_type = module->types[i].struct_type;
       os << "builder.addStruct([";
@@ -590,6 +596,10 @@ void GenerateTestCase(Isolate* isolate, ModuleWireBytes wire_bytes,
       const FunctionSig* sig = module->types[i].function_sig;
       os << "builder.addType(makeSig(" << PrintParameters(sig) << ", "
          << PrintReturns(sig) << "));\n";
+    }
+
+    if (recursive_groups_ends.find(i) != recursive_groups_ends.end()) {
+      os << "builder.endRecGroup();\n";
     }
   }
 
