@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa2161a_57a0f6e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-16T16:08:37Z",
+      "side": 1,
+      "message": "LGTM with an optional nit.\n\nI think we should bring the same split to Wasm, but we can do that in a follow-up.",
+      "revId": "3114e187004069d2f86f0d2e37cb4d49b8f5b267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f690795_4050f84f",
+        "filename": "src/execution/stack-guard.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-16T16:08:37Z",
+      "side": 1,
+      "message": "naming nit: maybe `InterruptSideEffects` would be more descriptive?\nAnd, in light of line 86, maybe add a comment like \"Order matters: entries later in the list imply the side effects of earlier entries.\"",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 27
+      },
+      "revId": "3114e187004069d2f86f0d2e37cb4d49b8f5b267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
