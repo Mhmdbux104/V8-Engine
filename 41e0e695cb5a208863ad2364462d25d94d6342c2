@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c92ef8b_74e7b1c0",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-16T05:43:22Z",
+      "side": 1,
+      "message": "I\u0027m sorry for the misleading naming. The idea here is to exclude some generics, specifically the supertypes of structref and arrayref (incl. externref which reduces to anyref) when the picked type ends up being nonnullable (see l.159, l.180, l.189). I\u0027m renaming the enum elements to hopefully make it more clear.",
+      "parentUuid": "fe9b5efa_5aa93844",
+      "range": {
+        "startLine": 142,
+        "startChar": 30,
+        "endLine": 142,
+        "endChar": 51
+      },
+      "revId": "41e0e695cb5a208863ad2364462d25d94d6342c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "549bdd3c_fa961d23",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25dddb53_af7a6f9e",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-16T05:43:22Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "549bdd3c_fa961d23",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 57
+      },
+      "revId": "41e0e695cb5a208863ad2364462d25d94d6342c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dce9ad6d_9fb8d08b",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-06-14T12:00:55Z",
       "side": 1,
       "message": "But they\u0027re all nullable!",
+      "range": {
+        "startLine": 3184,
+        "startChar": 24,
+        "endLine": 3185,
+        "endChar": 43
+      },
+      "revId": "41e0e695cb5a208863ad2364462d25d94d6342c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e14b13f2_2ccac959",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3185,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-16T05:43:22Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "dce9ad6d_9fb8d08b",
       "range": {
         "startLine": 3184,
         "startChar": 24,
