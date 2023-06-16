@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cd0ab3f_297f0747",
+        "filename": "src/heap/concurrent-marking.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-16T09:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7685a80e_a64243c3",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 9
+      },
+      "revId": "6a89ce81724eb5e6b088f7411aec03de340f6d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3950f9f1_8192ccaa",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-15T14:18:54Z",
       "side": 1,
       "message": "This seems weird to me. Why can\u0027t we use the same design with on-stack visitors like the full marker?",
+      "range": {
+        "startLine": 161,
+        "startChar": 9,
+        "endLine": 161,
+        "endChar": 19
+      },
+      "revId": "6a89ce81724eb5e6b088f7411aec03de340f6d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c71276a7_ded291c2",
+        "filename": "src/heap/concurrent-marking.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-16T09:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3950f9f1_8192ccaa",
       "range": {
         "startLine": 161,
         "startChar": 9,
