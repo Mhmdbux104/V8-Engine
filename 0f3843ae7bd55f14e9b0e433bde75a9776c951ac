@@ -16,6 +16,69 @@
       "message": "PTAL.",
       "revId": "0f3843ae7bd55f14e9b0e433bde75a9776c951ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f8e6c8d_330762fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-16T10:53:20Z",
+      "side": 1,
+      "message": "LGTM with nits.\n\n(FWIW, I probably would have used arrays of ordered pairs, i.e. `[start1, end1, start2, end2, ...]` with an invariant `start1 \u003c\u003d end1 \u003c\u003d start2 \u003c\u003d end2 \u003c\u003d ...`, both during random generation and in the WasmModule, but relying on maps is fine too.)",
+      "revId": "0f3843ae7bd55f14e9b0e433bde75a9776c951ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "281c2850_8e7b42d1",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-16T10:53:20Z",
+      "side": 1,
+      "message": "Recgroups can\u0027t be nested, so why not simply: `int recursive_group_end \u003d -1;`\nAnd then line 601 becomes `if (i \u003d\u003d recursive_group_end) {`.",
+      "range": {
+        "startLine": 563,
+        "startChar": 2,
+        "endLine": 563,
+        "endChar": 53
+      },
+      "revId": "0f3843ae7bd55f14e9b0e433bde75a9776c951ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df77e4e2_6aab44ed",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-16T10:53:20Z",
+      "side": 1,
+      "message": "nit: why not `kDoNotPopulateExplicitRecGroups`? As long as nobody uses the information, there\u0027s no point in collecting it.",
+      "range": {
+        "startLine": 1117,
+        "startChar": 37,
+        "endLine": 1117,
+        "endChar": 63
+      },
+      "revId": "0f3843ae7bd55f14e9b0e433bde75a9776c951ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
