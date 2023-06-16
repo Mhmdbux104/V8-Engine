@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b931db_f0fef6e5",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-16T14:18:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "281c2850_8e7b42d1",
+      "range": {
+        "startLine": 563,
+        "startChar": 2,
+        "endLine": 563,
+        "endChar": 53
+      },
+      "revId": "0f3843ae7bd55f14e9b0e433bde75a9776c951ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df77e4e2_6aab44ed",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-06-16T10:53:20Z",
       "side": 1,
       "message": "nit: why not `kDoNotPopulateExplicitRecGroups`? As long as nobody uses the information, there\u0027s no point in collecting it.",
+      "range": {
+        "startLine": 1117,
+        "startChar": 37,
+        "endLine": 1117,
+        "endChar": 63
+      },
+      "revId": "0f3843ae7bd55f14e9b0e433bde75a9776c951ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de68206_5546ac52",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-16T14:18:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df77e4e2_6aab44ed",
       "range": {
         "startLine": 1117,
         "startChar": 37,
