@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70811f8b_14522ca4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2023-06-16T03:21:21Z",
+      "side": 1,
+      "message": "When no error objects are captured, `node::report::PrintJavaScriptErrorStack` can print the JS stacktrace with `v8::StackTrace::CurrentStackTrace` (which didn\u0027t call into JavaScript) and `v8::StackTrace::kExposeFramesAcrossSecurityOrigins`. This can be useful in cases where a long-running JavaScript execution is been interrupted, or an abort occurred in a C++ API that is invoked from the JavaScript when the v8::Context is been exited.",
+      "parentUuid": "aacbf64c_f7b37171",
+      "revId": "7b42c0bfde1efbf03baf8a819671efdb3d09853f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7a86f02_ac3eb064",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 17
