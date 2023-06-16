@@ -16,6 +16,24 @@
       "message": "Next little refactoring; PTAL.\nAnd thanks for the fast reviews so far! :D",
       "revId": "8651502f7f49b43fa5843b4a8d910b7435aafa7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7639630_87405de2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-16T12:09:24Z",
+      "side": 1,
+      "message": "You\u0027re welcome! Still no comments so far. :)",
+      "parentUuid": "4e1148d2_f4e31601",
+      "revId": "8651502f7f49b43fa5843b4a8d910b7435aafa7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
