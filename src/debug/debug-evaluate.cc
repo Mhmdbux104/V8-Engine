@@ -385,6 +385,7 @@ bool DebugEvaluate::IsSideEffectFreeIntrinsic(Runtime::FunctionId id) {
   V(ObjectIsExtensible)                       \
   V(RegExpInitializeAndCompile)               \
   V(StackGuard)                               \
+  V(HandleSideEffectFreeInterrupts)           \
   V(StringAdd)                                \
   V(StringCharCodeAt)                         \
   V(StringEqual)                              \
