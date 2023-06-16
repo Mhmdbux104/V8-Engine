@@ -16,6 +16,115 @@
       "message": "Shu, the CL is ready for review. This CL adds the fast path to intersection method.",
       "revId": "081ed42f25764cffb0dbd0905f497caaf6330594",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d5d671_a1624c17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-16T00:12:48Z",
+      "side": 1,
+      "message": "Looks correct to me % one existing correctness bug. The rest is code organization suggestions.",
+      "revId": "081ed42f25764cffb0dbd0905f497caaf6330594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd7bb133_645b6740",
+        "filename": "src/builtins/builtins-collections-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-16T00:12:48Z",
+      "side": 1,
+      "message": "Naming nit: I think this is easier to read if we rename both `SetTableHasKey` and `MapTableHasKey` to just `TableHasKey`.",
+      "range": {
+        "startLine": 192,
+        "startChar": 15,
+        "endLine": 192,
+        "endChar": 29
+      },
+      "revId": "081ed42f25764cffb0dbd0905f497caaf6330594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df797a29_6e3f0d99",
+        "filename": "src/builtins/set-intersection.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-16T00:12:48Z",
+      "side": 1,
+      "message": "Apologies for the naming churn, I know I originally suggested this name but seeing it in close proximity with `JSSetWithNoCustomIteration` is confusing because it looks redundant.\n\nHow about `CheckSetRecordHasJSSetMethods`? Similarly for `CheckSetRecordHasJSMapMethods`?",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "081ed42f25764cffb0dbd0905f497caaf6330594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78b64e77_1ecd3aff",
+        "filename": "src/builtins/set-intersection.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-16T00:12:48Z",
+      "side": 1,
+      "message": "Let\u0027s refactor this `while (true)` loop out since it\u0027s structurally the same among the 4 paths here.\n\nI _think_ you can do something like\n\n```\nmacro FastIntersect(collectionToIterate: OrderedHashSet|OrderedHashMap,\n                    other: OrderedHashSet|OrderedHashMap): void\n```\nTogether with the suggestion above to rename the two methods to `TableHasKey` with overloaded types, calling `TableHasKey` inside the macro should \"just work\". If it doesn\u0027t we can add a `constexpr bool` argument or something.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 11
+      },
+      "revId": "081ed42f25764cffb0dbd0905f497caaf6330594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec22a50_9710ba5a",
+        "filename": "src/builtins/set-intersection.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-16T00:12:48Z",
+      "side": 1,
+      "message": "Oops, existing bug. This should be `\u003c\u003d`.",
+      "range": {
+        "startLine": 114,
+        "startChar": 17,
+        "endLine": 114,
+        "endChar": 18
+      },
+      "revId": "081ed42f25764cffb0dbd0905f497caaf6330594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
