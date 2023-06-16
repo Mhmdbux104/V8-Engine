@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63c3c4ad_c6bb3d4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-06-16T12:08:23Z",
+      "side": 1,
+      "message": "Please link your tracking bug.",
+      "revId": "51c53e44e3054d1145f3e48283d171e84f6681ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b783397_e10b439d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-06-16T12:08:23Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "51c53e44e3054d1145f3e48283d171e84f6681ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7e89d14_91c032e6",
+        "filename": "src/zone/zone-chunk-list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-06-16T12:08:23Z",
+      "side": 1,
+      "message": "On `std` containers the method is just called `empty`, so I would propose to also use `empty` and `full` here.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 56
+      },
+      "revId": "51c53e44e3054d1145f3e48283d171e84f6681ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cec966b_46ead369",
+        "filename": "src/zone/zone-chunk-list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-06-16T12:08:23Z",
+      "side": 1,
+      "message": "nit: For readability, a `* 2` is preferable. The compiler will be smart enough to turn this into a shift or add operation.",
+      "range": {
+        "startLine": 122,
+        "startChar": 20,
+        "endLine": 122,
+        "endChar": 42
+      },
+      "revId": "51c53e44e3054d1145f3e48283d171e84f6681ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a1d4586_34d78317",
+        "filename": "src/zone/zone-chunk-list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-06-16T12:08:23Z",
+      "side": 1,
+      "message": "Please wrap this in an `#ifdef DEBUG` to avoid accidentally calling it in non-debug builds.\nAlso, make all `CHECK`s in this method `DCHECK`s, which have a slightly different semantic in Chrome (i.e. embedders can choose to continue execution after a failed DCHECK). At some point in the past we did a refactoring where all `CHECK`s inside `#ifdef DEBUG` were turned into `DCHECK`s.",
+      "revId": "51c53e44e3054d1145f3e48283d171e84f6681ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c7476c1_e6cc737a",
+        "filename": "src/zone/zone-chunk-list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-06-16T12:08:23Z",
+      "side": 1,
+      "message": "Isn\u0027t this redundant? The `V8_ASSUME` is a `DCHECK` in debug builds.\n(Same below, several times.)",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 24
+      },
+      "revId": "51c53e44e3054d1145f3e48283d171e84f6681ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42c9ebb7_525d089a",
+        "filename": "src/zone/zone-chunk-list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-06-16T12:08:23Z",
+      "side": 1,
+      "message": "Nit: maybe `DCHECK` that `last_nonempty_` is not full after this line?",
+      "revId": "51c53e44e3054d1145f3e48283d171e84f6681ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
