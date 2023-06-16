@@ -33,6 +33,24 @@
       "message": "You should test that the correct one is iterated, which means you\u0027d need a custom set-like that asserts that its `keys()` is called vs the other one\u0027s. We can do this in a followup.",
       "revId": "796b38f39ce55e124fc0b1dba79fdeb80d794416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5d75bd_25c9eabe",
+        "filename": "test/mjsunit/harmony/set-intersection.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-16T22:21:10Z",
+      "side": 1,
+      "message": "The test case is updated now. Thanks for clarification.",
+      "parentUuid": "4d437331_355ab211",
+      "revId": "796b38f39ce55e124fc0b1dba79fdeb80d794416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
