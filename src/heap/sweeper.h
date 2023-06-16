@@ -39,6 +39,7 @@ class Sweeper {
   using SweptList = std::vector<Page*>;
 
   enum class SweepingMode { kEagerDuringGC, kLazyOrConcurrent };
+  enum class LiveObjectHandlingMode { kIgnore, kIterate };
 
   // LocalSweeper holds local data structures required for sweeping and is used
   // to initiate sweeping and promoted page iteration on multiple threads. Each
@@ -67,9 +68,8 @@ class Sweeper {
     int ParallelSweepPage(Page* page, AllocationSpace identity,
                           SweepingMode sweeping_mode);
 
-    void ParallelIteratePromotedPagesForRememberedSets();
-    void ParallelIteratePromotedPageForRememberedSets(MemoryChunk* chunk);
-    void CleanPromotedPages();
+    void ParallelIterateAndSweepPromotedPages();
+    void ParallelIterateAndSweepPromotedPage(MemoryChunk* chunk);
 
     Sweeper* const sweeper_;
 
@@ -97,7 +97,7 @@ class Sweeper {
 
   void AddPage(AllocationSpace space, Page* page);
   void AddNewSpacePage(Page* page);
-  void AddPromotedPageForIteration(MemoryChunk* chunk);
+  void AddPromotedPage(MemoryChunk* chunk);
 
   int ParallelSweepSpace(AllocationSpace identity, SweepingMode sweeping_mode,
                          int required_freed_bytes, int max_pages = 0);
@@ -138,9 +138,11 @@ class Sweeper {
   NonAtomicMarkingState* marking_state() const { return marking_state_; }
 
   int RawSweep(Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
-               SweepingMode sweeping_mode, bool should_reduce_memory);
+               SweepingMode sweeping_mode,
+               LiveObjectHandlingMode live_object_handling_mode,
+               bool should_reduce_memory);
 
-  void RawIteratePromotedPageForRememberedSets(MemoryChunk* chunk);
+  void RawIteratePromotedLargePage(MemoryChunk* chunk);
 
   void AddPageImpl(AllocationSpace space, Page* page);
 
@@ -203,7 +205,7 @@ class Sweeper {
   size_t ConcurrentMajorSweepingPageCount();
 
   Page* GetSweepingPageSafe(AllocationSpace space);
-  MemoryChunk* GetPromotedPageForIterationSafe();
+  MemoryChunk* GetPromotedPageSafe();
   std::vector<MemoryChunk*> GetAllPromotedPagesForIterationSafe();
   bool TryRemoveSweepingPageSafe(AllocationSpace space, Page* page);
   bool TryRemovePromotedPageSafe(MemoryChunk* chunk);
