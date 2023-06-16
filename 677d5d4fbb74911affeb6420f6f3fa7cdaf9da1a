@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da19d4b_9542a21b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-06-16T13:13:02Z",
+      "side": 1,
+      "message": "I had to move this up because it seems like it can access dead Code objects whose CPT entries have been cleared by ClearNonLiveReferences(), in which case it may crash. Is that the expected behavior? Does moving this call in front of ClearNonLiveReferences() seem ok?",
+      "range": {
+        "startLine": 543,
+        "startChar": 2,
+        "endLine": 543,
+        "endChar": 19
+      },
+      "revId": "677d5d4fbb74911affeb6420f6f3fa7cdaf9da1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
