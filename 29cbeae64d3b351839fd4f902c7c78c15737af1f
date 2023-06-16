@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f11ee159_987af940",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-16T20:32:07Z",
+      "side": 1,
+      "message": "Done. Thanks",
+      "revId": "29cbeae64d3b351839fd4f902c7c78c15737af1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca5b4b86_cea64d77",
@@ -52,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "476c8954_40df54c2",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-16T20:32:07Z",
+      "side": 1,
+      "message": "Makes sense. Done.",
+      "parentUuid": "ca5b4b86_cea64d77",
+      "revId": "29cbeae64d3b351839fd4f902c7c78c15737af1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8470212_02bf8c91",
@@ -65,6 +100,24 @@
       "writtenOn": "2023-06-16T20:21:19Z",
       "side": 1,
       "message": "Ditto here.",
+      "revId": "29cbeae64d3b351839fd4f902c7c78c15737af1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5badcf88_6781c330",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2050,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-16T20:32:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8470212_02bf8c91",
       "revId": "29cbeae64d3b351839fd4f902c7c78c15737af1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -245,6 +245,30 @@
       },
       "revId": "081ed42f25764cffb0dbd0905f497caaf6330594",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24548b9e_cb4d2c6f",
+        "filename": "src/builtins/set-intersection.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-16T20:32:07Z",
+      "side": 1,
+      "message": "Sure. Done",
+      "parentUuid": "3f0fe966_fac2d2f6",
+      "range": {
+        "startLine": 114,
+        "startChar": 17,
+        "endLine": 114,
+        "endChar": 18
+      },
+      "revId": "081ed42f25764cffb0dbd0905f497caaf6330594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
