@@ -15,6 +15,9 @@ namespace internal {
 
 void CodePointerTableEntry::MakeCodePointerEntry(Address value) {
   pointer_.store(value, std::memory_order_relaxed);
+  // Until we have write barriers for code pointer table entries we need to mark
+  // the entries as alive when they are allocated or modified.
+  Mark();
 }
 
 Address CodePointerTableEntry::GetCodePointer() const {
@@ -27,6 +30,9 @@ void CodePointerTableEntry::SetCodePointer(Address value) {
   DCHECK_NE(pointer_.load(std::memory_order_relaxed) & kFreeEntryTag,
             kFreeEntryTag);
   pointer_.store(value, std::memory_order_relaxed);
+  // Until we have write barriers for code pointer table entries we need to mark
+  // the entries as alive when they are allocated or modified.
+  Mark();
 }
 
 void CodePointerTableEntry::MakeFreelistEntry(uint32_t next_entry_index) {
@@ -36,6 +42,10 @@ void CodePointerTableEntry::MakeFreelistEntry(uint32_t next_entry_index) {
 
 uint32_t CodePointerTableEntry::GetNextFreelistEntryIndex() const {
   return static_cast<uint32_t>(pointer_.load(std::memory_order_relaxed));
+}
+
+void CodePointerTableEntry::Mark() {
+  marking_state_.store(1, std::memory_order_relaxed);
 }
 
 Address CodePointerTable::Get(CodePointerHandle handle) const {
@@ -51,9 +61,21 @@ void CodePointerTable::Set(CodePointerHandle handle, Address value) {
 
 CodePointerHandle CodePointerTable::AllocateAndInitializeEntry(
     Space* space, Address initial_value) {
+  DCHECK(space->BelongsTo(this));
   uint32_t index = AllocateEntry(space);
   at(index).MakeCodePointerEntry(initial_value);
   return IndexToHandle(index);
+}
+
+void CodePointerTable::Mark(Space* space, CodePointerHandle handle) {
+  DCHECK(space->BelongsTo(this));
+  // The null entry is immortal and immutable, so no need to mark it as alive.
+  if (handle == kNullCodePointerHandle) return;
+
+  uint32_t index = HandleToIndex(handle);
+  DCHECK(space->Contains(index));
+
+  at(index).Mark();
 }
 
 uint32_t CodePointerTable::HandleToIndex(CodePointerHandle handle) const {

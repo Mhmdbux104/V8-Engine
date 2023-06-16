@@ -13,13 +13,7 @@
 namespace v8 {
 namespace internal {
 
-void CodePointerTable::Initialize() {
-  InitializeTable();
-
-  // Set up the special null entry.
-  static_assert(kNullCodePointerHandle == 0);
-  at(0).MakeCodePointerEntry(kNullAddress);
-}
+void CodePointerTable::Initialize() { InitializeTable(); }
 
 void CodePointerTable::TearDown() { TearDownTable(); }
 
