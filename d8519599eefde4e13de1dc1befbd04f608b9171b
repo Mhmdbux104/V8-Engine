@@ -22,6 +22,30 @@
       },
       "revId": "d8519599eefde4e13de1dc1befbd04f608b9171b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93fb112c_eefa8e63",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-16T10:18:55Z",
+      "side": 1,
+      "message": "I agree, for wasm GC this solution is not useful. I\u0027m not sure though if it\u0027s worth putting effort into making this feature work for wasm GC, when nobody will use it. We can still improve it when we have a use case.",
+      "parentUuid": "d8d59027_c8fadea4",
+      "range": {
+        "startLine": 785,
+        "startChar": 59,
+        "endLine": 785,
+        "endChar": 66
+      },
+      "revId": "d8519599eefde4e13de1dc1befbd04f608b9171b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
