@@ -10579,13 +10579,13 @@ TNode<Object> CodeStubAssembler::GetInterestingProperty(
   // var_holder's map.
   CSA_DCHECK(this, TaggedEqual(LoadMap((*var_holder).value()),
                                (*var_holder_map).value()));
-  TVARIABLE(Object, var_result, UndefinedConstant());
+  TVARIABLE(Object, var_result);
 
   // Check if all relevant maps (including the prototype maps) don't
   // have any interesting properties (i.e. that none of them have the
   // @@toStringTag or @@toPrimitive property).
   Label loop(this, {var_holder, var_holder_map}),
-      lookup(this, Label::kDeferred);
+      lookup(this, Label::kDeferred), return_default(this);
   Goto(&loop);
   BIND(&loop);
   {
@@ -10602,10 +10602,19 @@ TNode<Object> CodeStubAssembler::GetInterestingProperty(
     Goto(&loop);
     BIND(&interesting_properties);
     {
+      Label next_prototype(this), if_property_fast(this),
+          if_property_dictionary(this), try_get_property(this);
+      TNode<Uint16T> holder_map_instance_type = LoadMapInstanceType(holder_map);
       // Check flags for dictionary objects.
-      GotoIf(IsClearWord32<Map::Bits3::IsDictionaryMapBit>(holder_bit_field3),
-             &lookup);
-      GotoIf(InstanceTypeEqual(LoadMapInstanceType(holder_map), JS_PROXY_TYPE),
+      Branch(IsClearWord32<Map::Bits3::IsDictionaryMapBit>(holder_bit_field3),
+             &if_property_fast, &if_property_dictionary);
+
+      BIND(&if_property_fast);
+      Branch(InstanceTypeEqual(holder_map_instance_type, JS_GLOBAL_PROXY_TYPE),
+             &lookup, &try_get_property);
+
+      BIND(&if_property_dictionary);
+      GotoIf(InstanceTypeEqual(holder_map_instance_type, JS_PROXY_TYPE),
              if_proxy ? if_proxy : &lookup);
       TNode<Object> properties =
           LoadObjectField(holder, JSObject::kPropertiesOrHashOffset);
@@ -10615,20 +10624,32 @@ TNode<Object> CodeStubAssembler::GetInterestingProperty(
         CSA_DCHECK(this, IsNameDictionary(CAST(properties)));
         TNode<Smi> flags =
             GetNameDictionaryFlags<NameDictionary>(CAST(properties));
-        GotoIf(IsSetSmi(flags,
+        Branch(IsSetSmi(flags,
                         NameDictionary::MayHaveInterestingPropertiesBit::kMask),
-               &lookup);
-        *var_holder = LoadMapPrototype(holder_map);
-        *var_holder_map = LoadMap((*var_holder).value());
+               if_proxy ? &try_get_property : &lookup, &next_prototype);
       }
+
+      BIND(&try_get_property);
+      var_result = CallBuiltin(Builtin::kGetPropertyWithReceiver, context,
+                               (*var_holder).value(), symbol, receiver,
+                               SmiConstant(OnNonExistent::kReturnUndefined));
+      Branch(IsUndefined(var_result.value()), &next_prototype, &return_default);
+
+      BIND(&next_prototype);
+      *var_holder = LoadMapPrototype(holder_map);
+      *var_holder_map = LoadMap((*var_holder).value());
       Goto(&loop);
     }
   }
 
   BIND(&lookup);
-  return CallBuiltin(Builtin::kGetPropertyWithReceiver, context,
-                     (*var_holder).value(), symbol, receiver,
-                     SmiConstant(OnNonExistent::kReturnUndefined));
+  var_result = CallBuiltin(Builtin::kGetPropertyWithReceiver, context,
+                           (*var_holder).value(), symbol, receiver,
+                           SmiConstant(OnNonExistent::kReturnUndefined));
+  Goto(&return_default);
+
+  BIND(&return_default);
+  return var_result.value();
 }
 
 void CodeStubAssembler::TryLookupElement(
