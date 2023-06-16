@@ -16,6 +16,57 @@
       "message": "Thanks for the review!",
       "revId": "29cbeae64d3b351839fd4f902c7c78c15737af1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc54447b_f3f8dd24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-16T20:21:19Z",
+      "side": 1,
+      "message": "lgtm % nit comments and extra test.",
+      "revId": "29cbeae64d3b351839fd4f902c7c78c15737af1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca5b4b86_cea64d77",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-16T20:21:19Z",
+      "side": 1,
+      "message": "Instead of this `UncheckedCast` it\u0027s clearer to write the `table` definition above as\n\n```\nconst TNode\u003cOrderedHashMap\u003e table \u003d CAST(LoadObjectField(...));\n```",
+      "revId": "29cbeae64d3b351839fd4f902c7c78c15737af1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8470212_02bf8c91",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2050,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-16T20:21:19Z",
+      "side": 1,
+      "message": "Ditto here.",
+      "revId": "29cbeae64d3b351839fd4f902c7c78c15737af1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
