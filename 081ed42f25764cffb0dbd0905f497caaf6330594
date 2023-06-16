@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af80f7e7_788efc7c",
+        "filename": "src/builtins/builtins-collections-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-16T20:15:21Z",
+      "side": 1,
+      "message": "I did that at first when implementing this part, I faced some errors so I changed the names to be different. After seeing your comment, I tried again and this time I found the source of error. So it is done in the way you suggested. Thanks!",
+      "parentUuid": "dd7bb133_645b6740",
+      "range": {
+        "startLine": 192,
+        "startChar": 15,
+        "endLine": 192,
+        "endChar": 29
+      },
+      "revId": "081ed42f25764cffb0dbd0905f497caaf6330594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df797a29_6e3f0d99",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-06-16T00:12:48Z",
       "side": 1,
       "message": "Apologies for the naming churn, I know I originally suggested this name but seeing it in close proximity with `JSSetWithNoCustomIteration` is confusing because it looks redundant.\n\nHow about `CheckSetRecordHasJSSetMethods`? Similarly for `CheckSetRecordHasJSMapMethods`?",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "081ed42f25764cffb0dbd0905f497caaf6330594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9420f10_494fc847",
+        "filename": "src/builtins/set-intersection.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-16T20:15:21Z",
+      "side": 1,
+      "message": "Sure. I\u0027ve changed them.",
+      "parentUuid": "df797a29_6e3f0d99",
       "range": {
         "startLine": 36,
         "startChar": 8,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb929f36_5e4c402a",
+        "filename": "src/builtins/set-intersection.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-16T20:15:21Z",
+      "side": 1,
+      "message": "I was able to refactor `while(true)` from three places. In the last place, the iterator is created by `NewUnmodifiedOrderedHashMapIterator` which is different with other three. The type of the iterator is a struct so I couldn\u0027t pass the iterator itself to the macro. Getting the iterator inside the macro needs checking type of the input and it didn\u0027t work out, because it needs a `try/label` structure and we need to define `iter` outside to be able to use it in the rest of the code, and `iter` is struct and not a type. If you still think that I can make it work, let me know.",
+      "parentUuid": "78b64e77_1ecd3aff",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 11
+      },
+      "revId": "081ed42f25764cffb0dbd0905f497caaf6330594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ec22a50_9710ba5a",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-06-16T00:12:48Z",
       "side": 1,
       "message": "Oops, existing bug. This should be `\u003c\u003d`.",
+      "range": {
+        "startLine": 114,
+        "startChar": 17,
+        "endLine": 114,
+        "endChar": 18
+      },
+      "revId": "081ed42f25764cffb0dbd0905f497caaf6330594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df421643_0dce30a9",
+        "filename": "src/builtins/set-intersection.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-16T20:15:21Z",
+      "side": 1,
+      "message": "Thanks for catching this! It\u0027s corrected.",
+      "parentUuid": "2ec22a50_9710ba5a",
       "range": {
         "startLine": 114,
         "startChar": 17,
