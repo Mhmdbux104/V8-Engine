@@ -22,8 +22,6 @@ uint32_t ExternalPointerTable::SweepAndCompact(Space* space,
   // There must not be any entry allocations while the table is being swept as
   // that would not be safe. Set the freelist to this special marker value to
   // easily catch any violation of this requirement.
-  FreelistHead old_freelist =
-      space->freelist_head_.load(std::memory_order_relaxed);
   space->freelist_head_.store(kEntryAllocationIsForbiddenMarker,
                               std::memory_order_relaxed);
 
@@ -31,22 +29,22 @@ uint32_t ExternalPointerTable::SweepAndCompact(Space* space,
   // the table and skip those during sweeping.
   uint32_t start_of_evacuation_area =
       space->start_of_evacuation_area_.load(std::memory_order_relaxed);
+  bool did_compact = false;
   if (space->IsCompacting()) {
     TableCompactionOutcome outcome;
-    if (space->CompactingWasAbortedDuringMarking()) {
+    if (space->CompactingWasAborted()) {
       // Compaction was aborted during marking because the freelist grew to
       // short. In this case, it is not guaranteed that any segments will now
-      // be completely free so that they can be deallocated.
-      outcome = TableCompactionOutcome::kAbortedDuringMarking;
+      // be completely free.
+      outcome = TableCompactionOutcome::kAborted;
       // Extract the original start_of_evacuation_area value so that the
       // DCHECKs below and in ResolveEvacuationEntryDuringSweeping work.
       start_of_evacuation_area &= ~Space::kCompactionAbortedMarker;
-    } else if (old_freelist.is_empty() ||
-               old_freelist.next() > start_of_evacuation_area) {
-      outcome = TableCompactionOutcome::kPartialSuccess;
     } else {
-      // Marking was successful so the entire evacuation area is now free.
+      // Marking was successful so all segments inside the evacuation area are
+      // now guaranteed to be free and so can be deallocated.
       outcome = TableCompactionOutcome::kSuccess;
+      did_compact = true;
     }
     DCHECK(IsAligned(start_of_evacuation_area, kEntriesPerSegment));
 
@@ -68,8 +66,12 @@ uint32_t ExternalPointerTable::SweepAndCompact(Space* space,
   // because no other thread can currently allocate entries in this space.
   uint32_t current_freelist_head = 0;
   uint32_t current_freelist_length = 0;
-  std::vector<Segment> freed_segments;
+  std::vector<Segment> segments_to_remove;
   for (auto segment : base::Reversed(space->segments_)) {
+    if (did_compact && segment.first_entry() >= start_of_evacuation_area) {
+      segments_to_remove.push_back(segment);
+      continue;
+    }
     uint32_t freelist_head_before_this_segment = current_freelist_head;
     uint32_t freelist_length_before_this_segment = current_freelist_length;
     for (uint32_t i = segment.last_entry(); i >= segment.first_entry(); i--) {
@@ -105,8 +107,7 @@ uint32_t ExternalPointerTable::SweepAndCompact(Space* space,
       bool segment_is_empty =
           num_free_entries_in_this_segment == kEntriesPerSegment;
       if (segment_is_empty) {
-        FreeTableSegment(segment);
-        freed_segments.push_back(segment);
+        segments_to_remove.push_back(segment);
         // Restore the state of the freelist before this segment.
         current_freelist_head = freelist_head_before_this_segment;
         current_freelist_length = freelist_length_before_this_segment;
@@ -116,7 +117,8 @@ uint32_t ExternalPointerTable::SweepAndCompact(Space* space,
 
   // We cannot remove the segments while iterating over the segments set, so
   // only do that now.
-  for (auto segment : freed_segments) {
+  for (auto segment : segments_to_remove) {
+    FreeTableSegment(segment);
     space->segments_.erase(segment);
   }
 
