@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "667c0371_90be410c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-16T08:59:57Z",
+      "side": 1,
+      "message": "Please mention here that we only process the root set on marking start which requires that we also emit a marking barrier for the old-\u003enew case.",
+      "revId": "148ba62a322192f3e60950479f3907ce57596967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f30d72ff_7be43d95",
@@ -14,6 +31,23 @@
       "writtenOn": "2023-06-16T08:52:28Z",
       "side": 1,
       "message": "ptal",
+      "revId": "148ba62a322192f3e60950479f3907ce57596967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e31e58be_cd475c8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-16T08:59:57Z",
+      "side": 1,
+      "message": "lgtm",
       "revId": "148ba62a322192f3e60950479f3907ce57596967",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
