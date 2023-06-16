@@ -16,6 +16,97 @@
       "message": "Still LGTM",
       "revId": "470624b17765d05189472697836d98467bf11f92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981f7035_b929fa3b",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-16T11:04:17Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we hold the shared lock of the `isolate_-\u003eshared_function_info_access()` mutex here to synchronize with insertion/deletion?\nAnd same for `Contains(sfi)`.",
+      "revId": "470624b17765d05189472697836d98467bf11f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8031586c_d75a31d5",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1535,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-16T11:04:17Z",
+      "side": 1,
+      "message": "Nit: note that both Clean and Apply don\u0027t seem to allocate, so maybe allocation of handle is not necessary here.",
+      "revId": "470624b17765d05189472697836d98467bf11f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9258933a_4ebb4196",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1716,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-16T11:04:17Z",
+      "side": 1,
+      "message": "Allocation of a handle doesn\u0027t seem necessary here.",
+      "revId": "470624b17765d05189472697836d98467bf11f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d559c68_380c5144",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2197,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-16T11:04:17Z",
+      "side": 1,
+      "message": "Nit: same here, handle doesn\u0027t seem necessary given the existing implementations of `clear_function`.",
+      "revId": "470624b17765d05189472697836d98467bf11f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6634e51d_526b2b65",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-16T11:04:17Z",
+      "side": 1,
+      "message": "Mentioning `this isolate` here is a bit confusing because these SFIs are shared between all isolates in the cage.\nAlso, would the next Isolate that\u0027d be deserialized aftewards pick up the enumeration or would it produce IDs overlapping with these ones?",
+      "range": {
+        "startLine": 196,
+        "startChar": 65,
+        "endLine": 196,
+        "endChar": 77
+      },
+      "revId": "470624b17765d05189472697836d98467bf11f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
