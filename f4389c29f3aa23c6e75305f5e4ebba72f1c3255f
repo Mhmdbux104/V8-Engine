@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5f4692_9fba77b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-18T05:43:49Z",
+      "side": 1,
+      "message": "ptal.\n\nThis is aimed at reducing memory pressure on the full GC.\nI see small improvements on the benchmarks, but I don\u0027t recall observing huge full GC regressions on the benchmarks so that makes sense.\nFinch showed the most full GC regression so I hope this will have an impact there.",
+      "revId": "f4389c29f3aa23c6e75305f5e4ebba72f1c3255f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
