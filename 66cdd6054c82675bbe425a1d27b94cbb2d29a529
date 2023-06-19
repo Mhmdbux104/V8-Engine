@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c22095d5_10c19942",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-19T15:43:29Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "66cdd6054c82675bbe425a1d27b94cbb2d29a529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e02b419c_1cd3cb59",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4710,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-19T15:43:29Z",
+      "side": 1,
+      "message": "I think it is more readable if you do:\n```\n      if (node-\u003eunit()-\u003eis_inline()) {\n        __ Push(Smi::FromInt(osr_offset.ToInt()), node-\u003eclosure());\n        __ Move(kContextRegister, masm-\u003enative_context().object());\n        __ CallRuntime(Runtime::kCompileOptimizedOSRFromMaglevInlined, 2);\n      } else {\n        __ Push(Smi::FromInt(osr_offset.ToInt()));\n        __ Move(kContextRegister, masm-\u003enative_context().object());\n        __ CallRuntime(Runtime::kCompileOptimizedOSRFromMaglev, 1);\n      }\n```\nEven with some repetition.",
+      "range": {
+        "startLine": 4700,
+        "startChar": 0,
+        "endLine": 4710,
+        "endChar": 7
+      },
+      "revId": "66cdd6054c82675bbe425a1d27b94cbb2d29a529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
