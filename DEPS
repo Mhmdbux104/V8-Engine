@@ -25,6 +25,9 @@ vars = {
   # most commonly useful for developers. Bots and developers that need to use
   # other images (e.g., qemu.arm64) can override this with additional images.
   'checkout_fuchsia_boot_images': "terminal.qemu-x64",
+  'blinkpy' : 'fcfae1efa20a7b2a8ad1f0d42e23b4660d1129a7',
+
+  'checkout_fuchsia_boot_images': "qemu.x64",
   'checkout_fuchsia_product_bundles': '"{checkout_fuchsia_boot_images}" != ""',
 
   'checkout_instrumented_libraries': False,
@@ -657,5 +660,12 @@ hooks = [
     'pattern': '.',
     'condition': 'host_os == "win"',
     'action': ['python3', 'build/del_ninja_deps_cache.py'],
+  },
+  {
+    'name': 'fetch_blinkpy',
+    'condition': 'sync_test262',
+    'pattern': '.',
+    'action': [ 'tools/test262/fetch_blinkpy.sh', Var('blinkpy'),
+    ],
   },
 ]
