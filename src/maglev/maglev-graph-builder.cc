@@ -3234,11 +3234,23 @@ void MaglevGraphBuilder::SetKnownType(ValueNode* node, NodeType type) {
   // TODO(verwaest): The following would be nice; but currently isn't the case
   // yet. If there's a conflict in types, we'll unconditionally deopt on a
   // condition currently. It would be nicer to emit the unconditional deopt
-  // directly when we detect type conflicts. Setting the type isn't problematic
-  // though, since starting from this point the assumption is that the type is
-  // the set type.
+  // directly when we detect type conflicts.
   // DCHECK(NodeTypeIs(type, known_info->type));
   known_info->type = type;
+  // Overriding the type can cause some irritation if we later try to infer it
+  // from the possible maps and thus end up with two disjoint (i.e.
+  // contradicting) types. To avoid this case we also need to prune any
+  // impossible map.
+  std::vector<compiler::MapRef> impossible;
+  auto& possible_maps = known_node_aspects().possible_maps[node].possible_maps;
+  for (compiler::MapRef map : possible_maps) {
+    if (!NodeTypeIs(type, StaticTypeForMap(map))) {
+      impossible.push_back(map);
+    }
+  }
+  for (compiler::MapRef map : impossible) {
+    possible_maps.remove(map, zone());
+  }
 }
 void MaglevGraphBuilder::SetKnownValue(ValueNode* node,
                                        compiler::ObjectRef ref) {
