@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a20984e_b77cc90d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-06-19T02:53:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57aa7eae_cac3a4cc",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "7e58f23877b63506a486d7cb48a92fa66db51de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54f2d342_0e3fb169",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-06-06T11:31:14Z",
       "side": 1,
       "message": "Please mention the bug of the CL that introduced `GetInterestingProperty` too.",
+      "revId": "7e58f23877b63506a486d7cb48a92fa66db51de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "841bc63d_64df4f78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-06-19T02:53:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54f2d342_0e3fb169",
       "revId": "7e58f23877b63506a486d7cb48a92fa66db51de3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "835e8c5f_d4205206",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10608,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-06-19T02:53:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "955c75cb_70482818",
+      "range": {
+        "startLine": 10608,
+        "startChar": 13,
+        "endLine": 10608,
+        "endChar": 20
+      },
+      "revId": "7e58f23877b63506a486d7cb48a92fa66db51de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bcb890a_6f4df367",
@@ -115,6 +181,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0caa20cb_f38e39d2",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10625,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-06-19T02:53:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bcb890a_6f4df367",
+      "revId": "7e58f23877b63506a486d7cb48a92fa66db51de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8568efe_9ff4c385",
@@ -128,6 +212,24 @@
       "writtenOn": "2023-06-06T11:31:14Z",
       "side": 1,
       "message": "I\u0027m afraid this approach is also not fully correct. If the prototype chain tail contains JSProxies then we\u0027d walk the prototype chain twice causing respective side effects from calling proxy traps.\n\nI think the correct way would be to do an own lookup right here, see `AccessorAssembler::GenericPropertyLoad`.",
+      "revId": "7e58f23877b63506a486d7cb48a92fa66db51de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c72d1370_0c057924",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10627,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2023-06-19T02:53:24Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t understand \"If the prototype chain tail contains JSProxies then we\u0027d walk the prototype chain twice\", the label \u0026lookup CallBuiltin(..., (*var_holder).value(), symbol, receiver, ...), lookup from the current prototype (*var_holder).value(), not from scratch.\nAnyway, I tried to port \"AccessorAssembler::GenericPropertyLoad\" to do an own lookup, there are some failure if run run-tests.py, e.g., there is interesting properties whose value is AccessorInfo, the builtin GetProperty and GetPropertyWithReceiver handle AccessorInfo here https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/code-stub-assembler.cc;drc\u003d751414187aefaad5dbeeaa97cbd4b781994c8f8b;l\u003d10459",
+      "parentUuid": "b8568efe_9ff4c385",
       "revId": "7e58f23877b63506a486d7cb48a92fa66db51de3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
