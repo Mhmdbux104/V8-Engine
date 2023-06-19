@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f146df0_b4836c35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-19T14:56:55Z",
+      "side": 1,
+      "message": "Finishing up the new built-ins, will delete the old ones next.",
+      "revId": "68e1d343e4c0d78002a4c1b96c5cd3233b552bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
