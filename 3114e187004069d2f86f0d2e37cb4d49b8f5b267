@@ -39,6 +39,30 @@
       },
       "revId": "3114e187004069d2f86f0d2e37cb4d49b8f5b267",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a70bc35_a34b1ce9",
+        "filename": "src/execution/stack-guard.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-06-19T09:42:04Z",
+      "side": 1,
+      "message": "I\u0027d say this enum behaves both as a priority level with lower numeric value meaning checked more frequently and as a side effect description that is allowed for this priority level. So I\u0027m a bit undecided what is the best name for it. But I will add a comment for sure!",
+      "parentUuid": "4f690795_4050f84f",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 27
+      },
+      "revId": "3114e187004069d2f86f0d2e37cb4d49b8f5b267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
