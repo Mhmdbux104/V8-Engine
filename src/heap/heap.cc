@@ -2454,6 +2454,14 @@ void Heap::CompleteSweepingYoung() {
 #endif  // defined(CPPGC_YOUNG_GENERATION)
 }
 
+namespace {
+size_t GlobalMemorySizeFromV8Size(size_t v8_size) {
+  const size_t kGlobalMemoryToV8Ratio = 2;
+  return std::min(static_cast<uint64_t>(std::numeric_limits<size_t>::max()),
+                  static_cast<uint64_t>(v8_size) * kGlobalMemoryToV8Ratio);
+}
+}  // anonymous namespace
+
 void Heap::EnsureSweepingCompletedForObject(HeapObject object) {
   if (!sweeping_in_progress()) return;
 
@@ -2535,8 +2543,12 @@ void Heap::RecomputeLimits(GarbageCollector collector) {
       global_allocation_limit_ = new_global_limit;
     }
   }
+
+  DCHECK_EQ(max_global_memory_size_,
+            GlobalMemorySizeFromV8Size(max_old_generation_size_));
+  DCHECK_GE(global_allocation_limit_, old_generation_allocation_limit_);
+
   if (v8_flags.memory_balancer) {
-    DCHECK(global_allocation_limit_ > old_generation_allocation_limit_);
     mb_->UpdateExternalAllocationLimit(global_allocation_limit_ -
                                        old_generation_allocation_limit_);
     mb_->NotifyGC();
@@ -4170,6 +4182,7 @@ bool Heap::InvokeNearHeapLimitCallback() {
     if (heap_limit > max_old_generation_size()) {
       set_max_old_generation_size(
           std::min(heap_limit, AllocatorLimitOnMaxOldGenerationSize()));
+      max_global_memory_size_ = GlobalMemorySizeFromV8Size(heap_limit);
       return true;
     }
   }
@@ -4806,14 +4819,6 @@ void Heap::IterateConservativeStackRoots(RootVisitor* v,
   }
 #endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
 }
-
-namespace {
-size_t GlobalMemorySizeFromV8Size(size_t v8_size) {
-  const size_t kGlobalMemoryToV8Ratio = 2;
-  return std::min(static_cast<uint64_t>(std::numeric_limits<size_t>::max()),
-                  static_cast<uint64_t>(v8_size) * kGlobalMemoryToV8Ratio);
-}
-}  // anonymous namespace
 
 void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints) {
   // Initialize max_semi_space_size_.
