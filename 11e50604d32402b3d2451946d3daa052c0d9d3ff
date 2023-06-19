@@ -22,6 +22,30 @@
       },
       "revId": "11e50604d32402b3d2451946d3daa052c0d9d3ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b7d9ff4_71aa04e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-19T15:10:24Z",
+      "side": 1,
+      "message": "On benchmarks I don\u0027t really observe much, but I suspect the increase in full GCs on finch may be related. The idea here is to already let old space reuse the memory so that full GCs can be delayed.\n\nThis CL results in small improvements on pinpoint and imo simplifies the code, so I think it\u0027s a win-win regardless of whether or not it ends up having an impact on finch.",
+      "parentUuid": "fb0e2dd6_c5547283",
+      "range": {
+        "startLine": 9,
+        "startChar": 64,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "11e50604d32402b3d2451946d3daa052c0d9d3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
