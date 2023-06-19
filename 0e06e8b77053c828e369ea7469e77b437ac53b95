@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c06d0013_bd3a6d04",
+        "filename": "src/zone/zone-chunk-list.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-19T12:52:31Z",
+      "side": 1,
+      "message": "`Verify` fails at this point, because we haven\u0027t actually inserted the element, so the `front_` chunk might be empty, which is not allowed. Alternatively `Verify`ing at the end of every `push_front` seems too expensive to me, since `Verify` iterates over the whole linked list. I now added a `DCHECK(!front_-\u003efull())` at least (analogous to the one in `push_back`).\n\nGeneral follow-up question: What is your intuition on when it\u0027s OK to add an \"expensive\" `DCHECK`?",
+      "parentUuid": "a9e8d1ed_ef67b10d",
+      "revId": "0e06e8b77053c828e369ea7469e77b437ac53b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7e2c551_98bb9489",
         "filename": "src/zone/zone-chunk-list.h",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2023-06-16T13:38:06Z",
       "side": 1,
       "message": "It probably doesn\u0027t make a difference for the types we are using with `ZoneChunkList`, but this could be a `std::move_backward`.",
+      "revId": "0e06e8b77053c828e369ea7469e77b437ac53b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f24defee_1a23cd88",
+        "filename": "src/zone/zone-chunk-list.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-19T12:52:31Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "a7e2c551_98bb9489",
       "revId": "0e06e8b77053c828e369ea7469e77b437ac53b95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
