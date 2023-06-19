@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad3812bf_41657b0d",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-19T15:43:30Z",
+      "side": 0,
+      "message": "This is illegal, one may not user super types with a higher index.\nThe module decoder would report an error for it, however we build the module by hand in these tests.",
+      "range": {
+        "startLine": 92,
+        "startChar": 57,
+        "endLine": 92,
+        "endChar": 59
+      },
+      "revId": "647c285bf1e0f513a392594ab2fd436afd0be81b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
