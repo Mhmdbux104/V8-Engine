@@ -85,6 +85,19 @@ TEST_F(PersistentHandlesTest, Iterate) {
 
   size_t handles_in_empty_scope = count_handles(isolate);
 
+  {
+    // Unconditional construction of PHS.
+    PersistentHandlesScope persistent_scope(isolate);
+    // If the HandleScope is empty when constructing a PHS, it implicitly
+    // adds a new Handle in it before builds a PHS.
+    CHECK_IMPLIES(handles_in_empty_scope == 0, count_handles(isolate) == 1);
+    std::unique_ptr<PersistentHandles> empty_handles =
+        persistent_scope.Detach();
+    CHECK_EQ(0, count_handles(empty_handles.get()));
+  }
+
+  handles_in_empty_scope = count_handles(isolate);
+
   Handle<Object> init(ReadOnlyRoots(heap).empty_string(), isolate);
   Address* old_limit = data->limit;
   CHECK_EQ(count_handles(isolate), handles_in_empty_scope + 1);

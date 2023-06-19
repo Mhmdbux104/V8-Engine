@@ -132,8 +132,12 @@ void PersistentHandlesList::Iterate(RootVisitor* visitor, Isolate* isolate) {
 
 PersistentHandlesScope::PersistentHandlesScope(Isolate* isolate)
     : impl_(isolate->handle_scope_implementer()) {
-  impl_->BeginDeferredScope();
   HandleScopeData* data = impl_->isolate()->handle_scope_data();
+  if (data->next == nullptr) {
+    handle(ReadOnlyRoots(isolate->heap()).empty_string(), isolate);
+    DCHECK_NE(nullptr, data->next);
+  }
+  impl_->BeginDeferredScope();
   Address* new_next = impl_->GetSpareOrNewBlock();
   Address* new_limit = &new_next[kHandleBlockSize];
   // Check that at least one HandleScope with at least one Handle in it exists,
