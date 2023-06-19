@@ -33,6 +33,23 @@
       "message": "Huh, second try...: @Marja, could you stamp the rename in `parser.cc`? Thanks!",
       "revId": "a72c0324ba169c4f0ae506ba09663aa1856309af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5988fc4_e3e3ceb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-06-19T12:19:54Z",
+      "side": 1,
+      "message": "parser lgtm",
+      "revId": "a72c0324ba169c4f0ae506ba09663aa1856309af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
