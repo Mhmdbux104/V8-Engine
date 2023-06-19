@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e911826e_c844913f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-19T10:42:56Z",
+      "side": 1,
+      "message": "OK, let\u0027s defer this to a follow up, until the exact place for this documentation is clear. The main objective with this is early detection and avoiding the breakage, which we\u0027d have now.",
+      "parentUuid": "ed4148bd_88314397",
+      "revId": "45268c79dc8eede1bf74f106e7a807aace08448f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8655378_5b56a7f6",
