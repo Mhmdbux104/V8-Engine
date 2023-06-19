@@ -16,6 +16,24 @@
       "message": "wdyt, is this just papering over some deeper issue, or actually a reasonable fix?",
       "revId": "848ff39a24ef4bac80ef52fd179e26dad5815ba9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3238c58e_f0551aae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-19T13:35:23Z",
+      "side": 1,
+      "message": "Something like this makes sense, but I worry that this exact solution is turning a cheap operation into an expensive one. Maybe we should check node type when trying to read maps and eliminate maps lazily?",
+      "parentUuid": "03543881_fa5bed75",
+      "revId": "848ff39a24ef4bac80ef52fd179e26dad5815ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
