@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db7d2210_15c66bd8",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2310,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-06-19T14:10:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1a8c8476_af9acc17",
+      "range": {
+        "startLine": 2310,
+        "startChar": 61,
+        "endLine": 2310,
+        "endChar": 76
+      },
+      "revId": "d15d67aa0e0a70217b0e0ae92daa551f3dbfb951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0892d8cb_a5f87fa9",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-19T12:57:02Z",
       "side": 1,
       "message": "This is the actual bug fix #1.",
+      "range": {
+        "startLine": 90,
+        "startChar": 12,
+        "endLine": 90,
+        "endChar": 13
+      },
+      "revId": "d15d67aa0e0a70217b0e0ae92daa551f3dbfb951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c5572f_6ef1485f",
+        "filename": "src/runtime/runtime-collections.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-06-19T14:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0892d8cb_a5f87fa9",
       "range": {
         "startLine": 90,
         "startChar": 12,
