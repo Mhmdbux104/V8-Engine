@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b71bd76_77645762",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-06-19T15:44:50Z",
+      "side": 1,
+      "message": "I have a few rough ideas that might work out\n\n(1) Reuse the evacuation entries used for table compaction:\n- During YoungGC, when a live entry is found, allocate a relocation entry for it in a separate Space (the \"soon-old-space\" or something like that)\n- During YoungGC sweeping, first resolve all the relocation entries by \"sweeping\" the soon-old-space (this will move all live objects out of the young-gen space into the soon-old-space), then simply reset the young-gen space and deallocate all its segments\n- Finally, merge the soon-old-space into the \"real\" old space \n\n(2) Actually sweep the young space\n- Perform young-gen marking and don\u0027t create any relocation entries\n- Sweep the young-gen like we sweep the default space and build a freelist\n- Attach the young-gen segments to the default space and merge the freelists. The live entries were now \"promoted\" to old space\n\nI think both approaches require merging freelists with the old space, but that should be feasible I think.\n\nDo you think something like that would work? I think this assumes that we always promote young -\u003e old directly, but IIRC, we first do a young -\u003e young, and only once an object survives two minor GCs do we actually promote it to old space? In that case, I\u0027m not sure if (2) would work since I think we need to record pointers. (1) should still work if we know during marking into which space the entry should be promoted (and so where the evacuation entry should be allocated). Is that the case?",
+      "parentUuid": "b551f81f_c4c39773",
+      "range": {
+        "startLine": 20,
+        "startChar": 43,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "e22204aee9ea811cc1cf55fb0a34add375963a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5903364d_da4b20c0",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-06-19T15:22:04Z",
       "side": 1,
       "message": "Did a first pass and all looks good.",
+      "revId": "e22204aee9ea811cc1cf55fb0a34add375963a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5602f966_b03dd233",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-06-19T15:44:50Z",
+      "side": 1,
+      "message": "Great, thanks!",
+      "parentUuid": "5903364d_da4b20c0",
       "revId": "e22204aee9ea811cc1cf55fb0a34add375963a90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
