@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d258a0be_fab1ea1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-19T10:07:10Z",
+      "side": 1,
+      "message": "Igor wanted to write some docu somewhere. We could link to it. Or add a text also right here at the error. I\u0027d defer adding this text to Igor in a follow up, or provide a vetted text, then I could include it right here...",
+      "parentUuid": "04455f58_9a1f9478",
+      "revId": "45268c79dc8eede1bf74f106e7a807aace08448f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8655378_5b56a7f6",
