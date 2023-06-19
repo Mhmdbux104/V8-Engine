@@ -7,6 +7,7 @@
 #include "src/base/iterator.h"
 #include "src/common/globals.h"
 #include "src/utils/memcopy.h"
+#include "src/utils/ostreams.h"
 #include "src/zone/zone.h"
 
 #ifndef V8_ZONE_ZONE_CHUNK_LIST_H_
@@ -27,7 +28,8 @@ class ZoneChunkListIterator;
 // * offers forward- and backwards-iteration,
 // * offers relatively fast seeking,
 // * offers bidirectional iterators,
-// * can be rewound without freeing the backing store.
+// * can be rewound without freeing the backing store,
+// * can be split and joined again efficiently.
 // This list will maintain a doubly-linked list of chunks. When a chunk is
 // filled up, a new one gets appended. New chunks appended at the end will
 // grow in size up to a certain limit to avoid over-allocation and to keep
@@ -47,8 +49,7 @@ class ZoneChunkList : public ZoneObject {
 
   explicit ZoneChunkList(Zone* zone) : zone_(zone) {}
 
-  ZoneChunkList(const ZoneChunkList&) = delete;
-  ZoneChunkList& operator=(const ZoneChunkList&) = delete;
+  MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR(ZoneChunkList);
 
   size_t size() const { return size_; }
   bool empty() const { return size() == 0; }
@@ -76,6 +77,12 @@ class ZoneChunkList : public ZoneObject {
   // TODO(heimbuef): Add 'rFind', seeking from the end and returning a
   // reverse iterator.
 
+  // Splits off a new list that contains the elements from `split_begin` to
+  // `end()`. The current list is truncated to end just before `split_begin`.
+  // This naturally invalidates all iterators, including `split_begin`.
+  ZoneChunkList<T> SplitAt(iterator split_begin);
+  void Append(ZoneChunkList<T> other);
+
   void CopyTo(T* ptr);
 
   iterator begin() { return iterator::Begin(this); }
@@ -89,6 +96,13 @@ class ZoneChunkList : public ZoneObject {
   }
   const_reverse_iterator rend() const {
     return const_reverse_iterator::End(this);
+  }
+
+  void swap(ZoneChunkList<T>& other) {
+    DCHECK_EQ(zone_, other.zone_);
+    std::swap(size_, other.size_);
+    std::swap(front_, other.front_);
+    std::swap(last_nonempty_, other.last_nonempty_);
   }
 
  private:
@@ -163,6 +177,31 @@ class ZoneChunkList : public ZoneObject {
     }
   }
 #endif
+
+  // For debugging.
+  void Print() const {
+    StdoutStream os;
+    os << "front_: " << this->front_ << std::endl;
+    os << "last_nonempty_: " << this->last_nonempty_ << std::endl;
+    os << "size_: " << this->size_ << std::endl;
+    for (Chunk* chunk = front_; chunk != nullptr; chunk = chunk->next_) {
+      os << "chunk: " << chunk << std::endl;
+      os << "  chunk.previous_: " << chunk->previous_ << std::endl;
+      os << "  chunk.next_: " << chunk->next_ << std::endl;
+      os << "  chunk.position_: " << chunk->position_ << std::endl;
+      os << "  chunk.capacity_: " << chunk->capacity_ << std::endl;
+
+      for (T* item = chunk->items(); item != chunk->items() + chunk->capacity_;
+           ++item) {
+        size_t index = std::distance(chunk->items(), item);
+        os << "  item #" << index << ": " << *item;
+        if (index >= chunk->position_) {
+          os << " (uninit)";
+        }
+        os << " (" << item << ")" << std::endl;
+      }
+    }
+  }
 
   Zone* zone_;
 
@@ -421,6 +460,72 @@ typename ZoneChunkList<T>::const_iterator ZoneChunkList<T>::Find(
   SeekResult seek_result = SeekIndex(index);
   return typename ZoneChunkList<T>::const_iterator(seek_result.chunk_,
                                                    seek_result.chunk_index_);
+}
+
+template <typename T>
+ZoneChunkList<T> ZoneChunkList<T>::SplitAt(iterator split_begin) {
+  ZoneChunkList<T> result(zone_);
+
+  if (split_begin == end()) {
+    // `result` is an empty freshly-constructed list.
+  } else if (split_begin == begin()) {
+    // `this` is empty after the split and `result` contains everything.
+    this->swap(result);
+  } else {
+    // There is at least one element in either `this` or `result`.
+
+    // Split the chunk.
+    Chunk* split_chunk = split_begin.current_;
+    DCHECK_LE(split_begin.position_, split_chunk->position_);
+    T* chunk_split_begin = split_chunk->items() + split_begin.position_;
+    T* chunk_split_end = split_chunk->items() + split_chunk->position_;
+    // TODO(dlehmann): Allocate just enough to hold the split off elements.
+    Chunk* new_chunk = NewChunk(split_chunk->capacity_);
+    std::copy(chunk_split_begin, chunk_split_end, new_chunk->items());
+    new_chunk->position_ = static_cast<uint32_t>(
+        std::distance(chunk_split_begin, chunk_split_end));
+    split_chunk->position_ = static_cast<uint32_t>(split_begin.position_);
+
+    // Split the linked list.
+    result.front_ = new_chunk;
+    result.last_nonempty_ =
+        (last_nonempty_ == split_chunk) ? new_chunk : last_nonempty_;
+    new_chunk->next_ = split_chunk->next_;
+    new_chunk->next_->previous_ = new_chunk;
+
+    last_nonempty_ = split_chunk;
+    split_chunk->next_ = nullptr;
+
+    // Compute the new size.
+    size_t new_size = 0;
+    for (Chunk* chunk = front_; chunk != split_chunk; chunk = chunk->next_) {
+      new_size += chunk->size();
+    }
+    new_size += split_chunk->size();
+    DCHECK_LT(new_size, size());
+    result.size_ = size() - new_size;
+    size_ = new_size;
+
+#if DEBUG
+    Verify();
+    result.Verify();
+#endif
+  }
+
+  return result;
+}
+
+template <typename T>
+void ZoneChunkList<T>::Append(ZoneChunkList<T> other) {
+  DCHECK_EQ(zone_, other.zone_);
+  if (other.front_ == nullptr) return;
+
+  last_nonempty_->next_ = other.front_;
+  other.front_->previous_ = last_nonempty_;
+
+  last_nonempty_ = other.last_nonempty_;
+
+  size_ += other.size_;
 }
 
 template <typename T>
