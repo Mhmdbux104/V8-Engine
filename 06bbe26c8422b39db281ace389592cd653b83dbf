@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f049896_9351d16c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-06-19T08:54:42Z",
+      "side": 1,
+      "message": "ptal; the fix is https://chromium-review.googlesource.com/c/v8/v8/+/4624091/1..3",
+      "revId": "06bbe26c8422b39db281ace389592cd653b83dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
