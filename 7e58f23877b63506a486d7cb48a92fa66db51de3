@@ -232,6 +232,24 @@
       "parentUuid": "b8568efe_9ff4c385",
       "revId": "7e58f23877b63506a486d7cb48a92fa66db51de3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b588898_cacf5f86",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10627,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-19T11:13:24Z",
+      "side": 1,
+      "message": "I guess what I meant was that in case of prototype chain `o-\u003eproxy1-\u003eproxy2-\u003eproxy3-\u003enull` by calling the builtin we\u0027d walk the full chain triggering `getPrototypeOf` proxy traps with respective side effects but then there might be no such property (and thus `var_result` would be `undefined`), so we\u0027d proceed iterating the prototype chain again and triggering proxy traps for the second time.\n\nAnyway, I double-checked the spec for `Object.prototype.toString()` (https://tc39.es/ecma262/#sec-object.prototype.tostring) and it seems that the `Label* if_proxy` concept in `GetInterestingProperty()` was not correct even before the refactoring. According to the spec we only care about receiver being a proxy to handle the `IsArray(O)` but not about other proxies in the prototype chain. So we can fix the `toString` implementation and simplify this builtin.",
+      "parentUuid": "c72d1370_0c057924",
+      "revId": "7e58f23877b63506a486d7cb48a92fa66db51de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
