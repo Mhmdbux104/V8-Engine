@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4500ee30_1331b35b",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-19T15:44:42Z",
+      "side": 0,
+      "message": "It depends on the definition of \"fast enough\". It\u0027s easy to construct test cases where 20% of the whole d8 runtime is spent on `GetSubtypingDepth` (I didn\u0027t try out if I could get it even higher), so it is a potential bottleneck.",
+      "range": {
+        "startLine": 115,
+        "startChar": 15,
+        "endLine": 115,
+        "endChar": 75
+      },
+      "revId": "647c285bf1e0f513a392594ab2fd436afd0be81b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad3812bf_41657b0d",
         "filename": "test/unittests/wasm/subtyping-unittest.cc",
         "patchSetId": 1
