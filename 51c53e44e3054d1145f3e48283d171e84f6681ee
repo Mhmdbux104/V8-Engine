@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cff9665b_437e95e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-19T12:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63c3c4ad_c6bb3d4c",
+      "revId": "51c53e44e3054d1145f3e48283d171e84f6681ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0b783397_e10b439d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dc22579_cab3ee0b",
+        "filename": "src/zone/zone-chunk-list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-19T12:14:48Z",
+      "side": 1,
+      "message": "Good point. Renamed `ZoneChunkList::is_empty` to `empty` as well for consistency with `std`.",
+      "parentUuid": "a7e89d14_91c032e6",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 56
+      },
+      "revId": "51c53e44e3054d1145f3e48283d171e84f6681ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cec966b_46ead369",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-06-16T12:08:23Z",
       "side": 1,
       "message": "nit: For readability, a `* 2` is preferable. The compiler will be smart enough to turn this into a shift or add operation.",
+      "range": {
+        "startLine": 122,
+        "startChar": 20,
+        "endLine": 122,
+        "endChar": 42
+      },
+      "revId": "51c53e44e3054d1145f3e48283d171e84f6681ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "688cc486_7b179a99",
+        "filename": "src/zone/zone-chunk-list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-19T12:14:48Z",
+      "side": 1,
+      "message": "Done (was copied from earlier)",
+      "parentUuid": "8cec966b_46ead369",
       "range": {
         "startLine": 122,
         "startChar": 20,
@@ -98,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "456d064d_f2262ca0",
+        "filename": "src/zone/zone-chunk-list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-19T12:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a1d4586_34d78317",
+      "revId": "51c53e44e3054d1145f3e48283d171e84f6681ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c7476c1_e6cc737a",
@@ -121,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c5bf884_d0047d7a",
+        "filename": "src/zone/zone-chunk-list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-19T12:14:48Z",
+      "side": 1,
+      "message": "Originally, I just had `V8_ASSUME(!is_empty())` but that doesn\u0027t work because `builtin_assume` is limited in what it can call.\n\nI now removed the `V8_ASSUME` in `front()`, where it doesn\u0027t make a difference, and kept it + added a comment in `back()`, where it does avoid a branch in `rbegin`. (I find just the `V8_ASSUME` without the `DCHECK` a bit cryptic in case it fails down the line.)",
+      "parentUuid": "8c7476c1_e6cc737a",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 24
+      },
+      "revId": "51c53e44e3054d1145f3e48283d171e84f6681ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42c9ebb7_525d089a",
@@ -134,6 +242,24 @@
       "writtenOn": "2023-06-16T12:08:23Z",
       "side": 1,
       "message": "Nit: maybe `DCHECK` that `last_nonempty_` is not full after this line?",
+      "revId": "51c53e44e3054d1145f3e48283d171e84f6681ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4440fcad_1cb752eb",
+        "filename": "src/zone/zone-chunk-list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-19T12:14:48Z",
+      "side": 1,
+      "message": "Sure, why not. (Done)",
+      "parentUuid": "42c9ebb7_525d089a",
       "revId": "51c53e44e3054d1145f3e48283d171e84f6681ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
