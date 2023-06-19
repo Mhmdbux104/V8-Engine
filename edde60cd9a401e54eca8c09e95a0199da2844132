@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f081e8e_b20ea8dc",
+        "filename": "src/builtins/object-groupby.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-06-19T05:07:08Z",
+      "side": 1,
+      "message": "nit: OW? \u003d\u003e maybe `fastArrayWitness` since I\u0027m a lazy code reader.",
+      "range": {
+        "startLine": 112,
+        "startChar": 12,
+        "endLine": 112,
+        "endChar": 18
+      },
+      "revId": "edde60cd9a401e54eca8c09e95a0199da2844132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d9dc799_a1e38c5f",
+        "filename": "test/mjsunit/harmony/object-groupby-fast-path-assumptions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-06-19T05:07:08Z",
+      "side": 1,
+      "message": "Can you also add a version with a holy array as input?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "edde60cd9a401e54eca8c09e95a0199da2844132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45929055_ab4dc599",
+        "filename": "test/mjsunit/harmony/object-groupby-fast-path-assumptions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-06-19T05:07:08Z",
+      "side": 1,
+      "message": "maybe put this test in a separate file, to avoid \"breaking\" future added tests that will always end up on the slow-path (array protecter and what not.. if that\u0027s still the case)",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "edde60cd9a401e54eca8c09e95a0199da2844132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
