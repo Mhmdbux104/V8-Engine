@@ -16,6 +16,23 @@
       "message": "@Marja: could you stamp the rename from `is_empty` to `empty` in `parser.cc`? Thanks!\n@Clemens: addressed your comments, thanks! :)",
       "revId": "a72c0324ba169c4f0ae506ba09663aa1856309af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e49ca89b_3aad65b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-19T12:15:38Z",
+      "side": 1,
+      "message": "Huh, second try...: @Marja, could you stamp the rename in `parser.cc`? Thanks!",
+      "revId": "a72c0324ba169c4f0ae506ba09663aa1856309af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
