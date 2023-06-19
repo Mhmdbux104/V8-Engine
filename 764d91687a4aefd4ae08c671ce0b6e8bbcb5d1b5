@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5864518e_1451da7d",
+        "filename": "BUILD.gn",
+        "patchSetId": 25
+      },
+      "lineNbr": 3725,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-19T12:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ab727ca_7892d02b",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f53376b6_347427ec",
@@ -86,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "892df44a_0e4e847b",
+        "filename": "src/compiler/basic-block-instrumentor.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-19T12:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f53376b6_347427ec",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "beecb90f_5d908d27",
@@ -99,6 +135,24 @@
       "writtenOn": "2023-06-15T15:40:07Z",
       "side": 1,
       "message": "Please move it closer to `StoreCallGraph`.",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d1ee1f_7b0e55eb",
+        "filename": "src/compiler/basic-block-instrumentor.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-19T12:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beecb90f_5d908d27",
       "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +176,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0f76028_258b1646",
+        "filename": "src/compiler/basic-block-instrumentor.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-19T12:11:56Z",
+      "side": 1,
+      "message": "I\u0027m not clear about whether it\u0027s a bug or not, I found the control node is not be contanined in the nodes() of a `BasicBlock`. you could refer to the code for logging nodes into turbolizer json file in this [link](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/schedule.cc;l\u003d479)(from line 479 to line 502), hence we should traversal it espicially. If it do be a bug, we could investigate and fix it later.",
+      "parentUuid": "cf88ae83_5e08447e",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36e7b6dc_f48c3c96",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 25
@@ -133,6 +205,24 @@
       "writtenOn": "2023-06-15T15:40:07Z",
       "side": 1,
       "message": "We should probably disable builtins reordering if the graph structure doesn\u0027t match for any of the builtins.",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "378eff84_e8047ecd",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3224,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-19T12:11:56Z",
+      "side": 1,
+      "message": "PLease see the below comment.",
+      "parentUuid": "36e7b6dc_f48c3c96",
       "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -156,6 +246,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75b9c122_a0700691",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3832,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-19T12:11:56Z",
+      "side": 1,
+      "message": "Thank you for your suggestion, that\u0027s a good idea! I still have some details to check.\n1) You said \"just propagated the execution counts for interesting blocks (those which contain builtin calls)\", but I understand that if we don\u0027t pass a `static.file` to `get_hint.py`, it may not know which blocks is interesting(whether it contain a Call/TailCall), we may have to keep the execution counts for all blocks, is it correct?\n2) About `combine_hint.py`, is it a better way to normolized each results into a baseline(like normolize the max execution of a benchmark as 10000), then add them together or get the average of them. Because the execution time of each benchmark may vary, hence the execution count is also vary, if we add them thme directly, it may make the longer benchmark take a big part in the final `.profile` file, WDYT?",
+      "parentUuid": "9a7c3a42_ae54bb7f",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a65e71d6_71c035b3",
         "filename": "src/snapshot/embedded/embedded-data.cc",
         "patchSetId": 25
@@ -167,6 +275,24 @@
       "writtenOn": "2023-06-15T15:40:07Z",
       "side": 1,
       "message": "Please move the above two inside if.",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d2d9fe_dd150f07",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-19T12:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a65e71d6_71c035b3",
       "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -194,6 +320,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "731dd577_75542b69",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-19T12:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fad12a31_d29ce4a2",
+      "range": {
+        "startLine": 280,
+        "startChar": 8,
+        "endLine": 280,
+        "endChar": 60
+      },
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a715e313_d3f3baae",
@@ -207,6 +357,24 @@
       "writtenOn": "2023-06-15T15:40:07Z",
       "side": 1,
       "message": "After this loop this should be the source of builtins order truth, see comments in `WriteCodeSection`.",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b24392fa_e00d948e",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-19T12:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a715e313_d3f3baae",
       "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -228,6 +396,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bead61b4_73df99c0",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-19T12:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e77cf56_666a3934",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "422d6a51_cceb2314",
@@ -241,6 +427,24 @@
       "writtenOn": "2023-06-15T15:40:07Z",
       "side": 1,
       "message": "Please introduce \n```\nBuiltin EmbeddedData::GetBuiltinId(ReorderedBuiltinIndex index) {\n  return static_cast\u003cBuiltin\u003e(BuiltinLookupEntry(embedded_index)-\u003ebuiltin_id);\n}\n```\nand use it here. That way the `EmbeddedData::reorder_builtins()` becomes unnecessary.",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ce2261_d2d98a52",
+        "filename": "src/snapshot/embedded/embedded-file-writer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-19T12:11:56Z",
+      "side": 1,
+      "message": "Good idea! Done.",
+      "parentUuid": "422d6a51_cceb2314",
       "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
