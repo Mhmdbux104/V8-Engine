@@ -25,6 +25,12 @@ class BasicBlockInstrumentor : public AllStatic {
                                             Isolate* isolate);
 };
 
+class BasicBlockCallGraphProfiler : public AllStatic {
+ public:
+  static void StoreCallGraph(OptimizedCompilationInfo* info,
+                             Schedule* schedule);
+};
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8

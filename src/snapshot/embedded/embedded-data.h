@@ -130,6 +130,8 @@ class EmbeddedData final {
     return (start <= pc) && (pc < start + code_size_);
   }
 
+  Builtin GetBuiltinId(ReorderedBuiltinIndex embedded_index) const;
+
   void Dispose() {
     delete[] code_;
     code_ = nullptr;
