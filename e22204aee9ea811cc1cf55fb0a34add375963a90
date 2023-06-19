@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b551f81f_c4c39773",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-19T15:22:04Z",
+      "side": 1,
+      "message": "How do you think this should work? \n\nFor promoting individual entries we would need to record pointers. \n\nWe fully empty the young gen on full GCs but I guess this is exactly the case we don\u0027t hit?",
+      "range": {
+        "startLine": 20,
+        "startChar": 43,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "e22204aee9ea811cc1cf55fb0a34add375963a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5903364d_da4b20c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-19T15:22:04Z",
+      "side": 1,
+      "message": "Did a first pass and all looks good.",
+      "revId": "e22204aee9ea811cc1cf55fb0a34add375963a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
