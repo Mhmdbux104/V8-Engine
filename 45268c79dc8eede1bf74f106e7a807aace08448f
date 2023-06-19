@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04455f58_9a1f9478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-19T10:00:27Z",
+      "side": 1,
+      "message": "q: Do you think it would be possible to add a comment on why there are different hashes, and how to handle the issue?\n\nE.g.\nThe TurboFan graph of builtins are expected to be similar on x64 and arm64, and on x86 and arm. Similar means that the structure of the graph is the same, e.g. which nodes exist and how they are connected, even though the values of constants does not matter. If you think that the graphs should be similar on both platforms except for some constants, the the issue could come from the node cache, especially the reusing of constants. In that case the solution has often been to use e.g. UniqueInt32Constant(), which creates a new node for a constant without using the node cache.\n\nMaybe Igor can write a better text.",
+      "revId": "45268c79dc8eede1bf74f106e7a807aace08448f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8655378_5b56a7f6",
