@@ -192,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7a19cdd_50841430",
+        "filename": "src/compiler/basic-block-instrumentor.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-19T15:02:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b0f76028_258b1646",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36e7b6dc_f48c3c96",
@@ -258,6 +276,24 @@
       "side": 1,
       "message": "Thank you for your suggestion, that\u0027s a good idea! I still have some details to check.\n1) You said \"just propagated the execution counts for interesting blocks (those which contain builtin calls)\", but I understand that if we don\u0027t pass a `static.file` to `get_hint.py`, it may not know which blocks is interesting(whether it contain a Call/TailCall), we may have to keep the execution counts for all blocks, is it correct?\n2) About `combine_hint.py`, is it a better way to normolized each results into a baseline(like normolize the max execution of a benchmark as 10000), then add them together or get the average of them. Because the execution time of each benchmark may vary, hence the execution count is also vary, if we add them thme directly, it may make the longer benchmark take a big part in the final `.profile` file, WDYT?",
       "parentUuid": "9a7c3a42_ae54bb7f",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80e8ef79_446f5782",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3832,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-19T15:02:07Z",
+      "side": 1,
+      "message": "1) I think it\u0027s fare to preserve all the counts for now for simplicity and later we can consider marking \"interesting\" blocks somehow in the profile output and let the `get_hint.py` filter out the non-interesting ones.\n2) Indeed, some sort of counts normalization does make sense. Let\u0027s start with your idea. You can update the `combine_hint.py` in a follow-up CL since we are not using it yet.",
+      "parentUuid": "75b9c122_a0700691",
       "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

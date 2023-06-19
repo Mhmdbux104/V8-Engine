@@ -16,6 +16,183 @@
       "message": "Updated and addressed some comments, and there is some details I would like to check, PTAL, thanks!",
       "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d16617_491cd55d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-19T15:02:07Z",
+      "side": 1,
+      "message": "Next round of comments.",
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54cf8ec9_2e8d182e",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-19T15:02:07Z",
+      "side": 1,
+      "message": "nit: please pass it as a const reference.",
+      "range": {
+        "startLine": 259,
+        "startChar": 68,
+        "endLine": 259,
+        "endChar": 73
+      },
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71718d4c_82237bd2",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-19T15:02:07Z",
+      "side": 1,
+      "message": "Nit: Please put it after `BuiltinLookupEntry()` and inline it here.",
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af42d5a5_1136864e",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-19T15:02:07Z",
+      "side": 1,
+      "message": "It might be nicer to keep the `time(c)` and `size(c)` values explicitly and compute `density(c)` value after merging.",
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7b9d542_c2df8cc0",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-19T15:02:07Z",
+      "side": 1,
+      "message": "Please define a struct with meaningful names instead of using std::pair to make the code more readable.",
+      "range": {
+        "startLine": 60,
+        "startChar": 57,
+        "endLine": 60,
+        "endChar": 74
+      },
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3cc910_d101170e",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-19T15:02:07Z",
+      "side": 1,
+      "message": "Here and around: `size_t`.",
+      "range": {
+        "startLine": 119,
+        "startChar": 7,
+        "endLine": 119,
+        "endChar": 15
+      },
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d6e6528_a747a376",
+        "filename": "src/snapshot/sort-builtins.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-19T15:02:07Z",
+      "side": 1,
+      "message": "IIUC according to the comment it\u0027s `time(c)`.",
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c31fa0f5_27dea62f",
+        "filename": "tools/builtins-pgo/get_hints.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-19T15:02:07Z",
+      "side": 1,
+      "message": "Please consider returning `max_count` as another result to be uniform with the surrounding code.",
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d09b8736_89cefa32",
+        "filename": "tools/builtins-pgo/get_hints.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-19T15:02:07Z",
+      "side": 1,
+      "message": "Here and around: IIUC it\u0027s `normalized_count`, not the C3 density.",
+      "range": {
+        "startLine": 191,
+        "startChar": 4,
+        "endLine": 191,
+        "endChar": 22
+      },
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
