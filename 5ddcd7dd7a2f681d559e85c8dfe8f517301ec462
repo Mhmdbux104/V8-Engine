@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cfd393e_d61f7619",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-19T12:10:58Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: PTAL. #1 is the original change and #2 is the presubmit fix (taken from https://crrev.com/c/4626499 which is probably the reason why this didn\u0027t fail on its own.",
+      "revId": "5ddcd7dd7a2f681d559e85c8dfe8f517301ec462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
