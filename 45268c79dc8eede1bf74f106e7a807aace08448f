@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4960fefb_1d94dd42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-19T10:15:02Z",
+      "side": 1,
+      "message": "Some docu sounds also good. I think the problem with my CL was easy to fix, but without Igor\u0027s help I would have had no chance. So it would be really helpful to give some guidance together with the hashes. If it\u0027s a link to some documentation or just some text does not matter. It does not have to be part of this CL.",
+      "parentUuid": "d258a0be_fab1ea1d",
+      "revId": "45268c79dc8eede1bf74f106e7a807aace08448f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8655378_5b56a7f6",
