@@ -16,6 +16,46 @@
       "message": "PTAL!",
       "revId": "5529a96e77a56bb7e42e180e7ccc57b3d2b0e2a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c83e2b99_d1755665",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-06-19T11:31:31Z",
+      "side": 1,
+      "message": "lgtm w/ comment",
+      "revId": "5529a96e77a56bb7e42e180e7ccc57b3d2b0e2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "092c08c0_7c7837b2",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4560,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-06-19T11:31:31Z",
+      "side": 1,
+      "message": "IMO this could reuse the previous scratch",
+      "range": {
+        "startLine": 4560,
+        "startChar": 12,
+        "endLine": 4560,
+        "endChar": 19
+      },
+      "revId": "5529a96e77a56bb7e42e180e7ccc57b3d2b0e2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
