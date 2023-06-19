@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9045181a_510840a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-06-19T07:01:36Z",
+      "side": 1,
+      "message": "There are 2 approaches of passing the serialization arguments into `deepSerialize`:\n\nV8 objects (my personal preference):\n1. Dictionary can be used (instead of vector of Pair\u003cStringbuffer, CustomVariantStructure\u003e).\n2. More flexible. If new data type is added to parameters of `deepSerialize` (double, boolean, sub-dictionary), the API should not be changed.\n\nCustomVariantStructure:\n1. More straight garbage collection.\n2. Immutable.\n\n@szuend WDYT?",
+      "revId": "8347a0f0270e1b112542af93c1b33c6f5aa45652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3143c91a_cf73bb84",
