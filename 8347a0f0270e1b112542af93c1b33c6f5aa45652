@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4059d1c_fcbe11ee",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-06-19T08:19:11Z",
+      "side": 1,
+      "message": "As discussed offline, removed `union` and the custom destructor.",
+      "parentUuid": "4de28515_20551186",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 27
+      },
+      "revId": "8347a0f0270e1b112542af93c1b33c6f5aa45652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7758a6e_b5099a99",
@@ -99,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35c8495_0cd60f89",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-06-19T08:19:11Z",
+      "side": 1,
+      "message": "Done. And switched from `v8::Value` to `v8::Object`.",
+      "parentUuid": "a7758a6e_b5099a99",
+      "range": {
+        "startLine": 282,
+        "startChar": 6,
+        "endLine": 282,
+        "endChar": 31
+      },
+      "revId": "8347a0f0270e1b112542af93c1b33c6f5aa45652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3143c91a_cf73bb84",
@@ -112,6 +160,30 @@
       "writtenOn": "2023-06-13T08:18:06Z",
       "side": 1,
       "message": "I do not know the history of this decision, but it would be nice to have some stricter type. \n\nCould we perhaps have a wrapper around the MaybeLocal so that the interface is obvious?\n\nI am imagining (roughly) something like\n\n```\nclass AdditionalParameters {\n  static optional\u003cAdditionalParameters\u003e Parse(protocol::DictionaryValue* parameters);\n  optional\u003cstring\u003e GetAsString(string key);\n  optional\u003cint\u003e GetAsInt(string key);\n}\n```\n\nIf you are not happy with this, let\u0027s leave the decision to Simon.",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 52
+      },
+      "revId": "8347a0f0270e1b112542af93c1b33c6f5aa45652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb71809f_305df59a",
+        "filename": "src/inspector/v8-deep-serializer.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2023-06-19T08:19:11Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/v8/v8/+/4582552/comments/9045181a_510840a5",
+      "parentUuid": "3143c91a_cf73bb84",
       "range": {
         "startLine": 17,
         "startChar": 6,
