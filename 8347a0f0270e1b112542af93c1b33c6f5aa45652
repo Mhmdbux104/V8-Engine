@@ -35,6 +35,70 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e8a35a4_c3f30949",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-19T07:08:38Z",
+      "side": 1,
+      "message": "Ok, lets go with V8 object :)",
+      "parentUuid": "9045181a_510840a5",
+      "revId": "8347a0f0270e1b112542af93c1b33c6f5aa45652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4de28515_20551186",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-19T07:08:38Z",
+      "side": 1,
+      "message": "note that `release` does NOT delete the underlying object. `release` only gives up ownership by returning a raw pointer and setting the unique_ptr to null.",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 27
+      },
+      "revId": "8347a0f0270e1b112542af93c1b33c6f5aa45652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7758a6e_b5099a99",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-06-19T07:08:38Z",
+      "side": 1,
+      "message": "`MaybeLocal` is normally used as a return value to signal that an exception was thrown. It\u0027s fine to pass an empty `v8::Local` as long as you check for it in the method.",
+      "range": {
+        "startLine": 282,
+        "startChar": 6,
+        "endLine": 282,
+        "endChar": 31
+      },
+      "revId": "8347a0f0270e1b112542af93c1b33c6f5aa45652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3143c91a_cf73bb84",
