@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd1efde8_9845cf26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2023-06-19T08:10:02Z",
+      "side": 1,
+      "message": "The rv32 failed cases are due to https://chromium-review.googlesource.com/c/v8/v8/+/4620388, we will fix it later.",
+      "revId": "2d6419739d1d8ebac8a470000600db8765099d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
