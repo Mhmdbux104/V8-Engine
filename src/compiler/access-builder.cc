@@ -204,6 +204,30 @@ FieldAccess AccessBuilder::ForJSFunctionContext() {
   return access;
 }
 
+#ifdef V8_CODE_POINTER_SANDBOXING
+// static
+FieldAccess AccessBuilder::ForJSFunctionCodeEntry() {
+  FieldAccess access = {kTaggedBase, JSFunction::kCodeEntryPointOffset,
+                        MaybeHandle<Name>(), OptionalMapRef(),
+                        // TypeCache::Get()->kUint32,
+                        // MachineType::Uint32(),
+                        Type::SignedSmall(), MachineType::TaggedSigned(),
+                        kPointerWriteBarrier, "JSFunctionCodeEntry"};
+  return access;
+}
+
+// static
+FieldAccess AccessBuilder::ForCodeInstructionStart() {
+  FieldAccess access = {kTaggedBase, Code::kInstructionStartOffset,
+                        MaybeHandle<Name>(), OptionalMapRef(),
+                        // TypeCache::Get()->kUint32,
+                        // MachineType::Uint32(),
+                        Type::SignedSmall(), MachineType::TaggedSigned(),
+                        kPointerWriteBarrier, "CodeInstructionStart"};
+  return access;
+}
+#endif
+
 // static
 FieldAccess AccessBuilder::ForJSFunctionSharedFunctionInfo() {
   FieldAccess access = {

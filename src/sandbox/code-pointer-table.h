@@ -24,20 +24,32 @@ class Counters;
  * The entries of a CodePointerTable.
  */
 struct CodePointerTableEntry {
-  // Make this entry a code pointer entry containing the given pointer.
-  inline void MakeCodePointerEntry(Address value);
+  // Make this entry a code pointer entry for the given code object and
+  // entrypoint.
+  inline void MakeCodePointerEntry(Address entrypoint, Tagged_t code_object);
 
-  // Load code pointer stored in this entry.
+  // Load code entrypoint pointer stored in this entry.
   // This entry must be a code pointer entry.
-  inline Address GetCodePointer() const;
+  inline Address GetEntrypoint() const;
 
-  // Store the given code pointer in this entry.
+  // Store the given code entrypoint pointer in this entry.
   // This entry must be a code pointer entry.
-  inline void SetCodePointer(Address value);
+  inline void SetEntrypoint(Address value);
+
+  // Load the code object pointer stored in this entry.
+  // This entry must be a code pointer entry.
+  inline Tagged_t GetCodeObject() const;
+
+  // Store the given code object pointer in this entry.
+  // This entry must be a code pointer entry.
+  inline void SetCodeObject(Tagged_t value);
 
   // Make this entry a freelist entry, containing the index of the next entry
   // on the freelist.
   inline void MakeFreelistEntry(uint32_t next_entry_index);
+
+  // Returns true if this entry is a freelist entry.
+  inline bool IsFreelistEntry() const;
 
   // Get the index of the next entry on the freelist. This method may be
   // called even when the entry is not a freelist entry. However, the result
@@ -61,10 +73,9 @@ struct CodePointerTableEntry {
   // bits and this tag in the upper 32 bits.
   static constexpr Address kFreeEntryTag = 0xffffffffULL << 32;
 
-  std::atomic<Address> pointer_;
-  // Currently only contains the marking bit, but will likely contain another
-  // pointer (to the owning Code object) in the future.
-  std::atomic<Address> marking_state_;
+  std::atomic<Address> entrypoint_;
+  std::atomic<uint32_t> marking_state_;
+  std::atomic<Tagged_t> code_object_;
 };
 
 static_assert(sizeof(CodePointerTableEntry) == kCodePointerTableEntrySize);
@@ -111,17 +122,25 @@ class V8_EXPORT_PRIVATE CodePointerTable
   // This method is atomic and can be called from background threads.
   inline Address Get(CodePointerHandle handle) const;
 
+  // Retrieves the code object of the entry referenced by the given handle.
+  //
+  // This method is atomic and can be called from background threads.
+  inline Tagged_t GetCodeObject(CodePointerHandle handle) const;
+
   // Sets the entry referenced by the given handle.
   //
   // This method is atomic and can be called from background threads.
   inline void Set(CodePointerHandle handle, Address value);
+
+  inline void SetCodeObject(CodePointerHandle handle, Tagged_t value);
 
   // Allocates a new entry in the table. The caller must provide the initial
   // value and tag.
   //
   // This method is atomic and can be called from background threads.
   inline CodePointerHandle AllocateAndInitializeEntry(Space* space,
-                                                      Address initial_value);
+                                                      Address entrypoint,
+                                                      Tagged_t code_object);
 
   // Marks the specified entry as alive.
   //
