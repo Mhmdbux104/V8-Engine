@@ -1107,7 +1107,9 @@ ValueNode* MaglevGraphBuilder::GetInternalizedString(
   ValueNode* node = GetTaggedValue(reg);
   NodeType old_type;
   if (CheckType(node, NodeType::kInternalizedString, &old_type)) return node;
-  if (old_type != NodeType::kString) SetKnownType(node, NodeType::kString);
+  if (old_type != NodeType::kString) {
+    SetKnownType(node, NodeType::kString);
+  }
   node = AddNewNode<CheckedInternalizedString>({node}, GetCheckType(old_type));
   current_interpreter_frame_.set(reg, node);
   return node;
@@ -3073,7 +3075,9 @@ namespace {
 NodeType StaticTypeForMap(compiler::MapRef map) {
   if (map.IsHeapNumberMap()) return NodeType::kHeapNumber;
   if (map.IsInternalizedStringMap()) return NodeType::kInternalizedString;
-  if (map.IsStringMap()) return NodeType::kString;
+  if (map.IsStringMap()) {
+    return NodeType::kString;
+  }
   if (map.IsJSReceiverMap()) return NodeType::kJSReceiverWithKnownMap;
   return NodeType::kHeapObjectWithKnownMap;
 }
@@ -3234,11 +3238,23 @@ void MaglevGraphBuilder::SetKnownType(ValueNode* node, NodeType type) {
   // TODO(verwaest): The following would be nice; but currently isn't the case
   // yet. If there's a conflict in types, we'll unconditionally deopt on a
   // condition currently. It would be nicer to emit the unconditional deopt
-  // directly when we detect type conflicts. Setting the type isn't problematic
-  // though, since starting from this point the assumption is that the type is
-  // the set type.
+  // directly when we detect type conflicts.
   // DCHECK(NodeTypeIs(type, known_info->type));
   known_info->type = type;
+  // Overriding the type can cause some
+  // irritation if we later try to infer it from the possible maps and thus end
+  // up with two disjoint (i.e. contradicting) types. To avoid this case we also
+  // need to prune any impossible map.
+  std::list<compiler::MapRef> impossible;
+  auto& possible_maps = known_node_aspects().possible_maps[node].possible_maps;
+  for (compiler::MapRef map : possible_maps) {
+    if (!NodeTypeIs(type, StaticTypeForMap(map))) {
+      impossible.push_back(map);
+    }
+  }
+  for (compiler::MapRef map : impossible) {
+    possible_maps.remove(map, zone());
+  }
 }
 void MaglevGraphBuilder::SetKnownValue(ValueNode* node,
                                        compiler::ObjectRef ref) {
