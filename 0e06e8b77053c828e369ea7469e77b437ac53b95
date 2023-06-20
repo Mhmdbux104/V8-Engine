@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7c271cf_0cdb7e44",
+        "filename": "src/zone/zone-chunk-list.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-06-20T10:13:12Z",
+      "side": 1,
+      "message": "Ack, verifying after every push is too expensive. My intuition is that DCHECKs should not change the asymptotic complexity of the code (which in most cases means that the DCHECK should run in `O(1)`).\nIn this case, verification seems to be `O(log n)` (linear in the number of segments), which is pretty good, but probably still too much for every single push.\n\nI think the DCHECK is good enough. You could also move it down here, to check that logic for allocating a new `front_` is working as intended.",
+      "parentUuid": "c06d0013_bd3a6d04",
+      "revId": "0e06e8b77053c828e369ea7469e77b437ac53b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7e2c551_98bb9489",
         "filename": "src/zone/zone-chunk-list.h",
         "patchSetId": 4
