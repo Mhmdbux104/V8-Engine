@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "705bccf7_a174331a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-20T14:04:10Z",
+      "side": 1,
+      "message": "I ran into this issue when experimenting what would be missing for using the regular decoding for wasm-into-js-inlining.\nI don\u0027t have a repro test case as we\u0027d need a StartFunction() at a point in time when effect and control are different which doesn\u0027t seem to be possible for the existing code. (Which is also the good news.)",
+      "revId": "b46fad1ee496f0b9331077fe0a1807a3917ea1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a71ddac8_660a5610",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-20T14:04:10Z",
+      "side": 1,
+      "message": "Certainly the order of the members doesn\u0027t need to be the same as the constructor parameters but effect first and then control seems to be the \"natural\" order we use basically everywhere.",
+      "revId": "b46fad1ee496f0b9331077fe0a1807a3917ea1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b5b8f66_ea1f7d8a",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-20T14:04:10Z",
+      "side": 1,
+      "message": "See the call site here where we pass effect first and then control.",
+      "revId": "b46fad1ee496f0b9331077fe0a1807a3917ea1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
