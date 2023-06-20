@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e6a753_e7911aa6",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-20T09:21:32Z",
+      "side": 1,
+      "message": "DBC: please add `static_assert(kV8MaxRttSubtypingDepth \u003c\u003d std::numeric_limits\u003cuint8_t\u003e::max())` to make sure we won\u0027t forget to update this if we ever need to.",
+      "range": {
+        "startLine": 461,
+        "startChar": 2,
+        "endLine": 461,
+        "endChar": 30
+      },
+      "revId": "a7def102b6f0dc46f509e9eccf8dbcef294aa6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
