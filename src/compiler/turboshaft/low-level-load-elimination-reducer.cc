@@ -1,0 +1,263 @@
+// Copyright 2023 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "src/compiler/turboshaft/low-level-load-elimination-reducer.h"
+
+#include "src/compiler/js-heap-broker.h"
+#include "src/objects/code-inl.h"
+
+namespace v8::internal::compiler::turboshaft {
+
+void LowLevelLoadEliminationAnalyzer::ProcessBlock(const Block& block) {
+  BeginBlock(&block);
+  if (block.IsLoop()) {
+    loop_has_invalidation_.push_back(false);
+  }
+
+  for (OpIndex op_idx : graph_.OperationIndices(block)) {
+    Operation& op = graph_.Get(op_idx);
+    if (ShouldSkipOptimizationStep()) continue;
+    if (ShouldSkipOperation(op)) continue;
+    switch (op.opcode) {
+      case Opcode::kLoad:
+        // Eliminate load or update state
+        ProcessLoad(op_idx, op.Cast<LoadOp>());
+        break;
+      case Opcode::kStore:
+        // Update state (+ maybe invalidate aliases)
+        ProcessStore(op_idx, op.Cast<StoreOp>());
+        break;
+      case Opcode::kAllocate:
+        // Create new non-alias
+        ProcessAllocate(op_idx, op.Cast<AllocateOp>());
+        break;
+      case Opcode::kCall:
+      case Opcode::kCallAndCatchException:
+        // Invalidate state (+ maybe invalidate aliases)
+        ProcessCall(op_idx, op);
+        break;
+      case Opcode::kPhi:
+        // Invalidate aliases
+        ProcessPhi(op_idx, op.Cast<PhiOp>());
+        break;
+      case Opcode::kAssumeMap:
+        // Update known maps
+        ProcessAssumeMap(op_idx, op.Cast<AssumeMapOp>());
+        break;
+      case Opcode::kLoadException:
+      case Opcode::kRetain:
+        // We explicitely break for those operations that have can_write effects
+        // but don't actually write.
+        break;
+      default:
+        // Operations that `can_write` should invalidate the state. All such
+        // operations should be already handled above, which means that we don't
+        // need a `if (can_write) { Invalidate(); }` here.
+        CHECK(!op.Effects().can_write());
+        break;
+    }
+  }
+}
+
+void LowLevelLoadEliminationAnalyzer::SetLoopAsInvalidating() {
+  for (size_t i = 0; i < loop_has_invalidation_.size(); i++) {
+    loop_has_invalidation_[i] = true;
+  }
+}
+
+void LowLevelLoadEliminationAnalyzer::ProcessLoad(OpIndex op_idx,
+                                                  const LoadOp& load) {
+  if (OpIndex existing = memory_content_.Find(load); existing.valid()) {
+    replacements_[op_idx] = existing;
+    return;
+  }
+  // Reset the replacement of {op_idx} to Invalid, in case a previous visit of a
+  // loop has set it to something else.
+  replacements_[op_idx] = OpIndex::Invalid();
+
+  memory_content_.Insert(load, op_idx);
+}
+
+void LowLevelLoadEliminationAnalyzer::ProcessStore(OpIndex op_idx,
+                                                   const StoreOp& store) {
+  OpIndex value = store.value();
+
+  // Updating the known stored values
+  if (memory_content_.Invalidate(store)) {
+    SetLoopAsInvalidating();
+  }
+  memory_content_.Insert(store);
+
+  // Updating aliases if the value stored was known as non-aliasing.
+  if (non_aliasing_objects_.HasKeyFor(value)) {
+    SetLoopAsInvalidating();
+    non_aliasing_objects_.Set(value, false);
+  }
+}
+
+// Since we only loosely keep track of what can or can't alias, we assume that
+// anything that was guaranteed to not alias with anything (because it's in
+// {non_aliasing_objects_}) can alias with anything when coming back from the
+// call if it was an argument of the call.
+void LowLevelLoadEliminationAnalyzer::ProcessCall(OpIndex op_idx,
+                                                  const Operation& op) {
+  DCHECK(op.Is<CallOp>() || op.Is<CallAndCatchExceptionOp>());
+  // TODO(dmercadier): some builtins are known to not create aliases or not
+  // overwrite existing memory (for instance, CopyFastSmiOrObjectElements, which
+  // in addition is known to return a fresh object). We could considering taking
+  // this properties into account (either here with some kind of switch case on
+  // what's called by functions, or maybe in BuiltinCallDescriptor) in order to
+  // avoid nuking almost everything for every function call.
+
+  if (const CallOp* call = op.TryCast<CallOp>()) {
+    // Some builtins do not create aliases and do not invalidate existing
+    // memory, and some even return fresh objects. For such cases, we don't
+    // invalidate the state, and record the non-alias if any.
+    if (ConstantOp* target = graph_.Get(call->callee()).TryCast<ConstantOp>()) {
+      if (target->kind == ConstantOp::Kind::kHeapObject) {
+        HeapObjectRef ref = MakeRef(broker_, target->handle());
+        if (ref.IsCode()) {
+          CodeRef code = ref.AsCode();
+          if (code.object()->is_builtin()) {
+            switch (code.object()->builtin_id()) {
+              case Builtin::kCopyFastSmiOrObjectElements:
+                // This function just replaces the Elements array of an object.
+                // It doesn't invalidate any alias or any other memory than this
+                // Elements array.
+                memory_content_.Invalidate(call->arguments()[0],
+                                           OpIndex::Invalid(),
+                                           JSObject::kElementsOffset);
+                return;
+              default:
+                break;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  for (OpIndex input : op.inputs()) {
+    InvalidateIfAlias(input);
+  }
+
+  // The call could modify arbitrary memory, so we invalidate every
+  // potentially-aliasing object.
+  if (memory_content_.InvalidateMaybeAliasing()) {
+    SetLoopAsInvalidating();
+  }
+}
+
+void LowLevelLoadEliminationAnalyzer::InvalidateIfAlias(OpIndex op_idx) {
+  if (non_aliasing_objects_.HasKeyFor(op_idx) &&
+      non_aliasing_objects_.Get(op_idx) == true) {
+    // An known non-aliasing object was passed as input to the Call; the Call
+    // could create aliases, so we have to consider going forward that this
+    // object could actually have aliases.
+    SetLoopAsInvalidating();
+    non_aliasing_objects_.Set(op_idx, false);
+  }
+}
+
+void LowLevelLoadEliminationAnalyzer::ProcessAllocate(OpIndex op_idx,
+                                                      const AllocateOp&) {
+  non_aliasing_objects_.Set(op_idx, true);
+
+  // TODO(dmercadier): the following invalidation is because GC could move
+  // things / change things. But I think that it's too agressive and that we
+  // could maybe remove it.
+  if (memory_content_.InvalidateMaybeAliasing()) {
+    SetLoopAsInvalidating();
+  }
+}
+
+void LowLevelLoadEliminationAnalyzer::ProcessPhi(OpIndex op_idx,
+                                                 const PhiOp& phi) {
+  for (OpIndex input : phi.inputs()) {
+    if (non_aliasing_objects_.HasKeyFor(input)) {
+      non_aliasing_objects_.Set(input, false);
+    }
+  }
+}
+
+void LowLevelLoadEliminationAnalyzer::ProcessAssumeMap(
+    OpIndex op_idx, const AssumeMapOp& assume_map) {
+  object_maps_.Set(op_idx, CombineMinMax(object_maps_.Get(op_idx),
+                                         ComputeMinMaxHash(assume_map.maps)));
+}
+
+void LowLevelLoadEliminationAnalyzer::BeginBlock(const Block* block) {
+  // Seal the current block first.
+  if (current_block_ != nullptr) {
+    block_to_snapshot_mapping_[current_block_->index()] =
+        std::tuple{non_aliasing_objects_.Seal(), object_maps_.Seal(),
+                   memory_content_.Seal()};
+  }
+
+  // Collect the snapshots of all predecessors.
+  {
+    predecessor_alias_snapshots_.clear();
+    predecessor_maps_snapshots_.clear();
+    predecessor_memory_snapshots_.clear();
+    for (const Block* p = block->LastPredecessor(); p != nullptr;
+         p = p->NeighboringPredecessor()) {
+      auto pred_snapshots = block_to_snapshot_mapping_[p->index()];
+      // When we visit the loop for the first time, the loop header hasn't
+      // been visited yet, so we ignore it.
+      DCHECK_IMPLIES(!pred_snapshots.has_value(),
+                     block->IsLoop() && block->LastPredecessor() == p);
+      if (!pred_snapshots.has_value()) {
+        continue;
+      }
+      predecessor_alias_snapshots_.push_back(std::get<0>(*pred_snapshots));
+      predecessor_maps_snapshots_.push_back(std::get<1>(*pred_snapshots));
+      predecessor_memory_snapshots_.push_back(std::get<2>(*pred_snapshots));
+    }
+  }
+
+  // Start a new snapshot for this block by merging information from
+  // predecessors.
+  auto merge_aliases = [&](AliasKey key,
+                           base::Vector<const bool> predecessors) -> bool {
+    for (bool val : predecessors) {
+      if (val == false) return false;
+    }
+    return true;
+  };
+  non_aliasing_objects_.StartNewSnapshot(
+      base::VectorOf(predecessor_alias_snapshots_), merge_aliases);
+
+  auto merge_maps =
+      [&](MapKey key,
+          base::Vector<const MapMaskMinMax> predecessors) -> MapMaskMinMax {
+    MapMaskMinMax minmax;
+    for (const MapMaskMinMax pred : predecessors) {
+      if (is_empty(pred)) return MapMaskMinMax{};
+      minmax = CombineMinMax(minmax, pred);
+    }
+    return minmax;
+  };
+  object_maps_.StartNewSnapshot(base::VectorOf(predecessor_maps_snapshots_),
+                                merge_maps);
+
+  // Merging for {memory_content_} means setting values to Invalid unless both
+  // sides have the same value.
+  // TODO(dmercadier): we could insert of Phis during the pass to merge existing
+  // information. This is a bit hard, because we are currently in an analyzer
+  // rather than a reducer. Still, we could "prepare" the insertion now and then
+  // really insert them during the Reduce phase of the OptimizationPhase.
+  auto merge_memory = [&](MemoryKey key,
+                          base::Vector<const OpIndex> predecessors) -> OpIndex {
+    for (OpIndex idx : predecessors) {
+      if (idx != predecessors[0]) return OpIndex::Invalid();
+    }
+    return predecessors[0];
+  };
+  memory_content_.StartNewSnapshot(
+      base::VectorOf(predecessor_memory_snapshots_), merge_memory);
+
+  current_block_ = block;
+}
+
+}  // namespace v8::internal::compiler::turboshaft

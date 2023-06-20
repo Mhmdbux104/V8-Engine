@@ -2757,6 +2757,13 @@ class AssemblerOpInterface {
     stack().ReduceCheckMaps(heap_object, frame_state, maps, flags, feedback);
   }
 
+  void AssumeMap(V<HeapObject> heap_object, const ZoneRefSet<Map>& maps) {
+    if (V8_UNLIKELY(stack().generating_unreachable_operations())) {
+      return;
+    }
+    stack().ReduceAssumeMap(heap_object, maps);
+  }
+
   V<Object> CheckedClosure(V<Object> input, OpIndex frame_state,
                            Handle<FeedbackCell> feedback_cell) {
     if (V8_UNLIKELY(stack().generating_unreachable_operations())) {

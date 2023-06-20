@@ -5,6 +5,7 @@
 #include "src/compiler/turboshaft/store-store-elimination-phase.h"
 
 #include "src/compiler/turboshaft/branch-elimination-reducer.h"
+#include "src/compiler/turboshaft/low-level-load-elimination-reducer.h"
 #include "src/compiler/turboshaft/machine-optimization-reducer.h"
 #include "src/compiler/turboshaft/store-store-elimination-reducer.h"
 #include "src/compiler/turboshaft/value-numbering-reducer.h"
@@ -19,7 +20,8 @@ void StoreStoreEliminationPhase::Run(Zone* temp_zone) {
   AllowHandleDereference allow_handle_dereference;
 
   turboshaft::OptimizationPhase<
-      turboshaft::StoreStoreEliminationReducer, turboshaft::VariableReducer,
+      turboshaft::StoreStoreEliminationReducer,
+      turboshaft::LowLevelLoadEliminationReducer, turboshaft::VariableReducer,
       turboshaft::MachineOptimizationReducerSignallingNanImpossible,
       turboshaft::BranchEliminationReducer,
       turboshaft::ValueNumberingReducer>::Run(temp_zone);

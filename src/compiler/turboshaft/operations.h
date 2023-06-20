@@ -168,6 +168,7 @@ struct FrameStateOp;
   V(TransitionAndStoreArrayElement)                       \
   V(CompareMaps)                                          \
   V(CheckMaps)                                            \
+  V(AssumeMap)                                            \
   V(CheckedClosure)                                       \
   V(CheckEqualsInternalizedString)                        \
   V(LoadMessage)                                          \
@@ -342,6 +343,9 @@ struct OpEffects {
   OpEffects operator|(OpEffects other) const {
     return FromBits(bits() | other.bits());
   }
+  OpEffects operator&(OpEffects other) const {
+    return FromBits(bits() & other.bits());
+  }
   bool IsSubsetOf(OpEffects other) const {
     return (bits() & ~other.bits()) == 0;
   }
@@ -512,6 +516,9 @@ struct OpEffects {
   }
   bool requires_consistent_heap() const {
     return produces.before_raw_heap_access | consumes.after_raw_heap_access;
+  }
+  bool can_write() const {
+    return produces.store_heap_memory | produces.store_off_heap_memory;
   }
 };
 static_assert(sizeof(OpEffects) == sizeof(OpEffects::Bits));
@@ -2423,7 +2430,8 @@ struct TrapIfOp : OperationT<TrapIfOp> {
 };
 
 struct StaticAssertOp : FixedArityOperationT<1, StaticAssertOp> {
-  static constexpr OpEffects effects = OpEffects().CanDependOnChecks();
+  static constexpr OpEffects effects =
+      OpEffects().CanDependOnChecks().CanChangeControlFlow();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
   const char* source;
 
@@ -4284,6 +4292,32 @@ struct CheckMapsOp : FixedArityOperationT<2, CheckMapsOp> {
   }
 
   auto options() const { return std::tuple{maps, flags, feedback}; }
+};
+
+// AssumeMaps are inserted after CheckMaps have been lowered, in order to keep
+// map information around and easily accessible for subsequent optimization
+// passes (Load Elimination for instance can then use those AssumeMap to
+// determine that some objects don't alias because they have different maps).
+struct AssumeMapOp : FixedArityOperationT<1, AssumeMapOp> {
+  ZoneRefSet<Map> maps;
+  // AssumeMap should not be scheduled before the preceding CheckMaps
+  static constexpr OpEffects effects = OpEffects()
+                                           .CanDependOnChecks()
+                                           .CanReadHeapMemory()
+                                           .CanChangeControlFlow();
+  base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
+
+  OpIndex heap_object() const { return Base::input(0); }
+
+  AssumeMapOp(OpIndex heap_object, ZoneRefSet<Map> maps)
+      : Base(heap_object), maps(std::move(maps)) {}
+
+  void Validate(const Graph& graph) const {
+    DCHECK(ValidOpInputRep(graph, heap_object(),
+                           RegisterRepresentation::Tagged()));
+  }
+
+  auto options() const { return std::tuple{maps}; }
 };
 
 struct CheckedClosureOp : FixedArityOperationT<2, CheckedClosureOp> {
