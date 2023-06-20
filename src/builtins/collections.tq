@@ -42,6 +42,9 @@ extern macro CollectionsBuiltinsAssembler::TableHasKey(
 extern macro CollectionsBuiltinsAssembler::TableHasKey(
     implicit context: Context)(OrderedHashMap, Object): bool;
 
+extern macro CollectionsBuiltinsAssembler::DeleteFromSetTable(
+    implicit context: Context)(OrderedHashSet, Object): OrderedHashSet;
+
 // Direct iteration helpers.
 @export
 struct KeyIndexPair {
