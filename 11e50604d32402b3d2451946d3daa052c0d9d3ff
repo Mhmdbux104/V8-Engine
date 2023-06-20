@@ -206,6 +206,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ad3741c_f29acb2d",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-20T09:13:31Z",
+      "side": 1,
+      "message": "Actually, nvm, this whole code will go away in \n  https://chromium-review.googlesource.com/c/v8/v8/+/4604095\n  \nSo, let\u0027s actually keep the changes minimal.",
+      "parentUuid": "1054896d_1b5b865f",
+      "range": {
+        "startLine": 827,
+        "startChar": 48,
+        "endLine": 827,
+        "endChar": 69
+      },
+      "revId": "11e50604d32402b3d2451946d3daa052c0d9d3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de6fbb6d_0e96b34b",
         "filename": "src/heap/sweeper.cc",
         "patchSetId": 9
