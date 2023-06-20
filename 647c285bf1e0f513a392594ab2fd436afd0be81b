@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df9e9392_01e6cbc6",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-20T06:14:05Z",
+      "side": 0,
+      "message": "I agree this was worth fixing, especially since it requires no additional space.",
+      "parentUuid": "4500ee30_1331b35b",
+      "range": {
+        "startLine": 115,
+        "startChar": 15,
+        "endLine": 115,
+        "endChar": 75
+      },
+      "revId": "647c285bf1e0f513a392594ab2fd436afd0be81b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad3812bf_41657b0d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-19T15:43:30Z",
       "side": 0,
       "message": "This is illegal, one may not user super types with a higher index.\nThe module decoder would report an error for it, however we build the module by hand in these tests.",
+      "range": {
+        "startLine": 92,
+        "startChar": 57,
+        "endLine": 92,
+        "endChar": 59
+      },
+      "revId": "647c285bf1e0f513a392594ab2fd436afd0be81b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ea3eb8_b3986cb0",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-20T06:14:05Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "ad3812bf_41657b0d",
       "range": {
         "startLine": 92,
         "startChar": 57,

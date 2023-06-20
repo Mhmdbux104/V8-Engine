@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd51b00e_ef633bba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-20T06:14:05Z",
+      "side": 1,
+      "message": "Great, thanks!",
+      "revId": "ac741173e728086ee188f3d9a44d4752b36059c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea05c57b_62c9f6ae",
@@ -43,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "072e46e8_196d0c6f",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-20T06:14:05Z",
+      "side": 1,
+      "message": "I think 8 bits is more than enough.",
+      "parentUuid": "ea05c57b_62c9f6ae",
+      "range": {
+        "startLine": 461,
+        "startChar": 2,
+        "endLine": 461,
+        "endChar": 9
+      },
+      "revId": "ac741173e728086ee188f3d9a44d4752b36059c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c5c3a1b8_ed72567d",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 1
@@ -54,6 +95,30 @@
       "writtenOn": "2023-06-19T15:43:30Z",
       "side": 1,
       "message": "It\u0027s somewhat unfortunate to have test-only code in `src`...",
+      "range": {
+        "startLine": 659,
+        "startChar": 0,
+        "endLine": 660,
+        "endChar": 24
+      },
+      "revId": "ac741173e728086ee188f3d9a44d4752b36059c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df406fb_d1f66f1f",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-20T06:14:05Z",
+      "side": 1,
+      "message": "Agreed, we should refactor this at some point.",
+      "parentUuid": "c5c3a1b8_ed72567d",
       "range": {
         "startLine": 659,
         "startChar": 0,
