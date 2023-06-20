@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94320db9_c50b0170",
+        "filename": "src/compiler/pipeline.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-20T11:12:13Z",
+      "side": 1,
+      "message": "We need to pass them by reference because they can get mutated while inlining.",
+      "parentUuid": "843802ed_356c1855",
+      "revId": "beb220bbf30c74be2f97bc92b73e70ebd70d1717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edd957ac_203e8f97",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-06-20T09:15:46Z",
       "side": 1,
       "message": "Please add `TODO(jkummerow): Move this into {HandleWKI} when we support non-stringref imports there.` here.",
+      "range": {
+        "startLine": 789,
+        "startChar": 6,
+        "endLine": 789,
+        "endChar": 50
+      },
+      "revId": "beb220bbf30c74be2f97bc92b73e70ebd70d1717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab9f480f_0cee75a1",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-20T11:12:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edd957ac_203e8f97",
       "range": {
         "startLine": 789,
         "startChar": 6,
