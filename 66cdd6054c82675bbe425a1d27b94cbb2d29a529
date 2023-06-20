@@ -39,6 +39,30 @@
       },
       "revId": "66cdd6054c82675bbe425a1d27b94cbb2d29a529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ddbf00e_026f796e",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4710,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-06-20T08:01:47Z",
+      "side": 1,
+      "message": "doing it in follow up.",
+      "parentUuid": "e02b419c_1cd3cb59",
+      "range": {
+        "startLine": 4700,
+        "startChar": 0,
+        "endLine": 4710,
+        "endChar": 7
+      },
+      "revId": "66cdd6054c82675bbe425a1d27b94cbb2d29a529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
