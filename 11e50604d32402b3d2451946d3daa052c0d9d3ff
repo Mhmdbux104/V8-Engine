@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d24ae6f5_e2d29c8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-20T09:55:47Z",
+      "side": 1,
+      "message": "Acknowledged.\nWe also need to remember that sweeping the pages means we don\u0027t count free/wasted memory in promoted pages as used memory (e.g. for heap limits).\nMaybe my theory is wrong and it won\u0027t be impactful, but I think it still makes sense even in that case as it (imo) simplifies the code (all paths just use RawSweep) and slightly improves benchmarks (0.2-0.3% on all benchmarks).",
+      "parentUuid": "a89656d9_aa28ecb8",
+      "range": {
+        "startLine": 9,
+        "startChar": 64,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "11e50604d32402b3d2451946d3daa052c0d9d3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "dea8c7e8_0c9a11c9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
@@ -112,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b52ae1d_737495ad",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-20T09:55:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "040b2013_22dac0a9",
+      "range": {
+        "startLine": 508,
+        "startChar": 6,
+        "endLine": 508,
+        "endChar": 12
+      },
+      "revId": "11e50604d32402b3d2451946d3daa052c0d9d3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4debc38_8359418c",
@@ -125,6 +173,30 @@
       "writtenOn": "2023-06-20T09:11:43Z",
       "side": 1,
       "message": "That branch can go right next to L522?",
+      "range": {
+        "startLine": 525,
+        "startChar": 14,
+        "endLine": 525,
+        "endChar": 25
+      },
+      "revId": "11e50604d32402b3d2451946d3daa052c0d9d3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9632f4_30dd06fc",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-20T09:55:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4debc38_8359418c",
       "range": {
         "startLine": 525,
         "startChar": 14,
@@ -158,6 +230,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8299a00_e7483a7f",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-20T09:55:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "126c592d_a72dcd78",
+      "range": {
+        "startLine": 526,
+        "startChar": 27,
+        "endLine": 526,
+        "endChar": 38
+      },
+      "revId": "11e50604d32402b3d2451946d3daa052c0d9d3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e31019f2_254feb17",
@@ -171,6 +267,30 @@
       "writtenOn": "2023-06-20T09:11:43Z",
       "side": 1,
       "message": "`promoted_object_visitor !\u003d nullpptr` means \"sweeping promoted page\". How about we make this a bool and use the here and below.",
+      "range": {
+        "startLine": 823,
+        "startChar": 17,
+        "endLine": 823,
+        "endChar": 40
+      },
+      "revId": "11e50604d32402b3d2451946d3daa052c0d9d3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f851547_f5795d93",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-20T09:55:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e31019f2_254feb17",
       "range": {
         "startLine": 823,
         "startChar": 17,
@@ -228,6 +348,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a02ddec_e01d01fc",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-20T09:55:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2ad3741c_f29acb2d",
+      "range": {
+        "startLine": 827,
+        "startChar": 48,
+        "endLine": 827,
+        "endChar": 69
+      },
+      "revId": "11e50604d32402b3d2451946d3daa052c0d9d3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de6fbb6d_0e96b34b",
@@ -241,6 +385,30 @@
       "writtenOn": "2023-06-20T09:11:43Z",
       "side": 1,
       "message": "That\u0027s the same block (DEBUG) that is on L1112 in the call?",
+      "range": {
+        "startLine": 1087,
+        "startChar": 4,
+        "endLine": 1087,
+        "endChar": 9
+      },
+      "revId": "11e50604d32402b3d2451946d3daa052c0d9d3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbed0251_0b8fec3f",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-20T09:55:47Z",
+      "side": 1,
+      "message": "Done. Removed.",
+      "parentUuid": "de6fbb6d_0e96b34b",
       "range": {
         "startLine": 1087,
         "startChar": 4,
