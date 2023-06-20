@@ -50,6 +50,23 @@
       "message": "parser lgtm",
       "revId": "a72c0324ba169c4f0ae506ba09663aa1856309af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b61ccef4_c3ebd4f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-06-20T10:14:43Z",
+      "side": 1,
+      "message": "Still LGTM.",
+      "revId": "a72c0324ba169c4f0ae506ba09663aa1856309af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
