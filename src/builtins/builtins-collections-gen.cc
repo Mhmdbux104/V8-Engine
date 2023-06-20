@@ -1864,6 +1864,58 @@ TF_BUILTIN(SetPrototypeDelete, CollectionsBuiltinsAssembler) {
   Return(TrueConstant());
 }
 
+TNode<OrderedHashSet> CollectionsBuiltinsAssembler::DeleteFromSetTable(
+    const TNode<Object> context, TNode<OrderedHashSet> table,
+    TNode<Object> key) {
+  // This check breaks a known exploitation technique. See crbug.com/1263462
+  CSA_CHECK(this, TaggedNotEqual(key, TheHoleConstant()));
+
+  TVARIABLE(IntPtrT, entry_start_position_or_hash, IntPtrConstant(0));
+  Label entry_found(this), not_found(this), done(this);
+
+  TryLookupOrderedHashTableIndex<OrderedHashSet>(
+      table, key, &entry_start_position_or_hash, &entry_found, &not_found);
+
+  BIND(&not_found);
+  Goto(&done);
+
+  BIND(&entry_found);
+  // If we found the entry, mark the entry as deleted.
+  StoreKeyInOrderedHashSetEntry(table, TheHoleConstant(),
+                                entry_start_position_or_hash.value());
+
+  // Decrement the number of elements, increment the number of deleted elements.
+  const TNode<Smi> number_of_elements = SmiSub(
+      CAST(LoadObjectField(table, OrderedHashSet::NumberOfElementsOffset())),
+      SmiConstant(1));
+  StoreObjectFieldNoWriteBarrier(
+      table, OrderedHashSet::NumberOfElementsOffset(), number_of_elements);
+  const TNode<Smi> number_of_deleted =
+      SmiAdd(CAST(LoadObjectField(
+                 table, OrderedHashSet::NumberOfDeletedElementsOffset())),
+             SmiConstant(1));
+  StoreObjectFieldNoWriteBarrier(
+      table, OrderedHashSet::NumberOfDeletedElementsOffset(),
+      number_of_deleted);
+
+  const TNode<Smi> number_of_buckets = CAST(
+      LoadFixedArrayElement(table, OrderedHashSet::NumberOfBucketsIndex()));
+
+  // If there fewer elements than #buckets / 2, shrink the table.
+  Label shrink(this);
+  GotoIf(SmiLessThan(SmiAdd(number_of_elements, number_of_elements),
+                     number_of_buckets),
+         &shrink);
+  Goto(&done);
+
+  BIND(&shrink);
+  CallRuntime(Runtime::kSetShrink, context, table);
+  Goto(&done);
+
+  BIND(&done);
+  return table;
+}
+
 TF_BUILTIN(MapPrototypeEntries, CollectionsBuiltinsAssembler) {
   const auto receiver = Parameter<Object>(Descriptor::kReceiver);
   const auto context = Parameter<Context>(Descriptor::kContext);
