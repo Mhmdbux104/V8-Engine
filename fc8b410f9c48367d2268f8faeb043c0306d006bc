@@ -46,6 +46,30 @@
       },
       "revId": "fc8b410f9c48367d2268f8faeb043c0306d006bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0de79937_6f02e329",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6748,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-06-20T09:29:38Z",
+      "side": 1,
+      "message": "What I mean is: before we we\u0027re returning {} if the pointer is not in code_space, but I dropped this check.\nJitAllocationContaining could return a Wasm allocation if we call it with a Wasm pointer. I don\u0027t think this is currently happening, but maybe worthwhile to guard against it?",
+      "parentUuid": "da27c196_4105d06c",
+      "range": {
+        "startLine": 6748,
+        "startChar": 23,
+        "endLine": 6748,
+        "endChar": 46
+      },
+      "revId": "fc8b410f9c48367d2268f8faeb043c0306d006bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
