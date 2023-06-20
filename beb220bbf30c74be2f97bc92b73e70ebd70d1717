@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "843802ed_356c1855",
+        "filename": "src/compiler/pipeline.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-06-20T10:02:06Z",
+      "side": 1,
+      "message": "Please generally pass `WasmFeatures` per value, as we already do in other parts. It\u0027s an enum-set backed by an intrinsic value, so it fits in a single register. Also, lifetime of this pointer would be a bit unclear otherwise (is the pointer stored? when is it last accessed? who owns the storage that it points to?).",
+      "revId": "beb220bbf30c74be2f97bc92b73e70ebd70d1717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "edd957ac_203e8f97",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 4

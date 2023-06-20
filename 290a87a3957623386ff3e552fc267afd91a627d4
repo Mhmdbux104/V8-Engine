@@ -63,6 +63,30 @@
       },
       "revId": "290a87a3957623386ff3e552fc267afd91a627d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b8d64b_05806ee8",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-06-20T10:02:06Z",
+      "side": 1,
+      "message": "Yeah, let\u0027s do this. `OnCompilationStopped` used to do way more than just updating the features, and it was essential to call it exactly once per worker. This changed in the past, but as the name is still the same, we should only call it once we actually stop compiling on that thread.",
+      "parentUuid": "c7150dd6_fabec143",
+      "range": {
+        "startLine": 1501,
+        "startChar": 6,
+        "endLine": 1503,
+        "endChar": 60
+      },
+      "revId": "290a87a3957623386ff3e552fc267afd91a627d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
