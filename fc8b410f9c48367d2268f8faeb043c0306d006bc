@@ -22,6 +22,30 @@
       },
       "revId": "fc8b410f9c48367d2268f8faeb043c0306d006bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da27c196_4105d06c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6748,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-20T09:18:27Z",
+      "side": 1,
+      "message": "Does `ThreadIsolation` care? I think we can possibly reach this with regular code space or LO code.",
+      "parentUuid": "442a1d41_e5dd010d",
+      "range": {
+        "startLine": 6748,
+        "startChar": 23,
+        "endLine": 6748,
+        "endChar": 46
+      },
+      "revId": "fc8b410f9c48367d2268f8faeb043c0306d006bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
