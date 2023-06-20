@@ -39,6 +39,30 @@
       },
       "revId": "290a87a3957623386ff3e552fc267afd91a627d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7150dd6_fabec143",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-20T09:15:46Z",
+      "side": 1,
+      "message": "Probably fine.\nWe do need to acquire a mutex in `OnCompilationStopped`, which _could_ be measurable overhead. If you want to avoid that, a possible design would be to:\n- keep creating a `WasmFeatures global_detected_features` in the original location, \n- create a `WasmFeatures per_function_features` here, \n- merge them using `global_detected_features.Add(per_function_features)` around line 1520, \n- and keep the `OnCompilationStop(global_detected_features)` call in its old location.\n\nI\u0027m not sure whether that micro-optimization is worth it.\n\n+Clemens in case he has an opinion on this.",
+      "parentUuid": "570ecedc_4a3d25f5",
+      "range": {
+        "startLine": 1501,
+        "startChar": 6,
+        "endLine": 1503,
+        "endChar": 60
+      },
+      "revId": "290a87a3957623386ff3e552fc267afd91a627d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
