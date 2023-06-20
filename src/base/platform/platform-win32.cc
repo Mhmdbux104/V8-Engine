@@ -744,33 +744,7 @@ void OS::Initialize(bool hard_abort, const char* const gc_fake_mmap) {
   g_hard_abort = hard_abort;
 }
 
-typedef PVOID(__stdcall* VirtualAlloc2_t)(HANDLE, PVOID, SIZE_T, ULONG, ULONG,
-                                          MEM_EXTENDED_PARAMETER*, ULONG);
-VirtualAlloc2_t VirtualAlloc2 = nullptr;
-
-typedef PVOID(__stdcall* MapViewOfFile3_t)(HANDLE, HANDLE, PVOID, ULONG64,
-                                           SIZE_T, ULONG, ULONG,
-                                           MEM_EXTENDED_PARAMETER*, ULONG);
-MapViewOfFile3_t MapViewOfFile3 = nullptr;
-
-typedef PVOID(__stdcall* UnmapViewOfFile2_t)(HANDLE, PVOID, ULONG);
-UnmapViewOfFile2_t UnmapViewOfFile2 = nullptr;
-
-void OS::EnsureWin32MemoryAPILoaded() {
-  static bool loaded = false;
-  if (!loaded) {
-    VirtualAlloc2 = (VirtualAlloc2_t)GetProcAddress(
-        GetModuleHandle(L"kernelbase.dll"), "VirtualAlloc2");
-
-    MapViewOfFile3 = (MapViewOfFile3_t)GetProcAddress(
-        GetModuleHandle(L"kernelbase.dll"), "MapViewOfFile3");
-
-    UnmapViewOfFile2 = (UnmapViewOfFile2_t)GetProcAddress(
-        GetModuleHandle(L"kernelbase.dll"), "UnmapViewOfFile2");
-
-    loaded = true;
-  }
-}
+void OS::EnsureWin32MemoryAPILoaded() {}
 
 // static
 size_t OS::AllocatePageSize() {
@@ -869,12 +843,8 @@ DWORD GetFileViewAccessFromMemoryPermission(OS::MemoryPermission access) {
 
 void* VirtualAllocWrapper(void* address, size_t size, DWORD flags,
                           DWORD protect) {
-  if (VirtualAlloc2) {
-    return VirtualAlloc2(GetCurrentProcess(), address, size, flags, protect,
-                         NULL, 0);
-  } else {
-    return VirtualAlloc(address, size, flags, protect);
-  }
+  return VirtualAlloc2(GetCurrentProcess(), address, size, flags, protect, NULL,
+                       0);
 }
 
 uint8_t* VirtualAllocWithHint(size_t size, DWORD flags, DWORD protect,
@@ -1074,10 +1044,7 @@ bool OS::DecommitPages(void* address, size_t size) {
 }
 
 // static
-bool OS::CanReserveAddressSpace() {
-  return VirtualAlloc2 != nullptr && MapViewOfFile3 != nullptr &&
-         UnmapViewOfFile2 != nullptr;
-}
+bool OS::CanReserveAddressSpace() { return true; }
 
 // static
 Optional<AddressSpaceReservation> OS::CreateAddressSpaceReservation(
@@ -1324,7 +1291,6 @@ bool AddressSpaceReservation::MergePlaceholders(void* address, size_t size) {
 bool AddressSpaceReservation::Allocate(void* address, size_t size,
                                        OS::MemoryPermission access) {
   DCHECK(Contains(address, size));
-  CHECK(VirtualAlloc2);
   DWORD flags = (access == OS::MemoryPermission::kNoAccess)
                     ? MEM_RESERVE | MEM_REPLACE_PLACEHOLDER
                     : MEM_RESERVE | MEM_COMMIT | MEM_REPLACE_PLACEHOLDER;
@@ -1343,7 +1309,6 @@ bool AddressSpaceReservation::AllocateShared(void* address, size_t size,
                                              PlatformSharedMemoryHandle handle,
                                              uint64_t offset) {
   DCHECK(Contains(address, size));
-  CHECK(MapViewOfFile3);
 
   DWORD protect = GetProtectionFromMemoryPermission(access);
   HANDLE file_mapping = FileMappingFromSharedMemoryHandle(handle);
@@ -1353,7 +1318,6 @@ bool AddressSpaceReservation::AllocateShared(void* address, size_t size,
 
 bool AddressSpaceReservation::FreeShared(void* address, size_t size) {
   DCHECK(Contains(address, size));
-  CHECK(UnmapViewOfFile2);
 
   return UnmapViewOfFile2(GetCurrentProcess(), address,
                           MEM_PRESERVE_PLACEHOLDER);
