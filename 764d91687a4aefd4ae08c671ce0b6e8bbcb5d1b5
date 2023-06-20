@@ -318,6 +318,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "997d90b5_b0f1b557",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3832,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-20T13:20:43Z",
+      "side": 1,
+      "message": "1) Yes, I think it would simplify things if we always marked blocks calling builtins even for the regular `--turbo-profiling` mode (which is enabled by `v8_enable_builtins_profiling`). But again, I\u0027d be fine with a first version not having this just to make progress with this CL. I think we could afford having more data in the resulting XXX.profile files for some time. So feel free to postpone this part if it\u0027s going to complicate things.",
+      "parentUuid": "db12f3c9_e2d1cd5b",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a65e71d6_71c035b3",
         "filename": "src/snapshot/embedded/embedded-data.cc",
         "patchSetId": 25

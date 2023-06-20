@@ -154,6 +154,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3064671b_5ed490a1",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-20T13:20:43Z",
+      "side": 1,
+      "message": "IIUC the C3 algorithm defines `density(c) \u003d time(c) / size(c)` where `time(c)` is approximated by the call count. \nSo, my suggestion was about considering adding `Cluster::time_`/`Cluster::call_count_` instead of `Cluster::density_` or in addition to it.\nI think it might be simpler to understand the code if we had just kept track of `time(c)` and `size(c)` as a source of truth and either compute density on the fly or cache it in addition to time and size.",
+      "parentUuid": "288098d3_8c560bd1",
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7b9d542_c2df8cc0",
         "filename": "src/snapshot/sort-builtins.cc",
         "patchSetId": 26
@@ -283,6 +301,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06fda0db_f3dec378",
+        "filename": "src/snapshot/sort-builtins.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-20T13:20:43Z",
+      "side": 1,
+      "message": "IIUC the 10000 will be the max call count of the builtin not the density because the `get_hints.py` doesn\u0027t know the builtin sizes. So my nit was about outdated comment.",
+      "parentUuid": "4187c52b_e8c97900",
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c31fa0f5_27dea62f",
         "filename": "tools/builtins-pgo/get_hints.py",
         "patchSetId": 26
@@ -353,6 +389,30 @@
       "side": 1,
       "message": "Yes, it\u0027s the `normalized_count`, but in our profiling we could just get the execution count of each builtin instead of the real execution time (which uesd to calculate density in LLVM C3).\nWe assume there is no very heavy loop inside builtin, hence we could think the `execution count` of block 0 is the `execution density` of a builtin.\nDue to this assumption, in the C3 for builtins, I call the `execution count` as `density`, if you think calling it `normalized_count` makes the semantic more clear, I will rename it later.",
       "parentUuid": "d09b8736_89cefa32",
+      "range": {
+        "startLine": 191,
+        "startChar": 4,
+        "endLine": 191,
+        "endChar": 22
+      },
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc39039_b8aaf4d2",
+        "filename": "tools/builtins-pgo/get_hints.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-20T13:20:43Z",
+      "side": 1,
+      "message": "Yes, my general suggestion was about using terms that are closer to the ones used in the document explaining C3 (https://paulcavallaro.com/blog/optimizing-function-placement-with-call-chain-clustering/ - if it\u0027s not the one you were using please let me know). IIUC time is approximated by execution count while `density` is defined as `time / size` but the builtin sizes are not available to this script.\n\nUsing `block_counts[builtin][0]` as a builtin count - SGTM!",
+      "parentUuid": "ae6aac92_8d4c6a70",
       "range": {
         "startLine": 191,
         "startChar": 4,

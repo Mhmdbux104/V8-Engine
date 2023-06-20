@@ -16,6 +16,40 @@
       "message": "Thank you for review, this CL was updaed, PTAL!",
       "revId": "17304961e8fdf9457443c5dbf196ffca968824d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3fb0063_f8042e4d",
+        "filename": "src/snapshot/sort-builtins.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-20T13:20:43Z",
+      "side": 1,
+      "message": "Please define it as\n```\nstruct BuiltinDensity {\n  uint32_t density_;\n  i::Builtin builtin_;\n}\n```",
+      "revId": "17304961e8fdf9457443c5dbf196ffca968824d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e9f7a46_10488229",
+        "filename": "src/snapshot/sort-builtins.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-20T13:20:43Z",
+      "side": 1,
+      "message": "Ditto:\n```\nstruct ClusterDensity {\n  uint32_t density_;\n  uint32_t cluster_id_;\n};\n```",
+      "revId": "17304961e8fdf9457443c5dbf196ffca968824d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
