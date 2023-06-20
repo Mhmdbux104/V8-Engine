@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcaf2658_b01bd5d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-20T11:44:04Z",
+      "side": 1,
+      "message": "Thank you for review, this CL was updaed, PTAL!",
+      "revId": "17304961e8fdf9457443c5dbf196ffca968824d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -300,6 +300,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db12f3c9_e2d1cd5b",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3832,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-20T11:44:04Z",
+      "side": 1,
+      "message": "1) I got your point, an idea comes to mind, we could mark the interesting block when we build v8 with `v8_enable_builtins_profiling` flag, and when we are serializing execution count we could also save the block with `interesting` flag in the raw profiling file, then we could filter them in `get_hint.py`. How do you think of this?\n2) Will do later.",
+      "parentUuid": "80e8ef79_446f5782",
+      "revId": "764d91687a4aefd4ae08c671ce0b6e8bbcb5d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a65e71d6_71c035b3",
         "filename": "src/snapshot/embedded/embedded-data.cc",
         "patchSetId": 25

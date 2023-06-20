@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "754fdea8_c3329113",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-20T11:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54cf8ec9_2e8d182e",
+      "range": {
+        "startLine": 259,
+        "startChar": 68,
+        "endLine": 259,
+        "endChar": 73
+      },
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71718d4c_82237bd2",
@@ -71,6 +95,24 @@
       "writtenOn": "2023-06-19T15:02:07Z",
       "side": 1,
       "message": "Nit: Please put it after `BuiltinLookupEntry()` and inline it here.",
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d2be53_1d0385ca",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-20T11:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71718d4c_82237bd2",
       "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +136,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "288098d3_8c560bd1",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-20T11:44:04Z",
+      "side": 1,
+      "message": "Sorry...I\u0027m not very clear about you mean here.\nDid you mean we should introcduce some local variable to temporary store the `density` and `size`, like:\n```\nint density_1 \u003d this-\u003edensity_;\nint size_1 \u003d this-\u003esize_;\nint density_2 \u003d other-\u003edensity_;\nint size_1 \u003d other-\u003esize_;\nthis-\u003edensity \u003d (density_1 * size_1 + density_2 * size_2) / (size_1 + size_2);\n```\n\nIs my understand correct?",
+      "parentUuid": "af42d5a5_1136864e",
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7b9d542_c2df8cc0",
         "filename": "src/snapshot/sort-builtins.cc",
         "patchSetId": 26
@@ -105,6 +165,30 @@
       "writtenOn": "2023-06-19T15:02:07Z",
       "side": 1,
       "message": "Please define a struct with meaningful names instead of using std::pair to make the code more readable.",
+      "range": {
+        "startLine": 60,
+        "startChar": 57,
+        "endLine": 60,
+        "endChar": 74
+      },
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b24a2791_37b78940",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-20T11:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7b9d542_c2df8cc0",
       "range": {
         "startLine": 60,
         "startChar": 57,
@@ -138,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd6599c_f088ec0f",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-20T11:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc3cc910_d101170e",
+      "range": {
+        "startLine": 119,
+        "startChar": 7,
+        "endLine": 119,
+        "endChar": 15
+      },
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d6e6528_a747a376",
@@ -151,6 +259,24 @@
       "writtenOn": "2023-06-19T15:02:07Z",
       "side": 1,
       "message": "IIUC according to the comment it\u0027s `time(c)`.",
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4187c52b_e8c97900",
+        "filename": "src/snapshot/sort-builtins.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-20T11:44:04Z",
+      "side": 1,
+      "message": "Please refer to the comment abot `normalized_count`, IIUC, the `time` you mentioned may equals to `density` * `size`?",
+      "parentUuid": "6d6e6528_a747a376",
       "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -172,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24b79b2c_e39464a3",
+        "filename": "tools/builtins-pgo/get_hints.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-20T11:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c31fa0f5_27dea62f",
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d09b8736_89cefa32",
@@ -185,6 +329,30 @@
       "writtenOn": "2023-06-19T15:02:07Z",
       "side": 1,
       "message": "Here and around: IIUC it\u0027s `normalized_count`, not the C3 density.",
+      "range": {
+        "startLine": 191,
+        "startChar": 4,
+        "endLine": 191,
+        "endChar": 22
+      },
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae6aac92_8d4c6a70",
+        "filename": "tools/builtins-pgo/get_hints.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-20T11:44:04Z",
+      "side": 1,
+      "message": "Yes, it\u0027s the `normalized_count`, but in our profiling we could just get the execution count of each builtin instead of the real execution time (which uesd to calculate density in LLVM C3).\nWe assume there is no very heavy loop inside builtin, hence we could think the `execution count` of block 0 is the `execution density` of a builtin.\nDue to this assumption, in the C3 for builtins, I call the `execution count` as `density`, if you think calling it `normalized_count` makes the semantic more clear, I will rename it later.",
+      "parentUuid": "d09b8736_89cefa32",
       "range": {
         "startLine": 191,
         "startChar": 4,
