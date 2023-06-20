@@ -104,6 +104,30 @@
       },
       "revId": "06aa5c49745e07f7f68d0aa5ad8a1415b6e1c708",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bab1ca5_a14b9e0c",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-06-20T10:51:17Z",
+      "side": 1,
+      "message": "which bounds do you mean, I.e. since we only have pc() we don\u0027t know the size that we\u0027re looking up, right?",
+      "parentUuid": "24728986_a2e9b1dc",
+      "range": {
+        "startLine": 289,
+        "startChar": 49,
+        "endLine": 289,
+        "endChar": 68
+      },
+      "revId": "06aa5c49745e07f7f68d0aa5ad8a1415b6e1c708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
