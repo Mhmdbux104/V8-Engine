@@ -63,6 +63,30 @@
       },
       "revId": "57c18d496d0e12c025c03357001927d066d6ac68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaf79253_76e694c6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3356,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-20T14:23:44Z",
+      "side": 1,
+      "message": "ah, that makes sense to me too -- and if you swap left and right, you don\u0027t need the NodeType::kUnknown check",
+      "parentUuid": "6f95f08f_2f6fbf99",
+      "range": {
+        "startLine": 3356,
+        "startChar": 14,
+        "endLine": 3356,
+        "endChar": 24
+      },
+      "revId": "57c18d496d0e12c025c03357001927d066d6ac68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
