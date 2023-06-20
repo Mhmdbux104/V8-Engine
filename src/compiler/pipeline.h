@@ -26,6 +26,7 @@ struct WasmInliningPosition;
 namespace wasm {
 struct CompilationEnv;
 struct WasmCompilationResult;
+class WasmFeatures;
 }  // namespace wasm
 
 namespace compiler {
@@ -53,7 +54,8 @@ class Pipeline : public AllStatic {
       OptimizedCompilationInfo* info, wasm::CompilationEnv* env,
       WasmCompilationData& compilation_data, MachineGraph* mcgraph,
       CallDescriptor* call_descriptor,
-      ZoneVector<WasmInliningPosition>* inlining_positions);
+      ZoneVector<WasmInliningPosition>* inlining_positions,
+      wasm::WasmFeatures* detected);
 
   // Run the pipeline on a machine graph and generate code.
   static wasm::WasmCompilationResult GenerateCodeForWasmNativeStub(
