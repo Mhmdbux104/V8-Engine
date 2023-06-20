@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b25e8b7_9bfc72a9",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-20T10:06:38Z",
+      "side": 0,
+      "message": "This does not happen anymore, since TestTypeof IR does not add any extra temp. The default temps cannot alias the input.",
+      "range": {
+        "startLine": 206,
+        "startChar": 1,
+        "endLine": 207,
+        "endChar": 53
+      },
+      "revId": "dd9a3974b3a45accdac7776ee28c4f1440d0d7f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86da0391_21076fcb",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3628,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-20T10:06:38Z",
+      "side": 0,
+      "message": "Result does not alias the input anymore. In any case, we don\u0027t need to add it as temp.",
+      "range": {
+        "startLine": 3623,
+        "startChar": 0,
+        "endLine": 3628,
+        "endChar": 0
+      },
+      "revId": "dd9a3974b3a45accdac7776ee28c4f1440d0d7f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
