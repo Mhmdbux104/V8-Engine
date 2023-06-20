@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af2630a3_b1ec7f96",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-20T09:11:43Z",
+      "side": 0,
+      "message": "I am assuming this was just moved.",
+      "range": {
+        "startLine": 788,
+        "startChar": 6,
+        "endLine": 788,
+        "endChar": 43
+      },
+      "revId": "eb0bfef770568b5d4d280d2da03886b8e114d732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

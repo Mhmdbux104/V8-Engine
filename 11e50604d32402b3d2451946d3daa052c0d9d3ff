@@ -46,6 +46,185 @@
       },
       "revId": "11e50604d32402b3d2451946d3daa052c0d9d3ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a89656d9_aa28ecb8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-20T09:11:43Z",
+      "side": 1,
+      "message": "The biggest consumer for OLD_SPACE memory is by far the Scavenger. Since that one is gone, what\u0027s left is:\n- pretenured memory\n- background allocations\n\nBoth should be rather minimal which is why I would be very surprised if this shows any impact at all.",
+      "parentUuid": "5b7d9ff4_71aa04e8",
+      "range": {
+        "startLine": 9,
+        "startChar": 64,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "11e50604d32402b3d2451946d3daa052c0d9d3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea8c7e8_0c9a11c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-20T09:11:43Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "11e50604d32402b3d2451946d3daa052c0d9d3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "040b2013_22dac0a9",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-20T09:11:43Z",
+      "side": 1,
+      "message": "DCHECK_EQ",
+      "range": {
+        "startLine": 508,
+        "startChar": 6,
+        "endLine": 508,
+        "endChar": 12
+      },
+      "revId": "11e50604d32402b3d2451946d3daa052c0d9d3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4debc38_8359418c",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-20T09:11:43Z",
+      "side": 1,
+      "message": "That branch can go right next to L522?",
+      "range": {
+        "startLine": 525,
+        "startChar": 14,
+        "endLine": 525,
+        "endChar": 25
+      },
+      "revId": "11e50604d32402b3d2451946d3daa052c0d9d3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "126c592d_a72dcd78",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-20T09:11:43Z",
+      "side": 1,
+      "message": "Page::cast()",
+      "range": {
+        "startLine": 526,
+        "startChar": 27,
+        "endLine": 526,
+        "endChar": 38
+      },
+      "revId": "11e50604d32402b3d2451946d3daa052c0d9d3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e31019f2_254feb17",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-20T09:11:43Z",
+      "side": 1,
+      "message": "`promoted_object_visitor !\u003d nullpptr` means \"sweeping promoted page\". How about we make this a bool and use the here and below.",
+      "range": {
+        "startLine": 823,
+        "startChar": 17,
+        "endLine": 823,
+        "endChar": 40
+      },
+      "revId": "11e50604d32402b3d2451946d3daa052c0d9d3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1054896d_1b5b865f",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-20T09:11:43Z",
+      "side": 1,
+      "message": "Let\u0027s name this `TryGetCodeObjectRegistry()`",
+      "range": {
+        "startLine": 827,
+        "startChar": 48,
+        "endLine": 827,
+        "endChar": 69
+      },
+      "revId": "11e50604d32402b3d2451946d3daa052c0d9d3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de6fbb6d_0e96b34b",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-20T09:11:43Z",
+      "side": 1,
+      "message": "That\u0027s the same block (DEBUG) that is on L1112 in the call?",
+      "range": {
+        "startLine": 1087,
+        "startChar": 4,
+        "endLine": 1087,
+        "endChar": 9
+      },
+      "revId": "11e50604d32402b3d2451946d3daa052c0d9d3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
