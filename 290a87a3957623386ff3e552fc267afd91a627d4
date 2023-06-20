@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c21518e_5a859a22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-20T07:12:48Z",
+      "side": 1,
+      "message": "Jakob, PTAL.\nTobias, please approve pipeline.{h, cc}.",
+      "revId": "290a87a3957623386ff3e552fc267afd91a627d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "570ecedc_4a3d25f5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-20T07:12:48Z",
+      "side": 1,
+      "message": "Please confirm that moving this here is fine.",
+      "range": {
+        "startLine": 1501,
+        "startChar": 6,
+        "endLine": 1503,
+        "endChar": 60
+      },
+      "revId": "290a87a3957623386ff3e552fc267afd91a627d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
