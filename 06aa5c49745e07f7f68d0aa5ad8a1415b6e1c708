@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a46054_1c6d6403",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-20T09:18:38Z",
+      "side": 1,
+      "message": "Nice simplification btw :)",
+      "revId": "06aa5c49745e07f7f68d0aa5ad8a1415b6e1c708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d33255eb_ea6f2cbb",
