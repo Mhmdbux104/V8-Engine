@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f44d8baa_fa36c262",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-20T12:39:35Z",
+      "side": 1,
+      "message": "lgtm, thanks for simplifying.",
+      "revId": "3f90af514e63a1d217b8f60ddb474e72431d69e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3cb39e1_ccf46bf7",
+        "filename": "test/debugger/debug/side-effect/debug-evaluate-no-side-effect-array-fill.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-20T12:39:35Z",
+      "side": 1,
+      "message": "Nit: 2023?",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3f90af514e63a1d217b8f60ddb474e72431d69e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
