@@ -1191,6 +1191,10 @@ void Code::CodeVerify(Isolate* isolate) {
     CHECK_EQ(istream.instruction_start(), instruction_start());
 #endif  // V8_COMPRESS_POINTERS && V8_SHORT_BUILTIN_CALLS
   }
+#if defined(V8_CODE_POINTER_SANDBOXING)
+  PtrComprCageBase cage_base(isolate);
+  CHECK_EQ(ReadCodeObjectField(cage_base, kInstructionStartOffset), *this);
+#endif
 }
 
 void InstructionStream::InstructionStreamVerify(Isolate* isolate) {

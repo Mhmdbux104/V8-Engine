@@ -76,6 +76,7 @@ class Code : public HeapObject {
   // on-heap InstructionStream object, or to the beginning of an embedded
   // builtin.
   DECL_GETTER(instruction_start, Address)
+  inline CodePointerHandle instruction_start_handle();
   DECL_PRIMITIVE_ACCESSORS(instruction_size, int)
   inline Address instruction_end() const;
 

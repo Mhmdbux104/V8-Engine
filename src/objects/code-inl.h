@@ -592,11 +592,17 @@ DEF_GETTER(Code, instruction_start, Address) {
 }
 
 void Code::init_instruction_start(Isolate* isolate, Address value) {
-  InitCodePointerField(kInstructionStartOffset, isolate, value);
+  InitCodePointerField(kInstructionStartOffset, isolate, *this, value);
 }
 
 void Code::set_instruction_start(Isolate* isolate, Address value) {
   WriteCodePointerField(kInstructionStartOffset, value);
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // Make sure that the self pointer in the code pointer table is consistent.
+  DCHECK_EQ(
+      ReadCodeObjectField(GetPtrComprCageBase(*this), kInstructionStartOffset),
+      *this);
+#endif
 }
 
 #ifdef V8_CODE_POINTER_SANDBOXING

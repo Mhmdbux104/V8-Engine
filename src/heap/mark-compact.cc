@@ -1455,6 +1455,15 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
   inline void VisitExternalPointer(HeapObject host, ExternalPointerSlot slot,
                                    ExternalPointerTag tag) final {}
 
+#ifdef V8_CODE_POINTER_SANDBOXING
+  inline void VisitCodePointerHandle(HeapObject host,
+                                     CodePointerHandle handle) final {
+    Tagged_t compressed =
+        V8HeapCompressionScheme::CompressObject(host.address());
+    GetProcessWideCodePointerTable()->SetCodeObject(handle, compressed);
+  }
+#endif
+
  protected:
   inline void RecordMigratedSlot(HeapObject host, MaybeObject value,
                                  Address slot) {

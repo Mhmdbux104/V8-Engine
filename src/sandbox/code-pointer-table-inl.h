@@ -13,8 +13,10 @@
 namespace v8 {
 namespace internal {
 
-void CodePointerTableEntry::MakeCodePointerEntry(Address entrypoint) {
+void CodePointerTableEntry::MakeCodePointerEntry(Tagged_t code,
+                                                 Address entrypoint) {
   entrypoint_.store(entrypoint, std::memory_order_relaxed);
+  code_.store(code, std::memory_order_relaxed);
 }
 
 Address CodePointerTableEntry::GetEntrypoint() const {
@@ -27,9 +29,20 @@ void CodePointerTableEntry::SetEntrypoint(Address value) {
   entrypoint_.store(value, std::memory_order_relaxed);
 }
 
+Tagged_t CodePointerTableEntry::GetCodeObject() const {
+  DCHECK(!IsFreelistEntry());
+  return code_.load(std::memory_order_relaxed);
+}
+
+void CodePointerTableEntry::SetCodeObject(Tagged_t value) {
+  DCHECK(!IsFreelistEntry());
+  code_.store(value, std::memory_order_relaxed);
+}
+
 void CodePointerTableEntry::MakeFreelistEntry(uint32_t next_entry_index) {
   Address value = kFreeEntryTag | next_entry_index;
   entrypoint_.store(value, std::memory_order_relaxed);
+  code_.store(kNullAddress, std::memory_order_relaxed);
 }
 
 bool CodePointerTableEntry::IsFreelistEntry() const {
@@ -58,17 +71,28 @@ Address CodePointerTable::Get(CodePointerHandle handle) const {
   return at(index).GetEntrypoint();
 }
 
+Tagged_t CodePointerTable::GetCodeObject(CodePointerHandle handle) const {
+  uint32_t index = HandleToIndex(handle);
+  return at(index).GetCodeObject();
+}
+
 void CodePointerTable::Set(CodePointerHandle handle, Address value) {
   DCHECK_NE(kNullCodePointerHandle, handle);
   uint32_t index = HandleToIndex(handle);
   at(index).SetEntrypoint(value);
 }
 
+void CodePointerTable::SetCodeObject(CodePointerHandle handle, Tagged_t value) {
+  DCHECK_NE(kNullCodePointerHandle, handle);
+  uint32_t index = HandleToIndex(handle);
+  at(index).SetCodeObject(value);
+}
+
 CodePointerHandle CodePointerTable::AllocateAndInitializeEntry(
-    Space* space, Address entrypoint) {
+    Space* space, Tagged_t code, Address entrypoint) {
   DCHECK(space->BelongsTo(this));
   uint32_t index = AllocateEntry(space);
-  at(index).MakeCodePointerEntry(entrypoint);
+  at(index).MakeCodePointerEntry(code, entrypoint);
   // Until we have write barriers for code pointer table entries we need to mark
   // the entries as alive when they are allocated.
   at(index).Mark();
