@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f76cfbd_1a52e3e1",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-20T09:40:29Z",
+      "side": 1,
+      "message": "`uint8_t` would mean we\u0027d have to change the `\u003c\u003d` in the static_assert to `\u003c`, so that the check below still works. Given that the addition nayways returns a (signed) int, we don\u0027t need to truncate here and can limit it to the assignment below.",
+      "range": {
+        "startLine": 715,
+        "startChar": 6,
+        "endLine": 715,
+        "endChar": 14
+      },
+      "revId": "95dafe54110ad32c7a9f7a889b64541471016f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
