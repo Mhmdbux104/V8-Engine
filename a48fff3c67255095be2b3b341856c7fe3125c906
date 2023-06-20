@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aa87b57_1d1ad3af",
+        "filename": "test/mjsunit/harmony/map-groupby.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-06-20T11:42:32Z",
+      "side": 1,
+      "message": "Maybe sprinkle some `%HeapObjectVerify(results);` for the map results.",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "a48fff3c67255095be2b3b341856c7fe3125c906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "911035bf_8a265585",
+        "filename": "test/mjsunit/harmony/map-groupby.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-06-20T11:42:32Z",
+      "side": 1,
+      "message": "Here and others, maybe: `assertInstanceof(result, Map);`",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 12
+      },
+      "revId": "a48fff3c67255095be2b3b341856c7fe3125c906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
