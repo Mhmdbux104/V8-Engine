@@ -489,6 +489,16 @@ enum class NodeType : uint16_t {
 #undef DEFINE_NODE_TYPE
 };
 
+inline bool NodeTypeExists(NodeType t) {
+#define CASE(Name, _) case NodeType::k##Name:
+  switch (t) {
+    NODE_TYPE_LIST(CASE)
+    return true;
+  }
+#undef CASE
+  return false;
+}
+
 inline NodeType CombineType(NodeType left, NodeType right) {
   return static_cast<NodeType>(static_cast<int>(left) |
                                static_cast<int>(right));
