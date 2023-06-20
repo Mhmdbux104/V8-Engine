@@ -599,6 +599,12 @@ void Code::set_instruction_start(Isolate* isolate, Address value) {
   WriteCodePointerField(kInstructionStartOffset, value);
 }
 
+#ifdef V8_CODE_POINTER_SANDBOXING
+CodePointerHandle Code::code_pointer_table_entry() {
+  return ReadField<CodePointerHandle>(kInstructionStartOffset);
+}
+#endif  // V8_CODE_POINTER_SANDBOXING
+
 void Code::SetInstructionStreamAndInstructionStart(Isolate* isolate_for_sandbox,
                                                    InstructionStream code,
                                                    WriteBarrierMode mode) {

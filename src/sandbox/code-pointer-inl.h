@@ -7,6 +7,7 @@
 
 #include "include/v8-internal.h"
 #include "src/base/atomic-utils.h"
+#include "src/common/ptr-compr-inl.h"
 #include "src/execution/isolate.h"
 #include "src/sandbox/code-pointer-table-inl.h"
 #include "src/sandbox/code-pointer.h"
@@ -15,7 +16,7 @@ namespace v8 {
 namespace internal {
 
 V8_INLINE void InitCodePointerField(Address field_address, Isolate* isolate,
-                                    Address value) {
+                                    Address entrypoint) {
 #ifdef V8_CODE_POINTER_SANDBOXING
   CodePointerTable::Space* space =
       ReadOnlyHeap::Contains(field_address)
@@ -23,14 +24,14 @@ V8_INLINE void InitCodePointerField(Address field_address, Isolate* isolate,
           : isolate->heap()->code_pointer_space();
   CodePointerHandle handle =
       GetProcessWideCodePointerTable()->AllocateAndInitializeEntry(space,
-                                                                   value);
+                                                                   entrypoint);
   // Use a Release_Store to ensure that the store of the pointer into the
   // table is not reordered after the store of the handle. Otherwise, other
   // threads may access an uninitialized table entry and crash.
   auto location = reinterpret_cast<ExternalPointerHandle*>(field_address);
   base::AsAtomic32::Release_Store(location, handle);
 #else
-  WriteCodePointerField(field_address, value);
+  WriteCodePointerField(field_address, entrypoint);
 #endif  // V8_CODE_POINTER_SANDBOXING
 }
 

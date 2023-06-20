@@ -898,6 +898,15 @@ void MacroAssembler::ReplaceClosureCodeWithOptimizedCode(
   AssertCode(optimized_code);
   StoreTaggedField(FieldOperand(closure, JSFunction::kCodeOffset),
                    optimized_code);
+
+#ifdef V8_CODE_POINTER_SANDBOXING
+  LoadTaggedField(scratch1,
+                  FieldOperand(optimized_code, Code::kInstructionStartOffset));
+  StoreTaggedField(
+      FieldOperand(closure, JSFunction::kCachedCodePointerTableEntryOffset),
+      scratch1);
+#endif  // V8_CODE_POINTER_SANDBOXING
+
   // Write barrier clobbers scratch1 below.
   Register value = scratch1;
   movq(value, optimized_code);
@@ -3159,6 +3168,20 @@ void MacroAssembler::InvokeFunctionCode(Register function, Register new_target,
   // allow recompilation to take effect without changing any of the
   // call sites.
   static_assert(kJavaScriptCallCodeStartRegister == rcx, "ABI mismatch");
+#ifdef V8_CODE_POINTER_SANDBOXING
+  LoadCodePointerField(
+      rcx,
+      FieldOperand(function, JSFunction::kCachedCodePointerTableEntryOffset),
+      kScratchRegister);
+  switch (type) {
+    case InvokeType::kCall:
+      call(rcx);
+      break;
+    case InvokeType::kJump:
+      jmp(rcx);
+      break;
+  }
+#else
   LoadTaggedField(rcx, FieldOperand(function, JSFunction::kCodeOffset));
   switch (type) {
     case InvokeType::kCall:
@@ -3168,6 +3191,7 @@ void MacroAssembler::InvokeFunctionCode(Register function, Register new_target,
       JumpCodeObject(rcx);
       break;
   }
+#endif
   jmp(&done, Label::kNear);
 
   // Deferred debug hook.
