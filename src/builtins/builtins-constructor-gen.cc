@@ -246,7 +246,7 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
     BIND(&done);
   }
 
-  static_assert(JSFunction::kSizeWithoutPrototype == 7 * kTaggedSize);
+  static_assert(JSFunction::kSizeWithoutPrototype == 8 * kTaggedSize);
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kFeedbackCellOffset,
                                  feedback_cell);
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kSharedFunctionInfoOffset,
@@ -254,6 +254,12 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kContextOffset, context);
   TNode<Code> lazy_builtin = HeapConstant(BUILTIN_CODE(isolate(), CompileLazy));
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kCodeOffset, lazy_builtin);
+#ifdef V8_CODE_POINTER_SANDBOXING
+  TNode<Uint32T> entry_point_handle =
+      LoadObjectField<Uint32T>(lazy_builtin, Code::kInstructionStartOffset);
+  StoreObjectFieldNoWriteBarrier(result, JSFunction::kCodeEntryPointOffset,
+                                 entry_point_handle);
+#endif
   Return(result);
 }
 

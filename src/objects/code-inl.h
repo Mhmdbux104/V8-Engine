@@ -599,6 +599,10 @@ void Code::set_instruction_start(Isolate* isolate, Address value) {
   WriteCodePointerField(kInstructionStartOffset, value);
 }
 
+CodePointerHandle Code::instruction_start_handle() {
+  return ReadField<CodePointerHandle>(kInstructionStartOffset);
+}
+
 void Code::SetInstructionStreamAndInstructionStart(Isolate* isolate_for_sandbox,
                                                    InstructionStream code,
                                                    WriteBarrierMode mode) {

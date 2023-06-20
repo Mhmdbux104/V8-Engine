@@ -773,7 +773,7 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   // CodePointer field accessors.
   //
   inline void InitCodePointerField(size_t offset, Isolate* isolate,
-                                   Address value);
+                                   Address entrypoint);
   inline Address ReadCodePointerField(size_t offset) const;
   inline void WriteCodePointerField(size_t offset, Address value);
 

@@ -89,6 +89,14 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   // Provides access to JSFunction::context() field.
   static FieldAccess ForJSFunctionContext();
 
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // Provides access to JSFunction::code_entry() CodePointer field.
+  static FieldAccess ForJSFunctionCodeEntry();
+
+  // Provides access to Code::instruction_start() CodePointer field.
+  static FieldAccess ForCodeInstructionStart();
+#endif
+
   // Provides access to JSFunction::shared() field.
   static FieldAccess ForJSFunctionSharedFunctionInfo();
 

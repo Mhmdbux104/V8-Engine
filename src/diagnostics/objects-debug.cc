@@ -941,7 +941,7 @@ void JSFunction::JSFunctionVerify(Isolate* isolate) {
   // This assertion exists to encourage updating this verification function if
   // new fields are added in the Torque class layout definition.
   static_assert(JSFunction::TorqueGeneratedClass::kHeaderSize ==
-                8 * kTaggedSize);
+                9 * kTaggedSize);
 
   JSFunctionOrBoundFunctionOrWrappedFunctionVerify(isolate);
   CHECK(IsJSFunction());
@@ -957,6 +957,12 @@ void JSFunction::JSFunctionVerify(Isolate* isolate) {
   Handle<JSFunction> function(*this, isolate);
   LookupIterator it(isolate, function, isolate->factory()->prototype_string(),
                     LookupIterator::OWN_SKIP_INTERCEPTOR);
+#ifdef V8_CODE_POINTER_SANDBOXING
+  PtrComprCageBase cage_base(isolate);
+  uint32_t cached_handle = ReadField<uint32_t>(kCodeEntryPointOffset);
+  uint32_t expected_handle = code(isolate).instruction_start_handle();
+  CHECK_EQ(cached_handle, expected_handle);
+#endif
   if (has_prototype_slot()) {
     VerifyObjectField(isolate, kPrototypeOrInitialMapOffset);
   }
