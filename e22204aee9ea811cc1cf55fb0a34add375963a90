@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85b4f53_06149efb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-20T06:53:24Z",
+      "side": 1,
+      "message": "I think the only viable option is 1) right now given our constraints that objects can stay in the young gen for \u003e1 cycle. (This is why I asked initially.)",
+      "parentUuid": "7b71bd76_77645762",
+      "range": {
+        "startLine": 20,
+        "startChar": 43,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "e22204aee9ea811cc1cf55fb0a34add375963a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5903364d_da4b20c0",
