@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a26f1f4f_49ad1eeb",
+        "filename": "src/compiler/pipeline.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-06-20T11:18:56Z",
+      "side": 1,
+      "message": "Oh, I see. That\u0027s pretty non-obvious, thanks for adding a comment.",
+      "parentUuid": "94320db9_c50b0170",
+      "revId": "beb220bbf30c74be2f97bc92b73e70ebd70d1717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edd957ac_203e8f97",
