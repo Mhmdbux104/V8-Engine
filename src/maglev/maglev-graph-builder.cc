@@ -3340,6 +3340,10 @@ class KnownMapsMerger {
   void IntersectWithKnownNodeAspects(
       ValueNode* object, const KnownNodeAspects& known_node_aspects) {
     auto it = known_node_aspects.possible_maps.find(object);
+    auto node_info = known_node_aspects.node_infos.find(object);
+    NodeType type = node_info != known_node_aspects.node_infos.end()
+                        ? node_info->second.type
+                        : NodeType::kUnknown;
     if (it != known_node_aspects.possible_maps.end()) {
       // TODO(v8:7700): Make intersection non-quadratic.
       for (compiler::MapRef possible_map : it->second.possible_maps) {
@@ -3347,7 +3351,11 @@ class KnownMapsMerger {
                       possible_map) != requested_maps_.end()) {
           // No need to add dependencies, we already have them for all known
           // possible maps.
-          InsertMap(possible_map);
+          // Filter maps which are impossible given the type.
+          if (type == NodeType::kUnknown ||
+              NodeTypeIs(type, StaticTypeForMap(possible_map))) {
+            InsertMap(possible_map);
+          }
         } else {
           known_maps_are_subset_of_requested_maps_ = false;
         }
