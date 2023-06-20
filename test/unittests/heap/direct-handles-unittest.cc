@@ -18,5 +18,19 @@ TEST_F(DirectHandlesTest, CreateDirectHandleFromLocal) {
   CHECK_EQ(*direct, *handle);
 }
 
+<<<<<<< PATCH SET (0e1d27 [handles] Add API for DirectHandle<T> to Local<T>)
+TEST_F(DirectHandlesTest, CreateLocalFromDirectHandle) {
+  i::DirectHandle<i::String> direct =
+      i_isolate()->factory()->NewStringFromAsciiChecked("foo");
+  i::Handle<i::String> handle(*direct, i_isolate());
+
+  Local<String> l1 = Utils::ToLocal(direct, i_isolate());
+  Local<String> l2 = Utils::ToLocal(handle);
+
+  CHECK_EQ(l1, l2);
+}
+
+=======
+>>>>>>> BASE      (04036e [handles] Add API for creating DirectHandle from Local)
 }  // namespace
 }  // namespace v8
