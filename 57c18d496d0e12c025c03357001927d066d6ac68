@@ -39,6 +39,30 @@
       },
       "revId": "57c18d496d0e12c025c03357001927d066d6ac68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f95f08f_2f6fbf99",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3356,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-06-20T13:52:56Z",
+      "side": 1,
+      "message": "I don\u0027t think this is correct.\n\nFor a counterexample, say the object has type Smi and the map is type Bool. Then, the intersection is NumOrBool, but still the bool map can never represent a smi, so we should discard it.\n\nNodeTypes form a lattice (because they are closed under intersection), ie. it\u0027s a subtype relation. Imho we really want to check if `MapType \u003c: ObjectType` here. Which means, I think I actually mixed up left and right.",
+      "parentUuid": "33c24b46_a1cde01c",
+      "range": {
+        "startLine": 3356,
+        "startChar": 14,
+        "endLine": 3356,
+        "endChar": 24
+      },
+      "revId": "57c18d496d0e12c025c03357001927d066d6ac68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
