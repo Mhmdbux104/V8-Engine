@@ -1477,8 +1477,6 @@ CompilationExecutionResult ExecuteCompilationUnits(
   CompilationUnitQueues::Queue* queue;
   base::Optional<WasmCompilationUnit> unit;
 
-  WasmFeatures detected_features = WasmFeatures::None();
-
   // Preparation (synchronized): Initialize the fields above and get the first
   // compilation unit.
   {
@@ -1500,6 +1498,9 @@ CompilationExecutionResult ExecuteCompilationUnits(
     const char* event_name = GetCompilationEventName(unit.value(), env.value());
     TRACE_EVENT0("v8.wasm", event_name);
     while (unit->tier() == current_tier) {
+      // Track detected functions in a per-function basis before collecting them
+      // with {OnCompilationStopped}.
+      WasmFeatures detected_features = WasmFeatures::None();
       // (asynchronous): Execute the compilation.
       WasmCompilationResult result = unit->ExecuteCompilation(
           &env.value(), wire_bytes.get(), counters, &detected_features);
@@ -1516,6 +1517,9 @@ CompilationExecutionResult ExecuteCompilationUnits(
         return kNoMoreUnits;
       }
 
+      compile_scope.compilation_state()->OnCompilationStopped(
+          detected_features);
+
       if (!unit->for_debugging() && result.result_tier != current_tier) {
         compile_scope.native_module()->AddLiftoffBailout();
       }
@@ -1530,8 +1534,6 @@ CompilationExecutionResult ExecuteCompilationUnits(
         results_to_publish.clear();
         compile_scope.compilation_state()->SchedulePublishCompilationResults(
             std::move(unpublished_code), tier);
-        compile_scope.compilation_state()->OnCompilationStopped(
-            detected_features);
         return yield ? kYield : kNoMoreUnits;
       }
 
