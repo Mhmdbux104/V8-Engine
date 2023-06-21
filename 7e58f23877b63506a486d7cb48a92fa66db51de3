@@ -268,6 +268,24 @@
       "parentUuid": "4b588898_cacf5f86",
       "revId": "7e58f23877b63506a486d7cb48a92fa66db51de3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "673d800d_ed094c0e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10627,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-21T09:04:17Z",
+      "side": 1,
+      "message": "Let me take over your CL from here then since most of the changes are not necessary if we fix the `ObjectToString` builtin.",
+      "parentUuid": "ba0a41a4_d63c7282",
+      "revId": "7e58f23877b63506a486d7cb48a92fa66db51de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
