@@ -53,7 +53,8 @@ class JSInliner final : public AdvancedReducer {
   void InlineWasmFunction(Node* call, Node* inlinee_start, Node* inlinee_end,
                           Node* frame_state,
                           SharedFunctionInfoRef shared_fct_info,
-                          int argument_count, Node* context);
+                          int argument_count, Node* context,
+                          const wasm::FunctionSig* sig);
 #endif  // V8_ENABLE_WEBASSEMBLY
 
  private:

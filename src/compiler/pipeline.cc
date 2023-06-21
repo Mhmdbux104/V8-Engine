@@ -1795,6 +1795,29 @@ void EliminateLoopExits(std::vector<compiler::WasmLoopInfo>* loop_infos) {
     }
   }
 }
+
+void LowerInt64(const wasm::FunctionSig* sig, MachineGraph* mcgraph,
+                SimplifiedOperatorBuilder* simplified, PipelineImpl& pipeline) {
+  if (mcgraph->machine()->Is64()) return;
+
+  Signature<MachineRepresentation>* signature = nullptr;
+  if (sig != nullptr) {
+    Signature<MachineRepresentation>::Builder builder(
+        mcgraph->zone(), sig->return_count(), sig->parameter_count());
+    for (auto ret : sig->returns()) {
+      builder.AddReturn(ret.machine_representation());
+    }
+    for (auto param : sig->parameters()) {
+      builder.AddParam(param.machine_representation());
+    }
+    signature = builder.Build();
+  }
+
+  Int64Lowering r(mcgraph->graph(), mcgraph->machine(), mcgraph->common(),
+                  simplified, mcgraph->zone(), signature);
+  r.LowerGraph();
+  pipeline.RunPrintAndVerify("V8.Int64Lowering", true);
+}
 }  // namespace
 
 struct WasmLoopUnrollingPhase {
@@ -2996,6 +3019,8 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
       }
       Run<JSWasmLoweringPhase>();
       RunPrintAndVerify(JSWasmLoweringPhase::phase_name(), true);
+
+      LowerInt64(nullptr, data->jsgraph(), data->simplified(), *this);
     }
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -3457,26 +3482,6 @@ wasm::WasmCompilationResult Pipeline::GenerateCodeForWasmNativeStub(
 }
 
 namespace {
-
-void LowerInt64(const wasm::FunctionSig* sig, MachineGraph* mcgraph,
-                SimplifiedOperatorBuilder* simplified, PipelineImpl& pipeline) {
-  if (mcgraph->machine()->Is64()) return;
-
-  Signature<MachineRepresentation>::Builder builder(
-      mcgraph->zone(), sig->return_count(), sig->parameter_count());
-  for (auto ret : sig->returns()) {
-    builder.AddReturn(ret.machine_representation());
-  }
-  for (auto param : sig->parameters()) {
-    builder.AddParam(param.machine_representation());
-  }
-  Signature<MachineRepresentation>* signature = builder.Build();
-
-  Int64Lowering r(mcgraph->graph(), mcgraph->machine(), mcgraph->common(),
-                  simplified, mcgraph->zone(), signature);
-  r.LowerGraph();
-  pipeline.RunPrintAndVerify("V8.Int64Lowering", true);
-}
 
 base::OwnedVector<uint8_t> SerializeInliningPositions(
     const ZoneVector<WasmInliningPosition>& positions) {

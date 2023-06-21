@@ -22,6 +22,7 @@
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/compiler/wasm-compiler.h"
+#include "src/wasm/graph-builder-interface.h"
 #include "src/wasm/names-provider.h"
 #include "src/wasm/string-builder.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -442,24 +443,70 @@ JSInliner::WasmInlineResult JSInliner::TryWasmInlining(
     return {};
   }
 
+  const wasm::WasmFunction& inlinee = wasm_module_->functions[fct_index];
+  // TODO(mliedtke): What would be a proper maximum size?
+  const uint32_t kMaxWasmInlineeSize = 40;
+  if (inlinee.code.length() > kMaxWasmInlineeSize) {
+    TRACE("- not inlining: function body is larger than max inlinee size ("
+          << inlinee.code.length() << " > " << kMaxWasmInlineeSize << ")");
+    return {};
+  }
+  if (inlinee.imported) {
+    TRACE("- not inlining: function is imported");
+    return {};
+  }
+
   const wasm::FunctionSig* sig = wasm_call_params.signature();
-  Graph::SubgraphScope graph_scope(graph());
-  WasmGraphBuilder builder(nullptr, zone(), jsgraph(), sig, source_positions_,
-                           WasmGraphBuilder::kNoSpecialParameterMode, isolate(),
-                           native_module->enabled_features());
+  if (sig->return_count() > 1) {
+    TRACE("- not inlining: wasm inlining with multi-return is not supported");
+    return {};
+  }
+
+  auto features = wasm::WasmFeatures::All();  // FIXME
+  wasm::CompilationEnv env(
+      wasm_module_, wasm::RuntimeExceptionSupport::kRuntimeExceptionSupport,
+      features, wasm::kNoDynamicTiering);
+  WasmGraphBuilder builder(&env, graph()->zone(), jsgraph(), sig,
+                           source_positions_, WasmGraphBuilder::kInstanceMode,
+                           isolate(), native_module->enabled_features());
+  int inlining_id = static_cast<int>(info_->inlined_functions().size());
+  builder.set_inlining_id(inlining_id);
+
   SourcePosition call_pos = source_positions_->GetSourcePosition(call_node);
   // Calculate hypothetical inlining id, so if we can't inline, we do not add
   // the wasm function to the list of inlined functions.
-  int inlining_id = static_cast<int>(info_->inlined_functions().size());
-  bool can_inline_body =
-      builder.TryWasmInlining(fct_index, native_module, inlining_id);
+  bool can_inline_body = true;
+
+  wasm::WasmFeatures detected;
+  std::vector<WasmLoopInfo> inlinee_loop_infos;
+  wasm::DanglingExceptions dangling_exceptions;
+
+  base::Vector<const uint8_t> bytes(native_module->wire_bytes().SubVector(
+      inlinee.code.offset(), inlinee.code.end_offset()));
+  const wasm::FunctionBody inlinee_body(inlinee.sig, inlinee.code.offset(),
+                                        bytes.begin(), bytes.end());
+
+  wasm::AssumptionsJournal assumptions;
+  Node* start;
+  Node* end;
+  {
+    Graph::SubgraphScope graph_scope(graph());
+    wasm::BuildTFGraph(graph()->zone()->allocator(), features, wasm_module_,
+                       &builder, &detected, inlinee_body, &inlinee_loop_infos,
+                       &dangling_exceptions, node_origins_, fct_index,
+                       &assumptions, wasm::kInlinedNonHandledCall);
+    start = graph()->start();
+    end = graph()->end();
+  }
+
   if (can_inline_body) {
     int actual_id =
         info_->AddInlinedFunction(wasm_call_params.shared_fct_info().object(),
                                   Handle<BytecodeArray>(), call_pos);
     CHECK_EQ(inlining_id, actual_id);
+    TRACE("- inlining");
   }
-  return {can_inline_body, graph()->start(), graph()->end()};
+  return {can_inline_body, start, end};
 }
 
 Reduction JSInliner::ReduceJSWasmCall(Node* node) {
@@ -568,7 +615,7 @@ Reduction JSInliner::ReduceJSWasmCall(Node* node) {
     InlineWasmFunction(wasm_fct_call, inline_result.body_start,
                        inline_result.body_end, call_node.frame_state(),
                        wasm_call_params.shared_fct_info(),
-                       call_node.ArgumentCount(), context);
+                       call_node.ArgumentCount(), context, sig);
   }
   return r;
 }
@@ -576,7 +623,8 @@ Reduction JSInliner::ReduceJSWasmCall(Node* node) {
 void JSInliner::InlineWasmFunction(Node* call, Node* inlinee_start,
                                    Node* inlinee_end, Node* frame_state,
                                    SharedFunctionInfoRef shared_fct_info,
-                                   int argument_count, Node* context) {
+                                   int argument_count, Node* context,
+                                   const wasm::FunctionSig* sig) {
   // TODO(14034): This is very similar to what is done for wasm inlining inside
   // another wasm function. Can we reuse some of its code?
   // 1) Rewire function entry.
@@ -625,10 +673,70 @@ void JSInliner::InlineWasmFunction(Node* call, Node* inlinee_start,
   }
 
   // 2) Handle all graph terminators for the callee.
-  // Special case here: There is only one call terminator.
-  DCHECK_EQ(inlinee_end->inputs().count(), 1);
-  Node* terminator = *inlinee_end->inputs().begin();
-  DCHECK_EQ(terminator->opcode(), IrOpcode::kReturn);
+  NodeVector return_nodes(zone());
+  for (Node* const input : inlinee_end->inputs()) {
+    DCHECK(IrOpcode::IsGraphTerminator(input->opcode()));
+    switch (input->opcode()) {
+      case IrOpcode::kReturn:
+        // Returns are collected to be rewired into the caller graph later.
+        return_nodes.push_back(input);
+        break;
+      case IrOpcode::kDeoptimize:
+      case IrOpcode::kTerminate:
+      case IrOpcode::kThrow:
+        NodeProperties::MergeControlToEnd(graph(), common(), input);
+        Revisit(graph()->end());
+        break;
+      case IrOpcode::kTailCall: {
+        // A tail call in the callee inlined in a regular call in the caller has
+        // to be transformed into a regular call, and then returned from the
+        // inlinee. It will then be handled like any other return.
+        auto descriptor = CallDescriptorOf(input->op());
+        NodeProperties::ChangeOp(input, common()->Call(descriptor));
+
+        DCHECK_GT(input->op()->EffectOutputCount(), 0);
+        DCHECK_GT(input->op()->ControlOutputCount(), 0);
+        Node* effect = input;
+        Node* control = input;
+
+        int return_arity = static_cast<int>(sig->return_count());
+        NodeVector return_inputs(zone());
+        // The first input of a return node is always the 0 constant.
+        return_inputs.push_back(graph()->NewNode(common()->Int32Constant(0)));
+        if (return_arity == 1) {
+          // Tail calls are untyped; we have to type the node here.
+          // TODO(manoskouk): Try to compute a more precise type from the callee
+          // node.
+          NodeProperties::SetType(
+              input,
+              Type::Wasm(sig->GetReturn(0), wasm_module_, graph()->zone()));
+          return_inputs.push_back(input);
+        } else if (return_arity > 1) {
+          for (int i = 0; i < return_arity; i++) {
+            Node* ith_projection =
+                graph()->NewNode(common()->Projection(i), input, control);
+            // Similarly here we have to type the call's projections.
+            NodeProperties::SetType(
+                ith_projection,
+                Type::Wasm(sig->GetReturn(i), wasm_module_, graph()->zone()));
+            return_inputs.push_back(ith_projection);
+          }
+        }
+
+        // Add effect and control inputs.
+        return_inputs.push_back(effect);
+        return_inputs.push_back(control);
+
+        Node* ret = graph()->NewNode(common()->Return(return_arity),
+                                     static_cast<int>(return_inputs.size()),
+                                     return_inputs.data());
+        return_nodes.push_back(ret);
+        break;
+      }
+      default:
+        UNREACHABLE();
+    }
+  }
   inlinee_end->Kill();
 
   // 3) Rewire unhandled calls to the handler.
@@ -636,25 +744,79 @@ void JSInliner::InlineWasmFunction(Node* call, Node* inlinee_start,
   // as non-inlineable.
   DCHECK(!NodeProperties::IsExceptionalCall(call));
 
-  // 4) Handle return values.
-  int return_values = terminator->InputCount();
-  DCHECK_GE(return_values, 3);
-  DCHECK_LE(return_values, 4);
-  // Subtract effect, control and drop count.
-  int return_count = return_values - 3;
-  Node* effect_output = terminator->InputAt(return_count + 1);
-  Node* control_output = terminator->InputAt(return_count + 2);
-  for (Edge use_edge : call->use_edges()) {
-    if (NodeProperties::IsValueEdge(use_edge)) {
-      Node* use = use_edge.from();
-      // There is at most one value edge.
-      ReplaceWithValue(use, return_count == 1 ? terminator->InputAt(1)
-                                              : jsgraph()->UndefinedConstant());
+  if (return_nodes.size() > 0) {
+    /* 4) Collect all return site value, effect, and control inputs into phis
+     * and merges. */
+    int const return_count = static_cast<int>(return_nodes.size());
+    NodeVector controls(zone());
+    NodeVector effects(zone());
+    for (Node* const return_node : return_nodes) {
+      controls.push_back(NodeProperties::GetControlInput(return_node));
+      effects.push_back(NodeProperties::GetEffectInput(return_node));
     }
+    Node* control_output = graph()->NewNode(common()->Merge(return_count),
+                                            return_count, &controls.front());
+    effects.push_back(control_output);
+    Node* effect_output =
+        graph()->NewNode(common()->EffectPhi(return_count),
+                         static_cast<int>(effects.size()), &effects.front());
+
+    // The first input of a return node is discarded. This is because Wasm
+    // functions always return an additional 0 constant as a first return value.
+    DCHECK(
+        Int32Matcher(NodeProperties::GetValueInput(return_nodes[0], 0)).Is(0));
+    int const return_arity = return_nodes[0]->op()->ValueInputCount() - 1;
+    NodeVector values(zone());
+#if DEBUG
+    for (Node* const return_node : return_nodes) {
+      // 3 = effect, control, first 0 return value.
+      CHECK_EQ(return_arity, return_node->InputCount() - 3);
+    }
+#endif
+    for (int i = 0; i < return_arity; i++) {
+      NodeVector ith_values(zone());
+      for (Node* const return_node : return_nodes) {
+        Node* value = NodeProperties::GetValueInput(return_node, i + 1);
+        ith_values.push_back(value);
+      }
+      ith_values.push_back(control_output);
+      // Find the correct machine representation for the return values from the
+      // inlinee signature.
+      MachineRepresentation repr = sig->GetReturn(i).machine_representation();
+      Node* ith_value_output = graph()->NewNode(
+          common()->Phi(repr, return_count),
+          static_cast<int>(ith_values.size()), &ith_values.front());
+      values.push_back(ith_value_output);
+    }
+    for (Node* return_node : return_nodes) return_node->Kill();
+
+    if (return_arity == 0) {
+      // Void function, no value uses.
+      ReplaceWithValue(call, jsgraph_->Dead(), effect_output, control_output);
+    } else if (return_arity == 1) {
+      // One return value. Just replace value uses of the call node with it.
+      // Note: This will automatically detect and replace the IfSuccess node
+      // correctly.
+      ReplaceWithValue(call, values[0], effect_output, control_output);
+    } else {
+      // Multiple returns. We have to find the projections of the call node and
+      // replace them with the returned values.
+      for (Edge use_edge : call->use_edges()) {
+        if (NodeProperties::IsValueEdge(use_edge)) {
+          Node* use = use_edge.from();
+          DCHECK_EQ(use->opcode(), IrOpcode::kProjection);
+          ReplaceWithValue(use, values[ProjectionIndexOf(use->op())]);
+        }
+      }
+      // All value inputs are replaced by the above loop, so it is ok to use
+      // Dead() as a dummy for value replacement.
+      ReplaceWithValue(call, jsgraph_->Dead(), effect_output, control_output);
+    }
+  } else {
+    // The callee can never return. The call node and all its uses are dead.
+    ReplaceWithValue(call, jsgraph_->Dead(), jsgraph_->Dead(),
+                     jsgraph_->Dead());
   }
-  // All value inputs are replaced by the above loop, so it is ok to use
-  // Dead() as a dummy for value replacement.
-  ReplaceWithValue(call, jsgraph()->Dead(), effect_output, control_output);
 }
 
 #endif  // V8_ENABLE_WEBASSEMBLY

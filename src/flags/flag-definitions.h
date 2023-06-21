@@ -1304,6 +1304,8 @@ FOREACH_WASM_SHIPPED_FEATURE_FLAG(DECL_WASM_FLAG)
 #undef DECL_EXPERIMENTAL_WASM_FLAG
 
 DEFINE_IMPLICATION(experimental_wasm_gc, experimental_wasm_typed_funcref)
+// TODO(mliedtke): remove
+DEFINE_IMPLICATION(experimental_wasm_gc, experimental_wasm_js_inlining)
 
 DEFINE_IMPLICATION(experimental_wasm_stack_switching,
                    experimental_wasm_type_reflection)

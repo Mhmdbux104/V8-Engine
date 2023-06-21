@@ -34,7 +34,6 @@
 #include "src/compiler/wasm-call-descriptors.h"
 #include "src/compiler/wasm-compiler-definitions.h"
 #include "src/compiler/wasm-graph-assembler.h"
-#include "src/compiler/wasm-inlining-into-js.h"
 #include "src/execution/simulator-base.h"
 #include "src/heap/factory.h"
 #include "src/logging/counters.h"
@@ -152,7 +151,6 @@ WasmGraphBuilder::WasmGraphBuilder(
                                    V8_STATIC_ROOTS_BOOL
                                ? NullCheckStrategy::kTrapHandler
                                : NullCheckStrategy::kExplicitNullChecks) {
-  DCHECK_EQ(isolate == nullptr, parameter_mode_ != kNoSpecialParameterMode);
   DCHECK_IMPLIES(env && env->module &&
                      std::any_of(env->module->memories.begin(),
                                  env->module->memories.end(),
@@ -167,62 +165,6 @@ WasmGraphBuilder::WasmGraphBuilder(
 // Destructor define here where the definition of {WasmGraphAssembler} is
 // available.
 WasmGraphBuilder::~WasmGraphBuilder() = default;
-
-bool WasmGraphBuilder::TryWasmInlining(int fct_index,
-                                       wasm::NativeModule* native_module,
-                                       int inlining_id) {
-#define TRACE(x)                         \
-  do {                                   \
-    if (v8_flags.trace_turbo_inlining) { \
-      StdoutStream() << x << "\n";       \
-    }                                    \
-  } while (false)
-
-  DCHECK(v8_flags.experimental_wasm_js_inlining);
-  DCHECK(native_module->enabled_features().has_gc());
-  DCHECK(native_module->HasWireBytes());
-  const wasm::WasmModule* module = native_module->module();
-  const wasm::WasmFunction& inlinee = module->functions[fct_index];
-  // TODO(mliedtke): What would be a proper maximum size?
-  const uint32_t kMaxWasmInlineeSize = 30;
-  if (inlinee.code.length() > kMaxWasmInlineeSize) {
-    TRACE("- not inlining: function body is larger than max inlinee size ("
-          << inlinee.code.length() << " > " << kMaxWasmInlineeSize << ")");
-    return false;
-  }
-  if (inlinee.imported) {
-    TRACE("- not inlining: function is imported");
-    return false;
-  }
-  base::Vector<const uint8_t> bytes(native_module->wire_bytes().SubVector(
-      inlinee.code.offset(), inlinee.code.end_offset()));
-  const wasm::FunctionBody inlinee_body(inlinee.sig, inlinee.code.offset(),
-                                        bytes.begin(), bytes.end());
-  // If the inlinee was not validated before, do that now.
-  if (V8_UNLIKELY(!module->function_was_validated(fct_index))) {
-    wasm::WasmFeatures unused_detected_features;
-    if (ValidateFunctionBody(enabled_features_, module,
-                             &unused_detected_features, inlinee_body)
-            .failed()) {
-      // At this point we cannot easily raise a compilation error any more.
-      // Since this situation is highly unlikely though, we just ignore this
-      // inlinee and move on. The same validation error will be triggered
-      // again when actually compiling the invalid function.
-      TRACE("- not inlining: function body is invalid");
-      return false;
-    }
-    module->set_function_validated(fct_index);
-  }
-  bool result = WasmIntoJSInliner::TryInlining(
-      graph()->zone(), module, mcgraph_, inlinee_body, bytes,
-      source_position_table_, inlining_id);
-  TRACE((
-      result
-          ? "- inlining"
-          : "- not inlining: function body contains unsupported instructions"));
-  return result;
-#undef TRACE
-}
 
 void WasmGraphBuilder::Start(unsigned params) {
   Node* start = graph()->NewNode(mcgraph()->common()->Start(params));

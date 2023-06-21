@@ -351,9 +351,8 @@ void WasmInliner::InlineCall(Node* call, Node* callee_start, Node* callee_end,
           // Tail calls are untyped; we have to type the node here.
           // TODO(manoskouk): Try to compute a more precise type from the callee
           // node.
-          NodeProperties::SetType(
-              input, Type::Wasm({inlinee_sig->GetReturn(0), module()},
-                                graph()->zone()));
+          NodeProperties::SetType(input, Type::Wasm(inlinee_sig->GetReturn(0),
+                                                    module(), graph()->zone()));
           return_inputs.push_back(input);
         } else if (return_arity > 1) {
           for (int i = 0; i < return_arity; i++) {
@@ -361,9 +360,8 @@ void WasmInliner::InlineCall(Node* call, Node* callee_start, Node* callee_end,
                 graph()->NewNode(common()->Projection(i), input, control);
             // Similarly here we have to type the call's projections.
             NodeProperties::SetType(
-                ith_projection,
-                Type::Wasm({inlinee_sig->GetReturn(i), module()},
-                           graph()->zone()));
+                ith_projection, Type::Wasm(inlinee_sig->GetReturn(i), module(),
+                                           graph()->zone()));
             return_inputs.push_back(ith_projection);
           }
         }
