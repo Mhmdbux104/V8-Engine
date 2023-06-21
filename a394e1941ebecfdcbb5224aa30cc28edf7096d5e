@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474bf84f_b5211ad2",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-21T07:13:56Z",
+      "side": 1,
+      "message": "nit: we usually have an indent of 2 spaces and keep tests alph sorted where possible.",
+      "range": {
+        "startLine": 975,
+        "startChar": 0,
+        "endLine": 976,
+        "endChar": 38
+      },
+      "revId": "a394e1941ebecfdcbb5224aa30cc28edf7096d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
