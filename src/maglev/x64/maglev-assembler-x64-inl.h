@@ -514,6 +514,8 @@ inline void MaglevAssembler::StoreFloat64(MemOperand dst, DoubleRegister src) {
   Movsd(dst, src);
 }
 
+inline void MaglevAssembler::Clear(MemOperand dst) { movq(dst, Immediate(0)); }
+
 inline void MaglevAssembler::SignExtend32To64Bits(Register dst, Register src) {
   movsxlq(dst, src);
 }
