@@ -212,6 +212,11 @@ class CollectionsBuiltinsAssembler : public BaseCollectionsAssembler {
                                            CheckBounds::kDebugOnly);
   }
 
+  void DeleteFromSetTable(const TNode<Object> context,
+                          TNode<OrderedHashSet> table, TNode<Object> key,
+                          TVariable<Smi>* number_of_elements, Label* not_found,
+                          Label* deleted);
+
  protected:
   template <typename IteratorType>
   TNode<HeapObject> AllocateJSCollectionIterator(
