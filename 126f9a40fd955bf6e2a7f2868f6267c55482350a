@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "126f9a40fd955bf6e2a7f2868f6267c55482350a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c20a4af_18fada4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-21T08:36:51Z",
+      "side": 1,
+      "message": "lgtm with comment (pun intended)",
+      "revId": "126f9a40fd955bf6e2a7f2868f6267c55482350a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbfbec44_dc92c824",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3354,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-21T08:36:51Z",
+      "side": 1,
+      "message": "can you expand this comment based on the discussion in this code review? It\u0027s not immediately obvious why it\u0027s this way around so a longer comment would help.",
+      "range": {
+        "startLine": 3354,
+        "startChar": 68,
+        "endLine": 3354,
+        "endChar": 69
+      },
+      "revId": "126f9a40fd955bf6e2a7f2868f6267c55482350a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
