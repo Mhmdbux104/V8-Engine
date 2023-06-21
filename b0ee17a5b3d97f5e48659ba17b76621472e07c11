@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2edb57a2_63999c96",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-06-21T19:09:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25629575_f19a3dff",
+      "range": {
+        "startLine": 487,
+        "startChar": 54,
+        "endLine": 487,
+        "endChar": 62
+      },
+      "revId": "b0ee17a5b3d97f5e48659ba17b76621472e07c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a201a502_460109f6",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-21T09:38:57Z",
       "side": 1,
       "message": "Add a comment saying something like \"Trying to constant-fold when receiver and index are constant\".",
+      "range": {
+        "startLine": 6763,
+        "startChar": 0,
+        "endLine": 6763,
+        "endChar": 2
+      },
+      "revId": "b0ee17a5b3d97f5e48659ba17b76621472e07c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd7a72e3_0a19d5b0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6763,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-06-21T19:09:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a201a502_460109f6",
       "range": {
         "startLine": 6763,
         "startChar": 0,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2411b872_7e1bb8df",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6765,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-06-21T19:09:47Z",
+      "side": 1,
+      "message": "\u003e insert a Deoptimize\n\nDidn\u0027t get you 😅 I naively assumed that NoChange() would deoptimise things? I searched the file for examples `Node* deoptimize \u003d\n      graph()-\u003eNewNode(common()-\u003eDeoptimize(reason, FeedbackSource()),` is this what we have to do? found on src/compiler/js-call-reducer.cc:5697",
+      "parentUuid": "9545af0f_375950e4",
+      "range": {
+        "startLine": 6765,
+        "startChar": 34,
+        "endLine": 6765,
+        "endChar": 52
+      },
+      "revId": "b0ee17a5b3d97f5e48659ba17b76621472e07c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7156a92d_446cb920",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 3
@@ -100,6 +172,30 @@
       "writtenOn": "2023-06-21T09:38:57Z",
       "side": 1,
       "message": "Even if the content is not accessible now, it will be at runtime, so you should still generate the same lowering as before (with your new `ReduceStringPrototypeCharAt()` function).",
+      "range": {
+        "startLine": 6767,
+        "startChar": 48,
+        "endLine": 6767,
+        "endChar": 66
+      },
+      "revId": "b0ee17a5b3d97f5e48659ba17b76621472e07c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b43891_86decc6b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6767,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-06-21T19:09:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7156a92d_446cb920",
       "range": {
         "startLine": 6767,
         "startChar": 48,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2c5297d_5b76904b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6771,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-06-21T19:09:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "725949ff_2be46df4",
+      "range": {
+        "startLine": 6771,
+        "startChar": 6,
+        "endLine": 6771,
+        "endChar": 24
+      },
+      "revId": "b0ee17a5b3d97f5e48659ba17b76621472e07c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29dbcf8d_9d6d2331",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-06-21T09:38:57Z",
       "side": 1,
       "message": "This test is good but you\u0027re not taking advantage of your new optimization, since `n` is never a constant. I\u0027d recommend writing at least 3 tests: one where receiver and index are constant, and then 2 where only one of them is.\n\nAlso, could you write some (other) tests where the receiver is not a string, and some where the index is not a Smi. In all of these cases, it should deopt the 1st time and not optimize the second time (thanks for the `if (p.speculation_mode() \u003d\u003d SpeculationMode::kDisallowSpeculation)`). So, something like:\n```\nfunction foo(s, i) { return s.charAt(i); }\n%PrepareFunctionForOptimization(foo)\nassertEquals(foo(\"abcdef\", 4), \"e\");\n%OptimizeFunctionOnNextCall(foo);\nassertEquals(foo(\"abcdef\", 4), \"e\");\nassertOptimized(foo);\nassertEquals(foo({}, 4), \"\");\nassertUnoptimized(foo);\n%OptimizeFunctionOnNextCall(foo);\nassertEquals(foo({}, 4), \"\");\nassertOptimized(foo);\n```\n\nAnd if you don\u0027t mind, a small comment before each test explaining what you\u0027re testing :)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "b0ee17a5b3d97f5e48659ba17b76621472e07c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "290b6cf0_748d61da",
+        "filename": "test/mjsunit/compiler/string-charAt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-06-21T19:09:47Z",
+      "side": 1,
+      "message": "Hey have added some tests do they look ok?\n\n\u003e In all of these cases, it should deopt the 1st time and not optimize the second time (thanks for the if (p.speculation_mode() \u003d\u003d SpeculationMode::kDisallowSpeculation)\n\nIt does seems to stay optimised the second time? I would like understand a bit so compiler realises these edge cases and includes them in the reduction too for the next time?",
+      "parentUuid": "29dbcf8d_9d6d2331",
       "range": {
         "startLine": 7,
         "startChar": 0,
