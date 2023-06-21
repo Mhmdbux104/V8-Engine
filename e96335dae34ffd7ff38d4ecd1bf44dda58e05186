@@ -172,6 +172,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae77cd96_90f7109d",
+        "filename": "src/snapshot/sort-builtins.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-21T05:23:51Z",
+      "side": 1,
+      "message": "Please see another comment.",
+      "parentUuid": "3064671b_5ed490a1",
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7b9d542_c2df8cc0",
         "filename": "src/snapshot/sort-builtins.cc",
         "patchSetId": 26
@@ -319,6 +337,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8426a191_76f4986a",
+        "filename": "src/snapshot/sort-builtins.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-21T05:23:51Z",
+      "side": 1,
+      "message": "Yes, the 10000 is the max `execution count` of builtin, but in the implement of C3 for builtins, I used `execution count` as `density`, please see the deducation in another comment.",
+      "parentUuid": "06fda0db_f3dec378",
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c31fa0f5_27dea62f",
         "filename": "tools/builtins-pgo/get_hints.py",
         "patchSetId": 26
@@ -413,6 +449,30 @@
       "side": 1,
       "message": "Yes, my general suggestion was about using terms that are closer to the ones used in the document explaining C3 (https://paulcavallaro.com/blog/optimizing-function-placement-with-call-chain-clustering/ - if it\u0027s not the one you were using please let me know). IIUC time is approximated by execution count while `density` is defined as `time / size` but the builtin sizes are not available to this script.\n\nUsing `block_counts[builtin][0]` as a builtin count - SGTM!",
       "parentUuid": "ae6aac92_8d4c6a70",
+      "range": {
+        "startLine": 191,
+        "startChar": 4,
+        "endLine": 191,
+        "endChar": 22
+      },
+      "revId": "e96335dae34ffd7ff38d4ecd1bf44dda58e05186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc271ccd_b8577e62",
+        "filename": "tools/builtins-pgo/get_hints.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2023-06-21T05:23:51Z",
+      "side": 1,
+      "message": "I\u0027m sorry that I may mislead you in some terms. In the implement of C3 for v8 builtin, I suppose the `execution count` (`block_counts[builtin][0]`) is equal to or proportional to `density`.\nThere are two propositions:\n1) `density \u003d time / size`, the concept of `density` was introduced in the doc you mentioned.\n2) `time \u003d execution count * size`, we don\u0027t use `execution count` as the `execution time`, but use `execution count * size`. \nFor example, there are two builtins (A and B), `execution count` of A and B is same as  `c`, but the size of A is `s`, size of B is `10 * s`, in this case, A and B have same `execution count`, but we may not think them with same `execution time`, because the `size` of them is different, the `execution time` of A is `s * c`, but B is `10 * s *c`.\n\nCombine them together, we could get a equalution: `density \u003d time / size \u003d execution count * size / size \u003d execution count`.\nIf these two propositions make sense for you, we could just take `execution count` as `density` even we don\u0027t know the size of each builtin in this script.",
+      "parentUuid": "cbc39039_b8aaf4d2",
       "range": {
         "startLine": 191,
         "startChar": 4,
