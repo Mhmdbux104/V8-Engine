@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "ec87b38e3a26997fc3601d07a1ebe494d0db16f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91294f84_50a185b7",
+        "filename": "src/maglev/maglev-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-21T08:34:14Z",
+      "side": 1,
+      "message": "if we already have this branch on offset type, do we need \"store_mode\"? \n\nMaybe, if we want to be explicit, this function should be templated on StoreMode, and we make OffsetType a dependent type on StoreMode, e.g. with \n\n```\nenum StoreMode { kField, kElement };\n\ntemplate\u003cStoreMode store_mode\u003e\nusing OffsetTypeFor \u003d std::conditional_t\u003cstore_mode \u003d\u003d kField, int, Register\u003e;\n\ntemplate\u003cStoreMode store_mode\u003e\nvoid EmitWriteBarrier(..., OffsetTypeFor\u003cstore_mode\u003e offset, ...) { ... }\n```",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 57
+      },
+      "revId": "ec87b38e3a26997fc3601d07a1ebe494d0db16f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
