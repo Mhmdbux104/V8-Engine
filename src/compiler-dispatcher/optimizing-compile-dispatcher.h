@@ -64,7 +64,7 @@ class V8_EXPORT_PRIVATE OptimizingCompileDispatcher {
   class CompileTask;
 
   enum ModeFlag { COMPILE, FLUSH };
-  static constexpr TaskPriority kTaskPriority = TaskPriority::kUserVisible;
+  static constexpr TaskPriority kTaskPriority = TaskPriority::kUserBlocking;
 
   void FlushQueues(BlockingBehavior blocking_behavior,
                    bool restore_function_code);

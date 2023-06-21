@@ -40,6 +40,7 @@ class OptimizingCompileDispatcher::CompileTask : public v8::JobTask {
                 RuntimeCallCounterId::kOptimizeBackgroundDispatcherJob);
 
       TimerEventScope<TimerEventRecompileConcurrent> timer(isolate_);
+      // size_t i = 0;
       while (!delegate->ShouldYield()) {
         TurbofanCompilationJob* job = dispatcher_->NextInput(&local_isolate);
         if (!job) break;
@@ -52,13 +53,19 @@ class OptimizingCompileDispatcher::CompileTask : public v8::JobTask {
               dispatcher_->recompilation_delay_));
         }
 
+        // std::cout << "compile job " << i++ << "\n";
         dispatcher_->CompileNext(job, &local_isolate);
       }
     }
   }
 
   size_t GetMaxConcurrency(size_t worker_count) const override {
-    return dispatcher_->InputQueueLength() + worker_count;
+    size_t num_tasks = dispatcher_->InputQueueLength() + worker_count;
+    size_t max_threads = v8_flags.concurrent_turbofan_max_threads;
+    if (max_threads > 0) {
+      return std::min(max_threads, num_tasks);
+    }
+    return num_tasks;
   }
 
  private:
