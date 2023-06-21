@@ -722,8 +722,8 @@ void Object::WriteExternalPointerField(size_t offset, Isolate* isolate,
 }
 
 void Object::InitCodePointerField(size_t offset, Isolate* isolate,
-                                  Address value) {
-  i::InitCodePointerField(field_address(offset), isolate, value);
+                                  Address entrypoint) {
+  i::InitCodePointerField(field_address(offset), isolate, entrypoint);
 }
 
 Address Object::ReadCodePointerField(size_t offset) const {
