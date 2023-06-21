@@ -56,6 +56,30 @@
       },
       "revId": "126f9a40fd955bf6e2a7f2868f6267c55482350a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c25a501_e28ac63a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3354,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-06-21T14:13:06Z",
+      "side": 1,
+      "message": "bah, I can\u0027t convince myself anymore that this is correct.\n\ne.g. `String (map) \u003c: HeapObjectWithKnownMap (object)` does not hold, but is clearly valid. it could be that for some reason we know which string we are dealing with. but, our StaticTypeForMap approximates it as \"string\" which could be many different maps.\n\nthe categorical mistake I made is the following:\n`! (node-type(map) \u003c: object-type)` does not imply `! precise-type(map) \u003c: object-type`. The latter would be what we need here, but I don\u0027t think our NodeType is powerful enough to tell us.\n\nAn alternative would be to check if the greatest lower bound of two types does not exist to detect non existing types. but this does not work either, because the lattice is not complete (e.g. Callable | JsReceiverWithKnownMap  does not exist but can exist as value at runtime).",
+      "parentUuid": "bbfbec44_dc92c824",
+      "range": {
+        "startLine": 3354,
+        "startChar": 68,
+        "endLine": 3354,
+        "endChar": 69
+      },
+      "revId": "126f9a40fd955bf6e2a7f2868f6267c55482350a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
