@@ -199,7 +199,7 @@ class MaglevConcurrentDispatcher::JobTask final : public v8::JobTask {
   }
 
   size_t GetMaxConcurrency(size_t worker_count) const override {
-    return incoming_queue()->size() + worker_count;
+    return std::min<size_t>(1, incoming_queue()->size() + worker_count);
   }
 
  private:

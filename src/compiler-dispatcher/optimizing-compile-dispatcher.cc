@@ -58,7 +58,7 @@ class OptimizingCompileDispatcher::CompileTask : public v8::JobTask {
   }
 
   size_t GetMaxConcurrency(size_t worker_count) const override {
-    return dispatcher_->InputQueueLength() + worker_count;
+    return std::min<size_t>(1, dispatcher_->InputQueueLength() + worker_count);
   }
 
  private:
