@@ -297,7 +297,12 @@ base::Address ThreadIsolation::JitPageReference::StartOfAllocationAt(
 }
 
 // static
-void ThreadIsolation::RegisterJitPage(Address address, size_t size) {
+void ThreadIsolation::RegisterJitPage(Address address, size_t size,
+                                      AllocationSource source) {
+  if (source == AllocationSource::kWasm && !Enabled()) {
+    return;
+  }
+
   RwxMemoryWriteScope write_scope("Adding new executable memory.");
 
   {
@@ -350,7 +355,12 @@ void ThreadIsolation::RegisterJitPage(Address address, size_t size) {
   }
 }
 
-void ThreadIsolation::UnregisterJitPage(Address address, size_t size) {
+void ThreadIsolation::UnregisterJitPage(Address address, size_t size,
+                                        AllocationSource source) {
+  if (source == AllocationSource::kWasm && !Enabled()) {
+    return;
+  }
+
   RwxMemoryWriteScope write_scope("Removing executable memory.");
 
   JitPage* to_delete;
@@ -434,6 +444,11 @@ void ThreadIsolation::UnregisterAllocationsInPageExcept(
 }
 
 // static
+void ThreadIsolation::UnregisterJitAllocation(Address addr, size_t size) {
+  LookupJitPage(addr, size).UnregisterAllocation(addr);
+}
+
+// static
 void ThreadIsolation::UnregisterInstructionStreamsInPageExcept(
     MemoryChunk* chunk, const std::vector<Address>& keep) {
   UnregisterAllocationsInPageExcept(chunk->area_start(), chunk->area_size(),
@@ -442,11 +457,17 @@ void ThreadIsolation::UnregisterInstructionStreamsInPageExcept(
 
 // static
 void ThreadIsolation::RegisterWasmAllocation(Address addr, size_t size) {
+  if (!Enabled()) {
+    return;
+  }
   return RegisterJitAllocation(addr, size);
 }
 
 // static
 void ThreadIsolation::UnregisterWasmAllocation(Address addr, size_t size) {
+  if (!Enabled()) {
+    return;
+  }
   LookupJitPage(addr, size).UnregisterAllocation(addr);
 }
 
