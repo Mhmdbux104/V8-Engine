@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5817e5b5_d8391931",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-06-21T15:13:57Z",
+      "side": 1,
+      "message": "Good catch! Fixed, and added a test (which was failing before the fix).",
+      "parentUuid": "3ba977fc_7781a2db",
+      "range": {
+        "startLine": 958,
+        "startChar": 22,
+        "endLine": 958,
+        "endChar": 23
+      },
+      "revId": "f83eaa8f804673c1a4c7aa83479500a9165bdf96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1bc2097_1dd8afa7",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-21T12:27:12Z",
       "side": 1,
       "message": "Can we also have a test with one imported memory + one internal one?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "f83eaa8f804673c1a4c7aa83479500a9165bdf96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a6e5a79_0f562d50",
+        "filename": "test/mjsunit/wasm/multi-memory.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-06-21T15:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1bc2097_1dd8afa7",
       "range": {
         "startLine": 12,
         "startChar": 0,
