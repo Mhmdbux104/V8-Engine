@@ -75,6 +75,12 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
     // Optimized code is good, get it into the closure and link the closure into
     // the optimized functions list, then tail call the optimized code.
     StoreObjectField(function, JSFunction::kCodeOffset, optimized_code);
+#ifdef V8_CODE_POINTER_SANDBOXING
+    TNode<CodePointerHandleT> handle = LoadObjectField<CodePointerHandleT>(
+        optimized_code, Code::kInstructionStartOffset);
+    StoreObjectFieldNoWriteBarrier(
+        function, JSFunction::kCachedCodePointerTableEntryOffset, handle);
+#endif  // V8_CODE_POINTER_SANDBOXING
     Comment("MaybeTailCallOptimizedCodeSlot:: GenerateTailCallToJSCode");
     GenerateTailCallToJSCode(optimized_code, function);
 
@@ -111,6 +117,12 @@ void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
   CSA_DCHECK(this, TaggedNotEqual(sfi_code, HeapConstant(BUILTIN_CODE(
                                                 isolate(), CompileLazy))));
   StoreObjectField(function, JSFunction::kCodeOffset, sfi_code);
+#ifdef V8_CODE_POINTER_SANDBOXING
+  TNode<CodePointerHandleT> handle = LoadObjectField<CodePointerHandleT>(
+      sfi_code, Code::kInstructionStartOffset);
+  StoreObjectFieldNoWriteBarrier(
+      function, JSFunction::kCachedCodePointerTableEntryOffset, handle);
+#endif  // V8_CODE_POINTER_SANDBOXING
 
   Label maybe_use_sfi_code(this);
   // If there is no feedback, don't check for optimized code.
@@ -168,6 +180,12 @@ TF_BUILTIN(CompileLazyDeoptimizedCode, LazyBuiltinsAssembler) {
   TNode<Code> code = HeapConstant(BUILTIN_CODE(isolate(), CompileLazy));
   // Set the code slot inside the JSFunction to CompileLazy.
   StoreObjectField(function, JSFunction::kCodeOffset, code);
+#ifdef V8_CODE_POINTER_SANDBOXING
+  TNode<CodePointerHandleT> handle =
+      LoadObjectField<CodePointerHandleT>(code, Code::kInstructionStartOffset);
+  StoreObjectFieldNoWriteBarrier(
+      function, JSFunction::kCachedCodePointerTableEntryOffset, handle);
+#endif  // V8_CODE_POINTER_SANDBOXING
   GenerateTailCallToJSCode(code, function);
 }
 

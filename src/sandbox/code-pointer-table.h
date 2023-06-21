@@ -24,20 +24,24 @@ class Counters;
  * The entries of a CodePointerTable.
  */
 struct CodePointerTableEntry {
-  // Make this entry a code pointer entry containing the given pointer.
-  inline void MakeCodePointerEntry(Address value);
+  // Make this entry a code pointer entry for the given code object and
+  // entrypoint.
+  inline void MakeCodePointerEntry(Address entrypoint);
 
-  // Load code pointer stored in this entry.
+  // Load code entrypoint pointer stored in this entry.
   // This entry must be a code pointer entry.
-  inline Address GetCodePointer() const;
+  inline Address GetEntrypoint() const;
 
-  // Store the given code pointer in this entry.
+  // Store the given code entrypoint pointer in this entry.
   // This entry must be a code pointer entry.
-  inline void SetCodePointer(Address value);
+  inline void SetEntrypoint(Address value);
 
   // Make this entry a freelist entry, containing the index of the next entry
   // on the freelist.
   inline void MakeFreelistEntry(uint32_t next_entry_index);
+
+  // Returns true if this entry is a freelist entry.
+  inline bool IsFreelistEntry() const;
 
   // Get the index of the next entry on the freelist. This method may be
   // called even when the entry is not a freelist entry. However, the result
@@ -61,7 +65,7 @@ struct CodePointerTableEntry {
   // bits and this tag in the upper 32 bits.
   static constexpr Address kFreeEntryTag = 0xffffffffULL << 32;
 
-  std::atomic<Address> pointer_;
+  std::atomic<Address> entrypoint_;
   // Currently only contains the marking bit, but will likely contain another
   // pointer (to the owning Code object) in the future.
   std::atomic<Address> marking_state_;
@@ -121,7 +125,7 @@ class V8_EXPORT_PRIVATE CodePointerTable
   //
   // This method is atomic and can be called from background threads.
   inline CodePointerHandle AllocateAndInitializeEntry(Space* space,
-                                                      Address initial_value);
+                                                      Address entrypoint);
 
   // Marks the specified entry as alive.
   //
