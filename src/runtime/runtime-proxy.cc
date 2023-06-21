@@ -32,6 +32,33 @@ RUNTIME_FUNCTION(Runtime_JSProxyGetTarget) {
   return proxy.target();
 }
 
+RUNTIME_FUNCTION(Runtime_GetOwnPropertyWithReceiver) {
+  HandleScope scope(isolate);
+
+  DCHECK_EQ(4, args.length());
+  Handle<JSReceiver> holder = args.at<JSReceiver>(0);
+  Handle<Object> key = args.at(1);
+  Handle<Object> receiver = args.at(2);
+  // TODO(mythria): Remove the on_non_existent parameter to this function. This
+  // should only be called when getting named properties on receiver. This
+  // doesn't handle the global variable loads.
+#ifdef DEBUG
+  int on_non_existent = args.smi_value_at(3);
+  DCHECK_NE(static_cast<OnNonExistent>(on_non_existent),
+            OnNonExistent::kThrowReferenceError);
+#endif
+
+  bool success = false;
+  PropertyKey lookup_key(isolate, key, &success);
+  if (!success) {
+    DCHECK(isolate->has_pending_exception());
+    return ReadOnlyRoots(isolate).exception();
+  }
+  LookupIterator it(isolate, receiver, lookup_key, holder, LookupIterator::OWN);
+
+  RETURN_RESULT_OR_FAILURE(isolate, Object::GetProperty(&it));
+}
+
 RUNTIME_FUNCTION(Runtime_GetPropertyWithReceiver) {
   HandleScope scope(isolate);
 
