@@ -50,6 +50,24 @@
       "message": "I can\u0027t repro it with this. Maybe it depends on the exact revision, but for me these things are needed for a repro:\n\n1. %OptimizeMaglevOnNextCall\n2. multiple warmup calls (idk why)\n3. wrapped in a ctr\n\nthis is my minimal repro, from which I can basically not remove anything:\n\n```\nclass C0 {\n  constructor(x) {\n    [\"\"].forEach(function(){}, x\u003c\u003c1);\n  }\n}\n\n%PrepareFunctionForOptimization(C0);\nnew C0(0);\nnew C0(0);\nnew C0(0);\nnew C0(0);\nnew C0(0);\nnew C0(0);\nnew C0(0);\nnew C0(0);\nnew C0(0);\n%OptimizeMaglevOnNextCall(C0);\nnew C0(0);\n```",
       "revId": "2f60a2800b61e41e07606809ee1fb0cfe3b5cbd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea4c759_57081fc2",
+        "filename": "test/mjsunit/regress/regress-1455959.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-21T13:09:30Z",
+      "side": 1,
+      "message": "Did you add `--optimize-on-next-call-optimizes-to-maglev`?",
+      "parentUuid": "6231c276_e095b36a",
+      "revId": "2f60a2800b61e41e07606809ee1fb0cfe3b5cbd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
