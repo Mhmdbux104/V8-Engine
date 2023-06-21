@@ -86,6 +86,24 @@
       "parentUuid": "6ea4c759_57081fc2",
       "revId": "2f60a2800b61e41e07606809ee1fb0cfe3b5cbd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2db706e_813d7ee6",
+        "filename": "test/mjsunit/regress/regress-1455959.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-21T15:17:46Z",
+      "side": 1,
+      "message": "The idea is that this now runs with Turbofan in the normal config, and Maglev in stress_maglev -- this wasn\u0027t caught by stress_maglev before, so it\u0027s a hole in our test coverage of both TF and ML.\n\nGood catch on the one element thing.",
+      "parentUuid": "a37fd6b6_92afd15b",
+      "revId": "2f60a2800b61e41e07606809ee1fb0cfe3b5cbd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
