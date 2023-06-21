@@ -17,6 +17,8 @@ namespace v8 {
 namespace internal {
 
 DEFINE_LAZY_LEAKY_OBJECT_GETTER(BasicBlockProfiler, BasicBlockProfiler::Get)
+DEFINE_LAZY_LEAKY_OBJECT_GETTER(BuiltinsStaticDataProfiler,
+                                BuiltinsStaticDataProfiler::Get)
 
 BasicBlockProfilerData::BasicBlockProfilerData(size_t n_blocks)
     : block_ids_(n_blocks), counts_(n_blocks, 0) {}
@@ -270,6 +272,45 @@ std::ostream& operator<<(std::ostream& os, const BasicBlockProfilerData& d) {
     os << d.code_.c_str() << std::endl;
   }
   return os;
+}
+
+void BuiltinsStaticDataProfiler::AddBuiltinCall(Builtin builtin_a,
+                                                Builtin builtin_b,
+                                                int32_t block_id) {
+  if (builtin_call_map_.count(builtin_a) == 0) {
+    builtin_call_map_.emplace(builtin_a,
+                              std::unordered_map<int32_t, std::set<Builtin>>());
+  }
+  if (builtin_call_map_.at(builtin_a).count(block_id) == 0) {
+    builtin_call_map_.at(builtin_a).emplace(block_id, std::set<Builtin>());
+  }
+  if (builtin_call_map_.at(builtin_a).at(block_id).count(builtin_b) == 0) {
+    builtin_call_map_.at(builtin_a).at(block_id).emplace(builtin_b);
+  }
+}
+
+bool BuiltinsStaticDataProfiler::HasBuiltinCallData() {
+  return builtin_call_map_.size() > 0;
+}
+
+void BuiltinsStaticDataProfiler::ResetBuiltinCallMap() {
+  builtin_call_map_.clear();
+}
+
+void BuiltinsStaticDataProfiler::LogBuiltinCallMap(std::ostream& os) {
+  constexpr char kBuiltinCall[] = "builtin_call";
+  constexpr char kNext[] = "\t";
+  for (auto& func_map : builtin_call_map_) {
+    Builtin caller = func_map.first;
+    for (auto& block_map : func_map.second) {
+      int32_t block_id = block_map.first;
+      for (auto& callee_builtin : block_map.second) {
+        os << kBuiltinCall << kNext << Builtins::name(caller) << kNext
+           << block_id << kNext << Builtins::name(callee_builtin) << kNext
+           << static_cast<int>(callee_builtin) << std::endl;
+      }
+    }
+  }
 }
 
 }  // namespace internal
