@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88836cdc_e5b92757",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584597
+      },
+      "writtenOn": "2023-06-21T20:44:25Z",
+      "side": 1,
+      "message": "This patch is ready for review, and the proposal is now officially at Stage 3. However, the changes that came up during the Stage 3 reviews to the proposal will only be presented to TC39 in July. I believe that they will be uncontroversial, but keep that in mind when reviewing.\n\nI started working on the necessary d8 updates, but they will require significant changes to the tests (because tests need to verify behavior of multiple attributes, while d8 only supports `type`), so I didn\u0027t include them in this patch yet.",
+      "revId": "7c301183a5216e22ef515f78fd645074d08ce086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
