@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05613f88_049ad182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2023-06-21T09:36:49Z",
+      "side": 1,
+      "message": "LGTM. It would be cool if we made sure that the side-effect-ness expectation is tested, e.g. in test/debugger/debug/side-effect/",
+      "revId": "d5b4194ff1b5a041d0223d218be1067fceb6ee46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
