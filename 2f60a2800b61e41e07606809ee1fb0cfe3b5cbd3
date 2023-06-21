@@ -68,6 +68,24 @@
       "parentUuid": "6231c276_e095b36a",
       "revId": "2f60a2800b61e41e07606809ee1fb0cfe3b5cbd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37fd6b6_92afd15b",
+        "filename": "test/mjsunit/regress/regress-1455959.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-06-21T13:14:58Z",
+      "side": 1,
+      "message": "nope, I didn\u0027t know this flag. so we don\u0027t add this to the Flags: of the test since this is in our test matrix anyway?\n\nso I take back (1) but add\n\n4. the array needs at least 1 element",
+      "parentUuid": "6ea4c759_57081fc2",
+      "revId": "2f60a2800b61e41e07606809ee1fb0cfe3b5cbd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
