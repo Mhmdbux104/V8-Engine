@@ -198,9 +198,7 @@ class MaglevConcurrentDispatcher::JobTask final : public v8::JobTask {
     isolate()->stack_guard()->RequestInstallMaglevCode();
   }
 
-  size_t GetMaxConcurrency(size_t worker_count) const override {
-    return incoming_queue()->size() + worker_count;
-  }
+  size_t GetMaxConcurrency(size_t worker_count) const override { return 1; }
 
  private:
   Isolate* isolate() const { return dispatcher_->isolate_; }

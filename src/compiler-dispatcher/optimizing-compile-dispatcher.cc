@@ -57,9 +57,7 @@ class OptimizingCompileDispatcher::CompileTask : public v8::JobTask {
     }
   }
 
-  size_t GetMaxConcurrency(size_t worker_count) const override {
-    return dispatcher_->InputQueueLength() + worker_count;
-  }
+  size_t GetMaxConcurrency(size_t worker_count) const override { return 1; }
 
  private:
   Isolate* isolate_;
