@@ -351,4 +351,10 @@ void V8::SetSnapshotBlob(StartupData* snapshot_blob) {
 double Platform::SystemClockTimeMillis() {
   return base::OS::TimeCurrentMillis();
 }
+
+// static
+void ThreadIsolatedAllocator::SetDefaultPermissionsForSignalHandler() {
+  internal::RwxMemoryWriteScope::SetDefaultPermissionsForSignalHandler();
+}
+
 }  // namespace v8
