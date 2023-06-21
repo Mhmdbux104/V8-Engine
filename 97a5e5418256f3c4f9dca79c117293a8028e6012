@@ -51,6 +51,24 @@
       "parentUuid": "93e6feee_75408760",
       "revId": "97a5e5418256f3c4f9dca79c117293a8028e6012",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "128a115c_1f46f38e",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-06-21T15:57:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd819a87_b191f548",
+      "revId": "97a5e5418256f3c4f9dca79c117293a8028e6012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
