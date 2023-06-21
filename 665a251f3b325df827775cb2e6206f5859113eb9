@@ -39,6 +39,30 @@
       },
       "revId": "665a251f3b325df827775cb2e6206f5859113eb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3928252d_709b29a1",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-06-21T08:58:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cfc9564_3dbabfde",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 65
+      },
+      "revId": "665a251f3b325df827775cb2e6206f5859113eb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
