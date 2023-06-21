@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "f83eaa8f804673c1a4c7aa83479500a9165bdf96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba977fc_7781a2db",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-21T12:27:12Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this include imported memories, since this is used inside `memory_bases_and_sizes`?\nI.e. this should be `imported_memories + i`, and we should also initialize the index of imported memories somewhere.",
+      "range": {
+        "startLine": 958,
+        "startChar": 22,
+        "endLine": 958,
+        "endChar": 23
+      },
+      "revId": "f83eaa8f804673c1a4c7aa83479500a9165bdf96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1bc2097_1dd8afa7",
+        "filename": "test/mjsunit/wasm/multi-memory.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-21T12:27:12Z",
+      "side": 1,
+      "message": "Can we also have a test with one imported memory + one internal one?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "f83eaa8f804673c1a4c7aa83479500a9165bdf96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
