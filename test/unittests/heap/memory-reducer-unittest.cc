@@ -71,38 +71,38 @@ MemoryReducer::Event PossibleGarbageEvent(double time_ms) {
 
 
 TEST(MemoryReducer, FromDoneToDone) {
-  MemoryReducer::State state0(MemoryReducer::State::CreateDone(1.0, 0)),
-      state1(MemoryReducer::State::CreateDone(1.0, 0));
+  MemoryReducer::State state0(MemoryReducer::State::CreateDisabled(1.0, 0)),
+      state1(MemoryReducer::State::CreateDisabled(1.0, 0));
 
   state1 = MemoryReducer::Step(state0, TimerEventLowAllocationRate(0));
-  EXPECT_EQ(MemoryReducer::kDone, state1.id());
+  EXPECT_EQ(MemoryReducer::kDisabled, state1.id());
 
   state1 = MemoryReducer::Step(state0, TimerEventHighAllocationRate(0));
-  EXPECT_EQ(MemoryReducer::kDone, state1.id());
+  EXPECT_EQ(MemoryReducer::kDisabled, state1.id());
 
   state1 = MemoryReducer::Step(state0, TimerEventPendingGC(0));
-  EXPECT_EQ(MemoryReducer::kDone, state1.id());
+  EXPECT_EQ(MemoryReducer::kDisabled, state1.id());
 
   state1 = MemoryReducer::Step(
       state0,
       MarkCompactEventGarbageLeft(0, MemoryReducer::kCommittedMemoryDelta - 1));
-  EXPECT_EQ(MemoryReducer::kDone, state1.id());
+  EXPECT_EQ(MemoryReducer::kDisabled, state1.id());
 
-  state0 = MemoryReducer::State::CreateDone(1, 1000 * MB);
+  state0 = MemoryReducer::State::CreateDisabled(1, 1000 * MB);
   state1 = MemoryReducer::Step(
       state0, MarkCompactEventGarbageLeft(
                   0, static_cast<size_t>(
                          1000 * MB * MemoryReducer::kCommittedMemoryFactor) -
                          1));
-  EXPECT_EQ(MemoryReducer::kDone, state1.id());
+  EXPECT_EQ(MemoryReducer::kDisabled, state1.id());
 }
 
 
 TEST(MemoryReducer, FromDoneToWait) {
   if (!v8_flags.incremental_marking) return;
 
-  MemoryReducer::State state0(MemoryReducer::State::CreateDone(1.0, 0)),
-      state1(MemoryReducer::State::CreateDone(1.0, 0));
+  MemoryReducer::State state0(MemoryReducer::State::CreateDisabled(1.0, 0)),
+      state1(MemoryReducer::State::CreateDisabled(1.0, 0));
 
   state1 = MemoryReducer::Step(
       state0,
@@ -110,7 +110,7 @@ TEST(MemoryReducer, FromDoneToWait) {
   EXPECT_EQ(MemoryReducer::kWait, state1.id());
   EXPECT_EQ(v8_flags.gc_memory_reducer_start_delay_ms + 2,
             state1.next_gc_start_ms());
-  EXPECT_EQ(0, state1.started_gcs());
+  EXPECT_EQ(0, state1.performed_gcs());
   EXPECT_EQ(2, state1.last_gc_time_ms());
 
   state1 = MemoryReducer::Step(
@@ -119,17 +119,17 @@ TEST(MemoryReducer, FromDoneToWait) {
   EXPECT_EQ(MemoryReducer::kWait, state1.id());
   EXPECT_EQ(v8_flags.gc_memory_reducer_start_delay_ms + 2,
             state1.next_gc_start_ms());
-  EXPECT_EQ(0, state1.started_gcs());
+  EXPECT_EQ(0, state1.performed_gcs());
   EXPECT_EQ(2, state1.last_gc_time_ms());
 
   state1 = MemoryReducer::Step(state0, PossibleGarbageEvent(0));
   EXPECT_EQ(MemoryReducer::kWait, state1.id());
   EXPECT_EQ(v8_flags.gc_memory_reducer_start_delay_ms,
             state1.next_gc_start_ms());
-  EXPECT_EQ(0, state1.started_gcs());
+  EXPECT_EQ(0, state1.performed_gcs());
   EXPECT_EQ(state0.last_gc_time_ms(), state1.last_gc_time_ms());
 
-  state0 = MemoryReducer::State::CreateDone(1, 1000 * MB);
+  state0 = MemoryReducer::State::CreateDisabled(1, 1000 * MB);
   state1 = MemoryReducer::Step(
       state0, MarkCompactEventGarbageLeft(
                   2, static_cast<size_t>(
@@ -137,7 +137,7 @@ TEST(MemoryReducer, FromDoneToWait) {
   EXPECT_EQ(MemoryReducer::kWait, state1.id());
   EXPECT_EQ(v8_flags.gc_memory_reducer_start_delay_ms + 2,
             state1.next_gc_start_ms());
-  EXPECT_EQ(0, state1.started_gcs());
+  EXPECT_EQ(0, state1.performed_gcs());
   EXPECT_EQ(2, state1.last_gc_time_ms());
 }
 
@@ -147,39 +147,39 @@ TEST(MemoryReducer, FromWaitToWait) {
 
   MemoryReducer::State state0(MemoryReducer::State::CreateWait(
       MaxNumberMemoryReducerGCs() - 1, 1000.0, 1)),
-      state1(MemoryReducer::State::CreateDone(1.0, 0));
+      state1(MemoryReducer::State::CreateDisabled(1.0, 0));
 
   state1 = MemoryReducer::Step(state0, PossibleGarbageEvent(2000));
   EXPECT_EQ(MemoryReducer::kWait, state1.id());
   EXPECT_EQ(state0.next_gc_start_ms(), state1.next_gc_start_ms());
-  EXPECT_EQ(state0.started_gcs(), state1.started_gcs());
+  EXPECT_EQ(state0.performed_gcs(), state1.performed_gcs());
 
   state1 = MemoryReducer::Step(
       state0, TimerEventLowAllocationRate(state0.next_gc_start_ms() - 1));
   EXPECT_EQ(MemoryReducer::kWait, state1.id());
   EXPECT_EQ(state0.next_gc_start_ms(), state1.next_gc_start_ms());
-  EXPECT_EQ(state0.started_gcs(), state1.started_gcs());
+  EXPECT_EQ(state0.performed_gcs(), state1.performed_gcs());
 
   state1 = MemoryReducer::Step(state0, TimerEventHighAllocationRate(2000));
   EXPECT_EQ(MemoryReducer::kWait, state1.id());
   EXPECT_EQ(2000 + MemoryReducer::kLongDelayMs, state1.next_gc_start_ms());
-  EXPECT_EQ(state0.started_gcs(), state1.started_gcs());
+  EXPECT_EQ(state0.performed_gcs(), state1.performed_gcs());
 
   state1 = MemoryReducer::Step(state0, TimerEventPendingGC(2000));
   EXPECT_EQ(MemoryReducer::kWait, state1.id());
   EXPECT_EQ(2000 + MemoryReducer::kLongDelayMs, state1.next_gc_start_ms());
-  EXPECT_EQ(state0.started_gcs(), state1.started_gcs());
+  EXPECT_EQ(state0.performed_gcs(), state1.performed_gcs());
 
   state1 = MemoryReducer::Step(state0, MarkCompactEventGarbageLeft(2000, 0));
   EXPECT_EQ(MemoryReducer::kWait, state1.id());
   EXPECT_EQ(2000 + MemoryReducer::kLongDelayMs, state1.next_gc_start_ms());
-  EXPECT_EQ(state0.started_gcs(), state1.started_gcs());
+  EXPECT_EQ(state0.performed_gcs(), state1.performed_gcs());
   EXPECT_EQ(2000, state1.last_gc_time_ms());
 
   state1 = MemoryReducer::Step(state0, MarkCompactEventNoGarbageLeft(2000, 0));
   EXPECT_EQ(MemoryReducer::kWait, state1.id());
   EXPECT_EQ(2000 + MemoryReducer::kLongDelayMs, state1.next_gc_start_ms());
-  EXPECT_EQ(state0.started_gcs(), state1.started_gcs());
+  EXPECT_EQ(state0.performed_gcs(), state1.performed_gcs());
   EXPECT_EQ(2000, state1.last_gc_time_ms());
 
   state0 = MemoryReducer::State::CreateWait(MaxNumberMemoryReducerGCs() - 1,
@@ -191,7 +191,7 @@ TEST(MemoryReducer, FromWaitToWait) {
   EXPECT_EQ(MemoryReducer::kWait, state1.id());
   EXPECT_EQ(MemoryReducer::kWatchdogDelayMs + 1 + MemoryReducer::kLongDelayMs,
             state1.next_gc_start_ms());
-  EXPECT_EQ(state0.started_gcs(), state1.started_gcs());
+  EXPECT_EQ(state0.performed_gcs(), state1.performed_gcs());
   EXPECT_EQ(state0.last_gc_time_ms(), state1.last_gc_time_ms());
 
   state0 = MemoryReducer::State::CreateWait(MaxNumberMemoryReducerGCs() - 1,
@@ -199,7 +199,7 @@ TEST(MemoryReducer, FromWaitToWait) {
   state1 = MemoryReducer::Step(state0, TimerEventHighAllocationRate(2000));
   EXPECT_EQ(MemoryReducer::kWait, state1.id());
   EXPECT_EQ(2000 + MemoryReducer::kLongDelayMs, state1.next_gc_start_ms());
-  EXPECT_EQ(state0.started_gcs(), state1.started_gcs());
+  EXPECT_EQ(state0.performed_gcs(), state1.performed_gcs());
   EXPECT_EQ(state0.last_gc_time_ms(), state1.last_gc_time_ms());
 }
 
@@ -208,18 +208,18 @@ TEST(MemoryReducer, FromWaitToRun) {
   if (!v8_flags.incremental_marking) return;
 
   MemoryReducer::State state0(MemoryReducer::State::CreateWait(0, 1000.0, 1)),
-      state1(MemoryReducer::State::CreateDone(1.0, 0));
+      state1(MemoryReducer::State::CreateDisabled(1.0, 0));
 
   state1 = MemoryReducer::Step(
       state0, TimerEventLowAllocationRate(state0.next_gc_start_ms() + 1));
   EXPECT_EQ(MemoryReducer::kRun, state1.id());
-  EXPECT_EQ(state0.started_gcs() + 1, state1.started_gcs());
+  EXPECT_EQ(state0.performed_gcs() + 1, state1.performed_gcs());
 
   state1 = MemoryReducer::Step(
       state0,
       TimerEventHighAllocationRate(MemoryReducer::kWatchdogDelayMs + 2));
   EXPECT_EQ(MemoryReducer::kRun, state1.id());
-  EXPECT_EQ(state0.started_gcs() + 1, state1.started_gcs());
+  EXPECT_EQ(state0.performed_gcs() + 1, state1.performed_gcs());
 }
 
 
@@ -228,19 +228,24 @@ TEST(MemoryReducer, FromWaitToDone) {
   if (v8_flags.memory_reducer_single_gc) return;
 
   MemoryReducer::State state0(
+<<<<<<< Updated upstream
       MemoryReducer::State::CreateWait(MemoryReducer::kMaxNumberOfGCs, 0.0, 1)),
       state1(MemoryReducer::State::CreateDone(1.0, 0));
+=======
+      MemoryReducer::State::CreateWait(MaxNumberMemoryReducerGCs(), 0.0, 1)),
+      state1(MemoryReducer::State::CreateDisabled(1.0, 0));
+>>>>>>> Stashed changes
 
   state1 = MemoryReducer::Step(state0, TimerEventLowAllocationRate(2000));
-  EXPECT_EQ(MemoryReducer::kDone, state1.id());
+  EXPECT_EQ(MemoryReducer::kDisabled, state1.id());
   EXPECT_EQ(state0.last_gc_time_ms(), state1.last_gc_time_ms());
 
   state1 = MemoryReducer::Step(state0, TimerEventHighAllocationRate(2000));
-  EXPECT_EQ(MemoryReducer::kDone, state1.id());
+  EXPECT_EQ(MemoryReducer::kDisabled, state1.id());
   EXPECT_EQ(state0.last_gc_time_ms(), state1.last_gc_time_ms());
 
   state1 = MemoryReducer::Step(state0, TimerEventPendingGC(2000));
-  EXPECT_EQ(MemoryReducer::kDone, state1.id());
+  EXPECT_EQ(MemoryReducer::kDisabled, state1.id());
   EXPECT_EQ(state0.last_gc_time_ms(), state1.last_gc_time_ms());
 }
 
@@ -249,23 +254,23 @@ TEST(MemoryReducer, FromRunToRun) {
   if (!v8_flags.incremental_marking) return;
 
   MemoryReducer::State state0(MemoryReducer::State::CreateRun(1)),
-      state1(MemoryReducer::State::CreateDone(1.0, 0));
+      state1(MemoryReducer::State::CreateDisabled(1.0, 0));
 
   state1 = MemoryReducer::Step(state0, TimerEventLowAllocationRate(2000));
   EXPECT_EQ(MemoryReducer::kRun, state1.id());
-  EXPECT_EQ(state0.started_gcs(), state1.started_gcs());
+  EXPECT_EQ(state0.performed_gcs(), state1.performed_gcs());
 
   state1 = MemoryReducer::Step(state0, TimerEventHighAllocationRate(2000));
   EXPECT_EQ(MemoryReducer::kRun, state1.id());
-  EXPECT_EQ(state0.started_gcs(), state1.started_gcs());
+  EXPECT_EQ(state0.performed_gcs(), state1.performed_gcs());
 
   state1 = MemoryReducer::Step(state0, TimerEventPendingGC(2000));
   EXPECT_EQ(MemoryReducer::kRun, state1.id());
-  EXPECT_EQ(state0.started_gcs(), state1.started_gcs());
+  EXPECT_EQ(state0.performed_gcs(), state1.performed_gcs());
 
   state1 = MemoryReducer::Step(state0, PossibleGarbageEvent(2000));
   EXPECT_EQ(MemoryReducer::kRun, state1.id());
-  EXPECT_EQ(state0.started_gcs(), state1.started_gcs());
+  EXPECT_EQ(state0.performed_gcs(), state1.performed_gcs());
 }
 
 
@@ -276,13 +281,13 @@ TEST(MemoryReducer, FromRunToDone) {
   MemoryReducer::State state0(MemoryReducer::State::CreateRun(started_gcs));
   MemoryReducer::State state1 =
       MemoryReducer::Step(state0, MarkCompactEventNoGarbageLeft(2000, 0));
-  EXPECT_EQ(MemoryReducer::kDone, state1.id());
+  EXPECT_EQ(MemoryReducer::kDisabled, state1.id());
   EXPECT_EQ(2000, state1.last_gc_time_ms());
 
   state0 = MemoryReducer::State::CreateRun(MaxNumberMemoryReducerGCs());
 
   state1 = MemoryReducer::Step(state0, MarkCompactEventGarbageLeft(2000, 0));
-  EXPECT_EQ(MemoryReducer::kDone, state1.id());
+  EXPECT_EQ(MemoryReducer::kDisabled, state1.id());
 }
 
 
@@ -291,12 +296,12 @@ TEST(MemoryReducer, FromRunToWait) {
   if (v8_flags.memory_reducer_single_gc) return;
 
   MemoryReducer::State state0(MemoryReducer::State::CreateRun(2)),
-      state1(MemoryReducer::State::CreateDone(1.0, 0));
+      state1(MemoryReducer::State::CreateDisabled(1.0, 0));
 
   state1 = MemoryReducer::Step(state0, MarkCompactEventGarbageLeft(2000, 0));
   EXPECT_EQ(MemoryReducer::kWait, state1.id());
   EXPECT_EQ(2000 + MemoryReducer::kShortDelayMs, state1.next_gc_start_ms());
-  EXPECT_EQ(state0.started_gcs(), state1.started_gcs());
+  EXPECT_EQ(state0.performed_gcs(), state1.performed_gcs());
   EXPECT_EQ(2000, state1.last_gc_time_ms());
 
   state0 = MemoryReducer::State::CreateRun(1);
@@ -304,7 +309,7 @@ TEST(MemoryReducer, FromRunToWait) {
   state1 = MemoryReducer::Step(state0, MarkCompactEventNoGarbageLeft(2000, 0));
   EXPECT_EQ(MemoryReducer::kWait, state1.id());
   EXPECT_EQ(2000 + MemoryReducer::kShortDelayMs, state1.next_gc_start_ms());
-  EXPECT_EQ(state0.started_gcs(), state1.started_gcs());
+  EXPECT_EQ(state0.performed_gcs(), state1.performed_gcs());
   EXPECT_EQ(2000, state1.last_gc_time_ms());
 }
 

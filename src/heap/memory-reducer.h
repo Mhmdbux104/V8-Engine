@@ -86,14 +86,19 @@ class Heap;
 // long_delay_ms, short_delay_ms, and watchdog_delay_ms are constants.
 class V8_EXPORT_PRIVATE MemoryReducer {
  public:
-  enum Id { kUninit, kDone, kWait, kRun };
+  enum Id { kDisabled, kWait };
+
+  enum class Action {
+    kNone,
+    kStartTimer,
+    kStartGC,
+  };
 
   class State {
    public:
-    static State CreateUninitialized() { return {kUninit, 0, 0, 0, 0}; }
-
-    static State CreateDone(double last_gc_time_ms, size_t committed_memory) {
-      return {kDone, 0, 0, last_gc_time_ms, committed_memory};
+    static State CreateDisabled(double last_gc_time_ms,
+                                size_t committed_memory) {
+      return {kDisabled, 0, 0, last_gc_time_ms, committed_memory};
     }
 
     static State CreateWait(int started_gcs, double next_gc_time_ms,
@@ -101,15 +106,11 @@ class V8_EXPORT_PRIVATE MemoryReducer {
       return {kWait, started_gcs, next_gc_time_ms, last_gc_time_ms, 0};
     }
 
-    static State CreateRun(int started_gcs) {
-      return {kRun, started_gcs, 0, 0, 0};
-    }
-
     Id id() const { return id_; }
 
-    int started_gcs() const {
-      DCHECK(id() == kWait || id() == kRun);
-      return started_gcs_;
+    int performed_gcs() const {
+      DCHECK(id() == kWait);
+      return performed_gcs_;
     }
 
     double next_gc_start_ms() const {
@@ -118,12 +119,12 @@ class V8_EXPORT_PRIVATE MemoryReducer {
     }
 
     double last_gc_time_ms() const {
-      DCHECK(id() == kWait || id() == kDone || id() == kUninit);
+      DCHECK(id() == kWait || id() == kDisabled);
       return last_gc_time_ms_;
     }
 
     size_t committed_memory_at_last_run() const {
-      DCHECK(id() == kUninit || id() == kDone);
+      DCHECK(id() == kDisabled);
       return committed_memory_at_last_run_;
     }
 
@@ -131,13 +132,13 @@ class V8_EXPORT_PRIVATE MemoryReducer {
     State(Id action, int started_gcs, double next_gc_start_ms,
           double last_gc_time_ms, size_t committed_memory_at_last_run)
         : id_(action),
-          started_gcs_(started_gcs),
+          performed_gcs_(started_gcs),
           next_gc_start_ms_(next_gc_start_ms),
           last_gc_time_ms_(last_gc_time_ms),
           committed_memory_at_last_run_(committed_memory_at_last_run) {}
 
     Id id_;
-    int started_gcs_;
+    int performed_gcs_;
     double next_gc_start_ms_;
     double last_gc_time_ms_;
     size_t committed_memory_at_last_run_;
@@ -162,7 +163,7 @@ class V8_EXPORT_PRIVATE MemoryReducer {
   void NotifyPossibleGarbage();
   // The step function that computes the next state from the current state and
   // the incoming event.
-  static State Step(const State& state, const Event& event);
+  static std::pair<State, Action> Step(const State& state, const Event& event);
   // Posts a timer task that will call NotifyTimer after the given delay.
   void ScheduleTimer(double delay_ms);
   void TearDown();
@@ -179,7 +180,7 @@ class V8_EXPORT_PRIVATE MemoryReducer {
 
   Heap* heap() { return heap_; }
 
-  bool ShouldGrowHeapSlowly() { return state_.id() == kDone; }
+  bool ShouldGrowHeapSlowly() { return state_.id() == kDisabled; }
 
  private:
   class TimerTask : public v8::internal::CancelableTask {
