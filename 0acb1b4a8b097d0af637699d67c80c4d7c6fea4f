@@ -116,6 +116,52 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a31ce52_eee08965",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-06-22T11:08:59Z",
+      "side": 1,
+      "message": "I\u0027m too dumb, what\u0027s `nvp` standing for?",
+      "range": {
+        "startLine": 576,
+        "startChar": 25,
+        "endLine": 576,
+        "endChar": 28
+      },
+      "revId": "0acb1b4a8b097d0af637699d67c80c4d7c6fea4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc000eb_104f414b",
+        "filename": "src/maglev/maglev-concurrent-dispatcher.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-06-22T11:08:59Z",
+      "side": 1,
+      "message": "no PhaseScope 😞 (ok, I don\u0027t really care :P)",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 40
+      },
+      "revId": "0acb1b4a8b097d0af637699d67c80c4d7c6fea4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17f7c609_5752aa04",
