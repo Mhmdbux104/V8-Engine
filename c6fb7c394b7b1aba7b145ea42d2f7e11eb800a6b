@@ -16,6 +16,23 @@
       "message": "Thanks for the review, comments addressed. Please send to CQ if it\u0027s acceptable as I don\u0027t have permission to do so. :)",
       "revId": "c6fb7c394b7b1aba7b145ea42d2f7e11eb800a6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f4b65c8_297c0855",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-22T15:58:38Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "c6fb7c394b7b1aba7b145ea42d2f7e11eb800a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
