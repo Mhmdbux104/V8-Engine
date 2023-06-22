@@ -9,6 +9,7 @@ gclient_gn_args = [
 ]
 
 vars = {
+  'blinkpy' : 'fcfae1efa20a7b2a8ad1f0d42e23b4660d1129a7',
   # Fetches only the SDK boot images which match at least one of the whitelist
   # entries in a comma-separated list.
   #
@@ -632,6 +633,33 @@ hooks = [
     'action': [
       'python3',
       'tools/generate-header-include-checks.py',
+    ],
+  },
+  {
+    'name': 'checkout_v8_builtins_pgo_profiles',
+    'pattern': '.',
+    'condition': 'checkout_v8_builtins_pgo_profiles',
+    'action': [
+      'python3',
+      'tools/builtins-pgo/download_profiles.py',
+      'download',
+    ],
+  },
+  {
+    # Clean up build dirs for crbug.com/1337238.
+    # After a libc++ roll and revert, .ninja_deps would get into a state
+    # that breaks Ninja on Windows.
+    # TODO(crbug.com/1337238): Remove in a month or so.
+    'name': 'del_ninja_deps_cache',
+    'pattern': '.',
+    'condition': 'host_os == "win"',
+    'action': ['python3', 'build/del_ninja_deps_cache.py'],
+  },
+  {
+    'name': 'fetch_blinkpy',
+    'condition': 'sync_test262',
+    'pattern': '.',
+    'action': [ 'tools/test262/fetch_blinkpy.sh', Var('blinkpy'),
     ],
   },
 ]
