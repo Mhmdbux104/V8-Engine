@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f9988f8_e6dfa0a7",
+        "filename": "src/maglev/maglev-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-22T08:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ada59b63_373c20eb",
+      "range": {
+        "startLine": 432,
+        "startChar": 22,
+        "endLine": 432,
+        "endChar": 73
+      },
+      "revId": "8b6110f8aa664c8f84e320f1434cb99e79b37938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cce0726a_93c58649",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-21T17:15:55Z",
       "side": 1,
       "message": "... and this can then be a static_assert",
+      "range": {
+        "startLine": 436,
+        "startChar": 10,
+        "endLine": 436,
+        "endChar": 19
+      },
+      "revId": "8b6110f8aa664c8f84e320f1434cb99e79b37938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "171a5183_8050446e",
+        "filename": "src/maglev/maglev-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-22T08:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cce0726a_93c58649",
       "range": {
         "startLine": 436,
         "startChar": 10,
