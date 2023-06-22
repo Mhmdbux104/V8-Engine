@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a0c2828_8e78bf6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-06-22T22:46:48Z",
+      "side": 1,
+      "message": "syg@ PTAL. Thanks!",
+      "revId": "7319a40135675112ee5dc531fe43e46bc1c47478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be38ca1_74b72e60",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2023-06-22T22:46:48Z",
+      "side": 1,
+      "message": "@syg@chromium.org Since this is not using Handles, should it be inside a `DisallowGarbageCollection` region?",
+      "range": {
+        "startLine": 696,
+        "startChar": 3,
+        "endLine": 697,
+        "endChar": 62
+      },
+      "revId": "7319a40135675112ee5dc531fe43e46bc1c47478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
