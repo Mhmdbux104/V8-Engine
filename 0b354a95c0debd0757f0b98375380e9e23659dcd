@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f525b1c2_c91ba866",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-06-22T15:36:03Z",
+      "side": 1,
+      "message": "PTAL an in particular check if you agree that the first case in unreachable.",
+      "revId": "0b354a95c0debd0757f0b98375380e9e23659dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
