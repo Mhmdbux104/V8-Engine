@@ -9,9 +9,9 @@
 #include "src/execution/isolate.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/factory.h"
-#include "src/heap/memory-allocator.h"
 #include "src/heap/spaces.h"
 #include "src/libsampler/sampler.h"
+#include "test/unittests/heap/heap-utils.h"
 #include "test/unittests/test-utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
@@ -77,11 +77,11 @@ bool PagesHasExactPage(std::vector<MemoryRange>* pages, Address search_page,
 
 bool PagesContainsRange(std::vector<MemoryRange>* pages, Address search_address,
                         size_t size) {
-  byte* addr = reinterpret_cast<byte*>(search_address);
+  uint8_t* addr = reinterpret_cast<uint8_t*>(search_address);
   auto it =
       std::find_if(pages->begin(), pages->end(), [=](const MemoryRange& r) {
-        const byte* page_start = reinterpret_cast<const byte*>(r.start);
-        const byte* page_end = page_start + r.length_in_bytes;
+        const uint8_t* page_start = reinterpret_cast<const uint8_t*>(r.start);
+        const uint8_t* page_end = page_start + r.length_in_bytes;
         return addr >= page_start && (addr + size) <= page_end;
       });
   return it != pages->end();
@@ -138,7 +138,7 @@ TEST_F(CodePagesTest, CodePagesCorrectContents) {
 }
 
 TEST_F(CodePagesTest, OptimizedCodeWithCodeRange) {
-  FLAG_allow_natives_syntax = true;
+  v8_flags.allow_natives_syntax = true;
   if (!i_isolate()->RequiresCodeRange()) return;
 
   HandleScope scope(i_isolate());
@@ -150,11 +150,11 @@ TEST_F(CodePagesTest, OptimizedCodeWithCodeRange) {
   Handle<JSFunction> foo =
       Handle<JSFunction>::cast(v8::Utils::OpenHandle(*local_foo));
 
-  AbstractCode abstract_code = foo->abstract_code(i_isolate());
-  // We don't produce optimized code when run with --no-opt.
-  if (!abstract_code.IsCode() && FLAG_opt == false) return;
-  EXPECT_TRUE(abstract_code.IsCode());
-  Code foo_code = abstract_code.GetCode();
+  Code code = foo->code();
+  // We don't produce optimized code when run with --no-turbofan and
+  // --no-maglev.
+  if (!code.is_optimized_code()) return;
+  InstructionStream foo_code = code.instruction_stream();
 
   EXPECT_TRUE(i_isolate()->heap()->InSpace(foo_code, CODE_SPACE));
 
@@ -167,7 +167,7 @@ TEST_F(CodePagesTest, OptimizedCodeWithCodePages) {
   // We don't want incremental marking to start which could cause the code to
   // not be collected on the CollectGarbage() call.
   ManualGCScope manual_gc_scope(i_isolate());
-  FLAG_allow_natives_syntax = true;
+  v8_flags.allow_natives_syntax = true;
 
   const void* created_page = nullptr;
   int num_foos_created = 0;
@@ -197,20 +197,20 @@ TEST_F(CodePagesTest, OptimizedCodeWithCodePages) {
       // --always-sparkplug (if this check fails, we'll have to re-think this
       // test).
       if (foo->shared().HasBaselineCode()) {
-        EXPECT_TRUE(FLAG_always_sparkplug);
+        EXPECT_TRUE(v8_flags.always_sparkplug);
         return;
       }
-      AbstractCode abstract_code = foo->abstract_code(i_isolate());
-      // We don't produce optimized code when run with --no-opt.
-      if (!abstract_code.IsCode() && FLAG_opt == false) return;
-      EXPECT_TRUE(abstract_code.IsCode());
-      Code foo_code = abstract_code.GetCode();
+      Code code = foo->code();
+      // We don't produce optimized code when run with --no-turbofan and
+      // --no-maglev.
+      if (!code.is_optimized_code()) return;
+      InstructionStream foo_code = code.instruction_stream();
 
       EXPECT_TRUE(i_isolate()->heap()->InSpace(foo_code, CODE_SPACE));
 
       // Check that the generated code ended up in one of the code pages
       // returned by GetCodePages().
-      byte* foo_code_ptr = reinterpret_cast<byte*>(foo_code.address());
+      uint8_t* foo_code_ptr = reinterpret_cast<uint8_t*>(foo_code.address());
       std::vector<MemoryRange>* pages = i_isolate()->GetCodePages();
 
       // Wait until after we have created the first function to take the initial
@@ -225,8 +225,9 @@ TEST_F(CodePagesTest, OptimizedCodeWithCodePages) {
       // by GetCodePages().
       auto it = std::find_if(
           pages->begin(), pages->end(), [foo_code_ptr](const MemoryRange& r) {
-            const byte* page_start = reinterpret_cast<const byte*>(r.start);
-            const byte* page_end = page_start + r.length_in_bytes;
+            const uint8_t* page_start =
+                reinterpret_cast<const uint8_t*>(r.start);
+            const uint8_t* page_end = page_start + r.length_in_bytes;
             return foo_code_ptr >= page_start && foo_code_ptr < page_end;
           });
       EXPECT_NE(it, pages->end());
@@ -256,7 +257,7 @@ TEST_F(CodePagesTest, OptimizedCodeWithCodePages) {
     }
   }
 
-  CollectGarbage(CODE_SPACE);
+  InvokeMajorGC();
 
   std::vector<MemoryRange>* pages = i_isolate()->GetCodePages();
   auto it = std::find_if(
@@ -269,13 +270,15 @@ TEST_F(CodePagesTest, LargeCodeObject) {
   // We don't want incremental marking to start which could cause the code to
   // not be collected on the CollectGarbage() call.
   ManualGCScope manual_gc_scope(i_isolate());
+  DisableConservativeStackScanningScopeForTesting no_stack_scanning(
+      i_isolate()->heap());
 
   if (!i_isolate()->RequiresCodeRange() && !kHaveCodePages) return;
 
   // Create a big function that ends up in CODE_LO_SPACE.
   const int instruction_size = Page::kPageSize + 1;
   EXPECT_GT(instruction_size, MemoryChunkLayout::MaxRegularCodeObjectSize());
-  std::unique_ptr<byte[]> instructions(new byte[instruction_size]);
+  std::unique_ptr<uint8_t[]> instructions(new uint8_t[instruction_size]);
 
   CodeDesc desc;
   desc.buffer = instructions.get();
@@ -294,22 +297,24 @@ TEST_F(CodePagesTest, LargeCodeObject) {
     Handle<Code> foo_code =
         Factory::CodeBuilder(i_isolate(), desc, CodeKind::WASM_FUNCTION)
             .Build();
+    Handle<InstructionStream> foo_istream(foo_code->instruction_stream(),
+                                          i_isolate());
 
-    EXPECT_TRUE(i_isolate()->heap()->InSpace(*foo_code, CODE_LO_SPACE));
+    EXPECT_TRUE(i_isolate()->heap()->InSpace(*foo_istream, CODE_LO_SPACE));
 
     std::vector<MemoryRange>* pages = i_isolate()->GetCodePages();
 
     if (i_isolate()->RequiresCodeRange()) {
-      EXPECT_TRUE(PagesContainsAddress(pages, foo_code->address()));
+      EXPECT_TRUE(PagesContainsAddress(pages, foo_istream->address()));
     } else {
-      EXPECT_TRUE(PagesHasExactPage(pages, foo_code->address()));
+      EXPECT_TRUE(PagesHasExactPage(pages, foo_istream->address()));
     }
 
-    stale_code_address = foo_code->address();
+    stale_code_address = foo_istream->address();
   }
 
   // Delete the large code object.
-  CollectGarbage(CODE_LO_SPACE);
+  InvokeMajorGC();
   EXPECT_TRUE(
       !i_isolate()->heap()->InSpaceSlow(stale_code_address, CODE_LO_SPACE));
 
@@ -384,13 +389,15 @@ TEST_F(CodePagesTest, LargeCodeObjectWithSignalHandler) {
   // We don't want incremental marking to start which could cause the code to
   // not be collected on the CollectGarbage() call.
   ManualGCScope manual_gc_scope(i_isolate());
+  DisableConservativeStackScanningScopeForTesting no_stack_scanning(
+      i_isolate()->heap());
 
   if (!i_isolate()->RequiresCodeRange() && !kHaveCodePages) return;
 
   // Create a big function that ends up in CODE_LO_SPACE.
   const int instruction_size = Page::kPageSize + 1;
   EXPECT_GT(instruction_size, MemoryChunkLayout::MaxRegularCodeObjectSize());
-  std::unique_ptr<byte[]> instructions(new byte[instruction_size]);
+  std::unique_ptr<uint8_t[]> instructions(new uint8_t[instruction_size]);
 
   CodeDesc desc;
   desc.buffer = instructions.get();
@@ -418,8 +425,10 @@ TEST_F(CodePagesTest, LargeCodeObjectWithSignalHandler) {
     Handle<Code> foo_code =
         Factory::CodeBuilder(i_isolate(), desc, CodeKind::WASM_FUNCTION)
             .Build();
+    Handle<InstructionStream> foo_istream(foo_code->instruction_stream(),
+                                          i_isolate());
 
-    EXPECT_TRUE(i_isolate()->heap()->InSpace(*foo_code, CODE_LO_SPACE));
+    EXPECT_TRUE(i_isolate()->heap()->InSpace(*foo_istream, CODE_LO_SPACE));
 
     // Do a synchronous sample to ensure that we capture the state with the
     // extra code page.
@@ -430,19 +439,19 @@ TEST_F(CodePagesTest, LargeCodeObjectWithSignalHandler) {
     std::vector<MemoryRange> pages =
         SamplingThread::DoSynchronousSample(isolate());
     if (i_isolate()->RequiresCodeRange()) {
-      EXPECT_TRUE(PagesContainsAddress(&pages, foo_code->address()));
+      EXPECT_TRUE(PagesContainsAddress(&pages, foo_istream->address()));
     } else {
-      EXPECT_TRUE(PagesHasExactPage(&pages, foo_code->address()));
+      EXPECT_TRUE(PagesHasExactPage(&pages, foo_istream->address()));
     }
 
-    stale_code_address = foo_code->address();
+    stale_code_address = foo_istream->address();
   }
 
   // Start async sampling again to detect threading issues.
   sampling_thread.StartSynchronously();
 
   // Delete the large code object.
-  CollectGarbage(CODE_LO_SPACE);
+  InvokeMajorGC();
   EXPECT_TRUE(
       !i_isolate()->heap()->InSpaceSlow(stale_code_address, CODE_LO_SPACE));
 
@@ -460,13 +469,15 @@ TEST_F(CodePagesTest, Sorted) {
   // We don't want incremental marking to start which could cause the code to
   // not be collected on the CollectGarbage() call.
   ManualGCScope manual_gc_scope(i_isolate());
+  DisableConservativeStackScanningScopeForTesting no_stack_scanning(
+      i_isolate()->heap());
 
   if (!i_isolate()->RequiresCodeRange() && !kHaveCodePages) return;
 
   // Create a big function that ends up in CODE_LO_SPACE.
   const int instruction_size = Page::kPageSize + 1;
   EXPECT_GT(instruction_size, MemoryChunkLayout::MaxRegularCodeObjectSize());
-  std::unique_ptr<byte[]> instructions(new byte[instruction_size]);
+  std::unique_ptr<uint8_t[]> instructions(new uint8_t[instruction_size]);
 
   CodeDesc desc;
   desc.buffer = instructions.get();
@@ -488,11 +499,14 @@ TEST_F(CodePagesTest, Sorted) {
   };
   {
     HandleScope outer_scope(i_isolate());
-    Handle<Code> code1, code3;
+    Handle<InstructionStream> code1, code3;
     Address code2_address;
 
-    code1 = Factory::CodeBuilder(i_isolate(), desc, CodeKind::WASM_FUNCTION)
-                .Build();
+    code1 =
+        handle(Factory::CodeBuilder(i_isolate(), desc, CodeKind::WASM_FUNCTION)
+                   .Build()
+                   ->instruction_stream(),
+               i_isolate());
     EXPECT_TRUE(i_isolate()->heap()->InSpace(*code1, CODE_LO_SPACE));
 
     {
@@ -500,12 +514,17 @@ TEST_F(CodePagesTest, Sorted) {
 
       // Create three large code objects, we'll delete the middle one and check
       // everything is still sorted.
-      Handle<Code> code2 =
+      Handle<InstructionStream> code2 = handle(
           Factory::CodeBuilder(i_isolate(), desc, CodeKind::WASM_FUNCTION)
-              .Build();
+              .Build()
+              ->instruction_stream(),
+          i_isolate());
       EXPECT_TRUE(i_isolate()->heap()->InSpace(*code2, CODE_LO_SPACE));
-      code3 = Factory::CodeBuilder(i_isolate(), desc, CodeKind::WASM_FUNCTION)
-                  .Build();
+      code3 = handle(
+          Factory::CodeBuilder(i_isolate(), desc, CodeKind::WASM_FUNCTION)
+              .Build()
+              ->instruction_stream(),
+          i_isolate());
       EXPECT_TRUE(i_isolate()->heap()->InSpace(*code3, CODE_LO_SPACE));
 
       code2_address = code2->address();
@@ -535,7 +554,7 @@ TEST_F(CodePagesTest, Sorted) {
     EXPECT_TRUE(
         i_isolate()->heap()->InSpaceSlow(code3->address(), CODE_LO_SPACE));
     // Delete code2.
-    CollectGarbage(CODE_LO_SPACE);
+    InvokeMajorGC();
     EXPECT_TRUE(
         i_isolate()->heap()->InSpaceSlow(code1->address(), CODE_LO_SPACE));
     EXPECT_TRUE(

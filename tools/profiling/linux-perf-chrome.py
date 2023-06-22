@@ -3,16 +3,21 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from datetime import datetime
+from datetime import timedelta
+import multiprocessing
 import optparse
-from pathlib import Path
 import os
+from pathlib import Path
 import shlex
-import subprocess
+import shutil
 import signal
+import subprocess
+import sys
 import tempfile
 import time
+
 import psutil
-import multiprocessing
 
 renderer_cmd_file = Path(__file__).parent / 'linux-perf-chrome-renderer-cmd.sh'
 assert renderer_cmd_file.is_file()
@@ -27,7 +32,7 @@ support to resolve JS function names.
 
 The perf data is written to OUT_DIR separate by renderer process.
 
-See http://v8.dev//linux-perf for more detailed instructions.
+See https://v8.dev/docs/linux-perf for more detailed instructions.
 """
 parser = optparse.OptionParser(usage=usage)
 parser.add_option(
@@ -49,8 +54,16 @@ chrome_options = optparse.OptionGroup(
     "These convenience for a better script experience that are forward directly"
     "to chrome. Any other chrome option can be passed after the '--' arguments"
     "separator.")
-chrome_options.add_option("--user-data-dir", dest="user_data_dir", default=None)
-chrome_options.add_option("--js-flags", dest="js_flags")
+chrome_options.add_option(
+    "--user-data-dir",
+    dest="user_data_dir",
+    default=None,
+    help="Chrome's profile location. "
+    "By default a temp directory is used.")
+chrome_options.add_option(
+    "--js-flags",
+    dest="js_flags",
+    help="Comma-separated list of flags passed to V8.")
 chrome_options.add_option(
     "--renderer-cmd-prefix",
     default=None,
@@ -72,7 +85,6 @@ def log(*args):
   print("=" * 80)
   print(*args)
   print("=" * 80)
-
 
 # ==============================================================================
 
@@ -96,7 +108,7 @@ if options.perf_data_dir is None:
   options.perf_data_dir = Path.cwd()
 else:
   options.perf_data_dir = Path(options.perf_data_dir).absolute()
-
+options.perf_data_dir.mkdir(parents=True, exist_ok=True)
 if not options.perf_data_dir.is_dir():
   parser.error(f"--perf-data-dir={options.perf_data_dir} "
                "is not an directory or does not exist.")
@@ -114,8 +126,11 @@ JS_FLAGS_PERF = ("--perf-prof", "--no-write-protect-code-memory",
 
 
 def wait_for_process_timeout(process):
-  sleeping_time = 0
-  while (sleeping_time < options.timeout):
+  delta = timedelta(seconds=options.timeout)
+  start_time = datetime.now()
+  while True:
+    if (datetime.now() - start_time) >= delta:
+      return False
     processHasStopped = process.poll() is not None
     if processHasStopped:
       return True
@@ -129,9 +144,12 @@ with tempfile.TemporaryDirectory(prefix="chrome-") as tmp_dir_path:
       str(chrome_bin),
   ]
   if options.user_data_dir is None:
-    cmd.append(f"--user-data-dir={tempdir}")
+    options.user_data_dir = tempdir
+  cmd.append(f"--user-data-dir={options.user_data_dir}")
   cmd += [
-      "--no-sandbox", "--incognito", "--enable-benchmarking", "--no-first-run",
+      "--no-sandbox",
+      "--enable-benchmarking",
+      "--no-first-run",
       "--no-default-browser-check",
       f"--renderer-cmd-prefix={options.renderer_cmd_prefix}",
   ]
@@ -185,19 +203,20 @@ with tempfile.TemporaryDirectory(prefix="chrome-") as tmp_dir_path:
       process.wait()
     elif return_status != 0:
       log("ERROR running perf record")
-  # ==============================================================================
+
+# ==============================================================================
 log("PARALLEL POST PROCESSING: Injecting JS symbols")
 
 
 def inject_v8_symbols(perf_dat_file):
   output_file = perf_dat_file.with_suffix(".data.jitted")
   cmd = [
-      "perf", "inject", "--jit", f"--input={perf_dat_file}",
-      f"--output={output_file}"
+      "perf", "inject", "--jit", f"--input={perf_dat_file.absolute()}",
+      f"--output={output_file.absolute()}"
   ]
   try:
     subprocess.check_call(cmd)
-    print(f"Processed: {output_file}")
+    print(f"Processed: {output_file.name}")
   except:
     print(shlex.join(cmd))
     return None
@@ -215,6 +234,7 @@ if len(results) == 0:
   print("No perf files were successfully processed"
         " Check for errors or partial results in '{options.perf_data_dir}'")
   exit(1)
+
 log(f"RESULTS in '{options.perf_data_dir}'")
 results.sort(key=lambda x: x.stat().st_size)
 BYTES_TO_MIB = 1 / 1024 / 1024
@@ -223,6 +243,41 @@ for output_file in reversed(results):
       f"{output_file.name:67}{(output_file.stat().st_size*BYTES_TO_MIB):10.2f}MiB"
   )
 
+# ==============================================================================
+rel_path_strings = [str(path.relative_to(old_cwd)) for path in results]
+abs_path_strings = [str(path.absolute()) for path in results]
+largest_result = abs_path_strings[-1]
+
+if not shutil.which('gcertstatus'):
+  log("ANALYSIS")
+  print(f"perf report --input='{largest_result}'")
+  print(f"pprof {rel_path_strings}")
+  exit(0)
+
 log("PPROF")
-path_strings = map(lambda f: str(f.relative_to(old_cwd)), results)
-print(f"pprof -flame { ' '.join(path_strings)}")
+has_gcert = False
+try:
+  print("# Checking gcert status for googlers")
+  subprocess.check_call("gcertstatus >&/dev/null || gcert", shell=True)
+  has_gcert = True
+
+  cmd = [
+      "pprof", "-symbolize=local", "-flame",
+      f"-add_comment={shlex.join(sys.argv)}"
+  ]
+  print("# Processing and uploading largest pprof result")
+  url = subprocess.check_output(cmd + [largest_result]).decode('utf-8').strip()
+  print("# PPROF RESULT")
+  print(url)
+
+  print("# Processing and uploading combined pprof result")
+  url = subprocess.check_output(cmd + abs_path_strings).decode('utf-8').strip()
+  print("# PPROF RESULT")
+  print(url)
+except subprocess.CalledProcessError as e:
+  if has_gcert:
+    raise Exception("Could not generate pprof results") from e
+  print("# Please run `gcert` for generating pprof results")
+  print(f"pprof -symbolize=local -flame {' '.join(rel_path_strings)}")
+except KeyboardInterrupt:
+  exit(1)

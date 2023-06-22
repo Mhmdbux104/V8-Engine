@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --allow-natives-syntax --maglev --no-stress-opt
+// Flags: --allow-natives-syntax --maglev
 
 // Empty array.
 (function() {
@@ -30,6 +30,7 @@
 
   %PrepareFunctionForOptimization(f);
   f();
+  f();
 
   %OptimizeMaglevOnNextCall(f);
   assertEquals(42, f().a);
@@ -43,6 +44,7 @@
   }
 
   %PrepareFunctionForOptimization(f);
+  f();
   f();
 
   %OptimizeMaglevOnNextCall(f);

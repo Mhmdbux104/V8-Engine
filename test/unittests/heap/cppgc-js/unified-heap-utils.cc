@@ -11,6 +11,7 @@
 #include "src/heap/cppgc-js/cpp-heap.h"
 #include "src/heap/heap.h"
 #include "src/objects/objects-inl.h"
+#include "test/unittests/heap/heap-utils.h"
 
 namespace v8 {
 namespace internal {
@@ -24,6 +25,9 @@ UnifiedHeapTest::UnifiedHeapTest(
           V8::GetCurrentPlatform(),
           CppHeapCreateParams{std::move(custom_spaces),
                               WrapperHelper::DefaultWrapperDescriptor()})) {
+  // --stress-incremental-marking may have started an incremental GC at this
+  // point already.
+  InvokeAtomicMajorGC();
   isolate()->heap()->AttachCppHeap(cpp_heap_.get());
 }
 
@@ -31,8 +35,8 @@ void UnifiedHeapTest::CollectGarbageWithEmbedderStack(
     cppgc::Heap::SweepingType sweeping_type) {
   EmbedderStackStateScope stack_scope(
       heap(), EmbedderStackStateScope::kExplicitInvocation,
-      EmbedderHeapTracer::EmbedderStackState::kMayContainHeapPointers);
-  CollectGarbage(OLD_SPACE);
+      StackState::kMayContainHeapPointers);
+  InvokeMajorGC();
   if (sweeping_type == cppgc::Heap::SweepingType::kAtomic) {
     cpp_heap().AsBase().sweeper().FinishIfRunning();
   }
@@ -42,8 +46,29 @@ void UnifiedHeapTest::CollectGarbageWithoutEmbedderStack(
     cppgc::Heap::SweepingType sweeping_type) {
   EmbedderStackStateScope stack_scope(
       heap(), EmbedderStackStateScope::kExplicitInvocation,
-      EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers);
-  CollectGarbage(OLD_SPACE);
+      StackState::kNoHeapPointers);
+  InvokeMajorGC();
+  if (sweeping_type == cppgc::Heap::SweepingType::kAtomic) {
+    cpp_heap().AsBase().sweeper().FinishIfRunning();
+  }
+}
+
+void UnifiedHeapTest::CollectYoungGarbageWithEmbedderStack(
+    cppgc::Heap::SweepingType sweeping_type) {
+  EmbedderStackStateScope stack_scope(
+      heap(), EmbedderStackStateScope::kExplicitInvocation,
+      StackState::kMayContainHeapPointers);
+  InvokeMinorGC();
+  if (sweeping_type == cppgc::Heap::SweepingType::kAtomic) {
+    cpp_heap().AsBase().sweeper().FinishIfRunning();
+  }
+}
+void UnifiedHeapTest::CollectYoungGarbageWithoutEmbedderStack(
+    cppgc::Heap::SweepingType sweeping_type) {
+  EmbedderStackStateScope stack_scope(
+      heap(), EmbedderStackStateScope::kExplicitInvocation,
+      StackState::kNoHeapPointers);
+  InvokeMinorGC();
   if (sweeping_type == cppgc::Heap::SweepingType::kAtomic) {
     cpp_heap().AsBase().sweeper().FinishIfRunning();
   }

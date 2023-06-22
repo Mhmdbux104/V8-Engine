@@ -10,24 +10,32 @@ from testrunner.local import testsuite
 from testrunner.objects import testcase
 
 
+ADDITIONAL_VARIANTS = set(["minor_mc"])
+
+
 class VariantsGenerator(testsuite.VariantsGenerator):
+
+  def __init__(self, variants):
+    super().__init__(variants)
+    self._supported_variants = self._standard_variant + [
+        v for v in variants if v in ADDITIONAL_VARIANTS
+    ]
+
   def _get_variants(self, test):
-    return self._standard_variant
+    if test.only_standard_variant:
+      return self._standard_variant
+    return self._supported_variants
 
 
 class TestLoader(testsuite.TestLoader):
   def _list_test_filenames(self):
-    shell = os.path.abspath(
-      os.path.join(self.test_config.shell_dir, "unittests"))
-    if utils.IsWindows():
-      shell += ".exe"
-
+    args = ['--gtest_list_tests'] + self.test_config.extra_flags
+    shell = self.ctx.platform_shell("v8_unittests", args,
+                                    self.test_config.shell_dir)
     output = None
     for i in range(3): # Try 3 times in case of errors.
-      cmd = command.Command(
-        cmd_prefix=self.test_config.command_prefix,
-        shell=shell,
-        args=['--gtest_list_tests'] + self.test_config.extra_flags)
+      cmd = self.ctx.command(
+          cmd_prefix=self.test_config.command_prefix, shell=shell, args=args)
       output = cmd.execute()
       if output.exit_code == 0:
         break
@@ -47,6 +55,12 @@ class TestLoader(testsuite.TestLoader):
     test_names = []
     test_case = ''
     for line in output.stdout.splitlines():
+      # When the command runs through another executable (e.g. iOS Simulator),
+      # it is possible that the stdout will show something else besides the
+      # actual test output, so it is necessary to harness this case by checking
+      # whether the line exists here.
+      if not line.strip().split():
+        continue
       test_desc = line.strip().split()[0]
       if test_desc.endswith('.'):
         test_case = test_desc
@@ -76,8 +90,16 @@ class TestCase(testcase.TestCase):
     )
 
   def get_shell(self):
-    return self.suite.name
+    return 'v8_' + self.suite.name
 
-
-def GetSuite(*args, **kwargs):
-  return TestSuite(*args, **kwargs)
+  def get_android_resources(self):
+    # Bytecode-generator tests are the only ones requiring extra files on
+    # Android.
+    parts = self.name.split('.')
+    if parts[0] == 'BytecodeGeneratorTest':
+      expectation_file = os.path.join(self.suite.root, 'interpreter',
+                                      'bytecode_expectations',
+                                      '%s.golden' % parts[1])
+      if os.path.exists(expectation_file):
+        return [expectation_file]
+    return []

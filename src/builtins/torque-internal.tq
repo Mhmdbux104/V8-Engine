@@ -48,6 +48,11 @@ struct Unsafe {}
 // of the pointer, not of the instance.
 intrinsic %SizeOf<T: type>(): constexpr int31;
 
+// `SizeOf` without the `%` to allow uses outside of `torque_internal`.
+macro SizeOf<T: type>(): constexpr int31 {
+  return %SizeOf<T>();
+}
+
 macro TimesSizeOf<T: type>(i: intptr): intptr {
   return i * %SizeOf<T>();
 }
@@ -119,6 +124,11 @@ struct Slice<T: type, Reference: type> {
     return this.TryAtIndex(i) otherwise unreachable;
   }
 
+  macro AtIndex(index: uint32): Reference {
+    const i: intptr = Convert<intptr>(index);
+    return this.TryAtIndex(i) otherwise unreachable;
+  }
+
   macro Iterator(): SliceIterator<T, Reference> {
     const end = this.offset + TimesSizeOf<T>(this.length);
     return SliceIterator<T, Reference>{
@@ -179,6 +189,16 @@ macro NewConstSlice<T: type>(
   });
 }
 
+macro NewOffHeapMutableSlice<T: type>(
+    startPointer: RawPtr<T>, length: intptr): MutableSlice<T> {
+  return %RawDownCast<MutableSlice<T>>(Slice<T, &T>{
+    object: kZeroBitPattern,
+    offset: Convert<intptr>(Convert<RawPtr>(startPointer)) + kHeapObjectTag,
+    length: length,
+    unsafeMarker: Unsafe {}
+  });
+}
+
 macro NewOffHeapConstSlice<T: type>(
     startPointer: RawPtr<T>, length: intptr): ConstSlice<T> {
   return %RawDownCast<ConstSlice<T>>(Slice<T, const &T>{
@@ -200,6 +220,10 @@ struct SliceIterator<T: type, Reference: type> {
     return *this.NextReference() otherwise NoMore;
   }
 
+  macro NextNotEmpty(): T {
+    return *this.NextReferenceNotEmpty();
+  }
+
   macro NextReference(): Reference labels NoMore {
     if (this.Empty()) {
       goto NoMore;
@@ -208,6 +232,13 @@ struct SliceIterator<T: type, Reference: type> {
       this.start += %SizeOf<T>();
       return result;
     }
+  }
+
+  macro NextReferenceNotEmpty(): Reference {
+    dcheck(!this.Empty());
+    const result = unsafe::NewReference<T>(this.object, this.start);
+    this.start += %SizeOf<T>();
+    return result;
   }
 
   object: HeapObject|TaggedZeroPattern;
@@ -251,17 +282,23 @@ extern macro Allocate(
 const kAllocateBaseFlags: constexpr AllocationFlag =
     AllocationFlag::kAllowLargeObjectAllocation;
 macro AllocateFromNew(
-    sizeInBytes: intptr, map: Map, pretenured: bool): UninitializedHeapObject {
+    sizeInBytes: intptr, map: Map, pretenured: bool,
+    clearPadding: bool): UninitializedHeapObject {
   dcheck(ValidAllocationSize(sizeInBytes, map));
+  let res: UninitializedHeapObject;
   if (pretenured) {
-    return Allocate(
+    res = Allocate(
         sizeInBytes,
         %RawConstexprCast<constexpr AllocationFlag>(
             %RawConstexprCast<constexpr int32>(kAllocateBaseFlags) |
             %RawConstexprCast<constexpr int32>(AllocationFlag::kPretenured)));
   } else {
-    return Allocate(sizeInBytes, kAllocateBaseFlags);
+    res = Allocate(sizeInBytes, kAllocateBaseFlags);
   }
+  if (clearPadding) {
+    *unsafe::NewReference<Zero>(res, sizeInBytes - kObjectAlignment) = kZero;
+  }
+  return res;
 }
 
 macro InitializeFieldsFromIterator<T: type, Iterator: type>(

@@ -4,11 +4,11 @@
 
 #include "src/debug/debug-stack-trace-iterator.h"
 
+#include "include/v8-function.h"
 #include "src/api/api-inl.h"
 #include "src/debug/debug-evaluate.h"
 #include "src/debug/debug-scope-iterator.h"
 #include "src/debug/debug.h"
-#include "src/debug/liveedit.h"
 #include "src/execution/frames-inl.h"
 #include "src/execution/isolate.h"
 
@@ -148,10 +148,37 @@ debug::Location DebugStackTraceIterator::GetSourceLocation() const {
   return script->GetSourceLocation(frame_inspector_->GetSourcePosition());
 }
 
+debug::Location DebugStackTraceIterator::GetFunctionLocation() const {
+  DCHECK(!Done());
+
+  v8::Local<v8::Function> func = this->GetFunction();
+  if (!func.IsEmpty()) {
+    return v8::debug::Location(func->GetScriptLineNumber(),
+                               func->GetScriptColumnNumber());
+  }
+#if V8_ENABLE_WEBASSEMBLY
+  if (iterator_.frame()->is_wasm()) {
+    auto frame = WasmFrame::cast(iterator_.frame());
+    Handle<WasmInstanceObject> instance(frame->wasm_instance(), isolate_);
+    auto offset =
+        instance->module()->functions[frame->function_index()].code.offset();
+    return v8::debug::Location(0, offset);
+  }
+#endif
+  return v8::debug::Location();
+}
+
 v8::Local<v8::Function> DebugStackTraceIterator::GetFunction() const {
   DCHECK(!Done());
   if (!frame_inspector_->IsJavaScript()) return v8::Local<v8::Function>();
   return Utils::ToLocal(frame_inspector_->GetFunction());
+}
+
+Handle<SharedFunctionInfo> DebugStackTraceIterator::GetSharedFunctionInfo()
+    const {
+  DCHECK(!Done());
+  if (!frame_inspector_->IsJavaScript()) return Handle<SharedFunctionInfo>();
+  return handle(frame_inspector_->GetFunction()->shared(), isolate_);
 }
 
 std::unique_ptr<v8::debug::ScopeIterator>

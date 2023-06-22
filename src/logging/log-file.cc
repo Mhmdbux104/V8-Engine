@@ -14,8 +14,10 @@
 #include "src/common/assert-scope.h"
 #include "src/common/globals.h"
 #include "src/execution/isolate-utils.h"
+#include "src/logging/log.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/string-inl.h"
+#include "src/objects/tagged.h"
 #include "src/strings/string-stream.h"
 #include "src/utils/version.h"
 
@@ -28,7 +30,7 @@ const char* const LogFile::kLogToConsole = "-";
 // static
 FILE* LogFile::CreateOutputHandle(std::string file_name) {
   // If we're logging anything, we need to open the log file.
-  if (!FLAG_log) {
+  if (!v8_flags.log) {
     return nullptr;
   } else if (LogFile::IsLoggingToConsole(file_name)) {
     return stdout;
@@ -171,19 +173,19 @@ void LogFile::MessageBuilder::AppendTwoByteCharacter(char c1, char c2) {
   }
 }
 void LogFile::MessageBuilder::AppendCharacter(char c) {
-  if (c >= 32 && c <= 126) {
+  if (std::isprint(c)) {
     if (c == ',') {
       // Escape commas to avoid adding column separators.
-      AppendRawFormatString("\\x2C");
+      AppendRawString("\\x2C");
     } else if (c == '\\') {
-      AppendRawFormatString("\\\\");
+      AppendRawString("\\\\");
     } else {
       // Safe, printable ascii character.
       AppendRawCharacter(c);
     }
   } else if (c == '\n') {
     // Escape newlines to avoid adding row separators.
-    AppendRawFormatString("\\n");
+    AppendRawString("\\n");
   } else {
     // Escape non-printable characters.
     AppendRawFormatString("\\x%02x", c & 0xFF);
@@ -242,6 +244,10 @@ void LogFile::MessageBuilder::AppendRawFormatString(const char* format, ...) {
   }
 }
 
+void LogFile::MessageBuilder::AppendRawString(const char* str) {
+  log_->os_ << str;
+}
+
 void LogFile::MessageBuilder::AppendRawCharacter(char c) { log_->os_ << c; }
 
 void LogFile::MessageBuilder::WriteToLogFile() { log_->os_ << std::endl; }
@@ -272,19 +278,40 @@ LogFile::MessageBuilder& LogFile::MessageBuilder::operator<<<char>(char c) {
 template <>
 LogFile::MessageBuilder& LogFile::MessageBuilder::operator<<<String>(
     String string) {
+  static_assert(kTaggedCanConvertToRawObjects);
+  return operator<<(Tagged(string));
+}
+
+template <>
+LogFile::MessageBuilder& LogFile::MessageBuilder::operator<< <Symbol>(
+    Symbol symbol) {
+  static_assert(kTaggedCanConvertToRawObjects);
+  return operator<<(Tagged(symbol));
+}
+
+template <>
+LogFile::MessageBuilder& LogFile::MessageBuilder::operator<< <Name>(Name name) {
+  static_assert(kTaggedCanConvertToRawObjects);
+  return operator<<(Tagged(name));
+}
+
+template <>
+LogFile::MessageBuilder& LogFile::MessageBuilder::operator<< <Tagged<String>>(
+    Tagged<String> string) {
   this->AppendString(string);
   return *this;
 }
 
 template <>
-LogFile::MessageBuilder& LogFile::MessageBuilder::operator<<<Symbol>(
-    Symbol symbol) {
+LogFile::MessageBuilder& LogFile::MessageBuilder::operator<< <Tagged<Symbol>>(
+    Tagged<Symbol> symbol) {
   this->AppendSymbolName(symbol);
   return *this;
 }
 
 template <>
-LogFile::MessageBuilder& LogFile::MessageBuilder::operator<<<Name>(Name name) {
+LogFile::MessageBuilder& LogFile::MessageBuilder::operator<< <Tagged<Name>>(
+    Tagged<Name> name) {
   if (name.IsString()) {
     this->AppendString(String::cast(name));
   } else {

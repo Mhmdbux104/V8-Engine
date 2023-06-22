@@ -18,6 +18,7 @@
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-collection-inl.h"
+#include "src/objects/js-shared-array-inl.h"
 #include "src/objects/lookup.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/prototype.h"
@@ -244,17 +245,25 @@ V8_WARN_UNUSED_RESULT Maybe<bool> TryFastArrayFill(
   ElementsAccessor* accessor = array->GetElementsAccessor();
   RETURN_ON_EXCEPTION_VALUE(isolate, accessor->Fill(array, value, start, end),
                             Nothing<bool>());
+
+  // It's possible the JSArray's 'length' property was assigned to after the
+  // length was loaded due to user code during argument coercion of the start
+  // and end parameters. The spec algorithm does a Set, meaning the length would
+  // grow as needed during the fill.
+  //
+  // ElementAccessor::Fill is able to grow the backing store as needed, but we
+  // need to ensure the JSArray's length is correctly set in case the user
+  // assigned a smaller value.
+  if (array->length().Number() < end) {
+    CHECK(accessor->SetLength(array, end).FromJust());
+  }
+
   return Just(true);
 }
 }  // namespace
 
 BUILTIN(ArrayPrototypeFill) {
   HandleScope scope(isolate);
-  if (isolate->debug_execution_mode() == DebugInfo::kSideEffects) {
-    if (!isolate->debug()->PerformSideEffectCheckForObject(args.receiver())) {
-      return ReadOnlyRoots(isolate).exception();
-    }
-  }
 
   // 1. Let O be ? ToObject(this value).
   Handle<JSReceiver> receiver;
@@ -503,6 +512,8 @@ namespace {
 // Returns true, iff we can use ElementsAccessor for shifting.
 V8_WARN_UNUSED_RESULT bool CanUseFastArrayShift(Isolate* isolate,
                                                 Handle<JSReceiver> receiver) {
+  if (V8_COMPRESS_POINTERS_8GB_BOOL) return false;
+
   if (!EnsureJSArrayWithWritableFastElements(isolate, receiver, nullptr, 0,
                                              0) ||
       !IsJSArrayFastElementMovingAllowed(isolate, JSArray::cast(*receiver))) {
@@ -753,9 +764,13 @@ class ArrayConcatVisitor {
         isolate_->factory()->NewNumber(static_cast<double>(index_offset_));
     Handle<Map> map = JSObject::GetElementsTransitionMap(
         array, fast_elements() ? HOLEY_ELEMENTS : DICTIONARY_ELEMENTS);
-    array->set_length(*length);
-    array->set_elements(*storage_fixed_array());
-    array->set_map(*map, kReleaseStore);
+    {
+      DisallowGarbageCollection no_gc;
+      Tagged<JSArray> raw = *array;
+      raw->set_length(*length);
+      raw->set_elements(*storage_fixed_array());
+      raw->set_map(*map, kReleaseStore);
+    }
     return array;
   }
 
@@ -905,6 +920,7 @@ uint32_t EstimateElementCount(Isolate* isolate, Handle<JSArray> array) {
     case FAST_STRING_WRAPPER_ELEMENTS:
     case SLOW_STRING_WRAPPER_ELEMENTS:
     case WASM_ARRAY_ELEMENTS:
+    case SHARED_ARRAY_ELEMENTS:
       UNREACHABLE();
   }
   // As an estimate, we assume that the prototype doesn't contain any
@@ -972,8 +988,8 @@ void CollectElementIndices(Isolate* isolate, Handle<JSObject> object,
     }
 #define TYPED_ARRAY_CASE(Type, type, TYPE, ctype) case TYPE##_ELEMENTS:
 
-      TYPED_ARRAYS(TYPED_ARRAY_CASE) {
-        size_t length = Handle<JSTypedArray>::cast(object)->length();
+      TYPED_ARRAYS(TYPED_ARRAY_CASE) RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE) {
+        size_t length = Handle<JSTypedArray>::cast(object)->GetLength();
         if (range <= length) {
           length = range;
           // We will add all indices, so we might as well clear it first
@@ -988,9 +1004,6 @@ void CollectElementIndices(Isolate* isolate, Handle<JSObject> object,
         if (length == range) return;  // All indices accounted for already.
         break;
       }
-      RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
-      // TODO(v8:11111): Support RAB / GSAB.
-      UNREACHABLE();
 
 #undef TYPED_ARRAY_CASE
     case FAST_SLOPPY_ARGUMENTS_ELEMENTS:
@@ -1031,6 +1044,22 @@ void CollectElementIndices(Isolate* isolate, Handle<JSObject> object,
     case WASM_ARRAY_ELEMENTS:
       // TODO(ishell): implement
       UNIMPLEMENTED();
+    case SHARED_ARRAY_ELEMENTS: {
+      uint32_t length =
+          Handle<JSSharedArray>::cast(object)->elements().length();
+      if (range <= length) {
+        length = range;
+        indices->clear();
+      }
+      for (uint32_t i = 0; i < length; i++) {
+        // JSSharedArrays are created non-resizable and do not have holes.
+        SLOW_DCHECK(object->GetElementsAccessor()->HasElement(
+            *object, i, object->elements()));
+        indices->push_back(i);
+      }
+      if (length == range) return;
+      break;
+    }
     case NO_ELEMENTS:
       break;
   }
@@ -1098,7 +1127,7 @@ bool IterateElements(Isolate* isolate, Handle<JSReceiver> receiver,
       !HasOnlySimpleElements(isolate, *receiver)) {
     return IterateElementsSlow(isolate, receiver, length, visitor);
   }
-  Handle<JSObject> array = Handle<JSObject>::cast(receiver);
+  Handle<JSArray> array = Handle<JSArray>::cast(receiver);
 
   switch (array->GetElementsKind()) {
     case PACKED_SMI_ELEMENTS:
@@ -1222,16 +1251,14 @@ bool IterateElements(Isolate* isolate, Handle<JSReceiver> receiver,
       UNIMPLEMENTED();
     case NO_ELEMENTS:
       break;
+      // JSArrays cannot have the following elements kinds:
 #define TYPED_ARRAY_CASE(Type, type, TYPE, ctype) case TYPE##_ELEMENTS:
       TYPED_ARRAYS(TYPED_ARRAY_CASE)
-      return IterateElementsSlow(isolate, receiver, length, visitor);
       RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
-      // TODO(v8:11111): Support RAB / GSAB.
-      UNREACHABLE();
 #undef TYPED_ARRAY_CASE
     case FAST_STRING_WRAPPER_ELEMENTS:
     case SLOW_STRING_WRAPPER_ELEMENTS:
-      // |array| is guaranteed to be an array or typed array.
+    case SHARED_ARRAY_ELEMENTS:
       UNREACHABLE();
   }
   visitor->increase_index_offset(length);
@@ -1388,7 +1415,18 @@ Object Slow_ArrayConcat(BuiltinArguments* args, Handle<Object> species,
               UNREACHABLE();
           }
         }
-        if (failure) break;
+        if (failure) {
+#ifdef VERIFY_HEAP
+          // The allocated storage may contain uninitialized values which will
+          // cause FixedDoubleArray::FixedDoubleArrayVerify to fail, when the
+          // heap is verified (see: crbug.com/1415071). To prevent this, we
+          // initialize the array with holes.
+          if (v8_flags.verify_heap) {
+            double_storage->FillWithHoles(0, estimate_result_length);
+          }
+#endif  // VERIFY_HEAP
+          break;
+        }
       }
     }
     if (!failure) {
@@ -1464,8 +1502,8 @@ MaybeHandle<JSArray> Fast_ArrayConcat(Isolate* isolate,
   }
   // We shouldn't overflow when adding another len.
   const int kHalfOfMaxInt = 1 << (kBitsPerInt - 2);
-  STATIC_ASSERT(FixedArray::kMaxLength < kHalfOfMaxInt);
-  STATIC_ASSERT(FixedDoubleArray::kMaxLength < kHalfOfMaxInt);
+  static_assert(FixedArray::kMaxLength < kHalfOfMaxInt);
+  static_assert(FixedDoubleArray::kMaxLength < kHalfOfMaxInt);
   USE(kHalfOfMaxInt);
 
   int n_arguments = args->length();
@@ -1515,7 +1553,8 @@ BUILTIN(ArrayConcat) {
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, receiver,
       Object::ToObject(isolate, args.receiver(), "Array.prototype.concat"));
-  args.set_at(0, *receiver);
+  BuiltinArguments::ChangeValueScope set_receiver_value_scope(
+      isolate, &args, BuiltinArguments::kReceiverOffset, *receiver);
 
   Handle<JSArray> result_array;
 
@@ -1544,298 +1583,11 @@ BUILTIN(ArrayConcat) {
   return Slow_ArrayConcat(&args, species, isolate);
 }
 
-namespace {
-
-// https://tc39.es/proposal-array-grouping/#sec-add-value-to-keyed-group
-// Each keyed group is an array list.
-inline Handle<OrderedHashMap> AddValueToKeyedGroup(
-    Isolate* isolate, Handle<OrderedHashMap> groups, Handle<Object> key,
-    Handle<Object> value) {
-  InternalIndex entry = groups->FindEntry(isolate, *key);
-  if (!entry.is_found()) {
-    Handle<ArrayList> array = ArrayList::New(isolate, 1);
-    array = ArrayList::Add(isolate, array, value);
-    return OrderedHashMap::Add(isolate, groups, key, array).ToHandleChecked();
-  }
-  Handle<ArrayList> array =
-      Handle<ArrayList>(ArrayList::cast(groups->ValueAt(entry)), isolate);
-  array = ArrayList::Add(isolate, array, value);
-  groups->SetEntry(entry, *key, *array);
-  return groups;
-}
-
-inline bool IsFastArray(Handle<JSReceiver> object) {
-  Isolate* isolate = object->GetIsolate();
-  if (isolate->force_slow_path()) return false;
-  if (!object->IsJSArray()) return false;
-  Handle<JSArray> array = Handle<JSArray>::cast(object);
-  if (!array->HasFastElements(isolate)) return false;
-
-  Context context = isolate->context();
-  if (array->map().prototype() !=
-      context.get(Context::INITIAL_ARRAY_PROTOTYPE_INDEX)) {
-    return false;
-  }
-
-  return Protectors::IsNoElementsIntact(isolate);
-}
-
-inline bool CheckArrayMapNotModified(Handle<JSArray> array,
-                                     Handle<Map> original_map) {
-  if (array->map() != *original_map) {
-    return false;
-  }
-  return Protectors::IsNoElementsIntact(array->GetIsolate());
-}
-
-enum class GroupByMode { kToObject, kToMap };
-
-template <GroupByMode mode>
-inline MaybeHandle<OrderedHashMap> GenericArrayGroupBy(
-    Isolate* isolate, Handle<JSReceiver> O, Handle<Object> callbackfn,
-    Handle<OrderedHashMap> groups, double initialK, double len) {
-  // 6. Repeat, while k < len
-  for (double k = initialK; k < len; ++k) {
-    // 6a. Let Pk be ! ToString(𝔽(k)).
-    Handle<Name> Pk;
-    ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, Pk, Object::ToName(isolate, isolate->factory()->NewNumber(k)),
-        OrderedHashMap);
-    // 6b. Let kValue be ? Get(O, Pk).
-    Handle<Object> kValue;
-    ASSIGN_RETURN_ON_EXCEPTION(isolate, kValue,
-                               Object::GetPropertyOrElement(isolate, O, Pk),
-                               OrderedHashMap);
-
-    // Common steps for ArrayPrototypeGroupBy and ArrayPrototypeGroupByToMap
-    // 6c. Let key be ? Call(callbackfn, thisArg, « kValue, 𝔽(k), O »).
-    Handle<Object> propertyKey;
-    Handle<Object> argv[] = {kValue, isolate->factory()->NewNumber(k), O};
-    ASSIGN_RETURN_ON_EXCEPTION(isolate, propertyKey,
-                               Execution::Call(isolate, callbackfn, O, 3, argv),
-                               OrderedHashMap);
-
-    if (mode == GroupByMode::kToMap) {
-      // 6d. If key is -0𝔽, set key to +0𝔽.
-      if (propertyKey->IsMinusZero()) {
-        propertyKey = Handle<Smi>(Smi::FromInt(0), isolate);
-      }
-    } else {
-      // 6c. Let propertyKey be ? ToPropertyKey(? Call(callbackfn, thisArg, «
-      // kValue, 𝔽(k), O »)).
-      Handle<Name> propertyKeyName;
-      ASSIGN_RETURN_ON_EXCEPTION(isolate, propertyKeyName,
-                                 Object::ToName(isolate, propertyKey),
-                                 OrderedHashMap);
-      propertyKey = isolate->factory()->InternalizeName(propertyKeyName);
-    }
-
-    // 6e. Perform ! AddValueToKeyedGroup(groups, propertyKey, kValue).
-    groups = AddValueToKeyedGroup(isolate, groups, propertyKey, kValue);
-
-    // 6f. Set k to k + 1.
-    // done by the loop.
-  }
-
-  return groups;
-}
-
-template <GroupByMode mode>
-inline MaybeHandle<OrderedHashMap> FastArrayGroupBy(
-    Isolate* isolate, Handle<JSArray> array, Handle<Object> callbackfn,
-    Handle<OrderedHashMap> groups, double len,
-    ElementsKind* result_elements_kind) {
-  DCHECK_NOT_NULL(result_elements_kind);
-
-  Handle<Map> original_map = Handle<Map>(array->map(), isolate);
-  uint32_t uint_len = static_cast<uint32_t>(len);
-  ElementsAccessor* accessor = array->GetElementsAccessor();
-
-  // 4. Let k be 0.
-  // 6. Repeat, while k < len
-  for (InternalIndex k : InternalIndex::Range(uint_len)) {
-    if (!CheckArrayMapNotModified(array, original_map) ||
-        k.as_uint32() >= static_cast<uint32_t>(array->length().Number())) {
-      return GenericArrayGroupBy<mode>(isolate, array, callbackfn, groups,
-                                       k.as_uint32(), len);
-    }
-    // 6a. Let Pk be ! ToString(𝔽(k)).
-    // 6b. Let kValue be ? Get(O, Pk).
-    Handle<Object> kValue = accessor->Get(array, k);
-    if (kValue->IsTheHole()) {
-      kValue = isolate->factory()->undefined_value();
-    }
-
-    // Common steps for ArrayPrototypeGroupBy and ArrayPrototypeGroupByToMap
-    // 6c. Let key be ? Call(callbackfn, thisArg, « kValue, 𝔽(k), O »).
-    Handle<Object> propertyKey;
-    Handle<Object> argv[] = {
-        kValue, isolate->factory()->NewNumber(k.as_uint32()), array};
-    ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, propertyKey,
-        Execution::Call(isolate, callbackfn, array, 3, argv), OrderedHashMap);
-
-    if (mode == GroupByMode::kToMap) {
-      // 6d. If key is -0𝔽, set key to +0𝔽.
-      if (propertyKey->IsMinusZero()) {
-        propertyKey = Handle<Smi>(Smi::FromInt(0), isolate);
-      }
-    } else {
-      // 6c. Let propertyKey be ? ToPropertyKey(? Call(callbackfn, thisArg, «
-      // kValue, 𝔽(k), O »)).
-      Handle<Name> propertyKeyName;
-      ASSIGN_RETURN_ON_EXCEPTION(isolate, propertyKeyName,
-                                 Object::ToName(isolate, propertyKey),
-                                 OrderedHashMap);
-      propertyKey = isolate->factory()->InternalizeName(propertyKeyName);
-    }
-
-    // 6e. Perform ! AddValueToKeyedGroup(groups, propertyKey, kValue).
-    groups = AddValueToKeyedGroup(isolate, groups, propertyKey, kValue);
-
-    // 6f. Set k to k + 1.
-    // done by the loop.
-  }
-
-  // When staying on the fast path, we can deduce a more specific results
-  // ElementsKind for the keyed groups based on the input ElementsKind.
-  //
-  // Double elements are stored as HeapNumbers in the keyed group elements
-  // so that we don't need to cast all the keyed groups when switching from
-  // fast path to the generic path.
-  // TODO(v8:12499) add unboxed double elements support
-  if (array->GetElementsKind() == ElementsKind::PACKED_SMI_ELEMENTS) {
-    *result_elements_kind = ElementsKind::PACKED_SMI_ELEMENTS;
-  }
-
-  return groups;
-}
-
-}  // namespace
-
-// https://tc39.es/proposal-array-grouping/#sec-array.prototype.groupby
-BUILTIN(ArrayPrototypeGroupBy) {
-  const char* const kMethodName = "Array.prototype.groupBy";
+BUILTIN(ArrayFromAsync) {
   HandleScope scope(isolate);
+  DCHECK(v8_flags.harmony_array_from_async);
 
-  Handle<JSReceiver> O;
-  // 1. Let O be ? ToObject(this value).
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, O, Object::ToObject(isolate, args.receiver(), kMethodName));
-
-  // 2. Let len be ? LengthOfArrayLike(O).
-  double len;
-  MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, len,
-                                           GetLengthProperty(isolate, O));
-
-  // 3. If IsCallable(callbackfn) is false, throw a TypeError exception.
-  Handle<Object> callbackfn = args.atOrUndefined(isolate, 1);
-  if (!callbackfn->IsCallable()) {
-    THROW_NEW_ERROR_RETURN_FAILURE(
-        isolate, NewTypeError(MessageTemplate::kCalledNonCallable, callbackfn));
-  }
-
-  // 5. Let groups be a new empty List.
-  Handle<OrderedHashMap> groups = isolate->factory()->NewOrderedHashMap();
-  ElementsKind result_elements_kind = ElementsKind::PACKED_ELEMENTS;
-  if (IsFastArray(O)) {
-    Handle<JSArray> array = Handle<JSArray>::cast(O);
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, groups,
-        FastArrayGroupBy<GroupByMode::kToObject>(
-            isolate, array, callbackfn, groups, len, &result_elements_kind));
-  } else {
-    // 4. Let k be 0.
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, groups,
-        GenericArrayGroupBy<GroupByMode::kToObject>(isolate, O, callbackfn,
-                                                    groups, 0, len));
-  }
-
-  // 7. Let obj be ! OrdinaryObjectCreate(null).
-  Handle<JSObject> obj = isolate->factory()->NewJSObjectWithNullProto();
-
-  // 8. For each Record { [[Key]], [[Elements]] } g of groups, do
-  for (InternalIndex entry : groups->IterateEntries()) {
-    Handle<Name> key = Handle<Name>(Name::cast(groups->KeyAt(entry)), isolate);
-    // 8a. Let elements be ! CreateArrayFromList(g.[[Elements]]).
-    Handle<ArrayList> array_list =
-        Handle<ArrayList>(ArrayList::cast(groups->ValueAt(entry)), isolate);
-    Handle<FixedArray> elements = ArrayList::Elements(isolate, array_list);
-    Handle<JSArray> array = isolate->factory()->NewJSArrayWithElements(
-        elements, result_elements_kind, array_list->Length());
-
-    // 8b. Perform ! CreateDataPropertyOrThrow(obj, g.[[Key]], elements).
-    JSReceiver::CreateDataProperty(isolate, obj, key, array,
-                                   Just(kThrowOnError))
-        .Check();
-  }
-
-  // 9. Return obj.
-  return *obj;
-}
-
-// https://tc39.es/proposal-array-grouping/#sec-array.prototype.groupbymap
-BUILTIN(ArrayPrototypeGroupByToMap) {
-  const char* const kMethodName = "Array.prototype.groupByToMap";
-  HandleScope scope(isolate);
-
-  Handle<JSReceiver> O;
-  // 1. Let O be ? ToObject(this value).
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, O, Object::ToObject(isolate, args.receiver(), kMethodName));
-
-  // 2. Let len be ? LengthOfArrayLike(O).
-  double len;
-  MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, len,
-                                           GetLengthProperty(isolate, O));
-
-  // 3. If IsCallable(callbackfn) is false, throw a TypeError exception.
-  Handle<Object> callbackfn = args.atOrUndefined(isolate, 1);
-  if (!callbackfn->IsCallable()) {
-    THROW_NEW_ERROR_RETURN_FAILURE(
-        isolate, NewTypeError(MessageTemplate::kCalledNonCallable, callbackfn));
-  }
-
-  // 5. Let groups be a new empty List.
-  Handle<OrderedHashMap> groups = isolate->factory()->NewOrderedHashMap();
-  ElementsKind result_elements_kind = ElementsKind::PACKED_ELEMENTS;
-  if (IsFastArray(O)) {
-    Handle<JSArray> array = Handle<JSArray>::cast(O);
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, groups,
-        FastArrayGroupBy<GroupByMode::kToMap>(
-            isolate, array, callbackfn, groups, len, &result_elements_kind));
-  } else {
-    // 4. Let k be 0.
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, groups,
-        GenericArrayGroupBy<GroupByMode::kToMap>(isolate, O, callbackfn, groups,
-                                                 0, len));
-  }
-
-  // 7. Let map be ! Construct(%Map%).
-  Handle<JSMap> map = isolate->factory()->NewJSMap();
-  Handle<OrderedHashMap> map_table = isolate->factory()->NewOrderedHashMap();
-  // 8. For each Record { [[Key]], [[Elements]] } g of groups, do
-  for (InternalIndex entry : groups->IterateEntries()) {
-    Handle<Object> key = Handle<Object>(groups->KeyAt(entry), isolate);
-    // 8a. Let elements be ! CreateArrayFromList(g.[[Elements]]).
-    Handle<ArrayList> array_list =
-        Handle<ArrayList>(ArrayList::cast(groups->ValueAt(entry)), isolate);
-    Handle<FixedArray> elements = ArrayList::Elements(isolate, array_list);
-    Handle<JSArray> array = isolate->factory()->NewJSArrayWithElements(
-        elements, result_elements_kind, array_list->Length());
-
-    // 8b. Let entry be the Record { [[Key]]: g.[[Key]], [[Value]]: elements }.
-    // 8c. Append entry as the last element of map.[[MapData]].
-    map_table =
-        OrderedHashMap::Add(isolate, map_table, key, array).ToHandleChecked();
-  }
-  map->set_table(*map_table);
-
-  // 9. Return map.
-  return *map;
+  return ReadOnlyRoots(isolate).undefined_value();
 }
 
 }  // namespace internal

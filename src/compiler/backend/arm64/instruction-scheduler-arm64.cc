@@ -46,12 +46,14 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArm64Mul32:
     case kArm64Smlal:
     case kArm64Smlal2:
+    case kArm64Smulh:
     case kArm64Smull:
     case kArm64Smull2:
     case kArm64Uadalp:
     case kArm64Uaddlp:
     case kArm64Umlal:
     case kArm64Umlal2:
+    case kArm64Umulh:
     case kArm64Umull:
     case kArm64Umull2:
     case kArm64Madd:
@@ -89,6 +91,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArm64Ubfx:
     case kArm64Ubfx32:
     case kArm64Ubfiz32:
+    case kArm64Sbfiz:
     case kArm64Bfi:
     case kArm64Rbit:
     case kArm64Rbit32:
@@ -225,6 +228,8 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArm64IGeU:
     case kArm64I32x4BitMask:
     case kArm64I32x4DotI16x8S:
+    case kArm64I16x8DotI8x16S:
+    case kArm64I32x4DotI8x16AddS:
     case kArm64I32x4TruncSatF64x2SZero:
     case kArm64I32x4TruncSatF64x2UZero:
     case kArm64IExtractLaneU:
@@ -248,7 +253,6 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArm64I8x16ShrU:
     case kArm64I8x16BitMask:
     case kArm64S128Const:
-    case kArm64S128Zero:
     case kArm64S128Dup:
     case kArm64S128And:
     case kArm64S128Or:
@@ -310,11 +314,9 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArm64LdrW:
     case kArm64Ldr:
     case kArm64LdrDecompressTaggedSigned:
-    case kArm64LdrDecompressTaggedPointer:
-    case kArm64LdrDecompressAnyTagged:
+    case kArm64LdrDecompressTagged:
     case kArm64LdarDecompressTaggedSigned:
-    case kArm64LdarDecompressTaggedPointer:
-    case kArm64LdarDecompressAnyTagged:
+    case kArm64LdarDecompressTagged:
     case kArm64LdrDecodeSandboxedPointer:
     case kArm64Peek:
     case kArm64LoadSplat:
@@ -336,7 +338,9 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArm64Strb:
     case kArm64Strh:
     case kArm64StrW:
+    case kArm64StrWPair:
     case kArm64Str:
+    case kArm64StrPair:
     case kArm64StrCompressTagged:
     case kArm64StlrCompressTagged:
     case kArm64StrEncodeSandboxedPointer:
@@ -410,6 +414,7 @@ int InstructionScheduler::GetInstructionLatency(const Instruction* instr) {
     case kArm64Sxth32:
     case kArm64Sxtw:
     case kArm64Ubfiz32:
+    case kArm64Sbfiz:
     case kArm64Ubfx:
     case kArm64Ubfx32:
       return 1;
@@ -425,8 +430,7 @@ int InstructionScheduler::GetInstructionLatency(const Instruction* instr) {
       return 1;
 
     case kArm64LdrDecompressTaggedSigned:
-    case kArm64LdrDecompressTaggedPointer:
-    case kArm64LdrDecompressAnyTagged:
+    case kArm64LdrDecompressTagged:
     case kArm64Ldr:
     case kArm64LdrD:
     case kArm64LdrS:

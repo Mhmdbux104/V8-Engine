@@ -7,7 +7,9 @@
 #include <cstdio>
 #include <cstring>
 
+#include "include/v8-function.h"
 #include "src/base/build_config.h"
+#include "test/unittests/test-utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 #ifdef V8_TARGET_OS_LINUX
@@ -97,6 +99,20 @@ TEST(OS, ParseProcMaps) {
   EXPECT_EQ(region->inode, 12583839u);
   EXPECT_EQ(region->pathname,
             std::string("/lib/x86_64-linux-gnu/libc-2.33.so"));
+
+  // Large device numbers. (The major device number 0x103 is from a real
+  // system, the minor device number 0x104 is synthetic.)
+  line =
+      "556bea200000-556beaa1c000 r--p 00000000 103:104 22                      "
+      " /usr/local/bin/node";
+  region = MemoryRegion::FromMapsLine(line.c_str());
+  EXPECT_EQ(region->start, 0x556bea200000u);
+  EXPECT_EQ(region->end, 0x556beaa1c000u);
+  EXPECT_EQ(std::string(region->permissions), std::string("r--p"));
+  EXPECT_EQ(region->offset, 0x00000000);
+  EXPECT_EQ(region->dev, makedev(0x103, 0x104));
+  EXPECT_EQ(region->inode, 22u);
+  EXPECT_EQ(region->pathname, std::string("/usr/local/bin/node"));
 
   // Anonymous, but named.
   line =
@@ -202,7 +218,7 @@ class ThreadLocalStorageTest : public Thread, public ::testing::Test {
 
  private:
   static void* GetValue(size_t x) {
-    return bit_cast<void*>(static_cast<uintptr_t>(x + 1));
+    return base::bit_cast<void*>(static_cast<uintptr_t>(x + 1));
   }
 
   // Older versions of Android have fewer TLS slots (nominally 64, but the
@@ -236,5 +252,69 @@ TEST(StackTest, StackVariableInBounds) {
 }
 #endif  // !V8_OS_FUCHSIA
 
+using SetDataReadOnlyTest = ::testing::Test;
+
+TEST_F(SetDataReadOnlyTest, SetDataReadOnly) {
+  static struct alignas(kMaxPageSize) TestData {
+    int x;
+    int y;
+  } test_data;
+  static_assert(alignof(TestData) == kMaxPageSize);
+  static_assert(sizeof(TestData) == kMaxPageSize);
+
+  test_data.x = 25;
+  test_data.y = 41;
+
+  OS::SetDataReadOnly(&test_data, sizeof(test_data));
+  CHECK_EQ(25, test_data.x);
+  CHECK_EQ(41, test_data.y);
+
+  ASSERT_DEATH_IF_SUPPORTED(test_data.x = 1, "");
+  ASSERT_DEATH_IF_SUPPORTED(test_data.y = 0, "");
+}
+
 }  // namespace base
+
+namespace {
+
+#ifdef V8_CC_GNU
+
+static uintptr_t sp_addr = 0;
+
+void GetStackPointerCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  GET_STACK_POINTER_TO(sp_addr);
+  CHECK(i::ValidateCallbackInfo(info));
+  info.GetReturnValue().Set(v8::Integer::NewFromUnsigned(
+      info.GetIsolate(), static_cast<uint32_t>(sp_addr)));
+}
+
+using PlatformTest = v8::TestWithIsolate;
+TEST_F(PlatformTest, StackAlignment) {
+  Local<ObjectTemplate> global_template = ObjectTemplate::New(isolate());
+  global_template->Set(
+      isolate(), "get_stack_pointer",
+      FunctionTemplate::New(isolate(), GetStackPointerCallback));
+
+  Local<Context> context = Context::New(isolate(), nullptr, global_template);
+  Context::Scope context_scope(context);
+  TryRunJS(
+      "function foo() {"
+      "  return get_stack_pointer();"
+      "}");
+
+  Local<Object> global_object = context->Global();
+  Local<Function> foo = v8::Local<v8::Function>::Cast(
+      global_object->Get(isolate()->GetCurrentContext(), NewString("foo"))
+          .ToLocalChecked());
+
+  Local<v8::Value> result =
+      foo->Call(isolate()->GetCurrentContext(), global_object, 0, nullptr)
+          .ToLocalChecked();
+  CHECK_EQ(0u, result->Uint32Value(isolate()->GetCurrentContext()).FromJust() %
+                   base::OS::ActivationFrameAlignment());
+}
+#endif  // V8_CC_GNU
+
+}  // namespace
+
 }  // namespace v8

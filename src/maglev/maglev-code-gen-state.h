@@ -8,11 +8,11 @@
 #include "src/codegen/assembler.h"
 #include "src/codegen/label.h"
 #include "src/codegen/machine-type.h"
-#include "src/codegen/macro-assembler.h"
-#include "src/codegen/safepoint-table.h"
+#include "src/codegen/maglev-safepoint-table.h"
 #include "src/common/globals.h"
 #include "src/compiler/backend/instruction.h"
 #include "src/compiler/js-heap-broker.h"
+#include "src/execution/frame-constants.h"
 #include "src/maglev/maglev-compilation-info.h"
 #include "src/maglev/maglev-ir.h"
 
@@ -21,31 +21,33 @@ namespace internal {
 namespace maglev {
 
 class InterpreterFrameState;
+class MaglevAssembler;
 
 class DeferredCodeInfo {
  public:
-  virtual void Generate(MaglevCodeGenState* code_gen_state,
-                        Label* return_label) = 0;
+  virtual void Generate(MaglevAssembler* masm) = 0;
   Label deferred_code_label;
-  Label return_label;
 };
 
 class MaglevCodeGenState {
  public:
   MaglevCodeGenState(MaglevCompilationInfo* compilation_info,
-                     SafepointTableBuilder* safepoint_table_builder)
+                     MaglevSafepointTableBuilder* safepoint_table_builder)
       : compilation_info_(compilation_info),
-        safepoint_table_builder_(safepoint_table_builder),
-        masm_(isolate(), CodeObjectRequired::kNo) {}
+        safepoint_table_builder_(safepoint_table_builder) {}
 
   void set_tagged_slots(int slots) { tagged_slots_ = slots; }
   void set_untagged_slots(int slots) { untagged_slots_ = slots; }
+  void set_needs_no_stack_check() { needs_stack_check_ = false; }
 
   void PushDeferredCode(DeferredCodeInfo* deferred_code) {
     deferred_code_.push_back(deferred_code);
   }
   const std::vector<DeferredCodeInfo*>& deferred_code() const {
     return deferred_code_;
+  }
+  std::vector<DeferredCodeInfo*> TakeDeferredCode() {
+    return std::exchange(deferred_code_, std::vector<DeferredCodeInfo*>());
   }
   void PushEagerDeopt(EagerDeoptInfo* info) { eager_deopts_.push_back(info); }
   void PushLazyDeopt(LazyDeoptInfo* info) { lazy_deopts_.push_back(info); }
@@ -55,79 +57,82 @@ class MaglevCodeGenState {
   const std::vector<LazyDeoptInfo*>& lazy_deopts() const {
     return lazy_deopts_;
   }
-  inline void DefineSafepointStackSlots(
-      SafepointTableBuilder::Safepoint& safepoint) const;
-  inline void DefineLazyDeoptPoint(LazyDeoptInfo* info);
+
+  void PushHandlerInfo(NodeBase* node) { handlers_.push_back(node); }
+  const std::vector<NodeBase*>& handlers() const { return handlers_; }
 
   compiler::NativeContextRef native_context() const {
     return broker()->target_native_context();
   }
-  Isolate* isolate() const { return compilation_info_->isolate(); }
   compiler::JSHeapBroker* broker() const { return compilation_info_->broker(); }
   MaglevGraphLabeller* graph_labeller() const {
     return compilation_info_->graph_labeller();
   }
-  MacroAssembler* masm() { return &masm_; }
   int stack_slots() const { return untagged_slots_ + tagged_slots_; }
-  SafepointTableBuilder* safepoint_table_builder() const {
+  int tagged_slots() const { return tagged_slots_; }
+  bool needs_stack_check() const { return needs_stack_check_; }
+  MaglevSafepointTableBuilder* safepoint_table_builder() const {
     return safepoint_table_builder_;
   }
   MaglevCompilationInfo* compilation_info() const { return compilation_info_; }
 
-  // TODO(v8:7700): Clean up after all code paths are supported.
-  void set_found_unsupported_code_paths(bool val) {
-    found_unsupported_code_paths_ = val;
-  }
-  bool found_unsupported_code_paths() const {
-    return found_unsupported_code_paths_;
+  Label* entry_label() { return &entry_label_; }
+
+  void set_max_deopted_stack_size(uint32_t max_deopted_stack_size) {
+    max_deopted_stack_size_ = max_deopted_stack_size;
   }
 
-  inline int GetFramePointerOffsetForStackSlot(
-      const compiler::AllocatedOperand& operand) {
-    int index = operand.index();
-    if (operand.representation() != MachineRepresentation::kTagged) {
-      index += tagged_slots_;
+  void set_max_call_stack_args_(uint32_t max_call_stack_args) {
+    max_call_stack_args_ = max_call_stack_args;
+  }
+
+  uint32_t stack_check_offset() {
+    int32_t parameter_slots =
+        compilation_info_->toplevel_compilation_unit()->parameter_count();
+    uint32_t stack_slots = tagged_slots_ + untagged_slots_;
+    DCHECK(is_int32(stack_slots));
+    int32_t optimized_frame_height = parameter_slots * kSystemPointerSize +
+                                     StandardFrameConstants::kFixedFrameSize +
+                                     stack_slots * kSystemPointerSize;
+    DCHECK(is_int32(max_deopted_stack_size_));
+    int32_t signed_max_unoptimized_frame_height =
+        static_cast<int32_t>(max_deopted_stack_size_);
+
+    // The offset is either the delta between the optimized frames and the
+    // interpreted frame, or the maximal number of bytes pushed to the stack
+    // while preparing for function calls, whichever is bigger.
+    uint32_t frame_height_delta = static_cast<uint32_t>(std::max(
+        signed_max_unoptimized_frame_height - optimized_frame_height, 0));
+    uint32_t max_pushed_argument_bytes =
+        static_cast<uint32_t>(max_call_stack_args_ * kSystemPointerSize);
+    if (v8_flags.deopt_to_baseline) {
+      // If we deopt to baseline, we need to be sure that we have enough space
+      // to recreate the unoptimize frame plus arguments to the largest call.
+      return frame_height_delta + max_pushed_argument_bytes;
     }
-    return GetFramePointerOffsetForStackSlot(index);
+    return std::max(frame_height_delta, max_pushed_argument_bytes);
   }
 
-  inline MemOperand GetStackSlot(const compiler::AllocatedOperand& operand) {
-    return MemOperand(rbp, GetFramePointerOffsetForStackSlot(operand));
-  }
-
-  inline MemOperand ToMemOperand(const compiler::InstructionOperand& operand) {
-    return GetStackSlot(compiler::AllocatedOperand::cast(operand));
-  }
-
-  inline MemOperand ToMemOperand(const ValueLocation& location) {
-    return ToMemOperand(location.operand());
-  }
-
-  inline MemOperand TopOfStack() {
-    return MemOperand(rbp,
-                      GetFramePointerOffsetForStackSlot(stack_slots() - 1));
-  }
+  Label* osr_entry() { return &osr_entry_; }
 
  private:
-  inline constexpr int GetFramePointerOffsetForStackSlot(int index) {
-    return StandardFrameConstants::kExpressionsOffset -
-           index * kSystemPointerSize;
-  }
-
   MaglevCompilationInfo* const compilation_info_;
-  SafepointTableBuilder* const safepoint_table_builder_;
+  MaglevSafepointTableBuilder* const safepoint_table_builder_;
 
-  MacroAssembler masm_;
   std::vector<DeferredCodeInfo*> deferred_code_;
   std::vector<EagerDeoptInfo*> eager_deopts_;
   std::vector<LazyDeoptInfo*> lazy_deopts_;
+  std::vector<NodeBase*> handlers_;
+
   int untagged_slots_ = 0;
   int tagged_slots_ = 0;
+  uint32_t max_deopted_stack_size_ = kMaxUInt32;
+  uint32_t max_call_stack_args_ = kMaxUInt32;
+  bool needs_stack_check_ = true;
 
-  // Allow marking some codegen paths as unsupported, so that we can test maglev
-  // incrementally.
-  // TODO(v8:7700): Clean up after all code paths are supported.
-  bool found_unsupported_code_paths_ = false;
+  // Entry point label for recursive calls.
+  Label entry_label_;
+  Label osr_entry_;
 };
 
 // Some helpers for codegen.
@@ -148,27 +153,21 @@ inline DoubleRegister ToDoubleRegister(
   return compiler::AllocatedOperand::cast(operand).GetDoubleRegister();
 }
 
+template <typename RegisterT>
+inline auto ToRegisterT(const compiler::InstructionOperand& operand) {
+  if constexpr (std::is_same_v<RegisterT, Register>) {
+    return ToRegister(operand);
+  } else {
+    return ToDoubleRegister(operand);
+  }
+}
+
 inline Register ToRegister(const ValueLocation& location) {
   return ToRegister(location.operand());
 }
 
 inline DoubleRegister ToDoubleRegister(const ValueLocation& location) {
   return ToDoubleRegister(location.operand());
-}
-
-inline void MaglevCodeGenState::DefineSafepointStackSlots(
-    SafepointTableBuilder::Safepoint& safepoint) const {
-  for (int stack_slot = 0; stack_slot < tagged_slots_; stack_slot++) {
-    safepoint.DefineTaggedStackSlot(GetSafepointIndexForStackSlot(stack_slot));
-  }
-}
-
-inline void MaglevCodeGenState::DefineLazyDeoptPoint(LazyDeoptInfo* info) {
-  info->deopting_call_return_pc = masm()->pc_offset_for_safepoint();
-  PushLazyDeopt(info);
-  SafepointTableBuilder::Safepoint safepoint =
-      safepoint_table_builder()->DefineSafepoint(masm());
-  DefineSafepointStackSlots(safepoint);
 }
 
 }  // namespace maglev

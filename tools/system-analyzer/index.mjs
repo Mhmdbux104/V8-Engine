@@ -5,9 +5,7 @@
 import {Script, SourcePosition} from '../profile.mjs';
 
 import {State} from './app-model.mjs';
-import {CodeLogEntry} from './log/code.mjs';
-import {DeoptLogEntry} from './log/code.mjs';
-import {SharedLibLogEntry} from './log/code.mjs';
+import {CodeLogEntry, DeoptLogEntry, SharedLibLogEntry} from './log/code.mjs';
 import {IcLogEntry} from './log/ic.mjs';
 import {LogEntry} from './log/log.mjs';
 import {MapLogEntry} from './log/map.mjs';
@@ -330,12 +328,11 @@ class App {
       throw new Error(
           `Unknown tooltip content type: ${content.constructor?.name}`);
     }
-    this.setToolTip(content, event.positionOrTargetNode);
-  }
-
-  setToolTip(content, positionOrTargetNode) {
-    this._view.toolTip.positionOrTargetNode = positionOrTargetNode;
-    this._view.toolTip.content = content;
+    this._view.toolTip.data = {
+      content: content,
+      positionOrTargetNode: event.positionOrTargetNode,
+      immediate: event.immediate,
+    };
   }
 
   restartApp() {

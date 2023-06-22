@@ -8,8 +8,8 @@
 #include <memory>
 
 #include "src/codegen/assembler.h"
-#include "src/codegen/code-desc.h"
-#include "src/common/code-memory-access-inl.h"
+#include "src/codegen/flush-instruction-cache.h"
+#include "src/common/code-memory-access.h"
 
 namespace v8 {
 namespace internal {
@@ -30,8 +30,8 @@ class TestingAssemblerBuffer : public AssemblerBuffer {
 
   ~TestingAssemblerBuffer() override { reservation_.Free(); }
 
-  byte* start() const override {
-    return reinterpret_cast<byte*>(reservation_.address());
+  uint8_t* start() const override {
+    return reinterpret_cast<uint8_t*>(reservation_.address());
   }
 
   int size() const override { return static_cast<int>(reservation_.size()); }

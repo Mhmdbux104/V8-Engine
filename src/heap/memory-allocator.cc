@@ -95,7 +95,7 @@ class MemoryAllocator::Unmapper::UnmapFreeMemoryJob : public JobTask {
   void RunImpl(JobDelegate* delegate) {
     unmapper_->PerformFreeMemoryOnQueuedChunks(FreeMode::kUncommitPooled,
                                                delegate);
-    if (FLAG_trace_unmapper) {
+    if (v8_flags.trace_unmapper) {
       PrintIsolate(unmapper_->heap_->isolate(), "UnmapFreeMemoryTask Done\n");
     }
   }
@@ -104,14 +104,16 @@ class MemoryAllocator::Unmapper::UnmapFreeMemoryJob : public JobTask {
 };
 
 void MemoryAllocator::Unmapper::FreeQueuedChunks() {
-  if (!heap_->IsTearingDown() && FLAG_concurrent_sweeping) {
+  if (NumberOfChunks() == 0) return;
+
+  if (!heap_->IsTearingDown() && v8_flags.concurrent_sweeping) {
     if (job_handle_ && job_handle_->IsValid()) {
       job_handle_->NotifyConcurrencyIncrease();
     } else {
       job_handle_ = V8::GetCurrentPlatform()->PostJob(
           TaskPriority::kUserVisible,
           std::make_unique<UnmapFreeMemoryJob>(heap_->isolate(), this));
-      if (FLAG_trace_unmapper) {
+      if (v8_flags.trace_unmapper) {
         PrintIsolate(heap_->isolate(), "Unmapper::FreeQueuedChunks: new Job\n");
       }
     }
@@ -123,7 +125,7 @@ void MemoryAllocator::Unmapper::FreeQueuedChunks() {
 void MemoryAllocator::Unmapper::CancelAndWaitForPendingTasks() {
   if (job_handle_ && job_handle_->IsValid()) job_handle_->Join();
 
-  if (FLAG_trace_unmapper) {
+  if (v8_flags.trace_unmapper) {
     PrintIsolate(
         heap_->isolate(),
         "Unmapper::CancelAndWaitForPendingTasks: no tasks remaining\n");
@@ -152,7 +154,7 @@ void MemoryAllocator::Unmapper::PerformFreeMemoryOnQueuedNonRegularChunks(
 void MemoryAllocator::Unmapper::PerformFreeMemoryOnQueuedChunks(
     MemoryAllocator::Unmapper::FreeMode mode, JobDelegate* delegate) {
   MemoryChunk* chunk = nullptr;
-  if (FLAG_trace_unmapper) {
+  if (v8_flags.trace_unmapper) {
     PrintIsolate(
         heap_->isolate(),
         "Unmapper::PerformFreeMemoryOnQueuedChunks: %d queued chunks\n",
@@ -215,6 +217,10 @@ size_t MemoryAllocator::Unmapper::CommittedBufferedMemory() {
   return sum;
 }
 
+bool MemoryAllocator::Unmapper::IsRunning() const {
+  return job_handle_ && job_handle_->IsValid();
+}
+
 bool MemoryAllocator::CommitMemory(VirtualMemory* reservation) {
   Address base = reservation->address();
   size_t size = reservation->size();
@@ -241,12 +247,13 @@ void MemoryAllocator::FreeMemoryRegion(v8::PageAllocator* page_allocator,
 
 Address MemoryAllocator::AllocateAlignedMemory(
     size_t chunk_size, size_t area_size, size_t alignment,
-    Executability executable, void* hint, VirtualMemory* controller) {
+    AllocationSpace space, Executability executable, void* hint,
+    VirtualMemory* controller) {
   v8::PageAllocator* page_allocator = this->page_allocator(executable);
   DCHECK_LT(area_size, chunk_size);
 
   VirtualMemory reservation(page_allocator, chunk_size, hint, alignment);
-  if (!reservation.IsReserved()) return HandleAllocationFailure();
+  if (!reservation.IsReserved()) return HandleAllocationFailure(executable);
 
   // We cannot use the last chunk in the address space because we would
   // overflow when comparing top and limit if this chunk is used for a
@@ -258,29 +265,28 @@ Address MemoryAllocator::AllocateAlignedMemory(
 
     // Retry reserve virtual memory.
     reservation = VirtualMemory(page_allocator, chunk_size, hint, alignment);
-    if (!reservation.IsReserved()) return HandleAllocationFailure();
+    if (!reservation.IsReserved()) return HandleAllocationFailure(executable);
   }
 
   Address base = reservation.address();
 
   if (executable == EXECUTABLE) {
-    const size_t aligned_area_size = ::RoundUp(area_size, GetCommitPageSize());
-    if (!SetPermissionsOnExecutableMemoryChunk(&reservation, base,
-                                               aligned_area_size, chunk_size)) {
-      return HandleAllocationFailure();
+    if (!SetPermissionsOnExecutableMemoryChunk(&reservation, base, area_size,
+                                               chunk_size)) {
+      return HandleAllocationFailure(executable);
     }
   } else {
     // No guard page between page header and object area. This allows us to make
     // all OS pages for both regions readable+writable at once.
-    const size_t commit_size =
-        ::RoundUp(MemoryChunkLayout::ObjectStartOffsetInDataPage() + area_size,
-                  GetCommitPageSize());
+    const size_t commit_size = ::RoundUp(
+        MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(space) + area_size,
+        GetCommitPageSize());
 
     if (reservation.SetPermissions(base, commit_size,
                                    PageAllocator::kReadWrite)) {
       UpdateAllocatedSpaceLimits(base, base + commit_size);
     } else {
-      return HandleAllocationFailure();
+      return HandleAllocationFailure(executable);
     }
   }
 
@@ -288,16 +294,19 @@ Address MemoryAllocator::AllocateAlignedMemory(
   return base;
 }
 
-Address MemoryAllocator::HandleAllocationFailure() {
+Address MemoryAllocator::HandleAllocationFailure(Executability executable) {
   Heap* heap = isolate_->heap();
   if (!heap->deserialization_complete()) {
     heap->FatalProcessOutOfMemory(
-        "MemoryChunk allocation failed during deserialization.");
+        executable == EXECUTABLE
+            ? "Executable MemoryChunk allocation failed during deserialization."
+            : "MemoryChunk allocation failed during deserialization.");
   }
   return kNullAddress;
 }
 
 size_t MemoryAllocator::ComputeChunkSize(size_t area_size,
+                                         AllocationSpace space,
                                          Executability executable) {
   if (executable == EXECUTABLE) {
     //
@@ -332,31 +341,35 @@ size_t MemoryAllocator::ComputeChunkSize(size_t area_size,
   //
   DCHECK_EQ(executable, NOT_EXECUTABLE);
 
-  return ::RoundUp(MemoryChunkLayout::ObjectStartOffsetInDataPage() + area_size,
-                   GetCommitPageSize());
+  return ::RoundUp(
+      MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(space) + area_size,
+      GetCommitPageSize());
 }
 
 base::Optional<MemoryAllocator::MemoryChunkAllocationResult>
-MemoryAllocator::AllocateUninitializedChunk(BaseSpace* space, size_t area_size,
-                                            Executability executable,
-                                            PageSize page_size) {
-#ifdef V8_COMPRESS_POINTERS
+MemoryAllocator::AllocateUninitializedChunkAt(BaseSpace* space,
+                                              size_t area_size,
+                                              Executability executable,
+                                              Address hint,
+                                              PageSize page_size) {
+#ifndef V8_COMPRESS_POINTERS
   // When pointer compression is enabled, spaces are expected to be at a
   // predictable address (see mkgrokdump) so we don't supply a hint and rely on
   // the deterministic behaviour of the BoundedPageAllocator.
-  void* address_hint = nullptr;
-#else
-  void* address_hint = AlignedAddress(isolate_->heap()->GetRandomMmapAddr(),
-                                      MemoryChunk::kAlignment);
+  if (hint == kNullAddress) {
+    hint = reinterpret_cast<Address>(AlignedAddress(
+        isolate_->heap()->GetRandomMmapAddr(), MemoryChunk::kAlignment));
+  }
 #endif
 
   VirtualMemory reservation;
-  size_t chunk_size = ComputeChunkSize(area_size, executable);
+  size_t chunk_size =
+      ComputeChunkSize(area_size, space->identity(), executable);
   DCHECK_EQ(chunk_size % GetCommitPageSize(), 0);
 
-  Address base =
-      AllocateAlignedMemory(chunk_size, area_size, MemoryChunk::kAlignment,
-                            executable, address_hint, &reservation);
+  Address base = AllocateAlignedMemory(
+      chunk_size, area_size, MemoryChunk::kAlignment, space->identity(),
+      executable, reinterpret_cast<void*>(hint), &reservation);
   if (base == kNullAddress) return {};
 
   size_ += reservation.size();
@@ -372,14 +385,22 @@ MemoryAllocator::AllocateUninitializedChunk(BaseSpace* space, size_t area_size,
       // first.
       ZapBlock(base, MemoryChunkLayout::CodePageGuardStartOffset(), kZapValue);
       // Now zap object area.
-      ZapBlock(base + MemoryChunkLayout::ObjectStartOffsetInCodePage(),
+      Address code_start =
+          base + MemoryChunkLayout::ObjectPageOffsetInCodePage();
+      CodePageMemoryModificationScopeForDebugging memory_write_scope(
+          isolate_->heap(), &reservation,
+          base::AddressRegion(code_start,
+                              RoundUp(area_size, GetCommitPageSize())));
+      ZapBlock(base + MemoryChunkLayout::ObjectPageOffsetInCodePage(),
                area_size, kZapValue);
     } else {
       DCHECK_EQ(executable, NOT_EXECUTABLE);
       // Zap both page header and object area at once. No guard page in-between.
-      ZapBlock(base,
-               MemoryChunkLayout::ObjectStartOffsetInDataPage() + area_size,
-               kZapValue);
+      ZapBlock(
+          base,
+          MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(space->identity()) +
+              area_size,
+          kZapValue);
     }
   }
 
@@ -410,8 +431,14 @@ void MemoryAllocator::PartialFreeMemory(BasicMemoryChunk* chunk,
     DCHECK_EQ(0, chunk->area_end() % static_cast<Address>(page_size));
     DCHECK_EQ(chunk->address() + chunk->size(),
               chunk->area_end() + MemoryChunkLayout::CodePageGuardSize());
-    reservation->SetPermissions(chunk->area_end(), page_size,
-                                PageAllocator::kNoAccess);
+
+    if (V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT && !isolate_->jitless()) {
+      DCHECK(isolate_->RequiresCodeRange());
+      reservation->DiscardSystemPages(chunk->area_end(), page_size);
+    } else {
+      CHECK(reservation->SetPermissions(chunk->area_end(), page_size,
+                                        PageAllocator::kNoAccess));
+    }
   }
   // On e.g. Windows, a reservation may be larger than a page and releasing
   // partially starting at |start_free| will also release the potentially
@@ -445,8 +472,13 @@ void MemoryAllocator::UnregisterBasicMemoryChunk(BasicMemoryChunk* chunk,
 #ifdef DEBUG
     UnregisterExecutableMemoryChunk(static_cast<MemoryChunk*>(chunk));
 #endif  // DEBUG
-    chunk->heap()->UnregisterUnprotectedMemoryChunk(
-        static_cast<MemoryChunk*>(chunk));
+
+    Address executable_page_start =
+        chunk->address() + MemoryChunkLayout::ObjectPageOffsetInCodePage();
+    size_t aligned_area_size =
+        RoundUp(chunk->area_end() - executable_page_start, GetCommitPageSize());
+    ThreadIsolation::UnregisterJitPage(executable_page_start,
+                                       aligned_area_size);
   }
   chunk->SetFlag(MemoryChunk::UNREGISTERED);
 }
@@ -511,6 +543,11 @@ void MemoryAllocator::PerformFreeMemory(MemoryChunk* chunk) {
 }
 
 void MemoryAllocator::Free(MemoryAllocator::FreeMode mode, MemoryChunk* chunk) {
+  if (chunk->IsLargePage()) {
+    RecordLargePageDestroyed(*LargePage::cast(chunk));
+  } else {
+    RecordNormalPageDestroyed(*Page::cast(chunk));
+  }
   switch (mode) {
     case FreeMode::kImmediately:
       PreFreeMemory(chunk);
@@ -565,15 +602,17 @@ Page* MemoryAllocator::AllocatePage(MemoryAllocator::AllocationMode alloc_mode,
 #endif  // DEBUG
 
   space->InitializePage(page);
+  RecordNormalPageCreated(*page);
   return page;
 }
 
-ReadOnlyPage* MemoryAllocator::AllocateReadOnlyPage(ReadOnlySpace* space) {
+ReadOnlyPage* MemoryAllocator::AllocateReadOnlyPage(ReadOnlySpace* space,
+                                                    Address hint) {
   DCHECK_EQ(space->identity(), RO_SPACE);
   size_t size = MemoryChunkLayout::AllocatableMemoryInMemoryChunk(RO_SPACE);
   base::Optional<MemoryChunkAllocationResult> chunk_info =
-      AllocateUninitializedChunk(space, size, NOT_EXECUTABLE,
-                                 PageSize::kRegular);
+      AllocateUninitializedChunkAt(space, size, NOT_EXECUTABLE, hint,
+                                   PageSize::kRegular);
   if (!chunk_info) return nullptr;
   return new (chunk_info->start) ReadOnlyPage(
       isolate_->heap(), space, chunk_info->size, chunk_info->area_start,
@@ -603,6 +642,7 @@ LargePage* MemoryAllocator::AllocateLargePage(LargeObjectSpace* space,
   if (page->executable()) RegisterExecutableMemoryChunk(page);
 #endif  // DEBUG
 
+  RecordLargePageCreated(*page);
   return page;
 }
 
@@ -639,8 +679,9 @@ void MemoryAllocator::ZapBlock(Address start, size_t size,
 }
 
 void MemoryAllocator::InitializeOncePerProcess() {
-  commit_page_size_ =
-      FLAG_v8_os_page_size > 0 ? FLAG_v8_os_page_size * KB : CommitPageSize();
+  commit_page_size_ = v8_flags.v8_os_page_size > 0
+                          ? v8_flags.v8_os_page_size * KB
+                          : CommitPageSize();
   CHECK(base::bits::IsPowerOfTwo(commit_page_size_));
   commit_page_size_bits_ = base::bits::WhichPowerOfTwo(commit_page_size_);
 }
@@ -664,26 +705,35 @@ bool MemoryAllocator::SetPermissionsOnExecutableMemoryChunk(VirtualMemory* vm,
                                                             size_t chunk_size) {
   const size_t page_size = GetCommitPageSize();
 
+  // The code area starts at an offset on the first page. To calculate the page
+  // aligned size of the area, we have to add that offset and then round up to
+  // commit page size.
+  size_t area_offset = MemoryChunkLayout::ObjectStartOffsetInCodePage() -
+                       MemoryChunkLayout::ObjectPageOffsetInCodePage();
+  size_t aligned_area_size = RoundUp(area_offset + area_size, page_size);
+
   // All addresses and sizes must be aligned to the commit page size.
   DCHECK(IsAligned(start, page_size));
-  DCHECK_EQ(0, area_size % page_size);
   DCHECK_EQ(0, chunk_size % page_size);
 
   const size_t guard_size = MemoryChunkLayout::CodePageGuardSize();
   const size_t pre_guard_offset = MemoryChunkLayout::CodePageGuardStartOffset();
   const size_t code_area_offset =
-      MemoryChunkLayout::ObjectStartOffsetInCodePage();
+      MemoryChunkLayout::ObjectPageOffsetInCodePage();
 
-  DCHECK_EQ(pre_guard_offset + guard_size + area_size + guard_size, chunk_size);
+  DCHECK_EQ(pre_guard_offset + guard_size + aligned_area_size + guard_size,
+            chunk_size);
 
   const Address pre_guard_page = start + pre_guard_offset;
   const Address code_area = start + code_area_offset;
   const Address post_guard_page = start + chunk_size - guard_size;
 
-  bool jitless = unmapper_.heap_->isolate()->jitless();
+  bool jitless = isolate_->jitless();
+
+  ThreadIsolation::RegisterJitPage(code_area, aligned_area_size);
 
   if (V8_HEAP_USE_PTHREAD_JIT_WRITE_PROTECT && !jitless) {
-    DCHECK(unmapper_.heap_->isolate()->RequiresCodeRange());
+    DCHECK(isolate_->RequiresCodeRange());
     // Commit the header, from start to pre-code guard page.
     // We have to commit it as executable becase otherwise we'll not be able
     // to change permissions to anything else.
@@ -692,15 +742,15 @@ bool MemoryAllocator::SetPermissionsOnExecutableMemoryChunk(VirtualMemory* vm,
       // Create the pre-code guard page, following the header.
       if (vm->DiscardSystemPages(pre_guard_page, page_size)) {
         // Commit the executable code body.
-        if (vm->RecommitPages(code_area, area_size,
+        if (vm->RecommitPages(code_area, aligned_area_size,
                               PageAllocator::kReadWriteExecute)) {
           // Create the post-code guard page.
           if (vm->DiscardSystemPages(post_guard_page, page_size)) {
-            UpdateAllocatedSpaceLimits(start, code_area + area_size);
+            UpdateAllocatedSpaceLimits(start, code_area + aligned_area_size);
             return true;
           }
 
-          vm->DiscardSystemPages(code_area, area_size);
+          vm->DiscardSystemPages(code_area, aligned_area_size);
         }
       }
       vm->DiscardSystemPages(start, pre_guard_offset);
@@ -714,24 +764,104 @@ bool MemoryAllocator::SetPermissionsOnExecutableMemoryChunk(VirtualMemory* vm,
       if (vm->SetPermissions(pre_guard_page, page_size,
                              PageAllocator::kNoAccess)) {
         // Commit the executable code body.
-        if (vm->SetPermissions(
-                code_area, area_size,
-                jitless ? PageAllocator::kReadWrite
-                        : MemoryChunk::GetCodeModificationPermission())) {
+        bool set_permission_successed = false;
+        if (ThreadIsolation::Enabled()) {
+          DCHECK(!jitless);
+          set_permission_successed =
+              ThreadIsolation::MakeExecutable(code_area, aligned_area_size);
+
+        } else {
+          set_permission_successed = vm->SetPermissions(
+              code_area, aligned_area_size,
+              jitless ? PageAllocator::kReadWrite
+                      : MemoryChunk::GetCodeModificationPermission());
+        }
+        if (set_permission_successed) {
           // Create the post-code guard page.
           if (vm->SetPermissions(post_guard_page, page_size,
                                  PageAllocator::kNoAccess)) {
-            UpdateAllocatedSpaceLimits(start, code_area + area_size);
+            UpdateAllocatedSpaceLimits(start, code_area + aligned_area_size);
             return true;
           }
 
-          vm->SetPermissions(code_area, area_size, PageAllocator::kNoAccess);
+          CHECK(vm->SetPermissions(code_area, aligned_area_size,
+                                   PageAllocator::kNoAccess));
         }
       }
-      vm->SetPermissions(start, pre_guard_offset, PageAllocator::kNoAccess);
+      CHECK(vm->SetPermissions(start, pre_guard_offset,
+                               PageAllocator::kNoAccess));
     }
   }
+
+  ThreadIsolation::UnregisterJitPage(code_area, aligned_area_size);
   return false;
+}
+
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+
+const BasicMemoryChunk* MemoryAllocator::LookupChunkContainingAddress(
+    Address addr) const {
+  // All threads should be either parked or in a safepoint whenever this method
+  // is called, thus pages cannot be allocated or freed at the same time and a
+  // mutex is not required here.
+  // As the address may not correspond to a valid heap object, the chunk we
+  // obtain below is not necessarily a valid chunk.
+  BasicMemoryChunk* chunk = BasicMemoryChunk::FromAddress(addr);
+  // Check if it corresponds to a known normal or large page.
+  if (auto it = normal_pages_.find(chunk); it != normal_pages_.end()) {
+    // The chunk is a normal page.
+    auto* normal_page = Page::cast(chunk);
+    DCHECK_LE(normal_page->address(), addr);
+    if (normal_page->Contains(addr)) return normal_page;
+  } else if (auto it = large_pages_.upper_bound(chunk);
+             it != large_pages_.begin()) {
+    // The chunk could be inside a large page.
+    DCHECK_IMPLIES(it != large_pages_.end(), addr < (*it)->address());
+    auto* large_page = *std::next(it, -1);
+    DCHECK_NOT_NULL(large_page);
+    DCHECK_LE(large_page->address(), addr);
+    if (large_page->Contains(addr)) return large_page;
+  }
+  // Not found in any page.
+  return nullptr;
+}
+
+#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+
+void MemoryAllocator::RecordNormalPageCreated(const Page& page) {
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+  base::MutexGuard guard(&pages_mutex_);
+  auto result = normal_pages_.insert(&page);
+  USE(result);
+  DCHECK(result.second);
+#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+}
+
+void MemoryAllocator::RecordNormalPageDestroyed(const Page& page) {
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+  base::MutexGuard guard(&pages_mutex_);
+  auto size = normal_pages_.erase(&page);
+  USE(size);
+  DCHECK_EQ(1u, size);
+#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+}
+
+void MemoryAllocator::RecordLargePageCreated(const LargePage& page) {
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+  base::MutexGuard guard(&pages_mutex_);
+  auto result = large_pages_.insert(&page);
+  USE(result);
+  DCHECK(result.second);
+#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+}
+
+void MemoryAllocator::RecordLargePageDestroyed(const LargePage& page) {
+#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+  base::MutexGuard guard(&pages_mutex_);
+  auto size = large_pages_.erase(&page);
+  USE(size);
+  DCHECK_EQ(1u, size);
+#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
 }
 
 }  // namespace internal
