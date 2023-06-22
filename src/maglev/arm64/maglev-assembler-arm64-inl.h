@@ -614,6 +614,13 @@ inline void MaglevAssembler::StoreFloat64(MemOperand dst, DoubleRegister src) {
   Str(src, dst);
 }
 
+inline void MaglevAssembler::Clear(MemOperand dst) {
+  ScratchRegisterScope temps(this);
+  Register temp = temps.Acquire();
+  Ldr(temp, isolate_->factory()->null_value()->ptr());
+  Str(temp, dst);
+}
+
 inline void MaglevAssembler::SignExtend32To64Bits(Register dst, Register src) {
   Mov(dst, Operand(src.W(), SXTW));
 }

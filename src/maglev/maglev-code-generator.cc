@@ -806,6 +806,18 @@ class MaglevCodeGeneratingNodeProcessor {
         }
       }
     }
+
+#ifdef DEBUG
+    for (Input& input : *node) {
+      if (input.node()->is_tagged() && input.node()->is_spilled() &&
+          input.node()->live_range().end == node->id()) {
+        // Clear the slot to ensure that LeftTrimmerVerifierRootVisitor does not
+        // visit it after its last use (crbug.com/1422851).
+        __ RecordComment("--   Clear dead spill slot");
+        __ Clear(masm()->GetStackSlot(input.node()->spill_slot()));
+      }
+    }
+#endif
     return ProcessResult::kContinue;
   }
 

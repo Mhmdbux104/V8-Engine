@@ -16,6 +16,7 @@
 #include "src/maglev/maglev-assembler.h"
 #include "src/maglev/maglev-basic-block.h"
 #include "src/maglev/maglev-code-gen-state.h"
+#include "v8-primitive.h"
 
 namespace v8 {
 namespace internal {
@@ -512,6 +513,11 @@ inline void MaglevAssembler::LoadFloat64(DoubleRegister dst, MemOperand src) {
 }
 inline void MaglevAssembler::StoreFloat64(MemOperand dst, DoubleRegister src) {
   Movsd(dst, src);
+}
+
+inline void MaglevAssembler::Clear(MemOperand dst) {
+  movq(kScratchRegister, Immediate64(isolate_->factory()->null_value()->ptr()));
+  movq(dst, kScratchRegister);
 }
 
 inline void MaglevAssembler::SignExtend32To64Bits(Register dst, Register src) {
