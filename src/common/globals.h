@@ -930,6 +930,8 @@ class Map;
 class MarkCompactCollector;
 template <typename T>
 class MaybeHandle;
+template <typename T>
+class MaybeDirectHandle;
 class MaybeObject;
 class MemoryChunk;
 class MessageLocation;
