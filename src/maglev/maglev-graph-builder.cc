@@ -557,7 +557,8 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
                                        MaglevCompilationUnit* compilation_unit,
                                        Graph* graph, float call_frequency,
                                        BytecodeOffset caller_bytecode_offset,
-                                       MaglevGraphBuilder* parent)
+                                       MaglevGraphBuilder* parent,
+                                       ValueNode* inlinee)
     : local_isolate_(local_isolate),
       compilation_unit_(compilation_unit),
       parent_(parent),
@@ -585,6 +586,7 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
                       : compilation_unit_->zone()->New<KnownNodeAspects>(
                             compilation_unit_->zone())),
       caller_bytecode_offset_(caller_bytecode_offset),
+      inlinee_(inlinee),
       entrypoint_(compilation_unit->is_osr()
                       ? bytecode_analysis_.osr_entry_point()
                       : 0),
@@ -5585,7 +5587,7 @@ ReduceResult MaglevGraphBuilder::TryBuildInlinedCall(
       zone(), compilation_unit_, shared, feedback_vector.value());
   MaglevGraphBuilder inner_graph_builder(
       local_isolate_, inner_unit, graph_, call_frequency,
-      BytecodeOffset(iterator_.current_offset()), this);
+      BytecodeOffset(iterator_.current_offset()), this, function);
 
   // Propagate catch block.
   inner_graph_builder.parent_catch_ = GetCurrentTryCatchBlock();
@@ -8483,8 +8485,13 @@ void MaglevGraphBuilder::VisitJumpLoop() {
   int target = iterator_.GetJumpTargetOffset();
 
   if (ShouldEmitInterruptBudgetChecks()) {
-    AddNewNode<ReduceInterruptBudgetForLoop>(
-        {}, relative_jump_bytecode_offset ? relative_jump_bytecode_offset : 1);
+    int amount =
+        relative_jump_bytecode_offset ? relative_jump_bytecode_offset : 1;
+    if (compilation_unit_->is_inline()) {
+      AddNewNode<ReduceInterruptBudgetForInlinedLoop>({inlinee_}, amount);
+    } else {
+      AddNewNode<ReduceInterruptBudgetForLoop>({}, amount);
+    }
   }
 
   if (in_peeled_iteration_) {
@@ -9091,14 +9098,15 @@ void MaglevGraphBuilder::VisitReThrow() {
 }
 
 void MaglevGraphBuilder::VisitReturn() {
-  // See also: InterpreterAssembler::UpdateInterruptBudgetOnReturn.
-  const uint32_t relative_jump_bytecode_offset = iterator_.current_offset();
-  if (ShouldEmitInterruptBudgetChecks() && relative_jump_bytecode_offset > 0) {
-    AddNewNode<ReduceInterruptBudgetForReturn>({},
-                                               relative_jump_bytecode_offset);
-  }
-
   if (!is_inline()) {
+    // See also: InterpreterAssembler::UpdateInterruptBudgetOnReturn.
+    const uint32_t relative_jump_bytecode_offset = iterator_.current_offset();
+    if (ShouldEmitInterruptBudgetChecks() &&
+        relative_jump_bytecode_offset > 0) {
+      AddNewNode<ReduceInterruptBudgetForReturn>({},
+                                                 relative_jump_bytecode_offset);
+    }
+
     // We do not record a Tagged use on Return, since they are never on the hot
     // path, and will lead to a maximum of one additional Tagging operation in
     // the worst case. This allows loop accumulator to be untagged even if they

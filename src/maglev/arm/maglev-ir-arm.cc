@@ -439,14 +439,15 @@ void HoleyFloat64ToMaybeNanFloat64::GenerateCode(MaglevAssembler* masm,
 
 namespace {
 
-enum class ReduceInterruptBudgetType { kLoop, kReturn };
+enum class ReduceInterruptBudgetType { kLoop, kInlinedLoop, kReturn };
 
 void HandleInterruptsAndTiering(MaglevAssembler* masm, ZoneLabelRef done,
                                 Node* node, ReduceInterruptBudgetType type,
-                                Register scratch0) {
+                                Register scratch0, Register inlinee) {
   // For loops, first check for interrupts. Don't do this for returns, as we
   // can't lazy deopt to the end of a return.
-  if (type == ReduceInterruptBudgetType::kLoop) {
+  if (type == ReduceInterruptBudgetType::kLoop ||
+      type == ReduceInterruptBudgetType::kInlinedLoop) {
     Label next;
     // Here, we only care about interrupts since we've already guarded against
     // real stack overflows on function entry.
@@ -463,9 +464,14 @@ void HandleInterruptsAndTiering(MaglevAssembler* masm, ZoneLabelRef done,
     {
       SaveRegisterStateForCall save_register_state(masm,
                                                    node->register_snapshot());
-      Register function = scratch0;
-      __ ldr(function, MemOperand(fp, StandardFrameConstants::kFunctionOffset));
-      __ Push(function);
+      if (type == ReduceInterruptBudgetType::kInlinedLoop) {
+        __ Push(inlinee);
+      } else {
+        Register function = scratch0;
+        __ ldr(function,
+               MemOperand(fp, StandardFrameConstants::kFunctionOffset));
+        __ Push(function);
+      }
       // Move into kContextRegister after the load into scratch0, just in case
       // scratch0 happens to be kContextRegister.
       __ Move(kContextRegister, masm->native_context().object());
@@ -494,7 +500,8 @@ void HandleInterruptsAndTiering(MaglevAssembler* masm, ZoneLabelRef done,
 }
 
 void GenerateReduceInterruptBudget(MaglevAssembler* masm, Node* node,
-                                   ReduceInterruptBudgetType type, int amount) {
+                                   ReduceInterruptBudgetType type, int amount,
+                                   Register inlinee = Register::no_reg()) {
   MaglevAssembler::ScratchRegisterScope temps(masm);
   Register scratch = temps.Acquire();
   Register feedback_cell = scratch;
@@ -510,8 +517,8 @@ void GenerateReduceInterruptBudget(MaglevAssembler* masm, Node* node,
   __ str(budget,
          FieldMemOperand(feedback_cell, FeedbackCell::kInterruptBudgetOffset));
   ZoneLabelRef done(masm);
-  __ JumpToDeferredIf(lt, HandleInterruptsAndTiering, done, node, type,
-                      scratch);
+  __ JumpToDeferredIf(lt, HandleInterruptsAndTiering, done, node, type, scratch,
+                      inlinee);
   __ bind(*done);
 }
 
@@ -525,6 +532,18 @@ void ReduceInterruptBudgetForLoop::GenerateCode(MaglevAssembler* masm,
                                                 const ProcessingState& state) {
   GenerateReduceInterruptBudget(masm, this, ReduceInterruptBudgetType::kLoop,
                                 amount());
+}
+
+int ReduceInterruptBudgetForInlinedLoop::MaxCallStackArgs() const { return 1; }
+void ReduceInterruptBudgetForInlinedLoop::SetValueLocationConstraints() {
+  UseRegister(inlinee());
+  set_temporaries_needed(2);
+}
+void ReduceInterruptBudgetForInlinedLoop::GenerateCode(
+    MaglevAssembler* masm, const ProcessingState& state) {
+  GenerateReduceInterruptBudget(masm, this,
+                                ReduceInterruptBudgetType::kInlinedLoop,
+                                amount(), ToRegister(inlinee()));
 }
 
 int ReduceInterruptBudgetForReturn::MaxCallStackArgs() const { return 1; }
