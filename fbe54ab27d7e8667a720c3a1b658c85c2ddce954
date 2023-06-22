@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "74251a4b_67b7d118",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 37
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-22T11:25:00Z",
+      "side": 1,
+      "message": "No, variant\u003ddefault is only the shipping variant. Only if the variant key is not set at all is uses its default value which is \"exhaustive\". Maybe a bit confusing indeed.\n\nHere for whatever reason we run test262 with all the \"extra\" variants and the single \"default\" variant, but not with the exhaustive set. Therefore I explicitly add future as it was present before in \"extra\" and now is not anymore.\n\nAs a follow-up I\u0027ll check if we should either also drop testing \"extra\" here or also add the \"exhaustive\" set.",
+      "parentUuid": "f3de439c_b82e0dfb",
+      "range": {
+        "startLine": 79,
+        "startChar": 38,
+        "endLine": 79,
+        "endChar": 44
+      },
+      "revId": "fbe54ab27d7e8667a720c3a1b658c85c2ddce954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "aa8a540a_6f2a4200",
         "filename": "tools/testrunner/standard_runner.py",
         "patchSetId": 37
