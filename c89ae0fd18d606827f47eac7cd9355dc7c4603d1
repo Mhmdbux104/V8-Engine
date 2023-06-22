@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2894c95_21aa1ee3",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1580807
+      },
+      "writtenOn": "2023-06-22T15:56:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc4debf0_e9144820",
+      "range": {
+        "startLine": 90,
+        "startChar": 35,
+        "endLine": 90,
+        "endChar": 79
+      },
+      "revId": "c89ae0fd18d606827f47eac7cd9355dc7c4603d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5693e20e_95eeec8f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-22T06:17:25Z",
       "side": 1,
       "message": "... which the child process doesn\u0027t generally need to access.",
+      "range": {
+        "startLine": 92,
+        "startChar": 47,
+        "endLine": 92,
+        "endChar": 48
+      },
+      "revId": "c89ae0fd18d606827f47eac7cd9355dc7c4603d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26fc1fda_bc60bb79",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1580807
+      },
+      "writtenOn": "2023-06-22T15:56:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5693e20e_95eeec8f",
       "range": {
         "startLine": 92,
         "startChar": 47,
