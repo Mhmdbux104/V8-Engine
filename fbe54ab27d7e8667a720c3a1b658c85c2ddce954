@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "fbe54ab27d7e8667a720c3a1b658c85c2ddce954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa8a540a_6f2a4200",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 37
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-22T07:09:14Z",
+      "side": 1,
+      "message": "FYI, these lists are supposed to be sorted by slowest first.",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 11
+      },
+      "revId": "fbe54ab27d7e8667a720c3a1b658c85c2ddce954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
