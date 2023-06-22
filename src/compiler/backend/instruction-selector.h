@@ -19,6 +19,7 @@
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/node.h"
 #include "src/compiler/turboshaft/operations.h"
+#include "src/compiler/turboshaft/representations.h"
 #include "src/compiler/turboshaft/utils.h"
 #include "src/utils/bit-vector.h"
 #include "src/zone/zone-containers.h"
@@ -465,7 +466,8 @@ class InstructionSelectorT final : public Adapter {
       size_t input_count, InstructionOperand* inputs, size_t temp_count,
       InstructionOperand* temps, FlagsContinuation* cont);
 
-  void EmitIdentity(Node* node);
+  DECLARE_UNREACHABLE_TURBOSHAFT_FALLBACK(void, EmitIdentity)
+  void EmitIdentity(node_t node);
 
   // ===========================================================================
   // ============== Architecture-independent CPU feature methods. ==============
@@ -602,6 +604,10 @@ class InstructionSelectorT final : public Adapter {
   // by {node}.
   DECLARE_UNREACHABLE_TURBOSHAFT_FALLBACK(void, MarkAsRepresentation)
   void MarkAsRepresentation(MachineRepresentation rep, node_t node);
+  void MarkAsRepresentation(turboshaft::RegisterRepresentation rep,
+                            node_t node) {
+    MarkAsRepresentation(rep.machine_representation(), node);
+  }
   DECLARE_UNREACHABLE_TURBOSHAFT_FALLBACK(void, MarkAsWord32)
   void MarkAsWord32(node_t node) {
     MarkAsRepresentation(MachineRepresentation::kWord32, node);
@@ -697,6 +703,9 @@ class InstructionSelectorT final : public Adapter {
   void VisitFloat64Ieee754Unop(Node*, InstructionCode code);
 
 #define DECLARE_GENERATOR_T(x) void Visit##x(node_t node);
+  DECLARE_GENERATOR_T(Word32And)
+  DECLARE_GENERATOR_T(Word32AtomicStore)
+  DECLARE_GENERATOR_T(Word64AtomicStore)
   DECLARE_GENERATOR_T(Word32Equal)
   DECLARE_GENERATOR_T(Int32LessThan)
   DECLARE_GENERATOR_T(Int32LessThanOrEqual)
@@ -710,12 +719,36 @@ class InstructionSelectorT final : public Adapter {
   DECLARE_GENERATOR_T(Float64LessThanOrEqual)
   DECLARE_GENERATOR_T(Load)
   DECLARE_GENERATOR_T(StackPointerGreaterThan)
+  DECLARE_GENERATOR_T(Store)
+  DECLARE_GENERATOR_T(ProtectedStore)
+  DECLARE_GENERATOR_T(BitcastTaggedToWord)
+  DECLARE_GENERATOR_T(BitcastWordToTagged)
 #undef DECLARE_GENERATOR_T
 
 #define DECLARE_GENERATOR(x) void Visit##x(Node* node);
   // MACHINE_OP_LIST
   MACHINE_UNOP_32_LIST(DECLARE_GENERATOR)
-  MACHINE_BINOP_32_LIST(DECLARE_GENERATOR)
+  // MACHINE_BINOP_32_LIST
+  DECLARE_GENERATOR(Word32Or)
+  DECLARE_GENERATOR(Word32Xor)
+  DECLARE_GENERATOR(Word32Shl)
+  DECLARE_GENERATOR(Word32Shr)
+  DECLARE_GENERATOR(Word32Sar)
+  DECLARE_GENERATOR(Word32Rol)
+  DECLARE_GENERATOR(Word32Ror)
+  DECLARE_GENERATOR(Int32Add)
+  DECLARE_GENERATOR(Int32AddWithOverflow)
+  DECLARE_GENERATOR(Int32Sub)
+  DECLARE_GENERATOR(Int32SubWithOverflow)
+  DECLARE_GENERATOR(Int32Mul)
+  DECLARE_GENERATOR(Int32MulWithOverflow)
+  DECLARE_GENERATOR(Int32MulHigh)
+  DECLARE_GENERATOR(Int32Div)
+  DECLARE_GENERATOR(Int32Mod)
+  DECLARE_GENERATOR(Uint32Div)
+  DECLARE_GENERATOR(Uint32Mod)
+  DECLARE_GENERATOR(Uint32MulHigh)
+  // END MACHINE_BINOP_32_LIST
   MACHINE_BINOP_64_LIST(DECLARE_GENERATOR)
   // MACHINE_COMPARE_BINOP_LIST
   DECLARE_GENERATOR(Word64Equal)
@@ -728,12 +761,37 @@ class InstructionSelectorT final : public Adapter {
   MACHINE_FLOAT32_UNOP_LIST(DECLARE_GENERATOR)
   MACHINE_FLOAT64_BINOP_LIST(DECLARE_GENERATOR)
   MACHINE_FLOAT64_UNOP_LIST(DECLARE_GENERATOR)
-  MACHINE_ATOMIC_OP_LIST(DECLARE_GENERATOR)
+  // MACHINE_ATOMIC_OP_LIST
+  DECLARE_GENERATOR(Word32AtomicLoad)
+  DECLARE_GENERATOR(Word32AtomicExchange)
+  DECLARE_GENERATOR(Word32AtomicCompareExchange)
+  DECLARE_GENERATOR(Word32AtomicAdd)
+  DECLARE_GENERATOR(Word32AtomicSub)
+  DECLARE_GENERATOR(Word32AtomicAnd)
+  DECLARE_GENERATOR(Word32AtomicOr)
+  DECLARE_GENERATOR(Word32AtomicXor)
+  DECLARE_GENERATOR(Word32AtomicPairLoad)
+  DECLARE_GENERATOR(Word32AtomicPairStore)
+  DECLARE_GENERATOR(Word32AtomicPairAdd)
+  DECLARE_GENERATOR(Word32AtomicPairSub)
+  DECLARE_GENERATOR(Word32AtomicPairAnd)
+  DECLARE_GENERATOR(Word32AtomicPairOr)
+  DECLARE_GENERATOR(Word32AtomicPairXor)
+  DECLARE_GENERATOR(Word32AtomicPairExchange)
+  DECLARE_GENERATOR(Word32AtomicPairCompareExchange)
+  DECLARE_GENERATOR(Word64AtomicLoad)
+  DECLARE_GENERATOR(Word64AtomicAdd)
+  DECLARE_GENERATOR(Word64AtomicSub)
+  DECLARE_GENERATOR(Word64AtomicAnd)
+  DECLARE_GENERATOR(Word64AtomicOr)
+  DECLARE_GENERATOR(Word64AtomicXor)
+  DECLARE_GENERATOR(Word64AtomicExchange)
+  DECLARE_GENERATOR(Word64AtomicCompareExchange)
+  // END MACHINE_ATOMIC_OP_LIST
   DECLARE_GENERATOR(AbortCSADcheck)
   DECLARE_GENERATOR(DebugBreak)
   DECLARE_GENERATOR(Comment)
   DECLARE_GENERATOR(LoadImmutable)
-  DECLARE_GENERATOR(Store)
   DECLARE_GENERATOR(StorePair)
   DECLARE_GENERATOR(StackSlot)
   DECLARE_GENERATOR(Word32Popcnt)
@@ -746,9 +804,7 @@ class InstructionSelectorT final : public Adapter {
   DECLARE_GENERATOR(Word64ReverseBytes)
   DECLARE_GENERATOR(Simd128ReverseBytes)
   DECLARE_GENERATOR(Int64AbsWithOverflow)
-  DECLARE_GENERATOR(BitcastTaggedToWord)
   DECLARE_GENERATOR(BitcastTaggedToWordForTagAndSmiBits)
-  DECLARE_GENERATOR(BitcastWordToTagged)
   DECLARE_GENERATOR(BitcastWordToTaggedSigned)
   DECLARE_GENERATOR(TruncateFloat64ToWord32)
   DECLARE_GENERATOR(ChangeFloat32ToFloat64)
@@ -807,7 +863,6 @@ class InstructionSelectorT final : public Adapter {
   DECLARE_GENERATOR(Word32PairShr)
   DECLARE_GENERATOR(Word32PairSar)
   DECLARE_GENERATOR(ProtectedLoad)
-  DECLARE_GENERATOR(ProtectedStore)
   DECLARE_GENERATOR(LoadTrapOnNull)
   DECLARE_GENERATOR(StoreTrapOnNull)
   DECLARE_GENERATOR(MemoryBarrier)
@@ -830,7 +885,7 @@ class InstructionSelectorT final : public Adapter {
   void VisitParameter(node_t node);
   void VisitIfException(Node* node);
   void VisitOsrValue(Node* node);
-  void VisitPhi(Node* node);
+  void VisitPhi(node_t node);
   void VisitProjection(Node* node);
   void VisitConstant(node_t node);
   void VisitCall(node_t call, block_t handler = {});
@@ -908,12 +963,16 @@ class InstructionSelectorT final : public Adapter {
 
   void MarkPairProjectionsAsWord32(Node* node);
   bool IsSourcePositionUsed(Node* node);
-  void VisitWord32AtomicBinaryOperation(Node* node, ArchOpcode int8_op,
+  DECLARE_UNREACHABLE_TURBOSHAFT_FALLBACK(void,
+                                          VisitWord32AtomicBinaryOperation)
+  void VisitWord32AtomicBinaryOperation(node_t node, ArchOpcode int8_op,
                                         ArchOpcode uint8_op,
                                         ArchOpcode int16_op,
                                         ArchOpcode uint16_op,
                                         ArchOpcode word32_op);
-  void VisitWord64AtomicBinaryOperation(Node* node, ArchOpcode uint8_op,
+  DECLARE_UNREACHABLE_TURBOSHAFT_FALLBACK(void,
+                                          VisitWord64AtomicBinaryOperation)
+  void VisitWord64AtomicBinaryOperation(node_t node, ArchOpcode uint8_op,
                                         ArchOpcode uint16_op,
                                         ArchOpcode uint32_op,
                                         ArchOpcode uint64_op);

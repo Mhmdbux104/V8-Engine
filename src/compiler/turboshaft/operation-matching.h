@@ -5,10 +5,38 @@
 #ifndef V8_COMPILER_TURBOSHAFT_OPERATION_MATCHING_H_
 #define V8_COMPILER_TURBOSHAFT_OPERATION_MATCHING_H_
 
+#include "src/compiler/turboshaft/graph.h"
 #include "src/compiler/turboshaft/operations.h"
 #include "src/compiler/turboshaft/representations.h"
 
 namespace v8 ::internal::compiler::turboshaft {
+
+template <typename T>
+struct MatchOrBind {
+  MatchOrBind(const T& value) : value_(value) {}
+  MatchOrBind(std::function<bool(const Graph*, const T&)> predicate)
+      : predicate_(predicate) {}
+  MatchOrBind(T* bind_result = nullptr) : bind_result_(bind_result) {}
+
+  bool resolve(const Graph* graph, const T& v) const {
+    if (value_.has_value()) {
+      return *value_ == v;
+    } else if (predicate_) {
+      return predicate_(graph, v);
+    } else if (bind_result_) {
+      *bind_result_ = v;
+      return true;
+    } else {
+      // Wildcard.
+      return true;
+    }
+  }
+
+ private:
+  base::Optional<T> value_;
+  std::function<bool(const Graph*, const T&)> predicate_;
+  T* bind_result_;
+};
 
 template <class Assembler>
 class OperationMatching {
@@ -324,6 +352,62 @@ class OperationMatching {
     }
     return false;
   }
+
+  class Match {
+   public:
+    Match(const Graph* graph) : graph_(graph) {}
+
+    MatchOrBind<OpIndex> Constant(
+        const MatchOrBind<ConstantOp::Kind>& kind,
+        const MatchOrBind<ConstantOp::Storage>& storage) const {
+      return MatchOrBind<OpIndex>([=](const Graph* graph, const OpIndex& idx) {
+        const ConstantOp* op = graph->Get(idx).TryCast<ConstantOp>();
+        if (!op) return false;
+        return kind.resolve(graph_, op->kind) &&
+               storage.resolve(graph_, op->storage);
+      });
+    }
+
+    MatchOrBind<OpIndex> Load(
+        const MatchOrBind<OpIndex>& base, const MatchOrBind<OpIndex>& index,
+        const MatchOrBind<LoadOp::Kind>& kind,
+        const MatchOrBind<MemoryRepresentation>& loaded_rep,
+        const MatchOrBind<RegisterRepresentation>& result_rep,
+        const MatchOrBind<uint8_t>& element_size_log2,
+        const MatchOrBind<int32_t>& offset) const {
+      return MatchOrBind<OpIndex>([=](const Graph* graph, const OpIndex& idx) {
+        const LoadOp* op = graph->Get(idx).TryCast<LoadOp>();
+        if (!op) return false;
+        return base.resolve(graph, op->base()) &&
+               index.resolve(graph, op->index()) &&
+               kind.resolve(graph, op->kind) &&
+               loaded_rep.resolve(graph, op->loaded_rep) &&
+               result_rep.resolve(graph, op->result_rep) &&
+               element_size_log2.resolve(graph, op->element_size_log2) &&
+               offset.resolve(graph, op->offset);
+      });
+    }
+
+    MatchOrBind<OpIndex> WordBinop(
+        const MatchOrBind<OpIndex>& left, const MatchOrBind<OpIndex>& right,
+        const MatchOrBind<WordBinopOp::Kind>& kind,
+        const MatchOrBind<WordRepresentation>& rep) const {
+      return MatchOrBind<OpIndex>([=](const Graph* graph, const OpIndex& idx) {
+        const WordBinopOp* op = graph->Get(idx).TryCast<WordBinopOp>();
+        if (!op) return false;
+        return left.resolve(graph, op->left()) &&
+               right.resolve(graph, op->right()) &&
+               kind.resolve(graph, op->kind) && rep.resolve(graph, op->rep);
+      });
+    }
+
+    bool operator()(OpIndex idx, const MatchOrBind<OpIndex>& match) const {
+      return match.resolve(graph_, idx);
+    }
+
+   private:
+    const Graph* graph_;
+  };
 
  private:
   Assembler& assembler() { return *static_cast<Assembler*>(this); }

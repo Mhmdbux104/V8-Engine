@@ -21,6 +21,7 @@
 #include "src/compiler/schedule.h"
 #include "src/compiler/state-values-utils.h"
 #include "src/compiler/turboshaft/operations.h"
+#include "src/compiler/turboshaft/representations.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/simd-shuffle.h"
@@ -1552,97 +1553,6 @@ void InstructionSelectorT<Adapter>::MarkPairProjectionsAsWord32(Node* node) {
   }
 }
 
-template <>
-void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
-    turboshaft::OpIndex node) {
-  tick_counter_->TickAndMaybeEnterSafepoint();
-  const turboshaft::Operation& op = schedule()->Get(node);
-  using Opcode = turboshaft::Opcode;
-  switch (op.opcode) {
-    case Opcode::kBranch:
-    case Opcode::kGoto:
-    case Opcode::kReturn:
-      // Those are already handled in VisitControl.
-      break;
-    case Opcode::kParameter: {
-      // Parameters should always be scheduled to the first block.
-      DCHECK_EQ(this->rpo_number(this->block(schedule(), node)).ToInt(), 0);
-      MachineType type = linkage()->GetParameterType(
-          op.Cast<turboshaft::ParameterOp>().parameter_index);
-      MarkAsRepresentation(type.representation(), node);
-      return VisitParameter(node);
-    }
-    case Opcode::kConstant: {
-      const turboshaft::ConstantOp& constant =
-          op.Cast<turboshaft::ConstantOp>();
-      using Kind = turboshaft::ConstantOp::Kind;
-      switch (constant.kind) {
-        case Kind::kWord32:
-        case Kind::kWord64:
-        case Kind::kTaggedIndex:
-        case Kind::kExternal:
-          break;
-        case Kind::kFloat32:
-          MarkAsFloat32(node);
-          break;
-        case Kind::kFloat64:
-          MarkAsFloat64(node);
-          break;
-        case Kind::kHeapObject:
-          MarkAsTagged(node);
-          break;
-        case Kind::kCompressedHeapObject:
-          MarkAsCompressed(node);
-          break;
-        case Kind::kNumber:
-          if (!IsSmiDouble(constant.number())) MarkAsTagged(node);
-          break;
-        case Kind::kRelocatableWasmCall:
-        case Kind::kRelocatableWasmStubCall:
-          UNIMPLEMENTED();
-      }
-      VisitConstant(node);
-      break;
-    }
-    case Opcode::kCall:
-      VisitCall(node);
-      break;
-    case Opcode::kFrameConstant: {
-      const turboshaft::FrameConstantOp& constant =
-          op.Cast<turboshaft::FrameConstantOp>();
-      using Kind = turboshaft::FrameConstantOp::Kind;
-      OperandGenerator g(this);
-      switch (constant.kind) {
-        case Kind::kStackCheckOffset:
-          Emit(kArchStackCheckOffset, g.DefineAsRegister(node));
-          break;
-        case Kind::kFramePointer:
-          Emit(kArchFramePointer, g.DefineAsRegister(node));
-          break;
-        case Kind::kParentFramePointer:
-          Emit(kArchParentFramePointer, g.DefineAsRegister(node));
-          break;
-      }
-      break;
-    }
-    case Opcode::kStackPointerGreaterThan:
-      VisitStackPointerGreaterThan(node);
-      break;
-    case Opcode::kLoad: {
-      MachineRepresentation rep = op.Cast<turboshaft::LoadOp>()
-                                      .loaded_rep.ToMachineType()
-                                      .representation();
-      MarkAsRepresentation(rep, node);
-      return VisitLoad(node);
-    }
-    default: {
-      const std::string op_string = op.ToString();
-      PrintF("\033[31mNo ISEL support for: %s\033[m\n", op_string.c_str());
-      FATAL("Unexpected operation #%d:%s", node.id(), op_string.c_str());
-    }
-  }
-}
-
 template <typename Adapter>
 void InstructionSelectorT<Adapter>::VisitStackPointerGreaterThan(node_t node) {
   FlagsContinuation cont =
@@ -1818,14 +1728,23 @@ void InstructionSelectorT<Adapter>::EmitBinarySearchSwitch(
 }
 
 template <typename Adapter>
-void InstructionSelectorT<Adapter>::VisitBitcastTaggedToWord(Node* node) {
+void InstructionSelectorT<Adapter>::VisitBitcastTaggedToWord(node_t node) {
   EmitIdentity(node);
 }
 
-template <typename Adapter>
-void InstructionSelectorT<Adapter>::VisitBitcastWordToTagged(Node* node) {
+template <>
+void InstructionSelectorT<TurbofanAdapter>::VisitBitcastWordToTagged(
+    node_t node) {
   OperandGenerator g(this);
   Emit(kArchNop, g.DefineSameAsFirst(node), g.Use(node->InputAt(0)));
+}
+
+template <>
+void InstructionSelectorT<TurboshaftAdapter>::VisitBitcastWordToTagged(
+    node_t node) {
+  OperandGenerator g(this);
+  Emit(kArchNop, g.DefineSameAsFirst(node),
+       g.Use(this->Get(node).Cast<turboshaft::TaggedBitcastOp>().input()));
 }
 
 // 32 bit targets do not implement the following instructions.
@@ -2320,15 +2239,15 @@ void InstructionSelectorT<Adapter>::VisitOsrValue(Node* node) {
 }
 
 template <typename Adapter>
-void InstructionSelectorT<Adapter>::VisitPhi(Node* node) {
-  const int input_count = node->op()->ValueInputCount();
-  DCHECK_EQ(input_count, current_block_->PredecessorCount());
+void InstructionSelectorT<Adapter>::VisitPhi(node_t node) {
+  const int input_count = this->value_input_count(node);
+  DCHECK_EQ(input_count, this->PredecessorCount(current_block_));
   PhiInstruction* phi = instruction_zone()->template New<PhiInstruction>(
       instruction_zone(), GetVirtualRegister(node),
       static_cast<size_t>(input_count));
   sequence()->InstructionBlockAt(this->rpo_number(current_block_))->AddPhi(phi);
   for (int i = 0; i < input_count; ++i) {
-    Node* const input = node->InputAt(i);
+    node_t input = this->input_at(node, i);
     MarkAsUsed(input);
     phi->SetInput(static_cast<size_t>(i), GetVirtualRegister(input));
   }
@@ -2788,10 +2707,11 @@ void InstructionSelectorT<Adapter>::VisitTrapUnless(node_t node,
 }
 
 template <typename Adapter>
-void InstructionSelectorT<Adapter>::EmitIdentity(Node* node) {
-  MarkAsUsed(node->InputAt(0));
+void InstructionSelectorT<Adapter>::EmitIdentity(node_t node) {
+  DCHECK_EQ(this->value_input_count(node), 1);
+  MarkAsUsed(this->input_at(node, 0));
   MarkAsDefined(node);
-  SetRename(node, node->InputAt(0));
+  SetRename(node, this->input_at(node, 0));
 }
 
 template <typename Adapter>
@@ -4312,6 +4232,143 @@ void InstructionSelectorT<TurbofanAdapter>::VisitNode(Node* node) {
     default:
       FATAL("Unexpected operator #%d:%s @ node #%d", node->opcode(),
             node->op()->mnemonic(), node->id());
+  }
+}
+
+template <>
+void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
+    turboshaft::OpIndex node) {
+  tick_counter_->TickAndMaybeEnterSafepoint();
+  const turboshaft::Operation& op = schedule()->Get(node);
+  using Opcode = turboshaft::Opcode;
+  switch (op.opcode) {
+    case Opcode::kBranch:
+    case Opcode::kGoto:
+    case Opcode::kReturn:
+      // Those are already handled in VisitControl.
+      break;
+    case Opcode::kParameter: {
+      // Parameters should always be scheduled to the first block.
+      DCHECK_EQ(this->rpo_number(this->block(schedule(), node)).ToInt(), 0);
+      MachineType type = linkage()->GetParameterType(
+          op.Cast<turboshaft::ParameterOp>().parameter_index);
+      MarkAsRepresentation(type.representation(), node);
+      return VisitParameter(node);
+    }
+    case Opcode::kConstant: {
+      const turboshaft::ConstantOp& constant =
+          op.Cast<turboshaft::ConstantOp>();
+      using Kind = turboshaft::ConstantOp::Kind;
+      switch (constant.kind) {
+        case Kind::kWord32:
+        case Kind::kWord64:
+        case Kind::kTaggedIndex:
+        case Kind::kExternal:
+          break;
+        case Kind::kFloat32:
+          MarkAsFloat32(node);
+          break;
+        case Kind::kFloat64:
+          MarkAsFloat64(node);
+          break;
+        case Kind::kHeapObject:
+          MarkAsTagged(node);
+          break;
+        case Kind::kCompressedHeapObject:
+          MarkAsCompressed(node);
+          break;
+        case Kind::kNumber:
+          if (!IsSmiDouble(constant.number())) MarkAsTagged(node);
+          break;
+        case Kind::kRelocatableWasmCall:
+        case Kind::kRelocatableWasmStubCall:
+          UNIMPLEMENTED();
+      }
+      VisitConstant(node);
+      break;
+    }
+    case Opcode::kWordBinop: {
+      const turboshaft::WordBinopOp& binop = op.Cast<turboshaft::WordBinopOp>();
+      using Kind = turboshaft::WordBinopOp::Kind;
+      if (binop.rep == turboshaft::WordRepresentation::Word32()) {
+        MarkAsWord32(node);
+        switch (binop.kind) {
+          case Kind::kBitwiseAnd:
+            return VisitWord32And(node);
+          default:
+            UNIMPLEMENTED();
+        }
+      } else {
+        DCHECK_EQ(binop.rep, turboshaft::WordRepresentation::Word64());
+        UNIMPLEMENTED();
+      }
+    }
+    case Opcode::kCall:
+      VisitCall(node);
+      break;
+    case Opcode::kFrameConstant: {
+      const turboshaft::FrameConstantOp& constant =
+          op.Cast<turboshaft::FrameConstantOp>();
+      using Kind = turboshaft::FrameConstantOp::Kind;
+      OperandGenerator g(this);
+      switch (constant.kind) {
+        case Kind::kStackCheckOffset:
+          Emit(kArchStackCheckOffset, g.DefineAsRegister(node));
+          break;
+        case Kind::kFramePointer:
+          Emit(kArchFramePointer, g.DefineAsRegister(node));
+          break;
+        case Kind::kParentFramePointer:
+          Emit(kArchParentFramePointer, g.DefineAsRegister(node));
+          break;
+      }
+      break;
+    }
+    case Opcode::kStackPointerGreaterThan:
+      VisitStackPointerGreaterThan(node);
+      break;
+    case Opcode::kLoad: {
+      MachineRepresentation rep = op.Cast<turboshaft::LoadOp>()
+                                      .loaded_rep.ToMachineType()
+                                      .representation();
+      MarkAsRepresentation(rep, node);
+      return VisitLoad(node);
+    }
+    case Opcode::kStore:
+      return VisitStore(node);
+    case Opcode::kTaggedBitcast: {
+      const turboshaft::TaggedBitcastOp& cast =
+          op.Cast<turboshaft::TaggedBitcastOp>();
+      if (cast.from == turboshaft::RegisterRepresentation::Tagged() &&
+          cast.to == turboshaft::RegisterRepresentation::PointerSized()) {
+        MarkAsRepresentation(MachineType::PointerRepresentation(), node);
+        return VisitBitcastTaggedToWord(node);
+      } else if (cast.from.IsWord() &&
+                 cast.to == turboshaft::RegisterRepresentation::Tagged()) {
+        MarkAsTagged(node);
+        return VisitBitcastWordToTagged(node);
+      } else if (cast.from ==
+                     turboshaft::RegisterRepresentation::Compressed() &&
+                 cast.to == turboshaft::RegisterRepresentation::Word32()) {
+        MarkAsRepresentation(MachineType::PointerRepresentation(), node);
+        return VisitBitcastTaggedToWord(node);
+      } else {
+        UNIMPLEMENTED();
+      }
+      // case IrOpcode::kBitcastWordToTaggedSigned:
+      //    return MarkAsRepresentation(MachineRepresentation::kTaggedSigned,
+      //    node),
+      //           EmitIdentity(node);
+    }
+    case Opcode::kPhi: {
+      MarkAsRepresentation(op.Cast<turboshaft::PhiOp>().rep, node);
+      return VisitPhi(node);
+    }
+    default: {
+      const std::string op_string = op.ToString();
+      PrintF("\033[31mNo ISEL support for: %s\033[m\n", op_string.c_str());
+      FATAL("Unexpected operation #%d:%s", node.id(), op_string.c_str());
+    }
   }
 }
 
