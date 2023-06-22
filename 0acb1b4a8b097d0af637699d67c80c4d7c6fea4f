@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b96bb766_4f5c5fa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-06-22T08:15:20Z",
+      "side": 1,
+      "message": "Thanks Victor!\n+ Darius PTAL as owner of src/compiler\n+ Matthias PTAL as owner of src/wasm\n+ Camillo PTAL as owner of src/tracing",
+      "revId": "0acb1b4a8b097d0af637699d67c80c4d7c6fea4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6dd6af7e_f702e781",
         "filename": "BUILD.gn",
         "patchSetId": 5
@@ -48,6 +65,30 @@
       "writtenOn": "2023-06-22T08:07:31Z",
       "side": 1,
       "message": "I guess this was done by the formatter?",
+      "range": {
+        "startLine": 2434,
+        "startChar": 0,
+        "endLine": 2453,
+        "endChar": 73
+      },
+      "revId": "0acb1b4a8b097d0af637699d67c80c4d7c6fea4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6145dcee_3c2e8920",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 2453,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-06-22T08:15:20Z",
+      "side": 1,
+      "message": "Yes.. unrelated changes in the file were just due to `git cl format`",
+      "parentUuid": "6dd6af7e_f702e781",
       "range": {
         "startLine": 2434,
         "startChar": 0,
@@ -71,6 +112,30 @@
       "writtenOn": "2023-06-22T08:07:31Z",
       "side": 1,
       "message": "Why do we need a different file, but TF uses the same? Why not put it there?\nJust because of file path? src/maglev/... ?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "0acb1b4a8b097d0af637699d67c80c4d7c6fea4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed6124c2_c9a51d45",
+        "filename": "src/maglev/maglev-pipeline-statistics.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-06-22T08:15:20Z",
+      "side": 1,
+      "message": "Just for consistency with other things in maglev that are similar, but not identical to TF. The only diff right now is the constructor (`MaglevCompilationInfo` vs `OptimizedCompilationInfo`).",
+      "parentUuid": "17f7c609_5752aa04",
       "range": {
         "startLine": 19,
         "startChar": 0,
