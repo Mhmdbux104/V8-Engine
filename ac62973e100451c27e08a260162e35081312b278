@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe94586_b1cd80be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-22T16:42:22Z",
+      "side": 1,
+      "message": "Hi Thibaud, could you take a look?\nMore CLs are coming in the next days, this is a first simple one that already helps quite a bit.",
+      "revId": "ac62973e100451c27e08a260162e35081312b278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64819826_e9b79742",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-22T16:42:22Z",
+      "side": 1,
+      "message": "Without this definition in the header, the Windows debug build failed with a linker error, but I am not sure why. Is this an appropriate way to fix this issue?",
+      "revId": "ac62973e100451c27e08a260162e35081312b278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
