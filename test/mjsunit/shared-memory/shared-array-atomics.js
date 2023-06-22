@@ -9,7 +9,7 @@
 (function TestPrimitivesUsingAtomics() {
   // All primitives can be stored in fields.
   const prims = [42, -0, undefined, null, true, false, 'foo'];
-  let arr = new SharedArray(1);
+  const arr = new SharedArray(1);
   for (let prim of prims) {
     Atomics.store(arr, 0, prim);
     assertEquals(Atomics.load(arr, 0), prim);
@@ -22,6 +22,36 @@
       assertEquals(arr[0], prim2);
     }
   }
+
+  const primsCopy = [42, -0, undefined, null, true, false, 'foo'];
+  for (let i = 0; i < prims.length; i++) {
+    const prim = prims[i];
+    const primCopy = primsCopy[i];
+    arr[0] = prim;
+    // Atomics.compareExchange mimics `===` comparison.
+    assertEquals(Atomics.compareExchange(arr, 0, '42', 'exchanged'), prim);
+    assertEquals(arr[0], prim);
+    assertEquals(Atomics.compareExchange(arr, 0, primCopy, 'exchanged'), prim);
+    assertEquals(arr[0], 'exchanged');
+  }
+})();
+
+(function TestCompareExchangeNumbers() {
+  const arr = new SharedArray(1);
+  // We can compare a Smi to a HeapNumber.
+  arr[0] = 0;
+  assertTrue(%IsSmi(arr[0]));
+  let HeapNumber = %AllocateHeapNumber();
+  assertEquals(
+      Atomics.compareExchange(arr, 0, HeapNumber, 'exchanged'), HeapNumber);
+  assertEquals(arr[0], 'exchanged');
+
+  // We can compare the same value stored in 2 different HeapNumbers;
+  arr[0] = 1.5;
+  HeapNumber = 1.5;
+  assertFalse(%IsSameHeapObject(arr[0], HeapNumber));
+  assertEquals(Atomics.compareExchange(arr, 0, HeapNumber, 'exchanged'), 1.5);
+  assertEquals(arr[0], 'exchanged');
 })();
 
 (function TestObjectsUsingAtomics() {
