@@ -732,6 +732,14 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   inline Object RawFastPropertyAtSwap(PtrComprCageBase cage_base,
                                       FieldIndex index, Object value,
                                       SeqCstAccessTag tag);
+  inline Object RawFastPropertyAtCompareAndSwap(FieldIndex index,
+                                                Object expected, Object value,
+                                                SeqCstAccessTag tag);
+  inline Object RawFastPropertyAtCompareAndSwap(PtrComprCageBase cage_base,
+                                                FieldIndex index,
+                                                Object expected, Object value,
+                                                bool& compare_equal,
+                                                SeqCstAccessTag tag);
 
   // Access to in object properties.
   inline int GetInObjectPropertyOffset(int index);
