@@ -73,6 +73,10 @@ class OptimizationPhase {
 template <typename Next>
 class ReducerBaseForwarder;
 
+}  // namespace v8::internal::compiler::turboshaft
+
+namespace v8::internal::compiler::turboshaft {
+
 template <class Assembler>
 class GraphVisitor {
   template <typename Next>
@@ -377,113 +381,7 @@ class GraphVisitor {
         graph_zone()->CloneVector(base::VectorOf(cases)),
         op.default_case->MapToNextGraph(), op.default_hint);
   }
-  OpIndex AssembleOutputGraphPhi(const PhiOp& op) {
-    OpIndex ig_index = input_graph().Index(op);
-    if (current_input_block_->IsLoop()) {
-      if (ig_index == op.input(PhiOp::kLoopPhiBackEdgeIndex)) {
-        // Avoid emitting a Loop Phi which points to itself, instead
-        // emit it's 0'th input.
-        return MapToNewGraph(op.input(0));
-      }
-      return assembler().PendingLoopPhi(MapToNewGraph(op.input(0)), op.rep,
-                                        op.input(PhiOp::kLoopPhiBackEdgeIndex));
-    }
-
-    base::Vector<const OpIndex> old_inputs = op.inputs();
-    base::SmallVector<OpIndex, 8> new_inputs;
-    int predecessor_count = assembler().current_block()->PredecessorCount();
-    Block* old_pred = current_input_block_->LastPredecessor();
-    Block* new_pred = assembler().current_block()->LastPredecessor();
-    // Control predecessors might be missing after the optimization phase. So we
-    // need to skip phi inputs that belong to control predecessors that have no
-    // equivalent in the new graph.
-
-    // We first assume that the order if the predecessors of the current block
-    // did not change. If it did, {new_pred} won't be nullptr at the end of this
-    // loop, and we'll instead fall back to the slower code below to compute the
-    // inputs of the Phi.
-    int predecessor_index = predecessor_count - 1;
-    for (OpIndex input : base::Reversed(old_inputs)) {
-      if (new_pred && new_pred->OriginForBlockEnd() == old_pred) {
-        // Phis inputs have to come from predecessors. We thus have to
-        // MapToNewGraph with {predecessor_index} so that we get an OpIndex that
-        // is from a predecessor rather than one that comes from a Variable
-        // merged in the current block.
-        new_inputs.push_back(MapToNewGraph(input, predecessor_index));
-        new_pred = new_pred->NeighboringPredecessor();
-        predecessor_index--;
-      }
-      old_pred = old_pred->NeighboringPredecessor();
-    }
-    DCHECK_IMPLIES(new_pred == nullptr, old_pred == nullptr);
-
-    if (new_pred != nullptr) {
-      // If {new_pred} is nullptr, then the order of the predecessors changed.
-      // This should only happen with blocks that were introduced in the
-      // previous graph. For instance, consider this (partial) dominator tree:
-      //
-      //     ╠ 7
-      //     ║ ╠ 8
-      //     ║ ╚ 10
-      //     ╠ 9
-      //     ╚ 11
-      //
-      // Where the predecessors of block 11 are blocks 9 and 10 (in that order).
-      // In dominator visit order, block 10 will be visited before block 9.
-      // Since blocks are added to predecessors when the predecessors are
-      // visited, it means that in the new graph, the predecessors of block 11
-      // are [10, 9] rather than [9, 10].
-      // To account for this, we reorder the inputs of the Phi, and get rid of
-      // inputs from blocks that vanished.
-
-#ifdef DEBUG
-      // To check that indices are set properly, we zap them in debug builds.
-      const uint32_t invalid_custom_data = std::numeric_limits<uint32_t>::max();
-      for (auto& block : assembler().modifiable_input_graph().blocks()) {
-        block.custom_data() = invalid_custom_data;
-      }
-#endif
-      uint32_t pos = current_input_block_->PredecessorCount() - 1;
-      for (old_pred = current_input_block_->LastPredecessor();
-           old_pred != nullptr; old_pred = old_pred->NeighboringPredecessor()) {
-        // Store the current index of the {old_pred}.
-        DCHECK_EQ(old_pred->custom_data(), invalid_custom_data);
-        old_pred->custom_data() = pos--;
-      }
-
-      // Filling {new_inputs}: we iterate the new predecessors, and, for each
-      // predecessor, we check the index of the input corresponding to the old
-      // predecessor, and we put it next in {new_inputs}.
-      new_inputs.clear();
-      int predecessor_index = predecessor_count - 1;
-      for (new_pred = assembler().current_block()->LastPredecessor();
-           new_pred != nullptr; new_pred = new_pred->NeighboringPredecessor()) {
-        const Block* origin = new_pred->OriginForBlockEnd();
-        DCHECK_NOT_NULL(origin);
-        DCHECK_NE(origin->custom_data(), invalid_custom_data);
-        OpIndex input = old_inputs[origin->custom_data()];
-        // Phis inputs have to come from predecessors. We thus have to
-        // MapToNewGraph with {predecessor_index} so that we get an OpIndex that
-        // is from a predecessor rather than one that comes from a Variable
-        // merged in the current block.
-        new_inputs.push_back(MapToNewGraph(input, predecessor_index));
-        predecessor_index--;
-      }
-    }
-
-    DCHECK_EQ(new_inputs.size(),
-              assembler().current_block()->PredecessorCount());
-
-    if (new_inputs.size() == 1) {
-      // This Operation used to be a Phi in a Merge, but since one (or more) of
-      // the inputs of the merge have been removed, there is no need for a Phi
-      // anymore.
-      return new_inputs[0];
-    }
-
-    std::reverse(new_inputs.begin(), new_inputs.end());
-    return assembler().ReducePhi(base::VectorOf(new_inputs), op.rep);
-  }
+  OpIndex AssembleOutputGraphPhi(const PhiOp& op);
   OpIndex AssembleOutputGraphPendingLoopPhi(const PendingLoopPhiOp& op) {
     UNREACHABLE();
   }
@@ -999,6 +897,116 @@ class GraphVisitor {
   FixedSidetable<MaybeVariable> old_opindex_to_variables;
 };
 
+}  // namespace v8::internal::compiler::turboshaft
+
+namespace v8::internal::compiler::turboshaft {
+template <class Assembler>
+OpIndex GraphVisitor<Assembler>::AssembleOutputGraphPhi(const PhiOp& op) {
+  OpIndex ig_index = input_graph().Index(op);
+  if (current_input_block_->IsLoop()) {
+    if (ig_index == op.input(PhiOp::kLoopPhiBackEdgeIndex)) {
+      // Avoid emitting a Loop Phi which points to itself, instead
+      // emit it's 0'th input.
+      return MapToNewGraph(op.input(0));
+    }
+    return assembler().PendingLoopPhi(MapToNewGraph(op.input(0)), op.rep,
+                                      op.input(PhiOp::kLoopPhiBackEdgeIndex));
+  }
+
+  base::Vector<const OpIndex> old_inputs = op.inputs();
+  base::SmallVector<OpIndex, 8> new_inputs;
+  int predecessor_count = assembler().current_block()->PredecessorCount();
+  Block* old_pred = current_input_block_->LastPredecessor();
+  Block* new_pred = assembler().current_block()->LastPredecessor();
+  // Control predecessors might be missing after the optimization phase. So we
+  // need to skip phi inputs that belong to control predecessors that have no
+  // equivalent in the new graph.
+
+  // We first assume that the order if the predecessors of the current block
+  // did not change. If it did, {new_pred} won't be nullptr at the end of this
+  // loop, and we'll instead fall back to the slower code below to compute the
+  // inputs of the Phi.
+  int predecessor_index = predecessor_count - 1;
+  for (OpIndex input : base::Reversed(old_inputs)) {
+    if (new_pred && new_pred->OriginForBlockEnd() == old_pred) {
+      // Phis inputs have to come from predecessors. We thus have to
+      // MapToNewGraph with {predecessor_index} so that we get an OpIndex that
+      // is from a predecessor rather than one that comes from a Variable
+      // merged in the current block.
+      new_inputs.push_back(MapToNewGraph(input, predecessor_index));
+      new_pred = new_pred->NeighboringPredecessor();
+      predecessor_index--;
+    }
+    old_pred = old_pred->NeighboringPredecessor();
+  }
+  DCHECK_IMPLIES(new_pred == nullptr, old_pred == nullptr);
+
+  if (new_pred != nullptr) {
+    // If {new_pred} is nullptr, then the order of the predecessors changed.
+    // This should only happen with blocks that were introduced in the
+    // previous graph. For instance, consider this (partial) dominator tree:
+    //
+    //     ╠ 7
+    //     ║ ╠ 8
+    //     ║ ╚ 10
+    //     ╠ 9
+    //     ╚ 11
+    //
+    // Where the predecessors of block 11 are blocks 9 and 10 (in that order).
+    // In dominator visit order, block 10 will be visited before block 9.
+    // Since blocks are added to predecessors when the predecessors are
+    // visited, it means that in the new graph, the predecessors of block 11
+    // are [10, 9] rather than [9, 10].
+    // To account for this, we reorder the inputs of the Phi, and get rid of
+    // inputs from blocks that vanished.
+
+#ifdef DEBUG
+    // To check that indices are set properly, we zap them in debug builds.
+    const uint32_t invalid_custom_data = std::numeric_limits<uint32_t>::max();
+    for (auto& block : assembler().modifiable_input_graph().blocks()) {
+      block.custom_data() = invalid_custom_data;
+    }
+#endif
+    uint32_t pos = current_input_block_->PredecessorCount() - 1;
+    for (old_pred = current_input_block_->LastPredecessor();
+         old_pred != nullptr; old_pred = old_pred->NeighboringPredecessor()) {
+      // Store the current index of the {old_pred}.
+      DCHECK_EQ(old_pred->custom_data(), invalid_custom_data);
+      old_pred->custom_data() = pos--;
+    }
+
+    // Filling {new_inputs}: we iterate the new predecessors, and, for each
+    // predecessor, we check the index of the input corresponding to the old
+    // predecessor, and we put it next in {new_inputs}.
+    new_inputs.clear();
+    int predecessor_index = predecessor_count - 1;
+    for (new_pred = assembler().current_block()->LastPredecessor();
+         new_pred != nullptr; new_pred = new_pred->NeighboringPredecessor()) {
+      const Block* origin = new_pred->OriginForBlockEnd();
+      DCHECK_NOT_NULL(origin);
+      DCHECK_NE(origin->custom_data(), invalid_custom_data);
+      OpIndex input = old_inputs[origin->custom_data()];
+      // Phis inputs have to come from predecessors. We thus have to
+      // MapToNewGraph with {predecessor_index} so that we get an OpIndex that
+      // is from a predecessor rather than one that comes from a Variable
+      // merged in the current block.
+      new_inputs.push_back(MapToNewGraph(input, predecessor_index));
+      predecessor_index--;
+    }
+  }
+
+  DCHECK_EQ(new_inputs.size(), assembler().current_block()->PredecessorCount());
+
+  if (new_inputs.size() == 1) {
+    // This Operation used to be a Phi in a Merge, but since one (or more) of
+    // the inputs of the merge have been removed, there is no need for a Phi
+    // anymore.
+    return new_inputs[0];
+  }
+
+  std::reverse(new_inputs.begin(), new_inputs.end());
+  return assembler().ReducePhi(base::VectorOf(new_inputs), op.rep);
+}
 }  // namespace v8::internal::compiler::turboshaft
 
 #endif  // V8_COMPILER_TURBOSHAFT_OPTIMIZATION_PHASE_H_
