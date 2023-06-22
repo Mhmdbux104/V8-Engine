@@ -302,6 +302,7 @@ class MergePointInterpreterFrameState;
   V(StoreTaggedFieldNoWriteBarrier)         \
   V(StoreTaggedFieldWithWriteBarrier)       \
   V(ReduceInterruptBudgetForLoop)           \
+  V(ReduceInterruptBudgetForInlinedLoop)    \
   V(ReduceInterruptBudgetForReturn)         \
   V(ThrowReferenceErrorIfHole)              \
   V(ThrowSuperNotCalledIfHole)              \
@@ -7241,6 +7242,31 @@ class ReduceInterruptBudgetForLoop
   static constexpr OpProperties kProperties =
       OpProperties::DeferredCall() | OpProperties::LazyDeopt();
 
+  int amount() const { return amount_; }
+
+  int MaxCallStackArgs() const;
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+ private:
+  const int amount_;
+};
+
+class ReduceInterruptBudgetForInlinedLoop
+    : public FixedInputNodeT<1, ReduceInterruptBudgetForInlinedLoop> {
+  using Base = FixedInputNodeT<1, ReduceInterruptBudgetForInlinedLoop>;
+
+ public:
+  ReduceInterruptBudgetForInlinedLoop(uint64_t bitfield, int amount)
+      : Base(bitfield), amount_(amount) {}
+
+  static constexpr OpProperties kProperties =
+      OpProperties::DeferredCall() | OpProperties::LazyDeopt();
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
+
+  Input& inlinee() { return Node::input(0); }
   int amount() const { return amount_; }
 
   int MaxCallStackArgs() const;
