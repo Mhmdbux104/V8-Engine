@@ -42,6 +42,12 @@ extern macro CollectionsBuiltinsAssembler::TableHasKey(
 extern macro CollectionsBuiltinsAssembler::TableHasKey(
     implicit context: Context)(OrderedHashMap, Object): bool;
 
+extern macro CollectionsBuiltinsAssembler::DeleteFromSetTable(
+    implicit context: Context)(OrderedHashSet, Object): Smi labels NotFound;
+
+extern runtime OrderedHashSetShrink(implicit context: Context)(OrderedHashSet):
+    OrderedHashSet;
+
 // Direct iteration helpers.
 @export
 struct KeyIndexPair {
@@ -351,6 +357,36 @@ macro FastIntersect<T : type extends FixedArray>(implicit context: Context)(
     }
   } label Done {
     return result;
+  }
+  unreachable;
+}
+
+macro FastDifference<T : type extends FixedArray>(implicit context: Context)(
+    collectionToIterate: OrderedHashSet, table: T,
+    resultSetData: OrderedHashSet): Smi {
+  // let result = Cast<OrderedHashSet>(
+  //     CloneFixedArray(resultSetData, ExtractFixedArrayFlag::kFixedArrays))
+  //     otherwise unreachable;
+
+  let iter =
+      collections::NewUnmodifiedOrderedHashSetIterator(collectionToIterate);
+
+  let numberOfElements: Smi = 0;
+  try {
+    while (true) {
+      const nextValue = iter.Next() otherwise Done;
+
+      if (TableHasKey(table, nextValue)) {
+        try {
+          numberOfElements = DeleteFromSetTable(resultSetData, nextValue)
+              otherwise NotFound;
+        } label NotFound {
+          // Do nothing and go back to the while loop.
+        }
+      }
+    }
+  } label Done {
+    return numberOfElements;
   }
   unreachable;
 }
