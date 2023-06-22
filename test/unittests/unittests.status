@@ -43,6 +43,13 @@
 }],
 
 ##############################################################################
+['mode == debug and conservative_stack_scanning', {
+  'DirectHandlesTest.DirectHandleOutOfStackFails': [FAIL],
+  'DirectHandlesTest.DirectHandleInBackgroundThreadFails': [FAIL],
+  'DirectHandlesSharedTest.DirectHandleInClientBackgroundThreadFails': [FAIL],
+}],
+
+##############################################################################
 ['system == macos and asan', {
   # BUG(820416).
   'BitsDeathTest*': [SKIP],
