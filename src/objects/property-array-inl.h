@@ -96,6 +96,21 @@ Object PropertyArray::Swap(PtrComprCageBase cage_base, int index, Object value,
   return result;
 }
 
+Object PropertyArray::CompareAndSwap(PtrComprCageBase cage_base, int index,
+                                     Object expected, Object value,
+                                     bool& compare_equal, SeqCstAccessTag tag) {
+  DCHECK(IsPropertyArray());
+  DCHECK_LT(static_cast<unsigned>(index),
+            static_cast<unsigned>(this->length(kAcquireLoad)));
+  DCHECK(value.IsShared());
+  Object result = TaggedField<Object>::SeqCst_CompareAndSwap(
+      cage_base, *this, OffsetOfElementAt(index), expected, value,
+      compare_equal);
+  CONDITIONAL_WRITE_BARRIER(*this, OffsetOfElementAt(index), value,
+                            UPDATE_WRITE_BARRIER);
+  return result;
+}
+
 ObjectSlot PropertyArray::data_start() { return RawField(kHeaderSize); }
 
 int PropertyArray::length() const {

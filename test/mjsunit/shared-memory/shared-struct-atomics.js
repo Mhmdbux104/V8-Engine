@@ -30,6 +30,86 @@ let S = new SharedStructType(['field', '2']);
       assertEquals(s[2], prim2);
     }
   }
+
+  const primsCopy = [42, -0, undefined, null, true, false, 'foo'];
+  for (let i = 0; i < prims.length; i++) {
+    const prim = prims[i];
+    const primCopy = primsCopy[i];
+    s.field = prim;
+    // Atomics.compareExchange mimics `===` comparison.
+    assertEquals(Atomics.compareExchange(s, 'field', '42', 'exchanged'), prim);
+    assertEquals(s.field, prim);
+    assertEquals(
+        Atomics.compareExchange(s, 'field', primCopy, 'exchanged'), prim);
+    assertEquals(s.field, 'exchanged');
+
+    s[2] = prim;
+    assertEquals(Atomics.compareExchange(s, 2, '42', 'exchanged'), prim);
+    assertEquals(s[2], prim);
+    assertEquals(Atomics.compareExchange(s, 2, primCopy, 'exchanged'), prim);
+    assertEquals(s[2], 'exchanged');
+  }
+})();
+
+(function TestCompareExchangeNumbers() {
+  let fieldNames = new SharedArray(999);
+  fieldNames[0] = '2';
+  for (let i = 1; i < fieldNames.length; i++) {
+    fieldNames[i] = `field${i}`;
+  }
+
+  let ST = new SharedStructType(fieldNames)
+  let s = new ST();
+  // We can compare a Smi to a HeapNumber.
+  s.field1 = 0;
+  assertTrue(%IsSmi(s.field1));
+  let HeapNumber = %AllocateHeapNumber();
+  assertEquals(
+      Atomics.compareExchange(s, 'field1', HeapNumber, 'success'), HeapNumber);
+  assertEquals(s.field1, 'success');
+
+  // Test in-object fields.
+  // We can compare the same value stored in 2 different HeapNumbers.
+  s.field1 = 1.5;
+  HeapNumber = 1.5;
+  assertFalse(%IsSameHeapObject(s.field, HeapNumber));
+  assertEquals(
+      Atomics.compareExchange(s, 'field1', HeapNumber, 'success'), 1.5);
+  assertEquals(s.field1, 'success');
+
+  // Test dictionary element fields.
+  // We can compare a Smi to a HeapNumber.
+  s[2] = 0;
+  assertTrue(%IsSmi(s[2]));
+  HeapNumber = %AllocateHeapNumber();
+  assertEquals(
+      Atomics.compareExchange(s, 2, HeapNumber, 'success'), HeapNumber);
+  assertEquals(s[2], 'success');
+
+  // We can compare the same value stored in 2 different HeapNumbers.
+  s[2] = 1.5;
+  HeapNumber = 1.5;
+  assertFalse(%IsSameHeapObject(s[2], HeapNumber));
+  assertEquals(Atomics.compareExchange(s, 2, HeapNumber, 'success'), 1.5);
+  assertEquals(s[2], 'success');
+
+  // Test out-of-object fields.
+  // We can compare a Smi to a HeapNumber.
+  s.field998 = 0;
+  assertTrue(%IsSmi(s.field998));
+  HeapNumber = %AllocateHeapNumber();
+  assertEquals(
+      Atomics.compareExchange(s, 'field998', HeapNumber, 'success'),
+      HeapNumber);
+  assertEquals(s.field998, 'success');
+
+  // We can compare the same value stored in 2 different HeapNumbers.
+  s.field998 = 1.5;
+  HeapNumber = 1.5;
+  assertFalse(%IsSameHeapObject(s.field, HeapNumber));
+  assertEquals(
+      Atomics.compareExchange(s, 'field998', HeapNumber, 'success'), 1.5);
+  assertEquals(s.field998, 'success');
 })();
 
 (function TestObjectsUsingAtomics() {
