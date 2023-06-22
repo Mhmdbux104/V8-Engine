@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18c0108e_d35d39db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-22T13:05:21Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "48585a92a0f115b029295dbd953ca2fb5715ae96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "066bfa58_6a476750",
+        "filename": "test/unittests/heap/direct-handles-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-22T13:05:21Z",
+      "side": 1,
+      "message": "I think we need to gate all the tests that should crash on these build flags. Otherwise, we execute non-defined V8 behavior in release mode.",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 11
+      },
+      "revId": "48585a92a0f115b029295dbd953ca2fb5715ae96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
