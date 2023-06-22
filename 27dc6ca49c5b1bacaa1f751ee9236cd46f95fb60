@@ -22,6 +22,30 @@
       },
       "revId": "27dc6ca49c5b1bacaa1f751ee9236cd46f95fb60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e6c3246_14d9225c",
+        "filename": "gni/v8.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1520127
+      },
+      "writtenOn": "2023-06-22T18:32:17Z",
+      "side": 1,
+      "message": "Yes, multiple targets share the same bundle id. This is also how unit tests in Chrome works at the moment. There\u0027s some informational context about this here: https://crbug.com/1250788\n\nBut are you seeing any particular problem in doing like this, Michael? Let me know, so I can take a deeper look. Thank you.",
+      "parentUuid": "e59b542d_876d92b0",
+      "range": {
+        "startLine": 316,
+        "startChar": 27,
+        "endLine": 316,
+        "endChar": 73
+      },
+      "revId": "27dc6ca49c5b1bacaa1f751ee9236cd46f95fb60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
