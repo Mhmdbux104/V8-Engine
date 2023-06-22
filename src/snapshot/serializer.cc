@@ -710,6 +710,52 @@ void Serializer::ObjectSerializer::SerializeExternalStringAsSequentialString() {
   }
 }
 
+/*
+void Serializer::ObjectSerializer::SerializeJSFunction() {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // When the sandbox is enabled, JSFunctions reference their Code through the
+code pointer table. However, for serialization we replace the CodePointerHandle
+with
+
+  ArrayBufferExtension* extension;
+  void* backing_store;
+  {
+    DisallowGarbageCollection no_gc;
+    JSArrayBuffer buffer = JSArrayBuffer::cast(*object_);
+    backing_store = buffer.backing_store();
+    // We cannot store byte_length or max_byte_length larger than int32 range in
+    // the snapshot.
+    CHECK_LE(buffer.byte_length(), std::numeric_limits<int32_t>::max());
+    int32_t byte_length = static_cast<int32_t>(buffer.byte_length());
+    Maybe<int32_t> max_byte_length = Nothing<int32_t>();
+    if (buffer.is_resizable_by_js()) {
+      CHECK_LE(buffer.max_byte_length(), std::numeric_limits<int32_t>::max());
+      max_byte_length = Just(static_cast<int32_t>(buffer.max_byte_length()));
+    }
+    extension = buffer.extension();
+
+    // Only serialize non-empty backing stores.
+    if (buffer.IsEmpty()) {
+      buffer.SetBackingStoreRefForSerialization(kEmptyBackingStoreRefSentinel);
+    } else {
+      uint32_t ref =
+          SerializeBackingStore(backing_store, byte_length, max_byte_length);
+      buffer.SetBackingStoreRefForSerialization(ref);
+    }
+
+    // Ensure deterministic output by setting extension to null during
+    // serialization.
+    buffer.set_extension(nullptr);
+  }
+  SerializeObject();
+  {
+    JSArrayBuffer buffer = JSArrayBuffer::cast(*object_);
+    buffer.set_backing_store(isolate(), backing_store);
+    buffer.set_extension(extension);
+  }
+}
+*/
+
 // Clear and later restore the next link in the weak cell or allocation site.
 // TODO(all): replace this with proper iteration of weak slots in serializer.
 class V8_NODISCARD UnlinkWeakNextScope {
@@ -1104,6 +1150,49 @@ void Serializer::ObjectSerializer::VisitExternalPointer(
         (InstanceTypeChecker::IsJSObject(instance_type) &&
          JSObject::cast(host).GetEmbedderFieldCount() > 0));
   }
+}
+
+void Serializer::ObjectSerializer::VisitCodePointerHandle(
+    HeapObject host, CodePointerHandle code_handle) {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // For serialization, we replace the CodePointerHandle with a reference to the
+  // actual Code object. PostProcessNewObject() will take care of converting the
+  // slot to a handle again during deserialization.
+  // TODO(code_pointer_sandboxing) explain the different meanings of this field
+  // depending on the host object.
+  PtrComprCageBase cage_base(isolate());
+  InstanceType instance_type = host.map(cage_base).instance_type();
+  if (InstanceTypeChecker::IsJSFunction(instance_type)) {
+    // TODO(code_pointer_sandboxing) move this into some Slot helper object?
+    Tagged_t compresed =
+        GetProcessWideCodePointerTable()->GetCodeObject(code_handle);
+    Code code = Code::cast(HeapObject::FromAddress(
+        V8HeapCompressionScheme::DecompressTagged(cage_base, compresed)));
+
+    bytes_processed_so_far_ += kTaggedSize;
+
+    // TODO(code_pointer_sandboxing) this will be replaced by code to handle
+    // off-cage objects.
+
+    // TODO(code_pointer_sandboxing) factor this out or temporarily replace the
+    // slot with a regular object slot. Might not work ones Code lives in
+    // another cage though.
+    Handle<Code> obj = handle(code, isolate());
+    if (serializer_->SerializePendingObject(*obj)) {
+      return;
+    }
+
+    // Now write the object itself.
+    serializer_->SerializeObject(obj, SlotType::kAnySlot);
+  } else if (InstanceTypeChecker::IsCode(instance_type)) {
+    // The handles in Code objects are handled separately.
+  } else {
+    UNREACHABLE();
+  }
+
+#else
+  UNREACHABLE();
+#endif
 }
 
 namespace {

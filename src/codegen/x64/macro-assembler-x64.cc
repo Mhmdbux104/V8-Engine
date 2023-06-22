@@ -908,22 +908,22 @@ void MacroAssembler::ReplaceClosureCodeWithOptimizedCode(
   DCHECK_EQ(closure, kJSFunctionRegister);
   // Store the optimized code in the closure.
   AssertCode(optimized_code);
-  StoreTaggedField(FieldOperand(closure, JSFunction::kCodeOffset),
-                   optimized_code);
-
 #ifdef V8_CODE_POINTER_SANDBOXING
   LoadCodePointerHandle(
       scratch1, FieldOperand(optimized_code, Code::kInstructionStartOffset));
-  StoreCodePointerHandle(
-      FieldOperand(closure, JSFunction::kCachedCodePointerTableEntryOffset),
-      scratch1);
+  StoreCodePointerHandle(FieldOperand(closure, JSFunction::kTmpCodeOffset),
+                         scratch1);
+#else
+  StoreTaggedField(FieldOperand(closure, JSFunction::kCodeOffset),
+                   optimized_code);
 #endif  // V8_CODE_POINTER_SANDBOXING
 
   // Write barrier clobbers scratch1 below.
   Register value = scratch1;
   movq(value, optimized_code);
 
-  RecordWriteField(closure, JSFunction::kCodeOffset, value, slot_address,
+  // TODO(code_pointer_sandboxing): need a different barrier here
+  RecordWriteField(closure, JSFunction::kTmpCodeOffset, value, slot_address,
                    SaveFPRegsMode::kIgnore, SmiCheck::kOmit);
 }
 
@@ -2563,9 +2563,7 @@ void MacroAssembler::CallJSFunction(Register function_object) {
   // from the code pointer table instead of going through the Code object. In
   // this way, we avoid one memory load on this code path.
   LoadCodePointerField(
-      rcx,
-      FieldOperand(function_object,
-                   JSFunction::kCachedCodePointerTableEntryOffset),
+      rcx, FieldOperand(function_object, JSFunction::kTmpCodeOffset),
       kScratchRegister);
   call(rcx);
 #else
@@ -2582,9 +2580,7 @@ void MacroAssembler::JumpJSFunction(Register function_object,
   // from the code pointer table instead of going through the Code object. In
   // this way, we avoid one memory load on this code path.
   LoadCodePointerField(
-      rcx,
-      FieldOperand(function_object,
-                   JSFunction::kCachedCodePointerTableEntryOffset),
+      rcx, FieldOperand(function_object, JSFunction::kTmpCodeOffset),
       kScratchRegister);
   DCHECK_EQ(jump_mode, JumpMode::kJump);
   jmp(rcx);
