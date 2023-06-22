@@ -8483,8 +8483,14 @@ void MaglevGraphBuilder::VisitJumpLoop() {
   int target = iterator_.GetJumpTargetOffset();
 
   if (ShouldEmitInterruptBudgetChecks()) {
-    AddNewNode<ReduceInterruptBudgetForLoop>(
-        {}, relative_jump_bytecode_offset ? relative_jump_bytecode_offset : 1);
+    int amount =
+        relative_jump_bytecode_offset ? relative_jump_bytecode_offset : 1;
+    if (compilation_unit_->is_inline()) {
+      AddNewNode<ReduceInterruptBudgetForInlinedLoop>(
+          {GetConstant(compilation_unit_->shared_function_info())}, amount);
+    } else {
+      AddNewNode<ReduceInterruptBudgetForLoop>({}, amount);
+    }
   }
 
   if (in_peeled_iteration_) {
