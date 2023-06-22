@@ -54,6 +54,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b4c1b7a2_abe9452a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-22T08:21:32Z",
+      "side": 1,
+      "message": "LGTM for `src/wasm`",
+      "revId": "0acb1b4a8b097d0af637699d67c80c4d7c6fea4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6dd6af7e_f702e781",
         "filename": "BUILD.gn",
         "patchSetId": 5
