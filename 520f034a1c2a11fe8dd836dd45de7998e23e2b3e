@@ -16,6 +16,23 @@
       "message": "Shu, we are ready to ship!",
       "revId": "520f034a1c2a11fe8dd836dd45de7998e23e2b3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6760c474_ccd90371",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-22T22:27:24Z",
+      "side": 1,
+      "message": "The CL has failed the run twice. I am getting no failure on my local machine (I rebased the branch with `origin/master` before trying again locally.) `test/mozilla/mozilla-shell-emulation.js` is just a `return` and I don\u0027t understand what should I do.",
+      "revId": "520f034a1c2a11fe8dd836dd45de7998e23e2b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
