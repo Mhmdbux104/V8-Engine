@@ -46,6 +46,30 @@
       },
       "revId": "27dc6ca49c5b1bacaa1f751ee9236cd46f95fb60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5bcb40d_905a924b",
+        "filename": "gni/v8.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T17:02:33Z",
+      "side": 1,
+      "message": "No problem. I just tried to do some digging into why the incremental build was broken and required outdir clobber after or around this commit.",
+      "parentUuid": "4e6c3246_14d9225c",
+      "range": {
+        "startLine": 316,
+        "startChar": 27,
+        "endLine": 316,
+        "endChar": 73
+      },
+      "revId": "27dc6ca49c5b1bacaa1f751ee9236cd46f95fb60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
