@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dba13647_75ff978b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-06-23T11:34:51Z",
+      "side": 1,
+      "message": "Hey I had one small question too so with this landing and seems like the difference between charAt and indexed load is minimal maybe i could give this https://chromium-review.googlesource.com/c/v8/v8/+/2646166 a try again? would it be ok? looks like the it abandoned last time due to tests",
+      "revId": "ff60ee57d465fa1d6e2080275b06fc1bfb272b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
