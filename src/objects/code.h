@@ -79,6 +79,12 @@ class Code : public HeapObject {
   DECL_PRIMITIVE_ACCESSORS(instruction_size, int)
   inline Address instruction_end() const;
 
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // The handle for this Code's entry in the code pointer table, which contains
+  // the pointer to the entrypoint.
+  inline CodePointerHandle code_pointer_table_entry();
+#endif  // V8_CODE_POINTER_SANDBOXING
+
   inline void SetInstructionStreamAndInstructionStart(
       Isolate* isolate_for_sandbox, InstructionStream code,
       WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
