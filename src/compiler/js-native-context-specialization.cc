@@ -1526,6 +1526,13 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
         return NoChange();
       }
 
+      if (map.IsInobjectSlackTrackingInProgress()) {
+        // Bailing out because we can't rely on the UnusedPropertyFields of the
+        // map. We could install a protector and proceed, but this should be
+        // rare enough that bailing out is OK.
+        return NoChange();
+      }
+
       PropertyAccessInfo access_info =
           broker()->GetPropertyAccessInfo(map, feedback.name(), access_mode);
       access_infos_for_feedback.push_back(access_info);
