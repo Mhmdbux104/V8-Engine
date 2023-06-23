@@ -28,7 +28,6 @@
 # for py2/py3 compatibility
 from __future__ import print_function
 
-import os
 import shutil
 
 from testrunner.local import command
@@ -41,12 +40,9 @@ SHELL = 'cctest'
 
 class TestLoader(testsuite.TestLoader):
   def _list_test_filenames(self):
-    shell = os.path.abspath(os.path.join(self.test_config.shell_dir, SHELL))
-    if utils.IsWindows():
-      shell += ".exe"
     cmd = self.ctx.command(
         cmd_prefix=self.test_config.command_prefix,
-        shell=shell,
+        shell=self.test_config.resolve_shell(SHELL),
         args=["--list"] + self.test_config.extra_flags)
     output = cmd.execute()
     # TODO make errors visible (see duplicated code in 'unittests')
@@ -86,4 +82,4 @@ class TestCase(testcase.TestCase):
     return SHELL
 
   def _get_files_params(self):
-    return [self.path]
+    return [self.name]
