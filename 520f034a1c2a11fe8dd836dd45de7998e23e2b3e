@@ -33,6 +33,24 @@
       "message": "The CL has failed the run twice. I am getting no failure on my local machine (I rebased the branch with `origin/master` before trying again locally.) `test/mozilla/mozilla-shell-emulation.js` is just a `return` and I don\u0027t understand what should I do.",
       "revId": "520f034a1c2a11fe8dd836dd45de7998e23e2b3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c36a2ee_d3ad069d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529417
+      },
+      "writtenOn": "2023-06-23T01:42:34Z",
+      "side": 1,
+      "message": "After turning iterator helpers flag on, `Iterator` is available which makes mozilla\u0027s `js1_5/Regress/regress-407957` pass. But we expect `regress-407957` to fail in file `mozilla.status`:\n\n```\n  # Uses Mozilla-specific QName, XML, XMLList and Iterator.\n  \u0027js1_5/Regress/regress-407957\u0027: [FAIL_OK],\n```\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/test/mozilla/mozilla.status;l\u003d549\n\nThat\u0027s why CL always fail.\n\nWe need to remove `js1_5/Regress/regress-407957` from `mozilla.status`",
+      "parentUuid": "6760c474_ccd90371",
+      "revId": "520f034a1c2a11fe8dd836dd45de7998e23e2b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
