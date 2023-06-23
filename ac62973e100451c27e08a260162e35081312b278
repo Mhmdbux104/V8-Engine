@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ea5e41e_f1e1bcc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-23T10:47:21Z",
+      "side": 1,
+      "message": "Nice find! LGTM.",
+      "revId": "ac62973e100451c27e08a260162e35081312b278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79fd6ce3_929974fe",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-23T10:47:21Z",
+      "side": 1,
+      "message": "How about putting the whole function definition behind an `#ifdef DEBUG`? It doesn\u0027t do anything useful now in non-debug builds. Same for VerifyInterval.",
+      "revId": "ac62973e100451c27e08a260162e35081312b278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64819826_e9b79742",
@@ -31,6 +65,24 @@
       "writtenOn": "2023-06-22T16:42:22Z",
       "side": 1,
       "message": "Without this definition in the header, the Windows debug build failed with a linker error, but I am not sure why. Is this an appropriate way to fix this issue?",
+      "revId": "ac62973e100451c27e08a260162e35081312b278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee0e6248_af854836",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-23T10:47:21Z",
+      "side": 1,
+      "message": "Weird... but sure, that looks fine, the function is pretty small and the header is not included in many places.",
+      "parentUuid": "64819826_e9b79742",
       "revId": "ac62973e100451c27e08a260162e35081312b278",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
