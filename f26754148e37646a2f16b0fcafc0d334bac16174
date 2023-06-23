@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5737810_a450bf70",
+        "filename": "src/builtins/set-symmetric-difference.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-23T21:53:29Z",
+      "side": 1,
+      "message": "I feel that there are some redundant steps here. If this `if` statement is `true`, the inside `if` statement is also always true, and if it is `false` the `if` statement inside `else` is always `false`. Why should we check the same thing twice?",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "f26754148e37646a2f16b0fcafc0d334bac16174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
