@@ -999,6 +999,7 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
 
   void LoadMap(Register dst, Register object);
   void LoadCompressedMap(Register dst, Register object);
+  void LoadInstanceType(Register destination, Register object);
 
   inline void Fmov(VRegister fd, VRegister fn);
   inline void Fmov(VRegister fd, Register rn);

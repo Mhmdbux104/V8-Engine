@@ -3513,14 +3513,14 @@ void StringEqual::SetValueLocationConstraints() {
   using D = StringEqualDescriptor;
   UseFixed(lhs(), D::GetRegisterParameter(D::kLeft));
   UseFixed(rhs(), D::GetRegisterParameter(D::kRight));
-  set_temporaries_needed(1);
+  set_temporaries_needed(2);
   RequireSpecificTemporary(D::GetRegisterParameter(D::kLength));
   DefineAsFixed(this, kReturnRegister0);
 }
 void StringEqual::GenerateCode(MaglevAssembler* masm,
                                const ProcessingState& state) {
   using D = StringEqualDescriptor;
-  Label done, if_equal, if_not_equal;
+  Label done, if_equal, if_not_equal, call_builtin;
   Register left = ToRegister(lhs());
   Register right = ToRegister(rhs());
   MaglevAssembler::ScratchRegisterScope temps(masm);
@@ -3534,6 +3534,19 @@ void StringEqual::GenerateCode(MaglevAssembler* masm,
   __ StringLength(right_length, right);
   __ CompareInt32(left_length, right_length);
   __ JumpIf(kNotEqual, &if_not_equal, Label::Distance::kNear);
+
+  // If both strings are internalized, they're not equal (since we already
+  // compared the tagged ptrs).
+  Register instance_type = temps.Acquire();
+  __ LoadInstanceType(instance_type, left);
+  __ TestInt32AndJumpIfAnySet(instance_type, kNotInternalizedTag,
+                              &call_builtin);
+
+  __ LoadInstanceType(instance_type, right);
+  __ TestInt32AndJumpIfAllClear(instance_type, kNotInternalizedTag,
+                                &if_not_equal);
+
+  __ bind(&call_builtin);
 
   // The inputs are already in the right registers. The |left| and |right|
   // inputs were required to come in in the left/right inputs of the builtin,
