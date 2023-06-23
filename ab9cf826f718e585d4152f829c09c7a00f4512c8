@@ -115,6 +115,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a493a07_a0d685a5",
+        "filename": "test/benchmarks/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d34c9bc_6580bbb6",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 133,
+        "endChar": 43
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0dd9304_627ab7c7",
@@ -128,6 +152,30 @@
       "writtenOn": "2023-05-22T10:47:24Z",
       "side": 1,
       "message": "nit: I find `self.suite.root.parents[1]` easier to read.",
+      "range": {
+        "startLine": 50,
+        "startChar": 18,
+        "endLine": 50,
+        "endChar": 47
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b56b8dd7_055535bf",
+        "filename": "test/debugger/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0dd9304_627ab7c7",
       "range": {
         "startLine": 50,
         "startChar": 18,
@@ -161,6 +209,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7a9f859_de7c3079",
+        "filename": "test/debugging/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "Added. I guess this whole suite is dead code.",
+      "parentUuid": "3d10fc3d_702c55ab",
+      "range": {
+        "startLine": 20,
+        "startChar": 11,
+        "endLine": 20,
+        "endChar": 15
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9957d85_9673dbff",
@@ -174,6 +246,30 @@
       "writtenOn": "2023-05-22T10:47:24Z",
       "side": 1,
       "message": "Is it an issue here as well that this is only available in Python 3.9+?",
+      "range": {
+        "startLine": 33,
+        "startChar": 19,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b695b8ad_78c907db",
+        "filename": "test/fuzzer/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "relative_to is older, only is_relative_to is from 3.9.",
+      "parentUuid": "b9957d85_9673dbff",
       "range": {
         "startLine": 33,
         "startChar": 19,
@@ -207,6 +303,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb126b36_308da78a",
+        "filename": "test/fuzzer/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "The suggested edit is fine. Tested locally that it keeps the same logic.",
+      "parentUuid": "dc59d025_6289ebee",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 43
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d8834b2_28994abb",
@@ -220,6 +340,30 @@
       "writtenOn": "2023-05-22T10:47:24Z",
       "side": 1,
       "message": "As above: Python 3.9+ compatibility only might be an issue?",
+      "range": {
+        "startLine": 23,
+        "startChar": 19,
+        "endLine": 23,
+        "endChar": 30
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa595daa_3f5143f9",
+        "filename": "test/fuzzilli/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "Should affect only is_relative_to.",
+      "parentUuid": "0d8834b2_28994abb",
       "range": {
         "startLine": 23,
         "startChar": 19,
@@ -253,6 +397,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab6edc2_67e827d0",
+        "filename": "test/fuzzilli/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f686715e_c0c9382c",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 43
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab06cff3_b40d560a",
@@ -266,6 +434,30 @@
       "writtenOn": "2023-05-22T10:47:24Z",
       "side": 1,
       "message": "nit: By using `files.append()` three times, this loop would be shorter and easier to read.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 5
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f028c396_377665d7",
+        "filename": "test/intl/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "Slightly different, but I think it did the trick...",
+      "parentUuid": "ab06cff3_b40d560a",
       "range": {
         "startLine": 75,
         "startChar": 0,
@@ -324,6 +516,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "34d7256c_96bd7e6a",
+        "filename": "test/mozilla/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "as above.",
+      "parentUuid": "10d6ddea_d091fb43",
+      "range": {
+        "startLine": 74,
+        "startChar": 11,
+        "endLine": 74,
+        "endChar": 46
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7131add3_113997e6",
         "filename": "test/mozilla/testcfg.py",
         "patchSetId": 33
@@ -368,6 +584,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "418105d3_2cc8d8ec",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e598e413_87acc2d3",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 27
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "365fd4c7_88f4f5a5",
@@ -381,6 +621,30 @@
       "writtenOn": "2023-05-22T10:47:24Z",
       "side": 1,
       "message": "nit: `.parents[1]`",
+      "range": {
+        "startLine": 73,
+        "startChar": 11,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a1dd513_6542f55b",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "365fd4c7_88f4f5a5",
       "range": {
         "startLine": 73,
         "startChar": 11,
@@ -437,6 +701,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47783c01_4cbd303e",
+        "filename": "test/wasm-js/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fffeb90a_82eee4ba",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcf83558_f93edf50",
@@ -450,6 +738,30 @@
       "writtenOn": "2023-05-22T12:53:11Z",
       "side": 1,
       "message": "Sometimes `path.as_posix()` is used (a few lines above) instead. I assume, the main difference is the behaviour on Windows, where `str(Path(\u0027foo/bar\u0027))` converts to `foo\\\\bar`?\n\nAs `path.as_posix()` is platform agnostic, maybe we should prefer it whenever we don\u0027t need platform affinity?",
+      "range": {
+        "startLine": 93,
+        "startChar": 20,
+        "endLine": 93,
+        "endChar": 36
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f7cf17f_213b1fb5",
+        "filename": "test/wasm-js/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcf83558_f93edf50",
       "range": {
         "startLine": 93,
         "startChar": 20,
@@ -483,6 +795,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad4de2e_a360e883",
+        "filename": "test/webkit/testcfg.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0844ce1_bf759fb9",
+      "range": {
+        "startLine": 71,
+        "startChar": 29,
+        "endLine": 71,
+        "endChar": 42
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a81f83e4_b0a82025",
@@ -496,6 +832,30 @@
       "writtenOn": "2023-05-22T12:53:11Z",
       "side": 1,
       "message": "Maybe use `.with_suffix(\u0027.exe\u0027)` and f-strings?",
+      "range": {
+        "startLine": 495,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 67
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f402e73c_7f57c892",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "Done. I really don\u0027t understand what \"colon\" the comment talks about... but for now I try to just preserve the old logic.",
+      "parentUuid": "a81f83e4_b0a82025",
       "range": {
         "startLine": 495,
         "startChar": 0,
@@ -529,6 +889,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d03e238_d72aac09",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "No, d8 is happy with OS specific paths for the files it takes. On the test-runner cmd line we take posix paths only for test args matching.",
+      "parentUuid": "9a7491be_b44f05e1",
+      "range": {
+        "startLine": 93,
+        "startChar": 25,
+        "endLine": 93,
+        "endChar": 28
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38ce51e9_e5708b36",
@@ -542,6 +926,30 @@
       "writtenOn": "2023-05-22T12:53:11Z",
       "side": 1,
       "message": "self.args should already be a list of strings – maybe only convert self.cmd_prefix and self.shell to make this clear?\n\nAlternatively, maybe don\u0027t map args in the constructor as it only is only used in this method.",
+      "range": {
+        "startLine": 184,
+        "startChar": 25,
+        "endLine": 184,
+        "endChar": 55
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecf27118_a1c2bf47",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "args are also used in the android parts in a different way. \nI\u0027ll explicitly dropped the args conversion here and only convert the rest.",
+      "parentUuid": "38ce51e9_e5708b36",
       "range": {
         "startLine": 184,
         "startChar": 25,
@@ -575,6 +983,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9a9bd14_56b645eb",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "As discussed above.",
+      "parentUuid": "387ca7b0_4c94f636",
+      "range": {
+        "startLine": 330,
+        "startChar": 24,
+        "endLine": 330,
+        "endChar": 35
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d90a23de_1c414cfd",
@@ -588,6 +1020,30 @@
       "writtenOn": "2023-05-22T12:53:11Z",
       "side": 1,
       "message": "Not sure if `PosixCommand` is ever run on windows, but this would probably fail then as `str(arg)` below contains backslashes.",
+      "range": {
+        "startLine": 338,
+        "startChar": 35,
+        "endLine": 338,
+        "endChar": 36
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b39d3049_741b1735",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "Using is_posix now to prevent that. This is currently only used on Linux to run Android, therefore it didn\u0027t cause a problem.",
+      "parentUuid": "d90a23de_1c414cfd",
       "range": {
         "startLine": 338,
         "startChar": 35,
@@ -621,6 +1077,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd22e235_137e08f1",
+        "filename": "tools/testrunner/local/testsuite_test.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea5293aa_4f028868",
+      "range": {
+        "startLine": 13,
+        "startChar": 38,
+        "endLine": 13,
+        "endChar": 58
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bb7556b_e9abe538",
@@ -634,6 +1114,30 @@
       "writtenOn": "2023-05-22T10:47:24Z",
       "side": 1,
       "message": "Given the behaviour of pathlib where `with_*` replaces the component of the path, I find this name slightly misleading.\n\nMaybe we could change it to `path_and_suffix` or `extend_path_by_suffix`?",
+      "range": {
+        "startLine": 425,
+        "startChar": 6,
+        "endLine": 425,
+        "endChar": 22
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bc2acd4_d2a9178c",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bb7556b_e9abe538",
       "range": {
         "startLine": 425,
         "startChar": 6,
@@ -680,6 +1184,30 @@
       "writtenOn": "2023-05-22T18:24:36Z",
       "side": 1,
       "message": "Can we guarantee that `basepath.name` does not contain a dot already (also below)?",
+      "range": {
+        "startLine": 27,
+        "startChar": 29,
+        "endLine": 27,
+        "endChar": 40
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edd9659d_ec693b26",
+        "filename": "tools/testrunner/outproc/message.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "Jep, here we can. It doesn\u0027t hold in some other suites... but it\u0027d result in hard errors if we miss one.\n\nI try to avoid the construct p.with_name(p.name + suffix).",
+      "parentUuid": "b6c259d3_b0052805",
       "range": {
         "startLine": 27,
         "startChar": 29,
@@ -750,6 +1278,30 @@
       "side": 1,
       "message": "I don\u0027t see any obvious culprits.\n\nMaybe temporarily change the test to make it failing, so you don\u0027t need to compile d8.",
       "parentUuid": "85ca00eb_480ef9cb",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 13
+      },
+      "revId": "ab9cf826f718e585d4152f829c09c7a00f4512c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3f3ec2_3b8c2994",
+        "filename": "tools/testrunner/testproc/filter.py",
+        "patchSetId": 33
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-23T12:00:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b08dfb39_9575f237",
       "range": {
         "startLine": 77,
         "startChar": 6,
