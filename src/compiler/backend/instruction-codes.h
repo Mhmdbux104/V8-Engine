@@ -59,7 +59,8 @@ inline RecordWriteMode WriteBarrierKindToRecordWriteMode(
     case kNoWriteBarrier:
     // Should not be passed as argument.
     default:
-      break;
+      return RecordWriteMode::kValueIsAny;
+      //break;
   }
   UNREACHABLE();
 }

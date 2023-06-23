@@ -4491,10 +4491,11 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     set_event_logger(V8FileLogger::DefaultEventLoggerSentinel);
   }
 
-  if (v8_flags.trace_turbo || v8_flags.trace_turbo_graph ||
-      v8_flags.turbo_profiling) {
-    PrintF("Concurrent recompilation has been disabled for tracing.\n");
-  } else if (OptimizingCompileDispatcher::Enabled()) {
+  // if (v8_flags.trace_turbo || v8_flags.trace_turbo_graph ||
+  //     v8_flags.turbo_profiling) {
+  //   PrintF("Concurrent recompilation has been disabled for tracing.\n");
+  // } else
+  if (OptimizingCompileDispatcher::Enabled()) {
     optimizing_compile_dispatcher_ = new OptimizingCompileDispatcher(this);
   }
 

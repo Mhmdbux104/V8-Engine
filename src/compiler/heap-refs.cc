@@ -1497,6 +1497,8 @@ HEAP_ACCESSOR_B(Map, bit_field3, NumberOfOwnDescriptors,
                 Map::Bits3::NumberOfOwnDescriptorsBits)
 HEAP_ACCESSOR_B(Map, bit_field3, is_migration_target,
                 Map::Bits3::IsMigrationTargetBit)
+BIMODAL_ACCESSOR_B(Map, bit_field3, construction_counter,
+                   Map::Bits3::ConstructionCounterBits)
 HEAP_ACCESSOR_B(Map, bit_field, has_prototype_slot,
                 Map::Bits1::HasPrototypeSlotBit)
 HEAP_ACCESSOR_B(Map, bit_field, is_access_check_needed,
@@ -1685,8 +1687,17 @@ void* JSTypedArrayRef::data_ptr() const {
   return object()->DataPtr();
 }
 
-bool MapRef::IsInobjectSlackTrackingInProgress() const {
-  return object()->IsInobjectSlackTrackingInProgress();
+bool MapRef::IsInobjectSlackTrackingInProgress(bool printit) const {
+  // BIT_FIELD_ACCESSORS(Map, relaxed_bit_field3, construction_counter,
+  //                  Map::Bits3::ConstructionCounterBits)
+  if (printit) {
+  std::cout << "kind_ = " << ObjectRef::data()->kind() << "\n";
+  int n = Map::Bits3::ConstructionCounterBits::decode(
+      ObjectRef::data()->AsMap()->bit_field3());
+  std::cout << "Real count = " << n << "\n";
+  }
+  return construction_counter() != Map::kNoSlackTracking;
+  //return object()->IsInobjectSlackTrackingInProgress();
 }
 
 int MapRef::constructor_function_index() const {

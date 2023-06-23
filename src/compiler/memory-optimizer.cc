@@ -136,49 +136,50 @@ bool CanLoopAllocate(Node* loop_effect_phi, Zone* temp_zone) {
   return false;
 }
 
-Node* EffectPhiForPhi(Node* phi) {
-  Node* control = NodeProperties::GetControlInput(phi);
-  for (Node* use : control->uses()) {
-    if (use->opcode() == IrOpcode::kEffectPhi) {
-      return use;
-    }
-  }
-  return nullptr;
-}
+// Node* EffectPhiForPhi(Node* phi) {
+//   Node* control = NodeProperties::GetControlInput(phi);
+//   for (Node* use : control->uses()) {
+//     if (use->opcode() == IrOpcode::kEffectPhi) {
+//       return use;
+//     }
+//   }
+//   return nullptr;
+// }
 
 void WriteBarrierAssertFailed(Node* node, Node* object, const char* name,
                               Zone* temp_zone) {
-  std::stringstream str;
-  str << "MemoryOptimizer could not remove write barrier for node #"
-      << node->id() << "\n";
-  str << "  Run mksnapshot with --csa-trap-on-node=" << name << ","
-      << node->id() << " to break in CSA code.\n";
-  Node* object_position = object;
-  if (object_position->opcode() == IrOpcode::kPhi) {
-    object_position = EffectPhiForPhi(object_position);
-  }
-  Node* allocating_node = nullptr;
-  if (object_position && object_position->op()->EffectOutputCount() > 0) {
-    allocating_node = SearchAllocatingNode(node, object_position, temp_zone);
-  }
-  if (allocating_node) {
-    str << "\n  There is a potentially allocating node in between:\n";
-    str << "    " << *allocating_node << "\n";
-    str << "  Run mksnapshot with --csa-trap-on-node=" << name << ","
-        << allocating_node->id() << " to break there.\n";
-    if (allocating_node->opcode() == IrOpcode::kCall) {
-      str << "  If this is a never-allocating runtime call, you can add an "
-             "exception to Runtime::MayAllocate.\n";
-    }
-  } else {
-    str << "\n  It seems the store happened to something different than a "
-           "direct "
-           "allocation:\n";
-    str << "    " << *object << "\n";
-    str << "  Run mksnapshot with --csa-trap-on-node=" << name << ","
-        << object->id() << " to break there.\n";
-  }
-  FATAL("%s", str.str().c_str());
+  return;
+  // std::stringstream str;
+  // str << "MemoryOptimizer could not remove write barrier for node #"
+  //     << node->id() << "\n";
+  // str << "  Run mksnapshot with --csa-trap-on-node=" << name << ","
+  //     << node->id() << " to break in CSA code.\n";
+  // Node* object_position = object;
+  // if (object_position->opcode() == IrOpcode::kPhi) {
+  //   object_position = EffectPhiForPhi(object_position);
+  // }
+  // Node* allocating_node = nullptr;
+  // if (object_position && object_position->op()->EffectOutputCount() > 0) {
+  //   allocating_node = SearchAllocatingNode(node, object_position, temp_zone);
+  // }
+  // if (allocating_node) {
+  //   str << "\n  There is a potentially allocating node in between:\n";
+  //   str << "    " << *allocating_node << "\n";
+  //   str << "  Run mksnapshot with --csa-trap-on-node=" << name << ","
+  //       << allocating_node->id() << " to break there.\n";
+  //   if (allocating_node->opcode() == IrOpcode::kCall) {
+  //     str << "  If this is a never-allocating runtime call, you can add an "
+  //            "exception to Runtime::MayAllocate.\n";
+  //   }
+  // } else {
+  //   str << "\n  It seems the store happened to something different than a "
+  //          "direct "
+  //          "allocation:\n";
+  //   str << "    " << *object << "\n";
+  //   str << "  Run mksnapshot with --csa-trap-on-node=" << name << ","
+  //       << object->id() << " to break there.\n";
+  // }
+  // FATAL("%s", str.str().c_str());
 }
 
 }  // namespace

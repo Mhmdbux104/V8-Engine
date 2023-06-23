@@ -184,9 +184,9 @@ bool Runtime::IsNonReturning(FunctionId id) {
 
 bool Runtime::MayAllocate(FunctionId id) {
   switch (id) {
-    case Runtime::kCompleteInobjectSlackTracking:
-    case Runtime::kCompleteInobjectSlackTrackingForMap:
-      return false;
+    //case Runtime::kCompleteInobjectSlackTracking:
+    //case Runtime::kCompleteInobjectSlackTrackingForMap:
+    //  return false;
     default:
       return true;
   }

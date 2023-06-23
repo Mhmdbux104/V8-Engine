@@ -806,13 +806,14 @@ class V8_EXPORT_PRIVATE MapRef : public HeapObjectRef {
   bool is_deprecated() const;
   bool CanBeDeprecated() const;
   bool CanTransition() const;
-  bool IsInobjectSlackTrackingInProgress() const;
+  bool IsInobjectSlackTrackingInProgress(bool printit = false) const;
   bool is_dictionary_map() const;
   bool IsFixedCowArrayMap(JSHeapBroker* broker) const;
   bool IsPrimitiveMap() const;
   bool is_undetectable() const;
   bool is_callable() const;
   bool has_indexed_interceptor() const;
+  int construction_counter() const;
   bool is_migration_target() const;
   bool supports_fast_array_iteration(JSHeapBroker* broker) const;
   bool supports_fast_array_resize(JSHeapBroker* broker) const;

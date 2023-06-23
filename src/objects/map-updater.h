@@ -6,11 +6,13 @@
 #define V8_OBJECTS_MAP_UPDATER_H_
 
 #include "src/common/globals.h"
+#include "src/execution/isolate.h"
 #include "src/handles/handles.h"
 #include "src/objects/elements-kind.h"
 #include "src/objects/field-type.h"
 #include "src/objects/map.h"
 #include "src/objects/property-details.h"
+#include "src/objects/transitions.h"
 
 namespace v8 {
 namespace internal {

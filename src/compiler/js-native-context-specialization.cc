@@ -1443,6 +1443,7 @@ Reduction JSNativeContextSpecialization::ReduceMegaDOMPropertyAccess(
 Reduction JSNativeContextSpecialization::ReduceNamedAccess(
     Node* node, Node* value, NamedAccessFeedback const& feedback,
     AccessMode access_mode, Node* key) {
+  std::cout << "ReduceNamedAccess\n";
   DCHECK(node->opcode() == IrOpcode::kJSLoadNamed ||
          node->opcode() == IrOpcode::kJSSetNamedProperty ||
          node->opcode() == IrOpcode::kJSLoadProperty ||
@@ -1512,6 +1513,8 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
     }
   }
 
+  std::cout << "\nFound the map, probably didn't insert anything\n";
+
   ZoneVector<PropertyAccessInfo> access_infos(zone());
   {
     ZoneVector<PropertyAccessInfo> access_infos_for_feedback(zone());
@@ -1523,6 +1526,13 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
       if (InstanceTypeChecker::IsAlwaysSharedSpaceJSObject(
               map.instance_type()) &&
           access_mode == AccessMode::kStore) {
+        return NoChange();
+      }
+
+      if (map.IsInobjectSlackTrackingInProgress()) {
+        // Bailing out because we can't rely on the UnusedPropertyFields of the
+        // map. We could install a protector and proceed, but this should be
+        // rare enough that bailing out is OK.
         return NoChange();
       }
 
@@ -1540,7 +1550,9 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
 
   // Ensure that {key} matches the specified name (if {key} is given).
   if (key != nullptr) {
+    std::cout << "\nkey != nullptr, will BuildCHeckEqualsName\n";
     effect = BuildCheckEqualsName(feedback.name(), key, effect, control);
+    std::cout << "After BuildCHeckEqualsName\n";
   }
 
   // Collect call nodes to rewire exception edges.
@@ -1560,8 +1572,10 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
       // Super property access. lookup_start_object is a JSReceiver or
       // null. It can't be a number, a string etc. So trying to build the
       // checks in the "else if" branch doesn't make sense.
+      std::cout << "\nreceiver != lookup_start_object --> Will BuildCheckMaps\n";
       access_builder.BuildCheckMaps(lookup_start_object, &effect, control,
                                     access_info.lookup_start_object_maps());
+      std::cout << "After BuildCheckMaps\n";
 
     } else if (!access_builder.TryBuildStringCheck(
                    broker(), access_info.lookup_start_object_maps(), &receiver,
@@ -1569,6 +1583,7 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
                !access_builder.TryBuildNumberCheck(
                    broker(), access_info.lookup_start_object_maps(), &receiver,
                    &effect, control)) {
+      std::cout << "We shouldn't enter this case\n";
       // Try to build string check or number check if possible. Otherwise build
       // a map check.
 
@@ -1601,13 +1616,16 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
       // At least one of TryBuildStringCheck & TryBuildNumberCheck succeeded
       // and updated the receiver. Update lookup_start_object to match (they
       // should be the same).
+      std::cout << "No need to check maps; lookup_start_object = receiver\n";
       lookup_start_object = receiver;
     }
 
     // Generate the actual property access.
+    std::cout << "\nGonna BuildPropertyAccess\n";
     base::Optional<ValueEffectControl> continuation = BuildPropertyAccess(
         lookup_start_object, receiver, value, context, frame_state, effect,
         control, feedback.name(), if_exceptions, access_info, access_mode);
+    std::cout << "After BuildPropertyAccess\n";
     if (!continuation) {
       // At this point we maybe have added nodes into the graph (e.g. via
       // NewNode or BuildCheckMaps) in some cases but we haven't connected them
@@ -1620,6 +1638,7 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
     effect = continuation->effect();
     control = continuation->control();
   } else {
+    std::cout << "Polymorphic access!\n";
     // The final states for every polymorphic branch. We join them with
     // Merge+Phi+EffectPhi at the bottom.
     ZoneVector<Node*> values(zone());
@@ -1648,10 +1667,12 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
         receiverissmi_effect = effect;
       }
     }
+    std::cout << "\nCould have inserted some checks\n";
 
     // Generate code for the various different property access patterns.
     Node* fallthrough_control = control;
     for (size_t j = 0; j < access_infos.size(); ++j) {
+      std::cout << "\nPolymorphic: on item " << j << "\n";
       PropertyAccessInfo const& access_info = access_infos[j];
       Node* this_value = value;
       Node* this_lookup_start_object = lookup_start_object;
@@ -1671,15 +1692,18 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
         if (j == access_infos.size() - 1) {
           // Last map check on the fallthrough control path, do a
           // conditional eager deoptimization exit here.
+          std::cout << "\nAbout to insert a CheckMaps\n";
           access_builder.BuildCheckMaps(lookup_start_object, &this_effect,
                                         this_control, lookup_start_object_maps);
           fallthrough_control = nullptr;
+          std::cout << "CheckMaps done\n";
 
           // Don't insert a MapGuard in this case, as the CheckMaps
           // node already gives you all the information you need
           // along the effect chain.
           insert_map_guard = false;
         } else {
+          std::cout << "\nWill just do map comparison\n";
           // Explicitly branch on the {lookup_start_object_maps}.
           ZoneRefSet<Map> maps(lookup_start_object_maps.begin(),
                                lookup_start_object_maps.end(), graph()->zone());
@@ -1694,6 +1718,7 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
 
         // The Number case requires special treatment to also deal with Smis.
         if (HasNumberMaps(broker(), lookup_start_object_maps)) {
+          std::cout << "\nHasNumberMaps\n";
           // Join this check with the "receiver is smi" check above.
           DCHECK_EQ(receiver, lookup_start_object);
           DCHECK_NOT_NULL(receiverissmi_effect);
@@ -1711,6 +1736,7 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
 
         // Introduce a MapGuard to learn from this on the effect chain.
         if (insert_map_guard) {
+          std::cout << "\nNeeds MapGuard\n";
           ZoneRefSet<Map> maps(lookup_start_object_maps.begin(),
                                lookup_start_object_maps.end(), graph()->zone());
           this_effect =
@@ -1724,6 +1750,7 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
         // because we want strict checking of types, for example for
         // StringLength operators.
         if (HasOnlyStringMaps(broker(), lookup_start_object_maps)) {
+          std::cout << "\nHasOnlyStringMaps\n";
           DCHECK_EQ(receiver, lookup_start_object);
           this_lookup_start_object = this_receiver = this_effect =
               graph()->NewNode(common()->TypeGuard(Type::String()),
@@ -1732,6 +1759,7 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
       }
 
       // Generate the actual property access.
+      std::cout << "\nWill move to BuildPropertyAccess\n";
       base::Optional<ValueEffectControl> continuation = BuildPropertyAccess(
           this_lookup_start_object, this_receiver, this_value, context,
           frame_state, this_effect, this_control, feedback.name(),
@@ -1752,6 +1780,7 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
 
     DCHECK_NULL(fallthrough_control);
 
+    std::cout << "\nFinal merge in ReduceNamedAccess\n";
     // Generate the final merge point for all (polymorphic) branches.
     int const control_count = static_cast<int>(controls.size());
     if (control_count == 0) {
@@ -1775,6 +1804,7 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
 
   // Properly rewire IfException edges if {node} is inside a try-block.
   if (!if_exception_nodes.empty()) {
+    std::cout << "Something with exception nodes\n";
     DCHECK_NOT_NULL(if_exception);
     DCHECK_EQ(if_exceptions, &if_exception_nodes);
     int const if_exception_count = static_cast<int>(if_exceptions->size());
@@ -2044,6 +2074,8 @@ Reduction JSNativeContextSpecialization::ReduceJSGetIterator(Node* node) {
 }
 
 Reduction JSNativeContextSpecialization::ReduceJSSetNamedProperty(Node* node) {
+  std::cout << "\n\n\nSetNamedProperty ";
+  node->Print();
   JSSetNamedPropertyNode n(node);
   NamedAccess const& p = n.Parameters();
   if (!p.feedback().IsValid()) return NoChange();
@@ -2464,6 +2496,7 @@ Reduction JSNativeContextSpecialization::ReduceElementLoadFromHeapConstant(
 Reduction JSNativeContextSpecialization::ReducePropertyAccess(
     Node* node, Node* key, OptionalNameRef static_name, Node* value,
     FeedbackSource const& source, AccessMode access_mode) {
+  std::cout << "ReducePropertyAccess\n";
   DCHECK_EQ(key == nullptr, static_name.has_value());
   DCHECK(node->opcode() == IrOpcode::kJSLoadProperty ||
          node->opcode() == IrOpcode::kJSSetKeyedProperty ||
@@ -2484,15 +2517,20 @@ Reduction JSNativeContextSpecialization::ReducePropertyAccess(
       return ReduceEagerDeoptimize(
           node,
           DeoptimizeReason::kInsufficientTypeFeedbackForGenericNamedAccess);
-    case ProcessedFeedback::kNamedAccess:
-      return ReduceNamedAccess(node, value, feedback.AsNamedAccess(),
+    case ProcessedFeedback::kNamedAccess: {
+      std::cout << "NamedAccess\n";
+      auto r = ReduceNamedAccess(node, value, feedback.AsNamedAccess(),
                                access_mode, key);
+      std::cout << "FinishedNamedAccess\n\n\n";
+      return r;
+    }
     case ProcessedFeedback::kMegaDOMPropertyAccess:
       DCHECK_EQ(access_mode, AccessMode::kLoad);
       DCHECK_NULL(key);
       return ReduceMegaDOMPropertyAccess(
           node, value, feedback.AsMegaDOMPropertyAccess(), source);
     case ProcessedFeedback::kElementAccess:
+      std::cout << "ElementAccess\n";
       DCHECK_EQ(feedback.AsElementAccess().keyed_mode().access_mode(),
                 access_mode);
       DCHECK_NE(node->opcode(), IrOpcode::kJSLoadNamedFromSuper);
@@ -2910,6 +2948,8 @@ JSNativeContextSpecialization::BuildPropertyStore(
     Node* receiver, Node* value, Node* context, Node* frame_state, Node* effect,
     Node* control, NameRef name, ZoneVector<Node*>* if_exceptions,
     PropertyAccessInfo const& access_info, AccessMode access_mode) {
+  std::cout << "\nBuildPropertyStore\n";
+  std::cout << "Kind = " << access_info.kind() << "\n";
   // Determine actual holder and perform prototype chain checks.
   PropertyAccessBuilder access_builder(jsgraph(), broker());
   OptionalJSObjectRef holder = access_info.holder();
@@ -2925,6 +2965,7 @@ JSNativeContextSpecialization::BuildPropertyStore(
 
   // Generate the actual property access.
   if (access_info.IsFastAccessorConstant()) {
+    std::cout << "\nIsFastAccessoConstant\n";
     InlinePropertySetterCall(receiver, value, context, frame_state, &effect,
                              &control, if_exceptions, access_info);
   } else {
@@ -2932,6 +2973,7 @@ JSNativeContextSpecialization::BuildPropertyStore(
     DCHECK(access_mode == AccessMode::kStore ||
            access_mode == AccessMode::kStoreInLiteral ||
            access_mode == AccessMode::kDefine);
+    std::cout << "\nNot IsFastAccessorConstant\n";
     FieldIndex const field_index = access_info.field_index();
     Type const field_type = access_info.field_type();
     MachineRepresentation const field_representation =
@@ -2966,6 +3008,7 @@ JSNativeContextSpecialization::BuildPropertyStore(
 
     switch (field_representation) {
       case MachineRepresentation::kFloat64: {
+        std::cout << "\nFloat64 field\n";
         value = effect =
             graph()->NewNode(simplified()->CheckNumber(FeedbackSource()), value,
                              effect, control);
@@ -3008,6 +3051,7 @@ JSNativeContextSpecialization::BuildPropertyStore(
       case MachineRepresentation::kTaggedSigned:
       case MachineRepresentation::kTaggedPointer:
       case MachineRepresentation::kTagged:
+        std::cout << "\nTagged/TaggedSigned/TaggedPointer field\n";
         if (field_representation == MachineRepresentation::kTaggedSigned) {
           value = effect = graph()->NewNode(
               simplified()->CheckSmi(FeedbackSource()), value, effect, control);
@@ -3048,14 +3092,36 @@ JSNativeContextSpecialization::BuildPropertyStore(
       case MachineRepresentation::kMapWord:
         UNREACHABLE();
     }
+    std::cout << "\nAfter field checks\n";
     // Check if we need to perform a transitioning store.
     OptionalMapRef transition_map = access_info.transition_map();
     if (transition_map.has_value()) {
+      std::cout << "\nTransitioning store\n";
       // Check if we need to grow the properties backing store
       // with this transitioning store.
       MapRef transition_map_ref = transition_map.value();
       MapRef original_map = transition_map_ref.GetBackPointer(broker()).AsMap();
+      std::cout << "Original map: ";
+      original_map.object()->Print();
+      std::cout << "\nTransition map: ";
+      transition_map_ref.object()->Print();
+      std::cout << "\n";
+      std::cout << "Original map unused property fields: "
+                << original_map.object()->UnusedPropertyFields() << "\n";
+      std::cout << "Map ref unused property fields: "
+                << original_map.UnusedPropertyFields() << "\n";
+      std::cout << "Original map IsSlackTracking: "
+                << original_map.object()->IsInobjectSlackTrackingInProgress()
+                << "\n";
+      std::cout << "MapRef slack tracking: "
+                << original_map.IsInobjectSlackTrackingInProgress(true) << "\n";
+      std::cout << "Orig inst size : "
+                << original_map.object()->instance_size() << "\n";
+      std::cout << "MapRef inst size : " << original_map.instance_size()
+                << "\n";
+
       if (original_map.UnusedPropertyFields() == 0) {
+        std::cout << "original_map.UnusedPropertyFields() == 0\n";
         DCHECK(!field_index.is_inobject());
 
         // Reallocate the properties {storage}.
@@ -3071,16 +3137,24 @@ JSNativeContextSpecialization::BuildPropertyStore(
         value = storage;
         storage = receiver;
       }
+      std::cout << "\nInserting transitioning store end boiler plate\n";
       effect = graph()->NewNode(
           common()->BeginRegion(RegionObservability::kObservable), effect);
       effect = graph()->NewNode(
           simplified()->StoreField(AccessBuilder::ForMap()), receiver,
           jsgraph()->Constant(transition_map_ref, broker()), effect, control);
+      std::cout << "Will insert the store\n";
+      std::cout << "storage = ";
+      storage->Print();
+      std::cout << "value = ";
+      value->Print();
+      std::cout << "Field access: offset=" << field_access.offset << "\n";
       effect = graph()->NewNode(simplified()->StoreField(field_access), storage,
                                 value, effect, control);
       effect = graph()->NewNode(common()->FinishRegion(),
                                 jsgraph()->UndefinedConstant(), effect);
     } else {
+      std::cout << "\nNon-Transitioning store\n";
       // Regular non-transitioning field store.
       effect = graph()->NewNode(simplified()->StoreField(field_access), storage,
                                 value, effect, control);
@@ -3886,6 +3960,7 @@ Node* JSNativeContextSpecialization::BuildIndexedStringLoad(
 
 Node* JSNativeContextSpecialization::BuildExtendPropertiesBackingStore(
     MapRef map, Node* properties, Node* effect, Node* control) {
+  std::cout << "BuildExtendPropertiesBackingStore\n";
   // TODO(bmeurer/jkummerow): Property deletions can undo map transitions
   // while keeping the backing store around, meaning that even though the
   // map might believe that objects have no unused property fields, there
@@ -3941,6 +4016,7 @@ Node* JSNativeContextSpecialization::BuildExtendPropertiesBackingStore(
                        new_length_and_hash, effect, control);
 
   // Allocate and initialize the new properties.
+  std::cout << "\nWill insert Alloc + Store\n";
   AllocationBuilder a(jsgraph(), broker(), effect, control);
   a.Allocate(PropertyArray::SizeFor(new_length), AllocationType::kYoung,
              Type::OtherInternal());

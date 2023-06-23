@@ -51,6 +51,8 @@ Node* Graph::NewNode(const Operator* op, int input_count, Node* const* inputs,
                      bool incomplete) {
   Node* node = NewNodeUnchecked(op, input_count, inputs, incomplete);
   Verifier::VerifyNode(node);
+  //std::cout << "+ NewNode: ";
+  //node->Print();
   return node;
 }
 
