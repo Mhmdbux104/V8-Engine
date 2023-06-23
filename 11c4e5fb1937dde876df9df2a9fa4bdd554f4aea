@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c515af_12569e85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520127
+      },
+      "writtenOn": "2023-06-23T14:38:38Z",
+      "side": 1,
+      "message": "The CL has failed the run several times. I don\u0027t see how the errors (`Error reading \u0027/b/s/w/ir/test/wasm-spec-tests/tests/tests/address.js`) can be related to the changes I\u0027m introducing here. I am getting no failure on my local machine either.\n\n@liviurau, do you understand what\u0027s going on? I don\u0027t have a clue what I should do, sorry.",
+      "revId": "11c4e5fb1937dde876df9df2a9fa4bdd554f4aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
