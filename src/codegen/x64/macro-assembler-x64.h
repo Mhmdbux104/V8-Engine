@@ -350,6 +350,7 @@ class V8_EXPORT_PRIVATE MacroAssembler
 
   void LoadMap(Register destination, Register object);
   void LoadCompressedMap(Register destination, Register object);
+  void LoadInstanceType(Register destination, Register object);
 
   void Move(Register dst, intptr_t x) {
     if (x == 0) {

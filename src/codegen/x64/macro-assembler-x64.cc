@@ -237,6 +237,14 @@ void MacroAssembler::LoadMap(Register destination, Register object) {
 #endif
 }
 
+void MacroAssembler::LoadInstanceType(Register destination, Register object) {
+  LoadTaggedField(destination, FieldOperand(object, HeapObject::kMapOffset));
+#ifdef V8_MAP_PACKING
+  UnpackMapWord(destination);
+#endif
+  movzxwl(destination, FieldOperand(destination, Map::kInstanceTypeOffset));
+}
+
 void MacroAssembler::LoadTaggedField(Register destination,
                                      Operand field_operand) {
   if (COMPRESS_POINTERS_BOOL) {
