@@ -258,6 +258,59 @@ ExternalPointerSlot::GetDefaultExternalPointerSpace(Isolate* isolate,
 }
 #endif  // V8_ENABLE_SANDBOX
 
+void CodePointerSlot::init(Isolate* isolate, Code code) {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // The Code objects owns its entry in the CodePointerTable, so here we only
+  // need to copy the handle.
+  CodePointerHandle handle =
+      code.ReadField<CodePointerHandle>(Code::kInstructionStartOffset);
+  // CodePointerHandle handle = code.code_pointer_table_entry();
+  //  TODO(code_pointer_sandboxing)
+  //  Use a Release_Store to ensure that the Code object is fully initialized if
+  //  another thread accesses it.
+  Release_StoreHandle(handle);
+#else
+  store(isolate, value);
+#endif  // V8_CODE_POINTER_SANDBOXING
+}
+
+#ifdef V8_CODE_POINTER_SANDBOXING
+CodePointerHandle CodePointerSlot::Relaxed_LoadHandle() const {
+  return base::AsAtomic32::Relaxed_Load(location());
+}
+
+void CodePointerSlot::Relaxed_StoreHandle(CodePointerHandle handle) const {
+  return base::AsAtomic32::Relaxed_Store(location(), handle);
+}
+
+void CodePointerSlot::Release_StoreHandle(CodePointerHandle handle) const {
+  return base::AsAtomic32::Release_Store(location(), handle);
+}
+#endif  // V8_CODE_POINTER_SANDBOXING
+
+/*
+Address CodePointerSlot::load(const Isolate* isolate) {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  const CodePointerTable& table =
+      GetCodePointerTableForTag(isolate, tag);
+  CodePointerHandle handle = Relaxed_LoadHandle();
+  return table.Get(handle, tag);
+#else
+  return ReadMaybeUnalignedValue<Address>(address());
+#endif  // V8_CODE_POINTER_SANDBOXING
+}
+
+void CodePointerSlot::store(Isolate* isolate, Address value) {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  CodePointerTable& table = GetCodePointerTableForTag(isolate, tag);
+  CodePointerHandle handle = Relaxed_LoadHandle();
+  table.Set(handle, value, tag);
+#else
+  WriteMaybeUnalignedValue<Address>(address(), value);
+#endif  // V8_CODE_POINTER_SANDBOXING
+}
+*/
+
 //
 // Utils.
 //

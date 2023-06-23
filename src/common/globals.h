@@ -533,11 +533,7 @@ static_assert(kExternalPointerSlotSize == kSystemPointerSize);
 
 // This type defines the raw storage type for code pointers stored on V8 heap.
 constexpr int kCodePointerSlotSize = sizeof(CodePointer_t);
-#ifdef V8_CODE_POINTER_SANDBOXING
 static_assert(kCodePointerSlotSize == kTaggedSize);
-#else
-static_assert(kCodePointerSlotSize == kSystemPointerSize);
-#endif
 
 constexpr int kEmbedderDataSlotSize = kSystemPointerSize;
 

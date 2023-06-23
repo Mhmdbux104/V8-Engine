@@ -478,14 +478,28 @@ PER_ISOLATE_EXTERNAL_POINTER_TAGS(CHECK_NON_SHARED_EXTERNAL_POINTER_TAGS)
 // A handle to a code pointer stored in a code pointer table.
 using CodePointerHandle = uint32_t;
 
-// CodePointers point to machine code (JIT or AOT compiled). When
-// the V8 sandbox is enabled, these are stored as CodePointerHandles on the heap
-// (i.e. as index into a code pointer table). Otherwise, they are simply raw
-// pointers.
+// CodePointers point to Code objects.
+// When the V8 sandbox is enabled, these are stored as CodePointerHandles on
+// the heap, which reference an entry in the code pointer table which contains
+// both a pointer to a Code object and a pointer to its entrypint. Otherwise,
+// they are simply tagged pointers.
 #ifdef V8_CODE_POINTER_SANDBOXING
 using CodePointer_t = CodePointerHandle;
 #else
-using CodePointer_t = Address;
+using CodePointer_t = Tagged_t;
+#endif
+
+// CodeEntrypointPointers point to machine code (JIT or AOT compiled).
+// When the V8 sandbox is enabled, these are stored as CodePointerHandles on
+// the heap, which reference an entry in the code pointer table which contains
+// both a pointer to a Code object and a pointer to its entrypint. Otherwise,
+// they are simply raw pointers.
+// TODO(code_pointer_sandboxing) do we still need these? Code objects could just
+// store a CodePointer_t and only keep the entrypoint in the table.
+#ifdef V8_CODE_POINTER_SANDBOXING
+using CodeEntrypointPointer_t = CodePointerHandle;
+#else
+using CodeEntrypointPointer_t = Address;
 #endif
 
 constexpr CodePointerHandle kNullCodePointerHandle = 0;

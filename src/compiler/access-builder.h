@@ -97,6 +97,9 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   // Provides access to Code::code_pointer_table_entry() CodePointerHandle
   // field.
   static FieldAccess ForCodeCodePointerTableEntry();
+#else
+  // Provides access to JSFunction::code() field.
+  static FieldAccess ForJSFunctionCode();
 #endif
 
   // Provides access to JSFunction::shared() field.
@@ -104,9 +107,6 @@ class V8_EXPORT_PRIVATE AccessBuilder final
 
   // Provides access to JSFunction::feedback_cell() field.
   static FieldAccess ForJSFunctionFeedbackCell();
-
-  // Provides access to JSFunction::code() field.
-  static FieldAccess ForJSFunctionCode();
 
   // Provides access to JSBoundFunction::bound_target_function() field.
   static FieldAccess ForJSBoundFunctionBoundTargetFunction();
