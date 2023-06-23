@@ -71,6 +71,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "22a0ca15_5205c022",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-06-23T07:59:13Z",
+      "side": 1,
+      "message": "LGTM, sorry for the late review :x",
+      "revId": "0acb1b4a8b097d0af637699d67c80c4d7c6fea4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6dd6af7e_f702e781",
         "filename": "BUILD.gn",
         "patchSetId": 5
