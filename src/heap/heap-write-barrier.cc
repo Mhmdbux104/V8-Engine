@@ -122,6 +122,35 @@ int WriteBarrier::MarkingFromCode(Address raw_host, Address raw_slot) {
   return 0;
 }
 
+int WriteBarrier::PointerTableMarkingFromCode(Address raw_host,
+                                              Address raw_slot) {
+  HeapObject host = HeapObject::cast(Object(raw_host));
+  CodePointerSlot slot(raw_slot);
+
+#if DEBUG
+  Heap* heap = MemoryChunk::FromHeapObject(host)->heap();
+  DCHECK(heap->incremental_marking()->IsMarking());
+
+  // We will only reach local objects here while incremental marking in the
+  // current isolate is enabled. However, we might still reach objects in the
+  // shared space but only from the shared space isolate (= the main isolate).
+  MarkingBarrier* barrier = CurrentMarkingBarrier(host);
+  DCHECK_IMPLIES(host.InWritableSharedSpace(),
+                 barrier->heap()->isolate()->is_shared_space_isolate());
+  barrier->AssertMarkingIsActivated();
+#endif  // DEBUG
+
+  // TODO(code_pointer_sandboxing) inlined code below
+  // WriteBarrier::Marking(host, slot, MaybeObject(value));
+
+  if (!IsMarking(host)) return 0;
+  MarkingBarrier* marking_barrier = CurrentMarkingBarrier(host);
+  marking_barrier->Write(host, slot);
+
+  // Called by WriteBarrierCodeStubAssembler, which doesn't accept void type
+  return 0;
+}
+
 int WriteBarrier::SharedMarkingFromCode(Address raw_host, Address raw_slot) {
   HeapObject host = HeapObject::cast(Object(raw_host));
   MaybeObjectSlot slot(raw_slot);

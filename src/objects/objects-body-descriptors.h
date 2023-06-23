@@ -58,6 +58,18 @@ class BodyDescriptorBase {
   static inline void IterateMaybeWeakPointer(HeapObject obj, int offset,
                                              ObjectVisitor* v);
 
+  // Visits a reference to a Code object.
+  // When the sandbox is enabled, the Code object is referenced through the
+  // code pointer table, and the slot in the host object contains a
+  // CodePointerHandle (i.e. an index into the table). In that case, this
+  // function will forward to the visitor method for code pointer handles.
+  // If the sandbox is not enabled, Code object references are regular
+  // pointers, and so this function will simply call the appropriate
+  // VisitPointer or VisitCustomWeakPointer method.
+  template <typename ObjectVisitor>
+  static void IterateCodeObjectPointer(HeapObject obj, int offset,
+                                       ObjectVisitor* visitor);
+
  protected:
   // Returns true for all header and embedder fields.
   static inline bool IsValidJSObjectSlotImpl(Map map, HeapObject obj,

@@ -22,11 +22,14 @@ class Counters;
 
 /**
  * The entries of a CodePointerTable.
+ *
+ * Each entry contains a (compressed) pointer to a Code object as well as a raw
+ * pointer to the Code's entrypoint.
  */
 struct CodePointerTableEntry {
   // Make this entry a code pointer entry for the given code object and
   // entrypoint.
-  inline void MakeCodePointerEntry(Address entrypoint);
+  inline void MakeCodePointerEntry(Tagged_t code, Address entrypoint);
 
   // Load code entrypoint pointer stored in this entry.
   // This entry must be a code pointer entry.
@@ -35,6 +38,14 @@ struct CodePointerTableEntry {
   // Store the given code entrypoint pointer in this entry.
   // This entry must be a code pointer entry.
   inline void SetEntrypoint(Address value);
+
+  // Load the code object pointer stored in this entry.
+  // This entry must be a code pointer entry.
+  inline Tagged_t GetCodeObject() const;
+
+  // Store the given code object pointer in this entry.
+  // This entry must be a code pointer entry.
+  inline void SetCodeObject(Tagged_t value);
 
   // Make this entry a freelist entry, containing the index of the next entry
   // on the freelist.
@@ -66,9 +77,8 @@ struct CodePointerTableEntry {
   static constexpr Address kFreeEntryTag = 0xffffffffULL << 32;
 
   std::atomic<Address> entrypoint_;
-  // Currently only contains the marking bit, but will likely contain another
-  // pointer (to the owning Code object) in the future.
-  std::atomic<Address> marking_state_;
+  std::atomic<uint32_t> marking_state_;
+  std::atomic<Tagged_t> code_;
 };
 
 static_assert(sizeof(CodePointerTableEntry) == kCodePointerTableEntrySize);
@@ -110,21 +120,32 @@ class V8_EXPORT_PRIVATE CodePointerTable
   // Resets this table and deletes all associated memory.
   void TearDown();
 
-  // Retrieves the entry referenced by the given handle.
+  // Retrieves the entrypoint of the entry referenced by the given handle.
   //
   // This method is atomic and can be called from background threads.
-  inline Address Get(CodePointerHandle handle) const;
+  inline Address GetEntrypoint(CodePointerHandle handle) const;
 
-  // Sets the entry referenced by the given handle.
+  // Retrieves the code object of the entry referenced by the given handle.
   //
   // This method is atomic and can be called from background threads.
-  inline void Set(CodePointerHandle handle, Address value);
+  inline Tagged_t GetCodeObject(CodePointerHandle handle) const;
+
+  // Sets the entrypoint of the entry referenced by the given handle.
+  //
+  // This method is atomic and can be called from background threads.
+  inline void SetEntrypoint(CodePointerHandle handle, Address value);
+
+  // Sets the code object of the entry referenced by the given handle.
+  //
+  // This method is atomic and can be called from background threads.
+  inline void SetCodeObject(CodePointerHandle handle, Tagged_t value);
 
   // Allocates a new entry in the table. The caller must provide the initial
   // value and tag.
   //
   // This method is atomic and can be called from background threads.
   inline CodePointerHandle AllocateAndInitializeEntry(Space* space,
+                                                      Tagged_t code,
                                                       Address entrypoint);
 
   // Marks the specified entry as alive.
