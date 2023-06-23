@@ -52,6 +52,21 @@ void MarkingBarrier::Write(HeapObject host, HeapObjectSlot slot,
   }
 }
 
+void MarkingBarrier::Write(HeapObject host, CodePointerSlot slot) {
+  DCHECK(IsCurrentMarkingBarrier(host));
+  DCHECK(is_activated_ || shared_heap_worklist_.has_value());
+  DCHECK(MemoryChunk::FromHeapObject(host)->IsMarking());
+
+  if (!marking_state_.IsMarked(host)) return;
+
+  HeapObject value = slot.load();
+  MarkValue(host, value);
+
+  // We never need to record code pointer slots since the Code object owning the
+  // slot will take care of updating the code pointer table entry referenced
+  // through the slot if it is relocated.
+}
+
 void MarkingBarrier::WriteWithoutHost(HeapObject value) {
   DCHECK(is_main_thread_barrier_);
   DCHECK(is_activated_);

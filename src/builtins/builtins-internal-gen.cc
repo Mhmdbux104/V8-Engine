@@ -259,7 +259,7 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
                         TruncateIntPtrToInt32(new_cell_value));
   }
 
-  void WriteBarrier(SaveFPRegsMode fp_mode) {
+  void WriteBarrier(SaveFPRegsMode fp_mode, PointerType type) {
     Label marking_is_on(this), marking_is_off(this), next(this);
 
     auto slot =
@@ -267,10 +267,11 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     Branch(IsMarking(), &marking_is_on, &marking_is_off);
 
     BIND(&marking_is_off);
+    // TODO(code_pointer_sandboxing) should never get here with a handle.
     GenerationalOrSharedBarrierSlow(slot, &next, fp_mode);
 
     BIND(&marking_is_on);
-    WriteBarrierDuringMarking(slot, &next, fp_mode);
+    WriteBarrierDuringMarking(slot, &next, fp_mode, type);
 
     BIND(&next);
   }
@@ -318,7 +319,7 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
   }
 
   void WriteBarrierDuringMarking(TNode<IntPtrT> slot, Label* next,
-                                 SaveFPRegsMode fp_mode) {
+                                 SaveFPRegsMode fp_mode, PointerType type) {
     // When incremental marking is on, we need to perform generational, shared
     // and incremental marking write barrier.
     Label incremental_barrier(this);
@@ -327,7 +328,7 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
                                              fp_mode);
 
     BIND(&incremental_barrier);
-    IncrementalWriteBarrier(slot, fp_mode);
+    IncrementalWriteBarrier(slot, fp_mode, type);
     Goto(next);
   }
 
@@ -378,7 +379,8 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
   }
 
   void IncrementalWriteBarrierMinor(TNode<IntPtrT> slot, TNode<IntPtrT> value,
-                                    SaveFPRegsMode fp_mode, Label* next) {
+                                    SaveFPRegsMode fp_mode, PointerType type,
+                                    Label* next) {
     Label check_is_unmarked(this);
 
     InYoungGeneration(value, &check_is_unmarked, next);
@@ -387,8 +389,15 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     GotoIfNot(IsUnmarked(value), next);
 
     {
-      TNode<ExternalReference> function = ExternalConstant(
-          ExternalReference::write_barrier_marking_from_code_function());
+      TNode<ExternalReference> function;
+      if (type == PointerType::kRegular) {
+        function = ExternalConstant(
+            ExternalReference::write_barrier_marking_from_code_function());
+      } else {
+        function = ExternalConstant(
+            ExternalReference::
+                write_barrier_pointer_table_marking_from_code_function());
+      }
       TNode<IntPtrT> object = BitcastTaggedToWord(
           UncheckedParameter<Object>(WriteBarrierDescriptor::kObject));
       CallCFunctionWithCallerSavedRegisters(
@@ -400,15 +409,23 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
   }
 
   void IncrementalWriteBarrierMajor(TNode<IntPtrT> slot, TNode<IntPtrT> value,
-                                    SaveFPRegsMode fp_mode, Label* next) {
+                                    SaveFPRegsMode fp_mode, PointerType type,
+                                    Label* next) {
     Label marking_cpp_slow_path(this);
 
     IsValueUnmarkedOrRecordSlot(value, &marking_cpp_slow_path, next);
 
     BIND(&marking_cpp_slow_path);
     {
-      TNode<ExternalReference> function = ExternalConstant(
-          ExternalReference::write_barrier_marking_from_code_function());
+      TNode<ExternalReference> function;
+      if (type == PointerType::kRegular) {
+        function = ExternalConstant(
+            ExternalReference::write_barrier_marking_from_code_function());
+      } else {
+        function = ExternalConstant(
+            ExternalReference::
+                write_barrier_pointer_table_marking_from_code_function());
+      }
       TNode<IntPtrT> object = BitcastTaggedToWord(
           UncheckedParameter<Object>(WriteBarrierDescriptor::kObject));
       CallCFunctionWithCallerSavedRegisters(
@@ -443,7 +460,8 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     }
   }
 
-  void IncrementalWriteBarrier(TNode<IntPtrT> slot, SaveFPRegsMode fp_mode) {
+  void IncrementalWriteBarrier(TNode<IntPtrT> slot, SaveFPRegsMode fp_mode,
+                               PointerType type) {
     Label next(this), write_into_shared_object(this),
         write_into_local_object(this), local_object_and_value(this);
 
@@ -451,6 +469,9 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
         UncheckedParameter<Object>(WriteBarrierDescriptor::kObject));
     TNode<IntPtrT> value = BitcastTaggedToWord(Load<HeapObject>(slot));
 
+    // Currently, only local objects are referenced through a pointer table.
+    // TODO(code_pointer_sandboxing)
+    // if (type == PointerType::kRegular) {
     // Without a shared heap, all objects are local. This is the fast path
     // always used when no shared heap exists.
     GotoIfNot(UsesSharedHeap(), &local_object_and_value);
@@ -479,11 +500,12 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     // When writing into a local object we can ignore stores of shared object
     // values since for those no slot recording or marking is required.
     InSharedHeap(value, &next, &local_object_and_value);
+    //}
 
     // Both object and value are now guaranteed to be local objects, run the
     // local incremental marking barrier.
     BIND(&local_object_and_value);
-    IncrementalWriteBarrierLocal(slot, value, fp_mode, &next);
+    IncrementalWriteBarrierLocal(slot, value, fp_mode, type, &next);
 
     BIND(&next);
   }
@@ -509,24 +531,25 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
   }
 
   void IncrementalWriteBarrierLocal(TNode<IntPtrT> slot, TNode<IntPtrT> value,
-                                    SaveFPRegsMode fp_mode, Label* next) {
+                                    SaveFPRegsMode fp_mode, PointerType type,
+                                    Label* next) {
     Label is_minor(this), is_major(this);
     Branch(IsMinorMarking(), &is_minor, &is_major);
 
     BIND(&is_minor);
-    IncrementalWriteBarrierMinor(slot, value, fp_mode, next);
+    IncrementalWriteBarrierMinor(slot, value, fp_mode, type, next);
 
     BIND(&is_major);
-    IncrementalWriteBarrierMajor(slot, value, fp_mode, next);
+    IncrementalWriteBarrierMajor(slot, value, fp_mode, type, next);
   }
 
-  void GenerateRecordWrite(SaveFPRegsMode fp_mode) {
+  void GenerateRecordWrite(SaveFPRegsMode fp_mode, PointerType type) {
     if (V8_DISABLE_WRITE_BARRIERS_BOOL) {
       Return(TrueConstant());
       return;
     }
 
-    WriteBarrier(fp_mode);
+    WriteBarrier(fp_mode, type);
     IncrementCounter(isolate()->counters()->write_barriers(), 1);
     Return(TrueConstant());
   }
@@ -557,11 +580,20 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
 };
 
 TF_BUILTIN(RecordWriteSaveFP, WriteBarrierCodeStubAssembler) {
-  GenerateRecordWrite(SaveFPRegsMode::kSave);
+  GenerateRecordWrite(SaveFPRegsMode::kSave, PointerType::kRegular);
 }
 
 TF_BUILTIN(RecordWriteIgnoreFP, WriteBarrierCodeStubAssembler) {
-  GenerateRecordWrite(SaveFPRegsMode::kIgnore);
+  GenerateRecordWrite(SaveFPRegsMode::kIgnore, PointerType::kRegular);
+}
+
+TF_BUILTIN(RecordWriteOfHandleSaveFP, WriteBarrierCodeStubAssembler) {
+  GenerateRecordWrite(SaveFPRegsMode::kSave, PointerType::kThroughPointerTable);
+}
+
+TF_BUILTIN(RecordWriteOfHandleIgnoreFP, WriteBarrierCodeStubAssembler) {
+  GenerateRecordWrite(SaveFPRegsMode::kIgnore,
+                      PointerType::kThroughPointerTable);
 }
 
 TF_BUILTIN(EphemeronKeyBarrierSaveFP, WriteBarrierCodeStubAssembler) {
@@ -1564,7 +1596,8 @@ TF_BUILTIN(InstantiateAsmJs, CodeStubAssembler) {
   // On failure, tail call back to regular JavaScript by re-calling the given
   // function which has been reset to the compile lazy builtin.
 
-  TNode<Code> code = LoadJSFunctionCode(function);
+  TNode<Code> code =
+      LoadCodeObjectPointerFromObject(function, JSFunction::kTmpCodeOffset);
   TailCallJSCode(code, context, function, new_target, arg_count);
 }
 
