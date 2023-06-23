@@ -1419,7 +1419,7 @@ class LinearScanAllocator final : public RegisterAllocator {
 
   struct UnhandledLiveRangeOrdering {
     bool operator()(const LiveRange* a, const LiveRange* b) const {
-      return a->ShouldBeAllocatedBefore(b);
+      return b->ShouldBeAllocatedBefore(a);
     }
   };
 
@@ -1429,11 +1429,35 @@ class LinearScanAllocator final : public RegisterAllocator {
     }
   };
 
-  // TODO(dlehmann): Evaluate whether a priority queue (backed by a ZoneVector)
-  // improves performance, as did a sorted vector for `InactiveLiveRangeQueue`.
-  using UnhandledLiveRangeQueue =
-      ZoneMultiset<LiveRange*, UnhandledLiveRangeOrdering>;
-  // Sorted by InactiveLiveRangeOrdering.
+  class UnhandledLiveRangeQueue {
+   public:
+    explicit UnhandledLiveRangeQueue(Zone* zone) : queue(zone) {
+      queue.reserve(10);
+    }
+    bool empty() const { return queue.empty(); }
+    void insert(LiveRange* live_range) {
+      LiveRange** pos = std::upper_bound(queue.begin(), queue.end(), live_range,
+                                         UnhandledLiveRangeOrdering());
+      queue.insert(pos, 1, live_range);
+    }
+    void erase(LiveRange* live_range) {
+      LiveRange** pos = std::lower_bound(queue.begin(), queue.end(), live_range,
+                                         UnhandledLiveRangeOrdering());
+      DCHECK_NE(pos, queue.end());
+      queue.erase(pos);
+    }
+    LiveRange* peek() const { return empty() ? nullptr : queue.back(); }
+    void pop() {
+      DCHECK(!empty());
+      queue.pop_back();
+    }
+
+   private:
+    // Sorted by `UnhandledLiveRangeOrdering`.
+    ZoneVector<LiveRange*> queue;
+  };
+
+  // Sorted by `InactiveLiveRangeOrdering`.
   using InactiveLiveRangeQueue = ZoneVector<LiveRange*>;
   UnhandledLiveRangeQueue& unhandled_live_ranges() {
     return unhandled_live_ranges_;

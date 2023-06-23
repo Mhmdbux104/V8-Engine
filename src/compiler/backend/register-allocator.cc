@@ -3037,10 +3037,7 @@ void LinearScanAllocator::MaybeUndoPreviousSplit(LiveRange* range) {
 
     // Remove the range from unhandled, as attaching it will change its
     // state and hence ordering in the unhandled set.
-    auto removed_cnt = unhandled_live_ranges().erase(to_remove);
-    DCHECK_EQ(removed_cnt, 1);
-    USE(removed_cnt);
-
+    unhandled_live_ranges().erase(to_remove);
     range->AttachToNext();
   } else if (range->next() != nullptr) {
     TRACE("No recombine for %d:%d to %d\n", range->TopLevel()->vreg(),
@@ -3213,9 +3210,8 @@ void LinearScanAllocator::ReloadLiveRanges(
           // Assign the preassigned register if we know. Otherwise, nothing to
           // do as already in unhandeled.
           if (reg != kUnassignedRegister) {
-            auto erased_cnt = unhandled_live_ranges().erase(to_resurrect);
-            DCHECK_EQ(erased_cnt, 1);
-            USE(erased_cnt);
+            unhandled_live_ranges().erase(to_resurrect);
+
             // We know that there is no conflict with active ranges, so just
             // assign the register to the range.
             to_resurrect = AssignRegisterOnReload(to_resurrect, reg);
@@ -3662,9 +3658,7 @@ void LinearScanAllocator::AllocateRegisters() {
   // when crossing a deferred/non-deferred boundary.
   while (!unhandled_live_ranges().empty() || last_block < max_blocks) {
     data()->tick_counter()->TickAndMaybeEnterSafepoint();
-    LiveRange* current = unhandled_live_ranges().empty()
-                             ? nullptr
-                             : *unhandled_live_ranges().begin();
+    LiveRange* current = unhandled_live_ranges().peek();
     LifetimePosition position =
         current ? current->Start() : next_block_boundary;
 #ifdef DEBUG
@@ -3827,7 +3821,7 @@ void LinearScanAllocator::AllocateRegisters() {
           current->relative_id(), position.value());
 
     // Now we can erase current, as we are sure to process it.
-    unhandled_live_ranges().erase(unhandled_live_ranges().begin());
+    unhandled_live_ranges().pop();
 
     if (current->IsTopLevel() && TryReuseSpillForPhi(current->TopLevel()))
       continue;
