@@ -455,7 +455,17 @@ bool Heap::IsPendingAllocation(Object object) {
   return object.IsHeapObject() && IsPendingAllocation(HeapObject::cast(object));
 }
 
+void Heap::ExternalStringTable::SetAsShared() {
+  DCHECK(!is_shared_);
+  is_shared_ = true;
+}
+
 void Heap::ExternalStringTable::AddString(String string) {
+  base::Optional<base::MutexGuard> shared_table_guard;
+  if (is_shared_) {
+    shared_table_guard.emplace(&shared_table_lock_);
+  }
+
   DCHECK(string.IsExternalString());
   DCHECK(!Contains(string));
 

@@ -2532,6 +2532,89 @@ UNINITIALIZED_TEST(Regress1424955) {
   thread.Join();
 }
 
+class Regress1457095ClientIsolateThread : public v8::base::Thread {
+ public:
+  Regress1457095ClientIsolateThread(const char* name, v8::Isolate* isolate,
+                                    ExternalResourceFactory* resource_factory,
+                                    std::atomic<bool>* done)
+      : v8::base::Thread(base::Thread::Options(name)),
+        isolate_(isolate),
+        resource_factory_(resource_factory),
+        done_(done) {}
+
+  void Run() override {
+    const char raw_one_byte[] = "external string";
+
+    v8::Isolate::Scope isolate_scope(isolate_);
+    while (!*done_) {
+      // Using the private API to allocate in the old space so that it can be
+      // externalized.
+      Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate_);
+      HandleScope i_handle_scope(i_isolate);
+      Factory* factory = i_isolate->factory();
+      Handle<String> one_byte = factory->NewStringFromAsciiChecked(
+          raw_one_byte, AllocationType::kOld);
+
+      {
+        v8::HandleScope handle_scope(isolate_);
+        v8::Local<v8::String> one_byte_pub = ToApiHandle<v8::String>(one_byte);
+        OneByteResource* one_byte_res =
+            resource_factory_->CreateOneByte(raw_one_byte);
+        CHECK(one_byte_pub->MakeExternal(one_byte_res));
+      }
+    }
+  }
+
+ private:
+  v8::Isolate* isolate_;
+  ExternalResourceFactory* resource_factory_;
+  std::atomic<bool>* done_;
+};
+
+class OneByteResource : public v8::String::ExternalOneByteStringResource {
+ public:
+  OneByteResource(const char* data, size_t length)
+      : data_(data), length_(length) {}
+  ~OneByteResource() override {}
+  const char* data() const override { return data_; }
+  size_t length() const override { return length_; }
+
+ private:
+  const char* data_;
+  size_t length_;
+};
+
+UNINITIALIZED_TEST(Regress1457095) {
+  if (!V8_CAN_CREATE_SHARED_HEAP_BOOL) return;
+  v8_flags.shared_string_table = true;
+
+  std::atomic<bool> done = false;
+
+  ExternalResourceFactory resource_factory;
+  ExternalResourceFactory resource_factory_for_thread;
+  MultiClientIsolateTest test;
+  v8::Isolate* client_isolate = test.NewClientIsolate();
+  IsolateParkOnDisposeWrapper isolate_wrapper(client_isolate,
+                                              test.main_isolate());
+
+  Regress1457095ClientIsolateThread thread("worker", client_isolate,
+                                           &resource_factory_for_thread, &done);
+
+  CHECK(thread.Start());
+
+  v8::Isolate* main_isolate = test.main_isolate();
+  for (int i = 0; i < 10000; i++) {
+    HandleScope handle_scope(test.i_main_isolate());
+    const char raw_one_byte[] = "another external string";
+    v8::MaybeLocal<v8::String> s = v8::String::NewExternalOneByte(
+        main_isolate, resource_factory.CreateOneByte(raw_one_byte));
+    CHECK(!s.IsEmpty());
+  }
+  done = true;
+
+  thread.Join();
+}
+
 }  // namespace test_shared_strings
 }  // namespace internal
 }  // namespace v8

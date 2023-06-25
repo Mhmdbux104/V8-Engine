@@ -1687,6 +1687,10 @@ class Heap final {
     ExternalStringTable(const ExternalStringTable&) = delete;
     ExternalStringTable& operator=(const ExternalStringTable&) = delete;
 
+    // Mark this external string table as belonging to an isolate with shared
+    // spaces. See is_shared_ for more details.
+    inline void SetAsShared();
+
     // Registers an external string.
     inline void AddString(String string);
     bool Contains(String string);
@@ -1720,6 +1724,12 @@ class Heap final {
     // strings.
     std::vector<Object> young_strings_;
     std::vector<Object> old_strings_;
+
+    // Whether this belongs to the shared space isolate.
+    bool is_shared_;
+    // If is_shared_, this string table may be accessed by multiple threads, so
+    // accesses which occur outside of a safepoint have to grab this mutex.
+    base::Mutex shared_table_lock_;
   };
 
   static const int kInitialEvalCacheSize = 64;
