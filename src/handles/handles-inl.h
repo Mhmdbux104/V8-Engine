@@ -16,6 +16,8 @@
 // For GetIsolateFromWritableHeapObject.
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/utils/ostreams.h"
+// For GetIsolateFromWritableObject.
+#include "src/execution/isolate-utils-inl.h"
 #endif
 
 namespace v8 {
@@ -260,9 +262,6 @@ bool DirectHandle<T>::IsDereferenceAllowed() const {
   if (IsReadOnlyHeapObject(heap_object)) return true;
   Isolate* isolate = GetIsolateFromWritableObject(heap_object);
   if (!AllowHandleDereference::IsAllowed()) return false;
-
-  // Allocations in the shared heap may be dereferenced by multiple threads.
-  if (heap_object.InWritableSharedSpace()) return true;
 
   LocalHeap* local_heap = isolate->CurrentLocalHeap();
 
