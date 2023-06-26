@@ -33,6 +33,23 @@
       "message": "src/compiler LGTM :)",
       "revId": "9e51a489c3f26f40dce579fa3c4c61c69819ba90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05c52e15_a22a61d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-26T12:10:30Z",
+      "side": 1,
+      "message": "Nice cleanup!",
+      "revId": "9e51a489c3f26f40dce579fa3c4c61c69819ba90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
