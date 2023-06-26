@@ -10,6 +10,7 @@
 #include "src/execution/isolate.h"
 #include "src/flags/flags.h"
 #include "src/handles/persistent-handles.h"
+#include "src/heap/parked-scope.h"
 #include "src/maglev/maglev-compilation-info.h"
 #include "src/maglev/maglev-compiler.h"
 #include "src/maglev/maglev-graph-labeller.h"
@@ -169,6 +170,13 @@ void MaglevCompilationJob::RecordCompilationStats(Isolate* isolate) const {
   }
 }
 
+void MaglevCompilationJob::PreDestructOnMainThread() {
+  // Drop canonical handles on the main thread, to avoid needing to unpark the
+  // local isolate on the background thread for unregistering the identity map's
+  // strong roots.
+  info()->DetachCanonicalHandles()->Clear();
+}
+
 // The JobTask is posted to V8::GetCurrentPlatform(). It's responsible for
 // processing the incoming queue on a worker thread.
 class MaglevConcurrentDispatcher::JobTask final : public v8::JobTask {
@@ -180,7 +188,14 @@ class MaglevConcurrentDispatcher::JobTask final : public v8::JobTask {
     LocalIsolate local_isolate(isolate(), ThreadKind::kBackground);
     DCHECK(local_isolate.heap()->IsParked());
 
-    while (!incoming_queue()->IsEmpty() && !delegate->ShouldYield()) {
+    // You can't call ShouldYield twice in a row, so cache its value.
+    bool should_yield = false;
+    bool job_was_executed = false;
+    while (!incoming_queue()->IsEmpty()) {
+      if (delegate->ShouldYield()) {
+        should_yield = true;
+        break;
+      }
       std::unique_ptr<MaglevCompilationJob> job;
       if (!incoming_queue()->Dequeue(&job)) break;
       DCHECK_NOT_NULL(job);
@@ -192,14 +207,32 @@ class MaglevConcurrentDispatcher::JobTask final : public v8::JobTask {
       CompilationJob::Status status =
           job->ExecuteJob(local_isolate.runtime_call_stats(), &local_isolate);
       if (status == CompilationJob::SUCCEEDED) {
+        job_was_executed = true;
         outgoing_queue()->Enqueue(std::move(job));
       }
     }
-    isolate()->stack_guard()->RequestInstallMaglevCode();
+    if (job_was_executed) {
+      isolate()->stack_guard()->RequestInstallMaglevCode();
+    }
+    if (should_yield) return;
+
+    // Maglev jobs aren't cheap to destruct, so destroy them here in the
+    // background thread rather than on the main thread.
+    while (!destruction_queue()->IsEmpty()) {
+      if (delegate->ShouldYield()) {
+        should_yield = true;
+        break;
+      }
+      std::unique_ptr<MaglevCompilationJob> job;
+      if (!destruction_queue()->Dequeue(&job)) break;
+      DCHECK_NOT_NULL(job);
+      job.reset();
+    }
   }
 
   size_t GetMaxConcurrency(size_t worker_count) const override {
-    size_t num_tasks = incoming_queue()->size() + worker_count;
+    size_t num_tasks =
+        incoming_queue()->size() + destruction_queue()->size() + worker_count;
     size_t max_threads = v8_flags.concurrent_maglev_max_threads;
     if (max_threads > 0) {
       return std::min(max_threads, num_tasks);
@@ -211,6 +244,7 @@ class MaglevConcurrentDispatcher::JobTask final : public v8::JobTask {
   Isolate* isolate() const { return dispatcher_->isolate_; }
   QueueT* incoming_queue() const { return &dispatcher_->incoming_queue_; }
   QueueT* outgoing_queue() const { return &dispatcher_->outgoing_queue_; }
+  QueueT* destruction_queue() const { return &dispatcher_->destruction_queue_; }
 
   MaglevConcurrentDispatcher* const dispatcher_;
   const Handle<JSFunction> function_;
@@ -269,6 +303,16 @@ void MaglevConcurrentDispatcher::FinalizeFinishedJobs() {
     RCS_SCOPE(isolate_,
               RuntimeCallCounterId::kOptimizeConcurrentFinalizeMaglev);
     Compiler::FinalizeMaglevCompilationJob(job.get(), isolate_);
+    if (v8_flags.maglev_destroy_on_background) {
+      // Maglev jobs aren't cheap to destruct, so re-enqueue them for
+      // destruction on a background thread. Do some pre-destructing on the main
+      // thread for things that are difficult or inefficient to destroy on the
+      // background.
+      job->PreDestructOnMainThread();
+      destruction_queue_.Enqueue(std::move(job));
+    } else {
+      job.reset();
+    }
   }
 }
 

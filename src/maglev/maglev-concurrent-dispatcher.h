@@ -68,6 +68,8 @@ class MaglevCompilationJob final : public OptimizedCompilationJob {
 
   void RecordCompilationStats(Isolate* isolate) const;
 
+  void PreDestructOnMainThread();
+
  private:
   explicit MaglevCompilationJob(std::unique_ptr<MaglevCompilationInfo>&& info);
 
@@ -106,6 +108,7 @@ class V8_EXPORT_PRIVATE MaglevConcurrentDispatcher final {
   std::unique_ptr<JobHandle> job_handle_;
   QueueT incoming_queue_;
   QueueT outgoing_queue_;
+  QueueT destruction_queue_;
 };
 
 }  // namespace maglev
