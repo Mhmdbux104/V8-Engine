@@ -1106,6 +1106,47 @@ void Serializer::ObjectSerializer::VisitExternalPointer(
   }
 }
 
+void Serializer::ObjectSerializer::VisitCodePointerHandle(
+    HeapObject host, CodePointerHandle code_handle) {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // For serialization, we replace the CodePointerHandle with a reference to the
+  // actual Code object. PostProcessNewObject() will take care of converting the
+  // slot to a handle again during deserialization.
+  // TODO(code_pointer_sandboxing) explain the different meanings of this field
+  // depending on the host object.
+  PtrComprCageBase cage_base(isolate());
+  InstanceType instance_type = host.map(cage_base).instance_type();
+  if (InstanceTypeChecker::IsJSFunction(instance_type)) {
+    sink_->Put(kCodePointerPrefix, "CodePointer");
+    // TODO(code_pointer_sandboxing) move this into some Slot helper object?
+    Code code = Code::cast(
+        Object(GetProcessWideCodePointerTable()->GetCodeObject(code_handle)));
+
+    bytes_processed_so_far_ += kTaggedSize;
+
+    // TODO(code_pointer_sandboxing) this will be replaced by code to handle
+    // off-cage objects.
+
+    // TODO(code_pointer_sandboxing) factor this out or temporarily replace the
+    // slot with a regular object slot. Might not work ones Code lives in
+    // another cage though.
+    Handle<Code> obj = handle(code, isolate());
+    // TODO(code_pointer_sandboxing): can this ever be a forward/pending
+    // reference?
+    if (!serializer_->SerializePendingObject(*obj)) {
+      serializer_->SerializeObject(obj, SlotType::kAnySlot);
+    }
+  } else if (InstanceTypeChecker::IsCode(instance_type)) {
+    // The handles in Code objects are handled separately.
+  } else {
+    UNREACHABLE();
+  }
+
+#else
+  UNREACHABLE();
+#endif
+}
+
 namespace {
 
 // Similar to OutputRawData, but substitutes the given field with the given

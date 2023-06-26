@@ -90,9 +90,12 @@ class Code : public HeapObject {
       WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
   inline void SetInstructionStartForOffHeapBuiltin(Isolate* isolate_for_sandbox,
                                                    Address entry);
-  inline CodePointer_t ClearInstructionStartForSerialization(Isolate* isolate);
+  // TODO(code_pointer_sandboxing): consider renaming instruction_start to
+  // entrypoint?
+  inline CodeEntrypointPointer_t ClearInstructionStartForSerialization(
+      Isolate* isolate);
   inline void RestoreInstructionStartForSerialization(
-      Isolate* isolate, CodePointer_t previous_value);
+      Isolate* isolate, CodeEntrypointPointer_t previous_value);
   inline void UpdateInstructionStart(Isolate* isolate_for_sandbox,
                                      InstructionStream istream);
 
