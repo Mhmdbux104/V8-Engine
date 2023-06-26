@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04f7fc75_21a2b786",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-26T10:29:11Z",
+      "side": 1,
+      "message": "@nicohartmann@chromium.org: PTAL. Thanks in advance for the review!",
+      "revId": "1a2c3d10f6b96e99628e41b57e24d818984042ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7feb5cc3_7d9512a7",
+        "filename": "src/compiler/graph-visualizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-26T10:29:11Z",
+      "side": 1,
+      "message": "I somehow didn\u0027t think about this. Now looking into Turbolizer I was confronted with a function which had 54 inlinings but only 13 different inlined functions... Let\u0027s just say that having 54 sources listed on the left most of them being duplicates doesn\u0027t really help much... 😊",
+      "range": {
+        "startLine": 255,
+        "startChar": 5,
+        "endLine": 256,
+        "endChar": 16
+      },
+      "revId": "1a2c3d10f6b96e99628e41b57e24d818984042ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
