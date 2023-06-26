@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57323fba_1e85ac2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-26T08:18:28Z",
+      "side": 1,
+      "message": "@dmercadier@chromium.org: Please component-review the changes in src/compiler/pipeline.cc I added the `WasmTyper` phase to the JS pipeline if it contains inlined wasm functions. This brings the optimizations and passes done closer to what happens in the regular wasm pipeline.",
+      "revId": "ce601bcf64e2829eed613892bc552e6f3aedd505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6347c48d_7fbf5e9b",
