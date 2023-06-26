@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "857f593d_effbfca2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-26T22:10:17Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "f26754148e37646a2f16b0fcafc0d334bac16174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "961bf607_599d6ccb",
@@ -31,6 +48,24 @@
       "writtenOn": "2023-06-26T20:45:57Z",
       "side": 1,
       "message": "Style it: have a blank line after this one.",
+      "revId": "f26754148e37646a2f16b0fcafc0d334bac16174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c78c20e_e6c834c8",
+        "filename": "src/builtins/set-symmetric-difference.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-26T22:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "961bf607_599d6ccb",
       "revId": "f26754148e37646a2f16b0fcafc0d334bac16174",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d144ea_932ac6c1",
+        "filename": "src/builtins/set-symmetric-difference.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-26T22:10:17Z",
+      "side": 1,
+      "message": "Ah, I see. Thanks!",
+      "parentUuid": "722d32a8_e60aab0c",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "f26754148e37646a2f16b0fcafc0d334bac16174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d07e489b_64b54824",
@@ -95,6 +154,24 @@
       "writtenOn": "2023-06-26T20:45:57Z",
       "side": 1,
       "message": "Might be worth refactoring the shrink logic into one macro like `ShrinkOrderedHashSetIfNeeded`.",
+      "revId": "f26754148e37646a2f16b0fcafc0d334bac16174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d0fb1ca_a7b1ddb2",
+        "filename": "src/builtins/set-symmetric-difference.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-26T22:10:17Z",
+      "side": 1,
+      "message": "Yeah, that makes sense.",
+      "parentUuid": "d07e489b_64b54824",
       "revId": "f26754148e37646a2f16b0fcafc0d334bac16174",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
