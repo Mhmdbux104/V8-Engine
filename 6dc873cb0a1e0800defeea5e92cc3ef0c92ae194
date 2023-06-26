@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43992e3e_40cabdc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-26T16:10:27Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "6dc873cb0a1e0800defeea5e92cc3ef0c92ae194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b92112bc_1ca74d2a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6570,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-26T16:10:27Z",
+      "side": 1,
+      "message": "Drive-by cleanup.",
+      "revId": "6dc873cb0a1e0800defeea5e92cc3ef0c92ae194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "714ba072_68950444",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6591,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-26T16:10:27Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "6dc873cb0a1e0800defeea5e92cc3ef0c92ae194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
