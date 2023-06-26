@@ -11419,17 +11419,7 @@ inline void InvokeFunctionCallback(
       }
       break;
     }
-    case CallApiCallbackMode::kWithSideEffects: {
-      Handle<CallHandlerInfo> has_side_effects;
-      if (V8_UNLIKELY(i_isolate->should_check_side_effects()) &&
-          !i_isolate->debug()->PerformSideEffectCheckForCallback(
-              has_side_effects)) {
-        // Failed side effect check.
-        return;
-      }
-      break;
-    }
-    case CallApiCallbackMode::kNoSideEffects:
+    case CallApiCallbackMode::kOptimized:
       break;
   }
 
@@ -11448,14 +11438,9 @@ void InvokeFunctionCallbackGeneric(
   InvokeFunctionCallback(info, CallApiCallbackMode::kGeneric);
 }
 
-void InvokeFunctionCallbackNoSideEffects(
+void InvokeFunctionCallbackOptimized(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
-  InvokeFunctionCallback(info, CallApiCallbackMode::kNoSideEffects);
-}
-
-void InvokeFunctionCallbackWithSideEffects(
-    const v8::FunctionCallbackInfo<v8::Value>& info) {
-  InvokeFunctionCallback(info, CallApiCallbackMode::kWithSideEffects);
+  InvokeFunctionCallback(info, CallApiCallbackMode::kOptimized);
 }
 
 void InvokeFinalizationRegistryCleanupFromTask(
