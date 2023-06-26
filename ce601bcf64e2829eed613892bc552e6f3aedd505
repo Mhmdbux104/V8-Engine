@@ -56,6 +56,30 @@
       },
       "revId": "ce601bcf64e2829eed613892bc552e6f3aedd505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eca65ff_e4e3800a",
+        "filename": "src/compiler/wasm-gc-operator-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-26T08:04:12Z",
+      "side": 1,
+      "message": "Well, we don\u0027t directly discard them. The only place where we discard them is if they appear between an `extern.internalize` and an `extern.externalize`. If they are there, then we replace them with the input of the `extern.externalize`.\nAs `extern.externalize`\u0027s input has to be a wasm value as well (as it can only be placed in a wasm function (potentially a different one but it will still have typeguards for the parameters), there shouldn\u0027t be any risk of losing type information / ending up with an untyped (JS) input.",
+      "parentUuid": "6347c48d_7fbf5e9b",
+      "range": {
+        "startLine": 344,
+        "startChar": 2,
+        "endLine": 346,
+        "endChar": 3
+      },
+      "revId": "ce601bcf64e2829eed613892bc552e6f3aedd505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
