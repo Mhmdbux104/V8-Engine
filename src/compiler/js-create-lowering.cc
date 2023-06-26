@@ -964,8 +964,7 @@ Reduction JSCreateLowering::ReduceJSCreateClosure(Node* node) {
   AllocationType allocation = AllocationType::kYoung;
 
   // Emit code to allocate the JSFunction instance.
-  static_assert(JSFunction::kSizeWithoutPrototype ==
-                (V8_CODE_POINTER_SANDBOXING_BOOL ? 8 : 7) * kTaggedSize);
+  static_assert(JSFunction::kSizeWithoutPrototype == 7 * kTaggedSize);
   AllocationBuilder a(jsgraph(), broker(), effect, control);
   a.Allocate(function_map.instance_size(), allocation,
              Type::CallableFunction());
@@ -977,18 +976,21 @@ Reduction JSCreateLowering::ReduceJSCreateClosure(Node* node) {
   a.Store(AccessBuilder::ForJSFunctionSharedFunctionInfo(), shared);
   a.Store(AccessBuilder::ForJSFunctionContext(), context);
   a.Store(AccessBuilder::ForJSFunctionFeedbackCell(), feedback_cell);
-  a.Store(AccessBuilder::ForJSFunctionCode(), code);
 #ifdef V8_CODE_POINTER_SANDBOXING
   a.Store(AccessBuilder::ForJSFunctionCachedCodePointerTableEntry(),
           code_pointer_table_entry);
+  // Write barrier, see
+  // https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/codegen/x64/macro-assembler-x64.cc;l=651;drc=22201befd595c4413fdfa85df57cb5e839a42ac3;bpv=1;bpt=1
+  // See
+  // https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/builtins/builtins-internal-gen.cc;drc=22201befd595c4413fdfa85df57cb5e839a42ac3;l=523?q=RecordWriteSave&ss=chromium
+#else
+  a.Store(AccessBuilder::ForJSFunctionCode(), code);
 #endif
-  static_assert(JSFunction::kSizeWithoutPrototype ==
-                (V8_CODE_POINTER_SANDBOXING_BOOL ? 8 : 7) * kTaggedSize);
+  static_assert(JSFunction::kSizeWithoutPrototype == 7 * kTaggedSize);
   if (function_map.has_prototype_slot()) {
     a.Store(AccessBuilder::ForJSFunctionPrototypeOrInitialMap(),
             jsgraph()->TheHoleConstant());
-    static_assert(JSFunction::kSizeWithPrototype ==
-                  (V8_CODE_POINTER_SANDBOXING_BOOL ? 9 : 8) * kTaggedSize);
+    static_assert(JSFunction::kSizeWithPrototype == 8 * kTaggedSize);
   }
   for (int i = 0; i < function_map.GetInObjectProperties(); i++) {
     a.Store(AccessBuilder::ForJSObjectInObjectProperty(function_map, i),
