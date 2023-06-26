@@ -16,6 +16,29 @@
       "message": "Hey! Funny Turbofan slack-tracking bug. \nI\u0027ve discussed the bug and the fix with Leszek, and also a little bit with Tobias. Leszek mentioned that you have some experience with this Jakob, so please have a look at let me know if the fix seems reasonable to you :)",
       "revId": "eb87cdeb93ce4f29bdfb336211906839f41e2f26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf866ce0_1e678d73",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3073,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-26T15:25:24Z",
+      "side": 1,
+      "message": "if this is safe to DCHECK, then I suppose it should also be safe to use as the predicate -- it should happen after the transition map publication, which means the read should be ordered after the slack tracking finishing write?",
+      "range": {
+        "startLine": 3073,
+        "startChar": 18,
+        "endLine": 3073,
+        "endChar": 63
+      },
+      "revId": "eb87cdeb93ce4f29bdfb336211906839f41e2f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
