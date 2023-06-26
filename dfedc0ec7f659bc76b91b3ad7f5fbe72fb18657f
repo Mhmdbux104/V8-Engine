@@ -63,6 +63,30 @@
       },
       "revId": "dfedc0ec7f659bc76b91b3ad7f5fbe72fb18657f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64eb7f2a_5987730d",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2023-06-26T14:24:58Z",
+      "side": 1,
+      "message": "Ping Michael, do you think it\u0027s okay to expose this whilst the alternative tracing enabling mechanism is in development? I think once that\u0027s available, and the current layout-based enabling is deprecated, Node.js could just remove dependence of this method - it can then go back to hard-coding an ID that\u0027s unlikely to be in conflict with other embedder\u0027s cppgc ID while waiting for the embedders to migrate, and eventually make that ID irrelevant when all embedders move on to the new enabling mechanism.",
+      "parentUuid": "9b9221d2_ef4c2537",
+      "range": {
+        "startLine": 150,
+        "startChar": 31,
+        "endLine": 150,
+        "endChar": 49
+      },
+      "revId": "dfedc0ec7f659bc76b91b3ad7f5fbe72fb18657f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
