@@ -86,6 +86,24 @@
       "parentUuid": "4f6ded5a_1779e843",
       "revId": "17277aecdd021e53f8f779b0afda0b53babaeb72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f52b38_32095a73",
+        "filename": "src/handles/maybe-handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-26T14:07:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "07358b64_98406613",
+      "revId": "17277aecdd021e53f8f779b0afda0b53babaeb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
