@@ -22,6 +22,30 @@
       },
       "revId": "0d634ced8f44fde8886566c2ed7ea7f4e8b6efc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf20120_0a051db4",
+        "filename": "src/maglev/arm/maglev-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-06-26T10:46:57Z",
+      "side": 1,
+      "message": "Yeah, I was a bit lazy here. There are too many shifts/adds/etc that are different in x64.\nBut everything is possible... maybe follow up!",
+      "parentUuid": "86e43361_c8f2422b",
+      "range": {
+        "startLine": 280,
+        "startChar": 22,
+        "endLine": 280,
+        "endChar": 49
+      },
+      "revId": "0d634ced8f44fde8886566c2ed7ea7f4e8b6efc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
