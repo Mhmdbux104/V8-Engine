@@ -16,6 +16,41 @@
       "message": "Hey I had one small question too so with this landing and seems like the difference between charAt and indexed load is minimal maybe i could give this https://chromium-review.googlesource.com/c/v8/v8/+/2646166 a try again? would it be ok? looks like the it abandoned last time due to tests",
       "revId": "ff60ee57d465fa1d6e2080275b06fc1bfb272b53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "550830f4_44d8fbc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-06-26T13:40:51Z",
+      "side": 1,
+      "message": "Hi, sorry for the delay :x\nOverall looks good; let\u0027s wait for the tests to finish, and then we can land if they pass. Thanks for implementing this! :)",
+      "revId": "ff60ee57d465fa1d6e2080275b06fc1bfb272b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c66fcd_959f56e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-06-26T13:40:51Z",
+      "side": 1,
+      "message": "If by \"indexed load\" you mean StringPrototypeAt, then yea, it should be very similar to StringPrototypeCharAt. If possible, it would be nice if you can share some code between your StringPrototypeCharAt and StringPrototypeAt implementations (since I think that the only difference is that .at() accepts negatives indices while .charAt() doesn\u0027t) :)",
+      "parentUuid": "dba13647_75ff978b",
+      "revId": "ff60ee57d465fa1d6e2080275b06fc1bfb272b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

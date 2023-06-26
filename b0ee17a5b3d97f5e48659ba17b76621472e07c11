@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c264eea_f3751938",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-06-26T13:40:51Z",
+      "side": 1,
+      "message": "Thanks for removing the control input as well; I missed that it wasn\u0027t supposed to be there either ^^",
+      "parentUuid": "2edb57a2_63999c96",
+      "range": {
+        "startLine": 487,
+        "startChar": 54,
+        "endLine": 487,
+        "endChar": 62
+      },
+      "revId": "b0ee17a5b3d97f5e48659ba17b76621472e07c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a201a502_460109f6",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "\u003e insert a Deoptimize\n\nDidn\u0027t get you 😅 I naively assumed that NoChange() would deoptimise things? I searched the file for examples `Node* deoptimize \u003d\n      graph()-\u003eNewNode(common()-\u003eDeoptimize(reason, FeedbackSource()),` is this what we have to do? found on src/compiler/js-call-reducer.cc:5697",
       "parentUuid": "9545af0f_375950e4",
+      "range": {
+        "startLine": 6765,
+        "startChar": 34,
+        "endLine": 6765,
+        "endChar": 52
+      },
+      "revId": "b0ee17a5b3d97f5e48659ba17b76621472e07c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0c744ec_b2803abd",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6765,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-06-26T13:40:51Z",
+      "side": 1,
+      "message": "Actually, ignore my comment: we shouldn\u0027t deoptimize when the receiver isn\u0027t a string; it should be converted to a string, which the builtin StringPrototypeCharAt will do (returning `NoChange()` means keeping the original node (the builtin call) as-is, which in turn means that we\u0027ll eventually generate a builtin call for this node).",
+      "parentUuid": "2411b872_7e1bb8df",
       "range": {
         "startLine": 6765,
         "startChar": 34,
@@ -290,6 +338,30 @@
       "side": 1,
       "message": "Hey have added some tests do they look ok?\n\n\u003e In all of these cases, it should deopt the 1st time and not optimize the second time (thanks for the if (p.speculation_mode() \u003d\u003d SpeculationMode::kDisallowSpeculation)\n\nIt does seems to stay optimised the second time? I would like understand a bit so compiler realises these edge cases and includes them in the reduction too for the next time?",
       "parentUuid": "29dbcf8d_9d6d2331",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "b0ee17a5b3d97f5e48659ba17b76621472e07c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d18acd59_14699bb3",
+        "filename": "test/mjsunit/compiler/string-charAt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-06-26T13:40:51Z",
+      "side": 1,
+      "message": "The tests look good, thanks! :)\n\nRegarding the 2nd part, I wasn\u0027t super clear, sorry. When I said \"not optimize the second time\", I meant \"not do constant-folding / inlining\" the 2nd time: the function will still get optimized, but we\u0027ll generate a Builtin call for StringPrototypeCharAt rather than inlining the builtin call.\nBasically, when a deoptimization happens, it should (most of the time) set the p.speculation_mode() of the corresponding node to SpeculationMode::kDisallowSpeculation, which prevents inlining (and some other optimizations) of said node on the next recompilation. (the goal being to avoid deoptimization-loops, where we would keep optimizing and deoptimizing because the re-optimization would generate the same code as the previous one).",
+      "parentUuid": "290b6cf0_748d61da",
       "range": {
         "startLine": 7,
         "startChar": 0,
