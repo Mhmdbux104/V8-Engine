@@ -225,26 +225,50 @@ class V8_NODISCARD InternalEscapableScope : public EscapableHandleScope {
       : EscapableHandleScope(reinterpret_cast<v8::Isolate*>(isolate)) {}
 };
 
-template <typename T>
-void CopySmiElementsToTypedBuffer(T* dst, uint32_t length,
+template <CTypeInfo::Flags kFlags, typename T>
+bool CopySmiElementsToTypedBuffer(T* dst, uint32_t length,
                                   i::FixedArray elements) {
+  static_assert(kFlags == CTypeInfo::Flags::kNone || kFlags == CTypeInfo::Flags::kEnforceRangeBit);
   for (uint32_t i = 0; i < length; ++i) {
     double value = elements.get(static_cast<int>(i)).Number();
+    if constexpr (uint8_t(kFlags) & uint8_t(CTypeInfo::Flags::kEnforceRangeBit)) {
+      if constexpr (sizeof(T) >= 32) {
+        // Smi elements are 31-bit integers, so if the destination is 32 bits or larger,
+        // we will never overflow unless it is negative and the destination is unsigned.
+        if constexpr (!std::is_signed_v<T>) {
+          if (value < 0) {
+            return false;
+          }
+        }
+      } else {
+        if (value < std::numeric_limits<T>::lowest() || value > std::numeric_limits<T>::max()) {
+          return false;
+        }
+      }
+    }
     // TODO(mslekova): Avoid converting back-and-forth when possible, e.g
     // avoid int->double->int conversions to boost performance.
     dst[i] = i::ConvertDouble<T>(value);
   }
+  return true;
 }
 
-template <typename T>
-void CopyDoubleElementsToTypedBuffer(T* dst, uint32_t length,
+template <CTypeInfo::Flags kFlags, typename T>
+bool CopyDoubleElementsToTypedBuffer(T* dst, uint32_t length,
                                      i::FixedDoubleArray elements) {
+  static_assert(kFlags == CTypeInfo::Flags::kNone || kFlags == CTypeInfo::Flags::kEnforceRangeBit);
   for (uint32_t i = 0; i < length; ++i) {
     double value = elements.get_scalar(static_cast<int>(i));
+    if constexpr (uint8_t(kFlags) & uint8_t(CTypeInfo::Flags::kEnforceRangeBit)) {
+      if (value < std::numeric_limits<T>::lowest() || value > std::numeric_limits<T>::max()) {
+        return false;
+      }
+    }
     // TODO(mslekova): There are certain cases, e.g. double->double, in which
     // we could do a memcpy directly.
     dst[i] = i::ConvertDouble<T>(value);
   }
+  return true;
 }
 
 template <CTypeInfo::Identifier type_info_id, typename T>
@@ -271,12 +295,10 @@ bool CopyAndConvertArrayToCppBuffer(Local<Array> src, T* dst,
   i::FixedArrayBase elements = obj.elements();
   switch (obj.GetElementsKind()) {
     case i::PACKED_SMI_ELEMENTS:
-      CopySmiElementsToTypedBuffer(dst, length, i::FixedArray::cast(elements));
-      return true;
+      return CopySmiElementsToTypedBuffer<CTypeInfo(type_info_id).GetFlags()>(dst, length, i::FixedArray::cast(elements));
     case i::PACKED_DOUBLE_ELEMENTS:
-      CopyDoubleElementsToTypedBuffer(dst, length,
+      return CopyDoubleElementsToTypedBuffer<CTypeInfo(type_info_id).GetFlags()>(dst, length,
                                       i::FixedDoubleArray::cast(elements));
-      return true;
     default:
       return false;
   }
