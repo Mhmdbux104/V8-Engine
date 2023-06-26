@@ -3055,8 +3055,22 @@ JSNativeContextSpecialization::BuildPropertyStore(
       // with this transitioning store.
       MapRef transition_map_ref = transition_map.value();
       MapRef original_map = transition_map_ref.GetBackPointer(broker()).AsMap();
-      if (original_map.UnusedPropertyFields() == 0) {
-        DCHECK(!field_index.is_inobject());
+      uint32_t property_array_index =
+          (field_access.offset - FixedArray::kHeaderSize) >> kTaggedSizeLog2;
+      if (!field_index.is_inobject() &&
+          property_array_index % JSObject::kFieldsAdded == 0) {
+        // The property_array_index of the store is right after a kFieldsAdded
+        // boundary, which means that we should extend the properties backing
+        // store. The UnusedPropertyFields of the {original_map} should thus be
+        // 0, except if it was in slack tracking mode, in which case this value
+        // could have been concurrently modified and could be cached as
+        // something else.
+        DCHECK_IMPLIES(original_map.UnusedPropertyFields() != 0,
+                       original_map.IsInobjectSlackTrackingInProgress());
+        // The actual map on the other hand should always have zero
+        // UnusedPropertyFields (otherwise, we would have used on of these for
+        // the store instead of out-of-object).
+        DCHECK_EQ(original_map.object()->UnusedPropertyFields(), 0);
 
         // Reallocate the properties {storage}.
         storage = effect = BuildExtendPropertiesBackingStore(
@@ -3895,9 +3909,12 @@ Node* JSNativeContextSpecialization::BuildExtendPropertiesBackingStore(
   // difficult for escape analysis to get rid of the backing stores used
   // for intermediate states of chains of property additions. That makes
   // it unclear what the best approach is here.
-  DCHECK_EQ(0, map.UnusedPropertyFields());
-  // Compute the length of the old {properties} and the new properties.
-  int length = map.NextFreePropertyIndex() - map.GetInObjectProperties();
+  CHECK_EQ(map.object()->UnusedPropertyFields(), 0);
+  // We call GetInObjectProperties on the actual Map rather than on the MapRef,
+  // since slack tracking could have finished after serialization, in which case
+  // the MapRef cached value could be out of date.
+  int length = map.object()->NextFreePropertyIndex() -
+               map.object()->GetInObjectProperties();
   int new_length = length + JSObject::kFieldsAdded;
   // Collect the field values from the {properties}.
   ZoneVector<Node*> values(zone());
