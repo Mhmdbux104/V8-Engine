@@ -360,4 +360,20 @@ macro FastIntersect<T : type extends FixedArray>(implicit context: Context)(
   }
   unreachable;
 }
+
+macro ShrinkOrderedHashSetIfNeeded(implicit context: Context)(
+    table: OrderedHashMap|OrderedHashSet, numberOfElements: Smi,
+    resultSetData: OrderedHashSet): OrderedHashSet {
+  let result = Cast<OrderedHashSet>(
+      CloneFixedArray(resultSetData, ExtractFixedArrayFlag::kFixedArrays))
+      otherwise unreachable;
+  // Shrink the result table if # of element is less than # buckets/2 in the
+  // original table
+  const numberOfBuckets =
+      LoadOrderedHashTableMetadata(table, kOrderedHashSetNumberOfBucketsIndex);
+  if (Convert<int32>(numberOfElements) < (numberOfBuckets / 2)) {
+    result = OrderedHashSetShrink(result);
+  }
+  return result;
+}
 }
