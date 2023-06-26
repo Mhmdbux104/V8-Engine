@@ -16,6 +16,52 @@
       "message": "Patch 34-36 rebase.\n\nPTAL Al and Liviu.",
       "revId": "e9b528f20cf74acfb5da8d4e17f054d30f2b051c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaff00cf_2a389c04",
+        "filename": "tools/testrunner/standard_runner_test.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-06-26T08:31:55Z",
+      "side": 1,
+      "message": "Not sure what changed here.",
+      "range": {
+        "startLine": 133,
+        "startChar": 28,
+        "endLine": 133,
+        "endChar": 36
+      },
+      "revId": "e9b528f20cf74acfb5da8d4e17f054d30f2b051c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b302ea0_821c7cc8",
+        "filename": "tools/testrunner/testproc/filter.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2023-06-26T08:31:55Z",
+      "side": 1,
+      "message": "nit: `return test.name not in exact_matches`",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 15
+      },
+      "revId": "e9b528f20cf74acfb5da8d4e17f054d30f2b051c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
