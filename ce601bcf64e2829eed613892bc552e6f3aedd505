@@ -16,6 +16,46 @@
       "message": "@manoskouk@chromium.org: PTAL.",
       "revId": "ce601bcf64e2829eed613892bc552e6f3aedd505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5664d46_4e96a9c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-26T05:30:29Z",
+      "side": 1,
+      "message": "Nice! I have one question.",
+      "revId": "ce601bcf64e2829eed613892bc552e6f3aedd505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6347c48d_7fbf5e9b",
+        "filename": "src/compiler/wasm-gc-operator-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-26T05:30:29Z",
+      "side": 1,
+      "message": "Are we sure we will not need the TypeGuard in later phases?",
+      "range": {
+        "startLine": 344,
+        "startChar": 2,
+        "endLine": 346,
+        "endChar": 3
+      },
+      "revId": "ce601bcf64e2829eed613892bc552e6f3aedd505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
