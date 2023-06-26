@@ -39,6 +39,30 @@
       },
       "revId": "4881ba4248f1a30b35d7f8dd7a6a9953be0e7f31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04a4f4c9_06c673ff",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4567,
+      "author": {
+        "id": 1572942
+      },
+      "writtenOn": "2023-06-26T02:19:36Z",
+      "side": 1,
+      "message": "Fix this by reintroduce DCHECK for lane size 8, 16 and 32.",
+      "parentUuid": "6cce3dc3_2cf71f10",
+      "range": {
+        "startLine": 4567,
+        "startChar": 28,
+        "endLine": 4567,
+        "endChar": 31
+      },
+      "revId": "4881ba4248f1a30b35d7f8dd7a6a9953be0e7f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
