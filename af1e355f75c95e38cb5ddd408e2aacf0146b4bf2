@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be76f42_8f7d503a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-06-26T10:11:51Z",
+      "side": 1,
+      "message": "PTAL.\nThis was a request from Sheets.\nWasm code is shared across isolates, so the \"Shared\" bucket seems appropriate.",
+      "revId": "af1e355f75c95e38cb5ddd408e2aacf0146b4bf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
