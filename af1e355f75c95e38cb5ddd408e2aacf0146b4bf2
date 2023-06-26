@@ -16,6 +16,24 @@
       "message": "PTAL.\nThis was a request from Sheets.\nWasm code is shared across isolates, so the \"Shared\" bucket seems appropriate.",
       "revId": "af1e355f75c95e38cb5ddd408e2aacf0146b4bf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7861791a_3a6f8634",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-26T10:23:37Z",
+      "side": 1,
+      "message": "\u003e PTAL.\n\u003e This was a request from Sheets.\n\nPlease file a bug or better let others file a bug to document this.\n\n\u003e Wasm code is shared across isolates, so the \"Shared\" bucket seems appropriate.\n\nSo far the API reports types for JS and DOM (even though they are intertwined and you cannot reclaim one without the other).\n\nDoes it make sense to add Wasm there as well? The change is going to be much larger and widespread but I guess it\u0027s also much more useful?",
+      "parentUuid": "8be76f42_8f7d503a",
+      "revId": "af1e355f75c95e38cb5ddd408e2aacf0146b4bf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
