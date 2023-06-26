@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "63ad3854_d1e5a7ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-26T15:19:16Z",
+      "side": 1,
+      "message": "love how this is a drive-by 😄",
+      "range": {
+        "startLine": 9,
+        "startChar": 20,
+        "endLine": 9,
+        "endChar": 45
+      },
+      "revId": "4efb5f5becdf97de772f824e519db3019bca833a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e3f97e39_c82f4f4b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -14,6 +37,29 @@
       "writtenOn": "2023-06-26T15:07:20Z",
       "side": 1,
       "message": "PTAL!",
+      "revId": "4efb5f5becdf97de772f824e519db3019bca833a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ec4a725_20eed3c8",
+        "filename": "src/maglev/arm/maglev-ir-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-26T15:19:16Z",
+      "side": 1,
+      "message": "sneaky.",
+      "range": {
+        "startLine": 236,
+        "startChar": 10,
+        "endLine": 236,
+        "endChar": 17
+      },
       "revId": "4efb5f5becdf97de772f824e519db3019bca833a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
