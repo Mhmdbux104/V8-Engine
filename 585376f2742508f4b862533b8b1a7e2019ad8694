@@ -273,6 +273,24 @@
       "parentUuid": "7dac9fdc_a42e06c6",
       "revId": "585376f2742508f4b862533b8b1a7e2019ad8694",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e558542d_ebfd937e",
+        "filename": "test/mjsunit/harmony/modules-import-attributes-dynamic-1.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-26T22:03:53Z",
+      "side": 1,
+      "message": "I won\u0027t block merging this CL on putting those tests in test262/staging, but now that it exists, if it\u0027s not *too* much extra work, having it in there benefits all engines instead of just V8.",
+      "parentUuid": "7c34ffe0_33d5daab",
+      "revId": "585376f2742508f4b862533b8b1a7e2019ad8694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
