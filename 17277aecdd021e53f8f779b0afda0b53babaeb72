@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "656b4e83_e9f1bc20",
+        "filename": "src/handles/maybe-handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2023-06-26T13:57:38Z",
+      "side": 1,
+      "message": "Yeah I agree, even though this is unsatisfactory. I didn\u0027t change it because it would mean updating ~2k method calls.",
+      "parentUuid": "f0325bcb_adbb96d3",
+      "revId": "17277aecdd021e53f8f779b0afda0b53babaeb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f6ded5a_1779e843",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-06-26T06:54:14Z",
       "side": 1,
       "message": "Missing `is_identical_to` from `MaybeDirectHandle` API.\nWill this not be needed?",
+      "revId": "17277aecdd021e53f8f779b0afda0b53babaeb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07358b64_98406613",
+        "filename": "src/handles/maybe-handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2023-06-26T13:57:38Z",
+      "side": 1,
+      "message": "Yeah, this will need an `is_identical_to` method. I was going to add this (and one for `DirectHandle`) in the next CL as this one was getting quite big.",
+      "parentUuid": "4f6ded5a_1779e843",
       "revId": "17277aecdd021e53f8f779b0afda0b53babaeb72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

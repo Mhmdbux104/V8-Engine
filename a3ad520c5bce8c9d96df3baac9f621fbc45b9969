@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a211d85a_032fb344",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2023-06-26T13:57:38Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "d1c3f1cf_c22927f7",
+      "revId": "a3ad520c5bce8c9d96df3baac9f621fbc45b9969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c464ef81_99ed283b",
@@ -49,6 +67,24 @@
       "writtenOn": "2023-06-26T06:54:14Z",
       "side": 0,
       "message": "For debugging purposes, I think we\u0027ll need a similar operator for `MaybeDirectHandle`.",
+      "revId": "a3ad520c5bce8c9d96df3baac9f621fbc45b9969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f598f002_b1030301",
+        "filename": "src/handles/maybe-handles-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1461302
+      },
+      "writtenOn": "2023-06-26T13:57:38Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "c464ef81_99ed283b",
       "revId": "a3ad520c5bce8c9d96df3baac9f621fbc45b9969",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
