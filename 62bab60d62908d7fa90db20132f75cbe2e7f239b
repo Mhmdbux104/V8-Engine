@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d193369_f8c5bb63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-06-26T09:04:35Z",
+      "side": 1,
+      "message": "PTAL. Thanks!",
+      "revId": "62bab60d62908d7fa90db20132f75cbe2e7f239b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b57980_2b471c81",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-06-26T09:04:35Z",
+      "side": 1,
+      "message": "I guess the property array in IC is guaranteed to be not empty, otherwise `LoadObjectField` might be out of bound. Is this correct?\n\nIf true, can we do the same thing for `LoadSlowProperties`?",
+      "revId": "62bab60d62908d7fa90db20132f75cbe2e7f239b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
