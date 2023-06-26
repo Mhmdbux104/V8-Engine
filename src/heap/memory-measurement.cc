@@ -17,6 +17,11 @@
 #include "src/objects/smi.h"
 #include "src/tasks/task-utils.h"
 
+#if V8_ENABLE_WEBASSEMBLY
+#include "src/wasm/wasm-code-manager.h"
+#include "src/wasm/wasm-engine.h"
+#endif
+
 namespace v8 {
 namespace internal {
 
@@ -214,6 +219,11 @@ std::vector<Address> MemoryMeasurement::StartProcessing() {
 void MemoryMeasurement::FinishProcessing(const NativeContextStats& stats) {
   if (processing_.empty()) return;
 
+  size_t shared = stats.Get(MarkingWorklists::kSharedContext);
+#if V8_ENABLE_WEBASSEMBLY
+  shared += wasm::GetWasmCodeManager()->committed_code_space();
+#endif
+
   while (!processing_.empty()) {
     Request request = std::move(processing_.front());
     processing_.pop_front();
@@ -224,7 +234,7 @@ void MemoryMeasurement::FinishProcessing(const NativeContextStats& stats) {
       }
       request.sizes[i] = stats.Get(context.ptr());
     }
-    request.shared = stats.Get(MarkingWorklists::kSharedContext);
+    request.shared = shared;
     done_.push_back(std::move(request));
   }
   ScheduleReportingTask();
