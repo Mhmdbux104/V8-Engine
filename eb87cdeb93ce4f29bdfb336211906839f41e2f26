@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c63b74cc_a32d9cf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-06-26T13:31:30Z",
+      "side": 1,
+      "message": "Hey! Funny Turbofan slack-tracking bug. \nI\u0027ve discussed the bug and the fix with Leszek, and also a little bit with Tobias. Leszek mentioned that you have some experience with this Jakob, so please have a look at let me know if the fix seems reasonable to you :)",
+      "revId": "eb87cdeb93ce4f29bdfb336211906839f41e2f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
