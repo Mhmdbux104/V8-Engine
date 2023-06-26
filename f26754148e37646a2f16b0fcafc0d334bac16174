@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f338b906_7ece3da4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-26T20:45:57Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "f26754148e37646a2f16b0fcafc0d334bac16174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "961bf607_599d6ccb",
+        "filename": "src/builtins/set-symmetric-difference.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-26T20:45:57Z",
+      "side": 1,
+      "message": "Style it: have a blank line after this one.",
+      "revId": "f26754148e37646a2f16b0fcafc0d334bac16174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5737810_a450bf70",
@@ -20,6 +54,47 @@
         "endLine": 54,
         "endChar": 40
       },
+      "revId": "f26754148e37646a2f16b0fcafc0d334bac16174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "722d32a8_e60aab0c",
+        "filename": "src/builtins/set-symmetric-difference.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-26T20:45:57Z",
+      "side": 1,
+      "message": "If this were operating on mathematical sets then this would be redundant, but since this is JavaScript, I think this is because iterators can have arbitrary side effects and change the contents of the receiver each time through the loop.",
+      "parentUuid": "c5737810_a450bf70",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "f26754148e37646a2f16b0fcafc0d334bac16174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d07e489b_64b54824",
+        "filename": "src/builtins/set-symmetric-difference.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-06-26T20:45:57Z",
+      "side": 1,
+      "message": "Might be worth refactoring the shrink logic into one macro like `ShrinkOrderedHashSetIfNeeded`.",
       "revId": "f26754148e37646a2f16b0fcafc0d334bac16174",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
