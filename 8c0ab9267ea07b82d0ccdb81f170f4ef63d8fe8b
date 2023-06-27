@@ -34,6 +34,24 @@
       "parentUuid": "28479502_ef0bfbbd",
       "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b934c52_6dbcc8b0",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-06-27T16:56:34Z",
+      "side": 1,
+      "message": "it\u0027s a permanent difference on BE vs LE machines. s390x is currently crashing during mkgrokdump as the data represented is reversed and essentially garbage. Here  is a patch https://chromium-review.googlesource.com/c/v8/v8/+/4651091",
+      "parentUuid": "fda7a7a1_b0c7f4bf",
+      "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
