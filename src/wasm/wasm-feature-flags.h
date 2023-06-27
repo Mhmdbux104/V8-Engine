@@ -29,6 +29,12 @@
   /* V8 side owner: jkummerow */                                               \
   V(gc, "garbage collection", false)                                           \
                                                                                \
+  /* Disable GC proposal prototype instructions that are not part of the */    \
+  /* prototype spec any more but are kept in V8 until the final op-code */     \
+  /* reshuffling. */                                                           \
+  /* V8 side owner: mliedtke */                                                \
+  V(disable_deprecated, "disable deprecated gc instructions", false)           \
+                                                                               \
   /* Inlining of small wasm GC functions into JavaScript */                    \
   /* V8 side owner: mliedtke */                                                \
   V(js_inlining, "inline small wasm functions into JS", false)                 \
