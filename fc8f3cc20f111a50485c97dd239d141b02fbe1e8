@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b980d1_977e0383",
+        "filename": "src/builtins/collections.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-27T23:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88d8822f_8f635768",
+      "revId": "fc8f3cc20f111a50485c97dd239d141b02fbe1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab992f80_1b275c11",
@@ -82,6 +100,30 @@
       "writtenOn": "2023-06-27T22:07:53Z",
       "side": 1,
       "message": "I guess this should actually be `unreachable` and you don\u0027t need the `try` with the `NotFound` label, because `inResult \u003d\u003d true` means it\u0027s definitely in `resultSetData`.",
+      "range": {
+        "startLine": 60,
+        "startChar": 26,
+        "endLine": 60,
+        "endChar": 34
+      },
+      "revId": "fc8f3cc20f111a50485c97dd239d141b02fbe1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ec23bf5_01d53870",
+        "filename": "src/builtins/set-symmetric-difference.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-27T23:26:05Z",
+      "side": 1,
+      "message": "That makes sense. The same comment applies to some parts of the code in `set-difference.tq`. I have changed the code in both files.",
+      "parentUuid": "ab992f80_1b275c11",
       "range": {
         "startLine": 60,
         "startChar": 26,
