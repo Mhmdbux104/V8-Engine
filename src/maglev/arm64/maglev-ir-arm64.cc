@@ -827,7 +827,7 @@ enum class ReduceInterruptBudgetType { kLoop, kReturn };
 
 void HandleInterruptsAndTiering(MaglevAssembler* masm, ZoneLabelRef done,
                                 Node* node, ReduceInterruptBudgetType type,
-                                Register scratch0) {
+                                Register scratch0, Register function) {
   // For loops, first check for interrupts. Don't do this for returns, as we
   // can't lazy deopt to the end of a return.
   if (type == ReduceInterruptBudgetType::kLoop) {
@@ -847,9 +847,14 @@ void HandleInterruptsAndTiering(MaglevAssembler* masm, ZoneLabelRef done,
     {
       SaveRegisterStateForCall save_register_state(masm,
                                                    node->register_snapshot());
-      Register function = scratch0;
-      __ Ldr(function, MemOperand(fp, StandardFrameConstants::kFunctionOffset));
-      __ Push(function);
+      if (function == Register::no_reg()) {
+        Register function = scratch0;
+        __ Ldr(function,
+               MemOperand(fp, StandardFrameConstants::kFunctionOffset));
+        __ Push(function);
+      } else {
+        __ Push(function);
+      }
       // Move into kContextRegister after the load into scratch0, just in case
       // scratch0 happens to be kContextRegister.
       __ Move(kContextRegister, masm->native_context().object());
@@ -878,7 +883,8 @@ void HandleInterruptsAndTiering(MaglevAssembler* masm, ZoneLabelRef done,
 }
 
 void GenerateReduceInterruptBudget(MaglevAssembler* masm, Node* node,
-                                   ReduceInterruptBudgetType type, int amount) {
+                                   ReduceInterruptBudgetType type, int amount,
+                                   Register inlinee = Register::no_reg()) {
   MaglevAssembler::ScratchRegisterScope temps(masm);
   Register scratch = temps.Acquire();
   Register feedback_cell = scratch;
@@ -894,8 +900,8 @@ void GenerateReduceInterruptBudget(MaglevAssembler* masm, Node* node,
   __ Str(budget,
          FieldMemOperand(feedback_cell, FeedbackCell::kInterruptBudgetOffset));
   ZoneLabelRef done(masm);
-  __ JumpToDeferredIf(lt, HandleInterruptsAndTiering, done, node, type,
-                      scratch);
+  __ JumpToDeferredIf(lt, HandleInterruptsAndTiering, done, node, type, scratch,
+                      inlinee);
   __ Bind(*done);
 }
 
@@ -909,6 +915,17 @@ void ReduceInterruptBudgetForLoop::GenerateCode(MaglevAssembler* masm,
                                                 const ProcessingState& state) {
   GenerateReduceInterruptBudget(masm, this, ReduceInterruptBudgetType::kLoop,
                                 amount());
+}
+
+int ReduceInterruptBudgetForInlinedLoop::MaxCallStackArgs() const { return 1; }
+void ReduceInterruptBudgetForInlinedLoop::SetValueLocationConstraints() {
+  UseAny(inlinee());
+  set_temporaries_needed(2);
+}
+void ReduceInterruptBudgetForInlinedLoop::GenerateCode(
+    MaglevAssembler* masm, const ProcessingState& state) {
+  GenerateReduceInterruptBudget(masm, this, ReduceInterruptBudgetType::kLoop,
+                                amount(), ToRegister(inlinee()));
 }
 
 int ReduceInterruptBudgetForReturn::MaxCallStackArgs() const { return 1; }

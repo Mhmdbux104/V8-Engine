@@ -8483,8 +8483,13 @@ void MaglevGraphBuilder::VisitJumpLoop() {
   int target = iterator_.GetJumpTargetOffset();
 
   if (ShouldEmitInterruptBudgetChecks()) {
-    AddNewNode<ReduceInterruptBudgetForLoop>(
-        {}, relative_jump_bytecode_offset ? relative_jump_bytecode_offset : 1);
+    int amount =
+        relative_jump_bytecode_offset ? relative_jump_bytecode_offset : 1;
+    if (compilation_unit_->is_inline()) {
+      AddNewNode<ReduceInterruptBudgetForInlinedLoop>({GetClosure()}, amount);
+    } else {
+      AddNewNode<ReduceInterruptBudgetForLoop>({}, amount);
+    }
   }
 
   if (in_peeled_iteration_) {
@@ -9091,14 +9096,15 @@ void MaglevGraphBuilder::VisitReThrow() {
 }
 
 void MaglevGraphBuilder::VisitReturn() {
-  // See also: InterpreterAssembler::UpdateInterruptBudgetOnReturn.
-  const uint32_t relative_jump_bytecode_offset = iterator_.current_offset();
-  if (ShouldEmitInterruptBudgetChecks() && relative_jump_bytecode_offset > 0) {
-    AddNewNode<ReduceInterruptBudgetForReturn>({},
-                                               relative_jump_bytecode_offset);
-  }
-
   if (!is_inline()) {
+    // See also: InterpreterAssembler::UpdateInterruptBudgetOnReturn.
+    const uint32_t relative_jump_bytecode_offset = iterator_.current_offset();
+    if (ShouldEmitInterruptBudgetChecks() &&
+        relative_jump_bytecode_offset > 0) {
+      AddNewNode<ReduceInterruptBudgetForReturn>({},
+                                                 relative_jump_bytecode_offset);
+    }
+
     // We do not record a Tagged use on Return, since they are never on the hot
     // path, and will lead to a maximum of one additional Tagging operation in
     // the worst case. This allows loop accumulator to be untagged even if they

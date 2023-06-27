@@ -5536,6 +5536,11 @@ void ReduceInterruptBudgetForLoop::PrintParams(
   os << "(" << amount() << ")";
 }
 
+void ReduceInterruptBudgetForInlinedLoop::PrintParams(
+    std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
+  os << "(" << amount() << ")";
+}
+
 void ReduceInterruptBudgetForReturn::PrintParams(
     std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
   os << "(" << amount() << ")";
