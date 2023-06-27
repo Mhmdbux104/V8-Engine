@@ -291,6 +291,24 @@
       "parentUuid": "7c34ffe0_33d5daab",
       "revId": "585376f2742508f4b862533b8b1a7e2019ad8694",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f9a90d1_eea3f3fa",
+        "filename": "test/mjsunit/harmony/modules-import-attributes-dynamic-1.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1584597
+      },
+      "writtenOn": "2023-06-27T14:15:52Z",
+      "side": 1,
+      "message": "I prefer to defer this discussion, at least to when I will upload the patch making unknown attributes an error in d8 (as soon as this one lands).\n\nUnfortunately the tests are not \"clean\", because they need more than one supported attribute for some checks (I added a `d8_known_attr` for testing purposes) and I\u0027m not sure about how to reflect it in test262-style tests.",
+      "parentUuid": "e558542d_ebfd937e",
+      "revId": "585376f2742508f4b862533b8b1a7e2019ad8694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
