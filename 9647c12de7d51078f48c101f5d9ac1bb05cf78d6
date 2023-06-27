@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "984ce857_a4868926",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-27T18:14:34Z",
+      "side": 1,
+      "message": "Can you support this with some numbers? How much are you intending to safe in which test suites? Does this also hold for large suites that might use a lot of memory?",
+      "range": {
+        "startLine": 9,
+        "startChar": 25,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "9647c12de7d51078f48c101f5d9ac1bb05cf78d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9beebeb8_55e2e13e",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-27T18:14:34Z",
+      "side": 1,
+      "message": "The current code goes back to a decision based on tests taking too much memory when we store them. This led to a slow down of the python runtime for some very large test suites. In particular if the test objects point to a larger object graph.\n\nTherefore the current design counts on GCing all test objects and the loader is designed as a generator not buffering any tests.\n\nI don\u0027t know if these old assumptions still hold, nor do I quickly understand why all the trybots fail.",
+      "range": {
+        "startLine": 92,
+        "startChar": 31,
+        "endLine": 92,
+        "endChar": 64
+      },
+      "revId": "9647c12de7d51078f48c101f5d9ac1bb05cf78d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
