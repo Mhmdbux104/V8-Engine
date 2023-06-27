@@ -4,6 +4,8 @@
 
 #include "src/heap/mark-compact.h"
 
+#include <algorithm>
+#include <atomic>
 #include <memory>
 #include <unordered_map>
 #include <unordered_set>
@@ -2019,7 +2021,7 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
 
   for (MemoryChunk* chunk = chunk_iterator.next(); chunk;
        chunk = chunk_iterator.next()) {
-    RememberedSet<OLD_TO_SHARED>::Iterate(
+    const auto slot_count = RememberedSet<OLD_TO_SHARED>::Iterate(
         chunk,
         [collector = this, cage_base](MaybeObjectSlot slot) {
           MaybeObject obj = slot.Relaxed_Load(cage_base);
@@ -2034,8 +2036,11 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
           }
         },
         SlotSet::FREE_EMPTY_BUCKETS);
+    if (slot_count == 0) {
+      chunk->ReleaseSlotSet(OLD_TO_SHARED);
+    }
 
-    RememberedSet<OLD_TO_SHARED>::IterateTyped(
+    const auto typed_slot_count = RememberedSet<OLD_TO_SHARED>::IterateTyped(
         chunk, [collector = this, heap](SlotType slot_type, Address slot) {
           HeapObject heap_object =
               UpdateTypedSlotHelper::GetTargetObject(heap, slot_type, slot);
@@ -2046,6 +2051,9 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
             return REMOVE_SLOT;
           }
         });
+    if (typed_slot_count == 0) {
+      chunk->ReleaseTypedSlotSet(OLD_TO_SHARED);
+    }
   }
 
   MarkWaiterQueueNode(client);
@@ -2135,7 +2143,8 @@ bool MarkCompactCollector::ProcessEphemerons() {
   // Drain marking worklist and push discovered ephemerons into
   // discovered_ephemerons.
   size_t objects_processed;
-  std::tie(std::ignore, objects_processed) = ProcessMarkingWorklist(0);
+  std::tie(std::ignore, objects_processed) =
+      ProcessMarkingWorklist(0, MarkingWorklistProcessingMode::kDefault);
 
   // As soon as a single object was processed and potentially marked another
   // object we need another iteration. Otherwise we might miss to apply
@@ -2256,12 +2265,6 @@ void MarkCompactCollector::PerformWrapperTracing() {
 
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_MARK_EMBEDDER_TRACING);
   cpp_heap->AdvanceTracing(std::numeric_limits<double>::infinity());
-}
-
-std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
-    size_t bytes_to_process) {
-  return ProcessMarkingWorklist(bytes_to_process,
-                                MarkingWorklistProcessingMode::kDefault);
 }
 
 std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
@@ -5075,16 +5078,17 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
     MemoryChunk* chunk = chunk_iterator.Next();
     CodePageMemoryModificationScope unprotect_code_page(chunk);
 
-    RememberedSet<OLD_TO_SHARED>::Iterate(
+    const auto slot_count = RememberedSet<OLD_TO_SHARED>::Iterate(
         chunk,
         [cage_base](MaybeObjectSlot slot) {
           return UpdateOldToSharedSlot(cage_base, slot);
         },
         SlotSet::FREE_EMPTY_BUCKETS);
 
-    if (chunk->InYoungGeneration()) chunk->ReleaseSlotSet(OLD_TO_SHARED);
+    if (slot_count == 0 || chunk->InYoungGeneration())
+      chunk->ReleaseSlotSet(OLD_TO_SHARED);
 
-    RememberedSet<OLD_TO_SHARED>::IterateTyped(
+    const auto typed_slot_count = RememberedSet<OLD_TO_SHARED>::IterateTyped(
         chunk, [this](SlotType slot_type, Address slot) {
           // Using UpdateStrongSlot is OK here, because there are no weak
           // typed slots.
@@ -5094,7 +5098,8 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
                 return UpdateStrongOldToSharedSlot(cage_base, slot);
               });
         });
-    if (chunk->InYoungGeneration()) chunk->ReleaseTypedSlotSet(OLD_TO_SHARED);
+    if (typed_slot_count == 0 || chunk->InYoungGeneration())
+      chunk->ReleaseTypedSlotSet(OLD_TO_SHARED);
   }
 }
 
@@ -5448,13 +5453,6 @@ MinorMarkCompactCollector::MinorMarkCompactCollector(Heap* heap)
     : CollectorBase(heap, GarbageCollector::MINOR_MARK_COMPACTOR),
       sweeper_(heap_->sweeper()) {}
 
-std::pair<size_t, size_t> MinorMarkCompactCollector::ProcessMarkingWorklist(
-    size_t bytes_to_process) {
-  // TODO(v8:13012): Implement this later. It should be similar to
-  // MinorMarkCompactCollector::DrainMarkingWorklist.
-  UNREACHABLE();
-}
-
 void MinorMarkCompactCollector::PerformWrapperTracing() {
   auto* cpp_heap = CppHeap::From(heap_->cpp_heap());
   if (!cpp_heap) return;
@@ -5508,6 +5506,161 @@ class MinorMarkCompactCollector::RootMarkingVisitor final : public RootVisitor {
   YoungGenerationMainMarkingVisitor& main_marking_visitor_;
 };
 
+class RememberedSetsMarkingHandler {
+ public:
+  explicit RememberedSetsMarkingHandler(Heap* heap) : heap_(heap) {
+    StashAndPushRememberedSets();
+  }
+  ~RememberedSetsMarkingHandler() { MergeStashedRememberedSets(); }
+
+  size_t RemainingRememberedSetsMarkingIteams() const {
+    return remaining_remembered_sets_marking_items_.load(
+        std::memory_order_relaxed);
+  }
+
+  void ProcessRememberedSetsMarkingItems(YoungGenerationMarkingTask* task);
+
+  template <typename Callback>
+  void IterateRememberedSetsForChunk(MemoryChunk* chunk, Callback callback);
+
+  template <typename Callback>
+  void IterateTypedRememberedSetsForChunk(MemoryChunk* chunk,
+                                          Callback callback);
+
+ private:
+  void StashAndPushRememberedSets();
+  void MergeStashedRememberedSets();
+  SlotSet* MergeAndGetOldToNewSlotSetsForChunk(MemoryChunk* chunk);
+
+  Heap* const heap_;
+
+  std::unordered_map<MemoryChunk*, SlotSet*> stashed_old_to_new_slot_sets_;
+  std::unordered_map<MemoryChunk*, SlotSet*>
+      stashed_old_to_new_background_slot_sets_;
+  std::unordered_map<MemoryChunk*, TypedSlotSet*>
+      stashed_typed_old_to_new_slot_sets_;
+  std::vector<RememberedSetsMarkingItem> remembered_sets_marking_items_;
+  std::atomic_size_t remaining_remembered_sets_marking_items_{0};
+  base::Optional<IndexGenerator> remembered_sets_marking_index_generator_;
+};
+
+void RememberedSetsMarkingHandler::ProcessRememberedSetsMarkingItems(
+    YoungGenerationMarkingTask* task) {
+  while (remaining_remembered_sets_marking_items_.load(
+             std::memory_order_relaxed) > 0) {
+    base::Optional<size_t> index =
+        remembered_sets_marking_index_generator_->GetNext();
+    if (!index) return;
+    for (size_t i = *index; i < remembered_sets_marking_items_.size(); ++i) {
+      auto& work_item = remembered_sets_marking_items_[i];
+      if (!work_item.TryAcquire()) break;
+      work_item.Process(task);
+      task->DrainMarkingWorklist();
+      if (remaining_remembered_sets_marking_items_.fetch_sub(
+              1, std::memory_order_relaxed) <= 1) {
+        return;
+      }
+    }
+  }
+}
+
+template <typename Callback>
+void RememberedSetsMarkingHandler::IterateRememberedSetsForChunk(
+    MemoryChunk* chunk, Callback callback) {
+  SlotSet* slot_set = MergeAndGetOldToNewSlotSetsForChunk(chunk);
+  DCHECK_NOT_NULL(slot_set);
+  const auto slot_count =
+      RememberedSet<OLD_TO_NEW>::template Iterate<AccessMode::NON_ATOMIC>(
+          slot_set, chunk, callback, SlotSet::FREE_EMPTY_BUCKETS);
+  if (slot_count == 0) {
+    stashed_old_to_new_slot_sets_[chunk] = nullptr;
+    SlotSet::Delete(slot_set, chunk->buckets());
+  }
+}
+
+template <typename Callback>
+void RememberedSetsMarkingHandler::IterateTypedRememberedSetsForChunk(
+    MemoryChunk* chunk, Callback callback) {
+  TypedSlotSet* typed_slot_set = stashed_typed_old_to_new_slot_sets_[chunk];
+  DCHECK_NOT_NULL(typed_slot_set);
+  const auto slot_count =
+      RememberedSet<OLD_TO_NEW>::IterateTyped(typed_slot_set, callback);
+  if (slot_count == 0) {
+    stashed_typed_old_to_new_slot_sets_[chunk] = nullptr;
+    delete typed_slot_set;
+  }
+}
+
+void RememberedSetsMarkingHandler::StashAndPushRememberedSets() {
+  OldGenerationMemoryChunkIterator::ForAll(heap_, [this](MemoryChunk* chunk) {
+    SlotSet* slot_set = chunk->ExtractSlotSet<OLD_TO_NEW>();
+    if (slot_set) {
+      stashed_old_to_new_slot_sets_.emplace(chunk, slot_set);
+      remembered_sets_marking_items_.emplace_back(
+          chunk, RememberedSetsMarkingItem::SlotsType::kRegularSlots);
+    }
+    if (SlotSet* background_slot_set =
+            chunk->ExtractSlotSet<OLD_TO_NEW_BACKGROUND>()) {
+      if (!slot_set) {
+        stashed_old_to_new_slot_sets_.emplace(chunk, background_slot_set);
+        remembered_sets_marking_items_.emplace_back(
+            chunk, RememberedSetsMarkingItem::SlotsType::kRegularSlots);
+      } else {
+        stashed_old_to_new_background_slot_sets_.emplace(chunk,
+                                                         background_slot_set);
+      }
+    }
+    if (TypedSlotSet* typed_slot_set =
+            chunk->ExtractTypedSlotSet<OLD_TO_NEW>()) {
+      stashed_typed_old_to_new_slot_sets_.emplace(chunk, typed_slot_set);
+      remembered_sets_marking_items_.emplace_back(
+          chunk, RememberedSetsMarkingItem::SlotsType::kTypedSlots);
+    }
+  });
+
+  remaining_remembered_sets_marking_items_.store(
+      remembered_sets_marking_items_.size(), std::memory_order_relaxed);
+  remembered_sets_marking_index_generator_.emplace(
+      remembered_sets_marking_items_.size());
+}
+
+void RememberedSetsMarkingHandler::MergeStashedRememberedSets() {
+  DCHECK(std::all_of(
+      remembered_sets_marking_items_.begin(),
+      remembered_sets_marking_items_.end(),
+      [](RememberedSetsMarkingItem item) { return item.IsAcquired(); }));
+  DCHECK(std::all_of(stashed_old_to_new_background_slot_sets_.begin(),
+                     stashed_old_to_new_background_slot_sets_.end(),
+                     [](auto it) { return !it.second; }));
+  DCHECK_EQ(0u, remaining_remembered_sets_marking_items_);
+  for (auto it : stashed_old_to_new_slot_sets_) {
+    if (!it.second) continue;
+    RememberedSet<OLD_TO_NEW>::MergeAndDelete(it.first, it.second);
+  }
+  for (auto it : stashed_typed_old_to_new_slot_sets_) {
+    if (!it.second) continue;
+    RememberedSet<OLD_TO_NEW>::MergeAndDeleteTyped(it.first, it.second);
+  }
+}
+
+SlotSet* RememberedSetsMarkingHandler::MergeAndGetOldToNewSlotSetsForChunk(
+    MemoryChunk* chunk) {
+  DCHECK_NE(stashed_old_to_new_slot_sets_.find(chunk),
+            stashed_old_to_new_slot_sets_.end());
+  SlotSet* slot_set = stashed_old_to_new_slot_sets_[chunk];
+  auto stashed_old_to_new_background_it =
+      stashed_old_to_new_background_slot_sets_.find(chunk);
+  if (stashed_old_to_new_background_it !=
+      stashed_old_to_new_background_slot_sets_.end()) {
+    DCHECK_NOT_NULL(slot_set);
+    SlotSet* background_slot_set = stashed_old_to_new_background_it->second;
+    slot_set->Merge(background_slot_set, chunk->buckets());
+    stashed_old_to_new_background_slot_sets_[chunk] = nullptr;
+    SlotSet::Delete(background_slot_set, chunk->buckets());
+  }
+  return slot_set;
+}
+
 void MinorMarkCompactCollector::StartMarking() {
 #ifdef VERIFY_HEAP
   if (v8_flags.verify_heap) {
@@ -5533,6 +5686,9 @@ void MinorMarkCompactCollector::StartMarking() {
       marking_worklists(),
       cpp_heap ? cpp_heap->CreateCppMarkingStateForMutatorThread()
                : MarkingWorklists::Local::kNoCppMarkingState);
+  DCHECK_NULL(remembered_sets_marking_handler_);
+  remembered_sets_marking_handler_ =
+      std::make_unique<RememberedSetsMarkingHandler>(heap());
   if (cpp_heap && cpp_heap->generational_gc_supported()) {
     TRACE_GC(heap()->tracer(),
              GCTracer::Scope::MINOR_MC_MARK_EMBEDDER_PROLOGUE);
@@ -5728,8 +5884,6 @@ void MinorMarkCompactCollector::ClearNonLiveReferences() {
   }
 }
 
-class PageMarkingItem;
-
 YoungGenerationMarkingTask::YoungGenerationMarkingTask(
     Isolate* isolate, Heap* heap, MarkingWorklists* global_worklists,
     EphemeronRememberedSet::TableList* ephemeron_table_list)
@@ -5770,18 +5924,13 @@ void YoungGenerationMarkingTask::DrainMarkingWorklist() {
   marking_worklists_local_.PublishWrapper();
 }
 
-void YoungGenerationMarkingTask::PublishMarkingWorklist() {
-  marking_worklists_local_.Publish();
-}
-
 void YoungGenerationMarkingTask::Finalize() { visitor_.Finalize(); }
 
-void PageMarkingItem::Process(YoungGenerationMarkingTask* task) {
+void RememberedSetsMarkingItem::Process(YoungGenerationMarkingTask* task) {
   CodePageHeaderModificationScope header_modification_scope(
       "Marking modifies the remembered sets in the page header");
   if (slots_type_ == SlotsType::kRegularSlots) {
-    MarkUntypedPointers<OLD_TO_NEW>(task);
-    MarkUntypedPointers<OLD_TO_NEW_BACKGROUND>(task);
+    MarkUntypedPointers(task);
   } else {
     MarkTypedPointers(task);
   }
@@ -5816,34 +5965,33 @@ void CheckOldToNewSlotForSharedTyped(MemoryChunk* chunk, SlotType slot_type,
 
 }  // namespace
 
-template <RememberedSetType old_to_new_type>
-void PageMarkingItem::MarkUntypedPointers(YoungGenerationMarkingTask* task) {
+void RememberedSetsMarkingItem::MarkUntypedPointers(
+    YoungGenerationMarkingTask* task) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
-               "PageMarkingItem::MarkUntypedPointers");
+               "RememberedSetsMarkingItem::MarkUntypedPointers");
   const bool record_old_to_shared_slots =
       chunk_->heap()->isolate()->has_shared_space();
-  const auto slot_count =
-      RememberedSet<old_to_new_type>::template Iterate<AccessMode::NON_ATOMIC>(
-          chunk_,
-          [this, task, record_old_to_shared_slots](MaybeObjectSlot slot) {
-            SlotCallbackResult result = CheckAndMarkObject(task, slot);
-            if (result == REMOVE_SLOT && record_old_to_shared_slots) {
-              CheckOldToNewSlotForSharedUntyped(chunk_, slot);
-            }
-            return result;
-          },
-          SlotSet::FREE_EMPTY_BUCKETS);
-  if (slot_count == 0) {
-    chunk_->ReleaseSlotSet(old_to_new_type);
-  }
+  auto* remembered_sets_marking_handler =
+      heap()->minor_mark_compact_collector()->remembered_sets_marking_handler();
+  remembered_sets_marking_handler->IterateRememberedSetsForChunk(
+      chunk_, [this, task, record_old_to_shared_slots](MaybeObjectSlot slot) {
+        SlotCallbackResult result = CheckAndMarkObject(task, slot);
+        if (result == REMOVE_SLOT && record_old_to_shared_slots) {
+          CheckOldToNewSlotForSharedUntyped(chunk_, slot);
+        }
+        return result;
+      });
 }
 
-void PageMarkingItem::MarkTypedPointers(YoungGenerationMarkingTask* task) {
+void RememberedSetsMarkingItem::MarkTypedPointers(
+    YoungGenerationMarkingTask* task) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
-               "PageMarkingItem::MarkTypedPointers");
+               "RememberedSetsMarkingItem::MarkTypedPointers");
   const bool record_old_to_shared_slots =
       chunk_->heap()->isolate()->has_shared_space();
-  RememberedSet<OLD_TO_NEW>::IterateTyped(
+  auto* remembered_sets_marking_handler =
+      heap()->minor_mark_compact_collector()->remembered_sets_marking_handler();
+  remembered_sets_marking_handler->IterateTypedRememberedSetsForChunk(
       chunk_, [this, task, record_old_to_shared_slots](SlotType slot_type,
                                                        Address slot_address) {
         return UpdateTypedSlotHelper::UpdateTypedSlot(
@@ -5861,7 +6009,7 @@ void PageMarkingItem::MarkTypedPointers(YoungGenerationMarkingTask* task) {
 }
 
 template <typename TSlot>
-V8_INLINE SlotCallbackResult PageMarkingItem::CheckAndMarkObject(
+V8_INLINE SlotCallbackResult RememberedSetsMarkingItem::CheckAndMarkObject(
     YoungGenerationMarkingTask* task, TSlot slot) {
   static_assert(
       std::is_same<TSlot, FullMaybeObjectSlot>::value ||
@@ -5892,18 +6040,15 @@ size_t YoungGenerationMarkingJob::GetMaxConcurrency(size_t worker_count) const {
   // Pages are not private to markers but we can still use them to estimate
   // the amount of marking that is required.
   const int kPagesPerTask = 2;
-  size_t items = remaining_marking_items_.load(std::memory_order_relaxed);
-  size_t num_tasks;
-  if (ShouldDrainMarkingWorklist()) {
-    num_tasks = std::max(
-        (items + 1) / kPagesPerTask,
-        global_worklists_->shared()->Size() +
-            global_worklists_->on_hold()
-                ->Size());  // TODO(v8:13012): If this is used with concurrent
-                            // marking, we need to remove on_hold() here.
-  } else {
-    num_tasks = (items + 1) / kPagesPerTask;
-  }
+  size_t items = heap_->minor_mark_compact_collector()
+                     ->remembered_sets_marking_handler()
+                     ->RemainingRememberedSetsMarkingIteams();
+  size_t num_tasks = std::max(
+      (items + 1) / kPagesPerTask,
+      global_worklists_->shared()->Size() +
+          global_worklists_->on_hold()
+              ->Size());  // TODO(v8:13012): If this is used with concurrent
+                          // marking, we need to remove on_hold() here.
 
   if (!v8_flags.parallel_marking) {
     num_tasks = std::min<size_t>(1, num_tasks);
@@ -5919,12 +6064,9 @@ void YoungGenerationMarkingJob::ProcessItems(JobDelegate* delegate) {
     const int task_id = delegate->GetTaskId();
     DCHECK_LT(task_id, tasks_.size());
     YoungGenerationMarkingTask* task = tasks_[task_id].get();
-    ProcessMarkingItems(task);
-    if (ShouldDrainMarkingWorklist()) {
-      task->DrainMarkingWorklist();
-    } else {
-      task->PublishMarkingWorklist();
-    }
+    heap_->minor_mark_compact_collector()
+        ->remembered_sets_marking_handler()
+        ->ProcessRememberedSetsMarkingItems(task);
   }
   if (v8_flags.trace_minor_mc_parallel_marking) {
     PrintIsolate(isolate_, "marking[%p]: time=%f\n", static_cast<void*>(this),
@@ -5932,35 +6074,8 @@ void YoungGenerationMarkingJob::ProcessItems(JobDelegate* delegate) {
   }
 }
 
-void YoungGenerationMarkingJob::ProcessMarkingItems(
-    YoungGenerationMarkingTask* task) {
-  // TODO(v8:13012): YoungGenerationMarkingJob is generally used to compute the
-  // transitive closure. In the context of concurrent MinorMC, it currently only
-  // seeds the worklists from the old-to-new remembered set, but does not empty
-  // them (this is done concurrently). The class should be refactored to make
-  // this clearer.
-  while (remaining_marking_items_.load(std::memory_order_relaxed) > 0) {
-    base::Optional<size_t> index = generator_.GetNext();
-    if (!index) return;
-    for (size_t i = *index; i < marking_items_.size(); ++i) {
-      auto& work_item = marking_items_[i];
-      if (!work_item.TryAcquire()) break;
-      work_item.Process(task);
-      if (ShouldDrainMarkingWorklist()) {
-        task->DrainMarkingWorklist();
-      }
-      if (remaining_marking_items_.fetch_sub(1, std::memory_order_relaxed) <=
-          1) {
-        return;
-      }
-    }
-  }
-}
-
 void MinorMarkCompactCollector::MarkLiveObjectsInParallel(
     RootMarkingVisitor* root_visitor, bool was_marked_incrementally) {
-  std::vector<PageMarkingItem> marking_items;
-
   // Seed the root set (roots + old->new set).
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_MARK_SEED);
@@ -5990,22 +6105,6 @@ void MinorMarkCompactCollector::MarkLiveObjectsInParallel(
       // Otherwise, visit all young roots.
       isolate()->traced_handles()->IterateYoungRoots(root_visitor);
     }
-
-    if (!was_marked_incrementally) {
-      // Create items for each page.
-      OldGenerationMemoryChunkIterator::ForAll(heap(), [&marking_items](
-                                                           MemoryChunk* chunk) {
-        if (chunk->slot_set<OLD_TO_NEW, AccessMode::NON_ATOMIC>() ||
-            chunk->slot_set<OLD_TO_NEW_BACKGROUND, AccessMode::NON_ATOMIC>()) {
-          marking_items.emplace_back(chunk,
-                                     PageMarkingItem::SlotsType::kRegularSlots);
-        }
-        if (chunk->typed_slot_set<OLD_TO_NEW, AccessMode::NON_ATOMIC>()) {
-          marking_items.emplace_back(chunk,
-                                     PageMarkingItem::SlotsType::kTypedSlots);
-        }
-      });
-    }
   }
 
   // Add tasks and run in parallel.
@@ -6030,11 +6129,9 @@ void MinorMarkCompactCollector::MarkLiveObjectsInParallel(
           isolate(), heap(), marking_worklists(), ephemeron_table_list_.get()));
     }
     V8::GetCurrentPlatform()
-        ->CreateJob(
-            v8::TaskPriority::kUserBlocking,
-            std::make_unique<YoungGenerationMarkingJob>(
-                isolate(), heap(), marking_worklists(),
-                std::move(marking_items), YoungMarkingJobType::kAtomic, tasks))
+        ->CreateJob(v8::TaskPriority::kUserBlocking,
+                    std::make_unique<YoungGenerationMarkingJob>(
+                        isolate(), heap(), marking_worklists(), tasks))
         ->Join();
     for (auto& task : tasks) {
       task->Finalize();
@@ -6091,6 +6188,7 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
 
   main_marking_visitor.Finalize();
   local_marking_worklists_.reset();
+  remembered_sets_marking_handler_.reset();
 
   if (v8_flags.minor_mc_trace_fragmentation) {
     TraceFragmentation();

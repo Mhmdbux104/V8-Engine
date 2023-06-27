@@ -30,13 +30,13 @@ namespace internal {
 // Forward declarations.
 class EvacuationJobTraits;
 class HeapObjectVisitor;
-class ItemParallelJob;
 class LargeObjectSpace;
 class LargePage;
 class MigrationObserver;
 class PagedNewSpace;
 class ReadOnlySpace;
 class RecordMigratedSlotVisitor;
+class RememberedSetsMarkingHandler;
 class UpdatingItem;
 class YoungGenerationMarkingTask;
 
@@ -173,12 +173,6 @@ class CollectorBase {
     return local_marking_worklists_.get();
   }
 
-  // Drains the main thread marking worklist until the specified number of
-  // bytes are processed. If the number of bytes is zero, then the worklist
-  // is drained until it is empty.
-  virtual std::pair<size_t, size_t> ProcessMarkingWorklist(
-      size_t bytes_to_process) = 0;
-
   virtual void Finish() = 0;
 
   bool IsMajorMC();
@@ -244,9 +238,6 @@ class MarkCompactCollector final : public CollectorBase {
   // heap object.
   static bool IsUnmarkedHeapObject(Heap* heap, FullObjectSlot p);
   static bool IsUnmarkedSharedHeapObject(Heap* heap, FullObjectSlot p);
-
-  std::pair<size_t, size_t> ProcessMarkingWorklist(
-      size_t bytes_to_process) final;
 
   std::pair<size_t, size_t> ProcessMarkingWorklist(
       size_t bytes_to_process, MarkingWorklistProcessingMode mode);
@@ -591,9 +582,6 @@ class MinorMarkCompactCollector final : public CollectorBase {
   explicit MinorMarkCompactCollector(Heap* heap);
   ~MinorMarkCompactCollector() final;
 
-  std::pair<size_t, size_t> ProcessMarkingWorklist(
-      size_t bytes_to_process) final;
-
   void SetUp() final;
   void TearDown() final;
   void CollectGarbage() final;
@@ -609,6 +597,11 @@ class MinorMarkCompactCollector final : public CollectorBase {
 
   EphemeronRememberedSet::TableList* ephemeron_table_list() const {
     return ephemeron_table_list_.get();
+  }
+
+  RememberedSetsMarkingHandler* remembered_sets_marking_handler() {
+    DCHECK_NOT_NULL(remembered_sets_marking_handler_);
+    return remembered_sets_marking_handler_.get();
   }
 
  private:
@@ -640,22 +633,23 @@ class MinorMarkCompactCollector final : public CollectorBase {
       local_ephemeron_table_list_;
 
   Sweeper* const sweeper_;
+  std::unique_ptr<RememberedSetsMarkingHandler>
+      remembered_sets_marking_handler_;
 };
 
-class PageMarkingItem : public ParallelWorkItem {
+class RememberedSetsMarkingItem : public ParallelWorkItem {
  public:
   enum class SlotsType { kRegularSlots, kTypedSlots };
 
-  PageMarkingItem(MemoryChunk* chunk, SlotsType slots_type)
+  RememberedSetsMarkingItem(MemoryChunk* chunk, SlotsType slots_type)
       : chunk_(chunk), slots_type_(slots_type) {}
-  ~PageMarkingItem() = default;
+  ~RememberedSetsMarkingItem() = default;
 
   void Process(YoungGenerationMarkingTask* task);
 
  private:
   inline Heap* heap() { return chunk_->heap(); }
 
-  template <RememberedSetType old_to_new_type>
   void MarkUntypedPointers(YoungGenerationMarkingTask* task);
   void MarkTypedPointers(YoungGenerationMarkingTask* task);
   template <typename TSlot>
@@ -666,42 +660,25 @@ class PageMarkingItem : public ParallelWorkItem {
   const SlotsType slots_type_;
 };
 
-enum class YoungMarkingJobType { kAtomic, kIncremental };
-
 class YoungGenerationMarkingJob : public v8::JobTask {
  public:
   YoungGenerationMarkingJob(
       Isolate* isolate, Heap* heap, MarkingWorklists* global_worklists,
-      std::vector<PageMarkingItem> marking_items,
-      YoungMarkingJobType young_marking_job_type,
       const std::vector<std::unique_ptr<YoungGenerationMarkingTask>>& tasks)
       : isolate_(isolate),
         heap_(heap),
         global_worklists_(global_worklists),
-        marking_items_(std::move(marking_items)),
-        remaining_marking_items_(marking_items_.size()),
-        generator_(marking_items_.size()),
-        young_marking_job_type_(young_marking_job_type),
         tasks_(tasks) {}
 
   void Run(JobDelegate* delegate) override;
   size_t GetMaxConcurrency(size_t worker_count) const override;
 
-  bool ShouldDrainMarkingWorklist() const {
-    return young_marking_job_type_ == YoungMarkingJobType::kAtomic;
-  }
-
  private:
   void ProcessItems(JobDelegate* delegate);
-  void ProcessMarkingItems(YoungGenerationMarkingTask* task);
 
   Isolate* isolate_;
   Heap* heap_;
   MarkingWorklists* global_worklists_;
-  std::vector<PageMarkingItem> marking_items_;
-  std::atomic_size_t remaining_marking_items_{0};
-  IndexGenerator generator_;
-  YoungMarkingJobType young_marking_job_type_;
   const std::vector<std::unique_ptr<YoungGenerationMarkingTask>>& tasks_;
 };
 
@@ -717,7 +694,6 @@ class YoungGenerationMarkingTask final {
       delete;
 
   void DrainMarkingWorklist();
-  void PublishMarkingWorklist();
 
   void Finalize();
 
