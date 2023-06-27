@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e0eb114_75ef5103",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-27T09:20:24Z",
+      "side": 1,
+      "message": "PTAL -- in particular, I don\u0027t know how safe it really is to call NotifyOldGenerationExpansion for background allocations...",
+      "revId": "ea7caa836612634251e5def3691923c5f9032e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
