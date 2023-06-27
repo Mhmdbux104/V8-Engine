@@ -16,6 +16,24 @@
       "message": "Hi Jakob,\n\nThis causes an endianness issue:\n\u003e Big endian machines pack bitfields from most significant byte to least.\n  Little endian machines pack bitfields from least significant byte to most.\n\nTo make BE order look like LE order we must switch the position of these two members as well as every time an instance of EncodedTagged_t is initialized. Would you have an alternative solution in mind to get around this issue?",
       "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fda7a7a1_b0c7f4bf",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-27T07:04:13Z",
+      "side": 1,
+      "message": "This is when the endianness of the host and target machines differ? Switching positions sgtm.",
+      "parentUuid": "28479502_ef0bfbbd",
+      "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
