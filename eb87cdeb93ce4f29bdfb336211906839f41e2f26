@@ -133,6 +133,24 @@
       "parentUuid": "49816705_7fc40421",
       "revId": "eb87cdeb93ce4f29bdfb336211906839f41e2f26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b0d7e7_d74da08a",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3913,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-27T07:28:30Z",
+      "side": 1,
+      "message": "The point of HeapRefs was to encapsulate these concurrency/consistency arguments. It\u0027s basically a layer to abstract out all the concurrency problems - when writing compiler code, you can simply use Ref methods and rely on their correctness.\n\nI\u0027m suggesting to move your existing code around s.t. the parts relying on some argument that guarantees consistency in a concurrent setting are in the MapRef class (with the argument explained in a comment if relevant).",
+      "parentUuid": "e793ce23_e4c5e2e1",
+      "revId": "eb87cdeb93ce4f29bdfb336211906839f41e2f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
