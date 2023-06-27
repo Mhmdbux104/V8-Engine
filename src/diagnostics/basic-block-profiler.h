@@ -101,6 +101,32 @@ class BasicBlockProfiler {
 
 std::ostream& operator<<(std::ostream& os, const BasicBlockProfilerData& s);
 
+// This struct describes a call inside a caller, the key is block id, the value
+// is a set of callee builtins
+using BuiltinBlockCall = std::unordered_map<int32_t, std::set<Builtin>>;
+// This struct describes a map for all builtins which will call other builtin
+using BuiltinCallMap = std::unordered_map<Builtin, BuiltinBlockCall>;
+
+class BuiltinsStaticDataProfiler {
+ public:
+  BuiltinsStaticDataProfiler() = default;
+  ~BuiltinsStaticDataProfiler() = default;
+  BuiltinsStaticDataProfiler(const BuiltinsStaticDataProfiler&) = delete;
+  BuiltinsStaticDataProfiler& operator=(const BuiltinsStaticDataProfiler&) =
+      delete;
+
+  V8_EXPORT_PRIVATE static BuiltinsStaticDataProfiler* Get();
+  V8_EXPORT_PRIVATE void AddBuiltinCall(Builtin builtin_a, Builtin builtin_b,
+                                        int32_t block_id);
+  V8_EXPORT_PRIVATE bool HasBuiltinCallData();
+  V8_EXPORT_PRIVATE void ResetBuiltinCallMap();
+  V8_EXPORT_PRIVATE void LogBuiltinCallMap(std::ostream& os);
+  V8_EXPORT_PRIVATE BuiltinBlockCall* GetCallForBuiltin(Builtin builtin);
+
+ private:
+  BuiltinCallMap builtin_call_map_;
+};
+
 }  // namespace internal
 }  // namespace v8
 
