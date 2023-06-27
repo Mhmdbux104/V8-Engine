@@ -39,6 +39,30 @@
       },
       "revId": "e5fabfa70f7b2d0c98abbdac496b069d167ba9ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b699f17b_4957c22b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5064,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-27T18:05:32Z",
+      "side": 1,
+      "message": "And yes, the `BrOnCastDeprecated` were the replacements for the specific `BrOnArray`, ..., so kudos to us for supporting 4 different versions of the `br_on_*` instructions.",
+      "parentUuid": "94886dff_98fe27a0",
+      "range": {
+        "startLine": 5064,
+        "startChar": 11,
+        "endLine": 5064,
+        "endChar": 24
+      },
+      "revId": "e5fabfa70f7b2d0c98abbdac496b069d167ba9ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
