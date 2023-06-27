@@ -169,6 +169,24 @@
       "parentUuid": "f6b0d7e7_d74da08a",
       "revId": "eb87cdeb93ce4f29bdfb336211906839f41e2f26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96641668_31b43a29",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3913,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-06-27T14:55:55Z",
+      "side": 1,
+      "message": "As discussed offline, I added a new compilation dependency. \nIt\u0027s a bit specific (DependOnNoSlackTrackingChange), and might be error-prone since one has to remember to add this dependency where needed. However, automatically adding this dependency on UnusedPropertyFields access would be somewhat wrong since InitialMapInstanceSizePredictionDependency also uses UnusedPropertyFields but probably doesn\u0027t need a dependency for it. \nI discussed it with Tobias, who recommends that dependency checking should be more automated (creating ObjectRefs lazily, and storing lists of \u003cRef,offset,value\u003e that need to be checked at the end of the compilation). I think that we\u0027ll try to do a refactoring of compilation dependencies when we reach the bytecode graph builder for Turboshaft, but in the meantime, this new DependOnNoSlackTrackingChange dependency is enough I think.\n\nLet me know what you think :)",
+      "parentUuid": "5f7f74bf_c3d758cf",
+      "revId": "eb87cdeb93ce4f29bdfb336211906839f41e2f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
