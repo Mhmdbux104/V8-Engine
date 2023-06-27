@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b856bee7_16b54151",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-27T12:54:11Z",
+      "side": 1,
+      "message": "Verified running this and a whitespace change: https://crrev.com/c/4642630 - at least overall test numbers are equal.\n\nUsed an experimental script to compare all builds: https://crrev.com/c/4648372\n\nFinal output of that script:\nVerified 303 tasks running 7265605 tests in total.",
+      "revId": "30c21169428f4090bcee570f26bdd32f83e7ed61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
