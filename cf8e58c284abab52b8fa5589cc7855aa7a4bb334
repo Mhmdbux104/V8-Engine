@@ -33,6 +33,24 @@
       "message": "Sorry for the late reply.\n\nUnfortunately I don\u0027t think that adding some overhead to the code is ideal just to make writing tests a little (it is really just a little) less cumbersome.\n\nThe idea behind opening a bug to track this was to see if we can come up with a solution to change the logic to not require a handle before a PHS is opened, not to move the creation of the dummy handle from test code to production code.",
       "revId": "cf8e58c284abab52b8fa5589cc7855aa7a4bb334",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4725bb6c_5799cb6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-06-27T10:03:43Z",
+      "side": 1,
+      "message": "Thanks for the reply.\nJust as you said, this is not a sound solution. And I have another option~\nAs I know, `last_handle_before_deferred_block_` is used to determine if there is an active PHS. For now, we can know whether there is a PHS only based on `last_handle_before_deferred_block_ \u003d\u003d nullptr`, because at least a dummy handle is required before we create a PHS.\nThe dummy handle looks really cumbersome, can we just directly add a boolean field in `HandleScopeImplementer` to indicate whether there is an active PHS and remove this responsibility from `last_handle_before_deferred_block_`. If so, a dummy handle may be not necessary any more. But we have to pay some bytes to store this boolean.",
+      "parentUuid": "3f20c69f_16557dbb",
+      "revId": "cf8e58c284abab52b8fa5589cc7855aa7a4bb334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
