@@ -39,6 +39,30 @@
       },
       "revId": "eb87cdeb93ce4f29bdfb336211906839f41e2f26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45311346_fed1aa51",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3073,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-06-27T06:17:04Z",
+      "side": 1,
+      "message": "Yes I think that it should be safe, but at the same time, I thought that checking the field_index would be a bit better since it avoids some pointer indirections. If you think it would be clearer though, the cost is probably very small, so I don\u0027t mind using this as the predicate.",
+      "parentUuid": "cf866ce0_1e678d73",
+      "range": {
+        "startLine": 3073,
+        "startChar": 18,
+        "endLine": 3073,
+        "endChar": 63
+      },
+      "revId": "eb87cdeb93ce4f29bdfb336211906839f41e2f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
