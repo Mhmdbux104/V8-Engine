@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c028e0_e61b70cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-06-27T09:36:46Z",
+      "side": 1,
+      "message": "Hey Jakob, I ran into a dead lock with the profiler.\nI wasn\u0027t able yet to reproduce it locally, so this CL is written based on the stack trace from clusterfuzz.\nDoes the bail out like this make sense?",
+      "revId": "e31b4df196fbd0ca172572331635634867ac84ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
