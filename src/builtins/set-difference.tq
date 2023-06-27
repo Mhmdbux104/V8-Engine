@@ -154,12 +154,8 @@ transitioning javascript builtin SetPrototypeDifference(
       }
     }
   } label Done {
-    // Shrink the table if # of element is less than # buckets/2
-    const numberOfBuckets = LoadOrderedHashTableMetadata(
-        table, kOrderedHashSetNumberOfBucketsIndex);
-    if (Convert<int32>(numberOfElements) < (numberOfBuckets / 2)) {
-      resultSetData = OrderedHashSetShrink(resultSetData);
-    }
+    resultSetData =
+        ShrinkOrderedHashSetIfNeeded(numberOfElements, resultSetData);
     return new JSSet{
       map: *NativeContextSlot(ContextSlot::JS_SET_MAP_INDEX),
       properties_or_hash: kEmptyFixedArray,
