@@ -63,6 +63,40 @@
       },
       "revId": "eb87cdeb93ce4f29bdfb336211906839f41e2f26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2021ae9_2a0b14e7",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3073,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-27T07:00:41Z",
+      "side": 1,
+      "message": "Why are you using Map::UnusedPropertyFields instead of MapRef? The compiler should always go through refs, exceptions only with good reasons.",
+      "revId": "eb87cdeb93ce4f29bdfb336211906839f41e2f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49816705_7fc40421",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3913,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-27T07:00:41Z",
+      "side": 1,
+      "message": "We should still wrap this in a Ref method instead of accessing the Map here. How does this interact with dependency verification at the end / what happens when the state of the Map obj changes between here and compilation finalization?",
+      "revId": "eb87cdeb93ce4f29bdfb336211906839f41e2f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
