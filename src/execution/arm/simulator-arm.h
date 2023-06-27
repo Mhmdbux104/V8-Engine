@@ -232,8 +232,9 @@ class Simulator : public SimulatorBase {
 
   Address get_sp() const { return static_cast<Address>(get_register(sp)); }
 
-  // Accessor to the internal simulator stack area.
+  // Accessors to the internal simulator stack area.
   uintptr_t StackLimit(uintptr_t c_limit) const;
+  std::tuple<uintptr_t, size_t> GetCurrentStackView() const;
 
   // Executes ARM instructions until the PC reaches end_sim_pc.
   void Execute();
@@ -466,7 +467,12 @@ class Simulator : public SimulatorBase {
   bool inexact_vfp_flag_;
 
   // Simulator support.
-  char* stack_;
+  uintptr_t stack_;
+  static const size_t kAllocatedStackSize = 1 * MB;
+  // We leave a small buffer below the usable stack to protect against potential
+  // stack underflows.
+  static const int kStackMargin = 64;
+  static const size_t kUsableStackSize = kAllocatedStackSize - kStackMargin;
   bool pc_modified_;
   int icount_;
 

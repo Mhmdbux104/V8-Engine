@@ -4343,6 +4343,7 @@ void GenericJSToWasmWrapperHelper(MacroAssembler* masm, bool stack_switch) {
     FREE_REG(return_value);
   }
   __ bind(&suspend);
+  __ JumpTarget();
   // No need to process the return value if the stack is suspended, there is
   // a single 'externref' value (the promise) which doesn't require conversion.
 
@@ -4508,6 +4509,7 @@ void GenericJSToWasmWrapperHelper(MacroAssembler* masm, bool stack_switch) {
   // thrown exception.
   if (stack_switch) {
     int catch_handler = __ pc_offset();
+    __ JumpTarget();
     // Restore sp to free the reserved stack slots for the sections.
     __ Add(sp, fp, kLastSpillOffset - kSystemPointerSize);
 
@@ -4669,7 +4671,7 @@ void Builtins::Generate_WasmSuspend(MacroAssembler* masm) {
   __ Str(xzr, GCScanSlotPlace);
   LoadJumpBuffer(masm, jmpbuf, true, scratch);
   __ Trap();
-  __ bind(&resume);
+  __ Bind(&resume, BranchTargetIdentifier::kBtiJump);
   __ LeaveFrame(StackFrame::STACK_SWITCH);
   __ Ret(lr);
 }
@@ -4844,7 +4846,7 @@ void Generate_WasmResumeHelper(MacroAssembler* masm, wasm::OnResume on_resume) {
     LoadJumpBuffer(masm, target_jmpbuf, true, scratch);
   }
   __ Trap();
-  __ bind(&suspend);
+  __ Bind(&suspend, BranchTargetIdentifier::kBtiJump);
   __ LeaveFrame(StackFrame::STACK_SWITCH);
   // Pop receiver + parameter.
   __ DropArguments(2, MacroAssembler::kCountIncludesReceiver);

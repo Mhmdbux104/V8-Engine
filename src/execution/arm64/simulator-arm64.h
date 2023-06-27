@@ -744,8 +744,9 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
   // Pop an address from the JS stack.
   uintptr_t PopAddress();
 
-  // Accessor to the internal simulator stack area.
+  // Accessors to the internal simulator stack area.
   uintptr_t StackLimit(uintptr_t c_limit) const;
+  std::tuple<uintptr_t, size_t> GetCurrentStackView() const;
 
   V8_EXPORT_PRIVATE void ResetState();
 
@@ -2324,8 +2325,12 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
 
   // Stack
   uintptr_t stack_;
-  static const size_t stack_protection_size_ = KB;
-  size_t stack_size_;
+  static const size_t kStackProtectionSize = KB;
+  // This includes a protection margin at each end of the stack area.
+  static size_t AllocatedStackSize() {
+    return (v8_flags.sim_stack_size * KB) + (2 * kStackProtectionSize);
+  }
+  static size_t UsableStackSize() { return v8_flags.sim_stack_size * KB; }
   uintptr_t stack_limit_;
 
   Decoder<DispatchingDecoderVisitor>* decoder_;
