@@ -51,6 +51,24 @@
       "parentUuid": "3f20c69f_16557dbb",
       "revId": "cf8e58c284abab52b8fa5589cc7855aa7a4bb334",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5959e674_dcfa822c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-06-27T10:16:44Z",
+      "side": 1,
+      "message": "I don\u0027t think storing a bool in `HandleScopeImplementer` is a big deal, as it is only allocated once per isolate.\nSo if the only downside is the space for the bool, without any extra cost on execution time, this should work.",
+      "parentUuid": "4725bb6c_5799cb6a",
+      "revId": "cf8e58c284abab52b8fa5589cc7855aa7a4bb334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
