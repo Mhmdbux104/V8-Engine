@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0472ee55_7d74627a",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-06-27T10:56:18Z",
+      "side": 1,
+      "message": "added a comment",
+      "parentUuid": "c06f7175_7bf354d0",
+      "revId": "e31b4df196fbd0ca172572331635634867ac84ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70dd38c9_5e342e4f",
@@ -83,6 +101,24 @@
       "writtenOn": "2023-06-27T10:16:45Z",
       "side": 1,
       "message": "Why not just `Unlock()` here?",
+      "revId": "e31b4df196fbd0ca172572331635634867ac84ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3afff4e2_87c6b1f4",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-06-27T10:56:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70dd38c9_5e342e4f",
       "revId": "e31b4df196fbd0ca172572331635634867ac84ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
