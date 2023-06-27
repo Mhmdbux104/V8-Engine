@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "40684928_1521637c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-27T10:16:45Z",
+      "side": 1,
+      "message": "chromium? If so, please cc me, I can\u0027t access that issue :)",
+      "revId": "e31b4df196fbd0ca172572331635634867ac84ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "22c028e0_e61b70cb",
@@ -14,6 +31,40 @@
       "writtenOn": "2023-06-27T09:36:46Z",
       "side": 1,
       "message": "Hey Jakob, I ran into a dead lock with the profiler.\nI wasn\u0027t able yet to reproduce it locally, so this CL is written based on the stack trace from clusterfuzz.\nDoes the bail out like this make sense?",
+      "revId": "e31b4df196fbd0ca172572331635634867ac84ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c06f7175_7bf354d0",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-27T10:16:45Z",
+      "side": 1,
+      "message": "What are we protecting against here? Recursive mutex locks within the same thread? If so, seems worth a comment.",
+      "revId": "e31b4df196fbd0ca172572331635634867ac84ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70dd38c9_5e342e4f",
+        "filename": "src/common/code-memory-access.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-27T10:16:45Z",
+      "side": 1,
+      "message": "Why not just `Unlock()` here?",
       "revId": "e31b4df196fbd0ca172572331635634867ac84ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
