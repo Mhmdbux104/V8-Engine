@@ -22,6 +22,14 @@ class ParallelWorkItem {
                true, std::memory_order_relaxed) == false;
   }
 
+  bool IsAcquired() const {
+    // memory_order_relaxed is sufficient as the work item's state itself hasn't
+    // been modified since the beginning of its associated job. This is only
+    // atomically acquiring the right to work on it.
+    return reinterpret_cast<const std::atomic<bool>*>(&acquire_)->load(
+        std::memory_order_relaxed);
+  }
+
  private:
   bool acquire_{false};
 };
