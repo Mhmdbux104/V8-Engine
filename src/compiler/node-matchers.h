@@ -536,6 +536,17 @@ struct BaseWithIndexAndDisplacementMatcher {
   DisplacementMode displacement_mode_;
 
   void Initialize(Node* node, AddressOptions options) {
+    std::cout << "BaseWithIndexAndDisplacementMatcher: " << node->opcode()
+              << std::endl;
+    DCHECK(node->opcode() == IrOpcode::kInt32Add ||
+           node->opcode() == IrOpcode::kInt64Add ||
+           node->opcode() == IrOpcode::kStore ||
+           node->opcode() == IrOpcode::kProtectedStore ||
+           node->opcode() == IrOpcode::kLoad ||
+           node->opcode() == IrOpcode::kLoadImmutable ||
+           node->opcode() == IrOpcode::kProtectedLoad ||
+           node->opcode() == IrOpcode::kWord32AtomicLoad ||
+           node->opcode() == IrOpcode::kWord64AtomicLoad);
     // The BaseWithIndexAndDisplacementMatcher canonicalizes the order of
     // displacements and scale factors that are used as inputs, so instead of
     // enumerating all possible patterns by brute force, checking for node
@@ -699,23 +710,16 @@ struct BaseWithIndexAndDisplacementMatcher {
         }
       }
     }
-    int64_t value = 0;
     if (displacement != nullptr) {
-      switch (displacement->opcode()) {
-        case IrOpcode::kInt32Constant: {
-          value = OpParameter<int32_t>(displacement->op());
-          break;
+      if (displacement->opcode() == IrOpcode::kInt32Constant) {
+        if (OpParameter<int32_t>(displacement->op()) == 0) {
+          displacement = nullptr;
         }
-        case IrOpcode::kInt64Constant: {
-          value = OpParameter<int64_t>(displacement->op());
-          break;
+      } else {
+        DCHECK_EQ(displacement->opcode(), IrOpcode::kInt64Constant);
+        if (OpParameter<int64_t>(displacement->op()) == 0) {
+          displacement = nullptr;
         }
-        default:
-          UNREACHABLE();
-          break;
-      }
-      if (value == 0) {
-        displacement = nullptr;
       }
     }
     if (power_of_two_plus_one) {
