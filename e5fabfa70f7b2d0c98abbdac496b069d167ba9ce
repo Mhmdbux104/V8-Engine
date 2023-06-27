@@ -16,6 +16,29 @@
       "message": "PTAL.",
       "revId": "e5fabfa70f7b2d0c98abbdac496b069d167ba9ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94886dff_98fe27a0",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5064,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-27T18:01:18Z",
+      "side": 1,
+      "message": "Short reminder that those are the \"newly deprecated\" ones vs. `BrOnCastDeprecated` being the \"old deprecated\" ones. The non-deprecated instructions are `BrOnCast[Fail]Generic`. 😎",
+      "range": {
+        "startLine": 5064,
+        "startChar": 11,
+        "endLine": 5064,
+        "endChar": 24
+      },
+      "revId": "e5fabfa70f7b2d0c98abbdac496b069d167ba9ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
