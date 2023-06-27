@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef1dd6e9_46d70cf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-27T09:19:37Z",
+      "side": 1,
+      "message": "Igor, PTAL overall\nDarius, PTAL src/compiler",
+      "revId": "aaa4d39742f950e908614182ca5e38d11c0d526f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
