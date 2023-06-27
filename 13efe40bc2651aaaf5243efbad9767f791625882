@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69ebf067_47b0754b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-27T07:27:40Z",
+      "side": 1,
+      "message": "Some few comments while I scanned over the CL quickly. I guess we will talk about the CL later.\n\nI wonder if we should start thinking already about how we want to provide support for 32-bit platforms. For TurboFan I implemented it as a lowering phase, but it\u0027s not clear if this is possible here as well ...",
+      "revId": "13efe40bc2651aaaf5243efbad9767f791625882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45249845_38c77528",
+        "filename": "src/compiler/wasm-compiler-definitions.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-27T07:27:40Z",
+      "side": 1,
+      "message": "2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "13efe40bc2651aaaf5243efbad9767f791625882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dec6a40e_7e9f9155",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-27T07:27:40Z",
+      "side": 1,
+      "message": "Should we define a `__` macro, as we do for other assemblers?",
+      "range": {
+        "startLine": 983,
+        "startChar": 15,
+        "endLine": 983,
+        "endChar": 20
+      },
+      "revId": "13efe40bc2651aaaf5243efbad9767f791625882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a2bb60_5e5fc833",
+        "filename": "test/mjsunit/wasm/turboshaft/basic.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-27T07:27:40Z",
+      "side": 1,
+      "message": "Maybe we could just use the same instruction as for NopForTestingUnsupportedInLiftoff here.",
+      "range": {
+        "startLine": 16,
+        "startChar": 27,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "13efe40bc2651aaaf5243efbad9767f791625882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
