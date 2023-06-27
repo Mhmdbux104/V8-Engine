@@ -89,7 +89,8 @@ class TestLoader(object):
     self.test_class = test_class
     self.test_config = test_config
     self.test_root = test_root
-    self.test_count_estimation = len(list(self._list_test_filenames()))
+    self.test_list_filenames = list(self._list_test_filenames())
+    self.test_count_estimation = len(self.test_list_filenames)
 
   def _list_test_filenames(self):
     """Implemented by the subclassed TestLoaders to list filenames.
@@ -114,8 +115,11 @@ class TestLoader(object):
 
   def list_tests(self):
     """Loads and returns the test objects for a TestSuite"""
+    if not self.test_list_filenames:
+      self.test_list_filenames = self._list_test_filenames()
+
     # TODO: detect duplicate tests.
-    for filename in map(Path, self._list_test_filenames()):
+    for filename in map(Path, self.test_list_filenames):
       if self._should_filter_by_name(filename):
         continue
 
