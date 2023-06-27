@@ -69,6 +69,24 @@
       "parentUuid": "4725bb6c_5799cb6a",
       "revId": "cf8e58c284abab52b8fa5589cc7855aa7a4bb334",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8da98727_984657fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-06-27T10:22:11Z",
+      "side": 1,
+      "message": "Great, I will give it a shot by this way.",
+      "parentUuid": "5959e674_dcfa822c",
+      "revId": "cf8e58c284abab52b8fa5589cc7855aa7a4bb334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
