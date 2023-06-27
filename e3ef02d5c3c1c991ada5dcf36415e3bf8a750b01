@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d733a0f_6a8df6be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-27T17:59:52Z",
+      "side": 1,
+      "message": "Thanks for catching the error in the shrink macro!",
+      "revId": "e3ef02d5c3c1c991ada5dcf36415e3bf8a750b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

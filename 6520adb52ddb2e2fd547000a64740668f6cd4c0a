@@ -16,6 +16,24 @@
       "message": "Recap of discussion:\n\n- No need to do a memcpy. The parameter being const thing in Torque is not that the value bound to the parameter name is immutable, just that we can\u0027t bind another value to the parameter name. So you should make a new local variable here.\n- This macro should take a single table to shrink, not two tables. Please double-check the that other methods don\u0027t have the same bug.",
       "revId": "6520adb52ddb2e2fd547000a64740668f6cd4c0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b615c2_79e93bb1",
+        "filename": "src/builtins/collections.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-27T17:59:52Z",
+      "side": 1,
+      "message": "Thanks for the clarification!",
+      "parentUuid": "37ce8754_98ba0f8f",
+      "revId": "6520adb52ddb2e2fd547000a64740668f6cd4c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
