@@ -151,6 +151,24 @@
       "parentUuid": "e793ce23_e4c5e2e1",
       "revId": "eb87cdeb93ce4f29bdfb336211906839f41e2f26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f7f74bf_c3d758cf",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3913,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-06-27T07:51:54Z",
+      "side": 1,
+      "message": "I see. This situation is a bit awkward though, since we have 2 MapRef that are not in a consistent state w.r.t. each other: the 1st MapRef thinks that the Map is slack-tracking, and the 2nd one (the transition map) knows that it isn\u0027t.\n\nI can add some method in MapRef so that we don\u0027t have to access the Map itself in BuildExtendPropertiesBackingStore, but the caller will still have to be mindful of calling these methods rather than calling GetInObjectProperties which would be out of date.\n\nAlternatively, I could get the length (computed below using `map.object()-\u003eNextFreePropertyIndex() - map.object()-\u003eGetInObjectProperties()`) from the transition MapRef, so that we don\u0027t access the Map, but once again, future modifications will have to keep in mind that the 1st MapRef is out-of-sync with the 2nd.\n\nAnother option could be to update the 1st MapRef when creating the 2nd one (during AccessInfoFactory::LookupTransition) so that they are consistent w.r.t. each other. I\u0027m not sure if we already have places that change ObjectRef\u0027s data, but I guess that this shouldn\u0027t be too hard to do.\n\nThoughts?",
+      "parentUuid": "f6b0d7e7_d74da08a",
+      "revId": "eb87cdeb93ce4f29bdfb336211906839f41e2f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
