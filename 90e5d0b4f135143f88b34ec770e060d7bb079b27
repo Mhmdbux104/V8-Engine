@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "641c65b0_d65e5d56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-06-27T06:14:50Z",
+      "side": 1,
+      "message": "Nico, PTAL.\nAndreas, please approve src/wasm/DEPS, and feel free to go over the code.",
+      "revId": "90e5d0b4f135143f88b34ec770e060d7bb079b27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
