@@ -84,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b772e1f6_0d8f1942",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3073,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-06-27T07:18:25Z",
+      "side": 1,
+      "message": "Because UnusedPropertyFields is cached in MapRef, but the cached value is not synced with the Map\u0027s UnusedPropertyFields value, because slack tracking stopped after the serialization of the Map for the background compilation.\nAnd transition_map_ref was created \"late\" (ie, during the background compilation, somewhere in GetPropertyAccessInfo), so it\u0027s state is consistent with the Map rather than the MapRef (ie, transition_map_ref \"knows\" that slack tracking is finished).",
+      "parentUuid": "c2021ae9_2a0b14e7",
+      "revId": "eb87cdeb93ce4f29bdfb336211906839f41e2f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49816705_7fc40421",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 10
@@ -95,6 +113,24 @@
       "writtenOn": "2023-06-27T07:00:41Z",
       "side": 1,
       "message": "We should still wrap this in a Ref method instead of accessing the Map here. How does this interact with dependency verification at the end / what happens when the state of the Map obj changes between here and compilation finalization?",
+      "revId": "eb87cdeb93ce4f29bdfb336211906839f41e2f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e793ce23_e4c5e2e1",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3913,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-06-27T07:18:25Z",
+      "side": 1,
+      "message": "I don\u0027t think that the state of the Map can really change. If we call this method, then we have out of object properties, which means that slack tracking is finished, which means that the map is immutable, no?",
+      "parentUuid": "49816705_7fc40421",
       "revId": "eb87cdeb93ce4f29bdfb336211906839f41e2f26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
