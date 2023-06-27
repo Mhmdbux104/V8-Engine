@@ -16,6 +16,23 @@
       "message": "Hello Michael, it looks like that Dominik Inführ and Patrick Thier are busy? Could you please help to take a look at this CL? Many thanks~",
       "revId": "cf8e58c284abab52b8fa5589cc7855aa7a4bb334",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f20c69f_16557dbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-06-27T07:44:39Z",
+      "side": 1,
+      "message": "Sorry for the late reply.\n\nUnfortunately I don\u0027t think that adding some overhead to the code is ideal just to make writing tests a little (it is really just a little) less cumbersome.\n\nThe idea behind opening a bug to track this was to see if we can come up with a solution to change the logic to not require a handle before a PHS is opened, not to move the creation of the dummy handle from test code to production code.",
+      "revId": "cf8e58c284abab52b8fa5589cc7855aa7a4bb334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
