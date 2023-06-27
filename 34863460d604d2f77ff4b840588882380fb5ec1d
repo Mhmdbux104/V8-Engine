@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "34863460d604d2f77ff4b840588882380fb5ec1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbfab018_67da8287",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-06-27T09:00:18Z",
+      "side": 1,
+      "message": "Thanks for the fix, Dominik!\n\nJust one request: Can you add a regression test? The reporter of the bug provided one (cctest) already and it seems that reliably reproduces the issue.",
+      "revId": "34863460d604d2f77ff4b840588882380fb5ec1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
