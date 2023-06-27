@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/zone/zone-allocator.h"
 #if !V8_ENABLE_WEBASSEMBLY
 #error This header should only be included if WebAssembly is enabled.
 #endif  // !V8_ENABLE_WEBASSEMBLY
@@ -13,10 +14,19 @@
 #include <ostream>
 
 #include "src/base/functional.h"
+#include "src/base/vector.h"
 #include "src/wasm/value-type.h"
+#include "src/zone/zone.h"
 
 namespace v8 {
 namespace internal {
+
+namespace wasm {
+struct WasmModule;
+class WireBytesStorage;
+struct ModuleWireBytes;
+}  // namespace wasm
+
 namespace compiler {
 
 // If {to} is nullable, it means that null passes the check.
@@ -49,6 +59,11 @@ enum NullCheckStrategy { kExplicitNullChecks, kTrapHandler };
 // Static knowledge about whether a wasm-gc operation, such as struct.get, needs
 // a null check.
 enum CheckForNull { kWithoutNullCheck, kWithNullCheck };
+
+base::Vector<const char> GetDebugName(Zone* zone,
+                                      const wasm::WasmModule* module,
+                                      const wasm::WireBytesStorage* wire_bytes,
+                                      int index);
 
 }  // namespace compiler
 }  // namespace internal
