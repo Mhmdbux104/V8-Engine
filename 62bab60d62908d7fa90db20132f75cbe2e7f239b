@@ -83,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "184552b1_21797e71",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-06-28T06:05:06Z",
+      "side": 1,
+      "message": "This constant is not defined. Does this mean that we should add a new constant to the read-only roots?",
+      "parentUuid": "5f74d755_a8a0b279",
+      "range": {
+        "startLine": 1954,
+        "startChar": 46,
+        "endLine": 1954,
+        "endChar": 61
+      },
+      "revId": "62bab60d62908d7fa90db20132f75cbe2e7f239b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23b57980_2b471c81",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 1
@@ -112,6 +136,24 @@
       "side": 1,
       "message": "Yes, the object having a map with out of object properties is guaranteed to have certain size of the backing store.\n\nYes, we can do the same for dictionary properties. Once the backing store was stored in the `properties_or_hash` field we don\u0027t try to turn it back to \"identity hash\" mode even if we delete all the properties from the dictionary.",
       "parentUuid": "23b57980_2b471c81",
+      "revId": "62bab60d62908d7fa90db20132f75cbe2e7f239b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e81a93af_9f251f65",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-06-28T06:05:06Z",
+      "side": 1,
+      "message": "It seems that all the uses of `LoadSlowProperties` don\u0027t need the empty check. Could you please help to verify it?",
+      "parentUuid": "80ab7129_3dfe5e55",
       "revId": "62bab60d62908d7fa90db20132f75cbe2e7f239b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
