@@ -33,6 +33,24 @@
       "message": "I have mixed feelings about this change. On the one hand, it\u0027s probably a good thing to group optimizations together (in MachineOptimizationReducer), but on the other hand, this is not just an optimization since failure to do this could be a bug.\nWhat about moving this to a separate reducer that both MachineOptimizationReducer and VariableReducer would attach if it\u0027s not already in the stack?",
       "revId": "eaae1395ce06535c7c8a6a69d4e89c6df5b67421",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a0b03b6_1999381e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-06-28T10:40:10Z",
+      "side": 1,
+      "message": "We just need to do it once in the pipeline I think to ensure correctness, not necessarily together with VariableReducer. Anyhow, currently, all phases with `VariableReducer` have `MachineOptimizationReducer`. But yeah, we could split some important optimizations into its own reducer. Just putting it in `VariableReducer` is something I don\u0027t like because it can also make sense for non-variable phis.",
+      "parentUuid": "e61cba3e_205a3bb2",
+      "revId": "eaae1395ce06535c7c8a6a69d4e89c6df5b67421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
