@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "725ee168_327b5b99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-06-28T08:25:59Z",
+      "side": 1,
+      "message": "All comments addressed. Please take a look at the added test case. (+1 was reset)",
+      "revId": "9751ca80b9480c5ab45aa5bce54ea1a16ee64918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
