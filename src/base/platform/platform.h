@@ -624,7 +624,18 @@ class V8_BASE_EXPORT Stack {
   };
 
   // Gets the start of the stack of the current thread.
-  static StackSlot GetStackStart();
+  template <bool check_with_obtained = true>
+  static StackSlot GetStackStart() {
+    if constexpr (check_with_obtained) {
+      DCHECK_IMPLIES(thread_stack_start_,
+                     thread_stack_start_ == ObtainCurrentThreadStackStart());
+    }
+
+    if (!thread_stack_start_) {
+      thread_stack_start_ = ObtainCurrentThreadStackStart();
+    }
+    return thread_stack_start_;
+  }
 
   // Returns the current stack top. Works correctly with ASAN and SafeStack.
   //
@@ -664,6 +675,9 @@ class V8_BASE_EXPORT Stack {
  private:
   // Returns the current thread stack start pointer.
   static Stack::StackSlot ObtainCurrentThreadStackStart();
+
+  // A pointer to current thread's stack beginning.
+  V8_EXPORT_PRIVATE static thread_local void* thread_stack_start_;
 };
 
 #if V8_HAS_PTHREAD_JIT_WRITE_PROTECT
