@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a445ee1_92b8dd83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-28T10:06:34Z",
+      "side": 1,
+      "message": "Dominik I\u0027m afraid this will require another re-review - I had to add support for persisting the unique_id across isolates, see changes based on PS8.",
+      "revId": "34d52e155206f13da2ac6c6e5179ca643ce63252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
