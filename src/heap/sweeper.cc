@@ -837,10 +837,10 @@ int Sweeper::RawSweep(Page* p, FreeSpaceTreatmentMode free_space_treatment_mode,
   size_t live_bytes = 0;
   size_t max_freed_bytes = 0;
 
+  DCHECK_NULL(p->typed_slot_set<OLD_TO_NEW>());
   // Promoted pages have no interesting remebered sets yet.
   bool record_free_ranges =
-      (!is_promoted_page && (p->typed_slot_set<OLD_TO_NEW>() != nullptr ||
-                             p->typed_slot_set<OLD_TO_OLD>() != nullptr ||
+      (!is_promoted_page && (p->typed_slot_set<OLD_TO_OLD>() != nullptr ||
                              p->typed_slot_set<OLD_TO_SHARED>() != nullptr)) ||
       DEBUG_BOOL;
 
