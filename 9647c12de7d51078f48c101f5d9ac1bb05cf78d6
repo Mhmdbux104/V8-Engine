@@ -45,6 +45,30 @@
       },
       "revId": "9647c12de7d51078f48c101f5d9ac1bb05cf78d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d29225c_14a0e835",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1520127
+      },
+      "writtenOn": "2023-06-28T13:55:48Z",
+      "side": 1,
+      "message": "hank you for the review, @machenbach. Honestly I haven\u0027t thought about the memory implications that you\u0027ve mentioned. \n\nWhat I find curious though, is that all bots\u0027 failures are happening deterministically once they reach the wasm-spec-tests - it\u0027s too much of a coincidence that different systems when exhausting on memory would fail in these exact tests.\n\nOne thing I\u0027ve noticed in my local build is that the `test/wasm-spec-tests` dir doesn\u0027t have actual test files in there. I see a `tests.tar.gz.sha1` but haven\u0027t figured out why the test wasn\u0027t downloaded and extracted locally. Could something like that be happening as well in the bots? \n\nThanks again!",
+      "parentUuid": "9beebeb8_55e2e13e",
+      "range": {
+        "startLine": 92,
+        "startChar": 31,
+        "endLine": 92,
+        "endChar": 64
+      },
+      "revId": "9647c12de7d51078f48c101f5d9ac1bb05cf78d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
