@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "533c8680_02473e53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2023-06-28T22:41:02Z",
+      "side": 1,
+      "message": "Hi Camillo, can you please take a look at this change? Thanks!",
+      "revId": "5ac0d9ddc2127f7a70c4a1efd1fcf797a3d3a149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
