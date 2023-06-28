@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6432815_1f442aa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2023-06-28T16:48:00Z",
+      "side": 1,
+      "message": "PTAL! This fixes a couple of issues with stack switching and CFI, and makes stack switching work on the simulator. As a result, the stack-switching-related builtins are now tested with the sanitizers, so this CL also fixes a off-by-one error in handling of Wasm parameters in WasmReturnPromiseOnSuspend that triggered an msan failure.\n\nI think this will clash with https://chromium-review.googlesource.com/c/v8/v8/+/4173597, so it will probably need to be adapted when that CL is committed.",
+      "revId": "c27623423af1b4326ebcf0237bade39c4248d0a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
