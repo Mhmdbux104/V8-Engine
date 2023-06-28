@@ -1944,25 +1944,22 @@ void CodeStubAssembler::GotoIfMapHasSlowProperties(TNode<Map> map,
 }
 
 TNode<HeapObject> CodeStubAssembler::LoadFastProperties(
-    TNode<JSReceiver> object) {
+    TNode<JSReceiver> object, bool skip_empty_check) {
   CSA_SLOW_DCHECK(this, Word32BinaryNot(IsDictionaryMap(LoadMap(object))));
   TNode<Object> properties = LoadJSReceiverPropertiesOrHash(object);
-  return Select<HeapObject>(
-      TaggedIsSmi(properties), [=] { return EmptyFixedArrayConstant(); },
-      [=] { return CAST(properties); });
+  if (skip_empty_check) {
+    return CAST(properties);
+  } else {
+    return Select<HeapObject>(
+        TaggedIsSmi(properties), [=] { return EmptyFixedArrayConstant(); },
+        [=] { return CAST(properties); });
+  }
 }
 
 TNode<HeapObject> CodeStubAssembler::LoadSlowProperties(
-    TNode<JSReceiver> object) {
+    TNode<JSReceiver> object, bool skip_empty_check) {
   CSA_SLOW_DCHECK(this, IsDictionaryMap(LoadMap(object)));
   TNode<Object> properties = LoadJSReceiverPropertiesOrHash(object);
-  NodeGenerator<HeapObject> make_empty = [=]() -> TNode<HeapObject> {
-    if constexpr (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
-      return EmptySwissPropertyDictionaryConstant();
-    } else {
-      return EmptyPropertyDictionaryConstant();
-    }
-  };
   NodeGenerator<HeapObject> cast_properties = [=] {
     TNode<HeapObject> dict = CAST(properties);
     if constexpr (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
@@ -1974,8 +1971,20 @@ TNode<HeapObject> CodeStubAssembler::LoadSlowProperties(
     }
     return dict;
   };
-  return Select<HeapObject>(TaggedIsSmi(properties), make_empty,
-                            cast_properties);
+  if (skip_empty_check) {
+    CSA_DCHECK(this, TaggedIsNotSmi(properties));
+    return cast_properties();
+  } else {
+    NodeGenerator<HeapObject> make_empty = [=]() -> TNode<HeapObject> {
+      if constexpr (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+        return EmptySwissPropertyDictionaryConstant();
+      } else {
+        return EmptyPropertyDictionaryConstant();
+      }
+    };
+    return Select<HeapObject>(TaggedIsSmi(properties), make_empty,
+                              cast_properties);
+  }
 }
 
 TNode<Object> CodeStubAssembler::LoadJSArgumentsObjectLength(
@@ -9957,7 +9966,8 @@ void CodeStubAssembler::TryLookupPropertyInSimpleObject(
   }
   BIND(&if_isslowmap);
   {
-    TNode<PropertyDictionary> dictionary = CAST(LoadSlowProperties(object));
+    TNode<PropertyDictionary> dictionary =
+        CAST(LoadSlowProperties(object, true));
     *var_meta_storage = dictionary;
 
     NameDictionaryLookup<PropertyDictionary>(
@@ -9990,7 +10000,8 @@ void CodeStubAssembler::TryLookupProperty(
                Map::Bits1::IsAccessCheckNeededBit::kMask;
     GotoIf(IsSetWord32(bit_field, mask), if_bailout);
 
-    TNode<GlobalDictionary> dictionary = CAST(LoadSlowProperties(CAST(object)));
+    TNode<GlobalDictionary> dictionary =
+        CAST(LoadSlowProperties(CAST(object), true));
     *var_meta_storage = dictionary;
 
     NameDictionaryLookup<GlobalDictionary>(
@@ -10155,7 +10166,7 @@ void CodeStubAssembler::LoadPropertyFromFastObject(
     BIND(&if_backing_store);
     {
       Comment("if_backing_store");
-      TNode<HeapObject> properties = LoadFastProperties(CAST(object));
+      TNode<HeapObject> properties = LoadFastProperties(CAST(object), true);
       field_index = Signed(IntPtrSub(field_index, instance_size_in_words));
       TNode<Object> value =
           LoadPropertyArrayElement(CAST(properties), field_index);
@@ -15938,7 +15949,7 @@ TNode<Map> CodeStubAssembler::CheckEnumCache(TNode<JSReceiver> receiver,
     // Avoid runtime-call for empty dictionary receivers.
     GotoIfNot(IsDictionaryMap(receiver_map), if_runtime);
     TNode<Smi> length;
-    TNode<HeapObject> properties = LoadSlowProperties(receiver);
+    TNode<HeapObject> properties = LoadSlowProperties(receiver, true);
 
     // g++ version 8 has a bug when using `if constexpr(false)` with a lambda:
     // https://gcc.gnu.org/bugzilla/show_bug.cgi?id=85149

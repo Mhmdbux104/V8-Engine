@@ -934,7 +934,8 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
 
     TVARIABLE(IntPtrT, var_name_index);
     Label dictionary_found(this, &var_name_index), not_found(this);
-    TNode<PropertyDictionary> properties = CAST(LoadSlowProperties(receiver));
+    TNode<PropertyDictionary> properties =
+        CAST(LoadSlowProperties(receiver, true));
 
     // When dealing with class fields defined with DefineKeyedOwnIC or
     // DefineNamedOwnIC, use the slow path to check the existing property.
