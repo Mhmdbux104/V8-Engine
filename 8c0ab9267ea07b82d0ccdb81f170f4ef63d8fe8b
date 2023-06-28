@@ -52,6 +52,24 @@
       "parentUuid": "fda7a7a1_b0c7f4bf",
       "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8fcf7b7_a93b38c0",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-28T07:04:09Z",
+      "side": 1,
+      "message": "\u003e it\u0027s a permanent difference on BE vs LE machines. s390x is currently crashing during mkgrokdump as the data represented is reversed and essentially garbage. Here  is a patch https://chromium-review.googlesource.com/c/v8/v8/+/4651091\n\nIndeed; my question was, if the endianness of the serializer and deserializer matches, EncodedTagged_t is encoded and decoded with the same bitfield packing order. Is there a problem in this case, or only when endianness differs between (de)serialization?",
+      "parentUuid": "1b934c52_6dbcc8b0",
+      "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
