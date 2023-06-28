@@ -471,13 +471,10 @@ Handle<SharedFunctionInfo> FactoryBase<Impl>::NewSharedFunctionInfo(
   AllocationType allocation = AllocationType::kOld;
   WriteBarrierMode barrier_mode = UPDATE_WRITE_BARRIER;
 
-  // TODO(jgruber): Enable RO allocation once DebugInfos are no longer attached
-  // to the SFI.
-  // if (ShouldAllocateSharedFunctionInfoInReadOnlySpace(isolate(), builtin)) {
-  //   allocation = AllocationType::kReadOnly;
-  //   barrier_mode = SKIP_WRITE_BARRIER;
-  // }
-  USE(ShouldAllocateSharedFunctionInfoInReadOnlySpace(isolate(), builtin));
+  if (ShouldAllocateSharedFunctionInfoInReadOnlySpace(isolate(), builtin)) {
+    allocation = AllocationType::kReadOnly;
+    barrier_mode = SKIP_WRITE_BARRIER;
+  }
 
   Handle<SharedFunctionInfo> shared = NewSharedFunctionInfo(allocation);
   DisallowGarbageCollection no_gc;
