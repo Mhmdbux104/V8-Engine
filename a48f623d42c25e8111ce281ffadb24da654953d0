@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43e66769_7bea7aed",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4522,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-28T17:37:38Z",
+      "side": 0,
+      "message": "This is basically the linear search as in `GetChildCovers`, so I just reused that method here (and thus profit from the speedup).\n\nAlso: `op_range` is actually a `TopLevelLiveRange`, so there is no need to check whether its children have the same bundle in every iteration. We can just check it once for `op_range`",
+      "revId": "a48f623d42c25e8111ce281ffadb24da654953d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a52182_e6be12d4",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-28T17:37:38Z",
+      "side": 0,
+      "message": "No longer necessary due to more cache-friendly search in vector instead of linked list.",
+      "revId": "a48f623d42c25e8111ce281ffadb24da654953d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
