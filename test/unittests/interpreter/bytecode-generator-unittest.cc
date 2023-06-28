@@ -78,6 +78,7 @@ void SkipGoldenFileHeader(std::istream* stream) {
 }
 
 std::string LoadGolden(const std::string& golden_filename) {
+  std::cout << (kGoldenFileDirectory + golden_filename).c_str() << std::endl;
   std::ifstream expected_file((kGoldenFileDirectory + golden_filename).c_str());
   CHECK(expected_file.is_open());
   SkipGoldenFileHeader(&expected_file);
