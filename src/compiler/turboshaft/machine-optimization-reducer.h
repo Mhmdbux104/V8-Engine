@@ -1685,10 +1685,35 @@ class MachineOptimizationReducer : public Next {
     LABEL_BLOCK(no_change) { return Next::ReducePhi(inputs, rep); }
     if (inputs.size() == 0) goto no_change;
     OpIndex first = inputs.first();
-    for (const OpIndex& input : inputs) {
-      if (input != first) goto no_change;
+    bool same_inputs = true;
+    for (const OpIndex& input : inputs.SubVectorFrom(1)) {
+      if (input != first) {
+        same_inputs = false;
+        break;
+      }
     }
-    return first;
+    if (same_inputs) {
+      return first;
+    }
+    if (const ConstantOp* first_constant =
+            __ Get(first).template TryCast<ConstantOp>()) {
+      for (const OpIndex& input : inputs.SubVectorFrom(1)) {
+        const ConstantOp* maybe_constant =
+            __ Get(input).template TryCast<ConstantOp>();
+        if (!maybe_constant || *maybe_constant != *first_constant) {
+          goto no_change;
+        }
+      }
+      // If all of the predecessors are the same Constant, then we re-emit
+      // this Constant rather than emitting a Phi. This is a good idea in
+      // general, but is in particular needed for Constant that are used as
+      // call target: if they were merged into a Phi, this would result in an
+      // indirect call rather than a direct one, which:
+      //   - is probably slower than a direct call in general
+      //   - is probably not supported for builtins on 32-bit architectures.
+      return __ Constant(first_constant->kind, first_constant->storage);
+    }
+    goto no_change;
   }
 
  private:
