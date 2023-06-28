@@ -88,6 +88,24 @@
       "parentUuid": "a8fcf7b7_a93b38c0",
       "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "639e8794_0b41937c",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-28T12:31:11Z",
+      "side": 1,
+      "message": "Interesting.. so this appears to be a problem with PutInt/GetInt rather than EmbeddedTagged_t. I see PutInt does `DCHECK_LT(integer, 1 \u003c\u003c 30);`, seems not unlikely that this no longer holds, given the reversed bit packing order. Could you check a debug build?\n\nWe may want to avoid PutInt instead of the struct layout flip.",
+      "parentUuid": "ffde72a3_df867010",
+      "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
