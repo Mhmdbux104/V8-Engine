@@ -873,7 +873,7 @@ TF_BUILTIN(DeleteProperty, DeletePropertyBaseAssembler) {
       InvalidateValidityCellIfPrototype(receiver_map);
 
       TNode<PropertyDictionary> properties =
-          CAST(LoadSlowProperties(CAST(receiver)));
+          CAST(LoadSlowProperties(CAST(receiver), true));
       DeleteDictionaryProperty(CAST(receiver), properties, var_unique.value(),
                                context, &dont_delete, &if_notfound);
     }

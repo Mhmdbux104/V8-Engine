@@ -60,6 +60,7 @@ class PropertyAccessInfo final {
     kInvalid,
     kNotFound,
     kDataField,
+    // kDictionaryDataField,
     kFastDataConstant,
     kDictionaryProtoDataConstant,
     kFastAccessorConstant,

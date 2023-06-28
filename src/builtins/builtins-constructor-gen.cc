@@ -548,11 +548,11 @@ TNode<HeapObject> ConstructorBuiltinsAssembler::CreateShallowObjectLiteral(
     {
       Comment("Copy dictionary properties");
       if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
-        var_properties =
-            CopySwissNameDictionary(CAST(LoadSlowProperties(boilerplate)));
+        var_properties = CopySwissNameDictionary(
+            CAST(LoadSlowProperties(boilerplate, true)));
       } else {
         var_properties = CopyNameDictionary(
-            CAST(LoadSlowProperties(boilerplate)), call_runtime);
+            CAST(LoadSlowProperties(boilerplate, true)), call_runtime);
       }
       // Slow objects have no in-object properties.
       Goto(&done);

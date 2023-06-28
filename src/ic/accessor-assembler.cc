@@ -312,7 +312,7 @@ void AccessorAssembler::HandleLoadField(TNode<JSObject> holder,
       IsSetWord32<LoadHandler::IsInobjectBits>(handler_word);
   TNode<HeapObject> property_storage = Select<HeapObject>(
       is_inobject, [&]() { return holder; },
-      [&]() { return LoadFastProperties(holder); });
+      [&]() { return LoadFastProperties(holder, true); });
 
   Label is_double(this);
   TNode<Object> value = LoadObjectField(property_storage, offset);
@@ -708,7 +708,7 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
   {
     Comment("load_normal");
     TNode<PropertyDictionary> properties =
-        CAST(LoadSlowProperties(CAST(holder)));
+        CAST(LoadSlowProperties(CAST(holder), true));
     TVARIABLE(IntPtrT, var_name_index);
     Label found(this, &var_name_index);
     NameDictionaryLookup<PropertyDictionary>(properties, CAST(p->name()),
@@ -917,7 +917,7 @@ void AccessorAssembler::HandleLoadICSmiHandlerHasNamedCase(
   {
     Comment("has_normal");
     TNode<PropertyDictionary> properties =
-        CAST(LoadSlowProperties(CAST(holder)));
+        CAST(LoadSlowProperties(CAST(holder), true));
     TVARIABLE(IntPtrT, var_name_index);
     Label found(this);
     NameDictionaryLookup<PropertyDictionary>(properties, CAST(p->name()),
@@ -1046,7 +1046,7 @@ TNode<Object> AccessorAssembler::HandleProtoHandler(
                        CAST(p->lookup_start_object()), JS_GLOBAL_OBJECT_TYPE)));
 
         TNode<PropertyDictionary> properties =
-            CAST(LoadSlowProperties(CAST(p->lookup_start_object())));
+            CAST(LoadSlowProperties(CAST(p->lookup_start_object()), true));
         TVARIABLE(IntPtrT, var_name_index);
         Label found(this, &var_name_index);
         NameDictionaryLookup<PropertyDictionary>(
@@ -1204,7 +1204,7 @@ void AccessorAssembler::HandleStoreICSmiHandlerJSSharedStructFieldCase(
       IsSetWord32<StoreHandler::IsInobjectBits>(handler_word);
   TNode<HeapObject> property_storage = Select<HeapObject>(
       is_inobject, [&]() { return holder; },
-      [&]() { return LoadFastProperties(holder); });
+      [&]() { return LoadFastProperties(holder, true); });
 
   TNode<UintPtrT> index =
       DecodeWordFromWord32<StoreHandler::FieldIndexBits>(handler_word);
@@ -1254,7 +1254,7 @@ void AccessorAssembler::HandleStoreICHandlerCase(
     GotoIf(Word32Equal(handler_kind, STORE_KIND(kSlow)), &if_slow);
     CSA_DCHECK(this, Word32Equal(handler_kind, STORE_KIND(kNormal)));
     TNode<PropertyDictionary> properties =
-        CAST(LoadSlowProperties(CAST(holder)));
+        CAST(LoadSlowProperties(CAST(holder), true));
 
     TVARIABLE(IntPtrT, var_name_index);
     Label dictionary_found(this, &var_name_index);
@@ -1661,7 +1661,7 @@ void AccessorAssembler::OverwriteExistingFastDataProperty(
       } else {
         Label tagged_rep(this), double_rep(this);
         TNode<PropertyArray> properties =
-            CAST(LoadFastProperties(CAST(object)));
+            CAST(LoadFastProperties(CAST(object), true));
         Branch(
             Word32Equal(representation, Int32Constant(Representation::kDouble)),
             &double_rep, &tagged_rep);
@@ -1741,7 +1741,7 @@ void AccessorAssembler::StoreJSSharedStructField(
         Word32Equal(DecodeWord32<PropertyDetails::RepresentationField>(details),
                     Int32Constant(Representation::kTagged)));
     TNode<PropertyArray> properties =
-        CAST(LoadFastProperties(CAST(shared_struct)));
+        CAST(LoadFastProperties(CAST(shared_struct), true));
     StoreJSSharedStructPropertyArrayElement(properties, backing_store_index,
                                             shared_value.value());
     Goto(&done);
@@ -1900,7 +1900,7 @@ void AccessorAssembler::HandleStoreICProtoHandler(
       InvalidateValidityCellIfPrototype(receiver_map);
 
       TNode<PropertyDictionary> properties =
-          CAST(LoadSlowProperties(CAST(p->receiver())));
+          CAST(LoadSlowProperties(CAST(p->receiver()), true));
       TNode<Name> name = CAST(p->name());
       Add<PropertyDictionary>(properties, name, p->value(), &slow);
       UpdateMayHaveInterestingSymbol(properties, name);
@@ -2138,7 +2138,7 @@ void AccessorAssembler::HandleStoreFieldAndReturn(
       IsSetWord32<StoreHandler::IsInobjectBits>(handler_word);
   TNode<HeapObject> property_storage = Select<HeapObject>(
       is_inobject, [&]() { return holder; },
-      [&]() { return LoadFastProperties(holder); });
+      [&]() { return LoadFastProperties(holder, true); });
 
   TNode<UintPtrT> index =
       DecodeWordFromWord32<StoreHandler::FieldIndexBits>(handler_word);
@@ -2766,7 +2766,7 @@ void AccessorAssembler::GenericPropertyLoad(
     TVARIABLE(IntPtrT, var_name_index);
     Label dictionary_found(this, &var_name_index);
     TNode<PropertyDictionary> properties =
-        CAST(LoadSlowProperties(CAST(lookup_start_object)));
+        CAST(LoadSlowProperties(CAST(lookup_start_object), true));
     NameDictionaryLookup<PropertyDictionary>(properties, name,
                                              &dictionary_found, &var_name_index,
                                              &lookup_prototype_chain);
