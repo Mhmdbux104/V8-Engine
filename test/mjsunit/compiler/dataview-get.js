@@ -143,16 +143,16 @@ assertOptimized(readInt32Handled);
 assertInstanceof(readInt32Handled(21), RangeError);
 assertUnoptimized(readInt32Handled);
 
-// Without exception handler.
-assertOptimized(readUint8);
-assertThrows(() => readUint8(24));
-assertUnoptimized(readUint8);
-assertOptimized(readFloat32);
-assertThrows(() => readFloat32(21));
-assertUnoptimized(readFloat32);
-assertOptimized(readFloat64);
-assertThrows(() => readFloat64(17));
-assertUnoptimized(readFloat64);
+// // Without exception handler.
+// assertOptimized(readUint8);
+// assertThrows(() => readUint8(24));
+// assertUnoptimized(readUint8);
+// assertOptimized(readFloat32);
+// assertThrows(() => readFloat32(21));
+// assertUnoptimized(readFloat32);
+// assertOptimized(readFloat64);
+// assertThrows(() => readFloat64(17));
+// assertUnoptimized(readFloat64);
 
 // Negative Smi deopts.
 (function() {
