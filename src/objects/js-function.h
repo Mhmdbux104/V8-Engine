@@ -103,10 +103,9 @@ class JSFunction : public TorqueGeneratedJSFunction<
   // storing the CodePointerHandle (index into the code pointer table) of their
   // Code object. This removes one memory load from the function invocation code
   // path as we'd otherwise have to get the handle from the Code object first.
+  // TODO(code_pointer_sandboxing) remove.
   inline void set_cached_code_pointer_table_entry(Code code);
 #endif  // V8_CODE_POINTER_SANDBOXING
-
-  inline void RestoreCachedCodePointerTableEntryAfterSerialization();
 
   // [context]: The context for this function.
   inline Context context();

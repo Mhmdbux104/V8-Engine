@@ -20,7 +20,8 @@ enum WriteBarrierKind : uint8_t {
   kMapWriteBarrier,
   kPointerWriteBarrier,
   kEphemeronKeyWriteBarrier,
-  kFullWriteBarrier
+  kFullWriteBarrier,
+  kPointerTableWriteBarrier
 };
 
 inline size_t hash_value(WriteBarrierKind kind) {
@@ -41,6 +42,8 @@ inline std::ostream& operator<<(std::ostream& os, WriteBarrierKind kind) {
       return os << "EphemeronKeyWriteBarrier";
     case kFullWriteBarrier:
       return os << "FullWriteBarrier";
+    case kPointerTableWriteBarrier:
+      return os << "PointerTableWriteBarrier";
   }
   UNREACHABLE();
 }

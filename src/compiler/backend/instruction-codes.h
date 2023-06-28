@@ -43,6 +43,7 @@ enum class RecordWriteMode {
   kValueIsPointer,
   kValueIsEphemeronKey,
   kValueIsAny,
+  kValueIsPointerTableIndex,
 };
 
 inline RecordWriteMode WriteBarrierKindToRecordWriteMode(
@@ -56,6 +57,8 @@ inline RecordWriteMode WriteBarrierKindToRecordWriteMode(
       return RecordWriteMode::kValueIsEphemeronKey;
     case kFullWriteBarrier:
       return RecordWriteMode::kValueIsAny;
+    case kPointerTableWriteBarrier:
+      return RecordWriteMode::kValueIsPointerTableIndex;
     case kNoWriteBarrier:
     // Should not be passed as argument.
     default:
@@ -332,7 +335,7 @@ using AtomicStoreRecordWriteModeField =
     AtomicMemoryOrderField::Next<RecordWriteMode, 4>;
 
 // Write modes for writes with barrier.
-using RecordWriteModeField = FlagsConditionField::Next<RecordWriteMode, 2>;
+using RecordWriteModeField = FlagsConditionField::Next<RecordWriteMode, 3>;
 
 // LaneSizeField and AccessModeField are helper types to encode/decode a lane
 // size, an access mode, or both inside the overlapping MiscField.
