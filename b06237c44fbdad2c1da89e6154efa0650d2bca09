@@ -16,6 +16,23 @@
       "message": "PTALA, tsan crashes are rare for the test but it crashes in debug builds right away.",
       "revId": "b06237c44fbdad2c1da89e6154efa0650d2bca09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "898123ee_a87a449a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-06-28T07:41:00Z",
+      "side": 1,
+      "message": "LGTM, thank you!",
+      "revId": "b06237c44fbdad2c1da89e6154efa0650d2bca09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
