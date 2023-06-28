@@ -16,6 +16,23 @@
       "message": "+1 assuming nothing changed",
       "revId": "9237d4d4d4a7cfd6d837cbe8d2ff995564e4ad98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48cd636e_32b3c889",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-28T06:58:03Z",
+      "side": 1,
+      "message": "Removing from reviewers to clean out my list til this is ready.",
+      "revId": "9237d4d4d4a7cfd6d837cbe8d2ff995564e4ad98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
