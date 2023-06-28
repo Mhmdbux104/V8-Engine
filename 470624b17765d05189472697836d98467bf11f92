@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f09ed92_d9e0aef8",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-28T07:28:33Z",
+      "side": 1,
+      "message": "The synchronization is currently based on the usage pattern that writes only happen on the main thread, therefore:\n\n- writes take an exclusive lock\n- bg-thread reads take a shared lock\n- all other reads do not hold a lock\n\nThe more general writes-exclusive reads-shared approach is also possible but I\u0027d like to avoid the sync overhead for main-thread reads - these are sometimes on hot paths.",
+      "parentUuid": "981f7035_b929fa3b",
+      "revId": "470624b17765d05189472697836d98467bf11f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8031586c_d75a31d5",
         "filename": "src/debug/debug.cc",
         "patchSetId": 8
@@ -48,6 +66,24 @@
       "writtenOn": "2023-06-16T11:04:17Z",
       "side": 1,
       "message": "Nit: note that both Clean and Apply don\u0027t seem to allocate, so maybe allocation of handle is not necessary here.",
+      "revId": "470624b17765d05189472697836d98467bf11f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "945ed893_2c5c1d32",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1535,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-28T07:28:33Z",
+      "side": 1,
+      "message": "Some internal code needs the DebugInfo as a handle, e.g. https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/debug/debug.cc;l\u003d929;drc\u003db8143cf1dfd24842890fcd831c4f5d909bef4fc4. I\u0027d rather not refactor that as part of this change.",
+      "parentUuid": "8031586c_d75a31d5",
       "revId": "470624b17765d05189472697836d98467bf11f92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "906b3399_3d928c8a",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1716,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-28T07:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9258933a_4ebb4196",
+      "revId": "470624b17765d05189472697836d98467bf11f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d559c68_380c5144",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ad38d6_c1c2ceeb",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2197,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-28T07:28:33Z",
+      "side": 1,
+      "message": "Same as above, I\u0027d rather not refactor in this CL.",
+      "parentUuid": "5d559c68_380c5144",
+      "revId": "470624b17765d05189472697836d98467bf11f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6634e51d_526b2b65",
@@ -99,6 +171,30 @@
       "writtenOn": "2023-06-16T11:04:17Z",
       "side": 1,
       "message": "Mentioning `this isolate` here is a bit confusing because these SFIs are shared between all isolates in the cage.\nAlso, would the next Isolate that\u0027d be deserialized aftewards pick up the enumeration or would it produce IDs overlapping with these ones?",
+      "range": {
+        "startLine": 196,
+        "startChar": 65,
+        "endLine": 196,
+        "endChar": 77
+      },
+      "revId": "470624b17765d05189472697836d98467bf11f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9afce1e_ecdc18e7",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-28T07:28:33Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s a great catch. later isolates would\u0027ve indeed produced overlaps. Ugh.. I prefer the assign-ids-on-deserialize approach due to code caching, but we\u0027ll have to persist the initial available id for later isolates. I\u0027ll also add a sanity check at isolate Init.",
+      "parentUuid": "6634e51d_526b2b65",
       "range": {
         "startLine": 196,
         "startChar": 65,
