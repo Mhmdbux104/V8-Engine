@@ -70,6 +70,24 @@
       "parentUuid": "1b934c52_6dbcc8b0",
       "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffde72a3_df867010",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-06-28T11:46:04Z",
+      "side": 1,
+      "message": "endianness of the serializer and deserializer does match however the difference in value on BE causes this DCHECK to fail during `DeserializeReadOnlyRootsTable`:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/snapshot/snapshot-source-sink.h;l\u003d85\n \nThe call stack looks like this:\n```\n#2  SnapshotByteSource::GetInt \n#3  ReadOnlyHeapImageDeserializer::DeserializeReadOnlyRootsTable\n#4  ReadOnlyHeapImageDeserializer::DeserializeImpl\n#5  ReadOnlyHeapImageDeserializer::Deserialize\n#6  ReadOnlyDeserializer::DeserializeIntoIsolate\n#7  ReadOnlyHeap::DeserializeIntoIsolate\n#8  ReadOnlyHeap::SetUp\n#9  Isolate::Init                                                                                                                                           \n#10 Isolate::InitWithSnapshot\n```",
+      "parentUuid": "a8fcf7b7_a93b38c0",
+      "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
