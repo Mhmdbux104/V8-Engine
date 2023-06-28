@@ -482,6 +482,9 @@ class Serializer::ObjectSerializer : public ObjectVisitor {
   void VisitExternalPointer(HeapObject host, ExternalPointerSlot slot,
                             ExternalPointerTag tag) override;
 
+  void VisitCodePointerHandle(HeapObject host,
+                              CodePointerHandle handle) override;
+
   Isolate* isolate() { return isolate_; }
 
  private:

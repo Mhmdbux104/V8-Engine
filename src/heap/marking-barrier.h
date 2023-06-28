@@ -40,6 +40,7 @@ class MarkingBarrier {
   V8_EXPORT_PRIVATE static void PublishAll(Heap* heap);
 
   void Write(HeapObject host, HeapObjectSlot, HeapObject value);
+  void Write(HeapObject host, CodePointerSlot slot);
   void Write(InstructionStream host, RelocInfo*, HeapObject value);
   void Write(JSArrayBuffer host, ArrayBufferExtension*);
   void Write(DescriptorArray, int number_of_own_descriptors);

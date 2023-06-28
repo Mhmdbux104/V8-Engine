@@ -275,6 +275,35 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     BIND(&next);
   }
 
+  void PointerTableWriteBarrier(SaveFPRegsMode fp_mode) {
+    // Currently, only objects living in (local) old space are referenced
+    // through a pointer table indirection and we have DCHECKs in the CPP write
+    // barrier code to check that. This simplifies the write barrier code for
+    // these cases.
+    Label marking_is_on(this), next(this);
+    Branch(IsMarking(), &marking_is_on, &next);
+
+    BIND(&marking_is_on);
+
+    // For this barrier, the slot contains an index into a pointer table and not
+    // directly a pointer to a HeapObject.
+    TNode<IntPtrT> slot =
+        UncheckedParameter<IntPtrT>(WriteBarrierDescriptor::kSlotAddress);
+    TNode<IntPtrT> object = BitcastTaggedToWord(
+        UncheckedParameter<Object>(WriteBarrierDescriptor::kObject));
+
+    TNode<ExternalReference> function = ExternalConstant(
+        ExternalReference::
+            write_barrier_pointer_table_marking_from_code_function());
+    CallCFunctionWithCallerSavedRegisters(
+        function, MachineTypeOf<Int32T>::value, fp_mode,
+        std::make_pair(MachineTypeOf<IntPtrT>::value, object),
+        std::make_pair(MachineTypeOf<IntPtrT>::value, slot));
+    Goto(&next);
+
+    BIND(&next);
+  }
+
   void GenerationalOrSharedBarrierSlow(TNode<IntPtrT> slot, Label* next,
                                        SaveFPRegsMode fp_mode) {
     // When incremental marking is not on, the fast and out-of-line fast path of
@@ -520,13 +549,17 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
     IncrementalWriteBarrierMajor(slot, value, fp_mode, next);
   }
 
-  void GenerateRecordWrite(SaveFPRegsMode fp_mode) {
+  void GenerateRecordWrite(SaveFPRegsMode fp_mode, PointerType type) {
     if (V8_DISABLE_WRITE_BARRIERS_BOOL) {
       Return(TrueConstant());
       return;
     }
 
-    WriteBarrier(fp_mode);
+    if (type == PointerType::kThroughPointerTable) {
+      PointerTableWriteBarrier(fp_mode);
+    } else {
+      WriteBarrier(fp_mode);
+    }
     IncrementCounter(isolate()->counters()->write_barriers(), 1);
     Return(TrueConstant());
   }
@@ -557,11 +590,20 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
 };
 
 TF_BUILTIN(RecordWriteSaveFP, WriteBarrierCodeStubAssembler) {
-  GenerateRecordWrite(SaveFPRegsMode::kSave);
+  GenerateRecordWrite(SaveFPRegsMode::kSave, PointerType::kRegular);
 }
 
 TF_BUILTIN(RecordWriteIgnoreFP, WriteBarrierCodeStubAssembler) {
-  GenerateRecordWrite(SaveFPRegsMode::kIgnore);
+  GenerateRecordWrite(SaveFPRegsMode::kIgnore, PointerType::kRegular);
+}
+
+TF_BUILTIN(RecordWriteOfHandleSaveFP, WriteBarrierCodeStubAssembler) {
+  GenerateRecordWrite(SaveFPRegsMode::kSave, PointerType::kThroughPointerTable);
+}
+
+TF_BUILTIN(RecordWriteOfHandleIgnoreFP, WriteBarrierCodeStubAssembler) {
+  GenerateRecordWrite(SaveFPRegsMode::kIgnore,
+                      PointerType::kThroughPointerTable);
 }
 
 TF_BUILTIN(EphemeronKeyBarrierSaveFP, WriteBarrierCodeStubAssembler) {
@@ -1564,7 +1606,8 @@ TF_BUILTIN(InstantiateAsmJs, CodeStubAssembler) {
   // On failure, tail call back to regular JavaScript by re-calling the given
   // function which has been reset to the compile lazy builtin.
 
-  TNode<Code> code = LoadJSFunctionCode(function);
+  TNode<Code> code =
+      LoadCodeObjectPointerFromObject(function, JSFunction::kTmpCodeOffset);
   TailCallJSCode(code, context, function, new_target, arg_count);
 }
 
