@@ -1060,6 +1060,11 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
   void JumpCodeObject(Register code_object,
                       JumpMode jump_mode = JumpMode::kJump);
 
+  // Convenience functions to call/jmp to the code of a JSFunction object.
+  void CallJSFunction(Register function_object);
+  void JumpJSFunction(Register function_object,
+                      JumpMode jump_mode = JumpMode::kJump);
+
   // Generates an instruction sequence s.t. the return address points to the
   // instruction following the call.
   // The return address on the stack is used by frame iteration.
@@ -1571,7 +1576,18 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
 
   // Loads a field containing a code pointer and does the necessary decoding if
   // the sandbox is enabled.
-  void LoadCodePointerField(Register destination, MemOperand field_operand);
+  void LoadCodePointerField(const Register& destination,
+                            MemOperand field_operand);
+
+  // Loads a CodePointerHandle (a 32-bit index into the code pointer table) from
+  // the given heap location. Only available when the sandbox is enabled.
+  void LoadCodePointerHandle(const Register& destination,
+                             MemOperand field_operand);
+
+  // Stores a CodePointerhandle to the given heap location. Only available when
+  // the sandbox is enabled.
+  void StoreCodePointerHandle(MemOperand dst_field_operand,
+                              const Register& value);
 
   // Instruction set functions ------------------------------------------------
   // Logical macros.
