@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da979762_06bd53ab",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-28T08:47:27Z",
+      "side": 1,
+      "message": "post submit nit: can this ever return false if the slack tracking state matches?",
+      "range": {
+        "startLine": 1009,
+        "startChar": 4,
+        "endLine": 1009,
+        "endChar": 10
+      },
+      "revId": "7effdbf988a7d18f4cbe9dece94929ff76eae600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
