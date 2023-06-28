@@ -151,6 +151,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37405098_636a982f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 3075,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-28T06:56:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ef745fc5_81bbcb2a",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c71ffab_65d2ccd3",
@@ -269,6 +287,24 @@
       "side": 1,
       "message": "If you mean we can get rid of `V8_ENABLE_WEBASSEMBLY` pragma guarding here, I\u0027m afraid not. `SwitchToTheCentralStackIfNeeded` and `SwitchFromTheCentralStackIfNeeded` use Wasm specific definitions so I made them available only in `V8_ENABLE_WEBASSEMBLY` mode. Otherwise wasm specific stuff inside `SwitchToTheCentralStackIfNeeded` should be guarded with `V8_ENABLE_WEBASSEMBLY`, but I don\u0027t see how it makes code cleaner.",
       "parentUuid": "52ff183f_bb314a72",
+      "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd5732eb_28872d4d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 4685,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-28T06:56:08Z",
+      "side": 1,
+      "message": "Hmm I don\u0027t remember what I meant. Maybe I was looking at another PS? Anyways, this is fine :)",
+      "parentUuid": "d04d541d_aed62451",
       "revId": "b8a81a466d8e3090da5df29cab0ded4bb42e93ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

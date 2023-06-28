@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a8a7cc1_c08d4e0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-28T06:56:08Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "4127db2248588bb9f5ef92b1af9c229bd911d6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9e37643_eec392cd",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 3064,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-28T06:56:08Z",
+      "side": 1,
+      "message": "nit: I would just inline this at the use site.",
+      "revId": "4127db2248588bb9f5ef92b1af9c229bd911d6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fec8b559_72f1c901",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 4536,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-28T06:56:08Z",
+      "side": 1,
+      "message": "naming nit: kFoo is used for constants, suggestion: `r12_stack_slot_index`, also below.",
+      "revId": "4127db2248588bb9f5ef92b1af9c229bd911d6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fda4a93c_053332fd",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-28T06:56:08Z",
+      "side": 1,
+      "message": "Please add `DisallowGarbageCollection no_gc;`",
+      "revId": "4127db2248588bb9f5ef92b1af9c229bd911d6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
