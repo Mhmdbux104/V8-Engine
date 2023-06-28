@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a84ab310_5b936770",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2769,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-28T10:24:52Z",
+      "side": 1,
+      "message": "This is a GenericPropertyLoad, it must be able to handle all kinds of dictionary objects: {non-empty dictionary, empty dictionary} x {without identity hash, with identity hash}, so definitely `false`.",
+      "range": {
+        "startLine": 2769,
+        "startChar": 57,
+        "endLine": 2769,
+        "endChar": 64
+      },
+      "revId": "ad536541f81ffb4c4ec9b0c84d544bce5614e778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4f06b1d_b92000d2",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-28T10:24:52Z",
+      "side": 1,
+      "message": "Ditto: generic dictionary store path, so definitely `false`.",
+      "revId": "ad536541f81ffb4c4ec9b0c84d544bce5614e778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
