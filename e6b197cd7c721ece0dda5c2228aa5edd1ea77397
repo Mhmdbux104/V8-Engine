@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e3979ea_8ecfbffc",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-28T17:59:29Z",
+      "side": 0,
+      "message": "Rename to be consistent with `SpillRange`.",
+      "revId": "e6b197cd7c721ece0dda5c2228aa5edd1ea77397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e57ed27d_c46d2ffe",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-28T17:59:29Z",
+      "side": 0,
+      "message": "Both overloads were only used within the class implementation, so no need to have those public accessors.",
+      "revId": "e6b197cd7c721ece0dda5c2228aa5edd1ea77397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e5e2fc2_7bc7ad1b",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1377,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-28T17:59:29Z",
+      "side": 0,
+      "message": "Rename to be consistent with `LiveRangeBundle`.",
+      "revId": "e6b197cd7c721ece0dda5c2228aa5edd1ea77397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

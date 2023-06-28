@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "074d3a4b_1b50d8d3",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-28T17:59:29Z",
+      "side": 1,
+      "message": "We already had two instances of printing intervals, so extracted that to here.",
+      "revId": "78e028059f50d9b7c3ab28c60066d7136e652d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
