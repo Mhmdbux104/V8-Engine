@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a0c4b12_d25cf5b2",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-28T05:23:50Z",
+      "side": 1,
+      "message": "Leftover? But IMO this makes sense as a comment :)",
+      "revId": "2a8eb302285667a4fccd3bcc91c3073c607f1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
