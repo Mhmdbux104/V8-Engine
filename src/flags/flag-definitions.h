@@ -2151,7 +2151,7 @@ DEFINE_BOOL(target_is_simulator, false,
             "simulator and it can generate simulator-specific instructions. "
             "(mksnapshot only)")
 DEFINE_STRING(turbo_profiling_input, nullptr,
-              "Path of the input file containing basic block counters for "
+              "Path of the input file containing basic information for "
               "builtins. (mksnapshot only)")
 DEFINE_STRING(turbo_log_builtins_count_input, nullptr,
               "Path of the input file containing basic block counters for "
