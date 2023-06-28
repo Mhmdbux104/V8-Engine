@@ -46,6 +46,30 @@
       },
       "revId": "a4d6df88ba1f65d7666a7bb0185cf6597e3c89df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c72cc28f_31200cb4",
+        "filename": "src/compiler/decompression-optimizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-06-28T08:32:52Z",
+      "side": 1,
+      "message": "Ping.\n\nWord32Or/Word32And can automatically zero extend the result. So at least the assembly code doesn\u0027t have explicit zero extension.",
+      "parentUuid": "451f2496_2bfbe5d3",
+      "range": {
+        "startLine": 331,
+        "startChar": 48,
+        "endLine": 331,
+        "endChar": 68
+      },
+      "revId": "a4d6df88ba1f65d7666a7bb0185cf6597e3c89df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
