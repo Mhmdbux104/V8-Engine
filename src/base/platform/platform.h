@@ -607,11 +607,11 @@ class V8_BASE_EXPORT Thread {
 };
 
 // TODO(v8:10354): Make use of the stack utilities here in V8.
-class V8_BASE_EXPORT Stack {
+class Stack {
  public:
   // Convenience wrapper to use stack slots as unsigned values or void*
   // pointers.
-  struct StackSlot {
+  struct V8_BASE_EXPORT StackSlot {
     // NOLINTNEXTLINE
     StackSlot(void* value) : value(reinterpret_cast<uintptr_t>(value)) {}
     StackSlot(uintptr_t value) : value(value) {}  // NOLINT
@@ -624,18 +624,29 @@ class V8_BASE_EXPORT Stack {
   };
 
   // Gets the start of the stack of the current thread.
-  static StackSlot GetStackStart();
+  template <bool check_with_obtained = true>
+  V8_BASE_EXPORT static StackSlot GetStackStart() {
+    if constexpr (check_with_obtained) {
+      DCHECK_IMPLIES(thread_stack_start_,
+                     thread_stack_start_ == ObtainCurrentThreadStackStart());
+    }
+
+    if (!thread_stack_start_) {
+      thread_stack_start_ = ObtainCurrentThreadStackStart();
+    }
+    return thread_stack_start_;
+  }
 
   // Returns the current stack top. Works correctly with ASAN and SafeStack.
   //
   // GetCurrentStackPosition() should not be inlined, because it works on stack
   // frames if it were inlined into a function with a huge stack frame it would
   // return an address significantly above the actual current stack position.
-  static V8_NOINLINE StackSlot GetCurrentStackPosition();
+  V8_BASE_EXPORT static V8_NOINLINE StackSlot GetCurrentStackPosition();
 
   // Same as `GetCurrentStackPosition()` with the difference that it is always
   // inlined and thus always returns the current frame's stack top.
-  static V8_INLINE StackSlot GetCurrentFrameAddress() {
+  V8_BASE_EXPORT static V8_INLINE StackSlot GetCurrentFrameAddress() {
 #if V8_CC_MSVC
     return _AddressOfReturnAddress();
 #else
@@ -645,7 +656,7 @@ class V8_BASE_EXPORT Stack {
 
   // Returns the real stack frame if slot is part of a fake frame, and slot
   // otherwise.
-  static StackSlot GetRealStackAddressForSlot(StackSlot slot) {
+  V8_BASE_EXPORT static StackSlot GetRealStackAddressForSlot(StackSlot slot) {
 #ifdef V8_USE_ADDRESS_SANITIZER
     // ASAN fetches the real stack deeper in the __asan_addr_is_in_fake_stack()
     // call (precisely, deeper in __asan_stack_malloc_()), which results in a
@@ -663,7 +674,10 @@ class V8_BASE_EXPORT Stack {
 
  private:
   // Returns the current thread stack start pointer.
-  static Stack::StackSlot ObtainCurrentThreadStackStart();
+  V8_BASE_EXPORT static Stack::StackSlot ObtainCurrentThreadStackStart();
+
+  // A pointer to current thread's stack beginning.
+  static thread_local void* thread_stack_start_;
 };
 
 #if V8_HAS_PTHREAD_JIT_WRITE_PROTECT
