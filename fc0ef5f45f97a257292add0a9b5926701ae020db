@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a08410c1_dc37303a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-28T10:45:32Z",
+      "side": 1,
+      "message": "PTAL, modulo bot redness (which is coming from the parent CL afaict)",
+      "revId": "fc0ef5f45f97a257292add0a9b5926701ae020db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
