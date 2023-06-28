@@ -6,7 +6,7 @@
 
 d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
 
-// Add a {loadN} and {storeN} method for memory N.
+// Add a {loadN} and {storeN} function for memory N.
 function addLoadAndStoreFunctions(builder, mem_index) {
   builder.addFunction('load' + mem_index, kSig_i_i)
       .addBody([kExprLocalGet, 0, kExprI32LoadMem, 0x40, mem_index, 0])
@@ -18,13 +18,25 @@ function addLoadAndStoreFunctions(builder, mem_index) {
       .exportFunc();
 }
 
-// Add a {growN} and {sizeN} method for memory N.
+// Add a {growN} and {sizeN} function for memory N.
 function addGrowAndSizeFunctions(builder, mem_index) {
   builder.addFunction('grow' + mem_index, kSig_i_i)
       .addBody([kExprLocalGet, 0, kExprMemoryGrow, mem_index])
       .exportFunc();
   builder.addFunction('size' + mem_index, kSig_i_v)
       .addBody([kExprMemorySize, mem_index])
+      .exportFunc();
+}
+
+// Add a {initN_M} function for memory N and data segment M.
+function addMemoryInitFunction(builder, data_segment, mem_index) {
+  builder.addFunction('init' + mem_index + '_' + data_segment, kSig_v_iii)
+      .addBody([
+        kExprLocalGet, 0,  // dst
+        kExprLocalGet, 1,  // offset
+        kExprLocalGet, 2,  // size
+        kNumericPrefix, kExprMemoryInit, data_segment, mem_index
+      ])
       .exportFunc();
 }
 
@@ -131,6 +143,16 @@ function testTwoMemories(instance, mem0_size, mem1_size) {
   assertEquals(49, mem1[11]);
 })();
 
+function assertMemoryEquals(expected, memory) {
+  assertInstanceof(memory, WebAssembly.Memory);
+  assertInstanceof(expected, Uint8Array);
+  const buf = new Uint8Array(memory.buffer);
+  // For better output, check the first 50 bytes separately first.
+  assertEquals(expected.slice(0, 50), buf.slice(0, 50));
+  // Now also check the full memory content.
+  assertEquals(expected, buf);
+}
+
 (function testMultiMemoryDataSegments() {
   print(arguments.callee.name);
   var builder = new WasmModuleBuilder();
@@ -151,14 +173,8 @@ function testTwoMemories(instance, mem0_size, mem1_size) {
   const expected_memory1 = new Uint8Array(kPageSize);
   expected_memory1.set([7, 7], mem1_offset);
 
-  const mem0 = new Uint8Array(instance.exports.mem0.buffer);
-  const mem1 = new Uint8Array(instance.exports.mem1.buffer);
-  // For better output, check the first 50 bytes separately first.
-  assertEquals(expected_memory0.slice(0, 50), mem0.slice(0, 50));
-  assertEquals(expected_memory1.slice(0, 50), mem1.slice(0, 50));
-  // Now also check the full memory content.
-  assertEquals(expected_memory0, mem0);
-  assertEquals(expected_memory1, mem1);
+  assertMemoryEquals(expected_memory0, instance.exports.mem0);
+  assertMemoryEquals(expected_memory1, instance.exports.mem1);
 })();
 
 (function testMultiMemoryDataSegmentsOutOfBounds() {
@@ -186,6 +202,46 @@ function testTwoMemories(instance, mem0_size, mem1_size) {
           () => builder.instantiate(), WebAssembly.RuntimeError, expected_msg);
     }
   }
+})();
+
+(function testMultiMemoryInit() {
+  print(arguments.callee.name);
+  var builder = new WasmModuleBuilder();
+  builder.addMemory(1, 1);
+  builder.addMemory(1, 1);
+  const mem0_offset = 11;
+  const mem1_offset = 23;
+  builder.addPassiveDataSegment([5, 4, 3]);
+  builder.addPassiveDataSegment([11, 10, 9, 8, 7]);
+  builder.exportMemoryAs('mem0', 0);
+  builder.exportMemoryAs('mem1', 1);
+  // Initialize memory 1 from data segment 0 and vice versa.
+  addMemoryInitFunction(builder, 0, 1);
+  addMemoryInitFunction(builder, 1, 0);
+
+  const instance = builder.instantiate();
+  const expected_memory0 = new Uint8Array(kPageSize);
+  const expected_memory1 = new Uint8Array(kPageSize);
+
+  assertMemoryEquals(expected_memory0, instance.exports.mem0);
+  assertMemoryEquals(expected_memory1, instance.exports.mem1);
+
+  instance.exports.init0_1(3, 1, 3);
+  expected_memory0.set([10, 9, 8], 3);
+  assertMemoryEquals(expected_memory0, instance.exports.mem0);
+  assertMemoryEquals(expected_memory1, instance.exports.mem1);
+
+  instance.exports.init1_0(17, 0, 2);
+  expected_memory1.set([5, 4], 17);
+  assertMemoryEquals(expected_memory0, instance.exports.mem0);
+  assertMemoryEquals(expected_memory1, instance.exports.mem1);
+
+  assertThrows(
+      () => instance.exports.init0_1(0, 5, 1), WebAssembly.RuntimeError,
+      'memory access out of bounds');
+  assertThrows(
+      () => instance.exports.init1_0(0, 3, 1), WebAssembly.RuntimeError,
+      'memory access out of bounds');
 })();
 
 (function testGrowMultipleMemories() {

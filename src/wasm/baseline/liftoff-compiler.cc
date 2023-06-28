@@ -5459,8 +5459,9 @@ class LiftoffCompiler {
     return reg.low();
   }
 
-  void MemoryInit(FullDecoder* decoder, const MemoryInitImmediate& imm,
-                  const Value&, const Value&, const Value&) {
+  void MemoryInit(FullDecoder* decoder, const WasmMemory* memory,
+                  const MemoryInitImmediate& imm, const Value&, const Value&,
+                  const Value&) {
     Register mem_offsets_high_word = no_reg;
     LiftoffRegList pinned;
     LiftoffRegister size = pinned.set(__ PopToRegister(pinned));
@@ -5487,14 +5488,18 @@ class LiftoffCompiler {
       pinned.clear(mem_offsets_high_word);
     }
 
+    LiftoffRegister memory_index =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+    __ LoadConstant(memory_index, WasmValue(memory->index));
+
     LiftoffRegister segment_index =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     __ LoadConstant(segment_index, WasmValue(imm.data_segment.index));
 
-    auto sig = MakeSig::Returns(kI32).Params(kIntPtrKind, kIntPtrKind, kI32,
-                                             kI32, kI32);
-    LiftoffRegister args[] = {LiftoffRegister(instance), dst, src,
-                              segment_index, size};
+    auto sig = MakeSig::Returns(kI32).Params(kIntPtrKind, kI32, kIntPtrKind,
+                                             kI32, kI32, kI32);
+    LiftoffRegister args[] = {
+        LiftoffRegister{instance}, memory_index, dst, src, segment_index, size};
     // We don't need the instance anymore after the call. We can use the
     // register for the result.
     LiftoffRegister result(instance);
