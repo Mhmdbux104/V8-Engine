@@ -37,10 +37,20 @@ class CallOrConstructBuiltinsAssembler : public CodeStubAssembler {
                     base::Optional<TNode<Object>> = base::nullopt);
 
   enum class CallFunctionTemplateMode : uint8_t {
+    // This version is for calling for using from ICs system, it does access
+    // checks and receiver compatibility checks, uses CallApiCallbackGeneric
+    // for calling Api function in order to support side-effects checking and
+    // make the Api function show up in the stack trace in case of exception.
+    kGeneric,
+
+    // These versions are used for generating calls from optimized code with
+    // respective checks and use CallApiCallbackOptimized for calling Api
+    // function.
     kCheckAccess,
     kCheckCompatibleReceiver,
     kCheckAccessAndCompatibleReceiver,
   };
+  constexpr static bool IsAccessCheckRequired(CallFunctionTemplateMode mode);
 
   void CallFunctionTemplate(CallFunctionTemplateMode mode,
                             TNode<FunctionTemplateInfo> function_template_info,
