@@ -135,6 +135,16 @@ class MemoryChunk : public BasicMemoryChunk {
   // Not safe to be called concurrently.
   void ReleaseTypedSlotSet(RememberedSetType type);
 
+  template <RememberedSetType type>
+  SlotSet* ExtractSlotSet() {
+    return std::exchange(slot_set_[type], nullptr);
+  }
+
+  template <RememberedSetType type>
+  TypedSlotSet* ExtractTypedSlotSet() {
+    return std::exchange(typed_slot_set_[type], nullptr);
+  }
+
   int FreeListsLength();
 
   // Approximate amount of physical memory committed for this chunk.
@@ -245,6 +255,16 @@ class MemoryChunk : public BasicMemoryChunk {
       return;
     }
     slot_set_[type] = slot_set;
+  }
+
+  template <RememberedSetType type, AccessMode access_mode = AccessMode::ATOMIC>
+  void set_typed_slot_set(TypedSlotSet* typed_slot_set) {
+    if (access_mode == AccessMode::ATOMIC) {
+      base::AsAtomicPointer::Release_Store(&typed_slot_set_[type],
+                                           typed_slot_set);
+      return;
+    }
+    typed_slot_set_[type] = typed_slot_set;
   }
 
   // A single slot set for small pages (of size kPageSize) or an array of slot
