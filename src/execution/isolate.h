@@ -1593,6 +1593,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   bool* force_slow_path_address() { return &force_slow_path_; }
 
   bool jitless() const { return jitless_; }
+  bool initialized() const { return initialized_; }
 
   base::RandomNumberGenerator* random_number_generator();
 
