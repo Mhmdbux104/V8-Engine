@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea5c3bc_3e07150b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-29T09:18:35Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "6bf4ab19fba4a3b25ee53b58aa83b27c367e220d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55355025_42a280a5",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-29T09:18:35Z",
+      "side": 1,
+      "message": "IIUC, the multi-cage mode is not compatible with shared heap at all. We should probably disable this feature completely for this configuration.",
+      "revId": "6bf4ab19fba4a3b25ee53b58aa83b27c367e220d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
