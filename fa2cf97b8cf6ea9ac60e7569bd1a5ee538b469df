@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fac0bc1_a7acb4a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-29T09:39:36Z",
+      "side": 1,
+      "message": "Marking resolved.",
+      "parentUuid": "af37a5ac_0daa2c06",
+      "revId": "fa2cf97b8cf6ea9ac60e7569bd1a5ee538b469df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c8c4d4c_d6396aa2",
@@ -84,6 +102,24 @@
       "writtenOn": "2023-06-29T09:16:44Z",
       "side": 1,
       "message": "I think it\u0027s a good idea to use the `NotifyOldGenerationExpansion` method, as it unifies allocation a bit more. But right now `NotifyOldGenerationExpansion` invokes `NotifyPossibleGarbage` which we assume to be on the main thread. Updating the state in there probably races. I guess we could e.g. pass the LocalHeap to NotifyOldGenerationExpansion and only invoke it for the main thread?",
+      "revId": "fa2cf97b8cf6ea9ac60e7569bd1a5ee538b469df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e9cc68_e330d479",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-29T09:39:36Z",
+      "side": 1,
+      "message": "I added a `NotifyOldGenerationExpansionBackground` for consistency with the other method names, and make `NotifyOldGenerationExpansion` call it -- this should make it easy enough to unify in the future, when the callers are unified.",
+      "parentUuid": "6c8c4d4c_d6396aa2",
       "revId": "fa2cf97b8cf6ea9ac60e7569bd1a5ee538b469df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
