@@ -196,6 +196,24 @@
       "parentUuid": "24c2cc72_2690710d",
       "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e10405f_a3d4f9d6",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-06-29T12:37:08Z",
+      "side": 1,
+      "message": "Right so the way I understand it the right 2 bits are used to encode the size of the data in bytes and now it could potentially overwrite `page_index` on both BE and LE? if true then are you planning to refactor this section?",
+      "parentUuid": "fe21d861_c06e192e",
+      "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
