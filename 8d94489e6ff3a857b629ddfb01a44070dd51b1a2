@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fbeab36_17f7b1a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-29T10:29:31Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "8d94489e6ff3a857b629ddfb01a44070dd51b1a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3083513_4d69f680",
@@ -14,6 +31,24 @@
       "writtenOn": "2023-06-29T05:47:32Z",
       "side": 1,
       "message": "The properties here seems to be `FixedArray`. Casting this to `PropertyArray` will incur debug check failure.",
+      "revId": "8d94489e6ff3a857b629ddfb01a44070dd51b1a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d91afef6_edd2c67c",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-29T10:29:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b3083513_4d69f680",
       "revId": "8d94489e6ff3a857b629ddfb01a44070dd51b1a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
