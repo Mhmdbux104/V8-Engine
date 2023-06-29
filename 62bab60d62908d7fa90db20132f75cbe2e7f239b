@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a1bb38d_685787ff",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-06-29T05:47:32Z",
+      "side": 1,
+      "message": "boilerplate\u0027s property array is `FixedArray` rather than `PropertyArray`. Please see the comments above.",
+      "parentUuid": "c11b3520_99463592",
+      "range": {
+        "startLine": 1954,
+        "startChar": 46,
+        "endLine": 1954,
+        "endChar": 61
+      },
+      "revId": "62bab60d62908d7fa90db20132f75cbe2e7f239b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23b57980_2b471c81",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 1
@@ -196,6 +220,24 @@
       "side": 1,
       "message": "You know, now I\u0027m less sure about dictionary properties. The reason is that the fact that one object with certain slow-mode map has a property and doesn\u0027t have an identity hash doesn\u0027t give us any guarantees about other objects with the same map - another object might have no properties but have an identity hash. \n\nIn order to remove this Smi check we\u0027d need to ensure that we never take this path: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-objects.cc;l\u003d780?q\u003dSetHashAndUpdateProperties\u0026ss\u003dchromium\n\nwhich means that we must never allocate two slow-mode objects with the same map with empty dictionary. This looks error prone to me while the benefits are not so clear. We\u0027ll need to add respective checks regarding this and so on...\nLet\u0027s not do this part in this CL and give this idea another thorough thought.",
       "parentUuid": "e81a93af_9f251f65",
+      "revId": "62bab60d62908d7fa90db20132f75cbe2e7f239b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "661a43eb_13bcb11a",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-06-29T05:47:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4a29e16_8f4f4017",
       "revId": "62bab60d62908d7fa90db20132f75cbe2e7f239b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
