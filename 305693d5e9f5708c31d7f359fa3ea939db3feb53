@@ -34,6 +34,24 @@
       "parentUuid": "fbf95f04_9159bdca",
       "revId": "305693d5e9f5708c31d7f359fa3ea939db3feb53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a3af587_975f8b08",
+        "filename": "src/base/virtual-address-space.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-06-29T11:50:13Z",
+      "side": 1,
+      "message": "I now added DCHECKs into the Space destructor that assert this, is that roughly what you had in mind?",
+      "parentUuid": "8cb1b878_a58ec7c9",
+      "revId": "305693d5e9f5708c31d7f359fa3ea939db3feb53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
