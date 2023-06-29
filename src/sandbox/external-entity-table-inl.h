@@ -109,8 +109,28 @@ void ExternalEntityTable<Entry, size>::InitializeTable() {
 template <typename Entry, size_t size>
 void ExternalEntityTable<Entry, size>::TearDownTable() {
   DCHECK(is_initialized());
+
+  // Deallocate the (read-only) first segment.
+  vas_->FreePages(vas_->base(), kSegmentSize);
+
   base_ = nullptr;
   vas_.reset();
+}
+
+template <typename Entry, size_t size>
+void ExternalEntityTable<Entry, size>::InitializeSpace(Space* space) {
+#ifdef DEBUG
+  DCHECK_EQ(space->owning_table_, nullptr);
+  space->owning_table_ = this;
+#endif
+}
+
+template <typename Entry, size_t size>
+void ExternalEntityTable<Entry, size>::TearDownSpace(Space* space) {
+  for (auto segment : space->segments_) {
+    FreeTableSegment(segment);
+  }
+  space->segments_.clear();
 }
 
 template <typename Entry, size_t size>
