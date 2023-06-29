@@ -16,6 +16,40 @@
       "message": "+Omer for minor_mc failures",
       "revId": "fa2cf97b8cf6ea9ac60e7569bd1a5ee538b469df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f29975_27217e61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-06-29T09:16:44Z",
+      "side": 1,
+      "message": "Cool!\n\nAFAIU there should be no more kCode allocation in HeapAllocator::AllocateRaw. Can you check whether this is indeed the case and remove that code if possible?",
+      "revId": "fa2cf97b8cf6ea9ac60e7569bd1a5ee538b469df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c8c4d4c_d6396aa2",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-06-29T09:16:44Z",
+      "side": 1,
+      "message": "I think it\u0027s a good idea to use the `NotifyOldGenerationExpansion` method, as it unifies allocation a bit more. But right now `NotifyOldGenerationExpansion` invokes `NotifyPossibleGarbage` which we assume to be on the main thread. Updating the state in there probably races. I guess we could e.g. pass the LocalHeap to NotifyOldGenerationExpansion and only invoke it for the main thread?",
+      "revId": "fa2cf97b8cf6ea9ac60e7569bd1a5ee538b469df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
