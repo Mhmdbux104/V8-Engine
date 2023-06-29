@@ -182,6 +182,30 @@
       },
       "revId": "e1778943ab9e41e0510038000ea0750146f1cd00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1309c023_dbe07584",
+        "filename": "src/base/platform/platform.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-29T07:44:00Z",
+      "side": 1,
+      "message": "Would it make sense for HandleHelper to cache the stack start so we don\u0027t need to call GetStackStart at all?",
+      "parentUuid": "93ad6336_89b0dfb4",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "e1778943ab9e41e0510038000ea0750146f1cd00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
