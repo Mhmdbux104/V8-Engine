@@ -13,6 +13,7 @@
 #include "src/compiler/turboshaft/graph.h"
 #include "src/compiler/turboshaft/operations.h"
 #include "src/compiler/turboshaft/representations.h"
+#include "src/compiler/turboshaft/required-optimization-reducer.h"
 #include "src/compiler/turboshaft/snapshot-table.h"
 #include "src/zone/zone-containers.h"
 
@@ -56,6 +57,10 @@ class VariableReducer : public Next {
 
  public:
   TURBOSHAFT_REDUCER_BOILERPLATE()
+  // Phis with constant inputs introduced by `VariableReducer` need to be
+  // eliminated.
+  static_assert(
+      reducer_list_contains<ReducerList, RequiredOptimizationReducer>::value);
 
   void Bind(Block* new_block) {
     Next::Bind(new_block);
