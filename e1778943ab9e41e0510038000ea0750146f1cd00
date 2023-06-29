@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bab79776_6aa8d3d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-29T07:31:32Z",
+      "side": 1,
+      "message": "See my reply to the other comment.",
+      "parentUuid": "e6ea96de_482eee0d",
+      "range": {
+        "startLine": 13,
+        "startChar": 39,
+        "endLine": 13,
+        "endChar": 68
+      },
+      "revId": "e1778943ab9e41e0510038000ea0750146f1cd00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f237facf_cd6cdded",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-29T07:11:57Z",
       "side": 1,
       "message": "Can we instead replace either this DCHECK or the one from crrev.com/c/4632878 with a SLOW_DCHECK?",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "e1778943ab9e41e0510038000ea0750146f1cd00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab95bf32_b98aa09a",
+        "filename": "src/base/platform/platform.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-29T07:31:32Z",
+      "side": 1,
+      "message": "There are two problems with this.\n\n1. The CSS bot runs with `v8_enable_slow_dchecks \u003d true`, so it wouldn\u0027t solve the problem. If this check is not overridden at direct handle allocation, all configurations with direct handles and slow DCHECKs will soon be unusable.\n\n2. A `SLOW_DCHECK` requires access to `v8::internal::v8_flags` and we don\u0027t have that here, in `src/base/platform`.\n\nI can change the `DCHECK` at [1] with a `SLOW_DCHECK` (even though the real cause is here) but we still need the bool parameter to override it entirely.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/api/api.cc;drc\u003d67c43021e1a6d2481161c216b82ba1f573887e9d;l\u003d964",
+      "parentUuid": "a152b8de_15ca7fc2",
       "range": {
         "startLine": 20,
         "startChar": 4,
