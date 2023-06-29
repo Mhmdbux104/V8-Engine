@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dff8f87_25098701",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-06-29T14:58:02Z",
+      "side": 1,
+      "message": "ptal,\n\nthis is my new attempt at what failed miserably in https://chromium-review.googlesource.com/c/v8/v8/+/4637284. Apparently messing with the inlinees budget is actually harmful. Instead this CL just introduces the minimally required interrupt check that TF does too.",
+      "revId": "cfd4d7ca93b250c4b001ad52f2d752759aa7cd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
