@@ -178,6 +178,24 @@
       "parentUuid": "24c2cc72_2690710d",
       "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe21d861_c06e192e",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-29T11:51:01Z",
+      "side": 1,
+      "message": "I meant that the `integer \u003c (1\u003c\u003c30)` invariant obviously doesn\u0027t hold given an arbitrary uint32_t so using it for EncodedTagged_t is invalid and we should use something else.",
+      "parentUuid": "24c2cc72_2690710d",
+      "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
