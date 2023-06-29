@@ -93,6 +93,30 @@
       },
       "revId": "9647c12de7d51078f48c101f5d9ac1bb05cf78d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f75884df_e50f7843",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-29T10:34:10Z",
+      "side": 1,
+      "message": "Not sure... no real time to debug this much at this point. It might come from some hidden interaction in https://source.chromium.org/chromium/chromium/src/+/main:v8/tools/testrunner/local/testsuite.py;l\u003d272 and below?\n\nFirst we list tests only for a rough initial estimate. Then later we run the generator twice, once for slow and once for faster tests. To calculate what\u0027s slow and what\u0027s fast, the status file is initialized. Maybe some of that is somehow missing if the tests are just buffered in the first round?",
+      "parentUuid": "a6a797a8_8ed2d0d9",
+      "range": {
+        "startLine": 92,
+        "startChar": 31,
+        "endLine": 92,
+        "endChar": 64
+      },
+      "revId": "9647c12de7d51078f48c101f5d9ac1bb05cf78d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
