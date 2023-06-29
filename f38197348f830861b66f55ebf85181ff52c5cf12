@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ffb0f50_dccd94bc",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1512,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2023-06-29T15:11:56Z",
+      "side": 1,
+      "message": "The three functions above are only called from `Verify`, so put them also behind `ifdef`.",
+      "revId": "f38197348f830861b66f55ebf85181ff52c5cf12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
