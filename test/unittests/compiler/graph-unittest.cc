@@ -22,13 +22,8 @@ GraphTest::GraphTest(int num_parameters)
       current_broker_(&broker_),
       source_positions_(&graph_),
       node_origins_(&graph_) {
-  // PersistentHandlesScope currently requires an active handle before it can
-  // be opened and they can't be nested.
-  // TODO(v8:13897): Remove once PersistentHandlesScopes can be opened
-  // uncontionally.
+  // PersistentHandlesScope currently can't be nested.
   if (!PersistentHandlesScope::IsActive(isolate())) {
-    Handle<Object> dummy(ReadOnlyRoots(isolate()->heap()).empty_string(),
-                         isolate());
     persistent_scope_ = std::make_unique<PersistentHandlesScope>(isolate());
   }
   graph()->SetStart(graph()->NewNode(common()->Start(num_parameters)));
@@ -56,26 +51,21 @@ Node* GraphTest::Float32Constant(float value) {
   return graph()->NewNode(common()->Float32Constant(value));
 }
 
-
 Node* GraphTest::Float64Constant(double value) {
   return graph()->NewNode(common()->Float64Constant(value));
 }
-
 
 Node* GraphTest::Int32Constant(int32_t value) {
   return graph()->NewNode(common()->Int32Constant(value));
 }
 
-
 Node* GraphTest::Int64Constant(int64_t value) {
   return graph()->NewNode(common()->Int64Constant(value));
 }
 
-
 Node* GraphTest::NumberConstant(double value) {
   return graph()->NewNode(common()->NumberConstant(value));
 }
-
 
 Node* GraphTest::HeapConstant(const Handle<HeapObject>& value) {
   Node* node = graph()->NewNode(common()->HeapConstant(value));
@@ -84,21 +74,17 @@ Node* GraphTest::HeapConstant(const Handle<HeapObject>& value) {
   return node;
 }
 
-
 Node* GraphTest::FalseConstant() {
   return HeapConstant(factory()->false_value());
 }
-
 
 Node* GraphTest::TrueConstant() {
   return HeapConstant(factory()->true_value());
 }
 
-
 Node* GraphTest::UndefinedConstant() {
   return HeapConstant(factory()->undefined_value());
 }
-
 
 Node* GraphTest::EmptyFrameState() {
   Node* state_values =
@@ -114,11 +100,9 @@ Node* GraphTest::EmptyFrameState() {
       UndefinedConstant(), graph()->start());
 }
 
-
 Matcher<Node*> GraphTest::IsFalseConstant() {
   return IsHeapConstant(factory()->false_value());
 }
-
 
 Matcher<Node*> GraphTest::IsTrueConstant() {
   return IsHeapConstant(factory()->true_value());
@@ -142,7 +126,6 @@ namespace graph_unittest {
 
 const Operator kDummyOperator(0, Operator::kNoProperties, "Dummy", 0, 0, 0, 1,
                               0, 0);
-
 
 TEST_F(GraphTest, NewNode) {
   Node* n0 = graph()->NewNode(&kDummyOperator);

@@ -53,13 +53,8 @@ class Types {
     PROPER_BITSET_TYPE_LIST(DECLARE_TYPE)
 #undef DECLARE_TYPE
 
-    // PersistentHandlesScope currently requires an active handle before it can
-    // be opened and they can't be nested.
-    // TODO(v8:13897): Remove once PersistentHandlesScopes can be opened
-    // uncontionally.
+    // PersistentHandlesScope currently can't be nested.
     if (!PersistentHandlesScope::IsActive(isolate)) {
-      Handle<i::Object> dummy(ReadOnlyRoots(isolate->heap()).empty_string(),
-                              isolate);
       persistent_scope_ = std::make_unique<PersistentHandlesScope>(isolate);
     }
 
