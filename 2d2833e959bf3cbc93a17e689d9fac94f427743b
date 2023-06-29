@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dbc80e8_f60e4a7f",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-29T10:40:14Z",
+      "side": 1,
+      "message": "I\u0027m not really happy with params being passed to shell and to the command. On iOS it\u0027s baked into the shell, on other platforms it\u0027s part of the command abstraction.\n\nSince this is already implemented like this for cctest and unittests, no objections for this change which just drives this further.\n\nLiviu was thinking about refactoring this. Waiting also for his input.",
+      "range": {
+        "startLine": 448,
+        "startChar": 13,
+        "endLine": 448,
+        "endChar": 19
+      },
+      "revId": "2d2833e959bf3cbc93a17e689d9fac94f427743b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
