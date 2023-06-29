@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f704cdc_61277367",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-29T10:10:24Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "b76c5a7dc57d48ea125a7a2c85f947bb4824ff09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b149ed6_8e3a01ac",
+        "filename": "src/baseline/baseline.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-29T10:10:24Z",
+      "side": 1,
+      "message": "nit: Maybe \n```\nif (auto debug_info \u003d shared.TryGetDebugInfo(isolate)) {\n  ...\n}\n```\nto be uniform?",
+      "revId": "b76c5a7dc57d48ea125a7a2c85f947bb4824ff09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc849379_bf41dde2",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-29T10:10:24Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "b76c5a7dc57d48ea125a7a2c85f947bb4824ff09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ddc0c8c_9c03ebd2",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-29T10:10:24Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "b76c5a7dc57d48ea125a7a2c85f947bb4824ff09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
