@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "11b405f3_80d05d95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-29T09:21:32Z",
+      "side": 1,
+      "message": "There still is, I think, because we\u0027re forcing the force-retry allocate (`Build()` instead of `TryBuild()`) to use the main thread HeapAllocator",
+      "parentUuid": "05f29975_27217e61",
+      "revId": "fa2cf97b8cf6ea9ac60e7569bd1a5ee538b469df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c8c4d4c_d6396aa2",
         "filename": "src/heap/paged-spaces.cc",
         "patchSetId": 5
