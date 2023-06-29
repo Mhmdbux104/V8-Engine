@@ -142,6 +142,24 @@
       "parentUuid": "734645a4_d5efd30b",
       "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24c2cc72_2690710d",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-06-29T11:48:49Z",
+      "side": 1,
+      "message": "Yes sg - let\u0027s do the quick fix for now.",
+      "parentUuid": "d065a9ba_ee05fd05",
+      "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
