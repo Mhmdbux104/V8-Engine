@@ -316,7 +316,8 @@ class HandleScopeImplementer {
   explicit HandleScopeImplementer(Isolate* isolate)
       : isolate_(isolate),
         spare_(nullptr),
-        last_handle_before_deferred_block_(nullptr) {}
+        last_handle_before_deferred_block_(
+            reinterpret_cast<Address*>(kInvalidBlock)) {}
 
   ~HandleScopeImplementer() { DeleteArray(spare_); }
 
@@ -372,7 +373,8 @@ class HandleScopeImplementer {
     is_microtask_context_.detach();
     saved_contexts_.detach();
     spare_ = nullptr;
-    last_handle_before_deferred_block_ = nullptr;
+    last_handle_before_deferred_block_ =
+        reinterpret_cast<Address*>(kInvalidBlock);
   }
 
   void Free() {
@@ -410,6 +412,7 @@ class HandleScopeImplementer {
   DetachableVector<Context> saved_contexts_;
   Address* spare_;
   Address* last_handle_before_deferred_block_;
+  static constexpr Address kInvalidBlock = static_cast<Address>(0x1);
   // This is only used for threading support.
   HandleScopeData handle_scope_data_;
 

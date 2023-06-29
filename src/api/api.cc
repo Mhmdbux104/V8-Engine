@@ -11270,6 +11270,8 @@ void HandleScopeImplementer::IterateThis(RootVisitor* v) {
          reinterpret_cast<Address>(&block[kHandleBlockSize])) &&
         (reinterpret_cast<Address>(last_handle_before_deferred_block_) >=
          reinterpret_cast<Address>(block))) {
+      DCHECK_NE(reinterpret_cast<Address*>(kInvalidBlock),
+                last_handle_before_deferred_block_);
       v->VisitRootPointers(Root::kHandleScope, nullptr, FullObjectSlot(block),
                            FullObjectSlot(last_handle_before_deferred_block_));
       DCHECK(!found_block_before_deferred);
@@ -11282,7 +11284,9 @@ void HandleScopeImplementer::IterateThis(RootVisitor* v) {
     }
   }
 
-  DCHECK(last_handle_before_deferred_block_ == nullptr ||
+  DCHECK((last_handle_before_deferred_block_ == nullptr ||
+          last_handle_before_deferred_block_ ==
+              reinterpret_cast<Address*>(kInvalidBlock)) ||
          found_block_before_deferred);
 
   // Iterate over live handles in the last block (if any).
@@ -11345,20 +11349,24 @@ std::unique_ptr<PersistentHandles> HandleScopeImplementer::DetachPersistent(
 
   // Switch first and last blocks, such that the last block is the one
   // that is potentially half full.
-  DCHECK(!blocks_.empty() && !ph->blocks_.empty());
+  DCHECK(!ph->blocks_.empty());
+  DCHECK_IMPLIES(blocks_.empty(),
+                 last_handle_before_deferred_block_ == nullptr);
   std::swap(ph->blocks_.front(), ph->blocks_.back());
 
   ph->block_next_ = isolate()->handle_scope_data()->next;
   block_start = ph->blocks_.back();
   ph->block_limit_ = block_start + kHandleBlockSize;
 
-  DCHECK_NOT_NULL(last_handle_before_deferred_block_);
-  last_handle_before_deferred_block_ = nullptr;
+  last_handle_before_deferred_block_ =
+      reinterpret_cast<Address*>(kInvalidBlock);
   return ph;
 }
 
 void HandleScopeImplementer::BeginDeferredScope() {
-  DCHECK_NULL(last_handle_before_deferred_block_);
+  // DCHECK_NULL(last_handle_before_deferred_block_);
+  DCHECK_EQ(reinterpret_cast<Address*>(kInvalidBlock),
+            last_handle_before_deferred_block_);
   last_handle_before_deferred_block_ = isolate()->handle_scope_data()->next;
 }
 
