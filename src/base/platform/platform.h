@@ -624,7 +624,7 @@ class V8_BASE_EXPORT Stack {
   };
 
   // Gets the start of the stack of the current thread.
-  static StackSlot GetStackStart();
+  static StackSlot GetStackStart(bool check_with_obtained = true);
 
   // Returns the current stack top. Works correctly with ASAN and SafeStack.
   //
