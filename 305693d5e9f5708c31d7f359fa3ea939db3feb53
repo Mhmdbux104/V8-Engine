@@ -52,6 +52,24 @@
       "parentUuid": "8cb1b878_a58ec7c9",
       "revId": "305693d5e9f5708c31d7f359fa3ea939db3feb53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edc5438a_6138c620",
+        "filename": "src/base/virtual-address-space.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-29T12:01:23Z",
+      "side": 1,
+      "message": "Yes, that\u0027s what I had in mind.",
+      "parentUuid": "3a3af587_975f8b08",
+      "revId": "305693d5e9f5708c31d7f359fa3ea939db3feb53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
