@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf95f04_9159bdca",
+        "filename": "src/base/virtual-address-space.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-06-29T11:38:57Z",
+      "side": 1,
+      "message": "We cannot yet do this because we have some per-process subspaces that still \"leak\" allocations (but where it doesn\u0027t matter because they are only deallocated when the process shuts down).",
+      "revId": "305693d5e9f5708c31d7f359fa3ea939db3feb53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
