@@ -110,6 +110,30 @@
       },
       "revId": "e1778943ab9e41e0510038000ea0750146f1cd00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "506980ce_b4bc9e13",
+        "filename": "src/base/platform/platform.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-29T07:40:23Z",
+      "side": 1,
+      "message": "I understand the pattern now but it\u0027s still sort of unique and feels off. (We don\u0027t see this anywhere else I think.)\n\nIf something is too expensive, I think we should create 2 separate calls (cached vs non-cached) and add a few sites to check that they are in sync.",
+      "parentUuid": "ab95bf32_b98aa09a",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "e1778943ab9e41e0510038000ea0750146f1cd00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
