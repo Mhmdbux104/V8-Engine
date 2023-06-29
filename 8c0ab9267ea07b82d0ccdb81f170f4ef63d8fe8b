@@ -232,6 +232,24 @@
       "parentUuid": "3e10405f_a3d4f9d6",
       "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a7994a9_50b04d65",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-06-29T13:03:42Z",
+      "side": 1,
+      "message": "sounds good, thank you.",
+      "parentUuid": "a20e50a5_d99379bb",
+      "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
