@@ -206,6 +206,30 @@
       },
       "revId": "e1778943ab9e41e0510038000ea0750146f1cd00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e15db0d6_bb94f1bc",
+        "filename": "src/base/platform/platform.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-06-29T07:58:33Z",
+      "side": 1,
+      "message": "It\u0027s not a matter of allowing slow DCHECKs or having longer timeouts. When we migrate to DH at the API in the CSS configuration, we want to check that every DH is placed on the stack but we cannot afford to check every single time (not even with slow DCHECKs), that the stack start is indeed correct.\n\nHow about leaving this one as it is and having a separate private method without the DCHECK, as Michi suggests, that will be used just from the DH constructor?",
+      "parentUuid": "1309c023_dbe07584",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "e1778943ab9e41e0510038000ea0750146f1cd00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
