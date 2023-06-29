@@ -55,13 +55,8 @@ class JSHeapBrokerTestBase {
                       std::make_unique<CanonicalHandlesMap>(
                           isolate->heap(), ZoneAllocationPolicy(zone))),
         current_broker_(&broker_) {
-    // PersistentHandlesScope currently requires an active handle before it can
-    // be opened and they can't be nested.
-    // TODO(v8:13897): Remove once PersistentHandlesScopes can be opened
-    // uncontionally.
+    // PersistentHandlesScope currently can't be nested.
     if (!PersistentHandlesScope::IsActive(isolate)) {
-      Handle<Object> dummy(ReadOnlyRoots(isolate->heap()).empty_string(),
-                           isolate);
       persistent_scope_ = std::make_unique<PersistentHandlesScope>(isolate);
     }
   }
@@ -70,13 +65,8 @@ class JSHeapBrokerTestBase {
       : broker_(isolate, zone),
         broker_scope_(&broker_, handles.Detach()),
         current_broker_(&broker_) {
-    // PersistentHandlesScope currently requires an active handle before it can
-    // be opened and they can't be nested.
-    // TODO(v8:13897): Remove once PersistentHandlesScopes can be opened
-    // uncontionally.
+    // PersistentHandlesScope currently can't be nested.
     if (!PersistentHandlesScope::IsActive(isolate)) {
-      Handle<Object> dummy(ReadOnlyRoots(isolate->heap()).empty_string(),
-                           isolate);
       persistent_scope_ = std::make_unique<PersistentHandlesScope>(isolate);
     }
   }

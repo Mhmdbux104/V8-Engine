@@ -13,11 +13,26 @@ namespace internal {
 
 using PersistentHandlesTest = TestWithIsolate;
 
+TEST_F(PersistentHandlesTest, IsActive) {
+  Isolate* isolate = i_isolate();
+  HandleScope scope(isolate);
+  HandleScopeData* data = isolate->handle_scope_data();
+  CHECK_EQ(nullptr, data->next);
+  CHECK(!PersistentHandlesScope::IsActive(isolate));
+
+  {
+    PersistentHandlesScope persistent_scope(isolate);
+    CHECK(PersistentHandlesScope::IsActive(isolate));
+    persistent_scope.Detach();
+  }
+
+  CHECK(!PersistentHandlesScope::IsActive(isolate));
+}
+
 TEST_F(PersistentHandlesTest, OrderOfBlocks) {
   Isolate* isolate = i_isolate();
   Heap* heap = isolate->heap();
   HandleScope scope(isolate);
-  handle(ReadOnlyRoots(heap).empty_string(), isolate);
   HandleScopeData* data = isolate->handle_scope_data();
 
   Address* next;
@@ -85,9 +100,8 @@ TEST_F(PersistentHandlesTest, Iterate) {
 
   size_t handles_in_empty_scope = count_handles(isolate);
 
-  Handle<Object> init(ReadOnlyRoots(heap).empty_string(), isolate);
   Address* old_limit = data->limit;
-  CHECK_EQ(count_handles(isolate), handles_in_empty_scope + 1);
+  CHECK_EQ(count_handles(isolate), handles_in_empty_scope);
 
   std::unique_ptr<PersistentHandles> ph;
   Handle<String> verify_handle;
@@ -96,7 +110,7 @@ TEST_F(PersistentHandlesTest, Iterate) {
     PersistentHandlesScope persistent_scope(isolate);
     verify_handle = handle(ReadOnlyRoots(heap).empty_string(), isolate);
     CHECK_NE(old_limit, data->limit);
-    CHECK_EQ(count_handles(isolate), handles_in_empty_scope + 2);
+    CHECK_EQ(count_handles(isolate), handles_in_empty_scope + 1);
     ph = persistent_scope.Detach();
   }
 
@@ -108,7 +122,7 @@ TEST_F(PersistentHandlesTest, Iterate) {
 
   ph->NewHandle(ReadOnlyRoots(heap).empty_string());
   CHECK_EQ(count_handles(ph.get()), 2);
-  CHECK_EQ(count_handles(isolate), handles_in_empty_scope + 1);
+  CHECK_EQ(count_handles(isolate), handles_in_empty_scope);
 }
 
 static constexpr int kNumHandles = kHandleBlockSize * 2 + kHandleBlockSize / 2;

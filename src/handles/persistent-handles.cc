@@ -138,7 +138,6 @@ PersistentHandlesScope::PersistentHandlesScope(Isolate* isolate)
   Address* new_limit = &new_next[kHandleBlockSize];
   // Check that at least one HandleScope with at least one Handle in it exists,
   // see the class description.
-  DCHECK(!impl_->blocks()->empty());
   impl_->blocks()->push_back(new_next);
 
 #ifdef DEBUG
@@ -172,7 +171,8 @@ std::unique_ptr<PersistentHandles> PersistentHandlesScope::Detach() {
 // static
 bool PersistentHandlesScope::IsActive(Isolate* isolate) {
   return isolate->handle_scope_implementer()
-             ->last_handle_before_deferred_block_ != nullptr;
+             ->last_handle_before_deferred_block_ !=
+         reinterpret_cast<Address*>(HandleScopeImplementer::kInvalidBlock);
 }
 
 }  // namespace internal
