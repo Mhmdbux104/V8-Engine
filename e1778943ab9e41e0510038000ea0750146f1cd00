@@ -158,6 +158,30 @@
       },
       "revId": "e1778943ab9e41e0510038000ea0750146f1cd00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93ad6336_89b0dfb4",
+        "filename": "src/base/platform/platform.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-06-29T07:42:42Z",
+      "side": 1,
+      "message": "\u003e I think we should create 2 separate calls (cached vs non-cached)\n\nMy understanding is that the non-cached version (which I assume would be used for the DirectHandle DCHECK) will have the same issue since it will still call ObtainCurrentThreadStackStart just not from a DCHECK.",
+      "parentUuid": "84812827_91ab6cdf",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "e1778943ab9e41e0510038000ea0750146f1cd00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
