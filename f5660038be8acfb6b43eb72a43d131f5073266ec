@@ -16,6 +16,40 @@
       "message": "This is the datastructure and tests, usages in the register allocator following...",
       "revId": "f5660038be8acfb6b43eb72a43d131f5073266ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c579ef36_953ea507",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-29T14:19:06Z",
+      "side": 1,
+      "message": "LGTM! I haven\u0027t looked at how the data structure is actually used yet, but it all makes sense to me so far.",
+      "revId": "f5660038be8acfb6b43eb72a43d131f5073266ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea2801e3_99c3b3fc",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-29T14:19:06Z",
+      "side": 1,
+      "message": "Is this also true for UseIntervals? I thought that since we can split a UseInterval, we might need to add a new one at the beginning of the second half, and that would necessarily require a re-allocation.\nI don\u0027t mean that there is anything to change, just trying to clarify that statement.",
+      "revId": "f5660038be8acfb6b43eb72a43d131f5073266ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
