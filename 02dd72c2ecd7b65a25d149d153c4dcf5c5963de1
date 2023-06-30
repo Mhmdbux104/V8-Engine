@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a743e6_fafa4fff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-30T10:32:16Z",
+      "side": 1,
+      "message": "I think I\u0027ve executed enough, wdyt?",
+      "revId": "02dd72c2ecd7b65a25d149d153c4dcf5c5963de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
