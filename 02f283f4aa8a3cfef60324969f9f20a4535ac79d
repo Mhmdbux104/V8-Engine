@@ -52,6 +52,24 @@
       "parentUuid": "a0702cea_5fba7bdf",
       "revId": "02f283f4aa8a3cfef60324969f9f20a4535ac79d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b2072c_f8ee4333",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-06-30T13:32:25Z",
+      "side": 1,
+      "message": "The last fuchsia sdk update was here:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/4582293\n\n2nd of June, and the fix was from mid June. So it\u0027s not in this version yet. I\u0027d say we revert this and then figure out why the fuchsia_sdk is lagging behind.",
+      "parentUuid": "65f4c14d_96a0f451",
+      "revId": "02f283f4aa8a3cfef60324969f9f20a4535ac79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
