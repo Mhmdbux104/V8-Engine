@@ -174,6 +174,26 @@ void BodyDescriptorBase::IterateCustomWeakPointer(HeapObject obj, int offset,
   v->VisitCustomWeakPointer(obj, obj.RawField(offset));
 }
 
+template <typename ObjectVisitor>
+void BodyDescriptorBase::IterateCodeObjectPointer(HeapObject obj, int offset,
+                                                  ObjectVisitor* v) {
+  // When the sandbox is enabled, Code objects are referenced through the code
+  // pointer table, and the slot contains a CodePointerHandle (i.e. table
+  // index). Otherwise, the slot contains a regular tagged pointer.
+
+  // Code field is treated as a custom weak pointer. This field
+  // is visited as a weak pointer if the Code is baseline code
+  // and the bytecode array corresponding to this function is old. In the rest
+  // of the cases this field is treated as strong pointer.
+  // See MarkingVisitorBase::VisitJSFunction.
+#ifdef V8_CODE_POINTER_SANDBOXING
+  v->VisitCustomWeakCodePointerHandle(obj,
+                                      obj.ReadField<CodePointerHandle>(offset));
+#else
+  v->VisitCustomWeakPointer(obj, obj.RawField(offset));
+#endif
+}
+
 class HeapNumber::BodyDescriptor final : public BodyDescriptorBase {
  public:
   static bool IsValidSlot(Map map, HeapObject obj, int offset) { return false; }
@@ -358,15 +378,12 @@ class JSFunction::BodyDescriptor final : public BodyDescriptorBase {
     // Iterate JSFunction header fields first.
     int header_size = JSFunction::GetHeaderSize(map.has_prototype_slot());
     DCHECK_GE(object_size, header_size);
-    IteratePointers(obj, kStartOffset, kCodeOffset, v);
-    // Code field is treated as a custom weak pointer. This field
-    // is visited as a weak pointer if the Code is baseline code
-    // and the bytecode array corresponding to this function is old. In the rest
-    // of the cases this field is treated as strong pointer.
-    IterateCustomWeakPointer(obj, kCodeOffset, v);
+    IteratePointers(obj, kStartOffset, kTmpCodeOffset, v);
+    // Iterate the code object pointer.
+    IterateCodeObjectPointer(obj, kTmpCodeOffset, v);
+    DCHECK_GE(header_size, kTmpCodeOffset);
     // Iterate rest of the header fields
-    DCHECK_GE(header_size, kCodeOffset);
-    IteratePointers(obj, kCodeOffset + kTaggedSize, header_size, v);
+    IteratePointers(obj, kTmpCodeOffset + kTaggedSize, header_size, v);
     // Iterate rest of the fields starting after the header.
     IterateJSObjectBodyImpl(map, obj, header_size, object_size, v);
   }
@@ -1309,17 +1326,8 @@ auto BodyDescriptorApply(InstanceType type, Args&&... args) {
     case JS_TEMPORAL_TIME_ZONE_TYPE:
     case JS_TEMPORAL_ZONED_DATE_TIME_TYPE:
     case JS_TYPED_ARRAY_PROTOTYPE_TYPE:
-    case JS_FUNCTION_TYPE:
-    case JS_CLASS_CONSTRUCTOR_TYPE:
-    case JS_PROMISE_CONSTRUCTOR_TYPE:
-    case JS_REG_EXP_CONSTRUCTOR_TYPE:
     case JS_VALID_ITERATOR_WRAPPER_TYPE:
     case JS_WRAPPED_FUNCTION_TYPE:
-    case JS_ARRAY_CONSTRUCTOR_TYPE:
-#define TYPED_ARRAY_CONSTRUCTORS_SWITCH(Type, type, TYPE, Ctype) \
-  case TYPE##_TYPED_ARRAY_CONSTRUCTOR_TYPE:
-      TYPED_ARRAYS(TYPED_ARRAY_CONSTRUCTORS_SWITCH)
-#undef TYPED_ARRAY_CONSTRUCTORS_SWITCH
     case JS_RAW_JSON_TYPE:
 #ifdef V8_INTL_SUPPORT
     case JS_V8_BREAK_ITERATOR_TYPE:
@@ -1345,6 +1353,16 @@ auto BodyDescriptorApply(InstanceType type, Args&&... args) {
     case WASM_VALUE_OBJECT_TYPE:
 #endif  // V8_ENABLE_WEBASSEMBLY
       return CALL_APPLY(JSObject);
+    case JS_FUNCTION_TYPE:
+    case JS_CLASS_CONSTRUCTOR_TYPE:
+    case JS_PROMISE_CONSTRUCTOR_TYPE:
+    case JS_REG_EXP_CONSTRUCTOR_TYPE:
+    case JS_ARRAY_CONSTRUCTOR_TYPE:
+#define TYPED_ARRAY_CONSTRUCTORS_SWITCH(Type, type, TYPE, Ctype) \
+  case TYPE##_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+      TYPED_ARRAYS(TYPED_ARRAY_CONSTRUCTORS_SWITCH)
+#undef TYPED_ARRAY_CONSTRUCTORS_SWITCH
+      return CALL_APPLY(JSFunction);
 #if V8_ENABLE_WEBASSEMBLY
     case WASM_INSTANCE_OBJECT_TYPE:
       return CALL_APPLY(WasmInstanceObject);

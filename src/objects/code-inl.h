@@ -588,15 +588,20 @@ Object Code::raw_instruction_stream(PtrComprCageBase cage_base,
 }
 
 DEF_GETTER(Code, instruction_start, Address) {
-  return ReadCodePointerField(kInstructionStartOffset);
+  return ReadCodeEntrypointField(kInstructionStartOffset);
 }
 
 void Code::init_instruction_start(Isolate* isolate, Address value) {
-  InitCodePointerField(kInstructionStartOffset, isolate, value);
+  InitCodePointerField(kInstructionStartOffset, isolate, *this, value);
 }
 
 void Code::set_instruction_start(Isolate* isolate, Address value) {
-  WriteCodePointerField(kInstructionStartOffset, value);
+  WriteCodeEntrypointField(kInstructionStartOffset, value);
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // TODO: remove before submit
+  // Make sure that the self pointer in the code pointer table is consistent.
+  DCHECK_EQ(ReadCodeObjectField(kInstructionStartOffset), *this);
+#endif
 }
 
 #ifdef V8_CODE_POINTER_SANDBOXING
@@ -618,7 +623,8 @@ void Code::SetInstructionStartForOffHeapBuiltin(Isolate* isolate_for_sandbox,
   set_instruction_start(isolate_for_sandbox, entry);
 }
 
-CodePointer_t Code::ClearInstructionStartForSerialization(Isolate* isolate) {
+CodeEntrypointPointer_t Code::ClearInstructionStartForSerialization(
+    Isolate* isolate) {
 #ifdef V8_CODE_POINTER_SANDBOXING
   auto previous_value = ReadField<CodePointerHandle>(kInstructionStartOffset);
   WriteField<CodePointerHandle>(kInstructionStartOffset,
@@ -631,7 +637,7 @@ CodePointer_t Code::ClearInstructionStartForSerialization(Isolate* isolate) {
 }
 
 void Code::RestoreInstructionStartForSerialization(
-    Isolate* isolate, CodePointer_t previous_value) {
+    Isolate* isolate, CodeEntrypointPointer_t previous_value) {
 #ifdef V8_CODE_POINTER_SANDBOXING
   return WriteField<CodePointerHandle>(kInstructionStartOffset, previous_value);
 #else
