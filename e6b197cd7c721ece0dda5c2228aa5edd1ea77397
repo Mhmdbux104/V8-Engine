@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8c22877_e6214c23",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-30T12:33:33Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "e57ed27d_c46d2ffe",
+      "revId": "e6b197cd7c721ece0dda5c2228aa5edd1ea77397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e5e2fc2_7bc7ad1b",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-06-28T17:59:29Z",
       "side": 0,
       "message": "Rename to be consistent with `LiveRangeBundle`.",
+      "revId": "e6b197cd7c721ece0dda5c2228aa5edd1ea77397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a75857a_6709b105",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1377,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-30T12:33:33Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "0e5e2fc2_7bc7ad1b",
       "revId": "e6b197cd7c721ece0dda5c2228aa5edd1ea77397",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

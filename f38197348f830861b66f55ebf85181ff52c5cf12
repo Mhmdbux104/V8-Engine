@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e29179f4_5fc1fdb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-30T12:33:33Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "f38197348f830861b66f55ebf85181ff52c5cf12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ffb0f50_dccd94bc",
@@ -14,6 +31,24 @@
       "writtenOn": "2023-06-29T15:11:56Z",
       "side": 1,
       "message": "The three functions above are only called from `Verify`, so put them also behind `ifdef`.",
+      "revId": "f38197348f830861b66f55ebf85181ff52c5cf12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c665e381_4e659aa4",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1512,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-30T12:33:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8ffb0f50_dccd94bc",
       "revId": "f38197348f830861b66f55ebf85181ff52c5cf12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
