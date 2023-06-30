@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f60ffb39_1b44a7ea",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-06-30T12:34:35Z",
+      "side": 0,
+      "message": "This (not overwriting source_elements_kind_, so that the store uses the real elements kind, not the rab-gsab-removed one) is the actual fix.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 72
+      },
+      "revId": "b61d179e6037cf75e2375809f383657048c1343e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
