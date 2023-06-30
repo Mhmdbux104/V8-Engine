@@ -51,6 +51,24 @@
       "parentUuid": "73db79b6_c924456e",
       "revId": "c27623423af1b4326ebcf0237bade39c4248d0a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a1b965c_71641c42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-06-30T16:28:29Z",
+      "side": 1,
+      "message": "I would be ok with landing this. Simulator+JSPI is currently broken, so it is a net improvement if we can fix the no-CSS (default) configuration. It could be immediately useful.\nWe can disable the stack-switching tests for the unsupported configuration (simulator+CSS) in mjsunit.status.",
+      "parentUuid": "1ef697e4_fa626137",
+      "revId": "c27623423af1b4326ebcf0237bade39c4248d0a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
