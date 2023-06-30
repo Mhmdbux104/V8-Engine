@@ -1422,6 +1422,13 @@ void NotifyDebuggerPausedEventSent(v8::Isolate* v8_isolate) {
   isolate->debug()->NotifyDebuggerPausedEventSent();
 }
 
+void SetExternalValue(v8::Isolate* v8_isolate, v8::Local<v8::External> external,
+                      void* value) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  i::Handle<i::Object> ext = Utils::OpenHandle(*external);
+  i::JSExternalObject::cast(*ext).set_value(isolate, value);
+}
+
 std::unique_ptr<PropertyIterator> PropertyIterator::Create(
     Local<Context> context, Local<Object> object, bool skip_indices) {
   internal::Isolate* isolate =
