@@ -557,6 +557,17 @@
 #endif
 
 #ifdef V8_DISABLE_WRITE_BARRIERS
+#define CONDITIONAL_CODE_POINTER_WRITE_BARRIER(object, offset, value, mode)
+#else
+#define CONDITIONAL_CODE_POINTER_WRITE_BARRIER(object, offset, value, mode) \
+  do {                                                                      \
+    DCHECK_NOT_NULL(GetHeapFromWritableObject(object));                     \
+    CodePointerWriteBarrier(object, (object).RawCodePointerField(offset),   \
+                            value, mode);                                   \
+  } while (false)
+#endif
+
+#ifdef V8_DISABLE_WRITE_BARRIERS
 #define CONDITIONAL_WEAK_WRITE_BARRIER(object, offset, value, mode)
 #elif V8_ENABLE_UNCONDITIONAL_WRITE_BARRIERS
 #define CONDITIONAL_WEAK_WRITE_BARRIER(object, offset, value, mode) \

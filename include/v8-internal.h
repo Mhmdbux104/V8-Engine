@@ -246,21 +246,21 @@ static_assert(1ULL << (64 - kBoundedSizeShift) ==
 // size allows omitting bounds checks on table accesses if the indices are
 // guaranteed (e.g. through shifting) to be below the maximum index. This
 // value must be a power of two.
-static const size_t kExternalPointerTableReservationSize = 512 * MB;
+constexpr size_t kExternalPointerTableReservationSize = 512 * MB;
 
 // The external pointer table indices stored in HeapObjects as external
 // pointers are shifted to the left by this amount to guarantee that they are
 // smaller than the maximum table size.
-static const uint32_t kExternalPointerIndexShift = 6;
+constexpr uint32_t kExternalPointerIndexShift = 6;
 #else
-static const size_t kExternalPointerTableReservationSize = 1024 * MB;
-static const uint32_t kExternalPointerIndexShift = 5;
+constexpr size_t kExternalPointerTableReservationSize = 1024 * MB;
+constexpr uint32_t kExternalPointerIndexShift = 5;
 #endif  // V8_TARGET_OS_ANDROID
 
 // The maximum number of entries in an external pointer table.
-static const int kExternalPointerTableEntrySize = 8;
-static const int kExternalPointerTableEntrySizeLog2 = 3;
-static const size_t kMaxExternalPointers =
+constexpr int kExternalPointerTableEntrySize = 8;
+constexpr int kExternalPointerTableEntrySizeLog2 = 3;
+constexpr size_t kMaxExternalPointers =
     kExternalPointerTableReservationSize / kExternalPointerTableEntrySize;
 static_assert((1 << (32 - kExternalPointerIndexShift)) == kMaxExternalPointers,
               "kExternalPointerTableReservationSize and "
@@ -269,7 +269,7 @@ static_assert((1 << (32 - kExternalPointerIndexShift)) == kMaxExternalPointers,
 #else  // !V8_COMPRESS_POINTERS
 
 // Needed for the V8.SandboxedExternalPointersCount histogram.
-static const size_t kMaxExternalPointers = 0;
+constexpr size_t kMaxExternalPointers = 0;
 
 #endif  // V8_COMPRESS_POINTERS
 
@@ -478,14 +478,32 @@ PER_ISOLATE_EXTERNAL_POINTER_TAGS(CHECK_NON_SHARED_EXTERNAL_POINTER_TAGS)
 // A handle to a code pointer stored in a code pointer table.
 using CodePointerHandle = uint32_t;
 
-// CodePointers point to machine code (JIT or AOT compiled). When
-// the V8 sandbox is enabled, these are stored as CodePointerHandles on the heap
-// (i.e. as index into a code pointer table). Otherwise, they are simply raw
-// pointers.
+// CodePointers point to Code objects.
+// When the V8 sandbox is enabled, these are stored as CodePointerHandles on
+// the heap, which reference an entry in the code pointer table which contains
+// both a pointer to a Code object and a pointer to its entrypint. Otherwise,
+// they are simply tagged pointers.
 #ifdef V8_CODE_POINTER_SANDBOXING
 using CodePointer_t = CodePointerHandle;
 #else
-using CodePointer_t = Address;
+// TODO(code_pointer_sandboxing) probably otherwise, we don't want them at all?
+// Do we even need this type at all?
+// using CodePointer_t = Tagged_t;
+#endif
+
+// CodeEntrypointPointers point to machine code (JIT or AOT compiled).
+// When the V8 sandbox is enabled, these are stored as CodePointerHandles on
+// the heap, which reference an entry in the code pointer table which contains
+// both a pointer to a Code object and a pointer to its entrypint. Otherwise,
+// they are simply raw pointers.
+// TODO(code_pointer_sandboxing) do we still need these? Code objects could just
+// store a CodePointer_t and only keep the entrypoint in the table.
+// In that case, we'd remove the instruction_start field from the Code object
+// and just use the table entry. Probably the better solution.
+#ifdef V8_CODE_POINTER_SANDBOXING
+using CodeEntrypointPointer_t = CodePointerHandle;
+#else
+using CodeEntrypointPointer_t = Address;
 #endif
 
 constexpr CodePointerHandle kNullCodePointerHandle = 0;
@@ -495,21 +513,24 @@ constexpr CodePointerHandle kNullCodePointerHandle = 0;
 // size allows omitting bounds checks on table accesses if the indices are
 // guaranteed (e.g. through shifting) to be below the maximum index. This
 // value must be a power of two.
-static const size_t kCodePointerTableReservationSize = 1 * GB;
+constexpr size_t kCodePointerTableReservationSize = 1 * GB;
 
 // The code pointer table indices stored in HeapObjects as external
 // pointers are shifted to the left by this amount to guarantee that they are
 // smaller than the maximum table size.
-static const uint32_t kCodePointerIndexShift = 6;
+constexpr uint32_t kCodePointerIndexShift = 6;
 
 // The maximum number of entries in an external pointer table.
-static const int kCodePointerTableEntrySize = 16;
-static const int kCodePointerTableEntrySizeLog2 = 4;
-static const size_t kMaxCodePointers =
+constexpr int kCodePointerTableEntrySize = 16;
+constexpr int kCodePointerTableEntrySizeLog2 = 4;
+constexpr size_t kMaxCodePointers =
     kCodePointerTableReservationSize / kCodePointerTableEntrySize;
 static_assert(
     (1 << (32 - kCodePointerIndexShift)) == kMaxCodePointers,
     "kCodePointerTableReservationSize and kCodePointerIndexShift don't match");
+
+constexpr int kCodePointerTableEntryEntrypointOffset = 0;
+constexpr int kCodePointerTableEntryCodeObjectOffset = 8;
 
 // {obj} must be the raw tagged pointer representation of a HeapObject
 // that's guaranteed to never be in ReadOnlySpace.
@@ -558,8 +579,9 @@ class Internals {
 
   static const uint32_t kNumIsolateDataSlots = 4;
   static const int kStackGuardSize = 8 * kApiSystemPointerSize;
-  static const int kBuiltinTier0EntryTableSize = 7 * kApiSystemPointerSize;
-  static const int kBuiltinTier0TableSize = 7 * kApiSystemPointerSize;
+  // TODO(code_pointer_sandboxing) consider making them Tier1?
+  static const int kBuiltinTier0EntryTableSize = 9 * kApiSystemPointerSize;
+  static const int kBuiltinTier0TableSize = 9 * kApiSystemPointerSize;
   static const int kLinearAllocationAreaSize = 3 * kApiSystemPointerSize;
   static const int kThreadLocalTopSize = 25 * kApiSystemPointerSize;
   static const int kHandleScopeDataSize =
