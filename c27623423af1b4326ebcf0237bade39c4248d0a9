@@ -33,6 +33,24 @@
       "message": "LGTM, thanks a lot for working on this!\n\nI just have one concern about the interaction with conservative stack scanning. It looks to me like the C++ frames won\u0027t get scanned when we run in the simulator.\nWithout the simulator, what happens currently is that `GetCurrentStackView()` would return the main stack with the initial C++ frames and JS entry in it. This stack would be the tail of the list of active stacks, and would thus get added to the list of stacks to be scanned in `RecordStackSwitchForScanning()`.\nBut now it\u0027s not clear to me how the C++ frames will get scanned, since the tail of that list would only consist of the simulator\u0027s stack.\n\nThis will change soon anyway, as you noticed we are working on switching back to the central stack for C++ calls. This will guarantee that there is only one stack with C++ frames in it, and this stack will be independent of stack switching.",
       "revId": "c27623423af1b4326ebcf0237bade39c4248d0a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ef697e4_fa626137",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2023-06-30T15:57:35Z",
+      "side": 1,
+      "message": "Good point! It sounds like it would be best to wait for the change you mention before committing this, then?",
+      "parentUuid": "73db79b6_c924456e",
+      "revId": "c27623423af1b4326ebcf0237bade39c4248d0a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
