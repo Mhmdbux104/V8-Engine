@@ -16,6 +16,23 @@
       "message": "A little preparation for the actual change; PTAL.",
       "revId": "ea919e19530b4064e320de5a9f18f77bb3cee483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "481cc90a_5d803223",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-06-30T16:33:46Z",
+      "side": 1,
+      "message": "Very nice, thanks!",
+      "revId": "ea919e19530b4064e320de5a9f18f77bb3cee483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
