@@ -104,6 +104,24 @@
       "message": "Hey yo!\n\nanything else remains to be addressed here? tests seem to pass 🎉\n\nThank you!",
       "revId": "ff60ee57d465fa1d6e2080275b06fc1bfb272b53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22f9edbe_4d170243",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-06-30T06:17:26Z",
+      "side": 1,
+      "message": "Hey! Everything looks ok, feel free to land ;)\nThanks again!",
+      "parentUuid": "e9ba67fc_0b55ec18",
+      "revId": "ff60ee57d465fa1d6e2080275b06fc1bfb272b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
