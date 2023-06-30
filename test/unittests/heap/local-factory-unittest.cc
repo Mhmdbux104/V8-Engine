@@ -51,11 +51,10 @@ std::vector<uint16_t> DecodeUtf8(const std::string& string) {
 
 }  // namespace
 
-class LocalFactoryTest : public TestWithIsolateAndZone {
+class LocalFactoryTest : public TestWithNativeContextAndZone {
  public:
   LocalFactoryTest()
-      : TestWithIsolateAndZone(),
-        reusable_state_(isolate()),
+      : reusable_state_(isolate()),
         parse_info_(
             isolate(),
             UnoptimizedCompileFlags::ForToplevelCompile(
