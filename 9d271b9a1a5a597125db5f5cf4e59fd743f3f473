@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f359117d_83b622df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-30T14:22:52Z",
+      "side": 1,
+      "message": "Still fixing the last few bots, but general structure should be complete.\n\nPTAL, thanks",
+      "revId": "9d271b9a1a5a597125db5f5cf4e59fd743f3f473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
