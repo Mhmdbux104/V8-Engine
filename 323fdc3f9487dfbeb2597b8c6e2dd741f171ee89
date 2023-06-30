@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e8b654_f4c635b5",
+        "filename": "src/objects/visitors.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-06-30T13:13:50Z",
+      "side": 1,
+      "message": "This will be refactored again in the follow-up CL which introduces such a custom Slot type.",
+      "revId": "323fdc3f9487dfbeb2597b8c6e2dd741f171ee89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
