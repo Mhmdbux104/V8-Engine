@@ -110,9 +110,10 @@ class InjectedScript::ProtocolPromiseHandler {
         value->IsPromise() ? value.As<v8::Promise>()
                            : v8::MaybeLocal<v8::Promise>();
     V8InspectorImpl* inspector = session->inspector();
-    ProtocolPromiseHandler* handler = new ProtocolPromiseHandler(
-        session, executionContextId, objectGroup, std::move(wrapOptions),
-        replMode, throwOnSideEffect, callback, originalPromise);
+    ProtocolPromiseHandler* handler =
+        scope.injectedScript()->createPromiseHandler(
+            session, executionContextId, objectGroup, std::move(wrapOptions),
+            replMode, throwOnSideEffect, callback, originalPromise);
     v8::Local<v8::Value> wrapper = handler->m_wrapper.Get(inspector->isolate());
     v8::Local<v8::Function> thenCallbackFunction =
         v8::Function::New(context, thenCallback, wrapper, 0,
@@ -165,23 +166,29 @@ class InjectedScript::ProtocolPromiseHandler {
   static void thenCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
     ProtocolPromiseHandler* handler = static_cast<ProtocolPromiseHandler*>(
         info.Data().As<v8::External>()->Value());
-    DCHECK(handler);
+    if (!handler) {
+      // The underlying injectedScript / inspected context was killed.
+      return;
+    }
     v8::Local<v8::Value> value =
         info.Length() > 0 ? info[0]
                           : v8::Undefined(info.GetIsolate()).As<v8::Value>();
     handler->thenCallback(value);
-    delete handler;
+    cleanupHandler(info.GetIsolate(), handler);
   }
 
   static void catchCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
     ProtocolPromiseHandler* handler = static_cast<ProtocolPromiseHandler*>(
         info.Data().As<v8::External>()->Value());
-    DCHECK(handler);
+    if (!handler) {
+      // The underlying injectedScript / inspected context was killed.
+      return;
+    }
     v8::Local<v8::Value> value =
         info.Length() > 0 ? info[0]
                           : v8::Undefined(info.GetIsolate()).As<v8::Value>();
     handler->catchCallback(value);
-    delete handler;
+    cleanupHandler(info.GetIsolate(), handler);
   }
 
   ProtocolPromiseHandler(V8InspectorSessionImpl* session,
@@ -209,6 +216,16 @@ class InjectedScript::ProtocolPromiseHandler {
     }
   }
 
+  static void cleanupHandler(v8::Isolate* isolate,
+                             ProtocolPromiseHandler* handler) {
+    V8InspectorSessionImpl* session = handler->m_inspector->sessionById(
+        handler->m_contextGroupId, handler->m_sessionId);
+    InjectedScript::ContextScope scope(session, handler->m_contextGroupId);
+    Response response = scope.initialize();
+    if (!response.IsSuccess()) return;
+    scope.injectedScript()->discardPromiseHandler(handler);
+  }
+
   static void cleanup(
       const v8::WeakCallbackInfo<ProtocolPromiseHandler>& data) {
     if (!data.GetParameter()->m_wrapper.IsEmpty()) {
@@ -217,7 +234,7 @@ class InjectedScript::ProtocolPromiseHandler {
       data.SetSecondPassCallback(cleanup);
     } else {
       data.GetParameter()->sendPromiseCollected();
-      delete data.GetParameter();
+      cleanupHandler(data.GetIsolate(), data.GetParameter());
     }
   }
 
@@ -376,6 +393,7 @@ class InjectedScript::ProtocolPromiseHandler {
         Response::ServerError("Promise was collected"));
   }
 
+  friend class InjectedScript;
   V8InspectorImpl* m_inspector;
   int m_sessionId;
   int m_contextGroupId;
@@ -392,7 +410,10 @@ class InjectedScript::ProtocolPromiseHandler {
 InjectedScript::InjectedScript(InspectedContext* context, int sessionId)
     : m_context(context), m_sessionId(sessionId) {}
 
-InjectedScript::~InjectedScript() { discardEvaluateCallbacks(); }
+InjectedScript::~InjectedScript() {
+  discardEvaluateCallbacks();
+  discardPromiseHandlers();
+}
 
 namespace {
 class PropertyAccumulator : public ValueMirror::PropertyAccumulator {
@@ -794,6 +815,38 @@ void InjectedScript::addPromiseCallback(
   // `InjectedScript`.
 }
 
+InjectedScript::ProtocolPromiseHandler* InjectedScript::createPromiseHandler(
+    V8InspectorSessionImpl* session, int executionContextId,
+    const String16& objectGroup, std::unique_ptr<WrapOptions> wrapOptions,
+    bool replMode, bool throwOnSideEffect,
+    std::weak_ptr<EvaluateCallback> callback,
+    v8::MaybeLocal<v8::Promise> maybeEvaluationResult) {
+  ProtocolPromiseHandler* handler = new ProtocolPromiseHandler(
+      session, executionContextId, objectGroup, std::move(wrapOptions),
+      replMode, throwOnSideEffect, callback, maybeEvaluationResult);
+  m_promiseHandlers.insert(std::unique_ptr<ProtocolPromiseHandler>(handler));
+  return handler;
+}
+
+void InjectedScript::discardPromiseHandler(
+    InjectedScript::ProtocolPromiseHandler* handler) {
+  v8::HandleScope scope(m_context->isolate());
+  v8::Local<v8::External> wrapper =
+      handler->m_wrapper.Get(m_context->isolate());
+  if (!wrapper.IsEmpty()) {
+    // Reset the v8::External to nullptr so we don't have a dangling pointer
+    // to the deleted ProtocolPromiseHandler instance.
+    v8::debug::SetExternalValue(m_context->isolate(), wrapper, nullptr);
+  }
+  auto iter =
+      std::find_if(m_promiseHandlers.begin(), m_promiseHandlers.end(),
+                   [handler](auto& iter) { return handler == iter.get(); });
+  // if (iter != m_promiseHandlers.end()) {
+  // }
+  CHECK_NE(iter, m_promiseHandlers.end());
+  m_promiseHandlers.erase(iter);
+}
+
 void InjectedScript::discardEvaluateCallbacks() {
   while (!m_evaluateCallbacks.empty()) {
     EvaluateCallback::sendFailure(
@@ -801,6 +854,13 @@ void InjectedScript::discardEvaluateCallbacks() {
         Response::ServerError("Execution context was destroyed."));
   }
   CHECK(m_evaluateCallbacks.empty());
+}
+
+void InjectedScript::discardPromiseHandlers() {
+  while (!m_promiseHandlers.empty()) {
+    discardPromiseHandler(m_promiseHandlers.begin()->get());
+  }
+  CHECK(m_promiseHandlers.empty());
 }
 
 void InjectedScript::deleteEvaluateCallback(

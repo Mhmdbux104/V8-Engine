@@ -11,6 +11,7 @@
 #include "include/v8-date.h"
 #include "include/v8-debug.h"
 #include "include/v8-embedder-heap.h"
+#include "include/v8-external.h"
 #include "include/v8-isolate.h"
 #include "include/v8-local-handle.h"
 #include "include/v8-memory-span.h"
@@ -697,6 +698,9 @@ MaybeLocal<Message> GetMessageFromPromise(Local<Promise> promise);
 void RecordAsyncStackTaggingCreateTaskCall(v8::Isolate* isolate);
 
 void NotifyDebuggerPausedEventSent(v8::Isolate* isolate);
+
+void SetExternalValue(v8::Isolate* isolate, v8::Local<v8::External> external,
+                      void* value);
 
 }  // namespace debug
 }  // namespace v8
