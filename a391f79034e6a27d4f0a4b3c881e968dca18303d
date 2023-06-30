@@ -16,6 +16,23 @@
       "message": "ptal.\n\nWe discussed this a couple weeks ago.\nIf we\u0027re lucky maybe we can get this to roll before the next dev release.",
       "revId": "a391f79034e6a27d4f0a4b3c881e968dca18303d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3c3d512_3e4e34f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-30T12:20:41Z",
+      "side": 1,
+      "message": "lgtm, thanks for taking this",
+      "revId": "a391f79034e6a27d4f0a4b3c881e968dca18303d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
