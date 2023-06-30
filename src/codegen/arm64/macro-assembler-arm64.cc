@@ -1463,6 +1463,15 @@ void MacroAssembler::ReplaceClosureCodeWithOptimizedCode(
   AssertCode(optimized_code);
   StoreTaggedField(optimized_code,
                    FieldMemOperand(closure, JSFunction::kCodeOffset));
+#ifdef V8_CODE_POINTER_SANDBOXING
+  UseScratchRegisterScope temps(this);
+  Register scratch = temps.AcquireX();
+  LoadCodePointerHandle(
+      scratch, FieldMemOperand(optimized_code, Code::kInstructionStartOffset));
+  StoreCodePointerHandle(
+      FieldMemOperand(closure, JSFunction::kCachedCodePointerTableEntryOffset),
+      scratch);
+#endif  // V8_CODE_POINTER_SANDBOXING
   RecordWriteField(closure, JSFunction::kCodeOffset, optimized_code,
                    kLRHasNotBeenSaved, SaveFPRegsMode::kIgnore,
                    SmiCheck::kOmit);
@@ -2435,12 +2444,56 @@ void MacroAssembler::JumpCodeObject(Register code_object, JumpMode jump_mode) {
   ASM_CODE_COMMENT(this);
   DCHECK_EQ(JumpMode::kJump, jump_mode);
   LoadCodeInstructionStart(code_object, code_object);
-  UseScratchRegisterScope temps(this);
+  // We jump through x17 here because for Branch Identification (BTI) we use
+  // "Call" (`bti c`) rather than "Jump" (`bti j`) landing pads for tail-called
+  // code. See TailCallBuiltin for more information.
   if (code_object != x17) {
-    temps.Exclude(x17);
     Mov(x17, code_object);
   }
   Jump(x17);
+}
+
+void MacroAssembler::CallJSFunction(Register function_object) {
+  Register code = kJavaScriptCallCodeStartRegister;
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // When the sandbox is enabled, we can directly fetch the entrypoint pointer
+  // from the code pointer table instead of going through the Code object. In
+  // this way, we avoid one memory load on this code path.
+  LoadCodePointerField(
+      code, FieldMemOperand(function_object,
+                            JSFunction::kCachedCodePointerTableEntryOffset));
+  Call(code);
+#else
+  // TODO(saelo): remove before submit
+  CHECK(false);
+  LoadTaggedField(code,
+                  FieldMemOperand(function_object, JSFunction::kCodeOffset));
+  CallCodeObject(code);
+#endif
+}
+
+void MacroAssembler::JumpJSFunction(Register function_object,
+                                    JumpMode jump_mode) {
+  Register code = kJavaScriptCallCodeStartRegister;
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // When the sandbox is enabled, we can directly fetch the entrypoint pointer
+  // from the code pointer table instead of going through the Code object. In
+  // this way, we avoid one memory load on this code path.
+  LoadCodePointerField(
+      code, FieldMemOperand(function_object,
+                            JSFunction::kCachedCodePointerTableEntryOffset));
+  DCHECK_EQ(jump_mode, JumpMode::kJump);
+  // We jump through x17 here because for Branch Identification (BTI) we use
+  // "Call" (`bti c`) rather than "Jump" (`bti j`) landing pads for tail-called
+  // code. See TailCallBuiltin for more information.
+  DCHECK_NE(code, x17);
+  Mov(x17, code);
+  Jump(x17);
+#else
+  LoadTaggedField(code,
+                  FieldMemOperand(function_object, JSFunction::kCodeOffset));
+  JumpCodeObject(code, jump_mode);
+#endif
 }
 
 void MacroAssembler::StoreReturnAddressAndCall(Register target) {
@@ -2713,14 +2766,12 @@ void MacroAssembler::InvokeFunctionCode(Register function, Register new_target,
   // We call indirectly through the code field in the function to
   // allow recompilation to take effect without changing any of the
   // call sites.
-  Register code = kJavaScriptCallCodeStartRegister;
-  LoadTaggedField(code, FieldMemOperand(function, JSFunction::kCodeOffset));
   switch (type) {
     case InvokeType::kCall:
-      CallCodeObject(code);
+      CallJSFunction(function);
       break;
     case InvokeType::kJump:
-      JumpCodeObject(code);
+      JumpJSFunction(function);
       break;
   }
   B(&done);
@@ -3449,14 +3500,14 @@ void MacroAssembler::LoadExternalPointerField(Register destination,
 #endif  // V8_ENABLE_SANDBOX
 }
 
-void MacroAssembler::LoadCodePointerField(Register destination,
+void MacroAssembler::LoadCodePointerField(const Register& destination,
                                           MemOperand field_operand) {
   ASM_CODE_COMMENT(this);
 #ifdef V8_CODE_POINTER_SANDBOXING
   UseScratchRegisterScope temps(this);
   Register table = temps.AcquireX();
   Mov(table, ExternalReference::code_pointer_table_address());
-  Ldr(destination.W(), field_operand);
+  LoadCodePointerHandle(destination, field_operand);
   // TODO(saelo): can the offset computation be done more efficiently?
   Mov(destination, Operand(destination, LSR, kCodePointerIndexShift));
   Mov(destination, Operand(destination, LSL, kCodePointerTableEntrySizeLog2));
@@ -3464,6 +3515,18 @@ void MacroAssembler::LoadCodePointerField(Register destination,
 #else
   Ldr(destination, field_operand);
 #endif  // V8_CODE_POINTER_SANDBOXING
+}
+
+void MacroAssembler::LoadCodePointerHandle(const Register& destination,
+                                           MemOperand field_operand) {
+  DCHECK(V8_CODE_POINTER_SANDBOXING_BOOL);
+  Ldr(destination.W(), field_operand);
+}
+
+void MacroAssembler::StoreCodePointerHandle(MemOperand dst_field_operand,
+                                            const Register& value) {
+  DCHECK(V8_CODE_POINTER_SANDBOXING_BOOL);
+  Str(value.W(), dst_field_operand);
 }
 
 void MacroAssembler::MaybeSaveRegisters(RegList registers) {

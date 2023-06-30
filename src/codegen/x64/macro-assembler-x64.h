@@ -463,6 +463,11 @@ class V8_EXPORT_PRIVATE MacroAssembler
   void JumpCodeObject(Register code_object,
                       JumpMode jump_mode = JumpMode::kJump);
 
+  // Convenience functions to call/jmp to the code of a JSFunction object.
+  void CallJSFunction(Register function_object);
+  void JumpJSFunction(Register function_object,
+                      JumpMode jump_mode = JumpMode::kJump);
+
   void Jump(Address destination, RelocInfo::Mode rmode);
   void Jump(Address destination, RelocInfo::Mode rmode, Condition cc);
   void Jump(const ExternalReference& reference);
@@ -695,6 +700,14 @@ class V8_EXPORT_PRIVATE MacroAssembler
   // the sandbox is enabled.
   void LoadCodePointerField(Register destination, Operand field_operand,
                             Register scratch);
+
+  // Loads a CodePointerHandle (a 32-bit index into the code pointer table) from
+  // the given heap location. Only available when the sandbox is enabled.
+  void LoadCodePointerHandle(Register destination, Operand field_operand);
+
+  // Stores a CodePointerhandle to the given heap location. Only available when
+  // the sandbox is enabled.
+  void StoreCodePointerHandle(Operand dst_field_operand, Register value);
 
   // Loads and stores the value of an external reference.
   // Special case code for load and store to take advantage of
