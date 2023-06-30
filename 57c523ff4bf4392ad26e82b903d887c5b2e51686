@@ -52,6 +52,24 @@
       "parentUuid": "622c97ed_dd0304eb",
       "revId": "57c523ff4bf4392ad26e82b903d887c5b2e51686",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea7fc04e_51375805",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-06-30T10:24:20Z",
+      "side": 1,
+      "message": "This approach is good, I think -- you\u0027re effectively making the type hint optimisation work on a basic block level (and what you\u0027re describing after is merging end-of-block information into successor blocks).",
+      "parentUuid": "f38dc83f_548fedc2",
+      "revId": "57c523ff4bf4392ad26e82b903d887c5b2e51686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
