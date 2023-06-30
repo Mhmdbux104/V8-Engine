@@ -243,6 +243,15 @@ class InjectedScript final {
       const String16& groupName, protocol::Runtime::RemoteObject* remoteObject);
 
   class ProtocolPromiseHandler;
+  ProtocolPromiseHandler* createPromiseHandler(
+      V8InspectorSessionImpl* session, int executionContextId,
+      const String16& objectGroup, std::unique_ptr<WrapOptions> wrapOptions,
+      bool replMode, bool throwOnSideEffect,
+      std::weak_ptr<EvaluateCallback> callback,
+      v8::MaybeLocal<v8::Promise> maybeEvaluationResult);
+  void discardPromiseHandler(ProtocolPromiseHandler* handler);
+  void discardPromiseHandlers();
+
   void discardEvaluateCallbacks();
   void deleteEvaluateCallback(std::shared_ptr<EvaluateCallback> callback);
   Response addExceptionToDetails(
@@ -260,6 +269,7 @@ class InjectedScript final {
   std::unordered_map<String16, std::vector<int>> m_nameToObjectGroup;
   std::unordered_set<std::shared_ptr<EvaluateCallback>> m_evaluateCallbacks;
   bool m_customPreviewEnabled = false;
+  std::unordered_set<std::unique_ptr<ProtocolPromiseHandler>> m_promiseHandlers;
 };
 
 }  // namespace v8_inspector
