@@ -508,8 +508,11 @@ void EmitOOLTrapIfNeeded(Zone* zone, CodeGenerator* codegen,
                          InstructionCode opcode, Instruction* instr, int pc) {
   const MemoryAccessMode access_mode = instr->memory_access_mode();
   if (access_mode == kMemoryAccessProtectedMemOutOfBounds) {
-    zone->New<WasmProtectedInstructionTrap>(codegen, pc, instr,
-                                            TrapId::kTrapMemOutOfBounds);
+    codegen->AssembleSourcePosition(instr);
+    ReferenceMap* reference_map =
+        codegen->zone()->New<ReferenceMap>(codegen->zone());
+    codegen->RecordSafepoint(reference_map);
+    codegen->AddProtectedInstructionLanding(pc, 0);
   } else if (access_mode == kMemoryAccessProtectedNullDereference) {
     zone->New<WasmProtectedInstructionTrap>(codegen, pc, instr,
                                             TrapId::kTrapNullDereference);

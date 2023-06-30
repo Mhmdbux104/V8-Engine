@@ -34,7 +34,8 @@ namespace trap_handler {
 
 // This function contains the platform independent portions of fault
 // classification.
-bool TryFindLandingPad(uintptr_t fault_addr, uintptr_t* landing_pad) {
+bool TryFindLandingPad(uintptr_t fault_addr, uintptr_t* landing_pad,
+                       uint32_t* ofset) {
   // TODO(eholk): broad code range check
 
   // Taking locks in the trap handler is risky because a fault in the trap
@@ -63,6 +64,7 @@ bool TryFindLandingPad(uintptr_t fault_addr, uintptr_t* landing_pad) {
         if (data->instructions[j].instr_offset == offset) {
           // Hurray again, we found the actual instruction.
           *landing_pad = data->instructions[j].landing_offset + base;
+          *ofset = data->instructions[j].landing_offset;
 
           gRecoveredTrapCount.store(
               gRecoveredTrapCount.load(std::memory_order_relaxed) + 1,

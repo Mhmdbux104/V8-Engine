@@ -3366,11 +3366,21 @@ class LiftoffCompiler {
       LiftoffRegister value = pinned.set(__ GetUnusedRegister(rc, pinned));
 
       uint32_t protected_load_pc = 0;
+      if (memory->bounds_checks == kTrapHandler) {
+        DefineSafepoint();
+      }
       __ Load(value, mem, index, offset, type, &protected_load_pc, true,
               i64_offset);
       if (memory->bounds_checks == kTrapHandler) {
+#if V8_TARGET_ARCH_X64
+        protected_instructions_.emplace_back(
+            trap_handler::ProtectedInstructionData{protected_load_pc, 0});
+        source_position_table_builder_.AddPosition(
+            protected_load_pc, SourcePosition(decoder->position()), true);
+#else
         AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapMemOutOfBounds,
                          protected_load_pc);
+#endif
       }
       __ PushRegister(kind, value);
     }
@@ -3502,11 +3512,21 @@ class LiftoffCompiler {
       Register mem = pinned.set(GetMemoryStart(memory->index, pinned));
       LiftoffRegList outer_pinned;
       if (V8_UNLIKELY(v8_flags.trace_wasm_memory)) outer_pinned.set(index);
+      if (memory->bounds_checks == kTrapHandler) {
+        DefineSafepoint();
+      }
       __ Store(mem, index, offset, value, type, outer_pinned,
                &protected_store_pc, true, i64_offset);
       if (memory->bounds_checks == kTrapHandler) {
+#if V8_TARGET_ARCH_X64 && V8_TARGET_OS_LINUX
+        protected_instructions_.emplace_back(
+            trap_handler::ProtectedInstructionData{protected_store_pc, 0});
+        source_position_table_builder_.AddPosition(
+            protected_store_pc, SourcePosition(decoder->position()), true);
+#else
         AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapMemOutOfBounds,
                          protected_store_pc);
+#endif
       }
     }
 
