@@ -1454,6 +1454,17 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
   inline void VisitExternalPointer(HeapObject host, ExternalPointerSlot slot,
                                    ExternalPointerTag tag) final {}
 
+#ifdef V8_CODE_POINTER_SANDBOXING
+  inline void VisitCodePointerHandle(HeapObject host,
+                                     CodePointerHandle handle) final {
+    if (host.IsCode()) {
+      // When a Code object moves, it needs to update its entry in the code
+      // pointer table as that points back to the Code object.
+      GetProcessWideCodePointerTable()->SetCodeObject(handle, host.ptr());
+    }
+  }
+#endif
+
  protected:
   inline void RecordMigratedSlot(HeapObject host, MaybeObject value,
                                  Address slot) {
@@ -3221,7 +3232,8 @@ void MarkCompactCollector::ProcessFlushedBaselineCandidates() {
 
     // Record the code slot that has been updated either to CompileLazy,
     // InterpreterEntryTrampoline or baseline code.
-    ObjectSlot slot = flushed_js_function.RawField(JSFunction::kCodeOffset);
+    // TODO this is surely broken
+    ObjectSlot slot = flushed_js_function.RawField(JSFunction::kTmpCodeOffset);
     RecordSlot(flushed_js_function, slot, HeapObject::cast(*slot));
   }
 }

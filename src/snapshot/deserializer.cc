@@ -55,6 +55,9 @@ class SlotAccessorForHeapObject {
   ExternalPointerSlot external_pointer_slot() const {
     return object_->RawExternalPointerField(offset_);
   }
+  CodePointerSlot code_pointer_slot() const {
+    return object_->RawCodePointerField(offset_);
+  }
   Handle<HeapObject> object() const { return object_; }
   int offset() const { return offset_; }
 
@@ -90,6 +93,7 @@ class SlotAccessorForRootSlots {
 
   FullMaybeObjectSlot slot() const { return slot_; }
   ExternalPointerSlot external_pointer_slot() const { UNREACHABLE(); }
+  CodePointerSlot code_pointer_slot() const { UNREACHABLE(); }
   Handle<HeapObject> object() const { UNREACHABLE(); }
   int offset() const { UNREACHABLE(); }
 
@@ -123,6 +127,7 @@ class SlotAccessorForHandle {
 
   MaybeObjectSlot slot() const { UNREACHABLE(); }
   ExternalPointerSlot external_pointer_slot() const { UNREACHABLE(); }
+  CodePointerSlot code_pointer_slot() const { UNREACHABLE(); }
   Handle<HeapObject> object() const { UNREACHABLE(); }
   int offset() const { UNREACHABLE(); }
 
@@ -148,23 +153,59 @@ class SlotAccessorForHandle {
 };
 
 template <typename IsolateT>
-template <typename TSlot>
-int Deserializer<IsolateT>::WriteAddress(TSlot dest, Address value) {
-  DCHECK(!next_reference_is_weak_);
-  memcpy(dest.ToVoidPtr(), &value, kSystemPointerSize);
-  static_assert(IsAligned(kSystemPointerSize, TSlot::kSlotDataSize));
-  return (kSystemPointerSize / TSlot::kSlotDataSize);
+template <typename SlotAccessor>
+int Deserializer<IsolateT>::WriteHeapPointer(SlotAccessor slot_accessor,
+                                             HeapObject heap_object,
+                                             ReferenceDescriptor descr) {
+  if (descr.is_code_pointer) {
+    // TODO(saelo): currently, only Code objects can be referenced indirectly
+    // through a pointer table, and so here we directly downcast to Code.
+    // However, in the future we might have other types of objects be referenced
+    // through the table. In that case, we should probably introduce some kind
+    // of "ExternalHeapObject" class which, in sandbox builds, owns a pointer
+    // table entry and contains the handle for it. Then we can unify this
+    // handling here to expect an ExternalHeapObject and simply copy the handle
+    // into the slot. For that we don't even need to know which table the object
+    // uses. Then we'd probably also generalize the
+    // ReferenceDescriptor.is_code_pointer field and the CodePointerSlot class.
+    CHECK(heap_object.IsCode());
+    CodePointerSlot slot = slot_accessor.code_pointer_slot();
+    return WriteCodePointer(slot, Code::cast(heap_object));
+  } else {
+    return slot_accessor.Write(heap_object, descr.type);
+  }
+}
+
+template <typename IsolateT>
+template <typename SlotAccessor>
+int Deserializer<IsolateT>::WriteHeapPointer(SlotAccessor slot_accessor,
+                                             Handle<HeapObject> heap_object,
+                                             ReferenceDescriptor descr) {
+  if (descr.is_code_pointer) {
+    CHECK(heap_object->IsCode());
+    CodePointerSlot slot = slot_accessor.code_pointer_slot();
+    return WriteCodePointer(slot, Code::cast(*heap_object));
+  } else {
+    return slot_accessor.Write(heap_object, descr.type);
+  }
 }
 
 template <typename IsolateT>
 int Deserializer<IsolateT>::WriteExternalPointer(ExternalPointerSlot dest,
                                                  Address value,
                                                  ExternalPointerTag tag) {
-  DCHECK(!next_reference_is_weak_);
+  DCHECK(!next_reference_is_weak_ && !next_reference_is_code_pointer_);
   dest.init(main_thread_isolate(), value, tag);
   // ExternalPointers can only be written into HeapObject fields, therefore they
   // cover (kExternalPointerSlotSize / kTaggedSize) slots.
   return (kExternalPointerSlotSize / kTaggedSize);
+}
+
+template <typename IsolateT>
+int Deserializer<IsolateT>::WriteCodePointer(CodePointerSlot dest, Code value) {
+  dest.init(main_thread_isolate(), Code::cast(value));
+  // TODO(code_pointer_sandboxing): write barrier?
+  return 1;
 }
 
 namespace {
@@ -482,13 +523,6 @@ void Deserializer<IsolateT>::PostProcessNewObject(Handle<Map> map,
     }
   }
 
-#ifdef V8_CODE_POINTER_SANDBOXING
-  if (InstanceTypeChecker::IsJSFunction(instance_type)) {
-    auto function = JSFunction::cast(raw_obj);
-    function.RestoreCachedCodePointerTableEntryAfterSerialization();
-  }
-#endif
-
   if (InstanceTypeChecker::IsInstructionStream(instance_type)) {
     // We flush all code pages after deserializing the startup snapshot.
     // Hence we only remember each individual code object when deserializing
@@ -542,12 +576,15 @@ void Deserializer<IsolateT>::PostProcessNewObject(Handle<Map> map,
 }
 
 template <typename IsolateT>
-HeapObjectReferenceType Deserializer<IsolateT>::GetAndResetNextReferenceType() {
-  HeapObjectReferenceType type = next_reference_is_weak_
-                                     ? HeapObjectReferenceType::WEAK
-                                     : HeapObjectReferenceType::STRONG;
+Deserializer<IsolateT>::ReferenceDescriptor
+Deserializer<IsolateT>::GetAndResetNextReferenceDescriptor() {
+  ReferenceDescriptor desc;
+  desc.type = next_reference_is_weak_ ? HeapObjectReferenceType::WEAK
+                                      : HeapObjectReferenceType::STRONG;
   next_reference_is_weak_ = false;
-  return type;
+  desc.is_code_pointer = next_reference_is_code_pointer_;
+  next_reference_is_code_pointer_ = false;
+  return desc;
 }
 
 template <typename IsolateT>
@@ -842,6 +879,8 @@ int Deserializer<IsolateT>::ReadSingleBytecodeData(uint8_t data,
       return ReadClearedWeakReference(data, slot_accessor);
     case kWeakPrefix:
       return ReadWeakPrefix(data, slot_accessor);
+    case kCodePointerPrefix:
+      return ReadCodePointerPrefix(data, slot_accessor);
     case CASE_RANGE(kRootArrayConstants, 32):
       return ReadRootArrayConstants(data, slot_accessor);
     case CASE_RANGE(kHotObject, 8):
@@ -874,10 +913,10 @@ int Deserializer<IsolateT>::ReadNewObject(uint8_t data,
                                           SlotAccessor slot_accessor) {
   SnapshotSpace space = NewObject::Decode(data);
   DCHECK_IMPLIES(V8_STATIC_ROOTS_BOOL, space != SnapshotSpace::kReadOnlyHeap);
-  // Save the reference type before recursing down into reading the object.
-  HeapObjectReferenceType ref_type = GetAndResetNextReferenceType();
+  // Save the descriptor before recursing down into reading the object.
+  ReferenceDescriptor descr = GetAndResetNextReferenceDescriptor();
   Handle<HeapObject> heap_object = ReadObject(space);
-  return slot_accessor.Write(heap_object, ref_type);
+  return WriteHeapPointer(slot_accessor, heap_object, descr);
 }
 
 // Find a recently deserialized object using its offset from the current
@@ -887,7 +926,8 @@ template <typename SlotAccessor>
 int Deserializer<IsolateT>::ReadBackref(uint8_t data,
                                         SlotAccessor slot_accessor) {
   Handle<HeapObject> heap_object = GetBackReferencedObject();
-  return slot_accessor.Write(heap_object, GetAndResetNextReferenceType());
+  return WriteHeapPointer(slot_accessor, heap_object,
+                          GetAndResetNextReferenceDescriptor());
 }
 
 // Reference an object in the read-only heap.
@@ -903,7 +943,8 @@ int Deserializer<IsolateT>::ReadReadOnlyHeapRef(uint8_t data,
   Address address = page->OffsetToAddress(chunk_offset);
   HeapObject heap_object = HeapObject::FromAddress(address);
 
-  return slot_accessor.Write(heap_object, GetAndResetNextReferenceType());
+  return WriteHeapPointer(slot_accessor, heap_object,
+                          GetAndResetNextReferenceDescriptor());
 }
 
 // Find an object in the roots array and write a pointer to it to the
@@ -917,7 +958,8 @@ int Deserializer<IsolateT>::ReadRootArray(uint8_t data,
   Handle<HeapObject> heap_object =
       Handle<HeapObject>::cast(isolate()->root_handle(root_index));
   hot_objects_.Add(heap_object);
-  return slot_accessor.Write(heap_object, GetAndResetNextReferenceType());
+  return WriteHeapPointer(slot_accessor, heap_object,
+                          GetAndResetNextReferenceDescriptor());
 }
 
 // Find an object in the startup object cache and write a pointer to it to
@@ -931,7 +973,8 @@ int Deserializer<IsolateT>::ReadStartupObjectCache(uint8_t data,
   // entry as a Handle backing?
   HeapObject heap_object = HeapObject::cast(
       main_thread_isolate()->startup_object_cache()->at(cache_index));
-  return slot_accessor.Write(heap_object, GetAndResetNextReferenceType());
+  return WriteHeapPointer(slot_accessor, heap_object,
+                          GetAndResetNextReferenceDescriptor());
 }
 
 // Find an object in the shared heap object cache and write a pointer to it
@@ -946,7 +989,8 @@ int Deserializer<IsolateT>::ReadSharedHeapObjectCache(
   HeapObject heap_object = HeapObject::cast(
       main_thread_isolate()->shared_heap_object_cache()->at(cache_index));
   DCHECK(SharedHeapSerializer::ShouldBeInSharedHeapObjectCache(heap_object));
-  return slot_accessor.Write(heap_object, GetAndResetNextReferenceType());
+  return WriteHeapPointer(slot_accessor, heap_object,
+                          GetAndResetNextReferenceDescriptor());
 }
 
 // Deserialize a new meta-map and write a pointer to it to the current
@@ -998,16 +1042,18 @@ int Deserializer<IsolateT>::ReadAttachedReference(uint8_t data,
                                                   SlotAccessor slot_accessor) {
   int index = source_.GetInt();
   Handle<HeapObject> heap_object = attached_objects_[index];
-  return slot_accessor.Write(heap_object, GetAndResetNextReferenceType());
+  return WriteHeapPointer(slot_accessor, heap_object,
+                          GetAndResetNextReferenceDescriptor());
 }
 
 template <typename IsolateT>
 template <typename SlotAccessor>
 int Deserializer<IsolateT>::ReadRegisterPendingForwardRef(
     uint8_t data, SlotAccessor slot_accessor) {
-  HeapObjectReferenceType ref_type = GetAndResetNextReferenceType();
+  ReferenceDescriptor descr = GetAndResetNextReferenceDescriptor();
+  DCHECK(!descr.is_code_pointer);
   unresolved_forward_refs_.emplace_back(slot_accessor.object(),
-                                        slot_accessor.offset(), ref_type);
+                                        slot_accessor.offset(), descr.type);
   num_unresolved_forward_refs_++;
   return 1;
 }
@@ -1135,6 +1181,18 @@ int Deserializer<IsolateT>::ReadWeakPrefix(uint8_t data,
 
 template <typename IsolateT>
 template <typename SlotAccessor>
+int Deserializer<IsolateT>::ReadCodePointerPrefix(uint8_t data,
+                                                  SlotAccessor slot_accessor) {
+  // We shouldn't have two code pointer prefixes in a row.
+  DCHECK(!next_reference_is_code_pointer_);
+  // We shouldn't have code pointer prefix without a current object.
+  DCHECK_NE(slot_accessor.object()->address(), kNullAddress);
+  next_reference_is_code_pointer_ = true;
+  return 0;
+}
+
+template <typename IsolateT>
+template <typename SlotAccessor>
 int Deserializer<IsolateT>::ReadRootArrayConstants(uint8_t data,
                                                    SlotAccessor slot_accessor) {
   // First kRootArrayConstantsCount roots are guaranteed to be in
@@ -1155,7 +1213,8 @@ int Deserializer<IsolateT>::ReadHotObject(uint8_t data,
                                           SlotAccessor slot_accessor) {
   int index = HotObject::Decode(data);
   Handle<HeapObject> hot_object = hot_objects_.Get(index);
-  return slot_accessor.Write(hot_object, GetAndResetNextReferenceType());
+  return WriteHeapPointer(slot_accessor, hot_object,
+                          GetAndResetNextReferenceDescriptor());
 }
 
 template <typename IsolateT>

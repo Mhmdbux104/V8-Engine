@@ -941,7 +941,7 @@ void JSFunction::JSFunctionVerify(Isolate* isolate) {
   // This assertion exists to encourage updating this verification function if
   // new fields are added in the Torque class layout definition.
   static_assert(JSFunction::TorqueGeneratedClass::kHeaderSize ==
-                (V8_CODE_POINTER_SANDBOXING_BOOL ? 9 : 8) * kTaggedSize);
+                8 * kTaggedSize);
 
   JSFunctionOrBoundFunctionOrWrappedFunctionVerify(isolate);
   CHECK(IsJSFunction());
@@ -958,10 +958,10 @@ void JSFunction::JSFunctionVerify(Isolate* isolate) {
   LookupIterator it(isolate, function, isolate->factory()->prototype_string(),
                     LookupIterator::OWN_SKIP_INTERCEPTOR);
 #ifdef V8_CODE_POINTER_SANDBOXING
-  CodePointerHandle cached_handle =
-      ReadField<CodePointerHandle>(kCachedCodePointerTableEntryOffset);
-  CodePointerHandle expected_handle = code(isolate).code_pointer_table_entry();
-  CHECK_EQ(cached_handle, expected_handle);
+  // TODO
+  CodePointerHandle our_handle = ReadField<CodePointerHandle>(kTmpCodeOffset);
+  CodePointerHandle code_handle = code(isolate).code_pointer_table_entry();
+  CHECK_EQ(our_handle, code_handle);
 #endif
   if (has_prototype_slot()) {
     VerifyObjectField(isolate, kPrototypeOrInitialMapOffset);
@@ -1191,6 +1191,9 @@ void Code::CodeVerify(Isolate* isolate) {
     CHECK_EQ(istream.instruction_start(), instruction_start());
 #endif  // V8_COMPRESS_POINTERS && V8_SHORT_BUILTIN_CALLS
   }
+#if defined(V8_CODE_POINTER_SANDBOXING)
+  CHECK_EQ(ReadCodeObjectField(kInstructionStartOffset), *this);
+#endif
 }
 
 void InstructionStream::InstructionStreamVerify(Isolate* isolate) {

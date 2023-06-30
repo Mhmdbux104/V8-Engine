@@ -1290,6 +1290,11 @@ struct MachineOperatorGlobalCache {
     Store##Type##FullWriteBarrier##Operator()                              \
         : Store##Type##Operator(kFullWriteBarrier) {}                      \
   };                                                                       \
+  struct Store##Type##PointerTableWriteBarrier##Operator final             \
+      : public Store##Type##Operator {                                     \
+    Store##Type##PointerTableWriteBarrier##Operator()                      \
+        : Store##Type##Operator(kPointerTableWriteBarrier) {}              \
+  };                                                                       \
   struct UnalignedStore##Type##Operator final                              \
       : public Operator1<UnalignedStoreRepresentation> {                   \
     UnalignedStore##Type##Operator()                                       \
@@ -1338,6 +1343,8 @@ struct MachineOperatorGlobalCache {
   Store##Type##EphemeronKeyWriteBarrier##Operator                          \
       kStore##Type##EphemeronKeyWriteBarrier;                              \
   Store##Type##FullWriteBarrier##Operator kStore##Type##FullWriteBarrier;  \
+  Store##Type##PointerTableWriteBarrier##Operator                          \
+      kStore##Type##PointerTableWriteBarrier;                              \
   UnalignedStore##Type##Operator kUnalignedStore##Type;                    \
   ProtectedStore##Type##Operator kProtectedStore##Type;                    \
   StoreTrapOnNull##Type##FullWriteBarrier##Operator                        \
@@ -1969,6 +1976,8 @@ const Operator* MachineOperatorBuilder::Store(StoreRepresentation store_rep) {
         return &cache_.k##Store##kRep##EphemeronKeyWriteBarrier; \
       case kFullWriteBarrier:                                    \
         return &cache_.k##Store##kRep##FullWriteBarrier;         \
+      case kPointerTableWriteBarrier:                            \
+        return &cache_.k##Store##kRep##PointerTableWriteBarrier; \
     }                                                            \
     break;
     MACHINE_REPRESENTATION_LIST(STORE)

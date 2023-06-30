@@ -1135,6 +1135,16 @@ class IndexedReferencesExtractor : public ObjectVisitorWithCageBases {
     }
   }
 
+  void VisitCodePointerHandle(HeapObject host,
+                              CodePointerHandle handle) override {
+    if (host.IsJSFunction()) {
+      int field_index = JSFunction::kTmpCodeOffset / kTaggedSize;
+      // Handles separately in ExtractJSObjectReferences.
+      DCHECK(generator_->visited_fields_[field_index]);
+      generator_->visited_fields_[field_index] = false;
+    }
+  }
+
  private:
   template <typename TSlot>
   V8_INLINE void VisitSlotImpl(PtrComprCageBase cage_base, TSlot slot) {
@@ -1327,7 +1337,8 @@ void V8HeapExplorer::ExtractJSObjectReferences(HeapEntry* entry,
     TagObject(js_fun.context(), "(context)");
     SetInternalReference(entry, "context", js_fun.context(),
                          JSFunction::kContextOffset);
-    SetInternalReference(entry, "code", js_fun.code(), JSFunction::kCodeOffset);
+    SetInternalReference(entry, "code", js_fun.code(),
+                         JSFunction::kTmpCodeOffset);
   } else if (obj.IsJSGlobalObject()) {
     JSGlobalObject global_obj = JSGlobalObject::cast(obj);
     SetInternalReference(entry, "native_context", global_obj.native_context(),
