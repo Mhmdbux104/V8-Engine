@@ -34,6 +34,24 @@
       "parentUuid": "349a0855_edec94c7",
       "revId": "57c523ff4bf4392ad26e82b903d887c5b2e51686",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f38dc83f_548fedc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-06-30T10:03:16Z",
+      "side": 1,
+      "message": "Hi @Leszek, sorry for the late respond and thank you for your suggestion. But I found that it\u0027s not so easy to keep the existing hint in accumulator for now, because we will flush the hint when we meet a jump. And without the old hint information in accumulator, we can\u0027t do the combinations work.\n\nIn patchset3, I just reset the type hint in accumulator when binding labels, this is a quick fix for the regression above. For the next step, I plan to record the accumulator\u0027s type hint in somewhere(such as label or test scope) when there is a branch, and do the combination work when two or more branches join together(when binding labels).\n\nDo you think this is an optional way to implement the combination work?",
+      "parentUuid": "622c97ed_dd0304eb",
+      "revId": "57c523ff4bf4392ad26e82b903d887c5b2e51686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
