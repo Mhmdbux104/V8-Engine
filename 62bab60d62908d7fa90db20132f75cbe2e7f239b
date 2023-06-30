@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "464e6a47_c9ebe6f0",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1946,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-06-30T01:51:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2a7b4e7_29cb0146",
+      "range": {
+        "startLine": 1946,
+        "startChar": 6,
+        "endLine": 1946,
+        "endChar": 16
+      },
+      "revId": "62bab60d62908d7fa90db20132f75cbe2e7f239b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f74d755_a8a0b279",
@@ -167,6 +191,30 @@
       "side": 1,
       "message": "Ok, this cleanup will require quite some changes. Then please add a \n`TODO(ishell): use empty_property_array instead of empty_fixed_array here.",
       "parentUuid": "9a1bb38d_685787ff",
+      "range": {
+        "startLine": 1954,
+        "startChar": 46,
+        "endLine": 1954,
+        "endChar": 61
+      },
+      "revId": "62bab60d62908d7fa90db20132f75cbe2e7f239b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ac0d78a_a8c1b5e9",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2023-06-30T01:51:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e31bb525_3fc87b1d",
       "range": {
         "startLine": 1954,
         "startChar": 46,
