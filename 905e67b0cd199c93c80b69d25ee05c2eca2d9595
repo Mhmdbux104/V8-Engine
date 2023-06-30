@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b628781_42c4c1f1",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-06-30T15:26:06Z",
+      "side": 0,
+      "message": "I saw a flaky CF issue that crashed here. It\u0027s unfortuantely not reproducible and we don\u0027t even know which kind of handle gets created repeatedly. Reordering the checks should tell us why we run repeated GCs.",
+      "range": {
+        "startLine": 239,
+        "startChar": 25,
+        "endLine": 239,
+        "endChar": 43
+      },
+      "revId": "905e67b0cd199c93c80b69d25ee05c2eca2d9595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
