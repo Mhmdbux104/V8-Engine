@@ -16,6 +16,41 @@
       "message": "I think I\u0027ve executed enough, wdyt?",
       "revId": "02dd72c2ecd7b65a25d149d153c4dcf5c5963de1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "331c228b_99875cc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-30T10:40:25Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "02dd72c2ecd7b65a25d149d153c4dcf5c5963de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d470529_7b45be0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-06-30T10:40:25Z",
+      "side": 1,
+      "message": "Hmm... I guess so ))",
+      "parentUuid": "96a743e6_fafa4fff",
+      "revId": "02dd72c2ecd7b65a25d149d153c4dcf5c5963de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
