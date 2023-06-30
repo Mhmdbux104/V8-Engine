@@ -139,8 +139,13 @@ class OperationBuffer {
   OpIndex Previous(OpIndex idx) const {
     DCHECK_GT(idx.id(), 0);
     DCHECK_GT(operation_sizes_[idx.id() - 1], 0);
+    std::cout << "idx.offset_ = " << idx.offset() << "\noperation_sizes_["
+              << idx.id() - 1 << "] = " << operation_sizes_[idx.id() - 1]
+              << "\nsizeof(OperationStorageSlot) = "
+              << sizeof(OperationStorageSlot) << std::endl;
     OpIndex result = OpIndex(idx.offset() - operation_sizes_[idx.id() - 1] *
                                                 sizeof(OperationStorageSlot));
+    std::cout << "result.offset_ = " << result.offset_ << std::endl;
     DCHECK_LE(0, result.offset());
     DCHECK_LT(result.offset(), capacity() * sizeof(OperationStorageSlot));
     return result;
@@ -662,13 +667,14 @@ class Graph {
   }
 
   class OpIndexIterator
-      : public base::iterator<std::bidirectional_iterator_tag, OpIndex> {
+      : public base::iterator<std::bidirectional_iterator_tag, OpIndex,
+                              std::ptrdiff_t, OpIndex*, OpIndex> {
    public:
     using value_type = OpIndex;
 
     explicit OpIndexIterator(OpIndex index, const Graph* graph)
         : index_(index), graph_(graph) {}
-    value_type& operator*() { return index_; }
+    value_type operator*() const { return index_; }
     OpIndexIterator& operator++() {
       index_ = graph_->operations_.Next(index_);
       return *this;
