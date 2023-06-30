@@ -70,15 +70,52 @@ AbstractCode JSFunction::abstract_code(IsolateT* isolate) {
 
 int JSFunction::length() { return shared().length(); }
 
-ACCESSORS_RELAXED(JSFunction, code, Code, kCodeOffset)
-RELEASE_ACQUIRE_GETTER_CHECKED(JSFunction, code, Code, kCodeOffset, true)
+Code JSFunction::code() const {
+  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
+  return JSFunction::code(cage_base);
+}
+Code JSFunction::code(PtrComprCageBase cage_base) const {
+  return TaggedField<Code, kCodeOffset>::Relaxed_Load(cage_base, *this);
+}
+void JSFunction::set_code(Code value, WriteBarrierMode mode) {
+  TaggedField<Code, kCodeOffset>::Relaxed_Store(*this, value);
+#ifdef V8_CODE_POINTER_SANDBOXING
+  set_cached_code_pointer_table_entry(value);
+#endif
+  CONDITIONAL_WRITE_BARRIER(*this, kCodeOffset, value, mode);
+}
+
+Code JSFunction::code(AcquireLoadTag tag) const {
+  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
+  return TaggedField<Code, kCodeOffset>::Acquire_Load(cage_base, *this);
+}
+
 void JSFunction::set_code(Code value, ReleaseStoreTag, WriteBarrierMode mode) {
   TaggedField<Code, kCodeOffset>::Release_Store(*this, value);
+#ifdef V8_CODE_POINTER_SANDBOXING
+  set_cached_code_pointer_table_entry(value);
+#endif
   CONDITIONAL_WRITE_BARRIER(*this, kCodeOffset, value, mode);
   if (V8_UNLIKELY(v8_flags.log_function_events && has_feedback_vector())) {
     feedback_vector().set_log_next_execution(true);
   }
 }
+
+#ifdef V8_CODE_POINTER_SANDBOXING
+void JSFunction::set_cached_code_pointer_table_entry(Code code) {
+  CodePointerHandle entry = code.code_pointer_table_entry();
+  RELEASE_WRITE_UINT32_FIELD(*this, kCachedCodePointerTableEntryOffset, entry);
+}
+#endif
+
+void JSFunction::RestoreCachedCodePointerTableEntryAfterSerialization() {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
+  Code code = TaggedField<Code, kCodeOffset>::Relaxed_Load(cage_base, *this);
+  set_cached_code_pointer_table_entry(code);
+#endif
+}
+
 RELEASE_ACQUIRE_ACCESSORS(JSFunction, context, Context, kContextOffset)
 
 Address JSFunction::instruction_start() const {

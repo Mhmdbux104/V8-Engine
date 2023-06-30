@@ -13,7 +13,7 @@ namespace internal {
 // Creates and initializes an entry in the external pointer table and writes the
 // handle for that entry to the field.
 V8_INLINE void InitCodePointerField(Address field_address, Isolate* isolate,
-                                    Address value);
+                                    Address entrypoint);
 
 // If the sandbox is enabled: reads the CodePointerHandle from the field and
 // loads the corresponding external pointer from the external pointer table. If
