@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42bf8801_ef6fc6df",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-30T12:46:47Z",
+      "side": 1,
+      "message": "There are `define-assembler-macros.inc` and `undef-assembler-macros.inc` (that you include at the top and bottom of your file respectively, see e.g. `machine-lowering-reducer.h` for an example) which provide a bunch of macros. One of them is `__`, consider taking a look at that.",
+      "parentUuid": "dec6a40e_7e9f9155",
+      "range": {
+        "startLine": 983,
+        "startChar": 15,
+        "endLine": 983,
+        "endChar": 20
+      },
+      "revId": "13efe40bc2651aaaf5243efbad9767f791625882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31a2bb60_5e5fc833",
         "filename": "test/mjsunit/wasm/turboshaft/basic.js",
         "patchSetId": 7

@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b4e98cb_3f0fb019",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-30T12:46:47Z",
+      "side": 1,
+      "message": "LGTM with a few minor comments",
+      "revId": "975de1cabaa307bb8b98af903bd3e304a313ea5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "553a728e_fe7cde9b",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-30T12:46:47Z",
+      "side": 1,
+      "message": "The entire SSA value management looks like something that could be done by the variable reducer. I think Tobias has brought this up already.",
+      "range": {
+        "startLine": 86,
+        "startChar": 52,
+        "endLine": 86,
+        "endChar": 62
+      },
+      "revId": "975de1cabaa307bb8b98af903bd3e304a313ea5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "197a27a4_5c4baa7d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-06-30T12:46:47Z",
+      "side": 1,
+      "message": "nit: If you don\u0027t want to pass a hint (rather use the default) I think you can just pass the condition directly.",
+      "range": {
+        "startLine": 142,
+        "startChar": 18,
+        "endLine": 142,
+        "endChar": 57
+      },
+      "revId": "975de1cabaa307bb8b98af903bd3e304a313ea5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
