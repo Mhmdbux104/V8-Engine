@@ -87,6 +87,24 @@
       "parentUuid": "5959e674_dcfa822c",
       "revId": "cf8e58c284abab52b8fa5589cc7855aa7a4bb334",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad519efb_732d115a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2023-06-30T04:04:41Z",
+      "side": 1,
+      "message": "Hi, Patrick~\nI came up with another method to solve this problem without any incremental fields and resultant memory usage. We can just set `last_handle_before_deferred_block_` to a special value which is neither nullptr or a valid pointer. Every time we begin a defered scope, this filed is set to nullptr (scopes stack is empty) or a valid pointer (scopes stack not empty) so that it is easy to know whether there is an active PHS. It is worth mentioning that this special value can not be iterated at all and thus will not affect the normal iteration.\nThis method also does not result in extra cost on execution time.\nPTAL~",
+      "parentUuid": "8da98727_984657fc",
+      "revId": "cf8e58c284abab52b8fa5589cc7855aa7a4bb334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
