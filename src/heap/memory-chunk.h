@@ -261,7 +261,7 @@ class MemoryChunk : public BasicMemoryChunk {
   class ProgressBar progress_bar_;
 
   // Count of bytes marked black on page.
-  std::atomic<intptr_t> live_byte_count_{0};
+  size_t live_byte_count_{0};
 
   base::Mutex* mutex_;
   base::SharedMutex* shared_mutex_;

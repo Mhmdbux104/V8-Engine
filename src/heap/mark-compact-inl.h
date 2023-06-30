@@ -213,8 +213,7 @@ V8_INLINE void YoungGenerationMarkingState::IncrementLiveBytes(
       (reinterpret_cast<size_t>(chunk) >> kPageSizeBits) & kEntriesMask;
   auto& entry = live_bytes_data_[hash];
   if (entry.first && entry.first != chunk) {
-    entry.first->live_byte_count_.fetch_add(entry.second,
-                                            std::memory_order_relaxed);
+    entry.first->live_byte_count_ += entry.second;
     entry.first = chunk;
     entry.second = 0;
   } else {
@@ -226,8 +225,7 @@ V8_INLINE void YoungGenerationMarkingState::IncrementLiveBytes(
 YoungGenerationMarkingState::~YoungGenerationMarkingState() {
   for (auto& pair : live_bytes_data_) {
     if (pair.first) {
-      pair.first->live_byte_count_.fetch_add(pair.second,
-                                             std::memory_order_relaxed);
+      pair.first->live_byte_count_ += pair.second;
     }
   }
 }
