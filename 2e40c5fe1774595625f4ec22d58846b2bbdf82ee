@@ -69,6 +69,24 @@
       "parentUuid": "543b072a_3cce96cc",
       "revId": "2e40c5fe1774595625f4ec22d58846b2bbdf82ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e8352f7_df0561a9",
+        "filename": "test/mjsunit/compiler/regress-1459796.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-07-03T14:01:53Z",
+      "side": 1,
+      "message": "Done! basically i need more tea today xD\n\nThe negative indexing test was succeeding since we has already casted the index to uint32_t and hence would deopt on -ve indices",
+      "parentUuid": "4758abd1_ab8c0748",
+      "revId": "2e40c5fe1774595625f4ec22d58846b2bbdf82ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
