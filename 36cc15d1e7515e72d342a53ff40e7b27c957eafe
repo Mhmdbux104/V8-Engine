@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b644220_23a2e01c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-07-03T14:31:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1feace5_7eac6d66",
+      "range": {
+        "startLine": 1141,
+        "startChar": 24,
+        "endLine": 1143,
+        "endChar": 5
+      },
+      "revId": "36cc15d1e7515e72d342a53ff40e7b27c957eafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ae59b97_4a205b59",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-07-03T14:14:37Z",
       "side": 1,
       "message": "`flat` is already a canonical persistent handle (you already called `broker()-\u003eCanonicalPersistentHandle` before), so you don\u0027t need this here.",
+      "range": {
+        "startLine": 1152,
+        "startChar": 32,
+        "endLine": 1152,
+        "endChar": 67
+      },
+      "revId": "36cc15d1e7515e72d342a53ff40e7b27c957eafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6303cbb_f6aef45e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-07-03T14:31:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ae59b97_4a205b59",
       "range": {
         "startLine": 1152,
         "startChar": 32,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1056f0b9_949b1e30",
+        "filename": "test/mjsunit/compiler/regress-1459796.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-07-03T14:31:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ada1fe9_6a8d1066",
+      "revId": "36cc15d1e7515e72d342a53ff40e7b27c957eafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f67685fd_4e9e3142",
@@ -94,6 +160,30 @@
       "writtenOn": "2023-07-03T14:14:37Z",
       "side": 1,
       "message": "Could you replace that by a `\u003d\u003d \"\\u1234\"` instead? (it\u0027s better to check that the result is what we expect, rather than checking that it is not what we don\u0027t expect)\n(you\u0027ll have to replace the `false`s by some `true`s in the assertEquals below)",
+      "range": {
+        "startLine": 11,
+        "startChar": 29,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "36cc15d1e7515e72d342a53ff40e7b27c957eafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28527f37_ab7df837",
+        "filename": "test/mjsunit/compiler/regress-1459796.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-07-03T14:31:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f67685fd_4e9e3142",
       "range": {
         "startLine": 11,
         "startChar": 29,
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3296dd7d_0d38b018",
+        "filename": "test/mjsunit/compiler/regress-1459796.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-07-03T14:31:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83af36fc_423f339c",
+      "revId": "36cc15d1e7515e72d342a53ff40e7b27c957eafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "170a793c_bfe4c3bf",
@@ -138,6 +246,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c9f10f6_8a7f6103",
+        "filename": "test/mjsunit/compiler/regress-1459796.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-07-03T14:31:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "170a793c_bfe4c3bf",
+      "revId": "36cc15d1e7515e72d342a53ff40e7b27c957eafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd2bceca_3f29620a",
@@ -151,6 +277,24 @@
       "writtenOn": "2023-07-03T14:14:37Z",
       "side": 1,
       "message": "Comment suggestion: \"Negatives indices should return empty string\".",
+      "revId": "36cc15d1e7515e72d342a53ff40e7b27c957eafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79566ca3_b06b3e1f",
+        "filename": "test/mjsunit/compiler/regress-1459796.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-07-03T14:31:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd2bceca_3f29620a",
       "revId": "36cc15d1e7515e72d342a53ff40e7b27c957eafe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
