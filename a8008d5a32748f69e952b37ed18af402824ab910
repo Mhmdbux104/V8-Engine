@@ -93,6 +93,30 @@
       },
       "revId": "a8008d5a32748f69e952b37ed18af402824ab910",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "358ff7cc_7f3d0052",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 8530,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-07-03T07:30:19Z",
+      "side": 1,
+      "message": "Fair enough... I thought it was the intention to do only for inlined loops as the commit message suggested! 😊",
+      "parentUuid": "e19ea150_268db115",
+      "range": {
+        "startLine": 8530,
+        "startChar": 2,
+        "endLine": 8530,
+        "endChar": 10
+      },
+      "revId": "a8008d5a32748f69e952b37ed18af402824ab910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
