@@ -5,15 +5,15 @@
 #include "src/wasm/stacks.h"
 
 #include "src/base/platform/platform.h"
+#include "src/execution/simulator.h"
 
 namespace v8::internal::wasm {
 
 // static
 StackMemory* StackMemory::GetCurrentStackView(Isolate* isolate) {
-  uintptr_t limit = isolate->stack_guard()->real_jslimit();
-  uintptr_t stack_start = base::Stack::GetStackStart();
-  DCHECK_LE(limit, stack_start);
-  size_t size = stack_start - limit;
+  uintptr_t limit;
+  size_t size;
+  std::tie(limit, size) = SimulatorStack::GetCurrentStackView(isolate);
   return new StackMemory(isolate, reinterpret_cast<uint8_t*>(limit), size);
 }
 
