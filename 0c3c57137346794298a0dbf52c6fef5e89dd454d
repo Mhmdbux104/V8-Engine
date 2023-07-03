@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6832ec01_eab85044",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-03T13:38:02Z",
+      "side": 1,
+      "message": "move down inside the `if (one byte) { ... }`",
+      "range": {
+        "startLine": 1132,
+        "startChar": 2,
+        "endLine": 1132,
+        "endChar": 73
+      },
+      "revId": "0c3c57137346794298a0dbf52c6fef5e89dd454d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a25120_d877b1a3",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-03T13:38:02Z",
+      "side": 1,
+      "message": "As mentioned later, you need to check that the index is in bounds and return the empty string otherwise.",
+      "range": {
+        "startLine": 1140,
+        "startChar": 4,
+        "endLine": 1149,
+        "endChar": 25
+      },
+      "revId": "0c3c57137346794298a0dbf52c6fef5e89dd454d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
