@@ -9725,7 +9725,7 @@ void Isolate::GetHeapStatistics(HeapStatistics* heap_statistics) {
   heap_statistics->number_of_native_contexts_ = heap->NumberOfNativeContexts();
   heap_statistics->number_of_detached_contexts_ =
       heap->NumberOfDetachedContexts();
-  heap_statistics->does_zap_garbage_ = heap->ShouldZapGarbage();
+  heap_statistics->does_zap_garbage_ = i::heap::ShouldZapGarbage();
 
 #if V8_ENABLE_WEBASSEMBLY
   heap_statistics->malloced_memory_ +=
@@ -10207,10 +10207,6 @@ CALLBACK_SETTER(WasmGCEnabledCallback, WasmGCEnabledCallback,
 CALLBACK_SETTER(SharedArrayBufferConstructorEnabledCallback,
                 SharedArrayBufferConstructorEnabledCallback,
                 sharedarraybuffer_constructor_enabled_callback)
-
-CALLBACK_SETTER(JavaScriptCompileHintsMagicEnabledCallback,
-                JavaScriptCompileHintsMagicEnabledCallback,
-                compile_hints_magic_enabled_callback)
 
 void Isolate::InstallConditionalFeatures(Local<Context> context) {
   v8::HandleScope handle_scope(this);
