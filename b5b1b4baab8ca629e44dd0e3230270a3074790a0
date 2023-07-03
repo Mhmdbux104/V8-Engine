@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c4b4524_f04f4131",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-03T10:34:58Z",
+      "side": 1,
+      "message": "LGTM.\n\nAll hail `Symbol.species`!",
+      "revId": "b5b1b4baab8ca629e44dd0e3230270a3074790a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
