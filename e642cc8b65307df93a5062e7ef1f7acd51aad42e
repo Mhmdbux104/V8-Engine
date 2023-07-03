@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a60772e_d3f7d2fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-03T18:57:10Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "e642cc8b65307df93a5062e7ef1f7acd51aad42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36461a5c_cf3042c9",
+        "filename": "src/heap/zapping.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-03T18:57:10Z",
+      "side": 1,
+      "message": "Not completely sure about these: If we keep them on Heap, then we should also move ZapBlock there for symmetry. \n\nThoughts?",
+      "range": {
+        "startLine": 18,
+        "startChar": 12,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "e642cc8b65307df93a5062e7ef1f7acd51aad42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
