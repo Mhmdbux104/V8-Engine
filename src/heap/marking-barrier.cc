@@ -54,6 +54,29 @@ void MarkingBarrier::Write(HeapObject host, HeapObjectSlot slot,
   }
 }
 
+void MarkingBarrier::Write(HeapObject host, CodePointerSlot slot) {
+  DCHECK(IsCurrentMarkingBarrier(host));
+  DCHECK(is_activated_ || shared_heap_worklist_.has_value());
+  DCHECK(MemoryChunk::FromHeapObject(host)->IsMarking());
+
+  if (!marking_state_.IsMarked(host)) return;
+
+  HeapObject value = slot.load();
+  MarkValue(host, value);
+
+  // We don't emit generational- and shared write barriers for code pointers as
+  // Code objects are never allocated in the young generation or the shared
+  // (writable) heap. If this ever changes (in which case, this DCHECK here
+  // would fail), we would need to update the code for these barriers and make
+  // the remembered sets aware of pointer table entries.
+  DCHECK(!Heap::InYoungGeneration(value));
+  DCHECK(!value.InWritableSharedSpace());
+
+  // We never need to record code pointer slots since the Code object owning the
+  // slot will take care of updating the code pointer table entry referenced
+  // through the slot if it is relocated.
+}
+
 void MarkingBarrier::WriteWithoutHost(HeapObject value) {
   DCHECK(is_main_thread_barrier_);
   DCHECK(is_activated_);

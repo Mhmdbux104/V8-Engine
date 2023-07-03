@@ -123,6 +123,10 @@ class MarkingVisitorBase : public ConcurrentHeapVisitor<int, ConcreteVisitor> {
 #ifdef V8_CODE_POINTER_SANDBOXING
   V8_INLINE void VisitCodePointerHandle(HeapObject host,
                                         CodePointerHandle handle) final;
+  void VisitCustomWeakCodePointerHandle(HeapObject host,
+                                        CodePointerHandle handle) final {
+    // These references are handled separately in VisitJSFunction.
+  }
 #endif
 
   void SynchronizePageAccess(HeapObject heap_object) {
