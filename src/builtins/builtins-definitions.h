@@ -39,18 +39,21 @@ namespace internal {
 // Note, this mechanism works only if the set of T0 builtins is kept as small
 // as possible. Please, resist the temptation to add your builtin here unless
 // there's a very good reason.
-#define BUILTIN_LIST_BASE_TIER0(CPP, TFJ, TFC, TFS, TFH, ASM) \
-  /* Deoptimization entries. */                               \
-  ASM(DeoptimizationEntry_Eager, DeoptimizationEntry)         \
-  ASM(DeoptimizationEntry_Lazy, DeoptimizationEntry)          \
-                                                              \
-  /* GC write barrier. */                                     \
-  TFC(RecordWriteSaveFP, WriteBarrier)                        \
-  TFC(RecordWriteIgnoreFP, WriteBarrier)                      \
-  TFC(EphemeronKeyBarrierSaveFP, WriteBarrier)                \
-  TFC(EphemeronKeyBarrierIgnoreFP, WriteBarrier)              \
-                                                              \
-  /* Adaptor for CPP builtins. */                             \
+#define BUILTIN_LIST_BASE_TIER0(CPP, TFJ, TFC, TFS, TFH, ASM)           \
+  /* Deoptimization entries. */                                         \
+  ASM(DeoptimizationEntry_Eager, DeoptimizationEntry)                   \
+  ASM(DeoptimizationEntry_Lazy, DeoptimizationEntry)                    \
+                                                                        \
+  /* GC write barrier. */                                               \
+  TFC(RecordWriteSaveFP, WriteBarrier)                                  \
+  TFC(RecordWriteIgnoreFP, WriteBarrier)                                \
+  /* TODO(code_pointer_sandboxing) can we do with just one of these? */ \
+  TFC(RecordWriteOfHandleSaveFP, WriteBarrier)                          \
+  TFC(RecordWriteOfHandleIgnoreFP, WriteBarrier)                        \
+  TFC(EphemeronKeyBarrierSaveFP, WriteBarrier)                          \
+  TFC(EphemeronKeyBarrierIgnoreFP, WriteBarrier)                        \
+                                                                        \
+  /* Adaptor for CPP builtins. */                                       \
   TFC(AdaptorWithBuiltinExitFrame, CppBuiltinAdaptor)
 
 #define BUILTIN_LIST_BASE_TIER1(CPP, TFJ, TFC, TFS, TFH, ASM)                  \

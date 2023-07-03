@@ -772,10 +772,11 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   //
   // CodePointer field accessors.
   //
-  inline void InitCodePointerField(size_t offset, Isolate* isolate,
+  inline void InitCodePointerField(size_t offset, Isolate* isolate, Code code,
                                    Address entrypoint);
-  inline Address ReadCodePointerField(size_t offset) const;
-  inline void WriteCodePointerField(size_t offset, Address value);
+  inline Address ReadCodeEntrypointField(size_t offset) const;
+  inline void WriteCodeEntrypointField(size_t offset, Address value);
+  inline Code ReadCodeObjectField(size_t offset) const;
 
   // If the receiver is the JSGlobalObject, the store was contextual. In case
   // the property did not exist yet on the global object itself, we have to

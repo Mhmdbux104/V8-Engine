@@ -335,6 +335,44 @@ class ExternalPointerSlot
 #endif  // V8_ENABLE_SANDBOX
 };
 
+// An CodePointerSlot instance describes a kTaggedSize-sized field ("slot")
+// holding a pointer to a Code object. When the sandbox is enabled, a
+// CodePointerSlot contains a 32-bit handle to an entry in the CodePointerTable
+// which then contains both a pointer to the Code object as well as a pointer
+// to the Code's entrypoint for faster access. When the sandbox is disabled, a
+// CodePointerSlot simply contains a tagged pointer to a Code object. Its
+// address() is the address of the slot.
+// TODO(code_pointer_sandboxing) maybe these should only be available when the
+// sandbox is enabled: otherwise, they are regular heap object slots and the GC
+// will need to treat them differently (e.g. record them in case of compatction,
+// etc.). Alternatively, make CodePointerSlot either a CodePointerHandleSlot or
+// a regular TaggedSlot. We should be able to make it compatible with the
+// regular Slot class.
+class CodePointerSlot : public SlotBase<CodePointerSlot, CodePointer_t,
+                                        kTaggedSize /* slot alignment */> {
+ public:
+  CodePointerSlot() : SlotBase(kNullAddress) {}
+  explicit CodePointerSlot(Address ptr) : SlotBase(ptr) {}
+
+  // TODO(code_pointer_sandboxing) we probably don't even need init.
+  inline void init(Isolate* isolate, Code code);
+  inline HeapObject load();
+  inline Object loadWithNullCheck();
+  inline void store(Code value);
+
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // When the external pointer is sandboxed, its slot stores a handle to an
+  // entry in the CodePointerTable. These methods allow access to the
+  // underlying handle while the load/store methods below resolve the handle to
+  // the real pointer.
+  // Handles should generally be accessed atomically as they may be accessed
+  // from other threads, for example GC marking threads.
+  inline CodePointerHandle Relaxed_LoadHandle() const;
+  inline void Relaxed_StoreHandle(CodePointerHandle handle) const;
+  inline void Release_StoreHandle(CodePointerHandle handle) const;
+#endif  // V8_CODE_POINTER_SANDBOXING
+};
+
 }  // namespace internal
 }  // namespace v8
 
