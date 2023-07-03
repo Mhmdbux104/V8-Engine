@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7da352ec_9f9dd266",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3460,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-03T08:33:10Z",
+      "side": 1,
+      "message": "I think we could \"cheat\" here (and elsewhere) if we want to: right now the table has 16-byte entries, and it\u0027ll probably stay that way (8 byte pointer to entrypoint, 8 byte pointer to Code object). But we could tag the Code object with a simple XOR-tag, and then here just do one right shift by `kCodePointerIndexShift - 1` followed by a scaled load. Then an attacker could jump into a Code object or use an Entrypoint pointer as a Code object pointer, but due to the XOR-tag, these accesses should always immediately segfault. Not sure it\u0027s worth the XORing overhead though.",
+      "revId": "4d596f43bf1650037ca3d562db09f5702e8f2873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
