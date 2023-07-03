@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20b8ef5_9835b5e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-03T08:21:22Z",
+      "side": 1,
+      "message": "Thanks a lot for the fix!",
+      "revId": "61f8279e8050341405c4c8ff1e9b10536d2609bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3cc5f57_16c5c902",
+        "filename": "test/mjsunit/regress/wasm/regress-1458941.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-03T08:21:22Z",
+      "side": 1,
+      "message": "This is one of the \"deprecated\" versions of `br_on_cast` that are only there for backwards-compatibility until we release wasm-gc when they will be removed. The newest one expects a source type immediate as well.\nCould you replace this with the new `br_on_cast_fail`, i.e. `...wasmBrOnCastFail(0, wasmRefType(array), wasmRefType(array))`?",
+      "range": {
+        "startLine": 19,
+        "startChar": 12,
+        "endLine": 19,
+        "endChar": 51
+      },
+      "revId": "61f8279e8050341405c4c8ff1e9b10536d2609bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
