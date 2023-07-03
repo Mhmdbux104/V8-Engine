@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf91d3b5_ed53440f",
+        "filename": "src/maglev/arm/maglev-ir-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-03T07:17:34Z",
+      "side": 1,
+      "message": "ah, good idea, thanks. Then I might be able to implement it in the arch independent file.",
+      "parentUuid": "6947c876_8ac08187",
+      "range": {
+        "startLine": 902,
+        "startChar": 0,
+        "endLine": 903,
+        "endChar": 23
+      },
+      "revId": "a8008d5a32748f69e952b37ed18af402824ab910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd5511d0_c495a91e",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 7
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-03T06:55:25Z",
       "side": 1,
       "message": "if (is_inline) ?\nThe ShouldEmitInterruptBudgetChecks could fail for other reasons...",
+      "range": {
+        "startLine": 8530,
+        "startChar": 2,
+        "endLine": 8530,
+        "endChar": 10
+      },
+      "revId": "a8008d5a32748f69e952b37ed18af402824ab910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e19ea150_268db115",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 8530,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-03T07:17:34Z",
+      "side": 1,
+      "message": "That is true. But I think we always want to at least check the no_heap_writes interrupt in any loop or risk getting stuck, don\u0027t we?",
+      "parentUuid": "fd5511d0_c495a91e",
       "range": {
         "startLine": 8530,
         "startChar": 2,
