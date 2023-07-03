@@ -16,6 +16,126 @@
       "message": "And here is the actual bigger thing. Feel free to ignore if the bots turn red.",
       "revId": "26af3c4121936cab719641cd2579a523ca2106e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5aa7061_e116149b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-03T14:04:04Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "26af3c4121936cab719641cd2579a523ca2106e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27920f87_52c65295",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-03T14:04:04Z",
+      "side": 1,
+      "message": "I think it would be better to spell out the method name, maybe plus signature to make it more clear.\n\nI\u0027m actually quite surprised by this comment. Why does it exist?",
+      "range": {
+        "startLine": 496,
+        "startChar": 77,
+        "endLine": 497,
+        "endChar": 17
+      },
+      "revId": "26af3c4121936cab719641cd2579a523ca2106e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da35c716_e49caa19",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-03T14:04:04Z",
+      "side": 1,
+      "message": "I think this parameter is confusing. Typically a `pinned` parameters mean a list of registers that should not be used for the operation, but here you mean it as an out parameter.\n\nI know that `pinned` is used as out parameter in other locations as well, and it already confused me in the past. Could we do a verbose `PopVarStateAndPinReg`? Or maybe add `SetIfReg` method to the LiftoffRegList? Or call the parameter `out_pinned` (not my preference, but maybe still less confusing)?",
+      "range": {
+        "startLine": 508,
+        "startChar": 33,
+        "endLine": 508,
+        "endChar": 55
+      },
+      "revId": "26af3c4121936cab719641cd2579a523ca2106e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f06ca67_e362092a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-03T14:04:04Z",
+      "side": 1,
+      "message": "Is this a DCHECK to support V8 developers who implement a new call to a C function? Or is this something you expect could be hit by a fuzzer? It seems to me like if a V8 developer gets the C call right once, then the types should always be correct here because of the wasm module validation. Am I missing something?",
+      "revId": "26af3c4121936cab719641cd2579a523ca2106e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f7253d_755d54db",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5432,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-03T14:04:04Z",
+      "side": 1,
+      "message": "Same here I think having `pinned` as an out parameter is confusing, and has always been confusing.",
+      "range": {
+        "startLine": 5432,
+        "startChar": 49,
+        "endLine": 5432,
+        "endChar": 72
+      },
+      "revId": "26af3c4121936cab719641cd2579a523ca2106e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dceb443_05a3bc74",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5458,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-03T14:04:04Z",
+      "side": 1,
+      "message": "Tiny nit: having this as two separate DCHECKs would result in nicer error messages.",
+      "revId": "26af3c4121936cab719641cd2579a523ca2106e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
