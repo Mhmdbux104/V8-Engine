@@ -70,6 +70,24 @@
       "parentUuid": "f38dc83f_548fedc2",
       "revId": "57c523ff4bf4392ad26e82b903d887c5b2e51686",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f048e66_b55dbb61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-07-03T10:08:13Z",
+      "side": 1,
+      "message": "Yes! Currently, the type hint valid only within its basic block level. For the future work, we plan to extend it to the entire function level.",
+      "parentUuid": "ea7fc04e_51375805",
+      "revId": "57c523ff4bf4392ad26e82b903d887c5b2e51686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
