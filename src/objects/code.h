@@ -79,14 +79,23 @@ class Code : public HeapObject {
   DECL_PRIMITIVE_ACCESSORS(instruction_size, int)
   inline Address instruction_end() const;
 
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // The handle for this Code's entry in the code pointer table, which contains
+  // the pointer to the entrypoint.
+  inline CodePointerHandle code_pointer_table_entry();
+#endif  // V8_CODE_POINTER_SANDBOXING
+
   inline void SetInstructionStreamAndInstructionStart(
       Isolate* isolate_for_sandbox, InstructionStream code,
       WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
   inline void SetInstructionStartForOffHeapBuiltin(Isolate* isolate_for_sandbox,
                                                    Address entry);
-  inline CodePointer_t ClearInstructionStartForSerialization(Isolate* isolate);
+  // TODO(code_pointer_sandboxing): consider renaming instruction_start to
+  // entrypoint?
+  inline CodeEntrypointPointer_t ClearInstructionStartForSerialization(
+      Isolate* isolate);
   inline void RestoreInstructionStartForSerialization(
-      Isolate* isolate, CodePointer_t previous_value);
+      Isolate* isolate, CodeEntrypointPointer_t previous_value);
   inline void UpdateInstructionStart(Isolate* isolate_for_sandbox,
                                      InstructionStream istream);
 

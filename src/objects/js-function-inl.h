@@ -70,15 +70,56 @@ AbstractCode JSFunction::abstract_code(IsolateT* isolate) {
 
 int JSFunction::length() { return shared().length(); }
 
-ACCESSORS_RELAXED(JSFunction, code, Code, kCodeOffset)
-RELEASE_ACQUIRE_GETTER_CHECKED(JSFunction, code, Code, kCodeOffset, true)
+Code JSFunction::code() const {
+  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
+  return JSFunction::code(cage_base);
+}
+Code JSFunction::code(PtrComprCageBase cage_base) const {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  return ReadCodeObjectField(kTmpCodeOffset);
+#else
+  return TaggedField<Code, kCodeOffset>::Relaxed_Load(cage_base, *this);
+#endif  // V8_CODE_POINTER_SANDBOXING
+}
+void JSFunction::set_code(Code value, WriteBarrierMode mode) {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  CodePointerHandle entry = value.code_pointer_table_entry();
+  RELAXED_WRITE_UINT32_FIELD(*this, kTmpCodeOffset, entry);
+  CONDITIONAL_CODE_POINTER_WRITE_BARRIER(*this, kTmpCodeOffset, value, mode);
+#else
+  TaggedField<Code, kCodeOffset>::Relaxed_Store(*this, value);
+  CONDITIONAL_WRITE_BARRIER(*this, kCodeOffset, value, mode);
+#endif  // V8_CODE_POINTER_SANDBOXING
+}
+
+Code JSFunction::code(AcquireLoadTag tag) const {
+  // TODO(code_pointer_sandboxing) maybe reuse the CodePointerSlot here if
+  // always available?
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // TODO(code_pointer_sandboxing): acquire read
+  // TODO(code_pointer_sandboxing): replace with single ReadCodeObjectField call
+  // once kTmpCodeOffset is again kCodeOffset. Here and below.
+  return ReadCodeObjectField(kTmpCodeOffset);
+#else
+  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
+  return TaggedField<Code, kCodeOffset>::Acquire_Load(cage_base, *this);
+#endif  // V8_CODE_POINTER_SANDBOXING
+}
+
 void JSFunction::set_code(Code value, ReleaseStoreTag, WriteBarrierMode mode) {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  CodePointerHandle entry = value.code_pointer_table_entry();
+  RELEASE_WRITE_UINT32_FIELD(*this, kTmpCodeOffset, entry);
+  // TODO(saelo): add write barrier
+#else
   TaggedField<Code, kCodeOffset>::Release_Store(*this, value);
   CONDITIONAL_WRITE_BARRIER(*this, kCodeOffset, value, mode);
+#endif  // V8_CODE_POINTER_SANDBOXING
   if (V8_UNLIKELY(v8_flags.log_function_events && has_feedback_vector())) {
     feedback_vector().set_log_next_execution(true);
   }
 }
+
 RELEASE_ACQUIRE_ACCESSORS(JSFunction, context, Context, kContextOffset)
 
 Address JSFunction::instruction_start() const {
@@ -225,9 +266,14 @@ bool JSFunction::NeedsResetDueToFlushedBytecode() {
   Object maybe_shared = ACQUIRE_READ_FIELD(*this, kSharedFunctionInfoOffset);
   if (!maybe_shared.IsSharedFunctionInfo()) return false;
 
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // TODO(code_pointer_sandboxing): is this correct? Also need acquire load
+  Code code = ReadCodeObjectField(kTmpCodeOffset);
+#else
   Object maybe_code = ACQUIRE_READ_FIELD(*this, kCodeOffset);
   if (!maybe_code.IsCode()) return false;
   Code code = Code::cast(maybe_code);
+#endif  // V8_CODE_POINTER_SANDBOXING
 
   SharedFunctionInfo shared = SharedFunctionInfo::cast(maybe_shared);
   return !shared.is_compiled() && code.builtin_id() != Builtin::kCompileLazy;

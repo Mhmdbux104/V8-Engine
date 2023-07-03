@@ -134,6 +134,12 @@ namespace internal {
 #define V8_ENABLE_SANDBOX_BOOL false
 #endif
 
+#ifdef V8_CODE_POINTER_SANDBOXING
+#define V8_CODE_POINTER_SANDBOXING_BOOL true
+#else
+#define V8_CODE_POINTER_SANDBOXING_BOOL false
+#endif
+
 // D8's MultiMappedAllocator is only available on Linux, and only if the sandbox
 // is not enabled.
 #if V8_OS_LINUX && !V8_ENABLE_SANDBOX_BOOL
@@ -527,11 +533,7 @@ static_assert(kExternalPointerSlotSize == kSystemPointerSize);
 
 // This type defines the raw storage type for code pointers stored on V8 heap.
 constexpr int kCodePointerSlotSize = sizeof(CodePointer_t);
-#ifdef V8_CODE_POINTER_SANDBOXING
 static_assert(kCodePointerSlotSize == kTaggedSize);
-#else
-static_assert(kCodePointerSlotSize == kSystemPointerSize);
-#endif
 
 constexpr int kEmbedderDataSlotSize = kSystemPointerSize;
 
@@ -679,6 +681,9 @@ enum class TypeofMode { kInside, kNotInside };
 
 // Whether floating point registers should be saved (and restored).
 enum class SaveFPRegsMode { kIgnore, kSave };
+
+// TODO(code_pointer_sandboxing)
+enum class PointerType { kRegular, kThroughPointerTable };
 
 // Whether arguments are passed on a known stack location or through a
 // register.
