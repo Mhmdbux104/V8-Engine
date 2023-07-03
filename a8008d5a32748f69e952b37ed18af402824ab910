@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6947c876_8ac08187",
+        "filename": "src/maglev/arm/maglev-ir-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-07-03T06:55:25Z",
+      "side": 1,
+      "message": "You could create a MaglevAssembler::CompareByteAndJumpIf (CompareInt8AndJumpIf to be similar to already existing CompareInt32AndJumpIf).\nIt has the benefit of being _mostly_ arch indepedent.",
+      "range": {
+        "startLine": 902,
+        "startChar": 0,
+        "endLine": 903,
+        "endChar": 23
+      },
+      "revId": "a8008d5a32748f69e952b37ed18af402824ab910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd5511d0_c495a91e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 8530,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-07-03T06:55:25Z",
+      "side": 1,
+      "message": "if (is_inline) ?\nThe ShouldEmitInterruptBudgetChecks could fail for other reasons...",
+      "range": {
+        "startLine": 8530,
+        "startChar": 2,
+        "endLine": 8530,
+        "endChar": 10
+      },
+      "revId": "a8008d5a32748f69e952b37ed18af402824ab910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
