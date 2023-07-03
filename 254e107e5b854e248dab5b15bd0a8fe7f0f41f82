@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a28355e_defe12e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-03T20:46:55Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "254e107e5b854e248dab5b15bd0a8fe7f0f41f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd216651_63cc043e",
+        "filename": "src/heap/heap-allocator-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-03T20:46:55Z",
+      "side": 1,
+      "message": "This change (and the one in `local-heap-inl.h`) seem redundant to me.\n`ZapCodeBlock` is a no-op unless it\u0027s a debug build, in which case we know `ShouldZapGarbage` would return true.",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 32
+      },
+      "revId": "254e107e5b854e248dab5b15bd0a8fe7f0f41f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
