@@ -6,6 +6,7 @@
 #define V8_HEAP_MINOR_MARK_COMPACT_H_
 
 #include <atomic>
+#include <memory>
 #include <vector>
 
 #include "src/common/globals.h"
@@ -22,8 +23,69 @@
 namespace v8 {
 namespace internal {
 
-// Forward declarations.
-class YoungGenerationMainMarkingVisitor;
+// Marking state that keeps live bytes locally in a fixed-size hashmap. Hashmap
+// entries are evicted to the global counters on collision.
+class YoungGenerationMarkingState final
+    : public MarkingStateBase<YoungGenerationMarkingState, AccessMode::ATOMIC> {
+ public:
+  explicit YoungGenerationMarkingState(PtrComprCageBase cage_base)
+      : MarkingStateBase(cage_base) {}
+  V8_INLINE ~YoungGenerationMarkingState() {
+    for (auto& pair : live_bytes_data_) {
+      if (pair.first) {
+        pair.first->live_byte_count_.fetch_add(pair.second,
+                                               std::memory_order_relaxed);
+      }
+    }
+  }
+
+  const MarkingBitmap* bitmap(const MemoryChunk* chunk) const {
+    return chunk->marking_bitmap();
+  }
+
+  V8_INLINE void IncrementLiveBytes(MemoryChunk* chunk, intptr_t by);
+
+ private:
+  static constexpr size_t kNumEntries = 128;
+  static constexpr size_t kEntriesMask = kNumEntries - 1;
+  std::array<std::pair<MemoryChunk*, size_t>, kNumEntries> live_bytes_data_;
+};
+
+class YoungGenerationMainMarkingVisitor final
+    : public YoungGenerationMarkingVisitorBase<
+          YoungGenerationMainMarkingVisitor, MarkingState> {
+ public:
+  YoungGenerationMainMarkingVisitor(
+      Isolate* isolate, MarkingWorklists::Local* worklists_local,
+      EphemeronRememberedSet::TableList::Local* ephemeron_table_list_local);
+
+  ~YoungGenerationMainMarkingVisitor() override;
+
+  YoungGenerationMainMarkingVisitor(const YoungGenerationMainMarkingVisitor&) =
+      delete;
+  YoungGenerationMainMarkingVisitor& operator=(
+      const YoungGenerationMainMarkingVisitor&) = delete;
+
+  YoungGenerationMarkingState* marking_state() { return &marking_state_; }
+
+  template <typename TSlot>
+  V8_INLINE void VisitPointersImpl(HeapObject host, TSlot start, TSlot end);
+
+  template <typename TSlot>
+  bool VisitObjectViaSlotInRemeberedSet(TSlot slot);
+
+  V8_INLINE void Finalize();
+
+  V8_INLINE bool ShortCutStrings(HeapObjectSlot slot, HeapObject* heap_object);
+
+ private:
+  YoungGenerationMarkingState marking_state_;
+  PretenuringHandler::PretenuringFeedbackMap local_pretenuring_feedback_;
+  const bool shortcut_strings_;
+
+  friend class YoungGenerationMarkingVisitorBase<
+      YoungGenerationMainMarkingVisitor, MarkingState>;
+};
 
 class YoungGenerationRememberedSetsMarkingWorklist {
  private:
@@ -119,6 +181,27 @@ class YoungGenerationRememberedSetsMarkingWorklist {
   IndexGenerator remembered_sets_marking_index_generator_;
 };
 
+class YoungGenerationRootMarkingVisitor final : public RootVisitor {
+ public:
+  explicit YoungGenerationRootMarkingVisitor(
+      YoungGenerationMainMarkingVisitor* main_marking_visitor)
+      : main_marking_visitor_(main_marking_visitor) {}
+  ~YoungGenerationRootMarkingVisitor();
+
+  V8_INLINE void VisitRootPointer(Root root, const char* description,
+                                  FullObjectSlot p) final;
+
+  V8_INLINE void VisitRootPointers(Root root, const char* description,
+                                   FullObjectSlot start,
+                                   FullObjectSlot end) final;
+
+ private:
+  template <typename TSlot>
+  void VisitPointersImpl(Root root, TSlot start, TSlot end);
+
+  YoungGenerationMainMarkingVisitor* const main_marking_visitor_;
+};
+
 // Collector for young-generation only.
 class MinorMarkCompactCollector final {
  public:
@@ -147,6 +230,10 @@ class MinorMarkCompactCollector final {
     return remembered_sets_marking_handler_.get();
   }
 
+  YoungGenerationMainMarkingVisitor* main_marking_visitor() {
+    return main_marking_visitor_.get();
+  }
+
  private:
   using ResizeNewSpaceMode = Heap::ResizeNewSpaceMode;
 
@@ -155,10 +242,11 @@ class MinorMarkCompactCollector final {
   Sweeper* sweeper() { return sweeper_; }
 
   void MarkLiveObjects();
-  void MarkRoots(RootMarkingVisitor* root_visitor);
+  void MarkRoots(YoungGenerationRootMarkingVisitor& root_visitor);
   void DoParallelMarking();
-  void DrainMarkingWorklist(YoungGenerationMainMarkingVisitor& visitor);
-  void MarkRootsFromConservativeStack(RootVisitor* root_visitor);
+  void DrainMarkingWorklist();
+  void MarkRootsFromConservativeStack(
+      YoungGenerationRootMarkingVisitor& root_visitor);
 
   void TraceFragmentation();
   void ClearNonLiveReferences();
@@ -182,6 +270,7 @@ class MinorMarkCompactCollector final {
   std::unique_ptr<EphemeronRememberedSet::TableList> ephemeron_table_list_;
   std::unique_ptr<EphemeronRememberedSet::TableList::Local>
       local_ephemeron_table_list_;
+  std::unique_ptr<YoungGenerationMainMarkingVisitor> main_marking_visitor_;
 
   MarkingState* const marking_state_;
   NonAtomicMarkingState* const non_atomic_marking_state_;
