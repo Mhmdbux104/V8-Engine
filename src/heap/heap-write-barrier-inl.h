@@ -215,6 +215,29 @@ inline void CombinedEphemeronWriteBarrier(EphemeronHashTable host,
   }
 }
 
+inline void CodePointerWriteBarrier(HeapObject host, CodePointerSlot slot,
+                                    HeapObject value, WriteBarrierMode mode) {
+  // TODO(code_pointer_sandboxing) when sandbox is off, this just becomes a
+  // regular write barrier or disappears entirely?
+  if (mode == SKIP_WRITE_BARRIER) {
+    SLOW_DCHECK(!WriteBarrier::IsRequired(host, value));
+    return;
+  }
+
+  // Code objects are never in the young generation or the shared heap. If they
+  // ever are, then some of these write barriers need to be adjusted.
+  DCHECK(!heap_internals::MemoryChunk::FromHeapObject(value)
+              ->IsYoungOrSharedChunk());
+
+  heap_internals::MemoryChunk* host_chunk =
+      heap_internals::MemoryChunk::FromHeapObject(host);
+  const bool is_marking = host_chunk->IsMarking();
+  if (V8_UNLIKELY(is_marking)) {
+    // TODO(code_pointer_sandboxing) shoud this directly call the Slow version?
+    WriteBarrier::Marking(host, slot);
+  }
+}
+
 inline void GenerationalBarrierForCode(InstructionStream host, RelocInfo* rinfo,
                                        HeapObject object) {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return;
@@ -320,6 +343,11 @@ void WriteBarrier::Marking(DescriptorArray descriptor_array,
                            int number_of_own_descriptors) {
   if (!IsMarking(descriptor_array)) return;
   MarkingSlow(descriptor_array, number_of_own_descriptors);
+}
+
+void WriteBarrier::Marking(HeapObject host, CodePointerSlot slot) {
+  if (!IsMarking(host)) return;
+  MarkingSlow(host, slot);
 }
 
 // static

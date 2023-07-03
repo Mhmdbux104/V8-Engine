@@ -1454,6 +1454,17 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
   inline void VisitExternalPointer(HeapObject host, ExternalPointerSlot slot,
                                    ExternalPointerTag tag) final {}
 
+#ifdef V8_CODE_POINTER_SANDBOXING
+  inline void VisitCodePointerHandle(HeapObject host,
+                                     CodePointerHandle handle) final {
+    if (host.IsCode()) {
+      // When a Code object moves, it needs to update its entry in the code
+      // pointer table as that points back to the Code object.
+      GetProcessWideCodePointerTable()->SetCodeObject(handle, host.ptr());
+    }
+  }
+#endif
+
  protected:
   inline void RecordMigratedSlot(HeapObject host, MaybeObject value,
                                  Address slot) {
@@ -3221,10 +3232,16 @@ void MarkCompactCollector::ProcessFlushedBaselineCandidates() {
     };
     flushed_js_function.ResetIfCodeFlushed(gc_notify_updated_slot);
 
+#ifndef V8_CODE_POINTER_SANDBOXING
     // Record the code slot that has been updated either to CompileLazy,
     // InterpreterEntryTrampoline or baseline code.
-    ObjectSlot slot = flushed_js_function.RawField(JSFunction::kCodeOffset);
+    // This is only necessary when the sandbox is not enabled. If it is, the
+    // Code objects are referenced through a pointer table indirection and so
+    // remembered slots are not necessary as the Code object will update its
+    // entry in the pointer table when it is relocated.
+    ObjectSlot slot = flushed_js_function.RawField(JSFunction::kTmpCodeOffset);
     RecordSlot(flushed_js_function, slot, HeapObject::cast(*slot));
+#endif
   }
 }
 

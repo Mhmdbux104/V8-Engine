@@ -179,10 +179,29 @@ class ObjectVisitor {
                                     ExternalPointerTag tag) {}
 
 #ifdef V8_CODE_POINTER_SANDBOXING
-  // TODO(saelo): do we want to add a CodePointerSlot struct as well?
+  enum CodePointerRefType {
+    // Entries in the CodePointerTable are owned by a Code object. As such, when
+    // visiting a Code object's CodePointerHandle, this reference type is used
+    // to indicate that this is an owned slot.
+    kOwned,
+    // TODO(code_pointer_sandboxing)
+    kStrong,
+    // Indicates a custom ownership relation. Used for example for JSFunctions.
+    kCustom
+  };
+  // TODO(code_pointer_sandboxing): open question: do we want generic
+  // "VisitCodePointerHandle" routines or type specific ones:
+  // VisitCodeEntrypointSlot and VisitCodeObjectSlot? For serialization, the
+  // latter would be nicer.
   virtual void VisitCodePointerHandle(HeapObject host,
                                       CodePointerHandle handle) {}
-#endif
+
+  // TODO(code_pointer_sandboxing) add a comment
+  virtual void VisitCustomWeakCodePointerHandle(HeapObject host,
+                                                CodePointerHandle handle) {
+    VisitCodePointerHandle(host, handle);
+  }
+#endif  // V8_CODE_POINTER_SANDBOXING
 
   virtual void VisitMapPointer(HeapObject host) { UNREACHABLE(); }
 };

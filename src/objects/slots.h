@@ -335,6 +335,40 @@ class ExternalPointerSlot
 #endif  // V8_ENABLE_SANDBOX
 };
 
+// An CodePointerSlot instance describes a 32-bit field ("slot") holding a
+// CodePointerHandle, i.e. an index into the code pointer table. The referenced
+// table entry contains both a pointer to a Code object as well as a pointer to
+// the Code's entrypoint for faster access.
+//
+// CodePointerSlots have uncommon ownership semantics: a Code object directly
+// owns its entry and keeps it alive. Other objects can then reference a Code
+// object through its table entry, and thereby keep the Code object alive, but
+// they only indirectly keep the table entry alive.
+//
+// TODO(code_pointer_sandboxing) maybe rename to CodePointerHandleSlot?
+class CodePointerSlot : public SlotBase<CodePointerSlot, CodePointerHandle,
+                                        kTaggedSize /* slot alignment */> {
+ public:
+  CodePointerSlot() : SlotBase(kNullAddress) {}
+  explicit CodePointerSlot(Address ptr) : SlotBase(ptr) {}
+
+  // TODO(code_pointer_sandboxing) we probably don't even need init.
+  inline void init(Isolate* isolate, Code code);
+  inline HeapObject load();
+  inline Object loadWithNullCheck();
+  inline void store(Code value);
+
+  // When the external pointer is sandboxed, its slot stores a handle to an
+  // entry in the CodePointerTable. These methods allow access to the
+  // underlying handle while the load/store methods below resolve the handle to
+  // the real pointer.
+  // Handles should generally be accessed atomically as they may be accessed
+  // from other threads, for example GC marking threads.
+  inline CodePointerHandle Relaxed_LoadHandle() const;
+  inline void Relaxed_StoreHandle(CodePointerHandle handle) const;
+  inline void Release_StoreHandle(CodePointerHandle handle) const;
+};
+
 }  // namespace internal
 }  // namespace v8
 
