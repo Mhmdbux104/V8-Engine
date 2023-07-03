@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "781b7d1a_deea350b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-03T14:14:37Z",
+      "side": 1,
+      "message": "Looks good, thanks! I just have some small comments. I\u0027ll +1 and +2 once you\u0027ve addressed them :)",
+      "revId": "36cc15d1e7515e72d342a53ff40e7b27c957eafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1feace5_7eac6d66",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-03T14:14:37Z",
+      "side": 1,
+      "message": "I\u0027d have put that on the same line as the `if (index \u003e\u003d length)` (without the braces then).",
+      "range": {
+        "startLine": 1141,
+        "startChar": 24,
+        "endLine": 1143,
+        "endChar": 5
+      },
+      "revId": "36cc15d1e7515e72d342a53ff40e7b27c957eafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ae59b97_4a205b59",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-03T14:14:37Z",
+      "side": 1,
+      "message": "`flat` is already a canonical persistent handle (you already called `broker()-\u003eCanonicalPersistentHandle` before), so you don\u0027t need this here.",
+      "range": {
+        "startLine": 1152,
+        "startChar": 32,
+        "endLine": 1152,
+        "endChar": 67
+      },
+      "revId": "36cc15d1e7515e72d342a53ff40e7b27c957eafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ada1fe9_6a8d1066",
+        "filename": "test/mjsunit/compiler/regress-1459796.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-03T14:14:37Z",
+      "side": 1,
+      "message": "Comment suggestion: \"No index means index 0\".",
+      "revId": "36cc15d1e7515e72d342a53ff40e7b27c957eafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f67685fd_4e9e3142",
+        "filename": "test/mjsunit/compiler/regress-1459796.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-03T14:14:37Z",
+      "side": 1,
+      "message": "Could you replace that by a `\u003d\u003d \"\\u1234\"` instead? (it\u0027s better to check that the result is what we expect, rather than checking that it is not what we don\u0027t expect)\n(you\u0027ll have to replace the `false`s by some `true`s in the assertEquals below)",
+      "range": {
+        "startLine": 11,
+        "startChar": 29,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "36cc15d1e7515e72d342a53ff40e7b27c957eafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83af36fc_423f339c",
+        "filename": "test/mjsunit/compiler/regress-1459796.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-03T14:14:37Z",
+      "side": 1,
+      "message": "Comment suggestion: \"Regular case (index in bounds).\"",
+      "revId": "36cc15d1e7515e72d342a53ff40e7b27c957eafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170a793c_bfe4c3bf",
+        "filename": "test/mjsunit/compiler/regress-1459796.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-03T14:14:37Z",
+      "side": 1,
+      "message": "Comment suggestion: \"Indices greater than length should return empty string\"",
+      "revId": "36cc15d1e7515e72d342a53ff40e7b27c957eafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd2bceca_3f29620a",
+        "filename": "test/mjsunit/compiler/regress-1459796.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-03T14:14:37Z",
+      "side": 1,
+      "message": "Comment suggestion: \"Negatives indices should return empty string\".",
+      "revId": "36cc15d1e7515e72d342a53ff40e7b27c957eafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
