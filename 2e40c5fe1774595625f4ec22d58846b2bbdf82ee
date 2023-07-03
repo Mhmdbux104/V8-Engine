@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b06ea9_9af54eeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-07-03T13:19:20Z",
+      "side": 1,
+      "message": "Hello Hello!\n\nHope you doing well! sorry for breaking things 😅😅😅, Just one issue remains other than that this seems to be working! PTAL! 😄😄",
+      "revId": "2e40c5fe1774595625f4ec22d58846b2bbdf82ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "543b072a_3cce96cc",
+        "filename": "test/mjsunit/compiler/regress-1459796.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1574369
+      },
+      "writtenOn": "2023-07-03T13:19:20Z",
+      "side": 1,
+      "message": "Everything seems to pass other than this test, weirdly charAt seems to return something like a empty string but doing \u003d\u003d\u003d \u0027\u0027 gives false, for ex\n\n```\n(function() {\n  function foo() {\n    print(\"\\u2600\\u2600\\u2600 \\u26A1 \\u26A1 \\u2603\\u2603\\u2603 \\u2600\".charAt(100));\n  }\n  %PrepareFunctionForOptimization(foo);\n  foo();\n  foo();\n  foo();\n  %OptimizeFunctionOnNextCall(foo);\n  foo();\n  foo();\n})();\n```\n\nrunning the above you will see blank in the terminal\n\nbut doing the following\n\n```\n(function() {\n  function foo() {\n    print(\"\\u2600\\u2600\\u2600 \\u26A1 \\u26A1 \\u2603\\u2603\\u2603 \\u2600\".charAt(100) \u003d\u003d\u003d \u0027\u0027);\n  }\n  %PrepareFunctionForOptimization(foo);\n  foo();\n  foo();\n  foo();\n  %OptimizeFunctionOnNextCall(foo);\n  foo();\n  foo();\n})();\n```\n\nafter optimisation it prints false!\ncould you guide?",
+      "revId": "2e40c5fe1774595625f4ec22d58846b2bbdf82ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
