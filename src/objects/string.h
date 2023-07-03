@@ -507,6 +507,11 @@ class String : public TorqueGeneratedString<String, Name> {
   //   that's what our object handling code uses almost everywhere.
   static_assert(kMaxLength * 2 + kHeaderSize <= kMaxInt,
                 "String object size in bytes must fit into an int");
+  // - int is used to store the UTF8 byte length of strings in the API
+  //   (e.g. v8::String::Utf8Length). Each UTF16 code unit in a string can
+  //   translate to at most kMax16BitCodeUnitSize (= 3) bytes as UTF-8.
+  static_assert(kMaxLength * unibrow::Utf8::kMax16BitCodeUnitSize <= kMaxInt,
+                "Length of a String converted to UTF8 must fit into an int");
 
   // Max length for computing hash. For strings longer than this limit the
   // string length is used as the hash value.

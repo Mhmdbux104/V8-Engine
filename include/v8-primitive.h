@@ -123,8 +123,14 @@ enum class NewStringType {
  */
 class V8_EXPORT String : public Name {
  public:
+  // See v8::internal::String::kMaxLength for an explanation of the limits here.
   static constexpr int kMaxLength =
-      internal::kApiSystemPointerSize == 4 ? (1 << 28) - 16 : (1 << 29) - 24;
+      internal::kApiSystemPointerSize == 4
+          ? (1 << 28) - 16
+          // Node.js builds without pointer compression and using 32-bit SMIs
+          // on 64-bit systems, and can therefore use a larger string limit.
+          : (internal::SmiValuesAre31Bits() ? (1 << 29) - 24
+                                            : ((1u << 31) - 1) / 3);
 
   enum Encoding {
     UNKNOWN_ENCODING = 0x1,

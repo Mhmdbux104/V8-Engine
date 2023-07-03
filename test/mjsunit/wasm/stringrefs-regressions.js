@@ -74,13 +74,15 @@ let builder = new WasmModuleBuilder();
 let concat_body = [];
 // This doubles the string 26 times, i.e. multiplies its length with a factor
 // of ~65 million.
-for (let i = 0; i < 26; i++) {
+let lgExpansionFactor = 26;
+for (let i = 0; i < lgExpansionFactor; i++) {
   concat_body.push(...[
     kExprLocalGet, 0, kExprLocalGet, 0,
     ...GCInstr(kExprStringConcat),
     kExprLocalSet, 0
   ]);
 }
+let maxArgumentLength = Math.floor(%StringMaxLength() / 2**lgExpansionFactor);
 
 let concat =
     builder.addFunction('concat', kSig_v_w).exportFunc().addBody(concat_body);
@@ -89,10 +91,12 @@ let instance = builder.instantiate();
 
 // Bug 4: Throwing in StringAdd must clear the "thread in wasm" bit.
 let f2 = instance.exports.concat;
-assertThrows(() => f2("1234567890"));  // 650M characters is too much.
+assertThrows(() => f2("a".repeat(maxArgumentLength + 1)));
 
 // Bug 5: Operations that can trap must not be marked as kEliminatable,
 // otherwise the trap may be eliminated.
-for (let i = 0; i < 3; i++) f2("a");   // 65M characters is okay.
+// Strings with length <= maxArgumentLength are ok.
+for (let i = 0; i < 3; i++) f2("a".repeat(maxArgumentLength));
 %WasmTierUpFunction(f2);
-assertThrows(() => f2("1234567890"));  // Optimized code still traps.
+// Optimized code still traps:
+assertThrows(() => f2("a".repeat(maxArgumentLength + 1)));

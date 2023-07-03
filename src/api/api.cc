@@ -5897,6 +5897,8 @@ int String::Utf8Length(Isolate* v8_isolate) const {
     }
     utf8_length += length;
   } else {
+    static_assert(String::kMaxLength <=
+                  (i::kMaxInt / unibrow::Utf8::kMax16BitCodeUnitSize));
     int last_character = unibrow::Utf16::kNoPreviousCharacter;
     for (uint16_t c : flat.ToUC16Vector()) {
       utf8_length += unibrow::Utf8::Length(c, last_character);

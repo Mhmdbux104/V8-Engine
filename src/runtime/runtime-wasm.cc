@@ -1211,8 +1211,10 @@ int MeasureWtf8(base::Vector<const T> wtf16) {
   int previous = unibrow::Utf16::kNoPreviousCharacter;
   int length = 0;
   DCHECK(wtf16.size() <= String::kMaxLength);
+  static_assert((std::is_same<T, uint8_t>::value) ||
+                (std::is_same<T, uint16_t>::value));
   static_assert(String::kMaxLength <=
-                (kMaxInt / unibrow::Utf8::kMaxEncodedSize));
+                (kMaxInt / unibrow::Utf8::kMax16BitCodeUnitSize));
   for (size_t i = 0; i < wtf16.size(); i++) {
     int current = wtf16[i];
     length += unibrow::Utf8::Length(current, previous);
