@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52034ea4_81fb883f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-07-04T08:53:56Z",
+      "side": 1,
+      "message": "As discussed offline, I updated the comment.\n\nI\u0027ll change the implementation to a map in a follow-up as that requires some more code shuffling.",
+      "revId": "8ad385ec2b94fac09267c6d5f5280f67937ac003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
