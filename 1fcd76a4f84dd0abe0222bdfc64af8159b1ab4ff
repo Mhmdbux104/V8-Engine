@@ -16,6 +16,24 @@
       "message": "Please limit line length (72 chars according to https://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/contributing.md#Uploading-a-change-for-review).",
       "revId": "1fcd76a4f84dd0abe0222bdfc64af8159b1ab4ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdeaca6e_c6f46e39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-04T10:48:39Z",
+      "side": 1,
+      "message": "Also please click on the \u0027done\u0027 button and \u0027send comments\u0027 when you\u0027ve updated the CL. Thanks!",
+      "parentUuid": "d3221a7b_095469f9",
+      "revId": "1fcd76a4f84dd0abe0222bdfc64af8159b1ab4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
