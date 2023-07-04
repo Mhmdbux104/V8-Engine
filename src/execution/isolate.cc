@@ -2954,6 +2954,17 @@ void Isolate::InstallConditionalFeatures(Handle<NativeContext> context) {
                             shared_array_buffer_fun(), DONT_ENUM);
     }
   }
+
+  // Cache the "compile hints magic enabled" information so that it's available
+  // during script streaming (when we don't have an entered NativeContext and
+  // cannot query it). This will enable the feature for an Isolate if any
+  // NativeContext enables it. But this overapproximation is fine, since the
+  // site also has to enable the feature by inserting the magic comment - so an
+  // experiment can guard against accidental enabling by not adding the magic
+  // comment.
+  if (!allow_compile_hints_magic_) {
+    allow_compile_hints_magic_ = IsCompileHintsMagicEnabled(context);
+  }
 }
 
 bool Isolate::IsSharedArrayBufferConstructorEnabled(
@@ -2978,6 +2989,18 @@ bool Isolate::IsWasmGCEnabled(Handle<NativeContext> context) {
 #else
   return false;
 #endif
+}
+
+bool Isolate::IsCompileHintsMagicEnabled(Handle<NativeContext> context) {
+  v8::JavaScriptCompileHintsMagicEnabledCallback callback =
+      compile_hints_magic_enabled_callback();
+  if (callback) {
+    v8::Local<v8::Context> api_context = v8::Utils::ToLocal(context);
+    if (callback(api_context)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 bool Isolate::IsWasmStringRefEnabled(Handle<NativeContext> context) {
@@ -3372,6 +3395,7 @@ void Isolate::SetUpFromReadOnlyArtifacts(
   if (ReadOnlyHeap::IsReadOnlySpaceShared()) {
     DCHECK_NOT_NULL(artifacts);
     artifacts_ = artifacts;
+    InitializeNextUniqueSfiId(artifacts->initial_next_unique_sfi_id());
   } else {
     DCHECK_NULL(artifacts);
   }
@@ -3543,7 +3567,7 @@ void Isolate::Deinit() {
 
   FutexEmulation::IsolateDeinit(this);
 
-  debug()->TearDown();
+  debug()->Unload();
 
 #if V8_ENABLE_WEBASSEMBLY
   wasm::GetWasmEngine()->DeleteCompileJobsOnIsolate(this);
@@ -3681,8 +3705,10 @@ void Isolate::Deinit() {
   }
 
 #ifdef V8_COMPRESS_POINTERS
+  external_pointer_table().TearDown(heap()->external_pointer_space());
   external_pointer_table().TearDown();
   if (owns_shareable_data()) {
+    shared_external_pointer_table().TearDown(shared_external_pointer_space());
     shared_external_pointer_table().TearDown();
     delete isolate_data_.shared_external_pointer_table_;
     isolate_data_.shared_external_pointer_table_ = nullptr;
@@ -4405,9 +4431,11 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     }
     code_cage_base_ = ExternalCodeCompressionScheme::PrepareCageBaseAddress(
         code_cage->base());
-#ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+    if (COMPRESS_POINTERS_IN_ISOLATE_CAGE_BOOL) {
+      // .. now that it's available, initialize the thread-local base.
+      ExternalCodeCompressionScheme::InitBase(code_cage_base_);
+    }
     CHECK_EQ(ExternalCodeCompressionScheme::base(), code_cage_base_);
-#endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
 
     // Ensure that ExternalCodeCompressionScheme is applicable to all objects
     // stored in the code cage.
@@ -4425,11 +4453,13 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   isolate_data_.external_reference_table()->Init(this);
 
 #ifdef V8_COMPRESS_POINTERS
-  external_pointer_table().Init();
+  external_pointer_table().Initialize();
+  external_pointer_table().Initialize(heap()->external_pointer_space());
   if (owns_shareable_data()) {
     isolate_data_.shared_external_pointer_table_ = new ExternalPointerTable();
-    shared_external_pointer_table().Init();
     shared_external_pointer_space_ = new ExternalPointerTable::Space();
+    shared_external_pointer_table().Initialize();
+    shared_external_pointer_table().Initialize(shared_external_pointer_space());
   } else {
     DCHECK(has_shared_space());
     isolate_data_.shared_external_pointer_table_ =
@@ -4490,10 +4520,6 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   // Initialize custom memcopy and memmove functions (must happen after
   // embedded blob setup).
   init_memcopy_functions();
-
-  if (v8_flags.log_internal_timer_events) {
-    set_event_logger(V8FileLogger::DefaultEventLoggerSentinel);
-  }
 
   if (v8_flags.trace_turbo || v8_flags.trace_turbo_graph ||
       v8_flags.turbo_profiling) {
@@ -4580,6 +4606,10 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   if (create_heap_objects && v8_flags.profile_deserialization) {
     double ms = timer.Elapsed().InMillisecondsF();
     PrintF("[Initializing isolate from scratch took %0.3f ms]\n", ms);
+  }
+
+  if (initialized_from_snapshot_) {
+    SLOW_DCHECK(SharedFunctionInfo::UniqueIdsAreUnique(this));
   }
 
 #ifdef V8_ENABLE_WEBASSEMBLY
@@ -5805,12 +5835,11 @@ void Isolate::CollectSourcePositionsForAllBytecodeArrays() {
          obj = iterator.Next()) {
       if (!obj.IsSharedFunctionInfo()) continue;
       SharedFunctionInfo sfi = SharedFunctionInfo::cast(obj);
-      // If the script_or_debug_info is a Smi, then the SharedFunctionInfo is in
+      // If the script is a Smi, then the SharedFunctionInfo is in
       // the process of being deserialized.
-      Object script_or_debug_info = sfi.script_or_debug_info(kAcquireLoad);
-      if (script_or_debug_info.IsSmi()) {
-        DCHECK_EQ(script_or_debug_info,
-                  Smi::uninitialized_deserialization_value());
+      Object script = sfi.raw_script(kAcquireLoad);
+      if (script.IsSmi()) {
+        DCHECK_EQ(script, Smi::uninitialized_deserialization_value());
         continue;
       }
       if (!sfi.CanCollectSourcePosition(this)) continue;

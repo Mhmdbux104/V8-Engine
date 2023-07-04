@@ -609,6 +609,7 @@ inline void MaglevAssembler::NegateInt32(Register val) {
 inline void MaglevAssembler::ToUint8Clamped(Register result,
                                             DoubleRegister value, Label* min,
                                             Label* max, Label* done) {
+  CpuFeatureScope scope(this, ARMv8);
   ScratchRegisterScope temps(this);
   DoubleRegister scratch = temps.AcquireDouble();
   Move(scratch, 0.0);
@@ -664,6 +665,19 @@ inline Condition MaglevAssembler::IsNotCallableNorUndetactable(
   tst(scratch, Operand(Map::Bits1::IsUndetectableBit::kMask |
                        Map::Bits1::IsCallableBit::kMask));
   return kEqual;
+}
+
+inline void MaglevAssembler::CheckHeapObjectIsNumeric(Register heap_object,
+                                                      Label* fail) {
+  ScratchRegisterScope temps(this);
+  Register scratch = temps.Acquire();
+  Label done;
+  LoadMap(scratch, heap_object);
+  CompareRoot(scratch, RootIndex::kHeapNumberMap);
+  JumpIf(kEqual, &done, Label::Distance::kNear);
+  CompareRoot(scratch, RootIndex::kBigIntMap);
+  JumpIf(kNotEqual, fail);
+  bind(&done);
 }
 
 inline void MaglevAssembler::LoadInstanceType(Register instance_type,
@@ -882,6 +896,16 @@ inline void MaglevAssembler::CompareSmiAndJumpIf(Register r1, Smi value,
                                                  Label::Distance distance) {
   cmp(r1, Operand(value));
   b(cond, target);
+}
+
+inline void MaglevAssembler::CompareByteAndJumpIf(MemOperand left, int8_t right,
+                                                  Condition cond,
+                                                  Register scratch,
+                                                  Label* target,
+                                                  Label::Distance distance) {
+  LoadByte(scratch, left);
+  Cmp(scratch, right);
+  JumpIf(cond, target, distance);
 }
 
 inline void MaglevAssembler::CompareTaggedAndJumpIf(Register r1, Smi value,

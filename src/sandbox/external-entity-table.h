@@ -144,6 +144,7 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
     Space() = default;
     Space(const Space&) = delete;
     Space& operator=(const Space&) = delete;
+    ~Space();
 
     // Determines the number of entries currently on the freelist.
     // As entries can be allocated from other threads, the freelist size may
@@ -152,16 +153,17 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
     uint32_t freelist_length() const;
 
     // Returns the current number of segments currently associated with this
-    // space. As entries can be allocated from other threads, and as that may
-    // cause new segments to be added to this space, the returned value should
-    // generally only be treated as an approximation.
+    // space.
+    // The caller must lock the mutex.
     uint32_t num_segments();
 
     // Returns whether this space is currently empty.
+    // The caller must lock the mutex.
     bool is_empty() { return num_segments() == 0; }
 
     // Returns the current capacity of this space.
     // The capacity of a space is the total number of entries it can contain.
+    // The caller must lock the mutex.
     uint32_t capacity() { return num_segments() * kEntriesPerSegment; }
 
     // Returns true if this space contains the entry with the given index.
@@ -177,13 +179,7 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
     std::atomic<void*> owning_table_ = nullptr;
 
     // Check whether this space belongs to the given external entity table.
-    bool BelongsTo(void* table) {
-      // To simplify things, we set the owning table the first time this method
-      // is called. This way we avoid having to add space initialization
-      // routines just for this feature.
-      if (owning_table_ == nullptr) owning_table_ = table;
-      return owning_table_ == table;
-    }
+    bool BelongsTo(void* table) { return owning_table_ == table; }
 #endif  // DEBUG
 
     // The freelist used by this space.
@@ -217,6 +213,12 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
 
   // Deallocates all memory associated with this table.
   void TearDownTable();
+
+  // Initializes the given space for use with this table.
+  void InitializeSpace(Space* space);
+
+  // Deallocates all segments owned by the given space.
+  void TearDownSpace(Space* space);
 
   // Allocates a new entry in the given space and return its index.
   //
@@ -274,10 +276,7 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
   // The virtual address space backing this table.
   // This is used to manage the underlying OS pages, in particular to allocate
   // and free the segments that make up the table.
-  std::unique_ptr<VirtualAddressSpace> vas_ = nullptr;
-  // The size and layout of this class must be deterministic.
-  static_assert(sizeof(std::unique_ptr<VirtualAddressSpace>) ==
-                kSystemPointerSize);
+  VirtualAddressSpace* vas_ = nullptr;
 };
 
 }  // namespace internal

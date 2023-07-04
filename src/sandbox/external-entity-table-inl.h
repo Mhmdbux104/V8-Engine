@@ -32,6 +32,13 @@ ExternalEntityTable<Entry, size>::Segment::Containing(uint32_t entry_index) {
 }
 
 template <typename Entry, size_t size>
+ExternalEntityTable<Entry, size>::Space::~Space() {
+  // The segments belonging to this space must have already been deallocated
+  // (through TearDownSpace()), otherwise we may leak memory.
+  DCHECK(segments_.empty());
+}
+
+template <typename Entry, size_t size>
 uint32_t ExternalEntityTable<Entry, size>::Space::freelist_length() const {
   auto freelist = freelist_head_.load(std::memory_order_relaxed);
   return freelist.length();
@@ -39,7 +46,7 @@ uint32_t ExternalEntityTable<Entry, size>::Space::freelist_length() const {
 
 template <typename Entry, size_t size>
 uint32_t ExternalEntityTable<Entry, size>::Space::num_segments() {
-  base::MutexGuard guard(&mutex_);
+  mutex_.AssertHeld();
   return static_cast<uint32_t>(segments_.size());
 }
 
@@ -69,14 +76,16 @@ bool ExternalEntityTable<Entry, size>::is_initialized() const {
 template <typename Entry, size_t size>
 void ExternalEntityTable<Entry, size>::InitializeTable() {
   DCHECK(!is_initialized());
+  DCHECK_EQ(vas_, nullptr);
 
   VirtualAddressSpace* root_space = GetPlatformVirtualAddressSpace();
   DCHECK(IsAligned(kReservationSize, root_space->allocation_granularity()));
 
   if (root_space->CanAllocateSubspaces()) {
-    vas_ = root_space->AllocateSubspace(VirtualAddressSpace::kNoHint,
-                                        kReservationSize, kSegmentSize,
-                                        PagePermissions::kReadWrite);
+    auto subspace = root_space->AllocateSubspace(VirtualAddressSpace::kNoHint,
+                                                 kReservationSize, kSegmentSize,
+                                                 PagePermissions::kReadWrite);
+    vas_ = subspace.release();
   } else {
     // This may be required on old Windows versions that don't support
     // VirtualAlloc2, which is required for subspaces. In that case, just use a
@@ -85,7 +94,7 @@ void ExternalEntityTable<Entry, size>::InitializeTable() {
         VirtualAddressSpace::kNoHint, kReservationSize, kSegmentSize,
         PagePermissions::kReadWrite);
     if (reservation_base) {
-      vas_ = std::make_unique<base::EmulatedVirtualAddressSubspace>(
+      vas_ = new base::EmulatedVirtualAddressSubspace(
           root_space, reservation_base, kReservationSize, kReservationSize);
     }
   }
@@ -109,8 +118,31 @@ void ExternalEntityTable<Entry, size>::InitializeTable() {
 template <typename Entry, size_t size>
 void ExternalEntityTable<Entry, size>::TearDownTable() {
   DCHECK(is_initialized());
+
+  // Deallocate the (read-only) first segment.
+  vas_->FreePages(vas_->base(), kSegmentSize);
+
   base_ = nullptr;
-  vas_.reset();
+  delete vas_;
+  vas_ = nullptr;
+}
+
+template <typename Entry, size_t size>
+void ExternalEntityTable<Entry, size>::InitializeSpace(Space* space) {
+#ifdef DEBUG
+  DCHECK_EQ(space->owning_table_, nullptr);
+  space->owning_table_ = this;
+#endif
+}
+
+template <typename Entry, size_t size>
+void ExternalEntityTable<Entry, size>::TearDownSpace(Space* space) {
+  DCHECK(is_initialized());
+  DCHECK(space->BelongsTo(this));
+  for (auto segment : space->segments_) {
+    FreeTableSegment(segment);
+  }
+  space->segments_.clear();
 }
 
 template <typename Entry, size_t size>
@@ -135,8 +167,8 @@ uint32_t ExternalEntityTable<Entry, size>::AllocateEntry(Space* space) {
     // thread to read a freelist entry before it has been properly initialized.
     freelist = space->freelist_head_.load(std::memory_order_acquire);
     if (freelist.is_empty()) {
-      // Freelist is empty. Need to take the lock, then attempt to grow the
-      // table if no other thread has done it in the meantime.
+      // Freelist is empty. Need to take the lock, then attempt to allocate a
+      // new segment if no other thread has done it in the meantime.
       base::MutexGuard guard(&space->mutex_);
 
       // Reload freelist head in case another thread already grew the table.
@@ -145,7 +177,7 @@ uint32_t ExternalEntityTable<Entry, size>::AllocateEntry(Space* space) {
       if (freelist.is_empty()) {
         // Freelist is (still) empty so extend this space by another segment.
         freelist = Extend(space);
-        // Extend() adds one segment to the table and so to the freelist.
+        // Extend() adds one segment to the space and so to its freelist.
         DCHECK_EQ(freelist.length(), kEntriesPerSegment);
       }
     }

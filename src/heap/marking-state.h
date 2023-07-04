@@ -40,10 +40,6 @@ class MarkingStateBase {
 #endif  // V8_COMPRESS_POINTERS
   }
 
-  V8_INLINE MarkBit MarkBitFrom(const HeapObject obj) const;
-  // {addr} may be tagged or aligned.
-  V8_INLINE MarkBit MarkBitFrom(const BasicMemoryChunk* p, Address addr) const;
-
   V8_INLINE bool TryMark(HeapObject obj);
   // Helper method for fully marking an object and accounting its live bytes.
   // Should be used to mark individual objects in one-off cases.
@@ -76,14 +72,6 @@ class MarkingState final
       : MarkingStateBase(cage_base) {}
 
   V8_INLINE MarkingBitmap* bitmap(MemoryChunk* chunk) const;
-
-  // Concurrent marking uses local live bytes so we may do these accesses
-  // non-atomically.
-  V8_INLINE void IncrementLiveBytes(MemoryChunk* chunk, intptr_t by);
-
-  V8_INLINE intptr_t live_bytes(const MemoryChunk* chunk) const;
-
-  V8_INLINE void SetLiveBytes(MemoryChunk* chunk, intptr_t value);
 };
 
 class NonAtomicMarkingState final
@@ -93,12 +81,6 @@ class NonAtomicMarkingState final
       : MarkingStateBase(cage_base) {}
 
   V8_INLINE MarkingBitmap* bitmap(MemoryChunk* chunk) const;
-
-  V8_INLINE void IncrementLiveBytes(MemoryChunk* chunk, intptr_t by);
-
-  V8_INLINE intptr_t live_bytes(const MemoryChunk* chunk) const;
-
-  V8_INLINE void SetLiveBytes(MemoryChunk* chunk, intptr_t value);
 };
 
 // This is used by Scavenger and Evacuator in TransferColor.
@@ -110,8 +92,6 @@ class AtomicMarkingState final
       : MarkingStateBase(cage_base) {}
 
   V8_INLINE MarkingBitmap* bitmap(MemoryChunk* chunk) const;
-
-  V8_INLINE void IncrementLiveBytes(MemoryChunk* chunk, intptr_t by);
 };
 
 }  // namespace internal

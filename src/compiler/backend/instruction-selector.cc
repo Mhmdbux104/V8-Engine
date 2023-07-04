@@ -4144,10 +4144,14 @@ void InstructionSelectorT<TurbofanAdapter>::VisitNode(Node* node) {
       return MarkAsSimd256(node), VisitI16x16SubSatU(node);
     case IrOpcode::kI8x32SubSatU:
       return MarkAsSimd256(node), VisitI8x32SubSatU(node);
+    case IrOpcode::kI32x8UConvertF32x8:
+      return MarkAsSimd256(node), VisitI32x8UConvertF32x8(node);
     case IrOpcode::kF64x4ConvertI32x4S:
       return MarkAsSimd256(node), VisitF64x4ConvertI32x4S(node);
     case IrOpcode::kF32x8SConvertI32x8:
       return MarkAsSimd256(node), VisitF32x8SConvertI32x8(node);
+    case IrOpcode::kF32x8UConvertI32x8:
+      return MarkAsSimd256(node), VisitF32x8UConvertI32x8(node);
     case IrOpcode::kF32x4DemoteF64x4:
       return MarkAsSimd256(node), VisitF32x4DemoteF64x4(node);
     case IrOpcode::kI64x4SConvertI32x4:
@@ -4310,6 +4314,14 @@ void InstructionSelectorT<TurbofanAdapter>::VisitNode(Node* node) {
       return MarkAsSimd256(node), VisitI16x16ExtAddPairwiseI8x32S(node);
     case IrOpcode::kI16x16ExtAddPairwiseI8x32U:
       return MarkAsSimd256(node), VisitI16x16ExtAddPairwiseI8x32U(node);
+    case IrOpcode::kF32x8Pmin:
+      return MarkAsSimd256(node), VisitF32x8Pmin(node);
+    case IrOpcode::kF32x8Pmax:
+      return MarkAsSimd256(node), VisitF32x8Pmax(node);
+    case IrOpcode::kF64x4Pmin:
+      return MarkAsSimd256(node), VisitF64x4Pmin(node);
+    case IrOpcode::kF64x4Pmax:
+      return MarkAsSimd256(node), VisitF64x4Pmax(node);
 #endif  //  V8_TARGET_ARCH_X64
     default:
       FATAL("Unexpected operator #%d:%s @ node #%d", node->opcode(),

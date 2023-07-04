@@ -1263,13 +1263,14 @@ void V8FileLogger::SharedLibraryEnd() {
 }
 
 void V8FileLogger::CurrentTimeEvent() {
-  DCHECK(v8_flags.log_internal_timer_events);
+  DCHECK(v8_flags.log_timer_events);
   MSG_BUILDER();
   msg << "current-time" << kNext << Time();
   msg.WriteToLogFile();
 }
 
 void V8FileLogger::TimerEvent(v8::LogEventStatus se, const char* name) {
+  DCHECK(v8_flags.log_timer_events);
   MSG_BUILDER();
   switch (se) {
     case kStart:
@@ -2437,12 +2438,11 @@ void ExistingCodeLogger::LogCompiledFunctions(
   for (auto& pair : compiled_funcs) {
     Handle<SharedFunctionInfo> shared = pair.first;
 
-    // If the script_or_debug_info is a Smi, then the SharedFunctionInfo is in
+    // If the script is a Smi, then the SharedFunctionInfo is in
     // the process of being deserialized.
-    Object script_or_debug_info = shared->script_or_debug_info(kAcquireLoad);
-    if (script_or_debug_info.IsSmi()) {
-      DCHECK_EQ(script_or_debug_info,
-                Smi::uninitialized_deserialization_value());
+    Object script = shared->raw_script(kAcquireLoad);
+    if (script.IsSmi()) {
+      DCHECK_EQ(script, Smi::uninitialized_deserialization_value());
       continue;
     }
 

@@ -3929,6 +3929,9 @@ void TestInstanceOf::GenerateCode(MaglevAssembler* masm,
 void TestTypeOf::SetValueLocationConstraints() {
   UseRegister(value());
   DefineAsRegister(this);
+#ifdef V8_TARGET_ARCH_ARM
+  set_temporaries_needed(1);
+#endif
 }
 void TestTypeOf::GenerateCode(MaglevAssembler* masm,
                               const ProcessingState& state) {
@@ -4389,23 +4392,15 @@ void CheckNumber::SetValueLocationConstraints() {
 }
 void CheckNumber::GenerateCode(MaglevAssembler* masm,
                                const ProcessingState& state) {
-  Label done;
-  MaglevAssembler::ScratchRegisterScope temps(masm);
-  Register scratch = temps.GetDefaultScratchRegister();
   Register value = ToRegister(receiver_input());
-  // If {value} is a Smi or a HeapNumber, we're done.
+  Label* deopt = __ GetDeoptLabel(this, DeoptimizeReason::kNotANumber);
+  Label done;
   __ JumpIfSmi(value, &done, Label::Distance::kNear);
   if (mode() == Object::Conversion::kToNumeric) {
-    __ LoadMap(scratch, value);
-    __ CompareRoot(scratch, RootIndex::kHeapNumberMap);
-    // Jump to done if it is a HeapNumber.
-    __ JumpIf(kEqual, &done, Label::Distance::kNear);
-    // Check if it is a BigInt.
-    __ CompareRoot(scratch, RootIndex::kBigIntMap);
+    __ CheckHeapObjectIsNumeric(value, deopt);
   } else {
-    __ CompareMapWithRoot(value, RootIndex::kHeapNumberMap, scratch);
+    __ JumpIfNotRoot(value, RootIndex::kHeapNumberMap, deopt);
   }
-  __ EmitEagerDeoptIf(kNotEqual, DeoptimizeReason::kNotANumber, this);
   __ bind(&done);
 }
 
@@ -4413,6 +4408,10 @@ void CheckedInternalizedString::SetValueLocationConstraints() {
   UseRegister(object_input());
   DefineSameAsFirst(this);
 }
+
+#ifndef V8_TARGET_ARCH_X64
+// We specialize CheckedInternalizedString for x64. Since x64 can compare a map
+// to a root (or an instance type to a mask) without loading to a register.
 void CheckedInternalizedString::GenerateCode(MaglevAssembler* masm,
                                              const ProcessingState& state) {
   Register object = ToRegister(object_input());
@@ -4457,6 +4456,7 @@ void CheckedInternalizedString::GenerateCode(MaglevAssembler* masm,
           done, this, object, instance_type));
   __ bind(*done);
 }
+#endif  // V8_TARGET_ARCH_X64
 
 void CheckedNumberToUint8Clamped::SetValueLocationConstraints() {
   UseRegister(input());
@@ -5331,6 +5331,9 @@ void AttemptOnStackReplacement(MaglevAssembler* masm,
       DCHECK(!snapshot.live_registers.has(maybe_target_code));
       SaveRegisterStateForCall save_register_state(masm, snapshot);
       if (node->unit()->is_inline()) {
+        // See comment in
+        // MaglevGraphBuilder::ShouldEmitOsrInterruptBudgetChecks.
+        CHECK(!node->unit()->is_osr());
         __ Push(Smi::FromInt(osr_offset.ToInt()), node->closure());
         __ Move(kContextRegister, masm->native_context().object());
         __ CallRuntime(Runtime::kCompileOptimizedOSRFromMaglevInlined, 2);
@@ -6068,6 +6071,34 @@ void BranchIfReferenceCompare::PrintParams(
 void BranchIfTypeOf::PrintParams(std::ostream& os,
                                  MaglevGraphLabeller* graph_labeller) const {
   os << "(" << interpreter::TestTypeOfFlags::ToString(literal_) << ")";
+}
+
+void HandleNoHeapWritesInterrupt::GenerateCode(MaglevAssembler* masm,
+                                               const ProcessingState& state) {
+  ZoneLabelRef done(masm);
+  Label* deferred = __ MakeDeferredCode(
+      [](MaglevAssembler* masm, ZoneLabelRef done, Node* node) {
+        ASM_CODE_COMMENT_STRING(masm, "HandleNoHeapWritesInterrupt");
+        {
+          SaveRegisterStateForCall save_register_state(
+              masm, node->register_snapshot());
+          __ Move(kContextRegister, masm->native_context().object());
+          __ CallRuntime(Runtime::kHandleNoHeapWritesInterrupts, 0);
+          save_register_state.DefineSafepointWithLazyDeopt(
+              node->lazy_deopt_info());
+        }
+        __ Jump(*done);
+      },
+      done, this);
+
+  MaglevAssembler::ScratchRegisterScope temps(masm);
+  Register scratch = temps.GetDefaultScratchRegister();
+  MemOperand check = __ ExternalReferenceAsOperand(
+      ExternalReference::address_of_no_heap_write_interrupt_request(
+          masm->isolate()),
+      scratch);
+  __ CompareByteAndJumpIf(check, 0, kNotEqual, scratch, deferred, Label::kFar);
+  __ bind(*done);
 }
 
 }  // namespace maglev

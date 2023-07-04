@@ -61,6 +61,7 @@
 #include "src/heap/sweeper.h"
 #include "src/heap/traced-handles-marking-visitor.h"
 #include "src/heap/weak-object-worklists.h"
+#include "src/heap/zapping.h"
 #include "src/init/v8.h"
 #include "src/logging/tracing-flags.h"
 #include "src/objects/embedder-data-array-inl.h"
@@ -84,10 +85,6 @@
 
 namespace v8 {
 namespace internal {
-
-// The following has to hold in order for {MarkingState::MarkBitFrom} to not
-// produce invalid {kImpossibleBitPattern} in the marking bitmap by overlapping.
-static_assert(Heap::kMinObjectSizeInTaggedWords >= 2);
 
 // =============================================================================
 // Verifiers
@@ -373,7 +370,7 @@ void CollectorBase::StartSweepSpace(PagedSpace* space) {
     }
 
     // One unused page is kept, all further are released before sweeping them.
-    if (non_atomic_marking_state()->live_bytes(p) == 0) {
+    if (p->live_bytes() == 0) {
       if (unused_page_present) {
         if (v8_flags.gc_verbose) {
           PrintIsolate(isolate(), "sweeping: released page: %p",
@@ -553,7 +550,7 @@ void MarkCompactCollector::CollectGarbage() {
 void MarkCompactCollector::VerifyMarkbitsAreClean(PagedSpaceBase* space) {
   for (Page* p : *space) {
     CHECK(non_atomic_marking_state()->bitmap(p)->IsClean());
-    CHECK_EQ(0, non_atomic_marking_state()->live_bytes(p));
+    CHECK_EQ(0, p->live_bytes());
   }
 }
 
@@ -565,7 +562,7 @@ void MarkCompactCollector::VerifyMarkbitsAreClean(NewSpace* space) {
   }
   for (Page* p : PageRange(space->first_allocatable_address(), space->top())) {
     CHECK(non_atomic_marking_state()->bitmap(p)->IsClean());
-    CHECK_EQ(0, non_atomic_marking_state()->live_bytes(p));
+    CHECK_EQ(0, p->live_bytes());
   }
 }
 
@@ -574,8 +571,7 @@ void MarkCompactCollector::VerifyMarkbitsAreClean(LargeObjectSpace* space) {
   LargeObjectSpaceObjectIterator it(space);
   for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
     CHECK(non_atomic_marking_state()->IsUnmarked(obj));
-    CHECK_EQ(0, non_atomic_marking_state()->live_bytes(
-                    MemoryChunk::FromHeapObject(obj)));
+    CHECK_EQ(0, MemoryChunk::FromHeapObject(obj)->live_bytes());
   }
 }
 
@@ -2015,7 +2011,7 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
 
   for (MemoryChunk* chunk = chunk_iterator.next(); chunk;
        chunk = chunk_iterator.next()) {
-    RememberedSet<OLD_TO_SHARED>::Iterate(
+    const auto slot_count = RememberedSet<OLD_TO_SHARED>::Iterate(
         chunk,
         [collector = this, cage_base](MaybeObjectSlot slot) {
           MaybeObject obj = slot.Relaxed_Load(cage_base);
@@ -2030,8 +2026,11 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
           }
         },
         SlotSet::FREE_EMPTY_BUCKETS);
+    if (slot_count == 0) {
+      chunk->ReleaseSlotSet(OLD_TO_SHARED);
+    }
 
-    RememberedSet<OLD_TO_SHARED>::IterateTyped(
+    const auto typed_slot_count = RememberedSet<OLD_TO_SHARED>::IterateTyped(
         chunk, [collector = this, heap](SlotType slot_type, Address slot) {
           HeapObject heap_object =
               UpdateTypedSlotHelper::GetTargetObject(heap, slot_type, slot);
@@ -2042,6 +2041,9 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
             return REMOVE_SLOT;
           }
         });
+    if (typed_slot_count == 0) {
+      chunk->ReleaseTypedSlotSet(OLD_TO_SHARED);
+    }
   }
 
   MarkWaiterQueueNode(client);
@@ -2134,7 +2136,8 @@ bool MarkCompactCollector::ProcessEphemerons() {
   // Drain marking worklist and push discovered ephemerons into
   // discovered_ephemerons.
   size_t objects_processed;
-  std::tie(std::ignore, objects_processed) = ProcessMarkingWorklist(0);
+  std::tie(std::ignore, objects_processed) =
+      ProcessMarkingWorklist(0, MarkingWorklistProcessingMode::kDefault);
 
   // As soon as a single object was processed and potentially marked another
   // object we need another iteration. Otherwise we might miss to apply
@@ -2258,12 +2261,6 @@ void MarkCompactCollector::PerformWrapperTracing() {
 }
 
 std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
-    size_t bytes_to_process) {
-  return ProcessMarkingWorklist(bytes_to_process,
-                                MarkingWorklistProcessingMode::kDefault);
-}
-
-std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
     size_t bytes_to_process, MarkingWorklistProcessingMode mode) {
   HeapObject object;
   size_t bytes_processed = 0;
@@ -2296,6 +2293,8 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
       continue;
     }
     DCHECK(object.IsHeapObject());
+    DCHECK(!object.InReadOnlySpace());
+    DCHECK_EQ(GetIsolateFromWritableObject(object), isolate);
     DCHECK(heap()->Contains(object));
     DCHECK(!(marking_state()->IsUnmarked(object)));
     if (mode == MarkCompactCollector::MarkingWorklistProcessingMode::
@@ -2311,8 +2310,7 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
     }
     const auto visited_size = marking_visitor_->Visit(map, object);
     if (visited_size) {
-      marking_state_->IncrementLiveBytes(
-          MemoryChunk::cast(BasicMemoryChunk::FromHeapObject(object)),
+      MemoryChunk::FromHeapObject(object)->IncrementLiveBytesAtomically(
           ALIGN_TO_ALLOCATION_ALIGNMENT(visited_size));
     }
     if (is_per_context_mode) {
@@ -3360,7 +3358,7 @@ void MarkCompactCollector::RightTrimDescriptorArray(DescriptorArray array,
       heap()->CreateFillerObjectAt(
           aligned_start, static_cast<int>(aligned_end - aligned_start));
     }
-    if (Heap::ShouldZapGarbage()) {
+    if (heap::ShouldZapGarbage()) {
       Address zap_end = std::min(aligned_start, end);
       MemsetTagged(ObjectSlot(start), Object(static_cast<Address>(kZapValue)),
                    (zap_end - start) >> kTaggedSizeLog2);
@@ -3928,7 +3926,7 @@ void MarkCompactCollector::EvacuatePrologue() {
   if (new_space) {
     // Append the list of new space pages to be processed.
     for (Page* p : *new_space) {
-      if (non_atomic_marking_state()->live_bytes(p) > 0) {
+      if (p->live_bytes() > 0) {
         new_space_evacuation_pages_.push_back(p);
       }
     }
@@ -4216,7 +4214,7 @@ void LiveObjectVisitor::VisitMarkedObjectsNoFail(Page* page, Visitor* visitor) {
 bool Evacuator::RawEvacuatePage(MemoryChunk* chunk, intptr_t* live_bytes) {
   const EvacuationMode evacuation_mode = ComputeEvacuationMode(chunk);
   NonAtomicMarkingState* marking_state = heap_->non_atomic_marking_state();
-  *live_bytes = marking_state->live_bytes(chunk);
+  *live_bytes = chunk->live_bytes();
   TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
                "FullEvacuator::RawEvacuatePage", "evacuation_mode",
                EvacuationModeName(evacuation_mode), "live_bytes", *live_bytes);
@@ -4239,8 +4237,7 @@ bool Evacuator::RawEvacuatePage(MemoryChunk* chunk, intptr_t* live_bytes) {
         LiveObjectVisitor::VisitMarkedObjectsNoFail(Page::cast(chunk),
                                                     &new_to_old_page_visitor_);
       }
-      new_to_old_page_visitor_.account_moved_bytes(
-          marking_state->live_bytes(chunk));
+      new_to_old_page_visitor_.account_moved_bytes(chunk->live_bytes());
       break;
     case kObjectsOldToOld: {
       CodePageHeaderModificationScope rwx_write_scope(
@@ -4452,7 +4449,7 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
   bool force_page_promotion =
       heap()->IsGCWithStack() && !v8_flags.compact_with_stack;
   for (Page* page : new_space_evacuation_pages_) {
-    intptr_t live_bytes_on_page = non_atomic_marking_state()->live_bytes(page);
+    intptr_t live_bytes_on_page = page->live_bytes();
     DCHECK_LT(0, live_bytes_on_page);
     live_bytes += live_bytes_on_page;
     MemoryReductionMode memory_reduction_mode =
@@ -4501,7 +4498,7 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
   for (Page* page : old_space_evacuation_pages_) {
     if (page->IsFlagSet(Page::COMPACTION_WAS_ABORTED)) continue;
 
-    live_bytes += non_atomic_marking_state()->live_bytes(page);
+    live_bytes += page->live_bytes();
     evacuation_items.emplace_back(ParallelWorkItem{}, page);
   }
 
@@ -4581,7 +4578,7 @@ void MarkCompactCollector::Evacuate() {
       } else if (v8_flags.minor_mc) {
         // Sweep non-promoted pages to add them back to the free list.
         DCHECK_EQ(NEW_SPACE, p->owner_identity());
-        DCHECK_EQ(0, non_atomic_marking_state()->live_bytes(p));
+        DCHECK_EQ(0, p->live_bytes());
         DCHECK(p->SweepingDone());
         PagedNewSpace* space = heap()->paged_new_space();
         if (space->ShouldReleaseEmptyPage()) {
@@ -4597,9 +4594,9 @@ void MarkCompactCollector::Evacuate() {
       DCHECK(p->IsFlagSet(Page::PAGE_NEW_OLD_PROMOTION));
       p->ClearFlag(Page::PAGE_NEW_OLD_PROMOTION);
       HeapObject object = p->GetObject();
-      non_atomic_marking_state()->MarkBitFrom(object).Clear();
+      MarkBit::From(object).Clear();
       p->ProgressBar().ResetIfEnabled();
-      non_atomic_marking_state()->SetLiveBytes(p, 0);
+      p->SetLiveBytes(0);
     }
     promoted_large_pages_.clear();
 
@@ -5076,16 +5073,17 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
     MemoryChunk* chunk = chunk_iterator.Next();
     CodePageMemoryModificationScope unprotect_code_page(chunk);
 
-    RememberedSet<OLD_TO_SHARED>::Iterate(
+    const auto slot_count = RememberedSet<OLD_TO_SHARED>::Iterate(
         chunk,
         [cage_base](MaybeObjectSlot slot) {
           return UpdateOldToSharedSlot(cage_base, slot);
         },
         SlotSet::FREE_EMPTY_BUCKETS);
 
-    if (chunk->InYoungGeneration()) chunk->ReleaseSlotSet(OLD_TO_SHARED);
+    if (slot_count == 0 || chunk->InYoungGeneration())
+      chunk->ReleaseSlotSet(OLD_TO_SHARED);
 
-    RememberedSet<OLD_TO_SHARED>::IterateTyped(
+    const auto typed_slot_count = RememberedSet<OLD_TO_SHARED>::IterateTyped(
         chunk, [this](SlotType slot_type, Address slot) {
           // Using UpdateStrongSlot is OK here, because there are no weak
           // typed slots.
@@ -5095,7 +5093,8 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
                 return UpdateStrongOldToSharedSlot(cage_base, slot);
               });
         });
-    if (chunk->InYoungGeneration()) chunk->ReleaseTypedSlotSet(OLD_TO_SHARED);
+    if (typed_slot_count == 0 || chunk->InYoungGeneration())
+      chunk->ReleaseTypedSlotSet(OLD_TO_SHARED);
   }
 }
 
@@ -5147,7 +5146,7 @@ void ReRecordPage(Heap* heap, Address failed_start, Page* page) {
   // Re-record slots and recompute live bytes.
   EvacuateRecordOnlyVisitor visitor(heap);
   LiveObjectVisitor::VisitMarkedObjectsNoFail(page, &visitor);
-  marking_state->SetLiveBytes(page, visitor.live_object_size());
+  page->SetLiveBytes(visitor.live_object_size());
   // Array buffers will be processed during pointer updating.
 }
 
@@ -5191,7 +5190,7 @@ void MarkCompactCollector::ReleaseEvacuationCandidates() {
   for (Page* p : old_space_evacuation_pages_) {
     if (!p->IsEvacuationCandidate()) continue;
     PagedSpace* space = static_cast<PagedSpace*>(p->owner());
-    non_atomic_marking_state()->SetLiveBytes(p, 0);
+    p->SetLiveBytes(0);
     CHECK(p->SweepingDone());
     space->ReleasePage(p);
   }
@@ -5216,7 +5215,7 @@ void MarkCompactCollector::StartSweepNewSpace() {
     Page* p = *(it++);
     DCHECK(p->SweepingDone());
 
-    if (non_atomic_marking_state()->live_bytes(p) > 0) {
+    if (p->live_bytes() > 0) {
       // Non-empty pages will be evacuated/promoted.
       continue;
     }
@@ -5250,9 +5249,9 @@ void MarkCompactCollector::SweepLargeSpace(LargeObjectSpace* space) {
 
       continue;
     }
-    non_atomic_marking_state()->MarkBitFrom(object).Clear();
+    MarkBit::From(object).Clear();
     current->ProgressBar().ResetIfEnabled();
-    non_atomic_marking_state()->SetLiveBytes(current, 0);
+    current->SetLiveBytes(0);
     surviving_object_size += static_cast<size_t>(object.Size(cage_base));
   }
   space->set_objects_size(surviving_object_size);
@@ -5408,6 +5407,12 @@ YoungGenerationMainMarkingVisitor::YoungGenerationMainMarkingVisitor(
 
 YoungGenerationMainMarkingVisitor::~YoungGenerationMainMarkingVisitor() {
   DCHECK(local_pretenuring_feedback_.empty());
+
+  for (auto& pair : live_bytes_data_) {
+    if (pair.first) {
+      pair.first->IncrementLiveBytesAtomically(pair.second);
+    }
+  }
 }
 
 void YoungGenerationMainMarkingVisitor::Finalize() {
@@ -5448,13 +5453,6 @@ constexpr size_t MinorMarkCompactCollector::kMaxParallelTasks;
 MinorMarkCompactCollector::MinorMarkCompactCollector(Heap* heap)
     : CollectorBase(heap, GarbageCollector::MINOR_MARK_COMPACTOR),
       sweeper_(heap_->sweeper()) {}
-
-std::pair<size_t, size_t> MinorMarkCompactCollector::ProcessMarkingWorklist(
-    size_t bytes_to_process) {
-  // TODO(v8:13012): Implement this later. It should be similar to
-  // MinorMarkCompactCollector::DrainMarkingWorklist.
-  UNREACHABLE();
-}
 
 void MinorMarkCompactCollector::PerformWrapperTracing() {
   auto* cpp_heap = CppHeap::From(heap_->cpp_heap());
@@ -5729,8 +5727,6 @@ void MinorMarkCompactCollector::ClearNonLiveReferences() {
   }
 }
 
-class PageMarkingItem;
-
 YoungGenerationMarkingTask::YoungGenerationMarkingTask(
     Isolate* isolate, Heap* heap, MarkingWorklists* global_worklists,
     EphemeronRememberedSet::TableList* ephemeron_table_list)
@@ -5762,9 +5758,9 @@ void YoungGenerationMarkingTask::DrainMarkingWorklist() {
     //           ObjectFields::kMaybePointers);
     const auto visited_size = visitor_.Visit(map, heap_object);
     if (visited_size) {
-      visitor_.marking_state()->IncrementLiveBytes(
-          MemoryChunk::cast(BasicMemoryChunk::FromHeapObject(heap_object)),
-          ALIGN_TO_ALLOCATION_ALIGNMENT(visited_size));
+      MemoryChunk::FromHeapObject(heap_object)
+          ->IncrementLiveBytesAtomically(
+              ALIGN_TO_ALLOCATION_ALIGNMENT(visited_size));
     }
   }
   // Publish wrapper objects to the cppgc marking state, if registered.
@@ -5896,12 +5892,9 @@ size_t YoungGenerationMarkingJob::GetMaxConcurrency(size_t worker_count) const {
   size_t items = remaining_marking_items_.load(std::memory_order_relaxed);
   size_t num_tasks;
   if (ShouldDrainMarkingWorklist()) {
-    num_tasks = std::max(
-        (items + 1) / kPagesPerTask,
-        global_worklists_->shared()->Size() +
-            global_worklists_->on_hold()
-                ->Size());  // TODO(v8:13012): If this is used with concurrent
-                            // marking, we need to remove on_hold() here.
+    num_tasks = std::max((items + 1) / kPagesPerTask,
+                         global_worklists_->shared()->Size() +
+                             global_worklists_->on_hold()->Size());
   } else {
     num_tasks = (items + 1) / kPagesPerTask;
   }
@@ -6119,9 +6112,9 @@ void MinorMarkCompactCollector::DrainMarkingWorklist(
       //           ObjectFields::kMaybePointers);
       const auto visited_size = visitor.Visit(map, heap_object);
       if (visited_size) {
-        marking_state_->IncrementLiveBytes(
-            MemoryChunk::cast(BasicMemoryChunk::FromHeapObject(heap_object)),
-            visited_size);
+        MemoryChunk::FromHeapObject(heap_object)
+            ->IncrementLiveBytesAtomically(
+                ALIGN_TO_ALLOCATION_ALIGNMENT(visited_size));
       }
     }
   } while (!IsCppHeapMarkingFinished());
@@ -6196,7 +6189,7 @@ bool MinorMarkCompactCollector::StartSweepNewSpace() {
     Page* p = *(it++);
     DCHECK(p->SweepingDone());
 
-    intptr_t live_bytes_on_page = non_atomic_marking_state()->live_bytes(p);
+    intptr_t live_bytes_on_page = p->live_bytes();
     if (live_bytes_on_page == 0) {
       if (paged_space->ShouldReleaseEmptyPage()) {
         paged_space->ReleasePage(p);

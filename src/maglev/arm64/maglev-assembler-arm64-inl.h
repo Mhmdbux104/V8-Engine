@@ -739,6 +739,19 @@ inline Condition MaglevAssembler::IsNotCallableNorUndetactable(
   return kEqual;
 }
 
+inline void MaglevAssembler::CheckHeapObjectIsNumeric(Register heap_object,
+                                                      Label* fail) {
+  ScratchRegisterScope temps(this);
+  Register scratch = temps.Acquire();
+  Label done;
+  LoadMap(scratch, heap_object);
+  CompareRoot(scratch, RootIndex::kHeapNumberMap);
+  JumpIf(kEqual, &done, Label::Distance::kNear);
+  CompareRoot(scratch, RootIndex::kBigIntMap);
+  JumpIf(kNotEqual, fail);
+  bind(&done);
+}
+
 inline void MaglevAssembler::LoadInstanceType(Register instance_type,
                                               Register heap_object) {
   LoadMap(instance_type, heap_object);
@@ -938,6 +951,16 @@ inline void MaglevAssembler::CompareSmiAndJumpIf(Register r1, Smi value,
                                                  Label::Distance distance) {
   AssertSmi(r1);
   CompareTaggedAndBranch(r1, Immediate(value), cond, target);
+}
+
+inline void MaglevAssembler::CompareByteAndJumpIf(MemOperand left, int8_t right,
+                                                  Condition cond,
+                                                  Register scratch,
+                                                  Label* target,
+                                                  Label::Distance distance) {
+  LoadByte(scratch.W(), left);
+  Cmp(scratch.W(), right);
+  JumpIf(cond, target, distance);
 }
 
 inline void MaglevAssembler::CompareTaggedAndJumpIf(Register r1, Smi value,

@@ -144,6 +144,24 @@ ExternalPointerHandle ExternalPointerTable::AllocateAndInitializeEntry(
   DCHECK(space->BelongsTo(this));
   uint32_t index = AllocateEntry(space);
   at(index).MakeExternalPointerEntry(initial_value, tag);
+
+  // When we're compacting a space, we're trying to move all entries above a
+  // threshold index (the start of the evacuation area) into segments below
+  // that threshold. However, if the freelist becomes too short and we start
+  // allocating entries inside the area that is supposed to be evacuated, we
+  // need to abort compaction. This is not just an optimization but is also
+  // required for correctness: during sweeping we might otherwise assume that
+  // all entries inside the evacuation area have been moved and that these
+  // segments can therefore be deallocated. In particular, this check will also
+  // make sure that we abort compaction if we extend the space with a new
+  // segment and allocate at least one entry in it (if that segment is located
+  // after the threshold, otherwise it is unproblematic).
+  uint32_t start_of_evacuation_area =
+      space->start_of_evacuation_area_.load(std::memory_order_relaxed);
+  if (V8_UNLIKELY(index >= start_of_evacuation_area)) {
+    space->AbortCompacting(start_of_evacuation_area);
+  }
+
   return IndexToHandle(index);
 }
 
@@ -157,12 +175,12 @@ void ExternalPointerTable::Mark(Space* space, ExternalPointerHandle handle,
   // this is when the handle is zero, which may mean that it hasn't yet been
   // initialized. However, in that case we'll have already returned from this
   // function above.
-  DCHECK(handle ==
-         base::AsAtomic32::Acquire_Load(
-             reinterpret_cast<ExternalPointerHandle*>(handle_location)));
+  CHECK(handle ==
+        base::AsAtomic32::Acquire_Load(
+            reinterpret_cast<ExternalPointerHandle*>(handle_location)));
 
   uint32_t index = HandleToIndex(handle);
-  DCHECK(space->Contains(index));
+  CHECK(space->Contains(index));
 
   // If the table is being compacted and the entry is inside the evacuation
   // area, then allocate and set up an evacuation entry for it.
@@ -188,6 +206,7 @@ void ExternalPointerTable::MaybeCreateEvacuationEntry(Space* space,
     uint32_t new_index = AllocateEntryBelow(space, start_of_evacuation_area);
     if (new_index) {
       DCHECK_LT(new_index, start_of_evacuation_area);
+      CHECK(space->Contains(new_index));
       // Even though the new entry will only be accessed during sweeping, this
       // still needs to be an atomic write as another thread may attempt (and
       // fail) to allocate the same table entry, thereby causing a read from
@@ -278,7 +297,7 @@ bool ExternalPointerTable::Space::IsCompacting() {
          kNotCompactingMarker;
 }
 
-bool ExternalPointerTable::Space::CompactingWasAbortedDuringMarking() {
+bool ExternalPointerTable::Space::CompactingWasAborted() {
   auto value = start_of_evacuation_area_.load(std::memory_order_relaxed);
   return (value & kCompactionAbortedMarker) == kCompactionAbortedMarker;
 }

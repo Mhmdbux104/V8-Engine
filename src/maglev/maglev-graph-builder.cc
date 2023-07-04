@@ -6668,7 +6668,7 @@ ReduceResult MaglevGraphBuilder::ReduceCallForConstant(
   compiler::SharedFunctionInfoRef shared = target.shared(broker());
   ValueNode* target_node = GetConstant(target);
   // Do not reduce calls to functions with break points.
-  if (!shared.HasBreakInfo()) {
+  if (!shared.HasBreakInfo(broker())) {
     if (IsClassConstructor(shared.kind())) {
       // If we have a class constructor, we should raise an exception.
       return BuildCallRuntime(Runtime::kThrowConstructorNonCallableError,
@@ -6704,7 +6704,7 @@ ReduceResult MaglevGraphBuilder::ReduceCallForNewClosure(
     // directly if arguments list is an array.
     return ReduceResult::Fail();
   }
-  if (!shared.HasBreakInfo()) {
+  if (!shared.HasBreakInfo(broker())) {
     if (IsClassConstructor(shared.kind())) {
       // If we have a class constructor, we should raise an exception.
       return BuildCallRuntime(Runtime::kThrowConstructorNonCallableError,
@@ -7160,7 +7160,7 @@ ReduceResult MaglevGraphBuilder::ReduceConstruct(
 
       // Do not inline constructors with break points.
       compiler::SharedFunctionInfoRef sfi = function.shared(broker());
-      if (sfi.HasBreakInfo()) {
+      if (sfi.HasBreakInfo(broker())) {
         return ReduceResult::Fail();
       }
 
@@ -7193,6 +7193,7 @@ ReduceResult MaglevGraphBuilder::ReduceConstruct(
         }
 
         ValueNode* implicit_receiver = nullptr;
+        bool implicit_receiver_is_js_receiver = false;
         if (IsDerivedConstructor(sfi.kind())) {
           implicit_receiver = GetRootConstant(RootIndex::kTheHoleValue);
         } else {
@@ -7222,6 +7223,7 @@ ReduceResult MaglevGraphBuilder::ReduceConstruct(
                 BuildCallBuiltin<Builtin::kFastNewObject>({target, new_target});
           }
           EnsureType(implicit_receiver, NodeType::kJSReceiver);
+          implicit_receiver_is_js_receiver = true;
         }
 
         args.set_receiver(implicit_receiver);
@@ -7242,7 +7244,10 @@ ReduceResult MaglevGraphBuilder::ReduceConstruct(
                 TryGetConstant(call_result, &constant_node)) {
           compiler::HeapObjectRef constant = maybe_constant.value();
           if (!constant.IsTheHole()) {
-            return constant.IsJSReceiver() ? constant_node : implicit_receiver;
+            DCHECK_EQ(CheckType(implicit_receiver, NodeType::kJSReceiver),
+                      implicit_receiver_is_js_receiver);
+            if (constant.IsJSReceiver()) return constant_node;
+            if (implicit_receiver_is_js_receiver) return implicit_receiver;
           }
         }
         return AddNewNode<CheckConstructResult>(
@@ -8527,6 +8532,8 @@ void MaglevGraphBuilder::VisitJumpLoop() {
   if (ShouldEmitInterruptBudgetChecks()) {
     AddNewNode<ReduceInterruptBudgetForLoop>(
         {}, relative_jump_bytecode_offset ? relative_jump_bytecode_offset : 1);
+  } else {
+    AddNewNode<HandleNoHeapWritesInterrupt>({});
   }
 
   if (in_peeled_iteration_) {

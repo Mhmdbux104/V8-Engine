@@ -472,10 +472,6 @@ DEFINE_BOOL(force_emit_interrupt_budget_checks, false,
 #define V8_ENABLE_MAGLEV_BOOL true
 DEFINE_BOOL(maglev, false, "enable the maglev optimizing compiler")
 DEFINE_WEAK_IMPLICATION(future, maglev)
-#ifdef V8_TARGET_ARCH_ARM
-DEFINE_EXPERIMENTAL_FEATURE(maglev_arm, "enable maglev on arm")
-DEFINE_IMPLICATION(maglev_arm, maglev)
-#endif
 DEFINE_EXPERIMENTAL_FEATURE(
     maglev_future,
     "enable maglev features that we want to ship in the not-too-far future")
@@ -486,10 +482,16 @@ DEFINE_BOOL(maglev_loop_peeling, false,
             "enable loop peeling in the maglev optimizing compiler")
 DEFINE_BOOL(maglev_deopt_data_on_background, false,
             "Generate deopt data on background thread")
+DEFINE_BOOL(maglev_build_code_on_background, false,
+            "Generate code on background thread")
+DEFINE_IMPLICATION(maglev_build_code_on_background,
+                   maglev_deopt_data_on_background)
 DEFINE_BOOL(maglev_destroy_on_background, false,
             "Destroy compilation jobs on background thread")
 DEFINE_WEAK_IMPLICATION(maglev_future, maglev_inlining)
 DEFINE_WEAK_IMPLICATION(maglev_future, maglev_loop_peeling)
+DEFINE_WEAK_IMPLICATION(maglev_future, maglev_build_code_on_background)
+DEFINE_WEAK_IMPLICATION(maglev_future, maglev_destroy_on_background)
 
 DEFINE_UINT(
     concurrent_maglev_max_threads, 1,
@@ -528,9 +530,6 @@ DEFINE_IMPLICATION(stress_maglev, maglev)
 DEFINE_WEAK_VALUE_IMPLICATION(stress_maglev, invocation_count_for_maglev, 4)
 #else
 #define V8_ENABLE_MAGLEV_BOOL false
-#ifdef V8_TARGET_ARCH_ARM
-DEFINE_BOOL_READONLY(maglev_arm, false, "enable maglev on arm")
-#endif
 DEFINE_BOOL_READONLY(maglev, false, "enable the maglev optimizing compiler")
 DEFINE_BOOL_READONLY(
     maglev_future, false,
@@ -1163,6 +1162,8 @@ DEFINE_BOOL(turboshaft_trace_reduction, false,
             "trace individual Turboshaft reduction steps")
 DEFINE_EXPERIMENTAL_FEATURE(turboshaft_wasm,
                             "enable TurboFan's Turboshaft phases for wasm")
+DEFINE_EXPERIMENTAL_FEATURE(turboshaft_wasm_graph_generation,
+                            "enable Turboshaft graph generation for wasm")
 DEFINE_EXPERIMENTAL_FEATURE(turboshaft_typed_optimizations,
                             "enable an additional Turboshaft phase that "
                             "performs optimizations based on type information")
@@ -1194,6 +1195,9 @@ DEFINE_VALUE_IMPLICATION(optimize_for_size, max_semi_space_size, size_t{1})
 
 DEFINE_BOOL(wasm_generic_wrapper, true,
             "allow use of the generic js-to-wasm wrapper instead of "
+            "per-signature wrappers")
+DEFINE_BOOL(wasm_to_js_generic_wrapper, false,
+            "allow use of the generic wasm-to-js wrapper instead of "
             "per-signature wrappers")
 DEFINE_BOOL(enable_wasm_arm64_generic_wrapper, true,
             "allow use of the generic js-to-wasm wrapper instead of "
@@ -2406,6 +2410,11 @@ DEFINE_BOOL(log, false,
             "Minimal logging (no API, code, GC, suspect, or handles samples).")
 DEFINE_BOOL(log_all, false, "Log all events to the log file.")
 
+DEFINE_BOOL(log_internal_timer_events, false, "See --log-timer-events")
+DEFINE_BOOL(log_timer_events, false,
+            "Log timer events (incl. console.time* and Date.now).")
+DEFINE_IMPLICATION(log_timer_events, log_timer_events)
+
 DEFINE_BOOL(log_source_code, false, "Log source code.")
 DEFINE_BOOL(log_source_position, false, "Log detailed source information.")
 DEFINE_BOOL(log_code, false,
@@ -2499,8 +2508,6 @@ DEFINE_BOOL_READONLY(
 
 DEFINE_STRING(gc_fake_mmap, "/tmp/__v8_gc__",
               "Specify the name of the file for fake gc mmap used in ll_prof")
-DEFINE_BOOL(log_internal_timer_events, false, "Time internal events.")
-DEFINE_IMPLICATION(log_internal_timer_events, prof)
 
 DEFINE_BOOL(redirect_code_traces, false,
             "output deopt information and disassembly into file "

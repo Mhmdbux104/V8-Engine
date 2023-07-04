@@ -145,12 +145,16 @@ CompilationJob::Status MaglevCompilationJob::FinalizeJobImpl(Isolate* isolate) {
     return CompilationJob::FAILED;
   }
   info()->set_code(code);
-  // Drop canonical handles during finalization, to avoid (in the case of
-  // background job destruction) needing to unpark the local isolate on the
-  // background thread for unregistering the identity map's strong roots.
-  info()->DetachCanonicalHandles()->Clear();
   EndPhaseKind();
   return CompilationJob::SUCCEEDED;
+}
+
+void MaglevCompilationJob::DisposeOnMainThread(Isolate* isolate) {
+  // Drop canonical handles on the main thread, to avoid (in the case of
+  // background job destruction) needing to unpark the local isolate on the
+  // background thread for unregistering the identity map's strong roots.
+  DCHECK(isolate->IsCurrent());
+  info()->DetachCanonicalHandles()->Clear();
 }
 
 MaybeHandle<Code> MaglevCompilationJob::code() const {
@@ -202,6 +206,16 @@ void MaglevCompilationJob::RecordCompilationStats(Isolate* isolate) const {
   }
 }
 
+uint64_t MaglevCompilationJob::trace_id() const {
+  // Xor together the this pointer, the info pointer, and the top level
+  // function's Handle address, to try to make the id more unique on platforms
+  // where just the `this` pointer is likely to be reused.
+  return reinterpret_cast<uint64_t>(this) ^
+         reinterpret_cast<uint64_t>(info_.get()) ^
+         info_->toplevel_function().address() ^
+         info_->toplevel_function()->shared().function_literal_id();
+}
+
 void MaglevCompilationJob::BeginPhaseKind(const char* name) {
   if (V8_UNLIKELY(pipeline_statistics_ != nullptr)) {
     pipeline_statistics_->BeginPhaseKind(name);
@@ -222,48 +236,38 @@ class MaglevConcurrentDispatcher::JobTask final : public v8::JobTask {
       : dispatcher_(dispatcher) {}
 
   void Run(JobDelegate* delegate) override {
+    TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.MaglevTask");
     LocalIsolate local_isolate(isolate(), ThreadKind::kBackground);
     DCHECK(local_isolate.heap()->IsParked());
 
-    // You can't call ShouldYield twice in a row, so cache its value.
-    bool should_yield = false;
-    bool job_was_executed = false;
-    while (!incoming_queue()->IsEmpty()) {
-      if (delegate->ShouldYield()) {
-        should_yield = true;
+    std::unique_ptr<MaglevCompilationJob> job_to_destruct;
+    while (!delegate->ShouldYield()) {
+      std::unique_ptr<MaglevCompilationJob> job;
+      if (incoming_queue()->Dequeue(&job)) {
+        DCHECK_NOT_NULL(job);
+        TRACE_EVENT_WITH_FLOW0(
+            TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.MaglevBackground",
+            job->trace_id(),
+            TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
+        RCS_SCOPE(&local_isolate,
+                  RuntimeCallCounterId::kOptimizeBackgroundMaglev);
+        CompilationJob::Status status =
+            job->ExecuteJob(local_isolate.runtime_call_stats(), &local_isolate);
+        if (status == CompilationJob::SUCCEEDED) {
+          outgoing_queue()->Enqueue(std::move(job));
+          isolate()->stack_guard()->RequestInstallMaglevCode();
+        }
+      } else if (destruction_queue()->Dequeue(&job)) {
+        // Maglev jobs aren't cheap to destruct, so destroy them here in the
+        // background thread rather than on the main thread.
+        DCHECK_NOT_NULL(job);
+        TRACE_EVENT_WITH_FLOW0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+                               "V8.MaglevDestructBackground", job->trace_id(),
+                               TRACE_EVENT_FLAG_FLOW_IN);
+        job.reset();
+      } else {
         break;
       }
-      std::unique_ptr<MaglevCompilationJob> job;
-      if (!incoming_queue()->Dequeue(&job)) break;
-      DCHECK_NOT_NULL(job);
-      TRACE_EVENT_WITH_FLOW0(
-          TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.MaglevBackground",
-          job.get(), TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
-      RCS_SCOPE(&local_isolate,
-                RuntimeCallCounterId::kOptimizeBackgroundMaglev);
-      CompilationJob::Status status =
-          job->ExecuteJob(local_isolate.runtime_call_stats(), &local_isolate);
-      if (status == CompilationJob::SUCCEEDED) {
-        job_was_executed = true;
-        outgoing_queue()->Enqueue(std::move(job));
-      }
-    }
-    if (job_was_executed) {
-      isolate()->stack_guard()->RequestInstallMaglevCode();
-    }
-    if (should_yield) return;
-
-    // Maglev jobs aren't cheap to destruct, so destroy them here in the
-    // background thread rather than on the main thread.
-    while (!destruction_queue()->IsEmpty()) {
-      if (delegate->ShouldYield()) {
-        should_yield = true;
-        break;
-      }
-      std::unique_ptr<MaglevCompilationJob> job;
-      if (!destruction_queue()->Dequeue(&job)) break;
-      DCHECK_NOT_NULL(job);
-      job.reset();
     }
   }
 
@@ -334,17 +338,22 @@ void MaglevConcurrentDispatcher::FinalizeFinishedJobs() {
   while (!outgoing_queue_.IsEmpty()) {
     std::unique_ptr<MaglevCompilationJob> job;
     outgoing_queue_.Dequeue(&job);
-    TRACE_EVENT_WITH_FLOW0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
-                           "V8.MaglevConcurrentFinalize", job.get(),
-                           TRACE_EVENT_FLAG_FLOW_IN);
+    TRACE_EVENT_WITH_FLOW0(
+        TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.MaglevConcurrentFinalize",
+        job->trace_id(), TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
     RCS_SCOPE(isolate_,
               RuntimeCallCounterId::kOptimizeConcurrentFinalizeMaglev);
     Compiler::FinalizeMaglevCompilationJob(job.get(), isolate_);
+    job->DisposeOnMainThread(isolate_);
     if (v8_flags.maglev_destroy_on_background) {
       // Maglev jobs aren't cheap to destruct, so re-enqueue them for
       // destruction on a background thread.
       destruction_queue_.Enqueue(std::move(job));
+      job_handle_->NotifyConcurrencyIncrease();
     } else {
+      TRACE_EVENT_WITH_FLOW0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+                             "V8.MaglevDestruct", job->trace_id(),
+                             TRACE_EVENT_FLAG_FLOW_IN);
       job.reset();
     }
   }

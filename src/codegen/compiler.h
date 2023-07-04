@@ -48,14 +48,7 @@ struct ScriptStreamingData;
 namespace maglev {
 class MaglevCompilationJob;
 
-static inline bool IsMaglevEnabled() {
-  // TODO(victorgomes): Currently arm ignores the --maglev flag.
-#ifdef V8_TARGET_ARCH_ARM
-  return v8_flags.maglev_arm;
-#else
-  return v8_flags.maglev;
-#endif
-}
+static inline bool IsMaglevEnabled() { return v8_flags.maglev; }
 
 static inline bool IsMaglevOsrEnabled() {
   return IsMaglevEnabled() && v8_flags.maglev_osr;
@@ -455,6 +448,9 @@ class TurbofanCompilationJob : public OptimizedCompilationJob {
   void RecordCompilationStats(ConcurrencyMode mode, Isolate* isolate) const;
   void RecordFunctionCompilation(LogEventListener::CodeTag code_type,
                                  Isolate* isolate) const;
+
+  // Intended for use as a globally unique id in trace events.
+  uint64_t trace_id() const;
 
  private:
   OptimizedCompilationInfo* const compilation_info_;

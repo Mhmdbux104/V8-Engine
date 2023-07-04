@@ -602,6 +602,8 @@ std::ostream& operator<<(std::ostream& os, TruncateKind kind) {
   V(I16x8ExtAddPairwiseI8x16U, Operator::kNoProperties, 1, 0, 1)           \
   V(I8x32Splat, Operator::kNoProperties, 1, 0, 1)                          \
   V(I8x16Splat, Operator::kNoProperties, 1, 0, 1)                          \
+  V(F64x4Splat, Operator::kNoProperties, 1, 0, 1)                          \
+  V(F32x8Splat, Operator::kNoProperties, 1, 0, 1)                          \
   V(I8x16Neg, Operator::kNoProperties, 1, 0, 1)                            \
   V(I8x16Shl, Operator::kNoProperties, 2, 0, 1)                            \
   V(I8x16ShrS, Operator::kNoProperties, 2, 0, 1)                           \
@@ -734,8 +736,10 @@ std::ostream& operator<<(std::ostream& os, TruncateKind kind) {
   V(I8x32GtU, Operator::kNoProperties, 2, 0, 1)                            \
   V(I8x32GeS, Operator::kNoProperties, 2, 0, 1)                            \
   V(I8x32GeU, Operator::kNoProperties, 2, 0, 1)                            \
+  V(I32x8UConvertF32x8, Operator::kNoProperties, 1, 0, 1)                  \
   V(F64x4ConvertI32x4S, Operator::kNoProperties, 1, 0, 1)                  \
   V(F32x8SConvertI32x8, Operator::kNoProperties, 1, 0, 1)                  \
+  V(F32x8UConvertI32x8, Operator::kNoProperties, 1, 0, 1)                  \
   V(F32x4DemoteF64x4, Operator::kNoProperties, 1, 0, 1)                    \
   V(I64x4SConvertI32x4, Operator::kNoProperties, 1, 0, 1)                  \
   V(I64x4UConvertI32x4, Operator::kNoProperties, 1, 0, 1)                  \
@@ -774,6 +778,8 @@ std::ostream& operator<<(std::ostream& os, TruncateKind kind) {
   V(I32x8ExtAddPairwiseI16x16U, Operator::kNoProperties, 1, 0, 1)          \
   V(I16x16ExtAddPairwiseI8x32S, Operator::kNoProperties, 1, 0, 1)          \
   V(I16x16ExtAddPairwiseI8x32U, Operator::kNoProperties, 1, 0, 1)          \
+  V(F64x4Pmin, Operator::kNoProperties, 2, 0, 1)                           \
+  V(F64x4Pmax, Operator::kNoProperties, 2, 0, 1)                           \
   V(S256Zero, Operator::kNoProperties, 0, 0, 1)                            \
   V(S256And, Operator::kAssociative | Operator::kCommutative, 2, 0, 1)     \
   V(S256Or, Operator::kAssociative | Operator::kCommutative, 2, 0, 1)      \

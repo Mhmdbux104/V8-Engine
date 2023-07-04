@@ -128,6 +128,17 @@ V8_INLINE const DirectHandle<T> DirectHandle<T>::cast(Handle<S> that) {
 
 #endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
 
+template <typename T>
+V8_INLINE DirectHandle<T> direct_handle(Tagged<T> object, Isolate* isolate) {
+  return DirectHandle<T>(object, isolate);
+}
+
+template <typename T>
+V8_INLINE DirectHandle<T> direct_handle(T object, Isolate* isolate) {
+  static_assert(kTaggedCanConvertToRawObjects);
+  return direct_handle(Tagged<T>(object), isolate);
+}
+
 HandleScope::HandleScope(Isolate* isolate) {
   HandleScopeData* data = isolate->handle_scope_data();
   isolate_ = isolate;
@@ -250,8 +261,25 @@ inline SealHandleScope::~SealHandleScope() {
   DCHECK_EQ(current->level, current->sealed_level);
   current->sealed_level = prev_sealed_level_;
 }
+#endif  // DEBUG
 
 #ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+
+template <typename T>
+bool DirectHandle<T>::is_identical_to(const DirectHandle<T> that) const {
+  SLOW_DCHECK(
+      (this->address() == kTaggedNullAddress || this->IsDereferenceAllowed()) &&
+      (that.address() == kTaggedNullAddress || that.IsDereferenceAllowed()));
+  if (this->address() == kTaggedNullAddress &&
+      that.address() == kTaggedNullAddress)
+    return true;
+  if (this->address() == kTaggedNullAddress ||
+      that.address() == kTaggedNullAddress)
+    return false;
+  return Object(this->address()) == Object(that.address());
+}
+
+#ifdef DEBUG
 
 template <typename T>
 bool DirectHandle<T>::IsDereferenceAllowed() const {
@@ -291,9 +319,9 @@ void DirectHandle<T>::VerifyOnStackAndMainThread() const {
   DCHECK_NULL(LocalHeap::Current());
 }
 
-#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
-
 #endif  // DEBUG
+
+#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
 
 }  // namespace internal
 }  // namespace v8
