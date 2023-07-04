@@ -1194,6 +1194,9 @@ HoleType MapRef::hole_type(JSHeapBroker* broker) const {
   if (equals(broker->the_hole_map())) {
     return HoleType::kGeneric;
   }
+  if (equals(broker->property_cell_hole_map())) {
+    return HoleType::kPropertyCell;
+  }
   UNREACHABLE();
 }
 
@@ -2038,6 +2041,9 @@ HoleType GetHoleType(Isolate* isolate, Map map) {
   ReadOnlyRoots roots(isolate);
   if (map == roots.the_hole_map()) {
     return HoleType::kGeneric;
+  }
+  if (map == roots.property_cell_hole_map()) {
+    return HoleType::kPropertyCell;
   }
   UNREACHABLE();
 }
