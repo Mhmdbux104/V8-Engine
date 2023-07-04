@@ -75,45 +75,46 @@ Code JSFunction::code() const {
   return JSFunction::code(cage_base);
 }
 Code JSFunction::code(PtrComprCageBase cage_base) const {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  Object value = RawIndirectPointerField(kTmpCodeOffset).Relaxed_Load();
+  return Code::cast(value);
+#else
   return TaggedField<Code, kCodeOffset>::Relaxed_Load(cage_base, *this);
+#endif  // V8_CODE_POINTER_SANDBOXING
 }
 void JSFunction::set_code(Code value, WriteBarrierMode mode) {
-  TaggedField<Code, kCodeOffset>::Relaxed_Store(*this, value);
 #ifdef V8_CODE_POINTER_SANDBOXING
-  set_cached_code_pointer_table_entry(value);
-#endif
+  RawIndirectPointerField(kTmpCodeOffset).Relaxed_Store(value);
+  CONDITIONAL_INDIRECT_POINTER_WRITE_BARRIER(*this, kTmpCodeOffset, value,
+                                             mode);
+#else
+  TaggedField<Code, kCodeOffset>::Relaxed_Store(*this, value);
   CONDITIONAL_WRITE_BARRIER(*this, kCodeOffset, value, mode);
+#endif  // V8_CODE_POINTER_SANDBOXING
 }
 
 Code JSFunction::code(AcquireLoadTag tag) const {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  Object value = RawIndirectPointerField(kTmpCodeOffset).Acquire_Load();
+  return Code::cast(value);
+#else
   PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
   return TaggedField<Code, kCodeOffset>::Acquire_Load(cage_base, *this);
+#endif  // V8_CODE_POINTER_SANDBOXING
 }
 
 void JSFunction::set_code(Code value, ReleaseStoreTag, WriteBarrierMode mode) {
-  TaggedField<Code, kCodeOffset>::Release_Store(*this, value);
 #ifdef V8_CODE_POINTER_SANDBOXING
-  set_cached_code_pointer_table_entry(value);
-#endif
+  RawIndirectPointerField(kTmpCodeOffset).Release_Store(value);
+  CONDITIONAL_INDIRECT_POINTER_WRITE_BARRIER(*this, kTmpCodeOffset, value,
+                                             mode);
+#else
+  TaggedField<Code, kCodeOffset>::Release_Store(*this, value);
   CONDITIONAL_WRITE_BARRIER(*this, kCodeOffset, value, mode);
+#endif  // V8_CODE_POINTER_SANDBOXING
   if (V8_UNLIKELY(v8_flags.log_function_events && has_feedback_vector())) {
     feedback_vector().set_log_next_execution(true);
   }
-}
-
-#ifdef V8_CODE_POINTER_SANDBOXING
-void JSFunction::set_cached_code_pointer_table_entry(Code code) {
-  CodePointerHandle entry = code.code_pointer_table_entry();
-  RELEASE_WRITE_UINT32_FIELD(*this, kCachedCodePointerTableEntryOffset, entry);
-}
-#endif
-
-void JSFunction::RestoreCachedCodePointerTableEntryAfterSerialization() {
-#ifdef V8_CODE_POINTER_SANDBOXING
-  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
-  Code code = TaggedField<Code, kCodeOffset>::Relaxed_Load(cage_base, *this);
-  set_cached_code_pointer_table_entry(code);
-#endif
 }
 
 RELEASE_ACQUIRE_ACCESSORS(JSFunction, context, Context, kContextOffset)
@@ -262,7 +263,11 @@ bool JSFunction::NeedsResetDueToFlushedBytecode() {
   Object maybe_shared = ACQUIRE_READ_FIELD(*this, kSharedFunctionInfoOffset);
   if (!maybe_shared.IsSharedFunctionInfo()) return false;
 
+#ifdef V8_CODE_POINTER_SANDBOXING
+  Object maybe_code = RawIndirectPointerField(kTmpCodeOffset).Acquire_Load();
+#else
   Object maybe_code = ACQUIRE_READ_FIELD(*this, kCodeOffset);
+#endif  // V8_CODE_POINTER_SANDBOXING
   if (!maybe_code.IsCode()) return false;
   Code code = Code::cast(maybe_code);
 

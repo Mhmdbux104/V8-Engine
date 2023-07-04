@@ -30,11 +30,13 @@ extern class JSWrappedFunction extends
 // here, please also update JSFunctionVerify in objects-debug.cc.
 @highestInstanceTypeWithinParentClassRange
 extern class JSFunction extends JSFunctionOrBoundFunctionOrWrappedFunction {
-  @if(V8_CODE_POINTER_SANDBOXING) cached_code_pointer_table_entry: uint32;
+  // When the sandbox is enabled, the Code object is referenced through a
+  // CodePointerTable entry. Otherwise, it is a regular tagged pointer.
+  @if(V8_CODE_POINTER_SANDBOXING) tmp_code: ExternalPointer;
   shared_function_info: SharedFunctionInfo;
   context: Context;
   feedback_cell: FeedbackCell;
-  code: Code;
+  @ifnot(V8_CODE_POINTER_SANDBOXING) code: Code;
   // Space for the following field may or may not be allocated.
   prototype_or_initial_map: JSReceiver|Map;
 }
