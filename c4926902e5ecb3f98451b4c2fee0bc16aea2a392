@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17753785_a5e61b39",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-04T15:11:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "96713e65_09ac401f",
+      "revId": "c4926902e5ecb3f98451b4c2fee0bc16aea2a392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12ba4ad9_718504c2",
