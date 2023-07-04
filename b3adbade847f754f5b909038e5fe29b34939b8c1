@@ -33,6 +33,24 @@
       "message": "I\u0027ve renamed this method to *MaximumSize in order to distinguish it a bit better from *AllocationLimit. It probably also fits better to the name of the fields. I don\u0027t have a strong opinion here though.",
       "revId": "b3adbade847f754f5b909038e5fe29b34939b8c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb23019_b5a645eb",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1982,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-04T14:02:02Z",
+      "side": 1,
+      "message": "Yeah sg.",
+      "parentUuid": "6954a074_89453fac",
+      "revId": "b3adbade847f754f5b909038e5fe29b34939b8c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
