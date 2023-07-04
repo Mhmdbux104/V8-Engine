@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b299bc_c3276d93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-04T15:20:33Z",
+      "side": 1,
+      "message": "Yes, you are right, this was rather awkward.",
+      "parentUuid": "8f58a419_53e826ad",
+      "range": {
+        "startLine": 10,
+        "startChar": 20,
+        "endLine": 11,
+        "endChar": 27
+      },
+      "revId": "ca0aaf299c321845a9024d3d102b8fea82a068f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84df9a85_519574cb",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-07-04T13:23:29Z",
       "side": 1,
       "message": "Why would that flag be exposed on the API layer?",
+      "range": {
+        "startLine": 845,
+        "startChar": 3,
+        "endLine": 845,
+        "endChar": 26
+      },
+      "revId": "ca0aaf299c321845a9024d3d102b8fea82a068f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d910f79f_9122bff1",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-04T15:20:33Z",
+      "side": 1,
+      "message": "I think I misunderstood what this list was. I\u0027m removing it from here.",
+      "parentUuid": "4e1dc61d_086a5099",
       "range": {
         "startLine": 845,
         "startChar": 3,
