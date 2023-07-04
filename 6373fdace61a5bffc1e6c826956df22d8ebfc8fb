@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "810dac96_c292c93b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366833
+      },
+      "writtenOn": "2023-07-04T10:57:03Z",
+      "side": 1,
+      "message": "Could you help me figure out the missing pieces and whether I am in the right direction? This is my first time trying to fix a serialization issue.\n\nCurrently, generators output `type: \"function\"`. But they should output `type: \"generator\"`, as per the BiDi spec.\n\nCurrently missing:\n\n- tests\n- changing remote objects",
+      "revId": "6373fdace61a5bffc1e6c826956df22d8ebfc8fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
