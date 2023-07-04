@@ -56,6 +56,30 @@
       },
       "revId": "a9a9bb6473843e26d847d0c4bb362f60a8f84840",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "055a04ab_e3711c8d",
+        "filename": "test/mjsunit/harmony/symbol-as-weakmap-key.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-04T11:54:04Z",
+      "side": 1,
+      "message": "Yes. Otherwise, no pointer to the `outerKey` is held at the time of the GC and the following assert fails, because the GC reclaims everything and the size of the set is 0.\n\nThis was not an issue before, as the GC was invoked from the function where `outerKey` was defined.",
+      "parentUuid": "0b5b2bad_55abf0a8",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 34
+      },
+      "revId": "a9a9bb6473843e26d847d0c4bb362f60a8f84840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
