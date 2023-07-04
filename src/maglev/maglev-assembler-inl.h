@@ -600,9 +600,11 @@ void MoveArgumentsForBuiltin(MaglevAssembler* masm, Args&&... args) {
 }  // namespace detail
 
 inline void MaglevAssembler::CallBuiltin(Builtin builtin) {
-  // Special case allowing calls to DoubleToI, which takes care to preserve all
-  // registers and therefore doesn't require special spill handling.
-  DCHECK(allow_call() || builtin == Builtin::kDoubleToI);
+  // Special case allowing calls to DoubleToI and MaglevFunctionEntryStackCheck,
+  // which takes care to preserve all registers and therefore doesn't require
+  // special spill handling.
+  DCHECK(allow_call() || builtin == Builtin::kDoubleToI ||
+         builtin == Builtin::kMaglevFunctionEntryStackCheck);
 
   // Temporaries have to be reset before calling CallBuiltin, in case it uses
   // temporaries that alias register parameters.
