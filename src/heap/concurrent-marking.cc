@@ -473,6 +473,22 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
   }
 }
 
+namespace {
+// Returns a pair of booleans. The first indicates whether an object was
+// successfully popped. The second is true if the object was not on hold.
+std::pair<bool, bool> PopObjectFromWorklists(MarkingWorklists::Local& local,
+                                             HeapObject* object,
+                                             bool pop_from_on_hold) {
+  if (local.Pop(object)) {
+    return {true, true};
+  }
+  if (!pop_from_on_hold) {
+    return {false, false};
+  }
+  return {local.PopOnHold(object), false};
+}
+}  // namespace
+
 void ConcurrentMarking::RunMinor(JobDelegate* delegate) {
   DCHECK_NOT_NULL(heap_->new_space());
   DCHECK_NOT_NULL(heap_->new_lo_space());
@@ -506,15 +522,19 @@ void ConcurrentMarking::RunMinor(JobDelegate* delegate) {
     int objects_processed = 0;
     while (true) {
       HeapObject object;
-      if (!local_marking_worklists.Pop(&object) &&
-          (should_defer_on_hold ||
-           !local_marking_worklists.PopOnHold(&object))) {
-        if (!remembered_sets.ProcessNextItem(&visitor) ||
-            (!local_marking_worklists.Pop(&object) &&
-             (should_defer_on_hold ||
-              !local_marking_worklists.PopOnHold(&object)))) {
+      bool object_popped_;
+      bool object_was_not_on_hold_;
+      std::tie(object_popped_, object_was_not_on_hold_) =
+          PopObjectFromWorklists(local_marking_worklists, &object,
+                                 !should_defer_on_hold);
+      if (!object_popped_) {
+        if (!remembered_sets.ProcessNextItem(&visitor)) {
           break;
         }
+        std::tie(object_popped_, object_was_not_on_hold_) =
+            PopObjectFromWorklists(local_marking_worklists, &object,
+                                   !should_defer_on_hold);
+        if (!object_popped_) break;
       }
       objects_processed++;
 
@@ -531,6 +551,10 @@ void ConcurrentMarking::RunMinor(JobDelegate* delegate) {
         local_marking_worklists.PushOnHold(object);
       } else {
         Map map = object.map(isolate);
+        // kDataOnly objects are filtered on push.
+        DCHECK_IMPLIES(object_was_not_on_hold_,
+                       Map::ObjectFieldsFrom(map.visitor_id()) ==
+                           ObjectFields::kMaybePointers);
         const auto visited_size = visitor.Visit(map, object);
         current_marked_bytes += visited_size;
         if (visited_size) {
