@@ -16,6 +16,46 @@
       "message": "The flags look much better now. Thanks Omer!",
       "revId": "10e94f960a36833d1b8cd5f831d2ee50f4482637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd61b67c_40ba4001",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-04T20:39:52Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "10e94f960a36833d1b8cd5f831d2ee50f4482637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ad2158_bdbbece0",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-04T20:39:52Z",
+      "side": 1,
+      "message": "`DEFINE_NEG_NEG_IMPLICATION(conservative_stack_scanning, direct_handle)`?",
+      "range": {
+        "startLine": 459,
+        "startChar": 0,
+        "endLine": 459,
+        "endChar": 18
+      },
+      "revId": "10e94f960a36833d1b8cd5f831d2ee50f4482637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
