@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a89f152b_6f5cfb61",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-04T15:15:21Z",
+      "side": 1,
+      "message": "I don\u0027t know, hard to say if we do this. Maybe add a TODO? Keeping it in this type seems safer though.",
+      "parentUuid": "e0b3d91a_5aabb220",
+      "range": {
+        "startLine": 36,
+        "startChar": 61,
+        "endLine": 36,
+        "endChar": 68
+      },
+      "revId": "fd108a0b620e044c40acdd3c56a645ebe5fa09e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aeb14e4c_c6a4db2b",
         "filename": "src/compiler/types.h",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-03T09:00:36Z",
       "side": 1,
       "message": "should I move TheHole to the end to have the holes next to each other?",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 11
+      },
+      "revId": "fd108a0b620e044c40acdd3c56a645ebe5fa09e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "011ce7f0_8b35b3ed",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-04T15:15:21Z",
+      "side": 1,
+      "message": "I think that\u0027s a good idea to reduce the chance for confusion.",
+      "parentUuid": "aeb14e4c_c6a4db2b",
       "range": {
         "startLine": 131,
         "startChar": 4,
