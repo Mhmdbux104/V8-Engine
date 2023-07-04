@@ -33,6 +33,24 @@
       "message": "Did we have an issue with empty infinite loops, where OSR would never interrupt because we never reduced the budget?",
       "revId": "749504d17a9806053934edc8012fc5c9d9069c4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d6c8daa_b8225283",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-04T10:41:10Z",
+      "side": 1,
+      "message": "That one is fixed. But you are right that TryOnStackReplacement only does something if the osr_urgency is above the loop count. And that only happens if we do the full InterruptBudget thing.\n\nAnyway, what we should probably do is combine the TryOsr instruction into the normal interrupt check.",
+      "parentUuid": "67447104_8689834b",
+      "revId": "749504d17a9806053934edc8012fc5c9d9069c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
