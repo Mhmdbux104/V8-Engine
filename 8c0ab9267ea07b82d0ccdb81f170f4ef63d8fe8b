@@ -250,6 +250,24 @@
       "parentUuid": "a20e50a5_d99379bb",
       "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7f76ce0_3457c079",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-04T09:19:31Z",
+      "side": 1,
+      "message": "I\u0027ve split out PutUint30/PutUint32 in crrev.com/c/4661660.",
+      "parentUuid": "5a7994a9_50b04d65",
+      "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
