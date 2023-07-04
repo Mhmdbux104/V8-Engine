@@ -436,6 +436,9 @@ InspectorTest.runAsyncTestSuite([
       expression: 'g = (function*(){ yield 42; })(); g.a = 2; g',
       generatePreview: true
     })).result);
+    InspectorTest.logMessage((await evaluate({
+      expression: '(function*() { yield 42; })'
+    })).result);
   },
   async function testError() {
     InspectorTest.logMessage((await evaluate({
