@@ -16,6 +16,41 @@
       "message": "`DirectHandle\u003cT\u003e::is_identical_to` was only defined for DEBUG mode.",
       "revId": "9a50081f32c78d9bd562a688cf947c8290ced4fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef8f660_f9307a36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-04T10:37:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0edb46db_4695f138",
+      "revId": "9a50081f32c78d9bd562a688cf947c8290ced4fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb9b0e4_afe15980",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-04T10:37:14Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9a50081f32c78d9bd562a688cf947c8290ced4fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
