@@ -351,6 +351,11 @@ Response V8DeepSerializer::serializeV8Value(
         "type", protocol::Runtime::DeepSerializedValue::TypeEnum::Arraybuffer);
     return Response::Success();
   }
+  if (value->IsGeneratorFunction()) {
+    result.setString(
+        "type", protocol::Runtime::DeepSerializedValue::TypeEnum::Generator);
+    return Response::Success();
+  }
   if (value->IsFunction()) {
     result.setString(
         "type", protocol::Runtime::DeepSerializedValue::TypeEnum::Function);
