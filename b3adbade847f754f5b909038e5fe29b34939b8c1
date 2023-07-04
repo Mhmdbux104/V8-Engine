@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f5a2e58_de7404c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-04T13:24:54Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "b3adbade847f754f5b909038e5fe29b34939b8c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6954a074_89453fac",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1982,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-04T13:24:54Z",
+      "side": 1,
+      "message": "I\u0027ve renamed this method to *MaximumSize in order to distinguish it a bit better from *AllocationLimit. It probably also fits better to the name of the fields. I don\u0027t have a strong opinion here though.",
+      "revId": "b3adbade847f754f5b909038e5fe29b34939b8c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
