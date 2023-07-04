@@ -92,6 +92,9 @@ declare_args() {
   # Scan the call stack conservatively during garbage collection.
   v8_enable_conservative_stack_scanning = false
 
+  # Use direct pointers in DirectHandle if conservative stack scanning is enabled.
+  v8_enable_direct_handle = true
+
   # Use direct pointers in local handles.
   v8_enable_direct_local = false
 
