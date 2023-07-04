@@ -120,12 +120,14 @@ class SnapshotTable {
   class Key {
    public:
     bool operator==(Key other) const { return entry_ == other.entry_; }
+    friend size_t hash_value(Key key) {
+      return reinterpret_cast<size_t>(key.entry_) / sizeof(TableEntry);
+    }
     const KeyData& data() const { return *entry_; }
     KeyData& data() { return *entry_; }
 
    private:
     friend SnapshotTable;
-    friend size_t hash_value(Key key) { return fast_hash_combine(key.entry_); }
     TableEntry* entry_;
     explicit Key(TableEntry& entry) : entry_(&entry) {}
   };
