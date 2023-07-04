@@ -16,6 +16,23 @@
       "message": "As discussed offline, I updated the comment.\n\nI\u0027ll change the implementation to a map in a follow-up as that requires some more code shuffling.",
       "revId": "8ad385ec2b94fac09267c6d5f5280f67937ac003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa7a5523_2997d3fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2023-07-04T09:06:12Z",
+      "side": 1,
+      "message": "Looks great, thank you!",
+      "revId": "8ad385ec2b94fac09267c6d5f5280f67937ac003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
