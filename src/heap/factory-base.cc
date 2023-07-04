@@ -444,11 +444,18 @@ FactoryBase<Impl>::NewUncompiledDataWithPreparseDataAndJob(
 }
 
 namespace {
-
-template <typename IsolateT>
+template <class IsolateT>
 bool ShouldAllocateSharedFunctionInfoInReadOnlySpace(IsolateT* isolate,
                                                      Builtin builtin) {
-  if (!isolate->serializer_enabled()) return false;
+  return false;
+}
+
+template <>
+bool ShouldAllocateSharedFunctionInfoInReadOnlySpace(Isolate* isolate,
+                                                     Builtin builtin) {
+  if (!isolate->enable_ro_allocation_for_snapshot()) return false;
+
+  CHECK(isolate->serializer_enabled());
   switch (builtin) {
     case Builtin::kNoBuiltinId:
       // Only builtin SFIs can be in RO space (for now).
@@ -471,13 +478,10 @@ Handle<SharedFunctionInfo> FactoryBase<Impl>::NewSharedFunctionInfo(
   AllocationType allocation = AllocationType::kOld;
   WriteBarrierMode barrier_mode = UPDATE_WRITE_BARRIER;
 
-  // TODO(jgruber): Enable RO allocation once DebugInfos are no longer attached
-  // to the SFI.
-  // if (ShouldAllocateSharedFunctionInfoInReadOnlySpace(isolate(), builtin)) {
-  //   allocation = AllocationType::kReadOnly;
-  //   barrier_mode = SKIP_WRITE_BARRIER;
-  // }
-  USE(ShouldAllocateSharedFunctionInfoInReadOnlySpace(isolate(), builtin));
+  if (ShouldAllocateSharedFunctionInfoInReadOnlySpace(isolate(), builtin)) {
+    allocation = AllocationType::kReadOnly;
+    barrier_mode = SKIP_WRITE_BARRIER;
+  }
 
   Handle<SharedFunctionInfo> shared = NewSharedFunctionInfo(allocation);
   DisallowGarbageCollection no_gc;
