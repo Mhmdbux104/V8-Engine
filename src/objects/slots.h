@@ -335,6 +335,46 @@ class ExternalPointerSlot
 #endif  // V8_ENABLE_SANDBOX
 };
 
+// An IndirectPointerSlot instance describes a 32-bit field ("slot") containing
+// an IndirectPointerHandle, i.e. an index to an entry in a pointer table which
+// contains the "real" pointer to the referenced HeapObject. These slots are
+// used when the sandbox is enabled to safely reference HeapObjects outside of
+// the sandbox.
+// If we ever have multiple tables for indirect pointers, this class would
+// probably also contain a reference to the pointer table.
+class IndirectPointerSlot
+    : public SlotBase<IndirectPointerSlot, IndirectPointerHandle,
+                      kTaggedSize /* slot alignment */> {
+ public:
+  IndirectPointerSlot() : SlotBase(kNullAddress) {}
+  explicit IndirectPointerSlot(Address ptr) : SlotBase(ptr) {}
+
+  inline HeapObject load();
+  // TODO(code_pointer_sandboxing) currently, Code objects are the only objects
+  // that can currently be referenced through an indirect pointer. Once we have
+  // more, we should generalize this to take ExternalObject or another
+  // appropriate base class.
+  inline void store(Code value);
+
+  inline IndirectPointerHandle Relaxed_LoadHandle() const;
+  inline void Relaxed_StoreHandle(IndirectPointerHandle handle) const;
+  inline void Release_StoreHandle(IndirectPointerHandle handle) const;
+};
+
+// An indirect pointer slot that may be empty.
+// This behaves similar to the IndirectPointerSlot except that load() will
+// return Smi::Zero() if the pointer table index is zero.
+class MaybeIndirectPointerSlot
+    : public SlotBase<MaybeIndirectPointerSlot, IndirectPointerHandle,
+                      kTaggedSize /* slot alignment */> {
+ public:
+  MaybeIndirectPointerSlot() : SlotBase(kNullAddress) {}
+  explicit MaybeIndirectPointerSlot(Address ptr) : SlotBase(ptr) {}
+
+  inline Object load();
+  inline void store(Code value);
+};
+
 }  // namespace internal
 }  // namespace v8
 

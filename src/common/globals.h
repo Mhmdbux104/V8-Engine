@@ -531,14 +531,6 @@ static_assert(kExternalPointerSlotSize == kTaggedSize);
 static_assert(kExternalPointerSlotSize == kSystemPointerSize);
 #endif
 
-// This type defines the raw storage type for code pointers stored on V8 heap.
-constexpr int kCodePointerSlotSize = sizeof(CodePointer_t);
-#ifdef V8_CODE_POINTER_SANDBOXING
-static_assert(kCodePointerSlotSize == kTaggedSize);
-#else
-static_assert(kCodePointerSlotSize == kSystemPointerSize);
-#endif
-
 constexpr int kEmbedderDataSlotSize = kSystemPointerSize;
 
 constexpr int kEmbedderDataSlotSizeInTaggedSlots =
@@ -685,6 +677,27 @@ enum class TypeofMode { kInside, kNotInside };
 
 // Whether floating point registers should be saved (and restored).
 enum class SaveFPRegsMode { kIgnore, kSave };
+
+// TODO(code_pointer_sandboxing) rename
+// Whether a field contains a direct (i.e. tagged) pointer to another HeapObject
+// or an indirect (i.e. an index into a pointer table) one.
+enum class PointerType { kDirect, kIndirect };
+
+// Indirect pointers (i.e. indices into a pointer table)
+// TODO(code_pointer_sandboxing)
+enum IndirectPointerMode {
+  // HeapObjects referenced through an indirect pointer always have a "self"
+  // indirect pointer through which they own their pointer table entry.
+  kSelf,
+  // A regular reference from one HeapObject to another one through an indirect
+  // pointer, where the referenced object should be kept alive as long as the
+  // referencing object is alive.
+  kStrong,
+  // A reference from one HeapObject to another one through an indirect pointer
+  // with custom ownership semantics. Used for example for references from
+  // JSFunctions to Code objects which follow custom weak ownership semantics.
+  kCustom
+};
 
 // Whether arguments are passed on a known stack location or through a
 // register.

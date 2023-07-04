@@ -184,6 +184,9 @@ class HeapObject : public Object {
   inline MaybeObjectSlot RawMaybeWeakField(int byte_offset) const;
   inline InstructionStreamSlot RawInstructionStreamField(int byte_offset) const;
   inline ExternalPointerSlot RawExternalPointerField(int byte_offset) const;
+  inline IndirectPointerSlot RawIndirectPointerField(int byte_offset) const;
+  inline MaybeIndirectPointerSlot RawMaybeIndirectPointerField(
+      int byte_offset) const;
 
   DECL_CAST(HeapObject)
 

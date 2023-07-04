@@ -14,6 +14,7 @@
 #include "src/objects/maybe-object.h"
 #include "src/objects/objects.h"
 #include "src/objects/slots.h"
+#include "src/sandbox/code-pointer-inl.h"
 #include "src/sandbox/external-pointer-inl.h"
 #include "src/utils/memcopy.h"
 
@@ -257,6 +258,62 @@ ExternalPointerSlot::GetDefaultExternalPointerSpace(Isolate* isolate,
              : isolate->heap()->external_pointer_space();
 }
 #endif  // V8_ENABLE_SANDBOX
+
+#ifdef V8_CODE_POINTER_SANDBOXING
+IndirectPointerHandle IndirectPointerSlot::Relaxed_LoadHandle() const {
+  return base::AsAtomic32::Relaxed_Load(location());
+}
+
+void IndirectPointerSlot::Relaxed_StoreHandle(
+    IndirectPointerHandle handle) const {
+  return base::AsAtomic32::Relaxed_Store(location(), handle);
+}
+
+void IndirectPointerSlot::Release_StoreHandle(
+    IndirectPointerHandle handle) const {
+  return base::AsAtomic32::Release_Store(location(), handle);
+}
+#endif  // V8_CODE_POINTER_SANDBOXING
+
+HeapObject IndirectPointerSlot::load() {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  IndirectPointerHandle handle = Relaxed_LoadHandle();
+  // TODO(code_pointer_sandboxing) can we move the HeapObject part into the
+  // table implementation?
+  Address addr = GetProcessWideCodePointerTable()->GetCodeObject(handle);
+  return HeapObject::cast(Object(addr));
+#else
+  UNREACHABLE();
+#endif  // V8_CODE_POINTER_SANDBOXING
+}
+
+void IndirectPointerSlot::store(Code code) {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // The Code objects owns its entry in the CodePointerTable, so here we only
+  // need to copy the handle.
+  IndirectPointerHandle handle =
+      code.ReadField<IndirectPointerHandle>(Code::kInstructionStartOffset);
+  //  Use a Release_Store to ensure that the Code object is fully initialized if
+  //  another thread accesses it.
+  Release_StoreHandle(handle);
+#else
+  store(isolate, value);
+#endif  // V8_CODE_POINTER_SANDBOXING
+}
+
+Object MaybeIndirectPointerSlot::load() {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  IndirectPointerHandle handle = base::AsAtomic32::Relaxed_Load(location());
+  if (!handle) return Smi::zero();
+  // TODO(code_pointer_sandboxing) can we move the HeapObject part into the
+  // table implementation?
+  Address addr = GetProcessWideCodePointerTable()->GetCodeObject(handle);
+  return HeapObject::cast(Object(addr));
+#else
+  UNREACHABLE();
+#endif  // V8_CODE_POINTER_SANDBOXING
+}
+// TODO(code_pointer_sandboxing)
 
 //
 // Utils.

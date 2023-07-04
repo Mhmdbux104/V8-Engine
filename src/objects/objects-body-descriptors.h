@@ -58,6 +58,15 @@ class BodyDescriptorBase {
   static inline void IterateMaybeWeakPointer(HeapObject obj, int offset,
                                              ObjectVisitor* v);
 
+  // Visits a field that contains either an indirect pointer if the sandbox is
+  // enabled (and otherwise contains a regular tagged pointer).
+  // TODO(saelo) is there a better name for this kind of slot since its only
+  // indirect if the sandbox is enabled?
+  template <typename ObjectVisitor>
+  static void IterateIndirectPointer(HeapObject obj, int offset,
+                                     ObjectVisitor* visitor,
+                                     IndirectPointerMode mode);
+
  protected:
   // Returns true for all header and embedder fields.
   static inline bool IsValidJSObjectSlotImpl(Map map, HeapObject obj,

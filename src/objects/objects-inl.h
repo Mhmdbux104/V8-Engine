@@ -721,17 +721,22 @@ void Object::WriteExternalPointerField(size_t offset, Isolate* isolate,
   i::WriteExternalPointerField<tag>(field_address(offset), isolate, value);
 }
 
-void Object::InitCodePointerField(size_t offset, Isolate* isolate,
+void Object::InitCodePointerField(size_t offset, Isolate* isolate, Code code,
                                   Address entrypoint) {
-  i::InitCodePointerField(field_address(offset), isolate, entrypoint);
+  i::InitCodePointerField(field_address(offset), isolate, code, entrypoint);
 }
 
-Address Object::ReadCodePointerField(size_t offset) const {
-  return i::ReadCodePointerField(field_address(offset));
+Address Object::ReadCodeEntrypointField(size_t offset) const {
+  return i::ReadCodeEntrypointField(field_address(offset));
 }
 
-void Object::WriteCodePointerField(size_t offset, Address value) {
-  i::WriteCodePointerField(field_address(offset), value);
+void Object::WriteCodeEntrypointField(size_t offset, Address value) {
+  i::WriteCodeEntrypointField(field_address(offset), value);
+}
+
+Code Object::ReadCodeObjectField(size_t offset) const {
+  HeapObject obj = i::ReadCodeObjectField(field_address(offset));
+  return Code::cast(obj);
 }
 
 ObjectSlot HeapObject::RawField(int byte_offset) const {
@@ -749,6 +754,15 @@ InstructionStreamSlot HeapObject::RawInstructionStreamField(
 
 ExternalPointerSlot HeapObject::RawExternalPointerField(int byte_offset) const {
   return ExternalPointerSlot(field_address(byte_offset));
+}
+
+IndirectPointerSlot HeapObject::RawIndirectPointerField(int byte_offset) const {
+  return IndirectPointerSlot(field_address(byte_offset));
+}
+
+MaybeIndirectPointerSlot HeapObject::RawMaybeIndirectPointerField(
+    int byte_offset) const {
+  return MaybeIndirectPointerSlot(field_address(byte_offset));
 }
 
 MapWord MapWord::FromMap(const Map map) {

@@ -165,15 +165,26 @@ void MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitExternalPointer(
 #endif  // V8_ENABLE_SANDBOX
 }
 
-#ifdef V8_CODE_POINTER_SANDBOXING
 template <typename ConcreteVisitor, typename MarkingState>
-void MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitCodePointerHandle(
-    HeapObject host, CodePointerHandle handle) {
-  CodePointerTable* table = GetProcessWideCodePointerTable();
-  CodePointerTable::Space* space = heap_->code_pointer_space();
-  table->Mark(space, handle);
+void MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitIndirectPointer(
+    HeapObject host, IndirectPointerSlot slot, IndirectPointerMode mode) {
+  DCHECK(V8_CODE_POINTER_SANDBOXING_BOOL);
+  if (mode == IndirectPointerMode::kSelf) {
+    // This is the 'self' reference of an object that owns its pointer table
+    // entry. In that case, we need to mark the entry as alive. Currently only
+    // Code objects are referenced through indirect pointers, and we know that
+    // they are referenced through the code pointer table.
+    CodePointerTable* table = GetProcessWideCodePointerTable();
+    CodePointerTable::Space* space = heap_->code_pointer_space();
+    CodePointerHandle handle = slot.Relaxed_LoadHandle();
+    table->Mark(space, handle);
+  } else if (mode == IndirectPointerMode::kStrong) {
+    // Here we would mark the referenced HeapObject as alive. However, this path
+    // is currently never taken since we currently only reference Code objects
+    // through indirect pointers, and they have custom ownership semantics.
+    UNREACHABLE();
+  }
 }
-#endif  // V8_CODE_POINTER_SANDBOXING
 
 // ===========================================================================
 // Object participating in bytecode flushing =================================
@@ -196,7 +207,24 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitJSFunction(
     DCHECK(IsBaselineCodeFlushingEnabled(code_flush_mode_));
     local_weak_objects_->baseline_flushing_candidates_local.Push(js_function);
   } else {
+#ifdef V8_CODE_POINTER_SANDBOXING
+    // VisitCodePointer(js_function,
+    // js_function.RawCodePointerField(JSFunction::kCodeOffset));
+    // TODO(code_pointer_sandboxing) call VisitCodeObjectPointer here or so? And
+    // let that use ProcessStrongHeapObject instead of duplicating the logic?
+    Object maybe_code =
+        js_function.RawMaybeIndirectPointerField(JSFunction::kTmpCodeOffset)
+            .load();
+    if (maybe_code.IsCode()) {
+      Code code = Code::cast(maybe_code);
+      SynchronizePageAccess(code);
+      if (ShouldMarkObject(code)) {
+        MarkObject(js_function, code);
+      }
+    }
+#else
     VisitPointer(js_function, js_function.RawField(JSFunction::kCodeOffset));
+#endif  // V8_CODE_POINTER_SANDBOXING
     // TODO(mythria): Consider updating the check for ShouldFlushBaselineCode to
     // also include cases where there is old bytecode even when there is no
     // baseline code and remove this check here.
@@ -340,7 +368,19 @@ bool MarkingVisitorBase<ConcreteVisitor, MarkingState>::ShouldFlushBaselineCode(
   // See crbug.com/v8/11972 for more details on acquire / release semantics for
   // code field. We don't use release stores when copying code pointers from
   // SFI / FV to JSFunction but it is safe in practice.
+#ifdef V8_CODE_POINTER_SANDBOXING
+
+  // TODO(code_pointer_sandboxing): is this correct? Also need acquire load
+  // Maybe use CodePointerSlot here?
+  Object maybe_code =
+      js_function.ReadCodeObjectField(JSFunction::kTmpCodeOffset);
+  // TODO(code_pointer_sandboxing) this can probably be null (the handle can be
+  // null) if the JSFunction is currently being deserialized. Need to handle
+  // that, here and elsewhere.
+#else
   Object maybe_code = ACQUIRE_READ_FIELD(js_function, JSFunction::kCodeOffset);
+#endif  // V8_CODE_POINTER_SANDBOXING
+
 #ifdef THREAD_SANITIZER
   // This is needed because TSAN does not process the memory fence
   // emitted after page initialization.

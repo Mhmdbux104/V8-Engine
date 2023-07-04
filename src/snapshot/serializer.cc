@@ -1106,6 +1106,27 @@ void Serializer::ObjectSerializer::VisitExternalPointer(
   }
 }
 
+void Serializer::ObjectSerializer::VisitIndirectPointer(
+    HeapObject host, IndirectPointerSlot slot, IndirectPointerMode mode) {
+  DCHECK(V8_CODE_POINTER_SANDBOXING_BOOL);
+  // For serialization, indirect pointers are handled like regular (direct)
+  // pointers. However, the "self" pointer of external objects (through which
+  // these objects own their pointer table entry) does not need to be encoded as
+  // it will be re-initialized during deserialization.
+  if (mode == IndirectPointerMode::kSelf) return;
+
+  sink_->Put(kIndirectPointerPrefix, "IndirectPointer");
+  HeapObject target = slot.load();
+  bytes_processed_so_far_ += kTaggedSize;
+
+  Handle<HeapObject> obj = handle(target, isolate());
+  // TODO(code_pointer_sandboxing): can this ever be a forward/pending
+  // reference?
+  if (!serializer_->SerializePendingObject(*obj)) {
+    serializer_->SerializeObject(obj, SlotType::kAnySlot);
+  }
+}
+
 namespace {
 
 // Similar to OutputRawData, but substitutes the given field with the given
@@ -1177,7 +1198,11 @@ void Serializer::ObjectSerializer::OutputRawData(Address up_to) {
       // instruction_start field contains a raw value that will be recomputed
       // after deserialization, so write zeros to keep the snapshot
       // deterministic.
-      static uint8_t field_value[kCodePointerSlotSize] = {0};
+      // When the sandbox is enabled, this field contains a 32-bit index into
+      // the code pointer table. Otherwise it is a raw pointer.
+      constexpr int slotSize =
+          V8_CODE_POINTER_SANDBOXING ? kInt32Size : kSystemPointerSize;
+      static uint8_t field_value[slotSize] = {0};
       OutputRawWithCustomField(sink_, object_start, base, bytes_to_output,
                                Code::kInstructionStartOffset,
                                sizeof(field_value), field_value);
