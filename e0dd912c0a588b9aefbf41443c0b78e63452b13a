@@ -16,6 +16,23 @@
       "message": "PTAL! This fixes a regression in JS2:hash_map.",
       "revId": "e0dd912c0a588b9aefbf41443c0b78e63452b13a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "734effe9_c2d375e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-04T13:01:30Z",
+      "side": 1,
+      "message": "Can you add the reasoning to the commit message, maybe also as a comment in the x64 version? What\u0027s missing from the generic impl?",
+      "revId": "e0dd912c0a588b9aefbf41443c0b78e63452b13a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
