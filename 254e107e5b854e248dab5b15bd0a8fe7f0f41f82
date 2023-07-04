@@ -39,6 +39,30 @@
       },
       "revId": "254e107e5b854e248dab5b15bd0a8fe7f0f41f82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3bf70a3_1f691fc3",
+        "filename": "src/heap/heap-allocator-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-04T08:26:40Z",
+      "side": 1,
+      "message": "`ZapCodeBlock()` is behind a call. I think this will benefit non-PGO builds at very little cost. (And it preserves the invariant that we only call `ZapCodeBlock()` if `ShouldZapGarbage() \u003d\u003d true`.",
+      "parentUuid": "fd216651_63cc043e",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 32
+      },
+      "revId": "254e107e5b854e248dab5b15bd0a8fe7f0f41f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
