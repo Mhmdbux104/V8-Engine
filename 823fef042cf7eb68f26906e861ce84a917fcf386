@@ -63,6 +63,30 @@
       },
       "revId": "823fef042cf7eb68f26906e861ce84a917fcf386",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e4d3e8f_19fcb025",
+        "filename": "test/mjsunit/regress/regress-1460177.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-04T13:36:09Z",
+      "side": 1,
+      "message": "So, running an empty test case with `--gc-interval\u003d100` already runs for 7 seconds in debug builds. I guess, it\u0027s due to the JS code for the mjsunit test framework.\nBut that indicates that performance-wise this isn\u0027t a good solution if not by using an exact `\u003cn\u003e` that would probably be invalidated once anybody touches the mjsunit code (like slightly modifying an assert / improving error printing or similar).\n\nI\u0027ll delete the repro, the original issue is obvious and addressed in this CL.",
+      "parentUuid": "91180f52_5acd7422",
+      "range": {
+        "startLine": 6,
+        "startChar": 28,
+        "endLine": 6,
+        "endChar": 32
+      },
+      "revId": "823fef042cf7eb68f26906e861ce84a917fcf386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
