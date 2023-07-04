@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31ff4b86_7d47e1d0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2751,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-04T14:14:21Z",
+      "side": 1,
+      "message": "maybe you should assert that these are tagged values?",
+      "range": {
+        "startLine": 2751,
+        "startChar": 7,
+        "endLine": 2751,
+        "endChar": 11
+      },
+      "revId": "419c2e8bbb9f1fc59d62618e5f09e433f725b528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5122b543_e8cecd27",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-04T14:14:21Z",
+      "side": 1,
+      "message": "is this relevant for x64?",
+      "range": {
+        "startLine": 828,
+        "startChar": 23,
+        "endLine": 828,
+        "endChar": 53
+      },
+      "revId": "419c2e8bbb9f1fc59d62618e5f09e433f725b528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e41a5143_551b4e5c",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-04T14:14:21Z",
+      "side": 1,
+      "message": "could you push this instead? I think encoding of small integers is more efficient in `push` than in `mov`",
+      "range": {
+        "startLine": 830,
+        "startChar": 7,
+        "endLine": 830,
+        "endChar": 11
+      },
+      "revId": "419c2e8bbb9f1fc59d62618e5f09e433f725b528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e070be35_66ed2679",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-04T14:14:21Z",
+      "side": 1,
+      "message": "this was `below_equal` before, which one is correct?",
+      "range": {
+        "startLine": 835,
+        "startChar": 8,
+        "endLine": 835,
+        "endChar": 25
+      },
+      "revId": "419c2e8bbb9f1fc59d62618e5f09e433f725b528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f9905d4_295ded93",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-04T14:14:21Z",
+      "side": 1,
+      "message": "missing a `__ bind(*done)`",
+      "range": {
+        "startLine": 845,
+        "startChar": 0,
+        "endLine": 845,
+        "endChar": 1
+      },
+      "revId": "419c2e8bbb9f1fc59d62618e5f09e433f725b528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
