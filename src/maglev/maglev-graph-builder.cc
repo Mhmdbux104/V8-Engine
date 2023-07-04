@@ -8532,7 +8532,7 @@ void MaglevGraphBuilder::VisitJumpLoop() {
   if (ShouldEmitInterruptBudgetChecks()) {
     AddNewNode<ReduceInterruptBudgetForLoop>(
         {}, relative_jump_bytecode_offset ? relative_jump_bytecode_offset : 1);
-  } else {
+  } else if (!ShouldEmitOsrInterruptBudgetChecks()) {
     AddNewNode<HandleNoHeapWritesInterrupt>({});
   }
 
