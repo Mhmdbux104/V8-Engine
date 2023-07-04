@@ -1138,8 +1138,8 @@ struct ControlBase : public PcForErrors<ValidationTag::full_validation> {
   F(AtomicOp, const WasmMemory* memory, WasmOpcode opcode, const Value args[], \
     const size_t argc, const MemoryAccessImmediate& imm, Value* result)        \
   F(AtomicFence)                                                               \
-  F(MemoryInit, const MemoryInitImmediate& imm, const Value& dst,              \
-    const Value& src, const Value& size)                                       \
+  F(MemoryInit, const WasmMemory* memory, const MemoryInitImmediate& imm,      \
+    const Value& dst, const Value& src, const Value& size)                     \
   F(DataDrop, const IndexImmediate& imm)                                       \
   F(MemoryCopy, const MemoryCopyImmediate& imm, const Value& dst,              \
     const Value& src, const Value& size)                                       \
@@ -6085,10 +6085,11 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
       case kExprMemoryInit: {
         MemoryInitImmediate imm(this, this->pc_ + opcode_length, validate);
         if (!this->Validate(this->pc_ + opcode_length, imm)) return 0;
-        ValueType mem_type = MemoryIndexType(imm.memory.index);
+        const WasmMemory* memory = DeclaredMemory(imm.memory.index);
+        ValueType mem_type = MemoryIndexType(memory);
         auto [dst, offset, size] = Pop(mem_type, kWasmI32, kWasmI32);
-        // TODO(13918): Pass memory index for multi-memory support.
-        CALL_INTERFACE_IF_OK_AND_REACHABLE(MemoryInit, imm, dst, offset, size);
+        CALL_INTERFACE_IF_OK_AND_REACHABLE(MemoryInit, memory, imm, dst, offset,
+                                           size);
         return opcode_length + imm.length;
       }
       case kExprDataDrop: {

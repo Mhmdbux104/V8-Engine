@@ -5466,8 +5466,9 @@ class LiftoffCompiler {
     return {kIntPtrKind, reg.low(), 0};
   }
 
-  void MemoryInit(FullDecoder* decoder, const MemoryInitImmediate& imm,
-                  const Value&, const Value&, const Value&) {
+  void MemoryInit(FullDecoder* decoder, const WasmMemory* memory,
+                  const MemoryInitImmediate& imm, const Value&, const Value&,
+                  const Value&) {
     Register mem_offsets_high_word = no_reg;
     LiftoffRegList pinned;
     VarState size = __ PopVarState();
@@ -5495,9 +5496,10 @@ class LiftoffCompiler {
       pinned.clear(mem_offsets_high_word);
     }
 
-    auto sig = MakeSig::Returns(kI32).Params(kIntPtrKind, kIntPtrKind, kI32,
-                                             kI32, kI32);
+    auto sig = MakeSig::Returns(kI32).Params(kIntPtrKind, kI32, kIntPtrKind,
+                                             kI32, kI32, kI32);
     VarState args[] = {{kIntPtrKind, LiftoffRegister{instance}, 0},
+                       {kI32, memory_index, 0},
                        dst,
                        src,
                        {kI32, static_cast<int32_t>(imm.data_segment.index), 0},
