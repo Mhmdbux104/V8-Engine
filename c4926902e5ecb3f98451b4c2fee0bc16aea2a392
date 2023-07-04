@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef7692c_83a23db9",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-04T08:36:15Z",
+      "side": 1,
+      "message": "nit: Please add a named constant for this as well since it\u0027s similar to kStackMargin.",
+      "revId": "c4926902e5ecb3f98451b4c2fee0bc16aea2a392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b62da9bc_87303ea9",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-04T08:36:15Z",
+      "side": 1,
+      "message": "Perhaps mention this in the header, and/or have the method name include \u0027Wasm\u0027",
+      "revId": "c4926902e5ecb3f98451b4c2fee0bc16aea2a392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12ba4ad9_718504c2",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-04T08:36:15Z",
+      "side": 1,
+      "message": "Optional suggestion: base::Vector instead of the tuple",
+      "revId": "c4926902e5ecb3f98451b4c2fee0bc16aea2a392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
