@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f58a419_53e826ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-04T12:01:11Z",
+      "side": 1,
+      "message": "Can this be reworked as an implication?\nSuch that the flag is on by default and disabled if CSS is disabled?\nThen you could simplify the conditions everywhere and just check the new DH flag.",
+      "range": {
+        "startLine": 10,
+        "startChar": 20,
+        "endLine": 11,
+        "endChar": 27
+      },
+      "revId": "ca0aaf299c321845a9024d3d102b8fea82a068f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84df9a85_519574cb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
