@@ -268,6 +268,24 @@
       "parentUuid": "5a7994a9_50b04d65",
       "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec7257a9_3922ca7d",
+        "filename": "src/snapshot/read-only-serializer-deserializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2023-07-04T17:43:31Z",
+      "side": 1,
+      "message": "Thanks for letting me know. I\u0027ve reverted the layout change: https://chromium-review.googlesource.com/c/v8/v8/+/4661864",
+      "parentUuid": "b7f76ce0_3457c079",
+      "revId": "8c0ab9267ea07b82d0ccdb81f170f4ef63d8fe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
