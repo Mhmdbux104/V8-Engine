@@ -44,16 +44,22 @@ class V8_PLATFORM_EXPORT DefaultForegroundTaskRunner
   double MonotonicallyIncreasingTime();
 
   // v8::TaskRunner implementation.
-  void PostTask(std::unique_ptr<Task> task) override;
-  void PostDelayedTask(std::unique_ptr<Task> task,
-                       double delay_in_seconds) override;
+  void PostTaskWithPriority(TaskPriority priority, std::unique_ptr<Task> task,
+                            const SourceLocation& location) override;
+  void PostDelayedTaskWithPriority(TaskPriority priority,
+                                   std::unique_ptr<Task> task,
+                                   double delay_in_seconds,
+                                   const SourceLocation& location) override;
 
   void PostIdleTask(std::unique_ptr<IdleTask> task) override;
   bool IdleTasksEnabled() override;
 
-  void PostNonNestableTask(std::unique_ptr<Task> task) override;
-  void PostNonNestableDelayedTask(std::unique_ptr<Task> task,
-                                  double delay_in_seconds) override;
+  void PostNonNestableTaskWithPriority(TaskPriority priority,
+                                       std::unique_ptr<Task> task,
+                                       const SourceLocation& location) override;
+  void PostNonNestableDelayedTaskWithPriority(
+      TaskPriority priority, std::unique_ptr<Task> task,
+      double delay_in_seconds, const SourceLocation& location) override;
   bool NonNestableTasksEnabled() const override;
 
  private:
@@ -64,19 +70,23 @@ class V8_PLATFORM_EXPORT DefaultForegroundTaskRunner
   // The same as PostTask or PostNonNestableTask, but the lock is already held
   // by the caller. The {guard} parameter should make sure that the caller is
   // holding the lock.
-  void PostTaskLocked(std::unique_ptr<Task> task, Nestability nestability,
+  void PostTaskLocked(TaskPriority priority, std::unique_ptr<Task> task,
+                      const SourceLocation& location, Nestability nestability,
                       const base::MutexGuard&);
 
   // The same as PostDelayedTask or PostNonNestableDelayedTask, but the lock is
   // already held by the caller. The {guard} parameter should make sure that the
   // caller is holding the lock.
-  void PostDelayedTaskLocked(std::unique_ptr<Task> task,
-                             double delay_in_seconds, Nestability nestability,
-                             const base::MutexGuard&);
+  void PostDelayedTaskLocked(TaskPriority priority, std::unique_ptr<Task> task,
+                             double delay_in_seconds,
+                             const SourceLocation& location,
+                             Nestability nestability, const base::MutexGuard&);
 
   // A caller of this function has to hold {lock_}. The {guard} parameter should
   // make sure that the caller is holding the lock.
   std::unique_ptr<Task> PopTaskFromDelayedQueueLocked(const base::MutexGuard&,
+                                                      TaskPriority* priority,
+                                                      SourceLocation* location,
                                                       Nestability* nestability);
 
   // A non-nestable task is poppable only if the task runner is not nested,
@@ -92,7 +102,12 @@ class V8_PLATFORM_EXPORT DefaultForegroundTaskRunner
   base::ConditionVariable event_loop_control_;
   int nesting_depth_ = 0;
 
-  using TaskQueueEntry = std::pair<Nestability, std::unique_ptr<Task>>;
+  struct TaskQueueEntry {
+    TaskPriority priority;
+    SourceLocation location;
+    Nestability nestability;
+    std::unique_ptr<Task> task;
+  };
   std::deque<TaskQueueEntry> task_queue_;
 
   IdleTaskSupport idle_task_support_;
@@ -101,6 +116,8 @@ class V8_PLATFORM_EXPORT DefaultForegroundTaskRunner
   // Some helper constructs for the {delayed_task_queue_}.
   struct DelayedEntry {
     double timeout_time;
+    TaskPriority priority;
+    SourceLocation location;
     Nestability nestability;
     std::unique_ptr<Task> task;
   };

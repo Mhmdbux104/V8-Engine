@@ -48,7 +48,9 @@ class PredictablePlatform final : public Platform {
     return platform_->NumberOfWorkerThreads();
   }
 
-  void CallOnWorkerThread(std::unique_ptr<Task> task) override {
+  void PostTaskOnWorkerThreadImpl(TaskPriority priority,
+                                  std::unique_ptr<Task> task,
+                                  const SourceLocation& location) override {
     // We post worker tasks on the foreground task runner of the
     // {kProcessGlobalPredictablePlatformWorkerTaskQueue} isolate. The task
     // queue of the {kProcessGlobalPredictablePlatformWorkerTaskQueue} isolate
@@ -59,11 +61,12 @@ class PredictablePlatform final : public Platform {
     // the PredictablePlatform, and that the {DefaultPlatform} does not access
     // the isolate but only uses it as the key in a HashMap.
     GetForegroundTaskRunner(kProcessGlobalPredictablePlatformWorkerTaskQueue)
-        ->PostTask(std::move(task));
+        ->PostTaskWithPriority(priority, std::move(task), location);
   }
 
-  void CallDelayedOnWorkerThread(std::unique_ptr<Task> task,
-                                 double delay_in_seconds) override {
+  void PostDelayedTaskOnWorkerThreadImpl(
+      TaskPriority priority, std::unique_ptr<Task> task,
+      double delay_in_seconds, const SourceLocation& location) override {
     // Never run delayed tasks.
   }
 
@@ -217,8 +220,10 @@ class DelayedTasksPlatform final : public Platform {
                       DelayedTasksPlatform* platform)
         : task_runner_(task_runner), platform_(platform) {}
 
-    void PostTask(std::unique_ptr<Task> task) final {
-      task_runner_->PostTask(platform_->MakeDelayedTask(std::move(task)));
+    void PostTaskWithPriority(TaskPriority priority, std::unique_ptr<Task> task,
+                              const SourceLocation& location) final {
+      task_runner_->PostTaskWithPriority(
+          priority, platform_->MakeDelayedTask(std::move(task)), location);
     }
 
     void PostNonNestableTask(std::unique_ptr<Task> task) final {
@@ -226,10 +231,13 @@ class DelayedTasksPlatform final : public Platform {
           platform_->MakeDelayedTask(std::move(task)));
     }
 
-    void PostDelayedTask(std::unique_ptr<Task> task,
-                         double delay_in_seconds) final {
-      task_runner_->PostDelayedTask(platform_->MakeDelayedTask(std::move(task)),
-                                    delay_in_seconds);
+    void PostDelayedTaskWithPriority(TaskPriority priority,
+                                     std::unique_ptr<Task> task,
+                                     double delay_in_seconds,
+                                     const SourceLocation& location) final {
+      task_runner_->PostDelayedTaskWithPriority(
+          priority, platform_->MakeDelayedTask(std::move(task)),
+          delay_in_seconds, location);
     }
 
     void PostIdleTask(std::unique_ptr<IdleTask> task) final {

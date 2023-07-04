@@ -47,17 +47,21 @@ void DefaultForegroundTaskRunner::Terminate() {
   while (!obsolete_idle_tasks.empty()) obsolete_idle_tasks.pop();
 }
 
-void DefaultForegroundTaskRunner::PostTaskLocked(std::unique_ptr<Task> task,
+void DefaultForegroundTaskRunner::PostTaskLocked(TaskPriority priority,
+                                                 std::unique_ptr<Task> task,
+                                                 const SourceLocation& location,
                                                  Nestability nestability,
                                                  const base::MutexGuard&) {
   if (terminated_) return;
-  task_queue_.push_back(std::make_pair(nestability, std::move(task)));
+  task_queue_.push_back({priority, location, nestability, std::move(task)});
   event_loop_control_.NotifyOne();
 }
 
-void DefaultForegroundTaskRunner::PostTask(std::unique_ptr<Task> task) {
+void DefaultForegroundTaskRunner::PostTaskWithPriority(
+    TaskPriority priority, std::unique_ptr<Task> task,
+    const SourceLocation& location) {
   base::MutexGuard guard(&lock_);
-  PostTaskLocked(std::move(task), kNestable, guard);
+  PostTaskLocked(priority, std::move(task), location, kNestable, guard);
 }
 
 double DefaultForegroundTaskRunner::MonotonicallyIncreasingTime() {
@@ -65,25 +69,31 @@ double DefaultForegroundTaskRunner::MonotonicallyIncreasingTime() {
 }
 
 void DefaultForegroundTaskRunner::PostDelayedTaskLocked(
-    std::unique_ptr<Task> task, double delay_in_seconds,
-    Nestability nestability, const base::MutexGuard&) {
+    TaskPriority priority, std::unique_ptr<Task> task, double delay_in_seconds,
+    const SourceLocation& location, Nestability nestability,
+    const base::MutexGuard&) {
   DCHECK_GE(delay_in_seconds, 0.0);
   if (terminated_) return;
   double deadline = MonotonicallyIncreasingTime() + delay_in_seconds;
-  delayed_task_queue_.push({deadline, nestability, std::move(task)});
+  delayed_task_queue_.push(
+      {deadline, priority, location, nestability, std::move(task)});
   event_loop_control_.NotifyOne();
 }
 
-void DefaultForegroundTaskRunner::PostDelayedTask(std::unique_ptr<Task> task,
-                                                  double delay_in_seconds) {
+void DefaultForegroundTaskRunner::PostDelayedTaskWithPriority(
+    TaskPriority priority, std::unique_ptr<Task> task, double delay_in_seconds,
+    const SourceLocation& location) {
   base::MutexGuard guard(&lock_);
-  PostDelayedTaskLocked(std::move(task), delay_in_seconds, kNestable, guard);
+  PostDelayedTaskLocked(priority, std::move(task), delay_in_seconds, location,
+                        kNestable, guard);
 }
 
-void DefaultForegroundTaskRunner::PostNonNestableDelayedTask(
-    std::unique_ptr<Task> task, double delay_in_seconds) {
+void DefaultForegroundTaskRunner::PostNonNestableDelayedTaskWithPriority(
+    TaskPriority priority, std::unique_ptr<Task> task, double delay_in_seconds,
+    const SourceLocation& location) {
   base::MutexGuard guard(&lock_);
-  PostDelayedTaskLocked(std::move(task), delay_in_seconds, kNonNestable, guard);
+  PostDelayedTaskLocked(priority, std::move(task), delay_in_seconds, location,
+                        kNonNestable, guard);
 }
 
 void DefaultForegroundTaskRunner::PostIdleTask(std::unique_ptr<IdleTask> task) {
@@ -97,10 +107,11 @@ bool DefaultForegroundTaskRunner::IdleTasksEnabled() {
   return idle_task_support_ == IdleTaskSupport::kEnabled;
 }
 
-void DefaultForegroundTaskRunner::PostNonNestableTask(
-    std::unique_ptr<Task> task) {
+void DefaultForegroundTaskRunner::PostNonNestableTaskWithPriority(
+    TaskPriority priority, std::unique_ptr<Task> task,
+    const SourceLocation& location) {
   base::MutexGuard guard(&lock_);
-  PostTaskLocked(std::move(task), kNonNestable, guard);
+  PostTaskLocked(priority, std::move(task), location, kNonNestable, guard);
 }
 
 bool DefaultForegroundTaskRunner::NonNestableTasksEnabled() const {
@@ -110,19 +121,22 @@ bool DefaultForegroundTaskRunner::NonNestableTasksEnabled() const {
 bool DefaultForegroundTaskRunner::HasPoppableTaskInQueue() const {
   if (nesting_depth_ == 0) return !task_queue_.empty();
   for (auto it = task_queue_.cbegin(); it != task_queue_.cend(); it++) {
-    if (it->first == kNestable) return true;
+    if (it->nestability == kNestable) return true;
   }
   return false;
 }
 
 void DefaultForegroundTaskRunner::MoveExpiredDelayedTasks(
     const base::MutexGuard& guard) {
+  TaskPriority priority;
+  SourceLocation location;
   Nestability nestability;
   std::unique_ptr<Task> task =
-      PopTaskFromDelayedQueueLocked(guard, &nestability);
+      PopTaskFromDelayedQueueLocked(guard, &priority, &location, &nestability);
   while (task) {
-    PostTaskLocked(std::move(task), nestability, guard);
-    task = PopTaskFromDelayedQueueLocked(guard, &nestability);
+    PostTaskLocked(priority, std::move(task), location, nestability, guard);
+    task = PopTaskFromDelayedQueueLocked(guard, &priority, &location,
+                                         &nestability);
   }
 }
 
@@ -141,10 +155,10 @@ std::unique_ptr<Task> DefaultForegroundTaskRunner::PopTaskFromQueue(
   for (; it != task_queue_.end(); it++) {
     // When the task queue is nested (i.e. popping a task from the queue from
     // within a task), only nestable tasks may run. Otherwise, any task may run.
-    if (nesting_depth_ == 0 || it->first == kNestable) break;
+    if (nesting_depth_ == 0 || it->nestability == kNestable) break;
   }
   DCHECK(it != task_queue_.end());
-  std::unique_ptr<Task> task = std::move(it->second);
+  std::unique_ptr<Task> task = std::move(it->task);
   task_queue_.erase(it);
 
   return task;
@@ -152,7 +166,8 @@ std::unique_ptr<Task> DefaultForegroundTaskRunner::PopTaskFromQueue(
 
 std::unique_ptr<Task>
 DefaultForegroundTaskRunner::PopTaskFromDelayedQueueLocked(
-    const base::MutexGuard&, Nestability* nestability) {
+    const base::MutexGuard&, TaskPriority* priority, SourceLocation* location,
+    Nestability* nestability) {
   if (delayed_task_queue_.empty()) return {};
 
   double now = MonotonicallyIncreasingTime();
@@ -165,6 +180,8 @@ DefaultForegroundTaskRunner::PopTaskFromDelayedQueueLocked(
   // the unique_ptr in the priority queue here. Note that the DelayedEntry is
   // removed from the priority_queue immediately afterwards.
   std::unique_ptr<Task> task = std::move(const_cast<DelayedEntry&>(entry).task);
+  *priority = entry.priority;
+  *location = entry.location;
   *nestability = entry.nestability;
   delayed_task_queue_.pop();
   return task;

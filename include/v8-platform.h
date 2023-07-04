@@ -76,7 +76,15 @@ class TaskRunner {
    * Schedules a task to be invoked by this TaskRunner. The TaskRunner
    * implementation takes ownership of |task|.
    */
-  virtual void PostTask(std::unique_ptr<Task> task) = 0;
+  virtual void PostTask(std::unique_ptr<Task> task) {}
+  /**
+   * TODO(chromium:1424158): Make pure virtual once embedders implement it.
+   */
+  virtual void PostTaskWithPriority(TaskPriority priority,
+                                    std::unique_ptr<Task> task,
+                                    const SourceLocation& location) {
+    PostTask(std::move(task));
+  }
 
   /**
    * Schedules a task to be invoked by this TaskRunner. The TaskRunner
@@ -94,6 +102,14 @@ class TaskRunner {
    * Requires that |TaskRunner::NonNestableTasksEnabled()| is true.
    */
   virtual void PostNonNestableTask(std::unique_ptr<Task> task) {}
+  /**
+   * TODO(chromium:1424158): Make pure virtual once embedders implement it.
+   */
+  virtual void PostNonNestableTaskWithPriority(TaskPriority priority,
+                                               std::unique_ptr<Task> task,
+                                               const SourceLocation& location) {
+    PostNonNestableTask(std::move(task));
+  }
 
   /**
    * Schedules a task to be invoked by this TaskRunner. The task is scheduled
@@ -101,7 +117,16 @@ class TaskRunner {
    * implementation takes ownership of |task|.
    */
   virtual void PostDelayedTask(std::unique_ptr<Task> task,
-                               double delay_in_seconds) = 0;
+                               double delay_in_seconds) {}
+  /**
+   * TODO(chromium:1424158): Make pure virtual once embedders implement it.
+   */
+  virtual void PostDelayedTaskWithPriority(TaskPriority priority,
+                                           std::unique_ptr<Task> task,
+                                           double delay_in_seconds,
+                                           const SourceLocation& location) {
+    PostDelayedTask(std::move(task), delay_in_seconds);
+  }
 
   /**
    * Schedules a task to be invoked by this TaskRunner. The task is scheduled
@@ -121,6 +146,14 @@ class TaskRunner {
    */
   virtual void PostNonNestableDelayedTask(std::unique_ptr<Task> task,
                                           double delay_in_seconds) {}
+  /**
+   * TODO(chromium:1424158): Make pure virtual once embedders implement it.
+   */
+  virtual void PostNonNestableDelayedTaskWithPriority(
+      TaskPriority priority, std::unique_ptr<Task> task,
+      double delay_in_seconds, const SourceLocation& location) {
+    PostNonNestableDelayedTask(std::move(task), delay_in_seconds);
+  }
 
   /**
    * Schedules an idle task to be invoked by this TaskRunner. The task is
@@ -1051,24 +1084,9 @@ class Platform {
    * Returns a TaskRunner which can be used to post a task on the foreground.
    * The TaskRunner's NonNestableTasksEnabled() must be true. This function
    * should only be called from a foreground thread.
-   * TODO(chromium:1448758): Deprecate once |GetForegroundTaskRunner(Isolate*,
-   * TaskPriority)| is ready.
    */
   virtual std::shared_ptr<v8::TaskRunner> GetForegroundTaskRunner(
-      Isolate* isolate) {
-    return GetForegroundTaskRunner(isolate, TaskPriority::kUserBlocking);
-  }
-
-  /**
-   * Returns a TaskRunner with a specific |priority| which can be used to post a
-   * task on the foreground thread. The TaskRunner's NonNestableTasksEnabled()
-   * must be true. This function should only be called from a foreground thread.
-   * TODO(chromium:1448758): Make pure virtual once embedders implement it.
-   */
-  virtual std::shared_ptr<v8::TaskRunner> GetForegroundTaskRunner(
-      Isolate* isolate, TaskPriority priority) {
-    return nullptr;
-  }
+      Isolate* isolate) = 0;
 
   /**
    * Schedules a task to be invoked on a worker thread.
@@ -1093,7 +1111,8 @@ class Platform {
   virtual void CallBlockingTaskOnWorkerThread(std::unique_ptr<Task> task) {
     // Embedders may optionally override this to process these tasks in a high
     // priority pool.
-    CallOnWorkerThread(std::move(task));
+    PostTaskOnWorkerThreadImpl(TaskPriority::kUserBlocking, std::move(task),
+                               SourceLocation::Current());
   }
 
   /**
@@ -1106,7 +1125,8 @@ class Platform {
   virtual void CallLowPriorityTaskOnWorkerThread(std::unique_ptr<Task> task) {
     // Embedders may optionally override this to process these tasks in a low
     // priority pool.
-    CallOnWorkerThread(std::move(task));
+    PostTaskOnWorkerThreadImpl(TaskPriority::kBestEffort, std::move(task),
+                               SourceLocation::Current());
   }
 
   /**
@@ -1299,7 +1319,9 @@ class Platform {
    */
   virtual void PostTaskOnWorkerThreadImpl(TaskPriority priority,
                                           std::unique_ptr<Task> task,
-                                          const SourceLocation& location) {}
+                                          const SourceLocation& location) {
+    CallOnWorkerThread(std::move(task));
+  }
 
   /**
    * Schedules a task with |priority| to be invoked on a worker thread after
