@@ -300,7 +300,8 @@ struct HandleScopeData final {
 
 static_assert(HandleScopeData::kSizeInBytes == sizeof(HandleScopeData));
 
-#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+#if defined(V8_ENABLE_CONSERVATIVE_STACK_SCANNING) && \
+    defined(V8_ENABLE_DIRECT_HANDLE)
 
 // ----------------------------------------------------------------------------
 // A DirectHandle provides a reference to an object without an intermediate
@@ -417,12 +418,12 @@ class DirectHandle final {
 template <typename T>
 std::ostream& operator<<(std::ostream& os, DirectHandle<T> handle);
 
-#else  // !V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+#else  // !V8_ENABLE_CONSERVATIVE_STACK_SCANNING || !V8_ENABLE_DIRECT_HANDLE
 
 template <typename T>
 using DirectHandle = Handle<T>;
 
-#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+#endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING && V8_ENABLE_DIRECT_HANDLE
 
 }  // namespace internal
 }  // namespace v8

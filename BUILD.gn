@@ -842,6 +842,7 @@ external_v8_defines = [
   "V8_MAP_PACKING",
   "V8_IS_TSAN",
   "V8_ENABLE_CONSERVATIVE_STACK_SCANNING",
+  "V8_ENABLE_DIRECT_HANDLE",
   "V8_ENABLE_DIRECT_LOCAL",
 ]
 
@@ -884,6 +885,9 @@ if (is_tsan) {
 }
 if (v8_enable_conservative_stack_scanning) {
   enabled_external_v8_defines += [ "V8_ENABLE_CONSERVATIVE_STACK_SCANNING" ]
+}
+if (v8_enable_direct_handle) {
+  enabled_external_v8_defines += [ "V8_ENABLE_DIRECT_HANDLE" ]
 }
 if (v8_enable_direct_local) {
   enabled_external_v8_defines += [ "V8_ENABLE_DIRECT_LOCAL" ]
@@ -2571,6 +2575,7 @@ action("v8_dump_build_config") {
     "DEBUG_defined=$is_DEBUG_defined",
     "debugging_features=$v8_enable_debugging_features",
     "dict_property_const_tracking=$v8_dict_property_const_tracking",
+    "direct_handle=$v8_enable_direct_handle",
     "direct_local=$v8_enable_direct_local",
     "disassembler=$v8_enable_disassembler",
     "full_debug=$is_full_debug",
