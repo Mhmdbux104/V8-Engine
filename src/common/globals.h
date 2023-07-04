@@ -894,7 +894,8 @@ class InstructionStream;
 class Code;
 class CodeSpace;
 class Context;
-#ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+#if defined(V8_ENABLE_CONSERVATIVE_STACK_SCANNING) && \
+    defined(V8_ENABLE_DIRECT_HANDLE)
 template <typename T>
 class DirectHandle;
 #endif
