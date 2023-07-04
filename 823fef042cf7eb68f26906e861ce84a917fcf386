@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aaae24c_0ebbca99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-04T13:13:42Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "823fef042cf7eb68f26906e861ce84a917fcf386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbaf04fc_7f8cb3fe",
@@ -14,6 +31,30 @@
       "writtenOn": "2023-07-04T11:47:26Z",
       "side": 1,
       "message": "@jkummerow@chromium.org: With a debug build this runs for 9 seconds in d8. However, reducing the loop iteration also breaks the repro as it requires a GC at the right point in time and with things like `%SetAllocationTimeout(1, 1)` I wasn\u0027t able to repro it easily.\n\nShould we just remove the repro? It\u0027s probably anyways somewhat unstable as it depends on GC happening at a specific point in time and also having to move the string to a different memory location to cause the issue.",
+      "range": {
+        "startLine": 6,
+        "startChar": 28,
+        "endLine": 6,
+        "endChar": 32
+      },
+      "revId": "823fef042cf7eb68f26906e861ce84a917fcf386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91180f52_5acd7422",
+        "filename": "test/mjsunit/regress/regress-1460177.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-04T13:13:42Z",
+      "side": 1,
+      "message": "Yes, dropping the test SGTM.\n9 seconds will be even longer on simulator/sanitizer builds.\nIf you don\u0027t want to give up on it just yet, you could try playing with `--gc-interval`; but that likely won\u0027t address the stability concern.",
+      "parentUuid": "cbaf04fc_7f8cb3fe",
       "range": {
         "startLine": 6,
         "startChar": 28,
