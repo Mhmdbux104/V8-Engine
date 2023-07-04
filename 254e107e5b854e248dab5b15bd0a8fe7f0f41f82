@@ -63,6 +63,30 @@
       },
       "revId": "254e107e5b854e248dab5b15bd0a8fe7f0f41f82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ece7d97_f67e1abd",
+        "filename": "src/heap/heap-allocator-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-04T09:11:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f3bf70a3_1f691fc3",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 32
+      },
+      "revId": "254e107e5b854e248dab5b15bd0a8fe7f0f41f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
