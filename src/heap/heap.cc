@@ -2559,6 +2559,7 @@ void Heap::RecomputeLimits(GarbageCollector collector) {
 
   CHECK_EQ(max_global_memory_size_,
            GlobalMemorySizeFromV8Size(max_old_generation_size_));
+  CHECK_GE(global_allocation_limit_, old_generation_allocation_limit_);
 
   if (v8_flags.memory_balancer) {
     mb_->UpdateExternalAllocationLimit(global_allocation_limit_ -
