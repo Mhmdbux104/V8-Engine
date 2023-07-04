@@ -842,7 +842,6 @@ void ReduceInterruptBudgetForReturn::GenerateCode(
                                 amount());
 }
 
-int FunctionEntryStackCheck::MaxCallStackArgs() const { return 1; }
 void FunctionEntryStackCheck::SetValueLocationConstraints() {
   set_temporaries_needed(2);
 }
@@ -856,6 +855,7 @@ void FunctionEntryStackCheck::GenerateCode(MaglevAssembler* masm,
   MaglevAssembler::ScratchRegisterScope temps(masm);
   const int stack_check_offset = masm->code_gen_state()->stack_check_offset();
   Register stack_cmp_reg = sp;
+  ZoneLabelRef done(masm);
   if (stack_check_offset > kStackLimitSlackForDeoptimizationInBytes) {
     stack_cmp_reg = temps.Acquire();
     __ sub(stack_cmp_reg, sp, Operand(stack_check_offset));
@@ -864,26 +864,19 @@ void FunctionEntryStackCheck::GenerateCode(MaglevAssembler* masm,
   __ LoadStackLimit(interrupt_stack_limit,
                     StackLimitKind::kInterruptStackLimit);
   __ cmp(stack_cmp_reg, interrupt_stack_limit);
-
-  ZoneLabelRef deferred_call_stack_guard_return(masm);
+  // Arm does not have short builtin calls. The call creates 3 instructions, so
+  // we put in a deferred code.
   __ JumpToDeferredIf(
       lo,
-      [](MaglevAssembler* masm, FunctionEntryStackCheck* node,
-         ZoneLabelRef done, int stack_check_offset) {
-        ASM_CODE_COMMENT_STRING(masm, "Stack/interrupt call");
-        {
-          SaveRegisterStateForCall save_register_state(
-              masm, node->register_snapshot());
-          // Push the frame size
-          __ Push(Smi::FromInt(stack_check_offset));
-          __ CallRuntime(Runtime::kStackGuardWithGap, 1);
-          save_register_state.DefineSafepointWithLazyDeopt(
-              node->lazy_deopt_info());
-        }
-        __ b(*done);
+      [](MaglevAssembler* masm, ZoneLabelRef done,
+         FunctionEntryStackCheck* node, int stack_check_offset) {
+        __ Move(kReturnRegister0, Smi::FromInt(stack_check_offset));
+        __ CallBuiltin(Builtin::kMaglevFunctionEntryStackCheck);
+        masm->DefineLazyDeoptPoint(node->lazy_deopt_info());
+        __ Jump(*done);
       },
-      this, deferred_call_stack_guard_return, stack_check_offset);
-  __ bind(*deferred_call_stack_guard_return);
+      done, this, stack_check_offset);
+  __ bind(*done);
 }
 
 // ---
