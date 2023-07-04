@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84df9a85_519574cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-04T10:52:44Z",
+      "side": 1,
+      "message": "As we have already started using `DirectHandle`s in V8\u0027s API, we need this flag for being able to measure the cost of CSS per se, e.g., for counting false positives. The flag was designed in such a way so that it can be practically ignored: one only needs to unset it for conducting such measurements.",
+      "revId": "ca0aaf299c321845a9024d3d102b8fea82a068f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
