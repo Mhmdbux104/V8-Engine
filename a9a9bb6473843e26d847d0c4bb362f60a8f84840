@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59e515b4_2b356913",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-04T11:27:40Z",
+      "side": 1,
+      "message": "This is responsible for the following flakes on the CSS bot:\n- https://ci.chromium.org/ui/b/8777765420325800417\n- https://ci.chromium.org/ui/b/8777764116885083537",
+      "revId": "a9a9bb6473843e26d847d0c4bb362f60a8f84840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
