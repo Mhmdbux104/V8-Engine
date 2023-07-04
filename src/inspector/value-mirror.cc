@@ -815,8 +815,10 @@ class LocationMirror final : public ValueMirror {
 
 class FunctionMirror final : public ValueMirror {
  public:
-  explicit FunctionMirror(v8::Local<v8::Value> value)
-      : m_value(value.As<v8::Function>()) {}
+  FunctionMirror(v8::Local<v8::Value> value)
+      : m_value(value.As<v8::Function>()), m_hasSubtype(false) {}
+  FunctionMirror(v8::Local<v8::Value> value, const String16& subtype)
+      : m_value(value.As<v8::Function>()), m_subtype(subtype), m_hasSubtype(true) {}
 
   v8::Local<v8::Value> v8Value() const override { return m_value; }
 
@@ -839,6 +841,7 @@ class FunctionMirror final : public ValueMirror {
                         context->GetIsolate(), m_value->GetConstructorName()))
                     .setDescription(descriptionForFunction(m_value))
                     .build();
+      if (m_hasSubtype) (*result)->setSubtype(m_subtype);
     }
     return Response::Success();
   }
@@ -851,6 +854,7 @@ class FunctionMirror final : public ValueMirror {
                   .setType(RemoteObject::TypeEnum::Function)
                   .setValue(String16())
                   .build();
+    if (m_hasSubtype) (*result)->setSubtype(m_subtype);
   }
   void buildEntryPreview(
       v8::Local<v8::Context> context, int* nameLimit, int* indexLimit,
@@ -882,6 +886,8 @@ class FunctionMirror final : public ValueMirror {
 
  private:
   v8::Local<v8::Function> m_value;
+  String16 m_subtype;
+  bool m_hasSubtype;
 };
 
 bool isArrayLike(v8::Local<v8::Context> context, v8::Local<v8::Value> value,
@@ -1797,6 +1803,9 @@ std::unique_ptr<ValueMirror> ValueMirror::create(v8::Local<v8::Context> context,
     return std::make_unique<ObjectMirror>(
         value, RemoteObject::SubtypeEnum::Proxy,
         descriptionForProxy(isolate, value.As<v8::Proxy>()));
+  }
+  if (value->IsGeneratorFunction()) {
+    return std::make_unique<FunctionMirror>(value, RemoteObject::SubtypeEnum::Generator);
   }
   if (value->IsFunction()) {
     return std::make_unique<FunctionMirror>(value);
