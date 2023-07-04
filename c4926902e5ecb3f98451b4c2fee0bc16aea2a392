@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ba7c25_f06128cc",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2023-07-04T14:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ef7692c_83a23db9",
+      "revId": "c4926902e5ecb3f98451b4c2fee0bc16aea2a392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b62da9bc_87303ea9",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96713e65_09ac401f",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2023-07-04T14:40:10Z",
+      "side": 1,
+      "message": "I was reluctant to add \u0027Wasm\u0027 to the name, as it shouldn\u0027t have to be restricted to Wasm only (other users could come up in the future). I added to the comments of both this and `StackLimit` above, though, to make the distinction more clear.\n\nHopefully the named constants will help a little with maintaining the simulator code that touches the stack!",
+      "parentUuid": "b62da9bc_87303ea9",
+      "revId": "c4926902e5ecb3f98451b4c2fee0bc16aea2a392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12ba4ad9_718504c2",
         "filename": "src/execution/arm/simulator-arm.cc",
         "patchSetId": 5
@@ -48,6 +84,24 @@
       "writtenOn": "2023-07-04T08:36:15Z",
       "side": 1,
       "message": "Optional suggestion: base::Vector instead of the tuple",
+      "revId": "c4926902e5ecb3f98451b4c2fee0bc16aea2a392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f717a10_6ba2ca92",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2023-07-04T14:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12ba4ad9_718504c2",
       "revId": "c4926902e5ecb3f98451b4c2fee0bc16aea2a392",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
