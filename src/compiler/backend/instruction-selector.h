@@ -716,6 +716,7 @@ class InstructionSelectorT final : public Adapter {
   DECLARE_GENERATOR_T(Word32AtomicStore)
   DECLARE_GENERATOR_T(Word64AtomicStore)
   DECLARE_GENERATOR_T(Word32Equal)
+  DECLARE_GENERATOR_T(Word64Equal)
   DECLARE_GENERATOR_T(Int32LessThan)
   DECLARE_GENERATOR_T(Int32LessThanOrEqual)
   DECLARE_GENERATOR_T(Uint32LessThan)
@@ -782,7 +783,6 @@ class InstructionSelectorT final : public Adapter {
   DECLARE_GENERATOR(Uint64MulHigh)
   // END MACHINE_BINOP_64_LIST
   // MACHINE_COMPARE_BINOP_LIST
-  DECLARE_GENERATOR(Word64Equal)
   DECLARE_GENERATOR(Int64LessThan)
   DECLARE_GENERATOR(Int64LessThanOrEqual)
   DECLARE_GENERATOR(Uint64LessThanOrEqual)
