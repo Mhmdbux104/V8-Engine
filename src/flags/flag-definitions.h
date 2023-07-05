@@ -1054,7 +1054,7 @@ DEFINE_BOOL(turbo_store_elimination, true,
 DEFINE_BOOL(trace_store_elimination, false, "trace store elimination")
 
 #if defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_IA32)
-DEFINE_BOOL(turbo_rewrite_far_jumps, true,
+DEFINE_BOOL(turbo_rewrite_far_jumps, false,
             "rewrite far to near jumps (ia32,x64)")
 #else
 DEFINE_BOOL_READONLY(turbo_rewrite_far_jumps, false,

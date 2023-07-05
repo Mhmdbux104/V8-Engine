@@ -2236,10 +2236,16 @@ template("run_mksnapshot") {
       # but the target OS is really |current_os|.
       "--target_os=$current_os",
       "--target_arch=$current_cpu",
+      "--trace_turbo",
 
       "--embedded_src",
       rebase_path("$target_gen_dir/embedded${suffix}.S", root_build_dir),
     ]
+    if (!v8_enable_debugging_features) {
+      #args += [
+      #  "--trace-turbo",
+      #]
+    }
 
     if (v8_log_builtins_block_count_input != "") {
       args += [
