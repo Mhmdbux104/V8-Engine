@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f78d039_9bc9ad79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2023-07-05T04:30:00Z",
+      "side": 1,
+      "message": "Hi Nico, this patch adds the vbroadcastsd assembly using memory operand, resolved the disasm and includes the tests. Please help take a look, thanks!",
+      "revId": "89296772add5089067bc1bb1a09e85524b6e38fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
