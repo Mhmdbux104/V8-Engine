@@ -33,6 +33,24 @@
       "message": "Still lg assuming the initial upload was unchanged from the last attempt.",
       "revId": "3c6d3d32fa7dfdffab888360590843c215de4f45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca4da889_37756701",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-07-05T12:45:37Z",
+      "side": 1,
+      "message": "Actually, I made a few changes in the maglev code, to resolve conflicts when rebasing, and then to make it compile. Maybe I should make another CL, with an initial upload with minimal changes compared to the last attempt? Or I can push two patchsets that cancel out that revert then reapply these changes?\n\nAs I said, I have now a single implementation of `MaglevAssembler::FunctionLength` instead of one per architecture. Also, `OpProperties::Reading` has been renamed into `OpProperties::CanRead`, and one argument of `RecordKnownProperty` has been changed from `access_info` to `AccessInfoGuaranteedConst(access_info)`.",
+      "parentUuid": "9b68b14d_dddb5581",
+      "revId": "3c6d3d32fa7dfdffab888360590843c215de4f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
