@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "521c5645_04a4cdaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-05T15:25:20Z",
+      "side": 1,
+      "message": "I\u0027m fixing the issue here: https://crrev.com/c/4664651.",
+      "parentUuid": "dec5e1f3_439e7294",
+      "revId": "7b42c0bfde1efbf03baf8a819671efdb3d09853f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7a86f02_ac3eb064",
