@@ -16,6 +16,190 @@
       "message": "PTAL",
       "revId": "bfda645b5066286c5ca1db69830a28809f6d89ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "724b0273_a3eea67b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5207,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-05T08:35:44Z",
+      "side": 1,
+      "message": "imm.memory.index",
+      "range": {
+        "startLine": 5207,
+        "startChar": 61,
+        "endLine": 5207,
+        "endChar": 74
+      },
+      "revId": "bfda645b5066286c5ca1db69830a28809f6d89ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdc8b25b_496ac729",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5502,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-05T08:35:44Z",
+      "side": 1,
+      "message": "Could you not just use `imm.memory.index` here?",
+      "range": {
+        "startLine": 5502,
+        "startChar": 51,
+        "endLine": 5502,
+        "endChar": 64
+      },
+      "revId": "bfda645b5066286c5ca1db69830a28809f6d89ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd05c84b_c1ae6ccf",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-05T08:35:44Z",
+      "side": 1,
+      "message": "why do you add this additional parameter? It seems like everything you do with it could also be done with `imm.memory.index`.",
+      "range": {
+        "startLine": 1141,
+        "startChar": 16,
+        "endLine": 1141,
+        "endChar": 41
+      },
+      "revId": "bfda645b5066286c5ca1db69830a28809f6d89ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d63c082a_9e9b9774",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 6088,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-05T08:35:44Z",
+      "side": 1,
+      "message": "Why do you keep the `WasmMemory` separate and not as part of the `MemoryInitImmediate`?",
+      "range": {
+        "startLine": 6088,
+        "startChar": 26,
+        "endLine": 6088,
+        "endChar": 32
+      },
+      "revId": "bfda645b5066286c5ca1db69830a28809f6d89ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698d2765_8aec2761",
+        "filename": "test/mjsunit/wasm/multi-memory.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-05T08:35:44Z",
+      "side": 1,
+      "message": "Should we change `addMemory` to return the memory index, so that we can write\n```\nconst mem0_id \u003d builder.addMemory(1, 1);\n```\n?",
+      "range": {
+        "startLine": 210,
+        "startChar": 10,
+        "endLine": 210,
+        "endChar": 19
+      },
+      "revId": "bfda645b5066286c5ca1db69830a28809f6d89ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4415b80_86a3d1cb",
+        "filename": "test/mjsunit/wasm/multi-memory.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-05T08:35:44Z",
+      "side": 1,
+      "message": "Would it make sense to store the arrays in separate variables, so you can use them again later to initialize the expected memories?",
+      "range": {
+        "startLine": 214,
+        "startChar": 32,
+        "endLine": 214,
+        "endChar": 41
+      },
+      "revId": "bfda645b5066286c5ca1db69830a28809f6d89ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee20bc8_e34ee007",
+        "filename": "test/mjsunit/wasm/multi-memory.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-05T08:35:44Z",
+      "side": 1,
+      "message": "```\nconst seg0_id \u003d builder.addPassiveDataSegment([5, 4, 3]);\nconst seg1_id \u003d builder.addPassiveDataSegment([11, 10, 9, 8, 7]);\n```",
+      "range": {
+        "startLine": 214,
+        "startChar": 2,
+        "endLine": 215,
+        "endChar": 51
+      },
+      "revId": "bfda645b5066286c5ca1db69830a28809f6d89ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c20754f_152d32a5",
+        "filename": "test/mjsunit/wasm/multi-memory.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-05T08:35:44Z",
+      "side": 1,
+      "message": "```\naddMemoryInitFunction(builder, mem0_id, seg1_id);\naddMemoryInitFunction(builder, mem1_id, seg0_id);\n```",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 39
+      },
+      "revId": "bfda645b5066286c5ca1db69830a28809f6d89ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
