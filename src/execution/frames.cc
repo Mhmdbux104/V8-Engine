@@ -1061,6 +1061,12 @@ static_assert(
 static_assert(ApiCallbackExitFrameConstants::kFunctionCallbackInfoArgsLength ==
               FunctionCallbackArguments::kArgsLength);
 
+Object ApiCallbackExitFrame::context() const {
+  Object context = *context_slot();
+  DCHECK(context.IsNativeContext());
+  return context;
+}
+
 HeapObject ApiCallbackExitFrame::target() const {
   Object function = *target_slot();
   DCHECK(function.IsJSFunction() || function.IsFunctionTemplateInfo());
@@ -1075,14 +1081,18 @@ void ApiCallbackExitFrame::set_target(HeapObject function) const {
 Handle<JSFunction> ApiCallbackExitFrame::GetFunction() const {
   HeapObject maybe_function = target();
   if (maybe_function.IsJSFunction()) {
-    return Handle<JSFunction>(
-        reinterpret_cast<Address*>(target_slot().address()));
+    return Handle<JSFunction>(target_slot().location());
   }
   DCHECK(maybe_function.IsFunctionTemplateInfo());
   Handle<FunctionTemplateInfo> function_template_info(
       FunctionTemplateInfo::cast(maybe_function), isolate());
+
+  // Instantiate function for the correct context.
+  DCHECK((*context_slot()).IsNativeContext());
+  Handle<NativeContext> native_context(context_slot().location());
+
   Handle<JSFunction> function =
-      ApiNatives::InstantiateFunction(isolate(), isolate()->native_context(),
+      ApiNatives::InstantiateFunction(isolate(), native_context,
                                       function_template_info)
           .ToHandleChecked();
 

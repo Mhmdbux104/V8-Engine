@@ -870,6 +870,8 @@ class ApiCallbackExitFrame : public ExitFrame {
  public:
   Type type() const override { return API_CALLBACK_EXIT; }
 
+  Object context() const override;
+
   // ApiCallbackExitFrame might contain either FunctionTemplateInfo or
   // JSFunction in the function slot.
   HeapObject target() const;
@@ -905,6 +907,7 @@ class ApiCallbackExitFrame : public ExitFrame {
 
   inline FullObjectSlot receiver_slot() const;
   inline FullObjectSlot argc_slot() const;
+  inline FullObjectSlot context_slot() const;
   inline FullObjectSlot target_slot() const;
   inline FullObjectSlot new_target_slot() const;
 
