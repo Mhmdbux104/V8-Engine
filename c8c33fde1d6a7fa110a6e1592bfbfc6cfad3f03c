@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28fd9702_ed09d23f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-05T16:57:45Z",
+      "side": 1,
+      "message": "@clemensb@chromium.org: PTAL. Could you also verify if my understanding of the memory operations (e.g. `memory_offset \u003d (offset_immediate + i32 index value from stack)`) is reasonable? I\u0027m not very familiar with linear wasm. 😊",
+      "revId": "c8c33fde1d6a7fa110a6e1592bfbfc6cfad3f03c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39050866_664f3e57",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-05T16:57:45Z",
+      "side": 1,
+      "message": "@sam.parker@arm.com: You could add a `|| (true)` here to always generate this and set the offset to 0 / some small value to reduce the chance of still hitting out of bounds accesses.\n\nIn general we do not want to eliminate them completely as they should also be fuzzed.\nAs highlighted in the commit message, there are still many out of bounds accesses but they should be caused by atomic operations which don\u0027t run through this code.\nI\u0027ll try to adapt that tomorrow or in the following days, if I find the time for it.",
+      "revId": "c8c33fde1d6a7fa110a6e1592bfbfc6cfad3f03c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
