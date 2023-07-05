@@ -1,0 +1,70 @@
+// Copyright 2023 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef V8_ZONE_INTRUSIVE_SET_H_
+#define V8_ZONE_INTRUSIVE_SET_H_
+
+#include <iterator>
+#include <limits>
+#include <type_traits>
+
+#include "src/zone/zone-containers.h"
+
+namespace v8 {
+namespace internal {
+
+class IntrusiveSetIndex {
+ private:
+  template <class T, class GetIntrusiveSetIndex>
+  friend class IntrusiveSet;
+  static constexpr size_t kNotInSet = std::numeric_limits<size_t>::max();
+
+  size_t value = kNotInSet;
+};
+
+// A set of pointer-like values (`T`) that point to memory containing the
+// position inside of the set (`IntrusiveSetIndex`), to allow for O(1) insertion
+// and removal without using a hash table. In particular, all copies of a `T`
+// value should point to the same `IntrusiveSetIndex` instance.
+// `GetIntrusiveSetIndex` has to be a functor that produces `IntrusiveSetIndex&`
+// given a `T`.
+template <class T, class GetIntrusiveSetIndex>
+class IntrusiveSet final {
+ public:
+  explicit IntrusiveSet(Zone* zone, GetIntrusiveSetIndex index_functor = {})
+      : elements_(zone), index_functor_(index_functor) {
+    static_assert(std::is_same_v<decltype(index_functor(std::declval<T>())),
+                                 IntrusiveSetIndex&>);
+  }
+
+  bool Contains(T x) { return Index(x) != IntrusiveSetIndex::kNotInSet; }
+  void Add(T x) {
+    DCHECK(!Contains(x));
+    Index(x) = elements_.size();
+    elements_.push_back(std::move(x));
+  }
+  void Remove(T x) {
+    DCHECK(Contains(x));
+    size_t& index = Index(x);
+    DCHECK_EQ(x, elements_[index]);
+    Index(elements_.back()) = index;
+    elements_[index] = std::move(elements_.back());
+    index = IntrusiveSetIndex::kNotInSet;
+    elements_.pop_back();
+  }
+
+  auto begin() const { return elements_.begin(); }
+  auto end() const { return elements_.end(); }
+
+ private:
+  ZoneVector<T> elements_;
+  GetIntrusiveSetIndex index_functor_;
+
+  size_t& Index(T x) { return index_functor_(x).value; }
+};
+
+}  // namespace internal
+}  // namespace v8
+
+#endif  // V8_ZONE_INTRUSIVE_SET_H_
