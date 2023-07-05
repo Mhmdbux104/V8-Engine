@@ -33,6 +33,23 @@
       "message": "Andreas, PTAL as well.",
       "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00e99868_df8a3329",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2023-07-05T16:15:20Z",
+      "side": 1,
+      "message": "Sorry Manos, I didn\u0027t manage to review this CL before my long weekend. I hope it\u0027s okay if Matthias reviews the CL.",
+      "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
