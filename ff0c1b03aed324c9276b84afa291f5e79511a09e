@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1828f97e_26752135",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-05T14:15:33Z",
+      "side": 1,
+      "message": "I added a mechanical renaming from mark compact to mark sweep and a backward compatible minor_mc flag.\nptal",
+      "revId": "ff0c1b03aed324c9276b84afa291f5e79511a09e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
