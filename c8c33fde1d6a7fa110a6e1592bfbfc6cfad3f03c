@@ -33,6 +33,24 @@
       "message": "@sam.parker@arm.com: You could add a `|| (true)` here to always generate this and set the offset to 0 / some small value to reduce the chance of still hitting out of bounds accesses.\n\nIn general we do not want to eliminate them completely as they should also be fuzzed.\nAs highlighted in the commit message, there are still many out of bounds accesses but they should be caused by atomic operations which don\u0027t run through this code.\nI\u0027ll try to adapt that tomorrow or in the following days, if I find the time for it.",
       "revId": "c8c33fde1d6a7fa110a6e1592bfbfc6cfad3f03c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95778d7a_84c3df80",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-05T17:05:15Z",
+      "side": 1,
+      "message": "Hm, this change will make us generate a very specific code pattern for most memory operations. There is a good chance that this will actually hide problems in code generation. For example, many Liftoff bugs require a very specific register state, and always executing `memory.size, i32.const, i32.mul, i32.const, i32.sub, i32.rem_s` before the memory operation will rule out many otherwise possible register states.",
+      "parentUuid": "39050866_664f3e57",
+      "revId": "c8c33fde1d6a7fa110a6e1592bfbfc6cfad3f03c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
