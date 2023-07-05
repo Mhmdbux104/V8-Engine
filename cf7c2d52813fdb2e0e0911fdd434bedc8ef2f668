@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5cfc34_82352788",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2023-07-05T10:45:44Z",
+      "side": 1,
+      "message": "It\u0027s a bit unfortunate that a `v8::WeakCallbackInfo\u003cT\u003e` requires us to pass a `T*` to the `SetWeak` call so we reinterpretcast it back and forth.",
+      "range": {
+        "startLine": 228,
+        "startChar": 33,
+        "endLine": 228,
+        "endChar": 60
+      },
+      "revId": "cf7c2d52813fdb2e0e0911fdd434bedc8ef2f668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
