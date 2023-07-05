@@ -50,6 +50,98 @@
       "message": "I hope you get well soon. I\u0027ll be OOO starting next week until July 24th. I\u0027ll work on your comments when I am back. Thanks!",
       "revId": "5ac0d9ddc2127f7a70c4a1efd1fcf797a3d3a149",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f1a1f4_df4fe4e3",
+        "filename": "src/builtins/set-symmetric-difference.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-07-05T08:14:32Z",
+      "side": 1,
+      "message": "future discussion: I guess we can flip the order we want to iterate over for the fast case (aka, we probably only want to iterate over the smaller of the two if possible)",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 73
+      },
+      "revId": "5ac0d9ddc2127f7a70c4a1efd1fcf797a3d3a149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "263b9fe7_5d2d119f",
+        "filename": "src/builtins/set-symmetric-difference.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-07-05T08:14:32Z",
+      "side": 1,
+      "message": "future discussion: I now wonder whether this isn\u0027t better implemented in C++.\nThis currently still allocates an iterator object, while this could all be avoided in the runtime. (and it looks like in the shrinking case you\u0027d have a runtime call anyway at the moment)",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 9
+      },
+      "revId": "5ac0d9ddc2127f7a70c4a1efd1fcf797a3d3a149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fde08d0_76802845",
+        "filename": "src/builtins/set-symmetric-difference.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-07-05T08:14:32Z",
+      "side": 1,
+      "message": "side-nit: this operation might be nice to propagate back to the spec to the make it a cleaner.",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 39
+      },
+      "revId": "5ac0d9ddc2127f7a70c4a1efd1fcf797a3d3a149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95567058_b3fca790",
+        "filename": "src/builtins/set-symmetric-difference.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2023-07-05T08:14:32Z",
+      "side": 1,
+      "message": "I think this step can be omited for the fast path (and turned into a dcheck)\n\n`resultSetData` is a copy of `table` and neither the `otherMap` or `otherSet` are modified during iteration.\n\n(I hope I\u0027m holding this the right way :P)",
+      "range": {
+        "startLine": 119,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 29
+      },
+      "revId": "5ac0d9ddc2127f7a70c4a1efd1fcf797a3d3a149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
