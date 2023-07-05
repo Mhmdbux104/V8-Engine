@@ -33,6 +33,63 @@
       "message": "friendly ping",
       "revId": "d005064d573aebf7d4f081ea67b08a01c1f82a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1db79e6_3dc8d7ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-05T17:36:57Z",
+      "side": 1,
+      "message": "Code lgtm but just want to get confirmation that this is a normative change that was accepted.",
+      "revId": "d005064d573aebf7d4f081ea67b08a01c1f82a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb99d7c7_5c076912",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1522,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-05T17:36:57Z",
+      "side": 1,
+      "message": "Style nit: this isn\u0027t the easiest to read. Maybe a `switch`? Could also just loop over a `std::array` is performance doesn\u0027t matter, I guess.",
+      "revId": "d005064d573aebf7d4f081ea67b08a01c1f82a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae8fc2b0_168b7127",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2023-07-05T17:36:57Z",
+      "side": 1,
+      "message": "Naming nit: since this is already in `class Intl`, how about just `RoundingMode`?",
+      "range": {
+        "startLine": 169,
+        "startChar": 13,
+        "endLine": 169,
+        "endChar": 29
+      },
+      "revId": "d005064d573aebf7d4f081ea67b08a01c1f82a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
