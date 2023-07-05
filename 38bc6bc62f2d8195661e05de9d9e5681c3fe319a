@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "225b8548_0f9636c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-05T12:33:42Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "38bc6bc62f2d8195661e05de9d9e5681c3fe319a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c762733_f845a523",
+        "filename": "test/mjsunit/wasm/stringrefs-regressions.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-05T12:33:42Z",
+      "side": 1,
+      "message": "This whole block was just wrapped in a function and indented. The part below (lines 101-145) is new.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 5
+      },
+      "revId": "38bc6bc62f2d8195661e05de9d9e5681c3fe319a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
