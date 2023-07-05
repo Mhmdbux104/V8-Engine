@@ -430,8 +430,9 @@ class TurboshaftGraphBuildingInterface {
 
   void AtomicFence(FullDecoder* decoder) { Bailout(decoder); }
 
-  void MemoryInit(FullDecoder* decoder, const MemoryInitImmediate& imm,
-                  const Value& dst, const Value& src, const Value& size) {
+  void MemoryInit(FullDecoder* decoder, const WasmMemory* memory,
+                  const MemoryInitImmediate& imm, const Value& dst,
+                  const Value& src, const Value& size) {
     Bailout(decoder);
   }
 
