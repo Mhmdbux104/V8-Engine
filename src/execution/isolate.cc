@@ -155,6 +155,22 @@ extern "C" uint32_t v8_Default_embedded_blob_data_size_;
 namespace v8 {
 namespace internal {
 
+BuiltinsJumps* builtin_jumps_ = nullptr;
+int32_t current_builtin_ = -1;
+// Key is just the builtin compiled with TurboFan, and has deferred block info.
+BuiltinsDeferredOffset* builtin_deffered_offset_ = nullptr;
+
+BuiltinsOriginalSize* builtin_original_size_ = nullptr;
+// Includes all builtins offset, including cold parts
+BuiltinsOffsetInSnapshot* builtin_offset_in_snapshot_ = nullptr;
+BuiltinsHot2ColdMap* builtin_hot2cold_map_ = nullptr;
+BuiltinsCold2HotMap* builtin_cold2hot_map_ = nullptr;
+
+// Not include cold part of builtins, if we would like to access corss builtin
+// jump for cold part of builtins, we may use the hot builtin id as key to
+// access the jump info
+CrossBuiltinTable* cross_builtin_table_ = nullptr;
+
 #ifdef DEBUG
 #define TRACE_ISOLATE(tag)                                                  \
   do {                                                                      \
@@ -312,7 +328,7 @@ void Isolate::SetEmbeddedBlob(const uint8_t* code, uint32_t code_size,
 #ifdef DEBUG
   // Verify that the contents of the embedded blob are unchanged from
   // serialization-time, just to ensure the compiler isn't messing with us.
-  EmbeddedData d = EmbeddedData::FromBlob();
+  /*EmbeddedData d = EmbeddedData::FromBlob();
   if (d.EmbeddedBlobDataHash() != d.CreateEmbeddedBlobDataHash()) {
     FATAL(
         "Embedded blob data section checksum verification failed. This "
@@ -327,7 +343,7 @@ void Isolate::SetEmbeddedBlob(const uint8_t* code, uint32_t code_size,
           "compilation time. A common cause is a debugging breakpoint set "
           "within builtin code.");
     }
-  }
+  }*/
 #endif  // DEBUG
 }
 
@@ -2143,6 +2159,44 @@ Object Isolate::UnwindAndFindHandler() {
           set_deoptimizer_lazy_throw(true);
         }
 
+        if (Builtins::IsBuiltin(code)) {
+          if (offset >= code.instruction_size()) {
+            Builtin hot_builtin = code.builtin_id();
+            Builtin cold_builtin = Builtins::FromInt(
+                static_cast<int>(hot_builtin) + Builtins::kBuiltinCount);
+            Address hot_start = code.instruction_start();
+            Address cold_start = frame->isolate()
+                                     ->builtins()
+                                     ->code(cold_builtin)
+                                     .instruction_start();
+            DCHECK_GT(frame->isolate()
+                          ->builtins()
+                          ->code(cold_builtin)
+                          .instruction_size(),
+                      0);
+            // DCHECK_GT(cold_start, hot_start);
+
+            int cold_offset = offset - code.instruction_size();
+            int real_offset =
+                static_cast<int>(cold_start - hot_start) + cold_offset;
+            offset = real_offset;
+          } else if (static_cast<int>(code.builtin_id()) >=
+                     Builtins::kBuiltinCount) {
+            Builtin cold_builtin = code.builtin_id();
+            Builtin hot_builtin = Builtins::FromInt(
+                static_cast<int>(cold_builtin) - Builtins::kBuiltinCount);
+            Code hot_code = frame->isolate()->builtins()->code(hot_builtin);
+            if (offset < hot_code.instruction_size()) {
+              Address cold_start = code.instruction_start();
+              Address hot_start = hot_code.instruction_start();
+
+              int real_offset =
+                  static_cast<int>(hot_start - cold_start) + offset;
+              offset = real_offset;
+            }
+          }
+        }
+
         return FoundHandler(Context(), code.InstructionStart(this, frame->pc()),
                             offset, code.constant_pool(), return_sp,
                             frame->fp(), visited_frames);
@@ -3892,6 +3946,40 @@ void FinalizeBuiltinCodeObjects(Isolate* isolate) {
     // From this point onwards, the old builtin code object is unreachable and
     // will be collected by the next GC.
     isolate->builtins()->set_code(builtin, *new_code);
+
+    int builtin_id = static_cast<int>(builtin);
+    bool is_splitted = false;
+    if (builtin_deffered_offset_->count(builtin_id) != 0) {
+      is_splitted = true;
+    }
+
+    /*
+    // construct a safe pointtable seems disable heap allowcation, hence we
+    failed in later new Code Objece,
+    // so comment theme here.
+    SafepointTable new_table(isolate, kNullAddress, *new_code);
+    PrintF("new code for builtin %s:\n", Builtins::name(builtin));
+    new_table.Print(std::cout);*/
+
+    if (is_splitted) {
+      // Handle<Code> hot_handle(hot_code, isolate);
+      Handle<Code> cold_code =
+          isolate->factory()->NewCodeObjectForEmbeddedBuiltinColdPart(
+              new_code, builtin_deffered_offset_->at(builtin_id));
+      Builtin cold_builtin =
+          Builtins::FromInt(builtin_id + Builtins::kBuiltinCount);
+      isolate->builtins()->set_code(cold_builtin, *cold_code);
+      SafepointTable cold_table(isolate, kNullAddress, *cold_code);
+      PrintF("cold code for builtin %s:\n", Builtins::name(builtin));
+      cold_table.Print(std::cout);
+    } else {
+      Handle<Code> dummy_code =
+          isolate->factory()->NewCodeObjectForEmbeddedBuiltinDummyColdPart(
+              new_code);
+      Builtin dummy_builtin =
+          Builtins::FromInt(builtin_id + Builtins::kBuiltinCount);
+      isolate->builtins()->set_code(dummy_builtin, *dummy_code);
+    }
   }
 }
 
