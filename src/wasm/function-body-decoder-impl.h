@@ -2870,7 +2870,7 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
     size_t num_memories = this->module_->memories.size();
     // The memory index was validated before.
     V8_ASSUME(mem_index < num_memories);
-    return this->module_->memories.data() + mem_index;
+    return &this->module_->memories[mem_index];
   }
 
   V8_INLINE ValueType MemoryIndexType(const WasmMemory* memory) {
