@@ -2868,9 +2868,13 @@ void MacroAssembler::CmpInstanceTypeRange(Register map,
 }
 
 void MacroAssembler::TestCodeIsMarkedForDeoptimization(Register code) {
+  const int kByte3Offset = 3 * kByteSize;
+  const int kByte3Bits = kByte3Offset * 8;
+  static_assert(V8_TARGET_LITTLE_ENDIAN == 1);
   static_assert(FIELD_SIZE(Code::kFlagsOffset) * kBitsPerByte == 32);
-  testl(FieldOperand(code, Code::kFlagsOffset),
-        Immediate(1 << Code::kMarkedForDeoptimizationBit));
+  static_assert(Code::kMarkedForDeoptimizationBit > kByte3Bits);
+  testb(FieldOperand(code, Code::kFlagsOffset + kByte3Offset),
+        Immediate(1 << (Code::kMarkedForDeoptimizationBit - kByte3Bits)));
 }
 
 void MacroAssembler::TestCodeIsTurbofanned(Register code) {
