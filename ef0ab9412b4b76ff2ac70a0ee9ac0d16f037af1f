@@ -22,6 +22,30 @@
       },
       "revId": "ef0ab9412b4b76ff2ac70a0ee9ac0d16f037af1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef590364_270be82e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2766,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-07-05T14:39:35Z",
+      "side": 1,
+      "message": "You have a point! Done!",
+      "parentUuid": "b63215e2_039ff0a4",
+      "range": {
+        "startLine": 2766,
+        "startChar": 15,
+        "endLine": 2766,
+        "endChar": 69
+      },
+      "revId": "ef0ab9412b4b76ff2ac70a0ee9ac0d16f037af1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
