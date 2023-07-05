@@ -2286,6 +2286,7 @@ filegroup(
         "src/zone/accounting-allocator.cc",
         "src/zone/accounting-allocator.h",
         "src/zone/compressed-zone-ptr.h",
+        "src/zone/intrusive-set.h",
         "src/zone/type-stats.cc",
         "src/zone/type-stats.h",
         "src/zone/zone.cc",
