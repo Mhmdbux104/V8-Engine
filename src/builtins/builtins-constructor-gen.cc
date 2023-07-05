@@ -246,21 +246,15 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
     BIND(&done);
   }
 
-  static_assert(JSFunction::kSizeWithoutPrototype ==
-                (V8_CODE_POINTER_SANDBOXING_BOOL ? 8 : 7) * kTaggedSize);
+  static_assert(JSFunction::kSizeWithoutPrototype == 7 * kTaggedSize);
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kFeedbackCellOffset,
                                  feedback_cell);
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kSharedFunctionInfoOffset,
                                  shared_function_info);
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kContextOffset, context);
   TNode<Code> lazy_builtin = HeapConstant(BUILTIN_CODE(isolate(), CompileLazy));
-  StoreObjectFieldNoWriteBarrier(result, JSFunction::kCodeOffset, lazy_builtin);
-#ifdef V8_CODE_POINTER_SANDBOXING
-  TNode<CodePointerHandleT> handle = LoadObjectField<CodePointerHandleT>(
-      lazy_builtin, Code::kInstructionStartOffset);
-  StoreObjectFieldNoWriteBarrier(
-      result, JSFunction::kCachedCodePointerTableEntryOffset, handle);
-#endif
+  StoreCodeObjectFieldNoWriteBarrier(result, JSFunction::kCodeOffset,
+                                     lazy_builtin);
   Return(result);
 }
 

@@ -1125,14 +1125,28 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                     TNode<RawPtrT> pointer,
                                     ExternalPointerTag tag);
 
-  // Load a code pointer from an object.
-  TNode<RawPtrT> LoadCodePointerFromObject(TNode<HeapObject> object,
-                                           int offset) {
-    return LoadCodePointerFromObject(object, IntPtrConstant(offset));
+  // Load a code entrypoint pointer from an object.
+  // When the sandbox is enabled, this will load the entrypoint pointer from the
+  // code pointer table entry.
+  TNode<RawPtrT> LoadCodeEntrypointFromObject(TNode<HeapObject> object,
+                                              int offset) {
+    return LoadCodeEntrypointFromObject(object, IntPtrConstant(offset));
   }
+  TNode<RawPtrT> LoadCodeEntrypointFromObject(TNode<HeapObject> object,
+                                              TNode<IntPtrT> offset);
 
-  TNode<RawPtrT> LoadCodePointerFromObject(TNode<HeapObject> object,
-                                           TNode<IntPtrT> offset);
+  // Load a pointer to a Code object from an object.
+  // When the sandbox is enabled, this will load the Code object pointer from
+  // the code pointer table entry.
+  TNode<Code> LoadCodeObjectPointerFromObject(TNode<HeapObject> object,
+                                              int offset);
+
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // Helper function to load a CodePointerHandle from an object and compute the
+  // offset into the code pointer table from it.
+  TNode<UintPtrT> ComputeCodePointerTableEntryOffset(
+      TNode<HeapObject> object, TNode<IntPtrT> field_offset);
+#endif
 
   TNode<RawPtrT> LoadForeignForeignAddressPtr(TNode<Foreign> object) {
     return LoadExternalPointerFromObject(object, Foreign::kForeignAddressOffset,
@@ -1708,6 +1722,15 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                         TNode<Object> value);
   void StoreObjectField(TNode<HeapObject> object, TNode<IntPtrT> offset,
                         TNode<Object> value);
+
+  // Store a pointer to a code object. When the sandbox is enabled, this will
+  // store a handle to an entry in the code pointer table. Otherwise, this is
+  // equivalent to StoreObjectField.
+  void StoreCodeObjectField(TNode<HeapObject> object, int offset,
+                            TNode<Code> value);
+  void StoreCodeObjectFieldNoWriteBarrier(TNode<HeapObject> object, int offset,
+                                          TNode<Code> code);
+
   template <class T>
   void StoreObjectFieldNoWriteBarrier(TNode<HeapObject> object,
                                       TNode<IntPtrT> offset, TNode<T> value) {
