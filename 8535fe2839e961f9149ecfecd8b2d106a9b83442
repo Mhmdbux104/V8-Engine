@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f08b86f_0069421f",
+        "filename": "include/v8-callbacks.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-05T14:43:00Z",
+      "side": 0,
+      "message": "This is an API change. I think easiest is just introducing `kGCTypeMinorMarkSweep \u003d kGCTypeMinorMarkCompact`.",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 25
+      },
+      "revId": "8535fe2839e961f9149ecfecd8b2d106a9b83442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
