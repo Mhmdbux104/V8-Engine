@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f787754c_99913c2e",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-05T12:21:46Z",
+      "side": 1,
+      "message": "Yes, I thought that this would handle it: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/instruction.h;l\u003d1848;drc\u003d3c2714d57370a05ea5ce99d79d92bf4980bb5d39",
+      "parentUuid": "84be7c52_455a26da",
+      "range": {
+        "startLine": 310,
+        "startChar": 37,
+        "endLine": 310,
+        "endChar": 51
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7962924e_686b75c1",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 20
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-05T09:00:09Z",
       "side": 1,
       "message": "fan",
+      "range": {
+        "startLine": 1125,
+        "startChar": 13,
+        "endLine": 1125,
+        "endChar": 18
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67d28d7_d504af8c",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-05T12:21:46Z",
+      "side": 1,
+      "message": "Done, and it\u0027s even weirder that we don\u0027t even use this argument.",
+      "parentUuid": "7962924e_686b75c1",
       "range": {
         "startLine": 1125,
         "startChar": 13,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5b2d488_2c20e984",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1144,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-05T12:21:46Z",
+      "side": 1,
+      "message": "Well, you could pass `false` in the cases where we don\u0027t want implicit conversion, `TurboshaftAdapter::AllowsImplicitWord64ToWord32Truncation` is just the default.",
+      "parentUuid": "4ee30639_b6102ca2",
+      "range": {
+        "startLine": 1122,
+        "startChar": 0,
+        "endLine": 1144,
+        "endChar": 1
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "708211c1_82891e64",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 20
@@ -83,6 +155,30 @@
       "writtenOn": "2023-07-05T09:00:09Z",
       "side": 1,
       "message": "Why do you need this Turboshaft+Node* overload? I don\u0027t quite see where this function could be called. (there are a few other similar functions later in this file)",
+      "range": {
+        "startLine": 1348,
+        "startChar": 0,
+        "endLine": 1351,
+        "endChar": 1
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a90ce915_b4ea7972",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-05T12:21:46Z",
+      "side": 1,
+      "message": "E.g. `VisitWord64Shr` is still not ported and even for the `TurboshaftAdapter` instantiation calls `VisitWord64Shift` with a `Node*`.",
+      "parentUuid": "708211c1_82891e64",
       "range": {
         "startLine": 1348,
         "startChar": 0,
@@ -139,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08ea9e4a_89dcb2c2",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3665,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-05T12:21:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2440376d_5df0e0bc",
+      "range": {
+        "startLine": 3664,
+        "startChar": 2,
+        "endLine": 3665,
+        "endChar": 67
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c795dc7d_5651880c",
@@ -152,6 +272,30 @@
       "writtenOn": "2023-07-05T09:00:09Z",
       "side": 1,
       "message": "I don\u0027t understand this comment :x",
+      "range": {
+        "startLine": 503,
+        "startChar": 17,
+        "endLine": 504,
+        "endChar": 55
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b2e21f_b12e9dc6",
+        "filename": "src/compiler/turboshaft/operation-matching.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-05T12:21:46Z",
+      "side": 1,
+      "message": "I think my idea was that we don\u0027t need to check `left` for sub, because it has already matched a `ScaledIndex` so it cannot have a left hand side that would match `(B - D)`. I\u0027ll just remove the comment.",
+      "parentUuid": "c795dc7d_5651880c",
       "range": {
         "startLine": 503,
         "startChar": 17,
@@ -187,6 +331,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c952fbe_9d702cda",
+        "filename": "src/compiler/turboshaft/operation-matching.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-05T12:21:46Z",
+      "side": 1,
+      "message": "I don\u0027t know. I think it\u0027s more common to have scale with index on the left hand side, but we can for sure consider adding more cases here when we encounter them in actual graphs.",
+      "parentUuid": "1a7bd04f_4c64f785",
+      "range": {
+        "startLine": 493,
+        "startChar": 8,
+        "endLine": 542,
+        "endChar": 9
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4a35fec_e1a6bc0e",
         "filename": "src/compiler/turboshaft/operation-matching.h",
         "patchSetId": 20
@@ -198,6 +366,30 @@
       "writtenOn": "2023-07-05T09:00:09Z",
       "side": 1,
       "message": "nit: missing braces",
+      "range": {
+        "startLine": 544,
+        "startChar": 69,
+        "endLine": 545,
+        "endChar": 23
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "427871c0_2b40df8a",
+        "filename": "src/compiler/turboshaft/operation-matching.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-05T12:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4a35fec_e1a6bc0e",
       "range": {
         "startLine": 544,
         "startChar": 69,
@@ -231,6 +423,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c4df286_3e0942ca",
+        "filename": "src/compiler/turboshaft/operation-matching.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-05T12:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb671af3_630a0d08",
+      "range": {
+        "startLine": 547,
+        "startChar": 31,
+        "endLine": 547,
+        "endChar": 41
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d763d639_166ecbb4",
@@ -244,6 +460,30 @@
       "writtenOn": "2023-07-05T09:00:09Z",
       "side": 1,
       "message": "Could be nice to merge these 2 ifs in order to reduce a bit the nesting.",
+      "range": {
+        "startLine": 547,
+        "startChar": 8,
+        "endLine": 551,
+        "endChar": 47
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b5bf6d5_005a41b5",
+        "filename": "src/compiler/turboshaft/operation-matching.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-05T12:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d763d639_166ecbb4",
       "range": {
         "startLine": 547,
         "startChar": 8,

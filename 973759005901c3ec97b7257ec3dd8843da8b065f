@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60b91fc0_b2b28695",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-05T12:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2eac54e_252d37ce",
+      "range": {
+        "startLine": 466,
+        "startChar": 4,
+        "endLine": 466,
+        "endChar": 12
+      },
+      "revId": "973759005901c3ec97b7257ec3dd8843da8b065f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1b480c9_5b1018bb",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-05T09:00:09Z",
       "side": 1,
       "message": "Isn\u0027t that a bit wrong? If the `negated` bit of the DeoptimizeIf is true, then it\u0027s a DeoptimizeUnless rather than DeoptimizeIf.",
+      "range": {
+        "startLine": 670,
+        "startChar": 4,
+        "endLine": 671,
+        "endChar": 55
+      },
+      "revId": "973759005901c3ec97b7257ec3dd8843da8b065f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "257058be_c160f12e",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-05T12:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1b480c9_5b1018bb",
       "range": {
         "startLine": 670,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e0dd1ff_1e1eab16",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-05T12:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f173d37_7fe69ea3",
+      "range": {
+        "startLine": 818,
+        "startChar": 11,
+        "endLine": 818,
+        "endChar": 58
+      },
+      "revId": "973759005901c3ec97b7257ec3dd8843da8b065f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "838c6bea_968b16a6",
@@ -87,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0048ac9d_6d8601b6",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4275,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-05T12:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "838c6bea_968b16a6",
+      "revId": "973759005901c3ec97b7257ec3dd8843da8b065f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "898f14c7_19739881",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-07-05T09:00:09Z",
       "side": 1,
       "message": "Do you need this? Looks to me that GetImmediateIntegerValue should work for Turboshaft",
+      "range": {
+        "startLine": 178,
+        "startChar": 2,
+        "endLine": 178,
+        "endChar": 76
+      },
+      "revId": "973759005901c3ec97b7257ec3dd8843da8b065f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c057e4ea_78824c4b",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-05T12:21:46Z",
+      "side": 1,
+      "message": "Yes that\u0027s still required. The problem is that for turboshaft this has the signature `int32_t GetImmediateIntegerValue(turboshaft::OpIndex)`, but there are still places in parts of the selector that are not ported for turboshaft that call the function with `Node*`.",
+      "parentUuid": "898f14c7_19739881",
       "range": {
         "startLine": 178,
         "startChar": 2,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61ae6f58_98c0d6a4",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-05T12:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60dcce9a_025da762",
+      "range": {
+        "startLine": 336,
+        "startChar": 8,
+        "endLine": 336,
+        "endChar": 14
+      },
+      "revId": "973759005901c3ec97b7257ec3dd8843da8b065f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5de7a4c_ac5af80e",
@@ -146,6 +284,30 @@
       "writtenOn": "2023-07-05T09:00:09Z",
       "side": 1,
       "message": "left-over?",
+      "range": {
+        "startLine": 539,
+        "startChar": 4,
+        "endLine": 557,
+        "endChar": 8
+      },
+      "revId": "973759005901c3ec97b7257ec3dd8843da8b065f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f31c18b_e75af17f",
+        "filename": "src/compiler/node-matchers.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-05T12:21:46Z",
+      "side": 1,
+      "message": "Yeah, tried to make this complete but kept failing with more and more opcodes. Kept it for documentation for now, but removed it.",
+      "parentUuid": "b5de7a4c_ac5af80e",
       "range": {
         "startLine": 539,
         "startChar": 4,
@@ -179,6 +341,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4b8171e_7bc02e09",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4185,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-05T12:21:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b25fe5a5_ac7e8b1d",
+      "range": {
+        "startLine": 4183,
+        "startChar": 15,
+        "endLine": 4185,
+        "endChar": 53
+      },
+      "revId": "973759005901c3ec97b7257ec3dd8843da8b065f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f86aa7fc_2bcc9c24",
@@ -192,6 +378,30 @@
       "writtenOn": "2023-07-05T09:00:09Z",
       "side": 1,
       "message": "I find the `for` loop a bit confusing. What about a lambda that you\u0027d call a first time with `(left, right)` and a second time with `(right, left)`?",
+      "range": {
+        "startLine": 632,
+        "startChar": 10,
+        "endLine": 646,
+        "endChar": 11
+      },
+      "revId": "973759005901c3ec97b7257ec3dd8843da8b065f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e41b3c3_e451638c",
+        "filename": "src/compiler/turboshaft/operation-matching.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-05T12:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f86aa7fc_2bcc9c24",
       "range": {
         "startLine": 632,
         "startChar": 10,
