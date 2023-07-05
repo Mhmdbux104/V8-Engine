@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b63215e2_039ff0a4",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2766,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-05T14:07:34Z",
+      "side": 1,
+      "message": "could this generate method be shared in `src/builtins/builtins-internal-gen.cc`? It looks the same for all the archs",
+      "range": {
+        "startLine": 2766,
+        "startChar": 15,
+        "endLine": 2766,
+        "endChar": 69
+      },
+      "revId": "ef0ab9412b4b76ff2ac70a0ee9ac0d16f037af1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
