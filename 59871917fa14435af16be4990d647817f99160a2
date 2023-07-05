@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84be7c52_455a26da",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T09:00:09Z",
+      "side": 1,
+      "message": "The previous code was generating 32-bit Constant for Int32Constant nodes and 64-bit Constant for Int64Constant nodes, and you now always generate 64-bit Constant. Does this have any impact later on?",
+      "range": {
+        "startLine": 310,
+        "startChar": 37,
+        "endLine": 310,
+        "endChar": 51
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7962924e_686b75c1",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T09:00:09Z",
+      "side": 1,
+      "message": "fan",
+      "range": {
+        "startLine": 1125,
+        "startChar": 13,
+        "endLine": 1125,
+        "endChar": 18
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ee30639_b6102ca2",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1144,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T09:00:09Z",
+      "side": 1,
+      "message": "I don\u0027t think that you need allow_implicit_int64_truncation in these functions, since you have a Turbofan-specific function and a Turboshaft-specific function. (\u003d\u003d\u003e you don\u0027t use it in the TF version, and it\u0027s always true in the TS version)",
+      "range": {
+        "startLine": 1122,
+        "startChar": 0,
+        "endLine": 1144,
+        "endChar": 1
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "708211c1_82891e64",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T09:00:09Z",
+      "side": 1,
+      "message": "Why do you need this Turboshaft+Node* overload? I don\u0027t quite see where this function could be called. (there are a few other similar functions later in this file)",
+      "range": {
+        "startLine": 1348,
+        "startChar": 0,
+        "endLine": 1351,
+        "endChar": 1
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a3dc4a_156e733a",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2855,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T09:00:09Z",
+      "side": 1,
+      "message": "It\u0027s a bit sad to use input_at(0)/input_at(1) with Turboshaft. Once we get rid of the Turbofan part, we should probably go over all of the input_at at remove most of them :)",
+      "range": {
+        "startLine": 2854,
+        "startChar": 2,
+        "endLine": 2855,
+        "endChar": 51
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2440376d_5df0e0bc",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3665,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T09:00:09Z",
+      "side": 1,
+      "message": "Note that in addition of being a hack, it\u0027s incomplete: projections don\u0027t have to be scheduled in the same block as the operation.",
+      "range": {
+        "startLine": 3664,
+        "startChar": 2,
+        "endLine": 3665,
+        "endChar": 67
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c795dc7d_5651880c",
+        "filename": "src/compiler/turboshaft/operation-matching.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T09:00:09Z",
+      "side": 1,
+      "message": "I don\u0027t understand this comment :x",
+      "range": {
+        "startLine": 503,
+        "startChar": 17,
+        "endLine": 504,
+        "endChar": 55
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a7bd04f_4c64f785",
+        "filename": "src/compiler/turboshaft/operation-matching.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T09:00:09Z",
+      "side": 1,
+      "message": "Would it make sense to repeat this a second time with \"left\" and \"right\" swapped?",
+      "range": {
+        "startLine": 493,
+        "startChar": 8,
+        "endLine": 542,
+        "endChar": 9
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a35fec_e1a6bc0e",
+        "filename": "src/compiler/turboshaft/operation-matching.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T09:00:09Z",
+      "side": 1,
+      "message": "nit: missing braces",
+      "range": {
+        "startLine": 544,
+        "startChar": 69,
+        "endLine": 545,
+        "endChar": 23
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb671af3_630a0d08",
+        "filename": "src/compiler/turboshaft/operation-matching.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T09:00:09Z",
+      "side": 1,
+      "message": "Could you call this \"left_add\" rather than \"left_binop\"? (it makes it a bit easier to follow the code below I think)",
+      "range": {
+        "startLine": 547,
+        "startChar": 31,
+        "endLine": 547,
+        "endChar": 41
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d763d639_166ecbb4",
+        "filename": "src/compiler/turboshaft/operation-matching.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T09:00:09Z",
+      "side": 1,
+      "message": "Could be nice to merge these 2 ifs in order to reduce a bit the nesting.",
+      "range": {
+        "startLine": 547,
+        "startChar": 8,
+        "endLine": 551,
+        "endChar": 47
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

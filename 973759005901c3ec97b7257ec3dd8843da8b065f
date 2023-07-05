@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2eac54e_252d37ce",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T09:00:09Z",
+      "side": 1,
+      "message": "not needed I think?",
+      "range": {
+        "startLine": 466,
+        "startChar": 4,
+        "endLine": 466,
+        "endChar": 12
+      },
+      "revId": "973759005901c3ec97b7257ec3dd8843da8b065f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1b480c9_5b1018bb",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T09:00:09Z",
+      "side": 1,
+      "message": "Isn\u0027t that a bit wrong? If the `negated` bit of the DeoptimizeIf is true, then it\u0027s a DeoptimizeUnless rather than DeoptimizeIf.",
+      "range": {
+        "startLine": 670,
+        "startChar": 4,
+        "endLine": 671,
+        "endChar": 55
+      },
+      "revId": "973759005901c3ec97b7257ec3dd8843da8b065f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f173d37_7fe69ea3",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T09:00:09Z",
+      "side": 1,
+      "message": "I think that you also need to check that the Kind of the ConstantOp is kWord32 or kWord64",
+      "range": {
+        "startLine": 818,
+        "startChar": 11,
+        "endLine": 818,
+        "endChar": 58
+      },
+      "revId": "973759005901c3ec97b7257ec3dd8843da8b065f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "838c6bea_968b16a6",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4275,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T09:00:09Z",
+      "side": 1,
+      "message": "Could you also DCHECK that change.from is Word32 and change.to is Word64 ?",
+      "revId": "973759005901c3ec97b7257ec3dd8843da8b065f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "898f14c7_19739881",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T09:00:09Z",
+      "side": 1,
+      "message": "Do you need this? Looks to me that GetImmediateIntegerValue should work for Turboshaft",
+      "range": {
+        "startLine": 178,
+        "startChar": 2,
+        "endLine": 178,
+        "endChar": 76
+      },
+      "revId": "973759005901c3ec97b7257ec3dd8843da8b065f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60dcce9a_025da762",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T09:00:09Z",
+      "side": 1,
+      "message": "DCHECK_NE",
+      "range": {
+        "startLine": 336,
+        "startChar": 8,
+        "endLine": 336,
+        "endChar": 14
+      },
+      "revId": "973759005901c3ec97b7257ec3dd8843da8b065f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5de7a4c_ac5af80e",
+        "filename": "src/compiler/node-matchers.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T09:00:09Z",
+      "side": 1,
+      "message": "left-over?",
+      "range": {
+        "startLine": 539,
+        "startChar": 4,
+        "endLine": 557,
+        "endChar": 8
+      },
+      "revId": "973759005901c3ec97b7257ec3dd8843da8b065f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b25fe5a5_ac7e8b1d",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4185,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T09:00:09Z",
+      "side": 1,
+      "message": "Should we have a TODO to make sure that we eventually fix this and always have source position?",
+      "range": {
+        "startLine": 4183,
+        "startChar": 15,
+        "endLine": 4185,
+        "endChar": 53
+      },
+      "revId": "973759005901c3ec97b7257ec3dd8843da8b065f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f86aa7fc_2bcc9c24",
+        "filename": "src/compiler/turboshaft/operation-matching.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T09:00:09Z",
+      "side": 1,
+      "message": "I find the `for` loop a bit confusing. What about a lambda that you\u0027d call a first time with `(left, right)` and a second time with `(right, left)`?",
+      "range": {
+        "startLine": 632,
+        "startChar": 10,
+        "endLine": 646,
+        "endChar": 11
+      },
+      "revId": "973759005901c3ec97b7257ec3dd8843da8b065f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
