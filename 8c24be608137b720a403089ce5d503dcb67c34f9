@@ -16,6 +16,97 @@
       "message": "@Clemens: PTAL for src/zone OWNER",
       "revId": "8c24be608137b720a403089ce5d503dcb67c34f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a91f8005_57ea30de",
+        "filename": "src/zone/intrusive-set.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-05T14:15:36Z",
+      "side": 1,
+      "message": "Should we say anything about the lifetime of the reference? It must be valid at least as long as the `T` object is valid, right?",
+      "revId": "8c24be608137b720a403089ce5d503dcb67c34f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebee6014_25532987",
+        "filename": "src/zone/intrusive-set.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-05T14:15:36Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 24
+      },
+      "revId": "8c24be608137b720a403089ce5d503dcb67c34f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c275c29_047518ef",
+        "filename": "src/zone/intrusive-set.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-05T14:15:36Z",
+      "side": 1,
+      "message": "nit: const / constexpr?",
+      "revId": "8c24be608137b720a403089ce5d503dcb67c34f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d09380a9_affbb55e",
+        "filename": "src/zone/intrusive-set.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-05T14:15:36Z",
+      "side": 1,
+      "message": "Why is this field needed? (Please add a comment.)",
+      "revId": "8c24be608137b720a403089ce5d503dcb67c34f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8df28c9_f8504108",
+        "filename": "src/zone/intrusive-set.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-05T14:15:36Z",
+      "side": 1,
+      "message": "This is the only reason to have this in `src/zone`, right? Why don\u0027t we pass the vector type as a template argument and move the class to `src/base`?",
+      "revId": "8c24be608137b720a403089ce5d503dcb67c34f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
