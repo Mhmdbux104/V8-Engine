@@ -56,6 +56,30 @@
       },
       "revId": "10e94f960a36833d1b8cd5f831d2ee50f4482637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bc271f5_40642042",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-05T07:06:34Z",
+      "side": 1,
+      "message": "As both are read-only flags, these two are equivalent: `(!p \u003d\u003e !q) \u003c\u003d\u003d\u003e (q \u003d\u003e p)`\nI don\u0027t mind changing it, but I thought the simplest form would be easier to understand.",
+      "parentUuid": "46ad2158_bdbbece0",
+      "range": {
+        "startLine": 459,
+        "startChar": 0,
+        "endLine": 459,
+        "endChar": 18
+      },
+      "revId": "10e94f960a36833d1b8cd5f831d2ee50f4482637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
