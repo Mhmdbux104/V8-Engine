@@ -3926,6 +3926,7 @@ v8_header_set("v8_internal_headers") {
     "src/utils/version.h",
     "src/zone/accounting-allocator.h",
     "src/zone/compressed-zone-ptr.h",
+    "src/zone/intrusive-set.h",
     "src/zone/type-stats.h",
     "src/zone/zone-allocator.h",
     "src/zone/zone-chunk-list.h",
