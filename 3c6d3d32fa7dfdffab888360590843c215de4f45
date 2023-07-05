@@ -86,6 +86,24 @@
       "message": "If you intend to land this TODO it should be TODO(v8:foo) or TODO(username).",
       "revId": "3c6d3d32fa7dfdffab888360590843c215de4f45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "469bd2ea_3e7b7841",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1565770
+      },
+      "writtenOn": "2023-07-05T15:36:22Z",
+      "side": 1,
+      "message": "Maybe I should fix that first.\nI just realized that for a large enough number of parameters, the length property is currently negative, which is not coherent with what I\u0027m doing...\nFor instance, this returns `-32768`.\n```\neval(\"function huge(a\" + \",a\".repeat(32767) + \"){}\");\nhuge.length;\n```",
+      "parentUuid": "3f800c45_4826ead5",
+      "revId": "3c6d3d32fa7dfdffab888360590843c215de4f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
