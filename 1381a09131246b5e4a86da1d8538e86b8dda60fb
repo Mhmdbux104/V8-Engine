@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bb3b230_28797db0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-05T11:48:31Z",
+      "side": 1,
+      "message": "Huh, I didn\u0027t see this connection before, feel free to rename the method if you think that\u0027s worth it.",
+      "range": {
+        "startLine": 10,
+        "startChar": 33,
+        "endLine": 12,
+        "endChar": 25
+      },
+      "revId": "1381a09131246b5e4a86da1d8538e86b8dda60fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "18b4cebc_7938d5ac",
@@ -14,6 +37,23 @@
       "writtenOn": "2023-07-05T11:00:36Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "1381a09131246b5e4a86da1d8538e86b8dda60fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b80b7f78_3a5fbfbf",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2873,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-05T11:48:31Z",
+      "side": 1,
+      "message": "Did you check that this does not introduce another dynamic branch for every use of this method (see https://crbug.com/1335422)?\nThe `V8_ASSUME` above should give the compiler enough information to eliminate the safety check, but the old code ensured optimal performance, so I am not sure if this change is a good thing overall.",
       "revId": "1381a09131246b5e4a86da1d8538e86b8dda60fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
