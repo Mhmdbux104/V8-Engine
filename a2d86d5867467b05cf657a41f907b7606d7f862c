@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce2ac972_957a1b08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2023-07-05T14:23:28Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "a2d86d5867467b05cf657a41f907b7606d7f862c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adcaae66_9d59fd0e",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-07-05T14:21:35Z",
       "side": 1,
       "message": "This is the old code, moved into a block. The `else` block below is new, and inspired by lines 1207-1215 above.",
+      "range": {
+        "startLine": 1308,
+        "startChar": 4,
+        "endLine": 1313,
+        "endChar": 63
+      },
+      "revId": "a2d86d5867467b05cf657a41f907b7606d7f862c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf13a1b9_e5320c20",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2023-07-05T14:23:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "adcaae66_9d59fd0e",
       "range": {
         "startLine": 1308,
         "startChar": 4,
