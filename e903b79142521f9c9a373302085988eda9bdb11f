@@ -16,6 +16,29 @@
       "message": "Thanks for the ideas! PTAL again!",
       "revId": "e903b79142521f9c9a373302085988eda9bdb11f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dff81378_bb7219fe",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-07-05T09:20:45Z",
+      "side": 1,
+      "message": "For some reason C++ compiler was not happy with `FunctionEntryStackCheck::New`, it couldn´t unify the template type Args.",
+      "range": {
+        "startLine": 272,
+        "startChar": 7,
+        "endLine": 272,
+        "endChar": 47
+      },
+      "revId": "e903b79142521f9c9a373302085988eda9bdb11f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
