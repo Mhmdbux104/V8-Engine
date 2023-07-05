@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "edec48c0_09efb449",
+        "filename": "src/zone/intrusive-set.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-05T13:20:51Z",
+      "side": 1,
+      "message": "Regarding the last comment, it is not really the insertion order, as previous removals could have changed the order. I think it\u0027s better to not specify anything.",
+      "parentUuid": "b8b907ee_c313fbe5",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 63
+      },
+      "revId": "0acf6bd052b8f73dfaf0091852fe08a59d4d630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1f7c824_75948cf2",
         "filename": "src/zone/intrusive-set.h",
         "patchSetId": 1
@@ -71,6 +95,30 @@
       "writtenOn": "2023-07-05T12:59:29Z",
       "side": 1,
       "message": "This means that if 2 items of the set are \u003d\u003d, and one of them is deleted during the iteration, the other one could be not visited. \nTraditional sets tend to not insert anything when trying to insert a duplicate value. I think that this IntrusiveSet has the constraints that no identical values should be inserted \"or else\".",
+      "range": {
+        "startLine": 79,
+        "startChar": 11,
+        "endLine": 79,
+        "endChar": 48
+      },
+      "revId": "0acf6bd052b8f73dfaf0091852fe08a59d4d630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8329b60e_cae7c50a",
+        "filename": "src/zone/intrusive-set.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-05T13:20:51Z",
+      "side": 1,
+      "message": "As discussed offline, I switched to using pointer identity of the stored index. This removes the requirement of `T` to be equality comparable and doesn\u0027t change much regarding performance. The existing `DCHECK`s already guarantee that the set does not contain duplicates regarding this notion of equality.",
+      "parentUuid": "b1f7c824_75948cf2",
       "range": {
         "startLine": 79,
         "startChar": 11,
