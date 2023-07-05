@@ -11,10 +11,11 @@ namespace v8 {
 namespace platform {
 
 DefaultWorkerThreadsTaskRunner::DefaultWorkerThreadsTaskRunner(
-    uint32_t thread_pool_size, TimeFunction time_function)
+    uint32_t thread_pool_size, TimeFunction time_function,
+    TaskPriority priority)
     : queue_(time_function), time_function_(time_function) {
   for (uint32_t i = 0; i < thread_pool_size; ++i) {
-    thread_pool_.push_back(std::make_unique<WorkerThread>(this));
+    thread_pool_.push_back(std::make_unique<WorkerThread>(this, priority));
   }
 }
 
@@ -69,9 +70,25 @@ bool DefaultWorkerThreadsTaskRunner::IdleTasksEnabled() {
   return false;
 }
 
+namespace {
+
+base::Thread::Priority AsThreadPriority(TaskPriority priority) {
+  switch (priority) {
+    case TaskPriority::kUserBlocking:
+      return base::Thread::Priority::kUserBlocking;
+    case TaskPriority::kUserVisible:
+      return base::Thread::Priority::kUserVisible;
+    case TaskPriority::kBestEffort:
+      return base::Thread::Priority::kBestEffort;
+  }
+}
+
+}  // namespace
+
 DefaultWorkerThreadsTaskRunner::WorkerThread::WorkerThread(
-    DefaultWorkerThreadsTaskRunner* runner)
-    : Thread(Options("V8 DefaultWorkerThreadsTaskRunner WorkerThread")),
+    DefaultWorkerThreadsTaskRunner* runner, TaskPriority priority)
+    : Thread(Options("V8 DefaultWorkerThreadsTaskRunner WorkerThread",
+                     AsThreadPriority(priority))),
       runner_(runner) {
   CHECK(Start());
 }

@@ -72,6 +72,11 @@
 #include "src/utils/ostreams.h"
 #include "src/utils/utils.h"
 
+#ifdef V8_OS_DARWIN
+#include <mach/mach.h>
+#include <mach/task_policy.h>
+#endif
+
 #ifdef V8_ENABLE_MAGLEV
 #include "src/maglev/maglev-concurrent-dispatcher.h"
 #endif  // V8_ENABLE_MAGLEV
@@ -5716,6 +5721,13 @@ int Shell::Main(int argc, char* argv[]) {
   if (!i::v8_flags.fuzzing) d8_install_sigterm_handler();
 
   v8::V8::InitializeICUDefaultLocation(argv[0], options.icu_data_file);
+
+#ifdef V8_OS_DARWIN
+  struct task_category_policy category = {.role = TASK_FOREGROUND_APPLICATION};
+  task_policy_set(mach_task_self(), TASK_CATEGORY_POLICY,
+                  (task_policy_t)&category, TASK_CATEGORY_POLICY_COUNT);
+  pthread_set_qos_class_self_np(QOS_CLASS_USER_INTERACTIVE, 0);
+#endif
 
 #ifdef V8_INTL_SUPPORT
   if (options.icu_locale != nullptr) {
