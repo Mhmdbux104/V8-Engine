@@ -383,9 +383,21 @@ constexpr inline bool CanBeCompressedPointer(MachineRepresentation rep) {
          rep == MachineRepresentation::kCompressedPointer;
 }
 
+constexpr inline bool CanBeIndirectPointer(MachineRepresentation rep) {
+  // We could also introduce a custom representation (kIndirectPointer) for
+  // these, but that'd require handling it in many places in the compiler.
+  return rep == MachineRepresentation::kWord32;
+}
+
 constexpr inline bool CanBeTaggedOrCompressedPointer(
     MachineRepresentation rep) {
   return CanBeTaggedPointer(rep) || CanBeCompressedPointer(rep);
+}
+
+constexpr inline bool CanBeTaggedOrCompressedOrIndirectPointer(
+    MachineRepresentation rep) {
+  return CanBeTaggedPointer(rep) || CanBeCompressedPointer(rep) ||
+         CanBeIndirectPointer(rep);
 }
 
 constexpr inline bool IsAnyCompressed(MachineRepresentation rep) {

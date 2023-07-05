@@ -788,6 +788,13 @@ void CodeAssembler::OptimizedStoreField(MachineRepresentation rep,
                                        WriteBarrierKind::kFullWriteBarrier);
 }
 
+void CodeAssembler::OptimizedStoreCodePointerField(TNode<HeapObject> object,
+                                                   int offset, Node* value) {
+  raw_assembler()->OptimizedStoreField(
+      MachineRepresentation::kWord32, object, offset, value,
+      WriteBarrierKind::kPointerTableWriteBarrier);
+}
+
 void CodeAssembler::OptimizedStoreFieldAssertNoWriteBarrier(
     MachineRepresentation rep, TNode<HeapObject> object, int offset,
     Node* value) {
