@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c64c4a_161c46d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-05T08:40:48Z",
+      "side": 1,
+      "message": "ptal.\nI felt like I was getting lost all the time in the huge mark-compact.cc file, so I want to split the GCs to separate CLs.\nMinorMC and full GC drifted apart since we started working on MinorMC and the actual overlap between them is minimal now. I moved that mark-compact-base.* but I already have a followup CL to eliminate the shared base class and refactor the few shared methods as utilities.\nThis CL just technically moves code around without changing semantics (I left semantic changes to the followup CL).",
+      "revId": "32d89211c1e7d30a97d626ab3bbac2af078bc7e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
