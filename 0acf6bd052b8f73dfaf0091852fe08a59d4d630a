@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45084dce_08589231",
+        "filename": "src/zone/intrusive-set.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T13:33:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "edec48c0_09efb449",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 63
+      },
+      "revId": "0acf6bd052b8f73dfaf0091852fe08a59d4d630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1f7c824_75948cf2",
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "As discussed offline, I switched to using pointer identity of the stored index. This removes the requirement of `T` to be equality comparable and doesn\u0027t change much regarding performance. The existing `DCHECK`s already guarantee that the set does not contain duplicates regarding this notion of equality.",
       "parentUuid": "b1f7c824_75948cf2",
+      "range": {
+        "startLine": 79,
+        "startChar": 11,
+        "endLine": 79,
+        "endChar": 48
+      },
+      "revId": "0acf6bd052b8f73dfaf0091852fe08a59d4d630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "476f7d51_2f5e59ef",
+        "filename": "src/zone/intrusive-set.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T13:33:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8329b60e_cae7c50a",
       "range": {
         "startLine": 79,
         "startChar": 11,
