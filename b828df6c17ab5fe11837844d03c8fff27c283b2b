@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c2d089_332b9597",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T12:34:48Z",
+      "side": 1,
+      "message": "Suggested title: \"Enable VariableReducer to introduce loop phis\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "b828df6c17ab5fe11837844d03c8fff27c283b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f8baa586_453730a6",
@@ -14,6 +37,98 @@
       "writtenOn": "2023-07-05T11:23:01Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "b828df6c17ab5fe11837844d03c8fff27c283b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ac77d3_7218b4b0",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T12:34:48Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of having `V\u003c...\u003e` for typed OpIndices and `Var\u003c...\u003e` for Variables, because both names are pretty close. That being said, I don\u0027t have a great suggestion now, so we can keep that and change it later when we are more inspired :)",
+      "range": {
+        "startLine": 527,
+        "startChar": 8,
+        "endLine": 527,
+        "endChar": 11
+      },
+      "revId": "b828df6c17ab5fe11837844d03c8fff27c283b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43634862_7bce3767",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T12:34:48Z",
+      "side": 1,
+      "message": "Is it still true? I don\u0027t see it where the issue is, but it might be me :D",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 41
+      },
+      "revId": "b828df6c17ab5fe11837844d03c8fff27c283b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f62b5f_de7fe544",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T12:34:48Z",
+      "side": 1,
+      "message": "Could you please add some comments explaining what each of these are?",
+      "range": {
+        "startLine": 1708,
+        "startChar": 4,
+        "endLine": 1711,
+        "endChar": 13
+      },
+      "revId": "b828df6c17ab5fe11837844d03c8fff27c283b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23938028_42e7e2eb",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T12:34:48Z",
+      "side": 1,
+      "message": "I think that you should add a comment explaining why it\u0027s important for the ReduceGoto to be after the FixLoopPhis :)",
+      "range": {
+        "startLine": 361,
+        "startChar": 4,
+        "endLine": 361,
+        "endChar": 40
+      },
       "revId": "b828df6c17ab5fe11837844d03c8fff27c283b2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
