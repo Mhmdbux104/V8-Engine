@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca045bbe_ec5ec132",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T12:31:20Z",
+      "side": 1,
+      "message": "ok perfect :)",
+      "parentUuid": "f787754c_99913c2e",
+      "range": {
+        "startLine": 310,
+        "startChar": 37,
+        "endLine": 310,
+        "endChar": 51
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7962924e_686b75c1",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Done, and it\u0027s even weirder that we don\u0027t even use this argument.",
       "parentUuid": "7962924e_686b75c1",
+      "range": {
+        "startLine": 1125,
+        "startChar": 13,
+        "endLine": 1125,
+        "endChar": 18
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a0ce8f5_d3a6604a",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T12:31:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c67d28d7_d504af8c",
       "range": {
         "startLine": 1125,
         "startChar": 13,
@@ -142,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "193c2df7_a12e14b5",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1144,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T12:31:20Z",
+      "side": 1,
+      "message": "All right why not.",
+      "parentUuid": "c5b2d488_2c20e984",
+      "range": {
+        "startLine": 1122,
+        "startChar": 0,
+        "endLine": 1144,
+        "endChar": 1
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "708211c1_82891e64",
@@ -179,6 +251,30 @@
       "side": 1,
       "message": "E.g. `VisitWord64Shr` is still not ported and even for the `TurboshaftAdapter` instantiation calls `VisitWord64Shift` with a `Node*`.",
       "parentUuid": "708211c1_82891e64",
+      "range": {
+        "startLine": 1348,
+        "startChar": 0,
+        "endLine": 1351,
+        "endChar": 1
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00facbd2_c9d3b2a9",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T12:31:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a90ce915_b4ea7972",
       "range": {
         "startLine": 1348,
         "startChar": 0,
@@ -343,6 +439,30 @@
       "side": 1,
       "message": "I don\u0027t know. I think it\u0027s more common to have scale with index on the left hand side, but we can for sure consider adding more cases here when we encounter them in actual graphs.",
       "parentUuid": "1a7bd04f_4c64f785",
+      "range": {
+        "startLine": 493,
+        "startChar": 8,
+        "endLine": 542,
+        "endChar": 9
+      },
+      "revId": "59871917fa14435af16be4990d647817f99160a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b3943b_2c724408",
+        "filename": "src/compiler/turboshaft/operation-matching.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T12:31:20Z",
+      "side": 1,
+      "message": "Sounds good :)",
+      "parentUuid": "5c952fbe_9d702cda",
       "range": {
         "startLine": 493,
         "startChar": 8,
