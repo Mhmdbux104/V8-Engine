@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "0acf6bd052b8f73dfaf0091852fe08a59d4d630a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "844520a5_ebeba5d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T12:59:29Z",
+      "side": 1,
+      "message": "LGTM with some small comments :)",
+      "revId": "0acf6bd052b8f73dfaf0091852fe08a59d4d630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8b907ee_c313fbe5",
+        "filename": "src/zone/intrusive-set.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T12:59:29Z",
+      "side": 1,
+      "message": "Could you give the complexities of the operations provided by the datastructure?\n  Add(T): O(1)\n  Contain(T): O(1)\n  Remove(T): O(1)\n\nAnd maybe also explain what the intrusiveness is? (\u003d needs an InstrusiveSetIndex in T).\n\nYou could also write somewhere that the order in which the items are returned by the iterator is the input order if no deletions were performed, and is unspecified otherwise.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 63
+      },
+      "revId": "0acf6bd052b8f73dfaf0091852fe08a59d4d630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1f7c824_75948cf2",
+        "filename": "src/zone/intrusive-set.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-05T12:59:29Z",
+      "side": 1,
+      "message": "This means that if 2 items of the set are \u003d\u003d, and one of them is deleted during the iteration, the other one could be not visited. \nTraditional sets tend to not insert anything when trying to insert a duplicate value. I think that this IntrusiveSet has the constraints that no identical values should be inserted \"or else\".",
+      "range": {
+        "startLine": 79,
+        "startChar": 11,
+        "endLine": 79,
+        "endChar": 48
+      },
+      "revId": "0acf6bd052b8f73dfaf0091852fe08a59d4d630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
