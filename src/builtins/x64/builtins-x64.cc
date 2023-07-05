@@ -2763,6 +2763,16 @@ void Builtins::Generate_MaglevFunctionEntryStackCheck(MacroAssembler* masm,
   __ Ret();
 }
 
+void Builtins::Generate_MaglevOptimizeCodeOrTailCallOptimizedCodeSlot(
+    MacroAssembler* masm) {
+  using D = MaglevOptimizeCodeOrTailCallOptimizedCodeSlotDescriptor;
+  Register feedback_vector = D::GetRegisterParameter(D::kFeedbackVector);
+  __ AssertFeedbackVector(feedback_vector);
+  __ OptimizeCodeOrTailCallOptimizedCodeSlot(
+      feedback_vector, kJSFunctionRegister, JumpMode::kJump);
+  __ Trap();
+}
+
 #endif  // V8_ENABLE_MAGLEV
 
 #if V8_ENABLE_WEBASSEMBLY
