@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd9aa056_e6e99170",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2635,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-05T11:51:20Z",
+      "side": 0,
+      "message": "Heap::RecomputeLimits should do this anyways.",
+      "revId": "6ae6ed5a1af1a9a1ac134b9f8864d149e9644f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
