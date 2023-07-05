@@ -743,6 +743,17 @@ inline void MaglevAssembler::StringLength(Register result, Register string) {
                   sizeof(int32_t));
 }
 
+void MaglevAssembler::FunctionLength(Register result, Register function) {
+  AssertFunction(function);
+  MaglevAssembler::ScratchRegisterScope temps(this);
+  Register scratch = temps.GetDefaultScratchRegister();
+  LoadTaggedField(
+      scratch,
+      FieldMemOperand(function, JSFunction::kSharedFunctionInfoOffset));
+  LoadUnsignedField(
+      result, FieldMemOperand(scratch, SharedFunctionInfo::kLengthOffset), 2);
+}
+
 }  // namespace maglev
 }  // namespace internal
 }  // namespace v8
