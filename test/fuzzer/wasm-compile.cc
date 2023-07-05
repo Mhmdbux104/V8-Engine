@@ -643,10 +643,32 @@ class WasmGenerator {
   void memop(DataRange* data) {
     const uint8_t align =
         data->getPseudoRandom<uint8_t>() % (max_alignment(memory_op) + 1);
-    const uint32_t offset = data->getPseudoRandom<uint32_t>();
+    uint32_t offset = data->get<uint8_t>();
+    if (offset > 250) {
+      // With a low chance generate potentially very large offsets.
+      offset = data->getPseudoRandom<uint32_t>();
+    }
 
-    // Generate the index and the arguments, if any.
-    Generate<kI32, arg_kinds...>(data);
+    // Generate index.
+    Generate<kI32>(data);
+    bool bounded_access = data->get<uint8_t>() < 200;
+    if (bounded_access) {
+      // Set the memory index to be in bounds:
+      //   index = index % (memory.size * kWasmPageSize - offset)
+      // Note: There is a chance that the memory size is smaller than the
+      // offset. In that case the memory access will still be out of bounds.
+      current_memory(data);
+      builder_->EmitI32Const(kWasmPageSize);
+      builder_->Emit(kExprI32Mul);
+      builder_->EmitI32Const(offset);
+      builder_->Emit(kExprI32Sub);
+      builder_->Emit(kExprI32RemS);
+    }
+
+    // Generate the arguments, if any.
+    if constexpr (sizeof...(arg_kinds)) {
+      Generate<arg_kinds...>(data);
+    }
 
     if (WasmOpcodes::IsPrefixOpcode(static_cast<WasmOpcode>(memory_op >> 8))) {
       DCHECK(memory_op >> 8 == kAtomicPrefix || memory_op >> 8 == kSimdPrefix);
@@ -662,7 +684,11 @@ class WasmGenerator {
   void atomic_op(DataRange* data) {
     const uint8_t align =
         data->getPseudoRandom<uint8_t>() % (max_alignment(Op) + 1);
-    const uint32_t offset = data->getPseudoRandom<uint32_t>();
+    uint32_t offset = data->get<uint8_t>();
+    if (offset > 250) {
+      // With a low chance generate potentially very large offsets.
+      offset = data->getPseudoRandom<uint32_t>();
+    }
 
     Generate<Args...>(data);
     builder_->EmitWithPrefix(Op);
@@ -2318,7 +2344,7 @@ void WasmGenerator::Generate<kS128>(DataRange* data) {
   if (recursion_limit_reached() || data->size() <= sizeof(int32_t)) {
     // TODO(v8:8460): v128.const is not implemented yet, and we need a way to
     // "bottom-out", so use a splat to generate this.
-    builder_->EmitI32Const(data->getPseudoRandom<int32_t>());
+    builder_->EmitI32Const(0);
     builder_->EmitWithPrefix(kExprI8x16Splat);
     return;
   }
