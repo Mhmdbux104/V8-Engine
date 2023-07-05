@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d273ad71_5238f379",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2751,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-07-05T09:18:18Z",
+      "side": 1,
+      "message": "Good idea! We check that the value is in the pointer compression cage. (No cage on Arm though).\n\nOur tests actually show that we can have spurious value there (specially in OSR). So I added a different trampoline that only saves the new target if it is alive.",
+      "parentUuid": "31ff4b86_7d47e1d0",
+      "range": {
+        "startLine": 2751,
+        "startChar": 7,
+        "endLine": 2751,
+        "endChar": 11
+      },
+      "revId": "419c2e8bbb9f1fc59d62618e5f09e433f725b528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5122b543_e8cecd27",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-04T14:14:21Z",
       "side": 1,
       "message": "is this relevant for x64?",
+      "range": {
+        "startLine": 828,
+        "startChar": 23,
+        "endLine": 828,
+        "endChar": 53
+      },
+      "revId": "419c2e8bbb9f1fc59d62618e5f09e433f725b528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3efa916_336ec041",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-07-05T09:18:18Z",
+      "side": 1,
+      "message": "Otherwise we load to a register and then do a call.\nJust trying to avoid too many instructions in the \"standard\" path. That\u0027s why I deferred.",
+      "parentUuid": "5122b543_e8cecd27",
       "range": {
         "startLine": 828,
         "startChar": 23,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f586ac44_da2e9e0b",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-07-05T09:18:18Z",
+      "side": 1,
+      "message": "Not quite, they are both 5 bytes in this case. We would also need to pop and push again in the trampoline (not really an issue).",
+      "parentUuid": "e41a5143_551b4e5c",
+      "range": {
+        "startLine": 830,
+        "startChar": 7,
+        "endLine": 830,
+        "endChar": 11
+      },
+      "revId": "419c2e8bbb9f1fc59d62618e5f09e433f725b528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e070be35_66ed2679",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "268818b0_43746413",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-07-05T09:18:18Z",
+      "side": 1,
+      "message": "I think the correct one is just bellow. That\u0027s what builtins-x64.cc is doing (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/x64/builtins-x64.cc;drc\u003d0ce93677714f4625dca5c5e341531116f7e87fe7;l\u003d773) and what arm/arm64 are using as well.",
+      "parentUuid": "e070be35_66ed2679",
+      "range": {
+        "startLine": 835,
+        "startChar": 8,
+        "endLine": 835,
+        "endChar": 25
+      },
+      "revId": "419c2e8bbb9f1fc59d62618e5f09e433f725b528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f9905d4_295ded93",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-07-04T14:14:21Z",
       "side": 1,
       "message": "missing a `__ bind(*done)`",
+      "range": {
+        "startLine": 845,
+        "startChar": 0,
+        "endLine": 845,
+        "endChar": 1
+      },
+      "revId": "419c2e8bbb9f1fc59d62618e5f09e433f725b528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4cfd6f5_d8ef8ff9",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2023-07-05T09:18:18Z",
+      "side": 1,
+      "message": "What? I am surprised that this didn\u0027t blow up! 😊\n(The jump was actually pointing to the next instruction).",
+      "parentUuid": "6f9905d4_295ded93",
       "range": {
         "startLine": 845,
         "startChar": 0,
