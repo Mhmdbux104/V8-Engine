@@ -19,7 +19,6 @@ class HeapTester;
 
 class Heap;
 
-
 // The goal of the MemoryReducer class is to detect transition of the mutator
 // from high allocation phase to low allocation phase and to collect potential
 // garbage created in the high allocation phase.
@@ -27,23 +26,23 @@ class Heap;
 // The class implements an automaton with the following states and transitions.
 //
 // States:
-// - DONE <last_gc_time_ms>
-// - WAIT <started_gcs> <next_gc_start_ms> <last_gc_time_ms>
-// - RUN <started_gcs> <last_gc_time_ms>
-// The <started_gcs> is an integer in range from 0..kMaxNumberOfGCs that stores
-// the number of GCs initiated by the MemoryReducer since it left the DONE
-// state.
-// The <next_gc_start_ms> is a double that stores the earliest time the next GC
-// can be initiated by the MemoryReducer.
-// The <last_gc_start_ms> is a double that stores the time of the last full GC.
-// The DONE state means that the MemoryReducer is not active.
-// The WAIT state means that the MemoryReducer is waiting for mutator allocation
-// rate to drop. The check for the allocation rate happens in the timer task
-// callback. If the allocation rate does not drop in watchdog_delay_ms since
-// the last GC then transition to the RUN state is forced.
-// The RUN state means that the MemoryReducer started incremental marking and is
-// waiting for it to finish. Incremental marking steps are performed as usual
-// in the idle notification and in the mutator.
+// - UNINIT <last_gc_time_ms == 0> <committed_memory_at_last_run == 0>
+// - DONE <last_gc_time_ms> <committed_memory_at_last_run>
+// - WAIT <performed_gcs> <next_gc_start_ms> <last_gc_time_ms>
+// The <performed_gcs> is an integer in range from 0..kMaxNumberOfGCs that
+// stores the number of GCs initiated by the MemoryReducer since it left the
+// DONE state. The <next_gc_start_ms> is a double that stores the earliest time
+// the next GC can be initiated by the MemoryReducer. The <last_gc_start_ms> is
+// a double that stores the time of the last full GC. The UNINIT/DONE state
+// means that the MemoryReducer is not active. The MemoryReducer is enabled when
+// in the WAIT state, which means that the MemoryReducer is waiting to schedule
+// a GC and the GC is done. The WAIT state means that the MemoryReducer is
+// waiting for mutator allocation rate to drop. The check for the allocation
+// rate happens in the timer task callback. If the allocation rate does not drop
+// in watchdog_delay_ms since the last GC then transition to the RUN state is
+// forced. The RUN state means that the MemoryReducer started incremental
+// marking and is waiting for it to finish. Incremental marking steps are
+// performed as usual in the idle notification and in the mutator.
 //
 // Transitions:
 // DONE t -> WAIT 0 (now_ms + long_delay_ms) t' happens:
@@ -86,14 +85,21 @@ class Heap;
 // long_delay_ms, short_delay_ms, and watchdog_delay_ms are constants.
 class V8_EXPORT_PRIVATE MemoryReducer {
  public:
-  enum Id { kUninit, kDone, kWait, kRun };
+  enum Id { kUninit, kDisabled, kWait };
+
+  enum class Action {
+    kNone,
+    kStartTimer,
+    kStartGC,
+  };
 
   class State {
    public:
     static State CreateUninitialized() { return {kUninit, 0, 0, 0, 0}; }
 
-    static State CreateDone(double last_gc_time_ms, size_t committed_memory) {
-      return {kDone, 0, 0, last_gc_time_ms, committed_memory};
+    static State CreateDisabled(double last_gc_time_ms,
+                                size_t committed_memory) {
+      return {kDisabled, 0, 0, last_gc_time_ms, committed_memory};
     }
 
     static State CreateWait(int started_gcs, double next_gc_time_ms,
@@ -101,15 +107,11 @@ class V8_EXPORT_PRIVATE MemoryReducer {
       return {kWait, started_gcs, next_gc_time_ms, last_gc_time_ms, 0};
     }
 
-    static State CreateRun(int started_gcs) {
-      return {kRun, started_gcs, 0, 0, 0};
-    }
-
     Id id() const { return id_; }
 
-    int started_gcs() const {
-      DCHECK(id() == kWait || id() == kRun);
-      return started_gcs_;
+    int performed_gcs() const {
+      DCHECK(id() == kWait);
+      return performed_gcs_;
     }
 
     double next_gc_start_ms() const {
@@ -118,26 +120,33 @@ class V8_EXPORT_PRIVATE MemoryReducer {
     }
 
     double last_gc_time_ms() const {
-      DCHECK(id() == kWait || id() == kDone || id() == kUninit);
+      DCHECK(id() == kUninit || id() == kDisabled || id() == kWait);
       return last_gc_time_ms_;
     }
 
     size_t committed_memory_at_last_run() const {
-      DCHECK(id() == kUninit || id() == kDone);
+      DCHECK(id() == kUninit || id() == kDisabled);
       return committed_memory_at_last_run_;
+    }
+
+    bool operator==(State const& rhs) const {
+      return id_ == rhs.id_ && performed_gcs_ == rhs.performed_gcs_ &&
+             next_gc_start_ms_ == rhs.next_gc_start_ms_ &&
+             last_gc_time_ms_ == rhs.last_gc_time_ms_ &&
+             committed_memory_at_last_run_ == rhs.committed_memory_at_last_run_;
     }
 
    private:
     State(Id action, int started_gcs, double next_gc_start_ms,
           double last_gc_time_ms, size_t committed_memory_at_last_run)
         : id_(action),
-          started_gcs_(started_gcs),
+          performed_gcs_(started_gcs),
           next_gc_start_ms_(next_gc_start_ms),
           last_gc_time_ms_(last_gc_time_ms),
           committed_memory_at_last_run_(committed_memory_at_last_run) {}
 
     Id id_;
-    int started_gcs_;
+    int performed_gcs_;
     double next_gc_start_ms_;
     double last_gc_time_ms_;
     size_t committed_memory_at_last_run_;
@@ -162,7 +171,7 @@ class V8_EXPORT_PRIVATE MemoryReducer {
   void NotifyPossibleGarbage();
   // The step function that computes the next state from the current state and
   // the incoming event.
-  static State Step(const State& state, const Event& event);
+  static std::pair<State, Action> Step(const State& state, const Event& event);
   // Posts a timer task that will call NotifyTimer after the given delay.
   void ScheduleTimer(double delay_ms);
   void TearDown();
@@ -179,7 +188,9 @@ class V8_EXPORT_PRIVATE MemoryReducer {
 
   Heap* heap() { return heap_; }
 
-  bool ShouldGrowHeapSlowly() { return state_.id() == kDone; }
+  bool ShouldGrowHeapSlowly() { return state_.id() == kDisabled; }
+
+  static int MaxNumberOfGCs();
 
  private:
   class TimerTask : public v8::internal::CancelableTask {
