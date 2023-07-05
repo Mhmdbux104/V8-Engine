@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07173cd_514a1efd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2023-07-05T16:54:45Z",
+      "side": 1,
+      "message": "parser owner rubberstamp lgtm as syg@ has already reviewed",
+      "revId": "1c7d6d0295132f75ee20e35b9ad33b63afa98125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
