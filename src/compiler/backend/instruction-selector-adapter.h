@@ -459,6 +459,11 @@ struct TurboshaftAdapter
   using opcode_t = turboshaft::Opcode;
   using id_t = uint32_t;
 
+  bool Matches(node_t node,
+               const turboshaft::MatchOrBind<node_t>& pattern) const {
+    return pattern.MatchesWith(graph_, node);
+  }
+
   class ConstantView {
     using Kind = turboshaft::ConstantOp::Kind;
 
@@ -819,7 +824,8 @@ struct TurboshaftAdapter
     return projection.index;
   }
   bool is_integer_constant(node_t node) const {
-    if (auto constant = graph_->Get(node).TryCast<turboshaft::ConstantOp>()) {
+    if (const auto constant =
+            graph_->Get(node).TryCast<turboshaft::ConstantOp>()) {
       return constant->kind == turboshaft::ConstantOp::Kind::kWord32 ||
              constant->kind == turboshaft::ConstantOp::Kind::kWord64;
     }

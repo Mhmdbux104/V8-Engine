@@ -548,7 +548,21 @@ InstructionOperand OperandForDeopt(Isolate* isolate,
   const turboshaft::Operation& op = g->turboshaft_graph()->Get(input);
   if (const turboshaft::ConstantOp* constant =
           op.TryCast<turboshaft::ConstantOp>()) {
+    using Kind = turboshaft::ConstantOp::Kind;
     switch (constant->kind) {
+      case Kind::kWord32:
+      case Kind::kWord64:
+      case Kind::kFloat32:
+      case Kind::kFloat64:
+        return g->UseImmediate(input);
+      case Kind::kNumber:
+        if (rep == MachineRepresentation::kWord32) {
+          const double d = constant->number();
+          Smi smi = Smi::FromInt(static_cast<int32_t>(d));
+          CHECK_EQ(smi.value(), d);
+          return g->UseImmediate(static_cast<int32_t>(smi.ptr()));
+        }
+        return g->UseImmediate(input);
       case turboshaft::ConstantOp::Kind::kHeapObject:
       case turboshaft::ConstantOp::Kind::kCompressedHeapObject: {
         if (!CanBeTaggedOrCompressedPointer(rep)) {
@@ -1803,11 +1817,7 @@ void InstructionSelectorT<Adapter>::VisitWord64Popcnt(Node* node) {
   UNIMPLEMENTED();
 }
 
-template <typename Adapter>
-void InstructionSelectorT<Adapter>::VisitWord64Equal(Node* node) {
-  UNIMPLEMENTED();
-}
-
+VISIT_UNSUPPORTED_OP(Word64Equal)
 VISIT_UNSUPPORTED_OP(Int64Add)
 
 template <typename Adapter>
@@ -4456,9 +4466,20 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
     case Opcode::kEqual: {
       const turboshaft::EqualOp& equal = op.Cast<turboshaft::EqualOp>();
       switch (equal.rep) {
-        case turboshaft::RegisterRepresentation::Float64():
+        case Rep::Word32():
+          return VisitWord32Equal(node);
+        case Rep::Word64():
+          return VisitWord64Equal(node);
+        case Rep::Float32():
+          return VisitFloat32Equal(node);
+        case Rep::Float64():
           return VisitFloat64Equal(node);
-        default:
+        case Rep::Tagged():
+          if constexpr (Is64() && !COMPRESS_POINTERS_BOOL) {
+            return VisitWord64Equal(node);
+          }
+          return VisitWord32Equal(node);
+        case Rep::Compressed():
           UNIMPLEMENTED();
       }
       UNREACHABLE();
