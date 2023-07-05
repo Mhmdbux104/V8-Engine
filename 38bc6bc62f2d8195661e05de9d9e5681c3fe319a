@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c18fb70c_799c6849",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-05T12:38:36Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "38bc6bc62f2d8195661e05de9d9e5681c3fe319a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c762733_f845a523",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-07-05T12:33:42Z",
       "side": 1,
       "message": "This whole block was just wrapped in a function and indented. The part below (lines 101-145) is new.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 5
+      },
+      "revId": "38bc6bc62f2d8195661e05de9d9e5681c3fe319a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ff9aed_239635ad",
+        "filename": "test/mjsunit/wasm/stringrefs-regressions.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-05T12:38:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0c762733_f845a523",
       "range": {
         "startLine": 72,
         "startChar": 0,
