@@ -236,7 +236,8 @@ void IncrementalMarking::MarkRoots() {
 
     isolate()->global_handles()->IterateYoungStrongAndDependentRoots(
         &root_visitor);
-    isolate()->traced_handles()->IterateYoungRoots(&root_visitor);
+    heap_->minor_mark_compact_collector()->MarkRootsFromTracedHandles(
+        root_visitor);
 
     main_visitor->worklists_local()->ShareWork();
   }
