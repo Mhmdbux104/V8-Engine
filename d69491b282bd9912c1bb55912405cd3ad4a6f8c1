@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a81c6313_a2f56176",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-05T14:43:54Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "d69491b282bd9912c1bb55912405cd3ad4a6f8c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84d64839_150183cf",
+        "filename": "test/mjsunit/stack-trace-cpp-function-template-3.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-05T14:43:54Z",
+      "side": 1,
+      "message": "This is the bug I\u0027m fixing.",
+      "revId": "d69491b282bd9912c1bb55912405cd3ad4a6f8c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
