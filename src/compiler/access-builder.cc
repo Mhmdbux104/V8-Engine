@@ -204,6 +204,43 @@ FieldAccess AccessBuilder::ForJSFunctionContext() {
   return access;
 }
 
+#ifdef V8_CODE_POINTER_SANDBOXING
+// static
+FieldAccess AccessBuilder::ForJSFunctionCode() {
+  // Here we pretend that these fields are tagged values (i.e. Smis) since that
+  // way, materializing these fields works correctly without further changes
+  // (otherwise, the value would be shifted to the left during materialization).
+  FieldAccess access = {kTaggedBase,
+                        JSFunction::kCodeOffset,
+                        MaybeHandle<Name>(),
+                        OptionalMapRef(),
+                        Type::SignedSmall(),
+                        MachineType::TaggedSigned(),
+                        kIndirectPointerWriteBarrier,
+                        "JSFunctionCode"};
+  return access;
+}
+
+// static
+FieldAccess AccessBuilder::ForCodeSelfIndirectPointer() {
+  FieldAccess access = {kTaggedBase,         Code::kSelfIndirectPointerOffset,
+                        MaybeHandle<Name>(), OptionalMapRef(),
+                        Type::SignedSmall(), MachineType::TaggedSigned(),
+                        kNoWriteBarrier,     "CodeCodePointerTableEntry"};
+  return access;
+}
+#else
+// static
+FieldAccess AccessBuilder::ForJSFunctionCode() {
+  FieldAccess access = {kTaggedBase,           JSFunction::kCodeOffset,
+                        Handle<Name>(),        OptionalMapRef(),
+                        Type::OtherInternal(), MachineType::TaggedPointer(),
+                        kPointerWriteBarrier,  "JSFunctionCode"};
+  return access;
+}
+
+#endif
+
 // static
 FieldAccess AccessBuilder::ForJSFunctionSharedFunctionInfo() {
   FieldAccess access = {
@@ -220,15 +257,6 @@ FieldAccess AccessBuilder::ForJSFunctionFeedbackCell() {
                         Handle<Name>(),       OptionalMapRef(),
                         Type::Internal(),     MachineType::TaggedPointer(),
                         kPointerWriteBarrier, "JSFunctionFeedbackCell"};
-  return access;
-}
-
-// static
-FieldAccess AccessBuilder::ForJSFunctionCode() {
-  FieldAccess access = {kTaggedBase,           JSFunction::kCodeOffset,
-                        Handle<Name>(),        OptionalMapRef(),
-                        Type::OtherInternal(), MachineType::TaggedPointer(),
-                        kPointerWriteBarrier,  "JSFunctionCode"};
   return access;
 }
 

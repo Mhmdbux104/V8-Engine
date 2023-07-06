@@ -969,7 +969,7 @@ void InstructionSelectorT<Adapter>::VisitStore(Node* node) {
   if (write_barrier_kind != kNoWriteBarrier &&
       !v8_flags.disable_write_barriers) {
     CHECK(!kStorePair);
-    DCHECK(CanBeTaggedOrCompressedPointer(
+    DCHECK(CanBeTaggedOrCompressedOrIndirectPointer(
         StoreRepresentationOf(node->op()).representation()));
     AddressingMode addressing_mode;
     InstructionOperand inputs[3];

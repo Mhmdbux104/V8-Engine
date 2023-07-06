@@ -1201,6 +1201,11 @@ void Code::CodeVerify(Isolate* isolate) {
     CHECK_EQ(istream.instruction_start(), instruction_start());
 #endif  // V8_COMPRESS_POINTERS && V8_SHORT_BUILTIN_CALLS
   }
+
+#if defined(V8_CODE_POINTER_SANDBOXING)
+  // Check that the "self" indirect pointer is consistent.
+  CHECK_EQ(ReadIndirectPointerField(kSelfIndirectPointerOffset), *this);
+#endif
 }
 
 void InstructionStream::InstructionStreamVerify(Isolate* isolate) {
