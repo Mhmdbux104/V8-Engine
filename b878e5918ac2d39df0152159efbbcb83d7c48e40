@@ -16,6 +16,29 @@
       "message": "@Clemens: PTAL again",
       "revId": "b878e5918ac2d39df0152159efbbcb83d7c48e40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a652548_2364777d",
+        "filename": "src/base/intrusive-set.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-06T09:54:39Z",
+      "side": 1,
+      "message": "Hm, is this safe? What if the old element was malloced, then freed after removal, and a new element was malloced. It could have the same address then.\nSimilarly if they live on the stack.\nDo we need to support removing elements while iterating?",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 34
+      },
+      "revId": "b878e5918ac2d39df0152159efbbcb83d7c48e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
