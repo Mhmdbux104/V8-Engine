@@ -473,8 +473,6 @@ class UseInterval final {
   LifetimePosition end_;
 };
 
-std::ostream& operator<<(std::ostream& os, const UseInterval& interval);
-
 enum class UsePositionType : uint8_t {
   kRegisterOrSlot,
   kRegisterOrSlotOrConstant,
