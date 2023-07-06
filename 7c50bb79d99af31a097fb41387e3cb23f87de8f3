@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37966130_a6080603",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-06T21:02:28Z",
+      "side": 1,
+      "message": "ptal :)",
+      "revId": "7c50bb79d99af31a097fb41387e3cb23f87de8f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2792e2_ade66175",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-06T21:02:28Z",
+      "side": 1,
+      "message": "I can split off stylistic stuff to make the CL smaller if you like.",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 21
+      },
+      "revId": "7c50bb79d99af31a097fb41387e3cb23f87de8f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c26f031_11287da7",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-06T21:02:28Z",
+      "side": 1,
+      "message": "I wonder if we should generally adjust `Heap::OldGenerationSizeOfObjects()` to _not always_ include shared spaces.",
+      "range": {
+        "startLine": 572,
+        "startChar": 32,
+        "endLine": 572,
+        "endChar": 58
+      },
+      "revId": "7c50bb79d99af31a097fb41387e3cb23f87de8f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
