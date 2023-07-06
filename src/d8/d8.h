@@ -228,7 +228,10 @@ class Worker : public std::enable_shared_from_this<Worker> {
   class WorkerThread : public base::Thread {
    public:
     explicit WorkerThread(std::shared_ptr<Worker> worker)
-        : base::Thread(base::Thread::Options("WorkerThread")),
+        : base::Thread(base::Thread::Options(
+              "WorkerThread", i::v8_flags.apply_priority
+                                  ? base::Thread::Priority::kUserBlocking
+                                  : base::Thread::Priority::kDefault)),
           worker_(std::move(worker)) {}
 
     void Run() override;

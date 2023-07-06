@@ -467,6 +467,8 @@ DEFINE_BOOL_READONLY(direct_local, V8_ENABLE_DIRECT_LOCAL_BOOL,
                      "use direct local handles")
 DEFINE_IMPLICATION(direct_local, conservative_stack_scanning)
 
+DEFINE_BOOL(apply_priority, true, "apply system-level priorities to threads")
+
 #ifdef V8_ENABLE_FUTURE
 #define FUTURE_BOOL true
 #else
