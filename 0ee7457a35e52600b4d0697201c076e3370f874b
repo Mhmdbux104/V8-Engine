@@ -92,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abb5b079_0e7d963e",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-06T14:56:05Z",
+      "side": 1,
+      "message": "Right, it is the arity of the incoming stack values into the loop.",
+      "parentUuid": "7ef80641_c8a383a0",
+      "range": {
+        "startLine": 117,
+        "startChar": 28,
+        "endLine": 117,
+        "endChar": 39
+      },
+      "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e81ad546_66e599ed",
@@ -105,6 +129,30 @@
       "writtenOn": "2023-07-06T13:02:02Z",
       "side": 1,
       "message": "I\u0027m not sure what this does. It sounds like it would add an edge to the CFG but I think that\u0027s done via `asm_.Branch(...)` below and instead it initializes phis.\n\nWhy do we need phis branching, shouldn\u0027t phis be only needed on merge points?\nIf however this setup is needed on every branch we generate in wasm, can we instead move this to a helper `Branch(condition, true_block, false_block)` that does the setup plus the `asm_.branch`?\nOr if it isn\u0027t needed for every branch but for every block, then can we put it into `NewBlock`?",
+      "range": {
+        "startLine": 167,
+        "startChar": 6,
+        "endLine": 167,
+        "endChar": 50
+      },
+      "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cff2b9d_28090d3c",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-06T14:56:05Z",
+      "side": 1,
+      "message": "We need to set up a control flow edge, i.e. set up values that flow into the phi of the target branch, whenever we have a Branch, Goto or Switch instructions. You are right that this is sometimes called for branches with only one predecessor, but I think it is best to do so for consistency.",
+      "parentUuid": "e81ad546_66e599ed",
       "range": {
         "startLine": 167,
         "startChar": 6,
@@ -138,6 +186,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ce7b63_b8996b25",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-06T14:56:05Z",
+      "side": 1,
+      "message": "I changed it for loops which also have ++to.",
+      "parentUuid": "cf12489e_b8cf04cb",
+      "range": {
+        "startLine": 258,
+        "startChar": 15,
+        "endLine": 258,
+        "endChar": 24
+      },
+      "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "579446fc_75c3828f",
@@ -151,6 +223,30 @@
       "writtenOn": "2023-07-06T13:02:02Z",
       "side": 1,
       "message": "This patten appears multiple times. Does the iterator have an `operator-\u003e`? If not, can we add it?",
+      "range": {
+        "startLine": 259,
+        "startChar": 44,
+        "endLine": 259,
+        "endChar": 50
+      },
+      "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2937427_54b2cfea",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-06T14:56:05Z",
+      "side": 1,
+      "message": "I think this should be part of another CL. Adding a TODO.",
+      "parentUuid": "579446fc_75c3828f",
       "range": {
         "startLine": 259,
         "startChar": 44,
@@ -184,6 +280,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7560916b_5ff0738a",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-06T14:56:05Z",
+      "side": 1,
+      "message": "Creation order of the block is correct. When we setup a control flow edge we always have a Goto, Branch or Switch. So the jumps are created in the same order as the vector elements.",
+      "parentUuid": "c88edbf4_e8a64349",
+      "range": {
+        "startLine": 276,
+        "startChar": 42,
+        "endLine": 276,
+        "endChar": 74
+      },
+      "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34afc4ba_be1e6ebd",
@@ -197,6 +317,30 @@
       "writtenOn": "2023-07-06T13:02:02Z",
       "side": 1,
       "message": "Why do we add the dropped values?\nLet\u0027s say I have the following wasm body and a single i32 return:\n```\ni32.const 42\ni32.const 43\nret\n```\nShouldn\u0027t `43` be `stack_value(1)` (and `42` `stack_value(2)`)? I would\u0027ve expected that remaining values to be dropped shouldn\u0027t impact where to find the return as we just return the top x values on the value stack?",
+      "range": {
+        "startLine": 305,
+        "startChar": 39,
+        "endLine": 305,
+        "endChar": 54
+      },
+      "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a81a7bd4_75206be1",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-06T14:56:05Z",
+      "side": 1,
+      "message": "stack_values(i) returns a pointer to the i-th value on the stack starting from the end. Then to access the next values you have to compute a positive increment from that stack value.\nThere are some cases where you drop some values before returning. I.e. this is currently BrOnNull, where you have to disregard the last null value before returning. So far drop_values \u003d\u003d 0 always.",
+      "parentUuid": "34afc4ba_be1e6ebd",
       "range": {
         "startLine": 305,
         "startChar": 39,
@@ -230,6 +374,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24171eed_440f0b76",
+        "filename": "test/mjsunit/wasm/turboshaft/basic.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-06T14:56:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be379ce9_bc8ab895",
+      "range": {
+        "startLine": 215,
+        "startChar": 14,
+        "endLine": 215,
+        "endChar": 49
+      },
+      "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98936b9d_96d63a5a",
@@ -243,6 +411,30 @@
       "writtenOn": "2023-07-06T13:02:02Z",
       "side": 1,
       "message": "I think it makes sense if my understanding of the immediates is correct:\n```\n2 Branches:\n[0] -\u003e br[2]  // breaks the function (return `in`)\n[1] -\u003e br[1]  // breaks to the outer block (return `in - 2`)\n[2] -\u003e br[0]  // breaks to the inner block (return `in + 1`)\n```\nIs it? 😊",
+      "range": {
+        "startLine": 235,
+        "startChar": 24,
+        "endLine": 235,
+        "endChar": 35
+      },
+      "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a56073f_664ced65",
+        "filename": "test/mjsunit/wasm/turboshaft/basic.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-06T14:56:05Z",
+      "side": 1,
+      "message": "Almost. The last does not branch on [2], rather on any value other than 0 and 1 (i.e. it is the default branch).",
+      "parentUuid": "98936b9d_96d63a5a",
       "range": {
         "startLine": 235,
         "startChar": 24,
