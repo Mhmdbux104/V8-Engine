@@ -279,9 +279,13 @@ struct TurbofanAdapter {
       return DeoptimizeParametersOf(node_->op()).feedback();
     }
     node_t frame_state() const {
-      if (is_deoptimize_if()) return node_->InputAt(1);
-      // TODO(nicohartmann@): Get right input for Deoptimize.
-      UNIMPLEMENTED();
+      if (is_deoptimize()) {
+        DCHECK_EQ(node_->InputAt(0)->opcode(), IrOpcode::kFrameState);
+        return node_->InputAt(0);
+      }
+      DCHECK(is_deoptimize_if() || is_deoptimize_unless());
+      DCHECK_EQ(node_->InputAt(1)->opcode(), IrOpcode::kFrameState);
+      return node_->InputAt(1);
     }
 
     bool is_deoptimize() const {
@@ -458,6 +462,11 @@ struct TurboshaftAdapter
   using inputs_t = base::Vector<const node_t>;
   using opcode_t = turboshaft::Opcode;
   using id_t = uint32_t;
+
+  bool Matches(node_t node,
+               const turboshaft::MatchOrBind<node_t>& pattern) const {
+    return pattern.MatchesWith(graph_, node);
+  }
 
   class ConstantView {
     using Kind = turboshaft::ConstantOp::Kind;
@@ -675,7 +684,7 @@ struct TurboshaftAdapter
     }
 
     node_t condition() const {
-      DCHECK(is_deoptimize_if());
+      DCHECK(is_deoptimize_if() || is_deoptimize_unless());
       return deoptimize_if_op_->condition();
     }
 
@@ -819,7 +828,8 @@ struct TurboshaftAdapter
     return projection.index;
   }
   bool is_integer_constant(node_t node) const {
-    if (auto constant = graph_->Get(node).TryCast<turboshaft::ConstantOp>()) {
+    if (const auto constant =
+            graph_->Get(node).TryCast<turboshaft::ConstantOp>()) {
       return constant->kind == turboshaft::ConstantOp::Kind::kWord32 ||
              constant->kind == turboshaft::ConstantOp::Kind::kWord64;
     }
