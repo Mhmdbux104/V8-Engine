@@ -146,39 +146,46 @@ builtin WasmMemoryGrow(memIndex: int32, numPages: int32): int32 {
 }
 
 builtin WasmTableInit(
-    dstRaw: uint32, srcRaw: uint32, sizeRaw: uint32, tableIndex: Smi,
-    segmentIndex: Smi): JSAny {
+    dstRaw: uint32, srcRaw: uint32, sizeRaw: uint32, tableIndex: int32,
+    segmentIndex: int32): JSAny {
+  dcheck(IsValidPositiveSmi(ChangeInt32ToIntPtr(tableIndex)));
+  dcheck(IsValidPositiveSmi(ChangeInt32ToIntPtr(segmentIndex)));
   try {
     const instance: WasmInstanceObject = LoadInstanceFromFrame();
     const dst: Smi = Convert<PositiveSmi>(dstRaw) otherwise TableOutOfBounds;
     const src: Smi = Convert<PositiveSmi>(srcRaw) otherwise TableOutOfBounds;
     const size: Smi = Convert<PositiveSmi>(sizeRaw) otherwise TableOutOfBounds;
     tail runtime::WasmTableInit(
-        LoadContextFromInstance(instance), instance, tableIndex, segmentIndex,
-        dst, src, size);
+        LoadContextFromInstance(instance), instance, SmiFromInt32(tableIndex),
+        SmiFromInt32(segmentIndex), dst, src, size);
   } label TableOutOfBounds deferred {
     tail ThrowWasmTrapTableOutOfBounds();
   }
 }
 
 builtin WasmTableCopy(
-    dstRaw: uint32, srcRaw: uint32, sizeRaw: uint32, dstTable: Smi,
-    srcTable: Smi): JSAny {
+    dstRaw: uint32, srcRaw: uint32, sizeRaw: uint32, dstTableIndex: int32,
+    srcTableIndex: int32): JSAny {
+  dcheck(IsValidPositiveSmi(ChangeInt32ToIntPtr(srcTableIndex)));
+  dcheck(IsValidPositiveSmi(ChangeInt32ToIntPtr(dstTableIndex)));
   try {
     const instance: WasmInstanceObject = LoadInstanceFromFrame();
     const dst: Smi = Convert<PositiveSmi>(dstRaw) otherwise TableOutOfBounds;
     const src: Smi = Convert<PositiveSmi>(srcRaw) otherwise TableOutOfBounds;
     const size: Smi = Convert<PositiveSmi>(sizeRaw) otherwise TableOutOfBounds;
     tail runtime::WasmTableCopy(
-        LoadContextFromInstance(instance), instance, dstTable, srcTable, dst,
-        src, size);
+        LoadContextFromInstance(instance), instance,
+        SmiFromInt32(dstTableIndex), SmiFromInt32(srcTableIndex), dst, src,
+        size);
   } label TableOutOfBounds deferred {
     tail ThrowWasmTrapTableOutOfBounds();
   }
 }
 
 builtin WasmTableFill(
-    table: Smi, startRaw: uint32, countRaw: uint32, value: Object): JSAny {
+    tableIndex: int32, startRaw: uint32, countRaw: uint32,
+    value: Object): JSAny {
+  dcheck(IsValidPositiveSmi(ChangeInt32ToIntPtr(tableIndex)));
   try {
     const instance: WasmInstanceObject = LoadInstanceFromFrame();
     const start: Smi =
@@ -186,35 +193,39 @@ builtin WasmTableFill(
     const count: Smi =
         Convert<PositiveSmi>(countRaw) otherwise TableOutOfBounds;
     tail runtime::WasmTableFill(
-        LoadContextFromInstance(instance), instance, table, start, value,
-        count);
+        LoadContextFromInstance(instance), instance, SmiFromInt32(tableIndex),
+        start, value, count);
   } label TableOutOfBounds deferred {
     tail ThrowWasmTrapTableOutOfBounds();
   }
 }
 
-builtin WasmTableGrow(table: Smi, deltaRaw: uint32, value: Object): Smi {
+builtin WasmTableGrow(
+    tableIndex: int32, deltaRaw: uint32, value: Object): int32 {
+  dcheck(IsValidPositiveSmi(ChangeInt32ToIntPtr(tableIndex)));
   try {
     const instance: WasmInstanceObject = LoadInstanceFromFrame();
     const delta: Smi =
         Convert<PositiveSmi>(deltaRaw) otherwise TableOutOfBounds;
-    tail runtime::WasmTableGrow(
-        LoadContextFromInstance(instance), instance, table, value, delta);
+    const result: Smi = runtime::WasmTableGrow(
+        LoadContextFromInstance(instance), instance, SmiFromInt32(tableIndex),
+        value, delta);
+    return SmiToInt32(result);
   } label TableOutOfBounds deferred {
     return -1;
   }
 }
 
-builtin WasmTableGet(tableIndex: intptr, index: int32): Object {
+builtin WasmTableGet(tableIndex: int32, index: int32): Object {
+  dcheck(IsValidPositiveSmi(ChangeInt32ToIntPtr(tableIndex)));
   const instance: WasmInstanceObject = LoadInstanceFromFrame();
   const entryIndex: intptr = ChangeInt32ToIntPtr(index);
   try {
-    dcheck(IsValidPositiveSmi(tableIndex));
     if (!IsValidPositiveSmi(entryIndex)) goto IndexOutOfRange;
 
     const tables: FixedArray = LoadTablesFromInstance(instance);
     const table: WasmTableObject = %RawDownCast<WasmTableObject>(
-        LoadFixedArrayElement(tables, tableIndex));
+        LoadFixedArrayElement(tables, ChangeInt32ToIntPtr(tableIndex)));
     const entriesCount: intptr = Convert<intptr, Smi>(table.current_length);
     if (entryIndex >= entriesCount) goto IndexOutOfRange;
 
@@ -226,16 +237,16 @@ builtin WasmTableGet(tableIndex: intptr, index: int32): Object {
   }
 }
 
-builtin WasmTableSet(tableIndex: intptr, index: int32, value: Object): Object {
+builtin WasmTableSet(tableIndex: int32, index: int32, value: Object): Object {
   const instance: WasmInstanceObject = LoadInstanceFromFrame();
   const entryIndex: intptr = ChangeInt32ToIntPtr(index);
   try {
-    dcheck(IsValidPositiveSmi(tableIndex));
+    dcheck(IsValidPositiveSmi(ChangeInt32ToIntPtr(tableIndex)));
     if (!IsValidPositiveSmi(entryIndex)) goto IndexOutOfRange;
 
     const tables: FixedArray = LoadTablesFromInstance(instance);
     const table: WasmTableObject = %RawDownCast<WasmTableObject>(
-        LoadFixedArrayElement(tables, tableIndex));
+        LoadFixedArrayElement(tables, ChangeInt32ToIntPtr(tableIndex)));
 
     const entriesCount: intptr = Convert<intptr, Smi>(table.current_length);
     if (entryIndex >= entriesCount) goto IndexOutOfRange;
@@ -248,16 +259,16 @@ builtin WasmTableSet(tableIndex: intptr, index: int32, value: Object): Object {
   }
 }
 
-builtin WasmTableGetFuncRef(tableIndex: intptr, index: int32): Object {
+builtin WasmTableGetFuncRef(tableIndex: int32, index: int32): Object {
   const instance: WasmInstanceObject = LoadInstanceFromFrame();
   const entryIndex: intptr = ChangeInt32ToIntPtr(index);
   try {
-    dcheck(IsValidPositiveSmi(tableIndex));
+    dcheck(IsValidPositiveSmi(ChangeInt32ToIntPtr(tableIndex)));
     if (!IsValidPositiveSmi(entryIndex)) goto IndexOutOfRange;
 
     const tables: FixedArray = LoadTablesFromInstance(instance);
     const table: WasmTableObject = %RawDownCast<WasmTableObject>(
-        LoadFixedArrayElement(tables, tableIndex));
+        LoadFixedArrayElement(tables, ChangeInt32ToIntPtr(tableIndex)));
     const entriesCount: intptr = Convert<intptr, Smi>(table.current_length);
     if (entryIndex >= entriesCount) goto IndexOutOfRange;
 
@@ -274,7 +285,7 @@ builtin WasmTableGetFuncRef(tableIndex: intptr, index: int32): Object {
     }
   } label CallRuntime deferred {
     tail runtime::WasmFunctionTableGet(
-        LoadContextFromInstance(instance), instance, SmiFromIntPtr(tableIndex),
+        LoadContextFromInstance(instance), instance, SmiFromInt32(tableIndex),
         SmiFromIntPtr(entryIndex));
   } label IndexOutOfRange deferred {
     tail ThrowWasmTrapTableOutOfBounds();
@@ -282,22 +293,22 @@ builtin WasmTableGetFuncRef(tableIndex: intptr, index: int32): Object {
 }
 
 builtin WasmTableSetFuncRef(
-    tableIndex: intptr, index: int32, value: Object): Object {
+    tableIndex: int32, index: int32, value: Object): Object {
   const instance: WasmInstanceObject = LoadInstanceFromFrame();
   const entryIndex: intptr = ChangeInt32ToIntPtr(index);
   try {
-    dcheck(IsValidPositiveSmi(tableIndex));
+    dcheck(IsValidPositiveSmi(ChangeInt32ToIntPtr(tableIndex)));
     if (!IsValidPositiveSmi(entryIndex)) goto IndexOutOfRange;
 
     const tables: FixedArray = LoadTablesFromInstance(instance);
     const table: WasmTableObject = %RawDownCast<WasmTableObject>(
-        LoadFixedArrayElement(tables, tableIndex));
+        LoadFixedArrayElement(tables, ChangeInt32ToIntPtr(tableIndex)));
 
     const entriesCount: intptr = Convert<intptr, Smi>(table.current_length);
     if (entryIndex >= entriesCount) goto IndexOutOfRange;
 
     tail runtime::WasmFunctionTableSet(
-        LoadContextFromInstance(instance), instance, SmiFromIntPtr(tableIndex),
+        LoadContextFromInstance(instance), instance, SmiFromInt32(tableIndex),
         SmiFromIntPtr(entryIndex), value);
   } label IndexOutOfRange deferred {
     tail ThrowWasmTrapTableOutOfBounds();

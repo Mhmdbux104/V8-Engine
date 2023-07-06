@@ -5318,8 +5318,8 @@ void WasmGraphBuilder::TableInit(uint32_t table_index,
                                  Node* src, Node* size,
                                  wasm::WasmCodePosition position) {
   gasm_->CallRuntimeStub(wasm::WasmCode::kWasmTableInit, Operator::kNoThrow,
-                         dst, src, size, gasm_->NumberConstant(table_index),
-                         gasm_->NumberConstant(elem_segment_index));
+                         dst, src, size, gasm_->Int32Constant(table_index),
+                         gasm_->Int32Constant(elem_segment_index));
 }
 
 void WasmGraphBuilder::ElemDrop(uint32_t elem_segment_index,
@@ -5342,16 +5342,16 @@ void WasmGraphBuilder::TableCopy(uint32_t table_dst_index,
                                  uint32_t table_src_index, Node* dst, Node* src,
                                  Node* size, wasm::WasmCodePosition position) {
   gasm_->CallRuntimeStub(wasm::WasmCode::kWasmTableCopy, Operator::kNoThrow,
-                         dst, src, size, gasm_->NumberConstant(table_dst_index),
-                         gasm_->NumberConstant(table_src_index));
+                         dst, src, size, gasm_->Int32Constant(table_dst_index),
+                         gasm_->Int32Constant(table_src_index));
 }
 
 Node* WasmGraphBuilder::TableGrow(uint32_t table_index, Node* value,
                                   Node* delta) {
-  return gasm_->BuildChangeSmiToInt32(gasm_->CallRuntimeStub(
+  return gasm_->CallRuntimeStub(
       wasm::WasmCode::kWasmTableGrow, Operator::kNoThrow,
-      graph()->NewNode(mcgraph()->common()->NumberConstant(table_index)), delta,
-      value));
+      graph()->NewNode(mcgraph()->common()->Int32Constant(table_index)), delta,
+      value);
 }
 
 Node* WasmGraphBuilder::TableSize(uint32_t table_index) {
@@ -5371,7 +5371,7 @@ void WasmGraphBuilder::TableFill(uint32_t table_index, Node* start, Node* value,
                                  Node* count) {
   gasm_->CallRuntimeStub(
       wasm::WasmCode::kWasmTableFill, Operator::kNoThrow,
-      graph()->NewNode(mcgraph()->common()->NumberConstant(table_index)), start,
+      graph()->NewNode(mcgraph()->common()->Int32Constant(table_index)), start,
       count, value);
 }
 

@@ -5618,26 +5618,17 @@ class LiftoffCompiler {
 
   void TableInit(FullDecoder* decoder, const TableInitImmediate& imm,
                  const Value* /* args */) {
-    LiftoffRegList pinned;
-    LiftoffRegister table_index_reg =
-        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
-
-    LoadSmi(table_index_reg, imm.table.index);
-    VarState table_index{kSmiKind, table_index_reg, 0};
-
-    LiftoffRegister segment_index_reg =
-        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
-    LoadSmi(segment_index_reg, imm.element_segment.index);
-    VarState segment_index{kSmiKind, segment_index_reg, 0};
+    VarState table_index{kI32, static_cast<int32_t>(imm.table.index), 0};
+    VarState segment_index{kI32,
+                           static_cast<int32_t>(imm.element_segment.index), 0};
 
     VarState size = __ PopVarState();
     VarState src = __ PopVarState();
     VarState dst = __ PopVarState();
 
-    CallRuntimeStub(WasmCode::kWasmTableInit,
-                    MakeSig::Params(kI32, kI32, kI32, kSmiKind, kSmiKind),
-                    {dst, src, size, table_index, segment_index},
-                    decoder->position());
+    CallRuntimeStub(
+        WasmCode::kWasmTableInit, MakeSig::Params(kI32, kI32, kI32, kI32, kI32),
+        {dst, src, size, table_index, segment_index}, decoder->position());
 
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
   }
@@ -5668,24 +5659,17 @@ class LiftoffCompiler {
 
   void TableCopy(FullDecoder* decoder, const TableCopyImmediate& imm,
                  const Value* /* args */) {
-    LiftoffRegList pinned;
-
-    LiftoffRegister table_dst_index_reg =
-        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
-    LoadSmi(table_dst_index_reg, imm.table_dst.index);
-    VarState table_dst_index{kSmiKind, table_dst_index_reg, 0};
-
-    LiftoffRegister table_src_index_reg =
-        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
-    LoadSmi(table_src_index_reg, imm.table_src.index);
-    VarState table_src_index{kSmiKind, table_src_index_reg, 0};
+    VarState table_dst_index{kI32, static_cast<int32_t>(imm.table_dst.index),
+                             0};
+    VarState table_src_index{kI32, static_cast<int32_t>(imm.table_src.index),
+                             0};
 
     VarState size = __ PopVarState();
     VarState src = __ PopVarState();
     VarState dst = __ PopVarState();
 
     CallRuntimeStub(WasmCode::kWasmTableCopy,
-                    MakeSig::Params(kI32, kI32, kI32, kSmiKind, kSmiKind),
+                    MakeSig::Params(kI32, kI32, kI32, kI32, kI32),
                     {dst, src, size, table_dst_index, table_src_index},
                     decoder->position());
 
@@ -5694,22 +5678,16 @@ class LiftoffCompiler {
 
   void TableGrow(FullDecoder* decoder, const IndexImmediate& imm, const Value&,
                  const Value&, Value* result) {
-    LiftoffRegList pinned;
-
-    LiftoffRegister table_index_reg =
-        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
-    LoadSmi(table_index_reg, imm.index);
-    VarState table_index(kSmiKind, table_index_reg, 0);
+    VarState table_index{kI32, static_cast<int32_t>(imm.index), 0};
 
     VarState delta = __ PopVarState();
     VarState value = __ PopVarState();
 
     CallRuntimeStub(WasmCode::kWasmTableGrow,
-                    MakeSig::Returns(kSmiKind).Params(kSmiKind, kI32, kRefNull),
+                    MakeSig::Returns(kI32).Params(kI32, kI32, kRefNull),
                     {table_index, delta, value}, decoder->position());
 
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
-    __ SmiToInt32(kReturnRegister0);
     __ PushRegister(kI32, LiftoffRegister(kReturnRegister0));
   }
 
@@ -5733,26 +5711,21 @@ class LiftoffCompiler {
     __ Load(LiftoffRegister(result), table, no_reg,
             wasm::ObjectAccess::ToTagged(WasmTableObject::kCurrentLengthOffset),
             length_field_size == 4 ? LoadType::kI32Load : LoadType::kI64Load);
-
     __ SmiUntag(result);
+
     __ PushRegister(kI32, LiftoffRegister(result));
   }
 
   void TableFill(FullDecoder* decoder, const IndexImmediate& imm, const Value&,
                  const Value&, const Value&) {
-    LiftoffRegList pinned;
-
-    LiftoffRegister table_index_reg =
-        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
-    LoadSmi(table_index_reg, imm.index);
-    VarState table_index(kSmiKind, table_index_reg, 0);
+    VarState table_index{kI32, static_cast<int32_t>(imm.index), 0};
 
     VarState count = __ PopVarState();
     VarState value = __ PopVarState();
     VarState start = __ PopVarState();
 
     CallRuntimeStub(WasmCode::kWasmTableFill,
-                    MakeSig::Params(kSmiKind, kI32, kI32, kRefNull),
+                    MakeSig::Params(kI32, kI32, kI32, kRefNull),
                     {table_index, start, count, value}, decoder->position());
 
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
