@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f24419a5_8853deb8",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2751,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-06T09:03:02Z",
+      "side": 1,
+      "message": "Ha, awesome, glad it found a bug!",
+      "parentUuid": "d273ad71_5238f379",
+      "range": {
+        "startLine": 2751,
+        "startChar": 7,
+        "endLine": 2751,
+        "endChar": 11
+      },
+      "revId": "419c2e8bbb9f1fc59d62618e5f09e433f725b528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5122b543_e8cecd27",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Otherwise we load to a register and then do a call.\nJust trying to avoid too many instructions in the \"standard\" path. That\u0027s why I deferred.",
       "parentUuid": "5122b543_e8cecd27",
+      "range": {
+        "startLine": 828,
+        "startChar": 23,
+        "endLine": 828,
+        "endChar": 53
+      },
+      "revId": "419c2e8bbb9f1fc59d62618e5f09e433f725b528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4a8d63f_c8287b0a",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-06T09:03:02Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "a3efa916_336ec041",
       "range": {
         "startLine": 828,
         "startChar": 23,
@@ -189,6 +237,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12bef262_e057f790",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-06T09:03:02Z",
+      "side": 1,
+      "message": "Ack, thanks.",
+      "parentUuid": "268818b0_43746413",
+      "range": {
+        "startLine": 835,
+        "startChar": 8,
+        "endLine": 835,
+        "endChar": 25
+      },
+      "revId": "419c2e8bbb9f1fc59d62618e5f09e433f725b528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f9905d4_295ded93",
@@ -226,6 +298,30 @@
       "side": 1,
       "message": "What? I am surprised that this didn\u0027t blow up! 😊\n(The jump was actually pointing to the next instruction).",
       "parentUuid": "6f9905d4_295ded93",
+      "range": {
+        "startLine": 845,
+        "startChar": 0,
+        "endLine": 845,
+        "endChar": 1
+      },
+      "revId": "419c2e8bbb9f1fc59d62618e5f09e433f725b528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f27d86_d8472178",
+        "filename": "src/maglev/x64/maglev-ir-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-06T09:03:02Z",
+      "side": 1,
+      "message": "Usually the label destructor checks this, but Zone-allocated labels are never destructed. Maybe we should make them destructed in debug mode...",
+      "parentUuid": "f4cfd6f5_d8ef8ff9",
       "range": {
         "startLine": 845,
         "startChar": 0,
