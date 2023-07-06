@@ -1071,16 +1071,13 @@ void MinorMarkSweepCollector::Sweep() {
       GarbageCollector::MINOR_MARK_SWEEPER);
 #endif
 
-  {
-    TRACE_GC(heap_->tracer(), GCTracer::Scope::MINOR_MS_SWEEP_START_JOBS);
-    sweeper()->StartMinorSweeperTasks();
-    DCHECK_EQ(0, heap_->new_lo_space()->Size());
-    heap_->array_buffer_sweeper()->RequestSweep(
-        ArrayBufferSweeper::SweepingType::kYoung,
-        (heap_->new_space()->Size() == 0)
-            ? ArrayBufferSweeper::TreatAllYoungAsPromoted::kYes
-            : ArrayBufferSweeper::TreatAllYoungAsPromoted::kNo);
-  }
+  sweeper()->StartMinorSweeperTasks();
+  DCHECK_EQ(0, heap_->new_lo_space()->Size());
+  heap_->array_buffer_sweeper()->RequestSweep(
+      ArrayBufferSweeper::SweepingType::kYoung,
+      (heap_->new_space()->Size() == 0)
+          ? ArrayBufferSweeper::TreatAllYoungAsPromoted::kYes
+          : ArrayBufferSweeper::TreatAllYoungAsPromoted::kNo);
 }
 
 }  // namespace internal

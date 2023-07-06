@@ -133,6 +133,8 @@ class Sweeper {
 
   void SweepEmptyNewSpacePage(Page* page);
 
+  uint64_t GetCurrentIdForFlowEvent(GCTracer::Scope::ScopeId scope_id) const;
+
  private:
   NonAtomicMarkingState* marking_state() const { return marking_state_; }
 

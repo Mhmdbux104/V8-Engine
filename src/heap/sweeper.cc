@@ -140,9 +140,11 @@ class Sweeper::MajorSweeperJob final : public JobTask {
     const int offset = delegate->GetTaskId();
     DCHECK_LT(offset, concurrent_sweepers.size());
     ConcurrentMajorSweeper& concurrent_sweeper = concurrent_sweepers[offset];
-    TRACE_GC_EPOCH(
-        tracer_, sweeper_->GetTracingScope(OLD_SPACE, is_joining_thread),
-        is_joining_thread ? ThreadKind::kMain : ThreadKind::kBackground);
+    auto scope_id = sweeper_->GetTracingScope(OLD_SPACE, is_joining_thread);
+    TRACE_GC_EPOCH_WITH_FLOW(
+        tracer_, scope_id,
+        is_joining_thread ? ThreadKind::kMain : ThreadKind::kBackground,
+        sweeper_->GetCurrentIdForFlowEvent(scope_id), TRACE_EVENT_FLAG_FLOW_IN);
     for (int i = 0; i < kNumberOfMajorSweepingSpaces; i++) {
       const AllocationSpace space_id = static_cast<AllocationSpace>(
           FIRST_SWEEPABLE_SPACE + 1 +
@@ -195,9 +197,11 @@ class Sweeper::MinorSweeperJob final : public JobTask {
     const int offset = delegate->GetTaskId();
     DCHECK_LT(offset, concurrent_sweepers.size());
     ConcurrentMinorSweeper& concurrent_sweeper = concurrent_sweepers[offset];
-    TRACE_GC_EPOCH(
-        tracer_, sweeper_->GetTracingScope(NEW_SPACE, is_joining_thread),
-        is_joining_thread ? ThreadKind::kMain : ThreadKind::kBackground);
+    auto scope_id = sweeper_->GetTracingScope(NEW_SPACE, is_joining_thread);
+    TRACE_GC_EPOCH_WITH_FLOW(
+        tracer_, scope_id,
+        is_joining_thread ? ThreadKind::kMain : ThreadKind::kBackground,
+        sweeper_->GetCurrentIdForFlowEvent(scope_id), TRACE_EVENT_FLAG_FLOW_IN);
     if (!concurrent_sweeper.ConcurrentSweepSpace(delegate)) return;
     concurrent_sweeper.ConcurrentSweepPromotedPages(delegate);
   }
@@ -253,6 +257,12 @@ template <Sweeper::SweepingScope scope>
 void Sweeper::SweepingState<scope>::StartConcurrentSweeping() {
   DCHECK(!HasValidJob());
   DCHECK(in_progress_);
+  GCTracer::Scope::ScopeId scope_id =
+      scope == SweepingScope::kMinor ? GCTracer::Scope::MINOR_MS_SWEEP_START
+                                     : GCTracer::Scope::MC_SWEEP_START;
+  TRACE_GC_WITH_FLOW(sweeper_->heap_->tracer(), scope_id,
+                     sweeper_->GetCurrentIdForFlowEvent(scope_id),
+                     TRACE_EVENT_FLAG_FLOW_OUT);
   if (v8_flags.concurrent_sweeping &&
       !sweeper_->heap_->delay_sweeper_tasks_for_testing_) {
     DCHECK_IMPLIES(v8_flags.minor_ms, concurrent_sweepers_.empty());
@@ -638,14 +648,20 @@ void Sweeper::EnsureMajorCompleted() {
   // here.
 
   if (minor_sweeping_in_progress()) {
-    TRACE_GC_EPOCH(heap_->tracer(), GCTracer::Scope::MINOR_MS_COMPLETE_SWEEPING,
-                   ThreadKind::kMain);
+    TRACE_GC_EPOCH_WITH_FLOW(
+        heap_->tracer(), GCTracer::Scope::MINOR_MS_COMPLETE_SWEEPING,
+        ThreadKind::kMain,
+        GetCurrentIdForFlowEvent(GCTracer::Scope::MINOR_MS_COMPLETE_SWEEPING),
+        TRACE_EVENT_FLAG_FLOW_IN);
     EnsureMinorCompleted();
   }
 
   if (major_sweeping_in_progress()) {
-    TRACE_GC_EPOCH(heap_->tracer(), GCTracer::Scope::MC_COMPLETE_SWEEPING,
-                   ThreadKind::kMain);
+    TRACE_GC_EPOCH_WITH_FLOW(
+        heap_->tracer(), GCTracer::Scope::MC_COMPLETE_SWEEPING,
+        ThreadKind::kMain,
+        GetCurrentIdForFlowEvent(GCTracer::Scope::MC_COMPLETE_SWEEPING),
+        TRACE_EVENT_FLAG_FLOW_IN);
     ForAllSweepingSpaces([this](AllocationSpace space) {
       if (space == NEW_SPACE) return;
       main_thread_local_sweeper_.ParallelSweepSpace(
@@ -1223,6 +1239,12 @@ void Sweeper::SweepEmptyNewSpacePage(Page* page) {
     paged_space->ReduceActiveSystemPages(page,
                                          active_system_pages_after_sweeping);
   }
+}
+
+uint64_t Sweeper::GetCurrentIdForFlowEvent(
+    GCTracer::Scope::ScopeId scope_id) const {
+  return reinterpret_cast<uint64_t>(this) ^
+         heap_->tracer()->CurrentEpoch(scope_id);
 }
 
 }  // namespace internal
