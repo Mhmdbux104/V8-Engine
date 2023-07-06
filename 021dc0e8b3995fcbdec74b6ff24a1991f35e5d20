@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0bde269_6cd5674c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-07-06T11:05:08Z",
+      "side": 1,
+      "message": "I don\u0027t think the only reason for the requirement was to determine if a PHS is active or not.\nThis CL essentially only changes DCHECKs, so I am not super convinced that this will work 100%.\n\nMaybe Dominik can recall what the initial reason for the requirement was?",
+      "revId": "021dc0e8b3995fcbdec74b6ff24a1991f35e5d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
