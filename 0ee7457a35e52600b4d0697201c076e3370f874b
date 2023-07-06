@@ -257,6 +257,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10df35c9_c85a39cb",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-06T15:26:35Z",
+      "side": 1,
+      "message": "Awesome, thanks!",
+      "parentUuid": "d2937427_54b2cfea",
+      "range": {
+        "startLine": 259,
+        "startChar": 44,
+        "endLine": 259,
+        "endChar": 50
+      },
+      "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c88edbf4_e8a64349",
@@ -351,6 +375,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c5c089_fd224a5f",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-06T15:26:35Z",
+      "side": 1,
+      "message": "Oh, drop_values is drop values before the return value and I was thinking of the drop values after the return value (for which we should never need to do anything afaik). Thanks, makes sense!",
+      "parentUuid": "a81a7bd4_75206be1",
+      "range": {
+        "startLine": 305,
+        "startChar": 39,
+        "endLine": 305,
+        "endChar": 54
+      },
+      "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be379ce9_bc8ab895",
@@ -435,6 +483,30 @@
       "side": 1,
       "message": "Almost. The last does not branch on [2], rather on any value other than 0 and 1 (i.e. it is the default branch).",
       "parentUuid": "98936b9d_96d63a5a",
+      "range": {
+        "startLine": 235,
+        "startChar": 24,
+        "endLine": 235,
+        "endChar": 35
+      },
+      "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9213c9eb_9bab4fd0",
+        "filename": "test/mjsunit/wasm/turboshaft/basic.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-06T15:26:35Z",
+      "side": 1,
+      "message": "Yes, the default, I messed that up when editing it again, thanks for clarifying! 😊",
+      "parentUuid": "5a56073f_664ced65",
       "range": {
         "startLine": 235,
         "startChar": 24,
