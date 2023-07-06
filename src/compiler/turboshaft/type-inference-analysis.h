@@ -188,6 +188,9 @@ class TypeInferenceAnalysis {
         case Opcode::kWordBinop:
           ProcessWordBinop(index, op.Cast<WordBinopOp>());
           break;
+        case Opcode::kWord32PairBinop:
+          // TODO(mliedtke): Implement!
+          break;
         case Opcode::kPendingLoopPhi:
           // Input graph must not contain PendingLoopPhi.
           UNREACHABLE();
