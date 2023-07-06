@@ -22,6 +22,23 @@
       },
       "revId": "ac651c2a1ee673535266842f9334cffcc3988055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3018773_b9cbf17f",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2329,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2023-07-06T12:28:33Z",
+      "side": 1,
+      "message": "Why this change?",
+      "revId": "ac651c2a1ee673535266842f9334cffcc3988055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
