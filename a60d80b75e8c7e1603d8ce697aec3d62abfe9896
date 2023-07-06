@@ -39,6 +39,30 @@
       },
       "revId": "a60d80b75e8c7e1603d8ce697aec3d62abfe9896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce9cca2c_7d530476",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-06T12:43:06Z",
+      "side": 1,
+      "message": "Right, at this point in the CL chain these slots behave like ExternalPointerSlots, i.e. there\u0027s a 1:1 relationship between table entry and Code, and the entry is allocated at object initialization time, then never changed.\n\nWith the next CL in the chain things change quite dramatically though in that regard :)",
+      "parentUuid": "666f6519_c9f37da9",
+      "range": {
+        "startLine": 1098,
+        "startChar": 7,
+        "endLine": 1098,
+        "endChar": 29
+      },
+      "revId": "a60d80b75e8c7e1603d8ce697aec3d62abfe9896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
