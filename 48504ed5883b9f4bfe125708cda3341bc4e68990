@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5107eb95_11dcc88f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-06T11:50:20Z",
+      "side": 1,
+      "message": "PTAL\n\n(pointer compression build fix is on it\u0027s way)\n\nThanks",
+      "revId": "48504ed5883b9f4bfe125708cda3341bc4e68990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
