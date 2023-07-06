@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d2bcf5_98586b29",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-06T11:59:00Z",
+      "side": 1,
+      "message": "This relies on `sizeof(int) \u003e sizeof(uint16_t)`. I can also change it to `9ull` if preferred but it decreases readability.",
+      "range": {
+        "startLine": 648,
+        "startChar": 56,
+        "endLine": 648,
+        "endChar": 57
+      },
+      "revId": "ac651c2a1ee673535266842f9334cffcc3988055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
