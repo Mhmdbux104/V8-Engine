@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c878cd_cb211301",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-06T12:02:12Z",
+      "side": 1,
+      "message": "Hey folks, I\u0027m still adding a test but would like to collect LGTMs early. I removed an invalid DCHECK in this reland.",
+      "revId": "374d967c2c74eb83e37a7bf85c1b33d4af3afbbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
