@@ -228,7 +228,10 @@ class Worker : public std::enable_shared_from_this<Worker> {
   class WorkerThread : public base::Thread {
    public:
     explicit WorkerThread(std::shared_ptr<Worker> worker)
-        : base::Thread(base::Thread::Options("WorkerThread")),
+        : base::Thread(base::Thread::Options(
+              "WorkerThread", i::v8_flags.apply_priority
+                                  ? base::Thread::Priority::kUserBlocking
+                                  : base::Thread::Priority::kDefault)),
           worker_(std::move(worker)) {}
 
     void Run() override;
@@ -428,6 +431,7 @@ class ShellOptions {
       "multi-mapped-mock-allocator", false};
 #endif
   DisallowReassignment<bool> enable_inspector = {"enable-inspector", false};
+  DisallowReassignment<bool> apply_priority = {"apply-priority", true};
   int num_isolates = 1;
   DisallowReassignment<v8::ScriptCompiler::CompileOptions, true>
       compile_options = {"cache", v8::ScriptCompiler::kNoCompileOptions};
