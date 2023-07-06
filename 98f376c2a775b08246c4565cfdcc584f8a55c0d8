@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58c9c1e2_98ab59ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580807
+      },
+      "writtenOn": "2023-07-06T07:22:17Z",
+      "side": 1,
+      "message": "pthier: could you please take a look at this? My understanding is that we no longer need to worry about these encoding changes. Thanks.",
+      "revId": "98f376c2a775b08246c4565cfdcc584f8a55c0d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
