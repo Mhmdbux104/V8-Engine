@@ -50,6 +50,207 @@
       "message": "Sorry Manos, I didn\u0027t manage to review this CL before my long weekend. I hope it\u0027s okay if Matthias reviews the CL.",
       "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61648c66_5520762b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-06T13:02:02Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: I have a ton of clarification questions. Sorry for that, I hope, this will decrease once I had more exposure with Turboshaft.",
+      "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef80641_c8a383a0",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-06T13:02:02Z",
+      "side": 1,
+      "message": "is this the arity of the loop? (Just a clarification question.)",
+      "range": {
+        "startLine": 117,
+        "startChar": 28,
+        "endLine": 117,
+        "endChar": 39
+      },
+      "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e81ad546_66e599ed",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-06T13:02:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure what this does. It sounds like it would add an edge to the CFG but I think that\u0027s done via `asm_.Branch(...)` below and instead it initializes phis.\n\nWhy do we need phis branching, shouldn\u0027t phis be only needed on merge points?\nIf however this setup is needed on every branch we generate in wasm, can we instead move this to a helper `Branch(condition, true_block, false_block)` that does the setup plus the `asm_.branch`?\nOr if it isn\u0027t needed for every branch but for every block, then can we put it into `NewBlock`?",
+      "range": {
+        "startLine": 167,
+        "startChar": 6,
+        "endLine": 167,
+        "endChar": 50
+      },
+      "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf12489e_b8cf04cb",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-06T13:02:02Z",
+      "side": 1,
+      "message": "Do you feel strongly about `i++`? Here it looks very confusing that one is pre-increment and the other post. I\u0027d propose to use `++i, ++to` here in all the loops, so it looks more consistent.",
+      "range": {
+        "startLine": 258,
+        "startChar": 15,
+        "endLine": 258,
+        "endChar": 24
+      },
+      "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "579446fc_75c3828f",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-06T13:02:02Z",
+      "side": 1,
+      "message": "This patten appears multiple times. Does the iterator have an `operator-\u003e`? If not, can we add it?",
+      "range": {
+        "startLine": 259,
+        "startChar": 44,
+        "endLine": 259,
+        "endChar": 50
+      },
+      "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c88edbf4_e8a64349",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-06T13:02:02Z",
+      "side": 1,
+      "message": "How do i map the position in the vector to the predecessor block / incoming edge? Creation order of the block? I\u0027m not even sure which two blocks these map to.",
+      "range": {
+        "startLine": 276,
+        "startChar": 42,
+        "endLine": 276,
+        "endChar": 74
+      },
+      "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34afc4ba_be1e6ebd",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-06T13:02:02Z",
+      "side": 1,
+      "message": "Why do we add the dropped values?\nLet\u0027s say I have the following wasm body and a single i32 return:\n```\ni32.const 42\ni32.const 43\nret\n```\nShouldn\u0027t `43` be `stack_value(1)` (and `42` `stack_value(2)`)? I would\u0027ve expected that remaining values to be dropped shouldn\u0027t impact where to find the return as we just return the top x values on the value stack?",
+      "range": {
+        "startLine": 305,
+        "startChar": 39,
+        "endLine": 305,
+        "endChar": 54
+      },
+      "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be379ce9_bc8ab895",
+        "filename": "test/mjsunit/wasm/turboshaft/basic.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-06T13:02:02Z",
+      "side": 1,
+      "message": "Could we add another test with additional garbage on the stack, e.g.\n`kExprI32Const, 123, kExprLocalGet, 1, kExprLocalGet, 0`?",
+      "range": {
+        "startLine": 215,
+        "startChar": 14,
+        "endLine": 215,
+        "endChar": 49
+      },
+      "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98936b9d_96d63a5a",
+        "filename": "test/mjsunit/wasm/turboshaft/basic.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-06T13:02:02Z",
+      "side": 1,
+      "message": "I think it makes sense if my understanding of the immediates is correct:\n```\n2 Branches:\n[0] -\u003e br[2]  // breaks the function (return `in`)\n[1] -\u003e br[1]  // breaks to the outer block (return `in - 2`)\n[2] -\u003e br[0]  // breaks to the inner block (return `in + 1`)\n```\nIs it? 😊",
+      "range": {
+        "startLine": 235,
+        "startChar": 24,
+        "endLine": 235,
+        "endChar": 35
+      },
+      "revId": "0ee7457a35e52600b4d0697201c076e3370f874b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
