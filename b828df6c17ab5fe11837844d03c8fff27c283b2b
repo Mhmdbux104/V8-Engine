@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e009ed1_5b22e8cf",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-06T11:43:47Z",
+      "side": 1,
+      "message": "True, renamed to `ScopedVar\u003c...\u003e`.",
+      "parentUuid": "56ac77d3_7218b4b0",
+      "range": {
+        "startLine": 527,
+        "startChar": 8,
+        "endLine": 527,
+        "endChar": 11
+      },
+      "revId": "b828df6c17ab5fe11837844d03c8fff27c283b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43634862_7bce3767",
@@ -77,6 +101,30 @@
       "writtenOn": "2023-07-05T12:34:48Z",
       "side": 1,
       "message": "Is it still true? I don\u0027t see it where the issue is, but it might be me :D",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 41
+      },
+      "revId": "b828df6c17ab5fe11837844d03c8fff27c283b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a7cfc6f_38e3d3ef",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-06T11:43:47Z",
+      "side": 1,
+      "message": "It is, because everything includes `operations.h`, so we shouldn\u0027t include the reducer from here. And we do need `Variable` for `PendingLoopPhiOp`.",
+      "parentUuid": "43634862_7bce3767",
       "range": {
         "startLine": 56,
         "startChar": 0,
@@ -110,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9f2efc4_97ebdbda",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-06T11:43:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54f62b5f_de7fe544",
+      "range": {
+        "startLine": 1708,
+        "startChar": 4,
+        "endLine": 1711,
+        "endChar": 13
+      },
+      "revId": "b828df6c17ab5fe11837844d03c8fff27c283b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23938028_42e7e2eb",
@@ -123,6 +195,30 @@
       "writtenOn": "2023-07-05T12:34:48Z",
       "side": 1,
       "message": "I think that you should add a comment explaining why it\u0027s important for the ReduceGoto to be after the FixLoopPhis :)",
+      "range": {
+        "startLine": 361,
+        "startChar": 4,
+        "endLine": 361,
+        "endChar": 40
+      },
+      "revId": "b828df6c17ab5fe11837844d03c8fff27c283b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e2410c2_20f04c62",
+        "filename": "src/compiler/turboshaft/optimization-phase.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-06T11:43:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23938028_42e7e2eb",
       "range": {
         "startLine": 361,
         "startChar": 4,
