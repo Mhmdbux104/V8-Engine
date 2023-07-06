@@ -16,6 +16,125 @@
       "message": "I\u0027m sorry that this is such a large CL, but I don\u0027t see a way to split it up into chunks that make much sense on their own. The feature does seem to need all these changes to actually work...\n\nJakob, could you take a look at src/snapshot,\nMichael at src/heap and the write barrier changes,\nIgor at the general runtime-related changes,\nand Tobias (or someone else on your team) at src/compiler?\nThanks!!",
       "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36632ab5_b9ccf0be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-06T13:18:32Z",
+      "side": 1,
+      "message": "Quick pass over snapshot/, I\u0027ll have a closer look at the rest Tuesday morning.",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0150c1bb_85c8fcd0",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-06T13:18:32Z",
+      "side": 1,
+      "message": "Please DCHECK that the next ref isn\u0027t both weak and indirect.",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a789e116_0b81f5ad",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-06T13:18:32Z",
+      "side": 1,
+      "message": "kIndirectPointerSlotSize?",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f22da6d_e439ba47",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-06T13:18:32Z",
+      "side": 1,
+      "message": "If I\u0027m reading the deserializer correctly, we DCHECK there that this case doesn\u0027t happen?",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c5e676_dadd82dd",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-06T13:18:32Z",
+      "side": 1,
+      "message": "nit: slight pref for non-negated conditions i.e. switching the branch order.",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62157337_850985f0",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-06T13:18:32Z",
+      "side": 1,
+      "message": "The kCodePointerSlotSize constant is still useful in this build config, no?",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b225002f_89d7fb5b",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-06T13:18:32Z",
+      "side": 1,
+      "message": "nit: #endif  // V8_CODE_POINTER_SANDBOXING",
+      "revId": "8de8e4d2cf937134e069c87733c09b12aa77f77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
