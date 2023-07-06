@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3063e423_fdf3bb06",
+        "filename": "src/compiler/graph-visualizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-06T08:06:03Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `]`?",
+      "range": {
+        "startLine": 892,
+        "startChar": 14,
+        "endLine": 892,
+        "endChar": 16
+      },
+      "revId": "e6b7db092b839f5b7ee78d83902a0f7464119adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
