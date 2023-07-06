@@ -16,6 +16,69 @@
       "message": "As discussed; PTAL.",
       "revId": "80478dedf8d8a1a9400594f35c96ef3239a06d49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03c172c6_64852cff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-06T09:53:14Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "80478dedf8d8a1a9400594f35c96ef3239a06d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b2f595f_6eef5ba2",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-06T09:53:14Z",
+      "side": 1,
+      "message": "`isView` also returns `true` for `DataView`s, but the loop below wouldn\u0027t work for them (they have neither `.length` nor indexed access).",
+      "range": {
+        "startLine": 445,
+        "startChar": 20,
+        "endLine": 445,
+        "endChar": 26
+      },
+      "revId": "80478dedf8d8a1a9400594f35c96ef3239a06d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a69ac173_1aa85764",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2023-07-06T09:53:14Z",
+      "side": 1,
+      "message": "nit: `!\u003d\u003d` (for consistency)",
+      "range": {
+        "startLine": 446,
+        "startChar": 19,
+        "endLine": 446,
+        "endChar": 21
+      },
+      "revId": "80478dedf8d8a1a9400594f35c96ef3239a06d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
