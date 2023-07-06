@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57a869f8_771369a5",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-06T12:40:02Z",
+      "side": 1,
+      "message": "I would even reduce the probability further, e.g. to 1/256 via `if ((offset \u0026 0xff) \u003d\u003d 0xff)` or something similar.",
+      "parentUuid": "52d2bcf5_98586b29",
+      "range": {
+        "startLine": 648,
+        "startChar": 56,
+        "endLine": 648,
+        "endChar": 57
+      },
+      "revId": "ac651c2a1ee673535266842f9334cffcc3988055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3018773_b9cbf17f",
         "filename": "test/fuzzer/wasm-compile.cc",
         "patchSetId": 1
