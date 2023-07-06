@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f99a115_9529e829",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-06T09:44:25Z",
+      "side": 1,
+      "message": "Thibaud, PTAL.\nThis is the result of a discussion on https://crrev.com/c/4652193 (and offline).",
+      "revId": "0d7530a11186ba0d337f69b36689cc61a0f3e1f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
