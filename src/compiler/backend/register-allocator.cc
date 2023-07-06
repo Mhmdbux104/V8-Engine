@@ -263,10 +263,6 @@ void UsePosition::set_type(UsePositionType type, bool register_beneficial) {
            AssignedRegisterField::encode(kUnassignedRegister);
 }
 
-std::ostream& operator<<(std::ostream& os, const UseInterval& interval) {
-  return os << '[' << interval.start() << ", " << interval.end() << ')';
-}
-
 UseInterval* UseInterval::SplitAt(LifetimePosition pos, Zone* zone) {
   DCHECK(Contains(pos) && pos != start());
   UseInterval* after = zone->New<UseInterval>(pos, end_);

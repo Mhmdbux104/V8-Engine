@@ -456,8 +456,6 @@ class UseInterval final : public ZoneObject {
   UseInterval* next_;
 };
 
-std::ostream& operator<<(std::ostream& os, const UseInterval& interval);
-
 enum class UsePositionType : uint8_t {
   kRegisterOrSlot,
   kRegisterOrSlotOrConstant,
