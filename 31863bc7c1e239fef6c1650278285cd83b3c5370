@@ -16,6 +16,24 @@
       "message": "The stack-switching tests are failing on some bots, the simulator is reporting an access below the SP:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Mac%20-%20arm64%20-%20sim%20-%20release/15882/overview",
       "revId": "31863bc7c1e239fef6c1650278285cd83b3c5370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8b5fc95_3366b673",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2023-07-06T12:58:23Z",
+      "side": 1,
+      "message": "This seems to be specific to mac, right? The reported stack limit looks very odd on these runs, I\u0027ll look into what is happening.",
+      "parentUuid": "dbc5a352_9f4bf21f",
+      "revId": "31863bc7c1e239fef6c1650278285cd83b3c5370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
