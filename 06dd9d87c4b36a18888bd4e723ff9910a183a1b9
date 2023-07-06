@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c940de68_6b569981",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-06T21:26:31Z",
+      "side": 1,
+      "message": "Colliding test is fixed in https://chromium-review.googlesource.com/c/v8/v8/+/4671145/1..2",
+      "revId": "06dd9d87c4b36a18888bd4e723ff9910a183a1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
