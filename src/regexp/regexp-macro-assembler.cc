@@ -317,7 +317,6 @@ int NativeRegExpMacroAssembler::CheckStackGuardState(
   HandleScope handles(isolate);
   Handle<InstructionStream> code_handle(re_code, isolate);
   Handle<String> subject_handle(String::cast(Object(*subject)), isolate);
-  bool is_one_byte = String::IsOneByteRepresentationUnderneath(*subject_handle);
   int return_value = 0;
 
   {
@@ -346,19 +345,10 @@ int NativeRegExpMacroAssembler::CheckStackGuardState(
 
   // If we continue, we need to update the subject string addresses.
   if (return_value == 0) {
-    // String encoding might have changed.
-    if (String::IsOneByteRepresentationUnderneath(*subject_handle) !=
-        is_one_byte) {
-      // If we changed between an LATIN1 and an UC16 string, the specialized
-      // code cannot be used, and we need to restart regexp matching from
-      // scratch (including, potentially, compiling a new version of the code).
-      return_value = RETRY;
-    } else {
-      *subject = subject_handle->ptr();
-      intptr_t byte_length = *input_end - *input_start;
-      *input_start = subject_handle->AddressOfCharacterAt(start_index, no_gc);
-      *input_end = *input_start + byte_length;
-    }
+    *subject = subject_handle->ptr();
+    intptr_t byte_length = *input_end - *input_start;
+    *input_start = subject_handle->AddressOfCharacterAt(start_index, no_gc);
+    *input_end = *input_start + byte_length;
   }
   return return_value;
 }

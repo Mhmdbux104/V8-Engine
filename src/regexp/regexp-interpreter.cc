@@ -283,8 +283,6 @@ IrregexpInterpreter::Result HandleInterrupts(
     if (js_has_overflowed) {
       return ThrowStackOverflow(isolate, call_origin);
     } else if (check.InterruptRequested()) {
-      const bool was_one_byte =
-          String::IsOneByteRepresentationUnderneath(*subject_string_out);
       Object result;
       {
         AllowGarbageCollection yes_gc;
@@ -292,14 +290,6 @@ IrregexpInterpreter::Result HandleInterrupts(
       }
       if (result.IsException(isolate)) {
         return IrregexpInterpreter::EXCEPTION;
-      }
-
-      // If we changed between a LATIN1 and a UC16 string, we need to
-      // restart regexp matching with the appropriate template instantiation of
-      // RawMatch.
-      if (String::IsOneByteRepresentationUnderneath(*subject_handle) !=
-          was_one_byte) {
-        return IrregexpInterpreter::RETRY;
       }
 
       UpdateCodeAndSubjectReferences(

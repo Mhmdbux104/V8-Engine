@@ -249,28 +249,15 @@ class NfaInterpreter {
         isolate_->StackOverflow();
         return RegExp::kInternalRegExpException;
       } else if (check.InterruptRequested()) {
-        // TODO(mbid): Is this really equivalent to whether the string is
-        // one-byte or two-byte? A comment at the declaration of
-        // IsOneByteRepresentationUnderneath says that this might fail for
-        // external strings.
-        const bool was_one_byte =
-            String::IsOneByteRepresentationUnderneath(input_object_);
-
         Object result;
         {
           AllowGarbageCollection yes_gc;
           result = isolate_->stack_guard()->HandleInterrupts();
         }
+        // Okay not to update the pointers here, since we will not touch them
+        // after returning kInternalRegExpException.
         if (result.IsException(isolate_)) {
           return RegExp::kInternalRegExpException;
-        }
-
-        // If we changed between a LATIN1 and a UC16 string, we need to restart
-        // regexp matching with the appropriate template instantiation of
-        // RawMatch.
-        if (String::IsOneByteRepresentationUnderneath(*input_handle) !=
-            was_one_byte) {
-          return RegExp::kInternalRegExpRetry;
         }
 
         // Update objects and pointers in case they have changed during gc.

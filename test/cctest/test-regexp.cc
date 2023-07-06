@@ -71,7 +71,8 @@ class InterruptTest {
     HandleScope handle_scope(isolate_);
     i_thread.SetTestBody(test_body_fn);
     CHECK(i_thread.Start());
-    TestBody();
+    bool use_two_byte_string = test_body_fn == MakeSubjectTwoByteExternal;
+    TestBody(use_two_byte_string);
     i_thread.Join();
   }
 
@@ -84,18 +85,18 @@ class InterruptTest {
     auto instance = reinterpret_cast<InterruptTest*>(data);
     HandleScope scope(isolate);
     Local<String> string =
-        Local<String>::New(isolate, instance->one_byte_string_handle_);
+        Local<String>::New(isolate, instance->subject_string_handle_);
     CHECK(string->CanMakeExternal(String::Encoding::ONE_BYTE_ENCODING));
-    string->MakeExternal(&one_byte_string_resource);
+    CHECK(string->MakeExternal(&one_byte_string_resource));
   }
 
   static void MakeSubjectTwoByteExternal(Isolate* isolate, void* data) {
     auto instance = reinterpret_cast<InterruptTest*>(data);
     HandleScope scope(isolate);
     Local<String> string =
-        Local<String>::New(isolate, instance->two_byte_string_handle_);
+        Local<String>::New(isolate, instance->subject_string_handle_);
     CHECK(string->CanMakeExternal(String::Encoding::TWO_BYTE_ENCODING));
-    string->MakeExternal(&two_byte_string_resource);
+    CHECK(string->MakeExternal(&two_byte_string_resource));
   }
 
   static void IterateStack(Isolate* isolate, void* data) {
@@ -133,40 +134,38 @@ class InterruptTest {
     reinterpret_cast<InterruptTest*>(data)->sem_.Signal();
   }
 
-  void CreateTestStrings() {
+  void CreateTestStrings(bool use_two_byte_string) {
     i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate_);
 
+    i::Handle<i::String> i_subject_string;
     // The string must be in old space to support externalization.
-    i::Handle<i::String> i_one_byte_string =
-        i_isolate->factory()->NewStringFromAsciiChecked(
-            &kOneByteSubjectString[0], i::AllocationType::kOld);
-    Local<String> one_byte_string = Utils::ToLocal(i_one_byte_string);
+    if (use_two_byte_string) {
+      i_subject_string =
+          i_isolate->factory()
+              ->NewStringFromTwoByte(
+                  base::Vector<const base::uc16>(&kTwoByteSubjectString[0],
+                                                 kSubjectStringLength),
+                  i::AllocationType::kOld)
+              .ToHandleChecked();
+    } else {
+      i_subject_string = i_isolate->factory()->NewStringFromAsciiChecked(
+          &kOneByteSubjectString[0], i::AllocationType::kOld);
+    }
 
-    i::Handle<i::String> i_two_byte_string =
-        i_isolate->factory()
-            ->NewStringFromTwoByte(
-                base::Vector<const base::uc16>(&kTwoByteSubjectString[0],
-                                               kSubjectStringLength),
-                i::AllocationType::kOld)
-            .ToHandleChecked();
-    Local<String> two_byte_string = Utils::ToLocal(i_two_byte_string);
+    Local<String> subject_string = Utils::ToLocal(i_subject_string);
 
     env_->Global()
-        ->Set(env_.local(), v8_str("subject_string"), one_byte_string)
-        .FromJust();
-    env_->Global()
-        ->Set(env_.local(), v8_str("I 8 some \xCF\x80"), two_byte_string)
+        ->Set(env_.local(), v8_str("subject_string"), subject_string)
         .FromJust();
 
-    one_byte_string_handle_.Reset(env_->GetIsolate(), one_byte_string);
-    two_byte_string_handle_.Reset(env_->GetIsolate(), two_byte_string);
+    subject_string_handle_.Reset(env_->GetIsolate(), subject_string);
   }
 
-  void TestBody() {
+  void TestBody(bool use_two_byte_string) {
     CHECK(!ran_test_body_.load());
     CHECK(!ran_to_completion_.load());
 
-    CreateTestStrings();
+    CreateTestStrings(use_two_byte_string);
 
     TryCatch try_catch(env_->GetIsolate());
 
@@ -223,8 +222,7 @@ class InterruptTest {
   Isolate* isolate_;
   base::Semaphore sem_;  // Coordinates between main and interrupt threads.
 
-  Persistent<String> one_byte_string_handle_;
-  Persistent<String> two_byte_string_handle_;
+  Persistent<String> subject_string_handle_;
 
   std::atomic<bool> ran_test_body_;
   std::atomic<bool> ran_to_completion_;
