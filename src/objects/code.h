@@ -79,14 +79,20 @@ class Code : public HeapObject {
   DECL_PRIMITIVE_ACCESSORS(instruction_size, int)
   inline Address instruction_end() const;
 
+#ifdef V8_CODE_POINTER_SANDBOXING
+  // The handle for this Code's entry in the code pointer table, which contains
+  // the pointer to the entrypoint.
+  inline CodePointerHandle code_pointer_table_entry();
+#endif  // V8_CODE_POINTER_SANDBOXING
+
   inline void SetInstructionStreamAndInstructionStart(
       Isolate* isolate_for_sandbox, InstructionStream code,
       WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
   inline void SetInstructionStartForOffHeapBuiltin(Isolate* isolate_for_sandbox,
                                                    Address entry);
-  inline CodePointer_t ClearInstructionStartForSerialization(Isolate* isolate);
-  inline void RestoreInstructionStartForSerialization(
-      Isolate* isolate, CodePointer_t previous_value);
+  // TODO(code_pointer_sandboxing): consider renaming instruction_start to
+  // entrypoint?
+  inline void ClearInstructionStartForSerialization(Isolate* isolate);
   inline void UpdateInstructionStart(Isolate* isolate_for_sandbox,
                                      InstructionStream istream);
 
@@ -317,7 +323,15 @@ class Code : public HeapObject {
   V(kInstructionStreamOffset, kTaggedSize)                                    \
   V(kEndOfStrongFieldsOffset, 0)                                              \
   /* Untagged data not directly visited by GC starts here. */                 \
-  V(kInstructionStartOffset, kCodePointerSlotSize)                            \
+  /* When the sandbox is off, the instruction_start field contains a raw  */  \
+  /* pointer to the first instruction of this Code. */                        \
+  /* If the sandbox is on, this field instead contains the 'self' indirect */ \
+  /* pointer through which this object's code pointer table entry is */       \
+  /* referenced. The instruction start value is then stored in that entry. */ \
+  V(kInstructionStartOffset,                                                  \
+    V8_CODE_POINTER_SANDBOXING_BOOL ? 0 : kSystemPointerSize)                 \
+  V(kSelfIndirectPointerOffset,                                               \
+    V8_CODE_POINTER_SANDBOXING_BOOL ? kIndirectPointerSlotSize : 0)           \
   /* The serializer needs to copy bytes starting from here verbatim. */       \
   V(kFlagsOffset, kUInt32Size)                                                \
   V(kInstructionSizeOffset, kIntSize)                                         \

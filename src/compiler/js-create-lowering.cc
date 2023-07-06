@@ -931,6 +931,12 @@ Reduction JSCreateLowering::ReduceJSCreateClosure(Node* node) {
   Control control = n.control();
   Node* context = n.context();
 
+#ifdef V8_CODE_POINTER_SANDBOXING
+  Node* code_pointer_table_entry = effect = graph()->NewNode(
+      simplified()->LoadField(AccessBuilder::ForCodeCodePointerTableEntry()),
+      jsgraph()->Constant(code, broker()), effect, control);
+#endif
+
   // Use inline allocation of closures only for instantiation sites that have
   // seen more than one instantiation, this simplifies the generated code and
   // also serves as a heuristic of which allocation sites benefit from it.
@@ -970,7 +976,16 @@ Reduction JSCreateLowering::ReduceJSCreateClosure(Node* node) {
   a.Store(AccessBuilder::ForJSFunctionSharedFunctionInfo(), shared);
   a.Store(AccessBuilder::ForJSFunctionContext(), context);
   a.Store(AccessBuilder::ForJSFunctionFeedbackCell(), feedback_cell);
+#ifdef V8_CODE_POINTER_SANDBOXING
+  a.Store(AccessBuilder::ForJSFunctionCachedCodePointerTableEntry(),
+          code_pointer_table_entry);
+  // Write barrier, see
+  // https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/codegen/x64/macro-assembler-x64.cc;l=651;drc=22201befd595c4413fdfa85df57cb5e839a42ac3;bpv=1;bpt=1
+  // See
+  // https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/builtins/builtins-internal-gen.cc;drc=22201befd595c4413fdfa85df57cb5e839a42ac3;l=523?q=RecordWriteSave&ss=chromium
+#else
   a.Store(AccessBuilder::ForJSFunctionCode(), code);
+#endif
   static_assert(JSFunction::kSizeWithoutPrototype == 7 * kTaggedSize);
   if (function_map.has_prototype_slot()) {
     a.Store(AccessBuilder::ForJSFunctionPrototypeOrInitialMap(),
