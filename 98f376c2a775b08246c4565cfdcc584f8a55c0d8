@@ -87,6 +87,24 @@
       "parentUuid": "42508952_25646f18",
       "revId": "98f376c2a775b08246c4565cfdcc584f8a55c0d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "451d8a02_4800cb17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2023-07-06T12:30:12Z",
+      "side": 1,
+      "message": "As Jakob pointed out, we could execute arbitrary JS code during interrupts. So we don\u0027t even need shared strings or background threads for the transition to happen.\n\nTL;DR: We can\u0027t remove the checks here. I will try to create a test case to cover that in the future.",
+      "parentUuid": "8fc4441b_58e9dc72",
+      "revId": "98f376c2a775b08246c4565cfdcc584f8a55c0d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
