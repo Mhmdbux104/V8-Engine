@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b3d220_469b9e4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580807
+      },
+      "writtenOn": "2023-07-06T06:21:17Z",
+      "side": 1,
+      "message": "jkummerow: Do you think you could take a look at this since you wrote the original CL in crrev.com/c/4290997 ? Thank you.",
+      "revId": "d2a46bcf9ff706f93a784c14dd3427ccad2122ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
