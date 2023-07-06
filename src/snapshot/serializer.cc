@@ -1108,6 +1108,28 @@ void Serializer::ObjectSerializer::VisitExternalPointer(
   }
 }
 
+void Serializer::ObjectSerializer::VisitIndirectPointer(
+    HeapObject host, IndirectPointerSlot slot, IndirectPointerMode mode) {
+  DCHECK(V8_CODE_POINTER_SANDBOXING_BOOL);
+  // For serialization, indirect pointers are handled like regular (direct)
+  // pointers. However, the "self" pointer of external objects (through which
+  // these objects own their pointer table entry) does not need to be encoded as
+  // it will be re-initialized during deserialization.
+  if (mode == IndirectPointerMode::kSelf) return;
+
+  sink_->Put(kIndirectPointerPrefix, "IndirectPointer");
+  Object value = slot.load();
+  bytes_processed_so_far_ += kTaggedSize;
+
+  // The slot must be properly initialized at this point.
+  CHECK(value.IsHeapObject());
+  HeapObject target = HeapObject::cast(value);
+  Handle<HeapObject> obj = handle(target, isolate());
+  if (!serializer_->SerializePendingObject(*obj)) {
+    serializer_->SerializeObject(obj, SlotType::kAnySlot);
+  }
+}
+
 namespace {
 
 // Similar to OutputRawData, but substitutes the given field with the given
@@ -1176,13 +1198,23 @@ void Serializer::ObjectSerializer::OutputRawData(Address up_to) {
                                sizeof(field_value),
                                reinterpret_cast<const uint8_t*>(&field_value));
     } else if (object_->IsCode(cage_base)) {
+#ifndef V8_CODE_POINTER_SANDBOXING
       // instruction_start field contains a raw value that will be recomputed
       // after deserialization, so write zeros to keep the snapshot
       // deterministic.
-      static uint8_t field_value[kCodePointerSlotSize] = {0};
+      static uint8_t field_value[kSystemPointerSize] = {0};
       OutputRawWithCustomField(sink_, object_start, base, bytes_to_output,
                                Code::kInstructionStartOffset,
                                sizeof(field_value), field_value);
+#else
+      // When the sandbox is enabled, this field instead contains the 'self'
+      // indirect pointer, i.e. an index into a pointer table. This will
+      // similarly be recomputed after deserialization.
+      static uint8_t field_value[kIndirectPointerSlotSize] = {0};
+      OutputRawWithCustomField(sink_, object_start, base, bytes_to_output,
+                               Code::kSelfIndirectPointerOffset,
+                               sizeof(field_value), field_value);
+#endif
     } else if (object_->IsSeqString()) {
       // SeqStrings may contain padding. Serialize the padding bytes as 0s to
       // make the snapshot content deterministic.
