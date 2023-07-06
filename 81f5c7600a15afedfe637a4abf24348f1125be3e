@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure what the consequences are of adding more Tier0 entries? Should they become Tier1 or something like that?",
       "revId": "81f5c7600a15afedfe637a4abf24348f1125be3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ef5726b_952797f8",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-06T11:35:29Z",
+      "side": 1,
+      "message": "Quick answer: tier0 entries just use up IsolateData slots that can be addressed with compact instructions. Only add tier0 entries for builtins that are known to be *very* frequently used, or need fixed-size call instruction encodings for some other reason.",
+      "parentUuid": "feaa13c6_74a5f1dd",
+      "revId": "81f5c7600a15afedfe637a4abf24348f1125be3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
