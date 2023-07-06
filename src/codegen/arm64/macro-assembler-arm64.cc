@@ -1461,20 +1461,12 @@ void MacroAssembler::ReplaceClosureCodeWithOptimizedCode(
   DCHECK(!AreAliased(optimized_code, closure));
   // Store code entry in the closure.
   AssertCode(optimized_code);
-  StoreTaggedField(optimized_code,
-                   FieldMemOperand(closure, JSFunction::kCodeOffset));
-#ifdef V8_CODE_POINTER_SANDBOXING
-  UseScratchRegisterScope temps(this);
-  Register scratch = temps.AcquireX();
-  LoadCodePointerHandle(
-      scratch, FieldMemOperand(optimized_code, Code::kInstructionStartOffset));
-  StoreCodePointerHandle(
-      FieldMemOperand(closure, JSFunction::kCachedCodePointerTableEntryOffset),
-      scratch);
-#endif  // V8_CODE_POINTER_SANDBOXING
+  StoreMaybeIndirectPointerField(
+      optimized_code, FieldMemOperand(closure, JSFunction::kCodeOffset));
   RecordWriteField(closure, JSFunction::kCodeOffset, optimized_code,
-                   kLRHasNotBeenSaved, SaveFPRegsMode::kIgnore,
-                   SmiCheck::kOmit);
+                   kLRHasNotBeenSaved, SaveFPRegsMode::kIgnore, SmiCheck::kOmit,
+                   V8_CODE_POINTER_SANDBOXING_BOOL ? PointerType::kIndirect
+                                                   : PointerType::kDirect);
 }
 
 void MacroAssembler::GenerateTailCallToReturnedCode(
@@ -2460,8 +2452,7 @@ void MacroAssembler::CallJSFunction(Register function_object) {
   // from the code pointer table instead of going through the Code object. In
   // this way, we avoid one memory load on this code path.
   LoadCodePointerField(
-      code, FieldMemOperand(function_object,
-                            JSFunction::kCachedCodePointerTableEntryOffset));
+      code, FieldMemOperand(function_object, JSFunction::kCodeOffset));
   Call(code);
 #else
   // TODO(saelo): remove before submit
@@ -2480,8 +2471,7 @@ void MacroAssembler::JumpJSFunction(Register function_object,
   // from the code pointer table instead of going through the Code object. In
   // this way, we avoid one memory load on this code path.
   LoadCodePointerField(
-      code, FieldMemOperand(function_object,
-                            JSFunction::kCachedCodePointerTableEntryOffset));
+      code, FieldMemOperand(function_object, JSFunction::kCodeOffset));
   DCHECK_EQ(jump_mode, JumpMode::kJump);
   // We jump through x17 here because for Branch Identification (BTI) we use
   // "Call" (`bti c`) rather than "Jump" (`bti j`) landing pads for tail-called
@@ -3401,7 +3391,7 @@ void MacroAssembler::RecordWriteField(Register object, int offset,
                                       Register value,
                                       LinkRegisterStatus lr_status,
                                       SaveFPRegsMode save_fp,
-                                      SmiCheck smi_check) {
+                                      SmiCheck smi_check, PointerType type) {
   ASM_CODE_COMMENT(this);
   DCHECK(!AreAliased(object, value));
   // First, check if a write barrier is even needed. The tests below
@@ -3431,7 +3421,7 @@ void MacroAssembler::RecordWriteField(Register object, int offset,
   }
 
   RecordWrite(object, Operand(offset - kHeapObjectTag), value, lr_status,
-              save_fp, SmiCheck::kOmit);
+              save_fp, SmiCheck::kOmit, type);
 
   Bind(&done);
 }
@@ -3507,9 +3497,9 @@ void MacroAssembler::LoadCodePointerField(const Register& destination,
   UseScratchRegisterScope temps(this);
   Register table = temps.AcquireX();
   Mov(table, ExternalReference::code_pointer_table_address());
-  LoadCodePointerHandle(destination, field_operand);
+  Ldr(destination.W(), field_operand);
   // TODO(saelo): can the offset computation be done more efficiently?
-  Mov(destination, Operand(destination, LSR, kCodePointerIndexShift));
+  Mov(destination, Operand(destination, LSR, kCodePointerHandleShift));
   Mov(destination, Operand(destination, LSL, kCodePointerTableEntrySizeLog2));
   Ldr(destination, MemOperand(table, destination));
 #else
@@ -3517,16 +3507,24 @@ void MacroAssembler::LoadCodePointerField(const Register& destination,
 #endif  // V8_CODE_POINTER_SANDBOXING
 }
 
-void MacroAssembler::LoadCodePointerHandle(const Register& destination,
-                                           MemOperand field_operand) {
+void MacroAssembler::StoreIndirectPointerField(
+    const Register& value, const MemOperand& dst_field_operand) {
   DCHECK(V8_CODE_POINTER_SANDBOXING_BOOL);
-  Ldr(destination.W(), field_operand);
+  UseScratchRegisterScope temps(this);
+  Register scratch = temps.AcquireX();
+  // Currently, only Code objects can be referenced through indirect pointers.
+  // TODO(code_pointer_sandboxing) rename to kSelfIndirectPointer or so.
+  Ldr(scratch.W(), FieldMemOperand(value, Code::kInstructionStartOffset));
+  Str(scratch.W(), dst_field_operand);
 }
 
-void MacroAssembler::StoreCodePointerHandle(MemOperand dst_field_operand,
-                                            const Register& value) {
-  DCHECK(V8_CODE_POINTER_SANDBOXING_BOOL);
-  Str(value.W(), dst_field_operand);
+void MacroAssembler::StoreMaybeIndirectPointerField(
+    const Register& value, const MemOperand& dst_field_operand) {
+#ifdef V8_CODE_POINTER_SANDBOXING
+  StoreIndirectPointerField(value, dst_field_operand);
+#else
+  StoreTaggedField(value, dst_field_operand);
+#endif
 }
 
 void MacroAssembler::MaybeSaveRegisters(RegList registers) {
@@ -3568,7 +3566,8 @@ void MacroAssembler::CallEphemeronKeyBarrier(Register object, Operand offset,
 void MacroAssembler::CallRecordWriteStubSaveRegisters(Register object,
                                                       Operand offset,
                                                       SaveFPRegsMode fp_mode,
-                                                      StubCallMode mode) {
+                                                      StubCallMode mode,
+                                                      PointerType type) {
     ASM_CODE_COMMENT(this);
     RegList registers = WriteBarrierDescriptor::ComputeSavedRegisters(object);
     MaybeSaveRegisters(registers);
@@ -3578,15 +3577,15 @@ void MacroAssembler::CallRecordWriteStubSaveRegisters(Register object,
         WriteBarrierDescriptor::SlotAddressRegister();
     MoveObjectAndSlot(object_parameter, slot_address_parameter, object, offset);
 
-    CallRecordWriteStub(object_parameter, slot_address_parameter, fp_mode,
-                        mode);
+    CallRecordWriteStub(object_parameter, slot_address_parameter, fp_mode, mode,
+                        type);
 
     MaybeRestoreRegisters(registers);
 }
 
 void MacroAssembler::CallRecordWriteStub(Register object, Register slot_address,
                                          SaveFPRegsMode fp_mode,
-                                         StubCallMode mode) {
+                                         StubCallMode mode, PointerType type) {
     ASM_CODE_COMMENT(this);
     DCHECK_EQ(WriteBarrierDescriptor::ObjectRegister(), object);
     DCHECK_EQ(WriteBarrierDescriptor::SlotAddressRegister(), slot_address);
@@ -3598,7 +3597,7 @@ void MacroAssembler::CallRecordWriteStub(Register object, Register slot_address,
   if (false) {
 #endif
   } else {
-    Builtin builtin = Builtins::GetRecordWriteStub(fp_mode);
+    Builtin builtin = Builtins::GetRecordWriteStub(fp_mode, type);
     CallBuiltin(builtin);
   }
 }
@@ -3643,12 +3642,13 @@ void MacroAssembler::MoveObjectAndSlot(Register dst_object, Register dst_slot,
 // shifted away.
 void MacroAssembler::RecordWrite(Register object, Operand offset,
                                  Register value, LinkRegisterStatus lr_status,
-                                 SaveFPRegsMode fp_mode, SmiCheck smi_check) {
+                                 SaveFPRegsMode fp_mode, SmiCheck smi_check,
+                                 PointerType type) {
   ASM_CODE_COMMENT(this);
   ASM_LOCATION_IN_ASSEMBLER("MacroAssembler::RecordWrite");
   DCHECK(!AreAliased(object, value));
 
-  if (v8_flags.debug_code) {
+  if (v8_flags.debug_code && type == PointerType::kDirect) {
     ASM_CODE_COMMENT_STRING(this, "Verify slot_address");
     UseScratchRegisterScope temps(this);
     Register temp = temps.AcquireX();
@@ -3686,7 +3686,8 @@ void MacroAssembler::RecordWrite(Register object, Operand offset,
   // TODO(cbruni): Turn offset into int.
   DCHECK(offset.IsImmediate());
   Add(slot_address, object, offset);
-  CallRecordWriteStub(object, slot_address, fp_mode);
+  CallRecordWriteStub(object, slot_address, fp_mode,
+                      StubCallMode::kCallBuiltinPointer, type);
   if (lr_status == kLRHasNotBeenSaved) {
     Pop<MacroAssembler::kAuthLR>(lr, padreg);
   }
