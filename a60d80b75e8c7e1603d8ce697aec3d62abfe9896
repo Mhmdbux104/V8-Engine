@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28abf3a2_36a46c9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-06T11:36:56Z",
+      "side": 1,
+      "message": "heap stuff lg % comments",
+      "revId": "a60d80b75e8c7e1603d8ce697aec3d62abfe9896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "666f6519_c9f37da9",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-06T11:36:56Z",
+      "side": 1,
+      "message": "In this state we can only ever create the handle on creation, right? There\u0027s currently no write barrier here for any of this, so changing/creating it later wouldn\u0027t work.",
+      "range": {
+        "startLine": 1098,
+        "startChar": 7,
+        "endLine": 1098,
+        "endChar": 29
+      },
+      "revId": "a60d80b75e8c7e1603d8ce697aec3d62abfe9896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

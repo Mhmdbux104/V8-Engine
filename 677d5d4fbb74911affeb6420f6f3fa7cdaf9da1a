@@ -22,6 +22,30 @@
       },
       "revId": "677d5d4fbb74911affeb6420f6f3fa7cdaf9da1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f55b5f_a56e05d1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-06T11:36:56Z",
+      "side": 1,
+      "message": "Why would we follow a reference that has been cleared? The recording I think already has a bunch of these conditionals that gate traversals. Shouldn\u0027t we merely adjust these?\n\nConceptualy I think it can stay here but it\u0027s probably much easier to think about recording the stats after marking and weak refs have been fully processed.",
+      "parentUuid": "6da19d4b_9542a21b",
+      "range": {
+        "startLine": 543,
+        "startChar": 2,
+        "endLine": 543,
+        "endChar": 19
+      },
+      "revId": "677d5d4fbb74911affeb6420f6f3fa7cdaf9da1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
