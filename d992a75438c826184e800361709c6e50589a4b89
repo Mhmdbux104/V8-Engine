@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "d992a75438c826184e800361709c6e50589a4b89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83d64d62_86f6ad9c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6590,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-06T11:00:10Z",
+      "side": 1,
+      "message": "nit: `known maps of the {receiver}` or `known aspects of the {receiver}` -- the maps are part of the aspects.",
+      "range": {
+        "startLine": 6590,
+        "startChar": 39,
+        "endLine": 6590,
+        "endChar": 76
+      },
+      "revId": "d992a75438c826184e800361709c6e50589a4b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "644a63e7_fc95d766",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6825,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-06T11:00:10Z",
+      "side": 1,
+      "message": "this is copied from native context specialization? We don\u0027t have a concept of \"unreliable\" maps in Maglev, maps are either known or unknown, and stability dependencies are already installed for stable maps.",
+      "range": {
+        "startLine": 6825,
+        "startChar": 50,
+        "endLine": 6825,
+        "endChar": 60
+      },
+      "revId": "d992a75438c826184e800361709c6e50589a4b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dcb66a0_89bfe56e",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-06T11:00:10Z",
+      "side": 1,
+      "message": "wrap in `#ifdef DEBUG` (I think otherwise you could get release build compilation errors for an unused private method)",
+      "range": {
+        "startLine": 1416,
+        "startChar": 7,
+        "endLine": 1416,
+        "endChar": 36
+      },
+      "revId": "d992a75438c826184e800361709c6e50589a4b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
