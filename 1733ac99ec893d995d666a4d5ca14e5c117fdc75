@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30a6291d_db5f807e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-06T13:10:57Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "1733ac99ec893d995d666a4d5ca14e5c117fdc75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "233cdff3_e3be3e91",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "Yes to all of this. I am splitting these changes though to make it easier to see impact for individual changes.",
       "parentUuid": "233cdff3_e3be3e91",
+      "range": {
+        "startLine": 855,
+        "startChar": 8,
+        "endLine": 856,
+        "endChar": 71
+      },
+      "revId": "1733ac99ec893d995d666a4d5ca14e5c117fdc75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab602820_8b9a6529",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-06T13:10:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fe3af6e0_79c850a4",
       "range": {
         "startLine": 855,
         "startChar": 8,
@@ -95,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28375f3d_a230a598",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-06T13:10:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f22b134b_d94e020a",
+      "range": {
+        "startLine": 78,
+        "startChar": 44,
+        "endLine": 78,
+        "endChar": 45
+      },
+      "revId": "1733ac99ec893d995d666a4d5ca14e5c117fdc75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b033becb_f88ac6ca",
@@ -132,6 +197,30 @@
       "side": 1,
       "message": "I don\u0027t see why that would save getting a mutex for the segments. For most interrupts we continue. For the ones where we stop some other needs to take the mutex for the segment.",
       "parentUuid": "b033becb_f88ac6ca",
+      "range": {
+        "startLine": 2063,
+        "startChar": 42,
+        "endLine": 2063,
+        "endChar": 46
+      },
+      "revId": "1733ac99ec893d995d666a4d5ca14e5c117fdc75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad7c3224_da9a6395",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2063,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-06T13:10:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b2c7ff56_826049db",
       "range": {
         "startLine": 2063,
         "startChar": 42,
