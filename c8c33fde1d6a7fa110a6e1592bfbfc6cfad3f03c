@@ -51,6 +51,24 @@
       "parentUuid": "39050866_664f3e57",
       "revId": "c8c33fde1d6a7fa110a6e1592bfbfc6cfad3f03c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1318c99_48cd0ecf",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-06T11:58:01Z",
+      "side": 1,
+      "message": "Sure, I can understand that. I have stripped out the offset logic though (and slightly modified it) because generating memory operations that in most cases are out of bounds is not helpful for generating meaningful instructions (as the decoder is smart enough to not even generate the load / store if the offset is too large): https://chromium-review.googlesource.com/c/v8/v8/+/4667236",
+      "parentUuid": "95778d7a_84c3df80",
+      "revId": "c8c33fde1d6a7fa110a6e1592bfbfc6cfad3f03c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
