@@ -107,11 +107,11 @@ V8_INLINE size_t hash_value(detail::SnapshotTableKey<Value, KeyData> v) {
 template <class Value, class KeyData = NoKeyData>
 class SnapshotTable {
  private:
-  struct TableEntry;
   struct LogEntry;
   struct SnapshotData;
 
  public:
+  struct TableEntry;
   // A `Key` identifies an entry in the `SnapshotTable`. For better performance,
   // keys always have identity. The template parameter `KeyData` can be used to
   // embed additional data in the keys.
@@ -123,11 +123,13 @@ class SnapshotTable {
     const KeyData& data() const { return *entry_; }
     KeyData& data() { return *entry_; }
 
+    explicit Key(TableEntry& entry) : entry_(&entry) {}
+    TableEntry* entry() { return entry_; }
+
    private:
     friend SnapshotTable;
     friend size_t hash_value(Key key) { return fast_hash_combine(key.entry_); }
     TableEntry* entry_;
-    explicit Key(TableEntry& entry) : entry_(&entry) {}
   };
 
   // A `Snapshot` captures the state of the `SnapshotTable`.
