@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3af6e0_79c850a4",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-06T12:56:59Z",
+      "side": 1,
+      "message": "Yes to all of this. I am splitting these changes though to make it easier to see impact for individual changes.",
+      "parentUuid": "233cdff3_e3be3e91",
+      "range": {
+        "startLine": 855,
+        "startChar": 8,
+        "endLine": 856,
+        "endChar": 71
+      },
+      "revId": "1733ac99ec893d995d666a4d5ca14e5c117fdc75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "462df5ba_f952fb90",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f22b134b_d94e020a",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-06T12:56:59Z",
+      "side": 1,
+      "message": "I guess to be able to catch up in case nothing else works. I want to try to change this as well later.",
+      "parentUuid": "462df5ba_f952fb90",
+      "range": {
+        "startLine": 78,
+        "startChar": 44,
+        "endLine": 78,
+        "endChar": 45
+      },
+      "revId": "1733ac99ec893d995d666a4d5ca14e5c117fdc75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b033becb_f88ac6ca",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 4
@@ -60,6 +108,30 @@
       "writtenOn": "2023-07-06T12:51:07Z",
       "side": 1,
       "message": "nit: our worklist segment size is 64 [1]. Would it make sense to align the interrupt with the segment size? (maybe it saves us getting a mutex for a new segment? not sure)\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/marking-worklist.h;drc\u003d322e42bf136cdfda89175c5d4b82778114568eae;l\u003d27",
+      "range": {
+        "startLine": 2063,
+        "startChar": 42,
+        "endLine": 2063,
+        "endChar": 46
+      },
+      "revId": "1733ac99ec893d995d666a4d5ca14e5c117fdc75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2c7ff56_826049db",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2063,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2023-07-06T12:56:59Z",
+      "side": 1,
+      "message": "I don\u0027t see why that would save getting a mutex for the segments. For most interrupts we continue. For the ones where we stop some other needs to take the mutex for the segment.",
+      "parentUuid": "b033becb_f88ac6ca",
       "range": {
         "startLine": 2063,
         "startChar": 42,
