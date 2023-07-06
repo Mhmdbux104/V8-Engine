@@ -33,6 +33,24 @@
       "message": "Unfortunately we can\u0027t get rid of these checks. Encoding changes can still happen.\nv8:13785 basically guarantees only that 1-byte strings will never become 2-byte strings.\nChanges from 2-byte to 1-byte are still possible (e.g. creating a sub-string of a 2-byte string, where the substring contains only 1-byte characters; this sub-string will initially still be a two-byte string; if the sub-string then gets internalized, it will be changed to a 1-byte string), and we need to account for them in the RegExp engine.",
       "revId": "98f376c2a775b08246c4565cfdcc584f8a55c0d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7caa45c_81a7e562",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-06T11:37:18Z",
+      "side": 1,
+      "message": "Do we have any tests for this case?",
+      "parentUuid": "88476f93_073153c6",
+      "revId": "98f376c2a775b08246c4565cfdcc584f8a55c0d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
