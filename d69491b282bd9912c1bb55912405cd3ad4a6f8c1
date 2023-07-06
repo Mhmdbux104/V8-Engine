@@ -33,6 +33,24 @@
       "message": "This is the bug I\u0027m fixing.",
       "revId": "d69491b282bd9912c1bb55912405cd3ad4a6f8c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21aff210_2f630dc9",
+        "filename": "test/mjsunit/stack-trace-cpp-function-template-3.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2023-07-06T07:43:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "84d64839_150183cf",
+      "revId": "d69491b282bd9912c1bb55912405cd3ad4a6f8c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
