@@ -160,8 +160,7 @@ void AsyncBuiltinsAssembler::InitializeNativeClosure(
              IntPtrEqual(LoadMapInstanceSizeInWords(function_map),
                          IntPtrConstant(JSFunction::kSizeWithoutPrototype /
                                         kTaggedSize)));
-  static_assert(JSFunction::kSizeWithoutPrototype ==
-                (V8_CODE_POINTER_SANDBOXING_BOOL ? 8 : 7) * kTaggedSize);
+  static_assert(JSFunction::kSizeWithoutPrototype == 7 * kTaggedSize);
   StoreMapNoWriteBarrier(function, function_map);
   StoreObjectFieldRoot(function, JSObject::kPropertiesOrHashOffset,
                        RootIndex::kEmptyFixedArray);
@@ -182,13 +181,8 @@ void AsyncBuiltinsAssembler::InitializeNativeClosure(
   TNode<Smi> builtin_id = LoadObjectField<Smi>(
       shared_info, SharedFunctionInfo::kFunctionDataOffset);
   TNode<Code> code = LoadBuiltin(builtin_id);
-  StoreObjectFieldNoWriteBarrier(function, JSFunction::kCodeOffset, code);
-#ifdef V8_CODE_POINTER_SANDBOXING
-  TNode<CodePointerHandleT> handle =
-      LoadObjectField<CodePointerHandleT>(code, Code::kInstructionStartOffset);
-  StoreObjectFieldNoWriteBarrier(
-      function, JSFunction::kCachedCodePointerTableEntryOffset, handle);
-#endif
+  StoreMaybeIndirectPointerFieldNoWriteBarrier(function,
+                                               JSFunction::kCodeOffset, code);
 }
 
 TNode<JSFunction> AsyncBuiltinsAssembler::CreateUnwrapClosure(

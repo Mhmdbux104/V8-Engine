@@ -205,15 +205,16 @@ FieldAccess AccessBuilder::ForJSFunctionContext() {
 }
 
 #ifdef V8_CODE_POINTER_SANDBOXING
+// TODO(code_pointer_sandboxing): rename this
 // static
 FieldAccess AccessBuilder::ForJSFunctionCachedCodePointerTableEntry() {
-  FieldAccess access = {
-      kTaggedBase, JSFunction::kCachedCodePointerTableEntryOffset,
-      MaybeHandle<Name>(), OptionalMapRef(),
-      // TypeCache::Get()->kUint32,
-      // MachineType::Uint32(),
-      Type::SignedSmall(), MachineType::TaggedSigned(), kNoWriteBarrier,
-      "JSFunctionCachedCodePointerTableEntry"};
+  FieldAccess access = {kTaggedBase, JSFunction::kCodeOffset,
+                        MaybeHandle<Name>(), OptionalMapRef(),
+                        // TypeCache::Get()->kUint32,
+                        // MachineType::Uint32(),
+                        Type::SignedSmall(), MachineType::TaggedSigned(),
+                        kIndirectPointerWriteBarrier,
+                        "JSFunctionCachedCodePointerTableEntry"};
   return access;
 }
 
@@ -227,6 +228,16 @@ FieldAccess AccessBuilder::ForCodeCodePointerTableEntry() {
                         kNoWriteBarrier, "CodeCodePointerTableEntry"};
   return access;
 }
+#else
+// static
+FieldAccess AccessBuilder::ForJSFunctionCode() {
+  FieldAccess access = {kTaggedBase,           JSFunction::kCodeOffset,
+                        Handle<Name>(),        OptionalMapRef(),
+                        Type::OtherInternal(), MachineType::TaggedPointer(),
+                        kPointerWriteBarrier,  "JSFunctionCode"};
+  return access;
+}
+
 #endif
 
 // static
@@ -245,15 +256,6 @@ FieldAccess AccessBuilder::ForJSFunctionFeedbackCell() {
                         Handle<Name>(),       OptionalMapRef(),
                         Type::Internal(),     MachineType::TaggedPointer(),
                         kPointerWriteBarrier, "JSFunctionFeedbackCell"};
-  return access;
-}
-
-// static
-FieldAccess AccessBuilder::ForJSFunctionCode() {
-  FieldAccess access = {kTaggedBase,           JSFunction::kCodeOffset,
-                        Handle<Name>(),        OptionalMapRef(),
-                        Type::OtherInternal(), MachineType::TaggedPointer(),
-                        kPointerWriteBarrier,  "JSFunctionCode"};
   return access;
 }
 

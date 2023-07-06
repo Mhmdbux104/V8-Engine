@@ -49,6 +49,7 @@
 #include "src/sandbox/bounded-size-inl.h"
 #include "src/sandbox/code-pointer-inl.h"
 #include "src/sandbox/external-pointer-inl.h"
+#include "src/sandbox/indirect-pointer-inl.h"
 #include "src/sandbox/sandboxed-pointer-inl.h"
 
 // Has to be the last include (doesn't have include guards):
@@ -721,17 +722,21 @@ void Object::WriteExternalPointerField(size_t offset, Isolate* isolate,
   i::WriteExternalPointerField<tag>(field_address(offset), isolate, value);
 }
 
-void Object::InitCodePointerField(size_t offset, Isolate* isolate,
+Object Object::ReadIndirectPointerField(size_t offset) const {
+  return i::ReadIndirectPointerField(field_address(offset));
+}
+
+void Object::InitCodePointerField(size_t offset, Isolate* isolate, Code code,
                                   Address entrypoint) {
-  i::InitCodePointerField(field_address(offset), isolate, entrypoint);
+  i::InitCodePointerField(field_address(offset), isolate, code, entrypoint);
 }
 
-Address Object::ReadCodePointerField(size_t offset) const {
-  return i::ReadCodePointerField(field_address(offset));
+Address Object::ReadCodeEntrypointField(size_t offset) const {
+  return i::ReadCodeEntrypointField(field_address(offset));
 }
 
-void Object::WriteCodePointerField(size_t offset, Address value) {
-  i::WriteCodePointerField(field_address(offset), value);
+void Object::WriteCodeEntrypointField(size_t offset, Address value) {
+  i::WriteCodeEntrypointField(field_address(offset), value);
 }
 
 ObjectSlot HeapObject::RawField(int byte_offset) const {
@@ -749,6 +754,10 @@ InstructionStreamSlot HeapObject::RawInstructionStreamField(
 
 ExternalPointerSlot HeapObject::RawExternalPointerField(int byte_offset) const {
   return ExternalPointerSlot(field_address(byte_offset));
+}
+
+IndirectPointerSlot HeapObject::RawIndirectPointerField(int byte_offset) const {
+  return IndirectPointerSlot(field_address(byte_offset));
 }
 
 MapWord MapWord::FromMap(const Map map) {
