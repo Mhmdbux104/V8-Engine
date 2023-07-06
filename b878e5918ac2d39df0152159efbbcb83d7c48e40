@@ -39,6 +39,30 @@
       },
       "revId": "b878e5918ac2d39df0152159efbbcb83d7c48e40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bef685b_ce9b840b",
+        "filename": "src/base/intrusive-set.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2023-07-06T10:25:57Z",
+      "side": 1,
+      "message": "I added some more warning comments. Removing while iterating is important for the use-cases we have.",
+      "parentUuid": "1a652548_2364777d",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 34
+      },
+      "revId": "b878e5918ac2d39df0152159efbbcb83d7c48e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
