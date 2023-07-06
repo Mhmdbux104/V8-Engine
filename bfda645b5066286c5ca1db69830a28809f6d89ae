@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "badb1379_7b9474a7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5207,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-06T15:32:48Z",
+      "side": 1,
+      "message": "There is no `imm` here.",
+      "parentUuid": "724b0273_a3eea67b",
+      "range": {
+        "startLine": 5207,
+        "startChar": 61,
+        "endLine": 5207,
+        "endChar": 74
+      },
+      "revId": "bfda645b5066286c5ca1db69830a28809f6d89ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdc8b25b_496ac729",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-07-05T08:35:44Z",
       "side": 1,
       "message": "Could you not just use `imm.memory.index` here?",
+      "range": {
+        "startLine": 5502,
+        "startChar": 51,
+        "endLine": 5502,
+        "endChar": 64
+      },
+      "revId": "bfda645b5066286c5ca1db69830a28809f6d89ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef333f4e_5f63924e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5502,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-06T15:32:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdc8b25b_496ac729",
       "range": {
         "startLine": 5502,
         "startChar": 51,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "259564e1_e270aba0",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-06T15:32:48Z",
+      "side": 1,
+      "message": "After some more thought and discussion, I pass the `WasmMemory*` via the immediate now (see https://crrev.com/c/4667391).",
+      "parentUuid": "bd05c84b_c1ae6ccf",
+      "range": {
+        "startLine": 1141,
+        "startChar": 16,
+        "endLine": 1141,
+        "endChar": 41
+      },
+      "revId": "bfda645b5066286c5ca1db69830a28809f6d89ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d63c082a_9e9b9774",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-07-05T08:35:44Z",
       "side": 1,
       "message": "Why do you keep the `WasmMemory` separate and not as part of the `MemoryInitImmediate`?",
+      "range": {
+        "startLine": 6088,
+        "startChar": 26,
+        "endLine": 6088,
+        "endChar": 32
+      },
+      "revId": "bfda645b5066286c5ca1db69830a28809f6d89ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df59cf5_e8919362",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 6088,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-06T15:32:48Z",
+      "side": 1,
+      "message": "Done via https://crrev.com/c/4667391.",
+      "parentUuid": "d63c082a_9e9b9774",
       "range": {
         "startLine": 6088,
         "startChar": 26,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d738985b_2b4add57",
+        "filename": "test/mjsunit/wasm/multi-memory.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-06T15:32:48Z",
+      "side": 1,
+      "message": "That would require changing existing tests that rely on `addMemory` to return the builder again. Let\u0027s not do that as part of this CL.",
+      "parentUuid": "698d2765_8aec2761",
+      "range": {
+        "startLine": 210,
+        "startChar": 10,
+        "endLine": 210,
+        "endChar": 19
+      },
+      "revId": "bfda645b5066286c5ca1db69830a28809f6d89ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4415b80_86a3d1cb",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-07-05T08:35:44Z",
       "side": 1,
       "message": "Would it make sense to store the arrays in separate variables, so you can use them again later to initialize the expected memories?",
+      "range": {
+        "startLine": 214,
+        "startChar": 32,
+        "endLine": 214,
+        "endChar": 41
+      },
+      "revId": "bfda645b5066286c5ca1db69830a28809f6d89ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c85e408_d58f6c8a",
+        "filename": "test/mjsunit/wasm/multi-memory.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-06T15:32:48Z",
+      "side": 1,
+      "message": "I don\u0027t know, you think so? Do you want me to change it?\nI did it now, PTAL.",
+      "parentUuid": "c4415b80_86a3d1cb",
       "range": {
         "startLine": 214,
         "startChar": 32,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "184c4d55_c752a3dd",
+        "filename": "test/mjsunit/wasm/multi-memory.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-06T15:32:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fee20bc8_e34ee007",
+      "range": {
+        "startLine": 214,
+        "startChar": 2,
+        "endLine": 215,
+        "endChar": 51
+      },
+      "revId": "bfda645b5066286c5ca1db69830a28809f6d89ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c20754f_152d32a5",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-07-05T08:35:44Z",
       "side": 1,
       "message": "```\naddMemoryInitFunction(builder, mem0_id, seg1_id);\naddMemoryInitFunction(builder, mem1_id, seg0_id);\n```",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 39
+      },
+      "revId": "bfda645b5066286c5ca1db69830a28809f6d89ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9afca52_474386ed",
+        "filename": "test/mjsunit/wasm/multi-memory.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-06T15:32:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c20754f_152d32a5",
       "range": {
         "startLine": 219,
         "startChar": 0,
