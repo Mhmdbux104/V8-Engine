@@ -135,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a015a62_ed3c3b93",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-06T11:49:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6a7cfc6f_38e3d3ef",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 41
+      },
+      "revId": "b828df6c17ab5fe11837844d03c8fff27c283b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54f62b5f_de7fe544",
