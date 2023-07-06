@@ -16,6 +16,24 @@
       "message": "v8_fuchsia_rel still failed:\n\n```\n[I2023-07-05T23:48:57.894432-07:00 3336 0 cmd_stream.go:467] rdb-stream: starting the test command - [\"out/build/bin/run_v8_unittests\"]\nresolving fuchsia-pkg://fuchsia.com/v8_unittests\n\n0 out of 0 tests passed...\nfuchsia-pkg://fuchsia.com/v8_unittests#meta/v8_unittests.cm completed with result: ERROR\nFailed to enumerate tests.\nWARNING 2023-07-05 23:50:33,118 Process exited with status code 1.\n```\n\nAlthough this looks like a run-time error instead of a build error. Is this safe to land?",
       "revId": "aa8047d42eccf95272d153f3c2b30d201ad49c13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1aac088_4cc064ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2023-07-06T07:52:57Z",
+      "side": 1,
+      "message": "Yes, the unittests are broken in CI as well. The compile bot was unfortunately also not blocking, changing this here: https://crrev.com/c/4665415",
+      "parentUuid": "991883c0_b1311885",
+      "revId": "aa8047d42eccf95272d153f3c2b30d201ad49c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
