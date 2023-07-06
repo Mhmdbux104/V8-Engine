@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dbd5b21_110b9439",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6590,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-06T11:59:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83d64d62_86f6ad9c",
+      "range": {
+        "startLine": 6590,
+        "startChar": 39,
+        "endLine": 6590,
+        "endChar": 76
+      },
+      "revId": "d992a75438c826184e800361709c6e50589a4b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "644a63e7_fc95d766",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a154a244_a397a31c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6825,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-06T11:59:48Z",
+      "side": 1,
+      "message": "Yes, it is. Ok, then this massive part of the comment doesn\u0027t make sense for Maglev.",
+      "parentUuid": "644a63e7_fc95d766",
+      "range": {
+        "startLine": 6825,
+        "startChar": 50,
+        "endLine": 6825,
+        "endChar": 60
+      },
+      "revId": "d992a75438c826184e800361709c6e50589a4b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dcb66a0_89bfe56e",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-07-06T11:00:10Z",
       "side": 1,
       "message": "wrap in `#ifdef DEBUG` (I think otherwise you could get release build compilation errors for an unused private method)",
+      "range": {
+        "startLine": 1416,
+        "startChar": 7,
+        "endLine": 1416,
+        "endChar": 36
+      },
+      "revId": "d992a75438c826184e800361709c6e50589a4b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "388d0849_2f0dbd48",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-06T11:59:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dcb66a0_89bfe56e",
       "range": {
         "startLine": 1416,
         "startChar": 7,
