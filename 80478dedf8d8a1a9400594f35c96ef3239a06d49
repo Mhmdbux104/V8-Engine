@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1da92d3_51313b40",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-06T10:39:35Z",
+      "side": 1,
+      "message": "Oh, good catch. I switched this whole construct to a `switch (objectClass)` now, similar to how `prettyPrinted` is implemented.\n\nI also avoid the call to `deepEquals` and use `\u003d\u003d\u003d` and `isNaN` directly (which should be more efficient).",
+      "parentUuid": "6b2f595f_6eef5ba2",
+      "range": {
+        "startLine": 445,
+        "startChar": 20,
+        "endLine": 445,
+        "endChar": 26
+      },
+      "revId": "80478dedf8d8a1a9400594f35c96ef3239a06d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a69ac173_1aa85764",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-07-06T09:53:14Z",
       "side": 1,
       "message": "nit: `!\u003d\u003d` (for consistency)",
+      "range": {
+        "startLine": 446,
+        "startChar": 19,
+        "endLine": 446,
+        "endChar": 21
+      },
+      "revId": "80478dedf8d8a1a9400594f35c96ef3239a06d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b78079da_41b469cb",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-06T10:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a69ac173_1aa85764",
       "range": {
         "startLine": 446,
         "startChar": 19,
