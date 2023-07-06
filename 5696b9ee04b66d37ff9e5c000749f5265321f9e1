@@ -16,6 +16,23 @@
       "message": "ptal, more prework",
       "revId": "5696b9ee04b66d37ff9e5c000749f5265321f9e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "794a7f52_d049476f",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-06T13:51:39Z",
+      "side": 1,
+      "message": "Don\u0027t we have an issue if `ComputeStepSizeInBytes` returns 0? In `IncrementalMarking::Step` we would invoke `ProcessMarkingWorklist` with bytes_to_process\u003d0. And bytes_to_process\u003d\u003d0 means that there is no limit afaik.",
+      "revId": "5696b9ee04b66d37ff9e5c000749f5265321f9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
