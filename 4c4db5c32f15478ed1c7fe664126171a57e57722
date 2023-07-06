@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca81607_3b1b543d",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-06T11:27:45Z",
+      "side": 1,
+      "message": "I\u0027m not entirely sure this works correctly. Previously, I was using a simple Uint32 here, but to me it looked like in that case, the object materialization code should shift the value to the left (i.e. convert it to a Smi) since it can only handle tagged fields. This \"workaround\" seemed to work fine though.\n\nThe other thing I\u0027m not sure about is whether this guarantees that the referenced `Code` object is kept alive when the function is dematerialized by the escape analysis?",
+      "revId": "4c4db5c32f15478ed1c7fe664126171a57e57722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

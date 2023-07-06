@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ade868c4_27401e39",
+        "filename": "src/common/globals.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2023-07-06T11:27:45Z",
+      "side": 1,
+      "message": "Should this get a better name as well? Maybe `IndirectPointerOwnership`? Does that still fit with `kSelf`?",
+      "revId": "6d8beca636517e4cf97b3121c14b7e4c84a58115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
