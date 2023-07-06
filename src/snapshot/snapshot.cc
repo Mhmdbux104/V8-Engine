@@ -383,7 +383,9 @@ v8::StartupData Snapshot::Create(
   DCHECK_GT(contexts->size(), 0);
   HandleScope scope(isolate);
 
-  if (!isolate->initialized_from_snapshot()) {
+  if ((flags & Snapshot::kAllowActiveIsolateForTesting) == 0) {
+    // TODO(jgruber): Do this nicely.
+    // if (!isolate->initialized_from_snapshot()) {
     // When creating the snapshot from scratch, we are responsible for sealing
     // the RO heap here. Note we cannot delegate the responsibility e.g. to
     // Isolate::Init since it should still be possible to allocate into RO
