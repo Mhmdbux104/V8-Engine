@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e531086b_21296ba4",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-06T13:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57a869f8_771369a5",
+      "range": {
+        "startLine": 648,
+        "startChar": 56,
+        "endLine": 648,
+        "endChar": 57
+      },
+      "revId": "ac651c2a1ee673535266842f9334cffcc3988055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3018773_b9cbf17f",
@@ -61,6 +85,24 @@
       "writtenOn": "2023-07-06T12:28:33Z",
       "side": 1,
       "message": "Why this change?",
+      "revId": "ac651c2a1ee673535266842f9334cffcc3988055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7271cc5b_02147c51",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2329,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-06T13:16:22Z",
+      "side": 1,
+      "message": "IIUC this is the index of where this operation loads from the linear memory.\nThis branch is a fallback for \"our recursion depth is too high or we don\u0027t have enough fuzzer input bytes left but we still need to generate a value of the S128 type\".\nSo I guess in that case it\u0027s preferable to load from offset 0 over generating an out of bounds trap in most cases.",
+      "parentUuid": "c3018773_b9cbf17f",
       "revId": "ac651c2a1ee673535266842f9334cffcc3988055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
