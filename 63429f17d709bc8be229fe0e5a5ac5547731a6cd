@@ -16,6 +16,29 @@
       "message": "Michi, PTAL overall. Most changes are pretty mechanical.",
       "revId": "63429f17d709bc8be229fe0e5a5ac5547731a6cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60204302_d13aa262",
+        "filename": "src/roots/roots.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-07T14:01:25Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we should drop these type checks, if the roots are read-only then they only have to be verified in the bootstrapping.",
+      "range": {
+        "startLine": 68,
+        "startChar": 22,
+        "endLine": 68,
+        "endChar": 32
+      },
+      "revId": "63429f17d709bc8be229fe0e5a5ac5547731a6cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
