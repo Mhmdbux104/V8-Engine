@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa96a00_f8d2b08c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-07T14:31:47Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "6f5bc0cbf81f79a1b57c61671c4c003cf8ff9302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32bd25b5_839624ed",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-07T14:31:47Z",
+      "side": 1,
+      "message": "nit: CHECK_GE",
+      "range": {
+        "startLine": 612,
+        "startChar": 8,
+        "endLine": 612,
+        "endChar": 13
+      },
+      "revId": "6f5bc0cbf81f79a1b57c61671c4c003cf8ff9302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7705aad_edf149f9",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-07T14:31:47Z",
+      "side": 1,
+      "message": "nit: CHECK_GE",
+      "range": {
+        "startLine": 658,
+        "startChar": 8,
+        "endLine": 658,
+        "endChar": 13
+      },
+      "revId": "6f5bc0cbf81f79a1b57c61671c4c003cf8ff9302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "278c38a4_a0e2fd87",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3634,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-07T14:31:47Z",
+      "side": 1,
+      "message": "You\u0027re assuming that it has to be a Word32/Word64, right? What about still getting the kind and DCHECKing that?",
+      "range": {
+        "startLine": 3634,
+        "startChar": 54,
+        "endLine": 3634,
+        "endChar": 56
+      },
+      "revId": "6f5bc0cbf81f79a1b57c61671c4c003cf8ff9302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
