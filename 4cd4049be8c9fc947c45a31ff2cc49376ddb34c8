@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f098c677_4bda80cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-07T14:42:42Z",
+      "side": 1,
+      "message": "Actually, could you add a quick recap of what\u0027s in this CL? (mainly Word32Equal and Word64Equal I think)",
+      "revId": "4cd4049be8c9fc947c45a31ff2cc49376ddb34c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
