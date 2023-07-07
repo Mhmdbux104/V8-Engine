@@ -16,6 +16,24 @@
       "message": "Is it important to add types for all new holes for constant folding?",
       "revId": "3a020e75c3d1527c4bcd0aef5ecb58acb76bdb37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac7a7d49_3ee1ecfa",
+        "filename": "src/compiler/constant-folding-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2023-07-07T10:55:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4235581d_58c62e23",
+      "revId": "3a020e75c3d1527c4bcd0aef5ecb58acb76bdb37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
