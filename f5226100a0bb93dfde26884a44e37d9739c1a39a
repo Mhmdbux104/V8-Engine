@@ -16,6 +16,24 @@
       "message": "This should be ready to land after the previous CLs, but the bots are failing with a weird infra issue. Maybe because the tree is completely red currently.\nThibaud, feel free to take a look already. I\u0027ll rebase and dry run again tomorrow.",
       "revId": "f5226100a0bb93dfde26884a44e37d9739c1a39a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f061093_484ac209",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-07T09:26:46Z",
+      "side": 1,
+      "message": "Bots are green after rebase now.",
+      "parentUuid": "622afccf_4340bf5d",
+      "revId": "f5226100a0bb93dfde26884a44e37d9739c1a39a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
