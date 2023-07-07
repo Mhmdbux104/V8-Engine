@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a5b237_7257ef1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-07T11:22:55Z",
+      "side": 1,
+      "message": "Nice! LGTM with minor comments.",
+      "revId": "db8e99f857c174bf01da2a85acd2fa1ee0aec5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82ba937c_9f360e4a",
@@ -36,6 +53,145 @@
         "startChar": 15,
         "endLine": 45,
         "endChar": 19
+      },
+      "revId": "db8e99f857c174bf01da2a85acd2fa1ee0aec5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb09081_6417a310",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-07T11:22:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "82ba937c_9f360e4a",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "db8e99f857c174bf01da2a85acd2fa1ee0aec5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f47eff_404a2341",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-07T11:22:55Z",
+      "side": 1,
+      "message": "Can we make sure Projection of Tuple gets optimized?",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 10
+      },
+      "revId": "db8e99f857c174bf01da2a85acd2fa1ee0aec5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f69e5f_27869f4f",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-07T11:22:55Z",
+      "side": 1,
+      "message": "nit: Please use sig.contains once we have it (currently in a CL under review).",
+      "range": {
+        "startLine": 117,
+        "startChar": 18,
+        "endLine": 119,
+        "endChar": 70
+      },
+      "revId": "db8e99f857c174bf01da2a85acd2fa1ee0aec5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e1fe43b_64d1219f",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-07T11:22:55Z",
+      "side": 1,
+      "message": "nit: param_index_map_",
+      "range": {
+        "startLine": 124,
+        "startChar": 23,
+        "endLine": 124,
+        "endChar": 38
+      },
+      "revId": "db8e99f857c174bf01da2a85acd2fa1ee0aec5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6931bfe_57320653",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-07T11:22:55Z",
+      "side": 1,
+      "message": "nit: returns_i64_",
+      "range": {
+        "startLine": 125,
+        "startChar": 7,
+        "endLine": 125,
+        "endChar": 18
+      },
+      "revId": "db8e99f857c174bf01da2a85acd2fa1ee0aec5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70ca0606_371c4045",
+        "filename": "src/compiler/turboshaft/type-inference-analysis.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2023-07-07T11:22:55Z",
+      "side": 1,
+      "message": "I assume this is because we plan to lower late, after type-based optimizations.",
+      "range": {
+        "startLine": 191,
+        "startChar": 8,
+        "endLine": 191,
+        "endChar": 38
       },
       "revId": "db8e99f857c174bf01da2a85acd2fa1ee0aec5f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
