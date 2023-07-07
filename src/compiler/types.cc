@@ -197,6 +197,8 @@ Type::bitset BitsetType::Lub(MapRefLike map, JSHeapBroker* broker) {
           UNREACHABLE();
         case HoleType::kGeneric:
           return kTheHole;
+        case HoleType::kPropertyCell:
+          return kOtherInternal;
       }
     case HEAP_NUMBER_TYPE:
       return kNumber;
