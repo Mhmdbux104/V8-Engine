@@ -123,6 +123,11 @@ class ReferenceSummarizerMarkingVisitor
 
   constexpr bool CanUpdateValuesInHeap() { return false; }
 
+  // Standard marking visitor functions:
+  bool TryMark(HeapObject obj) { return true; }
+  bool IsUnmarked(HeapObject obj) const { return true; }
+  bool IsMarked(HeapObject obj) const { return false; }
+
  private:
   ReferenceSummarizerMarkingState* marking_state_;
 };
