@@ -16,7 +16,25 @@ namespace heap::base {
 // estimated set of bytes.
 class V8_EXPORT_PRIVATE IncrementalMarkingSchedule final {
  public:
-  // Estimated duration of marking time per GC cycle.
+  struct StepInfo {
+    size_t mutator_marked_bytes = 0;
+    size_t concurrent_marked_bytes = 0;
+    size_t estimated_live_bytes = 0;
+    size_t expected_marked_bytes = 0;
+    v8::base::TimeDelta elapsed_time;
+
+    size_t marked_bytes() const {
+      return mutator_marked_bytes + concurrent_marked_bytes;
+    }
+    // Returns
+    int64_t scheduled_delta_bytes() const {
+      return static_cast<int64_t>(marked_bytes()) - expected_marked_bytes;
+    }
+  };
+
+  // Estimated walltime duration of incremental marking per GC cycle. This value
+  // determines how the mutator thread will try to catch up on incremental
+  // marking steps.
   static constexpr v8::base::TimeDelta kEstimatedMarkingTime =
       v8::base::TimeDelta::FromMilliseconds(500);
 
@@ -33,6 +51,7 @@ class V8_EXPORT_PRIVATE IncrementalMarkingSchedule final {
   size_t GetConcurrentlyMarkedBytes() const;
 
   size_t GetNextIncrementalStepDuration(size_t);
+  StepInfo GetCurrentStepInfo() const;
 
   bool ShouldFlushEphemeronPairs();
 
@@ -49,6 +68,7 @@ class V8_EXPORT_PRIVATE IncrementalMarkingSchedule final {
   size_t last_estimated_live_bytes_ = 0;
   double ephemeron_pairs_flushing_ratio_target_ = 0.25;
   v8::base::Optional<v8::base::TimeDelta> elapsed_time_for_testing_;
+  StepInfo current_step_;
 };
 
 }  // namespace heap::base
