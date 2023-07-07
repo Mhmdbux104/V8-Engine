@@ -2404,28 +2404,50 @@ IGNITION_HANDLER(CreateObjectLiteral, InterpreterAssembler) {
   TNode<TaggedIndex> slot = BytecodeOperandIdxTaggedIndex(1);
   TNode<Uint32T> bytecode_flags = BytecodeOperandFlag8(2);
 
-  Label if_fast_clone(this), if_not_fast_clone(this, Label::kDeferred);
+  Label if_fast_clone(this), if_not_fast_clone_without_feedback(this),
+      if_not_fast_clone_with_feedback(this, Label::kDeferred);
   // No feedback, so handle it as a slow case.
-  GotoIf(IsUndefined(feedback_vector), &if_not_fast_clone);
+  GotoIf(IsUndefined(feedback_vector), &if_not_fast_clone_without_feedback);
 
   // Check if we can do a fast clone or have to call the runtime.
   Branch(IsSetWord32<CreateObjectLiteralFlags::FastCloneSupportedBit>(
              bytecode_flags),
-         &if_fast_clone, &if_not_fast_clone);
+         &if_fast_clone, &if_not_fast_clone_with_feedback);
 
   BIND(&if_fast_clone);
   {
     // If we can do a fast clone do the fast-path in CreateShallowObjectLiteral.
     ConstructorBuiltinsAssembler constructor_assembler(state());
     TNode<HeapObject> result = constructor_assembler.CreateShallowObjectLiteral(
-        CAST(feedback_vector), slot, &if_not_fast_clone);
+        CAST(feedback_vector), slot, &if_not_fast_clone_with_feedback);
     SetAccumulator(result);
     Dispatch();
   }
 
-  BIND(&if_not_fast_clone);
+  BIND(&if_not_fast_clone_without_feedback);
   {
-    // If we can't do a fast clone, call into the runtime.
+    // If feedback is undefined and we can't do a fast clone, call into the
+    // kCreateObjectLiteralWithoutAllocationSite runtime.
+    TNode<ObjectBoilerplateDescription> object_boilerplate_description =
+        CAST(LoadConstantPoolEntryAtOperandIndex(0));
+    TNode<Context> context = GetContext();
+
+    TNode<UintPtrT> flags_raw =
+        DecodeWordFromWord32<CreateObjectLiteralFlags::FlagsBits>(
+            bytecode_flags);
+    TNode<Smi> flags = SmiTag(Signed(flags_raw));
+
+    TNode<Object> result =
+        CallRuntime(Runtime::kCreateObjectLiteralWithoutAllocationSite, context,
+                    object_boilerplate_description, flags);
+
+    SetAccumulator(result);
+    Dispatch();
+  }
+
+  BIND(&if_not_fast_clone_with_feedback);
+  {
+    // If we can't do a fast clone, call into the kCreateObjectLiteral runtime.
     TNode<ObjectBoilerplateDescription> object_boilerplate_description =
         CAST(LoadConstantPoolEntryAtOperandIndex(0));
     TNode<Context> context = GetContext();
