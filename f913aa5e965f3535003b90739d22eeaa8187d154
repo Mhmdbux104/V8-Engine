@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d715fa38_b4168cc1",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10634,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-07T10:04:39Z",
+      "side": 0,
+      "message": "Please introduce IsInterestingProperty predicate and use it here.",
+      "revId": "f913aa5e965f3535003b90739d22eeaa8187d154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

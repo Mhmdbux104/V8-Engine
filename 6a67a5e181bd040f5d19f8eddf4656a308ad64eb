@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e91cc5a_d1884c33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-07T10:04:39Z",
+      "side": 1,
+      "message": "Could you please give it a try with \"has\" and \"set\" traps too?",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "6a67a5e181bd040f5d19f8eddf4656a308ad64eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "718a899b_2778eabc",
@@ -14,6 +37,74 @@
       "writtenOn": "2023-07-07T07:17:47Z",
       "side": 1,
       "message": "Could you please review this patch?",
+      "revId": "6a67a5e181bd040f5d19f8eddf4656a308ad64eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac949da1_90715d5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-07T10:04:39Z",
+      "side": 1,
+      "message": "interesting! what exactly happens in speedometer?",
+      "revId": "6a67a5e181bd040f5d19f8eddf4656a308ad64eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e94e40f_902929d0",
+        "filename": "src/builtins/proxy-get-property.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-07T10:04:39Z",
+      "side": 1,
+      "message": "Please don\u0027t change these comments, they are citations from the JavaScript spec.",
+      "revId": "6a67a5e181bd040f5d19f8eddf4656a308ad64eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8ebd2f0_253629bb",
+        "filename": "src/builtins/proxy-get-property.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-07T10:04:39Z",
+      "side": 1,
+      "message": "Please introduce `GetInterestingMethod` and add a CSA_DCHECK there that the name is interesting.\nAnd please add the opposite CSA_DCHECK into `GetMethod` and a comment suggesting to use `GetInterestingMethod` instead.",
+      "revId": "6a67a5e181bd040f5d19f8eddf4656a308ad64eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adbbedc6_1094178f",
+        "filename": "src/objects/name-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-07T10:04:39Z",
+      "side": 1,
+      "message": "We are getting close to the moment where `ReadOnlyRoots::IsNameForProtector()` trick starts to make sense for these names. See `LookupIterator::UpdateProtector()`.",
       "revId": "6a67a5e181bd040f5d19f8eddf4656a308ad64eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
