@@ -30,13 +30,15 @@ struct EphemeronMarking {
 // support for bytecode flushing, embedder tracing and weak references.
 //
 // Derived classes are expected to provide the following methods:
-// - marking_state,
-// - CanUpdateValuesInHeap,
-// - AddStrongReferenceForReferenceSummarizer,
-// - AddWeakReferenceForReferenceSummarizer,
-// - retaining_path_mode,
-// - RecordSlot,
-// - RecordRelocSlot,
+// - CanUpdateValuesInHeap
+// - AddStrongReferenceForReferenceSummarizer
+// - AddWeakReferenceForReferenceSummarizer
+// - TryMark
+// - IsMarked
+// - IsUnmarked
+// - retaining_path_mode
+// - RecordSlot
+// - RecordRelocSlot
 //
 // These methods capture the difference between the different visitor
 // implementations. For example, the concurrent visitor has to use the locking
@@ -233,6 +235,14 @@ class FullMarkingVisitorBase
                                                         HeapObject obj) {}
 
   constexpr bool CanUpdateValuesInHeap() { return true; }
+
+  bool TryMark(HeapObject obj) {
+    return MarkBit::From(obj).Set<AccessMode::ATOMIC>();
+  }
+  bool IsUnmarked(HeapObject obj) const { return !IsMarked(obj); }
+  bool IsMarked(HeapObject obj) const {
+    return MarkBit::From(obj).Get<AccessMode::ATOMIC>();
+  }
 };
 
 template <typename ConcreteVisitor, typename MarkingState>
