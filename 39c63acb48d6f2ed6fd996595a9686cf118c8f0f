@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2658b7df_d33914bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2023-07-07T04:16:07Z",
+      "side": 1,
+      "message": "Size diff from local compile:\nhttps://chrome-supersize.firebaseapp.com/viewer.html?load_url\u003dhttps%3A%2F%2Fstorage.googleapis.com%2Fchrome-supersize%2Foneoffs%2Fb7e6694cb5e4f304c8ced0cf2a34b71515ebc090_d557939759f4a0ee64f9058b34c46203af0a61cb.sizediff#focus\u003d9",
+      "revId": "39c63acb48d6f2ed6fd996595a9686cf118c8f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
