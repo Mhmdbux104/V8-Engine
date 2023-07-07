@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "379ad50e_0eac9187",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-07T12:01:50Z",
+      "side": 1,
+      "message": "Very cool! LGTM",
+      "revId": "ffda5f0bcf3c160843d3f16171eced0cc2da901f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a243400_8b57ef1e",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-07T12:01:50Z",
+      "side": 1,
+      "message": "`DCHECK_NULL(schedule_)` before creating the new object?",
+      "revId": "ffda5f0bcf3c160843d3f16171eced0cc2da901f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "318e10b6_833aad22",
@@ -43,6 +77,64 @@
         "endLine": 794,
         "endChar": 65
       },
+      "revId": "ffda5f0bcf3c160843d3f16171eced0cc2da901f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a40cc5c_a6e92e31",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-07T12:01:50Z",
+      "side": 1,
+      "message": "+1. IMHO this can be done in a follow-up CL as well if possible (e.g. we need the Platform\u0027s implementation for some reason).",
+      "parentUuid": "05435ef6_e06f4d9a",
+      "range": {
+        "startLine": 794,
+        "startChar": 25,
+        "endLine": 794,
+        "endChar": 65
+      },
+      "revId": "ffda5f0bcf3c160843d3f16171eced0cc2da901f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5184e0de_400e7652",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-07T12:01:50Z",
+      "side": 1,
+      "message": "It seems we now only give the embedder the time the remaining time after V8 is done. Couldn\u0027t V8 use up all the available time and then we wouldn\u0027t make any progress in the embedder heap? I guess it\u0027s fine because eventually we would run out of V8 marking work, which would then leave time for the embedder? Could we add a comment here to explain the motivation?",
+      "revId": "ffda5f0bcf3c160843d3f16171eced0cc2da901f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bffda6bc_dcbf37f9",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2023-07-07T12:01:50Z",
+      "side": 1,
+      "message": "Nit: Does it make sense to add a comment here that this is bytes marked in a incremental marking step on the main thread (both as task and allocation).\n\n(Not sure `mutator` here is the correct term because at least the main thread is stopped here (not the whole mutator though). But I couldn\u0027t really come up with a better name here that conveys meaning better)",
       "revId": "ffda5f0bcf3c160843d3f16171eced0cc2da901f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
