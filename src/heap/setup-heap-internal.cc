@@ -642,6 +642,8 @@ bool Heap::CreateLateReadOnlyNonJSReceiverMaps() {
 
     ALLOCATE_VARSIZE_MAP(COVERAGE_INFO_TYPE, coverage_info);
 
+    ALLOCATE_MAP(HOLE_TYPE, Hole::kSize, property_cell_hole);
+
     ALLOCATE_MAP(CALL_HANDLER_INFO_TYPE, CallHandlerInfo::kSize,
                  side_effect_call_handler_info)
     ALLOCATE_MAP(CALL_HANDLER_INFO_TYPE, CallHandlerInfo::kSize,
@@ -1132,7 +1134,10 @@ bool Heap::CreateReadOnlyObjects() {
 
   // Initialize the_hole_value.
   Hole::Initialize(isolate(), factory->the_hole_value(),
-                   factory->hole_nan_value(), Hole::kDefaultHole);
+                   factory->hole_nan_value());
+
+  set_property_cell_hole_value(*factory->NewHole(
+      factory->property_cell_hole_map(), factory->hole_nan_value()));
 
   set_uninitialized_value(
       *factory->NewOddball(factory->uninitialized_map(), "uninitialized",

@@ -424,6 +424,12 @@ Handle<Tuple2> Factory::NewTuple2(Handle<Object> value1, Handle<Object> value2,
   return handle(result, isolate());
 }
 
+Handle<Hole> Factory::NewHole(Handle<Map> map, Handle<HeapNumber> value) {
+  Handle<Hole> hole(Hole::cast(New(map, AllocationType::kReadOnly)), isolate());
+  Hole::Initialize(isolate(), hole, value);
+  return hole;
+}
+
 Handle<Oddball> Factory::NewOddball(Handle<Map> map, const char* to_string,
                                     Handle<Object> to_number,
                                     const char* type_of, uint8_t kind) {

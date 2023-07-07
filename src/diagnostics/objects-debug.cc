@@ -1122,6 +1122,8 @@ void Oddball::OddballVerify(Isolate* isolate) {
     CHECK(*this == roots.undefined_value());
   } else if (map() == roots.the_hole_map()) {
     CHECK(*this == roots.the_hole_value());
+  } else if (map() == roots.property_cell_hole_map()) {
+    CHECK(*this == roots.property_cell_hole_value());
   } else if (map() == roots.null_map()) {
     CHECK(*this == roots.null_value());
   } else if (map() == roots.boolean_map()) {
@@ -1154,7 +1156,8 @@ void Hole::HoleVerify(Isolate* isolate) {
   ReadOnlyRoots roots(isolate->heap());
   if (map() == roots.the_hole_map()) {
     CHECK_EQ(*this, roots.the_hole_value());
-    CHECK_EQ(kind(), Hole::kDefaultHole);
+  } else if (map() == roots.property_cell_hole_map()) {
+    CHECK_EQ(*this, roots.property_cell_hole_value());
   } else {
     UNREACHABLE();
   }

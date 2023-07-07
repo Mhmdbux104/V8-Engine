@@ -133,6 +133,8 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
                              Handle<Object> to_number, const char* type_of,
                              uint8_t kind);
 
+  Handle<Hole> NewHole(Handle<Map> map, Handle<HeapNumber> value);
+
   // Marks self references within code generation.
   Handle<Oddball> NewSelfReferenceMarker();
 
