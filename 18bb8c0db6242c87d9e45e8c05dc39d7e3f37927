@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c4c6cc_4d9da0a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-07-07T08:46:51Z",
+      "side": 1,
+      "message": "Hey this is pretty nice Tao, thanks!\nI have a few suggestions for improvements, but it\u0027s close to good to go. Great work!",
+      "revId": "18bb8c0db6242c87d9e45e8c05dc39d7e3f37927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbd27e6b_04af850a",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-07-07T08:46:51Z",
+      "side": 1,
+      "message": "Could you use a `SmallVector\u003cuint8_t\u003e` to avoid doing the management of the on/off heap buffers yourself?",
+      "revId": "18bb8c0db6242c87d9e45e8c05dc39d7e3f37927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1be72c22_40992909",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-07-07T08:46:51Z",
+      "side": 1,
+      "message": "what about adding a `template \u003ctypename SrcChar\u003e` around AppendCString to avoid duplication? You could have a wrapper for `const char*` that calls the `uint8_t*` version of course.",
+      "revId": "18bb8c0db6242c87d9e45e8c05dc39d7e3f37927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "537ca2a2_b38687d6",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-07-07T08:46:51Z",
+      "side": 1,
+      "message": "For these literals you could use a trick similar to https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:v8/src/json/json-parser.h;drc\u003d255b4e7036f1326f2219bd547d3d6dcf76064870;l\u003d263",
+      "revId": "18bb8c0db6242c87d9e45e8c05dc39d7e3f37927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76588063_b0d1b5cf",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-07-07T08:46:51Z",
+      "side": 1,
+      "message": "Use `{}`",
+      "revId": "18bb8c0db6242c87d9e45e8c05dc39d7e3f37927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "323e64bf_b06e8b6c",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2023-07-07T08:46:51Z",
+      "side": 1,
+      "message": "create a shared helper perhaps?",
+      "revId": "18bb8c0db6242c87d9e45e8c05dc39d7e3f37927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
