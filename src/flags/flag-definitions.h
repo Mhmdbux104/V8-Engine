@@ -1060,6 +1060,7 @@ DEFINE_BOOL(turbo_rewrite_far_jumps, true,
 DEFINE_BOOL_READONLY(turbo_rewrite_far_jumps, false,
                      "rewrite far to near jumps (ia32,x64)")
 #endif
+DEFINE_BOOL(is_mksnapshot, false, "rewrite far to near jumps (ia32,x64)")
 
 DEFINE_BOOL(
     turbo_rab_gsab, true,
