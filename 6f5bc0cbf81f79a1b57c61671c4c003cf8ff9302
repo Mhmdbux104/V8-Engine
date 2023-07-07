@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d225b58_0eba42fd",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-07T14:40:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32bd25b5_839624ed",
+      "range": {
+        "startLine": 612,
+        "startChar": 8,
+        "endLine": 612,
+        "endChar": 13
+      },
+      "revId": "6f5bc0cbf81f79a1b57c61671c4c003cf8ff9302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7705aad_edf149f9",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1415b6d6_7cc11f36",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-07T14:40:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7705aad_edf149f9",
+      "range": {
+        "startLine": 658,
+        "startChar": 8,
+        "endLine": 658,
+        "endChar": 13
+      },
+      "revId": "6f5bc0cbf81f79a1b57c61671c4c003cf8ff9302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "278c38a4_a0e2fd87",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-07-07T14:31:47Z",
       "side": 1,
       "message": "You\u0027re assuming that it has to be a Word32/Word64, right? What about still getting the kind and DCHECKing that?",
+      "range": {
+        "startLine": 3634,
+        "startChar": 54,
+        "endLine": 3634,
+        "endChar": 56
+      },
+      "revId": "6f5bc0cbf81f79a1b57c61671c4c003cf8ff9302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87865153_5be61d49",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3634,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2023-07-07T14:40:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "278c38a4_a0e2fd87",
       "range": {
         "startLine": 3634,
         "startChar": 54,
