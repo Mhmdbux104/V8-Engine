@@ -79,7 +79,7 @@ void Module::RecordError(Isolate* isolate, Object error) {
   // Allow overriding exceptions with termination exceptions.
   DCHECK_IMPLIES(isolate->is_catchable_by_javascript(error),
                  exception().IsTheHole(isolate));
-  DCHECK(!error.IsTheHole(isolate));
+  DCHECK(!error.IsHole(isolate));
   if (IsSourceTextModule()) {
     // Revert to minmal SFI in case we have already been instantiating or
     // evaluating.
@@ -146,7 +146,7 @@ void Module::Reset(Isolate* isolate, Handle<Module> module) {
 Object Module::GetException() {
   DisallowGarbageCollection no_gc;
   DCHECK_EQ(status(), Module::kErrored);
-  DCHECK(!exception().IsTheHole());
+  DCHECK(!exception().IsHole());
   return exception();
 }
 

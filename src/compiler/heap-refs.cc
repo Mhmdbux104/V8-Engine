@@ -1842,6 +1842,8 @@ bool ObjectRef::IsNull() const { return object()->IsNull(); }
 
 bool ObjectRef::IsUndefined() const { return object()->IsUndefined(); }
 
+bool ObjectRef::IsHole() const { return object()->IsHole(); }
+
 bool ObjectRef::IsTheHole() const { return object()->IsTheHole(); }
 
 bool ObjectRef::IsNullOrUndefined() const { return IsNull() || IsUndefined(); }

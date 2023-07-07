@@ -354,6 +354,7 @@ class V8_EXPORT_PRIVATE ObjectRef {
 
   bool IsNull() const;
   bool IsUndefined() const;
+  bool IsHole() const;
   bool IsTheHole() const;
   bool IsNullOrUndefined() const;
 
