@@ -148,6 +148,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32fbf428_9c4ec0f3",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-07T18:04:22Z",
+      "side": 1,
+      "message": "Acknowledged.\nA followup is good\n(I don\u0027t understand why marked bytes will only exceed old gen size after the 500ms window, but we can discuss that offline)",
+      "parentUuid": "011aa14e_f1aaa1ec",
+      "range": {
+        "startLine": 571,
+        "startChar": 27,
+        "endLine": 571,
+        "endChar": 53
+      },
+      "revId": "ffda5f0bcf3c160843d3f16171eced0cc2da901f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05435ef6_e06f4d9a",
