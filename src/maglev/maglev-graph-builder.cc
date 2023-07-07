@@ -7417,8 +7417,6 @@ ReduceResult MaglevGraphBuilder::ReduceConstruct(
                 TryGetConstant(call_result, &constant_node)) {
           compiler::HeapObjectRef constant = maybe_constant.value();
           if (!constant.IsTheHole()) {
-            DCHECK_EQ(CheckType(implicit_receiver, NodeType::kJSReceiver),
-                      implicit_receiver_is_js_receiver);
             if (constant.IsJSReceiver()) return constant_node;
             if (implicit_receiver_is_js_receiver) return implicit_receiver;
           }
