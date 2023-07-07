@@ -37,12 +37,19 @@ ProxyGetProperty(implicit context: Context)(
   // 5. Let target be O.[[ProxyTarget]].
   const target = Cast<JSReceiver>(proxy.target) otherwise unreachable;
 
-  // 6. Let trap be ? GetMethod(handler, "get").
-  // 7. If trap is undefined, then (see 7.a below).
+  // 6. Let value be ? GetInterestingProperty(handler, GetStringConstant()).
+  // 7. If value is undefined, then see 7.a below), else if value is not
+  // Callable, throw type error.
   // 7.a. Return ? target.[[Get]](P, Receiver).
-  const trap: Callable = GetMethod(handler, 'get')
+  const value = GetInterestingProperty(context, handler, GetStringConstant())
       otherwise return GetPropertyWithReceiver(
       target, name, receiverValue, onNonExistent);
+  if (value == Undefined || value == Null)
+    return GetPropertyWithReceiver(target, name, receiverValue, onNonExistent);
+  const trap: Callable = Cast<Callable>(value)
+      otherwise ThrowTypeError(
+      MessageTemplate::kPropertyNotFunction, value, GetStringConstant(),
+      handler);
 
   // 8. Let trapResult be ? Call(trap, handler, « target, P, Receiver »).
   const trapResult = Call(context, trap, handler, target, name, receiverValue);

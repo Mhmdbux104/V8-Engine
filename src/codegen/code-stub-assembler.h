@@ -227,6 +227,7 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(string_to_string, string_to_string, StringToString)                      \
   V(StringMap, string_map, StringMap)                                        \
   V(TheHoleValue, the_hole_value, TheHole)                                   \
+  V(get_string, get_string, GetString)                                       \
   V(then_string, then_string, ThenString)                                    \
   V(toString_string, toString_string, ToStringString)                        \
   V(to_primitive_symbol, to_primitive_symbol, ToPrimitiveSymbol)             \
@@ -3373,14 +3374,12 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   TNode<Object> GetInterestingProperty(TNode<Context> context,
                                        TNode<JSReceiver> receiver,
-                                       TNode<Symbol> symbol,
-                                       Label* if_not_found);
+                                       TNode<Name> name, Label* if_not_found);
   TNode<Object> GetInterestingProperty(TNode<Context> context,
                                        TNode<Object> receiver,
                                        TVariable<HeapObject>* var_holder,
                                        TVariable<Map>* var_holder_map,
-                                       TNode<Symbol> symbol,
-                                       Label* if_not_found);
+                                       TNode<Name> name, Label* if_not_found);
 
   TNode<Object> SetPropertyStrict(TNode<Context> context,
                                   TNode<Object> receiver, TNode<Object> key,

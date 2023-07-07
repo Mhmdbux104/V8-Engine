@@ -10617,21 +10617,19 @@ CodeStubAssembler::AllocatePropertyDescriptorObject(TNode<Context> context) {
 }
 
 TNode<Object> CodeStubAssembler::GetInterestingProperty(
-    TNode<Context> context, TNode<JSReceiver> receiver, TNode<Symbol> symbol,
+    TNode<Context> context, TNode<JSReceiver> receiver, TNode<Name> name,
     Label* if_not_found) {
   TVARIABLE(HeapObject, var_holder, receiver);
   TVARIABLE(Map, var_holder_map, LoadMap(receiver));
 
   return GetInterestingProperty(context, receiver, &var_holder, &var_holder_map,
-                                symbol, if_not_found);
+                                name, if_not_found);
 }
 
 TNode<Object> CodeStubAssembler::GetInterestingProperty(
     TNode<Context> context, TNode<Object> receiver,
     TVariable<HeapObject>* var_holder, TVariable<Map>* var_holder_map,
-    TNode<Symbol> symbol, Label* if_not_found) {
-  CSA_DCHECK(this, IsSetWord32<Symbol::IsInterestingSymbolBit>(
-                       LoadObjectField<Uint32T>(symbol, Symbol::kFlagsOffset)));
+    TNode<Name> name, Label* if_not_found) {
   // The lookup starts at the var_holder and var_holder_map must contain
   // var_holder's map.
   CSA_DCHECK(this, TaggedEqual(LoadMap((*var_holder).value()),
@@ -10685,7 +10683,7 @@ TNode<Object> CodeStubAssembler::GetInterestingProperty(
 
   BIND(&lookup);
   return CallBuiltin(Builtin::kGetPropertyWithReceiver, context,
-                     (*var_holder).value(), symbol, receiver,
+                     (*var_holder).value(), name, receiver,
                      SmiConstant(OnNonExistent::kReturnUndefined));
 }
 
