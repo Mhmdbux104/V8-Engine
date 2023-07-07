@@ -694,7 +694,7 @@ MaybeHandle<Object> LoadLookupSlot(Isolate* isolate, Handle<String> name,
                       NewReferenceError(MessageTemplate::kNotDefined, name),
                       Object);
     }
-    DCHECK(!value->IsTheHole(isolate));
+    DCHECK(!value->IsHole(isolate));
     if (receiver_return) *receiver_return = receiver;
     return value;
   }

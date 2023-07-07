@@ -1598,8 +1598,8 @@ void SwissNameDictionary::SwissNameDictionaryVerify(Isolate* isolate,
           CHECK_EQ(swiss_table::H2(name.hash()), ctrl);
         }
 
-        CHECK(!key.IsTheHole());
-        CHECK(!value.IsTheHole());
+        CHECK(!key.IsHole());
+        CHECK(!value.IsHole());
         name.NameVerify(isolate);
         value.ObjectVerify(isolate);
       } else if (IsDeleted(ctrl)) {

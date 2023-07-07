@@ -259,7 +259,7 @@ void CopyDictionaryToObjectElements(Isolate* isolate, FixedArrayBase from_base,
     InternalIndex entry = from.FindEntry(isolate, i + from_start);
     if (entry.is_found()) {
       Object value = from.ValueAt(entry);
-      DCHECK(!value.IsTheHole(isolate));
+      DCHECK(!value.IsHole(isolate));
       to.set(i + to_start, value, write_barrier_mode);
     } else {
       to.set_the_hole(isolate, i + to_start);
@@ -406,7 +406,7 @@ void CopyPackedSmiToDoubleElements(FixedArrayBase from_base,
   for (uint32_t from_end = from_start + static_cast<uint32_t>(packed_size);
        from_start < from_end; from_start++, to_start++) {
     Object smi = from.get(from_start);
-    DCHECK(!smi.IsTheHole());
+    DCHECK(!smi.IsHole());
     to.set(to_start, Smi::ToInt(smi));
   }
 }
@@ -1736,7 +1736,7 @@ class DictionaryElementsAccessor
       Object k = dictionary->KeyAt(isolate, i);
       if (!dictionary->IsKey(roots, k)) continue;
       Object value = dictionary->ValueAt(isolate, i);
-      DCHECK(!value.IsTheHole(isolate));
+      DCHECK(!value.IsHole(isolate));
       DCHECK(!value.IsAccessorPair());
       DCHECK(!value.IsAccessorInfo());
       RETURN_FAILURE_IF_NOT_SUCCESSFUL(accumulator->AddKey(value, convert));
@@ -2536,7 +2536,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     WriteBarrierMode mode = raw_backing_store.GetWriteBarrierMode(no_gc);
     for (uint32_t i = 0; i < copy_size; i++) {
       Object argument = (*args)[src_index + i];
-      DCHECK(!argument.IsTheHole());
+      DCHECK(!argument.IsHole());
       Subclass::SetImpl(raw_backing_store, InternalIndex(dst_index + i),
                         argument, mode);
     }
@@ -4479,10 +4479,10 @@ class SloppyArgumentsElementsAccessor
       // Read context mapped entry.
       DisallowGarbageCollection no_gc;
       Object probe = elements->mapped_entries(entry.as_uint32(), kRelaxedLoad);
-      DCHECK(!probe.IsTheHole(isolate));
+      DCHECK(!probe.IsHole(isolate));
       Context context = elements->context();
       int context_entry = Smi::ToInt(probe);
-      DCHECK(!context.get(context_entry).IsTheHole(isolate));
+      DCHECK(!context.get(context_entry).IsHole(isolate));
       return handle(context.get(context_entry), isolate);
     } else {
       // Entry is not context mapped, defer to the arguments.
@@ -4515,10 +4515,10 @@ class SloppyArgumentsElementsAccessor
       // Store context mapped entry.
       DisallowGarbageCollection no_gc;
       Object probe = elements.mapped_entries(entry.as_uint32(), kRelaxedLoad);
-      DCHECK(!probe.IsTheHole());
+      DCHECK(!probe.IsHole());
       Context context = Context::cast(elements.context());
       int context_entry = Smi::ToInt(probe);
-      DCHECK(!context.get(context_entry).IsTheHole());
+      DCHECK(!context.get(context_entry).IsHole());
       context.set(context_entry, value);
     } else {
       //  Entry is not context mapped defer to arguments.
@@ -4529,7 +4529,7 @@ class SloppyArgumentsElementsAccessor
         AliasedArgumentsEntry alias = AliasedArgumentsEntry::cast(current);
         Context context = Context::cast(elements.context());
         int context_entry = alias.aliased_context_slot();
-        DCHECK(!context.get(context_entry).IsTheHole());
+        DCHECK(!context.get(context_entry).IsHole());
         context.set(context_entry, value);
       } else {
         ArgumentsAccessor::SetImpl(arguments, entry.adjust_down(length), value);
@@ -4819,7 +4819,7 @@ class SlowSloppyArgumentsElementsAccessor
       AliasedArgumentsEntry alias = AliasedArgumentsEntry::cast(*result);
       Context context = elements->context();
       int context_entry = alias.aliased_context_slot();
-      DCHECK(!context.get(context_entry).IsTheHole(isolate));
+      DCHECK(!context.get(context_entry).IsHole(isolate));
       return handle(context.get(context_entry), isolate);
     }
     return result;
@@ -4871,10 +4871,10 @@ class SlowSloppyArgumentsElementsAccessor
     uint32_t length = elements->length();
     if (entry.as_uint32() < length) {
       Object probe = elements->mapped_entries(entry.as_uint32(), kRelaxedLoad);
-      DCHECK(!probe.IsTheHole(isolate));
+      DCHECK(!probe.IsHole(isolate));
       Context context = elements->context();
       int context_entry = Smi::ToInt(probe);
-      DCHECK(!context.get(context_entry).IsTheHole(isolate));
+      DCHECK(!context.get(context_entry).IsHole(isolate));
       context.set(context_entry, *value);
 
       // Redefining attributes of an aliased element destroys fast aliasing.

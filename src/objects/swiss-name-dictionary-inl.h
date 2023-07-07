@@ -259,7 +259,7 @@ void SwissNameDictionary::ClearDataTableEntry(Isolate* isolate, int entry) {
 }
 
 void SwissNameDictionary::ValueAtPut(int entry, Object value) {
-  DCHECK(!value.IsTheHole());
+  DCHECK(!value.IsHole());
   StoreToDataTable(entry, kDataTableValueEntryIndex, value);
 }
 
@@ -268,7 +268,7 @@ void SwissNameDictionary::ValueAtPut(InternalIndex entry, Object value) {
 }
 
 void SwissNameDictionary::SetKey(int entry, Object key) {
-  DCHECK(!key.IsTheHole());
+  DCHECK(!key.IsHole());
   StoreToDataTable(entry, kDataTableKeyEntryIndex, key);
 }
 
