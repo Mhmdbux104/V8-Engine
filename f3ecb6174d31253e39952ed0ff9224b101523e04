@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f497fd8_0f205e62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-07T13:59:19Z",
+      "side": 1,
+      "message": "Nit: Missing line break.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 73
+      },
+      "revId": "f3ecb6174d31253e39952ed0ff9224b101523e04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ac9ac173_65fbaacc",
@@ -14,6 +37,23 @@
       "writtenOn": "2023-07-07T13:43:07Z",
       "side": 1,
       "message": "PTAL.",
+      "revId": "f3ecb6174d31253e39952ed0ff9224b101523e04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59fcd41_7e8ba142",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-07T13:59:19Z",
+      "side": 1,
+      "message": "LGTM",
       "revId": "f3ecb6174d31253e39952ed0ff9224b101523e04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
