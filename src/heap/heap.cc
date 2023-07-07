@@ -2785,7 +2785,7 @@ void Heap::ExternalStringTable::VerifyYoung() {
     MemoryChunk* mc = MemoryChunk::FromHeapObject(obj);
     DCHECK(mc->InYoungGeneration());
     DCHECK(heap_->InYoungGeneration(obj));
-    DCHECK(!obj.IsTheHole(heap_->isolate()));
+    DCHECK(!obj.IsHole(heap_->isolate()));
     DCHECK(obj.IsExternalString());
     // Note: we can have repeated elements in the table.
     DCHECK_EQ(0, visited_map.count(obj));
@@ -2809,7 +2809,7 @@ void Heap::ExternalStringTable::Verify() {
     MemoryChunk* mc = MemoryChunk::FromHeapObject(obj);
     DCHECK(!mc->InYoungGeneration());
     DCHECK(!heap_->InYoungGeneration(obj));
-    DCHECK(!obj.IsTheHole(heap_->isolate()));
+    DCHECK(!obj.IsHole(heap_->isolate()));
     DCHECK(obj.IsExternalString());
     // Note: we can have repeated elements in the table.
     DCHECK_EQ(0, visited_map.count(obj));

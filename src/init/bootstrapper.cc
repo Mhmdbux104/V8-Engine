@@ -6590,7 +6590,7 @@ void Genesis::TransferNamedProperties(Handle<JSObject> from,
       Handle<Object> value =
           Handle<Object>(properties->ValueAt(entry), isolate());
       DCHECK(!value->IsCell());
-      DCHECK(!value->IsTheHole(isolate()));
+      DCHECK(!value->IsHole(isolate()));
       PropertyDetails details = properties->DetailsAt(entry);
       DCHECK_EQ(PropertyKind::kData, details.kind());
       JSObject::AddProperty(isolate(), to, key, value, details.attributes());
@@ -6614,7 +6614,7 @@ void Genesis::TransferNamedProperties(Handle<JSObject> from,
       Handle<Object> value =
           Handle<Object>(properties->ValueAt(key_index), isolate());
       DCHECK(!value->IsCell());
-      DCHECK(!value->IsTheHole(isolate()));
+      DCHECK(!value->IsHole(isolate()));
       PropertyDetails details = properties->DetailsAt(key_index);
       DCHECK_EQ(PropertyKind::kData, details.kind());
       JSObject::AddProperty(isolate(), to, key, value, details.attributes());

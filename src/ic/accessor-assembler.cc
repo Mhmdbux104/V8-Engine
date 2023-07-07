@@ -1777,7 +1777,7 @@ void AccessorAssembler::HandleStoreAccessor(const StoreICParameters* p,
   CSA_DCHECK(this, IsAccessorPair(accessor_pair));
   TNode<Object> setter =
       LoadObjectField(accessor_pair, AccessorPair::kSetterOffset);
-  CSA_DCHECK(this, Word32BinaryNot(IsTheHole(setter)));
+  CSA_DCHECK(this, Word32BinaryNot(IsHole(setter)));
 
   Return(Call(p->context(), setter, p->receiver(), p->value()));
 }
