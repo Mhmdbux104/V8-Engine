@@ -763,7 +763,7 @@ Maybe<bool> SourceTextModule::AsyncModuleExecutionFulfilled(
   // 1. If module.[[Status]] is evaluated, then
   if (module->status() == kErrored) {
     // a. Assert: module.[[EvaluationError]] is not empty.
-    DCHECK(!module->exception().IsTheHole(isolate));
+    DCHECK(!module->exception().IsHole(isolate));
     // b. Return.
     return Just(true);
   }
@@ -866,7 +866,7 @@ void SourceTextModule::AsyncModuleExecutionRejected(
   // 1. If module.[[Status]] is evaluated, then
   if (module->status() == kErrored) {
     // a. Assert: module.[[EvaluationError]] is not empty.
-    DCHECK(!module->exception().IsTheHole(isolate));
+    DCHECK(!module->exception().IsHole(isolate));
     // b. Return.
     return;
   }
