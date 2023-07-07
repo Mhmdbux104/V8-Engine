@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ae13e19_5bdb2314",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2023-07-07T09:41:24Z",
+      "side": 1,
+      "message": "Hi @Igor, this is a small optimization for the `CreateObjectLiteral` builtin. If the feeback is undefined and we can\u0027t do a fast clone, then we can call the kCreateObjectLiteralWithoutAllocationSite runtime instead of the kCreateObjectLiteral runtime. This can reduce some overhead about checking the feedback vector. Please take a look, thanks!",
+      "revId": "c8cf62cc9312b7f6b717d21bf9687ff09cb95cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
