@@ -16,6 +16,24 @@
       "message": "it appears that we don\u0027t need changes in this file",
       "revId": "55d0f2ee3402b96949d409f31595d804da2465da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96da1364_c040ab80",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1366833
+      },
+      "writtenOn": "2023-07-07T09:53:51Z",
+      "side": 1,
+      "message": "Given your https://github.com/web-platform-tests/wpt/pull/40914, I don\u0027t think we need this CL anymore at all.",
+      "parentUuid": "ba1591a0_8a1c5e48",
+      "revId": "55d0f2ee3402b96949d409f31595d804da2465da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
