@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e3ab010_8438a760",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-07T10:14:32Z",
+      "side": 1,
+      "message": "Just adding a new flag, so I can test the new feature without fully implementing it.\nThis way I hope to be able to produce reasonably sized CLs that still have coverage for the newly written code. Implementing bailout logic would probably be more difficult.",
+      "range": {
+        "startLine": 1179,
+        "startChar": 4,
+        "endLine": 1179,
+        "endChar": 39
+      },
+      "revId": "b15a8ba5b2f4e3d481ee849032dc126826c647db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
