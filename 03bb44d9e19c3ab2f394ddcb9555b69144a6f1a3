@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baf574b4_9d436ab7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2023-07-07T14:01:15Z",
+      "side": 1,
+      "message": "hi victor. could you please look at the linked clusterfuzz issue. I am not quite sure what to make of it. to me nothing really looks wrong, it\u0027s just that during `TryBuildCallKnownJSFunction` the node_type of `implicit_receiver` gets changed because the inlined constructor does a keyed load on it. so presumably this dcheck is just too strong after all? but I don\u0027t understand the constructor inlining well enough to be really sure nothing nefarious is going on.",
+      "revId": "03bb44d9e19c3ab2f394ddcb9555b69144a6f1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
