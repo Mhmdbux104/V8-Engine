@@ -90,10 +90,10 @@ void StaticCallInterfaceDescriptor<DerivedDescriptor>::Initialize(
     CallInterfaceDescriptorData* data) {
   // Static local copy of the Registers array, for platform-specific
   // initialization
-  static auto registers = DerivedDescriptor::registers();
-  static auto double_registers = DerivedDescriptor::double_registers();
-  static auto return_registers = DerivedDescriptor::return_registers();
-  static auto return_double_registers =
+  constexpr auto registers = DerivedDescriptor::registers();
+  constexpr auto double_registers = DerivedDescriptor::double_registers();
+  constexpr auto return_registers = DerivedDescriptor::return_registers();
+  constexpr auto return_double_registers =
       DerivedDescriptor::return_double_registers();
 
   // The passed pointer should be a modifiable pointer to our own data.
