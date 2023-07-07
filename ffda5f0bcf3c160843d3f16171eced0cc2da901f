@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318e10b6_833aad22",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-07T11:17:23Z",
+      "side": 1,
+      "message": "Why only old gen? full GC needs to process old and new gens, so I would expect that we take the new gen size into account as well.",
+      "range": {
+        "startLine": 571,
+        "startChar": 27,
+        "endLine": 571,
+        "endChar": 53
+      },
+      "revId": "ffda5f0bcf3c160843d3f16171eced0cc2da901f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05435ef6_e06f4d9a",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-07T11:17:23Z",
+      "side": 1,
+      "message": "nit: would it make sense to replace all of the time accounting in this method with TimeTicks/TimeDelta? CppHeap anyway converts it back to a TimeDelta and it would simplify the code here.",
+      "range": {
+        "startLine": 794,
+        "startChar": 25,
+        "endLine": 794,
+        "endChar": 65
+      },
+      "revId": "ffda5f0bcf3c160843d3f16171eced0cc2da901f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -62,6 +62,30 @@
       },
       "revId": "7c50bb79d99af31a097fb41387e3cb23f87de8f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd0da5e_b1858fac",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2023-07-07T11:17:23Z",
+      "side": 1,
+      "message": "I think that makes sense. I would expect `OldGenerationSizeOfObjects` to return the size of objects owned by the current heap, so the shared space should be ignored for isolate that don\u0027t own the space.",
+      "parentUuid": "7c26f031_11287da7",
+      "range": {
+        "startLine": 572,
+        "startChar": 32,
+        "endLine": 572,
+        "endChar": 58
+      },
+      "revId": "7c50bb79d99af31a097fb41387e3cb23f87de8f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
