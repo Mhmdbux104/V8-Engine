@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2064ae5b_e4dcecbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-07T09:10:32Z",
+      "side": 1,
+      "message": "Yeah, no problem. Addressed in https://crrev.com/c/4672645. Thanks for the comments!",
+      "parentUuid": "4f5ac937_1fcab688",
+      "revId": "20b06aaf23b888d143bae1239b036422b91fde31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "515ec08d_041a7ed1",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb0fc9f_3b0aad53",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-07T09:10:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "515ec08d_041a7ed1",
+      "range": {
+        "startLine": 443,
+        "startChar": 12,
+        "endLine": 443,
+        "endChar": 22
+      },
+      "revId": "20b06aaf23b888d143bae1239b036422b91fde31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00888a7c_f0ba53ec",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-07-06T18:02:31Z",
       "side": 1,
       "message": "Do you intentionally treat `0` and `-0` as equal? `deepEquals` distinguishes them.",
+      "range": {
+        "startLine": 453,
+        "startChar": 33,
+        "endLine": 453,
+        "endChar": 38
+      },
+      "revId": "20b06aaf23b888d143bae1239b036422b91fde31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a7d5927_eead2fff",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2023-07-07T09:10:32Z",
+      "side": 1,
+      "message": "Oops, missed that detail. I am now using `deepEquals` for float arrays.",
+      "parentUuid": "00888a7c_f0ba53ec",
       "range": {
         "startLine": 453,
         "startChar": 33,
