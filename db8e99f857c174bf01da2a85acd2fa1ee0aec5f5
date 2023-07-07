@@ -107,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "267952c3_f3e827f3",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-07T12:23:52Z",
+      "side": 1,
+      "message": "From my understanding this is how it is supposed to be done, the tuple will only exist for the phase. @tebbi@chromium.org: Can you comment on this?",
+      "parentUuid": "73f47eff_404a2341",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 10
+      },
+      "revId": "db8e99f857c174bf01da2a85acd2fa1ee0aec5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43f69e5f_27869f4f",
         "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
         "patchSetId": 12
@@ -118,6 +142,30 @@
       "writtenOn": "2023-07-07T11:22:55Z",
       "side": 1,
       "message": "nit: Please use sig.contains once we have it (currently in a CL under review).",
+      "range": {
+        "startLine": 117,
+        "startChar": 18,
+        "endLine": 119,
+        "endChar": 70
+      },
+      "revId": "db8e99f857c174bf01da2a85acd2fa1ee0aec5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a2b52e7_0b8a7c62",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-07T12:23:52Z",
+      "side": 1,
+      "message": "Added a `TODO` on top to not forget.",
+      "parentUuid": "43f69e5f_27869f4f",
       "range": {
         "startLine": 117,
         "startChar": 18,
@@ -141,6 +189,30 @@
       "writtenOn": "2023-07-07T11:22:55Z",
       "side": 1,
       "message": "nit: param_index_map_",
+      "range": {
+        "startLine": 124,
+        "startChar": 23,
+        "endLine": 124,
+        "endChar": 38
+      },
+      "revId": "db8e99f857c174bf01da2a85acd2fa1ee0aec5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c77c3a_ec29a2cf",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-07T12:23:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e1fe43b_64d1219f",
       "range": {
         "startLine": 124,
         "startChar": 23,
@@ -176,6 +248,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "896fbbf2_fb77c635",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-07T12:23:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6931bfe_57320653",
+      "range": {
+        "startLine": 125,
+        "startChar": 7,
+        "endLine": 125,
+        "endChar": 18
+      },
+      "revId": "db8e99f857c174bf01da2a85acd2fa1ee0aec5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "70ca0606_371c4045",
         "filename": "src/compiler/turboshaft/type-inference-analysis.h",
         "patchSetId": 12
@@ -187,6 +283,30 @@
       "writtenOn": "2023-07-07T11:22:55Z",
       "side": 1,
       "message": "I assume this is because we plan to lower late, after type-based optimizations.",
+      "range": {
+        "startLine": 191,
+        "startChar": 8,
+        "endLine": 191,
+        "endChar": 38
+      },
+      "revId": "db8e99f857c174bf01da2a85acd2fa1ee0aec5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b710a01_bfda5660",
+        "filename": "src/compiler/turboshaft/type-inference-analysis.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-07T12:23:52Z",
+      "side": 1,
+      "message": "Yes, the lowering is done at the very end, just before schedule recreation (or instruction selection once we have Turboshaft ISel).\nThis ensures that optimizations are platform-independent and only in the end we do 32-bit specific modifications.",
+      "parentUuid": "70ca0606_371c4045",
       "range": {
         "startLine": 191,
         "startChar": 8,
