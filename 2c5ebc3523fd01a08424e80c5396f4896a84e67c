@@ -16,6 +16,24 @@
       "message": "I disabled the new test for single generation builds, as %SimulateNewspaceFull requires a young generation. Please stamp again.",
       "revId": "2c5ebc3523fd01a08424e80c5396f4896a84e67c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce040ea0_fc53f7cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2023-07-07T14:37:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "87f9ac46_4b6a65ae",
+      "revId": "2c5ebc3523fd01a08424e80c5396f4896a84e67c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
