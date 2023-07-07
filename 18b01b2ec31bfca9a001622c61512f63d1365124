@@ -16,6 +16,24 @@
       "message": "Hi Thibaud, PTAL, thanks! Note that I got a source format warning on the inner switch case in \"revectorizer.cc\". Would that matter? Running git cl format makes the format worse without the indent.",
       "revId": "18b01b2ec31bfca9a001622c61512f63d1365124",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38709ae9_92aa8ac1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2023-07-07T13:05:48Z",
+      "side": 1,
+      "message": "Hi Yolanda, I don\u0027t see any presubmit errors in your dry run so that shouldn\u0027t matter. But if that causes issues you can disable formatting temporarily with these annotations:\n\n    // clang-format off\n    (...)\n    // clang-format on",
+      "parentUuid": "c179fa80_3e28cc44",
+      "revId": "18b01b2ec31bfca9a001622c61512f63d1365124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
