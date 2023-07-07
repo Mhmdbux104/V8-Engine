@@ -16,6 +16,29 @@
       "message": "@manoskouk@chromium.org: PTAL. I\u0027ll add owners once a first round of review is done.",
       "revId": "db8e99f857c174bf01da2a85acd2fa1ee0aec5f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82ba937c_9f360e4a",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-07T10:21:47Z",
+      "side": 1,
+      "message": "I\u0027m missing a test case and I swapped high and low...\nI\u0027ll fix that with another patch set but first I wanna see the CQ to succeed. 😊",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "db8e99f857c174bf01da2a85acd2fa1ee0aec5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
