@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "61810977_8791bf85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-07T10:41:49Z",
+      "side": 1,
+      "message": "Does it actually help anywhere?\n\nI\u0027d rather suggest to \n1) remove unused CreateObjectLiteralWithoutAllocationSite/CreateArrayLiteralWithoutAllocationSite runtime functions which were added for oneshot code optimization (https://crrev.com/c/1163615) which was later removed (https://crrev.com/c/2905609),\n2) consider moving the `if (maybe_vector-\u003eIsFeedbackVector()) ...` inside the CreateLiteral function and passing maybe vector there as a `Handle\u003cHeapObject\u003e`.\n\nThat way we\u0027d simplify things on runtime side and still remove one empty vector check on the way to CreateLiteral function.",
+      "revId": "c8cf62cc9312b7f6b717d21bf9687ff09cb95cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a816b27_f3cdcee8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2023-07-07T10:41:49Z",
+      "side": 1,
+      "message": "Please keep the comment width within 72 chars.",
+      "revId": "c8cf62cc9312b7f6b717d21bf9687ff09cb95cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2ae13e19_5bdb2314",
