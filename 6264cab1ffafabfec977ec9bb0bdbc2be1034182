@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a5f93c_04efe222",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584597
+      },
+      "writtenOn": "2023-07-08T12:53:26Z",
+      "side": 1,
+      "message": "I regenerated tools/v8heapconst.py to fix the CI failure.",
+      "revId": "6264cab1ffafabfec977ec9bb0bdbc2be1034182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
