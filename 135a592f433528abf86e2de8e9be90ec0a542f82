@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ae0c71b_bffda77f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-10T15:45:07Z",
+      "side": 1,
+      "message": "Could you detail a bit more what this CL is about?\n(the idea is that if someone is looking for a CL where you ported a specific operator, or is wondering what a specific CL was about, having a bit more description could be useful :) )",
+      "revId": "135a592f433528abf86e2de8e9be90ec0a542f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b9ea2e6_acd789ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-10T15:45:07Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "135a592f433528abf86e2de8e9be90ec0a542f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6213a6db_c031ef1c",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2192,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-10T15:45:07Z",
+      "side": 1,
+      "message": "`using Kind \u003d WordBinopOp::Kind` and `binop.kind \u003d\u003d turboshaft::any_of(...)` maybe?",
+      "range": {
+        "startLine": 2181,
+        "startChar": 13,
+        "endLine": 2192,
+        "endChar": 71
+      },
+      "revId": "135a592f433528abf86e2de8e9be90ec0a542f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc93ce1a_820b8cf5",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-10T15:45:07Z",
+      "side": 1,
+      "message": "What about `DCHECK(is_signed)` 3 lines above, so that you don\u0027t need this additional `if(is_signed) { ... } else { UNREACHABLE(); }`?",
+      "range": {
+        "startLine": 745,
+        "startChar": 10,
+        "endLine": 745,
+        "endChar": 24
+      },
+      "revId": "135a592f433528abf86e2de8e9be90ec0a542f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0311567_880cd4e5",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-10T15:45:07Z",
+      "side": 1,
+      "message": "Can\u0027t this be `DEFINE_MULTI_SWITCH_INTEGRAL(RegisterRepresentation, 8)`?",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 2
+      },
+      "revId": "135a592f433528abf86e2de8e9be90ec0a542f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
