@@ -153,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "612a29a1_1d5c6e17",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2023-07-10T13:43:35Z",
+      "side": 1,
+      "message": "Thanks for clarifying, resolving.",
+      "parentUuid": "e46ef1ac_4ecf0149",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 10
+      },
+      "revId": "db8e99f857c174bf01da2a85acd2fa1ee0aec5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43f69e5f_27869f4f",
