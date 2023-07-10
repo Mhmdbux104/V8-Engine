@@ -39,6 +39,30 @@
       },
       "revId": "bef371297a75bb47a50568fc442ee95c53cafd5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43bf291d_7c572c73",
+        "filename": "src/compiler/turboshaft/select-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2023-07-10T09:00:25Z",
+      "side": 1,
+      "message": "I purposefully used `Asm()` rather than `__`, since in my head, the latter is more something that we use to emit operations, whereas NewVariable/SetVar/GetVar don\u0027t emit. If this is inconsistent with existing code or if you don\u0027t like this interpretation too much though, I\u0027m happy to get used to using `__` everywhere 😄",
+      "parentUuid": "67c52a1f_c6d7ee00",
+      "range": {
+        "startLine": 49,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "bef371297a75bb47a50568fc442ee95c53cafd5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
