@@ -545,6 +545,9 @@ class V8_EXPORT_PRIVATE MacroAssembler
   // Check that the stack is aligned.
   void CheckStackAlignment();
 
+  // Align stack pointer.
+  void AlignStackPointer();
+
   // Activation support.
   void EnterFrame(StackFrame::Type type);
   void EnterFrame(StackFrame::Type type, bool load_constant_pool_pointer_reg) {
