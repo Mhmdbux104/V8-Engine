@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af6dd9ae_955c0a8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2023-07-10T14:17:50Z",
+      "side": 1,
+      "message": "+1 from me but I guess you want mlippautz to look too.",
+      "revId": "2536c3570bab4bf834631e6dffd5117100e79a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
